@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-28T17:41:07+00:00",
+ "updated": "2026-11-28T20:40:56+00:00",
  "outlets": [
   {
    "outlet": "Banglanews24",
    "site": "en.banglanews24.com",
-   "n": 3,
+   "n": 2,
    "first_seen": "2026-11-28"
   },
   {
@@ -44,14 +44,14 @@
    "first_seen": "2026-11-28"
   },
   {
-   "outlet": "Global Advisory Experts",
-   "site": "globaladvisoryexperts.com",
+   "outlet": "Energy News Beat",
+   "site": "energynewsbeat.co",
    "n": 1,
    "first_seen": "2026-11-28"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "Envanter Medya",
+   "site": "envantermedya.com",
    "n": 1,
    "first_seen": "2026-11-28"
   },
@@ -86,14 +86,8 @@
    "first_seen": "2026-11-28"
   },
   {
-   "outlet": "lecourriercauchois.fr",
-   "site": "lecourriercauchois.fr",
-   "n": 1,
-   "first_seen": "2026-11-28"
-  },
-  {
-   "outlet": "National Herald",
-   "site": "nationalheraldindia.com",
+   "outlet": "Libnanews",
+   "site": "libnanews.com",
    "n": 1,
    "first_seen": "2026-11-28"
   },
@@ -116,8 +110,26 @@
    "first_seen": "2026-11-28"
   },
   {
+   "outlet": "Revue économique de France",
+   "site": "refrance.fr",
+   "n": 1,
+   "first_seen": "2026-11-28"
+  },
+  {
    "outlet": "Rigzone",
    "site": "rigzone.com",
+   "n": 1,
+   "first_seen": "2026-11-28"
+  },
+  {
+   "outlet": "RTL Info",
+   "site": "rtl.be",
+   "n": 1,
+   "first_seen": "2026-11-28"
+  },
+  {
+   "outlet": "Science et vie",
+   "site": "science-et-vie.com",
    "n": 1,
    "first_seen": "2026-11-28"
   },
@@ -140,8 +152,8 @@
    "first_seen": "2026-11-28"
   },
   {
-   "outlet": "Δημοκρατική της Ρόδου",
-   "site": "dimokratiki.gr",
+   "outlet": "هبة بريس",
+   "site": "fr.hibapress.com",
    "n": 1,
    "first_seen": "2026-11-28"
   }
