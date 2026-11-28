@@ -288,6 +288,7 @@
       "name": "négaWatt",
       "cls": "negawatt",
       "url": "https://www.negawatt.org/",
+      "exclude": "^colonne lat|^modalit[ée]s d.inscription",
       "tags": [
         "fr",
         "regulation",

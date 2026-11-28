@@ -976,6 +976,21 @@ PUBLISHERS = {"rte": ("RTE", "rte", rte_news, ["fr", "power", "markets"]), "eex"
 OFFICIAL = {"jorf": ("Journal officiel", jorf, ["fr", "regulation", "official"]), "eurlex": ("EUR-Lex", eurlex, ["regulation", "official"])}
 
 
+_PREV_DATES = None
+
+
+def _prev_date(link):
+    """the date an article had in the previous data/news.json (None if it was not there)"""
+    global _PREV_DATES
+    if _PREV_DATES is None:
+        try:
+            _PREV_DATES = {i["link"]: i["date"] for i in json.loads(OUT.read_text(encoding="utf-8")).get("items") or []}
+        except (OSError, ValueError):
+            _PREV_DATES = {}
+    d = _PREV_DATES.get(link)
+    return datetime.fromisoformat(d) if d else None
+
+
 def add_items(out, items, src, now, limit, extra=None):
     kept = 0
     seen = {i["link"] for i in out} | {i["title"].lower() for i in out}
@@ -985,8 +1000,11 @@ def add_items(out, items, src, now, limit, extra=None):
             break
         if it["link"] in seen or it["title"].lower() in seen:
             continue
-        if it["date"] > now:            # some feeds publish future-dated items
-            it["date"] = now
+        if src.get("exclude") and re.search(src["exclude"], it["title"], re.I):
+            continue                    # a site's layout pages that its feed lists as articles (config: « exclude »)
+        if it["date"] > now:            # some feeds date an item by its event (négaWatt: the day of a conference):
+            prev = _prev_date(it["link"])   # dated when first seen, and kept so: not « now » at every run (top of the feed)
+            it["date"] = prev if prev and prev <= now else now
         blob = (it["title"] + " " + it["snippet"]).lower()
         # general-interest feeds ("require": a regex on the title, in config): keep only the energy-market articles
         if src.get("require") and not re.search(src["require"], it["title"].lower()):
