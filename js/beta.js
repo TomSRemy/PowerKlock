@@ -120,6 +120,8 @@
   // the six tiles and the three spot days of Quick look; the four "what drives the price" cards of Quick look join it,
   // and Discovery (story, quiz, one sentence, glossary) stays whole in a folded section at the bottom ──
   (function today() {
+    // (owner, 29 Nov. 2026: the classic Today stays the home until a new landing page is designed together) off for now
+    if (!/[?&]pkbhome=1/.test(location.search)) return;
     const mrn2 = $('mrn2'), kpis = $('mrn-kpis'), drivers = $('mrn-q-drivers'), learn = $('mrn-learn'), last = $('hs-morning-idx');
     if (!mrn2 || !learn || !last) return;
     // same order as Quick look: tiles, the three spot days, then the four driver cards
@@ -156,6 +158,18 @@
     mrn2.after(detail);
     ['hs-morning-fund', 'hs-morning-3', 'hs-morning-4', 'hs-morning-fc'].forEach(id => { const x = $(id); if (x) x.classList.add('collapsed'); });
     window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { morning: [['Expert', ['mrn2', 'hs-morning-detail', 'hs-morning-2', 'hs-morning-fund', 'hs-morning-3', 'hs-morning-4', 'hs-morning-fc', 'hs-morning-idx', 'hs-morning-learn']]] });
+  })();
+
+  // ── Batteries › Europe: the co-optimised value is a PowerKlock model, a tool (owner's note 202, 29 Nov. 2026) ──
+  (function bessTool() {
+    const mark = () => document.querySelectorAll('#page-bess .table-title').forEach(t => {
+      const own = [...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+      if (t.querySelector('.pk-beta-tool') || (window.pkEN ? pkEN(own) : own) !== 'Co-optimised value by zone') return;
+      const b = document.createElement('span'); b.className = 'pk-beta-tool';
+      b.textContent = T('Outil · calcul PowerKlock', 'Tool · PowerKlock model'); t.appendChild(b);
+    });
+    window.addEventListener('load', () => { mark(); setTimeout(mark, 1500); });
+    document.addEventListener('click', () => setTimeout(mark, 400));
   })();
 
   // ── Beta notice ──

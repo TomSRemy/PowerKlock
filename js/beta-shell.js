@@ -39,23 +39,27 @@
       dfr: 'Le marché du jour et vos propres tableaux.', den: 'Today’s market and your own boards.', items: [
         P('today', 'Aujourd’hui', 'Today', 'dash', 'Le point du matin : spot France et Europe, forwards, gaz, carbone, fondamentaux, actualités, et les repères de l’originateur.', 'The morning brief: French and European spot, forwards, gas, carbon, fundamentals, news, and the originator’s benchmarks.'),
         P('dashboards', 'Mes tableaux de bord', 'My dashboards', 'dash', 'Vos tableaux composés avec les graphiques et les chiffres de tout le site, à partager par lien.', 'Your own boards built from any chart or figure of the site, shared by link.'),
-        P('sitemap', 'Plan du site', 'Site map', 'dash', 'Toutes les pages et leurs vues, rangées par métier.', 'Every page and its views, arranged by job.'),
       ] },
-    { id: 'market', fr: 'Marché', en: 'Market', icon: svg('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
-      dfr: 'Prix de l’électricité, des combustibles et du carbone, du spot aux forwards.', den: 'Power, fuel and carbon prices, from spot to forwards.', items: [
-        G('Électricité spot', 'Power spot', [
-          P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Le marché spot du jour en un écran : lecture, chiffres clés, profil horaire de 7 zones, combustibles, forwards, anomalies.', 'Today’s spot market on one screen: market read, key figures, hourly profile of 7 zones, fuels, forwards, anomalies.'),
+    { id: 'elec', fr: 'Électricité', en: 'Power', icon: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>'),
+      dfr: 'Le prix de l’électricité, au comptant et à terme, en France et en Europe.', den: 'The price of power, spot and forward, in France and Europe.', items: [
+        P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’électricité du jour en un écran : lecture, chiffres clés, profil horaire de 7 zones, combustibles, forwards, anomalies.', 'Today’s spot market on one screen: market read, key figures, hourly profile of 7 zones, fuels, forwards, anomalies.'),
+        G('Spot', 'Spot', [
           P('markets/spot', 'Day-ahead', 'Day-ahead', 'ana', 'Les prix day-ahead de toutes les zones pour un jour de livraison, puis l’historique et la comparaison de zones.', 'Day-ahead prices of every zone for a delivery day, then history and zone comparison.'),
           P('markets/spot/negative', 'Prix négatifs', 'Negative prices', 'ana', 'Heures à prix négatif par zone : le jour, la période, les profils et la prévision.', 'Negative-price hours by zone: the day, the period, the profiles and the forecast.'),
         ]),
-        G('Électricité à terme', 'Power forwards', [
+        G('Terme', 'Forwards', [
           P('markets/forwards', 'Électricité forwards', 'Power forwards', 'ana', 'La courbe à terme de la France et de ses voisins : tableau des échéances, comparaison, contrats calendaires.', 'The forward curve of France and its neighbours: board of maturities, comparison, calendar contracts.'),
         ]),
-        G('Gaz, carbone, pétrole', 'Gas, carbon & oil', [
+      ] },
+    { id: 'fuels', fr: 'Gaz & CO₂', en: 'Gas & CO₂', lfr: 'Gaz, carbone, pétrole', len: 'Gas, carbon & oil', icon: svg('<path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 8 8.5 9 6c1 2 2 3 3 3.5C12 7 12 5 12 3z"/>'),
+      dfr: 'Gaz, quotas de CO₂, charbon et pétrole, au comptant et à terme, et la marge des centrales.', den: 'Gas, CO₂ allowances, coal and oil, spot and forward, and power plants’ margins.', items: [
+        G('Spot', 'Spot', [
           P('markets/fuels', 'Prix spot', 'Spot prices', 'ana', 'Gaz TTF, quotas EUA, charbon et pétrole : niveaux du jour et historique.', 'TTF gas, EUA allowances, coal and oil: today’s levels and history.'),
-          P('markets/fuels/forwards', 'Courbes forward', 'Forward curves', 'ana', 'Courbes à terme du gaz et du carbone, contrats et cotations TTF.', 'Gas and carbon forward curves, TTF contracts and settlements.'),
-          P('markets/fuels/spreads', 'Spark & dark spreads', 'Spark & dark spreads', 'ana', 'Marge d’une centrale à gaz ou à charbon, par zone, au jour le jour et dans le temps.', 'Margin of a gas or coal plant, by zone, day by day and over time.'),
         ]),
+        G('Terme', 'Forwards', [
+          P('markets/fuels/forwards', 'Courbes forward', 'Forward curves', 'ana', 'Courbes à terme du gaz et du carbone, contrats et cotations TTF.', 'Gas and carbon forward curves, TTF contracts and settlements.'),
+        ]),
+        P('markets/fuels/spreads', 'Spark & dark spreads', 'Spark & dark spreads', 'ana', 'Marge d’une centrale à gaz ou à charbon, par zone, au jour le jour et dans le temps.', 'Margin of a gas or coal plant, by zone, day by day and over time.'),
       ] },
     { id: 'ren', fr: 'ENR & PPA', en: 'RES & PPA', lfr: 'Renouvelables & PPA', len: 'Renewables & PPA', icon: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
       dfr: 'Ce que vaut la production renouvelable : prix PPA, capture, M0, garanties d’origine.', den: 'What renewable output is worth: PPA price, capture, M0, guarantees of origin.', items: [
@@ -129,11 +133,11 @@
       ] },
   ];
   // addresses kept outside the menu (shared links): where they sit in the tree
-  const HIDDEN = [P('games', 'Jeux', 'Games', 'tool', 'Les jeux du site, hors menu.', 'The site’s games, outside the menu.')];
+  const HIDDEN = [P('sitemap', 'Plan du site', 'Site map', 'dash', 'Toutes les pages et leurs vues, rangées par métier.', 'Every page and its views, arranged by job.'), P('games', 'Jeux', 'Games', 'tool', 'Les jeux du site, hors menu.', 'The site’s games, outside the menu.')];
   const ALIAS = { 'tools/bess-index': 'markets/bess', 'tools/bess': 'markets/bess', 'markets/fuels/ttf': 'markets/fuels/forwards', 'games': 'about' };
   // pages used together: links at the top of each page
   const SEE = {
-    'today': ['markets/spot/overview', 'tools/ppa', 'markets/bess', 'sitemap'],
+    'today': ['markets/spot/overview', 'tools/ppa', 'markets/bess'],
     'markets/drivers': ['markets/forwards', 'markets/fuels', 'system/replay'],
     'markets/spot/overview': ['markets/forwards', 'markets/fuels', 'markets/spot/negative'],
     'markets/spot': ['markets/spot/negative', 'markets/spot/spread', 'system/generation'],
@@ -217,7 +221,7 @@
     s.items.map(it => it.ext ? '<a class="pkb-item pkb-ext" href="#' + it.r + '"' + (it.tab ? ' data-pkb-tab="' + esc(it.tab) + '"' : '') + ' title="' + esc(D(it)) + '">' + esc(L(it)) + '</a>' :
       it.one ? '<a class="pkb-item" href="#' + it.pages[0].r + '" data-route="' + it.pages[0].r + '" data-routes="' + it.pages.map(p => p.r).join(' ') + '">' + esc(L(it)) + '</a>' : it.group ? '<div class="pkb-group"><div class="pkb-group-t">' + esc(L(it)) + '</div>' + it.pages.map(p => link(p, 'pkb-item')).join('') + '</div>' : link(it, 'pkb-item')).join('') +
     '</section>').join('') +
-    '<div class="pkb-pane-foot">' + link(byRoute.sitemap, '', T('Plan du site', 'Site map')) + '<button type="button" data-pkb-search>' + T('Rechercher', 'Search') + ' · Ctrl K</button></div>';
+    '<div class="pkb-pane-foot">' + '<button type="button" data-pkb-search>' + T('Rechercher', 'Search') + ' · Ctrl K</button></div>';
   nav.appendChild(rail); nav.appendChild(pane); nav.appendChild(legacy);
   if (zoneM) pane.insertBefore(zoneM, pane.firstChild);   // phones: the zone choice stays in the drawer
   nav.classList.add('pkb-nav');
@@ -363,7 +367,7 @@
     const h1 = !root.querySelector('h1:not(.pkb-head-t)');
     const hh = '<div class="pkb-head-main">' + (own ? '' : '<' + (h1 ? 'h1' : 'div role="heading" aria-level="2"') + ' class="pkb-head-t">' + (g && g.pages.length > 1 && L(g) !== L(p) ? '<span class="pkb-head-g">' + esc(L(g)) + ' · </span>' : '') + esc(L(p)) + '</' + (h1 ? 'h1' : 'div') + '>') +
       '<p class="pkb-head-d">' + esc(D(p)) + '</p>' +
-      (g ? '<nav class="pkb-sibs' + (g.one ? ' pkb-tabs' : '') + '" aria-label="' + esc(L(g)) + '">' + g.pages.map(x => '<a href="#' + x.r + '" data-route="' + x.r + '"' + (x.r === shownAs ? ' class="on" aria-current="page"' : '') + '>' + esc(L(x)) + '</a>').join('') + '</nav>' : '') + '</div>' +
+      (g && g.one ? '<nav class="pkb-sibs pkb-tabs" aria-label="' + esc(L(g)) + '">' + g.pages.map(x => '<a href="#' + x.r + '" data-route="' + x.r + '"' + (x.r === shownAs ? ' class="on" aria-current="page"' : '') + '>' + esc(L(x)) + '</a>').join('') + '</nav>' : '') + '</div>' +
       (see.length ? '<div class="pkb-see"><span>' + T('Voir aussi', 'See also') + '</span>' + see.map(x => link(x, '')).join('') + '</div>' : '');
     if (head.dataset.k !== hh) { const kept = [...head.querySelectorAll('[data-pkb-keep]')]; head.innerHTML = hh; head.dataset.k = hh; kept.forEach(k => head.firstChild.appendChild(k)); }
     // Power spot › Overview: its own header is hidden in the beta layout; the line it carried (market, delivery day) stays here
@@ -385,14 +389,16 @@
     const n = document.querySelector('.pk-beta-note'); if (!n) return;
     let closed = false; try { closed = localStorage.getItem('pk-beta-note') === '0'; } catch (e) { /* ignore */ }
     if (closed) { n.remove(); return; }
-    n.innerHTML = '<span>' + T('<b>Version bêta</b> · 8 rubriques par métier (les outils rangés près de leur usage), pages fusionnées en onglets (Comprendre le prix, Météo & DJU), Aujourd’hui allégé avec le détail replié. Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
-      '<b>Beta</b> · 8 sections by job (each tool next to its use), pages merged as tabs (Understand the price, Weather & degree days), a lighter Today with the detail folded. No chart is removed. “Beta” button at the top to go back to the current version.') +
+    n.innerHTML = '<span>' + T('<b>Version bêta</b> · rubriques par métier, Électricité et Gaz & CO₂ séparés, pages fusionnées en onglets (Comprendre le prix, Météo & DJU). Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
+      '<b>Beta</b> · sections by job, Power and Gas & CO₂ apart, pages merged as tabs (Understand the price, Weather & degree days). No chart is removed. “Beta” button at the top to go back to the current version.') +
       '</span><button type="button" class="pk-beta-note-x" aria-label="' + T('Fermer', 'Close') + '">×</button>';
     n.querySelector('button').addEventListener('click', () => { n.remove(); try { localStorage.setItem('pk-beta-note', '0'); } catch (e) { /* ignore */ } });
   })();
 
   // ── Today: the originator's benchmarks first, the stories after the figures ──
   (function home() {
+    // (owner, 29 Nov. 2026: the classic Today stays the home until a new landing page is designed together) off for now
+    if (!/[?&]pkbhome=1/.test(location.search)) return;
     const pg = document.getElementById('page-morning'); if (!pg) return;
     const hdr = pg.querySelector('.mrn2-hdr'), stories = document.getElementById('mrn-stories'), firstVisit = document.getElementById('mrn-first');
     const box = document.createElement('section');
