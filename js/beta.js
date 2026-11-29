@@ -133,9 +133,10 @@
     const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('[data-sec]'); if (!t) return;
       if (e.type === 'keydown' && e.key !== 'Enter') return; const target = $(t.dataset.sec); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     // the zone chosen at the top: the tiles and the diagram follow it, the charts underline it
-    const zoneSync = () => { fillTiles(tiles); corrBlock(ctxBox); markZone(); };
+    const spr = document.createElement('div'); spr.className = 'pkb-spr'; if (fwdCol) fwdCol.appendChild(spr);
+    const zoneSync = () => { fillTiles(tiles); corrBlock(ctxBox); markZone(); spreadLine(spr); };
     document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(zoneSync, 50); });
-    corrBlock(ctxBox); setTimeout(markZone, 2500);
+    corrBlock(ctxBox); spreadLine(spr); setTimeout(markZone, 2500);
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
     let negDone = false;
     const drawNeg = () => { if (negDone || !p.classList.contains('active') || !p.closest('.page.active') || !window.PKW || !PKW.get('neg-crosszone')) return; negDone = true;
@@ -237,10 +238,12 @@
   async function corrBlock1(host) {
     if (!window.PKCompare) return; const run = corrRun = (corrRun || 0) + 1;
     const Z = elecZone(), EN = !T(1, 0), fc = Z.fwd || 'FR', y1 = String(+new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()).slice(0, 4) + 1);
-    const base = 'cal:' + fc + ':' + y1, nb = fc === 'DE' ? 'FR' : 'DE';
+    const base = 'cal:' + fc + ':' + y1;
     // each driver leads to the section where it lives
     const pairs = [['c:ttf', T('Gaz TTF', 'TTF gas'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')], ['c:eua', T('CO₂ EUA', 'CO₂ EUA'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')],
-      ['c:coal', T('Charbon API2', 'API2 coal'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')], ['cal:' + nb + ':' + y1, 'Cal ' + y1.slice(2) + ' ' + (nb === 'DE' ? T('Allemagne', 'Germany') : 'France'), 'markets/forwards', T('Électricité forwards', 'Power forwards')]];
+      ['c:coal', T('Charbon API2', 'API2 coal'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')],
+      // the neighbouring Cal moves with it by construction (owner, 30 Nov.): its gap is in the Terme section; the 4th driver is French nuclear, or oil elsewhere
+      fc === 'FR' ? ['c:fr_nuc_avail', T('Nucléaire disponible', 'Nuclear available'), 'system/generation/nuclear', T('Nucléaire', 'Nuclear')] : ['c:brent', 'Brent', 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')]];
     host.innerHTML = '<div class="fuel-note">' + T('Calcul…', 'Computing…') + '</div>';
     const maps = await Promise.all([base].concat(pairs.map(p => p[0])).map(id => PKCompare.load(id)));
     if (run !== corrRun) return;
@@ -256,7 +259,7 @@
     // ranked by the link over 3 months; the chart shows the row chosen (the first one at the start)
     rows.sort((a, b) => Math.abs(b.r3 || 0) - Math.abs(a.r3 || 0)); const best = rows[0];
     const shift = rows.map(x => x.r3 != null && x.r12 != null && Math.abs(x.r3 - x.r12) >= 0.25 ? x : null).filter(Boolean)[0];
-    const low = n => /^(Gaz|Charbon)/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
+    const low = n => /^(Gaz|Charbon|Nucléaire)/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
     const calName = 'Cal ' + y1.slice(2) + ' ' + (Z.fwd ? Z.name : 'France');
     host.innerHTML = '<div class="pkb-cor-g"><div class="pkb-cor-t"><div class="pkb-cor-lead">' +
       (best && best.r3 != null ? T('Sur 3 mois, le ', 'Over 3 months, the ') + calName + T(' a surtout bougé avec le ', ' moved most with ') + '<b>' + (EN ? best.name : low(best.name)) + '</b> (' + nf(best.r3, 2) + ')' + (rows[1] && rows[1].r3 != null ? T(', puis le ', ', then ') + (EN ? rows[1].name : low(rows[1].name)) + ' (' + nf(rows[1].r3, 2) + ')' : '') + '.' : '') +
@@ -273,6 +276,24 @@
     const pick = e => { if (e.target.closest('a')) return; const tr = e.target.closest('tr[data-cor]'); if (!tr || (e.type === 'keydown' && e.key !== 'Enter')) return; show(+tr.dataset.cor); };
     host.onclick = pick; host.onkeydown = pick;
     show(0);
+  }
+
+  // the gap with the neighbour, which says more than their correlation (owner, 30 Nov.): Cal+1 of the zone against Cal+1
+  // Germany (France against Germany when Germany is chosen), today and three months ago, from the site's daily Cal history
+  async function spreadLine(host) {
+    if (!window.PKCompare) return;
+    const Z = elecZone(), EN = !T(1, 0), a = Z.fwd || 'FR', b = a === 'DE' ? 'FR' : 'DE', y1 = String(+new Date().getFullYear() + 1);
+    const [ma, mb] = await Promise.all([PKCompare.load('cal:' + a + ':' + y1), PKCompare.load('cal:' + b + ':' + y1)]);
+    const ds = [...ma.keys()].filter(d => mb.has(d)).sort(); if (ds.length < 70) { host.innerHTML = ''; return; }
+    const last = ds[ds.length - 1], old = ds.filter(d => d <= new Date(Date.parse(last) - 91 * 864e5).toISOString().slice(0, 10)).pop();
+    const nf = (v, d = 2) => v == null ? '–' : (v < 0 ? '−' : v > 0 ? '+' : '') + Math.abs(v).toLocaleString(EN ? 'en-GB' : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const pv = v => Math.abs(v).toLocaleString(EN ? 'en-GB' : 'fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const nm = c => c === 'FR' ? 'France' : c === 'DE' ? T('Allemagne', 'Germany') : c === 'NL' ? T('Pays-Bas', 'Netherlands') : T('Royaume-Uni', 'United Kingdom');
+    const g = ma.get(last) - mb.get(last), g0 = old ? ma.get(old) - mb.get(old) : null, dd = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+    const moved = g0 == null ? '' : Math.abs(g - g0) < 1 ? T(', stable sur 3 mois', ', steady over 3 months') : (Math.abs(g) > Math.abs(g0) ? T(', il se creuse', ', widening') : T(', il se resserre', ', narrowing')) + ' (' + nf(g0, 1) + T(' le ', ' on ') + dd(old) + ')';
+    const art = c => EN ? nm(c) : (c === 'FR' ? 'la France' : c === 'UK' ? 'le Royaume-Uni' : c === 'NL' ? 'les Pays-Bas' : 'l’Allemagne');
+    host.innerHTML = '<span>' + T('Écart avec ', 'Gap with ') + art(b) + ', Cal ' + y1.slice(2) + ' (' + dd(last) + ')' + T(' : ', ': ') + nm(a) + ' <b>' + pv(ma.get(last)) + '</b> · ' + nm(b) + ' <b>' + pv(mb.get(last)) + '</b> · ' + T('écart ', 'gap ') +
+      '<b>' + nf(g, 1) + ' €/MWh</b>' + moved + '.' + (a === 'UK' ? T(' · Royaume-Uni en £/MWh', ' · UK in £/MWh') : '') + '</span>';
   }
 
   async function fillTiles(host, live) {

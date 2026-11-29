@@ -467,3 +467,6 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-cor-t td:first-child { white-space: normal; }
 .pkb-cor-t table { table-layout: auto; }
 @media (max-width: 560px) { .pkb-cor-bar { width: 32px; margin-left: 5px; } .pkb-cor-t td, .pkb-cor-t th { padding-right: 4px; } }
+.pkb-spr { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--border); border-left: 3px solid #FFD166; border-radius: 8px; background: var(--bg3); font-size: 13.5px; line-height: 1.55; color: var(--text2); }
+.pkb-spr:empty { display: none; }
+.pkb-spr b { color: var(--text); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
