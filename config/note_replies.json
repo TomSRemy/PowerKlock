@@ -782,5 +782,33 @@
  "196": {
   "status": "done",
   "reply": "Fait : toutes les tuiles réservent maintenant la même hauteur pour la ligne sous le chiffre, donc les graphiques démarrent tous à la même hauteur, y compris sur mobile."
+ },
+ "197": {
+  "status": "done",
+  "reply": "Fait (bêta) : le plan du site est retiré du menu. Il reste accessible par son adresse, hors menu. À la place, une page d'accueil neuve donne une porte d'entrée par rubrique."
+ },
+ "198": {
+  "status": "done",
+  "reply": "Fait (bêta) : les libellés sous les icônes du menu commencent tous par une majuscule (Accueil, Électricité, Gaz & CO₂, ENR & PPA, Flexibilité, Système, Analyse, Veille, Données)."
+ },
+ "199": {
+  "status": "done",
+  "reply": "Fait (bêta) : Aujourd'hui garde sa version classique. La vision plus lisible et plus visuelle est devenue la nouvelle page d'accueil, et chacun choisit sa page d'ouverture (Accueil, Aujourd'hui, Veille ou Mes tableaux), sur l'accueil ou dans Réglages › Affichage."
+ },
+ "200": {
+  "status": "done",
+  "reply": "Fait (bêta) : Électricité est une rubrique à part (séparée de Gaz & CO₂), avec Vue d'ensemble en entrée, puis Spot et Terme. La porte d'entrée de chaque rubrique est en préparation, Électricité d'abord, sur le modèle : une tuile par page avec son chiffre clé, qui mène à la page."
+ },
+ "201": {
+  "status": "done",
+  "reply": "Fait (bêta) : les doublons de sous-onglets sont supprimés. Les pastilles ne restent que pour les pages réunies en une seule entrée du menu (Spot : day-ahead et prix négatifs ; Terme), le fil d'Ariane suit Rubrique › Page."
+ },
+ "202": {
+  "status": "done",
+  "reply": "Fait (bêta) : « Valeur co-optimisée par zone » porte l'étiquette « Outil · calcul PowerKlock »."
+ },
+ "203": {
+  "status": "done",
+  "reply": "Fait (bêta) : la Veille a sa vue dédiée sur le même site, en journal « Around the Klock » : bandeau, six entrées (La Une, Le fil, Textes officiels, Agenda, Études & recherche, La lettre), sans le menu latéral. Elle peut aussi être choisie comme page d'ouverture."
  }
 }
