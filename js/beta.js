@@ -101,14 +101,16 @@
   // a small trend line in a tile: straight segments between the data points, the last one marked (no smoothing)
   function spark(vals, kind) {
     const v = vals.filter(x => x != null && !isNaN(x)); if (v.length < 2) return '';
-    const W = 120, H = 34, lo = Math.min(...v, kind === 'bar' ? 0 : Infinity), hi = Math.max(...v), r = hi - lo || 1;
+    const W = 300, H = 46, lo = Math.min(...v, kind === 'bar' ? 0 : Infinity), hi = Math.max(...v), r = hi - lo || 1;
+    const open = '<span class="pkb-spw"><svg class="pkb-spk" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
     if (kind === 'bar') { const bw = W / vals.length;
-      return '<svg class="pkb-spk" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + vals.map((x, i) => x == null ? '' :
-        '<rect x="' + (i * bw + 1).toFixed(1) + '" y="' + (H - 2 - (x - lo) / r * (H - 4)).toFixed(1) + '" width="' + Math.max(1, bw - 2).toFixed(1) + '" height="' + ((x - lo) / r * (H - 4) + 0.5).toFixed(1) + '" rx="1"' + (i === vals.length - 1 ? ' class="l"' : '') + '/>').join('') + '</svg>'; }
-    const pts = v.map((x, i) => [(i / (v.length - 1)) * (W - 4) + 2, H - 3 - (x - lo) / r * (H - 6)]);
-    const last = pts[pts.length - 1];
-    return '<svg class="pkb-spk" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ') +
-      '" vector-effect="non-scaling-stroke"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.2"/></svg>';
+      return open + vals.map((x, i) => x == null ? '' : '<rect x="' + (i * bw + 2).toFixed(1) + '" y="' + (H - 1 - (x - lo) / r * (H - 4)).toFixed(1) + '" width="' + Math.max(1, bw - 4).toFixed(1) +
+        '" height="' + ((x - lo) / r * (H - 4) + 1).toFixed(1) + '" rx="1.5"' + (i === vals.length - 1 ? ' class="l"' : '') + '/>').join('') + '</svg></span>'; }
+    const pts = v.map((x, i) => [(i / (v.length - 1)) * W, H - 4 - (x - lo) / r * (H - 8)]), last = pts[pts.length - 1];
+    const line = pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+    // the line and a light area under it; the last point is an HTML dot, so it stays round whatever the tile's width
+    return open + '<polygon points="0,' + H + ' ' + line + ' ' + W + ',' + H + '"/><polyline points="' + line + '" vector-effect="non-scaling-stroke"/></svg>' +
+      '<span class="pkb-spd" style="left:' + (last[0] / W * 100).toFixed(2) + '%;top:' + (last[1] / H * 100).toFixed(2) + '%"></span></span>';
   }
 
   async function fillTiles(host, live) {
@@ -138,8 +140,8 @@
     const spot30 = [].concat((monP && monP.zones && monP.zones.FR) || [], (mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0).slice(-30).map(x => x.avg);
     const negM = nz && nz[Y] && nz[Y].mh ? nz[Y].mh.slice(0, m).map(r => r.reduce((a, v) => a + (+v || 0), 0)) : [];
     const cy = chain && chain.FR && chain.FR.years && chain.FR.years[String(+Y + 1)], cal30 = cy ? cy.values.slice(-30) : [];
-    const tile = (route, k, pairs, sub, more, sp, spl, id) => '<a class="pkb-et-t" id="' + id + '" href="#' + route + '" data-route="' + route + '"><span class="kl">' + k + '</span><span class="row"><span class="p">' +
-      pairs.map(([i, v]) => '<span><i>' + i + '</i><b>' + v + '</b></span>').join('') + '</span>' + (sp ? '<span class="sp">' + sp + '<i>' + spl + '</i></span>' : '') + '</span><span class="s">' + sub + '</span><span class="lk">' + more + ' ›</span></a>';
+    const tile = (route, k, pairs, sub, more, sp, spl, id) => '<a class="pkb-et-t" id="' + id + '" href="#' + route + '" data-route="' + route + '"><span class="kl">' + k + '</span><span class="p">' +
+      pairs.map(([i, v]) => '<span><i>' + i + '</i><b>' + v + '</b></span>').join('') + '</span>' + (sp ? '<span class="sp">' + sp + '<i>' + spl + '</i></span>' : '') + '<span class="s">' + sub + '</span><span class="lk">' + more + ' ›</span></a>';
     host.dataset.tm = tm ? '1' : '0';
     if (live && had === !!tm) return;   // nothing new: the tiles stay as they are
     host.innerHTML =
