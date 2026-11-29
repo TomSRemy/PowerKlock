@@ -28,7 +28,10 @@
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.addEventListener('click', () => {
       try { localStorage.setItem('pk-beta', on ? '0' : '1'); } catch (e) { /* ignore */ }
-      const u = new URL(location.href); u.searchParams.delete('beta'); location.replace(u.toString());
+      // the same address with a #page never reloads by itself: clean the address, then reload
+      const u = new URL(location.href); u.searchParams.delete('beta');
+      try { history.replaceState(history.state, '', u.toString()); } catch (e) { /* keep the address as it is */ }
+      location.reload();
     });
     right.insertBefore(b, right.firstChild);
   }
