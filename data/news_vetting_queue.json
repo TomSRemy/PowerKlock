@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-29T09:00:43+00:00",
+ "updated": "2026-11-29T11:40:55+00:00",
  "outlets": [
   {
-   "outlet": "Banglanews24",
-   "site": "en.banglanews24.com",
+   "outlet": "Libnanews",
+   "site": "libnanews.com",
    "n": 2,
    "first_seen": "2026-11-29"
   },
@@ -32,6 +32,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Banglanews24",
+   "site": "en.banglanews24.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Carenews",
    "site": "carenews.com",
    "n": 1,
@@ -44,14 +50,14 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "ConsoGlobe",
-   "site": "consoglobe.com",
+   "outlet": "CME Group",
+   "site": "cmegroup.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "economy.ac",
-   "site": "economy.ac",
+   "outlet": "ConsoGlobe",
+   "site": "consoglobe.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -62,26 +68,20 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
    "outlet": "EU Reporter",
    "site": "eureporter.co",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Fuel Cells Works",
-   "site": "fuelcellsworks.com",
+   "outlet": "Global Advisory Experts",
+   "site": "globaladvisoryexperts.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Global Advisory Experts",
-   "site": "globaladvisoryexperts.com",
+   "outlet": "Informat.ro",
+   "site": "informat.ro",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -110,14 +110,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "lecourriercauchois.fr",
-   "site": "lecourriercauchois.fr",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "Libnanews",
-   "site": "libnanews.com",
+   "outlet": "MySweetImmo",
+   "site": "mysweetimmo.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -134,8 +128,14 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Offshore Engineer Magazine",
-   "site": "oedigital.com",
+   "outlet": "Project Finance International",
+   "site": "pfie.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Rigzone",
+   "site": "rigzone.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -170,8 +170,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Sustainability Online",
-   "site": "sustainabilityonline.net",
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -194,6 +194,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Télépro",
+   "site": "telepro.be",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "UA.NEWS",
    "site": "ua.news",
    "n": 1,
@@ -202,18 +208,6 @@
   {
    "outlet": "UN News",
    "site": "news.un.org",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "www.picardieweb.com",
-   "site": "picardieweb.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "هبة بريس",
-   "site": "fr.hibapress.com",
    "n": 1,
    "first_seen": "2026-11-29"
   }
