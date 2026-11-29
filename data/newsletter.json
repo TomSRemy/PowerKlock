@@ -1,6 +1,6 @@
 {
- "date": "2026-11-27",
- "updated": "2026-11-27T06:01:02+00:00",
+ "date": "2026-11-29",
+ "updated": "2026-11-29T08:19:55+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -10,28 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 299.05,
+   "value": 203.79,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": 9.61,
-   "pct": 3.3
+   "chg": 2.54,
+   "pct": 1.3,
+   "d": "2026-11-29",
+   "ref_d": "2026-11-28"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 46.64,
+   "value": 5.34,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": -0.59,
-   "pct": null
+   "chg": 4.8,
+   "pct": null,
+   "d": "2026-11-29",
+   "ref_d": "2026-11-28"
   },
   {
    "label": [
@@ -45,117 +49,84 @@
    "show": "h",
    "hours": true,
    "chg": 0,
-   "pct": null
+   "pct": null,
+   "d": "2026-11-29",
+   "ref_d": "2026-11-28"
   },
   {
    "label": [
     "Cal 27 France",
     "Cal 27 France"
    ],
-   "value": 114.53,
+   "value": 114.97,
    "unit": "€/MWh",
    "page": "markets/forwards",
    "src": "EEX",
    "show": "pct",
    "hours": false,
-   "chg": -2.44,
-   "pct": -2.1
+   "chg": -1.23,
+   "pct": -1.1,
+   "d": "2026-11-27",
+   "ref_d": "2026-11-26"
   },
   {
    "label": [
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 86.51,
+   "value": 82.67,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": -4.83,
-   "pct": -5.3
+   "chg": 0.0,
+   "pct": 0.0,
+   "d": "2026-11-29",
+   "ref_d": "2026-11-28"
   },
   {
    "label": [
     "Garanties d'origine 2027",
     "Guarantees of origin 2027"
    ],
-   "value": 1.9,
+   "value": 1.92,
    "unit": "€/MWh",
    "page": "markets/go",
    "src": "Commerg",
    "show": "pct",
    "hours": false,
-   "chg": 0.05,
-   "pct": 2.7
+   "chg": 0.02,
+   "pct": 1.1,
+   "d": "2026-11-27",
+   "ref_d": "2026-11-20"
   }
  ],
  "official": [],
  "pubs": [
   {
-   "title": "Executive summary - World Energy Outlook 2026",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE83dzR3Z1piODFrZl91c1FoQkh3S1RkS1NRSUhOUmNGdGs5M0tNZ3J6MGVUcnBWZUJmXy1fN2VuTWp2U2pFQ3FRSWF0cWFhdEdHbVVqU0FZX2wzVTFFUnptMm80bjVmOURCVG9fN3pJX24xUkxlNkFueEN5WQ?oc=5",
-   "source": "IEA - International Energy Agency",
-   "date": "2026-11-26T15:25:33+00:00",
-   "tags": [
-    "power",
-    "markets",
-    "watch",
-    "report",
-    "major",
-    "fr",
-    "geopolitics",
-    "gas"
-   ]
-  },
-  {
-   "title": "Électricité : de nouvelles offres hybrides dès 2028, quelles économies pour les consommateurs ?",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQX2xLdlh3R2FsSXFpVllkQnU4d2VwQnpSbm1idXk1QmFrMEhSNXBGdE51aXI0QnFLWVo2eVVxYWNmYkhVTzBVM3ZYNUJ2ckprMUxUM0gtVVZUbm1BeGtOc2JhaVpqUkdpVVdCemxNT3JtbkMycDJxZ0hBZWJUdEhiSThiMndZMFoxb3lIajhfVVlHVGV6TWtteWNjaFBPXy1GU3dSanJQWDFQNDZjSU5Vck5XaUFYSG1BWFM3bVYxRWtJcGRBV2FLamRqUXc4UzNrYlNlTjhzQQ?oc=5",
-   "source": "Choisir.com",
-   "date": "2026-11-26T14:03:10+00:00",
+   "title": "Baromètre du solaire : la batterie gagne du terrain",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNnFxd19UbjRxeWlrYXR3OGpRRW9NdTg5ZS10cnVCc1F3clI0WlF1aXFuVkpQYTdMdHMyUjQ0Wm5MSVJKQmpQM1hMUUlfVUt0VllaQjUyRWpFLWJXRmlxd0I4SjhCanJ2M2ROeWc2MUFxN3ROTUFmUkZwOFlOWWlTU09NSV9fUWgwYTRCMnJsU1Jtdw?oc=5",
+   "source": "pv magazine France",
+   "date": "2026-11-27T14:00:00+00:00",
    "tags": [
     "fr",
-    "report",
-    "markets",
-    "regulation",
-    "watch",
-    "power"
-   ]
-  },
-  {
-   "title": "La filière éolienne en France poursuit sa croissance au troisième trimestre",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQkE2b3JRbGs3LWZlempTWG5CU3Utcy13dkFkeHZ2Z08zQnlQOV9KQUh6Z01PbGRsUl9Qb2dpSVluczZ6RDFkNDJMcWRlZDRFakdXb2tGSVR4OFd5WGNCUG05SE1XUXJibWVodndIV0kwb3NCbTNPaTRHTGRpb3hzTGRpclpSV3dYTE1XRzZLU1g?oc=5",
-   "source": "Traders Union",
-   "date": "2026-11-26T08:23:32+00:00",
-   "tags": [
-    "fr",
-    "report",
     "power",
     "watch",
+    "report",
     "renewables"
    ]
   },
   {
-   "title": "LFI et l’énergie : objectifs ambitieux, moyens absents",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdUVpMl9NeEhCZDVDMXdjT3BNUkVSemhldXYxMFBfMVdlY096YUJqQzBOYjRlZHFFVkNMUW0yeE8taTVnT0FjV2VZd1g0LXRaM21UNGxCQVlLNnR3N0hOOUVKUUhJMXRRUk5UWVpJM25feHc3Wl9LTGVSazVCanBXY1d6OWFLLUxOS1FNUXNCdDY2TnI0d1lpckhtR2YzOWpuVDlQUw?oc=5",
-   "source": "Fondation Terra Nova",
-   "date": "2026-11-26T04:00:00+00:00",
+   "title": "Le monde ne se décarbone pas assez vite selon le dernier rapport de l’Agence internationale de l’énergie",
+   "link": "https://www.revolution-energetique.com/actus/le-monde-ne-se-decarbone-pas-assez-vite-selon-le-dernier-rapport-de-lagence-internationale-de-lenergie/",
+   "source": "Révolution Énergétique",
+   "date": "2026-11-27T06:34:12+00:00",
    "tags": [
     "fr",
+    "power",
     "report",
-    "power",
-    "watch"
-   ]
-  },
-  {
-   "title": "Hiver 2026-2027 : le système électrique français aborde la saison froide avec confiance",
-   "link": "https://www.rte-france.com/actualites/2026-11-18-hiver-2026-2027",
-   "source": "RTE",
-   "date": "2026-11-25T16:58:00+00:00",
-   "tags": [
-    "fr",
-    "power",
-    "markets"
+    "renewables"
    ]
   }
  ],
@@ -175,14 +146,6 @@
    "deadline": "2026-12-05",
    "opened": "2026-11-13",
    "theme": "cee"
-  },
-  {
-   "title": "Projet d’arrêté portant création du programme « Maison électrique » dans le cadre du dispositif des certificats d’économies d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3503.html",
-   "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-16",
-   "opened": "2026-11-25",
-   "theme": "cee"
   }
  ],
  "agenda": [
@@ -201,119 +164,79 @@
  ],
  "post": null,
  "posts": [],
- "digest": {
-  "weekly": false,
-  "items": [
-   {
-    "text": "La France triple la capacité de son appel d'offres en énergies renouvelables : les producteurs bénéficieront de conditions plus favorables.",
-    "text_en": "France triples renewable energy auction volume: producers will benefit from more favorable conditions.",
-    "title": "France triples planned renewable energy auction volume to 1.5 GW",
-    "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
-    "sources": [
-     "pv magazine"
-    ]
-   },
-   {
-    "text": "EDF définit les contrats nucléaires CAPN après la fin de l’Arenh : les règles de marché évoluent.",
-    "text_en": "EDF defines nuclear contracts CAPN after the end of Arenh: market rules evolve.",
-    "title": "EDF : les contrats nucléaires CAPN après la fin de l’Arenh",
-    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
-    "sources": [
-     "Le nouvel Économiste"
-    ]
-   },
-   {
-    "text": "Wood remporte le contrat de conception pour l'oléoduc d'hydrogène vert entre l'Espagne et la France : le projet avance.",
-    "text_en": "Wood wins contract for Spain-France green hydrogen pipeline: the project moves forward.",
-    "title": "Wood wins FEED contract for Spain-France green hydrogen pipeline",
-    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd1phbks3RktzcXBJV0hDOXJhVkdHajloR1pGS04xYjNlNGgtLTdSNWFubVlOd3JqWlQzeUFzbUtCOVo4QkdOYnV3WGxwaVVmTVBPZlpuVGJSUkhOY3ZUdXlwTjNFeEJvbHMzUC1XbnBNbkR6RzRMV2FmRjZsX19kY1E4YjhOLTg3WGFKc0xMbUhTNG1RY1h6a0RkeWZlSm5Xc1RkWWwyZw?oc=5",
-    "sources": [
-     "Renewables Now",
-     "Energy Monitor"
-    ]
-   }
-  ]
- },
+ "digest": null,
  "top": [
   {
-   "title": "20ème édition du Forum EnerGaïa : le climax annuel des EnR en France",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTEJWUXpSVzQ2ZTN0VUlUMlZDNDdtTlhlSW9hTkFhc0diVnIwTVg3RGdGSXMxUl9vTm52NXpTLWRZbm5FYmluSG5zMVJRbHM2ekZhUU91cGVtbjc5bnl4cXJuNzc1ZHFnUUlMT0ZGQ2dkUzRucTgxSDQtMlBlOWNsbEd3OHNRYkdtUDYwT0JNQWZKUEFPZWRjTjRISQ?oc=5",
-   "source": "Tecsol Quotidien",
-   "date": "2026-11-26T18:00:47+00:00",
+   "title": "Tenea Energies finance neuf projets de méthanisation agricole",
+   "link": "https://www.enerzine.com/tenea-energies-finance-neuf-projets-de-methanisation-agricole/201360-2026-11",
+   "source": "Enerzine",
+   "date": "2026-11-29T04:10:00+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "regulation",
     "power",
-    "assoc",
+    "deal",
+    "gas"
+   ]
+  },
+  {
+   "title": "European biomethane is growing, but trade is complicated by a fragmented guarantees of origin system",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOenBsbXhWNlg4NDdiRldwbkhXd2hYLTV4UzJzVzk5UTlCOTY3bUdlNG1nR01IY0pXdDl4bEpsd2VtTmM5MmJWdjlCeUpwdkFzTlNTeDZ5TlpWXzFQNnBhTy1GMjJ2bDc4aFB3QzB3NkRtdTk2dmpkTzRjZllIazZJV0xMQXlOX1NiVXZsS3pQVFJrVWM4dXI5VV8xWlhwQUZjaHVuNjNoWWRyVVJyeE5LX0FvLVdWWGFyZVdIMW1aNGxVZ181VWhLWkxraWMtazVoNGFockVmdVJJQQ?oc=5",
+   "source": "oEnergetice.cz",
+   "date": "2026-11-28T12:35:00+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
     "watch",
+    "gas",
     "renewables"
    ]
   },
   {
-   "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
-   "source": "Le nouvel Économiste",
-   "date": "2026-11-26T13:42:58+00:00",
+   "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
+   "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
+   "source": "L'Écho du solaire",
+   "date": "2026-11-28T09:38:31+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "markets",
-    "watch",
-    "regulation",
+    "renewables",
     "power"
    ]
   },
   {
-   "title": "France triples planned renewable energy auction volume to 1.5 GW",
-   "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
-   "source": "pv magazine",
-   "date": "2026-11-26T16:23:59+00:00",
+   "title": "New York Bets $228 Million on the Future of Offshore Wind",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUk4wNklBbXIzSHJJTGhxcWlDOGtZcGxtQ0ZPQ29DLTc0N3liN1AtcE9abjJoaTgtV2ZvSTlVc1Y5NHU1Yk5WYWM0c3dvbE00TDlXVEI4VHM4YjNHamFqSU1YT3NjWG5EbEFlcm5PSlYzbHRGUzNiZkRwNmVrNjNYU3hDeUNmdjRPcnBlSUxlQU9WN2lwU1VFM25kdTdfdTNNeU43cWFRRlEyaFRDQjZCSzlB0gG3AUFVX3lxTE1kdDdjLUNSNjZFVXFJdWR4MlJ2dFJvU0x3bF9MbnN5a0liZ1RFeDZraExjZGxFOHhOeVJ3anZHbzNDc2VYdWc4SnBTak1LeTBWWXVXM2pPYnNIV1F5ZXhzY2wzTW9BeWdXX2gzLVVEX0Vjek9IX0JMNV92RnRxVUJJLUZWRUxlZzNucTNqbHdpMUltTjdHeHdKRUNBRExvMzl2WkJGWl93Z3NoVWY1WGNVRnRwd1FtSQ?oc=5",
+   "source": "Crude Oil Prices Today | OilPrice.com",
+   "date": "2026-11-28T16:00:00+00:00",
    "n": 1,
    "tags": [
-    "power",
-    "regulation",
     "markets",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Écoscore : la France risque-t-elle d’encourager les voitures électriques aux batteries plus gourmandes en ressources ?",
-   "link": "https://wattselse.com/veille/article/4682/ecoscore-la-france-risque-t-elle-dencourager-les-voitures-electriques-aux-batter",
-   "source": "Watts Else",
-   "date": "2026-11-26T08:00:00+00:00",
-   "n": 2,
-   "tags": [
-    "fr",
-    "power",
-    "regulation",
-    "watch"
-   ]
-  },
-  {
-   "title": "La filière éolienne en France poursuit sa croissance au troisième trimestre",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPQkE2b3JRbGs3LWZlempTWG5CU3Utcy13dkFkeHZ2Z08zQnlQOV9KQUh6Z01PbGRsUl9Qb2dpSVluczZ6RDFkNDJMcWRlZDRFakdXb2tGSVR4OFd5WGNCUG05SE1XUXJibWVodndIV0kwb3NCbTNPaTRHTGRpb3hzTGRpclpSV3dYTE1XRzZLU1g?oc=5",
-   "source": "Traders Union",
-   "date": "2026-11-26T08:23:32+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "report",
-    "power",
+    "gas",
     "watch",
     "renewables"
    ]
   },
   {
-   "title": "Fusion nucléaire : la France a un plan jusqu’en 2035… mais pas d’argent",
-   "link": "https://www.revolution-energetique.com/actus/fusion-nucleaire-la-france-a-un-plan-jusquen-2035-mais-pas-dargent/",
-   "source": "Révolution Énergétique",
-   "date": "2026-11-26T06:07:42+00:00",
+   "title": "Leading the energy transition: stereotypes, AI and what stays human",
+   "link": "https://www.pv-magazine.com/2026/11/28/leading-the-energy-transition-stereotypes-ai-and-what-stays-human/",
+   "source": "pv magazine",
+   "date": "2026-11-28T08:45:00+00:00",
+   "n": 1,
+   "tags": [
+    "power",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Taxe éolienne : 3 ème Appel à manifestation lancé par le COREPEM pour un montant de 900 000 € pour les ports de pêche ligériens",
+   "link": "https://www.energiesdelamer.eu/2026/11/28/taxe-eolienne-900-000-ports-de-peche-ligeriens/",
+   "source": "Énergies de la mer",
+   "date": "2026-11-28T11:32:26+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "power",
-    "deal"
+    "renewables"
    ]
   }
  ],
@@ -339,144 +262,10 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouveau programme CEE pour sortir du gaz",
-   "headline_en": "New CEE program to exit gas",
-   "stories": [
-    {
-     "id": "nergyauctionvolumeto15gw",
-     "title": "France triples planned renewable energy auction volume to 1.5 GW",
-     "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
-     "tags": [
-      "power",
-      "regulation",
-      "markets",
-      "renewables",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-     "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "verainetecommeprixapayer",
-     "title": "EPR2 : le partage de souveraineté comme prix à payer",
-     "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
-     "tags": [
-      "fr",
-      "build",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-     "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "aveclesraffineriesrusses",
-     "title": "Sanctions énergétiques : comment l’UE coupe ses liens avec les raffineries russes",
-     "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "geopolitics"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-     "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t4etnwbuxhtxdfahfasgcoc5",
-     "title": "Supply fears lift global oil prices after Strait of Hormuz incidents",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime",
-      "Markets.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-     "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom573431",
-     "title": "Greens see window for December EU ETS deal in European Parliament",
-     "link": "https://carbon-pulse.com/573431/",
-     "tags": [
-      "carbon",
-      "deal",
-      "markets",
-      "renewables"
-     ],
-     "section": "markets",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-     "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "durkg4rwt2x1k2d0xqq1moc5",
-     "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
-     "tags": [
-      "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "power"
-     ],
-     "section": "supply",
-     "sources": [
-      "Le nouvel Économiste"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-     "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output.",
-     "for_you": null,
-     "for_you_en": null
-    }
-   ],
-   "ai": true
+   "headline": null,
+   "headline_en": null,
+   "stories": [],
+   "ai": false
   },
   "legal": {
    "hero_chart": null,
@@ -499,144 +288,10 @@
     "markets",
     "post"
    ],
-   "headline": "Nouveau programme CEE pour aider les ménages à sortir du gaz",
-   "headline_en": "New CEE program to help households exit gas",
-   "stories": [
-    {
-     "id": "nergyauctionvolumeto15gw",
-     "title": "France triples planned renewable energy auction volume to 1.5 GW",
-     "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
-     "tags": [
-      "power",
-      "regulation",
-      "markets",
-      "renewables",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-     "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "verainetecommeprixapayer",
-     "title": "EPR2 : le partage de souveraineté comme prix à payer",
-     "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
-     "tags": [
-      "fr",
-      "build",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-     "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "aveclesraffineriesrusses",
-     "title": "Sanctions énergétiques : comment l’UE coupe ses liens avec les raffineries russes",
-     "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "geopolitics"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-     "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t4etnwbuxhtxdfahfasgcoc5",
-     "title": "Supply fears lift global oil prices after Strait of Hormuz incidents",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime",
-      "Markets.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-     "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom573431",
-     "title": "Greens see window for December EU ETS deal in European Parliament",
-     "link": "https://carbon-pulse.com/573431/",
-     "tags": [
-      "carbon",
-      "deal",
-      "markets",
-      "renewables"
-     ],
-     "section": "markets",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-     "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "durkg4rwt2x1k2d0xqq1moc5",
-     "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
-     "tags": [
-      "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "power"
-     ],
-     "section": "supply",
-     "sources": [
-      "Le nouvel Économiste"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-     "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output.",
-     "for_you": null,
-     "for_you_en": null
-    }
-   ],
-   "ai": true
+   "headline": null,
+   "headline_en": null,
+   "stories": [],
+   "ai": false
   },
   "supplier": {
    "hero_chart": null,
@@ -659,139 +314,169 @@
     "agenda",
     "post"
    ],
-   "headline": "France triple sa capacité d'enchère énergétique renouvelable",
-   "headline_en": "France triples renewable energy auction capacity",
+   "headline": "Énergie renouvelable : Plumieux produit pour 100 000 habitants",
+   "headline_en": "Renewable energy: Plumieux produces for 100,000 inhabitants",
    "stories": [
     {
-     "id": "nergyauctionvolumeto15gw",
-     "title": "France triples planned renewable energy auction volume to 1.5 GW",
-     "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
+     "id": "icitepour100000habitants",
+     "title": "Encerclé par les éoliennes, ce village breton produit de l’électricité pour 100 000 habitants",
+     "link": "https://www.revolution-energetique.com/actus/encercle-par-les-eoliennes-ce-village-breton-produit-de-lelectricite-pour-100-000-habitants/",
+     "tags": [
+      "fr",
+      "power",
+      "renewables"
+     ],
+     "sources": [
+      "Révolution Énergétique"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Plumieux est entouré de 98 éoliennes. La commune a perdu une bataille juridique contre deux nouvelles turbines.",
+     "what_en": "Plumieux is surrounded by 98 wind turbines. The town lost a legal battle against two new turbines.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "000portsdepecheligeriens",
+     "title": "Taxe éolienne : 3 ème Appel à manifestation lancé par le COREPEM pour un montant de 900 000 € pour les ports de pêche ligériens",
+     "link": "https://www.energiesdelamer.eu/2026/11/28/taxe-eolienne-900-000-ports-de-peche-ligeriens/",
+     "tags": [
+      "fr",
+      "renewables"
+     ],
+     "sources": [
+      "Énergies de la mer"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "28/11/2026 – energiesdelamer.eu. Le comité régional des pêches maritimes et des élevages marins des Pays de la Loire lance son 3e appel à manifestation d’intérêt dans le cadre de la […]",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ckageresidentielaccouple",
+     "title": "TSUN à EnerGaïa 2026 : micro-onduleurs et stockage résidentiel AC-couplé",
+     "link": "https://www.lechodusolaire.fr/tsun-a-energaia-2026-micro-onduleurs-et-stockage-residentiel-ac-couple/?utm_source=rss&utm_medium=rss&utm_campaign=tsun-a-energaia-2026-micro-onduleurs-et-stockage-residentiel-ac-couple",
+     "tags": [
+      "fr",
+      "renewables",
+      "power"
+     ],
+     "sources": [
+      "L'Écho du solaire"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les 9 et 10 décembre à Montpellier, TSUN présentera ses micro-onduleurs et sa gamme PowerTrunk de stockage résidentiel AC-couplé, avec notamment les MAU5000 2.0, MAU8000 et MAU10000. Le marché européen du photovoltaïque résidentiel évolue…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ngrandeforme201224202611",
+     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
+     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
+     "tags": [
+      "fr",
+      "power",
+      "build"
+     ],
+     "sources": [
+      "Enerzine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "wjpnnzndtdkwglowvfuqqoc5",
+     "title": "Ugine. Le lycée René-Perrin et Réseau de transport d’électricité renforcent leur partenariat",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUnZBZ3hod010MDRzOUJTenRYVFVvd2QtZjRJdkRWOUx4Z2xqcHFrazY5blpaRUxqZWYwZUVuTDY4V3k5RFlmOGYtcWRrVjRlLVc4ZFFMOGRaamhzSGRGaDl2eXoyaEdUSjJqeFpmemNBZ3pOU1Y1Y09CTlF1TEVZS2o1QzlwZ2tFWjNKSWhkam5sTVE3VDNyaHVqeW16WXcxTHlQcnU0Rzk2OExNMnNrZEd1VFlHVmllZExKMjdOLWJPNnZndTdkWGlOWVFUQQ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "sources": [
+      "Le Dauphiné Libéré"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ybzlnblzlymxcegnimfq3oc5",
+     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
+     "what_en": "A product for high-voltage battery disconnection is presented.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "qa2zhrfvksk51sgdpv293oc5",
+     "title": "Captage et stockage de CO2 en Comminges : le calendrier des consultations publiques",
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZEt2MzlGV1Q5MHdEWlBmU0VfQ3B0R0JfNlV3THo1WEZKN1RUTzF4WmxpbkVmQWZudjZpZ3F6bjhDUTQ1cnFKU1NRdzBmNlE0eHZQOHk2Yy1aZUhDYzhsRTRKS2duSkFlWkNRRVpyMWFDWktCTlBSMXJHWTBVUVVSdVdfcmVNMW5hcnVPbnJJckJNU2Zqdm1kXzA1YW9vSzktdEptNVJyYzdrLXpVRHI4eFJtOFl0N2VXZy1Qa2ZhRFVKSk51SGdPV293?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "watch",
+      "carbon"
+     ],
+     "sources": [
+      "ladepeche.fr"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des consultations publiques sont organisées pour un projet de captage et stockage de CO2.",
+     "what_en": "Public consultations are held for a CO2 capture and storage project.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "ortantthantheclimatetalk",
+     "title": "Walking the walk is more important than the climate talk",
+     "link": "https://www.pv-magazine.com/2026/11/28/walking-the-walk-is-more-important-than-the-climate-talk/",
      "tags": [
       "power",
-      "regulation",
-      "markets",
-      "renewables",
+      "carbon",
       "fr"
      ],
-     "section": "regulation",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-     "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "verainetecommeprixapayer",
-     "title": "EPR2 : le partage de souveraineté comme prix à payer",
-     "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
-     "tags": [
-      "fr",
-      "build",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-     "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "aveclesraffineriesrusses",
-     "title": "Sanctions énergétiques : comment l’UE coupe ses liens avec les raffineries russes",
-     "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "geopolitics"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-     "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t4etnwbuxhtxdfahfasgcoc5",
-     "title": "Supply fears lift global oil prices after Strait of Hormuz incidents",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime",
-      "Markets.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-     "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom573431",
-     "title": "Greens see window for December EU ETS deal in European Parliament",
-     "link": "https://carbon-pulse.com/573431/",
-     "tags": [
-      "carbon",
-      "deal",
-      "markets",
-      "renewables"
-     ],
-     "section": "markets",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-     "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "durkg4rwt2x1k2d0xqq1moc5",
-     "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
-     "tags": [
-      "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "power"
-     ],
-     "section": "supply",
-     "sources": [
-      "Le nouvel Économiste"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-     "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output.",
+     "what": "Presque un quart des pays n'ont pas soumis de nouvelles contributions nationales à l'ONU.",
+     "what_en": "Nearly a quarter of countries have not submitted new national contributions to the UN.",
      "for_you": null,
      "for_you_en": null
     }
@@ -819,141 +504,92 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles énergies et stockage",
-   "headline_en": "New energy and storage news",
+   "headline": "Nouvelles batteries et stockage résidentiel",
+   "headline_en": "New batteries and residential storage",
    "stories": [
     {
-     "id": "nergyauctionvolumeto15gw",
-     "title": "France triples planned renewable energy auction volume to 1.5 GW",
-     "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
-     "tags": [
-      "power",
-      "regulation",
-      "markets",
-      "renewables",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-     "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "verainetecommeprixapayer",
-     "title": "EPR2 : le partage de souveraineté comme prix à payer",
-     "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
+     "id": "isarchitecturesdesecours",
+     "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
+     "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
      "tags": [
       "fr",
-      "build",
+      "renewables",
       "power"
      ],
-     "section": "regulation",
      "sources": [
-      "Connaissance des Énergies"
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-     "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers.",
-     "for_you": null,
-     "for_you_en": null
+     "what": "EcoFlow présente OCEAN 2, une plateforme de stockage résidentiel. Le marché français du stockage résidentiel change d’échelle.",
+     "what_en": "EcoFlow presents OCEAN 2, a residential storage platform. The French residential storage market is changing scale.",
+     "for_you": "5 000 installations solaires avec batterie au deuxième trimestre 2026",
+     "for_you_en": "5,000 solar installations with battery in Q2 2026"
     },
     {
-     "id": "aveclesraffineriesrusses",
-     "title": "Sanctions énergétiques : comment l’UE coupe ses liens avec les raffineries russes",
-     "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
+     "id": "ybzlnblzlymxcegnimfq3oc5",
+     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "geopolitics"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-     "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t4etnwbuxhtxdfahfasgcoc5",
-     "title": "Supply fears lift global oil prices after Strait of Hormuz incidents",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
       "watch"
      ],
-     "section": "markets",
      "sources": [
-      "Baird Maritime",
-      "Markets.com"
+      "L'Usine Nouvelle"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-     "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices.",
+     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
+     "what_en": "A product for high-voltage battery disconnection is presented.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     },
     {
-     "id": "ttpscarbonpulsecom573431",
-     "title": "Greens see window for December EU ETS deal in European Parliament",
-     "link": "https://carbon-pulse.com/573431/",
-     "tags": [
-      "carbon",
-      "deal",
-      "markets",
-      "renewables"
-     ],
-     "section": "markets",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-     "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "durkg4rwt2x1k2d0xqq1moc5",
-     "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
+     "id": "ngrandeforme201224202611",
+     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
+     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
      "tags": [
       "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "power"
+      "power",
+      "build"
      ],
-     "section": "supply",
      "sources": [
-      "Le nouvel Économiste"
+      "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-     "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output.",
+     "what": "Le navire de croisière AIDAmar raccordé au réseau électrique à quai. Première mondiale.",
+     "what_en": "The AIDAmar cruise ship connected to the electrical grid at the dock. World first.",
      "for_you": null,
      "for_you_en": null
+    },
+    {
+     "id": "qa2zhrfvksk51sgdpv293oc5",
+     "title": "Captage et stockage de CO2 en Comminges : le calendrier des consultations publiques",
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZEt2MzlGV1Q5MHdEWlBmU0VfQ3B0R0JfNlV3THo1WEZKN1RUTzF4WmxpbkVmQWZudjZpZ3F6bjhDUTQ1cnFKU1NRdzBmNlE0eHZQOHk2Yy1aZUhDYzhsRTRKS2duSkFlWkNRRVpyMWFDWktCTlBSMXJHWTBVUVVSdVdfcmVNMW5hcnVPbnJJckJNU2Zqdm1kXzA1YW9vSzktdEptNVJyYzdrLXpVRHI4eFJtOFl0N2VXZy1Qa2ZhRFVKSk51SGdPV293?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "watch",
+      "carbon"
+     ],
+     "sources": [
+      "ladepeche.fr"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des consultations publiques sont organisées pour un projet de captage et stockage de CO2.",
+     "what_en": "Public consultations are held for a CO2 capture and storage project.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
@@ -979,139 +615,26 @@
     "agenda",
     "post"
    ],
-   "headline": "Prix spot à 25 ans, EDF multiplie les contrats nucléaires",
-   "headline_en": "Spot price turns 25, EDF increases nuclear contracts",
+   "headline": "Navire de croisière raccordé au réseau électrique à Marseille",
+   "headline_en": "Cruise ship connected to power grid in Marseille",
    "stories": [
     {
-     "id": "nergyauctionvolumeto15gw",
-     "title": "France triples planned renewable energy auction volume to 1.5 GW",
-     "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
-     "tags": [
-      "power",
-      "regulation",
-      "markets",
-      "renewables",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-     "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "verainetecommeprixapayer",
-     "title": "EPR2 : le partage de souveraineté comme prix à payer",
-     "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
-     "tags": [
-      "fr",
-      "build",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-     "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "aveclesraffineriesrusses",
-     "title": "Sanctions énergétiques : comment l’UE coupe ses liens avec les raffineries russes",
-     "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
+     "id": "ngrandeforme201224202611",
+     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
+     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "geopolitics"
+      "build"
      ],
-     "section": "regulation",
      "sources": [
-      "Watts Else"
+      "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-     "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t4etnwbuxhtxdfahfasgcoc5",
-     "title": "Supply fears lift global oil prices after Strait of Hormuz incidents",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime",
-      "Markets.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-     "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom573431",
-     "title": "Greens see window for December EU ETS deal in European Parliament",
-     "link": "https://carbon-pulse.com/573431/",
-     "tags": [
-      "carbon",
-      "deal",
-      "markets",
-      "renewables"
-     ],
-     "section": "markets",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-     "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "durkg4rwt2x1k2d0xqq1moc5",
-     "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
-     "tags": [
-      "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "power"
-     ],
-     "section": "supply",
-     "sources": [
-      "Le nouvel Économiste"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-     "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output.",
+     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -1139,141 +662,109 @@
     "agenda",
     "post"
    ],
-   "headline": "Baisse des prix de l'énergie, nouvelles réglementations",
-   "headline_en": "Energy price drop, new regulations",
+   "headline": "Nouvelles énergies et partenariats",
+   "headline_en": "New energy and partnerships",
    "stories": [
     {
-     "id": "nergyauctionvolumeto15gw",
-     "title": "France triples planned renewable energy auction volume to 1.5 GW",
-     "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
+     "id": "ngrandeforme201224202611",
+     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
+     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
      "tags": [
+      "fr",
       "power",
-      "regulation",
-      "markets",
-      "renewables",
-      "fr"
+      "build"
      ],
-     "section": "regulation",
      "sources": [
-      "pv magazine"
+      "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-     "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price.",
+     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "verainetecommeprixapayer",
-     "title": "EPR2 : le partage de souveraineté comme prix à payer",
-     "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
+     "id": "isarchitecturesdesecours",
+     "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
+     "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
      "tags": [
       "fr",
-      "build",
+      "renewables",
       "power"
      ],
-     "section": "regulation",
      "sources": [
-      "Connaissance des Énergies"
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-     "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers.",
-     "for_you": null,
-     "for_you_en": null
+     "what": "Du secours de toute la maison au couplage AC d’une installation existante, la série OCEAN 2 et sa nouvelle batterie de 8 kWh couvrent les principaux scénarios du résidentiel. À découvrir les 9 et 10 décembre à Montpellier, Hall A4, stand…",
+     "what_en": null,
+     "for_you": "5 000 installations solaires avec batterie au deuxième trimestre 2026",
+     "for_you_en": "5,000 solar installations with battery in the second quarter of 2026"
     },
     {
-     "id": "aveclesraffineriesrusses",
-     "title": "Sanctions énergétiques : comment l’UE coupe ses liens avec les raffineries russes",
-     "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
+     "id": "icitepour100000habitants",
+     "title": "Encerclé par les éoliennes, ce village breton produit de l’électricité pour 100 000 habitants",
+     "link": "https://www.revolution-energetique.com/actus/encercle-par-les-eoliennes-ce-village-breton-produit-de-lelectricite-pour-100-000-habitants/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "geopolitics"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-     "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t4etnwbuxhtxdfahfasgcoc5",
-     "title": "Supply fears lift global oil prices after Strait of Hormuz incidents",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime",
-      "Markets.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-     "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom573431",
-     "title": "Greens see window for December EU ETS deal in European Parliament",
-     "link": "https://carbon-pulse.com/573431/",
-     "tags": [
-      "carbon",
-      "deal",
-      "markets",
       "renewables"
      ],
-     "section": "markets",
      "sources": [
-      "Carbon Pulse"
+      "Révolution Énergétique"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-     "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens.",
+     "what": "Un petit village, peuplé d’irréductibles Bretons, tente de résister encore et toujours… aux éoliennes. La commune de Plumieux, déjà encerclée par 98 aérogénérateurs, vient de […] L’article Encerclé par les éoliennes, ce village breton…",
+     "what_en": null,
+     "for_you": "98 éoliennes et 2 nouvelles turbines de 165 mètres de haut",
+     "for_you_en": "98 wind turbines and 2 new 165-meter-high turbines"
+    },
+    {
+     "id": "wjpnnzndtdkwglowvfuqqoc5",
+     "title": "Ugine. Le lycée René-Perrin et Réseau de transport d’électricité renforcent leur partenariat",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUnZBZ3hod010MDRzOUJTenRYVFVvd2QtZjRJdkRWOUx4Z2xqcHFrazY5blpaRUxqZWYwZUVuTDY4V3k5RFlmOGYtcWRrVjRlLVc4ZFFMOGRaamhzSGRGaDl2eXoyaEdUSjJqeFpmemNBZ3pOU1Y1Y09CTlF1TEVZS2o1QzlwZ2tFWjNKSWhkam5sTVE3VDNyaHVqeW16WXcxTHlQcnU0Rzk2OExNMnNrZEd1VFlHVmllZExKMjdOLWJPNnZndTdkWGlOWVFUQQ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "sources": [
+      "Le Dauphiné Libéré"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "durkg4rwt2x1k2d0xqq1moc5",
-     "title": "Après l’Arenh, EDF multiplie les contrats d’accès à son nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
+     "id": "ybzlnblzlymxcegnimfq3oc5",
+     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
      "tags": [
       "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "power"
+      "power",
+      "watch"
      ],
-     "section": "supply",
      "sources": [
-      "Le nouvel Économiste"
+      "L'Usine Nouvelle"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-     "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output.",
+     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
+     "what_en": "A product for high-voltage battery disconnection is presented.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
@@ -1308,22 +799,18 @@
    "text_en": "Solar and onshore wind under feed-in tariff or contract for difference (before: 10 MW).",
    "link": "https://www.les-energies-renouvelables.eu/article/actualites/reglementations/prix-negatifs-de-lelectricite-ce-qui-change-des-decembre-2026-pour-le-solaire-et-leolien-1401/",
    "source": "Les Énergies renouvelables"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "cons",
+   "title": "Projet d’arrêté portant modification des bonifications associées aux fiches d’opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-modification-des-a3490.html",
+   "source": "Ministère · Énergies et climat"
   }
  ],
  "pinned": null,
- "brief": "Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance consécutive ; il était à 60 €/MWh le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de moins que la prévision de l'exploitant. Les prix à terme ne suivent pas ce niveau : le contrat décembre cote 208 €/MWh, environ 90 €/MWh sous le spot, et le Cal 27 recule de 2 %, à 115 €/MWh. Le marché considère donc cette tension comme passagère. Les attaques de navires dans le détroit d'Ormuz font monter le pétrole, sans effet sur le gaz européen. Le prochain point d'attention est le retour du froid à partir du 6 décembre, avec un vent qui devrait rester faible jusque vers le 9.",
- "brief_en": "The French spot settles at 299 €/MWh for this Friday, up 3% on the day before and for the fifth session in a row; it stood at 60 €/MWh on 19 November. The rise does not come from gas, which fell 5% in the last session. It comes from the power system: temperatures well below normal, wind output about half its usual level and nuclear availability of 46.1 GW, 6.6 GW below the operator's forecast. Forward prices do not follow this level: December trades at 208 €/MWh, about 90 €/MWh below the spot, and Cal 27 falls 2% to 115 €/MWh. The market therefore sees this tension as temporary. Ship attacks in the Strait of Hormuz lift oil, with no effect on European gas. The next point to watch is the return of the cold from 6 December, with wind expected to stay weak until around the 9th.",
- "brief_links": [
-  {
-   "title": "Prix du pétrole aujourd’hui : le Brent progresse après de nouvelles attaques contre des pétroliers près d'Ormuz",
-   "source": "TradingView",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xVjE0Zlp3bXpmVFUyaGM5XzVsQ0ZDRmdHU2lsV0lTMzIzZXUyTjlMUHVFei1YX0U3aUxZaUNUNW5WbnhLOTFaQktnNWhxbFoxSy1ZTmdtNXZGTDloX3RYS1dCYVVuZw?oc=5"
-  },
-  {
-   "title": "Hormuz Tanker Traffic Rises This Month Even as Attacks Increase",
-   "source": "gCaptain",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORzBRNXhRdXM2TWotc2FXNHRZeTdDcURpWGlWNzk1a0pIVF8xRXpFSF9WOGdVTFVNRUxlQTNCT21Na1ZmU1FrcmlvRlpxcEpzM3lRSnJ3N0pFZjhtT0JITEhpMHIxMU9GelBuampNdEN5VHlfNUFMcVo4Zk42SnlUZVBNVV8tR1pOVm1wdWFR?oc=5"
-  }
- ],
- "brief_auto": "claude"
+ "brief": "Spot France à 204 €/MWh pour aujourd’hui (+1 % sur la veille). Sur le Cal 2027 (115 €/MWh), le gaz seul pèserait ≈ −3,4 € sur la semaine : la France monte plus que le gaz seul (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot monte sur la semaine (+155 %), en forte baisse depuis trois jours. Plus froid et moins de vent que la normale sur 3 semaines : plus de gaz brûlé, des prix en hausse. Nucléaire disponible 46,1 GW (−0,9 GW sur la semaine, −5,1 GW sur un an). 7,5 GW sous la prévision de l’exploitant (53,6 GW) : plus de gaz appelé, un soutien aux prix. Gaz TTF à 85 €/MWh (−3,9 % sur 7 jours). Stocks UE −10,4 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : +0,8 € sur le coût d’une centrale gaz sur la semaine (EUA à 84,2 €/t).",
+ "brief_en": "France spot at 204 €/MWh for today (+1 % on the day before). On Cal 2027 (115 €/MWh), gas alone would weigh ≈ −3.4 € on the week: France rises more than gas alone (nuclear, demand). 2028 and 2029 follow. Spot rises over the week (+155 %), sharply down over the last three days. Colder and calmer than normal in 3 weeks: more gas burnt, higher prices. Nuclear available 46.1 GW (−0.9 GW on the week, −5.1 GW on a year). 7.5 GW below the operator's forecast (53.6 GW): more gas called, a support for prices. TTF gas at 85 €/MWh (−3.9 % on 7 days). EU storage −10.4 pts on a year: less margin for winter, a support for prices. Carbon: +0.8 € on a gas plant's cost over the week (EUA at 84.2 €/t).",
+ "brief_links": [],
+ "brief_auto": true
 }
