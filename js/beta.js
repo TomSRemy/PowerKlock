@@ -62,8 +62,9 @@
     if (node) node.textContent = text;
   };
 
-  // ── Électricité spot › Vue d'ensemble (structure S1 Tableau de bord) ──
-  // bar · market read · today's figures · intraday profile · fuels · forwards + heatmap · anomalies · links
+  // ── Électricité › Vue d'ensemble = the entry of the section (owner, 29 Nov. 2026, mockup « Électricité · modèle ») ──
+  // ① the market read · ② one tile per page of the section, its key figure, leading to that page · ③ one chart,
+  // as it is · ④ the rest folded, nothing removed. The same model will be applied to every section.
   (function spotOverview() {
     const p = document.querySelector('[data-subdomain-panel="overview"]');
     if (!p) return;
@@ -76,14 +77,65 @@
     const kpi = $('pr-home-kpi-strip'), read = $('pr-home-market-read'), fuels = $('pr-home-fuels');
     if (labels.length !== 5 || !head || !sub || !intra || !grid || !anom || !kpi || !read || !fuels) return;   // layout changed: leave it as is
     const [subL, snapL, fuelsL, intraL, anomL] = labels;
-    head.style.display = 'none';
+    head.style.display = 'none'; sub.style.display = 'none'; [snapL, fuelsL, anomL].forEach(l => { l.style.display = 'none'; });
     subL.textContent = T('Les pages de la rubrique', 'Pages in this section');
     intraL.textContent = T('Prix day-ahead du jour, au quart d’heure', 'Today’s day-ahead prices, by quarter-hour');
-    const bar = crumbBar([T('Marchés', 'Markets'), T('Électricité spot', 'Power spot'), T('Vue d’ensemble', 'Overview')]);
+    const bar = crumbBar([T('Électricité', 'Power'), T('Vue d’ensemble', 'Overview')]);
     read.style.marginTop = '0';
-    // (owner, 23 Nov.: the plan of the pages belongs at the top, not at the bottom)
-    [bar, subL, sub, read, snapL, kpi, intraL, intra, fuelsL, fuels, grid, anomL, anom].forEach(n => p.appendChild(n));
+    // ② the tiles, filled from the data files the pages read
+    const tiles = document.createElement('div'); tiles.className = 'pkb-et'; tiles.id = 'pkb-elec-tiles';
+    tiles.innerHTML = '<div class="fuel-note">' + T('Chargement…', 'Loading…') + '</div>';
+    // ④ the rest, folded (the site's collapsible sections)
+    const CHEV = '<svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>';
+    const fold = (id, title, meta, nodes, extra) => {
+      const sec = document.createElement('div'); sec.className = 'hist-section hist-section-strong collapsed'; sec.id = id;
+      sec.innerHTML = '<div class="hist-section-header" onclick="toggleStrongSection(\'' + id + '\')"><div class="hist-section-title">' + title +
+        '<span class="pk-hs-meta">' + meta + '</span></div>' + CHEV + '</div><div class="hist-section-body" id="hs-body-' + id.slice(3) + '"></div>';
+      const body = sec.lastChild; nodes.forEach(n => body.appendChild(n));
+      if (extra) body.insertAdjacentHTML('beforeend', extra);
+      return sec;
+    };
+    const fKpi = fold('hs-elec-snap', T('Les chiffres du jour', 'Today’s figures'), T('France, panel européen, zones extrêmes, écart', 'France, European panel, extreme zones, spread'), [kpi]);
+    const fFuel = fold('hs-elec-fuels', T('Combustibles et carbone', 'Fuels and carbon'), T('gaz TTF, EUA, charbon, spreads', 'TTF gas, EUA, coal, spreads'), [fuels],
+      '<div class="fuel-note" style="margin-top:8px"><a href="#markets/fuels" data-route="markets/fuels">' + T('Toute la rubrique Gaz & CO₂ ›', 'The whole Gas & CO₂ section ›') + '</a></div>');
+    const fGrid = fold('hs-elec-curves', T('Courbes à terme et carte de chaleur', 'Forward curves and heatmap'), T('4 zones · France heure par heure, 14 jours', '4 zones · France hour by hour, 14 days'), [grid]);
+    const fAnom = fold('hs-elec-anom', T('Anomalies · 7 derniers jours', 'Anomalies · last 7 days'), T('zones et jours hors norme', 'zones and days out of the ordinary'), [anom]);
+    [bar, read, subL, tiles, intraL, intra, fKpi, fFuel, fGrid, fAnom].forEach(n => p.appendChild(n));
+    fillTiles(tiles);
   })();
+
+  async function fillTiles(host) {
+    const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const day = off => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + off * 864e5));
+    const d0 = day(0), Y = d0.slice(0, 4), m = +d0.slice(5, 7);
+    const [dT, dTm, dY, mon, neg, fm] = await Promise.all([get('data/history/daily/' + d0 + '.json'), get('data/history/daily/' + day(1) + '.json'),
+      get('data/history/daily/' + day(-1) + '.json'), get('data/history/monthly/' + d0.slice(0, 7) + '.json'), get('data/history/neg_profile.json'), get('data/fr_market.json')]);
+    const EN = !T(1, 0);
+    const nf = (v, d = 1) => (v == null || isNaN(v)) ? '–' : Number(v).toLocaleString(EN ? 'en-GB' : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const ch = (x, u) => (x == null || isNaN(x) || Math.abs(x) < 0.005) ? '' : (x > 0 ? '<span class="pkb-up">▲ +' + nf(x, 2) + u + '</span>' : '<span class="pkb-dn">▼ −' + nf(-x, 2) + u + '</span>');
+    const dm = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+    const MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+      : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    const z = d => d && d.zones && d.zones.FR;
+    const t = z(dT), tm = z(dTm), y = z(dY);
+    const avgs = dT && dT.zones ? Object.values(dT.zones).map(x => x && x.avg).filter(v => v != null) : [];
+    const monNeg = ((mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0).reduce((s, x) => s + (x.negH || 0), 0);
+    const nz = neg && neg.zones && neg.zones.FR, ytd = yr => nz && nz[yr] && nz[yr].mh ? nz[yr].mh.slice(0, m).flat().reduce((s, v) => s + (+v || 0), 0) : null;
+    const nY = ytd(Y), nP = ytd(String(+Y - 1));
+    const fc = {}; ((fm && fm.forwardCurve) || []).forEach(c => { fc[c.tenor] = c; });
+    const lab = c => c && c.contract ? c.contract.replace(/^FR\s+/, '').replace(/\s+base$/, '').replace(/^Cal(\d)/, 'Cal $1') : '';
+    const tile = (route, k, pairs, sub, more) => '<a class="pkb-et-t" href="#' + route + '" data-route="' + route + '"><span class="kl">' + k + '</span><span class="p">' +
+      pairs.map(([i, v]) => '<span><i>' + i + '</i><b>' + v + '</b></span>').join('') + '</span><span class="s">' + sub + '</span><span class="lk">' + more + ' ›</span></a>';
+    host.innerHTML =
+      tile('markets/spot', T('Day-ahead · France · €/MWh', 'Day-ahead · France · €/MWh'), [[dm(d0), nf(t && t.avg)], [T('demain', 'tomorrow'), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm')]],
+        (t && y ? ch(t.avg - y.avg, '') + ' ' + T('vs veille', 'vs day before') + ' · ' : '') + (avgs.length ? T('Europe ', 'Europe ') + nf(Math.min(...avgs)) + T(' à ', ' to ') + nf(Math.max(...avgs)) : '') + ' · ENTSO-E',
+        T('Day-ahead', 'Day-ahead')) +
+      tile('markets/spot/negative', T('Prix ≤ 0 € · France · heures', 'Prices ≤ 0 € · France · hours'), [[MON[m - 1], nf(monNeg, 2).replace(/[,.]00$/, '')], [T('depuis janvier', 'since January'), nf(nY, 0)]],
+        nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ENTSO-E' : 'ENTSO-E', T('Prix négatifs', 'Negative prices')) +
+      tile('markets/forwards', T('Terme · France · €/MWh', 'Forwards · France · €/MWh'), [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2)]],
+        [fc['M+1'] && ch(fc['M+1'].varD1Pct, ' %'), fc['Y+1'] && ch(fc['Y+1'].varD1Pct, ' %')].filter(Boolean).join(' · ') + ' · EEX ' + dm(fc['Y+1'] && fc['Y+1'].date),
+        T('Électricité forwards', 'Power forwards'));
+  }
 
   // ── Électricité spot › Day-ahead › Quotidien (structure S2 Analyse) ──
   // one market read at the top · all zones in the table (by price, a click opens the zone) · compared zones · trend

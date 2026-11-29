@@ -43,7 +43,7 @@
       ] },
     { id: 'elec', fr: 'Électricité', en: 'Power', icon: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>'),
       dfr: 'Le prix de l’électricité, au comptant et à terme, en France et en Europe.', den: 'The price of power, spot and forward, in France and Europe.', items: [
-        P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’électricité du jour en un écran : lecture, chiffres clés, profil horaire de 7 zones, combustibles, forwards, anomalies.', 'Today’s spot market on one screen: market read, key figures, hourly profile of 7 zones, fuels, forwards, anomalies.'),
+        P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : la lecture du jour, une tuile par page avec son chiffre clé, le profil de 7 zones, et le reste replié.', 'The entry of the section: today’s read, one tile per page with its key figure, the profile of 7 zones, and the rest folded.'),
         G('Spot', 'Spot', [
           P('markets/spot', 'Day-ahead', 'Day-ahead', 'ana', 'Les prix day-ahead de toutes les zones pour un jour de livraison, puis l’historique et la comparaison de zones.', 'Day-ahead prices of every zone for a delivery day, then history and zone comparison.'),
           P('markets/spot/negative', 'Prix négatifs', 'Negative prices', 'ana', 'Heures à prix négatif par zone : le jour, la période, les profils et la prévision.', 'Negative-price hours by zone: the day, the period, the profiles and the forecast.'),
@@ -140,7 +140,7 @@
   const SEE = {
     'today': ['markets/spot/overview', 'tools/ppa', 'markets/bess'],
     'markets/drivers': ['markets/forwards', 'markets/fuels', 'system/replay'],
-    'markets/spot/overview': ['markets/forwards', 'markets/fuels', 'markets/spot/negative'],
+    'markets/spot/overview': ['markets/fuels', 'markets/drivers'],   // the pages of the section are its tiles
     'markets/spot': ['markets/spot/negative', 'markets/spot/spread', 'system/generation'],
     'markets/forwards': ['markets/fuels/forwards', 'markets/fuels/spreads', 'tools/ppa'],
     'markets/fuels': ['markets/forwards', 'system/generation'],
