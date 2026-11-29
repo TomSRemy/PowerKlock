@@ -5103,3 +5103,18 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
 /* touch screens: a widget's buttons sit beside its title, not over it (the owner, 29 Nov. 2026: on a phone they
    covered the subtitle and the last one went to a second line) */
 @media (hover: none) { .pkd-actions { position: static; flex: none; flex-wrap: nowrap; margin-left: auto; padding-left: 0; background: none; } .pkd-titles { flex: 1; } }
+
+
+/* iPhone (the owner, 29 Nov. 2026: « tu ne prends pas en compte le bandeau en haut de l'iPhone »): the page is drawn
+   under the status bar (viewport-fit=cover, black-translucent), so the top bar, the Ask panel and the dialogs start
+   below it; env(safe-area-inset-top) is 0 on other screens */
+.topbar { top: calc(var(--ticker-h) + env(safe-area-inset-top, 0px)); }
+.ticker { top: env(safe-area-inset-top, 0px); }
+.layout { padding-top: calc(var(--ticker-h) + var(--topbar-h) + env(safe-area-inset-top, 0px)); }
+.ask-drawer { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+#pkd-modal, .ob-ov { padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+.nh-panel { padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
+/* no sideways scrolling of a page (the owner, 29 Nov. 2026: « dans Dashboard je peux scroller vers la droite sans fin »):
+   wide tables and charts scroll in their own box */
+.main, .pa-main { overflow-x: hidden; }
+@media (max-width: 768px) { .sidebar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); } }
