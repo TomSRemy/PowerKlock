@@ -37,6 +37,7 @@
   const IA = [
     { id: 'home', fr: 'Accueil', en: 'Home', icon: svg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>'),
       dfr: 'Le marché du jour et vos propres tableaux.', den: 'Today’s market and your own boards.', items: [
+        P('home', 'Accueil', 'Home', 'dash', 'Le point du matin, les repères de l’originateur et une carte par rubrique, avec son chiffre clé et un graphique du site.', 'The morning point, the originator’s benchmarks and one card per section, with its key figure and one of the site’s charts.'),
         P('today', 'Aujourd’hui', 'Today', 'dash', 'Le point du matin : spot France et Europe, forwards, gaz, carbone, fondamentaux, actualités, et les repères de l’originateur.', 'The morning brief: French and European spot, forwards, gas, carbon, fundamentals, news, and the originator’s benchmarks.'),
         P('dashboards', 'Mes tableaux de bord', 'My dashboards', 'dash', 'Vos tableaux composés avec les graphiques et les chiffres de tout le site, à partager par lien.', 'Your own boards built from any chart or figure of the site, shared by link.'),
       ] },
@@ -178,7 +179,7 @@
     'status': ['methodology', 'api'], 'methodology': ['status', 'api'], 'api': ['status', 'methodology'], 'about': ['methodology', 'status'],
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
-  const ROOT = { 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
+  const ROOT = { 'home': 'pkhome', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
     'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward',
     'markets/fuels': 'eua', 'markets/fuels/forwards': 'euafwd', 'markets/fuels/spreads': 'spark', 'markets/go': 'goprices', 'markets/bess': 'bess',
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
@@ -278,6 +279,12 @@
       T('Rechercher une page, un graphique…', 'Search a page, a chart…') + '</span><kbd>Ctrl K</kbd>';
     b.addEventListener('click', openSearch);
     logo.after(b);
+    // in the beta the logo leads home, and « My dashboards » sits in the top bar
+    logo.onclick = () => { location.hash = '#home'; }; logo.onkeydown = e => { if (e.key === 'Enter') location.hash = '#home'; };
+    const d = document.createElement('a');
+    d.className = 'pkb-mydash'; d.href = '#dashboards'; d.dataset.route = 'dashboards';
+    d.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>' + T('Mes tableaux', 'My dashboards') + '</span>';
+    b.after(d);
   })();
   document.addEventListener('click', e => { if (e.target.closest('[data-pkb-search]')) openSearch(); });
 
@@ -337,7 +344,7 @@
   const activeRoot = () => { const pg = activePage(); if (!pg) return null;
     if (pg.id === 'page-prices') return pg.querySelector('.subdomain-panel.active') || [...pg.querySelectorAll('[data-subdomain-panel]')].find(x => x.offsetParent !== null) || pg;
     return pg; };
-  const NO_HEAD = new Set(['today', 'sitemap']);   // these pages carry their own title
+  const NO_HEAD = new Set(['home', 'today', 'sitemap']);   // these pages carry their own title
   function sync() {
     let route = curRoute();
     const shownAs = byRoute[route] ? route : (ALIAS[route] || 'today');

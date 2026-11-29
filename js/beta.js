@@ -42,6 +42,8 @@
   if (window.pkBetaShell) {
     if (document.readyState === 'loading') document.write('<script src="js/beta-shell.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-shell.js'; document.body.appendChild(sc); }
+    if (document.readyState === 'loading') document.write('<script src="js/beta-home.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-home.js'; document.body.appendChild(sc); }
   }
 
   const $ = id => document.getElementById(id);

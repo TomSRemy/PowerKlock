@@ -100,6 +100,9 @@
   };
   if (beta) R.sitemap = { page: 'sitemap' };   // the page is added by js/beta-shell.js
   if (beta) R.infographics = { page: 'infographics' };   // the page is added by js/beta-shell.js
+  if (beta) R.home = { page: 'pkhome' };   // the beta home, added by js/beta-home.js
+  // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
+  const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 
   // the menu: [section, [[route, label, icon, group bar?]]]
   const MENU = [
@@ -466,7 +469,7 @@
   // every script and data file has loaded: until then the default page (Prices) stays hidden, so it is
   // never painted and then swapped (LCP, layout shift). The full navigation, with each page's loader,
   // runs again at 'load'.
-  const early = (() => { if (/^#solo=/.test(location.hash) || foreignHash()) return null; return routeOfHash() || 'today'; })();
+  const early = (() => { if (/^#solo=/.test(location.hash) || foreignHash()) return null; return routeOfHash() || startRoute(); })();
   const earlyPage = early && (R[early].page || (R[early].dash ? null : 'prices'));
   const hide = document.createElement('style');
   // the page of the address is painted as soon as its HTML is parsed, before the scripts below it
@@ -489,7 +492,7 @@
     if (document.body.classList.contains('pk-solo') || foreignHash()) { mark(detect()); return; }
     const r = routeOfHash();
     if (!r && /^#[a-z]/i.test(location.hash)) notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.');
-    go(r || 'today', false);
+    go(r || startRoute(), false);
   }, 30));
 
   // ── zone choice (replaces the All / France tabs) ──
