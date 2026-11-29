@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-11-28T17:24:12.615891+00:00",
+ "lastUpdate": "2026-11-29T06:31:08.313560+00:00",
  "spot": {
   "value": 203.79,
   "unit": "EUR/MWh",
@@ -135,7 +135,7 @@
  "marketInsightsTone": {
   "gas": -3,
   "power": 4,
-  "date": "2026-11-28"
+  "date": "2026-11-29"
  },
  "countries": {
   "FR": {
