@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Grand Équilibre · PowerKlock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="vendor/peerjs.min.js"></script>
+<script>if(typeof window.Peer!=='function')document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
+<script src="vendor/qrcode.min.js"></script>
+<script>if(typeof window.QRCode!=='function')document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
+<style>
+/* VOICE PowerKlock party game: Bloomberg-dark trading floor, Kahoot energy on the big screen, phones as controllers
+   IDEA the market timeline itself: Terme → Capacité → Réserves → Day-ahead → Intraday → Temps réel → Écarts, walked step by step
+   PICTURE per step: the forward price, the merit order filling with players' names, the aléa cards, the price ladder
+   COLOUR PowerKlock navy ground, yellow #ffd23f for price and action, teal #2ec4b6 for done/positive, eco2mix tech colours
+   TYPE Inter for text, JetBrains Mono for every number
+   LAYOUT screen: timeline band on top, stage left, room + players + controls right; phone: timeline, role card, one decision */
+:root{color-scheme:dark;--bg:#0a1120;--bg2:#0e1729;--pan:#111c30;--pan2:#17243b;--ln:#22324d;--ink:#e9eef6;--tx2:#c3cfdd;--mut:#8b9cb3;--acc:#ffd23f;--teal:#2ec4b6;--neg:#ff6b6b;--pos:#2ec4b6;--P:#5ab4ff;--A:#a7d36b;--S:#ff8fb1;--R:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.n,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px max(3vw,16px);background:var(--bg2);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font:800 18px/1 Inter,sans-serif;letter-spacing:-.01em}
+.brand span{color:var(--mut);font-weight:600;font-size:14px}
+.st{font-size:13px;color:var(--mut);white-space:nowrap}
+.st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:6px}
+.st.ok i{background:var(--teal)}.st.loc i{background:var(--acc)}
+.wrap{padding:14px max(3vw,16px) 28px}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.card+.card{margin-top:12px}
+h2{font:800 clamp(22px,2.4vw,32px)/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+.big{font:700 clamp(40px,7vw,92px)/1 "JetBrains Mono",monospace;letter-spacing:-.03em}
+.mid{font:700 clamp(22px,2.8vw,34px)/1.1 "JetBrains Mono",monospace}
+.y{color:var(--acc)}.neg{color:var(--neg)}.pos{color:var(--pos)}.mut{color:var(--mut)}
+/* timeline */
+.tl{display:flex;gap:0;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.tl div{flex:1 0 auto;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.tl div::after{content:"";flex:1;min-width:14px;height:2px;background:var(--ln);margin-right:8px}
+.tl div:last-child::after{display:none}
+.tl i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px "JetBrains Mono",monospace;font-style:normal;background:var(--pan2);border:2px solid var(--ln);color:var(--mut);flex:none}
+.tl .done{color:var(--tx2)}.tl .done i{background:var(--teal);border-color:var(--teal);color:#06212a}.tl .done::after{background:var(--teal)}
+.tl .now{color:var(--acc)}.tl .now i{background:var(--acc);border-color:var(--acc);color:#111}
+.screen{display:grid;gap:14px}
+@media(min-width:1000px){.screen{grid-template-columns:minmax(0,1fr) 330px;align-items:start}}
+.stage{min-height:min(70vh,700px);display:flex;flex-direction:column}
+.fig{position:relative;flex:1;min-height:340px}
+.fig.sm{min-height:220px;height:220px;flex:none}
+body.scr .fig{min-height:48vh}body.scr .tl div{flex:1 1 auto;min-width:0;gap:6px}body.scr .tl div::after{min-width:6px;margin-right:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "JetBrains Mono",monospace;fill:var(--mut);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
+svg text.nm{fill:#fff;font:700 14px Inter,sans-serif;stroke:#0a1120;stroke-width:3px}
+.say{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--pan2);border-left:4px solid var(--acc);font-size:clamp(16px,1.6vw,20px);color:var(--tx2)}
+.say b{color:var(--acc)}
+.say.t{border-left-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
+.stats div{background:var(--pan2);border-radius:10px;padding:10px 12px}
+.stats small{display:block;color:var(--mut);font-size:13px}
+.stats b{font:700 clamp(19px,2.1vw,27px)/1.15 "JetBrains Mono",monospace;white-space:nowrap}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:12px}
+.ladder div{flex:1 1 8em;background:var(--pan2);border-radius:10px;padding:10px 12px;position:relative}
+.ladder small{display:block;color:var(--mut);font-size:13px}
+.ladder b{font:700 clamp(20px,2.2vw,28px)/1.15 "JetBrains Mono",monospace;white-space:nowrap}
+.code{font:700 50px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc)}
+.joinbox{display:flex;gap:14px;align-items:center}
+#qr{background:#fff;padding:7px;border-radius:8px;flex:none}
+#qr img,#qr canvas{display:block;width:128px;height:128px}
+.link{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--pan2);border:1px solid var(--ln);font-weight:600;font-size:14px}
+.chip.done{border-color:var(--teal);color:var(--teal)}
+.tag{font:700 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;color:#0a1120}
+.rP{background:var(--P)}.rA{background:var(--A)}.rS{background:var(--S)}.rR{background:var(--R)}
+.lobby{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;flex:1;padding:10px 0}
+.lobby .chip{font-size:clamp(18px,2vw,26px);padding:10px 18px}
+.btn{min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--pan2);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.btn.main{background:var(--acc);color:#111;border-color:var(--acc);width:100%}
+.btn.alt{background:transparent;border-color:var(--teal);color:var(--teal);width:100%}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{min-height:34px;padding:0 11px;font-size:13px;font-weight:600}
+.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.seg button{flex:1;min-height:38px;border:0;background:var(--pan2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#111}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row>.btn{flex:1}
+.row>.btn.sm{flex:1 1 40%}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.timer svg{width:70px;height:70px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{color:var(--mut);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--ln);white-space:nowrap;font-size:12.5px}
+td{padding:7px 6px;border-bottom:1px solid color-mix(in srgb,var(--ln) 60%,transparent);text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap;color:var(--tx2)}
+th:first-child,td:first-child,th.w,td.w{text-align:left;font-family:Inter,sans-serif}
+td.w{white-space:normal;color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.flip{perspective:1200px;display:flex;justify-content:center;padding:14px 0;align-items:center}
+.ac{width:min(540px,94%);aspect-ratio:16/9;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ac.on{transform:rotateY(180deg)}
+.ac>div{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.ac .back{background:repeating-linear-gradient(45deg,#17243b 0 14px,#111c30 14px 28px);border:3px solid var(--acc)}
+.ac .back b{font:800 22px Inter,sans-serif;color:var(--acc);margin-top:8px}
+.ac .front{transform:rotateY(180deg);background:#f6f1e3;color:#0e1729;border:3px solid var(--acc)}
+.ac .front .k{font:700 12px Inter,sans-serif;color:#6b778a}
+.ac .front h4{font:800 clamp(26px,3vw,38px)/1.05 Inter,sans-serif;margin:6px 0 8px;letter-spacing:-.02em}
+.ac .front p{font-size:clamp(16px,1.7vw,20px);margin:0}
+.gauge{height:42px;border-radius:10px;background:var(--pan2);position:relative;overflow:hidden;margin-top:10px}
+.gauge>i{position:absolute;top:0;bottom:0;left:0}
+.gauge>span{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font:700 15px Inter,sans-serif;color:#0a1120}
+.blackout{position:fixed;inset:0;background:#000;z-index:9;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;pointer-events:none;opacity:0}
+.blackout.on{animation:bo 3.2s ease-out forwards}
+.blackout b{font:800 clamp(44px,8vw,110px)/1 Inter,sans-serif;color:var(--neg)}
+@keyframes bo{0%{opacity:0}8%{opacity:1}14%{opacity:.15}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.award{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.award:last-child{border:0}
+.award svg{width:48px;height:48px;flex:none}
+.award b{display:block;font-size:18px}
+/* phone */
+.phone{max-width:520px;margin:0 auto}
+.me{border-radius:12px;padding:14px;background:var(--pan2);border-top:5px solid var(--c)}
+.me .k{font-size:12.5px;color:var(--mut)}
+.me .t{display:flex;gap:12px;align-items:center}
+.me .t svg{width:48px;height:48px;flex:none}
+.me .nm{font:800 23px/1.05 Inter,sans-serif;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two b{display:block;font:700 20px/1.15 "JetBrains Mono",monospace;white-space:nowrap}
+.two small{color:var(--mut);font-size:12.5px}
+.pick{display:grid;gap:10px}
+.pick button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--pan2);color:var(--ink);font:inherit;cursor:pointer;min-height:72px}
+.pick button:disabled{opacity:.3}
+.pick button[aria-pressed=true]{border-color:var(--acc)}
+.pick svg{width:44px;height:44px;flex:none}
+.pick b{display:block;font-size:17px}
+.pick small{color:var(--mut)}
+.q{font:700 17px/1.3 Inter,sans-serif;margin:16px 0 4px}
+label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px}
+input[type=text],input[type=number]{width:100%;height:52px;font:700 20px "JetBrains Mono",monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:0 12px}
+input[type=text]{font:600 18px Inter,sans-serif}
+input[type=range]{width:100%;height:36px;accent-color:var(--acc);margin:4px 0 0}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.tog{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);margin-top:12px;cursor:pointer;font-size:14.5px}
+.tog input{width:26px;height:26px;accent-color:var(--acc);flex:none}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
+.pct{font:700 46px/1 "JetBrains Mono",monospace;color:var(--acc);text-align:center;margin-top:6px}
+.okb{padding:11px;border-radius:10px;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal);font-weight:700;text-align:center;margin-top:12px}
+.res{text-align:center;padding:6px 0}
+.mini{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:#f6f1e3;color:#0e1729}
+.mini svg{width:40px;height:40px;flex:none}
+.mini b{display:block;font-size:17px}
+.landing{max-width:520px;margin:6vh auto 0}
+.live{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.live{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}}
+.live>div:first-child{display:flex;flex-direction:column;gap:10px}
+.tick{background:var(--pan2);border-radius:10px;padding:8px 12px;font-size:14.5px;color:var(--tx2);min-height:96px}
+.tick div{padding:3px 0;border-bottom:1px solid var(--ln)}.tick div:last-child{border:0}
+.quiz{margin-top:14px;padding:16px;border-radius:12px;background:var(--pan2);border:1px solid var(--ln)}
+.qq{font:800 clamp(20px,2.2vw,28px)/1.2 Inter,sans-serif;color:var(--ink);margin:4px 0 12px}
+.qa{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.qa{grid-template-columns:1fr}}
+.qa div{padding:12px 14px;border-radius:10px;background:var(--pan);border:2px solid var(--ln);font-size:17px}
+.qa div b,.qbtn b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--acc);color:#111;margin-right:10px;font:700 14px Inter,sans-serif}
+.qa .ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 18%,var(--pan))}.qa .ko{opacity:.45}
+.qbtn{display:grid;gap:8px;margin-top:10px}
+.qbtn button{text-align:left;padding:12px;min-height:56px;border-radius:10px;border:2px solid var(--ln);background:var(--pan2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.qbtn button:disabled{opacity:.6}
+.deal{margin-top:12px;padding:12px;border-radius:10px;border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:36px;display:flex;align-items:center}
+.dec td.w{white-space:nowrap}
+.big2{min-height:64px;font-size:20px;letter-spacing:.02em}
+body.scr{font-size:17px}
+body.scr .tl div{font-size:15px}body.scr .tick{font-size:17px}body.scr table{font-size:16px}body.scr th{font-size:14px}body.scr .chip{font-size:16px}body.scr .say{font-size:clamp(17px,1.7vw,21px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:15px;color:var(--tx2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.tip{display:inline-block;margin-top:6px;color:var(--teal);font-size:.92em}
+p.tip{margin:10px 0 0;font-size:14px}
+.pausebar{margin:6px 0 10px;padding:8px 14px;border-radius:8px;background:var(--neg);color:#0a1120;font:800 18px Inter,sans-serif;text-align:center;letter-spacing:.04em}
+.netw{margin-bottom:12px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--neg) 22%,var(--pan));border:2px solid var(--neg);font-weight:600}
+.who{display:block;font:800 clamp(20px,2.2vw,28px)/1.2 Inter,sans-serif;color:var(--ink);margin-bottom:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.blackout.on{opacity:1}}
+.mbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mbar button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.mbar button.on{border-color:var(--acc);color:var(--acc)}
+.gate{padding:28px 18px}.mbar #addP{min-width:36px;font-size:18px}.gate h2{font-size:30px;margin-top:10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.ac{transition:none}.blackout.on{animation:none}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.7);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="17.5" cy="17.5" r="13" fill="#2ec4b6"/><circle cx="15" cy="15" r="13" fill="#ffd23f"/><path d="M17 6l-7 11h5l-2 9 8-12h-5z" fill="#0a1120"/></svg><b>Le Grand Équilibre</b><span>PowerKlock</span></div><div class="st" id="st"><i></i>Connexion…</div></header>
+<div class="wrap" id="app"></div>
+<div class="blackout" id="bo"><b>DÉLESTAGE</b><p class="mid" id="boTxt"></p></div>
+<script>
+{
+/* Le Grand Équilibre · PowerKlock
+   Connexion pair-à-pair (PeerJS, serveur public gratuit) : aucune clé, aucun compte, aucune donnée stockée.
+   Repli automatique sur BroadcastChannel (onglets du même navigateur) pour tester seul. */
+const CAPP=30,PENC=6,CAP=1000,PEC=1000,PEN=1000,FINE_MIN=50000,RESF=.25,TRIPCAP=100000,PLAF=180;
+const T_OTC=20000,T_Q=20000,T_CON=20000,T_WIN=15000,T_WIN0=20000,T_RES=25000,T_DA=30000,T_DA1=40000,T_ID=25000,T_ID_MIN=8000;
+const STEPS=['Calendaire','Trimestre','Mois'];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=v=>(v<0?'−':'')+Math.round(Math.abs(v)).toLocaleString('fr-FR');
+const E=v=>N(v)+' €';
+const KE=(v,s)=>(v<0?'−':s&&v>0?'+':'')+(Math.abs(v)/1000).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' k€';
+const store=t=>({get:k=>{try{return JSON.parse(window[t].getItem(k))}catch(e){return null}},set:(k,v)=>{try{window[t].setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{window[t].removeItem(k)}catch(e){}}});
+const ls=store('localStorage');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const TC={nuc:'#e4a701',hyd:'#2f80d1',win:'#74cdb9',sol:'#f28c28',mix:'#a7d36b',gas:'#e8414a',coa:'#a88a3d',tac:'#ff8fa3',oil:'#9a6cc4',imp:'#7d8b99',dsr:'#cbd5e1'};
+const TN={nuc:'Nucléaire',hyd:'Hydraulique',win:'Éolien',sol:'Solaire',mix:'Éolien + solaire',gas:'Gaz',coa:'Charbon',tac:'Pointe',oil:'Fioul',imp:'Imports',dsr:'Effacement'};
+const ICON={
+ nuc:'<path d="M14 54h36l-5-30c-1-8 3-12 3-16H16c0 4 4 8 3 16z" fill="#e4a701"/><path d="M16 8c4-6 12-4 14-2 4-5 12-3 12 2" fill="none" stroke="#c3cfdd" stroke-width="3" stroke-linecap="round"/>',
+ gas:'<path d="M32 6c6 10 16 16 16 30a16 16 0 0 1-32 0c0-8 5-12 7-18 2 6 6 7 6 7S26 16 32 6z" fill="#e8414a"/><path d="M32 30c3 5 8 7 8 13a8 8 0 0 1-16 0c0-5 5-7 8-13z" fill="#ffd23f"/>',
+ win:'<path d="M31 30h2l2 28h-6z" fill="#c3cfdd"/><g fill="#74cdb9"><path d="M32 28l-3-22h6z"/><path d="M32 28l20 10-3 5z"/><path d="M32 28l-20 10 3 5z"/></g><circle cx="32" cy="29" r="4" fill="#fff"/>',
+ hyd:'<path d="M8 20h48v8c-6 0-6 4-12 4s-6-4-12-4-6 4-12 4-6-4-12-4z" fill="#2f80d1"/><path d="M8 40c6 0 6 4 12 4s6-4 12-4 6 4 12 4 6-4 12-4v14H8z" fill="#2f80d1" opacity=".55"/><rect x="26" y="12" width="12" height="40" fill="#c3cfdd"/>',
+ tac:'<path d="M36 4L14 36h14l-4 24 26-36H36z" fill="#ff8fa3"/>',
+ sol:'<circle cx="32" cy="32" r="12" fill="#f28c28"/><g stroke="#f28c28" stroke-width="4" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g>',
+ res:'<path d="M8 30L32 10l24 20v26H8z" fill="#ff8fb1"/><rect x="26" y="38" width="12" height="18" fill="#0a1120"/>',
+ ind:'<path d="M6 56V30l14 8v-8l14 8v-8l14 8V12h8v44z" fill="#ff8fb1"/>',
+ ter:'<rect x="14" y="8" width="36" height="48" rx="2" fill="#ff8fb1"/><g fill="#0a1120"><rect x="20" y="14" width="8" height="6"/><rect x="36" y="14" width="8" height="6"/><rect x="20" y="26" width="8" height="6"/><rect x="36" y="26" width="8" height="6"/><rect x="20" y="38" width="8" height="6"/><rect x="36" y="38" width="8" height="6"/></g>',
+ rte:'<path d="M32 4l-14 56h6l8-30 8 30h6zM18 18h28M14 30h36" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linejoin="round"/>',
+ meteo:'<circle cx="24" cy="26" r="11" fill="#f28c28"/><path d="M20 52h28a10 10 0 0 0 0-20 14 14 0 0 0-27 3 8.5 8.5 0 0 0-1 17z" fill="#8b9cb3"/>',
+ alert:'<path d="M32 6l28 50H4z" fill="#ff6b6b"/><path d="M29 22h6l-1 18h-4zM29 44h6v6h-6z" fill="#0a1120"/>',
+ cup:'<path d="M18 8h28v14a14 14 0 0 1-28 0zM18 12H8c0 10 5 14 10 14M46 12h10c0 10-5 14-10 14" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M26 40h12l2 10H24zM20 50h24v6H20z" fill="#ffd23f"/>'};
+const ico=(k,s)=>`<svg viewBox="0 0 64 64" ${s||''} aria-hidden="true">${ICON[k]||''}</svg>`;
+ICON.mix='<path d="M23 34h2l2 24h-6z" fill="#c3cfdd"/><g fill="#74cdb9"><path d="M24 32l-2-18h5z"/><path d="M24 32l15 8-2 4z"/><path d="M24 32l-15 8 2 4z"/></g><circle cx="48" cy="18" r="8" fill="#f28c28"/>';
+ICON.sign='<rect x="12" y="6" width="40" height="52" rx="4" fill="#c3cfdd"/><path d="M20 18h24M20 26h24M20 34h14" stroke="#0a1120" stroke-width="3"/><path d="M22 50c6-8 10 4 16-4s6 2 10-2" fill="none" stroke="#ffd23f" stroke-width="3"/>';
+
+/* ---------- données du jeu ---------- */
+const PLANTS=[
+ {k:'nuc',t:'nuc',n:'Centrale nucléaire',d:'Nucléaire',mw:1300,tip:'Énorme et pas chère. Elle tourne presque tout le temps.'},
+ {k:'ccg',t:'gas',n:'Centrale gaz CCGT',d:'Gaz',mw:600,eff:.56,tip:'Son coût suit le prix du gaz et du CO₂.'},
+ {k:'hyd',t:'hyd',n:'Barrage hydraulique',d:'Hydraulique',mw:500,tip:'Son eau a une valeur : la turbiner aujourd’hui, c’est ne plus l’avoir demain.'},
+ {k:'tac',t:'tac',n:'Turbine de pointe',d:'Gaz de pointe',mw:300,eff:.45,tip:'Chère, mais très rapide : idéale pour les réserves et les jours de pointe.'}];
+const AGGS=[
+ {k:'aw',t:'win',n:'Portefeuille éolien',d:'40 petits parcs éoliens',w:900,s:0,h:0,tip:'Beaucoup de production quand le vent souffle.'},
+ {k:'as',t:'sol',n:'Portefeuille solaire + petite hydro',d:'120 centrales solaires et 10 petites centrales hydro',w:0,s:700,h:150,tip:'Le solaire dort la nuit, la petite hydro tourne en continu.'},
+ {k:'am',t:'mix',n:'Portefeuille mixte',d:'Éolien + solaire',w:500,s:400,h:0,tip:'Le mélange lisse les surprises météo.'}];
+const AOFF=[
+ {k:'hi',n:'Prix fixe généreux',off:-8,f:1.3,d:'Tu paies le Calendaire du jour moins 8 € : beaucoup de producteurs signent (volume ×1,3). Si le marché baisse, tu perds.'},
+ {k:'lo',n:'Prix fixe serré',off:-20,f:.8,d:'Tu paies le Calendaire du jour moins 20 € : moins de producteurs signent (volume ×0,8), plus de marge.'},
+ {k:'idx',n:'Prix de marché moins frais',K:null,fee:6,f:1,d:'Tu reverses le prix du marché moins 6 €/MWh : pas de risque de prix, petite marge.'}];
+const CLIENTS=[
+ {k:'res',n:'Clients particuliers',d:'Résidentiel',mw:1100,tip:'Chauffage électrique : très sensibles au froid.'},
+ {k:'ind',n:'Clients industriels',d:'Industrie',mw:900,tip:'Consommation régulière… sauf en cas de grève.'},
+ {k:'ter',n:'Clients entreprises',d:'Tertiaire',mw:800,tip:'Bureaux et commerces, un peu sensibles au froid.'}];
+const SMAR=[
+ {k:'hi',n:'Marge haute',m:30,f:.6,d:'+30 €/MWh, mais beaucoup moins de clients signent (×0,6).'},
+ {k:'mid',n:'Marge moyenne',m:20,f:1,d:'+20 €/MWh, portefeuille normal.'},
+ {k:'lo',n:'Marge basse',m:12,f:1.8,d:'+12 €/MWh, beaucoup de clients signent (×1,8) : plus de volume, plus de risque.'}];
+const DER={nuc:.85,ccg:.95,hyd:.8,tac:.95};
+const CARDS={
+ calme:{n:'Calme plat',e:'Le vent tombe : les éoliennes produiront 30 % de moins que prévu.',wind:-.3},
+ rafale:{n:'Rafales surprises',e:'Le vent forcit : les éoliennes produiront 40 % de plus que prévu.',wind:.4},
+ nuage:{n:'Front nuageux',e:'Le solaire produira moitié moins que prévu.',sun:-.5},
+ soleil:{n:'Ciel dégagé',e:'Plus de soleil que prévu : le solaire produira 30 % de plus.',sun:.3},
+ froid:{n:'Coup de froid',e:'3 °C de moins que prévu : tout le monde monte le chauffage.',load:{res:.14,ter:.06,ind:0,rest:.04}},
+ douceur:{n:'Redoux',e:'2 °C de plus que prévu : on chauffe moins.',load:{res:-.08,ter:-.03,ind:0,rest:-.03}},
+ greve:{n:'Grève à l’usine',e:'Une grande usine s’arrête : la conso industrielle chute de 25 %.',load:{ind:-.25,res:0,ter:0,rest:-.01}},
+ avarie:{n:'Avarie annoncée',e:'Une centrale au gaz signale une avarie : 200 MW indisponibles demain.',gtrip:200},
+ roule:{n:'Tout roule',e:'Rien à signaler. Ouf.'},
+ reacteur:{n:'Un réacteur décroche',e:'Arrêt automatique de sûreté : 300 MW de nucléaire perdus d’un coup.',trip:300},
+ surprise:{n:'Prévisions trompées',e:'Tout le monde consomme 3 % de plus que prévu.',load:{res:.03,ind:.03,ter:.03,rest:.03}},
+ tiedeur:{n:'Soirée plus douce',e:'Tout le monde consomme 3 % de moins que prévu.',load:{res:-.03,ind:-.03,ter:-.03,rest:-.03}},
+ ligne:{n:'Ligne coupée',e:'Une interconnexion déclenche : 300 MW d’imports perdus.',sys:-300},
+ coupvent:{n:'Coup de vent',e:'Une rafale en temps réel : l’éolien produit 20 % de plus.',wind:.2}};
+const MANCHES=[
+ {k:'A',n:'Soir d’automne',date:'Un mardi d’octobre, 19 h',casc:[[.95,'Marché calme : gaz stable, parc nucléaire disponible.','info'],[1.15,'Trois réacteurs seraient en maintenance prolongée cet automne.','rumeur'],[1,'Démenti : les réacteurs redémarrent comme prévu.','info']],
+  wind:.35,sun:0,gas:35,co2:70,nuke:.9,nb:95,tgt:95,lf:1,id:['calme','rafale','froid','douceur'],rt:['roule','surprise','tiedeur'],sid:'froid',srt:'roule',
+  les:'Toute la chaîne en une manche : on signe, on se couvre, on vend au day-ahead au prix de la <b>dernière centrale appelée</b>, puis on règle ses <b>écarts</b>.'},
+ {k:'B',n:'Nuit de tempête',date:'Une nuit de décembre, 3 h',casc:[[1.3,'Hiver annoncé normal, peu de vent attendu.','info'],[1.15,'Les modèles météo voient un mois plus venteux.','info'],[1,'Tempête confirmée pour le jour J.','fait']],
+  wind:.6,sun:0,gas:40,co2:70,nuke:.9,nb:60,tgt:60,lf:.8,id:['calme','rafale','avarie'],rt:['reacteur','ligne','coupvent','roule'],sid:'calme',srt:'coupvent',
+  les:'Plus il y a d’éolien, plus la prévision compte. L’<b>intraday</b> sert à corriger avant qu’il ne soit trop tard.'},
+ {k:'C',n:'Midi de printemps',date:'Un dimanche de mai, 13 h',casc:[[1.5,'Le Calendaire tient : nuits et hiver comptent aussi dans la moyenne.','info'],[1.2,'Record d’installations solaires ce printemps.','info'],[1,'Grand soleil et vent prévus le jour J.','fait']],
+  wind:.45,sun:.9,gas:35,co2:70,nuke:.85,nb:15,tgt:-20,lf:.55,neg:1,id:['rafale','soleil','nuage','greve'],rt:['roule','tiedeur','coupvent'],sid:'rafale',srt:'roule',
+  les:'Le solaire produit partout en même temps : le prix s’effondre, parfois sous zéro. Le <b>prix capté</b> par le solaire à cette heure est bien plus bas que les produits à terme, qui sont des moyennes : c’est la <b>cannibalisation</b>. Le vendeur qui avait fixé tôt est protégé. Soutien public : un parc en obligation d’achat produit quand même, un parc en complément de rémunération a intérêt à s’arrêter.'},
+ {k:'D',n:'Pic de froid',date:'Un jeudi de janvier, 19 h',casc:[[.6,'Les météorologues annoncent un hiver doux.','info'],[.8,'Une vague de froid serait possible fin janvier.','rumeur'],[1,'Froid polaire confirmé pour le jour J.','fait']],
+  wind:.08,sun:0,gas:45,co2:75,nuke:.9,nb:250,tgt:250,lf:1.15,cap:1,id:['froid','calme','avarie','douceur'],rt:['reacteur','surprise','ligne','roule'],sid:'froid',srt:'reacteur',
+  les:'Jour de pointe : la <b>capacité</b> rémunère le fait d’être disponible, et pénalise ceux qui ne sont pas là. Les <b>réserves</b> achetées la veille évitent le délestage, et leur prix fixe celui des <b>écarts</b>.'},
+ {k:'E',n:'Crise du gaz',date:'Un lundi de septembre, 19 h',casc:[[.35,'Gaz à 30 €/MWh, marché très calme.','info',30],[.7,'Tensions sur les livraisons de gaz.','info',90],[1,'Le gaz s’envole à 180 €/MWh.','fait',180]],
+  wind:.25,sun:.3,gas:180,co2:85,nuke:.6,nb:450,tgt:450,lf:1,plaf:1,id:['nuage','avarie','froid'],rt:['reacteur','ligne','roule','tiedeur'],sid:'avarie',srt:'ligne',
+  les:'Le gaz cher fixe le prix de <b>tout le monde</b> (comme en 2022) : ceux qui avaient fixé leur prix avant la crise sont protégés. L’UE a alors <b>plafonné à 180 €/MWh</b> les revenus réalisés des centrales pas chères (nucléaire, renouvelables) : une vente à terme sous le plafond n’est pas touchée.'},
+ {k:'D2',n:'Janvier doux',date:'Un jeudi de janvier, 19 h',casc:[[1.4,'Les météorologues annoncent un hiver rigoureux.','info'],[1.25,'Une vague de froid serait possible fin janvier.','rumeur'],[1,'Redoux confirmé pour le jour J.','fait']],
+  wind:.3,sun:0,gas:40,co2:75,nuke:.9,nb:130,tgt:130,lf:1,cap:1,id:['douceur','calme','avarie'],rt:['reacteur','surprise','roule'],sid:'douceur',srt:'reacteur',
+  les:'Le froid annoncé n’est pas venu : qui avait acheté cher à terme perd, le vendeur prudent gagne. Se couvrir, c’est fixer un prix, pas parier sur la hausse. La <b>capacité</b> et les <b>réserves</b> restent utiles : un réacteur peut toujours décrocher.'}];
+const QUIZ=[
+ {q:'Au day-ahead, à quel prix est payée une centrale retenue ?',a:['Le prix de son offre','Le prix de la dernière centrale appelée','La moyenne de toutes les offres','Son coût de production'],c:1,x:'Prix marginal uniforme : tout le monde touche le prix de la dernière centrale appelée.'},
+ {q:'Quand le réseau manque d’électricité, le prix d’écart…',a:['Vaut le prix du day-ahead','Vaut zéro','Découle du coût des réserves activées','Vaut le prix à terme'],c:2,x:'RTE active des réserves ; le prix d’écart découle de ce qu’elles coûtent.'},
+ {q:'Le mécanisme de capacité rémunère…',a:['L’électricité produite','La disponibilité les jours de pointe','Les économies d’énergie','Le transport'],c:1,x:'Un acteur certifié est payé pour être là les jours de pointe, et pénalisé sinon.'},
+ {q:'Un fournisseur qui a fixé 100 % de la conso prévue de ses clients…',a:['Ne craint plus le prix du day-ahead sur ce volume','Doit encore tout acheter au day-ahead','Ne peut plus avoir d’écart','Gagne forcément de l’argent'],c:0,x:'Son prix est fixé sur le volume prévu. Il reste exposé aux écarts si ses clients consomment autrement.'},
+ {q:'Pourquoi le prix peut-il devenir négatif ?',a:['Parce que RTE le décide','Parce que certains producteurs préfèrent payer plutôt que s’arrêter','À cause du prix du gaz','C’est une erreur de marché'],c:1,x:'Des centrales peu flexibles et des parcs sous ancien contrat d’obligation d’achat continuent de produire même à prix négatif. Les parcs en complément de rémunération, eux, ont intérêt à s’arrêter.'},
+ {q:'Que fait un agrégateur ?',a:['Il transporte l’électricité','Il vend au marché la production de petits parcs','Il fixe le prix de l’électricité','Il fabrique des éoliennes'],c:1,x:'Il paie les producteurs selon son contrat et prend en charge la vente, les prévisions et les écarts.'},
+ {q:'À quoi sert l’intraday ?',a:['À fixer le prix un an avant','À corriger sa position après une nouvelle prévision','À payer les réserves','À fixer le prix d’écart'],c:1,x:'L’intraday permet d’ajuster sa position jusqu’à peu avant la livraison.'},
+ {q:'Quel est le rôle de la CRE ?',a:['Produire l’électricité','Surveiller les marchés et sanctionner les abus','Fixer le prix spot','Gérer les réserves'],c:1,x:'La CRE régule le marché et sanctionne les comportements abusifs (REMIT).'},
+ {q:'Pendant la crise de 2022, qui a le plus souffert ?',a:['Les centrales nucléaires','Les fournisseurs qui n’avaient pas fixé leur prix à l’avance','RTE','Les parcs éoliens'],c:1,x:'Le prix de gros s’est envolé : ceux qui avaient vendu à prix fixe sans se couvrir ont perdu gros.'},
+ {q:'Qui garantit l’équilibre du réseau à chaque seconde ?',a:['La CRE','EDF','RTE','Enedis'],c:2,x:'RTE, gestionnaire du réseau de transport, garde l’équilibre et active les réserves.'}];
+const FQ=[0,1,2,7];
+const SAY={
+ con:'Avant tout, les commerciaux <b>signent leurs contrats</b>. Le fournisseur choisit sa marge : plus elle est haute, moins de clients signent. L’agrégateur choisit ce qu’il paie à ses producteurs : plus c’est généreux, plus il en signe.',
+ terme:'Le <b>prix à terme</b> bouge en direct. Chacun clique pour fixer une partie de sa production ou de sa consommation. Si tu attends trop, le produit se ferme sans toi. On peut aussi négocier de gré à gré (<b>OTC</b>) entre joueurs.',
+ res:'La veille, <b>RTE achète un volume de réserves</b>. Les producteurs proposent des MW à un prix : RTE prend les moins chers, et le dernier retenu fixe le prix. Ces MW ne pourront pas être vendus au day-ahead : c’est le <b>coût d’opportunité</b>. (En vrai, cette facture est payée par le tarif de réseau.)',
+ cap:'Jour de pointe : <b>mécanisme de capacité</b>. En France, chaque capacité est certifiée et RTE organise une enchère. Ici, le producteur choisit de s’engager ou non : il est payé pour être là, et lourdement pénalisé s’il n’y est pas. Les fournisseurs paient cette obligation, déjà incluse dans leur prix client.',
+ da:'<b>Day-ahead</b> : chaque producteur propose un prix pour demain. Le marché trie du moins cher au plus cher : c’est le <b>merit order</b>. Les autres parient sur le prix.',
+ id:'<b>Intraday</b> : une nouvelle prévision tombe. Chacun peut corriger sa position maintenant, à un prix un peu moins bon, ou attendre le temps réel.',
+ rt:'<b>Temps réel</b> : RTE active les réserves pour boucher le trou. Le <b>prix d’écart</b> découle du prix des réserves activées. Chaque joueur est <b>responsable d’équilibre</b> : il paie ou touche ce prix sur son écart.'};
+const TIP={
+ con:'Astuce : regarde le prix Calendaire du jour. Ton prix client est fixé dessus, aujourd’hui.',
+ terme:'Astuce : pour ce tour de chauffe, fixe tout de suite 100 % pour voir l’effet d’une couverture complète.',
+ res:'Astuce : un producteur cher (pointe, gaz) perd peu à réserver ses MW ; un nucléaire perd beaucoup. RTE : un jour de pointe, vise large.',
+ da:'Astuce : offrir à son coût est sans risque. Offrir plus cher peut rapporter si tu fixes le prix, mais la CRE surveille.',
+ id:'Astuce : si la prévision te rend court, racheter maintenant évite souvent un prix d’écart plus cher.',
+ rt:'Astuce : regarde la jauge. Si les réserves ne suffisent pas, c’est le délestage.'};
+const g=(sc,e,v)=>Math.round(sc.gas/e+sc.co2*.202/e+v);
+const robRes=sc=>g(sc,.33,15);
+const XTRA=st=>200*Math.max(60,((st.mk&&st.mk.rc&&st.mk.rc.price)||0)*2);
+const SC=st=>MANCHES[st.order[st.m]];const ORD=i=>i===3&&Math.random()<.5?5:i;
+const isPractice=st=>st.mode==='F'&&st.m===0;
+const nWin=st=>isPractice(st)?1:3;
+
+/* ---------- moteur ---------- */
+const waterBase=sc=>Math.round(g(sc,.52,3)*.8);
+function water(st){return st.fz&&st.fz.pa?Math.max(0,Math.round(st.fz.pa[0]*.9)):waterBase(SC(st))}
+function pCost(k,sc,st){return k==='nuc'?12:k==='ccg'?g(sc,.56,3):k==='tac'?g(sc,.45,6):k==='hyd'?(st?water(st):0):0}
+function pAvail(k,sc){const p=PLANTS.find(x=>x.k===k);return Math.round(p.mw*(k==='nuc'?sc.nuke:1))}
+function pRes(k,sc){const p=PLANTS.find(x=>x.k===k);return Math.min(pAvail(k,sc),Math.round(p.mw*RESF))}
+const pCert=k=>Math.round(PLANTS.find(x=>x.k===k).mw*DER[k]);
+const aoffOf=(p,st)=>{const o=AOFF.find(o=>o.k===(p.ao||'idx'));return o.off!=null&&st?{...o,K:Math.round(path(st)[0]+o.off)}:o};
+const smarOf=p=>SMAR.find(o=>o.k===(p.sm||'mid'));
+function aAvail(p,sc){const a=AGGS.find(x=>x.k===p.pick),f=aoffOf(p).f;const w=Math.round(a.w*sc.wind*f),s=Math.round(a.s*sc.sun*f),h=Math.round(a.h*f);return{w,s,h,tot:w+s+h}}
+const aCert=(p,sc)=>{const a=AGGS.find(x=>x.k===p.pick),f=aoffOf(p).f;return Math.round((a.w*.07+a.h*.8)*f)};
+const cliVol=(p,sc)=>Math.round(CLIENTS.find(c=>c.k===p.pick).mw*smarOf(p).f*((sc&&sc.lf)||1));
+function robots(sc){const cc=Math.round(12/.38+sc.co2*.34/.38+4),oil=Math.round(50/.33+sc.co2*.27/.33+6),neg=sc.neg;
+ const r=[{id:'r1',t:'win',n:'Éolien soutenu',mw:800*sc.wind,bid:neg?-40:-5,c:0},{id:'r2',t:'sol',n:'Solaire soutenu',mw:600*sc.sun,bid:neg?-40:-5,c:0},{id:'r3',t:'hyd',n:'Fil de l’eau',mw:400,bid:0,c:0}];
+ if(neg)r.push({id:'r4a',t:'nuc',n:'Nucléaire peu flexible',mw:2500*sc.nuke*.6,bid:-20,c:10},{id:'r4',t:'nuc',n:'Nucléaire',mw:2500*sc.nuke*.4,bid:10,c:10});else r.push({id:'r4',t:'nuc',n:'Nucléaire',mw:2500*sc.nuke,bid:10,c:10});
+ r.push({id:'r5',t:'coa',n:'Charbon',mw:400,bid:cc,c:cc},{id:'r6',t:'gas',n:'Gaz',mw:1000,bid:g(sc,.52,3),c:g(sc,.52,3)},{id:'r7',t:'oil',n:'Fioul',mw:300,bid:oil,c:oil},{id:'r8',t:'imp',n:'Imports',mw:800,bid:sc.nb,c:sc.nb},{id:'r9',t:'dsr',n:'Effacement',mw:300,bid:450,c:450});
+ return r.filter(x=>x.mw>0).map(x=>({...x,mw:Math.round(x.mw),robot:1}))}
+const prods=st=>st.players.filter(p=>p.role==='P'&&p.pick),aggs=st=>st.players.filter(p=>p.role==='A'&&p.pick),sups=st=>st.players.filter(p=>p.role==='S'&&p.pick);
+const ROBRESO=[{id:'rr1',src:'r6',mw:200,p:40},{id:'rr2',src:'r6',mw:200,p:80},{id:'rr3',src:'r5',mw:200,p:130,ded:1},{id:'rr4',src:'r7',mw:200,p:180,ded:1}];
+function resClear(st){if(st.d&&st.d.rcf)return st.d.rcf;const sc=SC(st),d=st.d,V=d.v==null?400:d.v,of=[];
+ prods(st).forEach(p=>{const o=d.ro[p.id];if(o&&o.on)of.push({id:p.id,mw:pRes(p.pick,sc),p:o.p,player:1})});ROBRESO.forEach(o=>of.push({...o}));
+ of.sort((a,b)=>a.p-b.p||(a.player?0:1)-(b.player?0:1));let got=0,price=0;const acc={},rob={},wd={};
+ of.forEach(o=>{const t=Math.min(o.mw,V-got);if(t>0){got+=t;price=o.p;if(o.player)acc[o.id]=t;else{rob[o.src]=(rob[o.src]||0)+t;if(!o.ded)wd[o.src]=(wd[o.src]||0)+t}}});return{V,got,price,acc,rob,wd}}
+function offers(st,mode){/* mode: 'cost' = tout au coût sans réserve ; sinon décisions réelles */
+ const sc=SC(st),d=st.d,real=mode!=='cost',rc=real?resClear(st):{acc:{},rob:{},wd:{}},wd=rc.wd||rc.rob;
+ const rb=robots(sc).map(r=>({...r,mw:Math.max(0,r.mw-(wd[r.id]||0))}));
+ return[...rb,...prods(st).map(p=>{const k=p.pick,c=pCost(k,sc,st),b=d.b[p.id]||{},r=rc.acc[p.id]||0;
+  return{id:p.id,t:PLANTS.find(x=>x.k===k).t,n:p.name,mw:pAvail(k,sc)-r,bid:!real||typeof b.bid!=='number'?c:b.bid,c,r}}),
+  ...aggs(st).map(p=>{const a=AGGS.find(x=>x.k===p.pick),av=aAvail(p,sc),b=d.b[p.id]||{};return{id:p.id,t:a.t,n:p.name,mw:av.tot,bid:real&&b.cut?0:-400,c:0,r:0,agg:1}})].filter(o=>o.mw>0)}
+function demand(st){if(st.fz&&st.fz.D!=null){const cl=sups(st).reduce((a,p)=>a+cliVol(p,SC(st)),0);return{D:Math.max(st.fz.D,cl),R:Math.max(0,st.fz.D-cl)}}const sc=SC(st),S=offers(st,'cost').filter(o=>o.bid<=sc.tgt&&!(sc.neg&&o.agg)).reduce((a,o)=>a+o.mw,0),cl=sups(st).reduce((a,p)=>a+cliVol(p,sc),0);const R=Math.max(300,Math.round((S*.9-cl)/10)*10);return{D:cl+R,R}}
+function clear(of,D){const o=of.map(x=>({...x})).sort((a,b)=>a.bid-b.bid||(a.robot?0:1)-(b.robot?0:1));let cum=0,P=null,marg=null;
+ o.forEach(x=>{x.q=Math.max(0,Math.min(x.mw,D-cum));if(x.q>0&&cum+x.mw>=D&&P===null){P=x.bid;marg=x.id}cum+=x.mw});if(P===null)P=CAP;return{o,P:Math.min(CAP,P),marg}}
+function forward(st){const{D}=demand(st);return Math.round(clear(offers(st,'cost'),D).P*1.03+2)}
+function path(st){if(st.fz&&st.fz.pa)return st.fz.pa;const b=forward(st);return SC(st).casc.map(c=>Math.round(b>10?b*c[0]:8+(c[0]-1)*60))}
+const tPrice=(st,p)=>path(st)[0]+smarOf(p).m+(SC(st).cap?CAPP:0);
+const fills=(st,id)=>(st.d.f&&st.d.f[id])||[];
+const hpos=(st,id)=>fills(st,id).reduce((a,x)=>a+x[1],0);
+const costAt=(st,k,pick)=>{const sc=SC(st),gz=sc.casc[k][3];return pick==='hyd'?water(st):gz?pCost(pick,{...sc,gas:gz}):pCost(pick,sc,st)};
+function hcost(st,id,pick){let h=0,v=0,vc=0;fills(st,id).forEach(([k,f,pr])=>{h+=f;v+=f/100*pr;if(pick)vc+=f/100*costAt(st,k,pick)});return{h,v,vc,avg:h?v/(h/100):0}}
+function spot(st){const dm=demand(st),of=offers(st),c=clear(of,dm.D),rc=resClear(st);
+ return{D:dm.D,R:dm.R,F:st.fend&&st.fend[2]!=null?st.fend[2]:path(st)[2],P:c.P,marg:c.marg,rc,order:c.o.map(x=>({id:x.id,t:x.t,n:x.n,mw:x.mw,bid:x.bid,c:x.c,q:x.q,robot:!!x.robot,agg:!!x.agg,r:x.r||0}))}}
+function wsOf(st,o){if(o.robot)return o.t==='win'?{w:1,s:0}:o.t==='sol'?{w:0,s:1}:null;if(!o.agg)return null;const p=st.players.find(x=>x.id===o.id),av=aAvail(p,SC(st));return av.tot?{w:av.w/av.tot,s:av.s/av.tot}:null}
+function weather(st,cd){const per={};let rob=0;st.mk.order.forEach(o=>{const ws=wsOf(st,o);if(!ws)return;const d=Math.round(o.q*(ws.w*(cd.wind||0)+ws.s*(cd.sun||0)));if(!d)return;if(o.robot)rob+=d;else per[o.id]=(per[o.id]||0)+d});return{per,rob}}
+function loadFx(st,cd,per){let sys=0;if(cd.load){sups(st).forEach(p=>{const d=-Math.round(cliVol(p,SC(st))*(cd.load[p.pick]||0));if(d)per[p.id]=(per[p.id]||0)+d});sys-=Math.round(st.mk.R*(cd.load.rest||0))}return sys}
+function expected(st,ck){const cd=CARDS[ck]||{},mk=st.mk,w=weather(st,cd),per=w.per;let rob=w.rob;
+ if(cd.gtrip){const o=mk.order.find(o=>!o.robot&&o.q>0&&st.players.some(p=>p.id===o.id&&(p.pick==='ccg'||p.pick==='tac')));if(o)per[o.id]=(per[o.id]||0)-Math.min(cd.gtrip,o.q);else rob-=cd.gtrip}
+ rob+=loadFx(st,cd,per);
+ const X=Object.values(per).reduce((a,v)=>a+v,0)+rob,P=mk.P,sh=X<0?1:X>0?-1:0,base=P+sh*Math.max(8,Math.abs(P)*.15);
+ return{per,rob,X,pB:Math.round(base+5),pS:Math.round(base-5)}}
+function incident(st,rk){const cd=CARDS[rk]||{},mk=st.mk,w=weather(st,cd),per=w.per;let sys=w.rob,trip=null;
+ Object.entries(st.outs||{}).forEach(([id,mw])=>{const o=mk.order.find(x=>x.id===id&&x.q>0);if(o)per[id]=(per[id]||0)-Math.min(mw,o.q)});
+ if(cd.trip){const o=st.rtTarget&&st.rtTarget!=='robot'?mk.order.find(o=>o.id===st.rtTarget&&o.q>0):null;if(o){per[o.id]=(per[o.id]||0)-Math.min(cd.trip,o.q);trip=o.id}else sys-=cd.trip}
+ sys+=loadFx(st,cd,per);if(cd.sys)sys+=cd.sys;return{per,sys,trip}}
+function settle(st){
+ const sc=SC(st),mk=st.mk,ex=st.ex,inc=incident(st,st.rtc),d=st.d,per={},P=mk.P,rc=mk.rc;
+ const dev=id=>((d.i[id]?0:(ex.per[id]||0))+(inc.per[id]||0));
+ let X=Math.round(ex.rob*.3+inc.sys);st.players.forEach(p=>{if(['P','A','S'].includes(p.role)&&p.pick)X+=dev(p.id)});
+ const pool=[];Object.entries(rc.acc).forEach(([id,mw])=>{const o=mk.order.find(x=>x.id===id)||{},c=o.c||0,lost=Math.min(0,(inc.per[id]||0)+(ex.per[id]||0)+(o.q||0));pool.push({id,n:o.n,mw:Math.max(0,mw+lost),ep:Math.round(c*1.2+20),c})});
+ Object.entries(rc.rob).forEach(([src,mw])=>{const r=robots(sc).find(x=>x.id===src);pool.push({id:src,n:'Réserve '+(r?TN[r.t].toLowerCase():''),mw,ep:Math.round((r?r.c:100)*1.2+20),c:0,robot:1})});
+ if(d.x)pool.push({id:'xtra',n:'Marge d’urgence',mw:200,ep:Math.round(robRes(sc)*1.3),c:0,robot:1});
+ pool.sort((a,b)=>a.ep-b.ep);
+ let act={},short=0,pE,marg=null;
+ if(X<0){let need=-X;pool.forEach(x=>{const a=Math.min(x.mw,need);if(a>0){act[x.id]=a;need-=a;marg=x}});short=need>50?Math.round(need):0;pE=short?PEC:Math.round(Math.max(P,marg?marg.ep:P))}
+ else pE=Math.round(X>0?P-Math.max(10,Math.abs(P)*.4):P);
+ const otc={};(d.O||[]).filter(o=>o.stt==='ok').forEach(o=>{otc[o.s]=(otc[o.s]||0)+o.mw*(o.price-P);otc[o.b]=(otc[o.b]||0)+o.mw*(P-o.price)});
+ const idPx=de=>de>0?ex.pS:ex.pB,plaf=(q,hc,A)=>{if(!sc.plaf||q<=0)return 0;const he=Math.max(0,Math.min(1,hc.h/100*A/q)),r=he*hc.avg+(1-he)*P;return-q*Math.max(0,r-PLAF)};
+ prods(st).forEach(p=>{const o=mk.order.find(x=>x.id===p.id)||{q:0,r:0,c:pCost(p.pick,sc,st),bid:pCost(p.pick,sc,st)},c=o.c,A=pAvail(p.pick,sc),hc=hcost(st,p.id,p.pick),h=hc.h/100,de=ex.per[p.id]||0,dr=dev(p.id),a=act[p.id]||0,r=rc.acc[p.id]||0;
+  let fine=0;if(mk.marg===p.id&&o.bid>c*1.3+20){const of2=offers(st).map(x=>x.id===p.id?{...x,bid:c}:x),P0=clear(of2,mk.D).P,indu=o.q*Math.max(0,P-P0);if(indu>0)fine=Math.max(FINE_MIN,2*indu)}
+  let capM=0,cert=0;if(sc.cap&&d.c[p.id]){cert=pCert(p.pick);const avail=A+Math.min(0,inc.per[p.id]||0)+Math.min(0,de);capM=cert*CAPP-Math.max(0,cert-avail)*CAPP*PENC}
+  let ecart=dr*(pE-c);if(inc.trip===p.id||(st.outs&&st.outs[p.id]))ecart=Math.max(-TRIPCAP,ecart);
+  const gas=p.pick==='ccg'||p.pick==='tac';
+  per[p.id]={role:'P',h:hc.h,q:o.q,bid:o.bid,c,r,a,de,dr,fine,cert,parts:[[gas?'À terme (spark spread)':'À terme',A*(hc.v-h*P)+A*(h*c-hc.vc)],['OTC',otc[p.id]||0],['Day-ahead',o.q*(P-c)],['Intraday',d.i[p.id]?de*(idPx(de)-c):0],['Réserve (capacité + activation)',r*rc.price+a*(Math.round(c*1.2+20)-c)],['Écart (responsable d’équilibre)',ecart],['Capacité',capM],['Plafond 2022',p.pick==='nuc'?plaf(o.q,hc,A):0],['Amende CRE',-fine]]}});
+ aggs(st).forEach(p=>{const ao=aoffOf(p,st),o=mk.order.find(x=>x.id===p.id)||{q:0},A=aAvail(p,sc).tot,hc=hcost(st,p.id),h=hc.h/100,de=ex.per[p.id]||0,dr=dev(p.id),prodn=Math.max(0,o.q+de+(inc.per[p.id]||0));
+  const cutd=!!(d.b[p.id]&&d.b[p.id].cut)&&!(o.q>0),curt=ao.K!=null&&cutd?A:0,pay=ao.K!=null?(prodn+curt)*ao.K:prodn*(Math.max(0,sc.plaf?Math.min(P,PLAF):P)-ao.fee);let capM=0,cert=0;if(sc.cap){cert=aCert(p,sc);const real=Math.round((aAvail(p,sc).w+de+(inc.per[p.id]||0))*.9+aAvail(p,sc).h);capM=cert*CAPP-Math.max(0,cert-real)*CAPP*PENC}
+  per[p.id]={role:'A',h:hc.h,q:o.q,cut:!!(d.b[p.id]&&d.b[p.id].cut),de,dr,prodn,cert,parts:[['À terme',A*(hc.v-h*P)],['OTC',otc[p.id]||0],['Day-ahead',o.q*P],['Paiement des producteurs',-pay],['Intraday',d.i[p.id]?de*idPx(de):0],['Écart (responsable d’équilibre)',dr*pE],['Capacité',capM],['Plafond 2022',plaf(o.q,hc,A)]]}});
+ sups(st).forEach(p=>{const L=cliVol(p,SC(st)),T=tPrice(st,p),hc=hcost(st,p.id),h=hc.h/100,de=ex.per[p.id]||0,dr=dev(p.id),cons=L-de-(inc.per[p.id]||0);
+  per[p.id]={role:'S',h:hc.h,L,cons,T,de,dr,parts:[['Ventes clients',cons*T],['À terme',-L*hc.v],['OTC',otc[p.id]||0],['Day-ahead',-(1-h)*L*P],['Intraday',d.i[p.id]?de*idPx(de):0],['Écart (responsable d’équilibre)',dr*pE],['Capacité',sc.cap?-cons*CAPP:0]]}});
+ const rp=st.players.find(p=>p.role==='R');
+ if(rp)per[rp.id]={role:'R',V:rc.V,got:rc.got,rprice:rc.price,short,parts:[['Réserves achetées',-rc.got*rc.price],['Marge d’urgence',d.x?-XTRA(st):0],['Délestage',-short*PEN]]};
+ Object.values(per).forEach(v=>{v.parts=v.parts.map(([l,x])=>[l,Math.round(x)]);v.net=v.parts.reduce((a,x)=>a+x[1],0)});
+ return{X,pE,short,act,margRes:marg?marg.n:null,per,id:st.idc,rt:st.rtc,P,F:mk.F,fend:st.fend,pB:ex.pB,pS:ex.pS,rc,trip:inc.trip}}
+function autopilot(st,id,full){const s=clone(st),p=s.players.find(x=>x.id===id);if(!p)return 0;
+ delete s.d.rcf;if(s.d.f)delete s.d.f[id];(s.d.O||[]).forEach(o=>{if(o.s===id||o.b===id)o.stt='no'});s.d.i[id]=false;
+ if(p.role==='P'){delete s.d.b[id];delete s.d.ro[id];s.d.c[id]=false}
+ if(p.role==='A'){s.d.b[id]={cut:false};p.ao='idx'}
+ if(p.role==='S')p.sm='mid';
+ if(p.role==='R'){s.d.v=400;s.d.x=false}
+ s.mk=spot(s);s.ex=expected(s,s.idc);const r=settle(s);return full?r.per[id]:r.per[id]?r.per[id].net:0}
+const WL={'À terme':'ta couverture','À terme (spark spread)':'ta couverture','Day-ahead':'ton offre au day-ahead','OTC':'ton deal de gré à gré','Intraday':'ta correction intraday','Réserve (capacité + activation)':'ta réserve','Écart (responsable d’équilibre)':'ton écart','Capacité':'ta capacité','Plafond 2022':'le plafond 2022','Amende CRE':'l’amende CRE','Paiement des producteurs':'ton contrat producteurs','Ventes clients':'ta marge clients','Réserves achetées':'ton volume de réserve','Marge d’urgence':'ta marge d’urgence','Délestage':'le délestage'};
+function whyOf(v,ap,role){const d={};v.parts.forEach(([l,x])=>{let k=WL[l]||l;if(role==='S'&&l==='Day-ahead')k='ta couverture';const a=((ap&&ap.parts||[]).find(z=>z[0]===l)||[0,0])[1];d[k]=(d[k]||0)+x-a});
+ const e=Object.entries(d).sort((a,b)=>b[1]-a[1]),b=e[0]&&e[0][1]>=5000?e[0]:null,w=e.length&&e[e.length-1][1]<=-5000?e[e.length-1]:null;return[b,w]}
+
+/* ---------- transport ---------- */
+let peer=null,conns=[],hostConn=null,bc=null,queue=[],handler=()=>{},linkFn=null,hostRetry=0;
+const hostId=r=>'powerklock-grand-equilibre-'+r.toLowerCase();
+function setSt(cls,txt){const s=$('#st');s.className='st '+cls;s.innerHTML='<i></i>'+esc(txt)}
+function openBC(room){try{bc=new BroadcastChannel('ge-'+room);bc.onmessage=e=>handler(e.data)}catch(e){}}
+function hostConnect(room,onMsg){handler=onMsg;if(!bc)openBC(room);setSt('loc','Mode local');
+ if(typeof window.Peer!=='function'){const b=$('#netw');if(b)b.hidden=false;return}
+ try{peer=new Peer(hostId(room));peer.on('open',()=>{hostRetry=0;setSt('ok','En ligne · salle '+room)});
+  peer.on('connection',c=>{c.on('open',()=>{conns.push(c);onMsg({type:'hello'})});c.on('data',x=>onMsg(x,c));c.on('close',()=>{conns=conns.filter(y=>y!==c)});c.on('error',()=>{})});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){hostRetry++;setSt('','Reconnexion de la salle… ('+hostRetry+')');try{peer.destroy()}catch(x){}setTimeout(()=>hostConnect(room,onMsg),hostRetry<20?3000:10000)}else if(e.type!=='peer-unavailable')setSt('loc','Mode local (réseau indisponible) · nouvel essai');})}catch(e){}}
+function hsend(m){conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}});if(bc)bc.postMessage(m)}
+function playerConnect(room,onMsg0){let lastRx=Date.now(),lastTry=0,pc=null,tmr=null;const onMsg=x=>{lastRx=Date.now();onMsg0(x)};handler=onMsg;openBC(room);
+ if(typeof window.Peer!=='function'){setSt('loc','Mode local');return}
+ const mk=()=>{try{const pp=new Peer();peer=pp;pp.on('open',()=>{lastTry=0;linkFn()});peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{if(peer!==pp)return;if(e.type==='peer-unavailable'){setSt('','Salle introuvable, nouvel essai…');setTimeout(()=>linkFn(),3000)}else{setSt('','Connexion… ('+e.type+')');if(['network','server-error','socket-error','socket-closed'].includes(e.type))setTimeout(()=>{try{peer.destroy()}catch(x){}mk()},3000)}})}catch(e){}};
+ linkFn=(force)=>{if(!peer||peer.destroyed){mk();return}if(peer.disconnected){try{peer.reconnect()}catch(e){}return}if(hostConn&&hostConn.open&&(!force||Date.now()-lastRx<4000))return;const wait=8000-(Date.now()-lastTry);if(wait>0){if(!tmr)tmr=setTimeout(()=>{tmr=null;linkFn(force)},wait+50);return}lastTry=Date.now();
+  if(pc&&pc!==hostConn){try{pc.close()}catch(e){}}if(hostConn){try{hostConn.close()}catch(e){}hostConn=null}
+  const c=peer.connect(hostId(room),{reliable:true});pc=c;c.on('open',()=>{hostConn=c;setSt('ok','En ligne · salle '+room);queue.splice(0).forEach(m=>c.send(m));c.send({type:'hello'})});c.on('data',x=>onMsg(x));
+  c.on('close',()=>{if(hostConn===c)hostConn=null;setSt('','Reconnexion…');setTimeout(()=>linkFn(),2000)});c.on('error',()=>{})};
+ mk();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&linkFn&&Date.now()-lastRx>4000)linkFn(true)})}
+function psend(m){if(hostConn&&hostConn.open){try{hostConn.send(m)}catch(e){}}else if(typeof window.Peer==='function'&&m.type!=='hello'&&m.type!=='ping'){queue.push(m);if(queue.length>20)queue.shift()}if(bc)bc.postMessage(m)}
+let wl=null;async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('click',wake,{once:false});document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- sons (grand écran) ---------- */
+const AU={ctx:null,on:true};
+function snd(kind){if(!AU.on)return;try{AU.ctx=AU.ctx||new (window.AudioContext||window.webkitAudioContext)();const c=AU.ctx,t=c.currentTime;
+ const tone=(f,s0,du,type,vol,f2)=>{const o=c.createOscillator(),gn=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t+s0);if(f2)o.frequency.linearRampToValueAtTime(f2,t+s0+du);gn.gain.setValueAtTime(vol||.15,t+s0);gn.gain.exponentialRampToValueAtTime(.001,t+s0+du);o.connect(gn).connect(c.destination);o.start(t+s0);o.stop(t+s0+du+.05)};
+ if(kind==='tick')tone(880,0,.06,'square',.05);if(kind==='cash'){tone(1320,0,.08,'triangle',.12);tone(1760,.08,.12,'triangle',.12)}
+ if(kind==='gong'){tone(196,0,1.6,'sine',.3);tone(294,0,1.2,'sine',.15)}if(kind==='deal'){tone(523,0,.25,'triangle',.12);tone(659,.1,.25,'triangle',.12);tone(784,.2,.35,'triangle',.12)}
+ if(kind==='drum')for(let i=0;i<24;i++)tone(90+(i%2)*8,i*.07,.06,'triangle',.08+i*.004);
+ if(kind==='siren')for(let i=0;i<3;i++)tone(420,i*.5,.48,'sawtooth',.08,880);if(kind==='flip')tone(300,0,.2,'triangle',.1,600)}catch(e){}}
+
+/* ---------- graphiques ---------- */
+function nice(r){const e=10**Math.floor(Math.log10(r||1)),f=r/e;return(f<1.5?1:f<3?2:f<7?5:10)*e}
+function drawMO(svg,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const big=o.k==='a',bl=o.blocks.slice(0,o.n),m={l:big?60:46,r:12,t:20,b:big?34:28},nar=W<520,tot=Math.max(o.blocks.reduce((a,b)=>a+b.mw,0),o.D)*1.03,fs=big?18:13;
+ let hi=Math.max(150,o.done&&o.P<CAP?Math.abs(o.P)*1.35:0,...bl.filter(b=>!b.robot||b.q>0).map(b=>Math.min(b.bid,900)*1.12));const lo=Math.min(-30,...bl.map(b=>Math.max(-120,b.bid)-15));
+ const X=q=>m.l+q/tot*(W-m.l-m.r),Y=p=>m.t+(hi-Math.max(lo,Math.min(hi,p)))/(hi-lo)*(H-m.t-m.b);
+ let s=`<defs><pattern id="ht${o.k}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#0a1120" opacity=".45"/></pattern></defs>`;
+ const stp=nice((hi-lo)/(nar?4:6));for(let k=Math.ceil(lo/stp);k*stp<=hi;k++){const p=k*stp;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="#22324d" stroke-width="${p===0?2:1}"/><text x="${m.l-6}" y="${Y(p)+5}" text-anchor="end" style="font-size:${fs}px">${N(p)}</text>`}
+ s+=`<text x="${m.l}" y="${m.t-6}" style="font-size:${fs-3}px">€/MWh</text>`;
+ const xs=nice(tot/(nar?3:5));for(let q=xs;q<tot*.94;q+=xs)s+=`<text x="${X(q)}" y="${H-8}" text-anchor="middle" style="font-size:${fs}px">${N(q)} MW</text>`;
+ let x=0,mx=null;bl.forEach(b=>{const x0=X(x),x1=X(x+b.mw);x+=b.mw;const y0=Y(0),y1=Y(b.bid),top=Math.min(y0,y1),h=Math.max(3,Math.abs(y1-y0)),w=Math.max(1,x1-x0-1),off=o.done&&!(b.q>0);
+  s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="${TC[b.t]||'#888'}" opacity="${off?.25:b.robot?.55:1}"/>`;
+  if(!b.robot)s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="${b.me?`url(#ht${o.k})`:'none'}" stroke="${b.me?'#ffd23f':'#e9eef6'}" stroke-width="${b.me?3:1.5}" opacity="${off?.5:1}"/>`;
+  if(o.done&&b.id===o.marg)mx={x0,top,w,h};
+  if(b.bid>hi)s+=`<path d="M${(x0+x1)/2-5} ${m.t+9}l5-7 5 7" fill="none" stroke="#e9eef6" stroke-width="1.5"/>`;
+  const lab=b.robot?TN[b.t]:b.n;if(w>=(big?20:16)&&lab){const tx=(x0+x1)/2+(big?6:5),inside=h>(big?150:120)&&b.bid>0,ty=inside?top+h-8:Math.max(m.t+70,top-8);s+=`<text class="nm" transform="translate(${tx} ${ty}) rotate(-90)" style="font-size:${big?16:13}px;${b.robot?'fill:#c3cfdd;font-weight:600':''}">${esc(String(lab).slice(0,14))}</text>`}});
+ if(mx)s+=`<rect x="${mx.x0-3}" y="${mx.top-3}" width="${mx.w+6}" height="${mx.h+6}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 4"/>`;
+ if(o.D){const xd=X(o.D);s+=`<line x1="${xd}" x2="${xd}" y1="${m.t}" y2="${H-m.b}" stroke="#e9eef6" stroke-width="3"/><text x="${xd-6}" y="${m.t+16}" text-anchor="end" style="fill:#e9eef6;font-size:${fs}px">demande</text>`}
+ if(o.done&&o.P!=null){const yp=Y(o.P);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yp}" y2="${yp}" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="${X(Math.min(o.D,tot))}" cy="${yp}" r="8" fill="#ffd23f" stroke="#0a1120" stroke-width="2"/>`}
+ svg.innerHTML=s}
+function legend(blocks){const ts=[...new Set(blocks.map(b=>b.t))];return`<div class="legend">${ts.map(t=>`<span><i style="background:${TC[t]}"></i>${TN[t]}</span>`).join('')}<span><i style="background:none;outline:2px solid #e9eef6"></i>Joueurs</span><span><i style="background:none;outline:2px dashed #ffd23f"></i>Fixe le prix</span></div>`}
+function drawLive(svg,st){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const h=st.fph||[];if(!h.length){svg.innerHTML='';return}
+ const nw=nWin(st),m={l:54,r:64,t:16,b:30},per=(nw===1?T_WIN0:T_WIN)/1000+1,n=per*nw,ps=h.map(x=>x[1]),mx=Math.max(...ps)*1.15+5,mn=Math.min(...ps)*.85-5,X=i=>m.l+i*(W-m.l-m.r)/Math.max(1,n-1),Y=v=>m.t+(mx-v)/(mx-mn||1)*(H-m.t-m.b);
+ let s='';const stp=nice((mx-mn)/4||1);for(let k=Math.ceil(mn/stp);k*stp<=mx;k++){const v=k*stp;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#22324d"/><text x="${m.l-6}" y="${Y(v)+5}" text-anchor="end" style="font-size:16px">${N(v)}</text>`}
+ STEPS.slice(0,nw).forEach((l,i)=>{const x0=X(i*per);s+=`<line x1="${x0}" x2="${x0}" y1="${m.t}" y2="${H-m.b}" stroke="#22324d" stroke-dasharray="3 4"/><text x="${x0+6}" y="${H-8}" style="font-size:16px;${i===st.ts?'fill:#ffd23f':''}">${l}</text>`});
+ const pts=h.map(([k,v],j)=>{const i=k*per+h.slice(0,j).filter(x=>x[0]===k).length;return[X(i),Y(v)]});
+ s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linejoin="round"/>`;
+ const l=pts[pts.length-1];s+=`<circle cx="${l[0]}" cy="${l[1]}" r="7" fill="#ffd23f" stroke="#111c30" stroke-width="2"/><text x="${l[0]+10}" y="${l[1]+6}" style="fill:#ffd23f;font-weight:700;font-size:18px">${E(ps[ps.length-1])}</text>`;
+ svg.innerHTML=s}
+const STEPL={con:'Contrats',terme:'Terme',res:'Réserves',da:'Day-ahead',id:'Intraday',rt:'Temps réel',bilan:'Écarts & bilan'};
+const stepsOf=st=>['con','terme','res','da','id','rt','bilan'];
+const PMAP={con:'con',terme:'terme',res:'res',da:'da',spot:'da',id:'id',rt:'rt',bilan:'bilan'};
+const curStep=st=>stepsOf(st).indexOf(PMAP[st.phase]);
+const stepLbl=(st,s)=>s==='res'&&SC(st).cap&&!['con','terme'].includes(st.phase)?'Capacité + réserves':STEPL[s];
+function timeline(st){const steps=stepsOf(st),cur=curStep(st);return`<div class="tl">${steps.map((s,i)=>`<div class="${i<cur?'done':i===cur?'now':''}"><i>${i<cur?'✓':i+1}</i>${stepLbl(st,s)}</div>`).join('')}</div>`}
+function tlPhone(st){const steps=stepsOf(st),cur=curStep(st);
+ return`<div style="display:flex;gap:4px;margin-bottom:6px">${steps.map((x,i)=>`<i style="flex:1;height:5px;border-radius:3px;background:${i<cur?'var(--teal)':i===cur?'var(--acc)':'var(--ln)'}"></i>`).join('')}</div><div class="st" style="margin-bottom:10px">${isPractice(st)?'Tour de chauffe':'Manche '+mNum(st)+'/'+mTot(st)} · <b class="y">${cur<0?'Quiz':stepLbl(st,steps[cur])}</b>${st.phase==='terme'?' · '+STEPS[st.ts]:''}${st.paused?' · <b class="neg">PAUSE</b>':''}</div>`}
+const mNum=st=>st.mode==='F'?st.m:st.m+1,mTot=st=>st.mode==='F'?st.nm-1:st.nm;
+function ladder(r){const f=r.fend||[];return`<div class="ladder">${STEPS.map((l,i)=>f[i]!=null?`<div><small>${l} (clôture)</small><b>${E(f[i])}</b></div>`:'').join('')}<div><small>Day-ahead</small><b>${E(r.P)}</b></div><div><small>Intraday achat</small><b>${E(r.pB)}</b></div><div><small>Intraday vente</small><b>${E(r.pS)}</b></div><div><small>Réserve (€/MW)</small><b>${E(r.rc.price)}</b></div><div><small>Prix d’écart</small><b class="y">${E(r.pE)}</b></div></div>`}
+const ROLE={P:['Producteur','rP'],A:['Agrégateur','rA'],S:['Fournisseur','rS'],R:['RTE','rR']};
+function roleSeq(c){const cc={...c},seq=[];['R','P','S','A','P','S','A','P','S','P','P','P'].forEach(r=>{if(cc[r]>0){seq.push(r);cc[r]--}});return seq}
+const SCL=p=>p.role==='S'?140000:p.role==='R'?90000:p.role==='A'?30000:({nuc:80000,ccg:50000,hyd:50000,tac:25000}[p.pick]||50000);
+function roleOf(n){const R=n>=3?1:0,S=n>=9?3:n>=6?2:n>=2?1:0,A=n>=7?2:n>=4?1:0;let P=Math.max(0,n-R-S-A);return{R,S,A,P:Math.min(4,P)}}
+function itemOf(p){return p.role==='P'?PLANTS.find(x=>x.k===p.pick):p.role==='A'?AGGS.find(x=>x.k===p.pick):p.role==='S'?CLIENTS.find(x=>x.k===p.pick):null}
+const iconOf=p=>p.role==='R'?'rte':p.role==='S'?(p.pick||'res'):p.role==='A'?((AGGS.find(x=>x.k===p.pick)||{}).t||'win'):((PLANTS.find(x=>x.k===p.pick)||{}).t||'nuc');
+const LIST={P:PLANTS,A:AGGS,S:CLIENTS};
+const sellSide=r=>r==='P'||r==='A';
+const volOf=(st,p)=>{const s=SC(st);return p.role==='P'?pAvail(p.pick,s):p.role==='A'?aAvail(p,s).tot:cliVol(p,SC(st))};
+function needs(st){const ps=st.players.filter(p=>p.role&&(p.role==='R'||p.pick)),tr=ps.filter(p=>p.role!=='R');
+ switch(st.phase){case'quiz':return st.qz&&!st.qz.rev?ps.map(p=>['q',p.id]):[];case'con':return ps.filter(p=>p.role==='A'||p.role==='S').map(p=>['k',p.id]);case'terme':return st.otcw?[]:tr.map(p=>['t',p.id]);
+  case'res':return[...ps.filter(p=>p.role==='R').map(p=>['v',p.id]),...ps.filter(p=>p.role==='P').map(p=>['ro',p.id]),...(SC(st).cap?ps.filter(p=>p.role==='P').map(p=>['c',p.id]):[])];
+  case'da':return[...ps.filter(p=>p.role==='P'||p.role==='A').map(p=>['b',p.id]),...ps.filter(p=>p.role!=='P').map(p=>['g',p.id])];
+  case'id':return st.idc?[...tr.map(p=>['i',p.id]),...ps.filter(p=>p.role==='R').map(p=>['x',p.id])]:[];default:return[]}}
+function isDone(st,k,id){const d=st.d||{};if(k==='v')return d.v!=null;if(k==='x')return d.x!=null;if(k==='q')return!!(st.qz&&st.qz.a&&st.qz.a[id]);if(k==='t')return!!(d.tk&&d.tk[st.ts]&&d.tk[st.ts][id]!=null);
+ if(k==='k')return!!(st.k&&st.k[st.m]&&st.k[st.m][id]);return!!(d[k]&&d[k][id]!=null)}
+const blankD=()=>({tk:[{},{},{}],f:{},O:[],c:{},ro:{},v:null,b:{},g:{},i:{},x:null});
+const PHL={lobby:'Accueil',pick:'Choix des rôles',quiz:'Quiz',con:'Signature des contrats',terme:'Marché à terme',res:'Réserves',da:'Day-ahead',spot:'Résultat du day-ahead',id:'Intraday',rt:'Temps réel',bilan:'Bilan',end:'Podium'};
+
+/* ---------- écran animateur ---------- */
+function screen(){
+ document.body.classList.add('scr');
+ let st=ls.get('ge6');const A='ABCDEFGHJKLMNPQRSTUVWXYZ';
+ const fresh=()=>({v:6,ver:0,room:Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join(''),phase:'lobby',mode:'F',m:0,nm:4,order:[0,2,3,4],players:[],ts:0,d:blankD(),k:{},qz:null,qleft:0,fp:0,fph:[],fend:[],ev:[],mk:null,ex:null,idc:null,rtc:null,rtTarget:null,res:null,endsAt:0,paused:0,hist:[],used:[],ack:{},fz:null,ban:[],qn:1});
+ if(!st||st.v!==6)st=fresh();st.ack=st.ack||{};st.ban=st.ban||[];let ackDirty=false;
+ const link=location.origin+location.pathname+'?r='+st.room;let reveal=0,timer=null,lastAct=0,lastTickSec=-1,lastAdv=0,gmOn=false,flipped={},announced='';
+ const fl=o=>Object.fromEntries(Object.keys(o||{}).map(k=>[k,1]));
+ const pub=()=>{const hide=['res','da','id'].includes(st.phase);const d=hide?{...st.d,c:fl(st.d.c),ro:fl(st.d.ro),b:fl(st.d.b),g:fl(st.d.g)}:st.d;
+  const qz=st.qz&&!st.qz.rev?{...st.qz,a:fl(st.qz.a)}:st.qz;const hist=st.phase==='end'?st.hist:st.hist.map((h,i)=>i===st.m||!h?h:{prac:h.prac,P:h.P,short:h.short});return{type:'state',st:{...st,hist,ban:undefined,players:st.players.map(({tok,...p})=>p),d,qz,now:Date.now()}}};
+ const save=()=>{ackDirty=false;st.ver++;ls.set('ge6',st);hsend(pub())};
+ const evt=t=>{st.ev.unshift(t);st.ev=st.ev.slice(0,6)};
+ $('#app').innerHTML=`<div class="screen"><section class="card stage" id="stage"></section><aside><div class="card"><div class="joinbox"><div id="qr"></div><div><div class="st">Rejoins sur ton portable</div><div class="code">${st.room}</div><div class="link">${esc(link)}</div></div></div></div>
+ <div class="card" id="side"><div class="timer" id="tbox"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="29" fill="none" stroke="#22324d" stroke-width="7"/><circle id="tr" cx="35" cy="35" r="29" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" transform="rotate(-90 35 35)" stroke-dasharray="182"/></svg><div><div class="st" id="tlab">Temps restant</div><div class="mid y" id="tt"></div></div></div><div id="plist"></div></div>
+ <div class="card"><button class="btn main" id="next" type="button"></button><div class="row"><button class="btn sm" id="pause" type="button">Pause</button><button class="btn sm" id="plus" type="button">+15 s</button></div><div class="row"><button class="btn sm" id="bot" type="button">+ Joueur robot</button><button class="btn sm" id="snd" type="button">Son : oui</button><button class="btn sm" id="gm" type="button">Coulisses</button></div></div>
+ <div class="card" id="gmv" hidden></div></aside></div><div id="live" class="sr" aria-live="polite"></div>`;
+ try{new QRCode($('#qr'),{text:link,width:128,height:128,colorDark:'#0a1120',colorLight:'#ffffff'})}catch(e){$('#qr').hidden=true}
+ const name=id=>esc((st.players.find(p=>p.id===id)||{name:'?'}).name);
+ const chipsFor=()=>{const seen=new Set();return`<div class="chips">${needs(st).filter(([k,id])=>{if(seen.has(id))return false;seen.add(id);return true}).map(([kk,id])=>{const p=st.players.find(x=>x.id===id),ok=needs(st).filter(x=>x[1]===id).every(([k])=>isDone(st,k,id));return`<span class="chip ${ok?'done':''}"><span class="tag ${ROLE[p.role][1]}">${ROLE[p.role][0][0]}</span>${esc(p.name)}${ok?' ✓':''}</span>`}).join('')}</div>`};
+ function card(kind,ck,label){const c=ck&&CARDS[ck],key=kind+st.m+(ck||''),on=c&&flipped[key];return`<div class="flip"><div class="ac ${on?'on':''}" data-flip="${c&&!on?key:''}"><div class="back">${ico(kind==='id'?'meteo':'alert','width="72" height="72"')}<b>${esc(label)}</b><p class="mut">${st.players.some(p=>p.role==='R'&&!p.bot)?'RTE tire la carte sur son portable':'Carte à tirer'}</p></div><div class="front">${ico(kind==='id'?'meteo':'alert','width="56" height="56"')}<div class="k">${kind==='id'?'Nouvelle prévision':'Incident en temps réel'}</div><h4>${c?esc(c.n):''}</h4><p>${c?esc(c.e):''}</p></div></div></div>`}
+ const sayBox=(k,extra)=>`<div class="say">${SAY[k]||''}${extra||''}${isPractice(st)&&TIP[k]?`<br><span class="tip">${TIP[k]}</span>`:''}</div>`;
+ function stage(){const el=$('#stage'),banner=`<div class="netw" id="netw" ${typeof window.Peer==='function'?'hidden':''}>Connexion réseau indisponible : la bibliothèque PeerJS n’a pas chargé. Seuls les onglets de ce navigateur peuvent jouer. Vérifie le fichier vendor/peerjs.min.js ou le réseau.</div>`;
+  if(st.phase==='lobby'){el.innerHTML=banner+`<h2>Qui veut tenir le réseau ?</h2><p class="mut">Scanne le QR code, entre ton prénom. De 4 à 10 joueurs, des robots complètent si besoin.</p>
+   <div class="row" style="max-width:640px"><div class="seg" style="flex:1"><button type="button" data-mode="F" aria-pressed="${st.mode==='F'&&st.nm===4}">Formation · 4 manches · 30 min</button><button type="button" data-mode="FS" aria-pressed="${st.mode==='F'&&st.nm===3}">Formation courte · 3 manches</button><button type="button" data-mode="L3" aria-pressed="${st.mode==='L'&&st.nm===3}">Libre · 3 manches</button><button type="button" data-mode="L5" aria-pressed="${st.mode==='L'&&st.nm===5}">Libre · 5 manches</button></div></div>
+   <p class="hint">${st.mode==='F'?'Formation : un tour de chauffe guidé puis 3 manches aux cartes choisies pour faire vivre tous les cas de marché. Quiz de 4 questions à la fin. La Formation courte (printemps et crise) convient quand plusieurs joueurs partagent un appareil.':'Libre : cartes tirées au hasard, quiz à chaque manche. Pour rejouer après une formation.'}</p>
+   <div class="lobby">${st.players.map(p=>`<span class="chip pop">${esc(p.name)}</span>`).join('')||'<span class="mut">En attente des joueurs…</span>'}</div>
+   <div class="say">Vous êtes le système électrique. Des <b>producteurs</b> et des <b>agrégateurs</b> vendent, des <b>fournisseurs</b> achètent pour leurs clients, et <b>RTE</b> garde l’équilibre à chaque seconde.</div>`;return}
+  if(st.phase==='pick'){el.innerHTML=banner+`<h2>Choisissez votre rôle</h2><p class="mut">Touchez « Donner RTE » pour confier RTE à quelqu’un d’autre.</p><div class="cols">${['P','A','S','R'].filter(r=>st.players.some(p=>p.role===r)).map(r=>`<div><h3><span class="tag ${ROLE[r][1]}">${ROLE[r][0]}</span></h3>${st.players.filter(p=>p.role===r).map(p=>{const it=itemOf(p);
+   return`<div class="award">${ico(p.pick||r==='R'?iconOf(p):'alert')}<div style="flex:1"><b>${esc(p.name)}</b><span class="mut">${r==='R'?'Gestionnaire du réseau':it?esc(it.n):'choisit…'}</span></div>${r!=='R'?`<button class="btn sm" data-rte="${esc(p.id)}" type="button">Donner RTE</button>`:''}</div>`}).join('')}</div>`).join('')}</div>
+   ${st.players.some(p=>!p.role)?`<p class="mut">Spectateurs : ${st.players.filter(p=>!p.role).map(p=>esc(p.name)).join(', ')}</p>`:''}
+   <div class="say"><b>Producteurs</b> : grosses centrales pilotables. <b>Agrégateurs</b> : ils achètent la production de petits parcs éoliens ou solaires et la revendent. <b>Fournisseurs</b> : ils achètent pour leurs clients. <b>RTE</b> : il garde l’équilibre.</div>`;return}
+  if(st.phase==='quiz'){const q=QUIZ[st.qz.i],rev=st.qz.rev,ok=rev?Object.entries(st.qz.a).filter(([id,v])=>v[0]===q.c).sort((a,b)=>a[1][1]-b[1][1]):[];
+   el.innerHTML=banner+`<h2>${st.mode==='F'?'Quiz final · question '+((st.qn||4)-st.qleft+1)+'/'+(st.qn||4):'Quiz flash'}</h2><div class="quiz"><h3 class="qq">${esc(q.q)}</h3><div class="qa">${q.a.map((a,i)=>`<div class="${rev?(i===q.c?'ok':'ko'):''}"><b>${'ABCD'[i]}</b>${esc(a)}</div>`).join('')}</div>
+   ${rev?`<p class="say t" style="margin-top:10px">${esc(q.x)} ${ok.length?`Bravo ${ok.map(([id])=>name(id)).join(', ')} ! Le plus rapide : <b>${name(ok[0][0])}</b>.`:'Personne n’a trouvé.'}</p>`:chipsFor()}</div>`;return}
+  if(st.phase==='end'){const aw=awards(st),fr=st.players.filter(p=>p.role).sort((a,b)=>(b.sc||0)-(a.sc||0));el.innerHTML=banner+`<h2>Podium</h2><div class="scroll"><table><tr><th>#</th><th class="w">Joueur</th><th class="w">Rôle</th><th>Points</th><th>Talent</th><th>Résultat</th><th>Quiz</th></tr>${fr.map((p,i)=>`<tr><td>${i+1}</td><td class="w">${esc(p.name)}</td><td class="w"><span class="tag ${ROLE[p.role][1]}">${ROLE[p.role][0]}</span></td><td><b>${p.sc||0}</b></td><td class="${(p.tal||0)<0?'neg':'pos'}">${KE(p.tal||0,1)}</td><td class="${(p.tot||0)<0?'neg':'pos'}">${KE(p.tot||0)}</td><td>${p.qz||0}</td></tr>`).join('')}</table></div><div class="cols" style="margin-top:12px">${aw.map(a=>`<div class="award pop">${ico(a.i)}<div><span class="mut">${esc(a.t)}</span><b>${name(a.id)}</b><span class="mut">${esc(a.d)}</span></div></div>`).join('')}</div>
+   <div class="say">À retenir : le <b>terme</b> fixe un prix et protège ; le <b>day-ahead</b> paie tout le monde au prix de la dernière centrale ; l’<b>intraday</b> corrige ; les <b>réserves</b> bouchent le trou et leur prix fixe celui des <b>écarts</b> ; la <b>capacité</b> paie la disponibilité. Pour aller plus loin : les <b>garanties d’origine</b> (la preuve d’une électricité verte, vendue à part) et les <b>PPA</b> (contrats de long terme entre un producteur et un client) prolongent le terme et l’agrégation.</div>`;return}
+  const sc=SC(st),dateLbl=st.phase==='con'||st.phase==='terme'||st.phase==='res'?`Livraison : ${sc.date}`:`${sc.n} · ${sc.date}`,head=banner+`<h2>${isPractice(st)?'Tour de chauffe':'Manche '+mNum(st)+'/'+mTot(st)} · ${esc(dateLbl)}</h2>${timeline(st)}${st.paused?'<div class="pausebar">PAUSE</div>':''}`;
+  if(st.phase==='con'){const pa=path(st),c=sc.casc[0];el.innerHTML=head+`<div class="stats"><div><small>Prix Calendaire aujourd’hui</small><b class="y">${E(pa[0])}</b></div><div><small>Gaz aujourd’hui</small><b>${c[3]||sc.gas} €/MWh</b></div><div style="grid-column:span 2"><small>Actualité</small><b style="font-size:17px;font-family:Inter;white-space:normal">${esc(c[1])}</b></div></div>
+   <div class="cols" style="margin-top:12px">${st.players.filter(p=>p.role==='A'||p.role==='S').map(p=>{const ch=st.k[st.m]&&st.k[st.m][p.id];const o=p.role==='A'?aoffOf(p):smarOf(p);return`<div class="award">${ico(iconOf(p))}<div><b>${esc(p.name)}</b><span class="mut">${ch?esc(o.n):'réfléchit…'}</span></div></div>`}).join('')}</div>${sayBox('con')}`;return}
+  if(st.phase==='terme'){const c=sc.casc[st.ts],up=st.fph.length>1&&st.fph[st.fph.length-1][1]>=st.fph[st.fph.length-2][1];
+   el.innerHTML=head+`<div class="live"><div><div class="mini" style="margin:0">${ico(c[2]==='rumeur'?'alert':'meteo')}<div><small style="color:#6b778a">Produit ${STEPS[st.ts]}${c[2]==='rumeur'?' · rumeur':''}</small><b>${esc(c[1])}</b></div></div>
+   <div class="res"><div class="st">Prix ${STEPS[st.ts]} en direct</div><div class="big y" id="lp">${E(st.fp)}</div><div class="mid ${up?'neg':'pos'}" id="la">${up?'▲':'▼'}</div></div>
+   <div class="tick">${st.ev.map(e=>`<div>${e}</div>`).join('')||'<div class="mut">Les ordres apparaissent ici.</div>'}</div></div><div class="fig" style="min-height:320px"><svg id="fw"></svg></div></div>
+   ${st.otcw?'<div class="say t"><b>Fenêtre gré à gré (OTC)</b> : le marché organisé est fermé. Négociez directement entre joueurs, un vendeur avec un acheteur, à un prix libre (à 30 % près du dernier prix). Pas de chambre de compensation : on fait confiance à sa contrepartie.</div>':chipsFor()+sayBox('terme')}`;drawLive($('#fw'),st);return}
+  if(st.phase==='res'){const rc=st.d.v!=null?resClear(st):null;el.innerHTML=head+`<div class="stats"><div><small>Volume demandé par RTE</small><b class="y">${st.d.v!=null?N(st.d.v)+' MW':'…'}</b></div><div><small>Offres de réserve reçues</small><b>${Object.keys(st.d.ro).length}</b></div>${sc.cap?`<div><small>Prix de la capacité</small><b>${CAPP} €/MW</b></div><div><small>Pénalité si absent</small><b>${CAPP*PENC} €/MW</b></div>`:''}</div>${chipsFor()}${sayBox('res',sc.cap?'<br>'+SAY.cap:'')}`;return}
+  if(st.phase==='da'){const rc=resClear(st);el.innerHTML=head+`<div class="stats"><div><small>Vent prévu</small><b>${Math.round(sc.wind*100)} %</b></div><div><small>Soleil prévu</small><b>${Math.round(sc.sun*100)} %</b></div><div><small>Gaz</small><b>${sc.gas} €/MWh</b></div><div><small>Clôture du Mois</small><b>${E(st.fend[2]??path(st)[2])}</b></div><div style="grid-column:span 2"><small>Réserves retenues par RTE</small><b>${N(rc.got)} MW à ${E(rc.price)}/MW</b></div></div>${(()=>{const nb=needs(st).filter(x=>x[0]==='b'),ok=nb.filter(([k,id])=>isDone(st,k,id)).length;return`<div class="res" style="margin:18px 0"><div class="st">Offres reçues</div><div class="big y">${ok} / ${nb.length}</div><p class="mut" style="font-size:18px">Les offres restent secrètes jusqu’à la clôture. Pariez sur le prix : au-dessus ou en dessous du Mois ?</p></div>`})()}${chipsFor()}${sayBox('da')}`;return}
+  if(st.phase==='spot'){const mk=st.mk,mg=mk.order.find(o=>o.id===mk.marg),done=reveal>=mk.order.length;
+   el.innerHTML=head+`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end"><p class="mut" style="margin:0;font-size:18px">Les offres sont classées de la moins chère à la plus chère.</p><div style="text-align:right"><div class="st">Prix day-ahead</div><div class="big y">${done?E(mk.P):'…'}</div></div></div><div class="fig"><svg id="mo"></svg></div>${legend(mk.order)}
+   ${done?`<div class="say"><span class="who">C’est <b>${esc(mg?(mg.robot?TN[mg.t]+' (reste du marché)':mg.n):'le plafond')}</b> qui fixe le prix.</span> Toutes les centrales à gauche de la demande touchent ${E(mk.P)}/MWh, quel que soit leur prix d’offre.${mk.P<0?' Prix <b>négatif</b> : produire coûte de l’argent !':''}</div>`:''}`;
+   drawMO($('#mo'),{blocks:st.mk.order,n:reveal,D:mk.D,P:mk.P,done,k:'a',marg:mk.marg});return}
+  if(st.phase==='id'){const ex=st.ex;el.innerHTML=head+card('id',st.idc,'Nouvelle prévision')+(ex?`<div class="stats"><div><small>Le système s’annonce</small><b class="${ex.X<0?'neg':'pos'}">${ex.X<0?'court':ex.X>0?'long':'équilibré'} ${ex.X?N(Math.abs(ex.X))+' MW':''}</b></div><div><small>Acheter en intraday</small><b>${E(ex.pB)}</b></div><div><small>Vendre en intraday</small><b>${E(ex.pS)}</b></div>${st.d.x?'<div><small>RTE</small><b class="y">+200 MW de marge</b></div>':''}</div>${chipsFor()}`:'')+sayBox('id');flipCards();return}
+  if(st.phase==='rt'){const outs=st.outs?Object.entries(st.outs).map(([id,mw])=>`${name(id)} (${N(mw)} MW)`).join(', '):'',r=st.res,tot=r?Object.values(r.rc.acc).reduce((a,v)=>a+v,0)+Object.values(r.rc.rob).reduce((a,v)=>a+v,0)+(st.d.x?200:0):0;el.innerHTML=head+card('rt',st.rtc,'Incident ?')+(r?`<div class="stats"><div><small>Le système est</small><b class="${r.X<0?'neg':'pos'}">${r.X<0?'court':'long'} de ${N(Math.abs(r.X))} MW</b></div><div><small>Réserves disponibles</small><b>${N(tot)} MW</b></div><div><small>Prix d’écart</small><b class="y">${E(r.pE)}</b></div></div>
+   ${r.X<0?`<div class="gauge"><i style="width:${Math.min(100,tot/Math.max(1,-r.X)*100)}%;background:${r.short?'var(--neg)':'var(--teal)'}"></i><span>${r.short?`Il manque ${N(r.short)} MW : délestage !`:`Réserves activées jusqu’à « ${esc(r.margRes||'')} ». Lumière allumée.`}</span></div>`:''}
+   ${outs?`<div class="say">Pannes constatées le jour de pointe : ${outs}. Les centrales certifiées paient la pénalité de capacité.</div>`:''}<div class="say t">${r.X<0?`Il manque de l’électricité : RTE active les réserves, de la moins chère à la plus chère. Le prix d’écart vaut <b>${E(r.pE)}</b> : il est tiré du coût des réserves activées${r.short?' (plafond de crise : délestage)':''}. En France, c’est un prix moyen pondéré des activations, ajusté d’un coefficient ; ici on simplifie avec la dernière réserve activée. Les joueurs <b>courts</b> paient ce prix, les <b>longs</b> le touchent.`:r.X>0?`Trop d’électricité : RTE baisse des centrales. Le prix d’écart tombe à <b>${E(r.pE)}</b>. Ceux qui ont trop produit revendent pour presque rien.`:'Système équilibré : le prix d’écart vaut le day-ahead.'}</div>`:sayBox('rt'));flipCards();return}
+  if(st.phase==='bilan'){const h=st.hist[st.m],prac=isPractice(st);
+   const rows=st.players.filter(p=>h.per[p.id]).sort((a,b)=>(b.sc||0)-(a.sc||0)),prev=st.prevRank||{};
+   const rank=`<div class="scroll"><table><tr><th>#</th><th class="w">Joueur</th><th class="w">Rôle</th><th>Gain de la manche</th><th>Talent manche</th><th class="w">Clé de la manche</th><th>Points manche</th><th>Points total</th></tr>${rows.map((p,i)=>{const v=h.per[p.id],tm=h.tal[p.id]||0,sm=(h.scm||{})[p.id]||0,mv=prev[p.id]!=null?prev[p.id]-i:0;return`<tr><td>${i+1}${mv>0?' <span class="pos">▲</span>':mv<0?' <span class="neg">▼</span>':''}</td><td class="w">${esc(p.name)}</td><td class="w"><span class="tag ${ROLE[p.role][1]}">${ROLE[p.role][0]}</span></td><td class="${v.net<0?'neg':'pos'}">${KE(v.net,1)}</td><td class="${tm<0?'neg':'pos'}">${KE(tm,1)}</td><td class="w" style="font-size:15px">${whyTxt((h.why||{})[p.id])}</td><td class="${sm<0?'neg':'pos'}">${sm>0?'+':''}${sm}</td><td><b>${p.sc||0} pts</b></td></tr>`}).join('')}</table></div>`;
+   const labs=[];Object.values(h.per).forEach(v=>v.parts.forEach(([l,x])=>{if(Math.abs(x)>=50&&!labs.includes(l))labs.push(l)}));
+   const dec=`<details class="dec"><summary>Décryptage : d’où viennent les gains et les pertes</summary><div class="scroll"><table><tr><th class="w">Joueur</th>${labs.map(l=>`<th>${esc(l)}</th>`).join('')}<th>Total</th></tr>${st.players.filter(p=>h.per[p.id]).map(p=>{const v=h.per[p.id];return`<tr><td class="w"><span class="tag ${ROLE[p.role][1]}">${ROLE[p.role][0][0]}</span> ${esc(p.name)}</td>${labs.map(l=>{const x=(v.parts.find(z=>z[0]===l)||[0,0])[1];return`<td class="${x<0?'neg':x>0?'pos':''}">${Math.abs(x)>=50?KE(x,1):''}</td>`}).join('')}<td><b>${KE(v.net,1)}</b></td></tr>`}).join('')}</table></div></details>`;
+   const cal=h.cal??(h.fend[0]??h.F),capt=sc.neg?aggs(st).map(p=>{const v=h.per[p.id];return v&&v.q>0?`<b>Prix capté</b> : <b>${esc(p.name)}</b> a vendu à ${E(h.P)}/MWh alors que le Calendaire valait ${E(cal)}/MWh à l’ouverture, soit ${E(h.P-cal)}/MWh d’écart.`:''}).filter(Boolean).join(' '):'';
+   el.innerHTML=head+ladder(h)+(prac?'<div class="say t"><b>Tour de chauffe</b> : cette manche ne compte pas. Le « talent » compare votre résultat à celui d’un pilote automatique qui offre au coût sans se couvrir. Les <b>points</b> ramènent ce talent à la taille de chaque rôle (environ 100 points pour une très bonne manche, 150 au plus par manche) : c’est eux qui font le classement.</div>':'')+`<h3>Classement général (points = talent ramené à la taille du rôle)</h3>`+rank+`<div class="say">${sc.les}${capt?'<br>'+capt:''}${sc.plaf?'<br>Plafond appliqué : les revenus réalisés du nucléaire et des renouvelables au-delà de 180 €/MWh sont reversés. Les ventes à terme sous le plafond sont protégées.':''}</div>`+dec}}
+ function flipCards(){document.querySelectorAll('[data-flip]').forEach(e=>{const k=e.dataset.flip;if(!k)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.classList.add('on');flipped[k]=1}))})}
+ function label(){if(st.phase==='lobby')return'Distribuer les rôles';if(st.phase==='pick')return st.mode==='F'?'Lancer le tour de chauffe':'Lancer la manche 1';switch(st.phase){case'quiz':return st.qz.rev?(st.qleft>1?'Question suivante':st.mode==='F'?'Podium final':'Signer les contrats'):'Révéler la réponse';
+  case'con':return'Ouvrir le marché à terme';case'terme':return st.ts<nWin(st)-1?'Clôturer le '+STEPS[st.ts].toLowerCase():isPractice(st)&&!st.otcw?'Ouvrir la fenêtre gré à gré':'Passer aux réserves';case'res':return'Ouvrir le day-ahead';case'da':return'Clôturer et fixer le prix';case'spot':return'Passer à l’intraday';
+  case'id':return st.idc?'Passer au temps réel':'Publier la prévision pour RTE';case'rt':return st.rtc?'Voir les écarts et le bilan':'Tirer l’incident pour RTE';case'bilan':return st.m<st.nm-1?'Manche suivante':st.mode==='F'?'Quiz final':'Podium final';case'end':return'Rejouer avec les mêmes joueurs'}}
+ const TM=()=>({quiz:T_Q,con:T_CON,terme:st.otcw?T_OTC:isPractice(st)?T_WIN0:T_WIN,res:T_RES,da:st.m<=1?T_DA1:T_DA,id:T_ID})[st.phase];
+ function side(){const T=TM(),timed=T&&(st.endsAt||st.paused);$('#tbox').style.visibility=timed?'visible':'hidden';
+  $('#plist').innerHTML=`<h3 style="margin-top:0">${st.players.length} joueur${st.players.length>1?'s':''}</h3><div class="chips">${st.players.map(p=>`<span class="chip">${p.role?`<span class="tag ${ROLE[p.role][1]}">${ROLE[p.role][0][0]}</span>`:''}${esc(p.name)}${p.bot?' <span class="mut">(robot)</span>':''}</span>`).join('')}</div>`;
+  $('#next').textContent=label();$('#next').disabled=(st.phase==='lobby'&&!st.players.length)||(st.phase==='spot'&&reveal<st.mk.order.length);$('#snd').textContent='Son : '+(AU.on?'oui':'non');
+  $('#pause').textContent=st.paused?'Reprendre':'Pause';$('#pause').disabled=!timed;$('#plus').disabled=!timed||st.paused}
+ function gmView(){const el=$('#gmv');el.hidden=!gmOn;if(!gmOn)return;let h='<h3 style="margin-top:0">Coulisses</h3><p class="hint">Visible par tous si l’écran est projeté.</p>';
+  if(!['lobby','pick','end','quiz'].includes(st.phase)){h+='<div class="scroll"><table><tr><th class="w">Joueur</th><th>Terme</th><th>Réserve</th><th>DA</th><th>ID</th></tr>'+st.players.filter(p=>p.role&&p.role!=='R').map(p=>{const hc=hcost(st,p.id),b=st.d.b[p.id],ro=st.d.ro[p.id];
+   return`<tr><td class="w">${esc(p.name)}</td><td>${hc.h} %${hc.h?' à '+E(hc.avg):''}</td><td>${ro&&ro.on?E(ro.p)+'/MW':'–'}</td><td>${b?(b.bid!=null?E(b.bid):b.cut?'coupe':'tout'):'–'}</td><td>${st.d.i[p.id]==null?'–':st.d.i[p.id]?'corrigé':'exposé'}</td></tr>`}).join('')+'</table></div>'+
+   `<p class="hint">RTE : ${st.d.v!=null?N(st.d.v)+' MW':'–'}${st.d.x?' · +200 MW':''} · OTC : ${(st.d.O||[]).filter(o=>o.stt==='ok').map(o=>`${name(o.s)}→${name(o.b)} ${o.mw} MW à ${E(o.price)}`).join(', ')||'aucun'}</p>`}
+  h+=`<h3>Joueurs</h3>${st.players.map(p=>`<div class="row" style="align-items:center;margin-top:6px"><span style="flex:1">${esc(p.name)}${p.bot?' (robot)':''}</span><button class="btn sm" data-del="${esc(p.id)}" type="button">${st.phase==='lobby'?'Retirer':'Passer en robot'}</button></div>`).join('')}
+  <div class="row"><button class="btn sm" id="reset" type="button" style="border-color:var(--neg);color:var(--neg)">Nouvelle salle (efface tout)</button></div>`;el.innerHTML=h}
+ function announce(){const l=PHL[st.phase]||'';if(l!==announced){announced=l;$('#live').textContent=l}}
+ function render(){stage();side();gmView();announce();tick(true)}
+ function tick(only){const T=TM();if(!T||!st.endsAt||st.paused){if(st.paused){$('#tt').textContent=Math.ceil(st.paused/1000)+' s';$('#tlab').textContent='En pause'}return}const left=Math.max(0,st.endsAt-Date.now()),tt=$('#tt'),tr=$('#tr');$('#tlab').textContent='Temps restant';
+  tt.textContent=Math.ceil(left/1000)+' s';tr.setAttribute('stroke-dashoffset',182*(1-Math.min(1,left/(T*TMF()))));if(only)return;
+  const sec=Math.ceil(left/1000);if(sec<=5&&sec>0&&sec!==lastTickSec){lastTickSec=sec;snd('tick')}
+  if(st.phase==='id'&&Date.now()-(st.idAt||0)<T_ID_MIN)return;
+  const nd=needs(st);if(left<=0||(nd.length&&nd.every(([k,id])=>isDone(st,k,id))&&Date.now()-lastAct>1200))advance(true)}
+ setInterval(()=>tick(false),250);setInterval(()=>hsend({type:'hb',ver:st.ver,now:Date.now(),paused:st.paused}),2000);
+ setInterval(()=>{if(st.phase!=='terme'||!st.endsAt||st.paused||st.otcw)return;const pa=path(st),k=st.ts,tgt=k<2?pa[k]+(pa[k+1]-pa[k])*.6:pa[k]*1.02;
+  st.fp=Math.max(-50,Math.round(st.fp+(tgt-st.fp)*.12+Math.max(3,Math.abs(st.fp))*(Math.random()-.5)*.03));st.fph.push([k,st.fp]);
+  hsend({type:'tick',fp:st.fp,ts:k});const lp=$('#lp');if(lp){const prev=st.fph.length>1?st.fph[st.fph.length-2][1]:st.fp;lp.textContent=E(st.fp);const la=$('#la');la.textContent=st.fp>=prev?'▲':'▼';la.className='mid '+(st.fp>=prev?'neg':'pos')}
+  const fw=$('#fw');if(fw)drawLive(fw,st);bots('live')},1000);
+ const TMF=()=>{const c={};st.players.forEach(p=>{if(p.role&&p.dev&&!p.bot)c[p.dev]=(c[p.dev]||0)+1});const mx=Math.max(1,...Object.values(c));return 1+.6*(mx-1)};
+ const start=ms=>{ms=Math.round(ms*TMF());st.endsAt=Date.now()+ms;st.paused=0;lastAct=Date.now();lastTickSec=-1};
+ function freeze(){st.fz=null;const s2=clone(st);s2.players.forEach(p=>{if(p.role==='S')p.sm='mid';if(p.role==='A')p.ao='idx'});const D=demand(s2).D;s2.fz={D};st.fz={D,pa:path(s2)}}
+ function openWin(k){st.ts=k;st.fp=path(st)[k];st.fph.push([k,st.fp]);start(isPractice(st)?T_WIN0:T_WIN);snd('flip')}
+ function bots(mode){const sc=SC(st);st.players.filter(p=>p.bot&&p.role).forEach(p=>{
+  if(mode==='live'){if(st.phase==='terme'&&p.role!=='R'&&st.d.tk[st.ts][p.id]==null&&Math.random()<.15)fix(p,hpos(st,p.id)>=100?0:[30,40,50][Math.floor(Math.random()*3)]);return}
+  if(st.phase==='quiz'&&st.qz&&!st.qz.rev)setTimeout(()=>{if(st.phase==='quiz'&&st.qz&&!st.qz.rev&&!st.qz.a[p.id]){st.qz.a[p.id]=[Math.random()<.6?QUIZ[st.qz.i].c:Math.floor(Math.random()*4),Date.now()-st.qz.t0];save();render()}},2000+Math.random()*5000);
+  if(st.phase==='con'){st.k[st.m]=st.k[st.m]||{};if(p.role==='A'){p.ao=['hi','lo','idx'][Math.floor(Math.random()*3)];st.k[st.m][p.id]=1}if(p.role==='S'){p.sm=['hi','mid','lo'][Math.floor(Math.random()*3)];st.k[st.m][p.id]=1}}
+  if(st.phase==='res'&&p.role==='P'){st.d.ro[p.id]={on:Math.random()<.5,p:[20,50,90][Math.floor(Math.random()*3)]};if(sc.cap)st.d.c[p.id]=Math.random()<.6}
+  if(st.phase==='res'&&p.role==='R')st.d.v=400;
+  if(st.phase==='da'&&p.role==='P'){const c=pCost(p.pick,sc,st);st.d.b[p.id]={bid:Math.round(c*(1+Math.random()*.2))}}
+  if(st.phase==='da'&&p.role==='A')st.d.b[p.id]={cut:Math.random()<.5};
+  if(st.phase==='da'&&p.role!=='P')st.d.g[p.id]=(st.fend[2]??path(st)[2])+Math.round((Math.random()-.5)*30);
+  if(st.phase==='id'&&st.idc&&p.role!=='R')st.d.i[p.id]=Math.random()<.6;
+  if(st.phase==='id'&&st.idc&&p.role==='R')st.d.x=Math.random()<.4});
+  const rp=st.players.find(p=>p.role==='R');if(mode!=='live'&&rp&&rp.bot){if(st.phase==='id'&&!st.idc)setTimeout(()=>drawId(),1500);if(st.phase==='rt'&&!st.rtc)setTimeout(()=>drawRt(),1500)}}
+ function fix(p,tranche){if(st.phase!=='terme'||st.otcw||st.d.tk[st.ts][p.id]!=null)return;const cur=hpos(st,p.id),nh=Math.max(0,Math.min(200,cur+tranche)),f=nh-cur;
+  st.d.tk[st.ts][p.id]=1;lastAct=Date.now();if(f){(st.d.f[p.id]=st.d.f[p.id]||[]).push([st.ts,f,st.fp]);evt(`<b>${esc(p.name)}</b> ${f>0===sellSide(p.role)?'vend':'achète'} ${Math.abs(f)} % à <b class="y">${E(st.fp)}</b>`);snd('cash')}save();render()}
+ function drawId(ck){if(st.phase!=='id'||st.idc)return;const sc=SC(st),deck=sc.id;st.idc=st.mode==='F'?sc.sid:deck.includes(ck)?ck:deck[Math.floor(Math.random()*deck.length)];st.ex=expected(st,st.idc);st.idAt=Date.now();
+  st.players.forEach(p=>{if(p.role&&p.role!=='R'&&p.pick&&!(st.ex.per[p.id]))st.d.i[p.id]=false});start(T_ID);snd('flip');bots();save();render()}
+ function drawRt(ck){if(st.phase!=='rt'||st.rtc)return;const sc=SC(st),deck=sc.rt;st.rtc=st.mode==='F'?sc.srt:deck.includes(ck)?ck:deck[Math.floor(Math.random()*deck.length)];
+  const nucP=st.mk.order.find(o=>!o.robot&&o.q>0&&st.players.some(p=>p.id===o.id&&p.pick==='nuc'));st.outs=null;if(sc.cap&&st.mode==='L'){const o={};prods(st).forEach(p=>{if(Math.random()<.2)o[p.id]=Math.round(pAvail(p.pick,sc)*.5)});if(Object.keys(o).length)st.outs=o}
+  st.rtTarget=CARDS[st.rtc].trip?(nucP&&(st.mode==='F'||Math.random()<.5)?nucP.id:'robot'):null;
+  st.res=settle(st);const prac=isPractice(st),tal={},scm={},why={};st.prevRank={};st.players.filter(p=>st.res.per[p.id]).sort((a,b)=>(b.sc||0)-(a.sc||0)).forEach((p,i)=>st.prevRank[p.id]=i);
+  Object.entries(st.res.per).forEach(([id,v])=>{const p=st.players.find(x=>x.id===id);if(!p)return;const ap=autopilot(st,id,1);tal[id]=Math.round(v.net-(ap?ap.net:0));why[id]=whyOf(v,ap,p.role);scm[id]=Math.max(-150,Math.min(150,Math.round(100*tal[id]/SCL(p))));if(!prac){p.tot=(p.tot||0)+v.net;p.tal=(p.tal||0)+tal[id];p.sc=(p.sc||0)+scm[id]}});
+  const gs=Object.entries(st.d.g).map(([id,v])=>[id,Math.abs(v-st.mk.P)]).sort((a,b)=>a[1]-b[1]);if(!prac)gs.slice(0,2).forEach(([id],i)=>{const p=st.players.find(x=>x.id===id);if(p)p.or=(p.or||0)+(i===0?2:1)});
+  st.hist[st.m]={...st.res,tal,scm,why,cal:path(st)[0],g:{...st.d.g},otc:(st.d.O||[]).filter(o=>o.stt==='ok'),prac};save();render();snd('flip');
+  if(st.res.short){snd('siren');const b=$('#bo');$('#boTxt').textContent=N(st.res.short)+' MW coupés';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3300)}}
+ function play(){clearInterval(timer);reveal=0;snd('drum');const n=st.mk.order.length;timer=setInterval(()=>{reveal++;stage();side();if(reveal>=n){clearInterval(timer);snd('gong')}},Math.max(200,Math.min(500,5000/n)))}
+ function newQuiz(){const pool=st.mode==='F'?FQ.filter(i=>!st.used.includes(i)):QUIZ.map((q,i)=>i).filter(i=>!st.used.includes(i)),i=pool.length?pool[Math.floor(Math.random()*pool.length)]:Math.floor(Math.random()*QUIZ.length);st.used.push(i);st.qz={i,a:{},rev:false,t0:Date.now()};start(T_Q)}
+ function botDeal(){const hs=st.players.filter(p=>!p.bot&&p.role&&p.role!=='R'&&p.pick),bs=st.players.filter(p=>p.bot&&p.role&&p.role!=='R'&&p.pick);for(const b of bs){const h=hs.find(x=>sellSide(x.role)!==sellSide(b.role)&&!(st.d.O||[]).some(o=>o.to===x.id&&o.stt==='p'));if(!h)continue;
+  const mw=Math.min(100,Math.floor(Math.min(volOf(st,b),volOf(st,h))/50)*50);if(mw<50)continue;st.d.O.push({oid:'o'+Math.random().toString(36).slice(2,9),by:b.id,to:h.id,s:sellSide(b.role)?b.id:h.id,b:sellSide(b.role)?h.id:b.id,mw,price:Math.round(st.fp+(sellSide(b.role)?3:-3)),stt:'p'});evt(`<b>${esc(b.name)}</b> propose un deal à <b>${esc(h.name)}</b>…`)}}
+ function startManche(){st.otcw=0;st.players.forEach(p=>{p.sm='mid';p.ao='idx'});st.players=st.players.filter(p=>p.role||p.bot||Date.now()-(p.seen||0)<60000);st.outs=null;st.d=blankD();freeze();st.mk=null;st.ex=null;st.idc=null;st.rtc=null;st.res=null;st.fph=[];st.fend=[];st.ev=[];st.k[st.m]={};st.phase='con';start(T_CON);bots()}
+ function assignPick(p){const used=st.players.map(x=>x.pick),f=LIST[p.role].find(x=>!used.includes(x.k));if(f)p.pick=f.k;else p.role=null}
+ function advance(auto){if(Date.now()-lastAdv<700)return;const ph=st.phase,ph0=st.phase+st.ts+st.m+(st.idc||'')+(st.rtc||'')+(st.qz&&st.qz.rev)+(st.otcw||'');
+  if(ph==='lobby'){if(!st.players.length)return;st.order=(st.mode==='F'?(st.nm===3?[0,2,4]:[0,2,3,4]):st.nm===3?[2,3,4]:[0,1,2,3,4]).map(ORD);st.nm=st.order.length;const sh=[...st.players].sort(()=>Math.random()-.5).sort((a,b)=>(a.bot?1:0)-(b.bot?1:0)),c=roleOf(sh.length);
+   const seq=roleSeq(c);sh.forEach((p,i)=>{p.role=seq[i]||null;p.pick=p.role==='R'?'rte':null;p.tot=0;p.tal=0;p.sc=0;p.qz=0;p.or=0;p.ao='idx';p.sm='mid'});
+   st.players.filter(p=>p.bot&&LIST[p.role]).forEach(assignPick);st.phase='pick'}
+  else if(ph==='pick'){st.players.forEach(p=>{if(LIST[p.role]&&!p.pick)assignPick(p)});st.m=0;st.hist=[];st.used=[];st.k={};if(st.mode==='L'){st.phase='quiz';st.qleft=1;newQuiz()}else startManche();bots()}
+  else if(ph==='quiz'){if(!st.qz.rev){const q=QUIZ[st.qz.i],ok=Object.entries(st.qz.a).filter(([id,v])=>v[0]===q.c).sort((a,b)=>a[1][1]-b[1][1]);ok.forEach(([id],j)=>{const p=st.players.find(x=>x.id===id);if(p)p.qz=(p.qz||0)+(j===0?2:1)});st.qz.rev=true;st.endsAt=0;snd(ok.length?'deal':'tick')}
+   else if(st.qleft>1){st.qleft--;newQuiz();bots()}else if(st.mode==='F')st.phase='end';else startManche()}
+  else if(ph==='con'){st.players.forEach(p=>{if(p.role==='A'||p.role==='S'){st.k[st.m][p.id]=st.k[st.m][p.id]||1}});st.phase='terme';openWin(0)}
+  else if(ph==='terme'){st.fend[st.ts]=st.fp;if(st.ts<nWin(st)-1){openWin(st.ts+1)}else if(isPractice(st)&&!st.otcw){st.otcw=1;start(T_OTC);snd('flip');evt('<b>Fenêtre gré à gré</b> : 20 s pour négocier entre joueurs');botDeal()}else{st.otcw=0;for(let k=st.ts+1;k<3;k++)st.fend[k]=st.fp;(st.d.O||[]).forEach(o=>{if(o.stt==='p')o.stt='x'});st.phase='res';start(T_RES);bots()}}
+  else if(ph==='res'){if(st.d.v==null)st.d.v=400;st.d.rcf=null;st.d.rcf=resClear(st);st.phase='da';start(st.m<=1?T_DA1:T_DA);bots()}
+  else if(ph==='da'){st.endsAt=0;st.paused=0;st.mk=spot(st);st.phase='spot';lastAdv=Date.now();save();play();render();return}
+  else if(ph==='spot'){st.phase='id';st.endsAt=0;bots()}
+  else if(ph==='id'){if(!st.idc){drawId();lastAdv=Date.now();return}if(auto&&Date.now()-(st.idAt||0)<T_ID_MIN)return;if(st.d.x==null)st.d.x=false;st.endsAt=0;st.phase='rt';bots()}
+  else if(ph==='rt'){if(!st.rtc){drawRt();lastAdv=Date.now();return}st.phase='bilan'}
+  else if(ph==='bilan'){if(st.m<st.nm-1){st.m++;if(st.mode==='L'){st.phase='quiz';st.qleft=1;newQuiz();bots()}else startManche()}else if(st.mode==='F'){st.phase='quiz';st.qleft=st.qn=FQ.length;st.used=[];newQuiz();bots()}else st.phase='end'}
+  else if(ph==='end'){st.players.forEach(p=>{p.tot=0;p.tal=0;p.sc=0;p.qz=0;p.or=0});st.m=0;st.hist=[];st.phase='lobby'}
+  const ph1=st.phase+st.ts+st.m+(st.idc||'')+(st.rtc||'')+(st.qz&&st.qz.rev)+(st.otcw||'');if(ph1!==ph0){lastAdv=Date.now();st.paused=0}save();render()}
+ function migrate(oldId,nu){const sw=o=>{if(o&&typeof o==='object'&&!Array.isArray(o)&&o[oldId]!==undefined){o[nu]=o[oldId];delete o[oldId]}};
+  ['f','c','ro','b','g','i'].forEach(k=>sw(st.d[k]));(st.d.tk||[]).forEach(sw);(st.d.O||[]).forEach(o=>['by','to','s','b'].forEach(f=>{if(o[f]===oldId)o[f]=nu}));Object.values(st.k||{}).forEach(sw);
+  sw(st.ack);const fr=r=>{if(!r)return;sw(r.per);sw(r.tal);sw(r.scm);sw(r.g);sw(r.act);if(r.rc)sw(r.rc.acc);if(r.trip===oldId)r.trip=nu;(r.otc||[]).forEach(o=>['by','to','s','b'].forEach(f=>{if(o[f]===oldId)o[f]=nu}))};
+  st.hist.forEach(fr);fr(st.res);if(st.mk&&st.mk.rc)sw(st.mk.rc.acc);if(st.d.rcf)sw(st.d.rcf.acc);sw(st.prevRank);if(st.qz)sw(st.qz.a);if(st.mk)st.mk.order.forEach(o=>{if(o.id===oldId)o.id=nu});if(st.mk&&st.mk.marg===oldId)st.mk.marg=nu;if(st.ex)sw(st.ex.per);if(st.rtTarget===oldId)st.rtTarget=nu}
+ const uniq=(nm,ex)=>{let nn=nm,i=2;while(st.players.some(x=>x!==ex&&x.name.toLowerCase()===nn.toLowerCase()))nn=nm.slice(0,13)+' '+i++;return nn};
+ function seatFor(p){if(p.role||['lobby','end'].includes(st.phase))return false;const cs=st.players.filter(x=>x.bot&&x.role&&x!==p),b=cs.find(x=>!x.tok)||cs.find(x=>Date.now()-(x.seen||0)>20000);if(!b)return false;
+  migrate(b.id,p.id);st.players=st.players.filter(x=>x!==p);const nm=uniq(p.name,b);Object.assign(b,{id:p.id,tok:p.tok,name:nm,bot:0,seen:Date.now(),dev:p.dev||''});evt(`<b>${esc(nm)}</b> prend un siège libre`);return true}
+ hostConnect(st.room,(m,c)=>{ackDirty=false;onMsg(m,c);if(ackDirty)save()});
+ function onMsg(m,c){if(!m||typeof m!=='object')return;if(m.type==='hello'){if(c){try{c.send(pub())}catch(e){}}else hsend(pub());return}if(typeof m.id!=='string'||!/^p[a-z0-9]{8,12}$/.test(m.id)||typeof m.tok!=='string')return;
+  let p=st.players.find(x=>x.id===m.id);
+  if(st.ban.includes(m.id)){hsend({type:'out',id:m.id});return}
+  if(m.type==='join'){const nm=String(m.name||'').trim().slice(0,16)||'Joueur';
+   const dv=typeof m.dev==='string'?m.dev.slice(0,12):'';
+   if(p){if(p.tok&&p.tok!==m.tok)return;let ch=p.tok!==m.tok||(dv&&p.dev!==dv);p.tok=m.tok;p.seen=Date.now();if(dv)p.dev=dv;if(p.bot&&p.role){p.bot=0;ch=1;evt(`<b>${esc(p.name)}</b> reprend sa place`)}if(seatFor(p))ch=1;if(ch){save();render()}else{if(c){try{c.send(pub())}catch(e){}}else hsend(pub())}return}
+   const same=st.phase!=='lobby'&&st.players.find(x=>x.role&&x.name.toLowerCase()===nm.toLowerCase()&&(x.bot?!!x.tok:Date.now()-(x.seen||0)>15000));
+   if(same){migrate(same.id,m.id);Object.assign(same,{id:m.id,tok:m.tok,bot:0,seen:Date.now(),dev:dv});evt(`<b>${esc(nm)}</b> reprend sa place`);save();render();return}
+   if(st.players.length>=12){hsend({type:'full',id:m.id});return}const np={id:m.id,tok:m.tok,name:uniq(nm),role:null,pick:null,tot:0,tal:0,sc:0,qz:0,or:0,seen:Date.now(),dev:dv};st.players.push(np);seatFor(np);save();render();return}
+  if(!p||p.tok!==m.tok)return;p.seen=Date.now();const sc=['lobby','pick','end'].includes(st.phase)?null:SC(st);
+  const an=+m.n;if(an>0&&an!==st.ack[p.id]){st.ack[p.id]=an;ackDirty=true}
+  if(m.type==='ping'){if(seatFor(p)){save();render()}return}
+  if(m.type==='pick'&&st.phase==='pick'&&LIST[p.role]){if(LIST[p.role].some(x=>x.k===m.k)&&!st.players.some(x=>x.pick===m.k&&x.id!==p.id)){p.pick=m.k;save();render()}return}
+  if(m.type==='qz'&&st.phase==='quiz'&&st.qz&&!st.qz.rev&&!st.qz.a[p.id]&&m.qi===st.qz.i){const c=Math.round(+m.c);if(c>=0&&c<4){st.qz.a[p.id]=[c,Date.now()-st.qz.t0];lastAct=Date.now();save();render()}return}
+  if(m.type==='draw'&&p.role==='R'){if(st.phase==='id')drawId();else if(st.phase==='rt')drawRt();return}
+  if(m.type==='con'&&st.phase==='con'&&m.m===st.m){if(p.role==='A'&&AOFF.some(o=>o.k===m.k))p.ao=m.k;else if(p.role==='S'&&SMAR.some(o=>o.k===m.k))p.sm=m.k;else return;st.k[st.m][p.id]=1;lastAct=Date.now();save();render();return}
+  if(m.type==='fix'&&m.m===st.m&&m.ts===st.ts&&p.role&&p.role!=='R'&&p.pick){const t=Math.round(+m.v/5)*5;if(isFinite(t))fix(p,Math.max(-100,Math.min(100,t)));return}
+  if(m.type==='otc'&&st.phase==='terme'&&m.m===st.m&&p.role&&p.role!=='R'&&typeof m.oid==='string'&&m.oid.length<20){if((st.d.O||[]).some(x=>x.oid===m.oid))return;const o=st.players.find(x=>x.id===m.to),mw=Math.round(+m.mw/50)*50,pr=Math.round(+m.price);
+   if(!o||!o.role||o.role==='R'||!o.pick||sellSide(o.role)===sellSide(p.role)||!isFinite(pr))return;const lim=Math.min(volOf(st,p),volOf(st,o));if(!(mw>=50&&mw<=lim)||Math.abs(pr-st.fp)>Math.max(10,Math.abs(st.fp)*.3))return;if((st.d.O||[]).some(x=>x.by===p.id&&x.stt==='p'))return;
+   st.d.O.push({oid:m.oid,by:p.id,to:o.id,s:sellSide(p.role)?p.id:o.id,b:sellSide(p.role)?o.id:p.id,mw,price:pr,stt:'p'});evt(`<b>${esc(p.name)}</b> propose un deal à <b>${esc(o.name)}</b>…`);save();render();
+   if(o.bot)setTimeout(()=>{const x=st.d.O.find(z=>z.oid===m.oid&&z.stt==='p');if(x){x.stt=Math.abs(x.price-st.fp)<Math.max(5,Math.abs(st.fp)*.1)?'ok':'no';evt(x.stt==='ok'?`Deal ! <b>${name(x.s)}</b> vend ${x.mw} MW à <b>${name(x.b)}</b> à <b class="y">${E(x.price)}</b>`:`<b>${name(x.to)}</b> refuse le deal`);if(x.stt==='ok')snd('deal');save();render()}},2500);return}
+  if(m.type==='otcr'&&st.phase==='terme'){const x=(st.d.O||[]).find(z=>z.oid===m.oid&&z.to===p.id&&z.stt==='p');if(!x)return;x.stt=m.ok?'ok':'no';evt(x.stt==='ok'?`Deal ! <b>${name(x.s)}</b> vend ${x.mw} MW à <b>${name(x.b)}</b> à <b class="y">${E(x.price)}</b>`:`<b>${esc(p.name)}</b> refuse le deal`);if(x.stt==='ok')snd('deal');save();render();return}
+  if(m.type!=='dec'||m.m!==st.m||!sc||m.ph!==st.phase)return;const v=m.v;lastAct=Date.now();
+  if(st.phase==='res'&&p.role==='R'){const V=Math.round(+v);if([0,200,400,600,800].includes(V))st.d.v=V;else return}
+  else if(st.phase==='res'&&p.role==='P'&&v&&typeof v==='object'){const pr=Math.round(+v.p);st.d.ro[p.id]={on:!!v.on,p:isFinite(pr)?Math.max(0,Math.min(150,pr)):50};if(sc.cap)st.d.c[p.id]=!!v.cert}
+  else if(st.phase==='da'&&p.role==='P'&&v&&typeof v==='object'){const c=pCost(p.pick,sc,st),b=Math.round(+v.bid);if(isFinite(b))st.d.b[p.id]={bid:Math.max(-100,Math.min(c+200,CAP,b))};if(v.g!=null&&isFinite(+v.g))st.d.g[p.id]=Math.round(+v.g)}
+  else if(st.phase==='da'&&p.role==='A'&&v&&typeof v==='object'){st.d.b[p.id]={cut:!!v.cut};if(v.g!=null&&isFinite(+v.g))st.d.g[p.id]=Math.round(+v.g)}
+  else if(st.phase==='da'&&(p.role==='S'||p.role==='R')){const gs=Math.round(+v);if(isFinite(gs))st.d.g[p.id]=gs}
+  else if(st.phase==='id'&&st.idc&&p.role==='R'){st.d.x=!!v}
+  else if(st.phase==='id'&&st.idc&&p.role!=='R')st.d.i[p.id]=!!v;
+  else return;save();render()}
+ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;t.blur();
+  if(t.id==='next')advance(false);
+  else if(t.id==='pause'){if(st.paused){st.endsAt=Date.now()+st.paused;st.paused=0}else if(st.endsAt){st.paused=Math.max(1000,st.endsAt-Date.now());st.endsAt=0}save();render()}
+  else if(t.id==='plus'){if(st.endsAt){st.endsAt+=15000;save();render()}}
+  else if(t.id==='snd'){AU.on=!AU.on;side()}
+  else if(t.id==='gm'){gmOn=!gmOn;gmView()}
+  else if(t.dataset.mode&&st.phase==='lobby'){const v=t.dataset.mode;st.mode=v[0]==='F'?'F':'L';st.nm=v==='F'?4:v==='FS'||v==='L3'?3:5;save();render()}
+  else if(t.dataset.rte&&st.phase==='pick'){const p=st.players.find(x=>x.id===t.dataset.rte),r=st.players.find(x=>x.role==='R');if(!p)return;if(r){r.role=p.role;r.pick=null}else{}p.role='R';p.pick='rte';if(r&&r.bot)assignPick(r);save();render()}
+  else if(t.dataset.del){const p=st.players.find(x=>x.id===t.dataset.del);if(!p)return;if(st.phase==='lobby'){if(confirm('Retirer '+p.name+' ?')){st.players=st.players.filter(x=>x!==p);if(!p.bot)st.ban.push(p.id);hsend({type:'out',id:p.id})}}else if(confirm('Passer '+p.name+' en robot ? Il reprendra sa place en rechargeant sa page. S’il ne donne plus signe de vie pendant 20 s, un spectateur pourra la prendre.')){p.bot=1}save();render()}
+  else if(t.id==='bot'){const names=['Ampère','Volta','Tesla','Edison','Watt','Ohm','Faraday','Curie','Joule','Kelvin'],used=st.players.map(p=>p.name),nm=names.find(n=>!used.includes(n))||'Robot';st.players.push({id:'b'+Date.now().toString(36),name:nm,bot:1,role:null,pick:null,tot:0,tal:0,qz:0,or:0});save();render()}
+  else if(t.id==='reset'){if(st.phase==='lobby'||confirm('Effacer la partie en cours et créer une nouvelle salle ?')){ls.del('ge6');location.reload()}}});
+ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){e.preventDefault();if(!e.repeat)$('#pause').click()}});
+ document.addEventListener('keyup',e=>{if(e.code==='Space'&&e.target.tagName==='BUTTON')e.preventDefault()});
+ if(st.phase==='spot'&&st.mk)reveal=st.mk.order.length;
+ const ro=new ResizeObserver(()=>{const f=$('#fw');if(f&&st.phase==='terme')drawLive(f,st);const s=$('#mo');if(s&&st.mk)drawMO(s,{blocks:st.mk.order,n:reveal,D:st.mk.D,P:st.mk.P,done:reveal>=st.mk.order.length,k:'a',marg:st.mk.marg})});ro.observe($('#stage'));render();
+}
+function whyTxt(w){if(!w)return'';const[b,x]=w;return[b?`<span class="pos">+ ${esc(b[0])}</span>`:'',x?`<span class="neg">− ${esc(x[0])}</span>`:''].filter(Boolean).join(' · ')}
+function awards(st){const H=st.hist.filter(h=>h&&!h.prac),ps=st.players.filter(p=>p.role),out=[];
+ const top=(arr,f)=>arr.filter(p=>f(p)!=null).sort((a,b)=>f(b)-f(a))[0];
+ const t=top(ps,p=>p.sc||0);if(t&&(t.sc||0)>0)out.push({i:'cup',t:'Meilleur joueur (points)',id:t.id,d:`${t.sc} points · talent ${KE(t.tal||0,1)}`});
+ [['P','Meilleur producteur'],['A','Meilleur agrégateur'],['S','Meilleur fournisseur']].forEach(([r,tt])=>{const b=top(ps.filter(p=>p.role===r),p=>p.sc||0);if(b)out.push({i:'cup',t:tt,id:b.id,d:`${KE(b.tot||0)} de résultat, talent ${KE(b.tal||0,1)}`})});
+ const rp=ps.find(p=>p.role==='R');if(rp){const lit=H.filter(h=>!h.short).length;out.push({i:'rte',t:'Gardien du réseau',id:rp.id,d:`Lumière allumée ${lit}/${H.length} manches · talent ${KE(rp.tal||0,1)}`})}
+ const or=top(ps.filter(p=>p.or),p=>p.or);if(or)out.push({i:'meteo',t:'L’Oracle',id:or.id,d:`${or.or} points de pronostic`});
+ const br=top(ps.filter(p=>p.qz),p=>p.qz);if(br)out.push({i:'sign',t:'Le Cerveau',id:br.id,d:`${br.qz} points au quiz`});
+ const vol={};H.forEach(h=>(h.otc||[]).forEach(o=>{vol[o.s]=(vol[o.s]||0)+o.mw;vol[o.b]=(vol[o.b]||0)+o.mw}));const ng=Object.entries(vol).sort((a,b)=>b[1]-a[1])[0];if(ng)out.push({i:'res',t:'Le Négociateur',id:ng[0],d:`${N(ng[1])} MW échangés de gré à gré`});
+ let rap=null;H.forEach(h=>Object.entries(h.per).forEach(([id,v])=>{if(v.role==='P'&&v.q>0&&v.bid-v.c>(rap?rap.x:5))rap={id,x:v.bid-v.c}}));if(rap)out.push({i:'gas',t:'Le Rapace',id:rap.id,d:`Retenu avec ${E(rap.x)} au-dessus de son coût`});
+ let spec=null;H.forEach(h=>Object.entries(h.per).forEach(([id,v])=>{if(v.h>100&&(!spec||v.h>spec.h))spec={id,h:v.h}}));if(spec)out.push({i:'alert',t:'Le Spéculateur',id:spec.id,d:`Couvert à ${Math.round(spec.h)} %`});
+ let unl=null;H.forEach(h=>Object.entries(h.per).forEach(([id,v])=>{const ec=(v.parts.find(x=>x[0].startsWith('Écart'))||[0,0])[1];if(ec<(unl?unl.x:-1000))unl={id,x:ec}}));if(unl)out.push({i:'win',t:'Pas de chance',id:unl.id,d:`Pire écart : ${KE(unl.x)}`});
+ return out.filter(a=>st.players.some(p=>p.id===a.id))}
+
+/* ---------- portable ---------- */
+function phone(room){
+ const KEY='ge6-me-'+room,ss=store('sessionStorage'),ok=x=>x&&x.id&&/^p[a-z0-9]{8,12}$/.test(x.id),fresh=()=>({id:'p'+Math.random().toString(36).slice(2,12).padEnd(10,'0'),tok:Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2),name:''});
+ const MKEY='ge6-mes-'+room,dev=ss.get('ge6-dev')||Math.random().toString(36).slice(2,10);ss.set('ge6-dev',dev);
+ let me=ss.get(KEY);if(!ok(me)){const l=ls.get(KEY);me=ok(l)&&!(Date.now()-(ls.get('ge6-lock-'+l.id)||0)<5000)?l:fresh()}
+ const lm=ls.get(MKEY),lmOk=lm&&Array.isArray(lm.mes)&&Date.now()-(lm.t||0)>5000;let mes=(ss.get(MKEY)||(lmOk?lm.mes:[])).filter(ok);if(!ss.get(MKEY)&&lmOk&&mes.length)me=mes[0];if(!mes.length)mes=[me];else if(!mes.some(x=>x.id===me.id))me=mes[0];let adding=null;
+ const keep=()=>{const m0=mes[0];ss.set(KEY,m0);ss.set(MKEY,mes.filter(x=>x.name));const l=ls.get(KEY);if(!ok(l)||l.id===m0.id||Date.now()-(ls.get('ge6-lock-'+l.id)||0)>5000)ls.set(KEY,m0);mes.forEach(x=>ls.set('ge6-lock-'+x.id,Date.now()));if(mes.length>1||lm)ls.set(MKEY,{mes:mes.filter(x=>x.name),t:Date.now()})};keep();setInterval(keep,2000);
+ let st=null,off=0,draft={},drafts={},lastKey='',fp=0,lastSeen=Date.now(),myFills=0,lastJoin=0,out={};
+ const send=m=>psend({...m,id:me.id,tok:me.tok});
+ const join=all=>{if(!all&&Date.now()-lastJoin<3000)return;lastJoin=Date.now();mes.filter(x=>x.name&&!out[x.id]&&(all||!st||!st.players.some(p=>p.id===x.id))).forEach(x=>psend({type:'join',name:x.name,id:x.id,tok:x.tok,dev}))};
+ const nameOf=x=>{const p=st&&st.players.find(y=>y.id===x.id);return p?p.name:x.name};
+ const TIMED=['quiz','con','terme','res','da','id'],pz=()=>st&&st.paused&&TIMED.includes(st.phase);
+ const needsMe=id=>{if(!st)return false;const pl=st.players.find(x=>x.id===id);if(!pl||!pl.role)return false;if(pz())return false;if(st.phase==='pick')return!!LIST[pl.role]&&!pl.pick;
+  if(needs(st).some(([k,x])=>x===id&&!isDone(st,k,x)))return true;if(pl.role==='R'&&((st.phase==='id'&&!st.idc)||(st.phase==='rt'&&!st.rtc)))return true;return(st.d&&st.d.O||[]).some(o=>o.to===id&&o.stt==='p')};
+ const switchTo=id=>{const x=mes.find(y=>y.id===id);if(!x)return;drafts[me.id]=draft;me=x;draft=drafts[x.id]||{};lastKey='';myFills=st?fills(st,me.id).length:0;view()};
+ const pends={};const act=m=>{const n=Date.now(),full={...m,n,ph:st&&st.phase,id:me.id,tok:me.tok};psend(full);pends[me.id]={m:full,n,t:n,ph:st&&st.phase+st.ts+st.m}};
+ $('#app').innerHTML=`<div class="phone" id="ph"></div><div id="live" class="sr" aria-live="polite"></div>`;
+ const P=()=>st&&st.players.find(p=>p.id===me.id);
+ const dec=v=>act({type:'dec',m:st.m,v});
+ function head(p,s){if(p.role==='R')return`<div class="me" style="--c:var(--R)"><div class="t">${ico('rte')}<div><div class="k">${esc(p.name)} · RTE</div><div class="nm">Gestionnaire du réseau</div></div></div></div>`;
+  const it=itemOf(p);if(!it)return'';
+  if(p.role==='P'){const kk=st.phase==='con'?0:st.phase==='terme'?st.ts:null,c=s?(kk!=null?costAt(st,kk,it.k):pCost(it.k,s,st)):0;return`<div class="me" style="--c:${TC[it.t]}"><div class="t">${ico(it.t)}<div><div class="k">${esc(p.name)} · Producteur</div><div class="nm">${esc(it.n)}</div></div></div>${s?`<div class="two"><div><small>Production prévue</small><b>${N(pAvail(it.k,s))} MW</b></div><div><small>${it.k==='hyd'?'Valeur de l’eau':'Ton coût'}</small><b>${E(c)}</b></div></div>`:''}</div>`}
+  if(p.role==='A'){const ao=aoffOf(p,st);return`<div class="me" style="--c:${TC[it.t]}"><div class="t">${ico(it.t)}<div><div class="k">${esc(p.name)} · Agrégateur</div><div class="nm">${esc(it.n)}</div></div></div>${s?`<div class="two"><div><small>Production prévue</small><b>${N(aAvail(p,s).tot)} MW</b></div><div><small>Tu paies tes parcs</small><b>${ao.K!=null?E(ao.K):'marché − '+ao.fee+' €'}</b></div></div>`:''}</div>`}
+  return`<div class="me" style="--c:var(--S)"><div class="t">${ico(it.k)}<div><div class="k">${esc(p.name)} · Fournisseur</div><div class="nm">${esc(it.n)}</div></div></div>${s?`<div class="two"><div><small>Conso clients</small><b>${N(cliVol(p,SC(st)))} MW</b></div><div><small>Ils te paient</small><b>${E(tPrice(st,p))}</b></div></div>`:''}</div>`}
+ const timer=()=>`<p class="hint" id="tl"></p>`;
+ function otcBlock(p,open){const O=st.d.O||[],inc=O.filter(o=>o.to===me.id&&o.stt==='p'),mine=O.filter(o=>(o.by===me.id||o.to===me.id)&&(o.stt!=='p'||o.by===me.id));
+  const others=st.players.filter(x=>x.role&&x.role!=='R'&&x.pick&&x.id!==me.id&&sellSide(x.role)!==sellSide(p.role));
+  let h=inc.map(o=>`<div class="deal"><b>${esc((st.players.find(x=>x.id===o.by)||{}).name||'?')}</b> te propose : ${sellSide(p.role)?'tu vends':'tu achètes'} <b>${o.mw} MW à ${E(o.price)}</b><div class="row"><button class="btn main" data-otc="${esc(o.oid)}" data-ok="1" type="button">Accepter</button><button class="btn alt" data-otc="${esc(o.oid)}" data-ok="0" type="button">Refuser</button></div></div>`).join('');
+  h+=mine.map(o=>`<p class="hint">${o.by===me.id?'Ta proposition':'Deal'} : ${o.mw} MW à ${E(o.price)} · <b class="${o.stt==='ok'?'pos':o.stt==='no'?'neg':'y'}">${o.stt==='ok'?'conclu':o.stt==='no'?'refusé':o.stt==='x'?'expiré':'en attente'}</b></p>`).join('');
+  if(others.length&&!O.some(o=>o.by===me.id&&o.stt==='p')){const to=draft.oto??others[0].id,mw=draft.omw??200,pr=draft.opr??Math.round(fp||st.fp);
+   h+=`<details ${draft.oopen||(open&&draft.oopen!==false)?'open':''} id="otcD"><summary>Proposer un deal de gré à gré (OTC)</summary><div class="quick">${others.map(o=>`<button type="button" data-oto="${esc(o.id)}" style="${o.id===to?'border-color:var(--acc);color:var(--acc)':''}">${esc(o.name)}</button>`).join('')}</div>
+   <label class="f" for="omw">${sellSide(p.role)?'Je vends':'J’achète'} <b id="omwV">${mw} MW</b></label><input type="range" id="omw" min="50" max="${Math.max(50,Math.floor(volOf(st,p)/50)*50)}" step="50" value="${mw}"><label class="f" for="opr">Au prix de (€/MWh, à 30 % près du prix en direct)</label><input type="number" id="opr" inputmode="numeric" value="${pr}"><div class="row"><button class="btn alt" id="otcS" type="button">Proposer</button></div></details>`}
+  return h}
+ function view(){const el=$('#ph');
+  if(adding||!me.name){el.innerHTML=`<div class="card"><h2>${adding?'Nouveau joueur sur cet appareil':'Salle '+esc(room)}</h2><label class="f" for="nm">${adding?'Son prénom':'Ton prénom'}</label><input type="text" id="nm" maxlength="16" autocomplete="given-name"><div class="row"><button class="btn main" id="jn" type="button">Entrer</button></div>${adding?'<div class="row"><button class="btn alt" id="addX" type="button">Annuler</button></div>':''}</div>`;return}
+  if(mes.length>1&&st&&!['lobby','end'].includes(st.phase)){const waiting=mes.filter(x=>needsMe(x.id));if(waiting.length&&!waiting.some(x=>x.id===me.id)){const w=waiting[0];el.innerHTML=`<div class="card res gate">${ico('sign','width="64" height="64"')}<h2>Au tour de ${esc(nameOf(w))}</h2><p class="hint">Passe l’appareil à <b>${esc(nameOf(w))}</b>. Les autres, on ne regarde pas !</p><div class="row"><button class="btn main big2" data-me="${esc(w.id)}" type="button">C’est moi, ${esc(nameOf(w))}</button></div><div style="margin-top:18px">${multiBar()}</div></div>`;return}}
+  viewOne();if(mes.length>1){const c=el.querySelector('.card');if(c)c.insertAdjacentHTML('afterbegin',multiBar())}}
+ function multiBar(){if(mes.length<2)return'';return`<div class="mbar">${mes.map(x=>`<button type="button" data-me="${esc(x.id)}" class="${x.id===me.id?'on':''}">${esc(nameOf(x))}${st&&needsMe(x.id)?' ⏳':''}</button>`).join('')}<button type="button" id="addP">+</button></div>`}
+ function viewOne(){const el=$('#ph');
+  if(!st){el.innerHTML='<div class="card"><p class="hint">Connexion à la salle…</p></div>';return}
+  const p=P();if(!p){el.innerHTML='<div class="card"><p class="hint">On t’ajoute à la salle…</p></div>';return}
+  if(st.phase==='lobby'){el.innerHTML=`<div class="card res"><h2 class="pop">Bienvenue ${esc(mes.filter(x=>x.name).map(x=>x.name).join(', '))} !</h2><p class="hint">Regarde le grand écran : les rôles vont être distribués.</p><div class="row"><button class="btn alt" id="addP" type="button">+ Ajouter un joueur sur cet appareil</button></div><p class="hint">Pour jouer à plusieurs sur le même portable, ordinateur ou tablette : chacun aura son tour, avec un écran de passage entre deux joueurs.</p></div>`;return}
+  if(!p.role){el.innerHTML=`<div class="card res"><h2>Tu es spectateur</h2><p class="hint">Toutes les places sont prises. Suis le grand écran ! Si un siège se libère, tu le prendras automatiquement.</p><div class="row"><button class="btn alt" id="addP" type="button">+ Ajouter un joueur sur cet appareil</button></div></div>`;return}
+  if(st.phase==='pick'){if(p.role==='R'){el.innerHTML=`<div class="card">${head(p)}<p class="hint">Tu es <b>RTE</b> : tu achètes les réserves, tu publies les prévisions et tu tires les incidents. Ton but : garder la lumière allumée au moindre coût.</p></div>`;return}
+   const L=LIST[p.role],taken=st.players.filter(x=>x.id!==p.id).map(x=>x.pick),intro={P:'Tu es <b>producteur</b> : tu possèdes une grosse centrale pilotable.',A:'Tu es <b>agrégateur</b> : tu achètes la production de petits parcs et tu la revends au marché.',S:'Tu es <b>fournisseur</b> : tes clients paient un prix fixe, à toi d’acheter leur électricité.'}[p.role];
+   el.innerHTML=`<div class="card"><h2>Choisis ${p.role==='S'?'tes clients':p.role==='A'?'ton portefeuille':'ta centrale'}</h2><p class="hint">${intro} Premier arrivé, premier servi.</p><div class="pick" style="margin-top:12px">${L.map(it=>`<button type="button" data-pk="${it.k}" aria-pressed="${p.pick===it.k}" ${taken.includes(it.k)?'disabled':''}>${ico(p.role==='S'?it.k:it.t)}<span><b>${esc(it.n)}</b><small>${esc(it.d)}<br>${esc(it.tip)}</small></span></button>`).join('')}</div></div>`;return}
+  if(st.phase==='end'){const aw=awards(st).filter(a=>a.id===me.id);el.innerHTML=`<div class="card res"><h2>Fin de partie</h2><div class="st">Ton talent (vs pilote automatique)</div><div class="big ${(p.tal||0)<0?'neg':'pos'}">${KE(p.tal||0,1)}</div><p class="hint">${p.sc||0} points · ${st.players.filter(x=>x.role).sort((a,b)=>(b.sc||0)-(a.sc||0)).findIndex(x=>x.id===me.id)+1}<sup>e</sup> sur ${st.players.filter(x=>x.role).length} · résultat ${KE(p.tot||0)}</p>${aw.map(a=>`<div class="award" style="justify-content:center">${ico(a.i)}<div style="text-align:left"><span class="mut">${esc(a.t)}</span><b>${esc(a.d)}</b></div></div>`).join('')}<p class="hint">Merci d’avoir tenu le réseau !</p></div>`;return}
+  if(st.phase==='quiz'){const q=QUIZ[st.qz.i],mine=st.qz.rev?(st.qz.a[me.id]||[null])[0]:draft.qa;
+   if(st.qz.rev){el.innerHTML=`<div class="card"><p class="q">${esc(q.q)}</p><p class="mid ${mine===q.c?'pos':'neg'}">${mine==null?'Pas répondu':mine===q.c?'Bonne réponse !':'Raté'}</p><p class="hint">${esc(q.x)}</p><p class="hint">Score quiz : ${p.qz||0} pt</p></div>`;return}
+   el.innerHTML=`<div class="card"><p class="q">Quiz : ${esc(q.q)}</p><div class="qbtn">${q.a.map((a,i)=>`<button type="button" data-qa="${i}" ${isDone(st,'q',me.id)?'disabled':''} style="${mine===i?'border-color:var(--acc)':''}"><b>${'ABCD'[i]}</b>${esc(a)}</button>`).join('')}</div>${isDone(st,'q',me.id)?'<div class="okb">Réponse envoyée ✓</div>':''}${timer()}</div>`;return}
+  const s=SC(st),F=st.fend&&st.fend[2]!=null?st.fend[2]:path(st)[2],done=k=>isDone(st,k,me.id),wrap=b=>`<div class="card">${tlPhone(st)}${head(p,s)}${b}</div>`,tip=k=>isPractice(st)&&TIP[k]?`<p class="tip">${TIP[k]}</p>`:'';
+  if(pz()){el.innerHTML=wrap(`<p class="q">Pause</p><p class="hint">L’animateur explique. Le chrono reprendra dans un instant.</p>`);return}
+  if(st.phase==='con'){const pa=path(st);
+   if(p.role==='S'){const cur=done('k')?p.sm:draft.sm;el.innerHTML=wrap(`<p class="q">Quelle marge prends-tu sur tes clients ?</p><p class="hint">Prix Calendaire aujourd’hui : <b class="y">${E(pa[0])}</b>. Ton prix client = Calendaire + marge${s.cap?' + capacité (30 €)':''}.</p><div class="pick">${SMAR.map(o=>`<button type="button" data-con="${o.k}" aria-pressed="${cur===o.k}">${ico('sign')}<span><b>${esc(o.n)} : ${E(pa[0]+o.m+(s.cap?CAPP:0))}</b><small>${esc(o.d)} Soit ${N(Math.round(CLIENTS.find(c=>c.k===p.pick).mw*o.f*(s.lf||1)))} MW.</small></span></button>`).join('')}</div>${done('k')?'<div class="okb">Contrats signés ✓</div>':''}${tip('con')}${timer()}`);return}
+   if(p.role==='A'){const cur=done('k')?p.ao:draft.ao;el.innerHTML=wrap(`<p class="q">Que proposes-tu aux producteurs de ton portefeuille ?</p><p class="hint">Prix Calendaire aujourd’hui : <b class="y">${E(pa[0])}</b>.</p><div class="pick">${AOFF.map(o=>`<button type="button" data-con="${o.k}" aria-pressed="${cur===o.k}">${ico('sign')}<span><b>${esc(o.n)}${o.off!=null?' : '+E(pa[0]+o.off):''}</b><small>${esc(o.d)}</small></span></button>`).join('')}</div>${done('k')?'<div class="okb">Contrats signés ✓</div>':''}${tip('con')}${timer()}`);return}
+   el.innerHTML=wrap(`<p class="q">Les commerciaux signent leurs contrats…</p><p class="hint">Prix Calendaire aujourd’hui : ${E(pa[0])}. Le marché à terme ouvre juste après.</p>`);return}
+  if(st.phase==='terme'){const c=s.casc[st.ts],mini=`<div class="mini">${ico(c[2]==='rumeur'?'alert':'meteo')}<div><small style="color:#6b778a">Produit ${STEPS[st.ts]}${c[2]==='rumeur'?' · rumeur':''}</small><b>${esc(c[1])}</b></div></div>`;
+   if(p.role==='R'){el.innerHTML=wrap(mini+`<div class="res"><div class="st">Prix ${STEPS[st.ts]} en direct</div><div class="big y" id="fpv">${E(fp||st.fp)}</div></div><p class="hint">Les acteurs fixent leurs prix. RTE entre en jeu juste après.</p>`);return}
+   if(st.otcw){el.innerHTML=wrap(`<p class="q">Fenêtre gré à gré</p><p class="hint">Le marché est fermé. Propose un deal à un joueur d’en face (prix libre, à 30 % près de ${E(st.fp)}), ou réponds à une proposition.</p>`+otcBlock(p,1)+timer());return}
+   const isS=!sellSide(p.role),cur=hpos(st,me.id),hc=hcost(st,me.id),vol=volOf(st,p),acted=done('t'),myf=fills(st,me.id).find(x=>x[0]===st.ts),tr=draft.tr??(isPractice(st)?Math.max(0,100-cur):0);
+   el.innerHTML=wrap(mini+`<div class="res"><div class="st">Prix ${STEPS[st.ts]} en direct</div><div class="big y" id="fpv">${E(fp||st.fp)}</div></div>
+    <div class="two"><div><small>Déjà fixé</small><b>${cur} %</b></div><div><small>Prix moyen</small><b>${cur?E(hc.avg):'–'}</b></div></div>
+    ${acted?`<div class="okb">${myf?`${myf[1]>0===!isS?'Vendu':'Acheté'} ${Math.abs(myf[1])} % à ${E(myf[2])} ✓`:'Tu passes ce produit'}</div><p class="hint">Prochain produit dans quelques secondes…</p>`:
+    `<label class="f" for="tr">${isS?'J’achète':'Je vends'} maintenant <b id="trV">${tr>0?'+':''}${tr} %</b> <span id="trM" class="mut">(${N(Math.abs(tr)/100*vol)} MW)</span></label><input type="range" id="tr" min="-100" max="100" step="5" value="${tr}" aria-label="Part à fixer">
+    <div class="quick">${[25,50].map(x=>`<button type="button" data-qf="${x}">${isS?'Acheter':'Vendre'} ${x} %</button>`).join('')}${cur<100?`<button type="button" data-qf="${100-cur}">Jusqu’à 100 %</button>`:''}</div><div class="row"><button class="btn main big2" id="fix" type="button" ${tr?'':'disabled'}>FIXER ${tr>0?'+':''}${tr} % au prix live</button></div><div class="row"><button class="btn alt" id="pass" type="button">Je passe</button></div>
+    <p class="hint">Le prix bouge : à toi de choisir le bon moment. Si le chrono se termine, tu ne fixes rien sur ce produit. 100 % = prix garanti, plus = spéculation. Un pourcentage négatif revend.${p.role==='P'&&(p.pick==='ccg'||p.pick==='tac')?' Centrale gaz : vendre à terme bloque aussi le prix du gaz, tu fixes ta marge (le <b>spark spread</b>).':''}</p>`}
+    ${otcBlock(p)}${tip('terme')}${timer()}`);return}
+  if(st.phase==='res'){
+   if(p.role==='R'){const v=draft.v??(st.d.v!=null?st.d.v:400);el.innerHTML=wrap(`<p class="q">Quel volume de réserve achètes-tu pour demain ?</p><div class="quick">${[0,200,400,600,800].map(x=>`<button type="button" data-vol="${x}" style="${v===x?'border-color:var(--acc);color:var(--acc)':''}">${x} MW</button>`).join('')}</div>
+    <p class="hint">Les producteurs proposent leurs MW à un prix : tu prends les moins chers et le dernier retenu fixe le prix pour tous. Trop peu de réserve : risque de délestage (${N(PEN)} €/MW manquant). Trop : facture inutile. Une partie des MW retenus sort du day-ahead. Repère : un jour calme, 200 à 400 MW suffisent ; un jour de pointe, un incident peut coûter plus.</p>
+    <div class="row"><button class="btn main" id="sendV" type="button">${done('v')?'Modifier':'Valider'} ${v} MW</button></div>${done('v')?'<div class="okb">Volume annoncé ✓</div>':''}${tip('res')}${timer()}`);return}
+   if(p.role==='P'){const it=PLANTS.find(x=>x.k===p.pick),on=draft.ron??false,pr=draft.rp??50,c=pCost(it.k,s,st),cert=draft.cert??false;
+    el.innerHTML=wrap(`<p class="q">Proposes-tu de la réserve à RTE ?</p><label class="tog"><input type="checkbox" id="ron" ${on?'checked':''}><span>Je propose <b>${N(pRes(it.k,s))} MW</b> de réserve. S’ils sont retenus, ils ne vont pas au day-ahead, et ils sont activés si le réseau manque d’électricité.</span></label>
+    <label class="f" for="rp">À <b id="rpV">${E(pr)}</b> par MW (prix de la capacité)</label><input type="range" id="rp" min="0" max="150" step="5" value="${pr}">
+    <p class="hint">Compare avec ta marge au day-ahead : prix à terme Mois ${E(F)} − ton coût ${E(c)} = ${E(Math.max(0,F-c))}/MWh. Si la réserve paie moins, tu perds à la proposer.</p>
+    ${s.cap?`<label class="tog"><input type="checkbox" id="cert" ${cert?'checked':''}><span><b>Capacité</b> : je m’engage sur ${N(pCert(it.k))} MW pour ce jour de pointe et touche ${KE(pCert(it.k)*CAPP)}. Si je ne suis pas là (panne, réacteur qui décroche), pénalité de ${CAPP*PENC} €/MW manquant.</span></label>`:''}
+    <div class="row"><button class="btn main" id="sendR" type="button">${done('ro')?'Modifier':'Valider'}</button></div>${done('ro')?'<div class="okb">Envoyé ✓</div>':''}${tip('res')}${timer()}`);return}
+   el.innerHTML=wrap(`<p class="q">RTE achète ses réserves…</p><p class="hint">${p.role==='S'&&s.cap?`Jour de pointe : tu paies l’obligation de capacité de tes clients (${CAPP} €/MW), déjà incluse dans ton prix client.`:p.role==='A'&&s.cap?`Jour de pointe : ton portefeuille est certifié automatiquement à taux réduit (${N(aCert(p,s))} MW, abattement des renouvelables). S’il produit moins, tu paies une pénalité.`:'Les producteurs proposent des MW de réserve ; RTE prend les moins chers.'}</p>`);return}
+  if(st.phase==='da'){const gv=draft.g??F,gin=`<label class="f" for="g">Pronostic : le prix sortira à… (les meilleurs marquent des points)</label><input type="number" id="g" inputmode="numeric" value="${gv}" aria-label="Pronostic">`;
+   if(p.role==='P'){const it=PLANTS.find(x=>x.k===p.pick),c=pCost(it.k,s,st),b=draft.bid??c,ret=resClear(st).acc[me.id]||0;
+    el.innerHTML=wrap(`<p class="q">À quel prix vends-tu demain ?</p><p class="hint">Le Mois a clôturé à <b class="y">${E(F)}</b>. Si ton offre est sous le prix final, tu vends et tu touches le prix final.${ret?` ${N(ret)} MW sont réservés pour RTE.`:''}</p>
+    <input type="number" id="bid" inputmode="numeric" value="${b}" aria-label="Offre en €/MWh"><input type="range" id="bidR" min="-50" max="${Math.min(CAP,c+200)}" step="1" value="${b}" aria-label="Offre">
+    <div class="quick"><button type="button" data-q="${c}">Mon coût</button><button type="button" data-q="${Math.round(c*1.3+10)}">Gourmand</button></div>
+    <p class="hint">Offre plafonnée à ton coût + 200 €. La CRE surveille : si tu fixes le prix bien au-dessus de ton coût, l’amende vaut deux fois le gain obtenu.</p>${gin}
+    <div class="row"><button class="btn main" id="send" type="button">${done('b')?'Modifier mon offre':'Valider'}</button></div>${done('b')?'<div class="okb">Offre envoyée ✓</div>':''}${tip('da')}${timer()}`);return}
+   if(p.role==='A'){const ao=aoffOf(p,st),cut=draft.cut??false;
+    el.innerHTML=wrap(`<p class="q">Tes parcs vendent tout ce qu’ils produisent.</p><p class="hint">${ao.K!=null?`Tu paies tes producteurs <b>${E(ao.K)}/MWh</b> : si le prix sort plus bas, tu perds sur chaque MWh.`:`Tu reverses le prix du marché moins ${ao.fee} € : ta marge est faible mais sûre.`} Le Mois a clôturé à <b class="y">${E(F)}</b>.</p>
+    <label class="tog"><input type="checkbox" id="cut" ${cut?'checked':''}><span>J’arrête mes parcs si le prix devient <b>négatif</b> (sinon tu paies pour produire).${ao.K!=null?' Avec un prix fixe, tu indemnises quand même tes producteurs arrêtés.':''}</span></label>${gin}
+    <div class="row"><button class="btn main" id="send" type="button">${done('b')?'Modifier':'Valider'}</button></div>${done('b')?'<div class="okb">Envoyé ✓</div>':''}${timer()}`);return}
+   el.innerHTML=wrap(`<p class="q">Les producteurs font leurs offres.</p>${gin}<div class="row"><button class="btn main" id="send" type="button">${done('g')?'Modifier':'Parier'}</button></div>${done('g')?'<div class="okb">Pronostic envoyé ✓</div>':''}${timer()}`);return}
+  const mk=st.mk;if(!mk){el.innerHTML=wrap('');return}
+  if(st.phase==='spot'){const o=mk.order.find(x=>x.id===p.id);let msg='';
+   if(p.role==='P')msg=o&&o.q>0?`<p class="hint">Tu as offert ${E(o.bid)} et tu touches ${E(mk.P)} sur ${N(o.q)} MW.</p>`:`<p class="hint">${o?`Ton offre à ${E(o.bid)} était au-dessus du prix : tu ne produis pas.`:'Rien à vendre cette fois.'}</p>`;
+   else if(p.role==='A'){const ao=aoffOf(p,st);msg=o&&o.q>0?`<p class="hint">Tu vends ${N(o.q)} MW à ${E(mk.P)}${ao.K!=null?` et tu paies tes parcs ${E(ao.K)} : ${mk.P>=ao.K?'<b class="pos">marge positive</b>':'<b class="neg">tu perds sur chaque MWh</b>'}`:''}.</p>`:`<p class="hint">${o?'Prix négatif : tes parcs sont arrêtés.':'Pas de production cette fois.'}</p>`}
+   else if(p.role==='S'){const h=hpos(st,me.id);msg=`<p class="hint">Fixé à ${h} %, ${h<100?'le reste s’achète':h>100?'le surplus se revend':'rien à acheter'} à ${E(mk.P)}.</p>`}
+   const gs=st.d.g[me.id];if(gs!=null)msg+=`<p class="hint">Ton pronostic : ${E(gs)}, à ${E(Math.abs(gs-mk.P))} près.</p>`;
+   el.innerHTML=wrap(`<div class="res"><div class="st">Prix day-ahead</div><div class="big y">${E(mk.P)}</div>${p.role==='P'||p.role==='A'?`<div class="mid ${o&&o.q>0?'pos':'neg'}">${o&&o.q>0?'Retenu':'Pas retenu'}</div>`:''}${msg}</div><div class="fig sm"><svg id="mo"></svg></div>`);
+   drawMO($('#mo'),{blocks:mk.order.map(b=>({...b,me:b.id===me.id})),n:mk.order.length,D:mk.D,P:mk.P,done:true,k:'p',marg:mk.marg});return}
+  if(st.phase==='id'){if(!st.idc){el.innerHTML=wrap(p.role==='R'?`<p class="q">À toi : publie la nouvelle prévision météo</p><div class="row"><button class="btn main" id="draw" type="button" style="min-height:84px;font-size:20px">Publier la prévision</button></div>`:`<p class="q">RTE publie la nouvelle prévision…</p>`);return}
+   const c=CARDS[st.idc],ex=st.ex,de=ex.per[me.id]||0,mini=`<div class="mini">${ico('meteo')}<div><b>${esc(c.n)}</b>${esc(c.e)}</div></div>`;
+   if(p.role==='R'){const rc=mk.rc;el.innerHTML=wrap(mini+`<p class="q">Le système s’annonce ${ex.X<0?'court':ex.X>0?'long':'équilibré'}${ex.X?' de '+N(Math.abs(ex.X))+' MW':''}</p><p class="hint">Réserves en place : ${N(rc.got)} MW. Tu peux acheter 200 MW de marge d’urgence pour ${KE(XTRA(st))}, au cas où un incident tomberait en temps réel.</p>${st.d.x!=null?`<div class="okb">${st.d.x?'Marge d’urgence achetée ✓':'Pas de marge supplémentaire'}</div>`:`<div class="row"><button class="btn main" id="xtra1" type="button">Acheter 200 MW de marge</button></div><div class="row"><button class="btn alt" id="xtra0" type="button">Pas de marge</button></div>`}${tip('id')}${timer()}`);return}
+   if(!de){el.innerHTML=wrap(mini+`<p class="q">Rien à corriger pour toi</p><p class="hint">Cette prévision ne change pas ta position.</p>`);return}
+   const ch=st.d.i[me.id],buy=de<0;
+   el.innerHTML=wrap(mini+`<p class="q">Tu vas être <span class="${buy?'neg':'pos'}">${buy?'court':'long'} de ${N(Math.abs(de))} MW</span></p><p class="hint">${buy?`Tu peux racheter ces MW maintenant à ${E(ex.pB)}`:`Tu peux revendre ces MW maintenant à ${E(ex.pS)}`}, ou attendre et régler au prix d’écart, inconnu.</p>
+   <div class="row"><button class="btn main" id="corr1" type="button">${buy?'Racheter':'Revendre'} à ${E(buy?ex.pB:ex.pS)}</button></div><div class="row"><button class="btn alt" id="corr0" type="button">Rester exposé</button></div>${ch!=null?`<div class="okb">${ch?'Position corrigée ✓':'Tu restes exposé'}</div>`:''}${tip('id')}${timer()}`);return}
+  if(st.phase==='rt'){if(!st.rtc){el.innerHTML=wrap(p.role==='R'?`<p class="q">Temps réel : à toi de tirer l’incident</p><div class="row"><button class="btn main" id="draw" type="button" style="min-height:84px;font-size:20px">Tirer la carte</button></div>`:`<p class="q">Temps réel : RTE tire la carte…</p>`);return}
+   const r=st.res,c=CARDS[st.rtc],v=r.per[me.id]||{};let t='';
+   if(p.role==='R')t=r.short?`Il manquait ${N(r.short)} MW : délestage, pénalité ${KE(r.short*PEN)}.`:'Le réseau a tenu. Bravo !';
+   else{const dr=v.dr||0;t=dr?`Ton écart final : <b class="${dr<0?'neg':'pos'}">${dr<0?'court':'long'} de ${N(Math.abs(dr))} MW</b>, réglé à ${E(r.pE)}.`:'Pas d’écart pour toi : parfait.';if(v.a)t+=` RTE a activé ${N(v.a)} MW de ta réserve.`}
+   el.innerHTML=wrap(`<div class="mini">${ico('alert')}<div><b>${esc(c.n)}</b>${esc(c.e)}</div></div><div class="two"><div><small>Système</small><b class="${r.X<0?'neg':'pos'}">${r.X<0?'court':r.X>0?'long':'équilibré'}</b></div><div><small>Prix d’écart</small><b class="y">${E(r.pE)}</b></div></div><p class="hint">${t}</p>`);return}
+  if(st.phase==='bilan'){const h=st.hist[st.m],v=h&&h.per[me.id];if(!v){el.innerHTML=wrap('');return}
+   const rows=st.players.filter(x=>x.role).sort((a,b)=>(b.sc||0)-(a.sc||0)),rk=rows.findIndex(x=>x.id===p.id)+1,tm=(h.tal||{})[me.id]||0,sm=(h.scm||{})[me.id]||0;
+   const capt=p.role==='A'&&v.q>0&&s.neg?`<p class="hint">Prix capté : ${E(h.P)}/MWh, contre ${E(h.cal??h.F)}/MWh pour le Calendaire d’ouverture.</p>`:'';
+   el.innerHTML=wrap(`<div class="res"><div class="st">${h.prac?'Tour de chauffe (non compté)':'Ta manche'}</div><div class="big ${v.net<0?'neg':'pos'}">${KE(v.net,1)}</div><p class="hint">Talent : <b class="${tm<0?'neg':'pos'}">${KE(tm,1)}</b> par rapport au pilote automatique, soit <b>${sm>0?'+':''}${sm} points</b> · ${h.prac?'':`${p.sc||0} points au total · `}${rk}<sup>e</sup> sur ${rows.length}</p>${(()=>{const w=(h.why||{})[me.id];if(!w)return'';const[b,x]=w;return`<p class="hint">${b?`Ta meilleure décision : <b class="pos">${esc(b[0])}</b> (${KE(b[1],1)} vs pilote auto).`:''}${x?` À revoir : <b class="neg">${esc(x[0])}</b> (${KE(x[1],1)}).`:''}</p>`})()}</div>${capt}
+   <table>${v.parts.filter(x=>Math.abs(x[1])>=50).map(x=>`<tr><td>${esc(x[0])}</td><td class="${x[1]<0?'neg':'pos'}">${KE(x[1],1)}</td></tr>`).join('')}</table>`)}}
+ function key(){if(!st)return'';const p=P(),s=st.phase,mine=[isDone(st,'t',me.id),isDone(st,'q',me.id),isDone(st,'k',me.id),...['c','ro','b','g','i'].map(k=>isDone(st,k,me.id)),st.d&&st.d.v!=null,st.d&&st.d.x].map(x=>x?1:0).join('');
+  const otc=(st.d&&st.d.O||[]).filter(o=>o.by===me.id||o.to===me.id).map(o=>o.oid+o.stt).join(),opp=s==='terme'?st.players.filter(x=>x.pick).length:'';
+  return[s,st.ts,st.m,p&&p.role,p&&p.pick,p&&p.ao,p&&p.sm,s==='pick'?st.players.map(x=>x.pick).join():'',s==='lobby'?st.players.length:'',mine,otc,opp,st.idc,st.rtc,st.qz&&st.qz.rev,st.qz&&st.qz.i,pz()?1:0,me.id,mes.length>1?mes.map(x=>needsMe(x.id)?1:0).join(''):''].join('/')}
+ setInterval(()=>{const tl=$('#tl');if(tl&&st&&st.endsAt){const l=Math.max(0,Math.ceil((st.endsAt-(Date.now()+off))/1000));tl.textContent=`Il reste ${l} s`}},300);
+ setInterval(()=>{if(!me.name)return;if(Date.now()-lastSeen>6000){setSt('','Reconnexion…');if(linkFn)linkFn(true);psend({type:'hello'})}
+  if(st)Object.entries(pends).forEach(([id,x])=>{const ph=st.phase+st.ts+st.m;if(ph!==x.ph||(st.ack&&st.ack[id]===x.n))delete pends[id];else if(Date.now()-x.t>1500){psend(x.m);x.t=Date.now()}})},1500);
+ setInterval(()=>{mes.filter(x=>x.name).forEach(x=>psend({type:'ping',id:x.id,tok:x.tok}))},3000);
+ function sendDA(){const p=P(),s=SC(st),gg=draft.g??(st.fend[2]??path(st)[2]);if(p.role==='P')dec({bid:Math.round(+(draft.bid??pCost(p.pick,s,st))),g:gg});
+  else if(p.role==='A')dec({cut:!!draft.cut,g:gg});else dec(Math.round(+gg))}
+ const trLbl=()=>{const p=P(),v=draft.tr;$('#trV').textContent=(v>0?'+':'')+v+' %';$('#trM').textContent='('+N(Math.abs(v)/100*volOf(st,p))+' MW)';const f=$('#fix');if(f){f.disabled=!v;f.textContent='FIXER '+(v>0?'+':'')+v+' % au prix live'}};
+ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.id==='jn'){const n=$('#nm').value.trim().slice(0,16);if(!n)return;if(adding){adding.name=n;mes.push(adding);drafts[me.id]=draft;draft={};me=adding;adding=null}else me.name=n;keep();join(true);view()}
+  else if(t.id==='addP'){adding=fresh();view()}
+  else if(t.id==='addX'){adding=null;view()}
+  else if(t.dataset.me){if(st)switchTo(t.dataset.me)}
+  else if(t.dataset.pk)act({type:'pick',k:t.dataset.pk});
+  else if(t.dataset.qa!==undefined){draft.qa=+t.dataset.qa;act({type:'qz',m:st.m,qi:st.qz.i,c:draft.qa});t.closest('.qbtn').querySelectorAll('button').forEach(b=>b.disabled=true);t.style.borderColor='var(--acc)'}
+  else if(t.dataset.con){draft[P().role==='A'?'ao':'sm']=t.dataset.con;act({type:'con',m:st.m,k:t.dataset.con});view()}
+  else if(t.id==='fix'){const v=draft.tr??+$('#tr').value;act({type:'fix',m:st.m,ts:st.ts,v});t.disabled=true;t.textContent='…'}
+  else if(t.dataset.qf!==undefined){act({type:'fix',m:st.m,ts:st.ts,v:+t.dataset.qf});t.closest('.quick').querySelectorAll('button').forEach(b=>b.disabled=true);const f=$('#fix');if(f){f.disabled=true;f.textContent='…'}}
+  else if(t.id==='pass'){act({type:'fix',m:st.m,ts:st.ts,v:0});t.disabled=true}
+  else if(t.dataset.oto){draft.oto=t.dataset.oto;draft.oopen=true;view()}
+  else if(t.id==='otcS'){const p=P();act({type:'otc',m:st.m,oid:'o'+Math.random().toString(36).slice(2,9),to:draft.oto??(st.players.find(x=>x.role&&x.role!=='R'&&x.pick&&x.id!==me.id&&sellSide(x.role)!==sellSide(p.role))||{}).id,mw:draft.omw??200,price:Math.round(+$('#opr').value)});draft.oopen=false}
+  else if(t.dataset.otc){act({type:'otcr',oid:t.dataset.otc,ok:t.dataset.ok==='1'})}
+  else if(t.dataset.q!==undefined){draft.bid=+t.dataset.q;$('#bid').value=draft.bid;$('#bidR').value=draft.bid}
+  else if(t.dataset.vol!==undefined){draft.v=+t.dataset.vol;view()}
+  else if(t.id==='sendV')dec(draft.v??400);
+  else if(t.id==='sendR')dec({on:!!draft.ron,p:draft.rp??50,cert:!!draft.cert});
+  else if(t.id==='send')sendDA();
+  else if(t.id==='xtra1')dec(true);else if(t.id==='xtra0')dec(false);
+  else if(t.id==='corr1')dec(true);else if(t.id==='corr0')dec(false);
+  else if(t.id==='draw'){act({type:'draw'});t.disabled=true;t.textContent='…'}});
+ document.addEventListener('toggle',e=>{if(e.target.id==='otcD')draft.oopen=e.target.open},true);
+ document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='bid'||t.id==='bidR'){draft.bid=+t.value;const o=$(t.id==='bid'?'#bidR':'#bid');if(o)o.value=t.value}
+  else if(t.id==='tr'){draft.tr=+t.value;trLbl()}
+  else if(t.id==='omw'){draft.omw=+t.value;$('#omwV').textContent=draft.omw+' MW'}
+  else if(t.id==='opr')draft.opr=+t.value;
+  else if(t.id==='rp'){draft.rp=+t.value;$('#rpV').textContent=E(draft.rp)}
+  else if(t.id==='g')draft.g=+t.value});
+ document.addEventListener('change',e=>{const i=e.target.id;if(i==='cut')draft.cut=e.target.checked;if(i==='ron')draft.ron=e.target.checked;if(i==='cert')draft.cert=e.target.checked});
+ playerConnect(room,m=>{if(!m)return;lastSeen=Date.now();
+  if((m.type==='full'||m.type==='out')&&mes.some(x=>x.id===m.id)){out[m.id]=m.type;const x=mes.find(y=>y.id===m.id);if(mes.length>1){mes=mes.filter(y=>y.id!==m.id);if(me.id===m.id)me=mes[0];keep()}else{$('#ph').innerHTML=`<div class="card res"><h2>${m.type==='full'?'Salle pleine':'Tu as été retiré'}</h2><p class="hint">${m.type==='full'?'12 joueurs maximum. Suis le grand écran !':'L’animateur t’a retiré de la partie.'}</p></div>`;return}view();return}if(m.type==='tick'){fp=m.fp;const f=$('#fpv');if(f)f.textContent=E(fp);return}
+  if(m.type==='hb'){off=(m.now||Date.now())-Date.now();if(st&&m.ver!==st.ver)psend({type:'hello'});if(st&&!!m.paused!==!!st.paused)psend({type:'hello'});return}
+  if(m.type!=='state'||!m.st)return;const prev=st;st=m.st;off=(st.now||Date.now())-Date.now();fp=st.fp||fp;
+  if(!mes.some(x=>x.name))return;if(mes.some(x=>x.name&&!out[x.id]&&!st.players.some(p=>p.id===x.id)))join();
+  const nf=fills(st,me.id).length;if(nf>myFills)buzz(60);myFills=nf;if(st.res&&st.res.short&&(!prev||!prev.res||!prev.res.short))buzz([200,100,200]);
+  if(!prev||prev.m!==st.m||prev.phase!==st.phase||prev.ts!==st.ts){const qa=prev&&prev.phase===st.phase&&prev.m===st.m?draft.qa:undefined;draft={qa};drafts={};if(prev&&needs(st).some(x=>x[1]===me.id))buzz(40);$('#live').textContent=PHL[st.phase]||''}
+  const k=key();if(k!==lastKey){const a=document.activeElement,typing=a&&['bid','g','nm','opr'].includes(a.id)&&prev&&prev.phase===st.phase;if(!typing){lastKey=k;view()}}});
+ setTimeout(()=>{psend({type:'hello'});join(true)},300);
+ if(!me.name&&mes.length===1&&mes[0]!==me)me=mes[0];
+ view();
+}
+
+/* ---------- accueil ---------- */
+const q=new URLSearchParams(location.search),r=(q.get('r')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+if(q.has('anim'))screen();
+else if(r.length===4)phone(r);
+else{setSt('','');$('#app').innerHTML=`<div class="landing card"><h2>Le Grand Équilibre</h2><p class="hint">Un jeu de formation au marché de l’électricité, de 4 à 10 joueurs, chacun sur son portable : contrats, terme, réserves, day-ahead, intraday et écarts.</p><label class="f" for="rc">Code de la salle</label><input type="text" id="rc" maxlength="4" autocapitalize="characters" placeholder="ABCD"><div class="row"><button class="btn main" id="gj" type="button">Rejoindre</button></div><p class="hint">Tu animes ? <a href="?anim" style="color:var(--acc)">Ouvrir le grand écran</a> · <a href="equipes.html?anim" style="color:var(--acc)">Version par équipes</a></p></div>`;
+ $('#gj').addEventListener('click',()=>{const c=$('#rc').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4)location.search='?r='+c})}
+}
+
+</script>
+</body>
+</html>

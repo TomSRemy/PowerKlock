@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Grand Équilibre · Équipes · PowerKlock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="vendor/peerjs.min.js"></script>
+<script>if(typeof window.Peer!=='function')document.write('<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"><\/script>')</script>
+<script src="vendor/qrcode.min.js"></script>
+<script>if(typeof window.QRCode!=='function')document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>')</script>
+<style>
+/* VOICE PowerKlock party game: Bloomberg-dark trading floor, Kahoot energy on the big screen, phones as controllers
+   IDEA the market timeline itself: Terme → Capacité → Réserves → Day-ahead → Intraday → Temps réel → Écarts, walked step by step
+   PICTURE per step: the forward price, the merit order filling with players' names, the aléa cards, the price ladder
+   COLOUR PowerKlock navy ground, yellow #ffd23f for price and action, teal #2ec4b6 for done/positive, eco2mix tech colours
+   TYPE Inter for text, JetBrains Mono for every number
+   LAYOUT screen: timeline band on top, stage left, room + players + controls right; phone: timeline, role card, one decision */
+:root{color-scheme:dark;--bg:#0a1120;--bg2:#0e1729;--pan:#111c30;--pan2:#17243b;--ln:#22324d;--ink:#e9eef6;--tx2:#c3cfdd;--mut:#8b9cb3;--acc:#ffd23f;--teal:#2ec4b6;--neg:#ff6b6b;--pos:#2ec4b6;--P:#5ab4ff;--A:#a7d36b;--S:#ff8fb1;--R:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.n,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px max(3vw,16px);background:var(--bg2);border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font:800 18px/1 Inter,sans-serif;letter-spacing:-.01em}
+.brand span{color:var(--mut);font-weight:600;font-size:14px}
+.st{font-size:13px;color:var(--mut);white-space:nowrap}
+.st i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:6px}
+.st.ok i{background:var(--teal)}.st.loc i{background:var(--acc)}
+.wrap{padding:14px max(3vw,16px) 28px}
+.card{background:var(--pan);border:1px solid var(--ln);border-radius:12px;padding:18px}
+.card+.card{margin-top:12px}
+h2{font:800 clamp(22px,2.4vw,32px)/1.1 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-size:14px;margin:14px 0 6px;color:var(--mut);font-weight:600}
+.big{font:700 clamp(40px,7vw,92px)/1 "JetBrains Mono",monospace;letter-spacing:-.03em}
+.mid{font:700 clamp(22px,2.8vw,34px)/1.1 "JetBrains Mono",monospace}
+.y{color:var(--acc)}.neg{color:var(--neg)}.pos{color:var(--pos)}.mut{color:var(--mut)}
+/* timeline */
+.tl{display:flex;gap:0;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.tl div{flex:1 0 auto;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.tl div::after{content:"";flex:1;min-width:14px;height:2px;background:var(--ln);margin-right:8px}
+.tl div:last-child::after{display:none}
+.tl i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px "JetBrains Mono",monospace;font-style:normal;background:var(--pan2);border:2px solid var(--ln);color:var(--mut);flex:none}
+.tl .done{color:var(--tx2)}.tl .done i{background:var(--teal);border-color:var(--teal);color:#06212a}.tl .done::after{background:var(--teal)}
+.tl .now{color:var(--acc)}.tl .now i{background:var(--acc);border-color:var(--acc);color:#111}
+.screen{display:grid;gap:14px}
+@media(min-width:1000px){.screen{grid-template-columns:minmax(0,1fr) 330px;align-items:start}}
+.stage{min-height:min(70vh,700px);display:flex;flex-direction:column}
+.fig{position:relative;flex:1;min-height:340px}
+.fig.sm{min-height:220px;height:220px;flex:none}
+body.scr .fig{min-height:48vh}body.scr .tl div{flex:1 1 auto;min-width:0;gap:6px}body.scr .tl div::after{min-width:6px;margin-right:6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "JetBrains Mono",monospace;fill:var(--mut);paint-order:stroke;stroke:var(--pan);stroke-width:4px}
+svg text.nm{fill:#fff;font:700 14px Inter,sans-serif;stroke:#0a1120;stroke-width:3px}
+.say{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--pan2);border-left:4px solid var(--acc);font-size:clamp(16px,1.6vw,20px);color:var(--tx2)}
+.say b{color:var(--acc)}
+.say.t{border-left-color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
+.stats div{background:var(--pan2);border-radius:10px;padding:10px 12px}
+.stats small{display:block;color:var(--mut);font-size:13px}
+.stats b{font:700 clamp(19px,2.1vw,27px)/1.15 "JetBrains Mono",monospace;white-space:nowrap}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-top:12px}
+.ladder div{flex:1 1 8em;background:var(--pan2);border-radius:10px;padding:10px 12px;position:relative}
+.ladder small{display:block;color:var(--mut);font-size:13px}
+.ladder b{font:700 clamp(20px,2.2vw,28px)/1.15 "JetBrains Mono",monospace;white-space:nowrap}
+.code{font:700 50px/1 "JetBrains Mono",monospace;letter-spacing:.1em;color:var(--acc)}
+.joinbox{display:flex;gap:14px;align-items:center}
+#qr{background:#fff;padding:7px;border-radius:8px;flex:none}
+#qr img,#qr canvas{display:block;width:128px;height:128px}
+.link{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--pan2);border:1px solid var(--ln);font-weight:600;font-size:14px}
+.chip.done{border-color:var(--teal);color:var(--teal)}
+.tag{font:700 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;color:#0a1120}
+.rP{background:var(--P)}.rA{background:var(--A)}.rS{background:var(--S)}.rR{background:var(--R)}
+.lobby{display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start;flex:1;padding:10px 0}
+.lobby .chip{font-size:clamp(18px,2vw,26px);padding:10px 18px}
+.btn{min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--pan2);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.btn.main{background:var(--acc);color:#111;border-color:var(--acc);width:100%}
+.btn.alt{background:transparent;border-color:var(--teal);color:var(--teal);width:100%}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{min-height:34px;padding:0 11px;font-size:13px;font-weight:600}
+.seg{display:flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.seg button{flex:1;min-height:38px;border:0;background:var(--pan2);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:#111}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row>.btn{flex:1}
+.row>.btn.sm{flex:1 1 40%}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.timer{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.timer svg{width:70px;height:70px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{color:var(--mut);font-weight:600;text-align:right;padding:6px;border-bottom:1px solid var(--ln);white-space:nowrap;font-size:12.5px}
+td{padding:7px 6px;border-bottom:1px solid color-mix(in srgb,var(--ln) 60%,transparent);text-align:right;font-family:"JetBrains Mono",monospace;white-space:nowrap;color:var(--tx2)}
+th:first-child,td:first-child,th.w,td.w{text-align:left;font-family:Inter,sans-serif}
+td.w{white-space:normal;color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto}
+.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.flip{perspective:1200px;display:flex;justify-content:center;padding:14px 0;align-items:center}
+.ac{width:min(540px,94%);aspect-ratio:16/9;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.ac.on{transform:rotateY(180deg)}
+.ac>div{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.ac .back{background:repeating-linear-gradient(45deg,#17243b 0 14px,#111c30 14px 28px);border:3px solid var(--acc)}
+.ac .back b{font:800 22px Inter,sans-serif;color:var(--acc);margin-top:8px}
+.ac .front{transform:rotateY(180deg);background:#f6f1e3;color:#0e1729;border:3px solid var(--acc)}
+.ac .front .k{font:700 12px Inter,sans-serif;color:#6b778a}
+.ac .front h4{font:800 clamp(26px,3vw,38px)/1.05 Inter,sans-serif;margin:6px 0 8px;letter-spacing:-.02em}
+.ac .front p{font-size:clamp(16px,1.7vw,20px);margin:0}
+.gauge{height:42px;border-radius:10px;background:var(--pan2);position:relative;overflow:hidden;margin-top:10px}
+.gauge>i{position:absolute;top:0;bottom:0;left:0}
+.gauge>span{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font:700 15px Inter,sans-serif;color:#0a1120}
+.blackout{position:fixed;inset:0;background:#000;z-index:9;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;pointer-events:none;opacity:0}
+.blackout.on{animation:bo 3.2s ease-out forwards}
+.blackout b{font:800 clamp(44px,8vw,110px)/1 Inter,sans-serif;color:var(--neg)}
+@keyframes bo{0%{opacity:0}8%{opacity:1}14%{opacity:.15}20%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.award{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.award:last-child{border:0}
+.award svg{width:48px;height:48px;flex:none}
+.award b{display:block;font-size:18px}
+/* phone */
+.phone{max-width:520px;margin:0 auto}
+.me{border-radius:12px;padding:14px;background:var(--pan2);border-top:5px solid var(--c)}
+.me .k{font-size:12.5px;color:var(--mut)}
+.me .t{display:flex;gap:12px;align-items:center}
+.me .t svg{width:48px;height:48px;flex:none}
+.me .nm{font:800 23px/1.05 Inter,sans-serif;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.two b{display:block;font:700 20px/1.15 "JetBrains Mono",monospace;white-space:nowrap}
+.two small{color:var(--mut);font-size:12.5px}
+.pick{display:grid;gap:10px}
+.pick button{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:12px;border:2px solid var(--ln);background:var(--pan2);color:var(--ink);font:inherit;cursor:pointer;min-height:72px}
+.pick button:disabled{opacity:.3}
+.pick button[aria-pressed=true]{border-color:var(--acc)}
+.pick svg{width:44px;height:44px;flex:none}
+.pick b{display:block;font-size:17px}
+.pick small{color:var(--mut)}
+.q{font:700 17px/1.3 Inter,sans-serif;margin:16px 0 4px}
+label.f{display:block;font-size:14px;color:var(--mut);margin:12px 0 6px}
+input[type=text],input[type=number]{width:100%;height:52px;font:700 20px "JetBrains Mono",monospace;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:0 12px}
+input[type=text]{font:600 18px Inter,sans-serif}
+input[type=range]{width:100%;height:36px;accent-color:var(--acc);margin:4px 0 0}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.quick button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer}
+.tog{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--ln);margin-top:12px;cursor:pointer;font-size:14.5px}
+.tog input{width:26px;height:26px;accent-color:var(--acc);flex:none}
+.hint{color:var(--mut);font-size:14px;margin:8px 0 0}
+.pct{font:700 46px/1 "JetBrains Mono",monospace;color:var(--acc);text-align:center;margin-top:6px}
+.okb{padding:11px;border-radius:10px;background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal);font-weight:700;text-align:center;margin-top:12px}
+.res{text-align:center;padding:6px 0}
+.mini{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:#f6f1e3;color:#0e1729}
+.mini svg{width:40px;height:40px;flex:none}
+.mini b{display:block;font-size:17px}
+.landing{max-width:520px;margin:6vh auto 0}
+.live{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.live{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch}}
+.live>div:first-child{display:flex;flex-direction:column;gap:10px}
+.tick{background:var(--pan2);border-radius:10px;padding:8px 12px;font-size:14.5px;color:var(--tx2);min-height:96px}
+.tick div{padding:3px 0;border-bottom:1px solid var(--ln)}.tick div:last-child{border:0}
+.quiz{margin-top:14px;padding:16px;border-radius:12px;background:var(--pan2);border:1px solid var(--ln)}
+.qq{font:800 clamp(20px,2.2vw,28px)/1.2 Inter,sans-serif;color:var(--ink);margin:4px 0 12px}
+.qa{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.qa{grid-template-columns:1fr}}
+.qa div{padding:12px 14px;border-radius:10px;background:var(--pan);border:2px solid var(--ln);font-size:17px}
+.qa div b,.qbtn b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--acc);color:#111;margin-right:10px;font:700 14px Inter,sans-serif}
+.qa .ok{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 18%,var(--pan))}.qa .ko{opacity:.45}
+.qbtn{display:grid;gap:8px;margin-top:10px}
+.qbtn button{text-align:left;padding:12px;min-height:56px;border-radius:10px;border:2px solid var(--ln);background:var(--pan2);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.qbtn button:disabled{opacity:.6}
+.deal{margin-top:12px;padding:12px;border-radius:10px;border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:36px;display:flex;align-items:center}
+.dec td.w{white-space:nowrap}
+.big2{min-height:64px;font-size:20px;letter-spacing:.02em}
+body.scr{font-size:17px}
+body.scr .tl div{font-size:15px}body.scr .tick{font-size:17px}body.scr table{font-size:16px}body.scr th{font-size:14px}body.scr .chip{font-size:16px}body.scr .say{font-size:clamp(17px,1.7vw,21px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:15px;color:var(--tx2)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.tip{display:inline-block;margin-top:6px;color:var(--teal);font-size:.92em}
+p.tip{margin:10px 0 0;font-size:14px}
+.pausebar{margin:6px 0 10px;padding:8px 14px;border-radius:8px;background:var(--neg);color:#0a1120;font:800 18px Inter,sans-serif;text-align:center;letter-spacing:.04em}
+.netw{margin-bottom:12px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--neg) 22%,var(--pan));border:2px solid var(--neg);font-weight:600}
+.who{display:block;font:800 clamp(20px,2.2vw,28px)/1.2 Inter,sans-serif;color:var(--ink);margin-bottom:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.blackout.on{opacity:1}}
+.mbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mbar button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.mbar button.on{border-color:var(--acc);color:var(--acc)}
+.gate{padding:28px 18px}.mbar #addP{min-width:36px;font-size:18px}.gate h2{font-size:30px;margin-top:10px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.ac{transition:none}.blackout.on{animation:none}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{transform:scale(.7);opacity:0}}}
+.tbox{background:var(--pan2);border-radius:12px;padding:12px 14px}
+.tbox>b{font-size:18px}
+.pc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pcard{flex:1 1 150px;border-radius:10px;padding:8px 10px;background:var(--bg);border:2px solid var(--ln);font-size:13px;color:var(--tx2)}
+.pcard b{display:block;color:var(--ink);font-size:14px}
+.pcard.cons{border-color:var(--S)}.pcard.prod{border-color:var(--A)}.pcard.flex{border-color:var(--P)}.pcard.pow{border-color:var(--acc)}.pcard.ev{border-color:var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--bg))}
+.evc{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);border:2px dashed var(--ln);font-size:14px;color:var(--tx2)}
+.evc.on{border:2px solid var(--neg);background:color-mix(in srgb,var(--neg) 12%,var(--bg))}
+.evc b{display:block;color:var(--ink)}
+.pg{margin-top:12px}
+.pgb{position:relative;height:26px;border-radius:13px;background:linear-gradient(90deg,color-mix(in srgb,var(--neg) 35%,var(--pan2)),var(--pan2) 50%,color-mix(in srgb,var(--teal) 30%,var(--pan2)))}
+.pgb .band{position:absolute;top:3px;bottom:3px;border-radius:10px;background:color-mix(in srgb,var(--acc) 22%,transparent);border:1px dashed var(--acc)}
+.pgb .mid{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.5}
+.pgb .dot{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #0a1120}
+.pgb .dot.ok{background:var(--teal)}.pgb .dot.ko{background:var(--neg)}
+.pgl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-top:2px}
+.bars{display:grid;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:9.5em 1fr 5.5em;gap:8px;align-items:center;font-size:13.5px;color:var(--tx2)}
+.bars i{height:14px;border-radius:4px;min-width:2px}
+.bars b{font:700 13.5px "JetBrains Mono",monospace;text-align:right}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opts button{min-height:56px;border-radius:12px;border:2px solid var(--ln);background:var(--pan2);color:var(--ink);font:700 17px Inter,sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.opts button small{font-weight:600;color:var(--mut);font-size:12px}
+.opts button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--pan2))}
+
+body{background:radial-gradient(120% 60% at 50% 0%,#1b2f4d 0%,transparent 60%),radial-gradient(90% 50% at 80% 100%,#123a44 0%,transparent 70%),linear-gradient(#0a1120,#0d1a2c);background-attachment:fixed}
+.card{background:color-mix(in srgb,var(--pan) 82%,transparent);border-color:color-mix(in srgb,var(--teal) 18%,var(--ln));backdrop-filter:blur(6px)}
+header{background:color-mix(in srgb,var(--bg2) 75%,transparent);backdrop-filter:blur(8px)}
+.pcard{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.tag{overflow:hidden}.tag .ric{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+b.ric{display:grid;place-items:center;color:#0a1120}
+.tic{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-5px;margin-right:6px;border:1px solid var(--ln)}
+.dayart{height:clamp(140px,26vh,280px);border-radius:16px;margin-top:14px;background:#0c1a2b center 60%/cover;position:relative;box-shadow:0 10px 30px #0007}
+.dayart span{position:absolute;left:18px;bottom:14px;font:600 clamp(18px,2.4vw,30px) Inter,sans-serif;color:#fff;text-shadow:0 2px 10px #000}
+html{background:#0d1a2c}
+.perim{position:relative;aspect-ratio:1024/638;max-width:980px;margin:10px auto 0;border-radius:18px;overflow:hidden;background:#0c1a2b url(cartes/perim.jpg) center/cover;box-shadow:0 10px 40px #0008;container-type:inline-size}
+.ptag,.pgate{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:.45em .8em;border-radius:12px;background:rgba(8,15,28,.72);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);backdrop-filter:blur(3px);white-space:nowrap;font-size:clamp(10px,1.45cqw,15px)}
+.ptag small,.pgate small{font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--c);opacity:.95}
+.ptag b,.pgate b{font:600 1.3em "JetBrains Mono",monospace;color:#f2f5fa}
+.ptag b i{font-style:normal;color:var(--c)}
+.ptag.r{align-items:flex-end}
+.pgate{--c:var(--teal);min-width:12em}.pgate.ko{--c:var(--neg)}
+.pgate b{color:var(--c)}
+.pbar{position:relative;width:100%;height:.5em;border-radius:1em;background:#ffffff1a;margin:.35em 0 .15em;overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;background:var(--c);border-radius:1em}
+.pbar em{display:none}
+.pcap{position:absolute;left:2.5%;top:4%;display:flex;align-items:center;gap:.5em;font-size:clamp(11px,1.6cqw,17px);color:#f2f5fa;text-shadow:0 1px 6px #000}
+.pcap small{color:var(--tx2);font-size:.8em;letter-spacing:.06em;text-transform:uppercase;margin-left:.3em}
+.pcap .tic{width:2em;height:2em;margin:0}
+@media (prefers-reduced-motion:reduce){.fl{animation:none}}
+body.scr .pcard{font-size:15px}body.scr .pcard b{font-size:16px}body.scr .bars div{font-size:16px}
+
+/* --- cartes façon jeu de cartes à collectionner --- */
+:root{--bg:#13233a;--bg2:#172a45;--pan:#1a2e4a;--pan2:#21385a;--ln:#2e4a70}
+body{background:radial-gradient(120% 70% at 50% 0%,#2d5272 0%,transparent 65%),radial-gradient(90% 60% at 85% 100%,#1f5560 0%,transparent 70%),linear-gradient(#152844,#183049);background-attachment:fixed}
+html{background:#183049}
+.perim{filter:brightness(1.22) saturate(1.12)}
+.pc{gap:12px;justify-content:center}
+.pcard{flex:0 0 clamp(150px,15vw,190px);aspect-ratio:63/88;display:flex;flex-direction:column;gap:4px;padding:9px 9px 10px;border-radius:14px;border:7px solid transparent;background:linear-gradient(#fbf6ea,#efe4cc) padding-box,var(--fr) border-box;color:#3a3326;font-size:12px;line-height:1.3;box-shadow:0 6px 18px #0006,inset 0 0 0 1px #0002;overflow:hidden;position:relative}
+.pcard>b:first-of-type{order:-1;display:flex;justify-content:space-between;align-items:baseline;color:#1d1a14;font:800 13.5px/1.15 Inter,sans-serif;letter-spacing:-.01em}
+.pcard img{height:auto!important;aspect-ratio:4/3;margin:0!important;border-radius:4px!important;border:3px solid #c8b583;box-shadow:inset 0 0 8px #0005;flex:none}
+.pcard b{color:#1d1a14}
+.pcard.cons{--fr:linear-gradient(140deg,#ffb3c8,#e06890 55%,#ffd1dc)}
+.pcard.prod{--fr:linear-gradient(140deg,#d4f0a0,#6fae3c 55%,#e3f7c2)}
+.pcard.flex{--fr:linear-gradient(140deg,#a9dbff,#3d8fe0 55%,#cfeaff)}
+.pcard.pow{--fr:linear-gradient(140deg,#fff1a8,#e3b21f 55%,#fff6c8)}
+.pcard.ev{--fr:linear-gradient(140deg,#ffb4a8,#e0553f 55%,#ffd6cf);background:linear-gradient(#fbf6ea,#efe4cc) padding-box,var(--fr) border-box}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff40 45%,transparent 60%);pointer-events:none;opacity:.55}
+body.scr .pcard{font-size:13px}body.scr .pcard b{font-size:14.5px}
+.evc{background:linear-gradient(#fbf6ea,#efe4cc);color:#3a3326;border:6px solid #9fb3c8;border-radius:14px}
+.evc.on{background:linear-gradient(#fbf6ea,#efe4cc);border-color:#e0553f}
+.evc b{color:#1d1a14}
+.tag:has(.ric){width:26px;height:26px;padding:0;border-radius:50%;display:inline-grid;place-items:center;flex:none;overflow:hidden}
+.tag .ric{width:26px!important;height:26px!important}
+.pcard>b:first-of-type{padding-right:26px}
+.pcard::before{content:"";position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--ty) center/cover;box-shadow:0 0 0 2px #fff,0 1px 4px #0006;z-index:1}
+.pcard.cons{--ty:url(cartes/role-F.jpg)}.pcard.prod{--ty:url(cartes/role-R.jpg)}.pcard.flex{--ty:url(cartes/role-X.jpg)}.pcard.pow{--ty:url(cartes/role-K.jpg)}.pcard.ev{--ty:url(cartes/ev-fragile.jpg)}
+.perim{max-width:1240px;border-radius:0;box-shadow:none;background-color:transparent;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.perim .ptag,.perim .pgate{z-index:2}
+body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(cartes/perim.jpg) center/cover;filter:blur(28px) brightness(.75) saturate(1.2)}
+body{background:transparent!important}html{background:#183049}
+.card{background:color-mix(in srgb,var(--pan) 70%,transparent)}
+.ptag::after,.pgate::after{content:"";position:absolute;width:0;height:0;border:7px solid transparent}
+.ptag.pd::after,.pgate.pd::after{left:50%;top:100%;margin-left:-7px;border-top-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.ptag.pu::after,.pgate.pu::after{left:50%;bottom:100%;margin-left:-7px;border-bottom-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.ptag.pr::after{top:50%;left:100%;margin-top:-7px;border-left-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.ac .back{background:url(cartes/dos.jpg) center/cover,#17243b}
+
+/* v4 : ergonomie */
+@media(min-width:1000px){.screen>aside{position:sticky;top:8px}}
+.dec table{font-size:14.5px}.dec td,.dec th{padding:4px 8px}.dec th{white-space:normal;max-width:8em;vertical-align:bottom}.dec tr:last-child td{border-top:2px solid var(--ln)}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:10px 0 4px}
+.pod>div{flex:0 1 240px;text-align:center}
+.pod .nm{font:800 clamp(17px,1.8vw,24px)/1.15 Inter,sans-serif}
+.pod .pt{font:700 clamp(26px,3vw,40px)/1.1 "JetBrains Mono",monospace;color:var(--acc)}
+.pod .st2{color:var(--mut);font-size:14px}
+.pod .bar{margin-top:8px;border-radius:10px 10px 0 0;background:var(--pan2);border:2px solid var(--ln);border-bottom:0;font:800 30px/1 Inter,sans-serif;color:var(--mut);display:grid;place-items:center;height:48px}
+.pod .p1 .bar{height:104px;border-color:var(--acc);color:var(--acc)}.pod .p2 .bar{height:72px}
+.hl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:10px}
+.hl div{background:var(--pan2);border-radius:10px;padding:10px 12px;font-size:15px;color:var(--tx2)}.hl small{display:block;color:var(--mut);font-size:12.5px}.hl b{color:var(--ink)}
+details.yd{margin-top:8px}
+.opts button small.prev{color:var(--acc)}
+.tick{max-height:190px;overflow:hidden}
+.offs{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin-top:6px}.offs span{border:2px solid var(--ln);border-radius:8px;padding:4px 8px;font-size:13.5px;color:var(--tx2)}.offs b{display:block;color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.offs i{font-style:normal}
+@media(max-height:800px){
+ header{padding-top:6px;padding-bottom:6px}.wrap{padding-top:8px;padding-bottom:10px}
+ body.scr .card{padding:12px 14px}body.scr .card+.card{margin-top:8px}
+ body.scr h2{font-size:23px}body.scr .tl{padding-bottom:6px}body.scr h3{margin:8px 0 4px}
+ body.scr .stage{min-height:0}
+ body.scr .say{font-size:15px;padding:7px 12px;margin-top:8px;line-height:1.38}
+ body.scr .stats{margin-top:8px;gap:8px}body.scr .stats div{padding:6px 10px}body.scr .stats b{font-size:21px}
+ body.scr .tbox{padding:7px 10px}body.scr .tbox>b{font-size:15.5px}body.scr .chips{margin-top:5px;gap:5px}body.scr .chip{font-size:13.5px;padding:2px 8px}
+ body.scr .cols{gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+ body.scr .flip{padding:2px 0}body.scr .ac{width:min(330px,94%);aspect-ratio:2.1/1}body.scr .ac>div{padding:10px}body.scr .ac svg{width:34px;height:34px}body.scr .ac .front h4{font-size:22px;margin:2px 0 4px}body.scr .ac .front p{font-size:14.5px}
+ body.scr .fig{min-height:290px}body.scr .big{font-size:50px}body.scr .legend{font-size:13.5px;gap:4px 12px;margin-top:4px}
+ body.scr .okb{padding:5px;margin-top:6px}body.scr .hint{margin-top:4px;font-size:13px}body.scr .seg button{min-height:38px}
+ body.scr .ladder{margin-top:6px}body.scr .ladder div{padding:6px 10px;flex-basis:6.5em}body.scr .ladder b{font-size:20px}
+ body.scr table{font-size:14.5px}body.scr td{padding:4px 6px}
+ body.scr .pcard{font-size:13px;padding:5px 8px}body.scr .pcard b{font-size:13.5px}body.scr .pc{gap:5px;margin-top:6px}
+ #qr img,#qr canvas{width:96px;height:96px}.code{font-size:40px}
+ body.scr .tick{min-height:56px;font-size:14.5px}
+}
+.opts.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.opts.grid button{min-height:52px;font-size:16px;padding:6px}.opts.grid button small{display:none}</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="17.5" cy="17.5" r="13" fill="#2ec4b6"/><circle cx="15" cy="15" r="13" fill="#ffd23f"/><path d="M17 6l-7 11h5l-2 9 8-12h-5z" fill="#0a1120"/></svg><b>Le Grand Équilibre</b><span>Équipes · PowerKlock</span></div><div class="st" id="st"><i></i>Connexion…</div></header>
+<div class="wrap" id="app"></div>
+<div class="blackout" id="bo"><b>DÉLESTAGE</b><p class="mid" id="boTxt"></p></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=v=>(v<0?'−':'')+Math.round(Math.abs(v)).toLocaleString('fr-FR');
+const E=v=>N(v)+' €';
+const KE=(v,s)=>(v<0?'−':s&&v>0?'+':'')+(Math.abs(v)/1000).toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1})+' k€';
+const store=t=>({get:k=>{try{return JSON.parse(window[t].getItem(k))}catch(e){return null}},set:(k,v)=>{try{window[t].setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{window[t].removeItem(k)}catch(e){}}});
+const ls=store('localStorage');
+const clone=o=>JSON.parse(JSON.stringify(o));
+const TC={bat:'#8be9fd',nuc:'#e4a701',hyd:'#2f80d1',win:'#74cdb9',sol:'#f28c28',mix:'#a7d36b',gas:'#e8414a',coa:'#a88a3d',tac:'#ff8fa3',oil:'#9a6cc4',imp:'#7d8b99',dsr:'#cbd5e1'};
+const TN={bat:'Batterie',nuc:'Nucléaire',hyd:'Hydraulique',win:'Éolien',sol:'Solaire',mix:'Éolien + solaire',gas:'Gaz',coa:'Charbon',tac:'Pointe',oil:'Fioul',imp:'Imports',dsr:'Effacement'};
+const ICON={
+ nuc:'<path d="M14 54h36l-5-30c-1-8 3-12 3-16H16c0 4 4 8 3 16z" fill="#e4a701"/><path d="M16 8c4-6 12-4 14-2 4-5 12-3 12 2" fill="none" stroke="#c3cfdd" stroke-width="3" stroke-linecap="round"/>',
+ gas:'<path d="M32 6c6 10 16 16 16 30a16 16 0 0 1-32 0c0-8 5-12 7-18 2 6 6 7 6 7S26 16 32 6z" fill="#e8414a"/><path d="M32 30c3 5 8 7 8 13a8 8 0 0 1-16 0c0-5 5-7 8-13z" fill="#ffd23f"/>',
+ win:'<path d="M31 30h2l2 28h-6z" fill="#c3cfdd"/><g fill="#74cdb9"><path d="M32 28l-3-22h6z"/><path d="M32 28l20 10-3 5z"/><path d="M32 28l-20 10 3 5z"/></g><circle cx="32" cy="29" r="4" fill="#fff"/>',
+ hyd:'<path d="M8 20h48v8c-6 0-6 4-12 4s-6-4-12-4-6 4-12 4-6-4-12-4z" fill="#2f80d1"/><path d="M8 40c6 0 6 4 12 4s6-4 12-4 6 4 12 4 6-4 12-4v14H8z" fill="#2f80d1" opacity=".55"/><rect x="26" y="12" width="12" height="40" fill="#c3cfdd"/>',
+ tac:'<path d="M36 4L14 36h14l-4 24 26-36H36z" fill="#ff8fa3"/>',
+ sol:'<circle cx="32" cy="32" r="12" fill="#f28c28"/><g stroke="#f28c28" stroke-width="4" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g>',
+ res:'<path d="M8 30L32 10l24 20v26H8z" fill="#ff8fb1"/><rect x="26" y="38" width="12" height="18" fill="#0a1120"/>',
+ ind:'<path d="M6 56V30l14 8v-8l14 8v-8l14 8V12h8v44z" fill="#ff8fb1"/>',
+ ter:'<rect x="14" y="8" width="36" height="48" rx="2" fill="#ff8fb1"/><g fill="#0a1120"><rect x="20" y="14" width="8" height="6"/><rect x="36" y="14" width="8" height="6"/><rect x="20" y="26" width="8" height="6"/><rect x="36" y="26" width="8" height="6"/><rect x="20" y="38" width="8" height="6"/><rect x="36" y="38" width="8" height="6"/></g>',
+ rte:'<path d="M32 4l-14 56h6l8-30 8 30h6zM18 18h28M14 30h36" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linejoin="round"/>',
+ meteo:'<circle cx="24" cy="26" r="11" fill="#f28c28"/><path d="M20 52h28a10 10 0 0 0 0-20 14 14 0 0 0-27 3 8.5 8.5 0 0 0-1 17z" fill="#8b9cb3"/>',
+ alert:'<path d="M32 6l28 50H4z" fill="#ff6b6b"/><path d="M29 22h6l-1 18h-4zM29 44h6v6h-6z" fill="#0a1120"/>',
+ cup:'<path d="M18 8h28v14a14 14 0 0 1-28 0zM18 12H8c0 10 5 14 10 14M46 12h10c0 10-5 14-10 14" fill="none" stroke="#ffd23f" stroke-width="4"/><path d="M26 40h12l2 10H24zM20 50h24v6H20z" fill="#ffd23f"/>'};
+const ico=(k,s)=>`<svg viewBox="0 0 64 64" ${s||''} aria-hidden="true">${ICON[k]||''}</svg>`;
+ICON.mix='<path d="M23 34h2l2 24h-6z" fill="#c3cfdd"/><g fill="#74cdb9"><path d="M24 32l-2-18h5z"/><path d="M24 32l15 8-2 4z"/><path d="M24 32l-15 8 2 4z"/></g><circle cx="48" cy="18" r="8" fill="#f28c28"/>';
+ICON.sign='<rect x="12" y="6" width="40" height="52" rx="4" fill="#c3cfdd"/><path d="M20 18h24M20 26h24M20 34h14" stroke="#0a1120" stroke-width="3"/><path d="M22 50c6-8 10 4 16-4s6 2 10-2" fill="none" stroke="#ffd23f" stroke-width="3"/>';
+
+
+/* ---------- Le Grand Équilibre · Équipes : moteur ---------- */
+const CAP=1000,CAPP=30,PEC=1000,FINE_MIN=50000,TRIPCAP=150000;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hashS=(...a)=>{let h=2166136261;String(a.join('|')).split('').forEach(c=>{h^=c.charCodeAt(0);h=Math.imul(h,16777619)});return h>>>0};
+const g=(sc,e,v)=>Math.round(sc.gas/e+sc.co2*.202/e+v);
+const FX=(typeof process!=='undefined'&&process.env&&process.env.FIX!=null)?process.env.FIX:'ABCDEHP';const fxOn=k=>FX.includes(k);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+/* scénarios de journée */
+const DAYS={
+ A:{k:'A',n:'Soir d’automne',date:'Un mardi d’octobre, 19 h',wind:.35,sun:0,gas:35,co2:70,nuke:.9,mb:'r6',head:350,lf:1,mois:1.15,V:600,id:'froid',rt:'roule',
+  news:'Marché calme : gaz stable, parc nucléaire disponible.',
+  les:'Toute la chaîne en une journée : on achète ce qu’on n’a pas couvert au prix de la <b>dernière centrale appelée</b>, ici une centrale au gaz, puis on corrige en intraday.'},
+ C:{k:'C',n:'Midi de printemps',date:'Un dimanche de mai, 13 h',wind:.45,sun:.9,gas:35,co2:70,nuke:.85,mb:'r4a',head:300,lf:.62,neg:1,mois:1.2,V:600,id:'rafale',rt:'roule',
+  news:'Record d’installations solaires ce printemps.',
+  les:'Tout le solaire produit en même temps : le prix plonge sous zéro. Un parc sous complément de rémunération qui produit quand même paie pour produire et perd son complément ; s’il s’arrête, il touche une prime sur l’énergie non produite. Le <b>prix capté</b> par le solaire est bien sous la moyenne : c’est la <b>cannibalisation</b>.'},
+ D:{k:'D',n:'Pic de froid',date:'Un jeudi de janvier, 19 h',wind:.08,sun:0,gas:45,co2:75,nuke:.9,mb:'r7',head:60,lf:1.15,cap:1,mois:.8,V:800,id:'froid',rt:'reacteur',imp:500,
+  news:'Une vague de froid serait possible fin janvier.',
+  les:'Jour de pointe : les dernières centrales au fioul ou les imports fixent le prix et la courbe devient très raide : quelques MW retenus suffisent à le faire flamber. La <b>capacité</b> est contrôlée, les <b>réserves</b> évitent le délestage et leur coût fixe le <b>prix d’écart</b>.'},
+ D2:{k:'D2',n:'Janvier doux',date:'Un jeudi de janvier, 19 h',wind:.3,sun:0,gas:40,co2:75,nuke:.9,mb:'r6',head:300,lf:1,cap:1,mois:1.25,V:400,id:'douceur',rt:'reacteur',
+  news:'Une vague de froid serait possible fin janvier.',
+  les:'Le froid annoncé n’est pas venu : qui avait acheté cher à terme le paie, le vendeur prudent gagne. Se couvrir, c’est fixer un prix, pas parier sur la hausse.'},
+ E:{k:'E',n:'Crise du gaz',date:'Un lundi de septembre, 19 h',wind:.25,sun:.3,gas:180,co2:85,nuke:.6,mb:'r6',head:80,lf:1,mois:.7,V:800,id:'nuage',rt:'ligne',plaf:1,
+  news:'Tensions sur les livraisons de gaz.',
+  les:'Le gaz cher fixe le prix de <b>tout le monde</b> (comme en 2022). Ceux qui avaient couvert leurs clients avant la crise sont protégés, les autres achètent au prix fort.'}};
+const MCARD={
+ froid:{n:'Coup de froid',e:'3 °C de moins que prévu : tout le monde monte le chauffage.',load:{res:.2,ter:.08,col:.12,ind:0,rest:.04}},
+ douceur:{n:'Redoux',e:'2 °C de plus que prévu : on chauffe moins.',load:{res:-.12,ter:-.05,col:-.06,ind:0,rest:-.03}},
+ rafale:{n:'Rafales surprises',e:'Le vent forcit : l’éolien produira 40 % de plus que prévu.',wind:.4},
+ nuage:{n:'Front nuageux',e:'Le solaire produira moitié moins que prévu.',sun:-.5},
+ roule:{n:'Tout roule',e:'Rien à signaler. Ouf.'},
+ reacteur:{n:'Un réacteur décroche',e:'Arrêt automatique de sûreté : 300 MW de nucléaire perdus d’un coup.',sys:-300},
+ ligne:{n:'Ligne coupée',e:'Une interconnexion déclenche : 300 MW d’imports perdus.',sys:-300}};
+const IDALT={A:['froid','douceur'],C:['rafale','nuage'],D:['froid','froid','douceur'],D2:['douceur','douceur','froid'],E:['nuage','rafale']},RTALT={A:['roule','roule','ligne'],C:['roule'],D:['reacteur','roule'],D2:['reacteur','roule'],E:['ligne','roule']};
+const cardOf=(st,d,w)=>{const sc=SCd(st,d);if(!fxOn('H'))return sc[w];const a=(w==='id'?IDALT:RTALT)[sc.k]||[sc[w]];return a[Math.floor(rng(hashS(st.seed,d,w+'c'))()*a.length)]};
+/* cartes de périmètre */
+const CONS=[
+ {k:'res',n:'Particuliers chauffés à l’électrique',mw:420,ty:'res',d:'Très sensibles au froid.'},
+ {k:'ind',n:'Clients industriels',mw:380,ty:'ind',d:'Consommation régulière, sauf grève.'},
+ {k:'ter',n:'Bureaux et commerces',mw:320,ty:'ter',d:'Un peu sensibles au froid.'},
+ {k:'col',n:'Collectivités et hôpitaux',mw:260,ty:'col',d:'Sensibles au froid, jamais coupés.'}];
+/* complément de rémunération (CR, contrats récents) : tarif de référence T en €/MWh ; la petite hydro reste au marché */
+const CRT={won:77,wof:45,sol:75};
+const m0Of=(st,d)=>{const sc=SCd(st,d),b=Math.round(st.fz[d].P0*1.03+2);return b>10?Math.round(b*sc.mois):Math.round(8+(sc.mois-1)*60)};
+/* prime perdue par MWh produit sur ordre de RTE alors que le parc est arrêté */
+function crRate(st,d,B){const M0=m0Of(st,d),tot=B.prod.reduce((s,p)=>s+p.v,0)||1;return B.prod.reduce((s,p)=>s+(CRT[p.k]?p.v*Math.max(0,CRT[p.k]-M0):0),0)/tot}
+/* PPA payé à la production : l’acheteur paie le prix fixe K sur toute l’énergie produite, quel que soit le prix */
+const PPAK={won:65,wof:65,sol:55};
+function crOf(st,d,B,P,rOn,Rprod,ctr){if(ctr==='PPA'){const tot=B.prod.reduce((s,p)=>s+p.v,0)||1;return Math.round(B.prod.reduce((s,p)=>s+(PPAK[p.k]?p.v/tot*(rOn?Rprod:0)*(PPAK[p.k]-P):0),0))}
+ const M0=m0Of(st,d),tot=B.prod.reduce((s,p)=>s+p.v,0)||1;let cr=0;
+ B.prod.forEach(p=>{const T=CRT[p.k];if(!T)return;const sh=p.v/tot;
+  if(P>=0)cr+=sh*(rOn?Rprod:0)*(T-M0);/* complément versé sur l’énergie produite (négatif si M0 > T) */
+  else if(!rOn)cr+=p.v*Math.max(0,T-M0)/* arrêté aux prix négatifs : prime sur l’énergie non produite */;
+  /* produit à prix négatif : aucun complément */});return Math.round(cr)}
+const PROD=[
+ {k:'won',n:'Parc éolien terrestre',w:600,ty:'win',d:'Produit selon le vent.'},
+ {k:'wof',n:'Éolien en mer',w:500,ty:'win',d:'Plus régulier, toujours selon le vent.'},
+ {k:'sol',n:'Centrales solaires',s:650,ty:'sol',d:'Produit le jour, rien le soir.'},
+ {k:'hyd',n:'Petite hydro au fil de l’eau',h:220,ty:'hyd',d:'Produit en continu.'}];
+const FLEX=[
+ {k:'tac',n:'Turbine de pointe',mw:160,ty:'tac',rp:35,d:'Rapide, coût qui suit le gaz.'},
+ {k:'bat',n:'Batterie',mw:120,ty:'bat',rp:20,d:'Instantanée, coût bas, stock limité.'},
+ {k:'eff',n:'Effacement industriel',mw:130,ty:'dsr',rp:25,d:'Un client qui coupe contre paiement.'}];
+const POWERS=[
+ {k:'prev',n:'Prévisionnistes d’élite',d:'Tes erreurs de prévision sont divisées par deux.'},
+ {k:'ppa',n:'Contrat d’achat long terme',d:'Tu reçois 80 MW à 75 €/MWh à chaque journée.'},
+ {k:'eff',n:'Client effaçable',d:'Ton effacement client ne coûte rien jusqu’à 5 %.'},
+ {k:'idx',n:'Accès intraday privilégié',d:'Tes corrections intraday coûtent deux fois moins.'},
+ {k:'cap',n:'Garanties de capacité en stock',d:'Ton obligation de capacité est divisée par deux.'}];
+const EVENTS=[
+ {k:'none',n:'Rien à signaler',d:'Journée normale sur ton périmètre.'},
+ {k:'none',n:'Rien à signaler',d:'Journée normale sur ton périmètre.'},
+ {k:'plus',n:'Un client consomme plus',d:'Ton plus gros client ajoute 25 % à sa consommation aujourd’hui.'},
+ {k:'fail',n:'Faillite d’un client',d:'Un client cesse son activité : −30 % sur ta plus petite carte conso.'},
+ {k:'mnt',n:'Maintenance',d:'Ton plus gros parc de production est en maintenance aujourd’hui.'},
+ {k:'avar',n:'Avarie',d:'Ton actif flexible est indisponible aujourd’hui.'},
+ {k:'miss',n:'Prévision fragile',d:'Ta prévision de production peut se tromper de 30 % en temps réel.'},
+ {k:'perf',n:'Prévision parfaite',d:'Aujourd’hui, aucune erreur de prévision sur ton périmètre.'}];
+const FMT={
+ C4:{n:'Complet · 4 journées',days:['A','C','DX','E'],win:2,cap:1,mois:1,unlock:[{},{res:1,rt:1},{res:1,rt:1,ev:1},{res:1,rt:1,ev:1}],half:2},
+ S3:{n:'Standard · 3 journées',days:['A','C','DX'],win:2,cap:1,mois:1,unlock:[{},{res:1,rt:1},{res:1,rt:1,ev:1}],half:0},
+ S2:{n:'Court · 2 journées',days:['C','DX'],win:1,cap:0,mois:0,unlock:[{res:1,rt:1,ev:1},{res:1,rt:1,ev:1}],half:0}};
+/* décisions : options et défaut (= pilote automatique) */
+const DEC={
+ T:{F:{q:'Quelle part de la conso de tes clients couvres-tu à terme ?',o:[0,25,50,75,100],u:' %',d:2},
+    R:{q:'Quelle part de ta production vends-tu à terme ?',o:[0,25,50,75],u:' %',d:1},
+    X:{q:'Vends-tu ton actif flexible en blocs de pointe à terme ?',o:[0,50,100],u:' %',d:0},
+    K:{q:'Quel cadre de risque fixes-tu pour l’équipe ?',o:['Serré','Moyen','Large'],v:[20,40,60],d:1}},
+ A:{F:{q:'Appel d’offres clients : ton prix, par rapport au coût complet estimé ?',o:[-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10].map(x=>(x>0?'+':x<0?'−':'')+Math.abs(x)+' €'),v:[-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10],d:8,grid:1},
+    R:{q:'Rachat de parcs : quel prix proposes-tu aux propriétaires (par MW installé et par jour) ?',o:['12 €','14 €','16 €','18 €','20 €'],v:[12,14,16,18,20],d:2,grid:1}},
+ CAP:{F:{q:'Demandes-tu à tes clients de réduire leur conso le jour de pointe ?',o:['Non','−3 %','−6 %'],v:[0,.03,.06],d:0},
+    R:{q:'Quelle capacité certifies-tu sur tes parcs ?',o:['Aucune','Prudente','Ambitieuse'],v:[0,1,2.5],d:0},
+    X:{q:'Quelle part de ton actif flexible certifies-tu ?',o:[0,50,100],u:' %',d:1},
+    K:{q:'Couvres-tu le prix de la capacité (fixé à 120 €/MW) ?',o:['Non','50 %','100 %'],v:[0,.5,1],d:0}},
+ M:{F:{q:'Ajustes-tu la couverture de tes clients pour ce mois ?',o:['−25 pts','Garder','+25 pts'],v:[-25,0,25],d:1},
+    R:{q:'Ajustes-tu tes ventes de production pour ce mois ?',o:['−25 pts','Garder','+25 pts'],v:[-25,0,25],d:1},
+    X:{q:'Ton bloc de pointe pour ce mois ?',o:['Racheter','Garder','Vendre 50 %'],v:[-100,0,50],d:1},
+    K:{q:'Ton cadre de risque pour ce mois ?',o:['Serré','Moyen','Large'],v:[20,40,60],d:1}},
+ R:{F:{q:'Ton prévisionniste donne un signal. Quelle conso retiens-tu ?',o:['Basse −6 %','Centrale','Haute +6 %'],v:[-.06,0,.06],d:1},
+    R:{q:'Ton prévisionniste météo donne un signal. Quelle production retiens-tu ?',o:['Basse −12 %','Centrale','Haute +12 %'],v:[-.12,0,.12],d:1},
+    X:{q:'Quelle part de ton actif réserves-tu pour RTE ?',o:[0,50,100],u:' %',d:0},
+    K:{q:'Achètes-tu une marge de sécurité au day-ahead ?',o:['Aucune','50 MW','100 MW'],v:[0,50,100],d:0}},
+ D:{F:{q:'Quelle part de ta conso prévue achètes-tu au day-ahead ?',o:['90 %, le reste en intraday','100 %','110 %, revendre en intraday'],v:[.9,1,1.1],d:1},
+    R:{q:'À quel prix plancher offres-tu tes parcs ?',o:['−50 € : produire quoi qu’il arrive','−20 €','0 € : s’arrêter aux prix négatifs','+30 € : seulement si ça paie bien'],v:[-50,-20,0,30],d:0},
+    X:{q:'À quel prix offres-tu ton actif flexible au day-ahead ?',o:['À son coût','Coût + 30 %','Double du coût','Ne pas l’offrir : le garder pour plus tard'],v:[1,1.3,2,0],d:0},
+    K:{q:'Achètes-tu une option contre une flambée du prix ?',o:['Non','100 MW','200 MW'],v:[0,100,200],d:0}},
+ I:{F:{q:'Corriges-tu la conso après la nouvelle prévision ?',o:['Tout','La moitié','Rien'],v:[1,.5,0],d:1},
+    R:{q:'Corriges-tu ta production après la nouvelle prévision ?',o:['Tout','La moitié','Rien'],v:[1,.5,0],d:1},
+    X:{q:'Que fais-tu de ton actif non vendu en intraday ?',o:['Vendre ce qui reste en intraday','Ne rien changer','Racheter en intraday si c’est moins cher que produire'],v:[1,0,2],d:1},
+    K:{q:'Comment positionnes-tu l’équipe avant le temps réel ?',o:['Court −10 %','Équilibré','Long +10 %'],v:[-.1,0,.1],d:1}},
+ X:{F:{q:'Demandes-tu un effacement à tes clients ?',o:['Non','3 %','6 %'],v:[0,.03,.06],d:0},
+    R:{q:'Brides-tu ta production ?',o:['Non','−10 %','−20 %'],v:[0,.1,.2],d:0},
+    X:{q:'Que fait ton actif flexible en temps réel ?',o:['Rien de plus','Couvrir l’écart, offrir le reste à RTE','Tout offrir à RTE'],v:[0,1,2],d:0},
+    K:{q:'Rachètes-tu l’écart attendu en urgence ?',o:['Non','La moitié','Tout'],v:[0,.5,1],d:0}}};
+const ROLES={F:'Fourniture',R:'Renouvelable',X:'Flexibilité',K:'Risque'};
+const STYLE={P:{n:'Prudentia',d:'super conservatrice : tout couvert, rien au hasard',A:{F:13,R:0},M:{F:1,R:1,X:1,K:0},T:{F:4,R:3,X:2,K:0},CAP:{F:1,R:0,X:1,K:2},R:{F:1,R:1,X:2,K:2},D:{F:1,R:2,X:0,K:2},I:{F:0,R:0,X:0,K:1},X:{F:0,R:0,X:1,K:2}},
+ M:{n:'Équilibra',d:'au milieu : les choix standards du marché',D:{F:1,R:2,X:0,K:0}},
+ S:{n:'Spéculos',d:'super spéculateur : rien couvert, tout parié',A:{F:2,R:4},M:{F:0,R:0,X:2,K:2},T:{F:0,R:0,X:0,K:2},CAP:{F:0,R:2,X:2,K:0},R:{F:1,R:1,X:0,K:0},D:{F:0,R:1,X:2,K:0},I:{F:2,R:2,X:0,K:2},X:{F:0,R:0,X:2,K:0}}};
+/* robots du marché (zone fictive d’environ 12 GW) */
+function robots(sc,st){const kS=st?Math.max(1,st.teams.filter(t=>!t.style).length/2):1;const cc=Math.round(12/.38+sc.co2*.34/.38+4),oil=Math.round(50/.33+sc.co2*.27/.33+6),neg=sc.neg,imp=Math.max(g(sc,.52,3),oil)+30;
+ const r=[{id:'r1',t:'win',n:'Éolien soutenu',mw:2200*sc.wind,bid:neg?-40:-5,c:0},{id:'r2',t:'sol',n:'Solaire soutenu',mw:2200*sc.sun,bid:neg?-40:-5,c:0},{id:'r3',t:'hyd',n:'Fil de l’eau',mw:600,bid:0,c:0}];
+ if(neg)r.push({id:'r4a',t:'nuc',n:'Nucléaire peu flexible',mw:5000*sc.nuke*.6,bid:-20,c:10},{id:'r4',t:'nuc',n:'Nucléaire',mw:5000*sc.nuke*.4,bid:10,c:10});else r.push({id:'r4',t:'nuc',n:'Nucléaire',mw:5000*sc.nuke,bid:10,c:10});
+ r.push({id:'r5',t:'coa',n:'Charbon',mw:600,bid:cc,c:cc},{id:'r6',t:'gas',n:'Gaz',mw:2000,bid:g(sc,.52,3),c:g(sc,.52,3)},{id:'r7',t:'oil',n:'Fioul',mw:500,bid:oil,c:oil},...(fxOn('D')?[{id:'r8',t:'imp',n:'Imports',mw:150,bid:imp,c:imp},{id:'r8b',t:'imp',n:'Imports lointains',mw:Math.round(((sc.imp||1000)-150)*kS),bid:imp+45,c:imp+45}]:[{id:'r8',t:'imp',n:'Imports',mw:sc.imp||1000,bid:imp,c:imp}]),{id:'r9',t:'dsr',n:'Effacement',mw:Math.round(400*kS),bid:Math.max(450,imp+60),c:Math.max(450,imp+60)});
+ return r.filter(x=>x.mw>0).map(x=>({...x,mw:Math.round(x.mw),robot:1}))}
+const ROBRES=[{id:'rr1',src:'r6',mw:200,p:30},{id:'rr2',src:'r6',mw:200,p:45},{id:'rr3',src:'r5',mw:200,p:60,ded:1},{id:'rr4',src:'r7',mw:200,p:80,ded:1},{id:'rr5',src:'r7',mw:200,p:95,ded:1}];
+/* ---------- état d’une équipe ---------- */
+const SCd=(st,d)=>DAYS[st.days[d]];
+const flexCost=(fl,sc)=>fl.ty==='tac'?g(sc,.40,6):fl.ty==='bat'?55:180;
+function dealCards(st,seed){/* tirage équilibré : cartes différentes d’une équipe à l’autre */
+ const R=rng(seed),sh=a=>a.map(x=>[R(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const P2=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]],cs=sh(P2),ps=sh(P2),fs=sh([0,1,2]),pw=sh([0,1,2,3,4]);
+ const ct=sh(st.teams.map((x,i)=>i%2?'PPA':'CR'));
+ st.teams.forEach((t,i)=>{t.cards={cons:cs[i%6].slice(),prod:ps[(i+2)%6].slice(),flex:fs[i%3],power:pw[i%5],ctr:ct[i]};
+  t.ev=st.days.map((k,d)=>{const r=rng(hashS(seed,t.id,d))();return Math.floor(r*EVENTS.length)})})}
+/* appel d'offres d'ouverture : les lots (clients, parcs) vont d'abord aux offres les plus agressives */
+const GCMW=600,RISK=21;/* coûts de risque et de capacité estimés (€/MWh) : écarts, profil, capacité, capital */
+const lotC=pair=>pair.reduce((s,i)=>s+CONS[i].mw,0),lotP=pair=>pair.reduce((s,i)=>{const p=PROD[i];return s+(p.w||0)*.3+(p.s||0)*.15+(p.h||0)*.8},0),mwP=pair=>pair.reduce((s,i)=>{const p=PROD[i];return s+(p.w||0)+(p.s||0)+(p.h||0)},0);
+function tender(st){const R=rng(hashS(st.seed,'ao')),T=st.teams;
+ const cp=T.map(t=>t.cards.cons).sort((a,b)=>lotC(b)-lotC(a)),pp=T.map(t=>t.cards.prod).sort((a,b)=>lotP(b)-lotP(a));
+ const iF=t=>dv(st,'AO',t,'F',false).i,iR=t=>dv(st,'AO',t,'R',false).i,tie=Object.fromEntries(T.map(t=>[t.id,R()]));
+ T.slice().sort((a,b)=>iF(a)-iF(b)||tie[a.id]-tie[b.id]).forEach((t,k)=>{t.cards.cons=cp[k].slice()});
+ T.slice().sort((a,b)=>iR(b)-iR(a)||tie[b.id]-tie[a.id]).forEach((t,k)=>{t.cards.prod=pp[k].slice()});
+ const pmin=Math.min(...T.map(t=>dv(st,'AO',t,'F',false).v));T.forEach(t=>{t.cards.gc=0;t.cards.churn=0;t.cards.loss=Math.min(.5,.035*(dv(st,'AO',t,'F',false).v-pmin))});T.slice().sort((a,b)=>iF(a)-iF(b)||tie[a.id]-tie[b.id])[0].cards.gc=1;
+ T.forEach(t=>{t.ao={m:dv(st,'AO',t,'F',false).v,c:dv(st,'AO',t,'R',false).v,rankF:0,rankR:0}});
+ T.slice().sort((a,b)=>iF(a)-iF(b)||tie[a.id]-tie[b.id]).forEach((t,k)=>t.ao.rankF=k+1);T.slice().sort((a,b)=>iR(b)-iR(a)||tie[b.id]-tie[a.id]).forEach((t,k)=>t.ao.rankR=k+1)}
+/* prix à terme au profil d'un lot de clients (pour afficher le coût complet avant l'appel d'offres) */
+function lotFwd(st,pair){const t={id:'lot',cards:{cons:pair,prod:[],flex:0,power:0,ctr:'CR'},ev:st.days.map(()=>0)};let s=0,w=0;
+ st.days.forEach((k,d)=>{const B=base(st,t,d);s+=st.p0c[d]*B.Cn;w+=B.Cn});return Math.round((w?s/w:0)*.97+3)}
+function evOf(st,t,d){const f=FMT[st.fmt];return f.unlock[d]&&f.unlock[d].ev?EVENTS[t.ev[d]]:EVENTS[0]}
+function base(st,t,d){const sc=SCd(st,d),ev=evOf(st,t,d),c=t.cards;
+ /* thermosensibilité : les particuliers pèsent plus l’hiver, l’industrie reste plate */
+ let cons=c.cons.map(i=>({...CONS[i],v:Math.round(CONS[i].mw*(1+(sc.lf-1)*({res:1.8,col:1.3,ter:1,ind:.3}[CONS[i].ty]||1)))}));
+ if(c.loss)cons.forEach(x=>{x.v=Math.round(x.v*(1-c.loss))});
+ if(ev.k==='plus'){const b=cons.reduce((a,x)=>x.v>a.v?x:a);b.v=Math.round(b.v*1.25)}
+ if(ev.k==='fail'){const b=cons.reduce((a,x)=>x.v<a.v?x:a);b.v=Math.round(b.v*.7)}
+ let prod=c.prod.map(i=>{const p=PROD[i];return{...p,v:Math.round((p.w||0)*sc.wind+(p.s||0)*sc.sun+(p.h||0))}});
+ if(ev.k==='mnt'){const b=prod.reduce((a,x)=>x.v>a.v?x:a);b.v=0;b.mnt=1}
+ const fl=FLEX[c.flex],fmw=ev.k==='avar'?0:fl.mw;
+ const C=cons.reduce((a,x)=>a+x.v,0),Rp=prod.reduce((a,x)=>a+x.v,0);
+ const cn=c.cons.map(i=>Math.round(CONS[i].mw*(1+(sc.lf-1)*({res:1.8,col:1.3,ter:1,ind:.3}[CONS[i].ty]||1)))).reduce((a,b)=>a+b,0);/* conso normale, hors événement */
+ const rn=c.prod.map(i=>{const p=PROD[i];return Math.round((p.w||0)*sc.wind+(p.s||0)*sc.sun+(p.h||0))}).reduce((a,b)=>a+b,0);
+ return{sc,ev,cons,prod,fl,fmw,fc:flexCost(fl,sc),C,R:Rp,Cn:cn,Rn:rn,power:POWERS[c.power].k}}
+/* décision effective d’un rôle : choix humain, sinon style robot, sinon défaut */
+const phOf=ph=>ph[0]==='T'?'T':ph==='CAP'?'CAP':ph[0];
+function dv(st,ph,t,role,auto){const D=DEC[phOf(ph)][role];if(!D)return{i:-1,v:0};let i=D.d;
+ if(!auto){if(t.style){const y=STYLE[t.style][phOf(ph)];i=y&&y[role]!=null?y[role]:D.d}else{const x=pick(st,ph,t,role);if(x!=null)i=x}}
+ return{i,v:D.v?D.v[i]:D.o[i]}}
+const pick=(st,ph,t,role)=>{const g=k=>st.dec[k]&&st.dec[k][t.id]&&st.dec[k][t.id][role];let x=g(ph);if(x!=null)return x;
+ if(ph==='T1')return g('T0');return null};
+/* couvertures : terme (1 ou 2 fenêtres au Calendaire) + mois */
+function hedge(st,t,d,auto){const B=base(st,t,d),f=FMT[st.fmt],cp=st.calT[t.id];let F=0,R=0,X=0,pF=0,pR=0,pX=0;
+ for(let w=0;w<f.win;w++){const tF=dv(st,'T'+w,t,'F',auto).v,tR=dv(st,'T'+w,t,'R',auto).v,tX=dv(st,'T'+w,t,'X',auto).v;
+  const dF=tF-F,dR=tR-R,dX=tX-X;pF+=dF*cp.F[w];pR+=dR*cp.R[w];pX+=dX*cp.X[w];F=tF;R=tR;X=tX}
+ let mF=0,mR=0,mX=0;const Pm=st.mois?st.mois[d]:0;
+ if(f.mois&&d>0){mF=dv(st,'M'+d,t,'F',auto).v;mR=dv(st,'M'+d,t,'R',auto).v;mX=dv(st,'M'+d,t,'X',auto).v;mF=clamp(F+mF,0,150)-F;mR=clamp(R+mR,0,100)-R;mX=clamp(X+mX,0,100)-X}
+ const HF=(F+mF)/100*B.Cn,HR=(R+mR)/100*B.Rn,HX=(X+mX)/100*(FLEX[t.cards.flex].mw);
+ const fm=FLEX[t.cards.flex].mw,gF=pF/100*B.Cn+mF/100*B.Cn*Pm,gR=pR/100*B.Rn+mR/100*B.Rn*Pm,gX=pX/100*fm+mX/100*fm*Pm;
+ const ppa=B.power==='ppa'?80:0;
+ return{F:F+mF,R:R+mR,X:X+mX,HF,HR,HX,vF:gF,vR:gR,vX:gX,ppa}}/* v* = montant payé/reçu à terme */
+/* réserves : enchère de RTE (volume choisi par l’animateur) */
+/* volume de réserve suggéré : plus d’équipes, plus d’incertitude */
+const Vsug=(st,d)=>Math.min(1000,SCd(st,d).V+200*Math.max(0,st.teams.filter(t=>!t.style).length-2));
+function reserve(st,d,auto){const sc=SCd(st,d),V=st.V[d]!=null?st.V[d]:Vsug(st,d),of=[],f=FMT[st.fmt],on=f.unlock[d]&&f.unlock[d].res;
+ st.teams.forEach(t=>{const B=base(st,t,d),x=on?dv(st,'R'+d,t,'X',(auto===t.id||auto==='__all'||(auto==='__hum'&&!t.style))).v:0;const mw=Math.round(B.fmw*x/100);if(mw>0)of.push({id:t.id,mw,p:B.fl.rp,team:1})});
+ ROBRES.forEach(o=>of.push({...o}));of.sort((a,b)=>a.p-b.p||(a.team?0:1)-(b.team?0:1));let got=0,price=0;const acc={},rob={},wd={};
+ of.forEach(o=>{const q=Math.min(o.mw,V-got);if(q>0){got+=q;price=o.p;if(o.team)acc[o.id]=q;else{rob[o.src]=(rob[o.src]||0)+q;if(!o.ded)wd[o.src]=(wd[o.src]||0)+q}}});return{V,got,price,acc,rob,wd}}
+/* day-ahead */
+function clear(of,D){const o=of.map(x=>({...x})).sort((a,b)=>a.bid-b.bid||(a.robot?0:1)-(b.robot?0:1));let cum=0,P=null,marg=null;
+ o.forEach(x=>{x.q=Math.max(0,Math.min(x.mw,D-cum));if(x.q>0&&cum+x.mw>=D&&P===null){P=x.bid;marg=x.id}cum+=x.mw});if(P===null)P=PEC;return{o,P:Math.min(PEC,P),marg}}
+function nomin(st,t,d,auto){const B=base(st,t,d),f=FMT[st.fmt],on=f.unlock[d]&&f.unlock[d].res,a=(auto===t.id||auto==='__all'||(auto==='__hum'&&!t.style));
+ const fF=on?dv(st,'R'+d,t,'F',a).v:0,fR=on?dv(st,'R'+d,t,'R',a).v:0,sec=on?dv(st,'R'+d,t,'K',a).v:0;
+ const bf=dv(st,'D'+d,t,'F',a).v,floor=dv(st,'D'+d,t,'R',a).v,mk=dv(st,'D'+d,t,'X',a).v,opt=dv(st,'D'+d,t,'K',a).v;
+ const C=Math.round(B.C*(1+fF)*bf)+sec,Rn=Math.round(B.R*(1+fR)),bid=mk>0?Math.round(B.fc*mk):B.fc,wh=mk>0?0:1;return{fF,fR,B,C,Rn,floor,bid,wh,opt,sec,bf}}
+function supply(st,d,auto,rc,cost,costTeam){const sc=SCd(st,d),wd=rc?rc.wd:{};
+ const rb=robots(sc,st).map(r=>({...r,mw:Math.max(0,r.mw-(wd[r.id]||0))}));const tm=[];
+ st.teams.forEach(t=>{const n=nomin(st,t,d,auto),res=rc&&rc.acc[t.id]||0;
+  if(n.Rn>0)tm.push({id:t.id+'r',team:t.id,kind:'r',t:'win',n:t.name+' · renouvelable',mw:n.Rn,bid:cost?0:n.floor,c:0});
+  const fm=Math.round((n.B.fmw-res)*(1-(cost||costTeam===t.id?0:n.wh)));if(fm>0)tm.push({id:t.id+'x',team:t.id,kind:'x',t:n.B.fl.ty==='bat'?'bat':n.B.fl.ty==='dsr'?'dsr':'tac',n:t.name+' · '+n.B.fl.n.toLowerCase(),mw:fm,bid:cost||costTeam===t.id?n.B.fc:n.bid,c:n.B.fc})});
+ return rb.concat(tm)}
+/* demande du reste du marché, figée en début d’année avec les choix par défaut */
+function freeze(st){st.fz=st.days.map((k,d)=>{const sc=SCd(st,d),rcH=reserve(st,d,'__hum'),of=supply(st,d,'__hum',fxOn('C')?rcH:null,true).sort((a,b)=>a.bid-b.bid),mb=of.find(o=>o.id===(fxOn('P')&&sc.neg&&rng(hashS(st.seed,'neg'))()<.5?'r2':sc.mb))||of[of.length-1];
+  const tC=st.teams.reduce((a,t)=>a+(fxOn('C')?nomin(st,t,d,'__hum').C:base(st,t,d).C),0),wd=rcH.wd;let cum=fxOn('C')?0:-Object.values(wd).reduce((a,b)=>a+b,0);of.forEach(o=>{if(o.bid<=mb.bid)cum+=o.mw});
+  const R=Math.max(500,Math.round((cum-sc.head-tC)/10)*10);return{R}});
+ st.fz.forEach((z,d)=>{const r=daClear(st,d,'__hum');z.P0=r.P});
+ 
+ const R0=rng(hashS(st.seed,'cal')),f1=R0()<.5?.92:1.08;st.calDir=f1>1?1:-1;
+ /* le marché à terme ne connaît pas l’hiver qui sera tiré : moyenne des deux hivers possibles */
+ const ix=st.days.findIndex(k=>k==='D'||k==='D2');let alt=null;if(ix>=0&&!st._alt){const s2={...st,days:st.days.map((k,i)=>i===ix?(k==='D'?'D2':'D'):k),_alt:1};freeze(s2);alt=s2.fz[ix].P0}
+ const P0c=d=>d===ix&&alt!=null?(st.fz[d].P0+alt)/2:st.fz[d].P0;
+ st.mois=st.fz.map((z,d)=>{const sc=SCd(st,d),hv=fxOn('B')&&d===ix&&alt!=null,b=Math.round((hv?P0c(d):z.P0)*1.03+2);const mf=!hv&&rng(hashS(st.seed,'mois',d))()<.5?2-sc.mois:sc.mois;return b>10?Math.round(b*(hv?1:mf)):Math.round(8+(sc.mois-1)*60)});
+ const avg=st.days.reduce((a,k,d)=>a+P0c(d),0)/st.days.length,fx=[.97,f1];
+ st.p0c=st.days.map((k,d)=>P0c(d));
+ const wavg=(t,k)=>{let s=0,w=0;st.days.forEach((x,d)=>{const B=base(st,t,d),v=k==='F'?B.Cn:B.Rn;s+=(k==='R'&&SCd(st,d).plaf?Math.min(P0c(d),180):P0c(d))*v;w+=v});return w?s/w:avg};
+ st.cal=fx.map(f=>Math.round(avg*f+3));st.calT={};st.tarifT={};st.teams.forEach(t=>{const cF=wavg(t,'F'),cR=wavg(t,'R');st.calT[t.id]={F:fx.map(f=>Math.round(cF*f+3)),R:fx.map(f=>Math.round(cR*f+3)),X:fx.map(f=>Math.round(avg*f+3))};st.tarifT[t.id]=st.calT[t.id].F[0]+RISK+(t.ao?t.ao.m:3)});
+ st.tarif=st.cal[0]+20;st.capP=[80,120,160][Math.floor(rng(hashS(st.seed,'cap'))()*3)]}
+function daClear(st,d,auto,costTeam){const rc=reserve(st,d,auto),of=supply(st,d,auto,rc,false,costTeam),z=st.fz[d];
+ const nm={};st.teams.forEach(t=>nm[t.id]=nomin(st,t,d,auto));
+ const buy={};st.teams.forEach(t=>buy[t.id]=nm[t.id].C);
+ const D=z.R+Object.values(buy).reduce((a,b)=>a+b,0),r=clear(of,D);
+ const per={};st.teams.forEach(t=>{const rr=r.o.find(o=>o.id===t.id+'r'),xx=r.o.find(o=>o.id===t.id+'x');per[t.id]={buy:buy[t.id],rq:rr?rr.q:0,xq:xx?xx.q:0,xbid:xx?xx.bid:0,rbid:rr?rr.bid:0,nm:nm[t.id]}});
+ return{P:r.P,marg:r.marg,D,rc,per,order:r.o.map(x=>({id:x.id,t:x.t,n:x.n,mw:x.mw,bid:x.bid,c:x.c,q:x.q,robot:!!x.robot,team:x.team||null}))}}
+/* intraday : effets attendus de la carte prévision */
+function idFx(st,t,d){const B=base(st,t,d),cd=MCARD[cardOf(st,d,'id')]||{};let dC=0,dR=0;
+ if(cd.load)B.cons.forEach(c=>dC+=Math.round(c.v*(cd.load[c.ty]||0)));
+ B.prod.forEach(p=>{if(p.ty==='win')dR+=Math.round(p.v*(cd.wind||0));if(p.ty==='sol')dR+=Math.round(p.v*(cd.sun||0))});return{dC,dR}}
+function idPrices(st,d,clr){const P=clr.P,cd=MCARD[cardOf(st,d,'id')]||{};let X=0;st.teams.forEach(t=>{const f=idFx(st,t,d);X+=f.dR-f.dC});
+ if(cd.load)X-=Math.round(st.fz[d].R*(cd.load.rest||0));if(cd.wind)X+=Math.round(2200*SCd(st,d).wind*cd.wind*.3);if(cd.sun)X+=Math.round(2200*SCd(st,d).sun*cd.sun*.3);
+ const sh=X<0?1:X>0?-1:0,b=P+sh*Math.max(10,Math.abs(P)*.15);return{X,pB:Math.round(b+6),pS:Math.round(b-6)}}
+/* règlement complet d’une journée ; auto = id d’équipe jouée par le pilote automatique */
+/* signal du prévisionniste : l’écart caché du jour (−1, 0, +1) ; le signal est juste 7 fois sur 10.
+   kI : la nouvelle prévision intraday se réalise à 50 %, 100 % ou 140 % */
+function biasOf(st,t,d){const r=rng(hashS(st.seed,t.id,d,'bias')),pick=()=>{const x=r();return x<.35?-1:x<.65?0:1};const sC=pick(),sR=pick();
+ const sig=s=>r()<.8?s:[-1,0,1].filter(z=>z!==s)[r()<.5?0:1];const hC=sig(sC),hR=sig(sR),k=r();return{sC,sR,hC,hR,kI:k<.3?.5:k<.75?1:1.4}}
+function settleDay(st,d,auto){const sc=SCd(st,d),f=FMT[st.fmt],U=f.unlock[d]||{},clr=daClear(st,d,auto),P=clr.P,ip=idPrices(st,d,clr),rt=MCARD[cardOf(st,d,'rt')]||{},idc=MCARD[cardOf(st,d,'id')]||{};
+ const out={P,pB:ip.pB,pS:ip.pS,clr,per:{}};let sys=0;
+ /* effets robots : reste du marché et renouvelables soutenus */
+ const rest=(cd,k)=>cd.load?-Math.round(st.fz[d].R*(cd.load.rest||0)*k):0;
+ sys+=rest(idc,.3)+rest(rt,1);if(idc.wind)sys+=Math.round(2200*sc.wind*idc.wind*.3);if(idc.sun)sys+=Math.round(2200*sc.sun*idc.sun*.3);if(rt.sys)sys+=rt.sys;
+ const pool=[];
+ st.teams.forEach(t=>{const a=auto===t.id,B=base(st,t,d),pr=clr.per[t.id],n=pr.nm,H=hedge(st,t,d,a),fx=idFx(st,t,d),r=rng(hashS(st.seed,t.id,d,'rt'));
+  const pw=B.power,ev=B.ev,errK=ev.k==='perf'?0:pw==='prev'?.5:1;
+  const bi=biasOf(st,t,d),kI=bi.kI;
+  const eC=Math.round(B.C*((r()-.5)*.06*errK+bi.sC*.1)),eR0=Math.round(B.R*bi.sR*.2),eR=ev.k==='miss'?-Math.round(B.R*.3):Math.round(B.R*(r()-.5)*.2*errK);
+  const rtC=rt.load?B.cons.reduce((s,c)=>s+Math.round(c.v*(rt.load[c.ty]||0)),0):0;
+  const Ctrue=B.C+Math.round(fx.dC*kI)+rtC+eC,rOn=pr.rq>0,Rtrue=rOn?Math.max(0,B.R+Math.round(fx.dR*kI)+eR+eR0):0;
+  const sp=pw==='idx'?.5:1,pB=Math.round(P+(ip.pB-P)*sp),pS=Math.round(P-(P-ip.pS)*sp);
+  /* intraday */
+  const cF=dv(st,'I'+d,t,'F',a).v,cR=dv(st,'I'+d,t,'R',a).v,cX=dv(st,'I'+d,t,'X',a).v,cK=dv(st,'I'+d,t,'K',a).v;
+  const expC=Math.round(B.C*(1+n.fF))+fx.dC,gapC=expC-pr.buy,qC=Math.round(gapC*cF);/* >0 achat */
+  const expR=rOn?Math.round(B.R*(1+n.fR))+fx.dR:0,gapR=expR-pr.rq,qR=Math.round(gapR*cR);/* >0 vente */
+  let id=0;id+=qC>0?-qC*pB:-qC*pS;id+=qR>0?qR*pS:qR*pB;
+  const res=clr.rc.acc[t.id]||0,free=Math.max(0,B.fmw-res-pr.xq);let xq=pr.xq,xid=0;
+  if(cX===1&&free>0&&pS>B.fc){xid=free*(pS-B.fc);xq+=free}/* vend et produit */
+  if(cX===2&&pr.xq>0&&pB<B.fc){const bb=pr.xq;xid+=bb*(B.fc-pB);xq-=bb}/* rachète sa vente day-ahead au lieu de produire */
+  const adj=cX===2?free:0;/* offert à RTE sans rémunération de capacité */
+  const posK=Math.round(B.C*cK);id+=posK>0?-posK*pB:posK<0?-posK*pS:0;
+  /* temps réel */
+  const tx=U.rt?{F:dv(st,'X'+d,t,'F',a).v,R:dv(st,'X'+d,t,'R',a).v,X:dv(st,'X'+d,t,'X',a).v,K:dv(st,'X'+d,t,'K',a).v}:{F:0,R:0,X:0,K:0};
+  const eff=Math.round(Ctrue*tx.F),effCost=eff*(pw==='eff'&&tx.F<=.05?0:150),brid=Math.round(Rtrue*tx.R);
+  const expBal=(expR-(pr.rq+qR))+((pr.buy+qC)-expC)+posK+rtC*-1;
+  const rach=expBal<0?Math.round(-expBal*tx.K):0,rachCost=rach*Math.round(pB*1.05+3);
+  let Bal=(Rtrue-brid-(pr.rq+qR))+((pr.buy+qC+posK)-(Ctrue-eff))+rach,selfq=0;
+  let selfL=0;const left=Math.max(0,free-adj-(xq-pr.xq));
+  if(tx.X===1&&Bal<0){selfq=Math.min(-Bal,left);Bal+=selfq}
+  const hi=tx.X===2?left:tx.X===1?Math.max(0,left-selfq):0,ep=tx.X>0?B.fc+5:B.fc+20;if(res+adj+hi>0)pool.push({id:t.id,mw:res+adj+hi,ep,c:B.fc,team:1});
+  /* parcs arrêtés aux prix négatifs mais offerts à RTE à la hausse (mécanisme d’ajustement) */
+  const rdyPot=0;
+  sys+=Bal;
+  const cr=crOf(st,d,B,P,rOn,Rtrue-brid,t.cards.ctr);
+  out.per[t.id]={rdyPot,cr,B,H,pr,Ctrue,Rtrue,qC,qR,xq,xid,posK,eff,effCost,brid,rach,rachCost,Bal,res,adj,selfq,selfL,id,pB,pS,expBal,fx,rtC,eC,eR}});
+ Object.entries(clr.rc.rob).forEach(([src,mw])=>{const ro=robots(sc).find(x=>x.id===src);pool.push({id:src,mw,ep:Math.round((ro?ro.c:100)*1.2+20),c:0})});
+ pool.sort((a,b)=>a.ep-b.ep);let act={},short=0,pE,marg=null;
+ if(sys<0){let need=-sys;pool.forEach(x=>{const q=Math.min(x.mw,need);if(q>0){act[x.id]=q;need-=q;marg=x}});short=need>50?Math.round(need):0;pE=short?PEC:Math.round(Math.max(P*1.25+10,marg?marg.ep:P))}
+ else pE=Math.round(sys>0?P-Math.max(25,Math.abs(P)*.5):P);
+ const totRes=clr.rc.got*clr.rc.price,totC=clr.D;
+ st.teams.forEach(t=>{const o=out.per[t.id],B=o.B,H=o.H,pr=o.pr,a=act[t.id]||0,ep=(pool.find(x=>x.id===t.id)||{}).ep||0;
+  const Pm=st.mois[d],opt=pr.nm.opt,S=Math.round(1.3*Math.max(Pm,40)),cad=cadOf(st,t,d,auto===t.id),open=Math.abs((B.C-B.R)-(H.HF+H.ppa-H.HR)),exc=Math.max(0,Math.round(open-cad/100*B.C));o.exc=exc;o.open=Math.round(open);o.cad=cad;
+  const parts=[['Grand compte (couvert à la signature)',t.cards.gc?Math.round(GCMW*sc.lf*((t.ao?t.ao.m:3)+1)*.5):0],['Rachat des parcs (annuité)',-Math.round((t.ao?t.ao.c:16)*3.3*lotP(t.cards.prod))],['Ventes aux clients',(o.Ctrue-o.eff)*st.tarifT[t.id]],['Achats au day-ahead',-pr.buy*P],['Renouvelable vendu au day-ahead',pr.rq*P],[t.cards.ctr==='PPA'?'PPA (prix fixe payé par l’acheteur)':'Complément de rémunération',o.cr],
+   ['Couverture des clients à terme',(H.HF*P-H.vF)+(H.ppa*(P-75))],['Renouvelable vendu à terme',H.vR-H.HR*P],['Blocs à terme de l’actif flexible',H.vX-H.HX*P],['Actif flexible',pr.xq*(P-B.fc)+o.xid-o.selfq*B.fc+o.selfL*B.fc],['Intraday',o.id],
+   ['Option contre la flambée',opt?opt*Math.max(0,P-S)-opt*Math.round(.03*Math.max(Pm,40)):0],['Coût du capital (cadre de risque)',-(cad/100*B.C*10+exc*60)],
+   ['Réserve pour RTE',(o.res?o.res*clr.rc.price:0)+a*(pE-B.fc)],['Écarts (prix d’écart)',o.Bal*pE-Math.abs(o.Bal)*Math.round(15+.15*Math.abs(P))/* composante incitative : tout écart coûte */],['Effacement client',-o.effCost],['Rachat d’urgence',-o.rachCost],
+   ['Tarif réseau (réserves)',-Math.round(totRes*(B.C/totC))]];
+  if(sc.plaf&&false){const rr=pr.rq?((H.vR)+(pr.rq-H.HR)*P)/pr.rq:0;parts.push(['Plafond 2022',pr.rq>0?-Math.round(pr.rq*Math.max(0,rr-180)):0])}
+  if(sc.cap&&FMT[st.fmt].cap)parts.push(['Capacité',capLine(st,t,d,o,auto===t.id)]);
+  o.act=a;o.ep=ep;o.parts=parts.map(([l,x])=>[l,Math.round(x)]);o.net=o.parts.reduce((s,x)=>s+x[1],0)});
+ out.sys=sys;out.pE=pE;out.short=short;out.act=act;out.margRes=marg?marg.id:null;return out}
+/* capacité : contrôle le jour de pointe */
+function capLine(st,t,d,o,a){/* mécanisme centralisé : contribution du fournisseur, certification payée au prix de l’enchère */
+ const B=o.B,eff=dv(st,'CAP',t,'F',a).v,cR=dv(st,'CAP',t,'R',a).i,cX=dv(st,'CAP',t,'X',a).v,hk=dv(st,'CAP',t,'K',a).v,clr=st.capP;
+ const obl=Math.round(o.Ctrue*(1-eff)*(B.power==='cap'?.5:1));let v=-obl*clr-Math.round(o.Ctrue*eff)*120+hk*obl*(clr-120);
+ const gx=Math.round(FLEX[t.cards.flex].mw*.95*cX/100),gr=Math.round(B.prod.reduce((s,p)=>s+(p.w||0)*.1+(p.s||0)*.05+(p.h||0)*.8,0)*(cR===2?2.5:cR));
+ v+=(gx+gr)*clr-Math.max(0,gx-B.fmw)*clr*5-Math.max(0,gr-o.Rtrue)*clr*5;
+ /* le tarif client intègre la capacité au prix de référence (120 €/MW) ; part de l’obligation annuelle imputée à cette journée : 40 % */
+ v+=Math.round(o.Ctrue)*120;return Math.round(v*.4)}
+function cadOf(st,t,d,a){const f=FMT[st.fmt];if(f.mois&&d>0)return dv(st,'M'+d,t,'K',a).v;return dv(st,'T'+(f.win-1),t,'K',a).v}
+/* REMIT : capacité retenue hors du day-ahead qui a fait monter le prix */
+function remit(st,d,res){const out={};st.teams.forEach(t=>{const o=res.per[t.id],pr=o.pr,B=o.B;if(!((pr.nm.wh>0||pr.nm.bid>B.fc*1.3+20)&&B.fmw-(res.clr.rc.acc[t.id]||0)>0))return;
+ const P0=daClear(st,d,null,t.id).P;
+ if(res.P<=P0){out[t.id]={sig:1,gain:0,caught:0,P0};return}
+ const S=Math.round(1.3*Math.max(st.mois[d],40)),opt=res.P>S?pr.nm.opt:0,expo=pr.xq+pr.rq-pr.buy+o.H.HF+o.H.ppa-o.H.HR-o.H.HX+opt,gain=Math.round((res.P-P0)*expo);
+ const p=clamp(.2+(res.P-P0)/Math.max(50,P0)*1.5,.2,.85),caught=rng(hashS(st.seed,t.id,d,'remit'))()<p;out[t.id]={sig:1,gain,p,caught,P0,fine:caught?Math.max(FINE_MIN,2*Math.max(0,gain)):0}});return out}
+/* objectifs secrets */
+const OBJ={F:[{k:'F1',n:'Finir l’année couvert entre 60 et 90 % au terme.'},{k:'F2',n:'Acheter ton énergie en moyenne au moins 20 € sous le tarif client.'}],
+ R:[{k:'R1',n:'Ton renouvelable rapporte plus que celui du pilote automatique sur l’année.'},{k:'R2',n:'Vendre au moins 40 % de ta production à terme.'}],
+ X:[{k:'X1',n:'Ton actif flexible rapporte plus que celui du pilote automatique sur l’année.'},{k:'X2',n:'Gagner au moins 15 k€ avec la réserve sur l’année.'}],
+ K:[{k:'K1',n:'L’équipe ne sort jamais du cadre de risque que tu as fixé.'},{k:'K2',n:'Finir l’année avec un écart moyen sous 5 % de la conso, sans enquête de la CRE.'}]};
+const LINES={F:['Grand compte (couvert à la signature)'],R:['Rachat des parcs (annuité)','Renouvelable vendu au day-ahead','Complément de rémunération','PPA (prix fixe payé par l’acheteur)','Renouvelable vendu à terme','Plafond 2022'],X:['Actif flexible','Blocs à terme de l’actif flexible','Réserve pour RTE']};
+const lineSum=(parts,k)=>parts.filter(x=>LINES[k].includes(x[0])).reduce((s,x)=>s+x[1],0);
+function objDone(st,t,k){const H=st.hist.filter(Boolean);if(!H.length)return false;const per=H.map(h=>h.per[t.id]).filter(Boolean);
+ switch(k){case'F1':{const w=FMT[st.fmt].win-1,v=dv(st,'T'+w,t,'F',false).v;return v>=60&&v<=90}
+  case'F2':{let e=0,q=0;per.forEach((o,i)=>{const P=H[i].P;e+=o.H.vF+(o.pr.buy-o.H.HF)*P;q+=o.pr.buy});return q>0&&e/q<=(fxOn('E')?st.tarifT[t.id]:st.tarif)-20}
+  case'R1':return per.reduce((s,o)=>s+(o.rR-o.apR),0)>0;
+  case'R2':{const w=FMT[st.fmt].win-1;return dv(st,'T'+w,t,'R',false).v>=40}
+  case'X1':return per.reduce((s,o)=>s+(o.xX-o.apX),0)>0;
+  case'X2':return per.reduce((s,o)=>s+((o.parts.find(x=>x[0]==='Réserve pour RTE')||[0,0])[1]),0)>=15000;
+  case'K1':return per.every(o=>!o.exc);
+  case'K2':return per.reduce((s,o)=>s+Math.abs(o.Bal)/Math.max(1,o.Ctrue),0)/per.length<=.05&&!H.some(h=>h.remit&&h.remit[t.id]&&h.remit[t.id].caught)}return false}
+
+/* ---------- transport ---------- */
+let peer=null,conns=[],hostConn=null,bc=null,queue=[],handler=()=>{},linkFn=null,hostRetry=0;
+const hostId=r=>'powerklock-grand-equilibre-'+r.toLowerCase();
+function setSt(cls,txt){const s=$('#st');s.className='st '+cls;s.innerHTML='<i></i>'+esc(txt)}
+function openBC(room){try{bc=new BroadcastChannel('ge-'+room);bc.onmessage=e=>handler(e.data)}catch(e){}}
+function hostConnect(room,onMsg){handler=onMsg;if(!bc)openBC(room);setSt('loc','Mode local');
+ if(typeof window.Peer!=='function'){const b=$('#netw');if(b)b.hidden=false;return}
+ try{peer=new Peer(hostId(room));peer.on('open',()=>{hostRetry=0;setSt('ok','En ligne · salle '+room)});
+  peer.on('connection',c=>{c.on('open',()=>{conns.push(c);onMsg({type:'hello'})});c.on('data',x=>onMsg(x,c));c.on('close',()=>{conns=conns.filter(y=>y!==c)});c.on('error',()=>{})});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{if(e.type==='unavailable-id'){hostRetry++;setSt('','Reconnexion de la salle… ('+hostRetry+')');try{peer.destroy()}catch(x){}setTimeout(()=>hostConnect(room,onMsg),hostRetry<20?3000:10000)}else if(e.type!=='peer-unavailable')setSt('loc','Mode local (réseau indisponible) · nouvel essai');})}catch(e){}}
+function hsend(m){conns.forEach(c=>{try{if(c.open)c.send(m)}catch(e){}});if(bc)bc.postMessage(m)}
+function playerConnect(room,onMsg0){let lastRx=Date.now(),lastTry=0,pc=null,tmr=null;const onMsg=x=>{lastRx=Date.now();onMsg0(x)};handler=onMsg;openBC(room);
+ if(typeof window.Peer!=='function'){setSt('loc','Mode local');return}
+ const mk=()=>{try{const pp=new Peer();peer=pp;pp.on('open',()=>{lastTry=0;linkFn()});peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',e=>{if(peer!==pp)return;if(e.type==='peer-unavailable'){setSt('','Salle introuvable, nouvel essai…');setTimeout(()=>linkFn(),3000)}else{setSt('','Connexion… ('+e.type+')');if(['network','server-error','socket-error','socket-closed'].includes(e.type))setTimeout(()=>{try{peer.destroy()}catch(x){}mk()},3000)}})}catch(e){}};
+ linkFn=(force)=>{if(!peer||peer.destroyed){mk();return}if(peer.disconnected){try{peer.reconnect()}catch(e){}return}if(hostConn&&hostConn.open&&(!force||Date.now()-lastRx<4000))return;const wait=8000-(Date.now()-lastTry);if(wait>0){if(!tmr)tmr=setTimeout(()=>{tmr=null;linkFn(force)},wait+50);return}lastTry=Date.now();
+  if(pc&&pc!==hostConn){try{pc.close()}catch(e){}}if(hostConn){try{hostConn.close()}catch(e){}hostConn=null}
+  const c=peer.connect(hostId(room),{reliable:true});pc=c;c.on('open',()=>{hostConn=c;setSt('ok','En ligne · salle '+room);queue.splice(0).forEach(m=>c.send(m));c.send({type:'hello'})});c.on('data',x=>onMsg(x));
+  c.on('close',()=>{if(hostConn===c)hostConn=null;setSt('','Reconnexion…');setTimeout(()=>linkFn(),2000)});c.on('error',()=>{})};
+ mk();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&linkFn&&Date.now()-lastRx>4000)linkFn(true)})}
+function psend(m){if(hostConn&&hostConn.open){try{hostConn.send(m)}catch(e){}}else if(typeof window.Peer==='function'&&m.type!=='hello'&&m.type!=='ping'){queue.push(m);if(queue.length>20)queue.shift()}if(bc)bc.postMessage(m)}
+let wl=null;async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('click',wake,{once:false});document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- sons (grand écran) ---------- */
+const AU={ctx:null,on:true};
+function snd(kind){if(!AU.on)return;try{AU.ctx=AU.ctx||new (window.AudioContext||window.webkitAudioContext)();const c=AU.ctx,t=c.currentTime;
+ const tone=(f,s0,du,type,vol,f2)=>{const o=c.createOscillator(),gn=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t+s0);if(f2)o.frequency.linearRampToValueAtTime(f2,t+s0+du);gn.gain.setValueAtTime(vol||.15,t+s0);gn.gain.exponentialRampToValueAtTime(.001,t+s0+du);o.connect(gn).connect(c.destination);o.start(t+s0);o.stop(t+s0+du+.05)};
+ if(kind==='tick')tone(880,0,.06,'square',.05);if(kind==='cash'){tone(1320,0,.08,'triangle',.12);tone(1760,.08,.12,'triangle',.12)}
+ if(kind==='gong'){tone(196,0,1.6,'sine',.3);tone(294,0,1.2,'sine',.15)}if(kind==='deal'){tone(523,0,.25,'triangle',.12);tone(659,.1,.25,'triangle',.12);tone(784,.2,.35,'triangle',.12)}
+ if(kind==='drum')for(let i=0;i<24;i++)tone(90+(i%2)*8,i*.07,.06,'triangle',.08+i*.004);
+ if(kind==='siren')for(let i=0;i<3;i++)tone(420,i*.5,.48,'sawtooth',.08,880);if(kind==='flip')tone(300,0,.2,'triangle',.1,600)}catch(e){}}
+
+
+function nice(r){const e=10**Math.floor(Math.log10(r||1)),f=r/e;return(f<1.5?1:f<3?2:f<7?5:10)*e}
+function drawMO(svg,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const big=o.k==='a',bl=o.blocks.slice(0,o.n),m={l:big?60:46,r:12,t:20,b:big?34:28},nar=W<520,tot=Math.max(o.blocks.reduce((a,b)=>a+b.mw,0),o.D)*1.03,fs=big?18:13;
+ let hi=Math.max(150,o.done&&o.P<CAP?Math.abs(o.P)*1.35:0,...bl.filter(b=>!b.robot||b.q>0).map(b=>Math.min(b.bid,900)*1.12));const lo=Math.min(-30,...bl.map(b=>Math.max(-120,b.bid)-15));
+ const PW=W-m.l-m.r,nT=o.blocks.filter(b=>!b.robot).length,minW=o.tcol?Math.max(14,Math.min(30,PW*.4/Math.max(1,nT))):0,isT=b=>!b.robot&&b.mw/tot*PW<minW;
+ let wFix=0,mwFree=tot;o.blocks.forEach(b=>{if(isT(b)){wFix+=minW;mwFree-=b.mw}});const kx=(PW-wFix)/Math.max(1,mwFree),seg=[];{let q=0,xx=m.l;o.blocks.forEach(b=>{const w=isT(b)?minW:b.mw*kx;seg.push([q,q+b.mw,xx,xx+w]);q+=b.mw;xx+=w});seg.push([q,tot,xx,m.l+PW])}
+ const X=q=>{for(const s of seg)if(q<=s[1])return s[2]+(s[1]>s[0]?(q-s[0])/(s[1]-s[0]):0)*(s[3]-s[2]);return m.l+PW},Y=p=>m.t+(hi-Math.max(lo,Math.min(hi,p)))/(hi-lo)*(H-m.t-m.b);
+ let s=`<defs><pattern id="ht${o.k}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="#0a1120" opacity=".45"/></pattern></defs>`;
+ const stp=nice((hi-lo)/(nar?4:6));for(let k=Math.ceil(lo/stp);k*stp<=hi;k++){const p=k*stp;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="#22324d" stroke-width="${p===0?2:1}"/><text x="${m.l-6}" y="${Y(p)+5}" text-anchor="end" style="font-size:${fs}px">${N(p)}</text>`}
+ s+=`<text x="${m.l}" y="${m.t-6}" style="font-size:${fs-3}px">€/MWh</text>`;
+ const xs=nice(tot/(nar?3:5));for(let q=xs;q<tot*.94;q+=xs)s+=`<text x="${X(q)}" y="${H-8}" text-anchor="middle" style="font-size:${fs}px">${N(q)} MW</text>`;
+ let x=0,mx=null;bl.forEach(b=>{const x0=X(x),x1=X(x+b.mw);x+=b.mw;const y0=Y(0),y1=Y(b.bid),top=Math.min(y0,y1),h=Math.max(3,Math.abs(y1-y0)),w=Math.max(1,x1-x0-1),off=o.done&&!(b.q>0);
+  s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="${TC[b.t]||'#888'}" opacity="${off?.25:b.robot?.55:1}"/>`;
+  if(!b.robot)s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="${b.me?`url(#ht${o.k})`:'none'}" stroke="${b.me?'#ffd23f':(o.tcol&&o.tcol[b.team])||'#e9eef6'}" stroke-width="${b.me||o.tcol?3:1.5}" opacity="${off?.5:1}"/>`;
+  if(o.done&&b.id===o.marg)mx={x0,top,w,h};
+  if(b.bid>hi)s+=`<path d="M${(x0+x1)/2-5} ${m.t+9}l5-7 5 7" fill="none" stroke="#e9eef6" stroke-width="1.5"/>`;
+  const lab=b.robot?TN[b.t]:o.tcol?String(b.n).split(' · ')[0].split(' ')[0]+' · '+(/r$/.test(b.id)?'ENR':TN[b.t]):b.n;if(w>=(big?20:16)&&lab){const tx=(x0+x1)/2+(big?6:5),inside=h>(big?150:120)&&b.bid>0,ty=inside?top+h-8:Math.max(m.t+70,top-8);s+=`<text class="nm" transform="translate(${tx} ${ty}) rotate(-90)" style="font-size:${big?16:13}px;${b.robot?'fill:#c3cfdd;font-weight:600':''}">${esc(String(lab).slice(0,20))}</text>`}});
+ if(mx)s+=`<rect x="${mx.x0-3}" y="${mx.top-3}" width="${mx.w+6}" height="${mx.h+6}" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 4"/>`;
+ if(o.D){const xd=X(o.D);s+=`<line x1="${xd}" x2="${xd}" y1="${m.t}" y2="${H-m.b}" stroke="#e9eef6" stroke-width="3"/><text x="${xd-6}" y="${m.t+16}" text-anchor="end" style="fill:#e9eef6;font-size:${fs}px">demande</text>`}
+ if(o.done&&o.P!=null){const yp=Y(o.P);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yp}" y2="${yp}" stroke="#ffd23f" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="${X(Math.min(o.D,tot))}" cy="${yp}" r="8" fill="#ffd23f" stroke="#0a1120" stroke-width="2"/>`}
+ svg.innerHTML=s}
+function legend(blocks,tl){const ts=[...new Set(blocks.map(b=>b.t))];return`<div class="legend">${ts.map(t=>`<span><i style="background:${TC[t]}"></i>${TN[t]}</span>`).join('')}${tl?tl.map(([nm,c])=>`<span><i style="background:none;outline:3px solid ${c}"></i>${esc(nm)}</span>`).join(''):'<span><i style="background:none;outline:2px solid #e9eef6"></i>Joueurs</span>'}<span><i style="background:none;outline:2px dashed #ffd23f"></i>Fixe le prix</span></div>`}
+
+const CIMG=(f,h)=>`<img src="cartes/${f}.jpg" alt="" loading="lazy" onerror="this.remove()" style="display:block;width:100%;height:${h||96}px;object-fit:cover;border-radius:6px;margin:-2px 0 6px">`;
+const EVIMG={plus:'ev-plus',fail:'ev-fail',mnt:'ev-mnt',avar:'ev-ava',miss:'ev-fragile',perf:'ev-parfaite',none:'ev-rien'};
+/* ---------- Le Grand Équilibre · Équipes : application ---------- */
+const TEAMC=['#ffffff','#ff9f1c','#7cfc9a','#ff5dc8','#00e5ff','#b388ff'],tcolOf=st=>{const m={};st.teams.forEach((t,i)=>m[t.id]=t.style==='S'?'#ff6b6b':t.style==='P'?'#9aa7b8':TEAMC[i%6]);return m};
+const TEAMN=['Électrie Énergie','Watt & Co','Ampère Groupe','Volta SA','Ohm Énergies','Kelvin & Fils'];
+const RIMG=r=>`<img class="ric" src="cartes/role-${r}.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('b'),{className:'ric',textContent:'${r}'}))">`;
+const TICON=(st,t)=>{const f=t.style?('bot-'+({P:'prudentia',M:'equilibra',S:'speculos'}[t.style])):('team-'+(1+(st.teams.filter(x=>!x.style).indexOf(t)%8)));return`<img class="tic" src="cartes/${f}.jpg" alt="" onerror="this.remove()">`};
+const RCOL={F:'#ff8fb1',R:'#a7d36b',X:'#5ab4ff',K:'#ffd23f'};
+const PHN={lobby:'Accueil',teams:'Les équipes',AO:'Appels d’offres',T:'Couverture à terme',CAP:'Capacité',M:'Produit Mois',EV:'La journée',R:'Prévisions et réserves',D:'Day-ahead',SPOT:'Résultat du day-ahead',I:'Intraday',X:'Temps réel',B:'Bilan de la journée',HALF:'Fin de la séance 1',Y:'Bilan annuel'};
+const DECPH=['AO','T','CAP','M','R','D','I','X'];
+const fmtOf=st=>FMT[st.fmt];
+const UL=(st,d)=>fmtOf(st).unlock[d]||{};
+function pk(st){if(st.phase==='T')return'T'+st.sub;if(st.phase==='CAP')return'CAP';if(st.phase==='AO')return'AO';if(['M','R','D','I','X'].includes(st.phase))return st.phase+st.d;return null}
+const decOf=k=>DEC[k[0]==='T'?'T':k==='CAP'?'CAP':k[0]];
+const optL=(D,i)=>String(D.o[i])+(D.u||'');
+const humans=st=>st.teams.filter(t=>!t.style);
+const memb=(st,tid)=>{const m={};st.players.filter(p=>p.team===tid&&p.role).forEach(p=>m[p.role]=p);return m};
+function prevChoice(st,k,t,role){/* défaut ; 2e fenêtre : choix de la 1re */const D=decOf(k)[role];if(k==='T1'){const x=st.dec.T0&&st.dec.T0[t.id]&&st.dec.T0[t.id][role];return x!=null?x:D.d}
+ return D.d}
+function needs(st){const k=pk(st);if(!k)return[];return st.players.filter(p=>p.team&&p.role&&!p.bot&&st.teams.some(t=>t.id===p.team&&!t.style)).filter(p=>decOf(k)[p.role]).map(p=>[k,p.id])}
+const isDone=(st,k,p)=>!!(st.dec[k]&&st.dec[k][p.team]&&st.dec[k][p.team][p.role]!=null);
+function teamView(st,t){const d=st.d||0,B=base(st,t,d),H=hedge(st,t,d,false),fl=FLEX[t.cards.flex];
+ const open=Math.round((B.C-B.R)-(H.HF+H.ppa-H.HR));
+ const cad=st.phase==='T'?dv(st,'T'+st.sub,t,'K',false).v:cadOf(st,t,d,false);
+ return{C:B.C,R:B.R,fmw:B.fmw,fl:fl.n,fc:B.fc,F:Math.round(H.F),Rh:Math.round(H.R),Xh:Math.round(H.X),HF:Math.round(H.HF+H.ppa),HR:Math.round(H.HR),HX:Math.round(H.HX),open,cad,ev:B.ev.k,evn:B.ev.n,evd:B.ev.d,tarif:st.tarifT[t.id],calF:st.calT[t.id].F,calR:st.calT[t.id].R}}
+/* phrase « pourquoi » : les deux lignes qui ont le plus changé face au pilote automatique */
+const WHY={'Ventes aux clients':'les ventes aux clients','Achats au day-ahead':'les achats au day-ahead','Renouvelable vendu au day-ahead':'les ventes renouvelables','Grand compte (couvert à la signature)':'le grand compte','Rachat des parcs (annuité)':'le rachat des parcs','Complément de rémunération':'le complément de rémunération','PPA (prix fixe payé par l’acheteur)':'le PPA','Couverture des clients à terme':'la couverture des clients','Renouvelable vendu à terme':'la vente à terme du renouvelable','Blocs à terme de l’actif flexible':'les blocs à terme','Option contre la flambée':'l’option contre la flambée','Coût du capital (cadre de risque)':'le cadre de risque','Actif flexible':'l’actif flexible','Intraday':'les corrections intraday','Réserve pour RTE':'la réserve pour RTE','Écarts (prix d’écart)':'les écarts','Effacement client':'l’effacement client','Rachat d’urgence':'le rachat d’urgence','Tarif réseau (réserves)':'le tarif réseau','Plafond 2022':'le plafond 2022','Capacité':'la capacité'};
+function myRole(h,t,p){if(!h.rv||!h.rv[t.id]||!p||!p.role)return'';const v=h.rv[t.id][p.role],rk=Object.values(h.rv[t.id]).filter(x=>x>v).length+1;
+  return`<div class="res"><div class="st">Ton apport aujourd’hui (${ROLES[p.role]})</div><div class="big ${v<0?'neg':'pos'}">${KE(v,1)}</div><p class="hint">Face à tes choix par défaut · ${rk===1?'meilleur apport de l’équipe':rk+'e apport de l’équipe'}</p></div>`}
+function whyOf(o,a){const d=[];o.parts.forEach(([l,x])=>{const y=(a.parts.find(z=>z[0]===l)||[0,0])[1];if(Math.abs(x-y)>=3000)d.push([WHY[l]||l,x-y])});d.sort((p,q)=>q[1]-p[1]);return{best:d[0]&&d[0][1]>0?d[0]:null,worst:d.length&&d[d.length-1][1]<0?d[d.length-1]:null}}
+const ptsOf=(tal,C)=>clamp(Math.round(100*tal/Math.max(1,C*200)),-150,150);
+const LES={T:'Le <b>marché à terme</b> fixe un prix aujourd’hui pour une livraison future. Le fournisseur achète pour ses clients, le producteur vend sa production : chacun se protège d’un prix qui bouge. Ici, la couverture vaut pour toute l’année.',
+ CAP:'Le <b>mécanisme de capacité</b> paie la disponibilité les jours de pointe. Depuis novembre 2026, <b>RTE centralise l’enchère</b> : les producteurs certifiés sont payés au prix de l’enchère, les fournisseurs versent une contribution selon la conso de leurs clients en pointe. Qui a certifié et n’est pas là paie une pénalité.',
+ M:'Le <b>produit Mois</b> permet d’ajuster sa couverture quand on en sait plus. Le prix tient déjà compte de ce que le marché anticipe : se couvrir tard peut coûter cher.',
+ R:'La veille, chacun annonce sa <b>prévision</b>. RTE achète des <b>réserves</b> : des MW gardés disponibles, payés pour être là. Un MW réservé ne se vend pas au day-ahead : c’est le <b>coût d’opportunité</b>.',
+ D:'<b>Day-ahead</b> : toutes les offres sont triées de la moins chère à la plus chère, c’est le <b>merit order</b>. La dernière centrale appelée fixe le prix pour tous. Faire monter le prix rapporte sur ce qu’on vend, mais coûte sur ce qu’on achète, et la CRE surveille.',
+ I:'<b>Intraday</b> : une nouvelle prévision tombe. On corrige sa position maintenant, à un prix un peu moins bon, ou on attend le temps réel.',
+ X:'<b>Temps réel</b> : RTE active les réserves pour boucher le trou. Le <b>prix d’écart</b> découle de l’activation. Chaque équipe est <b>responsable d’équilibre</b> sur tout son périmètre : ses écarts se compensent entre clients et production. Un actif flexible gardé hors du day-ahead peut couvrir l’équipe ou servir RTE.'};
+
+/* ---------- écran animateur ---------- */
+function screen(){
+ document.body.classList.add('scr');
+ let st=ls.get('geq1');const A='ABCDEFGHJKLMNPQRSTUVWXYZ';
+ const fresh=()=>({v:1,ver:0,room:Array.from({length:4},()=>A[Math.floor(Math.random()*A.length)]).join(''),phase:'lobby',fmt:'S3',seed:Math.floor(Math.random()*1e9),players:[],teams:[],days:[],d:0,sub:0,dec:{},V:{},hist:[],ack:{},ban:[],ev:[],clr:null,idInfo:null,view:{},t0:0});
+ if(!st||st.v!==1)st=fresh();st.ack=st.ack||{};st.ban=st.ban||[];if(st.phase==='SPOT')st.rev=1;
+ const base0=location.origin+location.pathname;let reveal=st.phase==='SPOT'&&st.clr?st.clr.order.length:0,timer=null,lastAdv=0,gmOn=false,ackDirty=false,flipped={},decOpen=false;
+ const pub=()=>({type:'state',st:{...st,players:st.players.map(({tok,...p})=>p),ban:undefined,now:Date.now()}});
+ const refresh=()=>{st.view={};if(!(st.teams.length&&st.fz))return;let live=null;if(['I','X'].includes(st.phase)){try{live=settleDay(st,st.d,null)}catch(e){}}
+  st.teams.forEach(t=>{try{const v=teamView(st,t);if(st.clr&&st.clr.per&&st.clr.per[t.id]){const c=st.clr.per[t.id];v.da={P:st.clr.P,buy:c.buy,rq:c.rq,xq:c.xq}}if(live){const o=live.per[t.id];v.exp=Math.round(o.expBal)}st.view[t.id]=v}catch(e){}})};
+ const save=()=>{ackDirty=false;refresh();st.ver++;ls.set('geq1',st);hsend(pub())};
+ const evt=t=>{st.ev.unshift(t);st.ev=st.ev.slice(0,6)};
+ const tname=id=>{const t=st.teams.find(x=>x.id===id);return t?esc(t.name):'?'};
+ $('#app').innerHTML=`<div class="screen"><section class="card stage" id="stage"></section><aside><div class="card"><div class="joinbox"><div id="qr"></div><div><div class="st">Rejoins sur ton portable</div><div class="code">${st.room}</div><div class="link">${esc(base0+'?r='+st.room)}</div></div></div></div>
+ <div class="card" id="side"></div>
+ <div class="card"><button class="btn main" id="next" type="button"></button><div class="row"><button class="btn sm" id="save" type="button">Sauvegarder</button><button class="btn sm" id="snd" type="button">Son : oui</button><button class="btn sm" id="gm" type="button">Coulisses</button></div></div>
+ <div class="card" id="gmv" hidden></div></aside></div><div id="live" class="sr" aria-live="polite"></div>`;
+ try{new QRCode($('#qr'),{text:base0+'?r='+st.room,width:128,height:128,colorDark:'#0a1120',colorLight:'#ffffff'})}catch(e){$('#qr').hidden=true}
+ const say=k=>LES[k]?`<div class="say">${LES[k]}</div>`:'';
+ function dayHead(){const sc=DAYS[st.days[st.d]],U=UL(st,st.d),n=st.days.length;const steps=[fmtOf(st).mois&&st.d>0?'M':null,'EV',U.res?'R':null,'D','SPOT','I',U.rt?'X':null,'B'].filter(Boolean),cur=steps.indexOf(st.phase);
+  const lab={M:'Mois',EV:'Journée',R:'Réserves',D:'Day-ahead',SPOT:'Prix',I:'Intraday',X:'Temps réel',B:'Bilan'};
+  return`<h2>Journée ${st.d+1}/${n} · ${esc(['D','SPOT','I','X','B'].includes(st.phase)?sc.n+' · '+sc.date:sc.date)}</h2><div class="tl">${steps.map((s,i)=>`<div class="${i<cur?'done':i===cur?'now':''}"><i>${i<cur?'✓':i+1}</i>${lab[s]}</div>`).join('')}</div>`}
+ function ready(){const nd=needs(st);if(!nd.length)return'';const byT={};st.teams.filter(t=>!t.style).forEach(t=>byT[t.id]=[]);nd.forEach(([k,id])=>{const p=st.players.find(x=>x.id===id);if(p&&byT[p.team])byT[p.team].push(p)});
+  const all=nd.every(([k,id])=>isDone(st,k,st.players.find(x=>x.id===id)));
+  return`<div class="cols" style="margin-top:12px">${Object.entries(byT).map(([tid,ps])=>`<div class="tbox"><b>${tname(tid)}</b><div class="chips">${ps.map(p=>`<span class="chip ${isDone(st,pk(st),p)?'done':''}"><span class="tag" style="background:${RCOL[p.role]}">${p.role}</span>${esc(p.name)}${isDone(st,pk(st),p)?' ✓':''}</span>`).join('')}</div></div>`).join('')}</div>${all?'<div class="okb">Tout le monde est prêt</div>':''}`}
+function teamCards(t,small){const c=t.cards,B=st.fz?base(st,t,Math.min(st.d,st.days.length-1)):null;return`<div class="pc">${c.cons.map((i,k)=>`<span class="pcard cons">${CIMG('cons-'+CONS[i].k)}<b>${esc(CONS[i].n)}</b>${CONS[i].mw} MW${c.churn&&k===c.cons.reduce((m,j,q)=>CONS[j].mw<CONS[c.cons[m]].mw?q:m,0)?' · <span class="neg">−30 % partis</span>':''}</span>`).join('')}${c.gc?`<span class="pcard cons" style="border-color:var(--acc)">${CIMG('cons-gc')}<b>Grand compte industriel</b>${N(GCMW)} MW · couvert à la signature</span>`:''}${c.prod.map(i=>{const p=PROD[i];return`<span class="pcard prod">${CIMG('prod-'+p.k)}<b>${esc(p.n)}</b>${p.w?p.w+' MW éolien':p.s?p.s+' MW solaire':p.h+' MW'}${p.h?' · au marché':c.ctr==='PPA'?' · PPA':' · complément'}</span>`}).join('')}<span class="pcard flex">${CIMG('flex-'+FLEX[c.flex].k)}<b>${esc(FLEX[c.flex].n)}</b>${FLEX[c.flex].mw} MW</span><span class="pcard pow">${CIMG('pow-'+({idx:'id'}[POWERS[c.power].k]||POWERS[c.power].k))}<b>${esc(POWERS[c.power].n)}</b>${small?'':esc(POWERS[c.power].d)}</span></div>`}
+ function stage(){const el=$('#stage'),banner=`<div class="netw" id="netw" ${typeof window.Peer==='function'?'hidden':''}>Connexion réseau indisponible : seuls les onglets de ce navigateur peuvent jouer.</div>`;
+  if(st.phase==='lobby'){const tl=st.teams.length?`<h3>Équipes</h3><div class="cols">${st.teams.filter(t=>!t.style).map((t,i)=>`<div class="tbox"><b>${esc(t.name)}</b><div class="chips">${st.players.filter(p=>p.team===t.id).map(p=>`<button class="chip" data-mv="${esc(p.id)}" type="button">${esc(p.name)}</button>`).join('')||'<span class="mut">vide</span>'}</div><p class="link">Écran d’équipe : ${esc(base0+'?r='+st.room+'&t='+(i+1))}</p></div>`).join('')}</div><p class="hint">Touche un prénom pour le changer d’équipe.</p>`:'';
+   el.innerHTML=banner+`<h2>Formez les équipes</h2><p class="mut">Chacun scanne le QR code et entre son prénom. Ouvrez ensuite l’écran de chaque équipe sur un ordinateur posé au centre de la table.</p>
+   <div class="row" style="max-width:720px"><div class="seg" style="flex:1">${Object.entries(FMT).map(([k,f])=>`<button type="button" data-fmt="${k}" aria-pressed="${st.fmt===k}">${esc(f.n)}</button>`).join('')}</div></div>
+   <div class="lobby">${st.players.filter(p=>!p.team).map(p=>`<span class="chip pop">${esc(p.name)}</span>`).join('')||(st.players.length?'':'<span class="mut">En attente des joueurs…</span>')}</div>
+   <div class="row" style="max-width:720px"><button class="btn sm" id="form" type="button">Former les équipes au hasard</button><button class="btn sm" id="addT" type="button">+ Équipe</button><label class="btn sm" style="display:flex;align-items:center;justify-content:center">Reprendre une partie<input type="file" id="load" accept=".json,application/json" hidden></label></div>${tl}
+   <div class="say">Vous dirigez des <b>énergéticiens intégrés</b> de l’Électrie, un petit pays fictif. Chaque équipe a des clients, des parcs renouvelables et un actif flexible : c’est son <b>périmètre d’équilibre</b>. Quatre postes : <b>Fourniture</b>, <b>Renouvelable</b>, <b>Flexibilité</b> et <b>Risque</b>. Une décision chacun à chaque étape. Le ministre jugera l’année.</div>`;return}
+  if(st.phase==='AO'){const cp=st.teams.map(t=>t.cards.cons).sort((a,b)=>lotC(b)-lotC(a)),pp=st.teams.map(t=>t.cards.prod).sort((a,b)=>lotP(b)-lotP(a));
+   el.innerHTML=banner+`<h2>Appels d’offres d’ouverture</h2><div class="say">Chaque équipe remet un pli : la <b>Fourniture</b> fixe son prix pour les clients, le <b>Renouvelable</b> son prix de rachat des parcs. Les offres les plus agressives choisissent leurs lots en premier.</div>
+   <h3>Lots clients · le prix le plus bas choisit en premier</h3><p class="hint">Coût complet = énergie à terme au profil du lot + ${E(RISK)} de risques et capacité estimés. Les particuliers chauffés à l’électrique pèsent surtout l’hiver, quand l’énergie est chère : leur lot coûte plus cher à servir.</p><div class="cols">${cp.map((c,i)=>{const f=lotFwd(st,c);return`<div class="tbox"><b>Lot ${i+1} · ${N(lotC(c))} MW</b><p class="hint">${c.map(j=>esc(CONS[j].n)).join(' + ')}</p><p>Coût complet ≈ <b class="mono y">${E(f+RISK)}/MWh</b></p></div>`}).join('')}<div class="tbox" style="border:2px solid var(--acc)"><b>Grand compte industriel · ${N(GCMW)} MW</b><p class="hint">Pour le prix le plus bas seulement, couvert à la signature. Ta marge s’y applique.</p></div></div><div class="say">Chaque euro au-dessus du meilleur prix fait partir 3,5 % de tes clients (jusqu’à 50 %). Sous le coût complet, tu gagnes des clients… à perte, si ta gestion de l’année ne suit pas.</div>
+   <h3>Lots de parcs · le prix le plus haut gagne</h3><div class="cols">${pp.map((c,i)=>`<div class="tbox"><b>Lot ${i+1} · ${N(mwP(c))} MW installés</b><p class="hint">${c.map(j=>esc(PROD[j].n)).join(' + ')}</p></div>`).join('')}</div>${ready()}${say('AO')}`;return}
+  if(st.phase==='teams'){el.innerHTML=banner+`<h2>Vos périmètres d’équilibre</h2>${aoRes()}<p class="mut">Les lots sont attribués. Les objectifs personnels sont secrets : ils sont sur vos portables. Écrans d’équipe : ${st.teams.filter(t=>!t.style).map(t=>`${esc(t.name)} → <span class="mono">?r=${st.room}&t=${t.id.slice(1)}</span>`).join(' · ')}</p><div class="cols">${st.teams.map(t=>{const m=memb(st,t.id);return`<div class="tbox"><b>${esc(t.name)}</b>${t.style?` <span class="mut">robot, stratégie ${STYLE[t.style].d}</span>`:''}<div class="chips">${['F','R','X','K'].map(r=>m[r]?`<span class="chip"><span class="tag" style="background:${RCOL[r]}">${RIMG(r)}</span>${esc(m[r].name)}</span>`:'').join('')}</div>${teamCards(t,1)}</div>`}).join('')}</div>
+   <div class="say">Chaque fournisseur a vendu à ses clients à prix fixe toute l’année, au Calendaire de son profil plus 20 € : ${st.teams.filter(t=>!t.style).map(t=>`${esc(t.name)} <b>${E(st.tarifT[t.id])}</b>`).join(', ')}. Le jeu se déroule sur ${st.days.length} journées : ${st.days.map(k=>esc(DAYS[k].date)).join(', ')}.</div>`;return}
+  if(st.phase==='T'){const w=st.sub,n=fmtOf(st).win;el.innerHTML=banner+`<h2>Couverture à terme · fenêtre ${w+1}/${n}</h2><div class="stats"><div><small>Calendaire (toute l’année)</small><b class="y">${E(st.cal[w])}</b></div><div style="grid-column:span 3"><small>Actualité</small><b style="font-size:17px;font-family:Inter;white-space:normal">${w===0?'Marché calme : le gaz est stable, les réacteurs tournent.':st.calDir>0?'Tensions sur le gaz pour l’hiver : le Calendaire remonte.':'Hiver annoncé doux, stocks de gaz pleins : le Calendaire recule.'}</b></div></div><p class="hint">Le Calendaire base vaut ${E(st.cal[w])}. Chaque équipe paie ou vend au prix de son profil : un parc solaire vend moins cher que la moyenne, des clients chauffés à l’électricité coûtent plus cher.</p>${ready()}${say('T')}`;return}
+  if(st.phase==='CAP'){el.innerHTML=banner+`<h2>Mécanisme de capacité</h2><div class="stats"><div><small>Prix de l’enchère RTE</small><b>80 à 160 €/MW</b></div><div><small>Révélé</small><b>au jour de pointe</b></div><div><small>Pénalité si absent</small><b>× 5</b></div></div>${ready()}${say('CAP')}`;return}
+  if(st.phase==='HALF'){el.innerHTML=banner+`<h2>Fin de la séance 1</h2><p class="mut">Sauvegardez la partie : la séance 2 reprendra à la journée ${st.d+2}.</p>${rank(false)}<div class="row" style="max-width:420px"><button class="btn main" id="save2" type="button">Sauvegarder la partie</button></div>`;return}
+  if(st.phase==='Y'){el.innerHTML=banner+yearView();return}
+  const sc=DAYS[st.days[st.d]],head=banner+dayHead();
+  if(st.phase==='M'){el.innerHTML=head+`<div class="stats"><div><small>Produit Mois</small><b class="y">${E(st.mois[st.d])}</b></div><div><small>Calendaire acheté à</small><b>${E(st.cal[0])} puis ${E(st.cal[fmtOf(st).win-1])}</b></div><div style="grid-column:span 2"><small>Actualité</small><b style="font-size:17px;font-family:Inter;white-space:normal">${esc(sc.news)}</b></div></div>${ready()}${say('M')}`;return}
+  if(st.phase==='EV'){const U=UL(st,st.d);el.innerHTML=head+`<div class="stats"><div><small>Vent prévu</small><b>${Math.round(sc.wind*100)} %</b></div><div><small>Soleil prévu</small><b>${Math.round(sc.sun*100)} %</b></div><div><small>Gaz</small><b>${sc.gas} €/MWh</b></div><div><small>Produit Mois</small><b>${E(st.mois[st.d])}</b></div></div>
+   <div class="dayart" style="background-image:url(cartes/${({A:'day-automne',C:'day-printemps',D:'day-froid',D2:'day-doux',E:'day-crise'})[sc.k]||'dos'}.jpg)"><span>${esc(sc.n)}</span></div>${U.ev?`<h3>Événements sur vos périmètres</h3><div class="cols">${st.teams.map(t=>{const v=st.view[t.id];return`<div class="tbox"><b>${esc(t.name)}</b><div class="evc ${v.ev==='none'?'':'on'}">${CIMG(EVIMG[v.ev]||'ev-rien',90)}<b>${esc(v.evn)}</b>${esc(v.evd)}</div></div>`}).join('')}</div>`:''}<div class="say">${esc(sc.news)} ${U.ev?'Chaque équipe a tiré sa carte du jour : elle change sa position, il faudra en tenir compte.':''}</div>`;return}
+  if(st.phase==='R'){const V=st.V[st.d]!=null?st.V[st.d]:Vsug(st,st.d);el.innerHTML=head+`<div class="stats"><div><small>Vent prévu</small><b>${Math.round(sc.wind*100)} %</b></div><div><small>Gaz</small><b>${sc.gas} €/MWh</b></div></div><h3>RTE (l’animateur) : volume de réserve à acheter</h3><div class="seg" style="max-width:640px">${[0,200,400,600,800,1000].map(x=>`<button type="button" data-vol="${x}" aria-pressed="${V===x}">${x} MW</button>`).join('')}</div><p class="hint">Suggestion pour cette journée : ${Vsug(st,st.d)} MW.</p>${ready()}${say('R')}`;return}
+  if(st.phase==='D'){el.innerHTML=head+`<div class="stats"><div><small>Produit Mois</small><b>${E(st.mois[st.d])}</b></div><div><small>Gaz</small><b>${sc.gas} €/MWh</b></div><div><small>Réserves RTE</small><b>${N(st.V[st.d]!=null?st.V[st.d]:Vsug(st,st.d))} MW</b></div></div>${ready()}${say('D')}`;return}
+  if(st.phase==='SPOT'){const c=st.clr,done=reveal>=c.order.length,mg=c.order.find(o=>o.id===c.marg);
+   el.innerHTML=head+`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end"><p class="mut" style="margin:0;font-size:18px">Les offres sont classées de la moins chère à la plus chère.</p><div style="text-align:right"><div class="st">Prix day-ahead</div><div class="big y">${done?E(c.P):'…'}</div></div></div><div class="fig"><svg id="mo"></svg></div>${legend(c.order,st.teams.map(t=>[t.name,tcolOf(st)[t.id]]))}<p class="hint" style="margin-top:2px">Les blocs des équipes sont élargis pour rester lisibles : leur largeur n’est pas à l’échelle.</p>
+   ${done?`<div class="say"><span class="who">C’est <b>${esc(mg?(mg.robot?TN[mg.t]+' (reste du marché)':mg.n):'le plafond')}</b> qui fixe le prix.</span> Tout ce qui est à gauche de la demande est payé ${E(c.P)}/MWh.${c.P<0?' Prix <b>négatif</b> : un parc qui produit paie pour produire et perd son complément de rémunération ; arrêté, il touche une prime.':''}</div>${teamOffers(c)}`:''}`;
+   drawMO($('#mo'),{blocks:c.order,n:reveal,D:c.D,P:c.P,done,k:'a',marg:c.marg,tcol:tcolOf(st)});return}
+  if(st.phase==='I'){el.innerHTML=head+card('id',cardOf(st,st.d,'id'))+`<div class="stats"><div><small>Le système s’annonce</small><b class="${st.idInfo.X<0?'neg':'pos'}">${st.idInfo.X<0?'court':'long'} ${N(Math.abs(st.idInfo.X))} MW</b></div><div><small>Acheter en intraday</small><b>${E(st.idInfo.pB)}</b></div><div><small>Vendre en intraday</small><b>${E(st.idInfo.pS)}</b></div></div>${ready()}${say('I')}`;flipCards();return}
+  if(st.phase==='X'){el.innerHTML=head+card('rt',cardOf(st,st.d,'rt'))+`<div class="stats"><div><small>Réserves en place</small><b>${N(st.clr.rc.got)} MW</b></div><div><small>Day-ahead</small><b>${E(st.clr.P)}</b></div></div>${ready()}${say('X')}`;flipCards();return}
+  if(st.phase==='B'){el.innerHTML=head+dayBilan();return}}
+ function card(kind,ck){const c=MCARD[ck],key=kind+st.d+ck,on=flipped[key];return`<div class="flip"><div class="ac ${on?'on':''}" data-flip="${on?'':key}"><div class="back">${ico(kind==='id'?'meteo':'alert','width="72" height="72"')}<b>${kind==='id'?'Nouvelle prévision':'Incident ?'}</b></div><div class="front">${ico(kind==='id'?'meteo':'alert','width="56" height="56"')}${CIMG('mk-'+ck,150)}<div class="k">${kind==='id'?'Nouvelle prévision':'Incident en temps réel'}</div><h4>${esc(c.n)}</h4><p>${esc(c.e)}</p></div></div></div>`}
+ function flipCards(){document.querySelectorAll('[data-flip]').forEach(e=>{const k=e.dataset.flip;if(!k)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.classList.add('on');flipped[k]=1}))})}
+ function rank(withDay){const rows=st.teams.map(t=>({t,pts:st.hist.reduce((s,h)=>s+(h&&h.pts[t.id]||0),0),net:st.hist.reduce((s,h)=>s+(h&&h.per[t.id]?h.per[t.id].net:0),0)})).sort((a,b)=>b.pts-a.pts),h=st.hist[st.d];
+  return`<div class="scroll"><table><tr><th>#</th><th class="w">Équipe</th>${withDay?'<th>Résultat du jour</th><th>Talent du jour</th><th class="w">Clé de la journée</th>':''}<th>Résultat cumulé</th><th>Points</th></tr>${rows.map((r,i)=>{const o=h&&h.per[r.t.id],w=h&&h.why[r.t.id];return`<tr><td>${i+1}</td><td class="w">${TICON(st,r.t)}${esc(r.t.name)}${r.t.style?' <span class="mut">(robot)</span>':''}</td>${withDay?`<td class="${o.net<0?'neg':'pos'}">${KE(o.net,1)}</td><td class="${h.tal[r.t.id]<0?'neg':'pos'}">${KE(h.tal[r.t.id],1)}</td><td class="w" style="font-size:15px">${w&&w.best?`<span class="pos">+ ${esc(w.best[0])}</span>`:''}${w&&w.worst?` <span class="neg">− ${esc(w.worst[0])}</span>`:''}</td>`:''}<td class="${r.net<0?'neg':'pos'}">${KE(r.net)}</td><td><b>${r.pts}</b></td></tr>`}).join('')}</table></div>`}
+ /* apport de chaque rôle : résultat de l’équipe moins le résultat si ce rôle avait laissé tous ses choix du jour par défaut */
+ function roleVals(d,res){const out={};st.teams.filter(t=>!t.style).forEach(t=>{out[t.id]={};['F','R','X','K'].forEach(r=>{const saved=[];
+   ['T0','T1','CAP',...['M','R','D','I','X'].map(P=>P+d)].forEach(k=>{o=st.dec[k]&&st.dec[k][t.id];if(o&&o[r]!=null){saved.push([o,o[r]]);delete o[r]}});
+   if(!saved.length){out[t.id][r]=0;return}const v=settleDay(st,d,null).per[t.id].net;saved.forEach(([o,x])=>o[r]=x);out[t.id][r]=Math.round(res.per[t.id].net-v)})});return out}
+ function rolesBlock(h){if(!h.rv)return'';const ts=st.teams.filter(t=>h.rv[t.id]);if(!ts.length)return'';
+  const all=[];ts.forEach(t=>Object.entries(h.rv[t.id]).forEach(([r,v])=>all.push({t,r,v})));const top=all.filter(x=>x.v>=3000).sort((a,b)=>b.v-a.v)[0],flop=all.filter(x=>x.v<=-3000).sort((a,b)=>a.v-b.v)[0];
+  const pn=(t,r)=>{const m=memb(st,t.id)[r];return m?esc(m.name):ROLES[r]};
+  return`<h3>Qui a fait la différence aujourd’hui</h3>${top||flop?`<div class="say">${top?`🏅 <b>${pn(top.t,top.r)}</b> (${ROLES[top.r]}, ${esc(top.t.name)}) rapporte <b class="pos">${KE(top.v,1)}</b> à son équipe.`:''} ${flop?`😬 <b>${pn(flop.t,flop.r)}</b> (${ROLES[flop.r]}, ${esc(flop.t.name)}) lui coûte <b class="neg">${KE(flop.v,1)}</b>.`:''}</div>`:''}<div class="scroll"><table><tr><th class="w">Équipe</th>${['F','R','X','K'].map(r=>`<th>${ROLES[r]}</th>`).join('')}</tr>${ts.map(t=>`<tr><td class="w">${TICON(st,t)}${esc(t.name)}</td>${['F','R','X','K'].map(r=>{const v=h.rv[t.id][r];return`<td class="${v>=500?'pos':v<=-500?'neg':''}">${Math.abs(v)>=500?KE(v,1):'·'}</td>`}).join('')}</tr>`).join('')}</table></div><p class="hint">Apport de chaque rôle sur cette journée (couverture annuelle comprise) par rapport à ses choix par défaut, les autres choix de l’équipe restant inchangés.</p>`}
+ function dayBilan(){const h=st.hist[st.d],sc=DAYS[st.days[st.d]],U=UL(st,st.d);
+  const lad=`<div class="ladder"><div><small>Produit Mois</small><b>${E(st.mois[st.d])}</b></div><div><small>Day-ahead</small><b>${E(h.P)}</b></div><div><small>Intraday achat</small><b>${E(h.pB)}</b></div><div><small>Intraday vente</small><b>${E(h.pS)}</b></div><div><small>Réserve (€/MW)</small><b>${E(h.rprice)}</b></div><div><small>Prix d’écart</small><b class="y">${E(h.pE)}</b></div></div>`;
+  const sys=`<div class="say t">Système ${h.sys<0?'court':'long'} de ${N(Math.abs(h.sys))} MW. ${h.sys<0?(h.short?`Les réserves ne suffisent pas : <b class="neg">délestage de ${N(h.short)} MW</b>, prix d’écart au plafond.`:`RTE active ses réserves : le prix d’écart vaut <b>${E(h.pE)}</b> (${h.pE===Math.round(h.P*1.25+10)?'ici le plancher du jeu : 1,25 fois le day-ahead plus 10 €':'ici, la dernière offre activée'} ; comme sur les plateformes européennes, toutes les activations sont payées à ce prix).`):`Trop d’électricité : le prix d’écart tombe à <b>${E(h.pE)}</b>.`}</div>`;
+  const rm=Object.entries(h.remit||{}).filter(([id,r])=>h.P>r.P0||r.caught).map(([id,r])=>`<b>${tname(id)}</b> ${dv(st,'D'+st.d,st.teams.find(x=>x.id===id),'X',false).i===3?'a offert son actif flexible au double de son coût':'a retenu une partie de son actif flexible hors du day-ahead'}${h.P>r.P0?` et fait monter le prix de ${E(h.P-r.P0)}/MWh`:''} : ${r.caught?'<b class="neg">la CRE ouvre une enquête</b> (sanction révélée au bilan annuel).':'signalé, mais pas d’enquête cette fois.'}`).join('<br>');
+  const dec=`<details class="dec" id="decD" ${decOpen?'open':''}><summary>Décryptage : d’où viennent les gains et les pertes (k€)</summary><div class="scroll"><table><tr><th class="w">Poste</th>${st.teams.map(t=>`<th>${esc(t.name)}</th>`).join('')}</tr>${h.labs.map(l=>`<tr><td class="w">${esc(l)}</td>${st.teams.map(t=>{const x=(h.per[t.id].parts.find(z=>z[0]===l)||[0,0])[1];return`<td class="${x<0?'neg':x>0?'pos':''}">${Math.abs(x)>=500?(x>0?'+':'−')+N(Math.round(Math.abs(x)/1000)):'·'}</td>`}).join('')}</tr>`).join('')}<tr><td class="w"><b>Total</b></td>${st.teams.map(t=>{const x=h.per[t.id].net;return`<td><b>${(x>0?'+':x<0?'−':'')+N(Math.round(Math.abs(x)/1000))}</b></td>`}).join('')}</tr></table></div></details>`;
+  return lad+sys+(rm?`<div class="say">${rm}</div>`:'')+rolesBlock(h)+`<h3>Classement (points = talent ramené à la taille du périmètre)</h3>`+rank(true)+`<div class="say">${sc.les}</div>`+dec}
+
+ function teamOffers(c){const tb=c.order.filter(o=>o.team);if(!tb.length)return'';const tc=tcolOf(st);return`<h3>Offres des équipes dans le merit order</h3><div class="offs">${tb.map(o=>`<span style="border-color:${tc[o.team]||'var(--ln)'}"><b>${esc(o.n)}</b>${N(o.mw)} MW à ${E(o.bid)} · <i class="${o.q>0?'pos':'mut'}">${o.q>=o.mw?'retenu':o.q>0?N(o.q)+' MW retenus':'non retenu'}</i></span>`).join('')}</div>`}
+ function logPhase(){const k=st.phase+'|'+st.d+'|'+st.sub;if(st._lp===k)return;st._lp=k;const J=st.days.length?`J${(st.d||0)+1} · `:'';
+  if(st.phase==='B'&&st.hist[st.d]){const h=st.hist[st.d],best=st.teams.slice().sort((a,b)=>(h.pts[b.id]||0)-(h.pts[a.id]||0))[0];evt(`${J}bilan : écart <b>${E(h.pE)}</b>${h.short?', <b class="neg">délestage</b>':''}${best?`, meilleure équipe <b>${esc(best.name)}</b>`:''}`);return}
+  if(st.phase==='Y'){evt('Bilan annuel');return}if(st.phase==='SPOT'){evt(`${J}Day-ahead : le prix tombe…`);return}if(st.phase==='I'&&st.clr)evt(`${J}prix day-ahead <b>${E(st.clr.P)}</b>`);if(st.phase==='lobby')return;evt(`${['AO','T','CAP','teams','HALF'].includes(st.phase)?'':J}${esc(PHN[st.phase]||st.phase)}${st.phase==='T'?` · fenêtre ${st.sub+1}`:''}`)}
+ function podium(rows){const top=rows.slice(0,3),ord=[1,0,2].filter(i=>top[i]),H=[150,110,80],C=['#ffd43b','#c0c7d4','#d08a4a'];
+  const best=t=>{let b=null;st.hist.forEach((h,d)=>{if(h&&(b==null||(h.pts[t.id]||0)>b.v))b={d,v:h.pts[t.id]||0}});return b};
+  return`<div style="display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:10px 0 18px">${ord.map(i=>{const r=top[i],b=best(r.t);return`<div style="text-align:center;width:180px"><div style="font-weight:700;font-size:18px">${esc(r.t.name)}</div><div class="mut" style="font-size:13px">${r.pts} pts${b?` · meilleur coup : J${b.d+1} (${b.v>0?'+':''}${b.v})`:''}</div><div style="height:${H[i]}px;margin-top:6px;border-radius:10px 10px 0 0;background:${C[i]};color:#111;font:800 34px/1 system-ui;display:flex;align-items:center;justify-content:center">${i+1}</div></div>`}).join('')}</div>`}
+ /* rentabilité des contrats clients : prix proposé contre coût réel servi */
+ function contracts(){const L=['Achats au day-ahead','Couverture des clients à terme','Écarts (prix d’écart)','Capacité','Coût du capital (cadre de risque)','Effacement client','Rachat d’urgence'];
+  const rows=st.teams.filter(t=>t.ao).map(t=>{let cost=0,mwh=0;st.hist.forEach(h=>{const o=h&&h.per[t.id];if(!o)return;mwh+=o.Ctrue;o.parts.forEach(([n,v])=>{if(L.includes(n))cost-=v})});const c=mwh?Math.round(cost/mwh):0,p=st.tarifT[t.id];return{t,p,c,m:p-c}});
+  return rows.length?`<h3>Rentabilité des contrats clients</h3><div class="scroll"><table><tr><th class="w">Équipe</th><th>Prix proposé</th><th>Coût réel servi</th><th>Marge réelle</th></tr>${rows.map(r=>`<tr><td class="w">${TICON(st,r.t)}${esc(r.t.name)}</td><td>${E(r.p)}</td><td>${E(r.c)}</td><td class="${r.m<0?'neg':'pos'}"><b>${r.m>0?'+':''}${E(r.m)}</b></td></tr>`).join('')}</table></div><p class="hint">Coût réel servi : achats, couverture, écarts, capacité et coût du risque, par MWh livré. C’est la gestion de l’année qui fait la vraie marge.</p>`:''}
+ function yearView(){const rows=st.teams.map(t=>{const pts=st.hist.reduce((s,h)=>s+(h&&h.pts[t.id]||0),0),net=st.hist.reduce((s,h)=>s+(h&&h.per[t.id]?h.per[t.id].net:0),0),fine=st.hist.reduce((s,h)=>s+(h&&h.remit&&h.remit[t.id]&&h.remit[t.id].caught?h.remit[t.id].fine:0),0);return{t,pts:pts-Math.round(fine/1000),net:net-fine,fine}}).sort((a,b)=>b.pts-a.pts);
+  const objs=st.players.filter(p=>p.team&&p.role&&p.obj).map(p=>{const t=st.teams.find(x=>x.id===p.team),ok=objDone(st,t,p.obj);const o=OBJ[p.role].find(x=>x.k===p.obj);return`<tr><td class="w">${esc(p.name)}</td><td class="w">${esc(t.name)} · ${ROLES[p.role]}</td><td class="w" style="white-space:normal">${esc(o.n)}</td><td class="${ok?'pos':'neg'}">${ok?'✓ +30':'✗'}</td></tr>`}).join('');
+  return`<h2>Bilan annuel</h2>${podium(rows)}<div class="scroll"><table><tr><th>#</th><th class="w">Équipe</th><th>Résultat de l’année</th><th>Amendes CRE</th><th>Points</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="w">${TICON(st,r.t)}${esc(r.t.name)}${r.t.style?' <span class="mut">(robot)</span>':''}</td><td class="${r.net<0?'neg':'pos'}">${KE(r.net)}</td><td class="${r.fine?'neg':''}">${r.fine?KE(-r.fine):'–'}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table></div>
+  ${contracts()}<h3>Les objectifs secrets</h3><div class="scroll"><table><tr><th class="w">Joueur</th><th class="w">Poste</th><th class="w">Objectif</th><th>Atteint</th></tr>${objs}</table></div>
+  <h3>Classement individuel (points de l’équipe + objectif secret)</h3><div class="scroll"><table><tr><th>#</th><th class="w">Joueur</th><th class="w">Équipe</th><th>Points</th></tr>${st.players.filter(p=>p.team&&p.role).map(p=>{const t=st.teams.find(x=>x.id===p.team),r=rows.find(x=>x.t.id===p.team);return{p,t,v:(r?r.pts:0)+(p.obj&&objDone(st,t,p.obj)?30:0)}}).sort((a,b)=>b.v-a.v).map((x,i)=>`<tr><td>${i+1}</td><td class="w">${esc(x.p.name)}</td><td class="w">${esc(x.t.name)} · ${ROLES[x.p.role]}</td><td><b>${x.v}</b></td></tr>`).join('')}</table></div>
+  <div class="say">À retenir : le <b>terme</b> fixe un prix et protège dans les deux sens ; le <b>day-ahead</b> paie tout le monde au prix de la dernière centrale ; l’<b>intraday</b> corrige ; les <b>réserves</b> bouchent le trou et leur activation fait le prix des <b>écarts</b> ; un <b>périmètre</b> intégré compense ses écarts entre clients et production ; la <b>CRE</b> surveille ceux qui font monter le prix.</div>`}
+ function aoRes(){if(!st.teams.some(t=>t.ao))return'';return`<div class="scroll"><table><tr><th class="w">Équipe</th><th>Prix proposé</th><th>Rang</th><th>Grand compte</th><th>Clients perdus</th><th>Prix des parcs</th><th>Rang</th></tr>${st.teams.map(t=>`<tr><td class="w">${TICON(st,t)}${esc(t.name)}</td><td>coût ${t.ao.m>=0?'+':'−'}${Math.abs(t.ao.m)} €</td><td>${t.ao.rankF}</td><td>${t.cards.gc?'<b class="pos">gagné</b>':'·'}</td><td class="${t.cards.loss?'neg':''}">${t.cards.loss?Math.round(t.cards.loss*100)+' %':'·'}</td><td>${t.ao.c} €/MW·j</td><td>${t.ao.rankR}</td></tr>`).join('')}</table></div>`}
+ function label(){switch(st.phase){case'lobby':return st.teams.length?'Valider les équipes et tirer les cartes':'Former les équipes';case'AO':return'Ouvrir les plis et attribuer les lots';case'teams':return'Ouvrir le marché à terme';case'T':return st.sub<fmtOf(st).win-1?'Fenêtre suivante':fmtOf(st).cap?'Passer à la capacité':'Commencer la journée 1';case'CAP':return'Commencer la journée 1';
+  case'M':return'Ouvrir la journée';case'EV':return UL(st,st.d).res?'Prévisions et réserves':'Ouvrir le day-ahead';case'R':return'Ouvrir le day-ahead';case'D':return'Clôturer et fixer le prix';case'SPOT':return'Passer à l’intraday';case'I':return UL(st,st.d).rt?'Passer au temps réel':'Régler les écarts';case'X':return'Régler les écarts';
+  case'B':return st.d<st.days.length-1?(fmtOf(st).half&&st.d===fmtOf(st).half-1?'Fin de la séance 1':'Journée suivante'):'Bilan annuel';case'HALF':return'Reprendre : journée suivante';case'Y':return'Nouvelle partie'}}
+ function side(){const nd=needs(st),ok=nd.filter(([k,id])=>isDone(st,k,st.players.find(x=>x.id===id))).length;
+  $('#side').innerHTML=`<h3 style="margin-top:0">${st.players.length} joueur${st.players.length>1?'s':''}${nd.length?` · ${ok}/${nd.length} ont décidé`:''}</h3>${st.phase!=='lobby'&&nd.length?`<p class="hint">Rien n’avance sans toi : passe quand tu veux. Ceux qui n’ont pas décidé gardent le choix proposé par défaut.</p>`:''}<div class="tick">${st.ev.map(e=>`<div>${e}</div>`).join('')||'<div class="mut">Le fil de la partie s’affiche ici.</div>'}</div>`;
+  $('#next').textContent=label();$('#next').disabled=(st.phase==='lobby'&&!st.players.length)||(st.phase==='SPOT'&&reveal<st.clr.order.length);$('#snd').textContent='Son : '+(AU.on?'oui':'non')}
+ function gmView(){const el=$('#gmv');el.hidden=!gmOn;if(!gmOn)return;let h='<h3 style="margin-top:0">Coulisses</h3>';const k=pk(st);
+  if(k){h+=`<div class="scroll"><table><tr><th class="w">Équipe</th>${['F','R','X','K'].map(r=>`<th>${r}</th>`).join('')}</tr>${st.teams.map(t=>`<tr><td class="w">${TICON(st,t)}${esc(t.name)}</td>${['F','R','X','K'].map(r=>{const D=decOf(k)[r];if(!D)return'<td class="mut">·</td>';const x=dv(st,k,t,r,false);return`<td>${esc(optL(D,x.i))}</td>`}).join('')}</tr>`).join('')}</table></div>`}
+  h+=`<h3>Joueurs</h3>${st.players.map(p=>`<div class="row" style="align-items:center;margin-top:6px"><span style="flex:1">${esc(p.name)}${p.team?' · '+tname(p.team)+' · '+(p.role||'spectateur'):''}</span>${st.phase!=='lobby'&&!p.role?`<button class="btn sm" data-seat="${esc(p.id)}" type="button">Placer</button>`:''}<button class="btn sm" data-del="${esc(p.id)}" type="button">Retirer</button></div>`).join('')}
+  <div class="row"><button class="btn sm" id="reset" type="button" style="border-color:var(--neg);color:var(--neg)">Nouvelle salle (efface tout)</button></div>`;el.innerHTML=h}
+ function render(){stage();side();gmView()}
+ /* équipes */
+ function formTeams(){const ps=st.players.filter(p=>!st.ban.includes(p.id)).sort(()=>Math.random()-.5),n=ps.length,h=Math.max(1,Math.ceil(n/4));
+  st.teams=Array.from({length:h},(_,i)=>({id:'t'+(i+1),name:TEAMN[i],style:null}));ps.forEach((p,i)=>{p.team='t'+(i%h+1)})}
+ function setupYear(){const f=fmtOf(st);st.teams=st.teams.filter(t=>!t.style&&st.players.some(p=>p.team===t.id));
+  st.teams.forEach((t,i)=>{const nid='t'+(i+1);if(t.id!==nid){st.players.forEach(p=>{if(p.team===t.id)p.team=nid+'_'});t.id=nid+'_'}});st.teams.forEach(t=>{const nid=t.id.replace('_','');st.players.forEach(p=>{if(p.team===t.id)p.team=nid});t.id=nid});
+  const h=st.teams.length,nr=h<=3?3:0;['S','M','P'].slice(0,nr).forEach((sty,j)=>st.teams.push({id:'r'+(j+1)+sty,name:STYLE[sty].n,style:sty}));
+  st.teams.filter(t=>!t.style).forEach(t=>{const ms=st.players.filter(p=>p.team===t.id);['F','R','X','K'].forEach((r,i)=>{if(ms[i])ms[i].role=r});ms.slice(4).forEach(p=>p.role=null)});
+  st.players.forEach(p=>{if(p.role){const L=OBJ[p.role];p.obj=L[Math.floor(Math.random()*L.length)].k}else p.obj=null});
+  st.days=f.days.map(k=>k==='DX'?(Math.random()<.5?'D':'D2'):k);st.dec={};st.V={};st.hist=[];st.d=0;st.sub=0;dealCards(st,st.seed);freeze(st);st.phase='AO';evt('Équipes formées, cartes tirées')}
+ function startDay(d){st.d=d;st.clr=null;st.idInfo=null;st.phase=fmtOf(st).mois&&d>0?'M':'EV';snd('flip')}
+ function settleNow(){const d=st.d,res=settleDay(st,d,null),tal={},pts={},why={},aps={};
+  st.teams.forEach(t=>{const a=settleDay(st,d,t.id).per[t.id],o=res.per[t.id];aps[t.id]=a;tal[t.id]=o.net-a.net;pts[t.id]=Math.round(res.per[t.id].net/1000);why[t.id]=whyOf(o,a)});
+  const rm=remit(st,d,res),labs=[];Object.values(res.per).forEach(o=>o.parts.forEach(([l,x])=>{if(Math.abs(x)>=500&&!labs.includes(l))labs.push(l)}));
+  const per={};Object.entries(res.per).forEach(([id,o])=>{const ap=aps[id];per[id]={net:o.net,parts:o.parts,Bal:o.Bal,Ctrue:o.Ctrue,Rtrue:o.Rtrue,C:o.B.C,H:{vF:o.H.vF,HF:o.H.HF},pr:{buy:o.pr.buy,rq:o.pr.rq,xq:o.pr.xq},act:o.act,eff:o.eff,rach:o.rach,exc:o.exc,rR:lineSum(o.parts,'R'),apR:lineSum(ap.parts,'R'),xX:lineSum(o.parts,'X'),apX:lineSum(ap.parts,'X')}});
+  const rv=roleVals(d,res);
+  st.hist[d]={rv,P:res.P,pE:res.pE,pB:res.pB,pS:res.pS,sys:res.sys,short:res.short,marg:res.clr.marg,rprice:res.clr.rc.price,per,tal,pts,why,remit:rm,labs};
+  if(res.short){snd('siren');const b=$('#bo');$('#boTxt').textContent=N(res.short)+' MW coupés';b.classList.remove('on');void b.offsetWidth;b.classList.add('on');setTimeout(()=>b.classList.remove('on'),3300)}else snd('gong')}
+ function play(){clearInterval(timer);reveal=0;snd('drum');const n=st.clr.order.length;timer=setInterval(()=>{reveal++;stage();side();if(reveal>=n){clearInterval(timer);snd('gong');st.rev=1;save()}},Math.max(150,Math.min(400,5000/n)))}
+ function advance(){if(Date.now()-lastAdv<700)return;lastAdv=Date.now();const f=fmtOf(st);
+  switch(st.phase){case'lobby':if(!st.teams.length){formTeams();break}setupYear();break;
+   case'AO':tender(st);freeze(st);st.phase='teams';snd('flip');break;
+   case'teams':st.phase='T';st.sub=0;snd('flip');break;
+   case'T':if(st.sub<f.win-1)st.sub++;else if(f.cap)st.phase='CAP';else startDay(0);break;
+   case'CAP':startDay(0);break;case'M':st.phase='EV';break;
+   case'EV':st.phase=UL(st,st.d).res?'R':'D';break;case'R':st.phase='D';break;
+   case'D':{st.rev=0;const c=daClear(st,st.d,null),per={};Object.entries(c.per).forEach(([id,o])=>per[id]={buy:o.buy,rq:o.rq,xq:o.xq});st.clr={P:c.P,marg:c.marg,D:c.D,rc:c.rc,order:c.order,per};st.phase='SPOT';logPhase();save();play();render();return}
+   case'SPOT':{st.phase='I';const ip=idPrices(st,st.d,st.clr);st.idInfo={X:ip.X,pB:ip.pB,pS:ip.pS};snd('flip');break}
+   case'I':if(UL(st,st.d).rt){st.phase='X';snd('flip')}else{settleNow();st.phase='B'}break;
+   case'X':settleNow();st.phase='B';break;
+   case'B':if(st.d<st.days.length-1){if(f.half&&st.d===f.half-1)st.phase='HALF';else startDay(st.d+1)}else st.phase='Y';break;
+   case'HALF':startDay(st.d+1);break;
+   case'Y':st.players.forEach(p=>{p.team=null;p.role=null;p.obj=null});st.teams=[];st.seed=Math.floor(Math.random()*1e9);st.phase='lobby';break}
+  logPhase();st.t0=Date.now();save();render()}
+ function migrate(o,n){const sw=x=>{if(x&&typeof x==='object'&&x[o]!==undefined){x[n]=x[o];delete x[o]}};sw(st.ack)}
+ function download(){const blob=new Blob([JSON.stringify({...st,players:st.players.map(({tok,...p})=>p)})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='grand-equilibre-'+st.room+'-journee'+(st.d+1)+'.json';document.body.appendChild(a);a.click();a.remove();evt('Partie sauvegardée');side()}
+ const uniq=(nm,ex)=>{let nn=nm,i=2;while(st.players.some(x=>x!==ex&&x.name.toLowerCase()===nn.toLowerCase()))nn=nm.slice(0,13)+' '+i++;return nn};
+ hostConnect(st.room,(m,c)=>{ackDirty=false;onMsg(m,c);if(ackDirty)save()});
+ function onMsg(m,c){if(!m||typeof m!=='object')return;if(m.type==='hello'){if(c){try{c.send(pub())}catch(e){}}else hsend(pub());return}
+  if(typeof m.id!=='string'||!/^p[a-z0-9]{8,12}$/.test(m.id)||typeof m.tok!=='string')return;if(st.ban.includes(m.id)){hsend({type:'out',id:m.id});return}
+  let p=st.players.find(x=>x.id===m.id);
+  if(m.type==='join'){const nm=String(m.name||'').trim().slice(0,16)||'Joueur';
+   if(p){if(p.tok&&p.tok!==m.tok)return;const ch=p.tok!==m.tok;p.tok=m.tok;p.seen=Date.now();if(ch){save();render()}else{if(c){try{c.send(pub())}catch(e){}}else hsend(pub())}return}
+   const same=st.players.find(x=>x.name.toLowerCase()===nm.toLowerCase()&&(!x.tok||Date.now()-(x.seen||0)>15000));
+   if(same&&st.phase!=='lobby'){migrate(same.id,m.id);same.id=m.id;same.tok=m.tok;same.seen=Date.now();evt(`<b>${esc(nm)}</b> reprend sa place`);save();render();return}
+   if(st.players.length>=24){hsend({type:'full',id:m.id});return}st.players.push({id:m.id,tok:m.tok,name:uniq(nm),team:null,role:null,obj:null,seen:Date.now()});save();render();return}
+  if(!p||p.tok!==m.tok)return;p.seen=Date.now();const an=+m.n;if(an>0&&an!==st.ack[p.id]){st.ack[p.id]=an;ackDirty=true}
+  if(m.type==='ping')return;
+  if(m.type==='dec'){const k=pk(st);if(!k||m.k!==k||!p.team||!p.role)return;const t=st.teams.find(x=>x.id===p.team);if(!t||t.style)return;const ro=(m.r&&ROLES[m.r]&&!st.players.some(q=>q.id!==p.id&&q.team===p.team&&q.role===m.r))?m.r:p.role;const D=decOf(k)[ro];if(!D)return;const i=Math.round(+m.i);if(!(i>=0&&i<D.o.length))return;
+   st.dec[k]=st.dec[k]||{};st.dec[k][t.id]=st.dec[k][t.id]||{};st.dec[k][t.id][ro]=i;save();render()}}
+ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;t.blur();
+  if(t.id==='next')advance();else if(t.id==='save'||t.id==='save2')download();
+  else if(t.id==='snd'){AU.on=!AU.on;side()}else if(t.id==='gm'){gmOn=!gmOn;gmView()}
+  else if(t.dataset.fmt&&st.phase==='lobby'){st.fmt=t.dataset.fmt;save();render()}
+  else if(t.id==='form'&&st.phase==='lobby'){formTeams();save();render()}
+  else if(t.id==='addT'&&st.phase==='lobby'&&st.teams.length<6){st.teams.push({id:'t'+(st.teams.length+1),name:TEAMN[st.teams.length],style:null});save();render()}
+  else if(t.dataset.mv&&st.phase==='lobby'){const p=st.players.find(x=>x.id===t.dataset.mv);if(!p||!st.teams.length)return;const i=st.teams.findIndex(x=>x.id===p.team);p.team=st.teams[(i+1)%st.teams.length].id;save();render()}
+  else if(t.dataset.vol!==undefined&&st.phase==='R'){st.V[st.d]=+t.dataset.vol;save();render()}
+  else if(t.dataset.seat){const p=st.players.find(x=>x.id===t.dataset.seat);if(!p)return;const tm=humans(st).map(x=>({x,m:memb(st,x.id)})).find(o=>['F','R','X','K'].some(r=>!o.m[r]));if(!tm){alert('Toutes les équipes sont complètes.');return}const r=['F','R','X','K'].find(r=>!tm.m[r]);p.team=tm.x.id;p.role=r;p.obj=OBJ[r][0].k;evt(`<b>${esc(p.name)}</b> rejoint ${esc(tm.x.name)} (${ROLES[r]})`);save();render()}
+  else if(t.dataset.del){const p=st.players.find(x=>x.id===t.dataset.del);if(p&&confirm('Retirer '+p.name+' ? Son poste sera tenu par le pilote automatique.')){st.players=st.players.filter(x=>x!==p);st.ban.push(p.id);hsend({type:'out',id:p.id});save();render()}}
+  else if(t.id==='reset'){if(st.phase==='lobby'||confirm('Effacer la partie en cours et créer une nouvelle salle ?')){ls.del('geq1');location.reload()}}});
+ document.addEventListener('change',e=>{if(e.target.id!=='load')return;const f=e.target.files[0];if(!f)return;f.text().then(tx=>{try{const s=JSON.parse(tx);if(s.v!==1||!Array.isArray(s.teams))throw 0;s.players.forEach(p=>{p.tok=null;p.seen=0});s.ack={};s.ban=[];st=s;ls.set('geq1',st);location.reload()}catch(x){alert('Fichier de sauvegarde illisible.')}})});
+ document.addEventListener('toggle',e=>{if(e.target.id==='decD')decOpen=e.target.open},true);
+ document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))e.preventDefault()});
+ setInterval(()=>hsend({type:'hb',ver:st.ver,now:Date.now()}),2000);
+ const ro=new ResizeObserver(()=>{const s=$('#mo');if(s&&st.clr&&st.phase==='SPOT')drawMO(s,{blocks:st.clr.order,n:reveal,D:st.clr.D,P:st.clr.P,done:reveal>=st.clr.order.length,k:'a',marg:st.clr.marg,tcol:tcolOf(st)})});ro.observe($('#stage'));
+ refresh();render()}
+
+/* ---------- tableau de bord d’équipe (partagé par l’écran d’équipe et le portable) ---------- */
+function gaugeHTML(st,t,v){const ph=st.phase,h=st.hist[st.d];let lab,val,pct,cls;
+ if(ph==='B'&&h){const o=h.per[t.id];val=o.Bal;pct=Math.round(100*Math.abs(val)/Math.max(1,o.Ctrue));lab=`Écart réel : ${val<0?'court':val>0?'long':'équilibré'} ${N(Math.abs(val))} MW`;cls=pct<=v.cad/4?'ok':'ko'}
+ else if(v.exp!=null&&['I','X'].includes(ph)){val=v.exp;pct=Math.round(100*Math.abs(val)/Math.max(1,v.C));lab=`Écart attendu : ${val<0?'court':val>0?'long':'équilibré'} ${N(Math.abs(val))} MW`;cls=pct<=v.cad/4?'ok':'ko'}
+ else{val=-v.open;pct=Math.round(100*Math.abs(v.open)/Math.max(1,v.C));lab=v.open>0?`Position ouverte : il te manque ${N(v.open)} MW non couverts`:v.open<0?`Position ouverte : ${N(-v.open)} MW en trop`:'Position équilibrée';cls=pct<=v.cad?'ok':'ko'}
+ const x=clamp(50+val/Math.max(1,v.C)*50,2,98),band=v.cad/2;
+ return`<div class="pg"><div class="pgb"><i class="band" style="left:${50-band}%;width:${band*2}%"></i><i class="mid"></i><i class="dot ${cls}" style="left:${x}%"></i></div><div class="pgl"><span>Court</span><span>Équilibre</span><span>Long</span></div><p class="${cls==='ok'?'pos':'neg'}" style="margin:6px 0 0;font-weight:700">${lab} (${pct} %) · cadre du risque : ±${v.cad} %</p></div>`}
+function perimHTML(st,t,v){const c=t.cards,ph=st.phase,h=st.hist[st.d];
+ let gate,gl;
+ if(ph==='B'&&h){gate=h.per[t.id].Bal;gl='Écart réel'}else if(v.exp!=null&&['I','X'].includes(ph)){gate=v.exp;gl='Écart attendu'}else{gate=-v.open;gl='Position ouverte'}
+ const pct=Math.round(100*Math.abs(gate)/Math.max(1,v.C)),lim=(ph==='B'||['I','X'].includes(ph))?v.cad/4:v.cad,cls=pct<=lim?'ok':'ko';
+ const tag=(x,y,lab,val,col,al)=>`<div class="ptag ${al||''}" style="left:${x}%;top:${y}%;--c:${col}"><small>${lab}</small><b>${val}</b></div>`;
+ const pr=PROD[c.prod[0]];
+ return`<div class="perim">
+ ${tag(15,56,'Clients',N(v.C)+' MW','#ff8fb1','pr')}
+ ${tag(40,21,'Production',N(v.R)+' MW','#a7d36b','pd')}
+ ${tag(63,76,esc(FLEX[c.flex].n),N(v.fmw)+' MW dispo','#5ab4ff','pu')}
+ ${tag(80,24,'Contrats à terme','<i>↘</i> '+N(v.HF)+'  <i>↗</i> '+N(v.HR+v.HX),'#ffd23f','pd')}
+ <div class="pgate pu ${cls}" style="left:84%;top:62%"><small>${gl}</small><b>${gate===0?'0 MW':(gate<0?'il manque ':'en trop ')+N(Math.abs(gate))+' MW'}</b><span class="pbar"><i style="width:${Math.min(100,Math.round(100*pct/Math.max(1,lim*2)))}%"></i><em style="left:50%"></em></span><small>${pct} % · cadre ±${lim} %</small></div>
+</div>
+ <p class="hint" style="text-align:center">Dans l’enceinte, tout se compense. Seul ce qui passe la porte compte : les contrats à terme, et l’écart.</p>`}
+function barsHTML(v){const rows=[['Conso prévue',v.C,'#ff8fb1'],['Production prévue',v.R,'#a7d36b'],['Actif flexible dispo',v.fmw,'#5ab4ff'],['Acheté à terme',v.HF,'#ffd23f'],['Vendu à terme',v.HR+v.HX,'#2ec4b6']],mx=Math.max(...rows.map(r=>r[1]),1);
+ return`<div class="bars">${rows.map(([l,x,c])=>`<div><span>${l}</span><i style="width:${Math.round(100*x/mx)}%;background:${c}"></i><b>${N(x)} MW</b></div>`).join('')}</div>`}
+function dashHTML(st,t,big){const v=st.view&&st.view[t.id];if(!v)return'<p class="hint">Les cartes seront tirées quand l’animateur aura formé les équipes.</p>';const c=t.cards,m=memb(st,t.id),k=pk(st);
+ const evOn=st.days.length&&UL(st,st.d||0).ev&&['EV','R','D','SPOT','I','X','B'].includes(st.phase);
+ return`${perimHTML(st,t,v)}
+ <div class="pc">${c.cons.map(i=>`<span class="pcard cons">${CIMG('cons-'+CONS[i].k)}<b>${esc(CONS[i].n)}</b>${CONS[i].mw} MW · ${esc(CONS[i].d)}</span>`).join('')}${c.prod.map(i=>{const p=PROD[i];return`<span class="pcard prod">${CIMG('prod-'+p.k)}<b>${esc(p.n)}</b>${p.w?p.w+' MW · ':p.s?p.s+' MW · ':p.h+' MW · '}${esc(p.d)} ${p.h?'Vendu au marché.':c.ctr==='PPA'?'<b>PPA payé à la production</b> : prix fixe sur tout ce qui est produit.':'<b>Complément de rémunération</b> : arrêt aux prix négatifs récompensé.'}</span>`}).join('')}<span class="pcard flex">${CIMG('flex-'+FLEX[c.flex].k)}<b>${esc(FLEX[c.flex].n)}</b>${FLEX[c.flex].mw} MW · coût ${E(v.fc)}/MWh</span><span class="pcard pow">${CIMG('pow-'+({idx:'id'}[POWERS[c.power].k]||POWERS[c.power].k))}<b>Atout : ${esc(POWERS[c.power].n)}</b>${esc(POWERS[c.power].d)}</span>${evOn?`<span class="pcard ev"><b>Événement : ${esc(v.evn)}</b>${esc(v.evd)}</span>`:''}</div>
+ ${big?`<div class="chips">${['F','R','X','K'].map(r=>{const p=m[r],ok=k&&p&&isDone(st,k,p);return`<span class="chip ${ok?'done':''}"><span class="tag" style="background:${RCOL[r]}">${RIMG(r)}</span>${ROLES[r]} : ${p?esc(p.name):'pilote auto'}${ok?' ✓':''}</span>`}).join('')}</div>`:''}
+ <div class="two"><div><small>Couverture clients</small><b>${v.F} %</b></div><div><small>Production vendue à terme</small><b>${v.Rh} %</b></div></div>
+ ${v.da&&['SPOT','I','X','B'].includes(st.phase)&&!(st.phase==='SPOT'&&st.rev===0)?`<div class="two"><div><small>Day-ahead</small><b>${E(v.da.P)}</b></div><div><small>Acheté / vendu au day-ahead</small><b>${N(v.da.buy)} / ${N(v.da.rq+v.da.xq)} MW</b></div></div><p class="hint">Actif flexible appelé : ${N(v.da.xq)} MW · renouvelable vendu : ${N(v.da.rq)} MW</p>`:''}
+ ${k&&big?`<h3>Choix de l’équipe pour cette étape</h3><div class="chips">${['F','R','X','K'].map(r=>{const D=decOf(k)[r];if(!D)return'';const x=dv(st,k,t,r,false);return`<span class="chip"><span class="tag" style="background:${RCOL[r]}">${RIMG(r)}</span>${esc(optL(D,x.i))}</span>`}).join('')}</div>`:''}`}
+
+/* ---------- écran d’équipe (lecture seule) ---------- */
+function teamScreen(room,ti){document.body.classList.add('scr');let st=null;
+ $('#app').innerHTML=`<div class="card" id="ts"><p class="hint">Connexion à la salle ${esc(room)}…</p></div>`;
+ const view=()=>{const el=$('#ts');if(!st)return;const t=st.teams.find(x=>x.id==='t'+ti&&!x.style);
+  if(!t){el.innerHTML=`<h2>Écran d’équipe ${ti}</h2><p class="mut">${st.phase==='lobby'?'En attente de la formation des équipes.':'Pas d’équipe à ce numéro.'}</p>`;return}
+  const h=st.hist[st.d],o=h&&st.phase==='B'&&h.per[t.id],w=h&&h.why[t.id];
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:end"><h2 style="margin:0">${esc(t.name)}</h2><div class="st">${esc(PHN[st.phase]||'')}${st.days.length&&!['lobby','teams','T','CAP','Y'].includes(st.phase)?' · journée '+(st.d+1)+' · '+esc(DAYS[st.days[st.d]].date):''}</div></div>
+  ${dashHTML(st,t,true)}
+  ${o?`<h3>Résultat de la journée</h3><div class="stats"><div><small>Résultat</small><b class="${o.net<0?'neg':'pos'}">${KE(o.net,1)}</b></div><div><small>Talent</small><b class="${h.tal[t.id]<0?'neg':'pos'}">${KE(h.tal[t.id],1)}</b></div><div><small>Points</small><b>${h.pts[t.id]}</b></div></div>${w&&(w.best||w.worst)?`<p class="hint">${w.best?`Meilleure décision : <b class="pos">${esc(w.best[0])}</b> (${KE(w.best[1],1)}).`:''} ${w.worst?`À revoir : <b class="neg">${esc(w.worst[0])}</b> (${KE(w.worst[1],1)}).`:''}</p>`:''}<table>${o.parts.filter(x=>Math.abs(x[1])>=500).map(x=>`<tr><td>${esc(x[0])}</td><td class="${x[1]<0?'neg':'pos'}">${KE(x[1],1)}</td></tr>`).join('')}</table>`:''}`};
+ playerConnect(room,m=>{if(!m)return;if(m.type==='hb'){if(st&&m.ver!==st.ver)psend({type:'hello'});return}if(m.type!=='state'||!m.st)return;st=m.st;view()});
+ setTimeout(()=>psend({type:'hello'}),300);setInterval(()=>{if(!st)psend({type:'hello'})},3000)}
+
+/* ---------- portable ---------- */
+function phone(room){
+ const KEY='geq-me-'+room,ss=store('sessionStorage'),ok=x=>x&&x.id&&/^p[a-z0-9]{8,12}$/.test(x.id),fresh=()=>({id:'p'+Math.random().toString(36).slice(2,12).padEnd(10,'0'),tok:Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2),name:''});
+ let me=ss.get(KEY);if(!ok(me)){const l=ls.get(KEY);me=ok(l)&&!(Date.now()-(ls.get('geq-lock-'+l.id)||0)<5000)?l:fresh()}
+ const keep=()=>{ss.set(KEY,me);const l=ls.get(KEY);if(!ok(l)||l.id===me.id||Date.now()-(ls.get('geq-lock-'+l.id)||0)>5000)ls.set(KEY,me);ls.set('geq-lock-'+me.id,Date.now())};keep();setInterval(keep,2000);
+ let st=null,draft=null,soloRole=null,lastKey='',lastSeen=Date.now(),pend=null,tab='me',showObj=false,out=null,t0=Date.now();
+ const act=m=>{const n=Date.now(),full={...m,n,id:me.id,tok:me.tok};psend(full);pend={m:full,n,t:n,k:st&&pk(st)}};
+ $('#app').innerHTML=`<div class="phone" id="ph"></div><div id="live" class="sr" aria-live="polite"></div>`;
+ const P=()=>st&&st.players.find(p=>p.id===me.id);
+ function view(){const el=$('#ph');
+  if(out){el.innerHTML=`<div class="card res"><h2>${out==='full'?'Salle pleine':'Tu as été retiré'}</h2><p class="hint">Suis le grand écran !</p></div>`;return}
+  if(!me.name){el.innerHTML=`<div class="card"><h2>Salle ${esc(room)}</h2><label class="f" for="nm">Ton prénom</label><input type="text" id="nm" maxlength="16" autocomplete="given-name"><div class="row"><button class="btn main" id="jn" type="button">Entrer</button></div></div>`;return}
+  if(!st){el.innerHTML='<div class="card"><p class="hint">Connexion à la salle…</p></div>';return}
+  const p=P();if(!p){el.innerHTML='<div class="card"><p class="hint">On t’ajoute à la salle…</p></div>';return}
+  if(st.phase==='lobby'||!p.team){el.innerHTML=`<div class="card res"><h2>Bienvenue ${esc(p.name)} !</h2><p class="hint">${st.phase==='lobby'?(p.team?'Tu es dans l’équipe <b>'+esc((st.teams.find(t=>t.id===p.team)||{}).name||'')+'</b>. ':'')+'L’animateur forme les équipes. Regarde le grand écran.':'La partie est en cours : l’animateur peut te placer dans une équipe. Si tu jouais déjà, recharge la page avec le même prénom.'}</p></div>`;return}
+  const t=st.teams.find(x=>x.id===p.team);const solo=!!(p.role&&t&&!st.players.some(q=>q.id!==p.id&&q.team===p.team&&q.role));const pR=solo&&soloRole?soloRole:p.role;if(!p.role){el.innerHTML=`<div class="card res"><h2>${esc(t?t.name:'')}</h2><p class="hint">Tu observes ton équipe : l’animateur peut te donner un poste.</p></div>`;return}
+  const tabs=`<div class="seg" style="margin-bottom:10px"><button type="button" data-tab="me" aria-pressed="${tab==='me'}">Ma décision</button><button type="button" data-tab="team" aria-pressed="${tab==='team'}">Mon équipe</button></div>`;
+  const kk=pk(st),soloTabs=solo?`<div class="seg" style="margin-bottom:10px">${['F','R','X','K'].map(r=>{const dn=kk&&decOf(kk)[r]&&st.dec[kk]&&st.dec[kk][t.id]&&st.dec[kk][t.id][r]!=null;return`<button type="button" data-solo="${r}" aria-pressed="${pR===r}" style="flex:1;min-height:44px;font-weight:800;border:0;background:${pR===r?RCOL[r]:'transparent'};color:${pR===r?'#0a1120':'var(--ink)'}">${r}${dn?' ✓':kk&&decOf(kk)[r]?' •':''}</button>`}).join('')}</div><p class="hint" style="margin:-4px 0 10px">Tu es seul dans ton équipe : tu tiens les 4 postes. Passe de l’un à l’autre ici.</p>`:'';
+  const hd=soloTabs+`<div class="me" style="--c:${RCOL[pR]}"><div class="k">${esc(t.name)} · ${esc(PHN[st.phase]||'')}${st.days.length&&!['teams','AO','T','CAP','Y'].includes(st.phase)?' · journée '+(st.d+1):''}</div><div class="nm">${ROLES[pR]}</div></div>`;
+  if(tab==='team'){el.innerHTML=`<div class="card">${tabs}${hd}${dashHTML(st,t,true)}</div>`;return}
+  const v=st.view[t.id],k=pk(st);let body='';
+  const obj=OBJ[pR].find(o=>o.k===p.obj),objB=obj?`<details ${showObj?'open':''} id="objD"><summary>Mon objectif secret</summary><p class="hint">${esc(obj.n)} Garde-le pour toi : il sera révélé au bilan annuel.</p></details>`:'';
+  if(k&&decOf(k)[pR]){const D=decOf(k)[pR],cur=st.dec[k]&&st.dec[k][t.id]&&st.dec[k][t.id][pR],sel=draft!=null?draft:cur!=null?cur:prevChoice(st,k,t,pR),el2=Math.round((Date.now()-(st.t0||Date.now()))/1000);
+   body=`${gaugeHTML(st,t,v)}<p class="q">${esc(D.q)}</p><p class="hint">${ctx(st,t,pR,k)}</p><div class="opts${D.grid?' grid':''}">${D.o.map((o,i)=>`<button type="button" data-op="${i}" aria-pressed="${sel===i}">${esc(optL(D,i))}${i===D.d?'<small>défaut</small>':''}</button>`).join('')}</div>
+   <div class="row"><button class="btn main big2" id="val" type="button">${cur!=null?'Modifier':'Valider'}</button></div>${cur!=null?`<div class="okb">Envoyé : ${esc(optL(D,cur))} ✓</div>`:''}<p class="hint" id="soft">Prends le temps d’en parler avec ton équipe. L’animateur avance quand tout le monde est prêt.</p>`}
+  else body=infoPhase(st,t,p,v);
+  el.innerHTML=`<div class="card">${tabs}${hd}${body}${objB}</div>`}
+ function ctx(st,t,r,k){const v=st.view[t.id],d=st.d,sc=st.days.length?DAYS[st.days[d]]:null;
+  if(k[0]==='T')return`Calendaire base : ${E(st.cal[st.sub])}/MWh. ${r==='F'?`Prix pour le profil de tes clients : <b class="y">${E(v.calF[st.sub])}</b>, tarif client ${E(v.tarif)}. Conso type : ${N(v.C)} MW.`:r==='R'?`Prix pour le profil de ta production : <b class="y">${E(v.calR[st.sub])}</b> (prix capté). Production type : ${N(v.R)} MW, selon la météo.`:r==='X'?`Ton actif : ${esc(v.fl)}, ${N(v.fmw)} MW, coût ${E(v.fc)}. Un bloc vendu se règle au prix day-ahead de chaque journée.`:'Le cadre fixe l’écart maximal entre conso et couverture que l’équipe accepte.'}`;
+  if(k==='AO')return r==='F'?`Ton prix = coût complet estimé de ton futur lot ± ce que tu choisis (il dépend du lot : affiché sur le grand écran). Le prix le plus bas choisit son lot en premier et prend le grand compte (${N(GCMW)} MW). Chaque euro au-dessus du meilleur prix fait partir 3,5 % de tes clients. Sous le coût, tu gagnes à perte si l’année se passe mal : tes décisions de couverture et d’écarts décident de ta vraie marge.`:r==='R'?`Les propriétaires vendent au plus offrant. Ton prix est une annuité payée chaque jour, proportionnelle à la production attendue du lot. Prix fort : tu choisis le meilleur lot, rentable surtout les jours de crise. Prix bas : annuité légère, mais tu prends ce qui reste.`:'Pas de décision pour toi : aide ton équipe à choisir.';
+  if(k==='CAP')return r==='F'?'Ta contribution dépend de la conso de tes clients le jour de pointe. Leur demander de réduire coûte 120 €/MW d’effort.':r==='X'?'Chaque MW certifié est payé au prix de l’enchère (80 à 160 €). Absent le jour de pointe : pénalité de 5 fois le prix.':r==='R'?'Chaque MW certifié est payé au prix de l’enchère (80 à 160 €). Prudente : environ 10 % de l’éolien, 5 % du solaire, 80 % de l’hydro. Ambitieuse : 2,5 fois plus. S’ils produisent moins le jour de pointe, pénalité de 5 fois le prix sur le manque.':'Fixer le prix à 120 € protège la contribution de l’équipe si l’enchère sort chère, et fait perdre si elle sort basse.';
+  if(k[0]==='M')return`Produit Mois : <b class="y">${E(st.mois[d])}</b>/MWh. ${esc(sc.news)}`;
+  if(k[0]==='R'&&(r==='F'||r==='R')){const b=biasOf(st,t,d),h=r==='F'?b.hC:b.hR,w=r==='F'?['plus basse','conforme','plus haute']:['plus basse','conforme','plus haute'];return`Signal de ton prévisionniste : ${r==='F'?'la conso de tes clients':'la production de tes parcs'} sera plutôt <b>${w[h+1]}</b> que la prévision centrale. Il a raison 8 fois sur 10. Si tu suis un signal juste, ton écart fond ; s’il se trompe, il grossit.`}
+  if(k[0]==='R')return r==='X'?`Tu offres ta réserve à ${E(FLEX[t.cards.flex].rp)}/MW ; si RTE te retient, tu es payé au prix de la dernière offre retenue (30 à 80 €/MW). Ces MW ne se vendent pas au day-ahead.`:`Vent prévu ${Math.round(sc.wind*100)} %, soleil ${Math.round(sc.sun*100)} %, gaz ${sc.gas} €. ${v.ev!=='none'?'Événement : '+esc(v.evn)+'.':''}`;
+  if(k[0]==='D')return r==='X'?`Ton coût : ${E(v.fc)}/MWh, donc coût + 30 % = ${E(Math.round(v.fc*1.3))}, double = ${E(v.fc*2)}. Mois : ${E(st.mois[d])}. Ton offre apparaît dans le merit order : trop chère, tu n’es pas retenu. Ne pas l’offrir garde l’actif pour l’intraday et le temps réel. Offrir cher ou retenir pour faire monter le prix : la CRE surveille (REMIT).`:r==='F'?`Mois : ${E(st.mois[d])}. Ce que tu n’achètes pas ici se rachète en intraday, plus cher si le système est court.`:r==='R'?(t.cards.ctr==='PPA'?'Tes parcs éoliens et solaires sont vendus en <b>PPA payé à la production</b> (65 € éolien, 55 € solaire) : l’acheteur te paie ce prix fixe sur tout ce que tu produis, même à prix négatif. S’arrêter te fait perdre ce revenu.':'Tes parcs éoliens et solaires sont sous <b>complément de rémunération</b> (tarif de référence : éolien terrestre 77 €, en mer 45 €, solaire 75 €/MWh ; complément = tarif − prix de marché de référence du mois). Si le prix passe sous zéro et que tu produis, tu paies pour produire et tu perds ton complément. Si tu t’arrêtes, tu touches une prime sur l’énergie non produite.'):`Une option paie la différence au-dessus de ${E(Math.round(1.3*Math.max(st.mois[d],40)))}/MWh, pour une prime de ${E(Math.round(.03*Math.max(st.mois[d],40)))} par MW.`;
+  if(k[0]==='I'){const cd=MCARD[cardOf(st,d,'id')],fx=idFx(st,t,d);return`${esc(cd.n)} : ${esc(cd.e)} Pour toi : conso ${fx.dC>=0?'+':''}${N(fx.dC)} MW, production ${fx.dR>=0?'+':''}${N(fx.dR)} MW. Achat ${E(st.idInfo.pB)}, vente ${E(st.idInfo.pS)}.`}
+  if(k[0]==='X'){const cd=MCARD[cardOf(st,d,'rt')];return`${esc(cd.n)} : ${esc(cd.e)} Le prix d’écart sera au moins le day-ahead (${E(st.clr.P)}) si le système est court.`}return''}
+ function infoPhase(st,t,p,v){const h=st.hist[st.d];
+  if(st.phase==='teams')return`<p class="q">Ton équipe : ${esc(t.name)}</p><p class="hint">Tu tiens le poste <b>${ROLES[p.role]}</b>. Regarde l’écran d’équipe : vos cartes, votre position et vos atouts.</p>${dashHTML(st,t,false)}`;
+  if(st.phase==='EV')return`<p class="q">${esc(DAYS[st.days[st.d]].date)}</p><p class="hint">${esc(DAYS[st.days[st.d]].news)}</p>${UL(st,st.d).ev?`<div class="evc on">${CIMG(EVIMG[v.ev]||'ev-rien',90)}<b>${esc(v.evn)}</b>${esc(v.evd)}</div>`:''}${gaugeHTML(st,t,v)}`;
+  if(st.phase==='SPOT')return`<div class="res"><div class="st">Prix day-ahead</div><div class="big y">${st.rev===0?'…':E(st.clr.P)}</div></div><p class="hint">Regarde le grand écran : qui a fixé le prix ?</p>`;
+  if(st.phase==='B'&&h){const o=h.per[t.id],w=h.why[t.id];return`<div class="res"><div class="st">Résultat de l’équipe</div><div class="big ${o.net<0?'neg':'pos'}">${KE(o.net,1)}</div><p class="hint">Talent ${KE(h.tal[t.id],1)} face au pilote automatique · ${h.pts[t.id]} points</p></div>${myRole(h,t,p)}${w&&(w.best||w.worst)?`<p class="hint">${w.best?`Meilleure décision : <b class="pos">${esc(w.best[0])}</b>.`:''} ${w.worst?`À revoir : <b class="neg">${esc(w.worst[0])}</b>.`:''}</p>`:''}<table>${o.parts.filter(x=>Math.abs(x[1])>=500).map(x=>`<tr><td>${esc(x[0])}</td><td class="${x[1]<0?'neg':'pos'}">${KE(x[1],1)}</td></tr>`).join('')}</table>`}
+  if(st.phase==='HALF')return`<p class="q">Fin de la séance 1</p><p class="hint">On reprend à la prochaine séance. Recharge la page avec le même prénom pour retrouver ta place.</p>`;
+  if(st.phase==='Y'){const ok=p.obj&&objDone(st,t,p.obj),o=OBJ[p.role].find(x=>x.k===p.obj);return`<p class="q">Bilan annuel</p><p class="hint">Ton objectif secret : ${esc(o?o.n:'')}</p><div class="okb" style="${ok?'':'color:var(--neg);background:color-mix(in srgb,var(--neg) 16%,transparent)'}">${ok?'Atteint : +30 points':'Pas atteint'}</div>`}
+  return`<p class="hint">Regarde le grand écran.</p>${gaugeHTML(st,t,v)}`}
+ function key(){if(!st)return'';const p=P(),k=pk(st);return[st.phase,st.rev,st.d,st.sub,p&&p.team,p&&p.role,k&&st.dec[k]&&p&&p.team&&st.dec[k][p.team]?JSON.stringify(st.dec[k][p.team]):'',st.hist.length,st.players.length,tab,st.view&&p&&p.team&&st.view[p.team]?JSON.stringify(st.view[p.team]):''].join('/')}
+ setInterval(()=>{if(!me.name)return;if(Date.now()-lastSeen>6000){setSt('','Reconnexion…');if(linkFn)linkFn(true);psend({type:'hello'})}
+  if(pend&&st){if(pk(st)!==pend.k||(st.ack&&st.ack[me.id]===pend.n))pend=null;else if(Date.now()-pend.t>1500){psend(pend.m);pend.t=Date.now()}}},1500);
+ setInterval(()=>{if(me.name)psend({type:'ping',id:me.id,tok:me.tok})},3000);
+ setInterval(()=>{const s=$('#soft'),p=P(),k=st&&pk(st);if(s&&st&&st.t0&&p&&k&&!isDone(st,k,p)){const e=Math.round((Date.now()-st.t0)/1000);if(e>45){s.textContent='À toi de décider : ton équipe attend ton choix.';s.style.color='var(--acc)'}}},1000);
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='jn'){const n=$('#nm').value.trim().slice(0,16);if(!n)return;me.name=n;keep();psend({type:'join',name:n,id:me.id,tok:me.tok});view()}
+  else if(b.dataset.tab){tab=b.dataset.tab;lastKey='';view()}
+  else if(b.dataset.solo){soloRole=b.dataset.solo;draft=null;view()}
+  else if(b.dataset.op!==undefined){draft=+b.dataset.op;view()}
+  else if(b.id==='val'){const p=P(),k=pk(st);if(!p||!k)return;const t=st.teams.find(x=>x.id===p.team),i=draft!=null?draft:prevChoice(st,k,t,soloRole||p.role);act({type:'dec',k,i,r:soloRole||undefined});draft=null;buzz(30)}});
+ document.addEventListener('toggle',e=>{if(e.target.id==='objD')showObj=e.target.open},true);
+ playerConnect(room,m=>{if(!m)return;lastSeen=Date.now();
+  if((m.type==='full'||m.type==='out')&&m.id===me.id){out=m.type;view();return}
+  if(m.type==='hb'){if(st&&m.ver!==st.ver)psend({type:'hello'});return}
+  if(m.type!=='state'||!m.st)return;const prev=st;st=m.st;if(!me.name)return;
+  if(!st.players.some(p=>p.id===me.id))psend({type:'join',name:me.name,id:me.id,tok:me.tok});
+  if(prev&&(pk(prev)!==pk(st)||prev.phase!==st.phase)){draft=null;if(pk(st))buzz(40);$('#live').textContent=PHN[st.phase]||''}
+  const kk=key();if(kk!==lastKey){const a=document.activeElement;if(!(a&&a.id==='nm')){lastKey=kk;view()}}});
+ setTimeout(()=>{psend({type:'hello'});if(me.name)psend({type:'join',name:me.name,id:me.id,tok:me.tok})},300);
+ view()}
+
+/* ---------- accueil ---------- */
+const q=new URLSearchParams(location.search),r=(q.get('r')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4),ti=parseInt(q.get('t')||'0',10);
+if(q.has('anim'))screen();
+else if(r.length===4&&ti>0)teamScreen(r,ti);
+else if(r.length===4)phone(r);
+else{setSt('','');$('#app').innerHTML=`<div class="landing card"><h2>Le Grand Équilibre · Équipes</h2><p class="hint">Un jeu de formation au marché de l’électricité par équipes : chaque équipe est un énergéticien intégré, avec ses clients, ses parcs et son actif flexible.</p><label class="f" for="rc">Code de la salle</label><input type="text" id="rc" maxlength="4" autocapitalize="characters" placeholder="ABCD"><div class="row"><button class="btn main" id="gj" type="button">Rejoindre</button></div><p class="hint">Tu animes ? <a href="?anim" style="color:var(--acc)">Ouvrir le grand écran</a></p></div>`;
+ $('#gj').addEventListener('click',()=>{const c=$('#rc').value.toUpperCase().replace(/[^A-Z]/g,'');if(c.length===4)location.search='?r='+c})}
+
+}
+</script>
+</body>
+</html>
