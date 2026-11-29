@@ -308,7 +308,7 @@ function _askDraw() {
   const meta = document.getElementById('ask-meta'), log = document.getElementById('ask-log'); if (!meta || !log) return;
   const clr = document.getElementById('ask-clear'); if (clr) clr.hidden = !_askLog.some(x => !x.wait);
   meta.textContent = _askLeft === -1 ? _newsT('Votre compte attend validation : les questions s’ouvrent une fois l’accès validé.', 'Your account is waiting for approval: questions open once access is approved.')
-    : _newsT('Cherche dans les articles, textes officiels, consultations, publications et papiers des 45 derniers jours, la newsletter et notre analyse de marché', 'Searches the articles, official texts, consultations, publications and papers of the last 45 days, the newsletter and our market analysis')
+    : _newsT('Cherche dans les articles, textes officiels, consultations, publications et papiers des 45 derniers jours, la newsletter, notre analyse de marché et les chiffres du site (spot, heures négatives, M0)', 'Searches the articles, official texts, consultations, publications and papers of the last 45 days, the newsletter, our market analysis and the site’s figures (spot, negative hours, M0)')
       + (_askLeft != null ? ' · ' + _newsT(`${_askLeft} question${_askLeft > 1 ? 's' : ''} restante${_askLeft > 1 ? 's' : ''} aujourd’hui`, `${_askLeft} question${_askLeft === 1 ? '' : 's'} left today`) : '');
   log.innerHTML = _askLog.map(x => {
     const src = (x.sources || []).filter(s => s.used || !(x.sources || []).some(t => t.used));

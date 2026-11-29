@@ -258,6 +258,13 @@ function _mrnSpark(vals, tone) {
 }
 
 // hourly values of a delivery day (quarter-hours, or 92 / 100 on clock-change days, averaged by hour)
+// the day's 96 quarter-hours (the day-ahead price since 1 Oct. 2025); an hourly day is repeated four times; a 25-hour
+// day keeps its first 96 values (CLAUDE.md › Data)
+function _mrnQuarter(z) {
+  const h = z && Array.isArray(z.hourly) ? z.hourly : null; if (!h || !h.some(v => v != null)) return null;
+  const q = h.length >= 92 ? h.slice(0, 96) : h.flatMap(v => [v, v, v, v]).slice(0, 96);
+  return q.concat(Array(Math.max(0, 96 - q.length)).fill(null));
+}
 function _mrnHourly(z) {
   const h = z && Array.isArray(z.hourly) ? z.hourly : null; if (!h || !h.some(v => v != null)) return null;
   const n = Math.max(1, Math.round(h.length / 24));
@@ -342,6 +349,7 @@ async function _mrnFacts() {
   const k = { t, tm, y, cs, P, gos, neg, look: dgFresh ? (dg.outlook || {}) : {}, ctx: dgFresh ? (dg.context || []) : [] };   // ctx: the market notes' « what moved », for the stories
   const fr = j => j && j.zones && j.zones.FR;
   k.today = _mrnHourly(fr(a)); k.tomorrow = _mrnHourly(fr(b)); k.yday = _mrnHourly(fr(c));
+  k.todayQ = _mrnQuarter(fr(a)); k.tomorrowQ = _mrnQuarter(fr(b)); k.ydayQ = _mrnQuarter(fr(c));   // the spot chart, by quarter-hour
   k.zones = a && a.zones;   // every bidding zone of today, for the stories' Europe ranking
   k.bess = await bessP; k.dgAsof = dgFresh ? dg.asof : null;
   // the brief announces only published prices: no forecast figure for tomorrow (not reliable enough to announce;
@@ -396,54 +404,61 @@ function _mrn3Days() {
 }
 function _mrnSpotChart(k, cid, prob) {
   if (!document.getElementById(cid) || !window._fuelChart) return;
-  // three days: yesterday, today, tomorrow (its price once published around 13:00, our forecast before); for each day its
-  // average (dashed), its cheapest and dearest hour (dots), its cheapest and dearest 3-hour window (shaded), and a label on top
+  // three days: yesterday, today, tomorrow (its price once published around 13:00, our forecast before), by quarter-hour
+  // in steps: the day-ahead price holds for each quarter-hour since 1 Oct. 2025 (the owner, 29 Nov. 2026: « des paliers
+  // par 15 min, plus juste »). For each day: its average (dashed), its cheapest and dearest quarter-hour (dots), its
+  // cheapest and dearest 3-hour window (shaded), and a label on top.
+  const Q = 4, S = 24 * Q;
   const H = h => _mrnFr() ? h + ' h' : String(h).padStart(2, '0') + ':00';
-  const yd = (k.yday || []).slice(0, 24), tod = (k.today || []).slice(0, 24), tmr = k.tomorrow ? k.tomorrow.slice(0, 24) : null, fc = !tmr && k.fc ? k.fc.price.slice(0, 24) : null;
-  // a gap of two empty slots between the days, as between separate charts: each day's line and average stop at its edge
-  const GAP = 2, DW = 24 + GAP, TOT = 3 * 24 + 2 * GAP, days = [k.y, k.t, k.tm], lbl = [];
-  days.forEach((d, di) => { for (let h = 0; h < 24; h++) lbl.push(h === 0 ? _mDay(d) : H(h)); if (di < 2) for (let g = 0; g < GAP; g++) lbl.push(''); });
-  const pad = a => a.concat(Array(24 - a.length).fill(null)), N24 = Array(24).fill(null), G = Array(GAP).fill(null), J = (x, y, z) => x.concat(G, y, G, z);
-  const real = J(pad(yd), pad(tod), tmr ? pad(tmr) : N24);
-  const ds = [_fuelLineDs(_mT('Prix réel', 'Actual price'), real, '#14D3A9', { borderWidth: 2.2, spanGaps: false, yAxisID: 'y' })];
-  if (fc) ds.push(_fuelLineDs(_mT('Prévision', 'Forecast'), J(N24, N24, pad(fc)), '#7FC8F8', { borderWidth: 1.8, borderDash: [5, 4], yAxisID: 'y' }));
-  if (prob && fc && k.fc.prob) ds.push({ type: 'bar', label: _mT('Probabilité de prix négatif (%)', 'Chance of a negative price (%)'), data: J(N24, N24, pad(k.fc.prob.map(p => p == null ? null : Math.round(p * 100)))),
-    backgroundColor: J(N24, N24, pad(k.fc.prob).map(p => p != null && p >= .5 ? 'rgba(237,105,101,.55)' : 'rgba(127,200,248,.3)')), borderWidth: 0, yAxisID: 'y2', order: 5 });
+  const rep = a => a ? a.slice(0, 24).flatMap(v => [v, v, v, v]) : null;   // an hourly series (the forecast) in quarter-hours
+  const yd = k.ydayQ || rep(k.yday) || [], tod = k.todayQ || rep(k.today) || [], tmr = k.tomorrowQ || rep(k.tomorrow), fc = !tmr && k.fc ? rep(k.fc.price) : null;
+  // a gap of two empty hours between the days, as between separate charts: each day's line and average stop at its edge
+  const GAP = 2 * Q, DW = S + GAP, TOT = 3 * S + 2 * GAP, days = [k.y, k.t, k.tm], lbl = [];
+  days.forEach((d, di) => { for (let s = 0; s < S; s++) lbl.push(s === 0 ? _mDay(d) : s % Q === 0 ? H(s / Q) : ''); if (di < 2) for (let g = 0; g < GAP; g++) lbl.push(''); });
+  const pad = a => a.slice(0, S).concat(Array(Math.max(0, S - a.length)).fill(null)), NS = Array(S).fill(null), G = Array(GAP).fill(null), J = (x, y, z) => x.concat(G, y, G, z);
+  const real = J(pad(yd), pad(tod), tmr ? pad(tmr) : NS);
+  const ds = [_fuelLineDs(_mT('Prix réel', 'Actual price'), real, '#14D3A9', { borderWidth: 1.8, spanGaps: false, yAxisID: 'y', stepped: true })];
+  if (fc) ds.push(_fuelLineDs(_mT('Prévision', 'Forecast'), J(NS, NS, pad(fc)), '#7FC8F8', { borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'y', stepped: true }));
+  if (prob && fc && k.fc.prob) { const pr = rep(k.fc.prob);
+    ds.push({ type: 'bar', label: _mT('Probabilité de prix négatif (%)', 'Chance of a negative price (%)'), data: J(NS, NS, pad(pr.map(p => p == null ? null : Math.round(p * 100)))),
+      backgroundColor: J(NS, NS, pad(pr).map(p => p != null && p >= .5 ? 'rgba(237,105,101,.55)' : 'rgba(127,200,248,.3)')), borderWidth: 0, barPercentage: 1, categoryPercentage: 1, yAxisID: 'y2', order: 5 }); }
   const zero = real.map(v => v != null && v <= 0 ? 100 : null);
-  if (zero.some(v => v)) ds.push({ type: 'bar', label: _mT('Heures à 0 € ou moins', 'Hours at 0 € or below'), data: zero, backgroundColor: 'rgba(20,211,169,.12)', borderWidth: 0, barPercentage: 1, categoryPercentage: 1, yAxisID: 'y2', order: 9 });
+  if (zero.some(v => v)) ds.push({ type: 'bar', label: _mT('Quarts d’heure à 0 € ou moins', 'Quarter-hours at 0 € or below'), data: zero, backgroundColor: 'rgba(20,211,169,.12)', borderWidth: 0, barPercentage: 1, categoryPercentage: 1, yAxisID: 'y2', order: 9 });
   // per day: average, extremes, 3-hour windows, label
   const series = [yd, tod, tmr || fc], ann = {}, avgLine = Array(TOT).fill(null), lo = Array(TOT).fill(null), hi = Array(TOT).fill(null);
   let prevAvg = null;
   series.forEach((arr, di) => {
-    const v = (arr || []).slice(0, 24); if (v.filter(x => x != null).length < 20) { prevAvg = null; return; }
-    const off = di * DW, avg = _mrnMean(v), win = s => { let best = null; for (let h = 0; h <= 21; h++) { const w = v.slice(h, h + 3); if (w.some(x => x == null)) continue; const m = w.reduce((a, b) => a + b, 0) / 3; if (!best || (s < 0 ? m < best.m : m > best.m)) best = { h, m }; } return best; };
-    for (let h = 0; h < 24; h++) avgLine[off + h] = Math.round(avg * 10) / 10;
-    const mn = Math.min(...v.filter(x => x != null)), mx = Math.max(...v.filter(x => x != null)), iMin = v.indexOf(mn), iMax = v.indexOf(mx);
-    lo[off + iMin] = mn; hi[off + iMax] = mx;
+    const v = (arr || []).slice(0, S); if (v.filter(x => x != null).length < 20 * Q) { prevAvg = null; return; }
+    const off = di * DW, avg = _mrnMean(v), W3 = 3 * Q;
+    const win = sg => { let best = null; for (let s = 0; s <= S - W3; s += Q) { const w = v.slice(s, s + W3); if (w.some(x => x == null)) continue; const m = w.reduce((a, b) => a + b, 0) / W3; if (!best || (sg < 0 ? m < best.m : m > best.m)) best = { s, m }; } return best; };
+    for (let s = 0; s < S; s++) avgLine[off + s] = Math.round(avg * 10) / 10;
+    const vv = v.filter(x => x != null), mn = Math.min(...vv), mx = Math.max(...vv);
+    lo[off + v.indexOf(mn)] = mn; hi[off + v.indexOf(mx)] = mx;
     const t = win(-1), p = win(1), isFc = di === 2 && !tmr;
-    if (t) ann['t' + di] = { type: 'box', xMin: off + t.h - .5, xMax: off + t.h + 2.5, yScaleID: 'y', backgroundColor: 'rgba(20,211,169,.10)', borderWidth: 0, drawTime: 'beforeDatasetsDraw' };
-    if (p) ann['p' + di] = { type: 'box', xMin: off + p.h - .5, xMax: off + p.h + 2.5, yScaleID: 'y', backgroundColor: 'rgba(237,105,101,.10)', borderWidth: 0, drawTime: 'beforeDatasetsDraw' };
+    if (t) ann['t' + di] = { type: 'box', xMin: off + t.s - .5, xMax: off + t.s + W3 - .5, yScaleID: 'y', backgroundColor: 'rgba(20,211,169,.10)', borderWidth: 0, drawTime: 'beforeDatasetsDraw' };
+    if (p) ann['p' + di] = { type: 'box', xMin: off + p.s - .5, xMax: off + p.s + W3 - .5, yScaleID: 'y', backgroundColor: 'rgba(237,105,101,.10)', borderWidth: 0, drawTime: 'beforeDatasetsDraw' };
     const ch = prevAvg ? (avg / prevAvg - 1) * 100 : null;
     const dec = s => s.replace(/(\d)\.(\d)/g, _mrnFr() ? '$1,$2' : '$1.$2');   // drawn on the canvas: French decimals here
     const full = dec(`${_mDay(days[di])}${isFc ? _mT(' (prévision)', ' (forecast)') : ''} · ${_mN(avg, 1)} €${ch == null ? '' : ' (' + _mS(ch, 0) + ' %)'}`), short = dec(`${_mN(avg, 0)} €`);
     // a narrow chart (phone, a dashboard tile): the day's average alone, the day's name is on the axis (the owner, 29 Nov. 2026)
-    ann['l' + di] = { type: 'label', xValue: off + 11.5, yValue: (ctx) => ctx.chart.scales.y.max, yAdjust: 10, position: { y: 'start' }, color: C_TX2, font: { size: 10.5, family: "'JetBrains Mono', monospace" },
+    ann['l' + di] = { type: 'label', xValue: off + S / 2 - .5, yValue: (ctx) => ctx.chart.scales.y.max, yAdjust: 10, position: { y: 'start' }, color: C_TX2, font: { size: 10.5, family: "'JetBrains Mono', monospace" },
       content: (ctx) => ctx.chart.width < 640 ? short : full };
     prevAvg = avg;
   });
   ds.push(_fuelLineDs(_mT('Moyenne du jour', 'Day average'), avgLine, 'rgba(184,201,217,.7)', { borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, yAxisID: 'y', spanGaps: false }));
-  ds.push({ type: 'line', label: _mT('Heure la moins chère', 'Cheapest hour'), data: lo, showLine: false, pointRadius: 4.5, pointBackgroundColor: '#14D3A9', pointBorderColor: '#0A0F14', pointBorderWidth: 1.5, yAxisID: 'y' });
-  ds.push({ type: 'line', label: _mT('Heure la plus chère', 'Dearest hour'), data: hi, showLine: false, pointRadius: 4.5, pointBackgroundColor: '#ED6965', pointBorderColor: '#0A0F14', pointBorderWidth: 1.5, yAxisID: 'y' });
-  const nowH = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Paris' }).format(new Date());
+  ds.push({ type: 'line', label: _mT('Quart d’heure le moins cher', 'Cheapest quarter-hour'), data: lo, showLine: false, pointRadius: 4.5, pointBackgroundColor: '#14D3A9', pointBorderColor: '#0A0F14', pointBorderWidth: 1.5, yAxisID: 'y' });
+  ds.push({ type: 'line', label: _mT('Quart d’heure le plus cher', 'Dearest quarter-hour'), data: hi, showLine: false, pointRadius: 4.5, pointBackgroundColor: '#ED6965', pointBorderColor: '#0A0F14', pointBorderWidth: 1.5, yAxisID: 'y' });
+  const hm = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Paris' }).format(new Date()).split(':').map(Number);
+  const nowS = DW + hm[0] * Q + Math.floor(hm[1] / 15);
   _fuelChart(cid, { type: 'line', data: { labels: lbl, datasets: ds }, options: _fuelOpts({ layout: { padding: { top: 18 } },
-    scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: function (v, i) { const h = i % DW;
+    scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: function (v, i) { const s = i % DW;
       // narrow: one label per day, its name at noon (the hours overlapped on a phone)
-      if (this.chart.width < 640) return h === 12 ? _mDay(days[Math.floor(i / DW)]) : '';
-      return h < 24 && h % 6 === 0 ? lbl[i] : ''; } } }),
+      if (this.chart.width < 640) return s === 12 * Q ? _mDay(days[Math.floor(i / DW)]) : '';
+      return s < S && s % (6 * Q) === 0 ? lbl[i] : ''; } }, grid: { display: false } }),
       y: _fuelAxis('€/MWh'), y2: _fuelAxis('%', { position: 'right', min: 0, max: 100, grid: { display: false }, display: !!(prob && fc) }) },
     plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10.5 }, boxWidth: 12, padding: 10, filter: it => !/^_/.test(it.text) } },
       annotation: { annotations: ann },
-      pkFcZone: !tmr ? { from: 2 * DW, now: DW + nowH, label: fc ? _mT('PRÉVISION · PRIX PUBLIÉ VERS 13 H', 'FORECAST · PRICE OUT AROUND 13:00') : _mT('DEMAIN · PRIX PUBLIÉ VERS 13 H', 'TOMORROW · PRICE OUT AROUND 13:00'), nowLabel: _mT('maintenant', 'now') } : { from: -1, now: DW + nowH, nowLabel: _mT('maintenant', 'now') } } }) }, 'spot-3-days' + (prob ? '' : '-quick'));
+      pkFcZone: !tmr ? { from: 2 * DW, now: nowS, label: fc ? _mT('PRÉVISION · PRIX PUBLIÉ VERS 13 H', 'FORECAST · PRICE OUT AROUND 13:00') : _mT('DEMAIN · PRIX PUBLIÉ VERS 13 H', 'TOMORROW · PRICE OUT AROUND 13:00'), nowLabel: _mT('maintenant', 'now') } : { from: -1, now: nowS, nowLabel: _mT('maintenant', 'now') } } }) }, 'spot-3-days' + (prob ? '' : '-quick'));
 }
 
 // ── tiles: France Cal+1 (Cal+2 and +3 in its footer), TTF, EUA, Brent, renewable GO, nuclear available; a click opens the page behind ──
