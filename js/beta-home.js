@@ -52,6 +52,12 @@
     (val != null ? `<div class="rv"><span class="kv">${val}</span><span class="ku">${unit}</span></div>` : '') + `<div class="rl">${lab}</div>` +
     `<div class="rc-w"><canvas id="pkh-c-${k}" data-wid="${wid}" data-p='${JSON.stringify(params || {})}'></canvas></div><div class="rc">${cap}</div></a>`;
 
+  // the page PowerKlock opens on, chosen here without an account (also in Settings › Display), kept in this browser
+  const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const startSeg = () => { const v = lsG('pk-start') || 'home';
+    return `<div class="pkh-start" role="group" aria-label="${T('Page d’ouverture', 'Start page')}"><span>${T('Ouvrir le site sur', 'Open the site on')}</span>` +
+      [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['dashboards', T('Mes tableaux', 'My dashboards')]].map(([k, l]) =>
+        `<button type="button" data-pkh-start="${k}" aria-pressed="${k === v}" class="${k === v ? 'on' : ''}">${l}</button>`).join('') + '</div>'; };
   let built = false, building = false;
   async function build() {
     if (building) return; building = true;
@@ -115,7 +121,7 @@
     const host = document.getElementById('pkh');
     host.innerHTML = `
 <div class="pkh-hero"><div class="pkh-hg">
- <div><div class="kl">${esc(dayLabel)} · ${T('le point du matin', 'the morning point')}</div>
+ <div><div class="pkh-top"><div class="kl">${esc(dayLabel)} · ${T('le point du matin', 'the morning point')}</div>${startSeg()}</div>
   <h1 class="pkh-h1">${esc(title)}</h1><p class="pkh-lead">${esc(lead)}</p>
   <div class="pkh-chips">
    ${zt ? tile('markets/spot', T('Spot ', 'Spot ') + esc(zName), num(zt.avg), '€/MWh', chg(pct(zt.avg, zy && zy.avg)) + ' ' + T('vs veille', 'vs day before'), edge(pct(zt.avg, zy && zy.avg))) : ''}
@@ -204,6 +210,12 @@
 
   // a click anywhere on a card opens its page; links inside (news, consultations) keep their own target
   pg.addEventListener('click', e => {
+    const st = e.target.closest('[data-pkh-start]');
+    if (st) { const k = st.dataset.pkhStart; try { localStorage.setItem('pk-start', k); } catch (_) {}
+      pg.querySelectorAll('[data-pkh-start]').forEach(b => { const on = b === st; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      // the label says it is saved for a moment, in place: nothing moves
+      const lab = st.parentElement.querySelector('span'); lab.textContent = T('Enregistré sur ce navigateur ✓', 'Saved on this browser ✓'); lab.classList.add('pkh-start-ok');
+      clearTimeout(startSeg.t); startSeg.t = setTimeout(() => { lab.textContent = T('Ouvrir le site sur', 'Open the site on'); lab.classList.remove('pkh-start-ok'); }, 2500); return; }
     if (e.target.closest('[data-pkh-sub]')) { e.preventDefault(); if (window.PKSetup) PKSetup.settings('newsletter'); }
   });
   // drawn when the page is shown, again when the zone changes
