@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T17:40:55+00:00",
+ "updated": "2026-11-29T20:41:04+00:00",
  "outlets": [
   {
    "outlet": "Actu.fr",
@@ -28,12 +28,6 @@
   {
    "outlet": "Agence Europe",
    "site": "agenceurope.eu",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "ASHARQ AL-AWSAT English",
-   "site": "english.aawsat.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -98,18 +92,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Energy News Beat",
-   "site": "energynewsbeat.co",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
    "outlet": "EU Reporter",
    "site": "eureporter.co",
    "n": 1,
@@ -124,6 +106,12 @@
   {
    "outlet": "Informat.ro",
    "site": "informat.ro",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Inspenet",
+   "site": "inspenet.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -176,6 +164,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Offshore Wind",
+   "site": "offshorewind.biz",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Project Finance International",
    "site": "pfie.com",
    "n": 1,
@@ -184,6 +178,12 @@
   {
    "outlet": "Realnews Magazine",
    "site": "realnewsmagazine.net",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Revue économique de France",
+   "site": "refrance.fr",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -218,8 +218,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Tesla Mag",
-   "site": "tesla-mag.com",
+   "outlet": "The Cool Down",
+   "site": "thecooldown.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -232,6 +232,12 @@
   {
    "outlet": "Thoughts of Chairman Michael",
    "site": "mliebreich.substack.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "TradingKey",
+   "site": "tradingkey.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
