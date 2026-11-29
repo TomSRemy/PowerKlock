@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T11:40:55+00:00",
+ "updated": "2026-11-29T14:41:01+00:00",
  "outlets": [
   {
    "outlet": "Libnanews",
@@ -16,12 +16,6 @@
   {
    "outlet": "Admirals",
    "site": "admiralmarkets.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "Agence Europe",
-   "site": "agenceurope.eu",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -44,6 +38,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Charente Libre",
+   "site": "charentelibre.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "CleanTechnica",
    "site": "cleantechnica.com",
    "n": 1,
@@ -62,8 +62,26 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Cyprus Shipping News",
+   "site": "cyprusshippingnews.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Daily Sabah",
+   "site": "dailysabah.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Energy News Beat",
    "site": "energynewsbeat.co",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "ET Datacenters",
+   "site": "datacenters.economictimes.indiatimes.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -74,8 +92,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Global Advisory Experts",
-   "site": "globaladvisoryexperts.com",
+   "outlet": "Fuel Cells Works",
+   "site": "fuelcellsworks.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -128,20 +146,38 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Offshore Engineer Magazine",
+   "site": "oedigital.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "PicardieWeb.com",
+   "site": "picardieweb.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Project Finance International",
    "site": "pfie.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Rigzone",
-   "site": "rigzone.com",
+   "outlet": "Realnews Magazine",
+   "site": "realnewsmagazine.net",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "RTL Info",
-   "site": "rtl.be",
+   "outlet": "Reda KOHEN",
+   "site": "kohenavocats.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Rigzone",
+   "site": "rigzone.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -170,8 +206,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Tasnim",
-   "site": "tasnimnews.ir",
+   "outlet": "Sustainability Online",
+   "site": "sustainabilityonline.net",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -208,6 +244,30 @@
   {
    "outlet": "UN News",
    "site": "news.un.org",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "World Nuclear Association",
+   "site": "world-nuclear.org",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "www.agnavigator.com",
+   "site": "agnavigator.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "سانا",
+   "site": "sana.sy",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "هبة بريس",
+   "site": "fr.hibapress.com",
    "n": 1,
    "first_seen": "2026-11-29"
   }
