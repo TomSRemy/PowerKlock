@@ -809,7 +809,7 @@ function _newsTrust(item) {
 function _newsSrcList(names, items, max) {
   const lv = {};
   (items || (typeof newsData !== 'undefined' ? newsData : []) || []).forEach(i => { if (i && i.source && i.trust && !lv[i.source]) lv[i.source] = i.trust; });
-  return (names || []).filter(Boolean).slice(0, max || 3).map(n => _newsEsc(n) + _newsTrust({ trust: lv[n] })).join(' · ');
+  return (names || []).filter(Boolean).slice(0, max || 3).map(n => _newsTrust({ trust: lv[n] }) + _newsEsc(n)).join(' · ');
 }
 let _newsPosts = [];
 // the words of a post's address, as its title when LinkedIn gave no text (« point-marche-hebdo » → « Point marche hebdo »)
@@ -1089,7 +1089,7 @@ function renderNews(items) {
       return `<a class="news-row nf-row${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
         <span class="nf-row-t" title="${_newsEsc(item.title)}">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</span>
         ${sum ? `<span class="nf-row-s">${_newsEsc(sum)}</span>` : ''}
-        <span class="nf-row-m"><span class="nf-row-src" title="${_newsEsc(item.source)}"><span class="nf-row-d">${ago} · </span><span class="nf-row-n">${_newsEsc(item.source)}${more ? ` +${more}` : ''}</span></span>${_newsTrust(item)}${_newsPills(item)}${_newsPinBtn(item)}<span class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</span></span>${_newsFree(item, 'news-free-row')}</a>`;
+        <span class="nf-row-m">${_newsTrust(item)}<span class="nf-row-src" title="${_newsEsc(item.source)}"><span class="nf-row-d">${ago} · </span><span class="nf-row-n">${_newsEsc(item.source)}${more ? ` +${more}` : ''}</span></span>${_newsPills(item)}${_newsPinBtn(item)}<span class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</span></span>${_newsFree(item, 'news-free-row')}</a>`;
     }).join('');
     return;
   }
@@ -1100,7 +1100,7 @@ function renderNews(items) {
     const also = _newsCoverage(item);
     return `<a class="news-card${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
       <div class="news-meta">
-        <span class="news-source ${_newsEsc(item.cls)}">${_newsEsc(item.source)}</span>${_newsTrust(item)}
+        ${_newsTrust(item)}<span class="news-source ${_newsEsc(item.cls)}">${_newsEsc(item.source)}</span>
         <span class="news-time" title="${_newsEsc(item.date.toLocaleString('en-GB', { timeZone: 'Europe/Paris' }))}">${formatTimeAgo(item.date)}</span>
       </div>
       <div class="news-title">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</div>
@@ -1374,3 +1374,12 @@ function drawLineSimple(ctx, w, h, data, color, mn, mx) {
   });
   setTimeout(()=>{ addFullscreen(canvas.id); addDownload(canvas.id,canvas.id); },100);
 }
+
+// touching a source's kind explains it (phones show no tooltip); the row is a link, so the touch must not open the article
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.news-trust'); if (!b || !b.title) return;
+  e.preventDefault(); e.stopPropagation();
+  const old = document.querySelector('.ob-toast.news-trust-tip'); if (old) old.remove();
+  const d = document.createElement('div'); d.className = 'ob-toast news-trust-tip'; d.textContent = b.title; document.body.appendChild(d);
+  setTimeout(() => d.remove(), 4200);
+}, true);
