@@ -414,8 +414,8 @@
       const day = new Date().toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
       mast.innerHTML = '<div class="pkb-mast-top"><a href="#today" data-route="today">‹ ' + T('Tous les marchés', 'All markets') + '</a><span>' + esc(day) + '</span>' +
         '<button type="button" class="pkb-mast-ask">' + T('Demander à Ask', 'Ask a question') + '</button></div>' +
-        '<div class="pkb-mast-name" translate="no">Around the <span>Klock</span></div><div class="pkb-mast-by" translate="no">' + T('PAR POWERKLOCK', 'BY POWERKLOCK') + '</div>' +
-        '<div class="pkb-mast-tag">' + T('L’énergie en France et en Europe : ce qui se passe, ce qui est officiel, ce qui arrive', 'Energy in France and Europe: what happens, what is official, what is coming') + '</div>' +
+        '<div class="pkb-mast-name" translate="no">Around the <span>Klock</span></div>' +
+        '<div class="pkb-mast-tag">' + T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe') + '</div>' +
         '<nav class="pkb-mast-nav" aria-label="' + T('Veille', 'Intelligence') + '">' + VEILLE.map(v => '<a href="#intel/news" data-pkb-v="' + v.k + '">' + esc(T(v.fr, v.en)) + '</a>').join('') + '</nav>' +
         '<div class="pkb-mast-more">' + VEILLE_MORE.map(v => '<a href="#intel/news" data-pkb-v="' + v.k + '">' + esc(T(v.fr, v.en)) + '</a>').join('') + '</div>';
       mast.addEventListener('click', e => {
