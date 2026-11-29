@@ -91,7 +91,9 @@ jobs:
           if [ "${{ inputs.preview }}" = "true" ]; then echo "Preview: nothing committed."; exit 0; fi
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add -A data/news_digest.json data/newsletter.json data/newsletter_week.json data/newsletter_history.json data/newsletter_mail.html data/newsletter_week_mail.html data/newsletter_img data/brunch_charts.json data/brunch_charts_used.json 2>/dev/null || true
+          # one path at a time: a file not written yet (brunch_charts_used.json before the first PowerBrunch) must not
+          # make git add fail for all of them (28-29 Nov. 2026: no edition committed for two nights)
+          for f in data/news_digest.json data/newsletter.json data/newsletter_week.json data/newsletter_history.json data/newsletter_mail.html data/newsletter_week_mail.html data/newsletter_img data/brunch_charts.json data/brunch_charts_used.json; do if [ -e "$f" ]; then git add -A "$f"; fi; done
           if git diff --staged --quiet; then echo "No new edition."; exit 0; fi
           git commit -q -m "data: newsletter $(TZ=Europe/Paris date +%F)"
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
