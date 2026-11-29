@@ -439,3 +439,20 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-fx-line b.pkb-dn { color: #14D3A9; } .pkb-fx-line b.pkb-up { color: #ED6965; }
 .pkb-fx-line a { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; }
 .pkb-fx-ic { font-size: 16px; }
+
+/* « Ce qui bouge avec le prix à terme »: correlations, as the Comparator measures them */
+.pkb-cor-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: stretch; }
+.pkb-cor-t { border: 1px solid var(--border); border-radius: 10px; background: var(--bg3); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.pkb-cor-lead { font-size: 14px; line-height: 1.55; color: var(--text2); } .pkb-cor-lead b { color: var(--text); }
+.pkb-cor-t table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pkb-cor-t th { text-align: left; font: 600 10.5px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--text3); padding: 0 6px 8px 0; border-bottom: 1px solid var(--border); }
+.pkb-cor-t td { padding: 9px 6px 9px 0; border-bottom: 1px solid var(--border); color: var(--text2); white-space: nowrap; }
+.pkb-cor-t td b { font: 600 14px 'JetBrains Mono', monospace; color: var(--text); }
+.pkb-cor-t td:nth-child(3) { font-family: 'JetBrains Mono', monospace; color: var(--text3); }
+.pkb-cor-t td.w { color: var(--text3); font-size: 12px; white-space: normal; }
+.pkb-cor-bar { display: inline-block; vertical-align: middle; width: 54px; height: 5px; margin-left: 8px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+.pkb-cor-bar s { display: block; height: 100%; background: var(--accent); text-decoration: none; }
+.pkb-cor-n { font-size: 11.5px; line-height: 1.5; color: var(--text3); margin-top: auto; }
+.pkb-cor-c { margin: 0 !important; }
+@media (max-width: 1000px) { .pkb-cor-g { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pkb-cor-t td.w, .pkb-cor-t th:last-child { display: none; } }
