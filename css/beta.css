@@ -381,3 +381,12 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-b2 span.l s { background: var(--accent); }
 .pkb-b2 em { font: normal 600 10px 'JetBrains Mono', monospace; color: var(--text2); min-height: 13px; }
 .pkb-b2 i { font: normal 10px 'JetBrains Mono', monospace; color: var(--text3); margin-top: 3px; }
+/* the three tiles line up: description, figures, chart, source line and link at the same heights (owner, 29 Nov.) */
+.pkb-oc .pr-overview-card-desc { min-height: 3em; }
+.pkb-oc-p { flex-wrap: nowrap; gap: 26px; }
+.pkb-oc-p > span { min-width: 0; }
+.pkb-oc-p u { display: block; margin: 2px 0 0; min-height: 14px; }
+.pkb-oc .pkb-c2 { height: 126px; margin: 8px 0 10px; display: flex; flex-direction: column; justify-content: flex-end; }
+.pkb-oc .pkb-c2w { flex: none; margin: 18px 0 18px; }
+.pkb-oc .pkb-b2 { height: 100%; }
+.pkb-oc .pr-overview-card-kpi-label { min-height: 2.8em; display: flex; align-items: flex-end; }

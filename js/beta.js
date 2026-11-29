@@ -146,13 +146,13 @@
     const negM = nz && nz[Y] && nz[Y].mh ? nz[Y].mh.slice(0, m).map(r => r.reduce((a, v) => a + (+v || 0), 0)) : [];
     const cy = chain && chain.FR && chain.FR.years && chain.FR.years[String(+Y + 1)], cal30 = cy ? cy.values.slice(-30) : [];
     // the tiles in the site's first style (owner, 29 Nov.: the green cards with their icons). Two layouts to choose from,
-    // ?pkbt=a (a line of figures that places today) or ?pkbt=b (a small chart with its scale); A by default
-    const mode = /[?&]pkbt=b/.test(location.search) ? 'b' : 'a';
+    // ?pkbt=a (a line of figures that places today) or ?pkbt=b (a small chart with its scale); B by default
+    const mode = /[?&]pkbt=a/.test(location.search) ? 'a' : 'b';   // the owner chose the chart (B), 29 Nov.
     const ICO = { da: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', neg: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>', fwd: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' };
     const tile = (id, route, ico, title, desc, pairs, ref, chart, sub, more) => '<a class="pr-overview-card pkb-oc" id="' + id + '" href="#' + route + '" data-route="' + route + '">' +
       '<div class="pr-overview-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cat-power)" stroke-width="2">' + ICO[ico] + '</svg>' + title + '</div>' +
       '<div class="pr-overview-card-desc">' + desc + '</div><div class="pkb-oc-p">' + pairs.map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '') + '</span>').join('') + '</div>' +
-      (mode === 'a' ? '<div class="pkb-oc-ref">' + ref + '</div>' : chart) + '<div class="pr-overview-card-kpi-label">' + sub + '</div><div class="pr-overview-card-link">' + more + ' →</div></a>';
+      (mode === 'a' ? '<div class="pkb-oc-ref">' + ref + '</div>' : chart) + '<div class="pr-overview-card-kpi-label"><span>' + sub + '</span></div><div class="pr-overview-card-link">' + more + ' →</div></a>';
     // the figures that place today
     const s30 = [].concat((monP && monP.zones && monP.zones.FR) || [], (mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0).slice(-30);
     const sv = s30.map(x => x.avg), sMin = Math.min(...sv), sMax = Math.max(...sv), sAvg = sv.reduce((a, v) => a + v, 0) / (sv.length || 1);
