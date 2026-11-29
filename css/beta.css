@@ -409,3 +409,27 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 #pr-home-fuels.pkb-compact .pr-home-kpi-label, #pr-home-fuels.pkb-compact .pr-home-kpi-meta { margin: 0; }
 #pr-home-fuels.pkb-compact .pr-home-kpi { height: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
 #pr-home-fuels.pkb-compact .pr-home-kpi > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+/* « Du combustible au prix »: what a gas and a coal plant cost to run, against the spot (js/beta.js fuelDiagram) */
+.pkb-fx { display: flex; flex-direction: column; gap: 14px; }
+.pkb-fx-r { border: 1px solid var(--border); border-radius: 10px; background: var(--bg3); padding: 14px 16px; }
+.pkb-fx-t { font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); margin-bottom: 10px; }
+.pkb-fx-f { display: grid; grid-template-columns: minmax(0,1.2fr) auto minmax(0,1.2fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.1fr); align-items: stretch; gap: 8px; }
+.pkb-fx-c { display: flex; align-items: stretch; gap: 6px; }
+.pkb-fx-b { display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.pkb-fx-b .k { font: 600 10px Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--text3); }
+.pkb-fx-b b { font: 700 18px 'JetBrains Mono', monospace; color: var(--text); margin-top: 2px; }
+.pkb-fx-b .u { font: 10.5px 'JetBrains Mono', monospace; color: var(--text3); }
+.pkb-fx-b .s { font: 10.5px/1.45 'JetBrains Mono', monospace; color: var(--text3); margin-top: 4px; }
+.pkb-fx-b.tot { border-color: var(--border3); background: var(--bg2); }
+.pkb-fx-b.spot { border-color: var(--cat-power, #FFD166); }
+.pkb-fx-b.mg.pos { border-color: var(--accent); } .pkb-fx-b.mg.pos b { color: var(--accent); }
+.pkb-fx-b.mg.neg { border-color: #ED6965; } .pkb-fx-b.mg.neg b { color: #ED6965; }
+.pkb-fx-b.mg .s { color: var(--text2); }
+.pkb-fx-o { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 18px; color: var(--text3); }
+.pkb-fx-o b { font: 600 16px Inter, sans-serif; color: var(--text2); }
+.pkb-fx-o span { font: 10px 'JetBrains Mono', monospace; white-space: nowrap; }
+.pkb-fx-n { font-size: 12px; line-height: 1.6; color: var(--text3); }
+.pkb-fx-n b { color: var(--text2); }
+@media (max-width: 1100px) { .pkb-fx-f { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); } .pkb-fx-f > .pkb-fx-o:nth-child(4), .pkb-fx-f > .pkb-fx-o:nth-child(8) { grid-column: 1 / -1; min-height: 0; } }
+@media (max-width: 560px) { .pkb-fx-f { grid-template-columns: 1fr; } .pkb-fx-o { min-height: 0; } }

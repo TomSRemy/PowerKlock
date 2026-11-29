@@ -65,6 +65,15 @@
   // ── Électricité › Vue d'ensemble = the entry of the section (owner, 29 Nov. 2026, mockup « Électricité · modèle ») ──
   // ① the market read · ② one tile per page of the section, its key figure, leading to that page · ③ one chart,
   // as it is · ④ the rest folded, nothing removed. The same model will be applied to every section.
+  // the zone chosen at the top of the site (France when « Europe »), as bidding zone and as forward-curve country
+  const ZONE_BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W' };
+  const ZONE_FWD = { FR: 'FR', DE: 'DE', NL: 'NL', GB: 'UK', UK: 'UK' };
+  function elecZone() {
+    const sel = document.getElementById('pk-zone'), v = sel && sel.value, zc = !v || v === 'all' ? 'FR' : v.toUpperCase();
+    const o = sel && sel.querySelector('option:checked');
+    const name = zc === 'FR' ? 'France' : ((o && o.textContent.trim()) || (() => { try { return new Intl.DisplayNames([T('fr', 'en')], { type: 'region' }).of(zc); } catch (_) { return zc; } })());
+    return { zc, bz: ZONE_BZ[zc] || zc, fwd: ZONE_FWD[zc] || null, name };
+  }
   const ELEC_ICO = { da: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', neg: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>', fwd: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' };
   (function spotOverview() {
     const p = document.querySelector('[data-subdomain-panel="overview"]');
@@ -107,12 +116,14 @@
     // context: the fuels in one compact block, then the neighbouring sections
     const ctxLinks = document.createElement('div'); ctxLinks.className = 'pkb-os-links';
     ctxLinks.innerHTML = '<a href="#markets/fuels" data-route="markets/fuels">' + T('Gaz & CO₂', 'Gas & CO₂') + ' →</a><a href="#markets/drivers" data-route="markets/drivers">' + T('Ce qui fait le prix', 'What drives the price') + ' →</a>';
-    fuels.classList.add('pkb-compact'); fuelsL.style.display = 'none'; [snapL, intraL, anomL].forEach(l => l.classList.add('pkb-sub'));
+    const ctxBox = document.createElement('div'); ctxBox.className = 'pkb-fx'; ctxBox.id = 'pkb-fx';
+    fuels.style.display = 'none';   // its six figures are in the diagram
+ fuelsL.style.display = 'none'; [snapL, intraL, anomL].forEach(l => l.classList.add('pkb-sub'));
     [bar, read, subL, tiles,
       sec('pkb-os-da', 'da', 'Day-ahead', 'markets/spot', T('Toute la page Day-ahead', 'The whole Day-ahead page'), [snapL, kpi, intraL, intra, heatCol, anomL, anom].filter(Boolean)),
       sec('pkb-os-neg', 'neg', T('Prix négatifs', 'Negative prices'), 'markets/spot/negative', T('Toute la page Prix négatifs', 'The whole Negative prices page'), [negBox]),
       sec('pkb-os-fwd', 'fwd', T('Terme', 'Forwards'), 'markets/forwards', T('Toute la page Électricité forwards', 'The whole Power forwards page'), [fwdCol].filter(Boolean)),
-      sec('pkb-os-ctx', null, T('Le contexte · ce qui pèse sur le prix', 'The context · what weighs on the price'), null, '', [fuels, ctxLinks]),
+      sec('pkb-os-ctx', null, T('Du combustible au prix', 'From fuel to price'), 'markets/fuels/spreads', T('Spark & dark spreads', 'Spark & dark spreads'), [ctxBox, fuels, ctxLinks]),
     ].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
     // the anomalies show only when there are some
@@ -123,10 +134,14 @@
     // a tile takes you down to its section; its own link opens the page
     const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('[data-sec]'); if (!t) return;
       if (e.type === 'keydown' && e.key !== 'Enter') return; const target = $(t.dataset.sec); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    // the zone chosen at the top: the tiles and the diagram follow it, the charts underline it
+    const zoneSync = () => { fillTiles(tiles); fuelDiagram(ctxBox); markZone(); };
+    document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(zoneSync, 50); });
+    fuelDiagram(ctxBox); setTimeout(markZone, 2500);
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
     let negDone = false;
     const drawNeg = () => { if (negDone || !p.classList.contains('active') || !p.closest('.page.active') || !window.PKW || !PKW.get('neg-crosszone')) return; negDone = true;
-      PKW.draw('neg-crosszone', 'pkb-neg-rank', { view: 'rank', win: '1Y' }); };
+      PKW.draw('neg-crosszone', 'pkb-neg-rank', { view: 'rank', win: '1Y' }).then(markZone); };
     new MutationObserver(drawNeg).observe(p, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('load', () => setTimeout(drawNeg, 300));
     fillTiles(tiles);
@@ -159,6 +174,55 @@
       Math.max(2, x / hi * 100).toFixed(1) + '%"></s><i>' + MON[i].slice(0, 1).toUpperCase() + '</i></span>').join('') + '</div></div>';
   }
 
+  // the chosen zone stands out in the charts of the page (thicker line, its own colour in the ranking)
+  function markZone() {
+    if (!window.Chart) return; const Z = elecZone();
+    const intra = Chart.getChart(document.getElementById('pr-home-intraday-canvas'));
+    if (intra) { intra.data.datasets.forEach(d => { const on = d.label === Z.bz; d.borderWidth = on ? 3.5 : 1.5; d.order = on ? 0 : 1; }); intra.update('none'); }
+    const nr = Chart.getChart(document.getElementById('pkb-neg-rank'));
+    if (nr && nr.data.datasets[0]) { const ds = nr.data.datasets[0], base = Array.isArray(ds.backgroundColor) ? ds.backgroundColor : null;
+      if (!ds._pkbBase) ds._pkbBase = base ? base.slice() : nr.data.labels.map(() => ds.backgroundColor);
+      ds.backgroundColor = nr.data.labels.map((l, i) => l === Z.bz ? '#7FC8F8' : (ds._pkbBase[i] === '#7FC8F8' || /127, ?200, ?248/.test(String(ds._pkbBase[i])) ? '#ED6965' : ds._pkbBase[i])); nr.update('none'); }
+  }
+
+  // « From fuel to price »: what a gas and a coal plant cost to run today, against the spot price. The site's own
+  // conventions (js/commodities.js: CCGT 49.13 %, 0.202 tCO2/MWh_th; coal 36 %, 6.978 MWh_th/t, 0.341 tCO2/MWh_th),
+  // so the margins are the clean spark and clean dark of the Spreads page.
+  async function fuelDiagram(host) {
+    if (!window.PKC) return; await PKC.ready;
+    const Z = elecZone();
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const dT = await fetch('data/history/daily/' + day + '.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+    const r = PKC.refsFor(day), F = PKC.FUEL, EN = !T(1, 0);
+    const nf = (v, d = 1) => (v == null || isNaN(v)) ? '–' : Number(v).toLocaleString(EN ? 'en-GB' : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const sg = v => v == null ? '–' : (v >= 0 ? '+' : '−') + nf(Math.abs(v));
+    const L = k => PKC.last(k), pct = l => l && l.pct != null ? ' <span class="' + (l.pct > 0 ? 'pkb-up' : 'pkb-dn') + '">' + (l.pct >= 0 ? '▲ +' : '▼ −') + nf(Math.abs(l.pct), 2) + ' %</span>' : '';
+    const spotG = dT && dT.zones && dT.zones[Z.bz] && dT.zones[Z.bz].avg, spotC = dT && dT.zones && dT.zones.DE_LU && dT.zones.DE_LU.avg;
+    const gF = r.ttf != null ? PKC.gasCost(r.ttf) : null, gC = r.eua != null ? r.eua * F.gasCO2 : null, gT = gF != null && gC != null ? gF + gC : null;
+    const cF = r.coal != null && r.eurusd ? PKC.coalCost(r.coal, r.eurusd) : null, cC = r.eua != null ? r.eua * F.coalCO2 : null, cT = cF != null && cC != null ? cF + cC : null;
+    const box = (k, v, u, sub, cls) => '<div class="pkb-fx-b' + (cls ? ' ' + cls : '') + '"><span class="k">' + k + '</span><b>' + v + '</b><span class="u">' + u + '</span>' + (sub ? '<span class="s">' + sub + '</span>' : '') + '</div>';
+    const op = (o, sub) => '<div class="pkb-fx-o"><b>' + o + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>';
+    // one line per plant: fuel + carbon = running cost, against the spot, gives the margin
+    const row = (title, fuelK, fuelV, fuelU, fuelChg, conv, fuelE, co2conv, co2E, total, spotName, spot, marginName) => {
+      const mg = spot != null && total != null ? spot - total : null;
+      return '<div class="pkb-fx-r"><div class="pkb-fx-t">' + title + '</div><div class="pkb-fx-f">' +
+        box(T('combustible', 'fuel'), nf(fuelE), '€/MWh', fuelK + ' ' + fuelV + ' ' + fuelU + fuelChg + '<br>' + conv) + op('+') +
+        box(T('carbone', 'carbon'), nf(co2E), '€/MWh', 'EUA ' + nf(r.eua, 2) + ' €/t' + pct(L('eua')) + '<br>' + co2conv) + op('=') +
+        box(T('coût de production', 'running cost'), nf(total), '€/MWh', T('pour 1 MWh produit', 'per MWh generated'), 'tot') + op('vs') +
+        box(spotName, nf(spot), '€/MWh', T('prix du jour', 'today’s price'), 'spot') + op('=') +
+        box(marginName, sg(mg), '€/MWh', mg == null ? '' : mg >= 0 ? T('la centrale gagne à produire', 'the plant earns by running') : T('la centrale perd à produire', 'the plant loses by running'), 'mg ' + (mg != null && mg < 0 ? 'neg' : 'pos')) + '</div></div>';
+    };
+    const ag = L('agsi');
+    host.innerHTML =
+      row(T('Centrale au gaz', 'Gas-fired plant'), 'TTF', nf(r.ttf, 2), '€/MWh', pct(L('ttf')), T('rendement ', 'efficiency ') + nf(F.gasEff * 100) + ' %', gF, nf(F.gasCO2, 2) + T(' t de CO₂ par MWh', ' t CO₂ per MWh'), gC, gT,
+        'Spot ' + Z.name, spotG, T('marge gaz (clean spark)', 'gas margin (clean spark)')) +
+      row(T('Centrale au charbon', 'Coal-fired plant'), 'API2', nf(r.coal, 2), '$/t', pct(L('coal')), T('rendement ', 'efficiency ') + nf(F.coalEff * 100, 0) + ' %, $ → €', cF, nf(F.coalCO2, 2) + T(' t de CO₂ par MWh', ' t CO₂ per MWh'), cC, cT,
+        T('Spot Allemagne', 'Spot Germany'), spotC, T('marge charbon (clean dark)', 'coal margin (clean dark)')) +
+      '<div class="pkb-fx-n">' + T('Le prix de l’électricité se fixe souvent sur la centrale la plus chère appelée, le plus souvent une centrale au gaz. Rendements conventionnels : gaz 49 %, charbon 36 %. Prix du gaz de la veille, carbone et charbon à la dernière clôture.',
+        'The power price is often set by the most expensive plant running, most often a gas plant. Conventional efficiencies: gas 49 %, coal 36 %. Gas price of the day before, carbon and coal at the last close.') +
+      (ag ? ' · ' + T('Stocks de gaz UE ', 'EU gas storage ') + '<b>' + nf(ag.v) + ' %</b> (GIE AGSI, ' + ag.d.slice(8, 10) + '/' + ag.d.slice(5, 7) + ')' : '') + '</div>';
+  }
+
   async function fillTiles(host, live) {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
     const day = off => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + off * 864e5));
@@ -167,24 +231,25 @@
     const [dT, dTm, dY, mon, monP, neg, fm, chain] = await Promise.all([get('data/history/daily/' + d0 + '.json'), get('data/history/daily/' + day(1) + '.json'),
       get('data/history/daily/' + day(-1) + '.json'), get('data/history/monthly/' + d0.slice(0, 7) + '.json'), get('data/history/monthly/' + pm + '.json'),
       get('data/history/neg_profile.json'), get('data/fr_market.json'), get('data/history/fr_market_calchain.json')]);
-    const had = host.dataset.tm === '1';
+    const Z = elecZone(), had = host.dataset.tm === '1' && host.dataset.z === Z.bz; host.dataset.z = Z.bz;
     const EN = !T(1, 0);
     const nf = (v, d = 1) => (v == null || isNaN(v)) ? '–' : Number(v).toLocaleString(EN ? 'en-GB' : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
     const ch = (x, u) => (x == null || isNaN(x) || Math.abs(x) < 0.005) ? '' : (x > 0 ? '<span class="pkb-up">▲ +' + nf(x, 2) + u + '</span>' : '<span class="pkb-dn">▼ −' + nf(-x, 2) + u + '</span>');
     const dm = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
     const MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
       : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-    const z = d => d && d.zones && d.zones.FR;
+    const z = d => d && d.zones && d.zones[Z.bz];
     const t = z(dT), tm = z(dTm), y = z(dY);
     const avgs = dT && dT.zones ? Object.values(dT.zones).map(x => x && x.avg).filter(v => v != null) : [];
-    const monNeg = ((mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0).reduce((s, x) => s + (x.negH || 0), 0);
-    const nz = neg && neg.zones && neg.zones.FR, ytd = yr => nz && nz[yr] && nz[yr].mh ? nz[yr].mh.slice(0, m).flat().reduce((s, v) => s + (+v || 0), 0) : null;
+    const monNeg = ((mon && mon.zones && mon.zones[Z.bz]) || []).filter(x => x.d <= d0).reduce((s, x) => s + (x.negH || 0), 0);
+    const nz = neg && neg.zones && neg.zones[Z.bz], ytd = yr => nz && nz[yr] && nz[yr].mh ? nz[yr].mh.slice(0, m).flat().reduce((s, v) => s + (+v || 0), 0) : null;
     const nY = ytd(Y), nP = ytd(String(+Y - 1));
-    const fc = {}; ((fm && fm.forwardCurve) || []).forEach(c => { fc[c.tenor] = c; });
-    const lab = c => c && c.contract ? c.contract.replace(/^FR\s+/, '').replace(/\s+base$/, '').replace(/^Cal(\d)/, 'Cal $1') : '';
+    const fwdC = Z.fwd || 'FR', fwdName = Z.fwd ? Z.name : 'France', fwdU = fwdC === 'UK' ? '£/MWh' : '€/MWh';   // a zone without forwards on the site: France, said so
+    const fc = {}; ((fm && ((fm.countries && fm.countries[fwdC] && fm.countries[fwdC].forwardCurve) || (fwdC === 'FR' && fm.forwardCurve))) || []).forEach(c => { fc[c.tenor] = c; });
+    const lab = c => c && c.contract ? c.contract.replace(/^\S+\s+/, '').replace(/\s+base$/, '').replace(/^Cal(\d)/, 'Cal $1') : '';
     // the trends: 30 days of the French daily average, this year's negative hours month by month, 30 sessions of Cal+1
     const negM = nz && nz[Y] && nz[Y].mh ? nz[Y].mh.slice(0, m).map(r => r.reduce((a, v) => a + (+v || 0), 0)) : [];
-    const cy = chain && chain.FR && chain.FR.years && chain.FR.years[String(+Y + 1)], cal30 = cy ? cy.values.slice(-30) : [];
+    const cy = chain && chain[fwdC] && chain[fwdC].years && chain[fwdC].years[String(+Y + 1)], cal30 = cy ? cy.values.slice(-30) : [];
     // the tiles in the site's first style (owner, 29 Nov.: the green cards with their icons). Two layouts to choose from,
     // ?pkbt=a (a line of figures that places today) or ?pkbt=b (a small chart with its scale); B by default
     const mode = /[?&]pkbt=a/.test(location.search) ? 'a' : 'b';   // the owner chose the chart (B), 29 Nov.
@@ -194,7 +259,7 @@
       '<div class="pr-overview-card-desc">' + desc + '</div><div class="pkb-oc-p">' + pairs.map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '') + '</span>').join('') + '</div>' +
       (mode === 'a' ? '<div class="pkb-oc-ref">' + ref + '</div>' : chart) + '<div class="pr-overview-card-kpi-label"><span>' + sub + '</span></div><a class="pr-overview-card-link" href="#' + route + '" data-route="' + route + '">' + more + ' →</a></div>';
     // the figures that place today
-    const s30 = [].concat((monP && monP.zones && monP.zones.FR) || [], (mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0);
+    const s30 = [].concat((monP && monP.zones && monP.zones[Z.bz]) || [], (mon && mon.zones && mon.zones[Z.bz]) || []).filter(x => x.d <= d0);
     if (t && t.avg != null && (!s30.length || s30[s30.length - 1].d < d0)) s30.push({ d: d0, avg: t.avg });   // today, before the month file has it
     s30.splice(0, Math.max(0, s30.length - 30));
     const sv = s30.map(x => x.avg), sMin = Math.min(...sv), sMax = Math.max(...sv), sAvg = sv.reduce((a, v) => a + v, 0) / (sv.length || 1);
@@ -205,18 +270,18 @@
     const chP = x => x == null ? '' : ch(x, ' %');
     const rank = t && sv.length ? [...sv].sort((a, b) => b - a).indexOf(t.avg) + 1 : 0;
     host.innerHTML =
-      tile('pkb-et-da', 'markets/spot', 'da', 'Day-ahead', T('Prix spot France, livraison du jour et du lendemain', 'French spot price, delivery today and tomorrow'),
+      tile('pkb-et-da', 'markets/spot', 'da', 'Day-ahead', T('Prix spot ', 'Spot price · ') + Z.name + T(', livraison du jour et du lendemain', ', delivery today and tomorrow'),
         [[T('aujourd’hui', 'today') + ' ' + dm(d0), nf(t && t.avg), '€/MWh'], [T('demain', 'tomorrow'), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm'), tm ? '€/MWh' : '']],
         sv.length ? T('Sur 30 jours : de ', 'Over 30 days: from ') + '<b>' + nf(sMin) + '</b> (' + dm(sLo.d) + T(') à ', ') to ') + '<b>' + nf(sMax) + '</b> (' + dm(sHi.d) + '), ' + T('moyenne ', 'average ') + '<b>' + nf(sAvg) + '</b>' +
           (rank ? '<br>' + T('Aujourd’hui : ', 'Today: ') + (rank === 1 ? T('le plus haut des 30 jours', 'the highest of the 30 days') : (EN ? 'number ' + rank + ' of the 30 days, from the top' : rank + 'e plus haut des 30 jours')) + ', ' + (t.avg >= sAvg ? T('au-dessus', 'above') : T('en dessous', 'below')) + T(' de la moyenne', ' the average') : '') : '',
         chart2(sv, s30.map(x => x.d), dm, nf, sAvg),
         (t && y ? ch(t.avg - y.avg, '') + ' ' + T('vs veille', 'vs day before') + ' · ' : '') + (avgs.length ? T('Europe ', 'Europe ') + nf(Math.min(...avgs)) + T(' à ', ' to ') + nf(Math.max(...avgs)) : '') + ' · ENTSO-E', T('Ouvrir Day-ahead', 'Open Day-ahead')) +
-      tile('pkb-et-neg', 'markets/spot/negative', 'neg', T('Prix négatifs', 'Negative prices'), T('Heures à prix nul ou négatif en France, indicateur de cannibalisation', 'Hours at zero or negative prices in France, a cannibalisation gauge'),
+      tile('pkb-et-neg', 'markets/spot/negative', 'neg', T('Prix négatifs', 'Negative prices'), T('Heures à prix nul ou négatif · ', 'Hours at zero or negative prices · ') + Z.name + T(', indicateur de cannibalisation', ', a cannibalisation gauge'),
         [[MON[m - 1], nf(monNeg, 2).replace(/[,.]00$/, ''), 'h'], [T('depuis janvier', 'since January'), nf(nY, 0), 'h']],
         (nP != null ? T('Janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + '<b>' + nf(nP, 0) + ' h</b>, ' + T('soit ', 'so ') + (nP ? (nY >= nP ? '+' : '−') + nf(Math.abs((nY / nP - 1) * 100)) + ' %' : '') + T(' cette année', ' this year') : '') +
           (negRec >= 0 ? '<br>' + T('Record du mois en ', 'Monthly record in ') + Y + T(' : ', ': ') + MON[negRec] + ', <b>' + nf(negM[negRec], 0) + ' h</b>' : ''),
         bars2(negM, MON, nf), (mode === 'b' && nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ' : '') + 'ENTSO-E', T('Ouvrir Prix négatifs', 'Open Negative prices')) +
-      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme France, base · M, T, S, Cal', 'French forward curve, base · M, Q, S, Cal'),
+      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
         [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
         cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
         chart2(cal30, cd, dm, nf, null, 2), 'EEX · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Électricité forwards', 'Open Power forwards'));
