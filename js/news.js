@@ -308,7 +308,7 @@ function _askDraw() {
   const meta = document.getElementById('ask-meta'), log = document.getElementById('ask-log'); if (!meta || !log) return;
   const clr = document.getElementById('ask-clear'); if (clr) clr.hidden = !_askLog.some(x => !x.wait);
   meta.textContent = _askLeft === -1 ? _newsT('Votre compte attend validation : les questions s’ouvrent une fois l’accès validé.', 'Your account is waiting for approval: questions open once access is approved.')
-    : _newsT('Cherche dans les articles, textes officiels, consultations, publications et papiers des 45 derniers jours, la newsletter et notre analyse de marché', 'Searches the articles, official texts, consultations, publications and papers of the last 45 days, the newsletter and our market analysis')
+    : _newsT('Cherche dans les articles, textes officiels, consultations, publications et papiers des 45 derniers jours, la newsletter, notre analyse de marché et les chiffres du site (spot, heures négatives, M0)', 'Searches the articles, official texts, consultations, publications and papers of the last 45 days, the newsletter, our market analysis and the site’s figures (spot, negative hours, M0)')
       + (_askLeft != null ? ' · ' + _newsT(`${_askLeft} question${_askLeft > 1 ? 's' : ''} restante${_askLeft > 1 ? 's' : ''} aujourd’hui`, `${_askLeft} question${_askLeft === 1 ? '' : 's'} left today`) : '');
   log.innerHTML = _askLog.map(x => {
     const src = (x.sources || []).filter(s => s.used || !(x.sources || []).some(t => t.used));
@@ -319,7 +319,7 @@ function _askDraw() {
         <div class="ask-src">${src.map(s => `<a href="${_newsEsc(s.link)}" target="_blank" rel="noopener noreferrer"><b>${s.n}</b><span>${_newsEsc(s.title)}<small>${_newsEsc(s.source)}${s.date ? ' · ' + _newsEsc(s.date) : ''} · ${_newsEsc(s.kind)}</small></span></a>`).join('')}</div>
         <div class="ask-m">${_newsT('Réponse écrite à partir des sources ci-dessus seulement', 'Answer written from the sources above only')} · ${_newsT('modèle', 'model')} ${_newsEsc(x.model || '')} · <a href="${_newsEsc(_askClaude(x))}" target="_blank" rel="noopener noreferrer">${_newsT('Approfondir dans Claude', 'Go further in Claude')} ↗</a></div>`;
     // articles of an outlet that refuses AI use (AleaSoft): found by the search, shown as links, never read by the model
-    const also = !x.wait && !x.err && (x.also || []).length ? `<div class="ask-also"><div class="ask-m">${_newsT('Aussi dans le fil (non lus par l’IA, à la demande de l’éditeur)', 'Also in the feed (not read by the AI, at the publisher’s request)')}</div>
+    const also = !x.wait && !x.err && (x.also || []).length ? `<div class="ask-also"><div class="ask-m">${_newsT('Aussi dans le fil (non lus par l’IA : média d’État, engagé, commercial, non vérifié ou refus de l’éditeur)', 'Also in the feed (not read by the AI: state, activist, commercial or unverified outlet, or the publisher’s refusal)')}</div>
         <div class="ask-src">${x.also.map(s => `<a href="${_newsEsc(s.link)}" target="_blank" rel="noopener noreferrer"><b>↗</b><span>${_newsEsc(s.title)}<small>${_newsEsc(s.source)}${s.date ? ' · ' + _newsEsc(s.date) : ''}</small></span></a>`).join('')}</div></div>` : '';
     return `<div class="ask-qa"><div class="ask-q">${_newsEsc(x.q)}</div>${body}${also}</div>`;
   }).join('');
@@ -499,13 +499,13 @@ async function renderNewsLetter() {
     <div class="nl-paper"><header class="nl-head"><div><span translate="no" class="nl-brand">PowerKlock</span><span>${_newsEsc(day)}</span></div>
       <div class="nl-tt"><h1 translate="no">${E.weekly ? 'PowerBrunch' : '7 O’Klock'}</h1>${wx}</div><div>${E.weekly ? _newsT('La semaine servie à point : ce qu’il fallait retenir, à lire au calme', 'Last week, well done: what mattered, to read at leisure') : _newsT('Marchés, régulation, énergie : l’essentiel à 7 h', 'Markets, regulation, energy: what matters at 7:00')}</div>${sec.markets()}</header>${(en && E.brief_en) || E.brief ? `<section class="nl-sec nl-brief"><h2>${_newsT('Le point du matin', 'The morning brief')}</h2>${String((en && E.brief_en) || E.brief).split(/\n\s*\n/).map(x => `<p>${_newsEsc(x)}</p>`).join('')}${(E.brief_links || []).length ? `<p class="nh-brief-src">${_newsT('À lire', 'Read')} : ${E.brief_links.map(x => `<a href="${_newsEsc(x.link)}" target="_blank" rel="noopener noreferrer">${_newsEsc(x.source)}</a>`).join(' · ')}</p>` : ''}</section>` : ''}
       ${body}
-      <footer class="nl-foot">${_newsT('Sujets choisis selon vos centres d’intérêt ; résumés rédigés automatiquement à partir des titres et extraits, chaque sujet renvoie à ses articles. Le même contenu part par e-mail du mardi au vendredi à 7 h, et le lundi à 8 h dans PowerBrunch.', 'Stories chosen from your subjects; summaries written automatically from the titles and extracts, each story links to its articles. The same content goes out by e-mail Tuesday to Friday at 7:00, and on Monday at 8:00 in PowerBrunch.')}</footer></div>`;
+      <footer class="nl-foot">${_newsT('Sujets choisis selon vos centres d’intérêt ; résumés rédigés automatiquement à partir des titres et extraits, chaque sujet renvoie à ses articles. Le même contenu part par e-mail du lundi au vendredi à 7 h ; PowerBrunch, le lundi à 8 h, analyse la semaine.', 'Stories chosen from your subjects; summaries written automatically from the titles and extracts, each story links to its articles. The same content goes out by e-mail Monday to Friday at 7:00; PowerBrunch, on Monday at 8:00, analyses the week.')}</footer></div>`;
   const A = window.PKAccount, me = _nlMe;
   host.insertAdjacentHTML('beforeend', `<div class="news-side nl-me"><div class="news-side-t">${_newsT('Ma newsletter par e-mail', 'My newsletter by e-mail')}</div>` + (A && A.user && me ? `
     <div class="nl-me-f">${_newsT('Mes sujets : votre édition est faite à partir d’eux', 'My subjects: your edition is built from them')}${PK_INTERESTS.map(([gf, ge, list]) => `<div class="nl-me-g">${_newsT(gf, ge)}</div><div class="nl-me-row nl-me-chips">${list.map(([k, fr, en]) => `<label class="nl-chip"><input type="checkbox" name="nl-int" value="${k}"${(me.interests || []).includes(k) ? ' checked' : ''}><span>${_newsT(fr, en)}</span></label>`).join('')}</div>`).join('')}
       <label><input type="checkbox" id="nl-fr"${me.france ? ' checked' : ''}> ${_newsT('Surtout la France (le reste passe après)', 'France first (the rest comes after)')}</label></div>
-    <div class="nl-me-f">${_newsT('Recevoir par e-mail', 'Receive by e-mail')}<div class="nl-me-row"><label><input type="checkbox" id="nl-daily"${me.daily ? ' checked' : ''}> <b translate="no">7 O’Klock</b> · ${_newsT('du mardi au vendredi, 7 h', 'Tuesday to Friday, 7:00')}</label>
-      <label><input type="checkbox" id="nl-weekly"${me.weekly ? ' checked' : ''}> <b translate="no">PowerBrunch</b> · ${_newsT('le lundi à 8 h, à la place de 7 O’Klock : la semaine écoulée', 'Monday at 08:00, instead of 7 O’Klock: the week before')}</label></div></div>
+    <div class="nl-me-f">${_newsT('Recevoir par e-mail', 'Receive by e-mail')}<div class="nl-me-row"><label><input type="checkbox" id="nl-daily"${me.daily ? ' checked' : ''}> <b translate="no">7 O’Klock</b> · ${_newsT('du lundi au vendredi, 7 h', 'Monday to Friday, 7:00')}</label>
+      <label><input type="checkbox" id="nl-weekly"${me.weekly ? ' checked' : ''}> <b translate="no">PowerBrunch</b> · ${_newsT('le lundi à 8 h : l’analyse de marché de la semaine', 'Monday at 08:00: the week’s market analysis')}</label></div></div>
     <label class="nl-me-f">${_newsT('Adresse (vide = celle du compte)', 'Address (empty = the account’s)')}<input type="email" id="nl-to" class="fuel-select" maxlength="200" value="${_newsEsc(me.email_to || '')}" placeholder="${_newsEsc(A.user.email || '')}"></label>
     <label class="nl-me-f">${_newsT('Mots à écarter, séparés par des virgules', 'Words to leave out, comma separated')}<input type="text" id="nl-ex" class="fuel-select" maxlength="400" value="${_newsEsc((me.exclude || []).join(', '))}" placeholder="${_newsT('ex. pétrole, crypto', 'e.g. oil, crypto')}"></label>
     <div class="nl-me-help">${_newsT('Vos mots-clés (Veille › Personnaliser) ajoutent une rubrique « Vos mots-clés » à votre e-mail.', 'Your keywords (News › Customise) add a “Your keywords” section to your e-mail.')}</div>
@@ -548,8 +548,8 @@ async function renderNewsUne() {
     <div class="news-une-t"><span class="news-une-k">${pinItem && lead.link === pinItem.link ? _newsT('À la une · choisi par la rédaction', 'Lead story · editor’s pick') : _newsT('À la une', 'Lead story')} ${th(lead.tags)}</span>
       <h2>${a(lead.link, lead.title)}</h2>
       ${_newsKeep(lead, en) ? `<p class="nl-ret"><b>${_newsT('À retenir.', 'Takeaway.')}</b> ${_newsEsc(_newsKeep(lead, en))}</p>` : ''}
-      <span class="nl-src">${(lead.sources || []).slice(0, 3).map(_newsEsc).join(' · ')}${_newsAdmin ? ' · ' + _newsPinBtn({ link: lead.link }) : ''}</span>${_newsFree(byLink(lead.link))}</div></article>
-    <div class="news-une-more">${others.map(o => `<article>${th(o.tags)}<h3>${a(o.link, o.title)}</h3><span class="nl-src">${_newsEsc((o.sources || [o.source]).slice(0, 2).join(' · '))}</span>${_newsFree(byLink(o.link))}</article>`).join('')}</div>`;
+      <span class="nl-src">${_newsSrcList(lead.sources, null, 3)}${_newsAdmin ? ' · ' + _newsPinBtn({ link: lead.link }) : ''}</span>${_newsFree(byLink(lead.link))}</div></article>
+    <div class="news-une-more">${others.map(o => `<article>${th(o.tags)}<h3>${a(o.link, o.title)}</h3><span class="nl-src">${_newsSrcList(o.sources || [o.source], null, 2)}</span>${_newsFree(byLink(o.link))}</article>`).join('')}</div>`;
   const dg = document.getElementById('hs-news-digest'); if (dg) dg.hidden = true;     // the lead replaces « L'essentiel » on top of the feed
   const mk = document.getElementById('news-mk'), mkBox = document.getElementById('news-side-mk');
   if (mk && (E.markets || []).length) { mkBox.hidden = false;
@@ -674,6 +674,7 @@ async function _newsLoadPins() {
     const [adm, pins] = await Promise.all([cl.rpc('is_news_admin'), cl.from('news_pin').select('link, pinned_at, note').gte('pinned_at', new Date(Date.now() - 36 * 3600e3).toISOString())]);
     _newsAdmin = !!(adm && adm.data);
     _newsLetterTab();
+    renderNewsVetting();
     _newsPins = new Set(((pins && pins.data) || []).map(r => r.link));
     _newsPinNotes = Object.fromEntries(((pins && pins.data) || []).filter(r => r.note).map(r => [r.link, r.note]));
   } catch (e) { console.warn('[news] pins not read:', e); }
@@ -792,9 +793,38 @@ document.addEventListener('keydown', _newsOpen, true);
 
 // ── Posts to read: LinkedIn posts pasted by the team (public.news_post, warehouse migrations 023 and 045). The link, the
 // author, a note and, for a post sent from the phone, its public description (what LinkedIn gives link previews); votes go to public.news_vote like the articles' and pick the week's best for Monday's digest.
+// a source's trust badge (the owner, 28 Nov. 2026): « média d'État » for a government or state outlet, « non vérifiée » for an
+// outlet that is neither followed nor recognised press (scripts/fetch_news.py › vet_sources); press and official: none
+function _newsTrust(item) {
+  const t = item && item.trust;
+  if (t === 'state') return `<span class="news-trust state" title="${_newsT('Média d’État ou agence gouvernementale : à recouper. Non lu par l’IA.', 'State outlet or government agency: cross-check. Not read by the AI.')}">${_newsT('média d’État', 'state media')}</span>`;
+  if (t === 'activist') return `<span class="news-trust act" title="${_newsT('Média militant ou à ligne politique très marquée : à recouper. Non lu par l’IA.', 'Activist outlet or one with a very marked political line: cross-check. Not read by the AI.')}">${_newsT('média engagé', 'activist outlet')}</span>`;
+  if (t === 'commercial') return `<span class="news-trust com" title="${_newsT('Site commercial (comparateur, courtier, site boursier ou vendeur de données) : son contenu sert aussi à vendre. Non lu par l’IA.', 'Commercial site (comparison site, broker, stock-market site or data vendor): its content also sells. Not read by the AI.')}">${_newsT('commercial', 'commercial')}</span>`;
+  if (t === 'association') return `<span class="news-trust asso" title="${_newsT('Association, ONG, think tank ou fédération professionnelle : parle pour ses membres ou une cause.', 'Association, NGO, think tank or trade body: speaks for its members or a cause.')}">${_newsT('association', 'association')}</span>`;
+  if (t === 'unverified') return `<span class="news-trust unv" title="${_newsT('Source non vérifiée (republication, site commercial ou inconnu) : à recouper. Non lue par l’IA.', 'Unverified source (republished, commercial or unknown site): cross-check. Not read by the AI.')}">${_newsT('non vérifiée', 'unverified')}</span>`;
+  return '';
+}
+// the outlets of a story (the newsletter and the digest give names only), each with its badge: the level is read from
+// the feed's articles (data/news.json), by outlet name; the app passes its own copy of the feed
+function _newsSrcList(names, items, max) {
+  const lv = {};
+  (items || (typeof newsData !== 'undefined' ? newsData : []) || []).forEach(i => { if (i && i.source && i.trust && !lv[i.source]) lv[i.source] = i.trust; });
+  return (names || []).filter(Boolean).slice(0, max || 3).map(n => _newsEsc(n) + _newsTrust({ trust: lv[n] })).join(' · ');
+}
 let _newsPosts = [];
-const _newsAuthorOf = url => { const m = url.match(/linkedin\.com\/(?:posts|in)\/([a-z0-9-]+?)(?:-[0-9a-z]*\d[0-9a-z]*)?(?:_|\/|$)/i);
-  return m ? m[1].split('-').filter(w => !/\d/.test(w)).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : ''; };
+// the words of a post's address, as its title when LinkedIn gave no text (« point-marche-hebdo » → « Point marche hebdo »)
+const _newsPostTitle = url => {
+  let u = url; try { u = decodeURIComponent(url); } catch (_) { /* as it is */ }
+  const m = u.match(/linkedin\.com\/posts\/(?:[^_/?#]+_)?([^/?#]+)/i);
+  if (!m) return '';
+  const w = m[1].replace(/-(activity|ugcpost|share)-[\s\S]*$/i, '').split('-').filter(x => x && !/\d{5,}/.test(x));   // the ids (5 digits or more) left out, years kept
+  const t = w.join(' ').trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+};
+const _newsAuthorOf = url => {   // /posts/<member>_<title>… (a company's post has no member part); accents arrive encoded
+  let u = url; try { u = decodeURIComponent(url); } catch (_) { /* as it is */ }
+  const m = u.match(/linkedin\.com\/posts\/([^_/?#]+)_/i) || u.match(/linkedin\.com\/in\/([^/?#]+)/i);
+  return m ? m[1].split('-').filter(w => w && !/\d/.test(w)).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ').slice(0, 80) : ''; };
 async function renderNewsPosts() {
   const sec = document.getElementById('hs-news-posts'), host = document.getElementById('news-posts'); if (!sec || !host) return;
   const A = window.PKAccount;
@@ -819,7 +849,7 @@ async function renderNewsPosts() {
       <p><b>${_newsT('Ordinateur', 'Computer')}</b> · ${_newsT('glissez ce bouton dans la barre de favoris, puis cliquez dessus sur un post LinkedIn ouvert :', 'drag this button to the bookmarks bar, then click it on an open LinkedIn post:')} <a class="pk-btn-ghost news-post-bm" href="javascript:location.href='https://powerklock.com/?share='+encodeURIComponent(location.href)">→ PowerKlock</a></p>
     </details>
     <div class="news-posts">${_newsPosts.length ? _newsPosts.map(p => `<div class="news-post">
-      <a href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer"><b>${_newsEsc(p.author || 'LinkedIn')}</b>${p.note ? `<span>${_newsEsc(p.note)}</span>` : ''}</a>
+      <a href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer"><b>${_newsEsc(p.author || _newsAuthorOf(p.url) || 'LinkedIn')}</b>${_newsPostTitle(p.url) ? `<span class="news-post-t">${_newsEsc(_newsPostTitle(p.url))}</span>` : ''}${p.note ? `<span>${_newsEsc(p.note)}</span>` : ''}</a>
       ${p.image ? `<a class="news-post-img" href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${_newsEsc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}      ${p.description ? `<p class="news-post-d" title="${_newsEsc(p.description)}">${_newsEsc(p.description)}</p>` : ''}
       <div class="news-post-f"><span class="news-time">${ago(p.created_at)}</span><div class="news-vote" data-link="${_newsEsc(p.url)}">${_newsVoteBtns(p.url)}</div>${p.added_by === A.user.id ? `<button type="button" class="pk-btn-ghost" data-pdel="${p.id}">✕</button>` : ''}</div></div>`).join('')
       : `<div class="news-src-help">${_newsT('Aucun post pour l’instant : collez le lien d’un post LinkedIn qui vaut la lecture.', 'No post yet: paste the link of a LinkedIn post worth reading.')}</div>`}</div>`;
@@ -913,6 +943,47 @@ function renderNewsSources() {
     `<div class="news-src-help"><b>Add a source for everyone</b>: use the form above (signed in). The sources of the team list stay in <a href="${edit}" target="_blank" rel="noopener">config/news_sources.json</a> on GitHub.<br>
     <b>Follow subjects for yourself</b>: type them in Top stories › Customise › My keywords; matching articles are starred and listed under ★ My keywords (kept in this browser only).<br>
     <b>Not possible</b>: LinkedIn (no public feed, and its terms forbid reading pages automatically) and subscription sites without a feed (Contexte, Montel): their articles still appear when the press search finds them. RTE has no news feed: its news come through the press search.</div>`);
+}
+
+// Outlets sorted automatically (the owner, 28 Nov. 2026): the morning task gives each new outlet of the press searches a
+// level from its name and address (data/news_vetting.json); the news admin sees them here and can change any of them
+// (public.news_vetting, warehouse migration 047), read first by the next news run. Admin only.
+const _NEWS_LEVELS = [['press', 'presse', 'press'], ['association', 'association', 'association'], ['commercial', 'commercial', 'commercial'],
+  ['state', 'média d’État', 'state media'], ['activist', 'média engagé', 'activist outlet'], ['unverified', 'non vérifiée', 'unverified']];
+async function renderNewsVetting() {
+  const host = document.getElementById('news-vetting'); if (!host) return;
+  if (!_newsAdmin) { host.innerHTML = ''; host.hidden = true; return; }
+  const A = window.PKAccount, cl = A.client();
+  let auto = {}, mine = [];
+  try { const r = await fetch('data/news_vetting.json', { cache: 'no-store' }); if (r.ok) auto = (await r.json()).outlets || {}; } catch (_) { /* none yet */ }
+  try { const r = await cl.from('news_vetting').select('outlet, level, set_at'); if (!r.error) mine = r.data || []; } catch (_) { /* table not there */ }
+  const own = Object.fromEntries(mine.map(r => [r.outlet.toLowerCase(), r]));
+  const names = [...new Set([...Object.keys(auto), ...mine.map(r => r.outlet)])]
+    .sort((a, b) => ((auto[b] || {}).date || '').localeCompare((auto[a] || {}).date || '') || a.localeCompare(b));
+  const lab = k => { const l = _NEWS_LEVELS.find(x => x[0] === k); return l ? _newsT(l[1], l[2]) : k; };
+  const rows = names.map(n => {
+    const a = auto[n] || {}, o = own[n.toLowerCase()], cur = o ? o.level : a.level;
+    const why = a.why ? _newsT(a.why.fr || a.why.en || '', a.why.en || a.why.fr || '') : '';
+    return `<tr><td>${_newsEsc(n)}${why ? `<div class="news-q">${_newsEsc(why)}</div>` : ''}</td>
+      <td>${a.level ? _newsEsc(lab(a.level)) : '–'}${a.date ? `<div class="news-q">${_newsEsc(a.date)}</div>` : ''}</td>
+      <td><select class="fuel-select news-vet-sel" data-outlet="${_newsEsc(n)}" aria-label="${_newsT('Niveau', 'Level')}">${_NEWS_LEVELS.map(l => `<option value="${l[0]}"${l[0] === cur ? ' selected' : ''}>${_newsT(l[1], l[2])}</option>`).join('')}</select>
+      ${o ? `<div class="news-q">${_newsT('votre choix', 'your choice')}</div>` : ''}</td></tr>`;
+  }).join('');
+  host.hidden = false;
+  host.innerHTML = `<div class="news-add"><div class="news-add-t">${_newsT('Sources classées automatiquement', 'Outlets sorted automatically')}</div>
+    <div class="news-add-msg">${_newsT('Chaque matin, la tâche Claude classe les nouvelles sources des recherches de presse d’après leur nom et leur adresse (jamais le texte des articles). En cas de doute, la source reste « non vérifiée ». Changez un niveau ici : votre choix s’applique à la prochaine mise à jour de la veille et n’est plus jamais modifié par la tâche.',
+      'Each morning, the Claude task sorts the new outlets of the press searches from their name and address (never the articles’ text). In doubt, an outlet stays « unverified ». Change a level here: your choice applies at the next news run and the task never changes it again.')}</div>
+    ${rows ? `<div style="overflow-x:auto"><table class="news-src-t"><thead><tr><th>${_newsT('Source', 'Outlet')}</th><th>${_newsT('Classement automatique', 'Automatic level')}</th><th>${_newsT('Niveau retenu', 'Level kept')}</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : `<div class="news-add-msg">${_newsT('Aucune source classée pour l’instant.', 'No outlet sorted yet.')}</div>`}
+    <div class="news-add-msg" id="news-vet-msg"></div></div>`;
+  host.querySelectorAll('.news-vet-sel').forEach(sel => sel.addEventListener('change', async () => {
+    const msg = document.getElementById('news-vet-msg'), outlet = sel.dataset.outlet;
+    const { error } = await cl.from('news_vetting').upsert({ outlet, level: sel.value, set_by: A.user.id, set_at: new Date().toISOString() });
+    msg.className = 'news-add-msg ' + (error ? 'ko' : 'ok');
+    msg.textContent = error ? _newsT('Non enregistré : ', 'Not saved: ') + error.message
+      : _newsT(`« ${outlet} » : ${lab(sel.value)}, appliqué à la prochaine mise à jour de la veille.`, `“${outlet}”: ${lab(sel.value)}, applied at the next news run.`);
+    if (!error) renderNewsVetting();
+  }));
 }
 
 // Add a source from the site: public.news_source (warehouse migration 012), read by
@@ -1018,7 +1089,7 @@ function renderNews(items) {
       return `<a class="news-row nf-row${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
         <span class="nf-row-t" title="${_newsEsc(item.title)}">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</span>
         ${sum ? `<span class="nf-row-s">${_newsEsc(sum)}</span>` : ''}
-        <span class="nf-row-m"><span class="nf-row-src" title="${_newsEsc(item.source)}"><span class="nf-row-d">${ago} · </span><span class="nf-row-n">${_newsEsc(item.source)}${more ? ` +${more}` : ''}</span></span>${_newsPills(item)}${_newsPinBtn(item)}<span class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</span></span>${_newsFree(item, 'news-free-row')}</a>`;
+        <span class="nf-row-m"><span class="nf-row-src" title="${_newsEsc(item.source)}"><span class="nf-row-d">${ago} · </span><span class="nf-row-n">${_newsEsc(item.source)}${more ? ` +${more}` : ''}</span></span>${_newsTrust(item)}${_newsPills(item)}${_newsPinBtn(item)}<span class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</span></span>${_newsFree(item, 'news-free-row')}</a>`;
     }).join('');
     return;
   }
@@ -1029,7 +1100,7 @@ function renderNews(items) {
     const also = _newsCoverage(item);
     return `<a class="news-card${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
       <div class="news-meta">
-        <span class="news-source ${_newsEsc(item.cls)}">${_newsEsc(item.source)}</span>
+        <span class="news-source ${_newsEsc(item.cls)}">${_newsEsc(item.source)}</span>${_newsTrust(item)}
         <span class="news-time" title="${_newsEsc(item.date.toLocaleString('en-GB', { timeZone: 'Europe/Paris' }))}">${formatTimeAgo(item.date)}</span>
       </div>
       <div class="news-title">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</div>
@@ -1111,11 +1182,11 @@ function filterNews(tag, btn) {
   renderNews(newsData);
 }
 
-function formatTimeAgo(date) {
+function formatTimeAgo(date) {   // in the reader's language (27 Nov. 2026: « 33m ago » on the French site)
   const diff = (Date.now() - date) / 1000;
-  if (diff < 3600) return `${Math.floor(diff/60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff/3600)}h ago`;
-  return `${Math.floor(diff/86400)}d ago`;
+  if (diff < 3600) { const n = Math.max(1, Math.floor(diff / 60)); return _newsT(`il y a ${n} min`, `${n}m ago`); }
+  if (diff < 86400) { const n = Math.floor(diff / 3600); return _newsT(`il y a ${n} h`, `${n}h ago`); }
+  const n = Math.floor(diff / 86400); return _newsT(`il y a ${n} j`, `${n}d ago`);
 }
 
 // ════════════════════════════════════════════

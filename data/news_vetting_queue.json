@@ -1,0 +1,215 @@
+{
+ "updated": "2026-11-29T11:40:55+00:00",
+ "outlets": [
+  {
+   "outlet": "Libnanews",
+   "site": "libnanews.com",
+   "n": 2,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Actu.fr",
+   "site": "actu.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Admirals",
+   "site": "admiralmarkets.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Agence Europe",
+   "site": "agenceurope.eu",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "AzerNews",
+   "site": "azernews.az",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Banglanews24",
+   "site": "en.banglanews24.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Carenews",
+   "site": "carenews.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "CleanTechnica",
+   "site": "cleantechnica.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "CME Group",
+   "site": "cmegroup.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "ConsoGlobe",
+   "site": "consoglobe.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Energy News Beat",
+   "site": "energynewsbeat.co",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "EU Reporter",
+   "site": "eureporter.co",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Global Advisory Experts",
+   "site": "globaladvisoryexperts.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Informat.ro",
+   "site": "informat.ro",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "La France Agricole",
+   "site": "lafranceagricole.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "lanouvellerepublique.fr",
+   "site": "lanouvellerepublique.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "LCP | Lane Clark & Peacock",
+   "site": "lcp.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Le Journal du Palais",
+   "site": "journal-du-palais.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "MySweetImmo",
+   "site": "mysweetimmo.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Nord Littoral",
+   "site": "nordlittoral.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Numerama",
+   "site": "numerama.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Project Finance International",
+   "site": "pfie.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Rigzone",
+   "site": "rigzone.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "RTL Info",
+   "site": "rtl.be",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Science et vie",
+   "site": "science-et-vie.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Social Mag",
+   "site": "socialmag.news",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "StreetPress",
+   "site": "streetpress.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Stéphane Larue News",
+   "site": "stephanelarue.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "The Peninsula Qatar",
+   "site": "thepeninsulaqatar.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Thoughts of Chairman Michael",
+   "site": "mliebreich.substack.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "TradingKey",
+   "site": "tradingkey.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Télépro",
+   "site": "telepro.be",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "UA.NEWS",
+   "site": "ua.news",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "UN News",
+   "site": "news.un.org",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  }
+ ]
+}

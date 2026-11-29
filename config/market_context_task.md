@@ -51,7 +51,7 @@ rather than contradict it, and say why in your final message so the owner can fi
 7-day averages, and a three-day rise inside it is not a contradiction once the horizon is written.
 
 ## What to write
-`{"asof": "<today, Paris>", "written": "<ISO time>", "daily": [...], "weekly": [...], "history": [...], "articles": [...], "articles_week": [...]}`, each item
+`{"asof": "<today, Paris>", "written": "<ISO time>", "daily": [...], "weekly": [...], "history": [...], "articles": [...], "articles_week": [...], "links": [...], "links_week": [...]}`, each item
 `{"topic", "topic_en", "text", "text_en"}`; `history` keeps the `daily` of the last 10 days (`{"asof", "daily"}`, newest
 first): add yesterday's, drop the oldest.
 
@@ -72,6 +72,41 @@ first): add yesterday's, drop the oldest.
   a headline of 8 to 14 words, e.g. « Le spot a fondu de moitié, mais l'hiver revient dès ce lundi »), `week_text` (one or
   two sentences under it), and `week_keys`: three `{"bold", "text"}`, the three things to remember of the week, `bold` a
   few words that say it (« Le spot divisé par deux »), `text` one sentence with the figure or the date.
+- On Monday also write `brunch`: PowerBrunch v2, the week's market analysis like the desks' notes (the owner's mockup,
+  27 Nov. 2026; scripts/news_letter.py › build_brunch, scripts/morning_mail.py › brunch_v2). Readers are buyers,
+  producers and decision makers, not traders: analysis first, figures only to support it (the tables are computed by
+  the site). Style « naturel pro »: clear professional French, full sentences, no slang, no filler; every price with its
+  unit: €/MWh for power and gas (spot and forwards alike, never « 114 € »), €/t for CO₂, $/b for Brent, GW for
+  capacity. Schema (French only):
+  `{"title": "<the week in one headline, 8 to 16 words>", "lead": ["<what happened and why>", "<the turn of the week>",
+  "<À retenir : what it means>"], "sections": [{"key": "power", "kicker": "Électricité France", "title": "...",
+  "text": ["<1 or 2 paragraphs>"], "chart": "<a catalogue id or null>"}, {"key": "forwards_gas", "kicker": "Terme et gaz", ...},
+  {"key": "co2_oil", "kicker": "CO₂ et pétrole", ...}], "desks": {"title": "...", "theses": [{"desk": "Opéra Énergie",
+  "date": "YYYY-MM-DD", "lean": "up|down|flat", "text": "<its thesis in one sentence, in our words>"}], "reading":
+  "<our reading of the desks against the week>"}, "marks": {"title": "<where prices stand>", "text": ["<1 paragraph:
+  the year-ahead contracts and gas against their three-month range and a year ago>"], "up": "<what would push prices up
+  (facts and dates)>", "down": "<what would push them down>"}, "watch": [{"label":
+  "<a day or a subject>", "text": "..."}], "facts": [{"label": "...", "text": "..."}]}` (3 facts, 2 to 4 watch items).
+  - Charts: read `data/brunch_charts.json` (the catalogue: id and what each shows) and `data/brunch_charts_used.json`
+    (the ids of the last editions). Give 2 or 3 sections a chart that shows what their text talks about: a text about
+    the wind gets `spot_wind`, about nuclear `spot_nuclear` or `nuc_avail`, about the forwards and gas `cal_gas`, about
+    neighbours `spot_zones`, about carbon `eua`, about negative hours `neg_hours`… Change charts from week to week to
+    show the breadth of the site: not last week's ids unless they are the week's subject. A chart id only from the catalogue.
+  - Desks: read `data/desk_views.json` (each desk's latest note: date, link, section headlines, the lean of its words).
+    Name the desks (ENGIE, Opéra Énergie, TotalEnergies, ElCom, Axpo); give each thesis in one sentence of our own words,
+    never the note's sentences; `lean` is the desk's expected direction for power or gas. In `reading`, say by name which
+    desks' reading the week bore out and which argument stays open (the owner, 27 Nov. 2026: « la baisse a donné raison à
+    TotalEnergies et ENGIE ; le rebond de vendredi rappelle l'argument d'Opéra et d'Axpo »): factual and neutral, never
+    « raté », « s'est trompé » or a score.
+  - Figures: every figure from the site's files (as for the daily); the week is Monday to Sunday before the edition.
+  - `marks` (« Repères pour décider », the owner, 27 Nov. 2026: help readers decide without telling them what to do):
+    the site draws each contract's three-month range (`week_figures` › ranges in scripts/news_letter.py: last, min, max,
+    average, a year ago; compute the same from the files); your text reads them (« aux trois quarts de sa fourchette »,
+    « deux fois son niveau d'il y a un an ») and `up` / `down` name the concrete drivers that would move prices (weather,
+    reactors, storage, LNG, dates), never a recommendation.
+  - No advice to the reader (the owner, 27 Nov. 2026: « intrusif »): never « vous devriez », « étalez vos achats », no
+    buyers' or producers' box. When the week has a practical consequence, say it once in `lead` or a section as a
+    reading of the market (« le niveau du Cal-27 dépend désormais surtout de la météo »), never as a recommendation.
 - Geopolitics: an event with a large effect on prices (gas or oil supply, a strait, a pipeline, sanctions, a conflict
   that moves TTF or Brent) is always in the daily the day it appears or changes, first if it is the day's main move; a
   geopolitical topic without an effect on prices is left out.
@@ -91,8 +126,9 @@ Not the same text every day (the owner, 25 Nov. 2026):
 
 Style (the owner's rules): simple French sentences, one idea each; no filler words (toutefois, néanmoins, en effet, par
 ailleurs, autrement dit, dans ce contexte); a cause only when the figures or the news give it; never contradict the
-figures; prices in €/MWh without decimals, capacity in GW with one decimal, moves in % without decimals; no source or
-outlet named, nothing copied.
+figures; every price with its full unit, every time (the owner, 27 Nov. 2026): spot, forwards (month, quarter, Cal),
+gas and spreads in €/MWh, carbon in €/t, Brent in $/bbl, never « 115 € » alone; no decimals; capacity in GW with one
+decimal, moves in % without decimals; no source or outlet named, nothing copied.
 
 Register (the owner, 27 Nov. 2026): « naturel pro ». Complete, sober sentences, as in a professional market note;
 a technical term is explained in passing when needed. No familiar turns (« n'y est pour rien », « prochain test »,
@@ -101,14 +137,20 @@ a technical term is explained in passing when needed. No familiar turns (« n'y 
 Example of a day (27 Nov. 2026, validated by the owner), for the reasoning, the register and the flow only (not a
 template), as the reader sees it:
 > Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance
-> consécutive ; il était à 60 € le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la
+> consécutive ; il était à 60 €/MWh le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la
 > dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production
 > éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de
 > moins que la prévision de l'exploitant. Les prix à terme ne suivent pas ce niveau : le contrat décembre cote
-> 208 €/MWh, environ 90 € sous le spot, et le Cal 27 recule de 2 %, à 115 €. Le marché considère donc cette tension
+> 208 €/MWh, environ 90 €/MWh sous le spot, et le Cal 27 recule de 2 %, à 115 €/MWh. Le marché considère donc cette tension
 > comme passagère. Les attaques de navires dans le détroit d'Ormuz font monter le pétrole, sans effet sur le gaz
 > européen. Le prochain point d'attention est le retour du froid à partir du 6 décembre, avec un vent qui devrait
 > rester faible jusque vers le 9.
+
+## « À lire » under the brief (the owner, 27 Nov. 2026)
+`links` (and `links_week` on Monday): 0 to 3 links of `data/news.json` (exactly as there) that the text relies on, when
+they help the reader go further (the Hormuz attacks, a CRE decision, an outage); the mail and the site show them under
+the brief as « À lire : outlet · outlet ». None on a day the text rests on the figures alone. They may also be among
+`articles`.
 
 ## The articles (the owner, 25 Nov. 2026)
 Also write `articles` (every day) and, on Monday, `articles_week`: the newsletter's articles, chosen in `data/news.json`.
@@ -122,6 +164,8 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
 - An article found only on the web (see above) and worth the newsletter is not in `data/news.json`, so it cannot be
   chosen yet: the watch must learn to catch it (see « The watch learns every morning » below), then choose it once the
   news run has brought it.
+- Never an item marked `"noai": true` in `data/news.json` (its outlet refuses AI use): neither in `articles` nor in
+  `links`, and its title is not read for the brief.
 - `section`, one of: `regulation` (CRE, ministries, Brussels, tenders, support schemes), `markets` (prices, gas,
   geopolitics, carbon), `nuclear_grid` (EDF's fleet, RTE, networks, interconnections), `deals` (PPAs, acquisitions,
   contracts), `projects` (new capacity, storage, renewables), `supply` (suppliers, tariffs, consumers, industry).
@@ -133,6 +177,10 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
   news.json: never the text of a paid article.
 
 ## The watch learns every morning (the owner, 27 Nov. 2026)
+Every outlet used on the web for the brief joins the watch the same morning (the owner, 27 Nov. 2026: « si utilisé,
+c'est que c'est intéressant, donc dans la base »): a press search `site:<domain>` on the subjects it was used for (as the
+others in `config/news_sources.json`; titles and links only), unless it is paid-only or refuses automated reading. List
+them in the final message.
 Each interesting article or subject found on the web and missing from `data/news.json` is a gap of the watch: fix the
 watch so it is caught from then on, every day, not only this morning.
 1. Find why it is missing: no search on that subject, an outlet the watch does not read, or a `require` filter that
@@ -149,12 +197,44 @@ watch so it is caught from then on, every day, not only this morning.
 If the news run would end after 06:55 Paris, publish the brief without that article and keep the fix: tomorrow's
 watch catches it.
 
+## Sorting new outlets (the owner, 28 Nov. 2026)
+The press searches bring outlets that no list of `config/news_sources.json` › vetting knows: they show « non vérifiée »
+and stay out of the AI. Each morning, sort them:
+1. Read `data/news_vetting_queue.json` (outlet name, web address, number of articles). Read only these fields: never
+   open, read or quote the articles of these outlets (they are noai), and do not visit their sites.
+2. For each outlet, from what you know of it: `press` (a known newsroom: general, business or trade press, agency,
+   public-service broadcaster of a democracy), `state` (government-owned or -controlled outlet or agency), `activist`
+   (militant or with a very marked political line), `commercial` (comparison site, broker, stock-market or price site,
+   data vendor, content marketing), `association` (association, NGO, think tank, trade body), `unverified` (in doubt,
+   aggregator, unknown or machine-made site). **In doubt, `unverified`.** `press` only for an outlet you know: it is the
+   only level that lets its articles reach the AI.
+3. Add each one to `data/news_vetting.json` › `outlets`: `"<name exactly as in the queue>": {"level": …, "why": {"fr":
+   "<one short sentence>", "en": "<the same in English>"}, "date": "<today>"}`. Never change or remove an outlet already
+   there: the owner corrects them on the site (Veille › Sources), and the owner's choice wins.
+4. Commit it with the brief (or alone, message `News: new outlets sorted <date> (Claude)`); the next news run applies
+   the levels. List in the final message the outlets sorted `press`, `state` or `activist`.
+
 ## Tools for the checks
 The session's container may be new: when `scripts/check_before_push.sh` stops on a missing module, install them with
-`pip install -q "playwright==1.63.0" scipy "matplotlib==3.9.2"` (Playwright 1.63 matches the browser already in
+`pip install -q "playwright==1.63.0" scipy scikit-learn "matplotlib==3.9.2"` (Playwright 1.63 matches the browser already in
 `/opt/pw-browsers`) and run it again. Never push a config file with the checks failing.
+
+## « À valider » at the end of each final message (the owner, 27 Nov. 2026)
+End every final message with a numbered list « À valider » (in French): each point the owner has to decide (a figure
+that disagrees with another source, a site sentence to fix, a fix of the watch that needs `scripts/fetch_news.py`, a
+change the task did not make on its own), with the option recommended first. Empty list: write « À valider : rien ».
+If the owner has not answered by the next morning's run, do the recommended option of yesterday's points (« if I don't
+answer, proceed »), in its own commit after the brief, with `scripts/check_before_push.sh` passing, and say it in the
+message. Still left waiting, whatever the delay: removing a feature, a secret, a paid source, a change of the storage
+or of the data pipeline's structure (CLAUDE.md › How to work).
+Never proposed nor changed by this task: the Expert view (Today › Expert: `data/market_digest.json`, `js/market-brief.js`
+and the sentences of `scripts/news_letter.py` › `expert_brief`); the owner, 27 Nov. 2026: « ne touche pas la vue experte ».
+When the brief disagrees with it, leave the point out of the brief, as said above.
+
+When a price of the site is compared with the press, compare closing prices of the same contract and the same day
+(27 Nov. 2026: the site's Brent is the settlement of the front month; a press quote taken during the session differs).
 
 ## How to publish
 Write `data/newsletter_brief.json` on `main` (one commit, message `data: newsletter brief <date> (Claude)`). The only
-other files the task may change are `config/news_sources.json` and `config/news_gaps.md` (above). If a figure is
+other files the task may change are `config/news_sources.json`, `config/news_gaps.md` and `data/news_vetting.json` (above). If a figure is
 missing or a file is late, write without that topic; never invent a figure.

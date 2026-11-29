@@ -1031,7 +1031,7 @@ def go_y1():
     if not rows:
         return None
     prev = [r for r in rows if r["mail_date"] < rows[-1]["mail_date"]]
-    return mid(rows[-1]), (mid(prev[-1]) if prev else None), rows[-1]["year"]
+    return mid(rows[-1]), (mid(prev[-1]) if prev else None), rows[-1]["year"], rows[-1]["mail_date"][:10], (prev[-1]["mail_date"][:10] if prev else None)
 
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -1056,12 +1056,18 @@ def markets(today, days=1):
     PPA benchmarks (over the week), the CRE's latest solar M0 (against the month before), guarantees of origin."""
     rows = []
 
-    def row(fr, en, value, unit, ref=None, src="", page="markets/spot", show="pct"):
+    # each tile says the dates it compares (« 24/11 vs 17/11 »): the values are not all of the same day (today's spot,
+    # yesterday's close, last week's GO quote), so « vs J-1 » would mislead (the owner, 27 Nov. 2026)
+    def iso(d):
+        return str(d)[:10] if d else None
+
+    def row(fr, en, value, unit, ref=None, src="", page="markets/spot", show="pct", d=None, ref_d=None):
         # show: pct = change in %; abs = change in the unit (a spread); h = change in hours (more hours at 0 € or below
         # is lower prices, shown green like a fall)
         rows.append({"label": [fr, en], "value": round(value, 1 if show == "h" else 2), "unit": unit, "page": page, "src": src,
                      "show": show, "hours": show == "h", "chg": None if ref is None else round(value - ref, 2),
-                     "pct": None if (not ref or show != "pct") else round((value / ref - 1) * 100, 1)})
+                     "pct": None if (not ref or show != "pct") else round((value / ref - 1) * 100, 1),
+                     "d": iso(d), "ref_d": iso(ref_d) if ref is not None else None})
     sp = {k: spot(today - timedelta(days=k)) for k in range(-1, 14)}   # -1 = tomorrow
     if days > 1:
         # PowerBrunch (chosen by the owner, 17 Nov. 2026): spot of the month so far, Cal+1, solar and wind PPAs, the
@@ -1075,25 +1081,25 @@ def markets(today, days=1):
         t, y, tm = sp.get(0), sp.get(1), sp.get(-1)
         fc = ((dload("neg_forecast.json") or {}).get("days") or {}).get((today + timedelta(days=1)).isoformat()) or {}
         if t:
-            row("Spot France aujourd'hui", "France spot today", t["base"], "€/MWh", y["base"] if y else None, "ENTSO-E")
+            row("Spot France aujourd'hui", "France spot today", t["base"], "€/MWh", y["base"] if y else None, "ENTSO-E", d=today, ref_d=today - timedelta(days=1))
         if t:
-            row("Pointe − base aujourd'hui", "Peak − base today", t["peak"] - t["base"], "€/MWh", (y["peak"] - y["base"]) if y else None, "ENTSO-E", show="abs")
+            row("Pointe − base aujourd'hui", "Peak − base today", t["peak"] - t["base"], "€/MWh", (y["peak"] - y["base"]) if y else None, "ENTSO-E", show="abs", d=today, ref_d=today - timedelta(days=1))
         if tm:
-            row("Heures ≤ 0 € demain", "Hours ≤ 0 € tomorrow", tm["neg"], "h", t["neg"] if t else None, "ENTSO-E", "markets/spot/negative", show="h")
+            row("Heures ≤ 0 € demain", "Hours ≤ 0 € tomorrow", tm["neg"], "h", t["neg"] if t else None, "ENTSO-E", "markets/spot/negative", show="h", d=today + timedelta(days=1), ref_d=today)
         elif t:
-            row("Heures ≤ 0 € aujourd'hui", "Hours ≤ 0 € today", t["neg"], "h", y["neg"] if y else None, "ENTSO-E", "markets/spot/negative", show="h")
+            row("Heures ≤ 0 € aujourd'hui", "Hours ≤ 0 € today", t["neg"], "h", y["neg"] if y else None, "ENTSO-E", "markets/spot/negative", show="h", d=today, ref_d=today - timedelta(days=1))
     ch = dload("history", "fr_market_calchain.json") or {}
     y1 = str(today.year + 1)
     cy = ((ch.get("FR") or {}).get("years") or {}).get(y1)
     if cy:
         a, b = back(list(zip(cy["dates"], cy["values"])), days)
         if a:
-            row(f"Cal {y1[2:]} France", f"Cal {y1[2:]} France", a[1], "€/MWh", b[1], "EEX", "markets/forwards")
+            row(f"Cal {y1[2:]} France", f"Cal {y1[2:]} France", a[1], "€/MWh", b[1], "EEX", "markets/forwards", d=a[0], ref_d=b[0])
     cs = (dload("history", "commodities_series.json") or {}).get("series") or (dload("commodities.json") or {}).get("series") or {}
     if "peg" in cs:
         a, b = back(cs["peg"]["points"], days)
         if a:
-            row("Gaz PEG", "PEG gas", a[1], "€/MWh", b[1], "PowerKlock", "markets/fuels")
+            row("Gaz PEG", "PEG gas", a[1], "€/MWh", b[1], "PowerKlock", "markets/fuels", d=a[0], ref_d=b[0])
     if days > 1:
         # one tile per technology: the PPA benchmark (change over the week)
         bm = (dload("history", "ppa_benchmark.json") or {}).get("days") or {}
@@ -1109,8 +1115,158 @@ def markets(today, days=1):
                 rows[-1]["sub"] = [f"M0 prévu {MOIS[int(mo[5:]) - 1]} : {fc[tech]:.2f} €".replace(".", ","), f"Forecast M0 {mo}: €{fc[tech]:.2f}"]
     go = go_y1()
     if go:
-        row("Garanties d'origine " + go[2], "Guarantees of origin " + go[2], go[0], "€/MWh", go[1], "Commerg", "markets/go")
+        row("Garanties d'origine " + go[2], "Guarantees of origin " + go[2], go[0], "€/MWh", go[1], "Commerg", "markets/go", d=go[3], ref_d=go[4])
     return rows
+
+
+# ── PowerBrunch v2 (the owner's mockup, 27 Nov. 2026): a market analysis like the desks', written by the morning task
+# (newsletter_brief.json › brunch), with 2 or 3 charts it picks in the catalogue (scripts/news_charts.py) and the week's
+# figures computed here, never by the model ──
+def _week_bounds(today):
+    """Monday: the week before (Monday to Sunday); another day (a test edition): this week's Monday to yesterday"""
+    if today.weekday() == 0:
+        end = today - timedelta(days=1)
+        return end - timedelta(days=6), end
+    return today - timedelta(days=today.weekday()), today - timedelta(days=1)
+
+
+def _zone_week(start, end, zone, field="avg"):
+    v = []
+    d = start
+    while d <= end:
+        z = ((dload("history", "daily", d.isoformat() + ".json") or {}).get("zones") or {}).get(zone) or {}
+        if z.get(field) is not None:
+            v.append(z[field])
+        d += timedelta(days=1)
+    return v
+
+
+def _close_on(points, day):
+    """the last close on or before a day: (date, value) or None"""
+    p = [(str(d)[:10], v) for d, v in points if v is not None and str(d)[:10] <= day.isoformat()]
+    return p[-1] if p else None
+
+
+def week_figures(today):
+    """the week's figures (Monday to Sunday before the edition) against the week before: spot by zone (average of the
+    published daily averages), forwards and commodities (the last close of each week)"""
+    s1, e1 = _week_bounds(today)
+    s0, e0 = s1 - timedelta(days=7), e1 - timedelta(days=7)      # the same days a week earlier
+    rows = []
+
+    def add(key, label, unit, a, b, kind="pct"):
+        if a is None or b is None:
+            return
+        rows.append({"key": key, "label": label, "unit": unit, "value": round(a, 2), "prev": round(b, 2),
+                     "chg": round(a - b, 2), "pct": round((a / b - 1) * 100, 1) if b and kind == "pct" else None})
+    for key, label, zone in (("spot_fr", "Spot France base", "FR"), ("spot_de", "Spot Allemagne base", "DE_LU"), ("spot_es", "Spot Espagne base", "ES")):
+        a, b = _zone_week(s1, e1, zone), _zone_week(s0, e0, zone)
+        if len(a) >= 5 and len(b) >= 5:
+            add(key, label, "€/MWh", sum(a) / len(a), sum(b) / len(b))
+    pk = _zone_week(s1, e1, "FR", "peakAvg")
+    if len(pk) >= 5:
+        rows.append({"key": "peak_fr", "label": "Spot France pointe", "unit": "€/MWh", "value": round(sum(pk) / len(pk), 2)})
+    ng = _zone_week(s1, e1, "FR", "negH")
+    if ng:
+        rows.append({"key": "neg_fr", "label": "Heures à 0 € ou moins en France", "unit": "h", "value": round(sum(ng), 2)})
+    ch = ((dload("history", "fr_market_calchain.json") or {}).get("FR") or {}).get("years") or {}
+    for k, y in ((1, str(today.year + 1)), (2, str(today.year + 2))):
+        cy = ch.get(y)
+        if cy:
+            pts = list(zip(cy["dates"], cy["values"]))
+            a, b = _close_on(pts, e1), _close_on(pts, e0)
+            if a and b:
+                add(f"cal{k}", f"Cal-{y[2:]} France", "€/MWh", a[1], b[1])
+    cs = (dload("history", "commodities_series.json") or {}).get("series") or {}
+    for key, label, unit, kind in (("ttf", "Gaz TTF", "€/MWh", "pct"), ("peg", "Gaz PEG", "€/MWh", "pct"), ("eua", "CO₂ EUA", "€/t", "pct"),
+                                   ("brent", "Brent", "$/b", "pct"), ("agsi", "Stockages de gaz UE", "%", "pt")):
+        pts = (cs.get(key) or {}).get("points") or []
+        a, b = _close_on(pts, e1), _close_on(pts, e0)
+        if a and b:
+            add(key, label, unit, a[1], b[1], kind)
+    # decision marks (the owner, 27 Nov. 2026: an analysis that helps decide without telling what to do): where the year-ahead
+    # contracts and gas stand in their three-month range, and a year before
+    ranges = []
+
+    def rng(key, label, pts):
+        p = [(str(d)[:10], v) for d, v in pts if v is not None and str(d)[:10] <= e1.isoformat()]
+        w = [v for d, v in p if d >= (e1 - timedelta(days=92)).isoformat()]
+        ago = [v for d, v in p if d <= (e1 - timedelta(days=365)).isoformat()]
+        if len(w) >= 20:
+            lo, hi = min(w), max(w)
+            ranges.append({"key": key, "label": label, "last": round(w[-1], 2), "min": round(lo, 2), "max": round(hi, 2), "avg": round(sum(w) / len(w), 2),
+                           "pos": round((w[-1] - lo) / (hi - lo) * 100) if hi > lo else 50, "year_ago": round(ago[-1], 2) if ago else None})
+    for k, y in ((1, str(today.year + 1)), (2, str(today.year + 2))):
+        cy = ch.get(y)
+        if cy:
+            rng(f"cal{k}", f"Cal-{y[2:]} France", list(zip(cy["dates"], cy["values"])))
+    rng("ttf", "Gaz TTF", (cs.get("ttf") or {}).get("points") or [])
+    return {"from": s1.isoformat(), "to": e1.isoformat(), "rows": rows, "ranges": ranges}
+
+
+EURO_BARE = re.compile(r"(?<!\d[\u202f\u00a0 ])(?<![\d,.])(\d{1,3}(?:,\d+)?)\s?€(?![/\w])")   # a price, not an amount (« 29 000 € »)
+
+
+def fix_units(t):
+    """« 114 € » → « 114 €/MWh » (the owner, 27 Nov. 2026: the unit of a power or gas price is €/MWh, never €); a carbon
+    price keeps €/t"""
+    def rep(m):
+        before = t[max(0, m.start() - 60):m.start()].lower()
+        last = lambda rx: max([x.end() for x in re.finditer(rx, before)] or [-1])  # noqa: E731   the nearest word decides
+        co2 = last(r"co₂|co2|quota|eua|carbone")
+        return m.group(1).rstrip() + (" €/t" if co2 > last(r"\bcal|spot|ttf|peg|gaz|[ée]lectricit|terme|base|pointe|prix|contrat|mois|trimestre") else " €/MWh")
+    return EURO_BARE.sub(rep, t or "")
+
+
+def build_brunch(today, wb):
+    """the morning task's analysis (wb › brunch), checked and cleaned, its charts drawn; None when it is missing"""
+    b = wb.get("brunch") if isinstance(wb.get("brunch"), dict) else None
+    if not b or not b.get("title") or not b.get("lead"):
+        return None
+    txt = lambda x, n=900: clip(fix_units(str(x or "")), n)  # noqa: E731
+    paras = lambda xs: [txt(x, 1200) for x in (xs if isinstance(xs, list) else [xs]) if x][:4]  # noqa: E731
+    out = {"title": txt(b["title"], 200), "lead": paras(b["lead"]), "sections": [], "charts_used": []}
+    t = today.isoformat()
+    for sec in (b.get("sections") or [])[:5]:
+        if not isinstance(sec, dict) or not sec.get("text"):
+            continue
+        item = {"key": sec.get("key") or "", "kicker": clip(sec.get("kicker") or "", 60), "title": txt(sec.get("title"), 200), "text": paras(sec["text"]), "chart": None}
+        cid = sec.get("chart")
+        if cid in news_charts.CATALOGUE and cid not in out["charts_used"]:
+            spec = news_charts.CATALOGUE[cid][1](today)
+            if spec:
+                path = os.path.join(news_charts.IMG, f"{t}_brunch_{cid}.png")
+                news_charts.draw2(spec, path)
+                item["chart"] = {"id": cid, "img": os.path.relpath(path, os.path.join(ROOT, "data")), "title": spec["title"], "src": spec["src"], "page": spec["page"]}
+                out["charts_used"].append(cid)
+        out["sections"].append(item)
+    dk = b.get("desks") if isinstance(b.get("desks"), dict) else {}
+    views = {d["desk"]: d for d in (dload("desk_views.json") or {}).get("desks") or []}
+    theses = []
+    for x in dk.get("theses") or []:
+        if isinstance(x, dict) and x.get("desk") and x.get("text"):
+            v = views.get(x["desk"]) or {}
+            theses.append({"desk": clip(x["desk"], 40), "date": x.get("date") or v.get("date"), "link": v.get("link"),
+                           "lean": x.get("lean") if x.get("lean") in ("up", "down", "flat") else None, "text": txt(x["text"], 300)})
+    out["desks"] = {"title": txt(dk.get("title"), 200), "theses": theses[:6], "reading": txt(dk.get("reading"), 800)} if theses else None
+    out["you"] = None      # no advice box (the owner, 27 Nov. 2026: « intrusif »)
+    mk = b.get("marks") if isinstance(b.get("marks"), dict) else {}
+    out["marks"] = {"title": txt(mk.get("title"), 200), "text": paras(mk.get("text")) if mk.get("text") else [],
+                    "up": txt(mk.get("up"), 400), "down": txt(mk.get("down"), 400)} if mk.get("text") or mk.get("up") or mk.get("down") else None
+    out["watch"] = [{"label": clip(x.get("label") or "", 60), "text": txt(x.get("text"), 300)} for x in (b.get("watch") or [])[:5] if isinstance(x, dict) and x.get("text")]
+    out["facts"] = [{"label": clip(x.get("label") or "", 60), "text": txt(x.get("text"), 300)} for x in (b.get("facts") or [])[:3] if isinstance(x, dict) and x.get("text")]
+    out["figures"] = week_figures(today)
+    # which charts each edition used: the morning task reads it to change charts from week to week
+    hist_p = os.path.join(ROOT, "data", "brunch_charts_used.json")
+    try:
+        hist = json.load(open(hist_p))
+    except (OSError, ValueError):
+        hist = {}
+    hist[t] = out["charts_used"]
+    with open(hist_p, "w") as fh:
+        json.dump(dict(sorted(hist.items())[-12:]), fh, ensure_ascii=False, indent=1)
+    news_charts.catalogue_file()
+    return out
 
 
 def pinned(now):
@@ -1364,11 +1520,20 @@ def main():
                 if wb.get("week_title"):
                     edition["week_line"] = {"title": clip(wb["week_title"], 160), "text": clip(wb.get("week_text") or "", 400)}
                 edition["week_keys"] = [{"bold": clip(k.get("bold") or "", 80), "text": clip(k.get("text") or "", 300)} for k in (wb.get("week_keys") or [])[:3] if isinstance(k, dict) and k.get("text")]
+                edition["brunch"] = build_brunch(today, wb)
         except (OSError, ValueError):
             pass
     if nb[0]:
         edition["brief"], edition["brief_en"] = nb
         edition["brief_auto"] = "claude"
+        # « À lire » under the brief (the owner, 27 Nov. 2026): up to 3 articles of data/news.json that the text relies on,
+        # chosen by Claude (newsletter_brief.json › links); a link the feed does not have is left out
+        try:
+            by = {i.get("link"): i for i in items}
+            lk = (json.load(open(os.path.join(ROOT, "data", "newsletter_brief.json"))).get("links_week" if weekly else "links") or [])
+            edition["brief_links"] = [{"title": by[l]["title"], "source": by[l]["source"], "link": l} for l in dict.fromkeys(lk) if l in by][:3]
+        except (OSError, ValueError, AttributeError, TypeError):
+            pass
         print("brief: written by Claude this morning")
     if not edition["brief"]:
         # then the Expert view's market context of the day (data/market_digest.json), before the free models (the owner, 25 Nov. 2026)
