@@ -238,7 +238,9 @@
     if (!window.PKCompare) return; const run = corrRun = (corrRun || 0) + 1;
     const Z = elecZone(), EN = !T(1, 0), fc = Z.fwd || 'FR', y1 = String(+new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()).slice(0, 4) + 1);
     const base = 'cal:' + fc + ':' + y1, nb = fc === 'DE' ? 'FR' : 'DE';
-    const pairs = [['c:ttf', T('Gaz TTF', 'TTF gas')], ['c:eua', T('CO₂ EUA', 'CO₂ EUA')], ['c:coal', T('Charbon API2', 'API2 coal')], ['cal:' + nb + ':' + y1, 'Cal ' + y1.slice(2) + ' ' + (nb === 'DE' ? T('Allemagne', 'Germany') : 'France')]];
+    // each driver leads to the section where it lives
+    const pairs = [['c:ttf', T('Gaz TTF', 'TTF gas'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')], ['c:eua', T('CO₂ EUA', 'CO₂ EUA'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')],
+      ['c:coal', T('Charbon API2', 'API2 coal'), 'markets/fuels', T('Gaz & CO₂', 'Gas & CO₂')], ['cal:' + nb + ':' + y1, 'Cal ' + y1.slice(2) + ' ' + (nb === 'DE' ? T('Allemagne', 'Germany') : 'France'), 'markets/forwards', T('Électricité forwards', 'Power forwards')]];
     host.innerHTML = '<div class="fuel-note">' + T('Calcul…', 'Computing…') + '</div>';
     const maps = await Promise.all([base].concat(pairs.map(p => p[0])).map(id => PKCompare.load(id)));
     if (run !== corrRun) return;
@@ -250,21 +252,27 @@
       for (let i = 0; i < n; i++) { c += (dx[i] - mx) * (dy[i] - my); vx += (dx[i] - mx) ** 2; vy += (dy[i] - my) ** 2; } return vx && vy ? c / Math.sqrt(vx * vy) : null; };
     const word = v => { const a = Math.abs(v || 0); return v == null ? '' : a >= 0.7 ? T('très lié', 'tightly linked') : a >= 0.5 ? T('lié', 'linked') : a >= 0.3 ? T('un peu lié', 'loosely linked') : T('peu ou pas lié', 'little or no link'); };
     const bar = v => v == null ? '' : '<span class="pkb-cor-bar"><s style="width:' + Math.round(Math.abs(v) * 100) + '%"></s></span>';
-    const rows = pairs.map((p, i) => ({ id: p[0], name: p[1], r3: r(maps[0], maps[i + 1], back(91)), r12: r(maps[0], maps[i + 1], back(365)) }));
-    // the neighbouring Cal is always close: the sentence and the chart go to the fuel that moved it most
-    const nbr = rows[3], best = rows.slice(0, 3).sort((a, b) => Math.abs(b.r3 || 0) - Math.abs(a.r3 || 0))[0];
+    const rows = pairs.map((p, i) => ({ id: p[0], name: p[1], route: p[2], where: p[3], r3: r(maps[0], maps[i + 1], back(91)), r12: r(maps[0], maps[i + 1], back(365)) }));
+    // ranked by the link over 3 months; the chart shows the row chosen (the first one at the start)
+    rows.sort((a, b) => Math.abs(b.r3 || 0) - Math.abs(a.r3 || 0)); const best = rows[0];
     const shift = rows.map(x => x.r3 != null && x.r12 != null && Math.abs(x.r3 - x.r12) >= 0.25 ? x : null).filter(Boolean)[0];
-    const low = n => /^CO₂/.test(n) ? n : n.charAt(0).toLowerCase() + n.slice(1);
+    const low = n => /^(Gaz|Charbon)/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n;
     const calName = 'Cal ' + y1.slice(2) + ' ' + (Z.fwd ? Z.name : 'France');
     host.innerHTML = '<div class="pkb-cor-g"><div class="pkb-cor-t"><div class="pkb-cor-lead">' +
-      (best && best.r3 != null ? T('Sur 3 mois, le ', 'Over 3 months, the ') + calName + (nbr && nbr.r3 != null ? T(' a suivi de près le ', ' closely tracked the ') + nbr.name + ' (' + nf(nbr.r3, 2) + T(') et, côté combustibles, surtout le ', ') and, among fuels, mostly ') : T(' a surtout suivi le ', ' mostly followed ')) + '<b>' + (EN ? best.name : low(best.name)) + '</b> (' + nf(best.r3, 2) + ').' : '') +
+      (best && best.r3 != null ? T('Sur 3 mois, le ', 'Over 3 months, the ') + calName + T(' a surtout bougé avec le ', ' moved most with ') + '<b>' + (EN ? best.name : low(best.name)) + '</b> (' + nf(best.r3, 2) + ')' + (rows[1] && rows[1].r3 != null ? T(', puis le ', ', then ') + (EN ? rows[1].name : low(rows[1].name)) + ' (' + nf(rows[1].r3, 2) + ')' : '') + '.' : '') +
       (shift ? ' ' + T('Le lien avec ', 'The link with ') + shift.name + (Math.abs(shift.r3) > Math.abs(shift.r12) ? T(' s’est resserré', ' has tightened') : T(' s’est relâché', ' has loosened')) + T(' par rapport à l’année (', ' compared with the year (') + nf(shift.r12, 2) + ' → ' + nf(shift.r3, 2) + ').' : '') + '</div>' +
       '<table><thead><tr><th>' + calName + T(' face à', ' against') + '</th><th>3 ' + T('mois', 'months') + '</th><th>1 ' + T('an', 'year') + '</th><th></th></tr></thead><tbody>' +
-      rows.map(x => '<tr><td>' + x.name + '</td><td><b>' + nf(x.r3, 2) + '</b>' + bar(x.r3) + '</td><td>' + nf(x.r12, 2) + '</td><td class="w">' + word(x.r3) + '</td></tr>').join('') + '</tbody></table>' +
+      rows.map((x, i) => '<tr data-cor="' + i + '" tabindex="0" role="button" class="' + (i === 0 ? 'on' : '') + '" title="' + T('Voir sur le graphique', 'Show on the chart') + '"><td>' + x.name + '<a class="go" href="#' + x.route + '" data-route="' + x.route + '">' + x.where + ' →</a></td><td><b>' + nf(x.r3, 2) + '</b>' + bar(x.r3) + '</td><td>' + nf(x.r12, 2) + '</td><td class="w">' + word(x.r3) + '</td></tr>').join('') + '</tbody></table>' +
       '<div class="pkb-cor-n">' + T('Corrélation des variations d’un jour à l’autre (1 = bougent ensemble, 0 = aucun lien, négatif = en sens inverse), sur les jours où les deux sont cotés. Même calcul que le Comparateur.',
         'Correlation of day-to-day changes (1 = move together, 0 = no link, negative = opposite ways), on the days both are quoted. Same calculation as the Comparator.') + '</div></div>' +
-      '<div class="chart-container fuel-card pkb-cor-c"><div class="fuel-card-head"><div><div class="table-title">' + calName + ' · ' + (best ? best.name : '') + '</div><div class="fuel-card-sub">' + T('12 derniers mois · le Comparateur choisit l’échelle', 'Last 12 months · the Comparator picks the scale') + '</div></div><span class="source-badge">PowerKlock</span></div><div style="position:relative;height:260px"><canvas id="pkb-cor-cv"></canvas></div></div></div>';
-    if (best && window.PKW && PKW.get('compare-chart')) PKW.draw('compare-chart', 'pkb-cor-cv', { s: base + ';' + best.id, per: '1Y' });
+      '<div class="chart-container fuel-card pkb-cor-c"><div class="fuel-card-head"><div><div class="table-title" id="pkb-cor-tt">' + calName + ' · ' + (best ? best.name : '') + '</div><div class="fuel-card-sub">' + T('12 derniers mois · le Comparateur choisit l’échelle', 'Last 12 months · the Comparator picks the scale') + '</div></div><span class="source-badge">PowerKlock</span></div><div style="position:relative;height:260px"><canvas id="pkb-cor-cv"></canvas></div></div></div>';
+    const show = i => { const x = rows[i]; if (!x || !window.PKW || !PKW.get('compare-chart')) return;
+      host.querySelectorAll('tr[data-cor]').forEach(tr => tr.classList.toggle('on', +tr.dataset.cor === i));
+      const tt = document.getElementById('pkb-cor-tt'); if (tt) tt.textContent = calName + ' · ' + x.name;
+      PKW.draw('compare-chart', 'pkb-cor-cv', { s: base + ';' + x.id, per: '1Y' }); };
+    const pick = e => { if (e.target.closest('a')) return; const tr = e.target.closest('tr[data-cor]'); if (!tr || (e.type === 'keydown' && e.key !== 'Enter')) return; show(+tr.dataset.cor); };
+    host.onclick = pick; host.onkeydown = pick;
+    show(0);
   }
 
   async function fillTiles(host, live) {
