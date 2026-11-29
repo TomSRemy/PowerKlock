@@ -4719,7 +4719,7 @@ html[data-theme="light"] .pkd-auth-logo { content: url(../assets/logo-header-lig
   .pk-gate-up, .pk-gate-go { font-size: 13px; padding: 9px 12px; }
 }
 @media (max-width: 420px) { .pk-gate-up, .pk-gate-go { padding: 8px 11px; font-size: 13px; } .pk-gate-in img { height: 18px; } }
-.pkd-del { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+details.pkd-del { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
 .pkd-del summary { cursor: pointer; font-size: 13px; color: var(--text3); }
 .pkd-del summary:hover { color: #f87171; }
 .pkd-del-go { margin-top: 4px; padding: 9px 14px; border-radius: 8px; border: 1px solid #f87171; background: transparent; color: #f87171; font: 600 13.5px 'Inter', sans-serif; cursor: pointer; }
@@ -5100,3 +5100,6 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
 .nf-row-m .nf-pills { flex-wrap: nowrap; margin-left: auto; }   /* the subjects on the right, as in Top stories */
 .nf-row-src { flex: 1 1 auto; }   /* takes the room left, so the subjects and votes sit on the right */
 @media (max-width: 700px) { .nf-row-t { font-size: 15.5px; } .nf-row-s { font-size: 13.5px; } .nf-row-m .news-vote { display: none; } }
+/* touch screens: a widget's buttons sit beside its title, not over it (the owner, 29 Nov. 2026: on a phone they
+   covered the subtitle and the last one went to a second line) */
+@media (hover: none) { .pkd-actions { position: static; flex: none; flex-wrap: nowrap; margin-left: auto; padding-left: 0; background: none; } .pkd-titles { flex: 1; } }

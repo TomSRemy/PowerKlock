@@ -424,8 +424,11 @@ function _mrnSpotChart(k, cid, prob) {
     if (t) ann['t' + di] = { type: 'box', xMin: off + t.h - .5, xMax: off + t.h + 2.5, yScaleID: 'y', backgroundColor: 'rgba(20,211,169,.10)', borderWidth: 0, drawTime: 'beforeDatasetsDraw' };
     if (p) ann['p' + di] = { type: 'box', xMin: off + p.h - .5, xMax: off + p.h + 2.5, yScaleID: 'y', backgroundColor: 'rgba(237,105,101,.10)', borderWidth: 0, drawTime: 'beforeDatasetsDraw' };
     const ch = prevAvg ? (avg / prevAvg - 1) * 100 : null;
+    const dec = s => s.replace(/(\d)\.(\d)/g, _mrnFr() ? '$1,$2' : '$1.$2');   // drawn on the canvas: French decimals here
+    const full = dec(`${_mDay(days[di])}${isFc ? _mT(' (prévision)', ' (forecast)') : ''} · ${_mN(avg, 1)} €${ch == null ? '' : ' (' + _mS(ch, 0) + ' %)'}`), short = dec(`${_mN(avg, 0)} €`);
+    // a narrow chart (phone, a dashboard tile): the day's average alone, the day's name is on the axis (the owner, 29 Nov. 2026)
     ann['l' + di] = { type: 'label', xValue: off + 11.5, yValue: (ctx) => ctx.chart.scales.y.max, yAdjust: 10, position: { y: 'start' }, color: C_TX2, font: { size: 10.5, family: "'JetBrains Mono', monospace" },
-      content: (`${_mDay(days[di])}${isFc ? _mT(' (prévision)', ' (forecast)') : ''} · ${_mN(avg, 1)} €${ch == null ? '' : ' (' + _mS(ch, 0) + ' %)'}`).replace(/(\d)\.(\d)/g, _mrnFr() ? '$1,$2' : '$1.$2') };   // drawn on the canvas: French decimals here
+      content: (ctx) => ctx.chart.width < 640 ? short : full };
     prevAvg = avg;
   });
   ds.push(_fuelLineDs(_mT('Moyenne du jour', 'Day average'), avgLine, 'rgba(184,201,217,.7)', { borderWidth: 1.1, borderDash: [4, 4], pointRadius: 0, yAxisID: 'y', spanGaps: false }));
@@ -433,7 +436,10 @@ function _mrnSpotChart(k, cid, prob) {
   ds.push({ type: 'line', label: _mT('Heure la plus chère', 'Dearest hour'), data: hi, showLine: false, pointRadius: 4.5, pointBackgroundColor: '#ED6965', pointBorderColor: '#0A0F14', pointBorderWidth: 1.5, yAxisID: 'y' });
   const nowH = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Paris' }).format(new Date());
   _fuelChart(cid, { type: 'line', data: { labels: lbl, datasets: ds }, options: _fuelOpts({ layout: { padding: { top: 18 } },
-    scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: (v, i) => { const h = i % DW; return h < 24 && h % 6 === 0 ? lbl[i] : ''; } } }),
+    scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: function (v, i) { const h = i % DW;
+      // narrow: one label per day, its name at noon (the hours overlapped on a phone)
+      if (this.chart.width < 640) return h === 12 ? _mDay(days[Math.floor(i / DW)]) : '';
+      return h < 24 && h % 6 === 0 ? lbl[i] : ''; } } }),
       y: _fuelAxis('€/MWh'), y2: _fuelAxis('%', { position: 'right', min: 0, max: 100, grid: { display: false }, display: !!(prob && fc) }) },
     plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10.5 }, boxWidth: 12, padding: 10, filter: it => !/^_/.test(it.text) } },
       annotation: { annotations: ann },
