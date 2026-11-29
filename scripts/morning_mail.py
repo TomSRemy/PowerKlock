@@ -609,10 +609,10 @@ def brunch_v2(today, E, img, imgs):
         if mk and (mk.get('up') or mk.get('down')):
             # the owner, 29 Nov. 2026: « aligne la hauteur des blocs »: the background sits on the cells of one row (a table
             # row gives its cells the same height in every mail client), with a spacer cell between them
-            cell = lambda t, x, bg, bd: f'<td width="49%" valign="top" bgcolor="{bg}" style="vertical-align:top;background:{bg};border-top:3px solid {bd};border-radius:8px;padding:10px 12px;{f};font-size:14px;line-height:1.5;color:#383838"><b style="display:block;color:#121212;margin-bottom:3px">{t}</b>{esc(x)}</td>'  # noqa: E731
+            cell = lambda t, x, bg, bd: f'<td class="stk" width="49%" valign="top" bgcolor="{bg}" style="vertical-align:top;background:{bg};border-top:3px solid {bd};border-radius:8px;padding:10px 12px;{f};font-size:14px;line-height:1.5;color:#383838"><b style="display:block;color:#121212;margin-bottom:3px">{t}</b>{esc(x)}</td>'  # noqa: E731
             both = [c for c in ((cell('À la hausse', mk['up'], '#FBEFEE', '#B8322D') if mk.get('up') else ''), (cell('À la baisse', mk['down'], '#EEF7F4', green) if mk.get('down') else '')) if c]
             sc = (f'<p style="{f};margin:10px 0 6px;font-size:14px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:separate;border-spacing:0;table-layout:fixed"><tr>'
-                  + '<td width="2%" style="font-size:0;line-height:0">&nbsp;</td>'.join(both) + '</tr></table>')
+                  + '<td class="stkgap" width="2%" style="font-size:0;line-height:0">&nbsp;</td>'.join(both) + '</tr></table>')
         body.append(row(kick('Repères pour décider') + h3((mk or {}).get('title')) + bars + ''.join(par(x) for x in (mk or {}).get('text') or []) + sc
                         + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours, pas la moyenne' + (f' · {ago}' if ago else '') + '.</p>'))
     dk = B.get('desks')
@@ -837,6 +837,8 @@ def responsive(html):
         return round(v * (0.82 if v >= 24 else 0.9 if v >= 17 else 0.95 if v >= 14 else 1), 1)
     rules = ''.join(f'.fs{v.replace(".", "_")}{{font-size:{small(v)}px!important;line-height:1.35!important}}' if float(v) >= 24 else
                     f'.fs{v.replace(".", "_")}{{font-size:{small(v)}px!important}}' for v in sorted(sizes, key=float) if small(v) != float(v))
+    # « À la hausse / À la baisse » one under the other on a phone (the owner, 29 Nov. 2026)
+    rules += '.stk{display:block!important;width:100%!important;box-sizing:border-box}.stkgap{display:block!important;width:100%!important;height:8px!important}'
     return html, f'<style>@media screen and (max-width:480px){{{rules}}}</style>'
 
 
