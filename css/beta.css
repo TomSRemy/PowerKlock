@@ -212,3 +212,26 @@ html.pk-beta #pk-search .pk-s-k.page { display: block; padding: 2px 0; margin: 0
 .pkb-sibs.pkb-tabs a { font-size: 14px; padding: 6px 14px; }
 /* a block that is a PowerKlock model rather than published data (owner's note 202) */
 .pk-beta-tool { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 10.5px/1.6 'JetBrains Mono', monospace; letter-spacing: .04em; vertical-align: middle; text-transform: none; }
+/* ── Veille as its own newspaper, « Around the Klock » (owner, 29 Nov. 2026) ── */
+@media (min-width: 769px) { html.pkb-veille .sidebar.pkb-nav { display: none; } }
+html.pkb-veille #page-news > .pr-tabs-sticky,
+html.pkb-veille #page-regulation > .pr-tabs-sticky, html.pkb-veille .pkb-head, html.pkb-veille .pkb-crumb { display: none !important; }
+.pkb-mast { max-width: 1180px; margin: 0 auto 8px; padding: 14px 20px 0; text-align: center; border-bottom: 1px solid var(--border); }
+.pkb-mast-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--text3); text-align: left; }
+.pkb-mast-top a { color: var(--text3); text-decoration: none; }
+.pkb-mast-top a:hover { color: var(--accent); }
+.pkb-mast-top > span:first-of-type { display: inline-block; }
+.pkb-mast-top > span:first-of-type::first-letter { text-transform: uppercase; }
+.pkb-mast-ask { margin-left: auto; min-height: 36px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font: 600 13px 'Inter', sans-serif; cursor: pointer; }
+.pkb-mast-name { margin-top: 6px; font: 700 clamp(30px, 5vw, 46px)/1.1 'Source Serif 4', Georgia, serif; color: var(--text); }
+.pkb-mast-name span { color: var(--accent); }
+.pkb-mast-by { margin-top: 2px; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--text3); }
+.pkb-mast-tag { margin-top: 6px; font-size: 14px; color: var(--text2); }
+.pkb-mast-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 14px; border-top: 1px solid var(--border); }
+.pkb-mast-nav a { padding: 12px 0; color: var(--text2); text-decoration: none; border-bottom: 2px solid transparent; font-size: 15px; }
+.pkb-mast-nav a:hover { color: var(--text); }
+.pkb-mast-nav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+.pkb-mast-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 4px 0 10px; font-size: 12px; }
+.pkb-mast-more a { color: var(--text3); text-decoration: none; }
+.pkb-mast-more a.on, .pkb-mast-more a:hover { color: var(--accent); }
+.pkb-mast-upd { font: 12px 'JetBrains Mono', monospace; color: var(--text3); }

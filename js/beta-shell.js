@@ -347,6 +347,7 @@
     rail.querySelectorAll('.pkb-rail-b').forEach(b => b.classList.toggle('cur', b.dataset.sec === s.id));
     if (sync.last !== route) { showSec(s.id); sync.last = route; }
     document.title = 'PowerKlock · ' + (g ? L(g) + ' · ' : '') + L(p);
+    veille(s.id === 'intel', route);
     const root = activeRoot(); if (!root) return;
     // path in the sticky bar (a page without a bar gets one)
     let bar = root.querySelector('.pr-tabs-bar');
@@ -373,6 +374,64 @@
     // Power spot › Overview: its own header is hidden in the beta layout; the line it carried (market, delivery day) stays here
     if (p.r === 'markets/spot/overview') { const sub = document.getElementById('pr-home-subtitle'); if (sub && !head.contains(sub)) { sub.dataset.pkbKeep = '1'; sub.classList.add('pkb-head-meta'); head.firstChild.appendChild(sub); } }
   }
+  // ── Veille in its own layout, « Around the Klock » (owner, 29 Nov. 2026): a newspaper masthead, its own entries,
+  // no market menu; the same pages and views underneath (News' tabs, Events and changes) ──
+  const VEILLE = [
+    { k: 'home', fr: 'La Une', en: 'Front page' }, { k: 'feed', fr: 'Le fil', en: 'Live feed' },
+    { k: 'official', fr: 'Textes officiels', en: 'Official texts' }, { k: 'agenda', fr: 'Agenda', en: 'Agenda' },
+    { k: 'research', fr: 'Études & recherche', en: 'Studies & research' }, { k: 'letter', fr: 'La lettre', en: 'The letter' }];
+  const VEILLE_MORE = [{ k: 'posts', fr: 'Posts LinkedIn', en: 'LinkedIn posts' }, { k: 'archive', fr: 'Archives', en: 'Archives' }, { k: 'sources', fr: 'Sources', en: 'Sources' }];
+  let mast = null, lastK = '';
+  function veilleGo(k) {
+    lastK = k;
+    if (k === 'letter') { if (window.PKSetup) PKSetup.settings('newsletter'); return; }
+    if (k === 'agenda') { location.hash = '#intel/regulation'; return; }
+    const run = () => {
+      if (typeof window.newsSetView !== 'function') return false;
+      newsSetView(k === 'research' ? 'archive' : k);
+      if (k === 'research') {
+        const pick = n => { const sel = document.getElementById('arc-kind'); if (sel) { sel.value = 'research'; sel.dispatchEvent(new Event('change')); } else if (n > 0) setTimeout(() => pick(n - 1), 200); };
+        pick(15);
+      }
+      veilleMark(k); return true;
+    };
+    if (!/^#intel\/news/.test(location.hash)) { location.hash = '#intel/news'; setTimeout(run, 400); } else run();
+  }
+  function veilleMark(k) {
+    if (!mast) return;
+    if (!k) {
+      if (/^#intel\/regulation/.test(location.hash)) k = 'agenda';
+      else { const b = document.querySelector('#news-tabs .tab-btn.active'); k = b ? b.dataset.nv : 'home'; const sel = document.getElementById('arc-kind'); if (k === 'archive' && ((sel && sel.value === 'research') || lastK === 'research')) k = 'research'; }
+    }
+    mast.querySelectorAll('[data-pkb-v]').forEach(a => { const on = a.dataset.pkbV === k; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  function veille(on, route) {
+    document.documentElement.classList.toggle('pkb-veille', on);
+    if (!on) return;
+    if (!mast) {
+      mast = document.createElement('header');
+      mast.className = 'pkb-mast';
+      const day = new Date().toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      mast.innerHTML = '<div class="pkb-mast-top"><a href="#today" data-route="today">‹ ' + T('Tous les marchés', 'All markets') + '</a><span>' + esc(day) + '</span>' +
+        '<button type="button" class="pkb-mast-ask">' + T('Demander à Ask', 'Ask a question') + '</button></div>' +
+        '<div class="pkb-mast-name" translate="no">Around the <span>Klock</span></div><div class="pkb-mast-by" translate="no">' + T('PAR POWERKLOCK', 'BY POWERKLOCK') + '</div>' +
+        '<div class="pkb-mast-tag">' + T('L’énergie en France et en Europe : ce qui se passe, ce qui est officiel, ce qui arrive', 'Energy in France and Europe: what happens, what is official, what is coming') + '</div>' +
+        '<nav class="pkb-mast-nav" aria-label="' + T('Veille', 'Intelligence') + '">' + VEILLE.map(v => '<a href="#intel/news" data-pkb-v="' + v.k + '">' + esc(T(v.fr, v.en)) + '</a>').join('') + '</nav>' +
+        '<div class="pkb-mast-more">' + VEILLE_MORE.map(v => '<a href="#intel/news" data-pkb-v="' + v.k + '">' + esc(T(v.fr, v.en)) + '</a>').join('') + '</div>';
+      mast.addEventListener('click', e => {
+        const a = e.target.closest('[data-pkb-v]'); if (a) { e.preventDefault(); veilleGo(a.dataset.pkbV); return; }
+        if (e.target.closest('.pkb-mast-ask')) { if (typeof window.askOpen === 'function') askOpen(); else { const b = document.getElementById('ask-open'); if (b) b.click(); } }
+      });
+      document.addEventListener('click', e => { if (e.target.closest('#news-tabs .tab-btn')) setTimeout(() => veilleMark(), 50); });
+    }
+    const pg = activePage();
+    if (pg && mast.parentNode !== pg) pg.insertBefore(mast, pg.firstChild);
+    // the time of the last update moves into the masthead; the bar it sat in (path, tabs, Ask) is replaced by it
+    const upd = document.getElementById('news-updated'), top = mast.querySelector('.pkb-mast-top');
+    if (upd && top && upd.parentNode !== top) { upd.classList.add('pkb-mast-upd'); top.insertBefore(upd, top.querySelector('.pkb-mast-ask')); }
+    veilleMark();
+  }
+
   let syncT = 0;
   const later = () => { clearTimeout(syncT); syncT = setTimeout(sync, 30); };
   ['pushState', 'replaceState'].forEach(k => { const f = history[k]; history[k] = function () { try { return f.apply(this, arguments); } finally { later(); if (PKBeta.afterNav) PKBeta.afterNav(); } }; });
@@ -389,8 +448,8 @@
     const n = document.querySelector('.pk-beta-note'); if (!n) return;
     let closed = false; try { closed = localStorage.getItem('pk-beta-note') === '0'; } catch (e) { /* ignore */ }
     if (closed) { n.remove(); return; }
-    n.innerHTML = '<span>' + T('<b>Version bêta</b> · rubriques par métier, Électricité et Gaz & CO₂ séparés, pages fusionnées en onglets (Comprendre le prix, Météo & DJU). Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
-      '<b>Beta</b> · sections by job, Power and Gas & CO₂ apart, pages merged as tabs (Understand the price, Weather & degree days). No chart is removed. “Beta” button at the top to go back to the current version.') +
+    n.innerHTML = '<span>' + T('<b>Version bêta</b> · rubriques par métier, Électricité et Gaz & CO₂ séparés, pages fusionnées en onglets (Comprendre le prix, Météo & DJU), la Veille en journal « Around the Klock ». Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
+      '<b>Beta</b> · sections by job, Power and Gas & CO₂ apart, pages merged as tabs (Understand the price, Weather & degree days), Intelligence as a newspaper, « Around the Klock ». No chart is removed. “Beta” button at the top to go back to the current version.') +
       '</span><button type="button" class="pk-beta-note-x" aria-label="' + T('Fermer', 'Close') + '">×</button>';
     n.querySelector('button').addEventListener('click', () => { n.remove(); try { localStorage.setItem('pk-beta-note', '0'); } catch (e) { /* ignore */ } });
   })();
