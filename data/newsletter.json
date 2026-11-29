@@ -1,8 +1,8 @@
 {
- "date": "2026-11-29",
- "updated": "2026-11-29T08:19:55+00:00",
+ "date": "2026-11-30",
+ "updated": "2026-11-29T23:06:29+00:00",
  "engine": "proxy",
- "monday": false,
+ "monday": true,
  "weekly": false,
  "markets": [
   {
@@ -10,32 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 203.79,
+   "value": 241.39,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": 2.54,
-   "pct": 1.3,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "chg": 37.6,
+   "pct": 18.5,
+   "d": "2026-11-30",
+   "ref_d": "2026-11-29"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 5.34,
+   "value": 31.1,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": 4.8,
+   "chg": 25.76,
    "pct": null,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "d": "2026-11-30",
+   "ref_d": "2026-11-29"
   },
   {
    "label": [
@@ -50,8 +50,8 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "d": "2026-11-30",
+   "ref_d": "2026-11-29"
   },
   {
    "label": [
@@ -105,19 +105,6 @@
  "official": [],
  "pubs": [
   {
-   "title": "Baromètre du solaire : la batterie gagne du terrain",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNnFxd19UbjRxeWlrYXR3OGpRRW9NdTg5ZS10cnVCc1F3clI0WlF1aXFuVkpQYTdMdHMyUjQ0Wm5MSVJKQmpQM1hMUUlfVUt0VllaQjUyRWpFLWJXRmlxd0I4SjhCanJ2M2ROeWc2MUFxN3ROTUFmUkZwOFlOWWlTU09NSV9fUWgwYTRCMnJsU1Jtdw?oc=5",
-   "source": "pv magazine France",
-   "date": "2026-11-27T14:00:00+00:00",
-   "tags": [
-    "fr",
-    "power",
-    "watch",
-    "report",
-    "renewables"
-   ]
-  },
-  {
    "title": "Le monde ne se décarbone pas assez vite selon le dernier rapport de l’Agence internationale de l’énergie",
    "link": "https://www.revolution-energetique.com/actus/le-monde-ne-se-decarbone-pas-assez-vite-selon-le-dernier-rapport-de-lagence-internationale-de-lenergie/",
    "source": "Révolution Énergétique",
@@ -127,6 +114,30 @@
     "power",
     "report",
     "renewables"
+   ]
+  },
+  {
+   "title": "Conjoncture de l’énergie",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOd3JZeEFRNmR5TjJIcmRUNHk2NzRJZ1FSdzl6OGNheUJYNmdRa1N3U1pXOTdhTi1LNkxwS1NvMGxGOFRMSzJBV1NDS0wxRHFhY2cyQWpOckdGbHZjWDEtbTlNMHhJbDVTeTN4amhtLTdId2w0RTBxNm5wdzY4cGhtN3FiTll3X2s?oc=5",
+   "source": "SDES",
+   "date": "2026-11-26T08:00:00+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "power",
+    "watch"
+   ]
+  },
+  {
+   "title": "LFI et l’énergie : objectifs ambitieux, moyens absents",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdUVpMl9NeEhCZDVDMXdjT3BNUkVSemhldXYxMFBfMVdlY096YUJqQzBOYjRlZHFFVkNMUW0yeE8taTVnT0FjV2VZd1g0LXRaM21UNGxCQVlLNnR3N0hOOUVKUUhJMXRRUk5UWVpJM25feHc3Wl9LTGVSazVCanBXY1d6OWFLLUxOS1FNUXNCdDY2TnI0d1lpckhtR2YzOWpuVDlQUw?oc=5",
+   "source": "Fondation Terra Nova",
+   "date": "2026-11-26T04:00:00+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "power",
+    "watch"
    ]
   }
  ],
@@ -164,78 +175,95 @@
  ],
  "post": null,
  "posts": [],
- "digest": null,
+ "digest": {
+  "weekly": false,
+  "items": [
+   {
+    "text": "Transition énergétique : le pouvoir d'achat influence les choix, les producteurs s'adaptent",
+    "text_en": "Energy transition: purchasing power influences choices, producers adapt",
+    "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+    "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+    "sources": [
+     "Gaz d'aujourd'hui"
+    ]
+   }
+  ]
+ },
  "top": [
   {
-   "title": "Tenea Energies finance neuf projets de méthanisation agricole",
-   "link": "https://www.enerzine.com/tenea-energies-finance-neuf-projets-de-methanisation-agricole/201360-2026-11",
-   "source": "Enerzine",
-   "date": "2026-11-29T04:10:00+00:00",
+   "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+   "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+   "source": "AFIEG",
+   "date": "2026-11-27T08:57:59+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "power",
-    "deal",
-    "gas"
-   ]
-  },
-  {
-   "title": "European biomethane is growing, but trade is complicated by a fragmented guarantees of origin system",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOenBsbXhWNlg4NDdiRldwbkhXd2hYLTV4UzJzVzk5UTlCOTY3bUdlNG1nR01IY0pXdDl4bEpsd2VtTmM5MmJWdjlCeUpwdkFzTlNTeDZ5TlpWXzFQNnBhTy1GMjJ2bDc4aFB3QzB3NkRtdTk2dmpkTzRjZllIazZJV0xMQXlOX1NiVXZsS3pQVFJrVWM4dXI5VV8xWlhwQUZjaHVuNjNoWWRyVVJyeE5LX0FvLVdWWGFyZVdIMW1aNGxVZ181VWhLWkxraWMtazVoNGFockVmdVJJQQ?oc=5",
-   "source": "oEnergetice.cz",
-   "date": "2026-11-28T12:35:00+00:00",
-   "n": 1,
-   "tags": [
+    "regulation",
     "markets",
-    "watch",
-    "gas",
-    "renewables"
-   ]
-  },
-  {
-   "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
-   "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
-   "source": "L'Écho du solaire",
-   "date": "2026-11-28T09:38:31+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "renewables",
+    "assoc",
     "power"
    ]
   },
   {
-   "title": "New York Bets $228 Million on the Future of Offshore Wind",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUk4wNklBbXIzSHJJTGhxcWlDOGtZcGxtQ0ZPQ29DLTc0N3liN1AtcE9abjJoaTgtV2ZvSTlVc1Y5NHU1Yk5WYWM0c3dvbE00TDlXVEI4VHM4YjNHamFqSU1YT3NjWG5EbEFlcm5PSlYzbHRGUzNiZkRwNmVrNjNYU3hDeUNmdjRPcnBlSUxlQU9WN2lwU1VFM25kdTdfdTNNeU43cWFRRlEyaFRDQjZCSzlB0gG3AUFVX3lxTE1kdDdjLUNSNjZFVXFJdWR4MlJ2dFJvU0x3bF9MbnN5a0liZ1RFeDZraExjZGxFOHhOeVJ3anZHbzNDc2VYdWc4SnBTak1LeTBWWXVXM2pPYnNIV1F5ZXhzY2wzTW9BeWdXX2gzLVVEX0Vjek9IX0JMNV92RnRxVUJJLUZWRUxlZzNucTNqbHdpMUltTjdHeHdKRUNBRExvMzl2WkJGWl93Z3NoVWY1WGNVRnRwd1FtSQ?oc=5",
-   "source": "Crude Oil Prices Today | OilPrice.com",
-   "date": "2026-11-28T16:00:00+00:00",
+   "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+   "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+   "source": "Gaz d'aujourd'hui",
+   "date": "2026-11-29T13:14:00+00:00",
    "n": 1,
    "tags": [
-    "markets",
+    "fr",
     "gas",
-    "watch",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Leading the energy transition: stereotypes, AI and what stays human",
-   "link": "https://www.pv-magazine.com/2026/11/28/leading-the-energy-transition-stereotypes-ai-and-what-stays-human/",
-   "source": "pv magazine",
-   "date": "2026-11-28T08:45:00+00:00",
-   "n": 1,
-   "tags": [
     "power",
     "renewables"
    ]
   },
   {
-   "title": "Taxe éolienne : 3 ème Appel à manifestation lancé par le COREPEM pour un montant de 900 000 € pour les ports de pêche ligériens",
-   "link": "https://www.energiesdelamer.eu/2026/11/28/taxe-eolienne-900-000-ports-de-peche-ligeriens/",
-   "source": "Énergies de la mer",
-   "date": "2026-11-28T11:32:26+00:00",
+   "title": "Recyclage : Rosi, une pépite française au coeur de la filière des panneaux solaires",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObjloZVpOOWRTVzZpNHRpeEc0c1NoV1M5Q3l2QWpnYUlQRkZYazcwRHZ3OXJ5UXNYVVktSDYzSHhsazlUY2MwWTRXOC1FUHVzc0lCMzBXbHNCQ2hOc05VYTU1SFNpNXZiWDl2ZC1nQWhXMjh1SVA5Q013UXFqdDZtQmNRNHE0dVBEelNZVEplT3YyVGtyWm43czBBTjE1a0d6YVhfVlEzc2dfcjlCaFhUTkJ4enNpVmh0STl1SnFHTUYwbnk5ZkJUanBpbWJYSjZoMy1DTmczU0MtX3VyN2E2dTFBS1FHbEFL?oc=5",
+   "source": "Les Echos",
+   "date": "2026-11-27T16:30:11+00:00",
    "n": 1,
    "tags": [
     "fr",
+    "power",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Bay Wa r.e. prépare sa première centrale solaire flottante en France",
+   "link": "https://www.greenunivers.com/2026/11/bay-wa-r-e-prepare-sa-premiere-centrale-solaire-flottante-en-france-440015/",
+   "source": "GreenUnivers",
+   "date": "2026-11-27T16:38:33+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Windcoop lauréate de 3,5 millions pour un deuxième navire à voiles",
+   "link": "https://wattselse.com/veille/article/4696/windcoop-laureate-de-35-millions-pour-un-deuxieme-navire-a-voiles",
+   "source": "Watts Else",
+   "date": "2026-11-27T13:40:00+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "regulation",
+    "deal",
+    "renewables"
+   ]
+  },
+  {
+   "title": "France targeting termination of 3.5GW solar PV contracts",
+   "link": "https://www.pv-tech.org/france-terminate-3-5gw-solar-pv-contracts/",
+   "source": "PV Tech",
+   "date": "2026-11-27T14:00:43+00:00",
+   "n": 1,
+   "tags": [
+    "power",
     "renewables"
    ]
   }
@@ -262,10 +290,163 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
-   "stories": [],
-   "ai": false
+   "headline": "L'Europe maintient ses aides d'urgence énergétiques",
+   "headline_en": "Europe maintains energy emergency aid",
+   "stories": [
+    {
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne prolonge les aides d'État jusqu'en juin 2027",
+     "what_en": "European Commission extends state aid until June 2027",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
+     ],
+     "sources": [
+      "Watts Else",
+      "Dosya Haber"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le VNU est un canal de baisse de facture conditionné à des recettes nucléaires élevées, pas un droit acquis : sa neutralisation en 2027 déplace l'attention vers les autres composantes du prix (approvisionnement, acheminement, taxes) et…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "triquesortiegaz48854php4",
+     "title": "Un nouveau programme de CEE aide les ménages à sortir du gaz",
+     "link": "https://www.actu-environnement.com/ae/news/projet-arrete-cee-programme-maison-electrique-sortie-gaz-48854.php4",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un projet d'arrêté prévoit de créer le programme « Maison électrique » dans le cadre des certificats d'économies d'énergie (CEE). Le ministère de la Transition écologique met en consultation publique ...",
+     "what_en": null,
+     "for_you": "1 000 euros maximum par logement",
+     "for_you_en": "Up to 1,000 euros per household"
+    },
+    {
+     "id": "ourlebiomethanecse439844",
+     "title": "La résiliation des obligations d’achat bientôt clarifiée pour le biométhane [CSE]",
+     "link": "https://www.greenunivers.com/2026/11/la-resiliation-des-obligations-dachat-bientot-clarifiee-pour-le-biomethane-cse-439844/",
+     "tags": [
+      "fr",
+      "power",
+      "support",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nouvel ajustement en vue pour la filière biométhane. Un projet d’arrêté prévoit de clarifier les conditions dans lesquels un producteur peut L’article La résiliation des obligations d’achat bientôt clarifiée pour le biométhane [CSE] est…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ampionneducontresoncamps",
+     "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+     "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+     "tags": [
+      "fr",
+      "regulation",
+      "markets",
+      "assoc",
+      "power"
+     ],
+     "sources": [
+      "AFIEG"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France exclut le verre de la compensation carbone",
+     "what_en": "France excludes glass from carbon compensation",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vr3vqn08zv2vqx3busec2oc5",
+     "title": "[Gaz] Le PPE s’allie à l’extrême droite pour adopter le report de deux ans des obligations de déclaration du règlement méthane",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNVTFxdGdMUV91TW40aXdBVTVGNG91elBTenB4UEtiYlJFMjZIZzF3MkV5ejNuRmtkVUx3ajByOFdIMVZCcDd1RjhIX1NmbzFwNVBXdkRJaDdrVnVmaWwyT0EyTzNOdk43MVM2VVNGcXJkZDdGek1sNWdTdThCWXJOa0tIS09vaVF1Q2pQbFFlRm5yZkRrWk9sM2VscXlpSXBDckMtLTA4WElqc0RiSGpPOTc3Y05Cb3dnTXhDNGttRmtHYVdrazBEOEhhSllkdDRFcTEzdURqLWNfcE9PNXRSX2tnZmhOOEg5UWJQZmxxOFdVR3VQN08zV2VQX3BuSEc2?oc=5",
+     "tags": [
+      "regulation",
+      "watch",
+      "gas"
+     ],
+     "sources": [
+      "Contexte"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Cela concerne les règles environnementales pour les producteurs de gaz.",
+     "what_en": "This concerns environmental rules for gas producers.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "internationaledelenergie",
+     "title": "Le monde ne se décarbone pas assez vite selon le dernier rapport de l’Agence internationale de l’énergie",
+     "link": "https://www.revolution-energetique.com/actus/le-monde-ne-se-decarbone-pas-assez-vite-selon-le-dernier-rapport-de-lagence-internationale-de-lenergie/",
+     "tags": [
+      "fr",
+      "power",
+      "report",
+      "renewables"
+     ],
+     "sources": [
+      "Révolution Énergétique"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L’évolution de la décarbonation du mix électrique fait régulièrement la une de l’actualité mondiale avec un déploiement toujours plus impressionnant d’énergies renouvelables, en particulier en […] L’article Le monde ne se décarbone pas…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    }
+   ],
+   "ai": true
   },
   "legal": {
    "hero_chart": null,
@@ -288,10 +469,54 @@
     "markets",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
-   "stories": [],
-   "ai": false
+   "headline": "Résiliation des obligations d'achat de biométhane clarifiée",
+   "headline_en": "Biomethane purchase obligation cancellation clarified",
+   "stories": [
+    {
+     "id": "ourlebiomethanecse439844",
+     "title": "La résiliation des obligations d’achat bientôt clarifiée pour le biométhane [CSE]",
+     "link": "https://www.greenunivers.com/2026/11/la-resiliation-des-obligations-dachat-bientot-clarifiee-pour-le-biomethane-cse-439844/",
+     "tags": [
+      "fr",
+      "power",
+      "support",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un projet d'arrêté prévoit de clarifier les conditions de résiliation des obligations d'achat de biométhane. Le gouvernement veut lever les ambiguïtés sur l'arrêt anticipé des contrats.",
+     "what_en": "A draft decree aims to clarify the conditions for cancelling biomethane purchase obligations. The government wants to remove ambiguities about early contract termination.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "triquesortiegaz48854php4",
+     "title": "Un nouveau programme de CEE aide les ménages à sortir du gaz",
+     "link": "https://www.actu-environnement.com/ae/news/projet-arrete-cee-programme-maison-electrique-sortie-gaz-48854.php4",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un projet d'arrêté prévoit de créer le programme « Maison électrique » pour aider les ménages à sortir du gaz. L'aide peut aller jusqu'à 1 000 euros par logement.",
+     "what_en": "A draft decree aims to create the 'Maison électrique' program to help households switch from gas. The aid can be up to 1,000 euros per dwelling.",
+     "for_you": null,
+     "for_you_en": null
+    }
+   ],
+   "ai": true
   },
   "supplier": {
    "hero_chart": null,
@@ -314,16 +539,108 @@
     "agenda",
     "post"
    ],
-   "headline": "Énergie renouvelable : Plumieux produit pour 100 000 habitants",
-   "headline_en": "Renewable energy: Plumieux produces for 100,000 inhabitants",
+   "headline": "Énergie : VNU pourrait rester à zéro en 2027",
+   "headline_en": "Energy: VNU may remain at zero in 2027",
    "stories": [
     {
-     "id": "icitepour100000habitants",
-     "title": "Encerclé par les éoliennes, ce village breton produit de l’électricité pour 100 000 habitants",
-     "link": "https://www.revolution-energetique.com/actus/encercle-par-les-eoliennes-ce-village-breton-produit-de-lelectricite-pour-100-000-habitants/",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
+     ],
+     "sources": [
+      "Watts Else",
+      "Dosya Haber"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE propose une réduction de 0 euro par MWh pour 2027",
+     "what_en": "CRE proposes a reduction of 0 euros per MWh for 2027",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ergetiqueetpouvoirdachat",
+     "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+     "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+     "tags": [
+      "fr",
+      "gas",
+      "power",
+      "renewables"
+     ],
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Et si le prochain débat présidentiel sur l’énergie se jouait moins autour des centrales nucléaires et des éoliennes que dans le portefeuille des Français ? C’est l’un des enseignements de la table ronde consacrée aux choix énergétiques du…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hzwanflswtdtllfc0ppwaoc5",
+     "title": "C&I : évole énergies associe fourniture d'électricité, production photovoltaïque et financement",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTWNQSGJwblVHM05hN295andSUThHSGRDQzJSOGNKTWtleEtJSzVuXzBZel9GVFZDQjFRTlhKenA4MlByMDFUV243eXFXWXJMLWlrX0lVRDhPWmlRcGJpTXdJSzgweDlDdnJnMjdub3d0aUVpdV9Oel9tWmtjc1VPdVotLVVWRnpMeU9TQ0dkVm9tN1JMN25JX085eVp2OHhtS3RJV0dlUWpTZnJUU094NGRvMklLNVFEeHZWanFLSWtDTllfc0ppWA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "deal",
+      "power",
+      "renewables"
+     ],
+     "sources": [
+      "pv magazine France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Évole énergies propose un modèle intégrant fourniture d'électricité, production solaire et financement.",
+     "what_en": "Evole energies offers a model combining electricity supply, solar production and financing.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "ampionneducontresoncamps",
+     "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+     "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+     "tags": [
+      "fr",
+      "regulation",
+      "markets",
+      "assoc",
+      "power"
+     ],
+     "sources": [
+      "AFIEG"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "France exclut le verre de la compensation carbone",
+     "what_en": "France excludes glass from carbon compensation",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "internationaledelenergie",
+     "title": "Le monde ne se décarbone pas assez vite selon le dernier rapport de l’Agence internationale de l’énergie",
+     "link": "https://www.revolution-energetique.com/actus/le-monde-ne-se-decarbone-pas-assez-vite-selon-le-dernier-rapport-de-lagence-internationale-de-lenergie/",
+     "tags": [
+      "fr",
+      "power",
+      "report",
       "renewables"
      ],
      "sources": [
@@ -332,81 +649,50 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Plumieux est entouré de 98 éoliennes. La commune a perdu une bataille juridique contre deux nouvelles turbines.",
-     "what_en": "Plumieux is surrounded by 98 wind turbines. The town lost a legal battle against two new turbines.",
+     "what": "L'AIE alerte sur la décarbonation insuffisante",
+     "what_en": "IEA warns of insufficient decarbonization",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "000portsdepecheligeriens",
-     "title": "Taxe éolienne : 3 ème Appel à manifestation lancé par le COREPEM pour un montant de 900 000 € pour les ports de pêche ligériens",
-     "link": "https://www.energiesdelamer.eu/2026/11/28/taxe-eolienne-900-000-ports-de-peche-ligeriens/",
+     "id": "eflottanteenfrance440015",
+     "title": "Bay Wa r.e. prépare sa première centrale solaire flottante en France",
+     "link": "https://www.greenunivers.com/2026/11/bay-wa-r-e-prepare-sa-premiere-centrale-solaire-flottante-en-france-440015/",
      "tags": [
       "fr",
+      "power",
       "renewables"
      ],
      "sources": [
-      "Énergies de la mer"
+      "GreenUnivers"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "Vietnam.vn",
+       "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNNGVlbkJqT0lDaGF5N25lSU9DYnFyRE9QeDlmOWViZ20yNUx2UmxBU09ITXpzZG50dHo1ZXdubFJSdUw3T3YwM3VMaHpHVUlLUm9YdHJuaXNDdDExaE1USGZaOEt5dzJMTl9zblR4NDlWbkpIcUN3V2tNbm1IT3hMak13UTFtdkgwRUI3b3BNYjFTR0xCRldDaTlLUUhrd0dUQlhHUWZEMmM?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "28/11/2026 – energiesdelamer.eu. Le comité régional des pêches maritimes et des élevages marins des Pays de la Loire lance son 3e appel à manifestation d’intérêt dans le cadre de la […]",
+     "what": "Difficultés financières de la maison-mère allemande et en France, réduction d’effectifs, des coûts, réorganisation… Ces vicissitudes n’ont pas empêché Bay Wa r.e. d’être présent cette semaine et comme chaque année au Salon des maires, avec…",
      "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ckageresidentielaccouple",
-     "title": "TSUN à EnerGaïa 2026 : micro-onduleurs et stockage résidentiel AC-couplé",
-     "link": "https://www.lechodusolaire.fr/tsun-a-energaia-2026-micro-onduleurs-et-stockage-residentiel-ac-couple/?utm_source=rss&utm_medium=rss&utm_campaign=tsun-a-energaia-2026-micro-onduleurs-et-stockage-residentiel-ac-couple",
+     "id": "2otzqq0myr05muzkyzujboc5",
+     "title": "Ce maire breton a été récompensé à l’échelle nationale pour sa ferme solaire construite sur un ancien camp militaire",
+     "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxNeVVjbEhjQS1ZMmFWcE44VGRVX2d2ZUw2bk10dW9BeVppbFFVQU0waWR3U19lblF1UE42RG8yR0NERXRvODlUclp5TXFET0hMNG1hRmJWNXM0bG5HNC1RbDNQY2hwUHpKdmtNRDVLU1ozSE1yUGxEV3dxR0xJMEpGSDJWMmdwYzNCbkp6ckNreFMtcmllUGNTdkhwT0t4eW5OVjBuYW94Z1QwU2RyalpXc29MVFgyT2x5UHRRMGJlbWZYazFPYWRRQWxFWlZEMDBxUTF0YmE5TjJfcFpPUDFYT1YxaGRyRW1kZ2Uyd3Jrc0FILXhEYTd4enREMHVhNXhnV2U5WHdQSkh4bERUdkJoNUdqMHVXU2tETVgyMGFyUHBqMzB3Yi00TThWZU1Mdmc0eV82OTZqQ0MyR05MUzkyZUJB?oc=5",
      "tags": [
       "fr",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les 9 et 10 décembre à Montpellier, TSUN présentera ses micro-onduleurs et sa gamme PowerTrunk de stockage résidentiel AC-couplé, avec notamment les MAU5000 2.0, MAU8000 et MAU10000. Le marché européen du photovoltaïque résidentiel évolue…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
-     "tags": [
-      "fr",
+      "regulation",
       "power",
-      "build"
+      "assoc",
+      "watch",
+      "renewables"
      ],
      "sources": [
-      "Enerzine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "wjpnnzndtdkwglowvfuqqoc5",
-     "title": "Ugine. Le lycée René-Perrin et Réseau de transport d’électricité renforcent leur partenariat",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUnZBZ3hod010MDRzOUJTenRYVFVvd2QtZjRJdkRWOUx4Z2xqcHFrazY5blpaRUxqZWYwZUVuTDY4V3k5RFlmOGYtcWRrVjRlLVc4ZFFMOGRaamhzSGRGaDl2eXoyaEdUSjJqeFpmemNBZ3pOU1Y1Y09CTlF1TEVZS2o1QzlwZ2tFWjNKSWhkam5sTVE3VDNyaHVqeW16WXcxTHlQcnU0Rzk2OExNMnNrZEd1VFlHVmllZExKMjdOLWJPNnZndTdkWGlOWVFUQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Le Dauphiné Libéré"
+      "Ouest-France"
      ],
      "free": null,
      "report_link": null,
@@ -417,66 +703,24 @@
      "for_you_en": null
     },
     {
-     "id": "ybzlnblzlymxcegnimfq3oc5",
-     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "L'Usine Nouvelle"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
-     "what_en": "A product for high-voltage battery disconnection is presented.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "qa2zhrfvksk51sgdpv293oc5",
-     "title": "Captage et stockage de CO2 en Comminges : le calendrier des consultations publiques",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZEt2MzlGV1Q5MHdEWlBmU0VfQ3B0R0JfNlV3THo1WEZKN1RUTzF4WmxpbkVmQWZudjZpZ3F6bjhDUTQ1cnFKU1NRdzBmNlE0eHZQOHk2Yy1aZUhDYzhsRTRKS2duSkFlWkNRRVpyMWFDWktCTlBSMXJHWTBVUVVSdVdfcmVNMW5hcnVPbnJJckJNU2Zqdm1kXzA1YW9vSzktdEptNVJyYzdrLXpVRHI4eFJtOFl0N2VXZy1Qa2ZhRFVKSk51SGdPV293?oc=5",
+     "id": "iquesenvuedeleurreemploi",
+     "title": "GT SOREN : Tri et collecte préservante des panneaux photovoltaïques en vue de leur réemploi",
+     "link": "https://www.enerplan.asso.fr/gt-soren-tri-et-collecte-preservante-des-panneaux-photovoltaiques-en-vue-de-leur-reemploi/",
      "tags": [
       "fr",
       "regulation",
       "power",
-      "watch",
-      "carbon"
+      "assoc",
+      "renewables"
      ],
      "sources": [
-      "ladepeche.fr"
+      "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des consultations publiques sont organisées pour un projet de captage et stockage de CO2.",
-     "what_en": "Public consultations are held for a CO2 capture and storage project.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ortantthantheclimatetalk",
-     "title": "Walking the walk is more important than the climate talk",
-     "link": "https://www.pv-magazine.com/2026/11/28/walking-the-walk-is-more-important-than-the-climate-talk/",
-     "tags": [
-      "power",
-      "carbon",
-      "fr"
-     ],
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Presque un quart des pays n'ont pas soumis de nouvelles contributions nationales à l'ONU.",
-     "what_en": "Nearly a quarter of countries have not submitted new national contributions to the UN.",
+     "what": "The post GT SOREN : Tri et collecte préservante des panneaux photovoltaïques en vue de leur réemploi appeared first on Enerplan .",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -504,58 +748,40 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles batteries et stockage résidentiel",
-   "headline_en": "New batteries and residential storage",
+   "headline": "VNU à 0 euro/MWh, nouvelles batteries à flux redox",
+   "headline_en": "VNU at 0 euro/MWh, new redox flow batteries",
    "stories": [
     {
-     "id": "isarchitecturesdesecours",
-     "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
-     "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
-     "tags": [
-      "fr",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "EcoFlow présente OCEAN 2, une plateforme de stockage résidentiel. Le marché français du stockage résidentiel change d’échelle.",
-     "what_en": "EcoFlow presents OCEAN 2, a residential storage platform. The French residential storage market is changing scale.",
-     "for_you": "5 000 installations solaires avec batterie au deuxième trimestre 2026",
-     "for_you_en": "5,000 solar installations with battery in Q2 2026"
-    },
-    {
-     "id": "ybzlnblzlymxcegnimfq3oc5",
-     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
+      "regulation",
+      "deal",
+      "markets",
       "watch"
      ],
      "sources": [
-      "L'Usine Nouvelle"
+      "Watts Else",
+      "Dosya Haber"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
-     "what_en": "A product for high-voltage battery disconnection is presented.",
+     "what": "La CRE propose une réduction VNU de 0 euro par MWh pour 2027",
+     "what_en": "CRE proposes a VNU reduction of 0 euro/MWh for 2027",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
+     "id": "performances200734202611",
+     "title": "Les électrolytes en suspension de MnO₂ ouvrent la voie à des batteries à flux redox au manganèse hautes performances",
+     "link": "https://www.enerzine.com/les-electrolytes-en-suspension-de-mno%e2%82%82-ouvrent-la-voie-a-des-batteries-a-flux-redox-au-manganese-hautes-performances/200734-2026-11",
      "tags": [
       "fr",
-      "power",
-      "build"
+      "power"
      ],
      "sources": [
       "Enerzine"
@@ -563,33 +789,77 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le navire de croisière AIDAmar raccordé au réseau électrique à quai. Première mondiale.",
-     "what_en": "The AIDAmar cruise ship connected to the electrical grid at the dock. World first.",
+     "what": "Les batteries à flux redox sont des candidates prometteuses pour le stockage d’énergie à grande échelle en raison de leur sécurité, de leur longue durée de vie et de la possibilité d’ajuster indépendamment leur puissance et leur capacité…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "qa2zhrfvksk51sgdpv293oc5",
-     "title": "Captage et stockage de CO2 en Comminges : le calendrier des consultations publiques",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZEt2MzlGV1Q5MHdEWlBmU0VfQ3B0R0JfNlV3THo1WEZKN1RUTzF4WmxpbkVmQWZudjZpZ3F6bjhDUTQ1cnFKU1NRdzBmNlE0eHZQOHk2Yy1aZUhDYzhsRTRKS2duSkFlWkNRRVpyMWFDWktCTlBSMXJHWTBVUVVSdVdfcmVNMW5hcnVPbnJJckJNU2Zqdm1kXzA1YW9vSzktdEptNVJyYzdrLXpVRHI4eFJtOFl0N2VXZy1Qa2ZhRFVKSk51SGdPV293?oc=5",
+     "id": "hzwanflswtdtllfc0ppwaoc5",
+     "title": "C&I : évole énergies associe fourniture d'électricité, production photovoltaïque et financement",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTWNQSGJwblVHM05hN295andSUThHSGRDQzJSOGNKTWtleEtJSzVuXzBZel9GVFZDQjFRTlhKenA4MlByMDFUV243eXFXWXJMLWlrX0lVRDhPWmlRcGJpTXdJSzgweDlDdnJnMjdub3d0aUVpdV9Oel9tWmtjc1VPdVotLVVWRnpMeU9TQ0dkVm9tN1JMN25JX085eVp2OHhtS3RJV0dlUWpTZnJUU094NGRvMklLNVFEeHZWanFLSWtDTllfc0ppWA?oc=5",
      "tags": [
+      "markets",
       "fr",
-      "regulation",
-      "power",
       "watch",
-      "carbon"
+      "deal",
+      "power",
+      "renewables"
      ],
      "sources": [
-      "ladepeche.fr"
+      "pv magazine France"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des consultations publiques sont organisées pour un projet de captage et stockage de CO2.",
-     "what_en": "Public consultations are held for a CO2 capture and storage project.",
+     "what": "Évole énergies propose un modèle intégrant fourniture d'électricité, production solaire et financement.",
+     "what_en": "Evole energies offers a model combining electricity supply, solar production and financing.",
      "for_you": null,
      "for_you_en": null,
      "ctx": true
+    },
+    {
+     "id": "ampionneducontresoncamps",
+     "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+     "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+     "tags": [
+      "fr",
+      "regulation",
+      "markets",
+      "assoc",
+      "power"
+     ],
+     "sources": [
+      "AFIEG"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France exclut le verre de la compensation carbone",
+     "what_en": "France excludes glass from carbon compensation",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole, le gaz et l’électricité continuent de peser sur l’activité des entreprises européennes. Le 25 novembre 2026, la Commission européenne a prolongé jusqu’au 30 juin 2027 les possibilités d’aides d’État ouvertes au printemps,…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -615,26 +885,73 @@
     "agenda",
     "post"
    ],
-   "headline": "Navire de croisière raccordé au réseau électrique à Marseille",
-   "headline_en": "Cruise ship connected to power grid in Marseille",
+   "headline": "Électricité : VNU pourrait rester à zéro en 2027, aides d'urgence prolongées",
+   "headline_en": "Electricity: VNU may remain at zero in 2027, emergency aid extended",
    "stories": [
     {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
-      "build"
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
      ],
      "sources": [
-      "Enerzine"
+      "Watts Else",
+      "Dosya Haber"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
-     "what_en": null,
+     "what": "La CRE propose une réduction de 0 euro par MWh au titre du versement nucléaire universel pour 2027",
+     "what_en": "CRE proposes a reduction of 0 euros per MWh for the universal nuclear payment in 2027",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ampionneducontresoncamps",
+     "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+     "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+     "tags": [
+      "fr",
+      "regulation",
+      "markets",
+      "assoc",
+      "power"
+     ],
+     "sources": [
+      "AFIEG"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France exclut le verre de la compensation carbone, créant une distorsion en faveur de ses voisins européens",
+     "what_en": "France excludes glass from carbon compensation, creating a distortion in favor of its European neighbors",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne prolonge les aides d'urgence jusqu'au 30 juin 2027",
+     "what_en": "European Commission extends emergency aid until June 30, 2027",
      "for_you": null,
      "for_you_en": null
     }
@@ -662,17 +979,125 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles énergies et partenariats",
-   "headline_en": "New energy and partnerships",
+   "headline": "Prix de l'énergie : aides d'urgence prolongées, VNU à zéro en 2027",
+   "headline_en": "Energy prices: emergency aid extended, VNU at zero in 2027",
    "stories": [
     {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
-      "build"
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
+     ],
+     "sources": [
+      "Watts Else",
+      "Dosya Haber"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE propose une réduction du VNU à 0 euro par MWh pour 2027",
+     "what_en": "CRE proposes a reduction of VNU to 0 euros per MWh for 2027",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne prolonge les aides d'urgence jusqu'en juin 2027",
+     "what_en": "European Commission extends emergency aid until June 2027",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ampionneducontresoncamps",
+     "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+     "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+     "tags": [
+      "fr",
+      "regulation",
+      "markets",
+      "assoc",
+      "power"
+     ],
+     "sources": [
+      "AFIEG"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France exclut le verre de la compensation carbone",
+     "what_en": "France excludes glass from carbon compensation",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vztb2npexzmzhz6v3hvtwoc5",
+     "title": "« Répondre aux besoins industriels » : comment la puissance du réseau électrique va être multipliée par quatre vers le port de Saint-Nazaire",
+     "link": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxORjkxTEt2YmR4SGllbXZTSTBXbDlLclBjYXRBaVRIQ3RJaHdUNjVwMVFEd0NfMnlvRFpiYXVNMWlycjJPS0c5NHVUWXJWR0tlVndVdERtTWZLeUxMcUFxTWxZb0NCeUR5R1pSa0dzSVJfSjgxYTdGQ01FenplSW8tS0dyalFic2ZjRmQwa0ItNEp5VlpkaEZfQXJVZWNjUGpyWGg5ZVp6aUlRYkJIUUNaUHB1dkxPdFNIbTdYdzRvb0RldmV6ejNfWDF6Mno3ZnFzUDNVRHA5b1ZIVFNKYWhhbV9DQm5Qa2lDUUh1MWh6TVRMLXVBVU1aOE5sUnhxeHpPa1VWTlNwUlRiNk1OWWQtRTZNTWFkaURtY2VGZnZzcmRWeGZMYUlhWmdqRDFnVVRGLVZTb2NpeXZmZHZ6V3hvTw?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "sources": [
+      "Ouest-France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'augmentation de la puissance du réseau électrique vers le port permettra de répondre aux besoins croissants des industries",
+     "what_en": "The increase in the power grid's capacity towards the port will enable meeting the growing needs of industries",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "ergetiqueetpouvoirdachat",
+     "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+     "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+     "tags": [
+      "fr",
+      "gas",
+      "power",
+      "renewables"
+     ],
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Et si le prochain débat présidentiel sur l’énergie se jouait moins autour des centrales nucléaires et des éoliennes que dans le portefeuille des Français ? C’est l’un des enseignements de la table ronde consacrée aux choix énergétiques du…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "performances200734202611",
+     "title": "Les électrolytes en suspension de MnO₂ ouvrent la voie à des batteries à flux redox au manganèse hautes performances",
+     "link": "https://www.enerzine.com/les-electrolytes-en-suspension-de-mno%e2%82%82-ouvrent-la-voie-a-des-batteries-a-flux-redox-au-manganese-hautes-performances/200734-2026-11",
+     "tags": [
+      "fr",
+      "power"
      ],
      "sources": [
       "Enerzine"
@@ -680,97 +1105,23 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
+     "what": "Les batteries à flux redox sont des candidates prometteuses pour le stockage d’énergie à grande échelle en raison de leur sécurité, de leur longue durée de vie et de la possibilité d’ajuster indépendamment leur puissance et leur capacité…",
      "what_en": null,
      "for_you": null,
      "for_you_en": null
-    },
-    {
-     "id": "isarchitecturesdesecours",
-     "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
-     "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
-     "tags": [
-      "fr",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Du secours de toute la maison au couplage AC d’une installation existante, la série OCEAN 2 et sa nouvelle batterie de 8 kWh couvrent les principaux scénarios du résidentiel. À découvrir les 9 et 10 décembre à Montpellier, Hall A4, stand…",
-     "what_en": null,
-     "for_you": "5 000 installations solaires avec batterie au deuxième trimestre 2026",
-     "for_you_en": "5,000 solar installations with battery in the second quarter of 2026"
-    },
-    {
-     "id": "icitepour100000habitants",
-     "title": "Encerclé par les éoliennes, ce village breton produit de l’électricité pour 100 000 habitants",
-     "link": "https://www.revolution-energetique.com/actus/encercle-par-les-eoliennes-ce-village-breton-produit-de-lelectricite-pour-100-000-habitants/",
-     "tags": [
-      "fr",
-      "power",
-      "renewables"
-     ],
-     "sources": [
-      "Révolution Énergétique"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un petit village, peuplé d’irréductibles Bretons, tente de résister encore et toujours… aux éoliennes. La commune de Plumieux, déjà encerclée par 98 aérogénérateurs, vient de […] L’article Encerclé par les éoliennes, ce village breton…",
-     "what_en": null,
-     "for_you": "98 éoliennes et 2 nouvelles turbines de 165 mètres de haut",
-     "for_you_en": "98 wind turbines and 2 new 165-meter-high turbines"
-    },
-    {
-     "id": "wjpnnzndtdkwglowvfuqqoc5",
-     "title": "Ugine. Le lycée René-Perrin et Réseau de transport d’électricité renforcent leur partenariat",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUnZBZ3hod010MDRzOUJTenRYVFVvd2QtZjRJdkRWOUx4Z2xqcHFrazY5blpaRUxqZWYwZUVuTDY4V3k5RFlmOGYtcWRrVjRlLVc4ZFFMOGRaamhzSGRGaDl2eXoyaEdUSjJqeFpmemNBZ3pOU1Y1Y09CTlF1TEVZS2o1QzlwZ2tFWjNKSWhkam5sTVE3VDNyaHVqeW16WXcxTHlQcnU0Rzk2OExNMnNrZEd1VFlHVmllZExKMjdOLWJPNnZndTdkWGlOWVFUQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Le Dauphiné Libéré"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ybzlnblzlymxcegnimfq3oc5",
-     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "L'Usine Nouvelle"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
-     "what_en": "A product for high-voltage battery disconnection is presented.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
     }
    ],
    "ai": true
   }
  },
- "figure": null,
+ "figure": {
+  "value": "+18 %",
+  "dir": "up",
+  "text": "Le spot France passe de 204 € à 241 € le MWh en 24 h : la plus forte hausse de la semaine.",
+  "text_en": "France spot moves from €204 to €241 per MWh in 24 h: the largest rise of the week.",
+  "src": "ENTSO-E",
+  "page": "markets/spot"
+ },
  "weather": {
   "kind": "cloud",
   "label": [
@@ -778,8 +1129,8 @@
    "Cloudy"
   ],
   "sub": [
-   "prix stables",
-   "prices steady"
+   "prix en hausse",
+   "prices up"
   ]
  },
  "week_ahead": [
@@ -809,8 +1160,8 @@
   }
  ],
  "pinned": null,
- "brief": "Spot France à 204 €/MWh pour aujourd’hui (+1 % sur la veille). Sur le Cal 2027 (115 €/MWh), le gaz seul pèserait ≈ −3,4 € sur la semaine : la France monte plus que le gaz seul (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot monte sur la semaine (+155 %), en forte baisse depuis trois jours. Plus froid et moins de vent que la normale sur 3 semaines : plus de gaz brûlé, des prix en hausse. Nucléaire disponible 46,1 GW (−0,9 GW sur la semaine, −5,1 GW sur un an). 7,5 GW sous la prévision de l’exploitant (53,6 GW) : plus de gaz appelé, un soutien aux prix. Gaz TTF à 85 €/MWh (−3,9 % sur 7 jours). Stocks UE −10,4 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : +0,8 € sur le coût d’une centrale gaz sur la semaine (EUA à 84,2 €/t).",
- "brief_en": "France spot at 204 €/MWh for today (+1 % on the day before). On Cal 2027 (115 €/MWh), gas alone would weigh ≈ −3.4 € on the week: France rises more than gas alone (nuclear, demand). 2028 and 2029 follow. Spot rises over the week (+155 %), sharply down over the last three days. Colder and calmer than normal in 3 weeks: more gas burnt, higher prices. Nuclear available 46.1 GW (−0.9 GW on the week, −5.1 GW on a year). 7.5 GW below the operator's forecast (53.6 GW): more gas called, a support for prices. TTF gas at 85 €/MWh (−3.9 % on 7 days). EU storage −10.4 pts on a year: less margin for winter, a support for prices. Carbon: +0.8 € on a gas plant's cost over the week (EUA at 84.2 €/t).",
+ "brief": "Spot France à 241 €/MWh pour aujourd’hui (+18 % sur la veille). Sur le Cal 2027 (115 €/MWh), le gaz seul pèserait ≈ −3,4 € sur la semaine : la France monte plus que le gaz seul (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot monte sur la semaine (+155 %), en forte baisse depuis trois jours. Plus froid et moins de vent que la normale sur 3 semaines : plus de gaz brûlé, des prix en hausse. Nucléaire disponible 46,1 GW (−0,9 GW sur la semaine, −5,1 GW sur un an). 7,5 GW sous la prévision de l’exploitant (53,6 GW) : plus de gaz appelé, un soutien aux prix. Gaz TTF à 85 €/MWh (−3,9 % sur 7 jours). Stocks UE −10,4 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : +1,2 € sur le coût d’une centrale gaz sur la semaine (EUA à 84,6 €/t).",
+ "brief_en": "France spot at 241 €/MWh for today (+18 % on the day before). On Cal 2027 (115 €/MWh), gas alone would weigh ≈ −3.4 € on the week: France rises more than gas alone (nuclear, demand). 2028 and 2029 follow. Spot rises over the week (+155 %), sharply down over the last three days. Colder and calmer than normal in 3 weeks: more gas burnt, higher prices. Nuclear available 46.1 GW (−0.9 GW on the week, −5.1 GW on a year). 7.5 GW below the operator's forecast (53.6 GW): more gas called, a support for prices. TTF gas at 85 €/MWh (−3.9 % on 7 days). EU storage −10.4 pts on a year: less margin for winter, a support for prices. Carbon: +1.2 € on a gas plant's cost over the week (EUA at 84.6 €/t).",
  "brief_links": [],
  "brief_auto": true
 }
