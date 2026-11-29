@@ -390,3 +390,22 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-oc .pkb-c2w { flex: none; margin: 18px 0 18px; }
 .pkb-oc .pkb-b2 { height: 100%; }
 .pkb-oc .pr-overview-card-kpi-label { min-height: 2.8em; display: flex; align-items: flex-end; }
+
+/* Électricité › Vue d'ensemble as a table of contents: one section per tile (owner, 29 Nov.) */
+.pkb-et .pkb-oc { cursor: pointer; }
+.pkb-et .pkb-oc .pr-overview-card-link { text-decoration: none; align-self: flex-start; }
+.pkb-os { margin: 36px 0 0; scroll-margin-top: 90px; }
+.pkb-os-h { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border2); }
+.pkb-os-h h2 { margin: 0; font: 600 20px 'Outfit', sans-serif; color: var(--text); }
+.pkb-os-h a { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.pkb-os .pkb-sub { margin-top: 24px !important; }
+.pkb-os > .pkb-sub:first-of-type { margin-top: 0 !important; }
+.pkb-os-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; }
+.pkb-os-links a { color: var(--accent); font-weight: 600; font-size: 13px; text-decoration: none; }
+#pr-home-fuels.pkb-compact { display: flex !important; flex-wrap: wrap; gap: 8px 30px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg3); }
+#pr-home-fuels.pkb-compact .pr-home-kpi { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; padding: 0; border: 0 !important; background: none !important; box-shadow: none; min-height: 0; }
+#pr-home-fuels.pkb-compact .pr-home-kpi-value { font-size: 15px !important; line-height: 1.3; }
+#pr-home-fuels.pkb-compact .pr-home-kpi-unit, #pr-home-fuels.pkb-compact .pr-home-kpi-meta { font-size: 11px !important; }
+#pr-home-fuels.pkb-compact .pr-home-kpi-label, #pr-home-fuels.pkb-compact .pr-home-kpi-meta { margin: 0; }
+#pr-home-fuels.pkb-compact .pr-home-kpi { height: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
+#pr-home-fuels.pkb-compact .pr-home-kpi > * { margin-top: 0 !important; margin-bottom: 0 !important; }
