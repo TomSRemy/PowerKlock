@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T08:41:02+00:00",
+ "updated": "2026-11-29T09:00:43+00:00",
  "outlets": [
   {
    "outlet": "Banglanews24",
@@ -22,12 +22,6 @@
   {
    "outlet": "Agence Europe",
    "site": "agenceurope.eu",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "allnews.ch",
-   "site": "allnews.ch",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -68,20 +62,26 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "ET Datacenters",
+   "site": "datacenters.economictimes.indiatimes.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "EU Reporter",
    "site": "eureporter.co",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Global Advisory Experts",
-   "site": "globaladvisoryexperts.com",
+   "outlet": "Fuel Cells Works",
+   "site": "fuelcellsworks.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "Global Advisory Experts",
+   "site": "globaladvisoryexperts.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -110,6 +110,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "lecourriercauchois.fr",
+   "site": "lecourriercauchois.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Libnanews",
    "site": "libnanews.com",
    "n": 1,
@@ -128,8 +134,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Rigzone",
-   "site": "rigzone.com",
+   "outlet": "Offshore Engineer Magazine",
+   "site": "oedigital.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -164,8 +170,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Tasnim",
-   "site": "tasnimnews.ir",
+   "outlet": "Sustainability Online",
+   "site": "sustainabilityonline.net",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -184,6 +190,30 @@
   {
    "outlet": "TradingKey",
    "site": "tradingkey.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "UA.NEWS",
+   "site": "ua.news",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "UN News",
+   "site": "news.un.org",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "www.picardieweb.com",
+   "site": "picardieweb.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "هبة بريس",
+   "site": "fr.hibapress.com",
    "n": 1,
    "first_seen": "2026-11-29"
   }
