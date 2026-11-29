@@ -101,6 +101,8 @@
   if (beta) R.sitemap = { page: 'sitemap' };   // the page is added by js/beta-shell.js
   if (beta) R.infographics = { page: 'infographics' };   // the page is added by js/beta-shell.js
   if (beta) R.home = { page: 'pkhome' };   // the beta home, added by js/beta-home.js
+  // the entry page of each section (js/beta-entry.js)
+  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' } });
   // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
   const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 

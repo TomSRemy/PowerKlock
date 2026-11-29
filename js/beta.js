@@ -44,6 +44,8 @@
     else { const sc = document.createElement('script'); sc.src = 'js/beta-shell.js'; document.body.appendChild(sc); }
     if (document.readyState === 'loading') document.write('<script src="js/beta-home.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-home.js'; document.body.appendChild(sc); }
+    if (document.readyState === 'loading') document.write('<script src="js/beta-entry.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-entry.js'; document.body.appendChild(sc); }
   }
 
   const $ = id => document.getElementById(id);
@@ -167,10 +169,10 @@
       '<span class="pkb-c2d now" style="' + pc(pts[pts.length - 1][0], pts[pts.length - 1][1]) + '"></span></div>' +
       '<div class="pkb-c2x"><span>' + dm(dates[0]) + '</span>' + (avg != null ? '<span>- - ' + T('moyenne ', 'average ') + nf(avg, dec) + '</span>' : '') + '<span>' + dm(dates[dates.length - 1]) + '</span></div></div>';
   }
-  function bars2(vals, MON, nf) {
+  function bars2(vals, MON, nf, full) {
     if (!vals.length) return ''; const hi = Math.max(...vals) || 1;
     return '<div class="pkb-c2"><div class="pkb-b2">' + vals.map((x, i) => '<span' + (i === vals.length - 1 ? ' class="l"' : '') + '><em>' + (x === hi ? nf(x, 0) : '') + '</em><s style="height:' +
-      Math.max(2, x / hi * 100).toFixed(1) + '%"></s><i>' + MON[i].slice(0, 1).toUpperCase() + '</i></span>').join('') + '</div></div>';
+      Math.max(2, x / hi * 100).toFixed(1) + '%"></s><i>' + (full ? MON[i] : MON[i].slice(0, 1).toUpperCase()) + '</i></span>').join('') + '</div></div>';
   }
 
   // the chosen zone stands out in the charts of the page (thicker line, its own colour in the ranking)
@@ -295,6 +297,9 @@
     host.innerHTML = '<span>' + T('Écart avec ', 'Gap with ') + art(b) + ', Cal ' + y1.slice(2) + ' (' + dd(last) + ')' + T(' : ', ': ') + nm(a) + ' <b>' + pv(ma.get(last)) + '</b> · ' + nm(b) + ' <b>' + pv(mb.get(last)) + '</b> · ' + T('écart ', 'gap ') +
       '<b>' + nf(g, 1) + ' €/MWh</b>' + moved + '.' + (a === 'UK' ? T(' · Royaume-Uni en £/MWh', ' · UK in £/MWh') : '') + '</span>';
   }
+
+  // shared with the other sections' entry pages (js/beta-entry.js)
+  window.PKBeta.ui = { chart2: (...a) => chart2(...a), bars2: (...a) => bars2(...a), fuelDiagram: h => fuelDiagram(h), zone: () => elecZone() };
 
   async function fillTiles(host, live) {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);

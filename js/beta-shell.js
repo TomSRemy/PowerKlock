@@ -54,6 +54,7 @@
       ] },
     { id: 'fuels', fr: 'Gaz & CO₂', en: 'Gas & CO₂', lfr: 'Gaz, carbone, pétrole', len: 'Gas, carbon & oil', icon: svg('<path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 8 8.5 9 6c1 2 2 3 3 3.5C12 7 12 5 12 3z"/>'),
       dfr: 'Gaz, quotas de CO₂, charbon et pétrole, au comptant et à terme, et la marge des centrales.', den: 'Gas, CO₂ allowances, coal and oil, spot and forward, and power plants’ margins.', items: [
+        P('fuels/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         G('Spot', 'Spot', [
           P('markets/fuels', 'Prix spot', 'Spot prices', 'ana', 'Gaz TTF, quotas EUA, charbon et pétrole : niveaux du jour et historique.', 'TTF gas, EUA allowances, coal and oil: today’s levels and history.'),
         ]),
@@ -64,6 +65,7 @@
       ] },
     { id: 'ren', fr: 'ENR & PPA', en: 'RES & PPA', lfr: 'Renouvelables & PPA', len: 'Renewables & PPA', icon: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
       dfr: 'Ce que vaut la production renouvelable : prix PPA, capture, M0, garanties d’origine.', den: 'What renewable output is worth: PPA price, capture, M0, guarantees of origin.', items: [
+        P('renewables/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         P('tools/ppa', 'Pricer PPA', 'PPA pricer', 'tool', 'Le prix d’un PPA solaire ou éolien français, avec ses méthodes comparées et leur erreur mesurée.', 'The price of a French solar or wind PPA, with its methods compared and their measured error.'),
         G('Capture & M0', 'Capture & M0', [
           P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison européenne.', 'Solar and wind capture rates, cannibalisation, forward capture, European comparison.'),
@@ -81,6 +83,7 @@
       ] },
     { id: 'flex', fr: 'Flexibilité', en: 'Flexibility', lfr: 'Flexibilité & BESS', len: 'Flexibility & BESS', icon: svg('<rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M11.5 9.2 9 12.3h3.6L10 15"/>'),
       dfr: 'Ce que vaut la flexibilité : batteries, réserves, prix négatifs, spreads, écarts.', den: 'What flexibility is worth: batteries, reserves, negative prices, spreads, imbalance.', items: [
+        P('flex/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus, mécanisme de capacité, indice BESS.', 'Battery revenues: Europe, day-ahead value, reserves, revenue streams, capacity mechanism, BESS index.'),
         X('tools/bess-index', 'Indice BESS', 'BESS index', '', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
         P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
@@ -89,6 +92,7 @@
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, météo : les fondamentaux physiques.', den: 'Generation, demand, flows, weather: the physical fundamentals.', items: [
+        P('system/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         P('system/france', 'Système France', 'France system', 'ana', 'Le système électrique français du jour : production, consommation, échanges, puis l’historique.', 'The French power system of the day: generation, demand, flows, then history.'),
         G('Production', 'Generation', [
           P('system/map', 'Carte d’Europe', 'Europe map', 'ana', 'Prix, production et échanges de chaque zone sur la carte, heure par heure.', 'Price, generation and flows of every zone on the map, hour by hour.'),
@@ -110,6 +114,7 @@
       ] },
     { id: 'analysis', fr: 'Analyse', en: 'Analysis', icon: svg('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
       dfr: 'Comprendre ce qui s’est passé : moteurs du prix, lecture croisée, bilan de l’année, journée rejouée, séries comparées.', den: 'Understand what happened: price drivers, cross reading, yearly review, replayed day, compared series.', items: [
+        P('analysis/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         G('Comprendre le prix', 'Understand the price', [
           P('markets/drivers', 'Ce qui fait le prix', 'What drives the price', 'ana', 'Des fondamentaux aux échéances : ce qui a fait bouger le prix sur la période choisie.', 'From fundamentals to maturities: what moved the price over the chosen period.'),
           P('intel/analysis', 'Analyse de marché', 'Market analysis', 'ana', 'Prix, production, échanges et météo sur un même axe de temps, avec les moments clés de la période.', 'Prices, generation, flows and weather on one time axis, with the key moments of the period.'),
@@ -179,7 +184,7 @@
     'status': ['methodology', 'api'], 'methodology': ['status', 'api'], 'api': ['status', 'methodology'], 'about': ['methodology', 'status'],
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
-  const ROOT = { 'home': 'pkhome', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
+  const ROOT = { 'home': 'pkhome', 'fuels/overview': 'pkb-fuels', 'renewables/overview': 'pkb-ren', 'flex/overview': 'pkb-flex', 'system/overview': 'pkb-sys', 'analysis/overview': 'pkb-ana', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
     'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward',
     'markets/fuels': 'eua', 'markets/fuels/forwards': 'euafwd', 'markets/fuels/spreads': 'spark', 'markets/go': 'goprices', 'markets/bess': 'bess',
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
@@ -239,6 +244,9 @@
     const collapsed = nav.classList.contains('collapsed') && window.innerWidth > 768;
     // collapsed: a second click on the open section closes its panel
     showSec(b.dataset.sec, collapsed ? !(nav.classList.contains('pkb-fly') && shownSec === b.dataset.sec) : false);
+    // (owner, 30 Nov. 2026) a section opens on its entry page, its first page; a page of that section already open stays
+    const sec = IA.find(x => x.id === b.dataset.sec), cur = (location.hash.match(/^#([a-z0-9/-]+)/) || [])[1];
+    if (sec && !collapsed && !(cur && secOf[cur] === sec)) { const first = pagesOf(sec)[0]; if (first) location.hash = '#' + first.r; }
   });
   document.addEventListener('click', e => { if (nav.classList.contains('pkb-fly') && (!nav.contains(e.target) || e.target.closest('a[data-route]'))) nav.classList.remove('pkb-fly'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('pkb-fly'); });
