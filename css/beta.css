@@ -433,3 +433,9 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-fx-n b { color: var(--text2); }
 @media (max-width: 1100px) { .pkb-fx-f { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); } .pkb-fx-f > .pkb-fx-o:nth-child(4), .pkb-fx-f > .pkb-fx-o:nth-child(8) { grid-column: 1 / -1; min-height: 0; } }
 @media (max-width: 560px) { .pkb-fx-f { grid-template-columns: 1fr; } .pkb-fx-o { min-height: 0; } }
+
+.pkb-fx-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 30px; padding: 14px 18px; border: 1px solid var(--border); border-left: 3px solid #F4A261; border-radius: 8px; background: var(--bg3); font-size: 14px; line-height: 1.55; color: var(--text2); }
+.pkb-fx-line b { color: var(--text); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.pkb-fx-line b.pkb-dn { color: #14D3A9; } .pkb-fx-line b.pkb-up { color: #ED6965; }
+.pkb-fx-line a { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; text-decoration: none; }
+.pkb-fx-ic { font-size: 16px; }

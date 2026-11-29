@@ -113,17 +113,15 @@
     const negBox = document.createElement('div'); negBox.className = 'chart-container fuel-card';
     negBox.innerHTML = '<div class="fuel-card-head"><div><div class="table-title">' + T('Heures à prix négatif par zone · 12 derniers mois', 'Negative-price hours by zone · last 12 months') +
       '</div><div class="fuel-card-sub">' + T('Classement des zones européennes', 'European zones, ranked') + '</div></div><span class="source-badge">ENTSO-E</span></div><div style="position:relative;height:300px"><canvas id="pkb-neg-rank"></canvas></div>';
-    // context: the fuels in one compact block, then the neighbouring sections
-    const ctxLinks = document.createElement('div'); ctxLinks.className = 'pkb-os-links';
-    ctxLinks.innerHTML = '<a href="#markets/fuels" data-route="markets/fuels">' + T('Gaz & CO₂', 'Gas & CO₂') + ' →</a><a href="#markets/drivers" data-route="markets/drivers">' + T('Ce qui fait le prix', 'What drives the price') + ' →</a>';
-    const ctxBox = document.createElement('div'); ctxBox.className = 'pkb-fx'; ctxBox.id = 'pkb-fx';
+    // the fuel-to-price diagram belongs to Gas & CO₂ (owner, 30 Nov.): here, one sentence that leads there
+    const ctxBox = document.createElement('div'); ctxBox.className = 'pkb-fx-line'; ctxBox.id = 'pkb-fx';
     fuels.style.display = 'none';   // its six figures are in the diagram
  fuelsL.style.display = 'none'; [snapL, intraL, anomL].forEach(l => l.classList.add('pkb-sub'));
     [bar, read, subL, tiles,
       sec('pkb-os-da', 'da', 'Day-ahead', 'markets/spot', T('Toute la page Day-ahead', 'The whole Day-ahead page'), [snapL, kpi, intraL, intra, heatCol, anomL, anom].filter(Boolean)),
       sec('pkb-os-neg', 'neg', T('Prix négatifs', 'Negative prices'), 'markets/spot/negative', T('Toute la page Prix négatifs', 'The whole Negative prices page'), [negBox]),
       sec('pkb-os-fwd', 'fwd', T('Terme', 'Forwards'), 'markets/forwards', T('Toute la page Électricité forwards', 'The whole Power forwards page'), [fwdCol].filter(Boolean)),
-      sec('pkb-os-ctx', null, T('Du combustible au prix', 'From fuel to price'), 'markets/fuels/spreads', T('Spark & dark spreads', 'Spark & dark spreads'), [ctxBox, fuels, ctxLinks]),
+      ctxBox, fuels,
     ].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
     // the anomalies show only when there are some
@@ -189,6 +187,7 @@
   // conventions (js/commodities.js: CCGT 49.13 %, 0.202 tCO2/MWh_th; coal 36 %, 6.978 MWh_th/t, 0.341 tCO2/MWh_th),
   // so the margins are the clean spark and clean dark of the Spreads page.
   async function fuelDiagram(host) {
+    const line = host.classList.contains('pkb-fx-line');
     if (!window.PKC) return; await PKC.ready;
     const Z = elecZone();
     const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -212,6 +211,13 @@
         box(spotName, nf(spot), '€/MWh', T('prix du jour', 'today’s price'), 'spot') + op('=') +
         box(marginName, sg(mg), '€/MWh', mg == null ? '' : mg >= 0 ? T('la centrale gagne à produire', 'the plant earns by running') : T('la centrale perd à produire', 'the plant loses by running'), 'mg ' + (mg != null && mg < 0 ? 'neg' : 'pos')) + '</div></div>';
     };
+    if (line) {
+      const mg = spotG != null && gT != null ? spotG - gT : null;
+      host.innerHTML = '<span>' + T('Une centrale au gaz coûte ', 'A gas-fired plant costs ') + '<b>' + nf(gT) + ' €/MWh</b>' + T(' à faire tourner aujourd’hui (gaz et CO₂) ; le spot ', ' to run today (gas and CO₂); the spot in ') +
+        Z.name + T(' est à ', ' is at ') + '<b>' + nf(spotG) + ' €/MWh</b>' + (mg != null ? T(', soit une marge de ', ', a margin of ') + '<b class="' + (mg >= 0 ? 'pkb-dn' : 'pkb-up') + '">' + sg(mg) + ' €/MWh</b>' : '') + '.</span>' +
+        '<a href="#markets/fuels/spreads" data-route="markets/fuels/spreads">' + T('Spark & dark spreads', 'Spark & dark spreads') + ' →</a>';
+      return;
+    }
     const ag = L('agsi');
     host.innerHTML =
       row(T('Centrale au gaz', 'Gas-fired plant'), 'TTF', nf(r.ttf, 2), '€/MWh', pct(L('ttf')), T('rendement ', 'efficiency ') + nf(F.gasEff * 100) + ' %', gF, nf(F.gasCO2, 2) + T(' t de CO₂ par MWh', ' t CO₂ per MWh'), gC, gT,
