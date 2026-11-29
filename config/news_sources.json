@@ -585,6 +585,30 @@
       ]
     },
     {
+      "q": "\"heures à prix négatifs\" producteurs OR arrêt",
+      "tags": [
+        "regulation",
+        "renewables",
+        "fr"
+      ]
+    },
+    {
+      "q": "\"prix négatifs\" \"complément de rémunération\" OR \"obligation d'achat\"",
+      "tags": [
+        "regulation",
+        "renewables",
+        "fr"
+      ]
+    },
+    {
+      "q": "\"prix négatifs\" modulation OR écrêtement éolien OR solaire",
+      "tags": [
+        "renewables",
+        "markets",
+        "fr"
+      ]
+    },
+    {
       "q": "RTE électricité réseau",
       "tags": [
         "fr",

@@ -57,8 +57,50 @@ const TOPIC_WORDS = { support: 'soutien renouvelables complement remuneration ob
 
 // the site's content as passages: [{title, text, source, date, link, kind, topics}]
 export const NOAI_SOURCE = /^AleaSoft\b/i;
-export function passages(news, cons, letter, digest, keepNoai = false) {
-  const out = [];
+// the site's own figures as passages (the owner, 29 Nov. 2026: « recherche pas que sur les articles, sur les data aussi »):
+// negative hours, spot averages and the M0 of the contract for difference, computed here from the site's data files
+// (data/history/summary_fr.json: ENTSO-E day-ahead by delivery day, Paris time; data/m0.json: CRE method), each with
+// the page that shows it. Hours are strictly below 0 €, in quarter-hours since October 2025.
+const fr1 = (v, d = 1) => (v == null || isNaN(v) ? '–' : Number(v).toFixed(d).replace('.', ','));
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const monthFr = ym => `${MOIS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+export function dataPassages(summary, m0, site = 'https://www.powerklock.com') {
+  const out = [], rows = ((summary && summary.zones && summary.zones.FR) || []).filter(r => r && r.d && r.avg != null);
+  if (rows.length > 400) {
+    const last = rows[rows.length - 1], D = last.d, Y = D.slice(0, 4), Y1 = String(+Y - 1), md = D.slice(5), M = D.slice(0, 7);
+    const sum = (a, f) => a.reduce((s, r) => s + (r[f] || 0), 0), mean = a => a.length ? sum(a, 'avg') / a.length : null;
+    const ytd = rows.filter(r => r.d.startsWith(Y)), ly = rows.filter(r => r.d.startsWith(Y1) && r.d.slice(5) <= md), lyAll = rows.filter(r => r.d.startsWith(Y1));
+    const prevM = (() => { const d = new Date(Date.UTC(+Y, +D.slice(5, 7) - 2, 15)); return d.toISOString().slice(0, 7); })();
+    const mtd = rows.filter(r => r.d.startsWith(M)), pm = rows.filter(r => r.d.startsWith(prevM));
+    const byYear = {}; rows.forEach(r => { const y = r.d.slice(0, 4); byYear[y] = (byYear[y] || 0) + (r.negH || 0); });
+    const rec = Object.entries(byYear).filter(([y]) => y !== Y).sort((a, b) => b[1] - a[1])[0];
+    const lastNeg = [...rows].reverse().find(r => r.negH > 0), days = a => a.filter(r => r.negH > 0).length;
+    out.push({ title: 'Heures à prix négatifs en France : les chiffres PowerKlock', kind: 'données PowerKlock', source: 'PowerKlock · ENTSO-E', date: D, link: site + '/#markets/spot/negative', topics: ['support', 'markets'],
+      text: `Prix spot day-ahead France strictement sous 0 €/MWh (heures négatives, prix négatifs). ${Y} au ${D} : ${fr1(sum(ytd, 'negH'))} h sur ${days(ytd)} jours, ` +
+        `contre ${fr1(sum(ly, 'negH'))} h à la même date en ${Y1} (${fr1(sum(lyAll, 'negH'))} h sur toute l’année ${Y1}). ` +
+        `${monthFr(M)} : ${fr1(sum(mtd, 'negH'))} h ; ${monthFr(prevM)} : ${fr1(sum(pm, 'negH'))} h. ` +
+        (rec ? `Année record avant ${Y} : ${rec[0]} (${fr1(rec[1], 0)} h). ` : '') +
+        (lastNeg ? `Dernier jour avec des prix négatifs : ${lastNeg.d} (${fr1(lastNeg.negH)} h, minimum ${fr1(lastNeg.min, 2)} €/MWh).` : '') });
+    const w7 = rows.slice(-7);
+    out.push({ title: 'Prix spot France : moyennes récentes (PowerKlock)', kind: 'données PowerKlock', source: 'PowerKlock · ENTSO-E', date: D, link: site + '/#markets/spot', topics: ['markets'],
+      text: `Prix spot day-ahead France (base, moyenne des jours de livraison). Dernier jour ${D} : ${fr1(last.avg)} €/MWh (pointe ${fr1(last.peakAvg)}, min ${fr1(last.min)}, max ${fr1(last.max)}). ` +
+        `7 derniers jours : ${fr1(mean(w7))} €/MWh. ${monthFr(M)} à date : ${fr1(mean(mtd))} €/MWh ; ${monthFr(prevM)} : ${fr1(mean(pm))} €/MWh. ` +
+        `${Y} à date : ${fr1(mean(ytd))} €/MWh, contre ${fr1(mean(ly))} €/MWh à la même date en ${Y1}.` });
+  }
+  const ms = ((m0 && m0.months) || []).filter(m => m.complete !== false && m.solarM0 != null);
+  if (ms.length) {
+    const L = ms[ms.length - 1], T = ms.slice(-12);
+    out.push({ title: 'M0 du complément de rémunération : solaire et éolien (PowerKlock)', kind: 'données PowerKlock', source: 'PowerKlock · méthode CRE', date: L.month, link: site + '/#renewables/m0', topics: ['support', 'renewables'],
+      text: `Prix de marché de référence M0 (complément de rémunération, prix capturé), ${monthFr(L.month)} : solaire ${fr1(L.solarM0, 2)} €/MWh (${fr1(L.solarRatio * 100, 0)} % du spot moyen), ` +
+        `éolien ${fr1(L.windM0, 2)} €/MWh (${fr1(L.windRatio * 100, 0)} %), spot moyen ${fr1(L.base, 2)} €/MWh. ` +
+        (L.solarNegShare != null ? `Part de la production solaire aux heures à prix négatifs : ${fr1(L.solarNegShare * 100)} % ; éolien ${fr1(L.windNegShare * 100)} %. ` : '') +
+        `12 derniers mois, M0 solaire : ${T.map(m => `${m.month.slice(5)}/${m.month.slice(2, 4)} ${fr1(m.solarM0, 0)}`).join(', ')} €/MWh.` });
+  }
+  return out;
+}
+
+export function passages(news, cons, letter, digest, keepNoai = false, extra = []) {
+  const out = [...extra];
   // an outlet that refuses AI use in its robots.txt (AleaSoft: item marked noai) is never given to a model: left out, or
   // (keepNoai, Ask's search) kept with noai so it shows as a plain link beside the answer
   for (const i of ((news && news.items) || []).filter(i => keepNoai || (!i.noai && !NOAI_SOURCE.test(i.source || '')))) {
@@ -321,7 +363,7 @@ export default {
     try { q = String((await req.json()).q || '').trim().slice(0, 300); } catch { /* empty question */ }
     if (q.length < 3) return reply(req, { error: 'empty' }, 400);
     const site = env.SITE || 'https://www.powerklock.com';
-    const [news, cons, letter, digest] = await Promise.all(['news.json', 'consultations.json', 'newsletter.json', 'market_digest.json'].map(f => json(`${site}/data/${f}`).catch(() => null)));
+    const [news, cons, letter, digest, summary, m0] = await Promise.all(['news.json', 'consultations.json', 'newsletter.json', 'market_digest.json', 'history/summary_fr.json', 'm0.json'].map(f => json(`${site}/data/${f}`).catch(() => null)));
     // the whole archive (news.article, the search engine of News › Archives): the articles that hold any of the
     // question's words, ranked here with the rest of the site's content
     // 1. the model reads the question: terms (French and English), span, kind of content, summary or not
@@ -340,7 +382,7 @@ export default {
     } catch { /* the files alone */ }
     const seen = new Set(((news && news.items) || []).map(i => i.link));
     const all = { items: ((news && news.items) || []).concat(archive.filter(i => !seen.has(i.link))) };
-    const docs = passages(all, cons, letter, digest, true);
+    const docs = passages(all, cons, letter, digest, true, dataPassages(summary, m0, site));
     // 2. the passages the model's plan points to, else those holding the question's own words
     let hits = plan ? planSearch(plan, docs, plan.summary ? 25 : 10) : [];
     if (!hits.length) hits = search(q, docs);

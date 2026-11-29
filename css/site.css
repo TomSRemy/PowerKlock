@@ -4719,7 +4719,7 @@ html[data-theme="light"] .pkd-auth-logo { content: url(../assets/logo-header-lig
   .pk-gate-up, .pk-gate-go { font-size: 13px; padding: 9px 12px; }
 }
 @media (max-width: 420px) { .pk-gate-up, .pk-gate-go { padding: 8px 11px; font-size: 13px; } .pk-gate-in img { height: 18px; } }
-.pkd-del { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
+details.pkd-del { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); }
 .pkd-del summary { cursor: pointer; font-size: 13px; color: var(--text3); }
 .pkd-del summary:hover { color: #f87171; }
 .pkd-del-go { margin-top: 4px; padding: 9px 14px; border-radius: 8px; border: 1px solid #f87171; background: transparent; color: #f87171; font: 600 13.5px 'Inter', sans-serif; cursor: pointer; }
@@ -5100,3 +5100,21 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
 .nf-row-m .nf-pills { flex-wrap: nowrap; margin-left: auto; }   /* the subjects on the right, as in Top stories */
 .nf-row-src { flex: 1 1 auto; }   /* takes the room left, so the subjects and votes sit on the right */
 @media (max-width: 700px) { .nf-row-t { font-size: 15.5px; } .nf-row-s { font-size: 13.5px; } .nf-row-m .news-vote { display: none; } }
+/* touch screens: a widget's buttons sit beside its title, not over it (the owner, 29 Nov. 2026: on a phone they
+   covered the subtitle and the last one went to a second line) */
+@media (hover: none) { .pkd-actions { position: static; flex: none; flex-wrap: nowrap; margin-left: auto; padding-left: 0; background: none; } .pkd-titles { flex: 1; } }
+
+
+/* iPhone (the owner, 29 Nov. 2026: « tu ne prends pas en compte le bandeau en haut de l'iPhone »): the page is drawn
+   under the status bar (viewport-fit=cover, black-translucent), so the top bar, the Ask panel and the dialogs start
+   below it; env(safe-area-inset-top) is 0 on other screens */
+.topbar { top: calc(var(--ticker-h) + env(safe-area-inset-top, 0px)); }
+.ticker { top: env(safe-area-inset-top, 0px); }
+.layout { padding-top: calc(var(--ticker-h) + var(--topbar-h) + env(safe-area-inset-top, 0px)); }
+.ask-drawer { padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+#pkd-modal, .ob-ov { padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+.nh-panel { padding-top: calc(22px + env(safe-area-inset-top, 0px)); }
+/* no sideways scrolling of a page (the owner, 29 Nov. 2026: « dans Dashboard je peux scroller vers la droite sans fin »):
+   wide tables and charts scroll in their own box */
+.main, .pa-main { overflow-x: hidden; }
+@media (max-width: 768px) { .sidebar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); } }
