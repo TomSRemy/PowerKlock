@@ -548,8 +548,8 @@ async function renderNewsUne() {
     <div class="news-une-t"><span class="news-une-k">${pinItem && lead.link === pinItem.link ? _newsT('À la une · choisi par la rédaction', 'Lead story · editor’s pick') : _newsT('À la une', 'Lead story')} ${th(lead.tags)}</span>
       <h2>${a(lead.link, lead.title)}</h2>
       ${_newsKeep(lead, en) ? `<p class="nl-ret"><b>${_newsT('À retenir.', 'Takeaway.')}</b> ${_newsEsc(_newsKeep(lead, en))}</p>` : ''}
-      <span class="nl-src">${(lead.sources || []).slice(0, 3).map(_newsEsc).join(' · ')}${_newsAdmin ? ' · ' + _newsPinBtn({ link: lead.link }) : ''}</span>${_newsFree(byLink(lead.link))}</div></article>
-    <div class="news-une-more">${others.map(o => `<article>${th(o.tags)}<h3>${a(o.link, o.title)}</h3><span class="nl-src">${_newsEsc((o.sources || [o.source]).slice(0, 2).join(' · '))}</span>${_newsFree(byLink(o.link))}</article>`).join('')}</div>`;
+      <span class="nl-src">${_newsSrcList(lead.sources, null, 3)}${_newsAdmin ? ' · ' + _newsPinBtn({ link: lead.link }) : ''}</span>${_newsFree(byLink(lead.link))}</div></article>
+    <div class="news-une-more">${others.map(o => `<article>${th(o.tags)}<h3>${a(o.link, o.title)}</h3><span class="nl-src">${_newsSrcList(o.sources || [o.source], null, 2)}</span>${_newsFree(byLink(o.link))}</article>`).join('')}</div>`;
   const dg = document.getElementById('hs-news-digest'); if (dg) dg.hidden = true;     // the lead replaces « L'essentiel » on top of the feed
   const mk = document.getElementById('news-mk'), mkBox = document.getElementById('news-side-mk');
   if (mk && (E.markets || []).length) { mkBox.hidden = false;
@@ -803,6 +803,13 @@ function _newsTrust(item) {
   if (t === 'association') return `<span class="news-trust asso" title="${_newsT('Association, ONG, think tank ou fédération professionnelle : parle pour ses membres ou une cause.', 'Association, NGO, think tank or trade body: speaks for its members or a cause.')}">${_newsT('association', 'association')}</span>`;
   if (t === 'unverified') return `<span class="news-trust unv" title="${_newsT('Source non vérifiée (republication, site commercial ou inconnu) : à recouper. Non lue par l’IA.', 'Unverified source (republished, commercial or unknown site): cross-check. Not read by the AI.')}">${_newsT('non vérifiée', 'unverified')}</span>`;
   return '';
+}
+// the outlets of a story (the newsletter and the digest give names only), each with its badge: the level is read from
+// the feed's articles (data/news.json), by outlet name; the app passes its own copy of the feed
+function _newsSrcList(names, items, max) {
+  const lv = {};
+  (items || (typeof newsData !== 'undefined' ? newsData : []) || []).forEach(i => { if (i && i.source && i.trust && !lv[i.source]) lv[i.source] = i.trust; });
+  return (names || []).filter(Boolean).slice(0, max || 3).map(n => _newsEsc(n) + _newsTrust({ trust: lv[n] })).join(' · ');
 }
 let _newsPosts = [];
 // the words of a post's address, as its title when LinkedIn gave no text (« point-marche-hebdo » → « Point marche hebdo »)

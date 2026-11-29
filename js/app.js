@@ -218,13 +218,14 @@
       `<button type="button" class="pa-ask" id="pa-ask"><span>${PK.askIcon ? PK.askIcon(15) + ' ' : ''}${T('Posez une question à PowerKlock…', 'Ask PowerKlock a question…')}</span>${left != null ? `<span class="pa-left">${left} / 30</span>` : ''}</button>`,
       `<div class="pa-seg">${[['une', T('À la une', 'Top')], ['live', T('En continu', 'Live')], ['off', T('Textes officiels', 'Official texts')], ['posts', T('Posts LinkedIn', 'LinkedIn posts')]].map(([k, l]) => `<button type="button" data-nv="${k}" class="${k === nv ? 'on' : ''}">${l}</button>`).join('')}</div>`];
     const a = (u, t) => `<a href="${esc(/^https?:\/\//.test(u || '') ? u : '#')}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+    const SRC = (names, n) => typeof _newsSrcList === 'function' ? _newsSrcList(names, items, n) : esc((names || []).slice(0, n).join(' · '));   // with the source badges (News)
     const when = d => { const h = (Date.now() - new Date(d)) / 36e5; return h < 1 ? T('à l’instant', 'just now') : h < 24 ? T('il y a ' + Math.round(h) + ' h', Math.round(h) + ' h ago') : dayName(String(d).slice(0, 10)); };
     if (nv === 'une') {
       const S = (mine && mine.stories) || [], L = S[0];
-      if (L) out.push(`<article class="pa-card pa-lead"><div class="pa-th">${T('À la une', 'Lead story')}</div><h3>${a(L.link, L.title)}</h3>${typeof _newsKeep === 'function' && _newsKeep(L, en()) ? `<p><b>${T('À retenir.', 'Takeaway.')}</b> ${esc(_newsKeep(L, en()))}</p>` : ''}<div class="pa-src">${esc((L.sources || []).slice(0, 3).join(' · '))}</div></article>`);
+      if (L) out.push(`<article class="pa-card pa-lead"><div class="pa-th">${T('À la une', 'Lead story')}</div><h3>${a(L.link, L.title)}</h3>${typeof _newsKeep === 'function' && _newsKeep(L, en()) ? `<p><b>${T('À retenir.', 'Takeaway.')}</b> ${esc(_newsKeep(L, en()))}</p>` : ''}<div class="pa-src">${SRC(L.sources, 3)}</div></article>`);
       const D = (dg && dg.daily && dg.daily.items) || [];
-      if (D.length) out.push(sec(T('L’essentiel du jour', 'Today’s essentials'), `<ol class="pa-ol">${D.map(x => `<li>${a(x.link, (en() && x.text_en) || x.text || x.title)}<small>${esc((x.sources || []).slice(0, 2).join(' · '))}</small></li>`).join('')}</ol>`));
-      if (S.length > 1) out.push(sec(T('Vos sujets', 'Your subjects'), `<div class="pa-feed">${S.slice(1).map(x => `<div>${a(x.link, x.title)}<small>${esc((x.sources || []).slice(0, 2).join(' · '))}</small></div>`).join('')}</div>`));
+      if (D.length) out.push(sec(T('L’essentiel du jour', 'Today’s essentials'), `<ol class="pa-ol">${D.map(x => `<li>${a(x.link, (en() && x.text_en) || x.text || x.title)}<small>${SRC(x.sources, 2)}</small></li>`).join('')}</ol>`));
+      if (S.length > 1) out.push(sec(T('Vos sujets', 'Your subjects'), `<div class="pa-feed">${S.slice(1).map(x => `<div>${a(x.link, x.title)}<small>${SRC(x.sources, 2)}</small></div>`).join('')}</div>`));
     } else if (nv === 'posts') {
       // the team's LinkedIn posts (public.news_post, as News › LinkedIn posts): link, author, note; a post shared from
       // LinkedIn to PowerKlock (share sheet) lands in the form below
@@ -234,7 +235,7 @@
       out.push(P.length ? `<div class="pa-feed">${P.map(x => `<div>${a(x.url, x.author || (typeof _newsAuthorOf === 'function' ? _newsAuthorOf(x.url) : '') || 'LinkedIn')}${typeof _newsPostTitle === 'function' && _newsPostTitle(x.url) ? `<p class="pa-pt">${esc(_newsPostTitle(x.url))}</p>` : ''}${x.note ? `<p class="pa-pn">${esc(x.note)}</p>` : ''}${x.image ? `<img class="pa-pimg" src="${esc(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${x.description ? `<p class="pa-pd">${esc(x.description)}</p>` : ''}<small>${esc(when(x.created_at))}</small></div>`).join('')}</div>` : `<p class="pa-note">${T('Aucun post pour l’instant.', 'No post yet.')}</p>`);
     } else {
       const off = nv === 'off', L = items.filter(i => off ? (i.tags || []).includes('official') : !(i.tags || []).includes('official') && !(i.tags || []).includes('research')).sort((p, q) => String(q.date).localeCompare(String(p.date))).slice(0, 40);
-      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${esc(i.source)} · ${esc(when(i.date))}</small></div>`).join('')}</div>` : `<p class="pa-note">${T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
+      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${esc(i.source)}${typeof _newsTrust === 'function' ? _newsTrust(i) : ''} · ${esc(when(i.date))}</small></div>`).join('')}</div>` : `<p class="pa-note">${T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
     }
     out.push(full('#intel/news', T('Toute la Veille', 'All the News')));
     return out.join('');
