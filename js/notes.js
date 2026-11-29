@@ -106,6 +106,8 @@
       s[el.id] = el.tagName === 'SELECT' ? (el.selectedOptions[0] ? txt(el.selectedOptions[0]) : el.value) : el.type === 'checkbox' || el.type === 'radio' ? el.checked : el.value;
     });
     if (pg) s._page = pg.id.replace(/^page-/, '');
+    // the same addresses serve the current site and the beta: a note says which one it was written on
+    if (window.PKBeta && PKBeta.on) s.beta = 'on';
     return s;
   }
 
