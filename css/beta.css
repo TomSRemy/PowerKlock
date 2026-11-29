@@ -353,3 +353,31 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-spk polyline { fill: none; stroke: #FFD166; stroke-width: 1.6; stroke-linejoin: round; }
 .pkb-spk polygon { fill: rgba(255,209,102,.10); stroke: none; }
 .pkb-spd { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #FFD166; box-shadow: 0 0 0 3px rgba(255,209,102,.22); }
+
+/* Électricité entry tiles in the site's first style (green cards, icons): A = figures that place today, B = a chart with its scale */
+.pkb-et .pkb-oc { display: flex; flex-direction: column; text-decoration: none !important; color: var(--text) !important; min-width: 0; }
+.pkb-oc-p { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 12px 0 4px; }
+.pkb-oc-p i { display: block; font: normal 11px 'JetBrains Mono', monospace; color: var(--text3); }
+.pkb-oc-p b { font: 700 22px 'JetBrains Mono', monospace; color: var(--text); }
+.pkb-oc-p u { text-decoration: none; margin-left: 5px; font: 11px 'JetBrains Mono', monospace; color: var(--text3); }
+.pkb-oc-ref { margin: 8px 0 10px; padding: 9px 11px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.6; color: var(--text2); }
+.pkb-oc-ref b { color: var(--text); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.pkb-oc .pr-overview-card-kpi-label { margin-top: auto; }
+.pkb-c2 { margin: 10px 0 8px; }
+.pkb-c2w { position: relative; height: 70px; margin: 18px 0 20px; }
+.pkb-c2w svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pkb-c2w polyline { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.pkb-c2w line.avg { stroke: var(--text3); stroke-width: 1; stroke-dasharray: 3 3; }
+.pkb-c2d { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--text2); }
+.pkb-c2d.now { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.pkb-c2t { position: absolute; transform: translate(-50%, -100%); margin-top: -5px; font: 600 10.5px 'JetBrains Mono', monospace; color: var(--text2); white-space: nowrap; }
+.pkb-c2t.lo { transform: translate(-50%, 0); margin-top: 5px; }
+.pkb-c2t.r { transform: translate(-100%, -100%); } .pkb-c2t.lo.r { transform: translate(-100%, 0); }
+.pkb-c2t.l { transform: translate(0, -100%); } .pkb-c2t.lo.l { transform: translate(0, 0); }
+.pkb-c2x { display: flex; justify-content: space-between; margin-top: 4px; font: 10px 'JetBrains Mono', monospace; color: var(--text3); }
+.pkb-b2 { display: flex; align-items: flex-end; gap: 4px; height: 84px; }
+.pkb-b2 span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.pkb-b2 s { display: block; width: 100%; border-radius: 2px 2px 0 0; background: rgba(20,211,169,.35); text-decoration: none; }
+.pkb-b2 span.l s { background: var(--accent); }
+.pkb-b2 em { font: normal 600 10px 'JetBrains Mono', monospace; color: var(--text2); min-height: 13px; }
+.pkb-b2 i { font: normal 10px 'JetBrains Mono', monospace; color: var(--text3); margin-top: 3px; }

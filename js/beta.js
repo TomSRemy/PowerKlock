@@ -98,19 +98,25 @@
     }, 5 * 60 * 1000);
   })();
 
-  // a small trend line in a tile: straight segments between the data points, the last one marked (no smoothing)
-  function spark(vals, kind) {
-    const v = vals.filter(x => x != null && !isNaN(x)); if (v.length < 2) return '';
-    const W = 300, H = 46, lo = Math.min(...v, kind === 'bar' ? 0 : Infinity), hi = Math.max(...v), r = hi - lo || 1;
-    const open = '<span class="pkb-spw"><svg class="pkb-spk" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
-    if (kind === 'bar') { const bw = W / vals.length;
-      return open + vals.map((x, i) => x == null ? '' : '<rect x="' + (i * bw + 2).toFixed(1) + '" y="' + (H - 1 - (x - lo) / r * (H - 4)).toFixed(1) + '" width="' + Math.max(1, bw - 4).toFixed(1) +
-        '" height="' + ((x - lo) / r * (H - 4) + 1).toFixed(1) + '" rx="1.5"' + (i === vals.length - 1 ? ' class="l"' : '') + '/>').join('') + '</svg></span>'; }
-    const pts = v.map((x, i) => [(i / (v.length - 1)) * W, H - 4 - (x - lo) / r * (H - 8)]), last = pts[pts.length - 1];
-    const line = pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
-    // the line and a light area under it; the last point is an HTML dot, so it stays round whatever the tile's width
-    return open + '<polygon points="0,' + H + ' ' + line + ' ' + W + ',' + H + '"/><polyline points="' + line + '" vector-effect="non-scaling-stroke"/></svg>' +
-      '<span class="pkb-spd" style="left:' + (last[0] / W * 100).toFixed(2) + '%;top:' + (last[1] / H * 100).toFixed(2) + '%"></span></span>';
+  // B: a small chart that can be read: its scale (high and low, labelled), its dates, the average dashed
+  function chart2(vals, dates, dm, nf, avg, dec = 1) {
+    const v = vals.filter(x => x != null); if (v.length < 2) return '';
+    const W = 300, H = 70, lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1, Y = x => 8 + (hi - x) / r * (H - 16);
+    const pts = vals.map((x, i) => [(i / (vals.length - 1)) * W, Y(x)]), line = pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+    const iH = vals.indexOf(hi), iL = vals.indexOf(lo), pc = (x, y) => 'left:' + (x / W * 100).toFixed(1) + '%;top:' + (y / H * 100).toFixed(1) + '%';
+    const al = i => i / (vals.length - 1) > .75 ? ' r' : i / (vals.length - 1) < .2 ? ' l' : '';
+    return '<div class="pkb-c2"><div class="pkb-c2w"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+      (avg != null ? '<line x1="0" x2="' + W + '" y1="' + Y(avg).toFixed(1) + '" y2="' + Y(avg).toFixed(1) + '" class="avg" vector-effect="non-scaling-stroke"/>' : '') +
+      '<polyline points="' + line + '" vector-effect="non-scaling-stroke"/></svg>' +
+      '<span class="pkb-c2d" style="' + pc(pts[iH][0], pts[iH][1]) + '"></span><span class="pkb-c2t hi' + al(iH) + '" style="' + pc(pts[iH][0], pts[iH][1]) + '">' + nf(hi, dec) + '</span>' +
+      '<span class="pkb-c2d" style="' + pc(pts[iL][0], pts[iL][1]) + '"></span><span class="pkb-c2t lo' + al(iL) + '" style="' + pc(pts[iL][0], pts[iL][1]) + '">' + nf(lo, dec) + '</span>' +
+      '<span class="pkb-c2d now" style="' + pc(pts[pts.length - 1][0], pts[pts.length - 1][1]) + '"></span></div>' +
+      '<div class="pkb-c2x"><span>' + dm(dates[0]) + '</span>' + (avg != null ? '<span>- - ' + T('moyenne ', 'average ') + nf(avg, dec) + '</span>' : '') + '<span>' + dm(dates[dates.length - 1]) + '</span></div></div>';
+  }
+  function bars2(vals, MON, nf) {
+    if (!vals.length) return ''; const hi = Math.max(...vals) || 1;
+    return '<div class="pkb-c2"><div class="pkb-b2">' + vals.map((x, i) => '<span' + (i === vals.length - 1 ? ' class="l"' : '') + '><em>' + (x === hi ? nf(x, 0) : '') + '</em><s style="height:' +
+      Math.max(2, x / hi * 100).toFixed(1) + '%"></s><i>' + MON[i].slice(0, 1).toUpperCase() + '</i></span>').join('') + '</div></div>';
   }
 
   async function fillTiles(host, live) {
@@ -137,22 +143,41 @@
     const fc = {}; ((fm && fm.forwardCurve) || []).forEach(c => { fc[c.tenor] = c; });
     const lab = c => c && c.contract ? c.contract.replace(/^FR\s+/, '').replace(/\s+base$/, '').replace(/^Cal(\d)/, 'Cal $1') : '';
     // the trends: 30 days of the French daily average, this year's negative hours month by month, 30 sessions of Cal+1
-    const spot30 = [].concat((monP && monP.zones && monP.zones.FR) || [], (mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0).slice(-30).map(x => x.avg);
     const negM = nz && nz[Y] && nz[Y].mh ? nz[Y].mh.slice(0, m).map(r => r.reduce((a, v) => a + (+v || 0), 0)) : [];
     const cy = chain && chain.FR && chain.FR.years && chain.FR.years[String(+Y + 1)], cal30 = cy ? cy.values.slice(-30) : [];
-    const tile = (route, k, pairs, sub, more, sp, spl, id) => '<a class="pkb-et-t" id="' + id + '" href="#' + route + '" data-route="' + route + '"><span class="kl">' + k + '</span><span class="p">' +
-      pairs.map(([i, v]) => '<span><i>' + i + '</i><b>' + v + '</b></span>').join('') + '</span>' + (sp ? '<span class="sp">' + sp + '<i>' + spl + '</i></span>' : '') + '<span class="s">' + sub + '</span><span class="lk">' + more + ' ›</span></a>';
-    host.dataset.tm = tm ? '1' : '0';
-    if (live && had === !!tm) return;   // nothing new: the tiles stay as they are
+    // the tiles in the site's first style (owner, 29 Nov.: the green cards with their icons). Two layouts to choose from,
+    // ?pkbt=a (a line of figures that places today) or ?pkbt=b (a small chart with its scale); A by default
+    const mode = /[?&]pkbt=b/.test(location.search) ? 'b' : 'a';
+    const ICO = { da: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', neg: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>', fwd: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' };
+    const tile = (id, route, ico, title, desc, pairs, ref, chart, sub, more) => '<a class="pr-overview-card pkb-oc" id="' + id + '" href="#' + route + '" data-route="' + route + '">' +
+      '<div class="pr-overview-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cat-power)" stroke-width="2">' + ICO[ico] + '</svg>' + title + '</div>' +
+      '<div class="pr-overview-card-desc">' + desc + '</div><div class="pkb-oc-p">' + pairs.map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '') + '</span>').join('') + '</div>' +
+      (mode === 'a' ? '<div class="pkb-oc-ref">' + ref + '</div>' : chart) + '<div class="pr-overview-card-kpi-label">' + sub + '</div><div class="pr-overview-card-link">' + more + ' →</div></a>';
+    // the figures that place today
+    const s30 = [].concat((monP && monP.zones && monP.zones.FR) || [], (mon && mon.zones && mon.zones.FR) || []).filter(x => x.d <= d0).slice(-30);
+    const sv = s30.map(x => x.avg), sMin = Math.min(...sv), sMax = Math.max(...sv), sAvg = sv.reduce((a, v) => a + v, 0) / (sv.length || 1);
+    const sLo = s30[sv.indexOf(sMin)], sHi = s30[sv.indexOf(sMax)];
+    const negRec = negM.length ? negM.indexOf(Math.max(...negM)) : -1;
+    const cd = cy ? cy.dates.slice(-30) : [], cMin = cal30.length ? Math.min(...cal30) : null, cMax = cal30.length ? Math.max(...cal30) : null;
+    const c1m = cy && cy.values.length > 21 ? (cy.values[cy.values.length - 1] / cy.values[cy.values.length - 22] - 1) * 100 : null;
+    const chP = x => x == null ? '' : ch(x, ' %');
+    const rank = t && sv.length ? [...sv].sort((a, b) => b - a).indexOf(t.avg) + 1 : 0;
     host.innerHTML =
-      tile('markets/spot', T('Day-ahead · France · €/MWh', 'Day-ahead · France · €/MWh'), [[dm(d0), nf(t && t.avg)], [T('demain', 'tomorrow'), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm')]],
-        (t && y ? ch(t.avg - y.avg, '') + ' ' + T('vs veille', 'vs day before') + ' · ' : '') + (avgs.length ? T('Europe ', 'Europe ') + nf(Math.min(...avgs)) + T(' à ', ' to ') + nf(Math.max(...avgs)) : '') + ' · ENTSO-E',
-        T('Day-ahead', 'Day-ahead'), spark(spot30), T('30 jours', '30 days'), 'pkb-et-da') +
-      tile('markets/spot/negative', T('Prix ≤ 0 € · France · heures', 'Prices ≤ 0 € · France · hours'), [[MON[m - 1], nf(monNeg, 2).replace(/[,.]00$/, '')], [T('depuis janvier', 'since January'), nf(nY, 0)]],
-        nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ENTSO-E' : 'ENTSO-E', T('Prix négatifs', 'Negative prices'), spark(negM, 'bar'), T('par mois, ', 'by month, ') + Y, 'pkb-et-neg') +
-      tile('markets/forwards', T('Terme · France · €/MWh', 'Forwards · France · €/MWh'), [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2)]],
-        [fc['M+1'] && ch(fc['M+1'].varD1Pct, ' %'), fc['Y+1'] && ch(fc['Y+1'].varD1Pct, ' %')].filter(Boolean).join(' · ') + ' · EEX ' + dm(fc['Y+1'] && fc['Y+1'].date),
-        T('Électricité forwards', 'Power forwards'), spark(cal30), 'Cal ' + (+Y + 1) + T(', 30 séances', ', 30 sessions'), 'pkb-et-fwd');
+      tile('pkb-et-da', 'markets/spot', 'da', 'Day-ahead', T('Prix spot France, livraison du jour et du lendemain', 'French spot price, delivery today and tomorrow'),
+        [[T('aujourd’hui', 'today') + ' ' + dm(d0), nf(t && t.avg), '€/MWh'], [T('demain', 'tomorrow'), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm'), tm ? '€/MWh' : '']],
+        sv.length ? T('Sur 30 jours : de ', 'Over 30 days: from ') + '<b>' + nf(sMin) + '</b> (' + dm(sLo.d) + T(') à ', ') to ') + '<b>' + nf(sMax) + '</b> (' + dm(sHi.d) + '), ' + T('moyenne ', 'average ') + '<b>' + nf(sAvg) + '</b>' +
+          (rank ? '<br>' + T('Aujourd’hui : ', 'Today: ') + (rank === 1 ? T('le plus haut des 30 jours', 'the highest of the 30 days') : (EN ? 'number ' + rank + ' of the 30 days, from the top' : rank + 'e plus haut des 30 jours')) + ', ' + (t.avg >= sAvg ? T('au-dessus', 'above') : T('en dessous', 'below')) + T(' de la moyenne', ' the average') : '') : '',
+        chart2(sv, s30.map(x => x.d), dm, nf, sAvg),
+        (t && y ? ch(t.avg - y.avg, '') + ' ' + T('vs veille', 'vs day before') + ' · ' : '') + (avgs.length ? T('Europe ', 'Europe ') + nf(Math.min(...avgs)) + T(' à ', ' to ') + nf(Math.max(...avgs)) : '') + ' · ENTSO-E', T('Ouvrir Day-ahead', 'Open Day-ahead')) +
+      tile('pkb-et-neg', 'markets/spot/negative', 'neg', T('Prix négatifs', 'Negative prices'), T('Heures à prix nul ou négatif en France, indicateur de cannibalisation', 'Hours at zero or negative prices in France, a cannibalisation gauge'),
+        [[MON[m - 1], nf(monNeg, 2).replace(/[,.]00$/, ''), 'h'], [T('depuis janvier', 'since January'), nf(nY, 0), 'h']],
+        (nP != null ? T('Janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + '<b>' + nf(nP, 0) + ' h</b>, ' + T('soit ', 'so ') + (nP ? (nY >= nP ? '+' : '−') + nf(Math.abs((nY / nP - 1) * 100)) + ' %' : '') + T(' cette année', ' this year') : '') +
+          (negRec >= 0 ? '<br>' + T('Record du mois en ', 'Monthly record in ') + Y + T(' : ', ': ') + MON[negRec] + ', <b>' + nf(negM[negRec], 0) + ' h</b>' : ''),
+        bars2(negM, MON, nf), (mode === 'b' && nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ' : '') + 'ENTSO-E', T('Ouvrir Prix négatifs', 'Open Negative prices')) +
+      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme France, base · M, T, S, Cal', 'French forward curve, base · M, Q, S, Cal'),
+        [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
+        cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
+        chart2(cal30, cd, dm, nf, null, 2), 'EEX · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Électricité forwards', 'Open Power forwards'));
     // tomorrow's price has just come in: the tile says so for a moment
     if (live && tm && !had) { const t = document.getElementById('pkb-et-da'); if (t) t.classList.add('pkb-flash'); }
   }
