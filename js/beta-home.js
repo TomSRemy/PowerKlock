@@ -151,7 +151,7 @@
    'fr-sys-prod', { day: 'latest' }, T('Production par source et consommation, aujourd’hui · RTE', 'Generation by source and demand, today · RTE'))}</div>
  <div class="pkh-s7">${card('ana', 'markets/drivers', T('Analyse', 'Analysis'), T('Ce qui fait le prix, bilan, comparateur', 'What drives the price, review, comparator'),
    null, '', T('Ce qui a fait bouger le spot et les échéances cette semaine, facteur par facteur', 'What moved the spot and the maturities this week, factor by factor'),
-   'price-drivers', {}, T('Fondamentaux → échéances', 'Fundamentals → maturities'), 'pkh-ana')}</div>
+   'drivers-sankey', {}, T('Fondamentaux → échéances', 'Fundamentals → maturities'), 'pkh-ana')}</div>
  <div class="pkh-s5"><div class="pkh-rub pkh-nl" style="--c:var(--accent)"><div class="rn" style="font-size:20px">7 O’Klock</div>
   <div class="rd" style="font-size:13px;margin-top:4px">${T('Le point du matin par e-mail, du lundi au vendredi à 7 h. PowerBrunch, l’analyse de la semaine, le lundi.', 'The morning point by e-mail, Monday to Friday at 7. PowerBrunch, the week’s analysis, on Monday.')}</div>
   <div class="kl" style="margin-top:14px">${T('Les dernières éditions', 'The latest editions')}</div>
@@ -177,6 +177,10 @@
     if (!window.PKW) return;
     for (const cv of document.querySelectorAll('#pkh canvas[data-wid]')) {
       const wid = cv.dataset.wid; let p = {}; try { p = JSON.parse(cv.dataset.p || '{}'); } catch (_) {}
+      // Analysis: the Sankey of « What drives the price » (js/drivers.js), as on the mockup the owner chose
+      if (wid === 'drivers-sankey') { const box = cv.parentElement; box.classList.add('pkh-html', 'pkh-sk'); cv.remove();
+        let ok = false; try { ok = window.PKDrivers && PKDrivers.mini ? await PKDrivers.mini(box) : false; } catch (e) { console.warn('home sankey', e); }
+        if (!ok) box.closest('.pkh-rub').querySelector('.rc-w').remove(); continue; }
       const w = PKW.get(wid); if (!w) { cv.closest('.rc-w').remove(); continue; }
       try {
         if (w.kind === 'html') { const box = cv.parentElement; box.classList.add('pkh-html'); cv.remove(); await w.html(box, PKW.params(wid, p)); continue; }

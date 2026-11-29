@@ -313,3 +313,7 @@ a.pkh-rub:hover { border-color: var(--c); }
   .pkh-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pkh-bento { gap: 12px; padding: 20px 0; } .pkh-bento > div { grid-column: span 12 !important; }
   .pkh-rub .rh .rd { display: none; } .pkh-oc b { font-size: 18px; } .pkh-oc .p { gap: 10px; } .pkh-orig { padding: 16px; } .pkh-rub .rc-w { height: 200px; } }
 #pkh .pk-tool, #pkh .pkw-star, #pkh .pk-chart-tools, #pkh .pk-auto-period { display: none !important; }
+.pkh-orig { display: flex; flex-direction: column; }
+.pkh-og { flex: 1; grid-auto-rows: 1fr; }
+.pkh-oc { display: flex; flex-direction: column; justify-content: center; }
+.pkh-rub .rc-w.pkh-sk { min-height: 0; padding: 10px 6px; display: flex; align-items: center; }
