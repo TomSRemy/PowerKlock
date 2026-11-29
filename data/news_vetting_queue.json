@@ -1,6 +1,12 @@
 {
- "updated": "2026-11-29T14:41:01+00:00",
+ "updated": "2026-11-29T17:40:55+00:00",
  "outlets": [
+  {
+   "outlet": "Actu.fr",
+   "site": "actu.fr",
+   "n": 2,
+   "first_seen": "2026-11-29"
+  },
   {
    "outlet": "Libnanews",
    "site": "libnanews.com",
@@ -8,14 +14,26 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Actu.fr",
-   "site": "actu.fr",
+   "outlet": "ABC News - Breaking News, Latest News and Videos",
+   "site": "abcnews.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
    "outlet": "Admirals",
    "site": "admiralmarkets.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Agence Europe",
+   "site": "agenceurope.eu",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "ASHARQ AL-AWSAT English",
+   "site": "english.aawsat.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -74,6 +92,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "eKapija",
+   "site": "ekapija.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Energy News Beat",
    "site": "energynewsbeat.co",
    "n": 1,
@@ -104,12 +128,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "La France Agricole",
-   "site": "lafranceagricole.fr",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
    "outlet": "lanouvellerepublique.fr",
    "site": "lanouvellerepublique.fr",
    "n": 1,
@@ -124,6 +142,12 @@
   {
    "outlet": "Le Journal du Palais",
    "site": "journal-du-palais.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "lechatillonnaisetlauxois.fr",
+   "site": "lechatillonnaisetlauxois.fr",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -152,12 +176,6 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "PicardieWeb.com",
-   "site": "picardieweb.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
    "outlet": "Project Finance International",
    "site": "pfie.com",
    "n": 1,
@@ -170,26 +188,14 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Reda KOHEN",
-   "site": "kohenavocats.fr",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "Rigzone",
-   "site": "rigzone.com",
+   "outlet": "RTL Info",
+   "site": "rtl.be",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
    "outlet": "Science et vie",
    "site": "science-et-vie.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "Social Mag",
-   "site": "socialmag.news",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -212,6 +218,12 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "Tesla Mag",
+   "site": "tesla-mag.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "The Peninsula Qatar",
    "site": "thepeninsulaqatar.com",
    "n": 1,
@@ -220,12 +232,6 @@
   {
    "outlet": "Thoughts of Chairman Michael",
    "site": "mliebreich.substack.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "TradingKey",
-   "site": "tradingkey.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -260,14 +266,20 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "سانا",
-   "site": "sana.sy",
+   "outlet": "Yahoo Finance",
+   "site": "finance.yahoo.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "هبة بريس",
-   "site": "fr.hibapress.com",
+   "outlet": "Yahoo Finance UK",
+   "site": "uk.finance.yahoo.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "سانا",
+   "site": "sana.sy",
    "n": 1,
    "first_seen": "2026-11-29"
   }
