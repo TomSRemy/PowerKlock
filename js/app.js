@@ -235,7 +235,7 @@
       out.push(P.length ? `<div class="pa-feed">${P.map(x => `<div>${a(x.url, x.author || (typeof _newsAuthorOf === 'function' ? _newsAuthorOf(x.url) : '') || 'LinkedIn')}${typeof _newsPostTitle === 'function' && _newsPostTitle(x.url) ? `<p class="pa-pt">${esc(_newsPostTitle(x.url))}</p>` : ''}${x.note ? `<p class="pa-pn">${esc(x.note)}</p>` : ''}${x.image ? `<img class="pa-pimg" src="${esc(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${x.description ? `<p class="pa-pd">${esc(x.description)}</p>` : ''}<small>${esc(when(x.created_at))}</small></div>`).join('')}</div>` : `<p class="pa-note">${T('Aucun post pour l’instant.', 'No post yet.')}</p>`);
     } else {
       const off = nv === 'off', L = items.filter(i => off ? (i.tags || []).includes('official') : !(i.tags || []).includes('official') && !(i.tags || []).includes('research')).sort((p, q) => String(q.date).localeCompare(String(p.date))).slice(0, 40);
-      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${esc(i.source)}${typeof _newsTrust === 'function' ? _newsTrust(i) : ''} · ${esc(when(i.date))}</small></div>`).join('')}</div>` : `<p class="pa-note">${T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
+      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${typeof _newsTrust === 'function' ? _newsTrust(i) : ''}${esc(i.source)} · ${esc(when(i.date))}</small>${typeof _newsPills === 'function' ? `<span class="pa-pills">${_newsPills(i)}</span>` : ''}</div>`).join('')}</div>` : `<p class="pa-note">${T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
     }
     out.push(full('#intel/news', T('Toute la Veille', 'All the News')));
     return out.join('');

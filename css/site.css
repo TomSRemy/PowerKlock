@@ -5118,3 +5118,13 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
    wide tables and charts scroll in their own box */
 .main, .pa-main { overflow-x: hidden; }
 @media (max-width: 768px) { .sidebar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); } }
+/* the kind of source (the owner, 29 Nov. 2026: « pas d'icône, pas de bulle »): a coloured word in small capitals before
+   the outlet's name, so it never looks like a subject pill */
+.news-trust, .news-trust.state, .news-trust.act, .news-trust.com, .news-trust.asso, .news-trust.unv { display: inline; background: none; border: 0; padding: 0; margin: 0 6px 0 0; border-radius: 0; font: 600 10.5px/1.4 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; flex: none; vertical-align: baseline; cursor: help; }
+.news-trust.state { color: #E8A33D; } .news-trust.act { color: #FF8A80; } .news-trust.com { color: #7FD3E6; } .news-trust.asso { color: #8FD19E; } .news-trust.unv { color: #B9A7FF; }
+html[data-theme="light"] .news-trust.state { color: #A86A10; } html[data-theme="light"] .news-trust.act { color: #C2413A; } html[data-theme="light"] .news-trust.com { color: #1F7F95; } html[data-theme="light"] .news-trust.asso { color: #2F8A45; } html[data-theme="light"] .news-trust.unv { color: #6A4FD0; }
+/* the app's live list: the subjects under the source line */
+.pa-pills { display: block; margin-top: 4px; } .pa-pills .nf-pills { justify-content: flex-start; }
+.news-trust-tip { max-width: min(420px, calc(100vw - 32px)); font-size: 13.5px; line-height: 1.45; }
+html.pk-app .ob-toast { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+.nf-row-m .news-trust { position: relative; top: 1px; }
