@@ -98,6 +98,19 @@ first): add yesterday's, drop the oldest.
     desks' reading the week bore out and which argument stays open (the owner, 27 Nov. 2026: « la baisse a donné raison à
     TotalEnergies et ENGIE ; le rebond de vendredi rappelle l'argument d'Opéra et d'Axpo »): factual and neutral, never
     « raté », « s'est trompé » or a score.
+  - Look ahead (the owner, 29 Nov. 2026: « on parle du passé mais on se projette peu dans l'avenir »): at least half of
+    the analysis is about the weeks ahead. The lead's second paragraph and the second paragraph of each section say what
+    comes next, with dates: the weather outlook (`data/weather_outlook.json`, temperature and wind against normal, day by
+    day), the operator's nuclear forecast against today's availability, the shape of the curve (months M+1 to M+3 in
+    `data/history/fr_forward_monthly.json`: which month the market prices highest), gas storage, dated events
+    (`data/events.json`, OPEC+, a vote, a tender, a rule that starts). `watch` lists only future dates or subjects.
+  - Titles (the owner, 29 Nov. 2026: « drôles de titres »): a factual headline that says what happens or will happen,
+    with a date or a figure when it helps (« Décembre : un répit jusqu'au 4, puis le froid revient avec un vent faible »,
+    « Le marché place le pic de l'hiver en janvier »). No wordplay, no personified market (« une courbe qui n'y croit
+    pas »), no « réagit », « se raffermit » or other press clichés.
+  - No repeats: a figure or an idea is given once in the whole edition. The lead says the week and the turn ahead in a
+    few figures; the sections add their own details; `facts` and `week_keys` use figures not already in the text;
+    `weekly` and `week_title` are written for the other format, so they may share the subject but not the sentences.
   - Figures: every figure from the site's files (as for the daily); the week is Monday to Sunday before the edition.
   - `marks` (« Repères pour décider », the owner, 27 Nov. 2026: help readers decide without telling them what to do):
     the site draws each contract's three-month range (`week_figures` › ranges in scripts/news_letter.py: last, min, max,
