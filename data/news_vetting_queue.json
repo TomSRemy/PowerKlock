@@ -1,4 +1,167 @@
 {
- "updated": "2026-11-28T23:41:04+00:00",
- "outlets": []
+ "updated": "2026-11-29T02:40:56+00:00",
+ "outlets": [
+  {
+   "outlet": "Banglanews24",
+   "site": "en.banglanews24.com",
+   "n": 3,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Actu.fr",
+   "site": "actu.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Admirals",
+   "site": "admiralmarkets.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "African Manager",
+   "site": "africanmanager.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Agence Europe",
+   "site": "agenceurope.eu",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Carenews",
+   "site": "carenews.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "CleanTechnica",
+   "site": "cleantechnica.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "ConsoGlobe",
+   "site": "consoglobe.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Energy News Beat",
+   "site": "energynewsbeat.co",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "La France Agricole",
+   "site": "lafranceagricole.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "lanouvellerepublique.fr",
+   "site": "lanouvellerepublique.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "LCP | Lane Clark & Peacock",
+   "site": "lcp.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Le Journal de Millau",
+   "site": "journaldemillau.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Le Journal du Palais",
+   "site": "journal-du-palais.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Libnanews",
+   "site": "libnanews.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Nord Littoral",
+   "site": "nordlittoral.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Numerama",
+   "site": "numerama.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Reda KOHEN",
+   "site": "kohenavocats.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Rigzone",
+   "site": "rigzone.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "RTL Info",
+   "site": "rtl.be",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Science et vie",
+   "site": "science-et-vie.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "StreetPress",
+   "site": "streetpress.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "The Portugal News",
+   "site": "theportugalnews.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Thoughts of Chairman Michael",
+   "site": "mliebreich.substack.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "TradingKey",
+   "site": "tradingkey.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "هبة بريس",
+   "site": "fr.hibapress.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  }
+ ]
 }
