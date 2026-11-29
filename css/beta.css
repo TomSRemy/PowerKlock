@@ -340,3 +340,16 @@ a.pkh-rub:hover { border-color: var(--c); }
 /* menu rail: labels in capitals (owner, note 198) */
 .pkb-rail-b span { text-transform: uppercase; font-size: 9px; letter-spacing: .03em; }
 #hs-elec-curves .fuel-grid-2 { margin-top: 0; }
+
+.pkb-et-t .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.pkb-et-t .sp { display: flex; flex-direction: column; align-items: flex-end; }
+.pkb-et-t .sp i { font-size: 10px; margin-top: 2px; }
+.pkb-spk { width: 120px; height: 34px; display: block; overflow: visible; }
+.pkb-spk polyline { fill: none; stroke: var(--text2); stroke-width: 1.5; stroke-linejoin: round; }
+.pkb-spk circle { fill: #FFD166; }
+.pkb-spk rect { fill: var(--text3); } .pkb-spk rect.l { fill: #FFD166; }
+.pkb-flash { animation: pkbFlash 2.4s ease-out 1; }
+@keyframes pkbFlash { 0% { box-shadow: 0 0 0 0 rgba(255,209,102,.7); border-color: #FFD166; } 100% { box-shadow: 0 0 0 14px rgba(255,209,102,0); } }
+@media (prefers-reduced-motion: reduce) { .pkb-flash { animation: none; } }
+.pkb-et-t .row { flex-wrap: wrap; } .pkb-et-t .sp { flex: 0 0 120px; margin-left: auto; }
+html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
