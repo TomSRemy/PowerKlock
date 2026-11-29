@@ -593,15 +593,15 @@ def brunch_v2(today, E, img, imgs):
         for g in RG:
             pos = max(2, min(98, g['pos']))
             # the owner, 29 Nov. 2026: « je comprends pas ce que représente la barre noire »: the track is the three-month
-            # range from its low (left) to its high (right), in one neutral colour; the black mark is the last close, and
-            # the line above says where it stands in words
+            # range from its low (left, green) to its high (right, red); the black mark is the last close (not the average),
+            # and the line above says where it stands in words
             bars += (f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:6px 0 2px"><tr><td style="{f};font-size:13.5px;color:#121212">{esc(g["label"])}</td>'
                      f'<td style="{mono};font-size:13.5px;font-weight:700;text-align:right;white-space:nowrap">{num(g["last"])} €/MWh</td></tr></table>'
-                     f'<p style="{f};margin:0 0 4px;font-size:12px;color:#6B6B6B">Dernier cours à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
+                     f'<p style="{f};margin:0 0 4px;font-size:12px;color:#6B6B6B">Trait noir : le dernier cours, à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
                      f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed"><tr>'
-                     f'<td width="{pos}%" height="8" bgcolor="#E3E3E3" style="background:#E3E3E3;border-radius:4px 0 0 4px;font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="{pos}%" height="8" bgcolor="#DDEFE9" style="background:#DDEFE9;border-radius:4px 0 0 4px;font-size:0;line-height:0">&nbsp;</td>'
                      f'<td width="4" height="16" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td height="8" bgcolor="#E3E3E3" style="background:#E3E3E3;border-radius:0 4px 4px 0;font-size:0;line-height:0">&nbsp;</td></tr></table>'
+                     f'<td height="8" bgcolor="#F6D9D7" style="background:#F6D9D7;border-radius:0 4px 4px 0;font-size:0;line-height:0">&nbsp;</td></tr></table>'
                      f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:3px 0 12px"><tr><td style="{f};font-size:11px;color:#8A8A8A">plus bas 3 mois : {num(g["min"])}</td>'
                      f'<td style="{f};font-size:11px;color:#8A8A8A;text-align:center">moyenne : {num(g["avg"])}</td><td style="{f};font-size:11px;color:#8A8A8A;text-align:right">plus haut : {num(g["max"])}</td></tr></table>')
         ago = ' · '.join(f'{esc(g["label"])} il y a un an : {num(g["year_ago"])} €/MWh' for g in RG if g.get('year_ago') is not None)
@@ -614,7 +614,7 @@ def brunch_v2(today, E, img, imgs):
             sc = (f'<p style="{f};margin:10px 0 6px;font-size:14px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:separate;border-spacing:0;table-layout:fixed"><tr>'
                   + '<td width="2%" style="font-size:0;line-height:0">&nbsp;</td>'.join(both) + '</tr></table>')
         body.append(row(kick('Repères pour décider') + h3((mk or {}).get('title')) + bars + ''.join(par(x) for x in (mk or {}).get('text') or []) + sc
-                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours' + (f' · {ago}' if ago else '') + '.</p>'))
+                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours, pas la moyenne' + (f' · {ago}' if ago else '') + '.</p>'))
     dk = B.get('desks')
     if dk:
         lean = {'up': '#B8322D', 'down': green, 'flat': '#BDBDBD'}
