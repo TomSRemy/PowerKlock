@@ -111,6 +111,17 @@ first): add yesterday's, drop the oldest.
   - No repeats: a figure or an idea is given once in the whole edition. The lead says the week and the turn ahead in a
     few figures; the sections add their own details; `facts` and `week_keys` use figures not already in the text;
     `weekly` and `week_title` are written for the other format, so they may share the subject but not the sentences.
+  - Desks and PowerKlock look ahead (the owner, 29 Nov. 2026: « des analyses pour la semaine à venir, des desks et de
+    PowerKlock »): `desks.title` speaks of the weeks ahead (« Ce qu'attendent les desks pour décembre »); each thesis says
+    what the desk expects next, in our words, from its headlines and its `lean` (never the note's text), with the date of
+    its note; `desks.reading` opens with one sentence on what the past week bore out, then gives PowerKlock's own reading
+    of the week ahead: the expected direction for spot, forwards and gas, the two or three facts it rests on (weather by
+    date, nuclear forecast, storage, curve), and what would prove it wrong. A reading of the market, never a
+    recommendation.
+  - A risk is said in full (the owner, 29 Nov. 2026: « Ormuz reste le risque, c'est pas très clair »): what could happen,
+    through which channel, on which market, in which direction (« une attaque contre des méthaniers réduirait les
+    livraisons de GNL vers l'Europe et ferait monter le gaz, donc l'électricité les jours où les centrales au gaz fixent le
+    prix »). Never a risk named without its mechanism.
   - Figures: every figure from the site's files (as for the daily); the week is Monday to Sunday before the edition.
   - `marks` (« Repères pour décider », the owner, 27 Nov. 2026: help readers decide without telling them what to do):
     the site draws each contract's three-month range (`week_figures` › ranges in scripts/news_letter.py: last, min, max,

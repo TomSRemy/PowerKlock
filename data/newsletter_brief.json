@@ -259,48 +259,49 @@
       {
         "key": "co2_oil",
         "kicker": "CO₂ et pétrole",
-        "title": "L'Opep+ maintient sa production, Ormuz reste le risque",
+        "title": "Ormuz : une menace sur le GNL plus que sur le pétrole pour l'Europe",
         "text": [
-          "Le Brent a fini la semaine à 97 $/b (+4 %) après de nouvelles attaques de navires dans le détroit d'Ormuz. Dimanche, l'Opep+ a maintenu sa production et repoussé à juin 2027 ses nouvelles références de quotas : l'offre ne bouge pas, le risque reste géopolitique. Le CO₂ a progressé de 4 %, à 84 €/t, avec un accord possible sur le marché du carbone au Parlement européen en décembre."
+          "Le Brent a fini la semaine à 97 $/b (+4 %) après de nouvelles attaques de navires dans le détroit d'Ormuz. Dimanche, l'Opep+ a maintenu sa production et repoussé à juin 2027 ses nouvelles références de quotas : l'offre de pétrole ne change pas.",
+          "Pour l'électricité européenne, le risque passe par le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe, ferait monter le TTF et, avec lui, le prix de l'électricité les jours où les centrales au gaz fixent le prix, ce qui sera plus fréquent pendant la vague de froid. Le CO₂ a progressé de 4 %, à 84 €/t, avec un accord possible sur le marché du carbone au Parlement européen en décembre."
         ],
         "chart": "brent"
       }
     ],
     "desks": {
-      "title": "Ce que disaient les analystes en début de semaine",
+      "title": "Ce qu'attendent les desks pour décembre",
       "theses": [
         {
           "desk": "TotalEnergies",
           "date": "2026-11-24",
           "lean": "up",
-          "text": "Le gaz et l'électricité restaient orientés à la hausse, malgré un TTF freiné par une météo plus douce et le retour des flux norvégiens."
+          "text": "Voit l'électricité et le gaz continuer de monter, le gaz restant sensible à la météo et aux flux norvégiens."
         },
         {
           "desk": "ENGIE",
           "date": "2026-11-26",
           "lean": "up",
-          "text": "La météo et le niveau des stockages maintenaient la pression sur le gaz, tandis que la géopolitique interrompait la baisse du pétrole."
+          "text": "Attend une pression durable sur le gaz, liée à la météo et au niveau des stockages."
         },
         {
           "desk": "ElCom",
           "date": "2026-11-24",
           "lean": "up",
-          "text": "Les contrats à terme suisses progressaient, du mois suivant à l'année suivante, après une semaine de spot en repli."
+          "text": "Relève une hausse des contrats à terme suisses, du mois suivant à l'année suivante, qui annonce un hiver plus cher."
         },
         {
           "desk": "Opéra Énergie",
           "date": "2026-11-23",
           "lean": "down",
-          "text": "Les prix reculaient, mais l'électricité restait très sensible à la météo et la détente du gaz paraissait fragile."
+          "text": "Anticipe une détente des prix, fragile pour le gaz et dépendante de la météo pour l'électricité."
         },
         {
           "desk": "Axpo",
           "date": "2026-11-06",
           "lean": "flat",
-          "text": "La pression hivernale sur les prix européens arrivait plus tôt que prévu, avec un gaz déjà élevé en octobre."
+          "text": "Considère que la pression hivernale est arrivée tôt et qu'elle pèsera sur tout l'hiver, avec un gaz déjà élevé."
         }
       ],
-      "reading": "La hausse du spot a donné raison à TotalEnergies, ENGIE et ElCom, qui voyaient l'électricité orientée à la hausse ; le recul du gaz sur la semaine va dans le sens d'Opéra Énergie. Pour décembre, l'argument d'Axpo sur un hiver tendu tôt dans la saison et celui d'Opéra Énergie sur la sensibilité de l'électricité à la météo seront mis à l'épreuve par la vague de froid du 5 au 13."
+      "reading": "La semaine passée a donné raison aux desks qui voyaient l'électricité monter, et à Opéra Énergie sur le recul du gaz. Notre lecture pour la semaine à venir : un spot en net repli jusqu'au 4 décembre avec des températures au-dessus des normales, puis un nouveau rebond à partir du 5 avec le froid et un vent faible ; des contrats décembre et janvier soutenus tant que la vague de froid reste annoncée ; un gaz stable, sauf incident sur le GNL. Cette lecture serait contredite par un retour rapide des 7 GW de nucléaire attendus, qui limiterait le rebond, ou par une vague de froid plus longue que prévu."
     },
     "marks": {
       "title": "Où en sont les prix",
