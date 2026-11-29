@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T02:40:56+00:00",
+ "updated": "2026-11-29T05:40:58+00:00",
  "outlets": [
   {
    "outlet": "Banglanews24",
@@ -16,12 +16,6 @@
   {
    "outlet": "Admirals",
    "site": "admiralmarkets.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "African Manager",
-   "site": "africanmanager.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -56,8 +50,8 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "EU Reporter",
+   "site": "eureporter.co",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -92,8 +86,20 @@
    "first_seen": "2026-11-29"
   },
   {
+   "outlet": "lecourriercauchois.fr",
+   "site": "lecourriercauchois.fr",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
    "outlet": "Libnanews",
    "site": "libnanews.com",
+   "n": 1,
+   "first_seen": "2026-11-29"
+  },
+  {
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -110,26 +116,20 @@
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Reda KOHEN",
-   "site": "kohenavocats.fr",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
    "outlet": "Rigzone",
    "site": "rigzone.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "RTL Info",
-   "site": "rtl.be",
+   "outlet": "Science et vie",
+   "site": "science-et-vie.com",
    "n": 1,
    "first_seen": "2026-11-29"
   },
   {
-   "outlet": "Science et vie",
-   "site": "science-et-vie.com",
+   "outlet": "Social Mag",
+   "site": "socialmag.news",
    "n": 1,
    "first_seen": "2026-11-29"
   },
@@ -154,12 +154,6 @@
   {
    "outlet": "TradingKey",
    "site": "tradingkey.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "هبة بريس",
-   "site": "fr.hibapress.com",
    "n": 1,
    "first_seen": "2026-11-29"
   }
