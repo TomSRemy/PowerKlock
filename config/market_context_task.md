@@ -170,6 +170,13 @@ the flow only (not a template), as the reader sees it:
 > nouvel épisode de tension. Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses
 > nouvelles références de quotas, ce qui laisse l'offre inchangée.
 
+## Saturday and Sunday: the site's edition (the owner, 30 Nov. 2026)
+No e-mail goes out on Saturday and Sunday, but the site's page (News › Top stories, Today) shows an edition built at
+07:30 Paris from this file. On those days write `daily` as on a weekday (the same rules, about the weekend's prices and
+the week ahead) and `articles`: 8 to 12 articles published since Friday's edition was sent (Friday 07:00 Paris) up to
+now, the weekend's included. Saturday's and Sunday's articles are not « sent »: Monday's newsletter may choose them again.
+Keep `weekly`, `brunch` and the week fields as they are.
+
 ## « À lire » under the brief (the owner, 27 Nov. 2026)
 `links` (and `links_week` on Monday): 0 to 3 links of `data/news.json` (exactly as there) that the text relies on, when
 they help the reader go further (the Hormuz attacks, a CRE decision, an outage); the mail and the site show them under
