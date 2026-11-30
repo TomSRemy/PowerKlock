@@ -1,6 +1,12 @@
 {
- "updated": "2026-11-30T19:25:07+00:00",
+ "updated": "2026-11-30T19:41:00+00:00",
  "outlets": [
+  {
+   "outlet": "Les Affaires",
+   "site": "lesaffaires.com",
+   "n": 2,
+   "first_seen": "2026-11-30"
+  },
   {
    "outlet": "Balkan Green Energy News",
    "site": "balkangreenenergynews.com",
@@ -10,6 +16,18 @@
   {
    "outlet": "Benzinga France",
    "site": "fr.benzinga.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "BR-ePaper",
+   "site": "epaper.brecorder.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Brecorder Urdu",
+   "site": "urdu.brecorder.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -68,8 +86,20 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Global Advisory Experts",
+   "site": "globaladvisoryexperts.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "grafa.com",
    "site": "grafa.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Haberler.com",
+   "site": "en.haberler.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -82,12 +112,6 @@
   {
    "outlet": "Howl.Link",
    "site": "t.co",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "ici.fr",
-   "site": "ici.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -116,12 +140,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Les Affaires",
-   "site": "lesaffaires.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Lyon Mag",
    "site": "lyonmag.com",
    "n": 1,
@@ -129,7 +147,7 @@
   },
   {
    "outlet": "maville.com",
-   "site": "saint-brieuc.maville.com",
+   "site": "saint-lo.maville.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -148,18 +166,6 @@
   {
    "outlet": "Pipeline and Gas Journal",
    "site": "pgjonline.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "PR Newswire",
-   "site": "prnewswire.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "PricePedia",
-   "site": "pricepedia.it",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -188,12 +194,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "SpaceX France",
    "site": "spacexfrance.com",
    "n": 1,
@@ -206,8 +206,20 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "TradingPedia",
+   "site": "tradingpedia.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Transport Topics",
    "site": "ttnews.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "upi",
+   "site": "upi.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -238,18 +250,6 @@
   {
    "outlet": "www.renewable-energy-industry.com",
    "site": "renewable-energy-industry.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
