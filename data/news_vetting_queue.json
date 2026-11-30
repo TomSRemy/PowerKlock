@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30T09:40:59+00:00",
+ "updated": "2026-11-30T10:40:57+00:00",
  "outlets": [
   {
-   "outlet": "Afrik",
-   "site": "afrik.com",
+   "outlet": "African Manager",
+   "site": "africanmanager.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -14,20 +14,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "BR-ePaper",
-   "site": "epaper.brecorder.com",
+   "outlet": "Business Upturn",
+   "site": "businessupturn.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
    "outlet": "CemNet.com",
    "site": "cemnet.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Clubic.com",
-   "site": "clubic.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -50,20 +44,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Foro3D",
    "site": "foro3d.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "grafa.com",
-   "site": "grafa.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -86,8 +68,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -116,14 +98,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "QUB radio",
-   "site": "qub.ca",
+   "outlet": "Planet.fr",
+   "site": "planet.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Romania Insider",
-   "site": "romania-insider.com",
+   "outlet": "QUB radio",
+   "site": "qub.ca",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -134,20 +116,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "SpaceX France",
    "site": "spacexfrance.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Tesla Mag",
-   "site": "tesla-mag.com",
+   "outlet": "Utilities Middle East",
+   "site": "utilities-me.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -158,14 +134,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
+   "outlet": "VT Markets",
+   "site": "vtmarkets.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Δημοκρατική της Ρόδου",
-   "site": "dimokratiki.gr",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-11-30"
   }
