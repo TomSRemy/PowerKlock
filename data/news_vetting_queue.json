@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30T13:41:04+00:00",
+ "updated": "2026-11-30T14:40:58+00:00",
  "outlets": [
   {
-   "outlet": "Tesla Mag",
-   "site": "tesla-mag.com",
+   "outlet": "Les Affaires",
+   "site": "lesaffaires.com",
    "n": 2,
    "first_seen": "2026-11-30"
   },
@@ -14,26 +14,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Afrik",
-   "site": "afrik.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Aktualita.co",
-   "site": "aktualita.co",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Benzinga France",
    "site": "fr.benzinga.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "BR-ePaper",
-   "site": "epaper.brecorder.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -62,24 +44,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Economie Matin",
-   "site": "economiematin.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "ee-news.ch",
-   "site": "ee-news.ch",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Foro3D",
    "site": "foro3d.com",
    "n": 1,
@@ -104,6 +68,12 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "ici.fr",
+   "site": "ici.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "L'Indépendant",
    "site": "lindependant.fr",
    "n": 1,
@@ -112,12 +82,6 @@
   {
    "outlet": "La France Agricole",
    "site": "lafranceagricole.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Les Affaires",
-   "site": "lesaffaires.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -152,14 +116,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "QUB radio",
-   "site": "qub.ca",
+   "outlet": "PricePedia",
+   "site": "pricepedia.it",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Romania Insider",
-   "site": "romania-insider.com",
+   "outlet": "QUB radio",
+   "site": "qub.ca",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -176,26 +140,26 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "SpaceX France",
    "site": "spacexfrance.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "The Globe and Mail",
-   "site": "theglobeandmail.com",
+   "outlet": "Tesla Mag",
+   "site": "tesla-mag.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
    "outlet": "TradingPedia",
    "site": "tradingpedia.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Transport Topics",
+   "site": "ttnews.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -224,8 +188,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
+   "outlet": "www.jordannews.jo",
+   "site": "jordannews.jo",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Yahoo Finance France",
+   "site": "fr.finance.yahoo.com",
    "n": 1,
    "first_seen": "2026-11-30"
   }
