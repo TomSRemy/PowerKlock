@@ -1,15 +1,9 @@
 {
- "updated": "2026-11-30T08:41:01+00:00",
+ "updated": "2026-11-30T09:40:59+00:00",
  "outlets": [
   {
-   "outlet": "Ahraminfo",
-   "site": "french.ahram.org.eg",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
+   "outlet": "Afrik",
+   "site": "afrik.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -56,8 +50,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "FinanceFeeds",
-   "site": "financefeeds.com",
+   "outlet": "ET Datacenters",
+   "site": "datacenters.economictimes.indiatimes.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -68,26 +62,26 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "grafa.com",
+   "site": "grafa.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Gulf Times",
+   "site": "gulf-times.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "ici.fr",
+   "site": "ici.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "IndraStra Global",
    "site": "indrastra.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Investify",
-   "site": "investify.pk",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "KLSE Screener",
-   "site": "klsescreener.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -110,14 +104,26 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Les Affaires",
+   "site": "lesaffaires.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "QUB radio",
    "site": "qub.ca",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Rediff MoneyWiz",
-   "site": "money.rediff.com",
+   "outlet": "Romania Insider",
+   "site": "romania-insider.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -128,20 +134,32 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Securities.io",
+   "site": "securities.io",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "SpaceX France",
    "site": "spacexfrance.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Tehran Times",
-   "site": "tehrantimes.com",
+   "outlet": "Tesla Mag",
+   "site": "tesla-mag.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
    "outlet": "VOV World",
    "site": "vovworld.vn",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
