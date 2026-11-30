@@ -131,7 +131,8 @@ async function renderNewsHome() {
     return `<div class="nh-due"><b class="${n <= 3 ? 'soon' : ''}">${lab}</b>${w.link ? _nhA(w.link, _newsEsc(t)) : `<span>${_newsEsc(t)}</span>`}</div>`; }).join('') +
     `<button type="button" class="nh-more" data-view="official">${_newsT('Toutes les consultations', 'All consultations')} →</button>` : '';
   const figB = E.figure ? `<div class="nh-fig"><b class="${E.figure.dir === 'dn' ? 'dn' : 'up'}">${_newsEsc(E.figure.value)}</b><p>${_newsEsc(en ? E.figure.text_en : E.figure.text)}</p></div>` : '';
-  const aside = [pref.aside.mk && blk('mk', _newsT('Marchés ce matin', 'Markets this morning'), mkB), pref.aside.cons && blk('cons', _newsT('À ne pas rater', 'Not to miss'), consB), pref.aside.fig && blk('fig', _newsT('Le chiffre du jour', 'Figure of the day'), figB)].filter(Boolean).join('');
+  // (owner, note 230) the figure of the day first, at the top of the column
+  const aside = [pref.aside.fig && blk('fig', _newsT('Le chiffre du jour', 'Figure of the day'), figB), pref.aside.mk && blk('mk', _newsT('Marchés ce matin', 'Markets this morning'), mkB), pref.aside.cons && blk('cons', _newsT('À ne pas rater', 'Not to miss'), consB)].filter(Boolean).join('');
   host.innerHTML = `<div class="nh-tools"><span class="nh-date">${(d => d.charAt(0).toUpperCase() + d.slice(1))(new Date().toLocaleDateString(en ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }))}</span>
       <button type="button" class="nh-btn" id="nh-perso">⚙ ${_newsT('Personnaliser', 'Customise')}</button>
       ${aside ? `<button type="button" class="nh-btn" id="nh-aside-t">${pref.asideOff ? _newsT('Afficher la colonne', 'Show the column') + ' ⇤' : _newsT('Masquer la colonne', 'Hide the column') + ' ⇥'}</button>` : ''}</div>
