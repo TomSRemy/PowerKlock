@@ -366,5 +366,20 @@
     if (pg && pg.id === 'page-morning') { const h = $('mrn-q-drivers'); if (h && !h.dataset.done) { h.dataset.done = '1'; tile(h, { head: true }); } }
   }, 60));
 
-  window.PKDrivers = { tile, load };
+  // the same Sankey, smaller, for the beta home (js/beta-home.js): the latest week, its own ids so it never borrows
+  // the page's gradients, scaled to its box
+  async function mini(host) {
+    const j = await load(); if (!j || !j.cal) return false;
+    if (st.week == null) st.week = NW() - 1;
+    const d3 = await needD3(); host.innerHTML = '';
+    const G = sankey(d3, host), keep = st.G; st.G = G; try { updSankey(); } finally { st.G = keep; }
+    const sv = host.querySelector('svg'); if (!sv) return false;
+    sv.querySelectorAll('[id]').forEach(e => { const o = e.id, n = 'pkh-' + o; e.id = n;
+      sv.querySelectorAll('[fill="url(#' + o + ')"]').forEach(x => x.setAttribute('fill', 'url(#' + n + ')'));
+      sv.querySelectorAll('[clip-path="url(#' + o + ')"]').forEach(x => x.setAttribute('clip-path', 'url(#' + n + ')')); });
+    sv.setAttribute('viewBox', '0 0 ' + sv.getAttribute('width') + ' ' + sv.getAttribute('height'));
+    sv.removeAttribute('width'); sv.removeAttribute('height'); sv.style.width = '100%'; sv.style.height = 'auto';
+    return true;
+  }
+  window.PKDrivers = { tile, load, mini };
 })();
