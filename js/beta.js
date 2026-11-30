@@ -474,6 +474,24 @@
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture & cannibalisation', ['hs-renewables-1', 'hs-renewables-cannib']],
     ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
 
+  // ── Consommation (owner, note 232): the forecast tab held one chart; it joins the day, next to the actual load ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { load: [['Daily', ['hs-load-0', 'hs-load-fc']], ['History', ['hs-load-hist']]] });
+
+  // ── Intensité carbone (owner, note 235: « léger »): France opens on arrival, with its hour-by-hour intensity, its mix
+  // and its flows, instead of a bare table; the zone chosen at the top opens instead when it is in the table ──
+  (function carbonOpen() {
+    const pg = $('page-carbonintensity'); if (!pg) return;
+    let done = false;
+    const open = () => {
+      if (done || !pg.classList.contains('active') || typeof window.toggleCarbonRow !== 'function') return;
+      const sel = document.getElementById('pk-zone'), v = sel && sel.value && sel.value !== 'all' ? sel.value.toUpperCase() : 'FR';
+      const BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD' }, code = BZ[v] || v;
+      const tr = pg.querySelector('tr.zone-row[data-zone="' + code + '"]') || pg.querySelector('tr.zone-row[data-zone="FR"]'); if (!tr) return;
+      done = true; if (!pg.querySelector('tr.zone-row.is-open')) toggleCarbonRow(+tr.dataset.rowIdx, { stopPropagation: () => {} });
+    };
+    new MutationObserver(() => setTimeout(open, 600)).observe(pg, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
+  })();
+
   // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
   // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
   (function negTabs() {
