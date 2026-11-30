@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -233,6 +233,390 @@
     "en": "French think tank."
    },
    "date": "2026-11-28"
+  },
+  "Actu.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Réseau de presse régionale française (groupe Publihebdos).",
+    "en": "French regional press network (Publihebdos group)."
+   },
+   "date": "2026-11-30"
+  },
+  "Libnanews": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information libanais peu connu.",
+    "en": "Little-known Lebanese news site."
+   },
+   "date": "2026-11-30"
+  },
+  "ABC News - Breaking News, Latest News and Videos": {
+   "level": "press",
+   "why": {
+    "fr": "Rédaction de la chaîne américaine ABC.",
+    "en": "Newsroom of the US network ABC."
+   },
+   "date": "2026-11-30"
+  },
+  "Admirals": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-11-30"
+  },
+  "Agence Europe": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse spécialisée sur l'Union européenne.",
+    "en": "News agency specialised in EU affairs."
+   },
+   "date": "2026-11-30"
+  },
+  "AzerNews": {
+   "level": "state",
+   "why": {
+    "fr": "Média azerbaïdjanais proche des autorités.",
+    "en": "Azerbaijani outlet close to the authorities."
+   },
+   "date": "2026-11-30"
+  },
+  "Banglanews24": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information bangladais peu connu.",
+    "en": "Little-known Bangladeshi news site."
+   },
+   "date": "2026-11-30"
+  },
+  "Carenews": {
+   "level": "association",
+   "why": {
+    "fr": "Média de l'économie sociale et des associations.",
+    "en": "Outlet of the social economy and non-profits."
+   },
+   "date": "2026-11-30"
+  },
+  "Charente Libre": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français.",
+    "en": "French regional daily."
+   },
+   "date": "2026-11-30"
+  },
+  "CleanTechnica": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog militant des technologies propres, ligne marquée.",
+    "en": "Clean-tech blog with a marked line."
+   },
+   "date": "2026-11-30"
+  },
+  "CME Group": {
+   "level": "commercial",
+   "why": {
+    "fr": "Opérateur de bourse.",
+    "en": "Exchange operator."
+   },
+   "date": "2026-11-30"
+  },
+  "ConsoGlobe": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site grand public de consommation durable.",
+    "en": "Consumer site on sustainable living."
+   },
+   "date": "2026-11-30"
+  },
+  "Cyprus Shipping News": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site spécialisé maritime peu connu.",
+    "en": "Little-known shipping site."
+   },
+   "date": "2026-11-30"
+  },
+  "Daily Sabah": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien turc proche du gouvernement.",
+    "en": "Turkish daily close to the government."
+   },
+   "date": "2026-11-30"
+  },
+  "eKapija": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail économique des Balkans peu connu.",
+    "en": "Little-known Balkan business portal."
+   },
+   "date": "2026-11-30"
+  },
+  "EU Reporter": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'actualité européenne, ligne et financement peu clairs.",
+    "en": "EU news site, line and funding unclear."
+   },
+   "date": "2026-11-30"
+  },
+  "Fuel Cells Works": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site d'actualité de l'industrie de l'hydrogène, communiqués.",
+    "en": "Hydrogen industry news site, press releases."
+   },
+   "date": "2026-11-30"
+  },
+  "Informat.ro": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information roumain peu connu.",
+    "en": "Little-known Romanian news site."
+   },
+   "date": "2026-11-30"
+  },
+  "Inspenet": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail technique peu connu.",
+    "en": "Little-known technical portal."
+   },
+   "date": "2026-11-30"
+  },
+  "lanouvellerepublique.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français.",
+    "en": "French regional daily."
+   },
+   "date": "2026-11-30"
+  },
+  "LCP | Lane Clark & Peacock": {
+   "level": "commercial",
+   "why": {
+    "fr": "Cabinet de conseil.",
+    "en": "Consultancy."
+   },
+   "date": "2026-11-30"
+  },
+  "Le Journal du Palais": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire juridique et économique régional.",
+    "en": "Regional legal and business weekly."
+   },
+   "date": "2026-11-30"
+  },
+  "lechatillonnaisetlauxois.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire local français.",
+    "en": "French local weekly."
+   },
+   "date": "2026-11-30"
+  },
+  "MySweetImmo": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site immobilier grand public.",
+    "en": "Consumer property site."
+   },
+   "date": "2026-11-30"
+  },
+  "Nord Littoral": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français.",
+    "en": "French regional daily."
+   },
+   "date": "2026-11-30"
+  },
+  "Numerama": {
+   "level": "press",
+   "why": {
+    "fr": "Média français sur le numérique et les sciences.",
+    "en": "French tech and science outlet."
+   },
+   "date": "2026-11-30"
+  },
+  "Offshore Engineer Magazine": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle de l'offshore.",
+    "en": "Offshore trade press."
+   },
+   "date": "2026-11-30"
+  },
+  "Offshore Wind": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle de l'éolien en mer.",
+    "en": "Offshore wind trade press."
+   },
+   "date": "2026-11-30"
+  },
+  "Project Finance International": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du financement de projets.",
+    "en": "Project finance trade press."
+   },
+   "date": "2026-11-30"
+  },
+  "Realnews Magazine": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-11-30"
+  },
+  "Revue économique de France": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site économique peu connu.",
+    "en": "Little-known business site."
+   },
+   "date": "2026-11-30"
+  },
+  "RTL Info": {
+   "level": "press",
+   "why": {
+    "fr": "Rédaction de RTL Belgique.",
+    "en": "Newsroom of RTL Belgium."
+   },
+   "date": "2026-11-30"
+  },
+  "Science et vie": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine de vulgarisation scientifique.",
+    "en": "Popular science magazine."
+   },
+   "date": "2026-11-30"
+  },
+  "StreetPress": {
+   "level": "activist",
+   "why": {
+    "fr": "Média indépendant à ligne engagée.",
+    "en": "Independent outlet with a committed line."
+   },
+   "date": "2026-11-30"
+  },
+  "Stéphane Larue News": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site personnel.",
+    "en": "Personal site."
+   },
+   "date": "2026-11-30"
+  },
+  "Sustainability Online": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-11-30"
+  },
+  "The Cool Down": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site grand public, contenus de marque.",
+    "en": "Consumer site, branded content."
+   },
+   "date": "2026-11-30"
+  },
+  "The Peninsula Qatar": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien qatari proche des autorités.",
+    "en": "Qatari daily close to the authorities."
+   },
+   "date": "2026-11-30"
+  },
+  "Thoughts of Chairman Michael": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog personnel d'un analyste.",
+    "en": "An analyst's personal blog."
+   },
+   "date": "2026-11-30"
+  },
+  "TradingKey": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de bourse et de trading.",
+    "en": "Trading and markets site."
+   },
+   "date": "2026-11-30"
+  },
+  "Télépro": {
+   "level": "unverified",
+   "why": {
+    "fr": "Magazine télé belge, hors sujet énergie.",
+    "en": "Belgian TV magazine, off energy."
+   },
+   "date": "2026-11-30"
+  },
+  "UA.NEWS": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information ukrainien peu connu.",
+    "en": "Little-known Ukrainian news site."
+   },
+   "date": "2026-11-30"
+  },
+  "UN News": {
+   "level": "state",
+   "why": {
+    "fr": "Service d'information des Nations unies.",
+    "en": "United Nations news service."
+   },
+   "date": "2026-11-30"
+  },
+  "World Nuclear Association": {
+   "level": "association",
+   "why": {
+    "fr": "Organisation professionnelle du nucléaire.",
+    "en": "Nuclear industry trade body."
+   },
+   "date": "2026-11-30"
+  },
+  "www.agnavigator.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-11-30"
+  },
+  "Yahoo Finance": {
+   "level": "commercial",
+   "why": {
+    "fr": "Portail financier, agrégateur.",
+    "en": "Finance portal, aggregator."
+   },
+   "date": "2026-11-30"
+  },
+  "Yahoo Finance UK": {
+   "level": "commercial",
+   "why": {
+    "fr": "Portail financier, agrégateur.",
+    "en": "Finance portal, aggregator."
+   },
+   "date": "2026-11-30"
+  },
+  "سانا": {
+   "level": "state",
+   "why": {
+    "fr": "Agence de presse officielle syrienne.",
+    "en": "Syrian official news agency."
+   },
+   "date": "2026-11-30"
   }
  }
 }

@@ -1,56 +1,50 @@
 {
-  "asof": "2026-11-28",
-  "written": "2026-11-29T23:41:57+00:00",
+  "asof": "2026-11-30",
+  "written": "2026-11-30T04:49:05+00:00",
   "daily": [
     {
       "topic": "Spot",
       "topic_en": "Spot",
-      "text": "Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance consécutive ; il était à 60 €/MWh le 19 novembre.",
-      "text_en": "The French spot settles at 299 €/MWh for this Friday, up 3% on the day before and for the fifth session in a row; it stood at 60 €/MWh on 19 November."
+      "text": "Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, malgré des températures au-dessus des normales.",
+      "text_en": "The French spot rises again to 241 €/MWh for this Monday, up 18% on Sunday, despite temperatures above normal."
     },
     {
       "topic": "Causes",
       "topic_en": "Drivers",
-      "text": "Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de moins que la prévision de l'exploitant.",
-      "text_en": "The rise does not come from gas, which fell 5% in the last session. It comes from the power system: temperatures well below normal, wind output about half its usual level and nuclear availability of 46.1 GW, 6.6 GW below the operator's forecast."
+      "text": "Le vent, environ deux fois plus faible qu'en temps normal, et un nucléaire disponible à 46,1 GW, soit 7,5 GW sous la prévision de l'exploitant, maintiennent la tension ; l'Allemagne cote plus haut, à 252 €/MWh.",
+      "text_en": "Wind about half its usual level and nuclear availability of 46.1 GW, 7.5 GW below the operator's forecast, keep the system tight; Germany trades higher, at 252 €/MWh."
     },
     {
-      "topic": "Courbe",
-      "topic_en": "Curve",
-      "text": "Les prix à terme ne suivent pas ce niveau : le contrat décembre cote 208 €/MWh, environ 90 €/MWh sous le spot, et le Cal 27 recule de 2 %, à 115 €/MWh. Le marché considère donc cette tension comme passagère.",
-      "text_en": "Forward prices do not follow this level: December trades at 208 €/MWh, about 90 €/MWh below the spot, and Cal 27 falls 2% to 115 €/MWh. The market therefore sees this tension as temporary."
+      "topic": "Météo",
+      "topic_en": "Weather",
+      "text": "Ce répit des températures sera bref : elles repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible jusque vers le 13, ce qui expose le spot à un nouvel épisode de tension.",
+      "text_en": "This break in temperatures will be short: they would fall well below normal from 5 to 14 December, with weak wind until around the 13th, which exposes the spot to a new episode of tension."
     },
     {
       "topic": "Pétrole",
       "topic_en": "Oil",
-      "text": "Les attaques de navires dans le détroit d'Ormuz font monter le pétrole, sans effet sur le gaz européen.",
-      "text_en": "Ship attacks in the Strait of Hormuz lift oil, with no effect on European gas."
-    },
-    {
-      "topic": "À surveiller",
-      "topic_en": "To watch",
-      "text": "Le prochain point d'attention est le retour du froid à partir du 6 décembre, avec un vent qui devrait rester faible jusque vers le 9.",
-      "text_en": "The next point to watch is the return of the cold from 6 December, with wind expected to stay weak until around the 9th."
+      "text": "Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses nouvelles références de quotas : l'offre ne change pas.",
+      "text_en": "On oil, OPEC+ kept its output unchanged on Sunday and postponed its new quota baselines to June 2027: supply does not change."
     }
   ],
   "weekly": [
     {
       "topic": "La semaine",
       "topic_en": "The week",
-      "text": "Le spot français a atteint 255 €/MWh en moyenne du 23 au 28 novembre, contre 97 €/MWh la semaine précédente. Le froid, un vent faible et un nucléaire disponible entre 46,1 GW et 48,5 GW ont porté cette hausse, alors que le gaz reculait de 4 %.",
-      "text_en": "The French spot averaged 255 €/MWh from 23 to 28 November, against 97 €/MWh the week before. Cold, weak wind and nuclear availability between 46.1 GW and 48.5 GW drove the rise, while gas fell 4%."
+      "text": "Le spot français a atteint 248 €/MWh en moyenne du 23 au 29 novembre, contre 97 €/MWh la semaine précédente. Le froid, un vent faible et un nucléaire disponible entre 46,1 GW et 48,5 GW ont porté cette hausse, alors que le gaz reculait de 4 %.",
+      "text_en": "The French spot averaged 248 €/MWh from 23 to 29 November, against 97 €/MWh the week before. Cold, weak wind and nuclear availability between 46.1 GW and 48.5 GW drove the rise, while gas fell 4%."
     },
     {
       "topic": "Météo",
       "topic_en": "Weather",
-      "text": "Les températures passent au-dessus des normales jusqu'au 4 décembre. Elles repasseraient ensuite nettement en dessous du 5 au 13 décembre, avec un vent faible sur la même période, avant un retour du vent au-dessus des normales à partir du 15.",
-      "text_en": "Temperatures move above normal until 4 December. They would then fall well below normal from 5 to 13 December, with weak wind over the same period, before wind returns above normal from the 15th."
+      "text": "Les températures restent au-dessus des normales jusqu'au 4 décembre. Elles repasseraient ensuite nettement en dessous du 5 au 14 décembre, avec un vent faible jusque vers le 13, avant un retour du vent au-dessus des normales à partir du 15.",
+      "text_en": "Temperatures stay above normal until 4 December. They would then fall well below normal from 5 to 14 December, with weak wind until around the 13th, before wind returns above normal from the 15th."
     },
     {
       "topic": "Nucléaire",
       "topic_en": "Nuclear",
-      "text": "L'exploitant prévoit 53,6 GW disponibles, soit environ 7 GW de plus que le niveau observé en fin de semaine. Le rythme de ces retours pèsera directement sur le spot pendant la vague de froid.",
-      "text_en": "The operator expects 53.6 GW available, about 7 GW more than the level seen at the end of the week. The pace of these returns will weigh directly on the spot during the cold spell."
+      "text": "L'exploitant prévoit 53,6 GW disponibles, soit 7,5 GW de plus que le dernier niveau observé. Le rythme de ces retours pèsera directement sur le spot pendant la vague de froid.",
+      "text_en": "The operator expects 53.6 GW available, 7.5 GW more than the last level observed. The pace of these returns will weigh directly on the spot during the cold spell."
     },
     {
       "topic": "Courbe",
@@ -65,79 +59,109 @@
       "text_en": "OPEC+ kept its output unchanged and postponed its new quota baselines to June 2027, while Brent ended the week at 97 $/b with the Hormuz attacks. From 1 December, the obligation to stop at negative prices extends to 5 MW installations."
     }
   ],
-  "history": [],
+  "history": [
+    {
+      "asof": "2026-11-27",
+      "daily": [
+        {
+          "topic": "Spot",
+          "topic_en": "Spot",
+          "text": "Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance consécutive ; il était à 60 €/MWh le 19 novembre.",
+          "text_en": "The French spot settles at 299 €/MWh for this Friday, up 3% on the day before and for the fifth session in a row; it stood at 60 €/MWh on 19 November."
+        },
+        {
+          "topic": "Causes",
+          "topic_en": "Drivers",
+          "text": "Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de moins que la prévision de l'exploitant.",
+          "text_en": "The rise does not come from gas, which fell 5% in the last session. It comes from the power system: temperatures well below normal, wind output about half its usual level and nuclear availability of 46.1 GW, 6.6 GW below the operator's forecast."
+        },
+        {
+          "topic": "Courbe",
+          "topic_en": "Curve",
+          "text": "Les prix à terme ne suivent pas ce niveau : le contrat décembre cote 208 €/MWh, environ 90 €/MWh sous le spot, et le Cal 27 recule de 2 %, à 115 €/MWh. Le marché considère donc cette tension comme passagère.",
+          "text_en": "Forward prices do not follow this level: December trades at 208 €/MWh, about 90 €/MWh below the spot, and Cal 27 falls 2% to 115 €/MWh. The market therefore sees this tension as temporary."
+        },
+        {
+          "topic": "Pétrole",
+          "topic_en": "Oil",
+          "text": "Les attaques de navires dans le détroit d'Ormuz font monter le pétrole, sans effet sur le gaz européen.",
+          "text_en": "Ship attacks in the Strait of Hormuz lift oil, with no effect on European gas."
+        },
+        {
+          "topic": "À surveiller",
+          "topic_en": "To watch",
+          "text": "Le prochain point d'attention est le retour du froid à partir du 6 décembre, avec un vent qui devrait rester faible jusque vers le 9.",
+          "text_en": "The next point to watch is the return of the cold from 6 December, with wind expected to stay weak until around the 9th."
+        }
+      ]
+    }
+  ],
   "articles": [
     {
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUlNtX2NLQ29sb290VVpCYzNuUnEzaG93TTNxTjRrV0hWNlpueXQtbWRMcEhlTlNpWFBZV2NHRXZRMVRianpBWEpzYWJObUNUNVk0QnhCRl94M0xpbWN5amhhYUxTRmxzemdsU09jQUFEbHRrbmlmZjhRLVNCU2paVWJwY01Ua1UzOGtmNzJOWHdjOHBlWDBtV0I5VkpwdVlGcVlxREFLNWluNHExcVZpNm5jTUswcS1YaWxFT0tzLWVGR0ZSa0lOZU41NXpPdEE?oc=5",
+      "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
       "section": "regulation",
-      "what": "Le gouvernement a déposé au Sénat son amendement qui met fin aux anciens contrats d'achat solaires S06 et S10 : plus de 222 000 contrats photovoltaïques sont concernés.",
-      "what_en": "The government filed its Senate amendment ending the old S06 and S10 solar feed-in contracts: more than 222,000 PV contracts are concerned."
+      "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+      "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027."
     },
     {
-      "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
       "section": "regulation",
-      "what": "La France porte de 500 MW à 1,5 GW son prochain appel d'offres renouvelable neutre, ouvert à toutes les technologies, avec un prix de référence en base commun.",
-      "what_en": "France raises its next technology-neutral renewable tender from 500 MW to 1.5 GW, open to all technologies, with a common baseload reference price."
+      "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+      "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances."
     },
     {
-      "link": "https://www.connaissancedesenergies.org/tribune-actualite-energies/epr2-le-partage-de-souverainete-comme-prix-a-payer",
-      "section": "regulation",
-      "what": "Pour autoriser l'aide publique aux six futurs réacteurs EPR2, Bruxelles réclamerait deux contreparties à la France, dont l'ouverture à d'autres fournisseurs.",
-      "what_en": "To approve state aid for the six planned EPR2 reactors, Brussels is said to ask France for two concessions, including opening up to other suppliers."
-    },
-    {
-      "link": "https://wattselse.com/veille/article/4678/sanctions-energetiques-comment-lue-coupe-ses-liens-avec-les-raffineries-russes",
-      "section": "regulation",
-      "what": "Des sanctions européennes viseraient pour la première fois les installations électriques d'un pays tiers, dans le cadre de la rupture avec les raffineries russes.",
-      "what_en": "EU sanctions would for the first time target a third country's power installations, as part of cutting links with Russian refineries."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMF9yaHJYdHRRcWppOUxnUzQtUVZpT2dSSWF2V24wclFENEg1anBRMEc3eWRQRFZLSDR0YmdTcUMyUWRhd3JJZDBUVkdmdXBpR1RJclg1OHRUTmpjblhZMUczbENTemVLOUFpRjEtclVzZlNrQjB4VTFFdmRtY05RaTZtQmZrN3NiUkc3VEtZWV9YWkc5MUFFX09VLWF0R3pldnZ6OTF1ZHNWaEhCZlpBMnF3U1Bad9IBwwFBVV95cUxQaUwtM2RpS0FMLXBoNENDZ0gxSXcyWWY1al81Rld3c2ZkUUlxMTdkb0xKLWw4S1Q4SlpHaklWUXpyRnMtWDVsNGh6Z0J2SXdOVjFfRTFzc0VfaC1WZ0VoelZRQl9NZU9aaG1ZZFgxSTVsckdRUmhrXzFaWkNmcTdhVzh4M2tPbkRqUFJCbDZIYWhGYk9CT1hGY001a3RCNlluUFJyLU1PNjA5OU0wOE1SUnU4Skt4eTNWbUxhTXdFaHFaSGc?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
       "section": "markets",
-      "what": "Les incidents dans le détroit d'Ormuz ravivent les craintes sur l'offre et font monter les prix mondiaux du pétrole.",
-      "what_en": "Incidents in the Strait of Hormuz revive supply fears and lift global oil prices."
+      "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+      "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027."
     },
     {
-      "link": "https://carbon-pulse.com/573431/",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
       "section": "markets",
-      "what": "Un accord du Parlement européen sur le marché du carbone (ETS) pourrait être trouvé d'ici quelques semaines, en décembre, selon les Verts.",
-      "what_en": "A European Parliament deal on the carbon market (ETS) could be reached within weeks, in December, according to the Greens."
+      "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+      "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response."
     },
     {
-      "link": "https://lenergeek.com/2026/11/26/flamanville-3-asnr-autorisation-24-novembre-2026/",
-      "section": "nuclear_grid",
-      "what": "Le 24 novembre, l'ASNR a autorisé une modification des conditions d'exploitation de l'EPR de Flamanville, à l'arrêt programmé, sans l'autoriser à redémarrer.",
-      "what_en": "On 24 November, the ASNR approved a change to the operating conditions of the Flamanville EPR, which is in a planned outage, without allowing it to restart."
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+      "section": "markets",
+      "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+      "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
+      "link": "https://lenergeek.com/2026/11/28/energie-decembre-gaz-heures-creuses-tempo/",
       "section": "supply",
-      "what": "Après la fin de l'Arenh, EDF multiplie les contrats d'accès à sa production nucléaire avec les industriels.",
-      "what_en": "After the end of ARENH, EDF is signing more contracts giving access to its nuclear output."
+      "what": "Heures creuses, prix du gaz : les changements qui s'appliquent aux consommateurs à partir de décembre 2026.",
+      "what_en": "Off-peak hours, gas prices: the changes that apply to consumers from December 2026."
     },
     {
-      "link": "https://www.renews.biz/onshore-wind/statkraft-acquires-225mw-clash-gour-wind-farm/",
+      "link": "https://wattselse.com/veille/article/4713/tenea-energies-leve-725-millions-deuros-pour-changer-dechelle",
       "section": "deals",
-      "what": "Statkraft rachète à EDF power solutions le parc éolien terrestre écossais de Clash Gour (225 MW), soutenu par un CfD.",
-      "what_en": "Statkraft buys the CfD-backed 225 MW Clash Gour onshore wind farm in Scotland from EDF power solutions."
+      "what": "Tenea Energies lève 72,5 millions d'euros pour développer ses projets de méthanisation agricole.",
+      "what_en": "Tenea Energies raises 72.5 million euros to develop its farm biogas projects."
     },
     {
-      "link": "https://www.energiesdelamer.eu/2026/11/26/smartestenergy-a-conclu-deux-accords-dachat-delectricite-ppa-de-20-ans-relatifs-aux-projets-eoliens-offshore-norfolk-vanguard-west-et-east-au-royaume-uni/",
-      "section": "deals",
-      "what": "SmartestEnergy signe deux PPA de 20 ans sur les projets éoliens en mer Norfolk Vanguard, au large de l'East Anglia.",
-      "what_en": "SmartestEnergy signs two 20-year PPAs for the Norfolk Vanguard offshore wind projects, off East Anglia."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQX1FZaHRET2dpVER1c25QX1VEQlJjME51XzZNdklSNkhxWTVXTk92RENpQ0Zoa21YUWNHTUtoZVk3MEFkNkVBX0JuVHdaeC1ueEVuWFBhdWlCdmZFUF9jQjZnT1ZfcXg2eFRMcDVKLUxKS1pyN1pkQ3ZWTjJZZDN4WnFhdDlWdUdlTUVMdnY0TjA2UUNW?oc=5",
-      "section": "deals",
-      "what": "Qair fournira à Holcim Polska 18 GWh d'électricité solaire par an pendant 10 ans.",
-      "what_en": "Qair will supply Holcim Polska with 18 GWh of solar power a year for 10 years."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQRVV1RXctS1dpSUZqdVNGcDhXRU5DRjVkWDRyTnZUZWE3Y1NHUjhUaEY0ZklINGJPblY3UGhLbG1uYVlXeFdKNFlxWG5QQTZGVmd6REpBLU40OVQ1Uy1oX3RhNTE0a045eXI2SGppOVE2akhaS0ZrRWIxTzNLZnd3TU1KOEY3QUxzNkdZQjVxV21oSEFMQkhobmdQa1dKeHZUQ0Fqd1VrY2M2Rmg3dUNPa1RvTFpmYUhpalRlbWpwMXF3YnBURnRnY2hudExKRVJBQlFPNjRNaTU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNS1dWTDhfeDRvQWVkTTN0NTZPM1NRdlFCRk5JcjhFMVhaal9jV1BOZVNFbnljV2FNekc0aVppNVRsNDVrcTQzZlRfMXNuYm9TbnlMV0stdUZjQ1JHUVRnVDA0N1hNTUJZVmNibVpBajFCMUhyZlJvVU5MczZOOENXTk1Rb2FlUzhVUURRdllyUWJGNnNjVkxMc0ZVRQ?oc=5",
       "section": "projects",
-      "what": "Les batteries de stockage dégagent des revenus exceptionnels, selon une analyse publiée par La Plateforme Verte.",
-      "what_en": "Battery storage is earning exceptional revenues, according to an analysis published by La Plateforme Verte."
+      "what": "bp et Iberdrola démarrent une usine d'hydrogène vert de 25 MW à Castellón, en Espagne.",
+      "what_en": "bp and Iberdrola start a 25 MW green hydrogen plant at Castellón, Spain."
+    },
+    {
+      "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+      "section": "projects",
+      "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+      "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQYV9kTWF4dG1Md0dVOGctWXp2VWg5ZnMycWRDenRMZFpHaGJGdDBER1JNNEJSVi1jZkxSYzd6dUxKT3ltckltVDJJWHV6SEhqSE11WWxqa2llS1VtcGg1RlB1bnBNaElFUmlCMFZ0MlNyYkFJdVNqaUNxODJqekcxLTRoeHRBWWhNVS1kenJfbG1zUUh6UVAtWGhOUzVtcHVFQjY1cFdLZmQtTEg0RXZVR3NlWEtfM25TM0RYdzVBR3dZUUlReGxwMnJXWENiQThFN1E?oc=5",
+      "section": "projects",
+      "what": "L'Italie attribue 16 GWh de capacités de stockage par batteries lors de son deuxième appel d'offres.",
+      "what_en": "Italy awards 16 GWh of battery storage capacity in its second auction."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+      "section": "nuclear_grid",
+      "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+      "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run."
     }
   ],
   "articles_week": [
@@ -154,18 +178,6 @@
       "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices."
     },
     {
-      "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
-      "section": "regulation",
-      "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
-      "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
-      "section": "markets",
-      "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
-      "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027."
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
       "section": "markets",
       "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
@@ -178,50 +190,85 @@
       "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQX2xLdlh3R2FsSXFpVllkQnU4d2VwQnpSbm1idXk1QmFrMEhSNXBGdE51aXI0QnFLWVo2eVVxYWNmYkhVTzBVM3ZYNUJ2ckprMUxUM0gtVVZUbm1BeGtOc2JhaVpqUkdpVVdCemxNT3JtbkMycDJxZ0hBZWJUdEhiSThiMndZMFoxb3lIajhfVVlHVGV6TWtteWNjaFBPXy1GU3dSanJQWDFQNDZjSU5Vck5XaUFYSG1BWFM3bVYxRWtJcGRBV2FLamRqUXc4UzNrYlNlTjhzQQ?oc=5",
-      "section": "supply",
-      "what": "De nouvelles offres d'électricité hybrides doivent arriver à partir de 2028 pour les consommateurs.",
-      "what_en": "New hybrid electricity offers are due for consumers from 2028."
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
       "section": "deals",
       "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
       "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQYV9kTWF4dG1Md0dVOGctWXp2VWg5ZnMycWRDenRMZFpHaGJGdDBER1JNNEJSVi1jZkxSYzd6dUxKT3ltckltVDJJWHV6SEhqSE11WWxqa2llS1VtcGg1RlB1bnBNaElFUmlCMFZ0MlNyYkFJdVNqaUNxODJqekcxLTRoeHRBWWhNVS1kenJfbG1zUUh6UVAtWGhOUzVtcHVFQjY1cFdLZmQtTEg0RXZVR3NlWEtfM25TM0RYdzVBR3dZUUlReGxwMnJXWENiQThFN1E?oc=5",
-      "section": "projects",
-      "what": "L'Italie attribue 16 GWh de capacités de stockage par batteries lors de son deuxième appel d'offres.",
-      "what_en": "Italy awards 16 GWh of battery storage capacity in its second auction."
-    },
-    {
-      "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
-      "section": "projects",
-      "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an, environ sept fois la production de ses deux centrales du Piémont.",
-      "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year, about seven times the output of its two Piedmont plants."
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
       "section": "projects",
       "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
       "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime."
+    },
+    {
+      "link": "https://www.lemonde.fr/economie/article/2026/11/29/l-opep-en-proie-a-des-divisions-internes-reporte-sa-decision-sur-les-quotas-de-production-de-petrole_6816382_3234.html",
+      "section": "markets",
+      "what": "Divisée, l'Opep+ reporte sa décision sur les quotas de production de pétrole.",
+      "what_en": "Divided, OPEC+ postpones its decision on oil production quotas."
+    },
+    {
+      "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+      "section": "supply",
+      "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+      "what_en": "Inflation slows, but gas prices remain under pressure."
+    },
+    {
+      "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+      "section": "regulation",
+      "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+      "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+      "section": "projects",
+      "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+      "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm."
+    },
+    {
+      "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+      "section": "regulation",
+      "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+      "what_en": "The government opens the way to renegotiating offshore wind tariffs."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
+      "section": "markets",
+      "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+      "what_en": "Niger sanctions three Chinese oil companies after an ultimatum."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWGJXeWZxZWpTSWZBRHZwRTVqQmNHT1dSekV4MEltSFY1V1ItSDYyMmZhSmVDYzF3d3h0WW1NTUI0WmdCeGEtME1GZUllbkZSel9iV29aeHlVWHMyNUZHREtXMTExYjlGWFVRc3lRbXFfQTlNNzd4VWNtaGJGNFNtVldOUjFVUUx2LUI1M3JBaHM5RWdJcnk2cXVMR3hOVXFrUXhyNA?oc=5",
+      "section": "supply",
+      "what": "Les fournisseurs d'électricité européens s'engagent à accompagner les consommateurs dans l'électrification.",
+      "what_en": "European power suppliers commit to supporting consumers as Europe electrifies."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNY2xyRTQyRzlDTDBRdXZXdGp6ZHkxT3pfV2d2dHRYWDM3R2phX0RSSS0zUHBmaUhtRnlkNmxBUWFRZlNjTTdUbmZITTlYcGNmOGszSG1ITnhDek9nMEdQX1puRFItMDRBYlR0RndHdldEcDVObFh4OVE4VjR0bEFTZC1JdmpBZHhpTTctNDFqeU1maS1oempBSXVsbDFrTzdTcXN0QTZPb2VDWHdzTi1hVG8xNjRUb04takpUejVCMVVqLVN3RFFNdDZJd3c5OVE1UnlydG1pS3laYkpJSFltMjNPd2FoLWVjNFcwWTFNdTFNR2pvU1I0NjcySFZpNFFxd09SbHdGcmEtRmNBcDRj?oc=5",
+      "section": "projects",
+      "what": "VSB France double la puissance d'un parc éolien en le renouvelant.",
+      "what_en": "VSB France doubles a wind farm's capacity by repowering it."
+    },
+    {
+      "link": "https://wattselse.com/veille/article/4683/geothermie-profonde-marseille-berre-obtient-un-permis-exclusif-de-recherches",
+      "section": "projects",
+      "what": "Le projet de géothermie profonde de Marseille-Berre obtient un permis exclusif de recherches.",
+      "what_en": "The Marseille-Berre deep geothermal project obtains an exclusive exploration permit."
     }
   ],
   "links": [
-    "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0xVjE0Zlp3bXpmVFUyaGM5XzVsQ0ZDRmdHU2lsV0lTMzIzZXUyTjlMUHVFei1YX0U3aUxZaUNUNW5WbnhLOTFaQktnNWhxbFoxSy1ZTmdtNXZGTDloX3RYS1dCYVVuZw?oc=5",
-    "https://news.google.com/rss/articles/CBMijgFBVV95cUxORzBRNXhRdXM2TWotc2FXNHRZeTdDcURpWGlWNzk1a0pIVF8xRXpFSF9WOGdVTFVNRUxlQTNCT21Na1ZmU1FrcmlvRlpxcEpzM3lRSnJ3N0pFZjhtT0JITEhpMHIxMU9GelBuampNdEN5VHlfNUFMcVo4Zk42SnlUZVBNVV8tR1pOVm1wdWFR?oc=5"
+    "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5"
   ],
-  "week_title": "Décembre s'ouvre sur un répit, avant une vague de froid du 5 au 13",
-  "week_text": "Le spot a fini la semaine à 255 €/MWh en moyenne, porté par le froid et un nucléaire en retrait. La courbe à terme place déjà le pic de l'hiver en janvier.",
+  "week_title": "Décembre s'ouvre sur un répit, avant une vague de froid du 5 au 14",
+  "week_text": "Le spot a fini la semaine à 248 €/MWh en moyenne, porté par le froid, un vent faible et un nucléaire en retrait. La courbe à terme place déjà le pic de l'hiver en janvier.",
   "week_keys": [
     {
       "bold": "Une vague de froid annoncée",
-      "text": "Les températures repasseraient nettement sous les normales du 5 au 13 décembre, avec un vent faible sur la même période."
+      "text": "Les températures repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible jusque vers le 13."
     },
     {
-      "bold": "7 GW de nucléaire attendus",
-      "text": "L'exploitant prévoit 53,6 GW disponibles, contre 46,1 GW observés le 26 novembre."
+      "bold": "7,5 GW de nucléaire attendus",
+      "text": "L'exploitant prévoit 53,6 GW disponibles, contre 46,1 GW au dernier relevé."
     },
     {
       "bold": "Janvier au-dessus de décembre",
@@ -231,8 +278,8 @@
   "brunch": {
     "title": "Décembre : un répit jusqu'au 4, puis le froid revient avec un vent faible",
     "lead": [
-      "Le spot français a terminé la semaine du 23 au 28 novembre à 255 €/MWh en moyenne, contre 97 €/MWh la semaine précédente. Le froid, un vent faible et un nucléaire environ 7 GW sous la prévision de l'exploitant ont fait le prix, pas le gaz, qui a reculé.",
-      "Les deux semaines à venir se jouent sur les mêmes facteurs : des températures au-dessus des normales jusqu'au 4 décembre, puis une vague de froid du 5 au 13, avec un vent faible. Le rythme de retour des réacteurs déterminera l'ampleur du prochain épisode.",
+      "Le spot français a terminé la semaine du 23 au 29 novembre à 248 €/MWh en moyenne, contre 97 €/MWh la semaine précédente. Le froid, un vent faible et un nucléaire environ 7,5 GW sous la prévision de l'exploitant ont fait le prix, pas le gaz, qui a reculé.",
+      "Les deux semaines à venir se jouent sur les mêmes facteurs : des températures au-dessus des normales jusqu'au 4 décembre, puis une vague de froid du 5 au 14, avec un vent faible. Le rythme de retour des réacteurs déterminera l'ampleur du prochain épisode.",
       "À retenir : la courbe a intégré un hiver tendu mois par mois, avec janvier coté au-dessus de décembre, mais le Cal-27 reste presque inchangé à 115 €/MWh."
     ],
     "sections": [
@@ -241,8 +288,8 @@
         "kicker": "Électricité France",
         "title": "Après le pic de vendredi, une seconde vague de froid attendue le 5 décembre",
         "text": [
-          "Le spot a monté chaque jour jusqu'à 299 €/MWh vendredi, puis il est revenu à 201 €/MWh samedi. L'Allemagne a évolué au même niveau, tandis que l'Espagne est restée nettement en dessous, à 192 €/MWh en moyenne.",
-          "Le répit annoncé jusqu'au 4 décembre devrait détendre le spot. La vague de froid du 5 au 13 décembre, combinée à un vent faible, recréerait les conditions de la semaine passée, sauf si une partie des 7 GW de nucléaire attendus revient d'ici là. Le vent repasserait au-dessus des normales à partir du 15 décembre."
+          "Le spot a monté chaque jour jusqu'à 299 €/MWh vendredi, puis il est revenu vers 200 €/MWh samedi et dimanche, avant de remonter à 241 €/MWh ce lundi avec un vent toujours faible. L'Allemagne a évolué au même niveau, tandis que l'Espagne est restée nettement en dessous, à 195 €/MWh en moyenne.",
+          "Le répit des températures jusqu'au 4 décembre ne suffit pas à détendre le spot tant que le vent reste faible. La vague de froid du 5 au 14 décembre recréerait les conditions de la semaine passée, sauf si une partie des 7,5 GW de nucléaire attendus revient d'ici là. Le vent repasserait au-dessus des normales à partir du 15 décembre."
         ],
         "chart": "spot_nuclear"
       },
@@ -262,7 +309,7 @@
         "title": "Ormuz : une menace sur le GNL plus que sur le pétrole pour l'Europe",
         "text": [
           "Le Brent a fini la semaine à 97 $/b (+4 %) après de nouvelles attaques de navires dans le détroit d'Ormuz. Dimanche, l'Opep+ a maintenu sa production et repoussé à juin 2027 ses nouvelles références de quotas : l'offre de pétrole ne change pas.",
-          "Pour l'électricité européenne, le risque passe par le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe, ferait monter le TTF et, avec lui, le prix de l'électricité les jours où les centrales au gaz fixent le prix, ce qui sera plus fréquent pendant la vague de froid. Le CO₂ a progressé de 4 %, à 84 €/t, avec un accord possible sur le marché du carbone au Parlement européen en décembre."
+          "Pour l'électricité européenne, le risque passe par le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe, ferait monter le TTF et, avec lui, le prix de l'électricité les jours où les centrales au gaz fixent le prix, ce qui sera plus fréquent pendant la vague de froid. Le CO₂ a progressé de 4 %, à 85 €/t, avec un accord possible sur le marché du carbone au Parlement européen en décembre."
         ],
         "chart": "brent"
       }
@@ -301,28 +348,28 @@
           "text": "Considère que la pression hivernale est arrivée tôt et qu'elle pèsera sur tout l'hiver, avec un gaz déjà élevé."
         }
       ],
-      "reading": "La semaine passée a donné raison aux desks qui voyaient l'électricité monter, et à Opéra Énergie sur le recul du gaz. Notre lecture pour la semaine à venir : un spot en net repli jusqu'au 4 décembre avec des températures au-dessus des normales, puis un nouveau rebond à partir du 5 avec le froid et un vent faible ; des contrats décembre et janvier soutenus tant que la vague de froid reste annoncée ; un gaz stable, sauf incident sur le GNL. Cette lecture serait contredite par un retour rapide des 7 GW de nucléaire attendus, qui limiterait le rebond, ou par une vague de froid plus longue que prévu."
+      "reading": "La semaine passée a donné raison aux desks qui voyaient l'électricité monter, et à Opéra Énergie sur le recul du gaz. Notre lecture pour la semaine à venir : un spot qui reste élevé jusqu'au 4 décembre malgré des températures au-dessus des normales, tant que le vent reste faible, puis un nouveau rebond à partir du 5 avec le froid et un vent faible ; des contrats décembre et janvier soutenus tant que la vague de froid reste annoncée ; un gaz stable, sauf incident sur le GNL. Cette lecture serait contredite par un retour rapide des 7,5 GW de nucléaire attendus, qui limiterait le rebond, ou par une vague de froid plus longue que prévu."
     },
     "marks": {
       "title": "Où en sont les prix",
       "text": [
         "Le Cal-27, à 115 €/MWh, se situe aux trois quarts de sa fourchette des trois derniers mois (71 à 128 €/MWh) et à plus de deux fois son niveau d'il y a un an (52 €/MWh). Le Cal-28, à 65 €/MWh, se tient aux deux tiers de sa fourchette (54 à 71 €/MWh). Le TTF, à 85 €/MWh, est au milieu de la sienne (66 à 105 €/MWh), mais à près de trois fois son niveau d'il y a un an (29 €/MWh)."
       ],
-      "up": "Une vague de froid du 5 au 13 décembre plus marquée que prévu, un vent qui reste faible au-delà du 13, un retard supplémentaire des réacteurs attendus, un soutirage rapide des stockages de gaz, une perturbation des flux de GNL liée à Ormuz.",
-      "down": "Le retour d'une partie des quelque 7 GW de nucléaire avant le 5 décembre, des températures au-dessus des normales jusqu'au 4, un vent revenu au-dessus des normales à partir du 15 décembre."
+      "up": "Une vague de froid du 5 au 14 décembre plus marquée que prévu, un vent qui reste faible au-delà du 13, un retard supplémentaire des réacteurs attendus, un soutirage rapide des stockages de gaz, une perturbation des flux de GNL liée à Ormuz.",
+      "down": "Le retour d'une partie des 7,5 GW de nucléaire attendus avant le 5 décembre, un vent revenu vers la normale, puis au-dessus des normales à partir du 15 décembre."
     },
     "watch": [
       {
         "label": "Jusqu'au 4 décembre",
-        "text": "Des températures au-dessus des normales : premier test de la détente du spot."
+        "text": "Des températures au-dessus des normales mais un vent faible : le spot reste exposé."
       },
       {
-        "label": "Du 5 au 13 décembre",
-        "text": "La vague de froid annoncée, avec un vent faible : le prochain épisode de tension possible."
+        "label": "Du 5 au 14 décembre",
+        "text": "La vague de froid annoncée, avec un vent faible jusque vers le 13 : le prochain épisode de tension possible."
       },
       {
         "label": "Nucléaire",
-        "text": "Le calendrier de retour des réacteurs, pour combler l'écart d'environ 7 GW avec la prévision de l'exploitant."
+        "text": "Le calendrier de retour des réacteurs, pour combler l'écart de 7,5 GW avec la prévision de l'exploitant."
       },
       {
         "label": "1er décembre",
@@ -331,7 +378,7 @@
     ],
     "facts": [
       {
-        "label": "283 €/MWh",
+        "label": "273 €/MWh",
         "text": "La moyenne de la pointe française sur la semaine."
       },
       {
