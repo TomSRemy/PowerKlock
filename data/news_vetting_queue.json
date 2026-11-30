@@ -1,12 +1,6 @@
 {
- "updated": "2026-11-30T19:41:00+00:00",
+ "updated": "2026-11-30T21:24:36+00:00",
  "outlets": [
-  {
-   "outlet": "Les Affaires",
-   "site": "lesaffaires.com",
-   "n": 2,
-   "first_seen": "2026-11-30"
-  },
   {
    "outlet": "Balkan Green Energy News",
    "site": "balkangreenenergynews.com",
@@ -14,20 +8,14 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Beinsure",
+   "site": "beinsure.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Benzinga France",
    "site": "fr.benzinga.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "BR-ePaper",
-   "site": "epaper.brecorder.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Brecorder Urdu",
-   "site": "urdu.brecorder.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -44,12 +32,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "CemNet.com",
-   "site": "cemnet.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "CEO Magazyn",
    "site": "ceo.com.pl",
    "n": 1,
@@ -62,14 +44,32 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "ChemEngOnline",
+   "site": "chemengonline.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Coinpaper",
+   "site": "coinpaper.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "ee-news.ch",
    "site": "ee-news.ch",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Foro3D",
-   "site": "foro3d.com",
+   "outlet": "El Estrecho Digital",
+   "site": "elestrechodigital.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "engine.online",
+   "site": "engine.online",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -86,20 +86,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Global Advisory Experts",
-   "site": "globaladvisoryexperts.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "grafa.com",
    "site": "grafa.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Haberler.com",
-   "site": "en.haberler.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -116,8 +104,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Journée Mondiale",
-   "site": "journee-mondiale.com",
+   "outlet": "ici.fr",
+   "site": "ici.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -134,14 +122,20 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Lelezard",
+   "site": "lelezard.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "LeQuotidien.sn",
    "site": "lequotidien.sn",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Lyon Mag",
-   "site": "lyonmag.com",
+   "outlet": "Les Affaires",
+   "site": "lesaffaires.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -158,8 +152,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "mvapulse.com",
+   "site": "mvapulse.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "ontario.ca",
+   "site": "ontario.ca",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -190,12 +190,6 @@
   {
    "outlet": "Réseau International",
    "site": "reseauinternational.net",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "SpaceX France",
-   "site": "spacexfrance.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -244,12 +238,6 @@
   {
    "outlet": "www.jordannews.jo",
    "site": "jordannews.jo",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "www.renewable-energy-industry.com",
-   "site": "renewable-energy-industry.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
