@@ -468,6 +468,12 @@
     const dup = $('prfwd-cmp-table-wrap'); if (dup) { dup.style.display = 'none'; const lab = dup.previousElementSibling; if (lab && !lab.querySelector('canvas') && lab.textContent.length < 80) lab.style.display = 'none'; }
   })();
 
+  // ── Capture & cannibalisation (owner, notes 220 and 221): the captured price and the cannibalisation in one view (the
+  // rolling capture rate is a captured price, it sat under Cannibalisation); the comparison of countries keeps its tab.
+  // M0 stays third: its menu entry opens that tab. ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture & cannibalisation', ['hs-renewables-1', 'hs-renewables-cannib']],
+    ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
+
   // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
   // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
   (function negTabs() {

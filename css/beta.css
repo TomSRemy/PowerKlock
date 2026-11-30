@@ -535,3 +535,8 @@ html.pk-beta #bl-spiral { display: none; }
   html.pk-beta .pkb-ptabs-s { display: none; }
   html.pk-beta .pkb-ptabs a { padding: 5px 10px; font-size: 12.5px; }
 }
+/* the views of a page (Quotidien, Historique…) stand out in the bar: each one a framed button (owner, note 221) */
+html.pk-beta .pr-tabs-bar .pk-views { gap: 6px; flex-wrap: wrap; }
+html.pk-beta .pr-tabs-bar .pk-views .tab-btn { border: 1px solid var(--border2); border-radius: 8px; padding: 6px 13px; background: var(--bg3); color: var(--text2); font-weight: 500; }
+html.pk-beta .pr-tabs-bar .pk-views .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+html.pk-beta .pr-tabs-bar .pk-views .tab-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
