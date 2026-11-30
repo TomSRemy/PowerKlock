@@ -160,17 +160,15 @@ Register (the owner, 27 Nov. 2026): « naturel pro ». Complete, sober sentences
 a technical term is explained in passing when needed. No familiar turns (« n'y est pour rien », « prochain test »,
 « le marché parie »), no journalistic effects, no exclamation.
 
-Example of a day (27 Nov. 2026, validated by the owner), for the reasoning, the register and the flow only (not a
-template), as the reader sees it:
-> Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance
-> consécutive. Il était à 60 €/MWh le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la
-> dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production
-> éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de
-> moins que la prévision de l'exploitant. Les prix à terme ne suivent pas ce niveau : le contrat décembre cote
-> 208 €/MWh, environ 90 €/MWh sous le spot, et le Cal 27 recule de 2 %, à 115 €/MWh. Le marché considère donc cette tension
-> comme passagère. Les attaques de navires dans le détroit d'Ormuz font monter le pétrole, sans effet sur le gaz
-> européen. Le prochain point d'attention est le retour du froid à partir du 6 décembre, avec un vent qui devrait
-> rester faible jusque vers le 9.
+Example of a day (30 Nov. 2026, validated by the owner: « cette version est top »), for the reasoning, the register and
+the flow only (not a template), as the reader sees it:
+> Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, alors que les températures sont
+> au-dessus des normales. Le vent souffle à environ la moitié de son niveau habituel et le nucléaire disponible, à
+> 46,1 GW, reste 7,5 GW sous la prévision de l'exploitant : ces deux facteurs maintiennent la tension. L'Allemagne
+> cote plus haut, à 252 €/MWh. La douceur ne durera pas : les températures repasseraient nettement sous les normales
+> du 5 au 14 décembre, avec un vent faible pendant la majeure partie de cette période, ce qui expose le spot à un
+> nouvel épisode de tension. Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses
+> nouvelles références de quotas, ce qui laisse l'offre inchangée.
 
 ## « À lire » under the brief (the owner, 27 Nov. 2026)
 `links` (and `links_week` on Monday): 0 to 3 links of `data/news.json` (exactly as there) that the text relies on, when
