@@ -6,7 +6,7 @@
   "name": "powerklock",
   "compatibility_date": "2026-10-19",
   "observability": { "enabled": true },
-  // worker.js answers data/* from the `site` branch on GitHub (the deployed copy ran hours behind the collection bots);
+  // worker.js answers data/* from `main` on GitHub, where the bots write it (the deployed copy ran hours behind the collection bots);
   // every other path is the static assets, as before
   "main": "worker.js",
   "assets": {

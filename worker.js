@@ -1,9 +1,10 @@
 // PowerKlock site Worker (wrangler.jsonc). The pages, scripts and styles are the static assets of the `site` branch,
-// deployed by Cloudflare Workers Builds. The data (data/*) is read straight from the `site` branch on GitHub instead:
-// the collection bots commit every few minutes, each commit starts a new build, and the builds queue up, so the deployed
-// copy of data/ ran hours behind (30 Nov. 2026: the app showed the night's edition at 07:45, the 07:00 one was out).
+// deployed by Cloudflare Workers Builds once Site tests pass. The data (data/*) is read straight from `main` on GitHub
+// instead, where the collection bots write it: their commits (GitHub's own token) start neither Publish nor a build,
+// so the deployed copy, and even the `site` branch, ran hours behind (30 Nov. 2026: the app showed the night's edition
+// at 07:45; at 22:56 `site` still held the data of 07:49). Data needs no test gate: Publish moved it at once anyway.
 // GitHub's raw files are at most about five minutes old; when GitHub fails, the deployed copy answers.
-const RAW = 'https://raw.githubusercontent.com/TomSRemy/PowerKlock/site';
+const RAW = 'https://raw.githubusercontent.com/TomSRemy/PowerKlock/main';
 const TYPES = {
   json: 'application/json; charset=utf-8', csv: 'text/csv; charset=utf-8', ics: 'text/calendar; charset=utf-8',
   html: 'text/html; charset=utf-8', txt: 'text/plain; charset=utf-8', xml: 'application/xml; charset=utf-8',
