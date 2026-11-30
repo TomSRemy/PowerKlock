@@ -520,3 +520,18 @@ html.pk-beta .reg-chips { margin: 22px 0 10px; padding-top: 16px; border-top: 1p
 html.pk-beta .reg-it { font-size: 14px; }
 /* the price spiral lives in Analyse › Spirale des prix, not in the yearly review (owner, note 231) */
 html.pk-beta #bl-spiral { display: none; }
+/* page tabs in the bar (owner, note 211): only when the menu is folded to its icons, or on a phone */
+.pkb-ptabs { display: none; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.pkb-ptabs-s { font: 700 15px 'Outfit', sans-serif; color: var(--text); padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--border2); white-space: nowrap; }
+.pkb-ptabs a { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font: 500 13.5px 'Outfit', sans-serif; text-decoration: none; white-space: nowrap; transition: var(--t-ui); }
+.pkb-ptabs a:hover { color: var(--text); border-color: var(--accent); }
+.pkb-ptabs a.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 600; }
+@media (min-width: 769px) {
+  html.pk-beta body:has(.sidebar.pkb-nav.collapsed) .pkb-ptabs { display: flex; }
+  html.pk-beta body:has(.sidebar.pkb-nav.collapsed) .pkb-crumb { display: none; }
+}
+@media (max-width: 768px) {
+  html.pk-beta .pkb-ptabs { display: flex; width: 100%; order: 5; padding-top: 6px; }
+  html.pk-beta .pkb-ptabs-s { display: none; }
+  html.pk-beta .pkb-ptabs a { padding: 5px 10px; font-size: 12.5px; }
+}
