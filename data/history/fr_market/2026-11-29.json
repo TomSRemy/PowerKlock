@@ -10,7 +10,16 @@
    "spot": 241.39
   },
   "UK": {
-   "spot": 177.22
+   "spot": 177.22,
+   "generationMix": {
+    "gas": 10.35,
+    "wind": 10.19,
+    "solar": 2.5,
+    "nuclear": 4.73,
+    "hydro": 0.36,
+    "biomass": 2.82,
+    "other": 0.86
+   }
   },
   "DE": {
    "spot": 252.27
