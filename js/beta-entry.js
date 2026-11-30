@@ -77,16 +77,25 @@
       def.tiles.forEach(async t => { let d = null; try { d = t.get ? await t.get() : null; } catch (e) { console.warn('entry tile', t.id, e); }
         const el = document.getElementById(t.id); if (el) el.outerHTML = tileHTML(t, d || { text: t.text || '' }); });
       // the charts, one after the other
+      await drawCharts();
+      for (const b of pg.querySelectorAll('[data-box]')) { try { await def.boxes[b.dataset.box](b); } catch (e) { console.warn('entry box', e); } }
+    };
+    // (owner, note 212) the zone chosen at the top: every chart that has a zone setting follows it (France when « Europe »)
+    const zoneOf = () => { const sel = document.getElementById('pk-zone'), v = sel && sel.value; if (!v || v === 'all') return null;
+      const c = v.toUpperCase(), BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W' }; return BZ[c] || c; };
+    async function drawCharts() {
       for (const cv of pg.querySelectorAll('canvas[data-wid]')) {
         const w = window.PKW && PKW.get(cv.dataset.wid); let p = {}; try { p = JSON.parse(cv.dataset.p || '{}'); } catch (_) {}
+        const z = zoneOf(), zp = w && (w.params || []).find(x => x.key === 'zone' || x.key === 'cc' || x.key === 'country');
+        if (z && zp) { const opts = (zp.options || []).map(o => Array.isArray(o) ? o[0] : o), want = zp.key === 'zone' ? z : z.slice(0, 2); if (!opts.length || opts.includes(want)) p[zp.key] = want; }
         if (!w) { cv.closest('.pkb-ec').remove(); continue; }
         try {
           if (w.kind === 'html') { const box = cv.parentElement; box.style.height = 'auto'; box.classList.add('pkb-ec-html'); cv.remove(); await w.html(box, PKW.params(cv.dataset.wid, p)); }
           else await PKW.draw(cv.dataset.wid, cv.id, p);
         } catch (e) { console.warn('entry chart', cv.dataset.wid, e); }
       }
-      for (const b of pg.querySelectorAll('[data-box]')) { try { await def.boxes[b.dataset.box](b); } catch (e) { console.warn('entry box', e); } }
-    };
+    }
+    document.addEventListener('change', e => { if (done && e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(() => { if (pg.classList.contains('active')) drawCharts(); else done = false; }, 60); });
     new MutationObserver(run).observe(pg, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('load', () => setTimeout(run, 50));
   }
