@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T06:32:13+00:00",
+ "updated": "2026-11-30T16:32:33+00:00",
  "asof": "2026-11-30",
  "notes": 6,
  "engine": "proxy",
@@ -7,45 +7,45 @@
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La facture de gaz s'alourdit encore en décembre, la disponibilité du parc nucléaire français constitue un facteur à surveiller, les prix de l'électricité pourraient augmenter. La production éolienne réduit les besoins des centrales thermiques, et donc les achats de droits d’émission.",
-   "text_en": "The gas bill is getting heavier in December, the availability of the French nuclear fleet is a factor to watch, electricity prices could rise. Wind production reduces the needs of thermal power plants, and therefore the purchase of emission rights.",
-   "tone": "up"
+   "text": "La disponibilité du parc nucléaire français s'améliore, mais la production éolienne reste irrégulière. Les exportations d'électricité vers les voisins sont faibles et la France doit même en importer en début de matinée et de soirée.",
+   "text_en": "French nuclear power plant availability improves, but wind power production remains irregular. Electricity exports to neighboring countries are low and France even has to import some in the morning and evening.",
+   "tone": "flat"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les tensions géopolitiques dans le Golfe, les attaques contre les tankers, font peser un risque sur les infrastructures pétrolières de la région, les prix du pétrole pourraient augmenter.",
-   "text_en": "Geopolitical tensions in the Gulf, attacks on tankers, pose a risk to the region's oil infrastructure, oil prices could rise.",
+   "text": "Les perturbations des exportations de GNL du Golfe persique pourraient avoir un impact sur les prix européens. Le Qatar a prolongé le recours à la force majeure pour certaines cargaisons jusqu’à fin décembre au moins.",
+   "text_en": "Disruptions to Gulf LNG exports could impact European prices. Qatar has extended the use of force majeure for some cargoes until at least the end of December.",
    "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "La production combinée de pétrole et de gaz de la Norvège a dépassé les prévisions officielles, les approvisionnements norvégiens ont été ponctuellement réduits par plusieurs opérations de maintenance, les prix du gaz pourraient augmenter.",
-   "text_en": "Norway's combined oil and gas production exceeded official forecasts, Norwegian supplies were temporarily reduced by several maintenance operations, gas prices could rise.",
-   "tone": "up"
+   "text": "Les perspectives de renforcement des flux norvégiens favorisent une certaine détente sur le marché gazier.",
+   "text_en": "Prospects for increased Norwegian flows are contributing to a slight easing of the gas market.",
+   "tone": "down"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "Les tensions géopolitiques dans le Golfe pourraient faire augmenter les prix du pétrole",
-   "text_en": "Geopolitical tensions in the Gulf could drive up oil prices"
+   "text": "Les tensions au Moyen-Orient pourraient faire augmenter les prix du pétrole",
+   "text_en": "Tensions in the Middle East could drive up oil prices"
   },
   "gas": {
-   "tone": "up",
-   "text": "Les approvisionnements norvégiens réduits et les tensions géopolitiques pourraient faire augmenter les prix du gaz",
-   "text_en": "Reduced Norwegian supplies and geopolitical tensions could drive up gas prices"
+   "tone": "down",
+   "text": "La détente sur le marché gazier pourrait se poursuivre",
+   "text_en": "The easing of the gas market could continue"
   },
   "power": {
-   "tone": "up",
-   "text": "La disponibilité du parc nucléaire français et la production éolienne pourraient faire augmenter les prix de l'électricité",
-   "text_en": "The availability of the French nuclear fleet and wind production could drive up electricity prices"
+   "tone": "flat",
+   "text": "Les prix de l'électricité restent stables",
+   "text_en": "Electricity prices remain stable"
   },
   "carbon": {
-   "tone": "down",
-   "text": "La production éolienne réduit les besoins des centrales thermiques, et donc les achats de droits d’émission, les prix du carbone pourraient baisser",
-   "text_en": "Wind production reduces the needs of thermal power plants, and therefore the purchase of emission rights, carbon prices could fall"
+   "tone": "up",
+   "text": "Le carbone renoue avec la hausse",
+   "text_en": "Carbon prices are rising again"
   }
  }
 }
