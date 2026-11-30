@@ -1356,7 +1356,10 @@ def main():
     # the earlier editions (not today's, rebuilt): their articles stay out of this one; the brief must not repeat theirs
     global PREV_BRIEF
     hist = load(HIST, {}) or {}
-    past = {d: v for d, v in (hist.get("days") or {}).items() if d < today.isoformat() and d >= (today - timedelta(days=10)).isoformat()}
+    # only the editions sent by e-mail count (the owner, 30 Nov. 2026: « si c'est pas envoyé, c'est pas comptabilisé »):
+    # Saturday's and Sunday's, built in the night for the site only, are never sent, so their articles stay free for Monday
+    past = {d: v for d, v in (hist.get("days") or {}).items() if d < today.isoformat() and d >= (today - timedelta(days=10)).isoformat()
+            and date.fromisoformat(d).weekday() < 5}
     if not weekly:
         seen_links = {l for v in past.values() for l in v.get("links") or []}
         seen_titles = [t for v in past.values() for t in v.get("titles") or []]

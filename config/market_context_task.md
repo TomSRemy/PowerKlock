@@ -182,7 +182,8 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
   07:00 Paris that day; on Monday since Friday's), up to now; weekly: 14 to 18 of the last 7 days. Look at every article
   of that window. Cover several subjects: every section that has something useful gets 1 to 3 articles. Leave out only
   the articles already sent (the owner, 27 Nov. 2026): the links of the editions of `data/newsletter_history.json` up to
-  the last day sent, and another article on a step already told. The edition built in the night for the site (today's
+  the last day sent, Saturday's and Sunday's left aside (built for the site only, never sent: the owner, 30 Nov. 2026),
+  and another article on a step already told. The edition built in the night for the site (today's
   key in the history) is not sent: its articles may be chosen. A new step of a story already sent (an amendment filed,
   a decision) is new.
 - An article found only on the web (see above) and worth the newsletter is not in `data/news.json`, so it cannot be
