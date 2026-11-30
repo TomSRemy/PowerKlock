@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T14:40:58+00:00",
+ "updated": "2026-11-30T15:40:55+00:00",
  "outlets": [
   {
    "outlet": "Les Affaires",
@@ -44,6 +44,12 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Economie Matin",
+   "site": "economiematin.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Foro3D",
    "site": "foro3d.com",
    "n": 1,
@@ -62,8 +68,26 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Global Advisory Experts",
+   "site": "globaladvisoryexperts.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "grafa.com",
    "site": "grafa.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Haberler.com",
+   "site": "en.haberler.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Hespress Français - Actualités du Maroc",
+   "site": "fr.hespress.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -86,32 +110,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Lyon Mag",
-   "site": "lyonmag.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "National Herald",
-   "site": "nationalheraldindia.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Newsquawk",
    "site": "newsquawk.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Planet.fr",
-   "site": "planet.fr",
+   "outlet": "Pipeline and Gas Journal",
+   "site": "pgjonline.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -128,14 +134,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "RTBF",
-   "site": "rtbf.be",
+   "outlet": "Réseau International",
+   "site": "reseauinternational.net",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Réseau International",
-   "site": "reseauinternational.net",
+   "outlet": "Social Mag",
+   "site": "socialmag.news",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -148,6 +154,12 @@
   {
    "outlet": "Tesla Mag",
    "site": "tesla-mag.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "The Globe and Mail",
+   "site": "theglobeandmail.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -194,8 +206,20 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Yahoo Finance France",
    "site": "fr.finance.yahoo.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Yemen Online",
+   "site": "yemenonline.info",
    "n": 1,
    "first_seen": "2026-11-30"
   }
