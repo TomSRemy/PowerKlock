@@ -486,3 +486,17 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-ec-box.pkb-sk svg { display: block; }
 @media (max-width: 1100px) { .pkb-os-g.two { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .pkb-et-4 { grid-template-columns: 1fr; } }
+
+/* Électricité › Vue d'ensemble on a wide screen: charts in pairs, same height (owner, note 204; heights set by js/beta.js) */
+@media (min-width: 1500px) {
+  .pkb-pairs { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
+  .pkb-pairs > * { grid-column: 1 / -1; }
+  .pkb-pairs > #pkb-os-neg { grid-column: 1 / 2; }
+  .pkb-pairs > #pkb-os-fwd { grid-column: 2 / 3; }
+  .pkb-pairs #pkb-os-da { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .pkb-pairs #pkb-os-da > * { grid-column: 1 / -1; }
+  .pkb-pairs #pkb-os-da > .pr-home-chart-card { grid-column: 1 / 2; }
+  .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) { grid-column: 2 / 3; margin-top: 0 !important; }
+  .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .pr-home-section-label { display: none; }
+  .pkb-pairs #pkb-os-da > .pr-home-chart-card, .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .chart-container { margin: 0 !important; }
+}

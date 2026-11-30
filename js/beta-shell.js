@@ -537,7 +537,7 @@
       if (c.offsetParent === null || c.closest('.pkd-item, .grid-stack-item')) return;
       const ch = Chart.getChart(c), box = c.parentElement; if (!box) return;
       const r = c.getBoundingClientRect();
-      if (KEEP.has(c.id)) return;
+      if (KEEP.has(c.id) || c.closest('[data-pkb-own-height]')) return;   // a box that sets its own height (paired charts of an entry page)
       if (!ch || ch.options.maintainAspectRatio !== false) return;
       if (r.width < 300 || r.height < 120) return;   // sparklines in tiles keep their size
       if (box.querySelectorAll('canvas').length !== 1) return;

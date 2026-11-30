@@ -126,6 +126,28 @@
       sec('pkb-os-cor', null, T('Ce qui bouge avec le prix à terme', 'What moves with the forward price'), 'tools/compare', T('Comparateur', 'Comparator'), [ctxBox]), fuels,
     ].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
+    // (owner, note 204) on a wide screen the charts go in pairs, at the same height, with no empty space: the profile of
+    // 7 zones next to the heatmap, Negative prices next to Forwards. The taller one sets the height, the other's chart grows.
+    p.classList.add('pkb-pairs');
+    const wrapOf = id => { const c = document.getElementById(id); return c && c.parentElement; };
+    const equal = () => {
+      const wide = window.matchMedia('(min-width: 1500px)').matches;
+      const pairs = [[intra, wrapOf('pr-home-intraday-canvas'), heatCol && heatCol.querySelector('.chart-container'), 260],
+        [negBox, wrapOf('pkb-neg-rank'), fwdCol, 300]];
+      pairs.forEach(([a, wa, b, base]) => {
+        if (!a || !wa || !b) return;
+        wa.dataset.pkbOwnHeight = '1'; wa.style.height = base + 'px';
+        if (!wide) return;
+        // tops are aligned: the chart of the first one grows or shrinks until both end on the same line
+        const d = b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom;
+        wa.style.height = Math.max(200, base + d) + 'px';
+      });
+      [['pr-home-intraday-canvas'], ['pkb-neg-rank']].forEach(([id]) => { const c = document.getElementById(id), ch = c && window.Chart && Chart.getChart(c); if (c) c.style.height = '100%'; if (ch) ch.resize(); });
+    };
+    let eqT = 0; const eqLater = () => { clearTimeout(eqT); eqT = setTimeout(equal, 120); };
+    window.addEventListener('resize', eqLater);
+    const hm = document.getElementById('pr-home-heatmap'); if (hm) new MutationObserver(eqLater).observe(hm, { childList: true, subtree: true });
+    new MutationObserver(eqLater).observe(p, { attributes: true, attributeFilter: ['class'] });
     // the anomalies show only when there are some
     const tb = $('pr-home-anomalies-tbody');
     const anomSync = () => { const none = !tb || !tb.querySelector('tr td:nth-child(3)') || /aucune anomalie|no anomal/i.test(tb.textContent); anom.style.display = anomL.style.display = none ? 'none' : ''; };
@@ -136,13 +158,14 @@
       if (e.type === 'keydown' && e.key !== 'Enter') return; const target = $(t.dataset.sec); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     // the zone chosen at the top: the tiles and the diagram follow it, the charts underline it
     const spr = document.createElement('div'); spr.className = 'pkb-spr'; if (fwdCol) fwdCol.appendChild(spr);
+    new MutationObserver(eqLater).observe(spr, { childList: true, subtree: true });
     const zoneSync = () => { fillTiles(tiles); corrBlock(ctxBox); markZone(); spreadLine(spr); };
     document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(zoneSync, 50); });
     corrBlock(ctxBox); spreadLine(spr); setTimeout(markZone, 2500);
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
     let negDone = false;
     const drawNeg = () => { if (negDone || !p.classList.contains('active') || !p.closest('.page.active') || !window.PKW || !PKW.get('neg-crosszone')) return; negDone = true;
-      PKW.draw('neg-crosszone', 'pkb-neg-rank', { view: 'rank', win: '1Y' }).then(markZone); };
+      PKW.draw('neg-crosszone', 'pkb-neg-rank', { view: 'rank', win: '1Y' }).then(() => { markZone(); eqLater(); }); };
     new MutationObserver(drawNeg).observe(p, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('load', () => setTimeout(drawNeg, 300));
     fillTiles(tiles);
