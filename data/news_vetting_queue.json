@@ -1,9 +1,15 @@
 {
- "updated": "2026-11-30T16:41:10+00:00",
+ "updated": "2026-11-30T17:40:57+00:00",
  "outlets": [
   {
-   "outlet": "ACTIV Radio.",
+   "outlet": "Activ Radio",
    "site": "activradio.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Afrik",
+   "site": "afrik.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -26,6 +32,18 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Brecorder Urdu",
+   "site": "urdu.brecorder.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "BurgasMedia",
+   "site": "burgasmedia.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Business Actuality",
    "site": "businessactuality.com",
    "n": 1,
@@ -44,14 +62,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Closer",
-   "site": "closermag.fr",
+   "outlet": "CEO Magazyn",
+   "site": "ceo.com.pl",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Economie Matin",
-   "site": "economiematin.fr",
+   "outlet": "ee-news.ch",
+   "site": "ee-news.ch",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -76,6 +94,18 @@
   {
    "outlet": "grafa.com",
    "site": "grafa.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Haberler.com",
+   "site": "en.haberler.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Horizons-journal",
+   "site": "horizons-journal.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -122,6 +152,12 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "ontario.ca",
+   "site": "ontario.ca",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Pipeline and Gas Journal",
    "site": "pgjonline.com",
    "n": 1,
@@ -152,6 +188,12 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Securities.io",
+   "site": "securities.io",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Tesla Mag",
    "site": "tesla-mag.com",
    "n": 1,
@@ -164,14 +206,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "TradingPedia",
-   "site": "tradingpedia.com",
+   "outlet": "Transport Topics",
+   "site": "ttnews.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Transport Topics",
-   "site": "ttnews.com",
+   "outlet": "upi",
+   "site": "upi.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -194,20 +236,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "www.horizons-journal.fr",
-   "site": "horizons-journal.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "www.jordannews.jo",
    "site": "jordannews.jo",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "www.renewable-energy-industry.com",
-   "site": "renewable-energy-industry.com",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -220,6 +256,12 @@
   {
    "outlet": "Yahoo Finance France",
    "site": "fr.finance.yahoo.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Yemen Online",
+   "site": "yemenonline.info",
    "n": 1,
    "first_seen": "2026-11-30"
   }
