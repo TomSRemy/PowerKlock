@@ -231,6 +231,55 @@
     "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027"
    ],
    "brief": "Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, malgré des températures au-dessus des normales. Le vent, environ deux fois plus faible qu'en temps normal, et un nucléaire disponible à 46,1 GW, soit 7,5 GW sous la prévision de l'exploitant, maintiennent la tension ; l'Allemagne cote plus haut, à 252 €/MWh. Ce répit des températures sera bref : elles repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible jusque vers le 13, ce qui expose le spot à un nouvel épisode de tension. Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses nouvelles références de quotas : l'offre ne change pas."
+  },
+  "2026-12-01": {
+   "links": [
+    "https://carbon-pulse.com/576415/",
+    "https://lenergeek.com/2026/11/30/centrale-hydroelectrique-champagnole-taxe-fonciere-francs/",
+    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+    "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTGVkbkhXeThDWTNLa0JnR0E1eDNDVnJWNGN3d1RWYjBXenpJWE9sYU5uSU5yRC02eG4yYlZJRWplaUtJNi1RTU9iZmZ2b0JVemJFZkpSTndjWmNIelc0c1hYNFpIR3NZa2h6ZGY3MHV0NzNmTFJDZ2h5eFU3dTV1YXFZbjJ5ejZRd2U3NTQyTmVWSE91QWd4ZTdOWUE0YkZlWDI2ZVRQM1hlbHpwbEhmMFRqOFdudzdQRXM5X0g2OTdKaG5KMERQbWVwZEhCZDBXajBIMUs4ZzVrUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNaVpWcjFqLVNwWVU5c2RQOWx2eWRZaHV3OGExMXd0ZXNuNnI1NVlhYjZYWEg4ZVlCcGJ4MzFyRzNzQjNSZmRpVlZiQktfQTdQLUc5ZTZSVWxTYVVlTnR3TFcybmJHMGREZkdDamlSOVl3X19XMWZndkxZcWtXU0p1aGwtYUdNeUtFelBvTkIwdUtBMHB5UGdoQ1FDSHNxa2FiSWNSSUNEbEc2OURPOXlQREN1TEU1LU5KYVhFUklQd0VHYmsyNVZPSllEQzc3WmtmTThTM1ZIWTlETVJ4OHRZNFpUNNIB6AFBVV95cUxOZjVUNkx0MU12STllbkRHTFE4NG1kNjBmVTdzOThLZzUwTTdVQzJsZjhOVE5FVnhWeHNfbXVqekdtc3R0OW5EaGhlYlJfa0NUMU9SZGJ3OGtaeGFWRTllUGo2dkpUVVp4SHNoOU5nNklGM1dMZk5hY2ljVWxtZEpnWmUwXzhMUXFEZk16Qk5vR3Bpbk9CN05IU0hsSGk3V0NqYXNxYUVVWFM1c1ctX2lMMkpMS25id3pNYndpZ2FDYWo0M2ZzTkx3MUtUc3dzaktyWnZmamN5TWlYcEN2WFFDS250aVBvRHpp?oc=5",
+    "https://news.google.com/rss/articles/CBMigAJBVV95cUxQN0l3Zzg4eEJIR1dQUnRseWNzVHpfOHJGWDliaF9IMkJ2WkhzZzhxVkhhdk9wTDZpUG85VVZKbTRGeTd4cWVRTGVyQVhaZ1k1YXNvRG8xZGNFdWhjQmdrX3lveEpMVTVNWUtJTzUycUhjaFAxV3dtcDNKaEMtMnZNdmlUT0hNRkI4ZC1mSFVwaTlfZVVEdEVIc3BCaFF6Wi1tLWdkMFdjaW1LRzNPeFpnN0VzbXlUQzJNdUZSZUwzc1VmMTNFc2VhclRJT3RfeHhqczZpM0ctYTNPbXJZRk9zbENKWHVIcFZ2MXZzemgwR1NJXzg5T1FsUE9GakhnMUMt?oc=5",
+    "https://news.google.com/rss/articles/CBMigwJBVV95cUxQdkRVXzFkSnAwOENXNlFGOHg2MGplNU04MGNUOVJMY3AtX1Y2MmFSWHp6ZVpVQU1vYWRxR01adVVWak9yZ3F3YTRNd0JVRlp6TWl1Nml4Z2R6MkV5Q0JiWXZpemxwX0NCLW5SVktaRjUwV0lhM2hhNGczRG9SMEU1blVObW1IcUJJeUxfUWdXT0lHMFJISE9kOGptQnRzR015eEtmWkYxWG9CQTZTcVY0Tjg4UTA2c1NUcndLazF1Q1lfMkxPczlmODF3RjlJc3MtOVFuN29CaVYwRWZZa0psNVBGQ2lGYWNieElhTUk3dzhqaFVqOHF6MGxESU93cHFpWmtB?oc=5",
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRTN2ZGtTem5acjdQVXJBMnBISU9KNk9UdGtYQUxTM2hQLXBJeWxQYkhIbXFqRGxlS3N0ekoxR2dPa1BmTnp5SFZ4VnJSX3RYeTFtQzBsN0Y1MnR1Vi1CSXNGa1dSaVliYWFYOGdGSVdjd0JibVEtbmJUa2lGUmVUN21TcS0zdw?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaVFHUUtSazVnMVZRd0dTc3g0dTV6Tk1BM0VDX3l3YUNjaXV6T0ZDREdGdl95YUwzRV95OTduLWdQWXU5UjFaYnlVRy0tRXF1SURkVmQ2NnBnZWVGT2E5LUplNDdhMXBVcXZhX0tqXzhJdm5sZDZ6akl0V3gzV3QxbjEtN25SQUwzRHpVUk9JakNEUTVraDFJLWZUNkhlQTB4VnA0V0JfOVU2aVlwVmlQTXFPclc?oc=5",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObmFsS2d4X21SaDR2dDdOWmFVOGFzUmFtN21QUTYzcktGVEVqS0ZHOXQwcXdIVTg5TWRxTUJZRnJCS3MtRTJMdzVqNGhONmxUVll2ZmdzM0ZPUnBnbFVWWEhRelZ0SlNhWXZyRDAyemJ0d1BNQU81c3ltVHFwUDJzM2hRbGU1R0I1c2FZcE9OQmVqZE5FWERBbU1EWWhWSDNWVUY1Rkc3S3diZDlxQTBINldKUEJ6T1V1?oc=5",
+    "https://wattselse.com/veille/article/4736/ia-le-senat-veut-attirer-les-datacenters-grace-a-lelectricite-francaise",
+    "https://wattselse.com/veille/article/4738/solarhona-sallie-au-credit-agricole-centre-est-pour-accompagner-les-projets-sola",
+    "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
+    "https://www.energy-storage.news/maharashtra-approves-tariffs-for-2gw-4gwh-bess-procurement/",
+    "https://www.enerplan.asso.fr/edf-oa-demo-de-lespace-producteur/",
+    "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
+    "https://www.gazdaujourdhui.fr/la-france-franchit-le-cap-des-165-twh-de-capacites-installees-les-nouveaux-projets-repartent-a-la-hausse/",
+    "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
+    "https://www.pv-tech.org/ib-vogt-sells-4gw-australian-solar-bess-business-to-hsbc/",
+    "https://www.pv-tech.org/pvf-europe-first-4t-perovskite-silicon-tandem-module-pilot-line/",
+    "https://www.revolution-energetique.com/actus/la-corse-va-t-elle-devenir-autonome-en-energie-grace-a-lhydrogene-vert/"
+   ],
+   "titles": [
+    "Agoraflex : rejoignez dès maintenant les acteurs de la valorisation de l’électricité !",
+    "Batteries : BASF recentre ses activités sur les matériaux actifs de cathode",
+    "Cette centrale hydroélectrique produit de l’électricité en 2026… mais le fisc la taxe encore en francs",
+    "EDF OA – Démo de l’espace producteur",
+    "EU Inverter Restrictions Threaten Solar Build-Out",
+    "Euro Markets: EUAs post first monthly loss since June as market begins to circle main options interest",
+    "IA : le Sénat veut attirer les datacenters grâce à l’électricité française",
+    "IPVF inaugurates Europe’s first 4T perovskite-silicon tandem module pilot line",
+    "La Corse va-t-elle devenir autonome en énergie grâce à l’hydrogène vert ?",
+    "La France franchit le cap des 16,5 TWh de capacités installées, les nouveaux projets repartent à la hausse",
+    "La production solaire de l’Allemagne passe la barre des 100 TWh",
+    "Les actualités à suivre : menace nucléaire, quantique européen, réarmement et souveraineté…",
+    "Lettre au Premier ministre sur l’arrêt des contrats solaires",
+    "L’autoconsommation collective prospère malgré les incertitudes fiscales",
+    "Maharashtra approves tariffs for 2GW/4GWh BESS procurement",
+    "Solarhona s’allie au Crédit Agricole Centre-Est pour accompagner les projets solaires",
+    "Une éolienne déplacée pour protéger les oiseaux : une commune de la Manche distinguée au niveau national",
+    "VCM REPORT: CORSIA futures split as countries advance forest carbon initiatives",
+    "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
+    "ib vogt sells 4GW Australian solar/BESS business to HSBC",
+    "« Un loyer très généreux » : le stockage de l’électricité se développe en Charente-Maritime"
+   ],
+   "brief": "La disponibilité du parc nucléaire français s'améliore, mais la production éolienne reste irrégulière. Les exportations d'électricité vers les voisins sont faibles et la France doit même en importer en début de matinée et de soirée. Les perturbations des exportations de GNL du Golfe persique pourraient avoir un impact sur les prix européens. Le Qatar a prolongé le recours à la force majeure pour certaines cargaisons jusqu’à fin décembre au moins. Les perspectives de renforcement des flux norvégiens favorisent une certaine détente sur le marché gazier."
   }
  }
 }
