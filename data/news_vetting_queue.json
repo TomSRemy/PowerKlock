@@ -1,9 +1,15 @@
 {
- "updated": "2026-11-30T10:40:57+00:00",
+ "updated": "2026-11-30T11:40:55+00:00",
  "outlets": [
   {
    "outlet": "African Manager",
    "site": "africanmanager.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Afrik",
+   "site": "afrik.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -26,8 +32,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
+   "outlet": "CEO Magazyn",
+   "site": "ceo.com.pl",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Economie Matin",
+   "site": "economiematin.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -50,8 +62,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Gulf Times",
-   "site": "gulf-times.com",
+   "outlet": "Hespress Français - Actualités du Maroc",
+   "site": "fr.hespress.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -68,12 +80,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "L'Indépendant",
    "site": "lindependant.fr",
    "n": 1,
@@ -86,14 +92,20 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Les Affaires",
-   "site": "lesaffaires.com",
+   "outlet": "Lyon Mag",
+   "site": "lyonmag.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "NiftyTrader",
+   "site": "niftytrader.in",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -116,8 +128,26 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Securities.io",
+   "site": "securities.io",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "SpaceX France",
    "site": "spacexfrance.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Tehran Times",
+   "site": "tehrantimes.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Tesla Mag",
+   "site": "tesla-mag.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -134,8 +164,20 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "VT Markets",
-   "site": "vtmarkets.com",
+   "outlet": "World Pipelines",
+   "site": "worldpipelines.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "www.horizons-journal.fr",
+   "site": "horizons-journal.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "www.jordannews.jo",
+   "site": "jordannews.jo",
    "n": 1,
    "first_seen": "2026-11-30"
   },
