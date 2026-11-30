@@ -1310,7 +1310,76 @@ def figure_of_day(today):
     if n:
         return {"value": f"{n:.0f} h", "dir": "dn", "text": f"{n:.0f} heures à 0 € ou moins aujourd'hui en France.", "text_en": f"{n:.0f} hours at €0 or below today in France.",
                 "src": "ENTSO-E", "page": "markets/spot/negative"}
-    return None
+    # (owner, 30 Nov. 2026: a figure every day) the largest move of the week among Cal+1 France, TTF gas and CO₂...
+    w = week_move(today)
+    if w:
+        return w
+    # ... else where today's spot stands among the last days
+    return spot_rank(today, t)
+
+
+def _fr(x, d=1):
+    return f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
+
+
+def week_move(today, floor=3.0):
+    """the largest move over a week (last quote against the last one 7 days or more before) of the Cal+1 France, TTF gas
+    and CO₂, when it reaches `floor` %"""
+    y1 = str(today.year + 1)
+    out = []
+    cy = (((dload("history", "fr_market_calchain.json") or {}).get("FR") or {}).get("years") or {}).get(y1)
+    if cy:
+        out.append(("cal", list(zip(cy["dates"], cy["values"])), f"Cal {y1} France", f"France Cal {y1}", "€/MWh", "EEX", "markets/forwards"))
+    cs = (dload("history", "commodities_series.json") or {}).get("series") or {}
+    for k, fr, en, u, src, page in (("ttf", "Gaz TTF", "TTF gas", "€/MWh", "ICE Endex", "markets/fuels"), ("eua", "CO₂ (EUA)", "CO₂ (EUA)", "€/t", "EEX", "markets/fuels")):
+        if k in cs:
+            out.append((k, [tuple(p) for p in cs[k].get("points") or []], fr, en, u, src, page))
+    best = None
+    for k, pts, fr, en, u, src, page in out:
+        pts = [p for p in pts if p[1] is not None and p[0] <= today.isoformat()]
+        if len(pts) < 8:
+            continue
+        a = pts[-1]
+        lim = (date.fromisoformat(a[0][:10]) - timedelta(days=7)).isoformat()
+        b = next((p for p in reversed(pts) if p[0] <= lim), None)
+        if not b or not b[1]:
+            continue
+        pct = (a[1] / b[1] - 1) * 100
+        if abs(pct) >= floor and (best is None or abs(pct) > abs(best[0])):
+            best = (pct, a, fr, en, u, src, page)
+    if not best:
+        return None
+    pct, a, fr, en, u, src, page = best
+    word, word_en = ("recule", "falls") if pct < 0 else ("progresse", "rises")
+    return {"value": f"{'−' if pct < 0 else '+'}{_fr(abs(pct))} %", "dir": "dn" if pct < 0 else "up",
+            "text": f"{fr} {word} de {_fr(abs(pct))} % en une semaine, à {_fr(a[1], 2)} {u}.",
+            "text_en": f"{en} {word_en} {abs(pct):.1f} % in a week, to {a[1]:.2f} {u}.", "src": src, "page": page}
+
+
+def spot_rank(today, t=None):
+    """where today's French spot stands: the highest (or lowest) for how many days, else against its 30-day mean"""
+    t = news_charts.day_avg(today) if t is None else t
+    if t is None:
+        return None
+    past = [(k, news_charts.day_avg(today - timedelta(days=k))) for k in range(1, 61)]
+    past = [(k, v) for k, v in past if v is not None]
+    if len(past) < 10:
+        return None
+    hi = next((k for k, v in past if v >= t), None)
+    lo = next((k for k, v in past if v <= t), None)
+    if hi is None or hi > 7:
+        n = hi - 1 if hi else len(past)
+        return {"value": f"{t:.0f} €", "dir": "up", "text": f"Spot France à {t:.0f} € le MWh : le plus haut depuis {n} jours.",
+                "text_en": f"France spot at €{t:.0f} per MWh: the highest in {n} days.", "src": "ENTSO-E", "page": "markets/spot"}
+    if lo is None or lo > 7:
+        n = lo - 1 if lo else len(past)
+        return {"value": f"{t:.0f} €", "dir": "dn", "text": f"Spot France à {t:.0f} € le MWh : le plus bas depuis {n} jours.",
+                "text_en": f"France spot at €{t:.0f} per MWh: the lowest in {n} days.", "src": "ENTSO-E", "page": "markets/spot"}
+    m = sum(v for k, v in past[:30]) / len(past[:30])
+    d = (t / m - 1) * 100
+    return {"value": f"{'−' if d < 0 else '+'}{_fr(abs(d), 0)} %", "dir": "dn" if d < 0 else "up",
+            "text": f"Spot France à {t:.0f} € le MWh, {_fr(abs(d), 0)} % {'sous' if d < 0 else 'au-dessus de'} sa moyenne des 30 derniers jours ({m:.0f} €).",
+            "text_en": f"France spot at €{t:.0f} per MWh, {abs(d):.0f} % {'below' if d < 0 else 'above'} its 30-day average (€{m:.0f}).", "src": "ENTSO-E", "page": "markets/spot"}
 
 
 def weather(today):
