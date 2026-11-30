@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-30T05:40:56+00:00",
+ "updated": "2026-11-30T06:40:53+00:00",
  "outlets": [
   {
-   "outlet": "Business Standard",
-   "site": "business-standard.com",
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -14,8 +14,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "cfo.economictimes.indiatimes.com",
-   "site": "cfo.economictimes.indiatimes.com",
+   "outlet": "CemNet.com",
+   "site": "cemnet.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -26,14 +26,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Foro3D",
-   "site": "foro3d.com",
+   "outlet": "ET Datacenters",
+   "site": "datacenters.economictimes.indiatimes.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Global Advisory Experts",
-   "site": "globaladvisoryexperts.com",
+   "outlet": "Foro3D",
+   "site": "foro3d.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -44,14 +44,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "La France Agricole",
-   "site": "lafranceagricole.fr",
+   "outlet": "KLSE Screener",
+   "site": "klsescreener.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "La République des Pyrénées",
-   "site": "larepubliquedespyrenees.fr",
+   "outlet": "La France Agricole",
+   "site": "lafranceagricole.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -62,8 +62,20 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "PicardieWeb.com",
+   "site": "picardieweb.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "QUB radio",
    "site": "qub.ca",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Rediff MoneyWiz",
+   "site": "money.rediff.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -80,8 +92,20 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "The Economic Times",
-   "site": "economictimes.indiatimes.com",
+   "outlet": "The Star",
+   "site": "thestar.com.my",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "The Straits Times",
+   "site": "straitstimes.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Δημοκρατική της Ρόδου",
+   "site": "dimokratiki.gr",
    "n": 1,
    "first_seen": "2026-11-30"
   }
