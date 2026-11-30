@@ -1,6 +1,12 @@
 {
- "updated": "2026-11-30T07:41:06+00:00",
+ "updated": "2026-11-30T08:41:01+00:00",
  "outlets": [
+  {
+   "outlet": "Ahraminfo",
+   "site": "french.ahram.org.eg",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
   {
    "outlet": "APAC Media",
    "site": "apacnewsnetwork.com",
@@ -14,8 +20,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "BusinessLine",
-   "site": "thehindubusinessline.com",
+   "outlet": "BR-ePaper",
+   "site": "epaper.brecorder.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -32,14 +38,26 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "economy.ac",
    "site": "economy.ac",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
+   "outlet": "ee-news.ch",
+   "site": "ee-news.ch",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "FinanceFeeds",
+   "site": "financefeeds.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -50,14 +68,14 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "ici.fr",
-   "site": "ici.fr",
+   "outlet": "IndraStra Global",
+   "site": "indrastra.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "IndraStra Global",
-   "site": "indrastra.com",
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -74,14 +92,20 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "La France Agricole",
-   "site": "lafranceagricole.fr",
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Moneycontrol.com",
-   "site": "moneycontrol.com",
+   "outlet": "L'Indépendant",
+   "site": "lindependant.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "La France Agricole",
+   "site": "lafranceagricole.fr",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -98,6 +122,12 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Réseau International",
+   "site": "reseauinternational.net",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "SpaceX France",
    "site": "spacexfrance.com",
    "n": 1,
@@ -110,8 +140,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "The Straits Times",
-   "site": "straitstimes.com",
+   "outlet": "VOV World",
+   "site": "vovworld.vn",
    "n": 1,
    "first_seen": "2026-11-30"
   },
