@@ -5,26 +5,26 @@
     {
       "topic": "Spot",
       "topic_en": "Spot",
-      "text": "Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, malgré des températures au-dessus des normales.",
-      "text_en": "The French spot rises again to 241 €/MWh for this Monday, up 18% on Sunday, despite temperatures above normal."
+      "text": "Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, alors que les températures sont au-dessus des normales.",
+      "text_en": "The French spot rises again to 241 €/MWh for this Monday, up 18% on Sunday, while temperatures are above normal."
     },
     {
       "topic": "Causes",
       "topic_en": "Drivers",
-      "text": "Le vent, environ deux fois plus faible qu'en temps normal, et un nucléaire disponible à 46,1 GW, soit 7,5 GW sous la prévision de l'exploitant, maintiennent la tension ; l'Allemagne cote plus haut, à 252 €/MWh.",
-      "text_en": "Wind about half its usual level and nuclear availability of 46.1 GW, 7.5 GW below the operator's forecast, keep the system tight; Germany trades higher, at 252 €/MWh."
+      "text": "Le vent souffle à environ la moitié de son niveau habituel et le nucléaire disponible, à 46,1 GW, reste 7,5 GW sous la prévision de l'exploitant : ces deux facteurs maintiennent la tension. L'Allemagne cote plus haut, à 252 €/MWh.",
+      "text_en": "Wind blows at about half its usual level and available nuclear, at 46.1 GW, stays 7.5 GW below the operator's forecast: these two factors keep the system tight. Germany trades higher, at 252 €/MWh."
     },
     {
       "topic": "Météo",
       "topic_en": "Weather",
-      "text": "Ce répit des températures sera bref : elles repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible jusque vers le 13, ce qui expose le spot à un nouvel épisode de tension.",
-      "text_en": "This break in temperatures will be short: they would fall well below normal from 5 to 14 December, with weak wind until around the 13th, which exposes the spot to a new episode of tension."
+      "text": "La douceur ne durera pas : les températures repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible pendant la majeure partie de cette période, ce qui expose le spot à un nouvel épisode de tension.",
+      "text_en": "The mild spell will not last: temperatures would fall well below normal from 5 to 14 December, with weak wind for most of that period, which exposes the spot to a new episode of tension."
     },
     {
       "topic": "Pétrole",
       "topic_en": "Oil",
-      "text": "Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses nouvelles références de quotas : l'offre ne change pas.",
-      "text_en": "On oil, OPEC+ kept its output unchanged on Sunday and postponed its new quota baselines to June 2027: supply does not change."
+      "text": "Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses nouvelles références de quotas, ce qui laisse l'offre inchangée.",
+      "text_en": "On oil, OPEC+ kept its output unchanged on Sunday and postponed its new quota baselines to June 2027, which leaves supply unchanged."
     }
   ],
   "weekly": [
@@ -348,7 +348,7 @@
           "text": "Considère que la pression hivernale est arrivée tôt et qu'elle pèsera sur tout l'hiver, avec un gaz déjà élevé."
         }
       ],
-      "reading": "La semaine passée a donné raison aux desks qui voyaient l'électricité monter, et à Opéra Énergie sur le recul du gaz. Notre lecture pour la semaine à venir : un spot qui reste élevé jusqu'au 4 décembre malgré des températures au-dessus des normales, tant que le vent reste faible, puis un nouveau rebond à partir du 5 avec le froid et un vent faible ; des contrats décembre et janvier soutenus tant que la vague de froid reste annoncée ; un gaz stable, sauf incident sur le GNL. Cette lecture serait contredite par un retour rapide des 7,5 GW de nucléaire attendus, qui limiterait le rebond, ou par une vague de froid plus longue que prévu."
+      "reading": "La semaine passée a donné raison aux desks qui voyaient l'électricité monter, et à Opéra Énergie sur le recul du gaz. Notre lecture pour la semaine à venir : le spot devrait rester élevé jusqu'au 4 décembre malgré la douceur, tant que le vent reste faible, puis repartir à la hausse à partir du 5 avec le froid. Les contrats décembre et janvier devraient rester soutenus tant que la vague de froid est annoncée, et le gaz stable, sauf incident sur le GNL. Cette lecture serait contredite par un retour rapide des 7,5 GW de nucléaire attendus, qui limiterait la hausse, ou par une vague de froid plus longue que prévu."
     },
     "marks": {
       "title": "Où en sont les prix",

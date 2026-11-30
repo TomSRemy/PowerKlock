@@ -148,7 +148,9 @@ Not the same text every day (the owner, 25 Nov. 2026):
 - Do not reuse a sentence of the example or of `history` word for word.
 - A day with little change says so in one line and gives the one thing to watch.
 
-Style (the owner's rules): simple French sentences, one idea each; no filler words (toutefois, néanmoins, en effet, par
+Style (the owner's rules): simple French sentences, one idea each; no semicolons (the owner, 30 Nov. 2026: a colon, a
+comma or a new sentence instead); no clumsy or approximate turns (« ce répit des températures », « jusque vers le 13 »:
+say « la douceur ne durera pas », « jusqu'au 13 », « pendant la majeure partie de la période »); no filler words (toutefois, néanmoins, en effet, par
 ailleurs, autrement dit, dans ce contexte); a cause only when the figures or the news give it; never contradict the
 figures; every price with its full unit, every time (the owner, 27 Nov. 2026): spot, forwards (month, quarter, Cal),
 gas and spreads in €/MWh, carbon in €/t, Brent in $/bbl, never « 115 € » alone; no decimals; capacity in GW with one
@@ -161,7 +163,7 @@ a technical term is explained in passing when needed. No familiar turns (« n'y 
 Example of a day (27 Nov. 2026, validated by the owner), for the reasoning, the register and the flow only (not a
 template), as the reader sees it:
 > Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance
-> consécutive ; il était à 60 €/MWh le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la
+> consécutive. Il était à 60 €/MWh le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la
 > dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production
 > éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de
 > moins que la prévision de l'exploitant. Les prix à terme ne suivent pas ce niveau : le contrat décembre cote
