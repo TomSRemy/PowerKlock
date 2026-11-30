@@ -1,15 +1,15 @@
 {
- "updated": "2026-11-30T17:40:57+00:00",
+ "updated": "2026-11-30T18:40:59+00:00",
  "outlets": [
   {
-   "outlet": "Activ Radio",
-   "site": "activradio.com",
-   "n": 1,
+   "outlet": "Les Affaires",
+   "site": "lesaffaires.com",
+   "n": 2,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Afrik",
-   "site": "afrik.com",
+   "outlet": "Activ Radio",
+   "site": "activradio.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -34,12 +34,6 @@
   {
    "outlet": "Brecorder Urdu",
    "site": "urdu.brecorder.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "BurgasMedia",
-   "site": "burgasmedia.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -74,8 +68,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "El Estrecho Digital",
-   "site": "elestrechodigital.com",
+   "outlet": "Foro3D",
+   "site": "foro3d.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -110,6 +104,12 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "ici.fr",
+   "site": "ici.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Journée Mondiale",
    "site": "journee-mondiale.com",
    "n": 1,
@@ -134,8 +134,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Les Affaires",
-   "site": "lesaffaires.com",
+   "outlet": "Lyon Mag",
+   "site": "lyonmag.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -148,12 +148,6 @@
   {
    "outlet": "Newsquawk",
    "site": "newsquawk.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "ontario.ca",
-   "site": "ontario.ca",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -182,26 +176,26 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "RTBF",
+   "site": "rtbf.be",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
    "outlet": "Réseau International",
    "site": "reseauinternational.net",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
+   "outlet": "SpaceX France",
+   "site": "spacexfrance.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Tesla Mag",
-   "site": "tesla-mag.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "The Globe and Mail",
-   "site": "theglobeandmail.com",
+   "outlet": "TradingPedia",
+   "site": "tradingpedia.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -238,18 +232,6 @@
   {
    "outlet": "www.jordannews.jo",
    "site": "jordannews.jo",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
