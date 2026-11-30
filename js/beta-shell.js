@@ -394,7 +394,8 @@
   const VEILLE = [
     { k: 'home', fr: 'La Une', en: 'Front page' }, { k: 'feed', fr: 'Le fil', en: 'Live feed' },
     { k: 'official', fr: 'Textes officiels', en: 'Official texts' }, { k: 'agenda', fr: 'Agenda', en: 'Agenda' },
-    { k: 'research', fr: 'Études & recherche', en: 'Studies & research' }, { k: 'letter', fr: 'La lettre', en: 'The letter' }];
+    // (owner, note 223) the studies are a filter of the Archives, not an entry of their own
+    { k: 'letter', fr: 'La lettre', en: 'The letter' }];
   const VEILLE_MORE = [{ k: 'posts', fr: 'Posts LinkedIn', en: 'LinkedIn posts' }, { k: 'archive', fr: 'Archives', en: 'Archives' }, { k: 'sources', fr: 'Sources', en: 'Sources' }];
   let mast = null, lastK = '';
   function veilleGo(k) {

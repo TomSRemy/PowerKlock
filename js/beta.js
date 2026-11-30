@@ -453,6 +453,22 @@
     hide($('hs-spot-month'));
   })();
 
+  // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
+  // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
+  (function negTabs() {
+    const pn = document.querySelector('[data-subdomain-panel="negative"]'), k = $('flex-kpis'); if (!pn || !k) return;
+    const prod = [...pn.children].find(c => c.contains(k)); if (!prod || prod.classList.contains('pr-tabs-sticky')) return;
+    const bar = document.createElement('div'); bar.className = 'pkb-ntabs tabs-nav pk-views';
+    bar.innerHTML = '<button type="button" class="tab-btn active" data-v="p">' + T('Prix', 'Prices') + '</button><button type="button" class="tab-btn" data-v="g">' + T('Production à prix négatif', 'Output at negative prices') + '</button>';
+    const sticky = pn.querySelector(':scope > .pr-tabs-sticky'); (sticky || pn.firstChild).after(bar);
+    const rest = () => [...pn.children].filter(c => c !== bar && c !== prod && !c.classList.contains('pr-tabs-sticky') && !c.classList.contains('pkb-head'));
+    const show = v => { bar.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+      prod.style.display = v === 'g' ? '' : 'none'; rest().forEach(c => { if (v === 'g') { c.dataset.pkbNt = c.style.display; c.style.display = 'none'; } else if (c.dataset.pkbNt !== undefined) { c.style.display = c.dataset.pkbNt; delete c.dataset.pkbNt; } });
+      if (v === 'g') window.dispatchEvent(new Event('resize')); };
+    bar.addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) show(b.dataset.v); });
+    show('p');
+  })();
+
   // ── Today (structure S1): one view (owner, 23 Nov. 2026: keep the expert view only). Its first screen already holds
   // the six tiles and the three spot days of Quick look; the four "what drives the price" cards of Quick look join it,
   // and Discovery (story, quiz, one sentence, glossary) stays whole in a folded section at the bottom ──

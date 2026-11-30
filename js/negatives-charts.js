@@ -13,6 +13,8 @@
   const RED = '#ED6965', RED_DEEP = '#A33A3A', GREYS = ['#3A4654', '#4E5D6E', '#677A8D', '#8597AA'];
   const PAL = ['#14D3A9', '#7FC8F8', '#FBBF24', '#8D99AE', '#ED6965', '#C4A57B', '#3FA6B4', '#B8C9D9'];
   const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // months in the reader's language (calendar and month × hour labels)
+  const MNL = () => (!window.PKI18n || PKI18n.lang !== 'en') ? ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] : MN;
   const HRS = [...Array(24).keys()].map(h => String(h).padStart(2, '0') + 'h');
   const FEATURED = ['FR', 'DE_LU', 'BE', 'NL', 'ES', 'SE', 'PL', 'FI'];
   // the zones chosen in the page's zone filter (negatives.js sets NEG_ZONE_FILTER), else the featured ones
@@ -173,7 +175,7 @@
     const pct = mh.map((row, m) => row.map(v => days[m] ? v / days[m] * 100 : 0)), max = Math.max(1, ...pct.flat());
     const col = v => v <= 0 ? 'transparent' : `rgba(237,105,101,${(0.12 + 0.88 * v / max).toFixed(2)})`;
     return `<div class="neg-hm"><table><thead><tr><th></th>${HRS.map((h, i) => `<th>${i % 3 ? '' : h}</th>`).join('')}</tr></thead><tbody>` +
-      pct.map((row, m) => `<tr><th>${MN[m]}</th>${row.map((v, h) => `<td style="background:${col(v)}" title="${MN[m]} ${HRS[h]}: negative on ${v.toFixed(0)} % of days">${v >= 10 ? Math.round(v) : ''}</td>`).join('')}</tr>`).join('') +
+      pct.map((row, m) => `<tr><th>${MNL()[m]}</th>${row.map((v, h) => `<td style="background:${col(v)}" title="${MN[m]} ${HRS[h]}: negative on ${v.toFixed(0)} % of days">${v >= 10 ? Math.round(v) : ''}</td>`).join('')}</tr>`).join('') +
       `</tbody></table></div><div class="fuel-note">% of days with a negative price at each hour, ${years[0]}–${years[years.length - 1]} (${zname(zone)}). Darker = more often negative; figures shown from 10 %.</div>`;
   }
   async function calendarHTML(zone, win) {
@@ -185,8 +187,8 @@
     let cells = '', months = '', prevM = '';
     for (let i = 0; i < pad; i++) cells += '<i class="neg-cal-x"></i>';
     last.forEach((d, i) => { const txt = d.d + ': ' + (d.negH || 0).toFixed(2) + ' h below 0' + (d.min != null ? ' · min ' + d.min.toFixed(1) + ' €/MWh' : '');
-      cells += `<i tabindex="0" style="background:${col(d.negH || 0)}" title="${txt}" onclick="negCalPick('${zone}',this)" onkeydown="if(event.key==='Enter')negCalPick('${zone}',this)" data-txt="${txt.replace(/"/g, '&quot;')}"></i>`;
-      const m = d.d.slice(5, 7); if (m !== prevM && d.d.slice(8) <= '07') { months += `<span style="grid-column:${Math.floor((i + pad) / 7) + 1}">${MN[+m - 1]}</span>`; prevM = m; } });
+      cells += `<i tabindex="0" style="background:${col(d.negH || 0)}" title="${txt}" onclick="negCalPick('${zone}',this)" onkeydown="if(event.key==='Enter')negCalPick('${zone}',this)" data-txt="${txt.replace(/"/g, '&quot;')}"${d.d.slice(8) === '01' ? ' class="neg-cal-1"' : ''}>${(d.negH || 0) >= 0.5 ? Math.round(d.negH) : ''}</i>`;
+      const m = d.d.slice(5, 7); if (m !== prevM && d.d.slice(8) <= '07') { months += `<span style="grid-column:${Math.floor((i + pad) / 7) + 1}">${MNL()[+m - 1]}</span>`; prevM = m; } });
     const negDays = last.filter(d => (d.negH || 0) > 0).length;
     const weeks = Math.ceil((last.length + pad) / 7), cols = `grid-template-columns:repeat(${weeks},minmax(9px,1fr))`;
     return `<div class="neg-cal-wrap"><div class="neg-cal-m" style="${cols}">${months}</div><div class="neg-cal" style="${cols}">${cells}</div></div>
@@ -254,9 +256,11 @@
   .neg-hm tbody th { text-align: right; padding-right: 8px; color: var(--text2); }
   .neg-hm td { height: 22px; border-radius: 3px; text-align: center; color: #fff; background: var(--bg3); font-size: 9.5px; }
   .neg-cal-wrap { overflow-x: auto; padding: 4px 0 2px; }
-  .neg-cal-m { display: grid; gap: 3px; font: 10px 'JetBrains Mono', monospace; color: var(--text3); height: 15px; min-width: 520px; }
+  .neg-cal-m { display: grid; gap: 3px; font: 600 11px 'JetBrains Mono', monospace; color: var(--text2); height: 17px; min-width: 520px; text-transform: capitalize; }
   .neg-cal { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; gap: 3px; min-width: 520px; }
-  .neg-cal i { display: block; width: 100%; aspect-ratio: 1; border-radius: 3px; }
+  .neg-cal i { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border-radius: 3px; font: normal 600 9px 'JetBrains Mono', monospace; color: #fff; overflow: hidden; }
+  /* the 1st of each month is outlined, the hours of each day are written in its cell (owner, note 213) */
+  .neg-cal i.neg-cal-1 { box-shadow: inset 0 0 0 1.5px var(--text2); }
   .neg-cal i.neg-cal-x { background: transparent; }
   .neg-cal-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 10px; font: 10px 'JetBrains Mono', monospace; color: var(--text3); }
   .neg-cal-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
