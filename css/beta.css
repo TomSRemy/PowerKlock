@@ -500,3 +500,10 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
   .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .pr-home-section-label { display: none; }
   .pkb-pairs #pkb-os-da > .pr-home-chart-card, .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .chart-container { margin: 0 !important; }
 }
+.pkb-b2 em { font-size: 9.5px !important; white-space: nowrap; }
+.pkb-c2t.now { color: var(--accent); }
+.pkb-et .pkb-oc { cursor: pointer; }
+.pkb-rd-sw { display: inline-flex; gap: 4px; margin: 4px 0 10px; padding: 3px; border: 1px solid var(--border2); border-radius: 8px; }
+.pkb-rd-sw button { border: 0; background: transparent; color: var(--text2); font: 500 12.5px Inter, sans-serif; padding: 5px 12px; border-radius: 6px; cursor: pointer; }
+.pkb-rd-sw button.on { background: var(--accent-dim); color: var(--accent); }
+.pkb-rd-sub { margin-bottom: 8px; }

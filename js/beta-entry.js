@@ -45,7 +45,7 @@
 
   // ── pieces ──
   // a tile: title and icon, description, the key figures, a chart with its scale (or a sentence), the source, the link
-  const tileHTML = (t, d) => '<div class="pr-overview-card pkb-oc" id="' + t.id + '"' + (t.sec ? ' data-sec="' + t.sec + '" role="button" tabindex="0" title="' + T('Voir la section plus bas', 'See the section below') + '"' : '') + '>' +
+  const tileHTML = (t, d) => '<div class="pr-overview-card pkb-oc" id="' + t.id + '"' + ' role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '"' + '>' +
     '<div class="pr-overview-card-title">' + svg(t.ico) + esc(t.title) + '</div><div class="pr-overview-card-desc">' + t.desc + '</div>' +
     (d && d.pairs ? '<div class="pkb-oc-p">' + d.pairs.map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '<u></u>') + '</span>').join('') + '</div>' : '') +
     (d && d.chart ? d.chart : d && d.text ? '<div class="pkb-oc-txt">' + d.text + '</div>' : '<div class="pkb-c2"></div>') +
@@ -66,8 +66,9 @@
         T('Toute la page ', 'The whole page ') + esc(t.title) + ' →</a></div><div class="pkb-os-g' + (t.cards.length > 1 ? ' two' : '') + '">' + t.cards.map(card).join('') + '</div></section>').join('');
     main.appendChild(pg);
     const tiles = pg.querySelector('.pkb-et');
-    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('[data-sec]'); if (!t || (e.type === 'keydown' && e.key !== 'Enter')) return;
-      const s = document.getElementById(t.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    // (owner, note 216) a tile opens its page
+    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('.pkb-oc'); if (!t || (e.type === 'keydown' && e.key !== 'Enter')) return;
+      const a = t.querySelector('a[data-route]'); if (a) location.hash = '#' + a.dataset.route; };
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
     let done = false;
     const run = async () => {
