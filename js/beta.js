@@ -453,6 +453,21 @@
     hide($('hs-spot-month'));
   })();
 
+  // ── Électricité forwards: one page, no tabs nor sub-section (owner, notes 215 and 219): today's prices, then over time
+  // (one product in 4 countries, then the contracts of a country), then what moves it. Every block stays. ──
+  (function forwardsOnePage() {
+    const ids = ['hs-prfwd-board', 'hs-prfwd-compare', 'hs-cal-contracts', 'hs-prfwd-read'];
+    window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { 'prices:forward': [['All', ids]] });
+    const els = ids.map(id => $(id)); if (els.some(e => !e)) return;
+    const parent = els[0].parentElement; els.forEach(e => parent.appendChild(e));
+    setTitle('hs-prfwd-board', T('Les prix du jour', 'Today’s prices'));
+    setTitle('hs-prfwd-compare', T('Dans le temps · un produit, quatre pays', 'Over time · one product, four countries'));
+    setTitle('hs-cal-contracts', T('Dans le temps · les contrats d’un pays', 'Over time · a country’s contracts'));
+    setTitle('hs-prfwd-read', T('Ce qui le fait bouger', 'What moves it'));
+    // the comparison's « prices of the day » repeats the board's table of the four countries just above: hidden (kept in the page)
+    const dup = $('prfwd-cmp-table-wrap'); if (dup) { dup.style.display = 'none'; const lab = dup.previousElementSibling; if (lab && !lab.querySelector('canvas') && lab.textContent.length < 80) lab.style.display = 'none'; }
+  })();
+
   // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
   // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
   (function negTabs() {
