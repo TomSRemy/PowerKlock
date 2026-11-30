@@ -511,3 +511,12 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 /* Veille: the whole width, more room above the masthead (owner, note 222) */
 html.pkb-veille #page-news, html.pkb-veille #page-regulation { max-width: none; }
 html.pkb-veille .pkb-mast { max-width: none; padding-top: 28px; margin-bottom: 18px; }
+/* Veille › Agenda: whole width, easier to read, filters spaced like the rest of the site (owner, notes 226–228) */
+html.pk-beta .reg-wrap { max-width: none; gap: 16px; }
+html.pk-beta .reg-nl { display: block; columns: 2 460px; column-gap: 36px; }
+html.pk-beta .reg-nl li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.45; }
+html.pk-beta .reg-nl li span { font-size: 12px; color: var(--text3); }
+html.pk-beta .reg-chips { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid var(--border); }
+html.pk-beta .reg-it { font-size: 14px; }
+/* the price spiral lives in Analyse › Spirale des prix, not in the yearly review (owner, note 231) */
+html.pk-beta #bl-spiral { display: none; }
