@@ -112,6 +112,14 @@ async function renderNewsHome() {
     return `<section class="nh-sec" style="grid-row: span ${its.length + 1}"><h3><button type="button" class="nh-sec-t" data-rub="${_newsEsc(r.id)}" title="${_newsT('Voir tout le fil de cette rubrique', 'See the whole feed of this section')}">${_newsEsc(r.label || _newsT(r.fr, r.en))} <span aria-hidden="true">→</span></button></h3>
       ${its.map(i => { const sum = sumOf(i); return `<div class="nh-it${sum ? '' : ' nosum'}">${_nhA(i.link, `<span class="nh-it-t" title="${_newsEsc(i.title)}">${_newsEsc(i.title)}</span>`)}${sum ? `<p class="nh-it-s">${_newsEsc(sum)}</p>` : ''}<span class="nh-it-m"><span class="nh-src" title="${_newsEsc(i.source)}"><span class="nh-src-d">${_nhAgo(i.date)} · </span><span class="nh-src-n">${_newsEsc(i.source)}</span></span>${_newsPills(i)}${_newsPinBtn(i)}</span>${_newsFree(i, 'news-free-row')}</div>`; }).join('')}</section>`;
   }).join('');
+  // (owner, note 229) beside the last section when it stands alone: follow a subject, with one or several keywords (the
+  // site's own keyword list, kept on the account when signed in, else in this browser)
+  const nSec = (secH.match(/class="nh-sec"/g) || []).length;
+  const SUGG = en ? ['PPA', 'batteries', 'nuclear', 'negative prices', 'hydrogen', 'capacity mechanism', 'offshore wind', 'CfD'] : ['PPA', 'batteries', 'nucléaire', 'prix négatifs', 'hydrogène', 'mécanisme de capacité', 'éolien en mer', 'CfD'];
+  const followH = nSec % 2 ? `<section class="nh-sec nh-follow" style="grid-row: span 5"><h3>${_newsT('Suivre un sujet', 'Follow a subject')}</h3>
+      <p class="nh-it-s">${_newsT('Un ou plusieurs mots-clés, séparés par des virgules : les articles qui les citent forment la rubrique « Mes sujets » et sont signalés dans le fil.', 'One or more keywords, separated by commas: the articles that mention them make up the « My subjects » section and are flagged in the feed.')}</p>
+      <form class="nh-follow-f"><input type="text" id="nh-follow-in" value="${_newsEsc(kw.join(', '))}" placeholder="${_newsT('ex. PPA, batteries, Flamanville', 'e.g. PPA, batteries, Flamanville')}" aria-label="${_newsT('Mots-clés', 'Keywords')}"><button type="submit">${_newsT('Suivre', 'Follow')}</button></form>
+      <div class="nh-follow-s">${SUGG.filter(x => !kw.includes(x.toLowerCase())).map(x => `<button type="button" data-kw="${_newsEsc(x)}">+ ${_newsEsc(x)}</button>`).join('')}</div></section>` : '';
   // ── the latest, a teaser of the live feed ──
   const latest = items.filter(i => !seen.has(i.link) && !(i.tags || []).includes('research') && (!pref.france || _newsIsFr(i))).sort((a, b) => b.date - a.date).slice(0, 10);
   const contH = `<section class="nh-cont"><div class="nh-k">${_newsT('En continu', 'Live feed')}</div><div class="nh-rows">${latest.map(i => `<div class="nh-row"><span class="nh-h">${_nhClock(i.date)}</span><span>${_nhA(i.link, _newsEsc(i.title))} <span class="nh-src">· ${_newsEsc(i.source)}</span></span></div>`).join('')}</div>
@@ -136,12 +144,18 @@ async function renderNewsHome() {
   host.innerHTML = `<div class="nh-tools"><span class="nh-date">${(d => d.charAt(0).toUpperCase() + d.slice(1))(new Date().toLocaleDateString(en ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }))}</span>
       <button type="button" class="nh-btn" id="nh-perso">⚙ ${_newsT('Personnaliser', 'Customise')}</button>
       ${aside ? `<button type="button" class="nh-btn" id="nh-aside-t">${pref.asideOff ? _newsT('Afficher la colonne', 'Show the column') + ' ⇤' : _newsT('Masquer la colonne', 'Hide the column') + ' ⇥'}</button>` : ''}</div>
-    <div class="nh-grid${pref.asideOff || !aside ? ' noaside' : ''}"><div class="nh-main">${(en && E.brief_en) || E.brief ? `<section class="nh-brief"><div class="nh-k">${_newsT('Le point du matin', 'The morning brief')}</div>${String((en && E.brief_en) || E.brief).split(/\n\s*\n/).map((x, k, a) => `<p>${_newsEsc(x)}${k === a.length - 1 ? ' ' : '</p>'}`).join('')}<a class="nh-brief-a" href="#today">${_newsT('Ce qui a bougé et pourquoi, marché par marché', 'What moved and why, market by market')} →</a></p>${(E.brief_links || []).length ? `<p class="nh-brief-src">${_newsT('À lire', 'Read')} : ${E.brief_links.map(x => _nhA(x.link, `${_newsEsc(x.source)}`)).join(' · ')}</p>` : ''}</section>` : ''}${aside && !pref.asideOff ? `<div class="nh-band">${aside}</div>` : ''}<div class="nh-top">${leadH}${essH}</div><div class="nh-secs">${secH}</div>${contH}</div>${aside && !pref.asideOff ? `<aside class="nh-aside">${aside}</aside>` : ''}</div>`;
+    <div class="nh-grid${pref.asideOff || !aside ? ' noaside' : ''}"><div class="nh-main">${(en && E.brief_en) || E.brief ? `<section class="nh-brief"><div class="nh-k">${_newsT('Le point du matin', 'The morning brief')}</div>${String((en && E.brief_en) || E.brief).split(/\n\s*\n/).map((x, k, a) => `<p>${_newsEsc(x)}${k === a.length - 1 ? ' ' : '</p>'}`).join('')}<a class="nh-brief-a" href="#today">${_newsT('Ce qui a bougé et pourquoi, marché par marché', 'What moved and why, market by market')} →</a></p>${(E.brief_links || []).length ? `<p class="nh-brief-src">${_newsT('À lire', 'Read')} : ${E.brief_links.map(x => _nhA(x.link, `${_newsEsc(x.source)}`)).join(' · ')}</p>` : ''}</section>` : ''}${aside && !pref.asideOff ? `<div class="nh-band">${aside}</div>` : ''}<div class="nh-top">${leadH}${essH}</div><div class="nh-secs">${secH}${followH}</div>${contH}</div>${aside && !pref.asideOff ? `<aside class="nh-aside">${aside}</aside>` : ''}</div>`;
   _nhWire(host);
 }
 window.renderNewsHome = renderNewsHome;
 
 function _nhWire(host) {
+  const ff = host.querySelector('.nh-follow-f');
+  if (ff) {
+    const inp = host.querySelector('#nh-follow-in');
+    ff.addEventListener('submit', e => { e.preventDefault(); if (typeof _newsSaveKw === 'function') _newsSaveKw(inp.value).then(() => renderNewsHome()); });
+    host.querySelectorAll('[data-kw]').forEach(b => b.addEventListener('click', () => { inp.value = [inp.value, b.dataset.kw].filter(x => x && x.trim()).join(', '); b.remove(); inp.focus(); }));
+  }
   host.querySelectorAll('.nh-blk-h').forEach(b => b.addEventListener('click', () => {
     const sec = b.closest('.nh-blk'), id = sec.dataset.blk, p = _nhPrefs(); p.closed[id] = !p.closed[id]; _nhSave(p);
     sec.classList.toggle('closed', !!p.closed[id]); b.setAttribute('aria-expanded', String(!p.closed[id])); }));
