@@ -19,3 +19,4 @@ wrangler.jsonc
 .gitignore
 .env*
 workers
+worker.js

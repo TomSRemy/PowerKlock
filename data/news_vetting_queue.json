@@ -1,275 +1,257 @@
 {
- "updated": "2026-11-29T14:41:01+00:00",
+ "updated": "2026-11-30T21:24:36+00:00",
  "outlets": [
   {
-   "outlet": "Libnanews",
-   "site": "libnanews.com",
-   "n": 2,
-   "first_seen": "2026-11-29"
+   "outlet": "Balkan Green Energy News",
+   "site": "balkangreenenergynews.com",
+   "n": 1,
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Actu.fr",
-   "site": "actu.fr",
+   "outlet": "Beinsure",
+   "site": "beinsure.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Admirals",
-   "site": "admiralmarkets.com",
+   "outlet": "Benzinga France",
+   "site": "fr.benzinga.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "AzerNews",
-   "site": "azernews.az",
+   "outlet": "Business Actuality",
+   "site": "businessactuality.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Banglanews24",
-   "site": "en.banglanews24.com",
+   "outlet": "Business Upturn",
+   "site": "businessupturn.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Carenews",
-   "site": "carenews.com",
+   "outlet": "CEO Magazyn",
+   "site": "ceo.com.pl",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Charente Libre",
-   "site": "charentelibre.fr",
+   "outlet": "ChemAnalyst",
+   "site": "chemanalyst.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "CleanTechnica",
-   "site": "cleantechnica.com",
+   "outlet": "ChemEngOnline",
+   "site": "chemengonline.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "CME Group",
-   "site": "cmegroup.com",
+   "outlet": "Coinpaper",
+   "site": "coinpaper.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "ConsoGlobe",
-   "site": "consoglobe.com",
+   "outlet": "ee-news.ch",
+   "site": "ee-news.ch",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Cyprus Shipping News",
-   "site": "cyprusshippingnews.com",
+   "outlet": "El Estrecho Digital",
+   "site": "elestrechodigital.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Daily Sabah",
-   "site": "dailysabah.com",
+   "outlet": "engine.online",
+   "site": "engine.online",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Energy News Beat",
-   "site": "energynewsbeat.co",
+   "outlet": "Fortune",
+   "site": "fortune.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
+   "outlet": "FXEmpire",
+   "site": "fxempire.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "EU Reporter",
-   "site": "eureporter.co",
+   "outlet": "grafa.com",
+   "site": "grafa.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Fuel Cells Works",
-   "site": "fuelcellsworks.com",
+   "outlet": "Horizons-journal",
+   "site": "horizons-journal.fr",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Informat.ro",
-   "site": "informat.ro",
+   "outlet": "Howl.Link",
+   "site": "t.co",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "ici.fr",
+   "site": "ici.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "L'Indépendant",
+   "site": "lindependant.fr",
+   "n": 1,
+   "first_seen": "2026-11-30"
   },
   {
    "outlet": "La France Agricole",
    "site": "lafranceagricole.fr",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "lanouvellerepublique.fr",
-   "site": "lanouvellerepublique.fr",
+   "outlet": "Lelezard",
+   "site": "lelezard.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "LCP | Lane Clark & Peacock",
-   "site": "lcp.com",
+   "outlet": "LeQuotidien.sn",
+   "site": "lequotidien.sn",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Le Journal du Palais",
-   "site": "journal-du-palais.fr",
+   "outlet": "Les Affaires",
+   "site": "lesaffaires.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "MySweetImmo",
-   "site": "mysweetimmo.com",
+   "outlet": "maville.com",
+   "site": "saint-lo.maville.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Nord Littoral",
-   "site": "nordlittoral.fr",
+   "outlet": "Mezha.net",
+   "site": "mezha.net",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Numerama",
-   "site": "numerama.com",
+   "outlet": "mvapulse.com",
+   "site": "mvapulse.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Offshore Engineer Magazine",
-   "site": "oedigital.com",
+   "outlet": "ontario.ca",
+   "site": "ontario.ca",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "PicardieWeb.com",
-   "site": "picardieweb.com",
+   "outlet": "Pipeline and Gas Journal",
+   "site": "pgjonline.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Project Finance International",
-   "site": "pfie.com",
+   "outlet": "QUB radio",
+   "site": "qub.ca",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Realnews Magazine",
-   "site": "realnewsmagazine.net",
+   "outlet": "Reporteri",
+   "site": "reporteri.net",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Reda KOHEN",
-   "site": "kohenavocats.fr",
+   "outlet": "RTBF",
+   "site": "rtbf.be",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Rigzone",
-   "site": "rigzone.com",
+   "outlet": "Réseau International",
+   "site": "reseauinternational.net",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Science et vie",
-   "site": "science-et-vie.com",
+   "outlet": "Tesla Mag",
+   "site": "tesla-mag.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Social Mag",
-   "site": "socialmag.news",
+   "outlet": "TradingPedia",
+   "site": "tradingpedia.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "StreetPress",
-   "site": "streetpress.com",
+   "outlet": "Transport Topics",
+   "site": "ttnews.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Stéphane Larue News",
-   "site": "stephanelarue.com",
+   "outlet": "upi",
+   "site": "upi.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Sustainability Online",
-   "site": "sustainabilityonline.net",
+   "outlet": "Utilities Middle East",
+   "site": "utilities-me.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "The Peninsula Qatar",
-   "site": "thepeninsulaqatar.com",
+   "outlet": "VOV World",
+   "site": "vovworld.vn",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Thoughts of Chairman Michael",
-   "site": "mliebreich.substack.com",
+   "outlet": "World Pipelines",
+   "site": "worldpipelines.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "TradingKey",
-   "site": "tradingkey.com",
+   "outlet": "www.jordannews.jo",
+   "site": "jordannews.jo",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Télépro",
-   "site": "telepro.be",
+   "outlet": "Yahoo Finance France",
+   "site": "fr.finance.yahoo.com",
    "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   },
   {
-   "outlet": "UA.NEWS",
-   "site": "ua.news",
+   "outlet": "Yemen Online",
+   "site": "yemenonline.info",
    "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "UN News",
-   "site": "news.un.org",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "World Nuclear Association",
-   "site": "world-nuclear.org",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "www.agnavigator.com",
-   "site": "agnavigator.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "سانا",
-   "site": "sana.sy",
-   "n": 1,
-   "first_seen": "2026-11-29"
-  },
-  {
-   "outlet": "هبة بريس",
-   "site": "fr.hibapress.com",
-   "n": 1,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-30"
   }
  ]
 }

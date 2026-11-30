@@ -1,8 +1,8 @@
 {
- "date": "2026-11-29",
- "updated": "2026-11-29T08:19:55+00:00",
+ "date": "2026-11-30",
+ "updated": "2026-11-30T06:01:04+00:00",
  "engine": "proxy",
- "monday": false,
+ "monday": true,
  "weekly": false,
  "markets": [
   {
@@ -10,32 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 203.79,
+   "value": 241.39,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": 2.54,
-   "pct": 1.3,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "chg": 37.6,
+   "pct": 18.5,
+   "d": "2026-11-30",
+   "ref_d": "2026-11-29"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 5.34,
+   "value": 31.1,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": 4.8,
+   "chg": 25.76,
    "pct": null,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "d": "2026-11-30",
+   "ref_d": "2026-11-29"
   },
   {
    "label": [
@@ -50,8 +50,8 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "d": "2026-11-30",
+   "ref_d": "2026-11-29"
   },
   {
    "label": [
@@ -105,16 +105,14 @@
  "official": [],
  "pubs": [
   {
-   "title": "Baromètre du solaire : la batterie gagne du terrain",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQNnFxd19UbjRxeWlrYXR3OGpRRW9NdTg5ZS10cnVCc1F3clI0WlF1aXFuVkpQYTdMdHMyUjQ0Wm5MSVJKQmpQM1hMUUlfVUt0VllaQjUyRWpFLWJXRmlxd0I4SjhCanJ2M2ROeWc2MUFxN3ROTUFmUkZwOFlOWWlTU09NSV9fUWgwYTRCMnJsU1Jtdw?oc=5",
-   "source": "pv magazine France",
-   "date": "2026-11-27T14:00:00+00:00",
+   "title": "Going electric paid off in 2026 as fossil fuel prices spiked -report",
+   "link": "https://carbon-pulse.com/575736/",
+   "source": "Carbon Pulse",
+   "date": "2026-11-29T23:00:44+00:00",
    "tags": [
-    "fr",
-    "power",
-    "watch",
-    "report",
-    "renewables"
+    "carbon",
+    "geopolitics",
+    "report"
    ]
   },
   {
@@ -127,6 +125,30 @@
     "power",
     "report",
     "renewables"
+   ]
+  },
+  {
+   "title": "Conjoncture de l’énergie",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOd3JZeEFRNmR5TjJIcmRUNHk2NzRJZ1FSdzl6OGNheUJYNmdRa1N3U1pXOTdhTi1LNkxwS1NvMGxGOFRMSzJBV1NDS0wxRHFhY2cyQWpOckdGbHZjWDEtbTlNMHhJbDVTeTN4amhtLTdId2w0RTBxNm5wdzY4cGhtN3FiTll3X2s?oc=5",
+   "source": "SDES",
+   "date": "2026-11-26T08:00:00+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "power",
+    "watch"
+   ]
+  },
+  {
+   "title": "LFI et l’énergie : objectifs ambitieux, moyens absents",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdUVpMl9NeEhCZDVDMXdjT3BNUkVSemhldXYxMFBfMVdlY096YUJqQzBOYjRlZHFFVkNMUW0yeE8taTVnT0FjV2VZd1g0LXRaM21UNGxCQVlLNnR3N0hOOUVKUUhJMXRRUk5UWVpJM25feHc3Wl9LTGVSazVCanBXY1d6OWFLLUxOS1FNUXNCdDY2TnI0d1lpckhtR2YzOWpuVDlQUw?oc=5",
+   "source": "Fondation Terra Nova",
+   "date": "2026-11-26T04:00:00+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "power",
+    "watch"
    ]
   }
  ],
@@ -164,78 +186,95 @@
  ],
  "post": null,
  "posts": [],
- "digest": null,
+ "digest": {
+  "weekly": false,
+  "items": [
+   {
+    "text": "Transition énergétique : le pouvoir d'achat influence les choix, les producteurs s'adaptent",
+    "text_en": "Energy transition: purchasing power influences choices, producers adapt",
+    "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+    "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+    "sources": [
+     "Gaz d'aujourd'hui"
+    ]
+   }
+  ]
+ },
  "top": [
   {
-   "title": "Tenea Energies finance neuf projets de méthanisation agricole",
-   "link": "https://www.enerzine.com/tenea-energies-finance-neuf-projets-de-methanisation-agricole/201360-2026-11",
-   "source": "Enerzine",
-   "date": "2026-11-29T04:10:00+00:00",
+   "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+   "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+   "source": "AFIEG",
+   "date": "2026-11-27T08:57:59+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "power",
-    "deal",
-    "gas"
-   ]
-  },
-  {
-   "title": "European biomethane is growing, but trade is complicated by a fragmented guarantees of origin system",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOenBsbXhWNlg4NDdiRldwbkhXd2hYLTV4UzJzVzk5UTlCOTY3bUdlNG1nR01IY0pXdDl4bEpsd2VtTmM5MmJWdjlCeUpwdkFzTlNTeDZ5TlpWXzFQNnBhTy1GMjJ2bDc4aFB3QzB3NkRtdTk2dmpkTzRjZllIazZJV0xMQXlOX1NiVXZsS3pQVFJrVWM4dXI5VV8xWlhwQUZjaHVuNjNoWWRyVVJyeE5LX0FvLVdWWGFyZVdIMW1aNGxVZ181VWhLWkxraWMtazVoNGFockVmdVJJQQ?oc=5",
-   "source": "oEnergetice.cz",
-   "date": "2026-11-28T12:35:00+00:00",
-   "n": 1,
-   "tags": [
+    "regulation",
     "markets",
-    "watch",
-    "gas",
-    "renewables"
-   ]
-  },
-  {
-   "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
-   "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
-   "source": "L'Écho du solaire",
-   "date": "2026-11-28T09:38:31+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "renewables",
+    "assoc",
     "power"
    ]
   },
   {
-   "title": "New York Bets $228 Million on the Future of Offshore Wind",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUk4wNklBbXIzSHJJTGhxcWlDOGtZcGxtQ0ZPQ29DLTc0N3liN1AtcE9abjJoaTgtV2ZvSTlVc1Y5NHU1Yk5WYWM0c3dvbE00TDlXVEI4VHM4YjNHamFqSU1YT3NjWG5EbEFlcm5PSlYzbHRGUzNiZkRwNmVrNjNYU3hDeUNmdjRPcnBlSUxlQU9WN2lwU1VFM25kdTdfdTNNeU43cWFRRlEyaFRDQjZCSzlB0gG3AUFVX3lxTE1kdDdjLUNSNjZFVXFJdWR4MlJ2dFJvU0x3bF9MbnN5a0liZ1RFeDZraExjZGxFOHhOeVJ3anZHbzNDc2VYdWc4SnBTak1LeTBWWXVXM2pPYnNIV1F5ZXhzY2wzTW9BeWdXX2gzLVVEX0Vjek9IX0JMNV92RnRxVUJJLUZWRUxlZzNucTNqbHdpMUltTjdHeHdKRUNBRExvMzl2WkJGWl93Z3NoVWY1WGNVRnRwd1FtSQ?oc=5",
-   "source": "Crude Oil Prices Today | OilPrice.com",
-   "date": "2026-11-28T16:00:00+00:00",
+   "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+   "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+   "source": "Gaz d'aujourd'hui",
+   "date": "2026-11-29T13:14:00+00:00",
    "n": 1,
    "tags": [
-    "markets",
+    "fr",
     "gas",
-    "watch",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Leading the energy transition: stereotypes, AI and what stays human",
-   "link": "https://www.pv-magazine.com/2026/11/28/leading-the-energy-transition-stereotypes-ai-and-what-stays-human/",
-   "source": "pv magazine",
-   "date": "2026-11-28T08:45:00+00:00",
-   "n": 1,
-   "tags": [
     "power",
     "renewables"
    ]
   },
   {
-   "title": "Taxe éolienne : 3 ème Appel à manifestation lancé par le COREPEM pour un montant de 900 000 € pour les ports de pêche ligériens",
-   "link": "https://www.energiesdelamer.eu/2026/11/28/taxe-eolienne-900-000-ports-de-peche-ligeriens/",
-   "source": "Énergies de la mer",
-   "date": "2026-11-28T11:32:26+00:00",
+   "title": "Recyclage : Rosi, une pépite française au coeur de la filière des panneaux solaires",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObjloZVpOOWRTVzZpNHRpeEc0c1NoV1M5Q3l2QWpnYUlQRkZYazcwRHZ3OXJ5UXNYVVktSDYzSHhsazlUY2MwWTRXOC1FUHVzc0lCMzBXbHNCQ2hOc05VYTU1SFNpNXZiWDl2ZC1nQWhXMjh1SVA5Q013UXFqdDZtQmNRNHE0dVBEelNZVEplT3YyVGtyWm43czBBTjE1a0d6YVhfVlEzc2dfcjlCaFhUTkJ4enNpVmh0STl1SnFHTUYwbnk5ZkJUanBpbWJYSjZoMy1DTmczU0MtX3VyN2E2dTFBS1FHbEFL?oc=5",
+   "source": "Les Echos",
+   "date": "2026-11-27T16:30:11+00:00",
    "n": 1,
    "tags": [
     "fr",
+    "power",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Bay Wa r.e. prépare sa première centrale solaire flottante en France",
+   "link": "https://www.greenunivers.com/2026/11/bay-wa-r-e-prepare-sa-premiere-centrale-solaire-flottante-en-france-440015/",
+   "source": "GreenUnivers",
+   "date": "2026-11-27T16:38:33+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Windcoop lauréate de 3,5 millions pour un deuxième navire à voiles",
+   "link": "https://wattselse.com/veille/article/4696/windcoop-laureate-de-35-millions-pour-un-deuxieme-navire-a-voiles",
+   "source": "Watts Else",
+   "date": "2026-11-27T13:40:00+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "regulation",
+    "deal",
+    "renewables"
+   ]
+  },
+  {
+   "title": "France targeting termination of 3.5GW solar PV contracts",
+   "link": "https://www.pv-tech.org/france-terminate-3-5gw-solar-pv-contracts/",
+   "source": "PV Tech",
+   "date": "2026-11-27T14:00:43+00:00",
+   "n": 1,
+   "tags": [
+    "power",
     "renewables"
    ]
   }
@@ -262,10 +301,170 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
-   "stories": [],
-   "ai": false
+   "headline": "L'Europe maintient ses aides d'urgence jusqu'en juin 2027",
+   "headline_en": "Europe maintains emergency aid until June 2027",
+   "stories": [
+    {
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Watts Else",
+      "Dosya Haber"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+     "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jnzfqctdvefrqus1drjzboc5",
+     "title": "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
+     "tags": [
+      "fr",
+      "markets",
+      "watch",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+     "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zwhdhrtg5rufyrknwtmlroc5",
+     "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+     "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aywghhuevnsgrqdxpgowwoc5",
+     "title": "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+     "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fbunxj0ckhsajv0zljsawoc5",
+     "title": "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+     "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "greenitvoitgrandensicile",
+     "title": "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
+     "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+     "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zhabjdhdfpwa2p6ylbyoaoc5",
+     "title": "Pellinge redoute une extension de la guerre en mer Baltique",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+     "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run.",
+     "for_you": null,
+     "for_you_en": null
+    }
+   ],
+   "ai": true
   },
   "legal": {
    "hero_chart": null,
@@ -290,7 +489,167 @@
    ],
    "headline": null,
    "headline_en": null,
-   "stories": [],
+   "stories": [
+    {
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Watts Else",
+      "Dosya Haber"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+     "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jnzfqctdvefrqus1drjzboc5",
+     "title": "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
+     "tags": [
+      "fr",
+      "markets",
+      "watch",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+     "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zwhdhrtg5rufyrknwtmlroc5",
+     "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+     "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aywghhuevnsgrqdxpgowwoc5",
+     "title": "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+     "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fbunxj0ckhsajv0zljsawoc5",
+     "title": "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+     "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "greenitvoitgrandensicile",
+     "title": "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
+     "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+     "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zhabjdhdfpwa2p6ylbyoaoc5",
+     "title": "Pellinge redoute une extension de la guerre en mer Baltique",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+     "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run.",
+     "for_you": null,
+     "for_you_en": null
+    }
+   ],
    "ai": false
   },
   "supplier": {
@@ -314,169 +673,165 @@
     "agenda",
     "post"
    ],
-   "headline": "Énergie renouvelable : Plumieux produit pour 100 000 habitants",
-   "headline_en": "Renewable energy: Plumieux produces for 100,000 inhabitants",
+   "headline": "Énergie : VNU pourrait rester à zéro en 2027",
+   "headline_en": "Energy: VNU may remain at zero in 2027",
    "stories": [
     {
-     "id": "icitepour100000habitants",
-     "title": "Encerclé par les éoliennes, ce village breton produit de l’électricité pour 100 000 habitants",
-     "link": "https://www.revolution-energetique.com/actus/encercle-par-les-eoliennes-ce-village-breton-produit-de-lelectricite-pour-100-000-habitants/",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
-      "renewables"
-     ],
-     "sources": [
-      "Révolution Énergétique"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Plumieux est entouré de 98 éoliennes. La commune a perdu une bataille juridique contre deux nouvelles turbines.",
-     "what_en": "Plumieux is surrounded by 98 wind turbines. The town lost a legal battle against two new turbines.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "000portsdepecheligeriens",
-     "title": "Taxe éolienne : 3 ème Appel à manifestation lancé par le COREPEM pour un montant de 900 000 € pour les ports de pêche ligériens",
-     "link": "https://www.energiesdelamer.eu/2026/11/28/taxe-eolienne-900-000-ports-de-peche-ligeriens/",
-     "tags": [
-      "fr",
-      "renewables"
-     ],
-     "sources": [
-      "Énergies de la mer"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "28/11/2026 – energiesdelamer.eu. Le comité régional des pêches maritimes et des élevages marins des Pays de la Loire lance son 3e appel à manifestation d’intérêt dans le cadre de la […]",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ckageresidentielaccouple",
-     "title": "TSUN à EnerGaïa 2026 : micro-onduleurs et stockage résidentiel AC-couplé",
-     "link": "https://www.lechodusolaire.fr/tsun-a-energaia-2026-micro-onduleurs-et-stockage-residentiel-ac-couple/?utm_source=rss&utm_medium=rss&utm_campaign=tsun-a-energaia-2026-micro-onduleurs-et-stockage-residentiel-ac-couple",
-     "tags": [
-      "fr",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les 9 et 10 décembre à Montpellier, TSUN présentera ses micro-onduleurs et sa gamme PowerTrunk de stockage résidentiel AC-couplé, avec notamment les MAU5000 2.0, MAU8000 et MAU10000. Le marché européen du photovoltaïque résidentiel évolue…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
-     "tags": [
-      "fr",
-      "power",
-      "build"
-     ],
-     "sources": [
-      "Enerzine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "wjpnnzndtdkwglowvfuqqoc5",
-     "title": "Ugine. Le lycée René-Perrin et Réseau de transport d’électricité renforcent leur partenariat",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUnZBZ3hod010MDRzOUJTenRYVFVvd2QtZjRJdkRWOUx4Z2xqcHFrazY5blpaRUxqZWYwZUVuTDY4V3k5RFlmOGYtcWRrVjRlLVc4ZFFMOGRaamhzSGRGaDl2eXoyaEdUSjJqeFpmemNBZ3pOU1Y1Y09CTlF1TEVZS2o1QzlwZ2tFWjNKSWhkam5sTVE3VDNyaHVqeW16WXcxTHlQcnU0Rzk2OExNMnNrZEd1VFlHVmllZExKMjdOLWJPNnZndTdkWGlOWVFUQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Le Dauphiné Libéré"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ybzlnblzlymxcegnimfq3oc5",
-     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "L'Usine Nouvelle"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
-     "what_en": "A product for high-voltage battery disconnection is presented.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "qa2zhrfvksk51sgdpv293oc5",
-     "title": "Captage et stockage de CO2 en Comminges : le calendrier des consultations publiques",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZEt2MzlGV1Q5MHdEWlBmU0VfQ3B0R0JfNlV3THo1WEZKN1RUTzF4WmxpbkVmQWZudjZpZ3F6bjhDUTQ1cnFKU1NRdzBmNlE0eHZQOHk2Yy1aZUhDYzhsRTRKS2duSkFlWkNRRVpyMWFDWktCTlBSMXJHWTBVUVVSdVdfcmVNMW5hcnVPbnJJckJNU2Zqdm1kXzA1YW9vSzktdEptNVJyYzdrLXpVRHI4eFJtOFl0N2VXZy1Qa2ZhRFVKSk51SGdPV293?oc=5",
-     "tags": [
-      "fr",
       "regulation",
-      "power",
-      "watch",
-      "carbon"
+      "deal",
+      "markets",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "ladepeche.fr"
+      "Watts Else",
+      "Dosya Haber"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des consultations publiques sont organisées pour un projet de captage et stockage de CO2.",
-     "what_en": "Public consultations are held for a CO2 capture and storage project.",
+     "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+     "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "ortantthantheclimatetalk",
-     "title": "Walking the walk is more important than the climate talk",
-     "link": "https://www.pv-magazine.com/2026/11/28/walking-the-walk-is-more-important-than-the-climate-talk/",
+     "id": "jnzfqctdvefrqus1drjzboc5",
+     "title": "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
      "tags": [
-      "power",
-      "carbon",
-      "fr"
+      "fr",
+      "markets",
+      "watch",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Presque un quart des pays n'ont pas soumis de nouvelles contributions nationales à l'ONU.",
-     "what_en": "Nearly a quarter of countries have not submitted new national contributions to the UN.",
+     "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+     "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zwhdhrtg5rufyrknwtmlroc5",
+     "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+     "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aywghhuevnsgrqdxpgowwoc5",
+     "title": "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+     "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fbunxj0ckhsajv0zljsawoc5",
+     "title": "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+     "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "greenitvoitgrandensicile",
+     "title": "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
+     "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+     "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zhabjdhdfpwa2p6ylbyoaoc5",
+     "title": "Pellinge redoute une extension de la guerre en mer Baltique",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+     "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run.",
      "for_you": null,
      "for_you_en": null
     }
@@ -504,92 +859,167 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles batteries et stockage résidentiel",
-   "headline_en": "New batteries and residential storage",
+   "headline": "VNU pourrait rester à zéro en 2027",
+   "headline_en": "VNU may remain at zero in 2027",
    "stories": [
     {
-     "id": "isarchitecturesdesecours",
-     "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
-     "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
-     "tags": [
-      "fr",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "EcoFlow présente OCEAN 2, une plateforme de stockage résidentiel. Le marché français du stockage résidentiel change d’échelle.",
-     "what_en": "EcoFlow presents OCEAN 2, a residential storage platform. The French residential storage market is changing scale.",
-     "for_you": "5 000 installations solaires avec batterie au deuxième trimestre 2026",
-     "for_you_en": "5,000 solar installations with battery in Q2 2026"
-    },
-    {
-     "id": "ybzlnblzlymxcegnimfq3oc5",
-     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
+      "regulation",
+      "deal",
+      "markets",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "L'Usine Nouvelle"
+      "Watts Else",
+      "Dosya Haber"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
-     "what_en": "A product for high-voltage battery disconnection is presented.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
-     "tags": [
-      "fr",
-      "power",
-      "build"
-     ],
-     "sources": [
-      "Enerzine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le navire de croisière AIDAmar raccordé au réseau électrique à quai. Première mondiale.",
-     "what_en": "The AIDAmar cruise ship connected to the electrical grid at the dock. World first.",
+     "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+     "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "qa2zhrfvksk51sgdpv293oc5",
-     "title": "Captage et stockage de CO2 en Comminges : le calendrier des consultations publiques",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZEt2MzlGV1Q5MHdEWlBmU0VfQ3B0R0JfNlV3THo1WEZKN1RUTzF4WmxpbkVmQWZudjZpZ3F6bjhDUTQ1cnFKU1NRdzBmNlE0eHZQOHk2Yy1aZUhDYzhsRTRKS2duSkFlWkNRRVpyMWFDWktCTlBSMXJHWTBVUVVSdVdfcmVNMW5hcnVPbnJJckJNU2Zqdm1kXzA1YW9vSzktdEptNVJyYzdrLXpVRHI4eFJtOFl0N2VXZy1Qa2ZhRFVKSk51SGdPV293?oc=5",
+     "id": "jnzfqctdvefrqus1drjzboc5",
+     "title": "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
      "tags": [
       "fr",
-      "regulation",
-      "power",
+      "markets",
       "watch",
-      "carbon"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "ladepeche.fr"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des consultations publiques sont organisées pour un projet de captage et stockage de CO2.",
-     "what_en": "Public consultations are held for a CO2 capture and storage project.",
+     "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+     "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "zwhdhrtg5rufyrknwtmlroc5",
+     "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+     "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aywghhuevnsgrqdxpgowwoc5",
+     "title": "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+     "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fbunxj0ckhsajv0zljsawoc5",
+     "title": "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+     "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "greenitvoitgrandensicile",
+     "title": "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
+     "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+     "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zhabjdhdfpwa2p6ylbyoaoc5",
+     "title": "Pellinge redoute une extension de la guerre en mer Baltique",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+     "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -615,26 +1045,165 @@
     "agenda",
     "post"
    ],
-   "headline": "Navire de croisière raccordé au réseau électrique à Marseille",
-   "headline_en": "Cruise ship connected to power grid in Marseille",
+   "headline": "Électricité : VNU pourrait rester à zéro en 2027, aides d'urgence prolongées",
+   "headline_en": "Electricity: VNU may remain at zero in 2027, emergency aid extended",
    "stories": [
     {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
-      "build"
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Enerzine"
+      "Watts Else",
+      "Dosya Haber"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
-     "what_en": null,
+     "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+     "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jnzfqctdvefrqus1drjzboc5",
+     "title": "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
+     "tags": [
+      "fr",
+      "markets",
+      "watch",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+     "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zwhdhrtg5rufyrknwtmlroc5",
+     "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+     "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aywghhuevnsgrqdxpgowwoc5",
+     "title": "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+     "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fbunxj0ckhsajv0zljsawoc5",
+     "title": "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+     "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "greenitvoitgrandensicile",
+     "title": "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
+     "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+     "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zhabjdhdfpwa2p6ylbyoaoc5",
+     "title": "Pellinge redoute une extension de la guerre en mer Baltique",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+     "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run.",
      "for_you": null,
      "for_you_en": null
     }
@@ -662,115 +1231,180 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles énergies et partenariats",
-   "headline_en": "New energy and partnerships",
+   "headline": "Électricité : VNU à zéro en 2027, aides d'urgence européennes prolongées",
+   "headline_en": "Electricity: VNU at zero in 2027, European emergency aid extended",
    "stories": [
     {
-     "id": "ngrandeforme201224202611",
-     "title": "À Marseille Fos, l’AIDAmar raccordé au réseau électrique en grande forme",
-     "link": "https://www.enerzine.com/a-marseille-fos-laidamar-raccorde-au-reseau-electrique-en-grande-forme/201224-2026-11",
+     "id": "selpourraitresterazeroen",
+     "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+     "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
      "tags": [
       "fr",
       "power",
-      "build"
+      "regulation",
+      "deal",
+      "markets",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Enerzine"
+      "Watts Else",
+      "Dosya Haber"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le navire de croisière AIDAmar, en modernisation dans la Forme 8 du port de Marseille Fos, a récemment été raccordé au réseau électrique à quai. Présentée comme une première mondiale, cette connexion étend le dispositif CENAQ à la…",
-     "what_en": null,
+     "what": "Le versement nucléaire universel, qui dépend de recettes nucléaires élevées, pourrait rester à zéro en 2027.",
+     "what_en": "The universal nuclear payment, which depends on high nuclear revenues, could stay at zero in 2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "isarchitecturesdesecours",
-     "title": "À EnerGaïa, EcoFlow présente OCEAN 2 : une plateforme, trois architectures de secours",
-     "link": "https://www.lechodusolaire.fr/a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours/?utm_source=rss&utm_medium=rss&utm_campaign=a-energaia-ecoflow-presente-ocean-2-une-plateforme-trois-architectures-de-secours",
+     "id": "jnzfqctdvefrqus1drjzboc5",
+     "title": "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
      "tags": [
       "fr",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Du secours de toute la maison au couplage AC d’une installation existante, la série OCEAN 2 et sa nouvelle batterie de 8 kWh couvrent les principaux scénarios du résidentiel. À découvrir les 9 et 10 décembre à Montpellier, Hall A4, stand…",
-     "what_en": null,
-     "for_you": "5 000 installations solaires avec batterie au deuxième trimestre 2026",
-     "for_you_en": "5,000 solar installations with battery in the second quarter of 2026"
-    },
-    {
-     "id": "icitepour100000habitants",
-     "title": "Encerclé par les éoliennes, ce village breton produit de l’électricité pour 100 000 habitants",
-     "link": "https://www.revolution-energetique.com/actus/encercle-par-les-eoliennes-ce-village-breton-produit-de-lelectricite-pour-100-000-habitants/",
-     "tags": [
-      "fr",
-      "power",
+      "markets",
+      "watch",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Révolution Énergétique"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un petit village, peuplé d’irréductibles Bretons, tente de résister encore et toujours… aux éoliennes. La commune de Plumieux, déjà encerclée par 98 aérogénérateurs, vient de […] L’article Encerclé par les éoliennes, ce village breton…",
-     "what_en": null,
-     "for_you": "98 éoliennes et 2 nouvelles turbines de 165 mètres de haut",
-     "for_you_en": "98 wind turbines and 2 new 165-meter-high turbines"
-    },
-    {
-     "id": "wjpnnzndtdkwglowvfuqqoc5",
-     "title": "Ugine. Le lycée René-Perrin et Réseau de transport d’électricité renforcent leur partenariat",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUnZBZ3hod010MDRzOUJTenRYVFVvd2QtZjRJdkRWOUx4Z2xqcHFrazY5blpaRUxqZWYwZUVuTDY4V3k5RFlmOGYtcWRrVjRlLVc4ZFFMOGRaamhzSGRGaDl2eXoyaEdUSjJqeFpmemNBZ3pOU1Y1Y09CTlF1TEVZS2o1QzlwZ2tFWjNKSWhkam5sTVE3VDNyaHVqeW16WXcxTHlQcnU0Rzk2OExNMnNrZEd1VFlHVmllZExKMjdOLWJPNnZndTdkWGlOWVFUQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Le Dauphiné Libéré"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "La Suisse relève ses subventions au solaire et révise six ordonnances sur l'énergie.",
+     "what_en": "Switzerland raises its solar subsidies and revises six energy ordinances.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ybzlnblzlymxcegnimfq3oc5",
-     "title": "Interrupteur de déconnexion de batterie haute tension | HVBD Series Rincon Power",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUFUxYnRScWlXRkpsM3U1Q2RUb3k3NXVTdnBYYVRZZ1NEcEVSdndFNkJ1em9JQXdBOWpyUy04bzJaaDdIMXV6SEljM3IzaUtZWHlWSDBQQm4tQklxMGdzYkR4QnpqWjFJV1BZYVBaVzdDSk40WlhQd1FkZ0h2dGo3Mjh4eG1YbzlnblZlYmxCeGNiMFQ3?oc=5",
+     "id": "zwhdhrtg5rufyrknwtmlroc5",
+     "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
      "tags": [
+      "markets",
       "fr",
-      "power",
-      "watch"
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'Usine Nouvelle"
+      "Connaissance des Énergies",
+      "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un produit pour la déconnexion de batterie haute tension est présenté.",
-     "what_en": "A product for high-voltage battery disconnection is presented.",
+     "what": "L'Opep+ maintient sa production et repousse à juin 2027 ses nouvelles références de production.",
+     "what_en": "OPEC+ keeps its output and postpones its new production baselines to June 2027.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "aywghhuevnsgrqdxpgowwoc5",
+     "title": "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent les ports saoudiens de la mer Rouge, tandis que la coalition prépare une riposte militaire.",
+     "what_en": "The Houthis threaten Saudi Red Sea ports as the coalition prepares a military response.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fbunxj0ckhsajv0zljsawoc5",
+     "title": "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États-Unis immobilisent un navire qui tentait de quitter l'Iran, et Téhéran promet de s'opposer au blocus.",
+     "what_en": "The US disables a ship trying to leave Iran, and Tehran vows to confront the blockade.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "greenitvoitgrandensicile",
+     "title": "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
+     "link": "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "GreenIT prévoit en Sicile une centrale de 131 MWc pour 210 GWh par an.",
+     "what_en": "GreenIT plans a 131 MWp plant in Sicily for 210 GWh a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zhabjdhdfpwa2p6ylbyoaoc5",
+     "title": "Pellinge redoute une extension de la guerre en mer Baltique",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "En Finlande, la commune de Pellinge redoute une extension de la guerre en mer Baltique, où passent câbles et gazoducs.",
+     "what_en": "In Finland, the village of Pellinge fears the war spreading to the Baltic Sea, where cables and pipelines run.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
   }
  },
- "figure": null,
+ "figure": {
+  "value": "+18 %",
+  "dir": "up",
+  "text": "Le spot France passe de 204 € à 241 € le MWh en 24 h : la plus forte hausse de la semaine.",
+  "text_en": "France spot moves from €204 to €241 per MWh in 24 h: the largest rise of the week.",
+  "src": "ENTSO-E",
+  "page": "markets/spot"
+ },
  "weather": {
   "kind": "cloud",
   "label": [
@@ -778,8 +1412,8 @@
    "Cloudy"
   ],
   "sub": [
-   "prix stables",
-   "prices steady"
+   "prix en hausse",
+   "prices up"
   ]
  },
  "week_ahead": [
@@ -809,8 +1443,14 @@
   }
  ],
  "pinned": null,
- "brief": "Spot France à 204 €/MWh pour aujourd’hui (+1 % sur la veille). Sur le Cal 2027 (115 €/MWh), le gaz seul pèserait ≈ −3,4 € sur la semaine : la France monte plus que le gaz seul (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot monte sur la semaine (+155 %), en forte baisse depuis trois jours. Plus froid et moins de vent que la normale sur 3 semaines : plus de gaz brûlé, des prix en hausse. Nucléaire disponible 46,1 GW (−0,9 GW sur la semaine, −5,1 GW sur un an). 7,5 GW sous la prévision de l’exploitant (53,6 GW) : plus de gaz appelé, un soutien aux prix. Gaz TTF à 85 €/MWh (−3,9 % sur 7 jours). Stocks UE −10,4 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : +0,8 € sur le coût d’une centrale gaz sur la semaine (EUA à 84,2 €/t).",
- "brief_en": "France spot at 204 €/MWh for today (+1 % on the day before). On Cal 2027 (115 €/MWh), gas alone would weigh ≈ −3.4 € on the week: France rises more than gas alone (nuclear, demand). 2028 and 2029 follow. Spot rises over the week (+155 %), sharply down over the last three days. Colder and calmer than normal in 3 weeks: more gas burnt, higher prices. Nuclear available 46.1 GW (−0.9 GW on the week, −5.1 GW on a year). 7.5 GW below the operator's forecast (53.6 GW): more gas called, a support for prices. TTF gas at 85 €/MWh (−3.9 % on 7 days). EU storage −10.4 pts on a year: less margin for winter, a support for prices. Carbon: +0.8 € on a gas plant's cost over the week (EUA at 84.2 €/t).",
- "brief_links": [],
- "brief_auto": true
+ "brief": "Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, alors que les températures sont au-dessus des normales. Le vent souffle à environ la moitié de son niveau habituel et le nucléaire disponible, à 46,1 GW, reste 7,5 GW sous la prévision de l'exploitant : ces deux facteurs maintiennent la tension. L'Allemagne cote plus haut, à 252 €/MWh. La douceur ne durera pas : les températures repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible pendant la majeure partie de cette période, ce qui expose le spot à un nouvel épisode de tension. Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses nouvelles références de quotas, ce qui laisse l'offre inchangée.",
+ "brief_en": "The French spot rises again to 241 €/MWh for this Monday, up 18% on Sunday, while temperatures are above normal. Wind blows at about half its usual level and available nuclear, at 46.1 GW, stays 7.5 GW below the operator's forecast: these two factors keep the system tight. Germany trades higher, at 252 €/MWh. The mild spell will not last: temperatures would fall well below normal from 5 to 14 December, with weak wind for most of that period, which exposes the spot to a new episode of tension. On oil, OPEC+ kept its output unchanged on Sunday and postponed its new quota baselines to June 2027, which leaves supply unchanged.",
+ "brief_links": [
+  {
+   "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+   "source": "Connaissance des Énergies",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5"
+  }
+ ],
+ "brief_auto": "claude"
 }

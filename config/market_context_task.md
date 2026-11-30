@@ -98,6 +98,30 @@ first): add yesterday's, drop the oldest.
     desks' reading the week bore out and which argument stays open (the owner, 27 Nov. 2026: « la baisse a donné raison à
     TotalEnergies et ENGIE ; le rebond de vendredi rappelle l'argument d'Opéra et d'Axpo »): factual and neutral, never
     « raté », « s'est trompé » or a score.
+  - Look ahead (the owner, 29 Nov. 2026: « on parle du passé mais on se projette peu dans l'avenir »): at least half of
+    the analysis is about the weeks ahead. The lead's second paragraph and the second paragraph of each section say what
+    comes next, with dates: the weather outlook (`data/weather_outlook.json`, temperature and wind against normal, day by
+    day), the operator's nuclear forecast against today's availability, the shape of the curve (months M+1 to M+3 in
+    `data/history/fr_forward_monthly.json`: which month the market prices highest), gas storage, dated events
+    (`data/events.json`, OPEC+, a vote, a tender, a rule that starts). `watch` lists only future dates or subjects.
+  - Titles (the owner, 29 Nov. 2026: « drôles de titres »): a factual headline that says what happens or will happen,
+    with a date or a figure when it helps (« Décembre : un répit jusqu'au 4, puis le froid revient avec un vent faible »,
+    « Le marché place le pic de l'hiver en janvier »). No wordplay, no personified market (« une courbe qui n'y croit
+    pas »), no « réagit », « se raffermit » or other press clichés.
+  - No repeats: a figure or an idea is given once in the whole edition. The lead says the week and the turn ahead in a
+    few figures; the sections add their own details; `facts` and `week_keys` use figures not already in the text;
+    `weekly` and `week_title` are written for the other format, so they may share the subject but not the sentences.
+  - Desks and PowerKlock look ahead (the owner, 29 Nov. 2026: « des analyses pour la semaine à venir, des desks et de
+    PowerKlock »): `desks.title` speaks of the weeks ahead (« Ce qu'attendent les desks pour décembre »); each thesis says
+    what the desk expects next, in our words, from its headlines and its `lean` (never the note's text), with the date of
+    its note; `desks.reading` opens with one sentence on what the past week bore out, then gives PowerKlock's own reading
+    of the week ahead: the expected direction for spot, forwards and gas, the two or three facts it rests on (weather by
+    date, nuclear forecast, storage, curve), and what would prove it wrong. A reading of the market, never a
+    recommendation.
+  - A risk is said in full (the owner, 29 Nov. 2026: « Ormuz reste le risque, c'est pas très clair »): what could happen,
+    through which channel, on which market, in which direction (« une attaque contre des méthaniers réduirait les
+    livraisons de GNL vers l'Europe et ferait monter le gaz, donc l'électricité les jours où les centrales au gaz fixent le
+    prix »). Never a risk named without its mechanism.
   - Figures: every figure from the site's files (as for the daily); the week is Monday to Sunday before the edition.
   - `marks` (« Repères pour décider », the owner, 27 Nov. 2026: help readers decide without telling them what to do):
     the site draws each contract's three-month range (`week_figures` › ranges in scripts/news_letter.py: last, min, max,
@@ -124,7 +148,9 @@ Not the same text every day (the owner, 25 Nov. 2026):
 - Do not reuse a sentence of the example or of `history` word for word.
 - A day with little change says so in one line and gives the one thing to watch.
 
-Style (the owner's rules): simple French sentences, one idea each; no filler words (toutefois, néanmoins, en effet, par
+Style (the owner's rules): simple French sentences, one idea each; no semicolons (the owner, 30 Nov. 2026: a colon, a
+comma or a new sentence instead); no clumsy or approximate turns (« ce répit des températures », « jusque vers le 13 »:
+say « la douceur ne durera pas », « jusqu'au 13 », « pendant la majeure partie de la période »); no filler words (toutefois, néanmoins, en effet, par
 ailleurs, autrement dit, dans ce contexte); a cause only when the figures or the news give it; never contradict the
 figures; every price with its full unit, every time (the owner, 27 Nov. 2026): spot, forwards (month, quarter, Cal),
 gas and spreads in €/MWh, carbon in €/t, Brent in $/bbl, never « 115 € » alone; no decimals; capacity in GW with one
@@ -134,17 +160,22 @@ Register (the owner, 27 Nov. 2026): « naturel pro ». Complete, sober sentences
 a technical term is explained in passing when needed. No familiar turns (« n'y est pour rien », « prochain test »,
 « le marché parie »), no journalistic effects, no exclamation.
 
-Example of a day (27 Nov. 2026, validated by the owner), for the reasoning, the register and the flow only (not a
-template), as the reader sees it:
-> Le spot français s'établit à 299 €/MWh pour ce vendredi, en hausse de 3 % sur la veille et pour la cinquième séance
-> consécutive ; il était à 60 €/MWh le 19 novembre. Cette hausse ne vient pas du gaz, qui a reculé de 5 % lors de la
-> dernière séance. Elle tient au système électrique : des températures nettement sous les normales, une production
-> éolienne environ deux fois plus faible qu'en temps normal et un parc nucléaire disponible à 46,1 GW, soit 6,6 GW de
-> moins que la prévision de l'exploitant. Les prix à terme ne suivent pas ce niveau : le contrat décembre cote
-> 208 €/MWh, environ 90 €/MWh sous le spot, et le Cal 27 recule de 2 %, à 115 €/MWh. Le marché considère donc cette tension
-> comme passagère. Les attaques de navires dans le détroit d'Ormuz font monter le pétrole, sans effet sur le gaz
-> européen. Le prochain point d'attention est le retour du froid à partir du 6 décembre, avec un vent qui devrait
-> rester faible jusque vers le 9.
+Example of a day (30 Nov. 2026, validated by the owner: « cette version est top »), for the reasoning, the register and
+the flow only (not a template), as the reader sees it:
+> Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, alors que les températures sont
+> au-dessus des normales. Le vent souffle à environ la moitié de son niveau habituel et le nucléaire disponible, à
+> 46,1 GW, reste 7,5 GW sous la prévision de l'exploitant : ces deux facteurs maintiennent la tension. L'Allemagne
+> cote plus haut, à 252 €/MWh. La douceur ne durera pas : les températures repasseraient nettement sous les normales
+> du 5 au 14 décembre, avec un vent faible pendant la majeure partie de cette période, ce qui expose le spot à un
+> nouvel épisode de tension. Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses
+> nouvelles références de quotas, ce qui laisse l'offre inchangée.
+
+## Saturday and Sunday: the site's edition (the owner, 30 Nov. 2026)
+No e-mail goes out on Saturday and Sunday, but the site's page (News › Top stories, Today) shows an edition built at
+07:30 Paris from this file. On those days write `daily` as on a weekday (the same rules, about the weekend's prices and
+the week ahead) and `articles`: 8 to 12 articles published since Friday's edition was sent (Friday 07:00 Paris) up to
+now, the weekend's included. Saturday's and Sunday's articles are not « sent »: Monday's newsletter may choose them again.
+Keep `weekly`, `brunch` and the week fields as they are.
 
 ## « À lire » under the brief (the owner, 27 Nov. 2026)
 `links` (and `links_week` on Monday): 0 to 3 links of `data/news.json` (exactly as there) that the text relies on, when
@@ -158,7 +189,8 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
   07:00 Paris that day; on Monday since Friday's), up to now; weekly: 14 to 18 of the last 7 days. Look at every article
   of that window. Cover several subjects: every section that has something useful gets 1 to 3 articles. Leave out only
   the articles already sent (the owner, 27 Nov. 2026): the links of the editions of `data/newsletter_history.json` up to
-  the last day sent, and another article on a step already told. The edition built in the night for the site (today's
+  the last day sent, Saturday's and Sunday's left aside (built for the site only, never sent: the owner, 30 Nov. 2026),
+  and another article on a step already told. The edition built in the night for the site (today's
   key in the history) is not sent: its articles may be chosen. A new step of a story already sent (an amendment filed,
   a decision) is new.
 - An article found only on the web (see above) and worth the newsletter is not in `data/news.json`, so it cannot be

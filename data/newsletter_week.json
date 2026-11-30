@@ -1,8 +1,8 @@
 {
- "date": "2026-11-19",
- "updated": "2026-11-19T22:40:08+00:00",
+ "date": "2026-11-30",
+ "updated": "2026-11-30T07:01:00+00:00",
  "engine": "proxy",
- "monday": false,
+ "monday": true,
  "weekly": true,
  "markets": [
   {
@@ -10,59 +10,67 @@
     "Spot France, moyenne novembre",
     "France spot, November average"
    ],
-   "value": 210.62,
+   "value": 209.39,
    "unit": "€/MWh",
    "page": "markets/spot/overview",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": 44.6,
-   "pct": 26.9
+   "chg": 43.37,
+   "pct": 26.1,
+   "d": null,
+   "ref_d": null
   },
   {
    "label": [
     "Cal 27 France",
     "Cal 27 France"
    ],
-   "value": 110.99,
+   "value": 114.97,
    "unit": "€/MWh",
    "page": "markets/forwards",
    "src": "EEX",
    "show": "pct",
    "hours": false,
-   "chg": -10.62,
-   "pct": -8.7
+   "chg": 0.85,
+   "pct": 0.7,
+   "d": "2026-11-27",
+   "ref_d": "2026-11-20"
   },
   {
    "label": [
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 83.09,
+   "value": 82.67,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": -7.79,
-   "pct": -8.6
+   "chg": -3.89,
+   "pct": -4.5,
+   "d": "2026-11-29",
+   "ref_d": "2026-11-22"
   },
   {
    "label": [
     "Solaire · PPA France",
     "Solar · France PPA"
    ],
-   "value": 39.54,
+   "value": 41.75,
    "unit": "€/MWh",
    "page": "tools/ppa",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": -1.51,
-   "pct": -3.7,
+   "chg": 0.61,
+   "pct": 1.5,
+   "d": null,
+   "ref_d": null,
    "sub": [
-    "M0 prévu décembre : 178,15 €",
-    "Forecast M0 2026-12: €178.15"
+    "M0 prévu décembre : 211,18 €",
+    "Forecast M0 2026-12: €211.18"
    ]
   },
   {
@@ -70,17 +78,19 @@
     "Éolien · PPA France",
     "Wind · France PPA"
    ],
-   "value": 64.34,
+   "value": 69.22,
    "unit": "€/MWh",
    "page": "tools/ppa",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": -3.0,
-   "pct": -4.5,
+   "chg": 2.07,
+   "pct": 3.1,
+   "d": null,
+   "ref_d": null,
    "sub": [
-    "M0 prévu décembre : 142,64 €",
-    "Forecast M0 2026-12: €142.64"
+    "M0 prévu décembre : 169,09 €",
+    "Forecast M0 2026-12: €169.09"
    ]
   },
   {
@@ -88,22 +98,24 @@
     "Garanties d'origine 2027",
     "Guarantees of origin 2027"
    ],
-   "value": 1.85,
+   "value": 1.92,
    "unit": "€/MWh",
    "page": "markets/go",
    "src": "Commerg",
    "show": "pct",
    "hours": false,
-   "chg": -0.01,
-   "pct": -0.5
+   "chg": 0.02,
+   "pct": 1.1,
+   "d": "2026-11-27",
+   "ref_d": "2026-11-20"
   }
  ],
  "official": [
   {
-   "title": "Arrêté du 13 novembre 2026 portant agrément d'un organisme pour délivrer aux opérateurs les attestations de capacité mentionnées à l'article R. 543-99 du code de l'environnement",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055101653",
+   "title": "Arrêté du 20 novembre 2026 modifiant l'agrément de 6 organismes pour délivrer aux opérateurs les attestations de capacité mentionnées à l'article R. 543-99 du code de l'environnement",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150244",
    "source": "Journal officiel",
-   "date": "2026-11-19T00:00:00+00:00",
+   "date": "2026-11-27T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
@@ -111,44 +123,22 @@
    ]
   },
   {
-   "title": "Arrêté du 13 novembre 2026 portant agrément d'un organisme chargé de délivrer aux opérateurs les attestations de capacité mentionnées à l'article R. 543-99 du code de l'environnement",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055101755",
+   "title": "Arrêté du 19 novembre 2026 modifiant l'arrêté du 20 mars 2026 relatif à la répartition annuelle des montants d'aides pour l'année 2026 au bénéfice des autorités organisatrices de la distribution d'électricité pour le…",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150397",
    "source": "Journal officiel",
-   "date": "2026-11-19T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official"
-   ]
-  },
-  {
-   "title": "Règlement (UE) 2026/2527 de la Commission du 16 novembre 2026 modifiant les annexes IV, VI et VIII du règlement (UE) no 142/2011 en ce qui concerne la liste des États membres autorisés à utiliser certains sous-produits…",
-   "link": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32026R2527",
-   "source": "EUR-Lex",
-   "date": "2026-11-16T12:00:00+00:00",
-   "tags": [
-    "regulation",
-    "official",
-    "build"
-   ]
-  },
-  {
-   "title": "Décret du 13 novembre 2026 portant diverses dispositions relatives à la sécurisation du financement des charges nucléaires",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055088721",
-   "source": "Journal officiel",
-   "date": "2026-11-15T00:00:00+00:00",
+   "date": "2026-11-27T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
     "official",
-    "deal"
+    "power"
    ]
   },
   {
-   "title": "Arrêté du 2 novembre 2026 pris en application de l'article D. 361-7-6 du code de l'énergie relatif aux critères techniques et économiques utilisés afin de garantir la pertinence des investissements inscrits dans les…",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055088743",
+   "title": "Arrêté du 20 novembre 2026 portant modification de fiches d'opérations standardisées du dispositif des certificats d'économies d'énergie",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055150412",
    "source": "Journal officiel",
-   "date": "2026-11-15T00:00:00+00:00",
+   "date": "2026-11-27T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
@@ -156,43 +146,46 @@
    ]
   },
   {
-   "title": "Arrêté du 12 novembre 2026 modifiant l'article 5-1 de l'arrêté du 29 décembre 2014 relatif aux modalités d'application du dispositif des certificats d'économies d'énergie, relatif à la bonification des opérations…",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055087500",
+   "title": "Décision n° 22-38-25 du 4 novembre 2026 du comité de règlement des différends et des sanctions de la Commission de régulation de l'énergie sur une demande de règlement d'un différend qui oppose M. et Mme L. à la société…",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055145113",
    "source": "Journal officiel",
-   "date": "2026-11-14T00:00:00+00:00",
+   "date": "2026-11-26T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
-    "official"
+    "official",
+    "geopolitics"
    ]
   },
   {
-   "title": "Arrêté du 13 novembre 2026 modifiant l'arrêté du 6 novembre 2026 prévoyant des bonifications particulières pour les opérations relatives aux offres intégrées sélectionnées dans le cadre de l'appel à candidatures «…",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055087516",
+   "title": "Décision nos 32-38-25 et 37-38-26 du 18 novembre 2026 du comité de règlement des différends et des sanctions de la Commission de régulation de l'énergie sur une demande de règlement d'un différend, assortie d'une…",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055145130",
    "source": "Journal officiel",
-   "date": "2026-11-14T00:00:00+00:00",
+   "date": "2026-11-26T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
-    "official"
+    "official",
+    "geopolitics"
    ]
   },
   {
-   "title": "Arrêté du 2 novembre 2026 portant création du programme PRO-INNO-88 dans le cadre du dispositif des certificats d'économies d'énergie",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055081256",
+   "title": "Arrêté du 10 novembre 2026 fixant les critères applicables à la livraison et à l'installation, dans les logements, des équipements de production d'électricité utilisant l'énergie radiative du soleil, d'une puissance…",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055137223",
    "source": "Journal officiel",
-   "date": "2026-11-13T00:00:00+00:00",
+   "date": "2026-11-25T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
-    "official"
+    "official",
+    "power"
    ]
   },
   {
-   "title": "Règles d’allocation de la capacité infrajournalière sur la frontière suisse",
-   "link": "https://www.cre.fr/documents/deliberations/regles-dallocation-de-la-capacite-infrajournaliere-sur-la-frontiere-suisse-1.html",
-   "source": "CRE — Délibérations",
-   "date": "2026-11-12T17:13:00+00:00",
+   "title": "Arrêté du 20 novembre 2026 supprimant la fiche d'opération standardisée BAR-TH-159 « Pompe à chaleur hybride individuelle » du dispositif des certificats d'économies d'énergie",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055129394",
+   "source": "Journal officiel",
+   "date": "2026-11-24T00:00:00+00:00",
    "tags": [
     "fr",
     "regulation",
@@ -202,142 +195,68 @@
  ],
  "pubs": [
   {
-   "title": "Energy crisis reinforces comeback of nuclear power, says IEA",
-   "link": "https://www.world-nuclear-news.org/articles/energy-crisis-reinforces-comeback-of-nuclear-power-says-iea",
-   "source": "World Nuclear News",
-   "date": "2026-11-19T16:39:51+00:00",
+   "title": "Going electric paid off in 2026 as fossil fuel prices spiked -report",
+   "link": "https://carbon-pulse.com/575736/",
+   "source": "Carbon Pulse",
+   "date": "2026-11-29T23:00:44+00:00",
    "tags": [
-    "power",
+    "carbon",
     "geopolitics",
     "report"
    ]
   },
   {
-   "title": "Solar PV to lead global electricity generation ‘across all scenarios’ by mid-2030s, says IEA",
-   "link": "https://www.pv-tech.org/solar-pv-lead-global-electricity-generation-across-all-scenarios-mid-2030s-iea/",
-   "source": "PV Tech",
-   "date": "2026-11-19T13:10:34+00:00",
+   "title": "Le monde ne se décarbone pas assez vite selon le dernier rapport de l’Agence internationale de l’énergie",
+   "link": "https://www.revolution-energetique.com/actus/le-monde-ne-se-decarbone-pas-assez-vite-selon-le-dernier-rapport-de-lagence-internationale-de-lenergie/",
+   "source": "Révolution Énergétique",
+   "date": "2026-11-27T06:34:12+00:00",
    "tags": [
+    "fr",
     "power",
     "report",
     "renewables"
    ]
   },
   {
-   "title": "Le World Energy Outlook 2026 en 10 infographies",
-   "link": "https://www.connaissancedesenergies.org/le-world-energy-outlook-2026-en-10-infographies",
-   "source": "Connaissance des Énergies",
-   "date": "2026-11-19T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "report"
-   ]
-  },
-  {
-   "title": "La réserve secondaire fait plonger les revenus d’octobre [Observatoire des batteries]",
-   "link": "https://www.greenunivers.com/2026/11/la-reserve-secondaire-fait-plonger-les-revenus-en-octobre-observatoire-des-batteries-438957/",
-   "source": "GreenUnivers",
-   "date": "2026-11-18T16:34:03+00:00",
-   "tags": [
-    "fr",
-    "power",
-    "report"
-   ]
-  },
-  {
-   "title": "Prix du gaz : le marché décroche de 7% mais voici le mécanisme qui va quand même faire grimper votre facture",
-   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOREdKb3BNTExXVi1qbXgzS1FyR3F5emJyOHRaaTlCNV8wY2R5dVFsUmw0MDhVSkQwVjRZZ0xDU2tvcWlyU21ESVFUTWRpS3VaQlRWdkxjaDkwOThqNVNKb3ZjV1dFalAtbTl2RkM2M29YakxzaUc4aGtTSlo2dEN6b1BpX213eFVJV3FfMzV1Z2FZd1dmcFZpaWRNdnN2b1phTEd5dWd1aHFJQWxBS3BKVzBLcjd5Tl8wNF95a3ZsWjFhZzRJcmcwMUtLVlY5bWpTcVJWbDh3?oc=5",
-   "source": "Bourse Inside",
-   "date": "2026-11-18T04:28:30+00:00",
+   "title": "Conjoncture de l’énergie",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOd3JZeEFRNmR5TjJIcmRUNHk2NzRJZ1FSdzl6OGNheUJYNmdRa1N3U1pXOTdhTi1LNkxwS1NvMGxGOFRMSzJBV1NDS0wxRHFhY2cyQWpOckdGbHZjWDEtbTlNMHhJbDVTeTN4amhtLTdId2w0RTBxNm5wdzY4cGhtN3FiTll3X2s?oc=5",
+   "source": "SDES",
+   "date": "2026-11-26T08:00:00+00:00",
    "tags": [
     "fr",
     "report",
-    "markets",
-    "regulation",
+    "power",
     "watch"
    ]
   },
   {
-   "title": "Prix du gaz sur les marchés ce 18 novembre : pourquoi les années à venir se vendent moins cher",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5CR1dCTmEya2txVTU4VDFXRUhEZlJGX2FQdS1GTFA4M3gzb3k1X1ZZTUxJbVVoMGN2anZDQU5GOGtqQmplZnMyY1hnUUN5ZVk5NkFSUmVEbmd4eUM2Njd5d3RocTl1QldrVFFHbw?oc=5",
-   "source": "Selectra",
-   "date": "2026-11-17T23:32:49+00:00",
+   "title": "LFI et l’énergie : objectifs ambitieux, moyens absents",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdUVpMl9NeEhCZDVDMXdjT3BNUkVSemhldXYxMFBfMVdlY096YUJqQzBOYjRlZHFFVkNMUW0yeE8taTVnT0FjV2VZd1g0LXRaM21UNGxCQVlLNnR3N0hOOUVKUUhJMXRRUk5UWVpJM25feHc3Wl9LTGVSazVCanBXY1d6OWFLLUxOS1FNUXNCdDY2TnI0d1lpckhtR2YzOWpuVDlQUw?oc=5",
+   "source": "Fondation Terra Nova",
+   "date": "2026-11-26T04:00:00+00:00",
    "tags": [
     "fr",
     "report",
-    "markets",
-    "regulation",
+    "power",
     "watch"
    ]
   },
   {
-   "title": "Observatoire de l’électrification – Les chiffres clés 2025",
-   "link": "https://ufe-electricite.fr/observatoire-electrification-chiffres-cles-2025/",
-   "source": "UFE",
-   "date": "2026-11-17T05:00:45+00:00",
+   "title": "Nucléaire, gaz, hydroélectricité... Le baromètre de l’énergie en France",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JYd1ctSXZXYm1oSjBEc3pMazhyVVVaX0N6a2Rnb1h4cU9rTGV1Y05IMW03eHdJYlZYQ1EtSXdvZVRzQ1FlOFJ1ajEtWWdNODZoemtLXzh4bXRxc0dxM2ZQUEdDWUJMUTBob0lpbi0xVV85ZnZfTk03RURoMVYtMy1NSWV1S1B5UmY3TXE2YlFaNDdKWXdGTXdFNDhMN0VoNjJiU1FqcmNmMXJ5cjk4OE9ZSGwwWnBEYUNrVURIVFI4ZnJTazVDZnlzc053ajZhbmNV?oc=5",
+   "source": "L'Usine Nouvelle",
+   "date": "2026-11-24T08:00:00+00:00",
    "tags": [
-    "fr",
-    "power",
-    "assoc",
-    "report"
-   ]
-  },
-  {
-   "title": "Prix du gaz : le marché décroche de 6,9 % ce mardi 17 novembre, ce qui a fait plonger le PEG",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJczhsTWlTQ3N3bWFnd0Z5Rktwb3l2SUJvbG1nR21sNUVnZXp5d2hWSVpsNVNGaUM2N3JQQ3h4Ujl3ZkVHV2EyTTdNdVdPVDF3bGFjSTdCaU5pb0tMTERhT0dFQ3NlU2xHZDZTYQ?oc=5",
-   "source": "Selectra",
-   "date": "2026-11-17T00:09:51+00:00",
-   "tags": [
-    "fr",
-    "report",
     "markets",
-    "regulation",
+    "gas",
     "watch",
-    "gas"
-   ]
-  },
-  {
-   "title": "Prix du gaz : le marché rouvre ce lundi mais ce n'est pas ce chiffre qui va décider du montant de votre facture",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQnVlbDFkLTVmbkM3ZUQyTVdMNy1NZUF5Ynd5REJPYjdaRXdpd1dQR004cC1yX3JqTF9Nc1NTXzdQcmVqWngta0JjU1BjN3l3YTNIY0xPUDd2eG5Ya0tEdXk1NGcyUUc2SlFpbHBqWFdTa2RDbEY2d1lrRW52cVpsdV9EWXNENERGNU1CRDQ3M3cxVi0tMUhaZS01cHMyQnYzOTRpS0JyaWs3YVB3TjlDdGNoWUxKdGE1NEV1UV9xcXpFUHEyaHAyeFR2cENIU2k3cnN3MzhWQmpzQQ?oc=5",
-   "source": "Bourse Inside",
-   "date": "2026-11-16T20:10:27+00:00",
-   "tags": [
-    "fr",
     "report",
-    "markets",
-    "regulation",
-    "watch"
-   ]
-  },
-  {
-   "title": "Les Français, trop fauchés pour s’hyper-électrifier ?",
-   "link": "https://www.revolution-energetique.com/actus/les-francais-trop-fauches-pour-shyper-electrifier/",
-   "source": "Révolution Énergétique",
-   "date": "2026-11-13T15:25:05+00:00",
-   "tags": [
-    "fr",
     "power",
-    "report"
+    "renewables"
    ]
   }
  ],
  "cons": [
-  {
-   "title": "Création d'une ligne électrique entre Eguzon et Marmagne : RTE invite le public à s'exprimer sur le projet",
-   "link": "https://www.rte-france.com/actualites/2026-09-29-cp-eguzon-marmagne-concertation",
-   "source": "RTE",
-   "deadline": "2026-11-22",
-   "opened": "2026-09-30",
-   "theme": "grid"
-  },
-  {
-   "title": "Projet d’arrêté relatif au plan d’action établi sur la base des recommandations découlant de l’audit énergétique ou sur la base du système de management de l’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-relatif-au-plan-d-action-etabli-a3483.html",
-   "source": "Ministère · Énergies et climat",
-   "deadline": "2026-11-25",
-   "opened": "2026-11-03",
-   "theme": "cee"
-  },
   {
    "title": "Projet d’arrêté portant la création de la fiche d’opération standardisée IND-UT-142, du référentiel de contrôle et de la bonification associés",
    "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-la-creation-de-la-fiche-d-a3487.html",
@@ -352,6 +271,14 @@
    "source": "Ministère · Énergies et climat",
    "deadline": "2026-12-05",
    "opened": "2026-11-13",
+   "theme": "cee"
+  },
+  {
+   "title": "Projet d’arrêté portant création du programme « Maison électrique » dans le cadre du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3503.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-16",
+   "opened": "2026-11-25",
    "theme": "cee"
   }
  ],
@@ -371,180 +298,230 @@
  ],
  "post": null,
  "posts": [],
- "digest": null,
+ "digest": {
+  "weekly": true,
+  "items": [
+   {
+    "text": "La France vise à résilier 3,5 GW de contrats solaires : les producteurs d'électricité solaire verront leurs revenus diminuer",
+    "text_en": "France targets termination of 3.5GW solar PV contracts: solar power producers will see their revenues decrease",
+    "title": "France targeting termination of 3.5GW solar PV contracts",
+    "link": "https://www.pv-tech.org/france-terminate-3-5gw-solar-pv-contracts/",
+    "sources": [
+     "PV Tech"
+    ]
+   },
+   {
+    "text": "Statkraft acquiert le parc éolien de Clash Gour : les investisseurs dans les énergies renouvelables voient leurs opportunités de croissance augmenter",
+    "text_en": "Statkraft acquires 225MW Clash Gour wind farm: renewable energy investors see growth opportunities increase",
+    "title": "Statkraft acquires 225MW Clash Gour wind farm",
+    "link": "https://www.renews.biz/onshore-wind/statkraft-acquires-225mw-clash-gour-wind-farm/",
+    "sources": [
+     "reNEWS"
+    ]
+   },
+   {
+    "text": "Le versement nucléaire universel pourrait rester à zéro en 2027 : les consommateurs d'électricité verront leurs factures baisser",
+    "text_en": "The universal nuclear payment could remain at zero in 2027: electricity consumers will see their bills decrease",
+    "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+    "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
+    "sources": [
+     "Watts Else",
+     "Dosya Haber"
+    ]
+   },
+   {
+    "text": "Le gouvernement dépose un amendement pour plus de 222 000 contrats photovoltaïques : les producteurs d'électricité solaire voient leurs conditions de travail évoluer",
+    "text_en": "The government submits an amendment for more than 222,000 photovoltaic contracts: solar power producers see their working conditions change",
+    "title": "S06-S10 : le gouvernement dépose son amendement au Sénat, plus de 222 000 contrats photovoltaïques concernés",
+    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUlNtX2NLQ29sb290VVpCYzNuUnEzaG93TTNxTjRrV0hWNlpueXQtbWRMcEhlTlNpWFBZV2NHRXZRMVRianpBWEpzYWJObUNUNVk0QnhCRl94M0xpbWN5amhhYUxTRmxzemdsU09jQUFEbHRrbmlmZjhRLVNCU2paVWJwY01Ua1UzOGtmNzJOWHdjOHBlWDBtV0I5VkpwdVlGcVlxREFLNWluNHExcVZpNm5jTUswcS1YaWxFT0tzLWVGR0ZSa0lOZU41NXpPdEE?oc=5",
+    "sources": [
+     "Tecsol Quotidien",
+     "Actu-Environnement",
+     "Tecsol Quotidien",
+     "Contexte"
+    ]
+   },
+   {
+    "text": "Évole énergies associe fourniture d'électricité et production photovoltaïque : les consommateurs d'électricité voient leurs options de fourniture évoluer",
+    "text_en": "Evole energies associates electricity supply and photovoltaic production: electricity consumers see their supply options change",
+    "title": "C&I : évole énergies associe fourniture d'électricité, production photovoltaïque et financement",
+    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTWNQSGJwblVHM05hN295andSUThHSGRDQzJSOGNKTWtleEtJSzVuXzBZel9GVFZDQjFRTlhKenA4MlByMDFUV243eXFXWXJMLWlrX0lVRDhPWmlRcGJpTXdJSzgweDlDdnJnMjdub3d0aUVpdV9Oel9tWmtjc1VPdVotLVVWRnpMeU9TQ0dkVm9tN1JMN25JX085eVp2OHhtS3RJV0dlUWpTZnJUU094NGRvMklLNVFEeHZWanFLSWtDTllfc0ppWA?oc=5",
+    "sources": [
+     "pv magazine France"
+    ]
+   }
+  ]
+ },
  "top": [
   {
-   "title": "Souveraineté énergétique : « Les gaz renouvelables ne sont pas une option » estime France gaz renouvelables",
-   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPTVk4QWUzV2gxdjBUYzNFMGp0Q2NmTW42alV0b3dXWUxNZE95SnlKZnBLeXAxcVNoYWs1RVlSNzdiV3AxRmZMR2pJbHVmZjR6ajl5VERUem5HbTZyMU1mT1NKM093NmhZTlZoWFdKVV9BVXpjTGdMZm1iWlAtTEZ4TFBKcHRVTHhWRVpRT0RDSFJ4TzhXZXBDLWZ2bXhNVUI2UnAtVWdHYlpkTnhJRlM5Wkc3UElLNncxVzFwZnZ6WlVBekMxbzZ1a1RlXzUxb19Gbk1pUnpKNW14TGxfQVB3ZDlZVVNIaEE?oc=5",
-   "source": "Gaz d'aujourd'hui",
-   "date": "2026-11-16T20:22:26+00:00",
-   "n": 2,
+   "title": "20ème édition du Forum EnerGaïa : le climax annuel des EnR en France",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQTEJWUXpSVzQ2ZTN0VUlUMlZDNDdtTlhlSW9hTkFhc0diVnIwTVg3RGdGSXMxUl9vTm52NXpTLWRZbm5FYmluSG5zMVJRbHM2ekZhUU91cGVtbjc5bnl4cXJuNzc1ZHFnUUlMT0ZGQ2dkUzRucTgxSDQtMlBlOWNsbEd3OHNRYkdtUDYwT0JNQWZKUEFPZWRjTjRISQ?oc=5",
+   "source": "Tecsol Quotidien",
+   "date": "2026-11-26T18:00:47+00:00",
+   "n": 1,
    "tags": [
     "fr",
     "regulation",
-    "gas",
+    "power",
     "assoc",
     "watch",
     "renewables"
    ]
   },
   {
-   "title": "« HoloSolis bénéficie d’une seconde chance » [Henri Poupart-Lafarge]",
-   "link": "https://www.greenunivers.com/2026/11/holosolis-beneficie-dune-seconde-chance-henri-poupart-lafarge-439076/",
-   "source": "GreenUnivers",
-   "date": "2026-11-19T14:18:10+00:00",
+   "title": "Nucléaire, gaz, hydroélectricité... Le baromètre de l’énergie en France",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JYd1ctSXZXYm1oSjBEc3pMazhyVVVaX0N6a2Rnb1h4cU9rTGV1Y05IMW03eHdJYlZYQ1EtSXdvZVRzQ1FlOFJ1ajEtWWdNODZoemtLXzh4bXRxc0dxM2ZQUEdDWUJMUTBob0lpbi0xVV85ZnZfTk03RURoMVYtMy1NSWV1S1B5UmY3TXE2YlFaNDdKWXdGTXdFNDhMN0VoNjJiU1FqcmNmMXJ5cjk4OE9ZSGwwWnBEYUNrVURIVFI4ZnJTazVDZnlzc053ajZhbmNV?oc=5",
+   "source": "L'Usine Nouvelle",
+   "date": "2026-11-24T08:00:00+00:00",
    "n": 1,
    "tags": [
-    "fr",
+    "markets",
+    "gas",
+    "watch",
+    "report",
     "power",
-    "carbon",
-    "regulation",
     "renewables"
    ]
   },
   {
-   "title": "Électricité : la France prête à passer l’hiver sans pénurie, RTE se montre très rassurant",
-   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTkVDWDlreERfUlFzSGNIejdYUTFSWVRRUGZKQXBYTWUyX3Z5UHZvTWVMQl9VQzdqXzN5QXRVSVRVOTNiNy1fV0tCdEgxZlVvQXJnVktjVUNxM2JXdmNsaEZXbkhIandKa0l6dlp2WFoyZFBRYU03UjdJUlNaTjNTZENlRVJUQVNyeVlBdzRLODFwbVlEUEdVVklPemZTRXhhZUNPZjc1ZzNCZmdKQXVnblZ1UFQxTFVjeEJwVG5WWHR4NHFCZWdhS2RoT2NFUm1hY0FiY0stb1QtUWdzUWZGY3Y0VHV2Zw?oc=5",
-   "source": "FranceTransactions.com",
-   "date": "2026-11-18T09:11:43+00:00",
+   "title": "EDF : les contrats nucléaires CAPN après la fin de l’Arenh",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
+   "source": "Le nouvel Économiste",
+   "date": "2026-11-26T13:42:58+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "regulation",
     "markets",
     "watch",
+    "regulation",
     "power"
    ]
   },
   {
-   "title": "France’s ENGIE-led group secures $588 million for 900MW Egypt wind farm as Japan and Germany finance it, Britain backs equity and China supplies turbines",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVlpvVFBtX2c4TlVQcDBVLU1tV2NnSTl4cGphMFE3dTFzQW5WN3JPOTlVNFVaRll2Ml84ZzFjVVNsTTRIazU5cGNPMlRNdDI3b21zN1F6ZDFoakJrUDFHdXk1ZXJ0OC03bW9OOGVGNHB4Nkh6YmNQSjlRbUVmcmtmSnNMQ2s3M0JEdVNqaldTcmljeVo4Z2tEZTZ2ZThMbnozM3Nid3NOS3pINDgtZ0xhTkxQTTRfZHVmXzRlU24yeUFNNFpoQ1hDZVJRX1dWZDh4Uzl1UUdfakY?oc=5",
-   "source": "Business Insider Africa",
-   "date": "2026-11-17T13:22:41+00:00",
-   "n": 1,
-   "tags": [
-    "markets",
-    "fr",
-    "watch",
-    "power",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Électricité industrielle : l’UE autorise l’Allemagne à cumuler deux aides face aux prix élevés",
-   "link": "https://wattselse.com/veille/article/4597/electricite-industrielle-lue-autorise-lallemagne-a-cumuler-deux-aides-face-aux-p",
+   "title": "Revalorisation du smic, hausse du prix du gaz, versement de la prime de Noël... Ce qui change à partir du 1er décembre",
+   "link": "https://wattselse.com/veille/article/4726/revalorisation-du-smic-hausse-du-prix-du-gaz-versement-de-la-prime-de-noel-ce-qu",
    "source": "Watts Else",
-   "date": "2026-11-19T04:18:52+00:00",
-   "n": 1,
+   "date": "2026-11-30T04:56:56+00:00",
+   "n": 5,
    "tags": [
     "fr",
     "power",
     "regulation",
-    "build"
-   ]
-  },
-  {
-   "title": "Prix de l’électricité : la CRE redéfinit les offres à tarification dynamique",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNHdXdHdKTFBIRFpWRWVWQVQ2TFRVMjgyZVlmQ09wWXhMWnpveUltakJETFlFOGcyLUhQcDlKaFliTXFWbVQ0QUZhNU4tRlhWVEdEYnJJUXMtOElEdkZPZG5CWVpJZjhMWnNxdkNjNzFIcl9WdHVsdE8zVTBkWE14T2ZsUmxxR04wYXYyWFZKSGU1V2VGSzNmdXpFOVhsTFNWeldR?oc=5",
-   "source": "L'Energeek",
-   "date": "2026-11-19T19:46:58+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "regulation",
-    "watch",
-    "power"
-   ]
-  },
-  {
-   "title": "Pourquoi la France adhère-t-elle au marché européen de l’électricité ?",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcE1HYkFHSW8ySm9GalBpTE05OFBCdkhCQ0N2dGYzdVNJZGEzUEhsbTdmOHdfdTZSTEt0d0ZIcENENl9qbElIZk9STC00UVlTNjZtZUFyY2xCa0lMTXhMdFVzYld4WVRlcEJjdzhGSWZVOGRJbGFHTF9DMUpMbHVhTHQ2bDlTVy02QW9YRzVqQWxjaThJSkFWSGExRkl4aDJwWnRXZ0V0TWlKQQ?oc=5",
-   "source": "Le Courrier des Stratèges",
-   "date": "2026-11-19T08:31:41+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "regulation",
-    "watch",
-    "power"
-   ]
-  },
-  {
-   "title": "EDF Hydro Méditerranée injectera 700 millions d’euros dans la chaîne Durance-Verdon d’ici 2035 - https://horticulture-abadie-pyrenees.com/",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBXN1U5TkRRQTlnTWFmZFlBd3ljZHVkcFdMQll4VkxlWUNyMzdIUXR6LWtUeElzWEJjcndsU0QzVEJJVGVkUWNsbkx6WnR0R25oWkFZU19HZnBUTVhwNS0tTTZQcV91UlhjRVN5M1hR?oc=5",
-   "source": "horticulture-abadie-pyrenees.com",
-   "date": "2026-11-18T12:33:26+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "regulation",
-    "watch",
-    "power"
-   ]
-  },
-  {
-   "title": "Le système de stockage d'énergie commercial TCL X5 est désormais disponible en Europe et peut être commandé auprès des distributeurs agrées TCL Solar en France et en Suisse dès aujourd'hui.",
-   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYThWYmUydFg0aTBDWGdiOU9nYkxUR29PNW9aQnhteGIxQ2NNSFdsdExjbHJQUno2cWREMmgwVWtTRkRMbjI4bDhWbkVwM3B0aUpKdFlDNGNTNHFrNGczRE9UZFRrV1hRcWdwWjc2VURNWTdFNl9BclltTE9VOXdiVVpjSFBpN0VMRXFtWU1PR2ZVV1c0b2dsRkwwbHhuRnF3QjRGWG9zMTM?oc=5",
-   "source": "Yahoo Finance France",
-   "date": "2026-11-19T08:45:00+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "power",
-    "watch",
-    "renewables"
-   ]
-  },
-  {
-   "title": "POWERCHINA construira le parc éolien Amunet II d'AMEA Power sur la mer Rouge",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWUpYTF9nSVJyVXhkaUVBZ09Za0otamlxNHg3aEdEVUR4b3hvMjl2UURXdFdld3dmWER2YjVGOGJ2amVQSU5ybUoyd2JKRy1DUmRQWnFSc01yOGRoU3lOY3p0OU84RjdSa1JxR1lidFdHN0pUbkYzWGpDaHlUanVfQVhuZUg2YXkyQ3hYdWdDRHFYLU5vQS1UcWR4VmhkRHc?oc=5",
-   "source": "energynews.pro",
-   "date": "2026-11-19T00:43:33+00:00",
-   "n": 1,
-   "tags": [
+    "gas",
     "markets",
-    "fr",
-    "watch",
-    "geopolitics",
-    "power",
-    "renewables"
+    "renewables",
+    "watch"
    ]
   },
   {
-   "title": "COP31: EU says it’s on track for 2030 climate target if planned measures delivered",
-   "link": "https://carbon-pulse.com/573706/",
-   "source": "Carbon Pulse",
-   "date": "2026-11-19T16:30:28+00:00",
+   "title": "Statkraft acquires 225MW Clash Gour wind farm",
+   "link": "https://www.renews.biz/onshore-wind/statkraft-acquires-225mw-clash-gour-wind-farm/",
+   "source": "reNEWS",
+   "date": "2026-11-26T14:55:19+00:00",
    "n": 1,
    "tags": [
-    "carbon",
+    "power",
+    "renewables",
+    "deal",
     "regulation"
    ]
   },
   {
-   "title": "Prix du gaz : le marché décroche de 6,9 % ce mardi 17 novembre, ce qui a fait plonger le PEG",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJczhsTWlTQ3N3bWFnd0Z5Rktwb3l2SUJvbG1nR21sNUVnZXp5d2hWSVpsNVNGaUM2N3JQQ3h4Ujl3ZkVHV2EyTTdNdVdPVDF3bGFjSTdCaU5pb0tMTERhT0dFQ3NlU2xHZDZTYQ?oc=5",
-   "source": "Selectra",
-   "date": "2026-11-17T00:09:51+00:00",
+   "title": "Tempo EDF: les jours rouges ont commencé, mais une bonne nouvelle attend les 900.000 abonnés",
+   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOXzk4QzJwbnN6UlJLamh3NzRaWFVUaU90QU90dnRqd2lBTTUwVTFSckZaZC1GQVZGSk9LWHlTSTRLWlowSWphTU5pY1I5X0xPcl81Wi1pS1NKM0ZRUGw0ZWdSSUgteVNLcHZPWTgyMEk2NGhiYThtb1lkVDY2RXMyaXJPUlVkYWViNE15TGhkQmxCVU9VbHQ1b3J5NnZmMWxHbVlWTHFlYmJxbWpFdW9YazlmUWlaSXM5dHRKX3ZxODNsRDVIcU5Eem1NYmg2REZUd216TFFpRU83bFBTZkxVY0NZVkxjeF96RXdyd1htZ1pQcFgydlpwRA?oc=5",
+   "source": "RMC",
+   "date": "2026-11-26T17:04:25+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "report",
-    "markets",
     "regulation",
+    "markets",
     "watch",
+    "power"
+   ]
+  },
+  {
+   "title": "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
+   "link": "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
+   "source": "AFIEG",
+   "date": "2026-11-27T08:57:59+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "markets",
+    "assoc",
+    "power"
+   ]
+  },
+  {
+   "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+   "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+   "source": "Gaz d'aujourd'hui",
+   "date": "2026-11-29T13:14:00+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "gas",
+    "power",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Tenea Energies finance neuf projets de méthanisation agricole",
+   "link": "https://www.enerzine.com/tenea-energies-finance-neuf-projets-de-methanisation-agricole/201360-2026-11",
+   "source": "Enerzine",
+   "date": "2026-11-29T04:10:00+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "deal",
     "gas"
+   ]
+  },
+  {
+   "title": "Raccordements, stockage, pompes à chaleur… : les coulisses du Salon des maires 2026",
+   "link": "https://www.greenunivers.com/2026/11/raccordements-stockage-pompes-a-chaleur-les-coulisses-du-salon-des-maires-2026-439517/",
+   "source": "GreenUnivers",
+   "date": "2026-11-26T16:39:34+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "build",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Recyclage : Rosi, une pépite française au coeur de la filière des panneaux solaires",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObjloZVpOOWRTVzZpNHRpeEc0c1NoV1M5Q3l2QWpnYUlQRkZYazcwRHZ3OXJ5UXNYVVktSDYzSHhsazlUY2MwWTRXOC1FUHVzc0lCMzBXbHNCQ2hOc05VYTU1SFNpNXZiWDl2ZC1nQWhXMjh1SVA5Q013UXFqdDZtQmNRNHE0dVBEelNZVEplT3YyVGtyWm43czBBTjE1a0d6YVhfVlEzc2dfcjlCaFhUTkJ4enNpVmh0STl1SnFHTUYwbnk5ZkJUanBpbWJYSjZoMy1DTmczU0MtX3VyN2E2dTFBS1FHbEFL?oc=5",
+   "source": "Les Echos",
+   "date": "2026-11-27T16:30:11+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Tribune : Éolien et solaire : l’Allemagne a dépensé 500 milliards de dollars pour rester dépendante des énergies fossiles",
+   "link": "https://www.transitionsenergies.com/tribune-eolien-et-solaire-lallemagne-a-depense-500-milliards-de-dollars-pour-rester-dependante-des-energies-fossiles/",
+   "source": "Transitions & Énergies",
+   "date": "2026-11-27T03:53:27+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "renewables"
    ]
   }
  ],
  "profiles": {
   "regulatory": {
-   "hero_chart": {
-    "img": "newsletter_img/2026-11-19_spot-france-3-derni-res-semaines-moyenne.png",
-    "title": "Spot France, 3 dernières semaines (moyennes journalières)",
-    "src": "ENTSO-E",
-    "page": "markets/spot"
-   },
+   "hero_chart": null,
    "name": [
     "Réglementaire et affaires publiques",
     "Regulatory and public affairs"
@@ -564,115 +541,262 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE révise les offres de tarification dynamique, le remplacement de l'arrêté « échelonnement » et les prix seuils des contrats de complément de rémunération marquent l'actualité énergétique.",
-   "headline_en": "CRE revises dynamic pricing offers, the replacement of the « scheduling » decree, and the publication of threshold prices for complementary remuneration contracts shape the energy news.",
+   "headline": "Nouvelles règles pour l'énergie",
+   "headline_en": "New energy rules",
    "stories": [
     {
-     "id": "gsznmdxpfovhstfnweldroc5",
-     "title": "Prix de l’électricité : la CRE redéfinit les offres à tarification dynamique",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNHdXdHdKTFBIRFpWRWVWQVQ2TFRVMjgyZVlmQ09wWXhMWnpveUltakJETFlFOGcyLUhQcDlKaFliTXFWbVQ0QUZhNU4tRlhWVEdEYnJJUXMtOElEdkZPZG5CWVpJZjhMWnNxdkNjNzFIcl9WdHVsdE8zVTBkWE14T2ZsUmxxR04wYXYyWFZKSGU1V2VGSzNmdXpFOVhsTFNWeldR?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "power"
-     ],
-     "sources": [
-      "L'Energeek"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Analyser les implications sur les contrats clients et ajuster les stratégies de tarification.",
-     "for_you_en": "Review implications on customer contracts and adjust pricing strategies."
-    },
-    {
-     "id": "entbientotremplace439200",
-     "title": "L’arrêté « échelonnement » bientôt remplacé",
-     "link": "https://www.greenunivers.com/2026/11/larrete-echelonnement-bientot-remplace-439200/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Suivre les débats du CSE et préparer les ajustements réglementaires nécessaires.",
-     "for_you_en": "Monitor CSE discussions and prepare required regulatory adjustments."
-    },
-    {
-     "id": "publicationdesprixseuils",
-     "title": "Contrats de complément de rémunération : publication des prix seuils",
-     "link": "https://www.enerplan.asso.fr/contrats-de-complement-de-remuneration-publication-des-prix-seuils/",
+     "id": "tdeloidefinancespour2027",
+     "title": "[Décryptage] Solaire : le Gouvernement propose au Parlement de résilier de plein droit, en 2027, les contrats d’achat S06 et S10 (amendement n° II-1168 au projet de loi de finances pour 2027)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-le-gouvernement-propose-de-resilier-de-plein-droit-au-plus-tard-en-2027-les-contrats-dachat-s06-et-s10-amendement-n-ii-1168-au-projet-de-loi-de-finances-pour-2027/",
      "tags": [
       "fr",
       "regulation",
       "power",
-      "assoc",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Enerplan"
+      "Gossement Avocats"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Vérifier les contrats en cours pour s'assurer de la conformité aux nouveaux plafonds.",
-     "for_you_en": "Check existing contracts to ensure compliance with new caps."
-    },
-    {
-     "id": "xel9jwtjqbu1tvuuxu1o4oc5",
-     "title": "C’est à lire / 35 idées reçues sur les énergies renouvelables électriques : démêler le vrai du faux",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRjNocG93LUc5Wm94VlF3N2dWUnQtZW5PQUxTNHVQYW9zbDlyZmhBUWhYX3NYaUJGTWxEUGtNal9VRHJTZmRIaW1FTkFtY3NCRjhSbElCV1ZSNXVFZllNakZvMElfVXB5SE44N0w1eHpQbl9sZGVNN19Xel9JWTJQbU1TVUUxU1o4?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "Tecsol Quotidien"
-     ],
-     "what": null,
-     "what_en": null,
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Gouvernement a déposé le 26 novembre au Sénat l'amendement n° II-1168 au projet de loi de finances pour 2027, qui prévoit la résiliation de plein droit en 2027 d'anciens contrats d'achat solaires.",
+     "what_en": "On 26 November the government filed amendment II-1168 to the 2027 finance bill in the Senate, ending old solar feed-in contracts as of right in 2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "14tgxfqvb3zdlzvvniaeeoc5",
-     "title": "Souveraineté énergétique : « Les gaz renouvelables ne sont pas une option » estime France gaz renouvelables",
-     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPTVk4QWUzV2gxdjBUYzNFMGp0Q2NmTW42alV0b3dXWUxNZE95SnlKZnBLeXAxcVNoYWs1RVlSNzdiV3AxRmZMR2pJbHVmZjR6ajl5VERUem5HbTZyMU1mT1NKM093NmhZTlZoWFdKVV9BVXpjTGdMZm1iWlAtTEZ4TFBKcHRVTHhWRVpRT0RDSFJ4TzhXZXBDLWZ2bXhNVUI2UnAtVWdHYlpkTnhJRlM5Wkc3UElLNncxVzFwZnZ6WlVBekMxbzZ1a1RlXzUxb19Gbk1pUnpKNW14TGxfQVB3ZDlZVVNIaEE?oc=5",
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
      "tags": [
       "fr",
-      "regulation",
+      "power",
       "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a prolongé le 25 novembre, jusqu'au 30 juin 2027, les possibilités d'aides d'État aux entreprises touchées par les prix de l'énergie.",
+     "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "pnn0iymzqwb01togxremcoc5",
+     "title": "Le pétrole recule avant que l’Opep+ précise ses quotas dimanche",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "Le Monde · Énergies",
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
+     "what_en": "Oil falls ahead of Sunday's OPEC+ meeting, which is to set its quotas.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "frmrtz2xmcji5z3bxmvbnoc5",
+     "title": "Sécurité énergétique européenne : de l'Ukraine à Ormuz, quelle stratégie pour surmonter la dépendance",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2xFTUhJTGlyNjJ5SFVXS21PLXE4T0tTTHpBaEl4LXc4bzR3eU9BWGZmai1YRVBCaW9mVFFzSllaYU14WlNMaG14RzViZks2dGFyM0tuTi1vZU44TGo4WnZGaklDNGQ2SjhyamFqQjU3UHhLaHMzNHNxSk9IRjJuVGVSYTZhekZyalVoQUMydHM5aldMU3ppUk9DS1dpYmFBdWZBV3dGb0NOOW1pUUFEam9qbDN0a3lPSGx6a2RUTW9vb0loM3ZfRmRTZ2xMcjI5Z3BxMVBn?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Caisse des Dépôts"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une analyse de la dépendance énergétique européenne, de l'Ukraine à Ormuz, et des moyens de la réduire.",
+     "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zqmhnjlw1nzjdzalz3qwcoc5",
+     "title": "Opinion: European solar and storage M&A moves project by project",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
+     "tags": [
+      "regulation",
+      "power",
       "assoc",
       "watch",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "Gaz d'aujourd'hui",
-      "Régions de France"
+      "pv Europe"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Intégrer cette position dans les analyses stratégiques sur les énergies du futur.",
-     "for_you_en": "Incorporate this position into strategic analyses on future energies."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
+     "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hoflsodmxwtq4aunlvutnoc5",
+     "title": "Charente-Maritime : mise en service d’un parc éolien de 21,6 MW à Romazières et Saleignes",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
+     "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "026prixenergiepetrolegaz",
+     "title": "Inflation : les prix de l’énergie ralentissent, mais restent en hausse de 19,2 %",
+     "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+     "what_en": "Inflation slows, but gas prices remain under pressure.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alleestdanslecampdeletat",
+     "title": "PPE3 : les régions affichent leurs ambitions, la balle est dans le camp de l’État",
+     "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+     "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "yay1cruvrutrzvetxnxdroc5",
+     "title": "Gironde : campagne de financement participatif pour le renouvellement du parc éolien de Corroy par Valorem",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+     "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fsdansleolienenmer439854",
+     "title": "Le gouvernement ouvre la voie à la renégociation des tarifs dans l’éolien en mer",
+     "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+     "what_en": "The government opens the way to renegotiating offshore wind tariffs.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "e4tnhinly5dvvtvno3bzgoc5",
+     "title": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+     "what_en": "Niger sanctions three Chinese oil companies after an ultimatum.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
   },
   "legal": {
-   "hero_chart": {
-    "img": "newsletter_img/2026-11-19_spot-france-3-derni-res-semaines-moyenne.png",
-    "title": "Spot France, 3 dernières semaines (moyennes journalières)",
-    "src": "ENTSO-E",
-    "page": "markets/spot"
-   },
+   "hero_chart": null,
    "name": [
     "Juriste",
     "Legal"
@@ -692,55 +816,262 @@
     "markets",
     "post"
    ],
-   "headline": "La CRE réforme les offres à tarification dynamique, EY et Afry désignés pour calculer les indemnités hydroélectriques, nouveaux textes réglementaires en énergie.",
-   "headline_en": "CRE reforms dynamic pricing offers, EY and Afry appointed to calculate hydroelectric compensation, new energy regulatory texts issued.",
+   "headline": "Résiliation de contrats d'achat d'électricité photovoltaïque et réindexation des contrats éolien en mer",
+   "headline_en": "Cancellation of solar power purchase contracts and reindexing of offshore wind contracts",
    "stories": [
     {
-     "id": "gsznmdxpfovhstfnweldroc5",
-     "title": "Prix de l’électricité : la CRE redéfinit les offres à tarification dynamique",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNHdXdHdKTFBIRFpWRWVWQVQ2TFRVMjgyZVlmQ09wWXhMWnpveUltakJETFlFOGcyLUhQcDlKaFliTXFWbVQ0QUZhNU4tRlhWVEdEYnJJUXMtOElEdkZPZG5CWVpJZjhMWnNxdkNjNzFIcl9WdHVsdE8zVTBkWE14T2ZsUmxxR04wYXYyWFZKSGU1V2VGSzNmdXpFOVhsTFNWeldR?oc=5",
+     "id": "tdeloidefinancespour2027",
+     "title": "[Décryptage] Solaire : le Gouvernement propose au Parlement de résilier de plein droit, en 2027, les contrats d’achat S06 et S10 (amendement n° II-1168 au projet de loi de finances pour 2027)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-le-gouvernement-propose-de-resilier-de-plein-droit-au-plus-tard-en-2027-les-contrats-dachat-s06-et-s10-amendement-n-ii-1168-au-projet-de-loi-de-finances-pour-2027/",
      "tags": [
       "fr",
       "regulation",
-      "watch",
-      "power"
+      "power",
+      "support",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "L'Energeek"
+      "Gossement Avocats"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Analysez les contrats existants pour s'aligner sur les nouvelles règles de tarification et anticiper les éventuels contentieux.",
-     "for_you_en": "Review existing contracts to align with new pricing rules and anticipate potential disputes."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Gouvernement a déposé le 26 novembre au Sénat l'amendement n° II-1168 au projet de loi de finances pour 2027, qui prévoit la résiliation de plein droit en 2027 d'anciens contrats d'achat solaires.",
+     "what_en": "On 26 November the government filed amendment II-1168 to the 2027 finance bill in the Senate, ending old solar feed-in contracts as of right in 2027.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "tesprevuesparlaloi439186",
-     "title": "Hydroélectricité : EY et Afry choisis pour calculer les indemnités prévues par la loi",
-     "link": "https://www.greenunivers.com/2026/11/hydroelectricite-ey-et-afry-choisis-pour-calculer-les-indemnites-prevues-par-la-loi-439186/",
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
      "tags": [
       "fr",
       "power",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a prolongé le 25 novembre, jusqu'au 30 juin 2027, les possibilités d'aides d'État aux entreprises touchées par les prix de l'énergie.",
+     "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "pnn0iymzqwb01togxremcoc5",
+     "title": "Le pétrole recule avant que l’Opep+ précise ses quotas dimanche",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "Le Monde · Énergies",
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
+     "what_en": "Oil falls ahead of Sunday's OPEC+ meeting, which is to set its quotas.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "frmrtz2xmcji5z3bxmvbnoc5",
+     "title": "Sécurité énergétique européenne : de l'Ukraine à Ormuz, quelle stratégie pour surmonter la dépendance",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2xFTUhJTGlyNjJ5SFVXS21PLXE4T0tTTHpBaEl4LXc4bzR3eU9BWGZmai1YRVBCaW9mVFFzSllaYU14WlNMaG14RzViZks2dGFyM0tuTi1vZU44TGo4WnZGaklDNGQ2SjhyamFqQjU3UHhLaHMzNHNxSk9IRjJuVGVSYTZhekZyalVoQUMydHM5aldMU3ppUk9DS1dpYmFBdWZBV3dGb0NOOW1pUUFEam9qbDN0a3lPSGx6a2RUTW9vb0loM3ZfRmRTZ2xMcjI5Z3BxMVBn?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Caisse des Dépôts"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une analyse de la dépendance énergétique européenne, de l'Ukraine à Ormuz, et des moyens de la réduire.",
+     "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zqmhnjlw1nzjdzalz3qwcoc5",
+     "title": "Opinion: European solar and storage M&A moves project by project",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
+     "tags": [
+      "regulation",
+      "power",
+      "assoc",
+      "watch",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv Europe"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
+     "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hoflsodmxwtq4aunlvutnoc5",
+     "title": "Charente-Maritime : mise en service d’un parc éolien de 21,6 MW à Romazières et Saleignes",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
+     "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "026prixenergiepetrolegaz",
+     "title": "Inflation : les prix de l’énergie ralentissent, mais restent en hausse de 19,2 %",
+     "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+     "what_en": "Inflation slows, but gas prices remain under pressure.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alleestdanslecampdeletat",
+     "title": "PPE3 : les régions affichent leurs ambitions, la balle est dans le camp de l’État",
+     "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+     "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "yay1cruvrutrzvetxnxdroc5",
+     "title": "Gironde : campagne de financement participatif pour le renouvellement du parc éolien de Corroy par Valorem",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+     "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fsdansleolienenmer439854",
+     "title": "Le gouvernement ouvre la voie à la renégociation des tarifs dans l’éolien en mer",
+     "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Suivez le processus de calcul des indemnités pour évaluer les risques juridiques et les obligations contractuelles.",
-     "for_you_en": "Monitor the compensation calculation process to assess legal risks and contractual obligations."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+     "what_en": "The government opens the way to renegotiating offshore wind tariffs.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "e4tnhinly5dvvtvno3bzgoc5",
+     "title": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+     "what_en": "Niger sanctions three Chinese oil companies after an ultimatum.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
   },
   "supplier": {
-   "hero_chart": {
-    "img": "newsletter_img/2026-11-19_m0-publi-s-par-la-cre-12-derniers-mois.png",
-    "title": "M0 publiés par la CRE, 12 derniers mois",
-    "src": "CRE",
-    "page": "renewables/m0"
-   },
+   "hero_chart": null,
    "name": [
     "Fournisseur et agrégateur",
     "Supplier and aggregator"
@@ -760,102 +1091,256 @@
     "agenda",
     "post"
    ],
-   "headline": "Publication des prix seuils pour les contrats de complément de rémunération, projets renouvelables en Europe, et réglementations sur les capacités énergétiques.",
-   "headline_en": "Publication of threshold prices for supplementary remuneration contracts, renewable projects in Europe, and regulations on energy capacities.",
+   "headline": "Prix du gaz en hausse, réforme HP/HC et évolutions énergétiques",
+   "headline_en": "Gas price increase, HP/HC reform and energy developments",
    "stories": [
     {
-     "id": "publicationdesprixseuils",
-     "title": "Contrats de complément de rémunération : publication des prix seuils",
-     "link": "https://www.enerplan.asso.fr/contrats-de-complement-de-remuneration-publication-des-prix-seuils/",
+     "id": "tdeloidefinancespour2027",
+     "title": "[Décryptage] Solaire : le Gouvernement propose au Parlement de résilier de plein droit, en 2027, les contrats d’achat S06 et S10 (amendement n° II-1168 au projet de loi de finances pour 2027)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-le-gouvernement-propose-de-resilier-de-plein-droit-au-plus-tard-en-2027-les-contrats-dachat-s06-et-s10-amendement-n-ii-1168-au-projet-de-loi-de-finances-pour-2027/",
      "tags": [
       "fr",
+      "regulation",
+      "power",
+      "support",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Gouvernement a déposé le 26 novembre au Sénat l'amendement n° II-1168 au projet de loi de finances pour 2027, qui prévoit la résiliation de plein droit en 2027 d'anciens contrats d'achat solaires.",
+     "what_en": "On 26 November the government filed amendment II-1168 to the 2027 finance bill in the Senate, ending old solar feed-in contracts as of right in 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a prolongé le 25 novembre, jusqu'au 30 juin 2027, les possibilités d'aides d'État aux entreprises touchées par les prix de l'énergie.",
+     "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "pnn0iymzqwb01togxremcoc5",
+     "title": "Le pétrole recule avant que l’Opep+ précise ses quotas dimanche",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "Le Monde · Énergies",
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
+     "what_en": "Oil falls ahead of Sunday's OPEC+ meeting, which is to set its quotas.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "frmrtz2xmcji5z3bxmvbnoc5",
+     "title": "Sécurité énergétique européenne : de l'Ukraine à Ormuz, quelle stratégie pour surmonter la dépendance",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2xFTUhJTGlyNjJ5SFVXS21PLXE4T0tTTHpBaEl4LXc4bzR3eU9BWGZmai1YRVBCaW9mVFFzSllaYU14WlNMaG14RzViZks2dGFyM0tuTi1vZU44TGo4WnZGaklDNGQ2SjhyamFqQjU3UHhLaHMzNHNxSk9IRjJuVGVSYTZhekZyalVoQUMydHM5aldMU3ppUk9DS1dpYmFBdWZBV3dGb0NOOW1pUUFEam9qbDN0a3lPSGx6a2RUTW9vb0loM3ZfRmRTZ2xMcjI5Z3BxMVBn?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Caisse des Dépôts"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une analyse de la dépendance énergétique européenne, de l'Ukraine à Ormuz, et des moyens de la réduire.",
+     "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zqmhnjlw1nzjdzalz3qwcoc5",
+     "title": "Opinion: European solar and storage M&A moves project by project",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
+     "tags": [
       "regulation",
       "power",
       "assoc",
-      "renewables"
-     ],
-     "sources": [
-      "Enerplan"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Ajustez vos stratégies de négociation de PPA en fonction des prix publiés pour optimiser les coûts et les rendements.",
-     "for_you_en": "Adjust your PPA negotiation strategies based on published prices to optimize costs and returns."
-    },
-    {
-     "id": "y5b1rwztbeuzlvnvq3cvaoc5",
-     "title": "ACME Solar shares rally 3% as subsidiary signs 150 MW hybrid power project PPA with NTPC",
-     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQb1JXc3dTMGVmbXktU1RfWmpKTkx2TmczZHZyV2ExWXc0VzBDNWstS09nM0l5aUhmTHp5Q1gyREdEZVNBbVJIV09oUVJSdlllR05DaXJqNVpodEh2QXJKUjJIOWl2c2gxdVVaR1pTLTZla1VNcFBoNjNubWtSQnYyVFVvajU1eURPNnJ4U0lhZk41SS12QllzMm9aSVZTVnVEY3ItS1EtUjVxODhDSHM1c0VLM1dYUUxqTWszNnpGbzZDNUZoS2lENlB6Y1VnRDJjUl9ZMDFfeE5ybkxhWEtaUnlLeThTVllUZElHSDBZWVRWOFHSAfgBQVVfeXFMTy1PNHB5SVdyLTVvMDhPb2dQMlRualRWVWI2MHJHUUtDdDJNaHd4WjYxR2NDMGtNWC1aTVFNZE92UUZjUFQ3dENHVXdVOG9GakZpcXRCR2IzN2dHSUJmVjFjdFFuMUh6VVo2Nm9HWXFKN2tnUHkybWZqRXNLSk9JMzRFcjlmS0lraThlLXA5VkNHT2N5dmo4elctSG1SYnJnNVFQQjQ5Rk43NVVoTTUweVpfSU5GQ2JlV1ViTzVuM1RQMlZjelh5ek5CNlJqcWN0TGk5aTZGbFctdU1ZVDN1NmV6ZS1HNHdGcFY5b1RWZTBEUzlVNVQ3cVA?oc=5",
-     "tags": [
-      "markets",
-      "fr",
       "watch",
-      "power",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "The Economic Times"
+      "pv Europe"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Surveillez ces projets pour anticiper les tendances du marché et les opportunités de partenariats stratégiques.",
-     "for_you_en": "Monitor these projects to anticipate market trends and strategic partnership opportunities."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
+     "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "lb3n3zuqwjoexlyszm5ywoc5",
-     "title": "Madrid lance un appel d'offres de 136 millions d'euros pour alimenter ses bus au biométhane",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNC1ZOHhVaTJ2a2NNZ2kxMVFaVzBEem1Ca3hfZ1hEbVlhbERLa21yMG9VVTMzdTdhbklrdTJQNWpyblJGOHE3RktLNWREeWtEZ0VUMl9xTDQyOVNIUmRQeTVobm4wWXRTMzA4dXNBVU5jREZ4NGlqOWlNMEpXT3EyQlB3N3ZuQWJOeXlYSzM5Yw?oc=5",
-     "tags": [
-      "fr",
-      "markets",
-      "watch",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "Gaz-Mobilite.fr"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Explorez les projets de biométhane pour diversifier vos sources d'énergie et renforcer votre position sur le marché.",
-     "for_you_en": "Explore biomethane projects to diversify energy sources and strengthen your market position."
-    },
-    {
-     "id": "lalistedesfournisseursdu",
-     "title": "Zeevonk phase I : l’accord avec Siemens Gamesa, boucle la liste des fournisseurs du le parc éolien en mer Zeevonk pour la phase I",
-     "link": "https://wattselse.com/veille/article/4601/zeevonk-phase-i-laccord-avec-siemens-gamesa-boucle-la-liste-des-fournisseurs-du",
+     "id": "hoflsodmxwtq4aunlvutnoc5",
+     "title": "Charente-Maritime : mise en service d’un parc éolien de 21,6 MW à Romazières et Saleignes",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
      "tags": [
       "fr",
       "power",
+      "watch",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
+     "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "026prixenergiepetrolegaz",
+     "title": "Inflation : les prix de l’énergie ralentissent, mais restent en hausse de 19,2 %",
+     "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+     "what_en": "Inflation slows, but gas prices remain under pressure.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alleestdanslecampdeletat",
+     "title": "PPE3 : les régions affichent leurs ambitions, la balle est dans le camp de l’État",
+     "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+     "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "yay1cruvrutrzvetxnxdroc5",
+     "title": "Gironde : campagne de financement participatif pour le renouvellement du parc éolien de Corroy par Valorem",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+     "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fsdansleolienenmer439854",
+     "title": "Le gouvernement ouvre la voie à la renégociation des tarifs dans l’éolien en mer",
+     "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Watts Else"
+      "GreenUnivers"
      ],
-     "what": "La sélection d’un fournisseur de turbines engage la chaîne industrielle en amont de la réalisation : elle fige la classe de puissance (15 MW) et l’ordre de grandeur de la capacité électrique de la phase I, ce qui conditionne les besoins de…",
-     "what_en": null,
-     "for_you": "Assurez-vous que vos fournitures et partenariats alignent avec les normes techniques des projets en cours.",
-     "for_you_en": "Ensure your supplies and partnerships align with the technical standards of ongoing projects."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+     "what_en": "The government opens the way to renegotiating offshore wind tariffs.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "1qtuwdzuwzgy3y0vhv2zwoc5",
-     "title": "Électricité : la France prête à passer l’hiver sans pénurie, RTE se montre très rassurant",
-     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQTkVDWDlreERfUlFzSGNIejdYUTFSWVRRUGZKQXBYTWUyX3Z5UHZvTWVMQl9VQzdqXzN5QXRVSVRVOTNiNy1fV0tCdEgxZlVvQXJnVktjVUNxM2JXdmNsaEZXbkhIandKa0l6dlp2WFoyZFBRYU03UjdJUlNaTjNTZENlRVJUQVNyeVlBdzRLODFwbVlEUEdVVklPemZTRXhhZUNPZjc1ZzNCZmdKQXVnblZ1UFQxTFVjeEJwVG5WWHR4NHFCZWdhS2RoT2NFUm1hY0FiY0stb1QtUWdzUWZGY3Y0VHV2Zw?oc=5",
+     "id": "e4tnhinly5dvvtvno3bzgoc5",
+     "title": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
      "tags": [
-      "fr",
-      "regulation",
       "markets",
+      "fr",
       "watch",
-      "power"
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "FranceTransactions.com"
+      "Connaissance des Énergies"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Profitez de cette stabilité pour planifier des achats et des ventes à long terme avec des prix prévisibles.",
-     "for_you_en": "Leverage this stability to plan long-term purchases and sales with predictable prices."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+     "what_en": "Niger sanctions three Chinese oil companies after an ultimatum.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -881,111 +1366,262 @@
     "agenda",
     "post"
    ],
-   "headline": "Statkraft signe un PPA avec stockage en Hollande, l'Allemagne réduit les taxes, les seuils de prix publiés, calcul de l'autoconsommation et financement d'un parc éolien en Égypte.",
-   "headline_en": "Statkraft signs PPA with storage in Netherlands, Germany lowers taxes, price thresholds published, self-consumption calculation guide, and Egypt wind farm financing.",
+   "headline": "Hausse du gaz, stockage et énergie verte",
+   "headline_en": "Gas price hike, storage and green energy",
    "stories": [
     {
-     "id": "rchantbessdutchsolarsite",
-     "title": "Statkraft pairs PPA with part-tolled, part-merchant BESS contract at Dutch solar site",
-     "link": "https://www.energy-storage.news/statkraft-ppa-tolled-merchant-bess-dutch-solar-site/",
-     "tags": [
-      "power",
-      "deal",
-      "markets",
-      "renewables"
-     ],
-     "sources": [
-      "Energy-Storage.news"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Évaluez l'intégration du stockage dans les PPAs pour optimiser la valeur des contrats et la gestion des risques.",
-     "for_you_en": "Evaluate storage integration in PPAs to optimize contract value and risk management."
-    },
-    {
-     "id": "ctriciteetvaplafonnerles",
-     "title": "En Allemagne, le gouvernement baisse la taxe sur l’électricité et va plafonner les prix des carburants",
-     "link": "https://wattselse.com/veille/article/4590/en-allemagne-le-gouvernement-baisse-la-taxe-sur-lelectricite-et-va-plafonner-les",
+     "id": "tdeloidefinancespour2027",
+     "title": "[Décryptage] Solaire : le Gouvernement propose au Parlement de résilier de plein droit, en 2027, les contrats d’achat S06 et S10 (amendement n° II-1168 au projet de loi de finances pour 2027)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-le-gouvernement-propose-de-resilier-de-plein-droit-au-plus-tard-en-2027-les-contrats-dachat-s06-et-s10-amendement-n-ii-1168-au-projet-de-loi-de-finances-pour-2027/",
      "tags": [
       "fr",
-      "power",
       "regulation",
-      "deal"
-     ],
-     "sources": [
-      "Watts Else"
-     ],
-     "what": "Le signal porte moins sur le niveau de la taxe que sur le mode de financement : la mesure 2027 est adossée à des crédits EEG non consommés, ce qui lie le soutien au pouvoir d’achat à la marge budgétaire laissée par le soutien aux…",
-     "what_en": null,
-     "for_you": "Surveillez les changements de subventions et de prix pour ajuster vos stratégies de tarification et de soutien.",
-     "for_you_en": "Monitor subsidy and price changes to adjust pricing and support strategies."
-    },
-    {
-     "id": "ut1mwtimdnitnrqetdgcaoc5",
-     "title": "ENGIE stock: Consortium closes financing for 900 MW Egypt wind farm",
-     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNT3RCM3I4MFNwQ2ZVYmZkWm1kd0pCSDUzRlZyTm1zV0xKN0NsYUtObFlPWGdLMG9XeUtCSXdqTmhVbmliRkxlYTFYQTN2OFAyS1RRS2xSLU43R2c5UUhmbktGcGRCajRnY0FudU03Wi1QTFN3d3htdFFRSHREZ2RoN3lvbUxORDFUQkpqMW1lbFVwbHBLNEZ3STRkTTRlN2lFaGJfTGtSMWpKMEJCb0kzN2xQNDRVUFNSLUt1MWtIMDNITnRqeTdGcA?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "deal",
       "power",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "ad-hoc-news.de"
+      "Gossement Avocats"
      ],
-     "what": null,
-     "what_en": null,
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Gouvernement a déposé le 26 novembre au Sénat l'amendement n° II-1168 au projet de loi de finances pour 2027, qui prévoit la résiliation de plein droit en 2027 d'anciens contrats d'achat solaires.",
+     "what_en": "On 26 November the government filed amendment II-1168 to the 2027 finance bill in the Senate, ending old solar feed-in contracts as of right in 2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "publicationdesprixseuils",
-     "title": "Contrats de complément de rémunération : publication des prix seuils",
-     "link": "https://www.enerplan.asso.fr/contrats-de-complement-de-remuneration-publication-des-prix-seuils/",
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
      "tags": [
       "fr",
+      "power",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a prolongé le 25 novembre, jusqu'au 30 juin 2027, les possibilités d'aides d'État aux entreprises touchées par les prix de l'énergie.",
+     "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "pnn0iymzqwb01togxremcoc5",
+     "title": "Le pétrole recule avant que l’Opep+ précise ses quotas dimanche",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies",
+      "Le Monde · Énergies",
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
+     "what_en": "Oil falls ahead of Sunday's OPEC+ meeting, which is to set its quotas.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "frmrtz2xmcji5z3bxmvbnoc5",
+     "title": "Sécurité énergétique européenne : de l'Ukraine à Ormuz, quelle stratégie pour surmonter la dépendance",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2xFTUhJTGlyNjJ5SFVXS21PLXE4T0tTTHpBaEl4LXc4bzR3eU9BWGZmai1YRVBCaW9mVFFzSllaYU14WlNMaG14RzViZks2dGFyM0tuTi1vZU44TGo4WnZGaklDNGQ2SjhyamFqQjU3UHhLaHMzNHNxSk9IRjJuVGVSYTZhekZyalVoQUMydHM5aldMU3ppUk9DS1dpYmFBdWZBV3dGb0NOOW1pUUFEam9qbDN0a3lPSGx6a2RUTW9vb0loM3ZfRmRTZ2xMcjI5Z3BxMVBn?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Caisse des Dépôts"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une analyse de la dépendance énergétique européenne, de l'Ukraine à Ormuz, et des moyens de la réduire.",
+     "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zqmhnjlw1nzjdzalz3qwcoc5",
+     "title": "Opinion: European solar and storage M&A moves project by project",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
+     "tags": [
       "regulation",
       "power",
       "assoc",
+      "watch",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "Enerplan"
+      "pv Europe"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Adaptez vos stratégies de négociation aux nouveaux seuils de prix pour maximiser la valeur des contrats.",
-     "for_you_en": "Adjust negotiation strategies to new price thresholds to maximize contract value."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
+     "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "tallerunebatteriesolaire",
-     "title": "Comment calculer son taux d’autoconsommation avant d’installer une batterie solaire ?",
-     "link": "https://www.revolution-energetique.com/actus/comment-calculer-son-taux-dautoconsommation-avant-dinstaller-une-batterie-solaire/",
+     "id": "hoflsodmxwtq4aunlvutnoc5",
+     "title": "Charente-Maritime : mise en service d’un parc éolien de 21,6 MW à Romazières et Saleignes",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
      "tags": [
       "fr",
       "power",
+      "watch",
+      "build",
       "renewables"
      ],
+     "section": "projects",
      "sources": [
-      "Révolution Énergétique"
+      "L'Usine Nouvelle"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Utilisez ce calcul pour optimiser les solutions de stockage et la gestion de l'énergie.",
-     "for_you_en": "Use this calculation to optimize storage solutions and energy management."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
+     "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "026prixenergiepetrolegaz",
+     "title": "Inflation : les prix de l’énergie ralentissent, mais restent en hausse de 19,2 %",
+     "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+     "what_en": "Inflation slows, but gas prices remain under pressure.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alleestdanslecampdeletat",
+     "title": "PPE3 : les régions affichent leurs ambitions, la balle est dans le camp de l’État",
+     "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+     "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "yay1cruvrutrzvetxnxdroc5",
+     "title": "Gironde : campagne de financement participatif pour le renouvellement du parc éolien de Corroy par Valorem",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+     "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fsdansleolienenmer439854",
+     "title": "Le gouvernement ouvre la voie à la renégociation des tarifs dans l’éolien en mer",
+     "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+     "what_en": "The government opens the way to renegotiating offshore wind tariffs.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "e4tnhinly5dvvtvno3bzgoc5",
+     "title": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+     "what_en": "Niger sanctions three Chinese oil companies after an ultimatum.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
   },
   "markets": {
-   "hero_chart": {
-    "img": "newsletter_img/2026-11-19_gaz-peg-day-ahead-2-derniers-mois.png",
-    "title": "Gaz PEG, day-ahead, 2 derniers mois",
-    "src": "PowerKlock",
-    "page": "markets/fuels"
-   },
+   "hero_chart": null,
    "name": [
     "Expert marchés",
     "Market expert"
@@ -1005,110 +1641,262 @@
     "agenda",
     "post"
    ],
-   "headline": "Gas prices drop 6.9% on Tuesday, dragging down PEG as market volatility persists.",
-   "headline_en": "Gas prices fell 6.9% on Tuesday, dragging down PEG amid persistent market volatility.",
+   "headline": "Prix du gaz en hausse, réforme HP/HC et aides énergétiques",
+   "headline_en": "Gas price increase, HP/HC reform and energy aids",
    "stories": [
     {
-     "id": "erht0dfq3nlu2xhzdztyqoc5",
-     "title": "Prix du gaz : le marché décroche de 6,9 % ce mardi 17 novembre, ce qui a fait plonger le PEG",
-     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBJczhsTWlTQ3N3bWFnd0Z5Rktwb3l2SUJvbG1nR21sNUVnZXp5d2hWSVpsNVNGaUM2N3JQQ3h4Ujl3ZkVHV2EyTTdNdVdPVDF3bGFjSTdCaU5pb0tMTERhT0dFQ3NlU2xHZDZTYQ?oc=5",
+     "id": "tdeloidefinancespour2027",
+     "title": "[Décryptage] Solaire : le Gouvernement propose au Parlement de résilier de plein droit, en 2027, les contrats d’achat S06 et S10 (amendement n° II-1168 au projet de loi de finances pour 2027)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-le-gouvernement-propose-de-resilier-de-plein-droit-au-plus-tard-en-2027-les-contrats-dachat-s06-et-s10-amendement-n-ii-1168-au-projet-de-loi-de-finances-pour-2027/",
      "tags": [
       "fr",
-      "report",
-      "markets",
       "regulation",
-      "watch",
-      "gas"
+      "power",
+      "support",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Selectra"
+      "Gossement Avocats"
      ],
-     "what": "Gas prices fell 6.9% on Tuesday, dragging down the PEG. Market volatility persists amid uncertain supply dynamics.",
-     "what_en": "Gas prices dropped 6.9% on Tuesday, dragging down the PEG. Market volatility continues amid uncertain supply dynamics.",
-     "for_you": "Monitor volatility and adjust positions as supply dynamics may impact short-term trading strategies.",
-     "for_you_en": "Monitor volatility and adjust positions as supply dynamics may impact short-term trading strategies."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Gouvernement a déposé le 26 novembre au Sénat l'amendement n° II-1168 au projet de loi de finances pour 2027, qui prévoit la résiliation de plein droit en 2027 d'anciens contrats d'achat solaires.",
+     "what_en": "On 26 November the government filed amendment II-1168 to the 2027 finance bill in the Senate, ending old solar feed-in contracts as of right in 2027.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "essousles50deremplissage",
-     "title": "Électricité cet hiver : RTE rassure, malgré des barrages sous les 50 % de remplissage",
-     "link": "https://wattselse.com/veille/article/4595/electricite-cet-hiver-rte-rassure-malgre-des-barrages-sous-les-50-de-remplissage",
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
      "tags": [
       "fr",
       "power",
+      "gas",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
-      "Watts Else"
+      "L'EnerGeek"
      ],
-     "what": "RTE reassures on winter electricity supply despite hydropower at 50% capacity. Nuclear availability and interconnections remain critical.",
-     "what_en": "RTE reassures on winter electricity supply despite hydropower at 50% capacity. Nuclear availability and interconnections remain critical.",
-     "for_you": "Track nuclear capacity and interconnection levels to assess winter supply risks.",
-     "for_you_en": "Track nuclear capacity and interconnection levels to assess winter supply risks."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a prolongé le 25 novembre, jusqu'au 30 juin 2027, les possibilités d'aides d'État aux entreprises touchées par les prix de l'énergie.",
+     "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "fylu5vqs1ucwr4vmhkrhcoc5",
-     "title": "POWERCHINA construira le parc éolien Amunet II d'AMEA Power sur la mer Rouge",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWUpYTF9nSVJyVXhkaUVBZ09Za0otamlxNHg3aEdEVUR4b3hvMjl2UURXdFdld3dmWER2YjVGOGJ2amVQSU5ybUoyd2JKRy1DUmRQWnFSc01yOGRoU3lOY3p0OU84RjdSa1JxR1lidFdHN0pUbkYzWGpDaHlUanVfQVhuZUg2YXkyQ3hYdWdDRHFYLU5vQS1UcWR4VmhkRHc?oc=5",
+     "id": "pnn0iymzqwb01togxremcoc5",
+     "title": "Le pétrole recule avant que l’Opep+ précise ses quotas dimanche",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
      "tags": [
       "markets",
       "fr",
       "watch",
       "geopolitics",
-      "power",
-      "renewables"
+      "power"
      ],
+     "section": "markets",
      "sources": [
-      "energynews.pro"
+      "Connaissance des Énergies",
+      "Le Monde · Énergies",
+      "L'EnerGeek"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Track renewable projects in emerging markets for potential long-term investment opportunities.",
-     "for_you_en": "Track renewable projects in emerging markets for potential long-term investment opportunities."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
+     "what_en": "Oil falls ahead of Sunday's OPEC+ meeting, which is to set its quotas.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "pricesrisingttfgasprices",
-     "title": "Higher wind energy production drives down European electricity market prices despite rising TTF gas prices in the second week of November",
-     "link": "https://aleasoft.com/higher-wind-energy-production-reduces-european-electricity-market-prices-rising-ttf-gas-prices/?utm_source=rss&utm_medium=rss&utm_campaign=higher-wind-energy-production-reduces-european-electricity-market-prices-rising-ttf-gas-prices",
+     "id": "frmrtz2xmcji5z3bxmvbnoc5",
+     "title": "Sécurité énergétique européenne : de l'Ukraine à Ormuz, quelle stratégie pour surmonter la dépendance",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2xFTUhJTGlyNjJ5SFVXS21PLXE4T0tTTHpBaEl4LXc4bzR3eU9BWGZmai1YRVBCaW9mVFFzSllaYU14WlNMaG14RzViZks2dGFyM0tuTi1vZU44TGo4WnZGaklDNGQ2SjhyamFqQjU3UHhLaHMzNHNxSk9IRjJuVGVSYTZhekZyalVoQUMydHM5aldMU3ppUk9DS1dpYmFBdWZBV3dGb0NOOW1pUUFEam9qbDN0a3lPSGx6a2RUTW9vb0loM3ZfRmRTZ2xMcjI5Z3BxMVBn?oc=5",
      "tags": [
-      "power",
       "markets",
       "gas",
-      "renewables"
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "AleaSoft"
+      "Caisse des Dépôts"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Assess wind energy trends and gas price correlations to optimize electricity trading strategies.",
-     "for_you_en": "Assess wind energy trends and gas price correlations to optimize electricity trading strategies."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une analyse de la dépendance énergétique européenne, de l'Ukraine à Ormuz, et des moyens de la réduire.",
+     "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom573440",
-     "title": "Euro Markets: EUA record modest gain as traders take a break after hectic Wednesday",
-     "link": "https://carbon-pulse.com/573440/",
+     "id": "zqmhnjlw1nzjdzalz3qwcoc5",
+     "title": "Opinion: European solar and storage M&A moves project by project",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
      "tags": [
-      "carbon",
-      "markets"
+      "regulation",
+      "power",
+      "assoc",
+      "watch",
+      "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "Carbon Pulse"
+      "pv Europe"
      ],
-     "what": "EU carbon prices rose modestly despite a postponed reform vote. UKAs declined to comment on EU-UK talks.",
-     "what_en": "EU carbon prices rose modestly despite a postponed reform vote. UKAs declined to comment on EU-UK talks.",
-     "for_you": "Monitor regulatory delays and geopolitical signals affecting carbon market sentiment.",
-     "for_you_en": "Monitor regulatory delays and geopolitical signals affecting carbon market sentiment."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
+     "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hoflsodmxwtq4aunlvutnoc5",
+     "title": "Charente-Maritime : mise en service d’un parc éolien de 21,6 MW à Romazières et Saleignes",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
+     "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "026prixenergiepetrolegaz",
+     "title": "Inflation : les prix de l’énergie ralentissent, mais restent en hausse de 19,2 %",
+     "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+     "what_en": "Inflation slows, but gas prices remain under pressure.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alleestdanslecampdeletat",
+     "title": "PPE3 : les régions affichent leurs ambitions, la balle est dans le camp de l’État",
+     "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+     "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "yay1cruvrutrzvetxnxdroc5",
+     "title": "Gironde : campagne de financement participatif pour le renouvellement du parc éolien de Corroy par Valorem",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+     "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fsdansleolienenmer439854",
+     "title": "Le gouvernement ouvre la voie à la renégociation des tarifs dans l’éolien en mer",
+     "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+     "what_en": "The government opens the way to renegotiating offshore wind tariffs.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "e4tnhinly5dvvtvno3bzgoc5",
+     "title": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+     "what_en": "Niger sanctions three Chinese oil companies after an ultimatum.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
   },
   "commercial": {
-   "hero_chart": {
-    "img": "newsletter_img/2026-11-19_cal-27-france-3-derniers-mois-de-cotatio.png",
-    "title": "Cal 27 France, 3 derniers mois de cotation",
-    "src": "EEX",
-    "page": "markets/forwards"
-   },
+   "hero_chart": null,
    "name": [
     "Commercial",
     "Sales"
@@ -1128,97 +1916,256 @@
     "agenda",
     "post"
    ],
-   "headline": "Évolution des prix de l'électricité, suppression de subventions et nouvelles règles de stockage impactent les entreprises.",
-   "headline_en": "Electricity price shifts, subsidy cuts, and storage regulations affect businesses.",
+   "headline": "Prix du gaz en hausse, aides d'urgence prolongées",
+   "headline_en": "Gas price increase, emergency aid extended",
    "stories": [
     {
-     "id": "scherque2029200867202611",
-     "title": "Électricité des entreprises : 2027 cote presque deux fois plus cher que 2029",
-     "link": "https://www.enerzine.com/electricite-des-entreprises-2027-cote-presque-deux-fois-plus-cher-que-2029/200867-2026-11",
+     "id": "tdeloidefinancespour2027",
+     "title": "[Décryptage] Solaire : le Gouvernement propose au Parlement de résilier de plein droit, en 2027, les contrats d’achat S06 et S10 (amendement n° II-1168 au projet de loi de finances pour 2027)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-le-gouvernement-propose-de-resilier-de-plein-droit-au-plus-tard-en-2027-les-contrats-dachat-s06-et-s10-amendement-n-ii-1168-au-projet-de-loi-de-finances-pour-2027/",
      "tags": [
       "fr",
-      "power"
-     ],
-     "sources": [
-      "Enerzine"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Suggérez à vos clients de verrouiller des tarifs pour 2029 pour profiter des prix plus bas.",
-     "for_you_en": "Advise clients to lock in 2029 rates to benefit from lower prices."
-    },
-    {
-     "id": "rlegouvernementapresenav",
-     "title": "Ces aides à la transition énergétique supprimées par le gouvernement après en avoir fait la promotion",
-     "link": "https://wattselse.com/veille/article/4609/ces-aides-a-la-transition-energetique-supprimees-par-le-gouvernement-apres-en-av",
-     "tags": [
-      "fr",
-      "power",
       "regulation",
+      "power",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Watts Else"
+      "Gossement Avocats"
      ],
-     "what": "Le fonds chaleur est le guichet qui finance la chaleur renouvelable livrée par réseaux, segment dont la feuille de route vise un triplement d’ici 2035 : fermer les nouvelles demandes alors que le relais annoncé passe par les CEE, assis sur…",
-     "what_en": null,
-     "for_you": "Encouragez vos clients à explorer les CEE avant la fin des aides.",
-     "for_you_en": "Urge clients to explore CEE before subsidies end."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Gouvernement a déposé le 26 novembre au Sénat l'amendement n° II-1168 au projet de loi de finances pour 2027, qui prévoit la résiliation de plein droit en 2027 d'anciens contrats d'achat solaires.",
+     "what_en": "On 26 November the government filed amendment II-1168 to the 2027 finance bill in the Senate, ending old solar feed-in contracts as of right in 2027.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "1fbcdzkmw9nr1rsmi01sqoc5",
-     "title": "Batteries de réseau : la CRE expérimente un tarif pour le stockage en basse tension",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaDhON3lha3kycVN0a0xoQkIwZUd0Wm1lQVgzcFNCZFVtekQ4S2doWXFVekVscjd1dmRJOVhiTVpBLWg4YXlQQlcwWGM5encyRU9zalRiaGJIMDZoMkwyV0Z3WndCWHpLOHU1cTVPSmJCdkQ5OTNIWFFZREt2VWxRNnhPRHJQbHFIMjExdWkzTllNVHNUano1V1FBcDZkMW9NR1RsMi01SQ?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "power"
-     ],
-     "sources": [
-      "L'Energeek"
-     ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Présentez cette mesure comme une solution pour optimiser la consommation et réduire les coûts.",
-     "for_you_en": "Present this as a solution to optimize consumption and reduce costs."
-    },
-    {
-     "id": "kefk3azawzfpluwniczdroc5",
-     "title": "Pas de pénurie d'électricité cet hiver pour votre chauffage électrique, assure RTE : la hausse des prix touche les offres au prix du marché, pas le tarif Bleu",
-     "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNM0poMEdJQXNEZ2pSS0NsdzkwVVFxMXdWSmdzMk9MSDZ3UWhaTHFhZHBpWW41WTRnNGxLQ3VQZkFzcW9KX2MydFZ6V0psS19McXQxcUQtM1dmRmp4M2h1Qk5nWVM5NGtPM2VEYnJOeHNZTzh4OGdUakxtTnBYa1VlY09IdGpiVkphaUVWeG5WbEZaMzRxMndvNllKVUFMbzloVW41ZHZlU1AyTGVRRU96TWZZVDAwNVk3SE96XzlBTzhsY2cyMlBIaHVGcFRTbXE1QVhoQk9RY21yNkVjZDVKeFk3azAwZFpLUWNiczdR?oc=5",
+     "id": "rolongationaidesjuin2027",
+     "title": "Prix de l’énergie : l’Europe maintient ses aides d’urgence jusqu’en juin 2027",
+     "link": "https://lenergeek.com/2026/11/27/prix-energie-europe-prolongation-aides-juin-2027/",
      "tags": [
       "fr",
       "power",
-      "watch",
+      "gas",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
-      "SeniorActu"
+      "L'EnerGeek"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Soulignez la stabilité du tarif Bleu comme atout pour les clients sensibles aux variations.",
-     "for_you_en": "Highlight the Blue tariff's stability as an advantage for price-sensitive clients."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a prolongé le 25 novembre, jusqu'au 30 juin 2027, les possibilités d'aides d'État aux entreprises touchées par les prix de l'énergie.",
+     "what_en": "On 25 November the European Commission extended until 30 June 2027 the state-aid options for companies hit by energy prices.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "diyzkfpofh6edb1r196qqoc5",
-     "title": "Crise d’Ormuz : l’AIE prévoit jusqu’à 50 % de pointe électrique supplémentaire d’ici 2035",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9zcl9Tbm5VZkRqUE9uTlRkdFlqMDUwWjVuemJzLVhZZHhtZkx2ZFctcHkxaHpLRUIxSkJ5eS1xOVdXMEpsZm56T3JkRkpjT0J1Z3N5Qmh1S09QenRKc1NsME1HR0dESTFKanZ2S0lkODIyZkFpOFh6eDB1R196QQ?oc=5",
+     "id": "pnn0iymzqwb01togxremcoc5",
+     "title": "Le pétrole recule avant que l’Opep+ précise ses quotas dimanche",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOckFRVEUydUJfVERjcTZTODhyRUZjaHpMQ2VJYjRrNGlOdTNLbmNzTDA3X3Z3NC1qd3o1TmNmRGxiNWFuS1dnR1VVQ19UdHBzX3U4UE15X0ZMV1RwOE5fOVVEajNPbjE4LUwtT2E0aEpxZ05STEJhU09wbGRyTmJ0MVBGOGVvT3YxTDVMMVVVVHh0T3N2N3M1bFZ1U2ZXUGpNa2szRHNHVlYtbDkxSTYxRUlvMlJDdHZkNkZvbmdPUlpNdXo5NVVyVGhHRXlmeUQ4bm9CbDNKQ1pnN0IyMzQwb01TOGxremc?oc=5",
      "tags": [
+      "markets",
       "fr",
-      "regulation",
       "watch",
       "geopolitics",
       "power"
      ],
+     "section": "markets",
      "sources": [
-      "Les Smartgrids"
+      "Connaissance des Énergies",
+      "Le Monde · Énergies",
+      "L'EnerGeek"
      ],
-     "what": null,
-     "what_en": null,
-     "for_you": "Prévenez vos clients des risques de hausse tarifaire et préconisez des contrats flexibles.",
-     "for_you_en": "Warn clients of potential price hikes and recommend flexible contracts."
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pétrole recule avant la réunion de l'Opep+ de dimanche, qui doit préciser ses quotas.",
+     "what_en": "Oil falls ahead of Sunday's OPEC+ meeting, which is to set its quotas.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "frmrtz2xmcji5z3bxmvbnoc5",
+     "title": "Sécurité énergétique européenne : de l'Ukraine à Ormuz, quelle stratégie pour surmonter la dépendance",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQS2xFTUhJTGlyNjJ5SFVXS21PLXE4T0tTTHpBaEl4LXc4bzR3eU9BWGZmai1YRVBCaW9mVFFzSllaYU14WlNMaG14RzViZks2dGFyM0tuTi1vZU44TGo4WnZGaklDNGQ2SjhyamFqQjU3UHhLaHMzNHNxSk9IRjJuVGVSYTZhekZyalVoQUMydHM5aldMU3ppUk9DS1dpYmFBdWZBV3dGb0NOOW1pUUFEam9qbDN0a3lPSGx6a2RUTW9vb0loM3ZfRmRTZ2xMcjI5Z3BxMVBn?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Caisse des Dépôts"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une analyse de la dépendance énergétique européenne, de l'Ukraine à Ormuz, et des moyens de la réduire.",
+     "what_en": "An analysis of Europe's energy dependence, from Ukraine to Hormuz, and of ways to reduce it.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zqmhnjlw1nzjdzalz3qwcoc5",
+     "title": "Opinion: European solar and storage M&A moves project by project",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmJKT09DOHAyaU9Nc2c5RmNaV0NfeEJSVmI5VWw1ejE3STc5TlZOVS1Ba3hud29lTlVFMW1XWWhWU05FdDcwTkhiR2NwX3dJMEtoTDAyMFJqcWFHelh0VmNlVmhUOXdvTXpTUE52YzgtS1V5b0JZZmsxQjFLMWxHazFOREk5dmZQMHNJLW1nZjdzalZ3QWc?oc=5",
+     "tags": [
+      "regulation",
+      "power",
+      "assoc",
+      "watch",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv Europe"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une tribune sur les acquisitions dans le solaire et le stockage en Europe, qui se font projet par projet.",
+     "what_en": "An opinion piece on solar and storage M&A in Europe, done project by project.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hoflsodmxwtq4aunlvutnoc5",
+     "title": "Charente-Maritime : mise en service d’un parc éolien de 21,6 MW à Romazières et Saleignes",
+     "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPd0J1VFpIc0RQRWJpN2xfZ09kNXJTam50WGNrQXhFYzM4MUhLeXFxN3JZT2pwTlp6bmp4WkM5NFZ5d1NpaExPM0xvNVpMV05xUjRxTEEtaXNqNGc0Z2wtdmRtS2NYdjU3ay1IQ09Yd3JPN3VpYnVzR18wQUNjWTA3aUVEYVhGb2dWcVRKdTlIQ0MxSVdoaDUtV3lWeXRZMUpONGE5STE4Tk9IaFpoUnFUc001MHc2RWFwa2FidGFxVXBvRmdYYW1URE5sQnhReDdILUF0bTZvTjhHVjFTQ0xIdElrT0JDbjkzTHVOQkNWbVZXMzYtS29lSnRBSWN3bEJqUUlhOFlsODMxWTQ4aUNlVUtn?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "build",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un parc éolien de 21,6 MW est mis en service à Romazières et Saleignes, en Charente-Maritime.",
+     "what_en": "A 21.6 MW wind farm starts operating at Romazières and Saleignes, in Charente-Maritime.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "026prixenergiepetrolegaz",
+     "title": "Inflation : les prix de l’énergie ralentissent, mais restent en hausse de 19,2 %",
+     "link": "https://lenergeek.com/2026/11/27/inflation-novembre-2026-prix-energie-petrole-gaz/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'inflation ralentit, mais le prix du gaz reste sous pression.",
+     "what_en": "Inflation slows, but gas prices remain under pressure.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alleestdanslecampdeletat",
+     "title": "PPE3 : les régions affichent leurs ambitions, la balle est dans le camp de l’État",
+     "link": "https://www.gazdaujourdhui.fr/ppe3-les-regions-affichent-leurs-ambitions-la-balle-est-dans-le-camp-de-letat/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les régions affichent leurs ambitions pour la PPE3 et attendent les arbitrages de l'État.",
+     "what_en": "Regions set out their ambitions for the PPE3 and await the State's decisions.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "yay1cruvrutrzvetxnxdroc5",
+     "title": "Gironde : campagne de financement participatif pour le renouvellement du parc éolien de Corroy par Valorem",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxPRUxUaGV5dEp6UGwycThKQ3htd2lMczA0c05ENENreEV5RzB1a0MwZ2xFVXRpQmV2bmZ4akU2UnRkX2hReUJVMXI1TGU0anJPTGxXN3VVYXFuV085aEdhWVRabEY3RlBIS0owM3c1Uy1nZm1lbDJEOHF2NUF3U25ZV25Jc21LNm1fV19JUjFHd2FMLU9sSGVhLTB2bjI5VlgyTzlFOXFDU0hJMG1veENYZHg1WUJRMEMwbVpSbmxZa1dZTGViRkJIR0FBWk5TTVh2SE1ia0ZRc3NsanRaNHFjZ1FYcG13b2ZSWmU1UXgyMndocndXQTlHTGlFWk15TzBhQkZJLTVGRFlvejJaakMyay1CRUVrUTRzVEtxNXdR?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une campagne de financement participatif est lancée pour le renouvellement du parc éolien de Corroy.",
+     "what_en": "A crowdfunding campaign is launched to repower the Corroy wind farm.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fsdansleolienenmer439854",
+     "title": "Le gouvernement ouvre la voie à la renégociation des tarifs dans l’éolien en mer",
+     "link": "https://www.greenunivers.com/2026/11/le-gouvernement-ouvre-la-voie-a-la-renegociation-des-tarifs-dans-leolien-en-mer-439854/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gouvernement ouvre la voie à une renégociation des tarifs des parcs éoliens en mer.",
+     "what_en": "The government opens the way to renegotiating offshore wind tariffs.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "e4tnhinly5dvvtvno3bzgoc5",
+     "title": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTUl4STVSTWMwaVo2NlNaaE9PYzlLYnFjRzZZc0pKQ3IzcDEzU3FXai1Ec0N1cFpSYkJPQ0RWRjNreHpZV015SE9wMV9wdXp2XzZNR2pOR1JRbHVuWDBReXhGaEJGSlFNSGVocUpyblVUbm1MTWVGY2VYZWVIdjkzSUlIRDg0dnVkX0N5V0NETXNFMFJFYVdJSlRxS2E4TnhINlY5dVVtVno3bzg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Niger sanctionne trois sociétés pétrolières chinoises après un ultimatum.",
+     "what_en": "Niger sanctions three Chinese oil companies after an ultimatum.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1232,25 +2179,11 @@
    "Cloudy"
   ],
   "sub": [
-   "prix en baisse",
-   "prices down"
+   "prix en hausse",
+   "prices up"
   ]
  },
  "week_ahead": [
-  {
-   "date": "2026-11-22",
-   "kind": "cons",
-   "title": "Création d'une ligne électrique entre Eguzon et Marmagne : RTE invite le public à s'exprimer sur le projet",
-   "link": "https://www.rte-france.com/actualites/2026-09-29-cp-eguzon-marmagne-concertation",
-   "source": "RTE"
-  },
-  {
-   "date": "2026-11-25",
-   "kind": "cons",
-   "title": "Projet d’arrêté relatif au plan d’action établi sur la base des recommandations découlant de l’audit énergétique ou sur la base du système de management de l’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-relatif-au-plan-d-action-etabli-a3483.html",
-   "source": "Ministère · Énergies et climat"
-  },
   {
    "date": "2026-12-01",
    "kind": "cons",
@@ -1263,43 +2196,357 @@
    "kind": "event",
    "title": "Arrêt aux prix négatifs dès 5 MW",
    "title_en": "Curtailment at negative prices from 5 MW",
-   "link": null,
-   "source": null
+   "text": "Solaire et éolien terrestre sous obligation d’achat ou complément de rémunération (avant : 10 MW).",
+   "text_en": "Solar and onshore wind under feed-in tariff or contract for difference (before: 10 MW).",
+   "link": "https://www.les-energies-renouvelables.eu/article/actualites/reglementations/prix-negatifs-de-lelectricite-ce-qui-change-des-decembre-2026-pour-le-solaire-et-leolien-1401/",
+   "source": "Les Énergies renouvelables"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "cons",
+   "title": "Projet d’arrêté portant modification des bonifications associées aux fiches d’opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-modification-des-a3490.html",
+   "source": "Ministère · Énergies et climat"
   }
  ],
  "on_this_day": {
-  "today": 60.35,
+  "today": 241.39,
   "past": [
    {
     "year": 2025,
-    "value": 87.58
+    "value": 78.33
    },
    {
     "year": 2024,
-    "value": 87.64
+    "value": 105.4
    },
    {
     "year": 2023,
-    "value": 36.77
+    "value": 168.8
    },
    {
     "year": 2022,
-    "value": 211.79
+    "value": 396.44
    },
    {
     "year": 2021,
-    "value": 243.74
+    "value": 271.99
    }
   ]
  },
- "week_chart": {
-  "path": null,
-  "first": 334.12,
-  "last": 99.2,
-  "pct": -70.31006823895606,
-  "from": "2026-11-09",
-  "to": "2026-11-15",
-  "img": "newsletter_img/2026-11-19_week.png",
-  "marks": []
- }
+ "week_chart": null,
+ "pinned": null,
+ "brief": "La semaine : Le spot français a atteint 248 €/MWh en moyenne du 23 au 29 novembre, contre 97 €/MWh la semaine précédente. Le froid, un vent faible et un nucléaire disponible entre 46,1 GW et 48,5 GW ont porté cette hausse, alors que le gaz reculait de 4 %.\n\nMétéo : Les températures restent au-dessus des normales jusqu'au 4 décembre. Elles repasseraient ensuite nettement en dessous du 5 au 14 décembre, avec un vent faible jusque vers le 13, avant un retour du vent au-dessus des normales à partir du 15.\n\nNucléaire : L'exploitant prévoit 53,6 GW disponibles, soit 7,5 GW de plus que le dernier niveau observé. Le rythme de ces retours pèsera directement sur le spot pendant la vague de froid.\n\nCourbe : Le marché place le pic de l'hiver en janvier, coté 213 €/MWh, au-dessus de décembre à 208 €/MWh et de février à 197 €/MWh. Le Cal-27 reste à 115 €/MWh (+1 % sur la semaine) : la tension est vue comme hivernale, pas durable.\n\nPétrole et régulation : L'Opep+ a maintenu sa production et repoussé à juin 2027 ses nouvelles références de quotas, alors que le Brent a fini la semaine à 97 $/b avec les attaques à Ormuz. À partir du 1er décembre, l'obligation d'arrêt aux prix négatifs s'étend aux installations de 5 MW.",
+ "brief_en": "The week: The French spot averaged 248 €/MWh from 23 to 29 November, against 97 €/MWh the week before. Cold, weak wind and nuclear availability between 46.1 GW and 48.5 GW drove the rise, while gas fell 4%.\n\nWeather: Temperatures stay above normal until 4 December. They would then fall well below normal from 5 to 14 December, with weak wind until around the 13th, before wind returns above normal from the 15th.\n\nNuclear: The operator expects 53.6 GW available, 7.5 GW more than the last level observed. The pace of these returns will weigh directly on the spot during the cold spell.\n\nCurve: The market puts the winter peak in January, at 213 €/MWh, above December at 208 €/MWh and February at 197 €/MWh. Cal-27 stays at 115 €/MWh (+1% on the week): the tension is seen as a winter one, not a lasting one.\n\nOil and regulation: OPEC+ kept its output unchanged and postponed its new quota baselines to June 2027, while Brent ended the week at 97 $/b with the Hormuz attacks. From 1 December, the obligation to stop at negative prices extends to 5 MW installations.",
+ "brief_links": [
+  {
+   "title": "L’Opep+ repousse ses nouvelles références de production à juin 2027",
+   "source": "Connaissance des Énergies",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5"
+  }
+ ],
+ "week_line": {
+  "title": "Décembre s'ouvre sur un répit, avant une vague de froid du 5 au 14",
+  "text": "Le spot a fini la semaine à 248 €/MWh en moyenne, porté par le froid, un vent faible et un nucléaire en retrait. La courbe à terme place déjà le pic de l'hiver en janvier."
+ },
+ "week_keys": [
+  {
+   "bold": "Une vague de froid annoncée",
+   "text": "Les températures repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible jusque vers le 13."
+  },
+  {
+   "bold": "7,5 GW de nucléaire attendus",
+   "text": "L'exploitant prévoit 53,6 GW disponibles, contre 46,1 GW au dernier relevé."
+  },
+  {
+   "bold": "Janvier au-dessus de décembre",
+   "text": "Le contrat janvier cote 213 €/MWh, contre 208 €/MWh pour décembre."
+  }
+ ],
+ "brunch": {
+  "title": "Décembre : un répit jusqu'au 4, puis le froid revient avec un vent faible",
+  "lead": [
+   "Le spot français a terminé la semaine du 23 au 29 novembre à 248 €/MWh en moyenne, contre 97 €/MWh la semaine précédente. Le froid, un vent faible et un nucléaire environ 7,5 GW sous la prévision de l'exploitant ont fait le prix, pas le gaz, qui a reculé.",
+   "Les deux semaines à venir se jouent sur les mêmes facteurs : des températures au-dessus des normales jusqu'au 4 décembre, puis une vague de froid du 5 au 14, avec un vent faible. Le rythme de retour des réacteurs déterminera l'ampleur du prochain épisode.",
+   "À retenir : la courbe a intégré un hiver tendu mois par mois, avec janvier coté au-dessus de décembre, mais le Cal-27 reste presque inchangé à 115 €/MWh."
+  ],
+  "sections": [
+   {
+    "key": "power",
+    "kicker": "Électricité France",
+    "title": "Après le pic de vendredi, une seconde vague de froid attendue le 5 décembre",
+    "text": [
+     "Le spot a monté chaque jour jusqu'à 299 €/MWh vendredi, puis il est revenu vers 200 €/MWh samedi et dimanche, avant de remonter à 241 €/MWh ce lundi avec un vent toujours faible. L'Allemagne a évolué au même niveau, tandis que l'Espagne est restée nettement en dessous, à 195 €/MWh en moyenne.",
+     "Le répit des températures jusqu'au 4 décembre ne suffit pas à détendre le spot tant que le vent reste faible. La vague de froid du 5 au 14 décembre recréerait les conditions de la semaine passée, sauf si une partie des 7,5 GW de nucléaire attendus revient d'ici là. Le vent repasserait au-dessus des normales à partir du 15 décembre."
+    ],
+    "chart": {
+     "id": "spot_nuclear",
+     "img": "newsletter_img/2026-11-30_brunch_spot_nuclear.png",
+     "title": "Spot France et nucléaire, 14 derniers jours",
+     "src": "ENTSO-E, RTE",
+     "page": "markets/spot"
+    }
+   },
+   {
+    "key": "forwards_gas",
+    "kicker": "Terme et gaz",
+    "title": "Le marché place le pic de l'hiver en janvier",
+    "text": [
+     "Les mois d'hiver restent cotés à des niveaux élevés : 208 €/MWh pour décembre, 213 €/MWh pour janvier et 197 €/MWh pour février, avant une chute à 134 €/MWh en mars. Le Cal-27 n'a gagné que 1 % sur la semaine et le Cal-28 4 %, à 65 €/MWh.",
+     "Le gaz a reculé de 4 %, à 85 €/MWh, alors que les stockages européens perdaient 2 points, à 67,2 %. Avec une vague de froid en décembre, le rythme de soutirage deviendra le principal indicateur à suivre pour le gaz."
+    ],
+    "chart": {
+     "id": "cal_gas",
+     "img": "newsletter_img/2026-11-30_brunch_cal_gas.png",
+     "title": "Cal 27 France et gaz TTF, 3 derniers mois",
+     "src": "EEX, ICE",
+     "page": "markets/forwards"
+    }
+   },
+   {
+    "key": "co2_oil",
+    "kicker": "CO₂ et pétrole",
+    "title": "Ormuz : une menace sur le GNL plus que sur le pétrole pour l'Europe",
+    "text": [
+     "Le Brent a fini la semaine à 97 $/b (+4 %) après de nouvelles attaques de navires dans le détroit d'Ormuz. Dimanche, l'Opep+ a maintenu sa production et repoussé à juin 2027 ses nouvelles références de quotas : l'offre de pétrole ne change pas.",
+     "Pour l'électricité européenne, le risque passe par le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe, ferait monter le TTF et, avec lui, le prix de l'électricité les jours où les centrales au gaz fixent le prix, ce qui sera plus fréquent pendant la vague de froid. Le CO₂ a progressé de 4 %, à 85 €/t, avec un accord possible sur le marché du carbone au Parlement européen en décembre."
+    ],
+    "chart": {
+     "id": "brent",
+     "img": "newsletter_img/2026-11-30_brunch_brent.png",
+     "title": "Brent, 3 derniers mois",
+     "src": "PowerKlock",
+     "page": "markets/fuels"
+    }
+   }
+  ],
+  "charts_used": [
+   "spot_nuclear",
+   "cal_gas",
+   "brent"
+  ],
+  "desks": {
+   "title": "Ce qu'attendent les desks pour décembre",
+   "theses": [
+    {
+     "desk": "TotalEnergies",
+     "date": "2026-11-24",
+     "link": "https://www.totalenergies.fr/fileadmin/Digital/Entreprises/Flash_info_hebdo/261124-flash-info-hebdo.pdf",
+     "lean": "up",
+     "text": "Voit l'électricité et le gaz continuer de monter, le gaz restant sensible à la météo et aux flux norvégiens."
+    },
+    {
+     "desk": "ENGIE",
+     "date": "2026-11-26",
+     "link": null,
+     "lean": "up",
+     "text": "Attend une pression durable sur le gaz, liée à la météo et au niveau des stockages."
+    },
+    {
+     "desk": "ElCom",
+     "date": "2026-11-24",
+     "link": "https://www.elcom.admin.ch/dam/fr/sd-web/a72WuGD7VbBP/Marktbericht%20vom%2024-11-2026.pdf",
+     "lean": "up",
+     "text": "Relève une hausse des contrats à terme suisses, du mois suivant à l'année suivante, qui annonce un hiver plus cher."
+    },
+    {
+     "desk": "Opéra Énergie",
+     "date": "2026-11-23",
+     "link": "https://opera-energie.com/media/notes-analyse-prix-electricite-gaz-23-novembre-2026/",
+     "lean": "down",
+     "text": "Anticipe une détente des prix, fragile pour le gaz et dépendante de la météo pour l'électricité."
+    },
+    {
+     "desk": "Axpo",
+     "date": "2026-11-06",
+     "link": "https://www.axpo.com/se/en/newsroom/magazine/energy-market/european-energy-prices-head-into-winter-at-post-2022-highs---axp.html",
+     "lean": "flat",
+     "text": "Considère que la pression hivernale est arrivée tôt et qu'elle pèsera sur tout l'hiver, avec un gaz déjà élevé."
+    }
+   ],
+   "reading": "La semaine passée a donné raison aux desks qui voyaient l'électricité monter, et à Opéra Énergie sur le recul du gaz. Notre lecture pour la semaine à venir : le spot devrait rester élevé jusqu'au 4 décembre malgré la douceur, tant que le vent reste faible, puis repartir à la hausse à partir du 5 avec le froid. Les contrats décembre et janvier devraient rester soutenus tant que la vague de froid est annoncée, et le gaz stable, sauf incident sur le GNL. Cette lecture serait contredite par un retour rapide des 7,5 GW de nucléaire attendus, qui limiterait la hausse, ou par une vague de froid plus longue que prévu."
+  },
+  "you": null,
+  "marks": {
+   "title": "Où en sont les prix",
+   "text": [
+    "Le Cal-27, à 115 €/MWh, se situe aux trois quarts de sa fourchette des trois derniers mois (71 à 128 €/MWh) et à plus de deux fois son niveau d'il y a un an (52 €/MWh). Le Cal-28, à 65 €/MWh, se tient aux deux tiers de sa fourchette (54 à 71 €/MWh). Le TTF, à 85 €/MWh, est au milieu de la sienne (66 à 105 €/MWh), mais à près de trois fois son niveau d'il y a un an (29 €/MWh)."
+   ],
+   "up": "Une vague de froid du 5 au 14 décembre plus marquée que prévu, un vent qui reste faible au-delà du 13, un retard supplémentaire des réacteurs attendus, un soutirage rapide des stockages de gaz, une perturbation des flux de GNL liée à Ormuz.",
+   "down": "Le retour d'une partie des 7,5 GW de nucléaire attendus avant le 5 décembre, un vent revenu vers la normale, puis au-dessus des normales à partir du 15 décembre."
+  },
+  "watch": [
+   {
+    "label": "Jusqu'au 4 décembre",
+    "text": "Des températures au-dessus des normales mais un vent faible : le spot reste exposé."
+   },
+   {
+    "label": "Du 5 au 14 décembre",
+    "text": "La vague de froid annoncée, avec un vent faible jusque vers le 13 : le prochain épisode de tension possible."
+   },
+   {
+    "label": "Nucléaire",
+    "text": "Le calendrier de retour des réacteurs, pour combler l'écart de 7,5 GW avec la prévision de l'exploitant."
+   },
+   {
+    "label": "1er décembre",
+    "text": "L'obligation d'arrêt aux prix négatifs s'étend aux installations de 5 MW."
+   }
+  ],
+  "facts": [
+   {
+    "label": "273 €/MWh",
+    "text": "La moyenne de la pointe française sur la semaine."
+   },
+   {
+    "label": "0 heure",
+    "text": "Aucune heure à prix nul ou négatif en France sur la semaine."
+   },
+   {
+    "label": "134 €/MWh",
+    "text": "Le contrat mars 2027, premier mois coté nettement sous l'hiver."
+   }
+  ],
+  "figures": {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "rows": [
+    {
+     "key": "spot_fr",
+     "label": "Spot France base",
+     "unit": "€/MWh",
+     "value": 247.65,
+     "prev": 97.22,
+     "chg": 150.43,
+     "pct": 154.7
+    },
+    {
+     "key": "spot_de",
+     "label": "Spot Allemagne base",
+     "unit": "€/MWh",
+     "value": 245.18,
+     "prev": 197.61,
+     "chg": 47.57,
+     "pct": 24.1
+    },
+    {
+     "key": "spot_es",
+     "label": "Spot Espagne base",
+     "unit": "€/MWh",
+     "value": 194.68,
+     "prev": 91.03,
+     "chg": 103.65,
+     "pct": 113.9
+    },
+    {
+     "key": "peak_fr",
+     "label": "Spot France pointe",
+     "unit": "€/MWh",
+     "value": 272.8
+    },
+    {
+     "key": "neg_fr",
+     "label": "Heures à 0 € ou moins en France",
+     "unit": "h",
+     "value": 0.0
+    },
+    {
+     "key": "cal1",
+     "label": "Cal-27 France",
+     "unit": "€/MWh",
+     "value": 114.97,
+     "prev": 114.12,
+     "chg": 0.85,
+     "pct": 0.7
+    },
+    {
+     "key": "cal2",
+     "label": "Cal-28 France",
+     "unit": "€/MWh",
+     "value": 65.24,
+     "prev": 62.61,
+     "chg": 2.63,
+     "pct": 4.2
+    },
+    {
+     "key": "ttf",
+     "label": "Gaz TTF",
+     "unit": "€/MWh",
+     "value": 84.73,
+     "prev": 88.19,
+     "chg": -3.46,
+     "pct": -3.9
+    },
+    {
+     "key": "peg",
+     "label": "Gaz PEG",
+     "unit": "€/MWh",
+     "value": 82.67,
+     "prev": 86.56,
+     "chg": -3.89,
+     "pct": -4.5
+    },
+    {
+     "key": "eua",
+     "label": "CO₂ EUA",
+     "unit": "€/t",
+     "value": 84.58,
+     "prev": 81.26,
+     "chg": 3.32,
+     "pct": 4.1
+    },
+    {
+     "key": "brent",
+     "label": "Brent",
+     "unit": "$/b",
+     "value": 95.44,
+     "prev": 92.57,
+     "chg": 2.87,
+     "pct": 3.1
+    },
+    {
+     "key": "agsi",
+     "label": "Stockages de gaz UE",
+     "unit": "%",
+     "value": 65.97,
+     "prev": 69.17,
+     "chg": -3.2,
+     "pct": null
+    }
+   ],
+   "ranges": [
+    {
+     "key": "cal1",
+     "label": "Cal-27 France",
+     "last": 114.97,
+     "min": 70.59,
+     "max": 128.16,
+     "avg": 101.99,
+     "pos": 77,
+     "year_ago": 51.85
+    },
+    {
+     "key": "cal2",
+     "label": "Cal-28 France",
+     "last": 65.24,
+     "min": 53.81,
+     "max": 71.47,
+     "avg": 62.62,
+     "pos": 65,
+     "year_ago": 54.89
+    },
+    {
+     "key": "ttf",
+     "label": "Gaz TTF",
+     "last": 84.73,
+     "min": 66.24,
+     "max": 105.2,
+     "avg": 83.18,
+     "pos": 47,
+     "year_ago": 28.62
+    }
+   ]
+  }
+ },
+ "brief_auto": "claude"
 }

@@ -592,22 +592,29 @@ def brunch_v2(today, E, img, imgs):
         bars = ''
         for g in RG:
             pos = max(2, min(98, g['pos']))
+            # the owner, 29 Nov. 2026: « je comprends pas ce que représente la barre noire »: the track is the three-month
+            # range from its low (left, green) to its high (right, red); the black mark is the last close (not the average),
+            # and the line above says where it stands in words
             bars += (f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:6px 0 2px"><tr><td style="{f};font-size:13.5px;color:#121212">{esc(g["label"])}</td>'
                      f'<td style="{mono};font-size:13.5px;font-weight:700;text-align:right;white-space:nowrap">{num(g["last"])} €/MWh</td></tr></table>'
+                     f'<p style="{f};margin:0 0 4px;font-size:12px;color:#6B6B6B">Trait noir : le dernier cours, à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
                      f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed"><tr>'
                      f'<td width="{pos}%" height="8" bgcolor="#DDEFE9" style="background:#DDEFE9;border-radius:4px 0 0 4px;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td width="4" height="14" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="4" height="16" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
                      f'<td height="8" bgcolor="#F6D9D7" style="background:#F6D9D7;border-radius:0 4px 4px 0;font-size:0;line-height:0">&nbsp;</td></tr></table>'
-                     f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:3px 0 12px"><tr><td style="{f};font-size:11px;color:#8A8A8A">bas 3 mois {num(g["min"])}</td>'
-                     f'<td style="{f};font-size:11px;color:#8A8A8A;text-align:center">moy. {num(g["avg"])}</td><td style="{f};font-size:11px;color:#8A8A8A;text-align:right">haut {num(g["max"])}</td></tr></table>')
+                     f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:3px 0 12px"><tr><td style="{f};font-size:11px;color:#8A8A8A">plus bas 3 mois : {num(g["min"])}</td>'
+                     f'<td style="{f};font-size:11px;color:#8A8A8A;text-align:center">moyenne : {num(g["avg"])}</td><td style="{f};font-size:11px;color:#8A8A8A;text-align:right">plus haut : {num(g["max"])}</td></tr></table>')
         ago = ' · '.join(f'{esc(g["label"])} il y a un an : {num(g["year_ago"])} €/MWh' for g in RG if g.get('year_ago') is not None)
         sc = ''
         if mk and (mk.get('up') or mk.get('down')):
-            cell = lambda t, x, bg, bd: f'<td width="50%" style="vertical-align:top;padding:4px"><div style="background:{bg};border-top:3px solid {bd};border-radius:8px;padding:10px 12px;{f};font-size:14px;line-height:1.5;color:#383838"><b style="display:block;color:#121212;margin-bottom:3px">{t}</b>{esc(x)}</div></td>'  # noqa: E731
-            sc = (f'<p style="{f};margin:10px 0 4px;font-size:14px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed"><tr>'
-                  + (cell('À la hausse', mk['up'], '#FBEFEE', '#B8322D') if mk.get('up') else '') + (cell('À la baisse', mk['down'], '#EEF7F4', green) if mk.get('down') else '') + '</tr></table>')
+            # the owner, 29 Nov. 2026: « aligne la hauteur des blocs »: the background sits on the cells of one row (a table
+            # row gives its cells the same height in every mail client), with a spacer cell between them
+            cell = lambda t, x, bg, bd: f'<td class="stk" width="49%" valign="top" bgcolor="{bg}" style="vertical-align:top;background:{bg};border-top:3px solid {bd};border-radius:8px;padding:10px 12px;{f};font-size:14px;line-height:1.5;color:#383838"><b style="display:block;color:#121212;margin-bottom:3px">{t}</b>{esc(x)}</td>'  # noqa: E731
+            both = [c for c in ((cell('À la hausse', mk['up'], '#FBEFEE', '#B8322D') if mk.get('up') else ''), (cell('À la baisse', mk['down'], '#EEF7F4', green) if mk.get('down') else '')) if c]
+            sc = (f'<p style="{f};margin:10px 0 6px;font-size:14px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:separate;border-spacing:0;table-layout:fixed"><tr>'
+                  + '<td class="stkgap" width="2%" style="font-size:0;line-height:0">&nbsp;</td>'.join(both) + '</tr></table>')
         body.append(row(kick('Repères pour décider') + h3((mk or {}).get('title')) + bars + ''.join(par(x) for x in (mk or {}).get('text') or []) + sc
-                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Fourchettes : clôtures des trois derniers mois (EEX, ICE), trait noir au dernier cours' + (f' · {ago}' if ago else '') + '.</p>'))
+                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours, pas la moyenne' + (f' · {ago}' if ago else '') + '.</p>'))
     dk = B.get('desks')
     if dk:
         lean = {'up': '#B8322D', 'down': green, 'flat': '#BDBDBD'}
@@ -830,6 +837,8 @@ def responsive(html):
         return round(v * (0.82 if v >= 24 else 0.9 if v >= 17 else 0.95 if v >= 14 else 1), 1)
     rules = ''.join(f'.fs{v.replace(".", "_")}{{font-size:{small(v)}px!important;line-height:1.35!important}}' if float(v) >= 24 else
                     f'.fs{v.replace(".", "_")}{{font-size:{small(v)}px!important}}' for v in sorted(sizes, key=float) if small(v) != float(v))
+    # « À la hausse / À la baisse » one under the other on a phone (the owner, 29 Nov. 2026)
+    rules += '.stk{display:block!important;width:100%!important;box-sizing:border-box}.stkgap{display:block!important;width:100%!important;height:8px!important}'
     return html, f'<style>@media screen and (max-width:480px){{{rules}}}</style>'
 
 

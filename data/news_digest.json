@@ -1,23 +1,84 @@
 {
  "daily": {
-  "date": "2026-11-27",
-  "updated": "2026-11-26T23:06:06+00:00",
+  "date": "2026-11-30",
+  "updated": "2026-11-29T23:06:08+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "nergyauctionvolumeto15gw",
-    "text": "La France triple la capacité de son appel d'offres en énergies renouvelables : les producteurs bénéficieront de conditions plus favorables.",
-    "text_en": "France triples renewable energy auction volume: producers will benefit from more favorable conditions.",
-    "title": "France triples planned renewable energy auction volume to 1.5 GW",
-    "link": "https://www.pv-magazine.com/2026/11/26/france-triples-planned-renewable-energy-auction-volume-to-1-5-gw/",
+    "id": "bregazheurescreusestempo",
+    "text": "Nouvelles heures creuses : les prix varieront, les coûts changent pour les fournisseurs",
+    "text_en": "New off-peak hours: prices will vary, costs change for suppliers",
+    "title": "Nouvelles heures creuses, prix du gaz, fin de Free Mobile… Tout ce qui change en décembre 2026",
+    "link": "https://lenergeek.com/2026/11/28/energie-decembre-gaz-heures-creuses-tempo/",
     "sources": [
-     "pv magazine"
+     "L'EnerGeek",
+     "Le Télégramme",
+     "Econostrum.info",
+     "L'Indépendant",
+     "Actu.fr"
+    ]
+   },
+   {
+    "id": "ergetiqueetpouvoirdachat",
+    "text": "Transition énergétique : le pouvoir d'achat influence les choix, les producteurs s'adaptent",
+    "text_en": "Energy transition: purchasing power influences choices, producers adapt",
+    "title": "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
+    "link": "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
+    "sources": [
+     "Gaz d'aujourd'hui"
+    ]
+   },
+   {
+    "id": "tionagricole201360202611",
+    "text": "Tenea Energies finance des projets de méthanisation : la production de biométhane augmente, les acheteurs bénéficient",
+    "text_en": "Tenea Energies finances methanization projects: biomethane production increases, buyers benefit",
+    "title": "Tenea Energies finance neuf projets de méthanisation agricole",
+    "link": "https://www.enerzine.com/tenea-energies-finance-neuf-projets-de-methanisation-agricole/201360-2026-11",
+    "sources": [
+     "Enerzine"
+    ]
+   },
+   {
+    "id": "mbffgcdc0snkyyvvlmhdtoc5",
+    "text": "RTE renforce le réseau électrique : la capacité d'approvisionnement augmente, les industriels profitent",
+    "text_en": "RTE strengthens the power grid: supply capacity increases, industries benefit",
+    "title": "A Dunkerque, RTE muscle le réseau électrique pour l'industrie de demain et les data centers",
+    "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNdDBlb2lGQU14Ymh4bnZfN3AyV2ZUUTgxUUxyd0hZWVZoV2s3RndXN3VfMElaaG1UM1F4ZDdTQl9NNmxlSXZ2akdrR1doWGY1Q2Z3TDhNTkVFbHM1UkFjNnpnekVmSnlxdVhXYzFpLXVFWUs0VGM0QVdQamhBelJxWW1PRkktQXk0UmJRM1I5Ulk0dHE4c2doNzk5ZVk4NW1ud2c5OUw0cG5MdUV1bWhhV3RhV3pkRzg1cE5IU19HNHdLaEFqNzg4d2t5aVpwY3Y1T095RW4wXzVSVllZM29LSk1pYVVMbFFGcDc0SnkyYVVLMHdt?oc=5",
+    "sources": [
+     "Les Echos"
+    ]
+   },
+   {
+    "id": "rrce40nl9rvkt5um9unwkoc5",
+    "text": "Le marché du stockage d'électricité se développe : les règles de rentabilité évoluent, les investisseurs s'adaptent",
+    "text_en": "The electricity storage market is growing: profitability rules evolve, investors adapt",
+    "title": "Nouvelle étude Xerfi/ Marché du stockage d’électricité : le boom des batteries à l’épreuve de la rentabilité",
+    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNdklPSHNvdTdRYlJXbGI4cHViWUdJWWxnaFdGVXZJVmtaZ0FWN2thMmtsbmt5Uk9Hc0R0RWxReldNOTQwNHNBUTVXODFXWlFfWHlySUl6T1hBRkdOeUgwSThVTEJVVDJvUS1SbFVCaGVMNUgxaGxmMG1kVGFvQ0wyeV9Ydm5LYnJLcU1JUERjUHFJMUNoTGkzWUdiTXZOMlJwOXgyWDVwcHN0azBIUzdZaUp2NjB5dGtkWGNxZURrcE40Nl9rVkt5Um9uNWk?oc=5",
+    "sources": [
+     "Tecsol Quotidien"
+    ]
+   }
+  ]
+ },
+ "weekly": {
+  "week": "2026-11-30",
+  "updated": "2026-11-29T23:06:08+00:00",
+  "engine": "proxy",
+  "items": [
+   {
+    "id": "nate35gwsolarpvcontracts",
+    "text": "La France vise à résilier 3,5 GW de contrats solaires : les producteurs d'électricité solaire verront leurs revenus diminuer",
+    "text_en": "France targets termination of 3.5GW solar PV contracts: solar power producers will see their revenues decrease",
+    "title": "France targeting termination of 3.5GW solar PV contracts",
+    "link": "https://www.pv-tech.org/france-terminate-3-5gw-solar-pv-contracts/",
+    "sources": [
+     "PV Tech"
     ]
    },
    {
     "id": "es225mwclashgourwindfarm",
-    "text": "Statkraft acquiert le parc éolien de Clash Gour : l'entreprise renforce sa position sur le marché de l'énergie renouvelable.",
-    "text_en": "Statkraft acquires Clash Gour wind farm: the company strengthens its position in the renewable energy market.",
+    "text": "Statkraft acquiert le parc éolien de Clash Gour : les investisseurs dans les énergies renouvelables voient leurs opportunités de croissance augmenter",
+    "text_en": "Statkraft acquires 225MW Clash Gour wind farm: renewable energy investors see growth opportunities increase",
     "title": "Statkraft acquires 225MW Clash Gour wind farm",
     "link": "https://www.renews.biz/onshore-wind/statkraft-acquires-225mw-clash-gour-wind-farm/",
     "sources": [
@@ -25,36 +86,40 @@
     ]
    },
    {
-    "id": "durkg4rwt2x1k2d0xqq1moc5",
-    "text": "EDF définit les contrats nucléaires CAPN après la fin de l’Arenh : les règles de marché évoluent.",
-    "text_en": "EDF defines nuclear contracts CAPN after the end of Arenh: market rules evolve.",
-    "title": "EDF : les contrats nucléaires CAPN après la fin de l’Arenh",
-    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ2FlLTJVWk4yWHl3cTQtVXA2ak85cnV5dmptdUhUSjgwbnJrTk9XSHhPdS1uU0E5MGVKSzBXMlVoYUJsOEJoWkl5THcwVVBLZFpjbHdTVlRPYWhqbThzMG1VQ3RrZE5TU1g1NDRxU0RsWEZxelJONUFlY29RRWE0RTBXaWRpcWFfRktnUTdJakUxT2tZM2loYXNhN044ZnFFbEMwSV9NSWw4aU5VWTNfSE9fV3BmWEpfU2hWeTdURkg4RWt2X1k2d0xqQ1M?oc=5",
+    "id": "selpourraitresterazeroen",
+    "text": "Le versement nucléaire universel pourrait rester à zéro en 2027 : les consommateurs d'électricité verront leurs factures baisser",
+    "text_en": "The universal nuclear payment could remain at zero in 2027: electricity consumers will see their bills decrease",
+    "title": "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027",
+    "link": "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
     "sources": [
-     "Le nouvel Économiste"
+     "Watts Else",
+     "Dosya Haber"
     ]
    },
    {
-    "id": "0rkewzlsm5xc1rkwwwyzwoc5",
-    "text": "Wood remporte le contrat de conception pour l'oléoduc d'hydrogène vert entre l'Espagne et la France : le projet avance.",
-    "text_en": "Wood wins contract for Spain-France green hydrogen pipeline: the project moves forward.",
-    "title": "Wood wins FEED contract for Spain-France green hydrogen pipeline",
-    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNd1phbks3RktzcXBJV0hDOXJhVkdHajloR1pGS04xYjNlNGgtLTdSNWFubVlOd3JqWlQzeUFzbUtCOVo4QkdOYnV3WGxwaVVmTVBPZlpuVGJSUkhOY3ZUdXlwTjNFeEJvbHMzUC1XbnBNbkR6RzRMV2FmRjZsX19kY1E4YjhOLTg3WGFKc0xMbUhTNG1RY1h6a0RkeWZlSm5Xc1RkWWwyZw?oc=5",
+    "id": "vgr0zsa0lozu41nxppdeeoc5",
+    "text": "Le gouvernement dépose un amendement pour plus de 222 000 contrats photovoltaïques : les producteurs d'électricité solaire voient leurs conditions de travail évoluer",
+    "text_en": "The government submits an amendment for more than 222,000 photovoltaic contracts: solar power producers see their working conditions change",
+    "title": "S06-S10 : le gouvernement dépose son amendement au Sénat, plus de 222 000 contrats photovoltaïques concernés",
+    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUlNtX2NLQ29sb290VVpCYzNuUnEzaG93TTNxTjRrV0hWNlpueXQtbWRMcEhlTlNpWFBZV2NHRXZRMVRianpBWEpzYWJObUNUNVk0QnhCRl94M0xpbWN5amhhYUxTRmxzemdsU09jQUFEbHRrbmlmZjhRLVNCU2paVWJwY01Ua1UzOGtmNzJOWHdjOHBlWDBtV0I5VkpwdVlGcVlxREFLNWluNHExcVZpNm5jTUswcS1YaWxFT0tzLWVGR0ZSa0lOZU41NXpPdEE?oc=5",
     "sources": [
-     "Renewables Now",
-     "Energy Monitor"
+     "Tecsol Quotidien",
+     "Actu-Environnement",
+     "Tecsol Quotidien",
+     "Contexte"
     ]
    },
    {
-    "id": "vv5v0tzt1pvvtfpelrqcwoc5",
-    "text": "La France porte à 1,5 GW le volume prévu de son enchère sur les énergies renouvelables : les enchères seront plus compétitives.",
-    "text_en": "France increases the planned volume of its renewable energy auction to 1.5 GW: auctions will be more competitive.",
-    "title": "La France porte à 1,5 GW le volume prévu de son enchère sur les énergies renouvelables",
-    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOeG5JWXE5U1k2Y2xGNmFrbVp2ZTJXZ1BkLVFDMzBjajJjcUQ4YnFMVDQ5WkQwN3J5WEFRdFUydzZPWWRFd1U1dHhNclNzNW1sWTNHTVFRbGxjdnNBUXZwVzlpbEJtdHpidXBaSzdJWGhDcHRicTZpbmFNM3FyR2cwSXUwZ3FsQzlOUy1rdVV5V0tzT1pvVTFPelRqcw?oc=5",
+    "id": "hzwanflswtdtllfc0ppwaoc5",
+    "text": "Évole énergies associe fourniture d'électricité et production photovoltaïque : les consommateurs d'électricité voient leurs options de fourniture évoluer",
+    "text_en": "Evole energies associates electricity supply and photovoltaic production: electricity consumers see their supply options change",
+    "title": "C&I : évole énergies associe fourniture d'électricité, production photovoltaïque et financement",
+    "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTWNQSGJwblVHM05hN295andSUThHSGRDQzJSOGNKTWtleEtJSzVuXzBZel9GVFZDQjFRTlhKenA4MlByMDFUV243eXFXWXJMLWlrX0lVRDhPWmlRcGJpTXdJSzgweDlDdnJnMjdub3d0aUVpdV9Oel9tWmtjc1VPdVotLVVWRnpMeU9TQ0dkVm9tN1JMN25JX085eVp2OHhtS3RJV0dlUWpTZnJUU094NGRvMklLNVFEeHZWanFLSWtDTllfc0ppWA?oc=5",
     "sources": [
-     "IndexBox"
+     "pv magazine France"
     ]
    }
-  ]
+  ],
+  "posts": []
  }
 }

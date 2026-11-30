@@ -6,9 +6,14 @@
   "name": "powerklock",
   "compatibility_date": "2026-10-19",
   "observability": { "enabled": true },
+  // worker.js answers data/* from the `site` branch on GitHub (the deployed copy ran hours behind the collection bots);
+  // every other path is the static assets, as before
+  "main": "worker.js",
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/data/*"]
   },
   // Cloudflare builds every other branch than `site` with `wrangler preview` (a preview link on each pull request);
   // that command needs this block, even empty. The live site stays on the `site` branch.
