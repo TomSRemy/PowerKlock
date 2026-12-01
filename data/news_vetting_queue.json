@@ -1,11 +1,23 @@
 {
- "updated": "2026-11-30T21:24:36+00:00",
+ "updated": "2026-12-01T04:40:57+00:00",
  "outlets": [
+  {
+   "outlet": "ChemEngOnline",
+   "site": "chemengonline.com",
+   "n": 2,
+   "first_seen": "2026-11-30"
+  },
   {
    "outlet": "Balkan Green Energy News",
    "site": "balkangreenenergynews.com",
    "n": 1,
    "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "Barron's",
+   "site": "barrons.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "Beinsure",
@@ -26,10 +38,10 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Business Upturn",
-   "site": "businessupturn.com",
+   "outlet": "Business Post Nigeria",
+   "site": "businesspost.ng",
    "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "CEO Magazyn",
@@ -44,16 +56,10 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "ChemEngOnline",
-   "site": "chemengonline.com",
+   "outlet": "Crisis Monitor",
+   "site": "crisismonitor.gr",
    "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Coinpaper",
-   "site": "coinpaper.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "ee-news.ch",
@@ -74,20 +80,8 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Fortune",
-   "site": "fortune.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "FXEmpire",
    "site": "fxempire.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "grafa.com",
-   "site": "grafa.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -122,12 +116,6 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Lelezard",
-   "site": "lelezard.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "LeQuotidien.sn",
    "site": "lequotidien.sn",
    "n": 1,
@@ -141,7 +129,7 @@
   },
   {
    "outlet": "maville.com",
-   "site": "saint-lo.maville.com",
+   "site": "grasse.maville.com",
    "n": 1,
    "first_seen": "2026-11-30"
   },
@@ -158,6 +146,18 @@
    "first_seen": "2026-11-30"
   },
   {
+   "outlet": "Nation Thailand",
+   "site": "nationthailand.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Nepalnews.com",
+   "site": "english.nepalnews.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "ontario.ca",
    "site": "ontario.ca",
    "n": 1,
@@ -168,6 +168,12 @@
    "site": "pgjonline.com",
    "n": 1,
    "first_seen": "2026-11-30"
+  },
+  {
+   "outlet": "PR Newswire",
+   "site": "prnewswire.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "QUB radio",
@@ -182,34 +188,22 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "RTBF",
-   "site": "rtbf.be",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Réseau International",
    "site": "reseauinternational.net",
    "n": 1,
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "Tesla Mag",
-   "site": "tesla-mag.com",
+   "outlet": "The Times of India",
+   "site": "timesofindia.indiatimes.com",
    "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
-   "outlet": "TradingPedia",
-   "site": "tradingpedia.com",
+   "outlet": "tovima.com",
+   "site": "tovima.com",
    "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Transport Topics",
-   "site": "ttnews.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "upi",
@@ -236,10 +230,16 @@
    "first_seen": "2026-11-30"
   },
   {
-   "outlet": "www.jordannews.jo",
-   "site": "jordannews.jo",
+   "outlet": "World Ports Directory",
+   "site": "ports.marinelink.com",
    "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "Yahoo Finance France",
