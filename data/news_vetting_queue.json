@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T17:41:00+00:00",
+ "updated": "2026-12-01T18:41:00+00:00",
  "outlets": [
   {
    "outlet": "100 transitions",
@@ -8,8 +8,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Abcmoteur",
-   "site": "abcmoteur.fr",
+   "outlet": "ad-hoc-news.de",
+   "site": "ad-hoc-news.de",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -38,20 +38,26 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "bloomingbit",
-   "site": "en.bloomingbit.io",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Boursenews",
    "site": "boursenews.ma",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Brecorder Urdu",
+   "site": "urdu.brecorder.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Capmad",
    "site": "capmad.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Caspian Post",
+   "site": "caspianpost.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -68,26 +74,20 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "CryptoRank",
+   "site": "cryptorank.io",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Dealroom",
    "site": "app.dealroom.co",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "extraETF",
-   "site": "extraetf.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Inside Politic",
-   "site": "insidepolitic.co.za",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "L'Alsace",
-   "site": "lalsace.fr",
+   "outlet": "dna.fr",
+   "site": "dna.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -110,14 +110,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "NBC News",
-   "site": "nbcnews.com",
+   "outlet": "Mercomindia.com",
+   "site": "mercomindia.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Nepalnews.com",
-   "site": "english.nepalnews.com",
+   "outlet": "Middle East Eye",
+   "site": "middleeasteye.net",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -128,26 +128,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "openPR.com",
-   "site": "openpr.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Operativ Məlumat Mərkəzi",
-   "site": "operativmm.az",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Portail de l'IE",
    "site": "portail-ie.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Renewable Watch",
-   "site": "renewablewatch.in",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -170,18 +152,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Urban Acres",
-   "site": "urbanacres.in",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Vietnam Briefing",
    "site": "vietnam-briefing.com",
    "n": 1,
@@ -190,12 +160,6 @@
   {
    "outlet": "World Ports Directory",
    "site": "ports.marinelink.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "www.bevolt.com",
-   "site": "bevolt.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
