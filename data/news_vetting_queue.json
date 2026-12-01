@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T06:40:55+00:00",
+ "updated": "2026-12-01T07:41:00+00:00",
  "outlets": [
   {
    "outlet": "arabcanadanews.ca",
@@ -26,14 +26,38 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Coordination Rurale",
+   "site": "coordinationrurale.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Crisis Monitor",
    "site": "crisismonitor.gr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Israel Hayom",
+   "site": "israelhayom.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "L'Auto-Journal",
+   "site": "autojournal.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Le Mag IT",
+   "site": "lemagit.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -44,8 +68,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Nation Thailand",
-   "site": "nationthailand.com",
+   "outlet": "Mercomindia.com",
+   "site": "mercomindia.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -62,14 +86,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "PR Newswire",
-   "site": "prnewswire.com",
+   "outlet": "Portail de l'IE",
+   "site": "portail-ie.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Sea News",
-   "site": "seanews.co.uk",
+   "outlet": "Renewable Energy Industry",
+   "site": "renewable-energy-industry.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -80,8 +104,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "urbanacres.in",
+   "site": "urbanacres.in",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -94,12 +124,6 @@
   {
    "outlet": "www.norway.mw",
    "site": "norway.mw",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-01"
   }
