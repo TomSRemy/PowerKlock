@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-01T06:41:48+00:00",
+"updated": "2026-12-01T08:41:54+00:00",
 "storage": {
 "data_mb": 216.0
 },
@@ -10,7 +10,7 @@
 "what": "What drives the price: last spot week ends on 2026-11-26",
 "repair": "flagged: warehouse sync job (after each data fetch)",
 "since": "2026-12-01T00:41:47+00:00",
-"lastSeen": "2026-12-01T06:41:48+00:00"
+"lastSeen": "2026-12-01T08:41:54+00:00"
 }
 ],
 "resolved": [
