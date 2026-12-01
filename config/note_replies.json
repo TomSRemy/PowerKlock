@@ -810,5 +810,145 @@
  "203": {
   "status": "done",
   "reply": "Fait (bêta) : la Veille a sa vue dédiée sur le même site, en journal « Around the Klock » : bandeau, six entrées (La Une, Le fil, Textes officiels, Agenda, Études & recherche, La lettre), sans le menu latéral. Elle peut aussi être choisie comme page d'ouverture."
+ },
+ "204": {
+  "status": "done",
+  "reply": "Fait (bêta) : sur grand écran (1500 px et plus), les graphiques vont par paires à la même hauteur, sans espace vide : profil des 7 zones à côté de la carte de chaleur, Prix négatifs à côté de Terme."
+ },
+ "205": {
+  "status": "done",
+  "reply": "Fait (bêta) : la ligne France n'est plus surlignée."
+ },
+ "206": {
+  "status": "done",
+  "reply": "Fait (bêta) : la zone choisie en haut ouvre sa ligne dans le tableau Day-ahead."
+ },
+ "207": {
+  "status": "done",
+  "reply": "Fait (bêta) : quand on déplie une zone, un sélecteur « Profil du jour · 30 jours · 12 mois » change le graphique dans la ligne ; le graphique 30 jours n'est plus sous le tableau."
+ },
+ "208": {
+  "status": "done",
+  "reply": "Fait : les légendes « moyenne 30 jours » et « moyenne 12 mois » sont en français."
+ },
+ "209": {
+  "status": "done",
+  "reply": "Le graphique concerné (Spot par mois) est maintenant dans le détail de chaque zone du tableau (note 210)."
+ },
+ "210": {
+  "status": "done",
+  "reply": "Fait (bêta) : Spot par mois · 12 mois est dans le détail de la zone (bouton « 12 mois »)."
+ },
+ "211": {
+  "status": "done",
+  "reply": "Fait (bêta) : menu ouvert, la barre garde le chemin ; menu replié (icônes) ou téléphone, les pages de la rubrique apparaissent en onglets bien visibles dans la barre du haut."
+ },
+ "212": {
+  "status": "done",
+  "reply": "Fait (bêta) : sur Day-ahead › Historique, le filtre de temps et de zones s'applique déjà ; sur les pages d'entrée de rubrique, chaque graphique qui a un réglage de zone suit maintenant la zone choisie en haut. Électricité › Vue d'ensemble suit aussi la zone."
+ },
+ "213": {
+  "status": "done",
+  "reply": "Fait : le calendrier écrit les heures dans chaque case, les mois sont en français et le 1er de chaque mois est entouré. La vue mois × heure est différente : elle montre à quelle heure tombent les prix négatifs, mois par mois."
+ },
+ "214": {
+  "status": "done",
+  "reply": "Fait (bêta) : Prix négatifs a deux onglets, « Prix » et « Production à prix négatif » (soutiens, éolien et solaire par soutien, production gardée et non produite)."
+ },
+ "215": {
+  "status": "done",
+  "reply": "Fait (bêta) : Électricité forwards est une seule page : les prix du jour, dans le temps (un produit et quatre pays, puis les contrats d'un pays), ce qui le fait bouger. Le tableau qui répétait celui des quatre pays est caché."
+ },
+ "216": {
+  "status": "done",
+  "reply": "Fait (bêta) : un clic sur une tuile ouvre sa page, partout."
+ },
+ "217": {
+  "status": "done",
+  "reply": "Fait (bêta) : la valeur est écrite au-dessus de chaque barre dans toutes les tuiles de ce type."
+ },
+ "218": {
+  "status": "done",
+  "reply": "Fait (bêta) : la dernière valeur est écrite au bout de chaque courbe dans toutes les tuiles de ce type."
+ },
+ "219": {
+  "status": "done",
+  "reply": "Fait (bêta) : plus d'onglet avec une seule sous-section dans Forwards ; une seule page en quatre sections."
+ },
+ "220": {
+  "status": "done",
+  "reply": "Fait (bêta) : « Capture et cannibalisation » réunit le prix capturé et la cannibalisation dans une seule vue ; l'Europe devient « Comparer les pays » ; le pays de la page se choisit en haut."
+ },
+ "221": {
+  "status": "done",
+  "reply": "Fait (bêta) : les vues de chaque page (Quotidien, Historique…) sont des boutons encadrés bien visibles dans la barre."
+ },
+ "222": {
+  "status": "done",
+  "reply": "Fait (bêta) : la Veille prend toute la largeur et le bandeau a plus d'espace en haut."
+ },
+ "223": {
+  "status": "done",
+  "reply": "Fait (bêta) : « Études & recherche » est retiré du bandeau ; les études restent dans les Archives, avec le filtre Recherche."
+ },
+ "224": {
+  "status": "done",
+  "reply": "Fait (bêta) : pastilles plus grandes et plus éloignées du titre."
+ },
+ "225": {
+  "status": "open",
+  "reply": "Proposition : garder le dégradé sur l'accueil seulement (vitrine) et un fond uni sur les pages d'outils, pour le contraste des graphiques. Rien n'est changé en attendant votre choix."
+ },
+ "226": {
+  "status": "done",
+  "reply": "Fait (bêta) : l'Agenda prend toute la largeur, les actualités réglementaires sont sur deux colonnes, lignes aérées."
+ },
+ "227": {
+  "status": "done",
+  "reply": "Fait : bouton « Liste · Calendrier » à côté de « À venir » ; le calendrier montre un bloc par mois, chaque événement sous son jour ; un clic ouvre l'événement dans la liste."
+ },
+ "228": {
+  "status": "done",
+  "reply": "Fait (bêta) : les filtres sont espacés du texte et séparés par un trait, comme ailleurs."
+ },
+ "229": {
+  "status": "done",
+  "reply": "Fait : un encadré « Suivre un sujet » occupe l'espace à côté de la dernière rubrique de la Une : un ou plusieurs mots-clés, et des suggestions ; les articles forment la rubrique « Mes mots-clés »."
+ },
+ "230": {
+  "status": "done",
+  "reply": "Fait : le chiffre du jour est en haut de la colonne. Il est maintenant calculé chaque jour (grand mouvement du spot, heures négatives, plus fort mouvement de la semaine du Cal+1, du gaz ou du CO₂, ou place du spot sur les derniers jours)."
+ },
+ "231": {
+  "status": "done",
+  "reply": "Fait (bêta) : la Spirale sort du Bilan ; elle reste dans Analyse › Spirale des prix."
+ },
+ "232": {
+  "status": "done",
+  "reply": "Fait (bêta) : la prévision de consommation rejoint la vue Quotidien, à côté du réalisé ; il reste Quotidien et Historique."
+ },
+ "233": {
+  "status": "open",
+  "reply": "Revu : Mix de production suit déjà le modèle de Spot (tableau, détail par zone, analyse multi-zones). Pistes proposées : une phrase de lecture en tête comme sur Spot, et des couleurs neutres pour les cartes qui ne sont pas des prix. À valider."
+ },
+ "234": {
+  "status": "open",
+  "reply": "À reprendre de jour : cette nuit, le fichier du jour ne contenait que la France (les données des autres pays arrivent plus tard), la carte ne pouvait pas être jugée."
+ },
+ "235": {
+  "status": "done",
+  "reply": "Fait (bêta) : la page s'ouvre sur la France (ou la zone choisie), avec l'intensité heure par heure, le mix et les échanges ; la part renouvelable s'affiche à côté du bas carbone."
+ },
+ "236": {
+  "status": "done",
+  "reply": "Fait (bêta) : plus de vue d'ensemble dans Prix spot ; le tableau du jour, EUA & TTF et la bascule charbon-gaz rejoignent les hubs et le stockage dans « Gaz et carbone »."
+ },
+ "237": {
+  "status": "done",
+  "reply": "Fait (bêta) : le tableau des contrats TTF du jour est à côté de leur graphique."
+ },
+ "238": {
+  "status": "done",
+  "reply": "Fait (bêta) : le graphique clean spark et clean dark prend toute la hauteur de la ligne."
  }
 }
