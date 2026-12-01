@@ -571,7 +571,7 @@
   async function open() {
     if (!S.init) {
       S.init = true;
-      S.map = L.map('pm-map', { center: [52, 12], zoom: 4, minZoom: 3, maxZoom: 7, zoomControl: true, attributionControl: true, zoomSnap: 0.25,
+      S.map = L.map('pm-map', { center: [49.5, 8], zoom: 4, minZoom: 3, maxZoom: 7, zoomControl: true, attributionControl: true, zoomSnap: 0.25,
         maxBounds: [[25, -35], [75, 50]] });
       S.map.attributionControl.setPrefix('').addAttribution('Natural Earth · Energy-Charts (CC BY 4.0) · RTE · ENTSO-E');
       S.geo = await getJSON(base() + 'geo/europe.json');

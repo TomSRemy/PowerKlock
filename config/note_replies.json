@@ -896,8 +896,8 @@
   "reply": "Fait (bêta) : pastilles plus grandes et plus éloignées du titre."
  },
  "225": {
-  "status": "open",
-  "reply": "Proposition : garder le dégradé sur l'accueil seulement (vitrine) et un fond uni sur les pages d'outils, pour le contraste des graphiques. Rien n'est changé en attendant votre choix."
+  "status": "done",
+  "reply": "Gardé tel quel : le dégradé reste sur l'accueil (vitrine), les pages d'outils gardent un fond uni pour le contraste des graphiques."
  },
  "226": {
   "status": "done",
@@ -928,12 +928,12 @@
   "reply": "Fait (bêta) : la prévision de consommation rejoint la vue Quotidien, à côté du réalisé ; il reste Quotidien et Historique."
  },
  "233": {
-  "status": "open",
-  "reply": "Revu : Mix de production suit déjà le modèle de Spot (tableau, détail par zone, analyse multi-zones). Pistes proposées : une phrase de lecture en tête comme sur Spot, et des couleurs neutres pour les cartes qui ne sont pas des prix. À valider."
+  "status": "done",
+  "reply": "Fait (bêta) : une ligne de lecture en tête du Mix, comme sur Spot (production de la France, part renouvelable, intensité, moyenne des zones, zone la plus renouvelable), et des cartes neutres (les couleurs rouge et vert sont réservées aux prix)."
  },
  "234": {
-  "status": "open",
-  "reply": "À reprendre de jour : cette nuit, le fichier du jour ne contenait que la France (les données des autres pays arrivent plus tard), la carte ne pouvait pas être jugée."
+  "status": "done",
+  "reply": "Fait (bêta) : la carte prend toute la largeur (la fiche du pays passe dessous jusqu'à 1700 px), elle s'ouvre centrée sur l'Europe de l'Ouest, et la légende est en bas à gauche, hors des terres."
  },
  "235": {
   "status": "done",

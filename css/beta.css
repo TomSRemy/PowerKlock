@@ -546,3 +546,18 @@ html.pk-beta .pr-tabs-bar .pk-views .tab-btn.active { border-color: var(--accent
 .pkb-os-g .pkb-ec-c { flex: 1 1 auto; position: relative; }
 .pkb-os-g .pkb-ec-c canvas { position: absolute; inset: 0; }
 .pkb-os-g .pkb-ec-html { overflow: auto; }
+/* Mix de production: a reading line like Spot's, and neutral cards (colours are for prices) (owner, note 233) */
+.pkb-read { margin: 0 0 14px; padding: 11px 16px; border-left: 3px solid #FFD166; border-radius: 6px; background: rgba(255,209,102,.07); color: var(--text2); font-size: 13.5px; line-height: 1.55; }
+.pkb-read b { color: var(--text); }
+html.pk-beta #gm-main-kpi-strip .kpi-card { border-left-color: var(--kpi-flat) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-label { color: var(--text3) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-value { color: var(--text) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-meta { color: var(--text2) !important; }
+/* Carte d'Europe (owner, note 234): the map gets the room (the country card goes under it), the legend leaves the land */
+@media (min-width: 1251px) and (max-width: 1700px) {
+  html.pk-beta .pm-wrap { grid-template-columns: 230px minmax(0, 1fr) !important; }
+  html.pk-beta .pm-detail-card { grid-column: 1 / -1; }
+  html.pk-beta .pm-detail { max-height: none; }
+}
+html.pk-beta .pm-mapbox { min-height: 680px; }
+html.pk-beta .pm-legend { top: auto !important; bottom: 12px; right: auto !important; left: 12px; width: 210px; }

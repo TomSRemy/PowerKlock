@@ -13,6 +13,7 @@
   if (q) { on = q[1] === '1'; try { localStorage.setItem('pk-beta', on ? '1' : '0'); } catch (e) { /* ignore */ } }
   window.PKBeta = { on };
   const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   if (on) document.documentElement.classList.add('pk-beta');
 
   // ── Switch in the top bar ──
@@ -495,6 +496,30 @@
   // ── Gaz & CO₂ › Prix spot (owner, note 236): its own « overview » tab repeated the section's entry page; the day's board,
   // EUA & TTF and the coal-to-gas switch join the gas hubs and storage, coal and oil keep their tab ──
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { eua: [['Gas & carbon', ['hs-eua-0', 'hs-eua-1']], ['Coal & oil', ['hs-eua-2']]] });
+
+  // ── Mix de production (owner, note 233: « style similaire à Spot »): one reading line at the top, like Spot's market
+  // read, written from the figures of the board itself; the cards that are not prices stay neutral (colours say price) ──
+  (function genmixRead() {
+    const body = $('hs-body-gm-main'), strip = $('gm-main-kpi-strip'), tb = document.querySelector('#gm-table tbody'); if (!body || !strip || !tb) return;
+    const read = document.createElement('div'); read.className = 'pkb-read'; read.id = 'pkb-gm-read'; body.insertBefore(read, body.firstChild);
+    const num = id => { const e = $(id); const v = e && parseFloat((e.firstChild && e.firstChild.textContent || e.textContent).replace(/\s/g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+    const nf = (v, d = 0) => v == null ? '–' : v.toLocaleString(T('fr-FR', 'en-GB'), { minimumFractionDigits: d, maximumFractionDigits: d });
+    const draw = () => {
+      const tot = num('gm-kpi-fr-total'), ren = num('gm-kpi-fr-ren'), co2 = num('gm-kpi-fr-co2'), eren = num('gm-kpi-eu-ren'), eco2 = num('gm-kpi-eu-co2');
+      if (tot == null || ren == null) { read.hidden = true; return; }
+      const rows = [...tb.querySelectorAll('tr')].map(tr => [...tr.children].map(td => td.textContent.trim())).filter(r => r.length > 4 && /%/.test(r[3] || ''));
+      const pr = x => parseFloat(String(x).replace('%', '').replace(',', '.'));
+      const best = rows.filter(r => !isNaN(pr(r[3]))).sort((a, b) => pr(b[3]) - pr(a[3]))[0];
+      read.hidden = false;
+      read.innerHTML = '<b>' + T('Lecture du mix', 'Mix read') + ' · </b>' + T('La France produit ', 'France generates ') + '<b>' + nf(tot, 1) + ' GW</b>' + T(', dont ', ', of which ') + '<b>' + nf(ren) + ' %</b>' + T(' de renouvelable', ' renewable') +
+        (co2 != null ? T(', pour ', ', at ') + '<b>' + nf(co2) + ' g/kWh</b>' : '') + '.' +
+        (eren != null ? ' ' + T('Sur les zones chargées : ', 'Across the loaded zones: ') + nf(eren) + T(' % renouvelable en moyenne', ' % renewable on average') + (eco2 != null ? ', ' + nf(eco2) + ' g/kWh' : '') + '.' : '') +
+        (best ? ' ' + T('La plus renouvelable : ', 'Most renewable: ') + '<b>' + esc(best[1] || best[0]) + '</b> (' + esc(best[3]) + ').' : '');
+    };
+    new MutationObserver(() => { clearTimeout(draw.t); draw.t = setTimeout(draw, 200); }).observe(strip, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => { clearTimeout(draw.t); draw.t = setTimeout(draw, 200); }).observe(tb, { childList: true });
+    draw();
+  })();
 
   // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
   // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
