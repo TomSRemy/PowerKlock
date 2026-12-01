@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-01T08:40:55+00:00",
+ "updated": "2026-12-01T09:41:01+00:00",
  "outlets": [
+  {
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
+   "n": 2,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 2,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Yahoo",
+   "site": "yahoo.com",
+   "n": 2,
+   "first_seen": "2026-12-01"
+  },
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
@@ -14,8 +32,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Business Post Nigeria",
-   "site": "businesspost.ng",
+   "outlet": "Business Standard",
+   "site": "business-standard.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -26,8 +44,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
+   "outlet": "CemNet.com",
+   "site": "cemnet.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -56,8 +74,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "Israel Hayom",
+   "site": "israelhayom.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -74,14 +92,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Natural Gas Intelligence",
-   "site": "naturalgasintel.com",
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -104,12 +116,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "tovima.com",
-   "site": "tovima.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "World Ports Directory",
    "site": "ports.marinelink.com",
    "n": 1,
@@ -122,8 +128,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
+   "outlet": "富途牛牛",
+   "site": "news.futunn.com",
    "n": 1,
    "first_seen": "2026-12-01"
   }
