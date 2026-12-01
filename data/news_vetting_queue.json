@@ -1,22 +1,16 @@
 {
- "updated": "2026-12-01T09:41:01+00:00",
+ "updated": "2026-12-01T10:41:03+00:00",
  "outlets": [
   {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
-   "n": 2,
+   "outlet": "A News",
+   "site": "anews.com.tr",
+   "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 2,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Yahoo",
-   "site": "yahoo.com",
-   "n": 2,
+   "outlet": "ad-hoc-news.de",
+   "site": "ad-hoc-news.de",
+   "n": 1,
    "first_seen": "2026-12-01"
   },
   {
@@ -32,8 +26,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Business Standard",
-   "site": "business-standard.com",
+   "outlet": "Boursenews",
+   "site": "boursenews.ma",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -50,6 +44,12 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Coordination Rurale",
    "site": "coordinationrurale.fr",
    "n": 1,
@@ -62,14 +62,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Finimize",
-   "site": "finimize.com",
+   "outlet": "Foro3D",
+   "site": "foro3d.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Foro3D",
-   "site": "foro3d.com",
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -86,8 +86,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
+   "outlet": "Le Journal des Français",
+   "site": "lejdf.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Le Messager",
+   "site": "lemessager.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Mercomindia.com",
+   "site": "mercomindia.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -116,6 +128,12 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "World Ports Directory",
    "site": "ports.marinelink.com",
    "n": 1,
@@ -124,12 +142,6 @@
   {
    "outlet": "www.norway.mw",
    "site": "norway.mw",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "富途牛牛",
-   "site": "news.futunn.com",
    "n": 1,
    "first_seen": "2026-12-01"
   }
