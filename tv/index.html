@@ -751,7 +751,7 @@ svg .fi{animation:fadeIn 1.2s ease both}@keyframes fadeIn{from{opacity:0}to{opac
   const h0 = HS.indexOf(location.hash.slice(1)); if (h0 > 0) go(h0);
   let rq = 0; const ro2 = new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(draw); }); document.querySelectorAll('.fig, .fr .ch').forEach(f => ro2.observe(f)); new ResizeObserver(draw).observe($('stage'));
   async function load() {
-    try { const r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const j = await r.json();
+    try { let r = await fetch('../data/tv.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null); if (!r || !r.ok) r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const j = await r.json();
       if (built && j.built !== built) { location.reload(); return; }
       D = j; built = j.built; $('err').style.display = 'none';
       const first = !D0; D0 = true; if (first) moveLegends(); tiles(D); negBar(D); ticker(D); draw(); if (first) animatePage(pg);

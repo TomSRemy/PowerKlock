@@ -41,6 +41,8 @@
      "utc": ["23 6 * * 1"]},
     {"workflow": "fetch_go_auctions.yml", "why": "EEX guarantee-of-origin auctions, Monday",
      "utc": ["0 8 * * 1"]},
+    {"workflow": "build_tv.yml", "why": "office TV screen (powerklock.com/tv/): figures rebuilt every half hour while the office is open",
+     "paris": ["9,39 6-21 * * *"]},
     {"workflow": "fetch_go_prices.yml", "why": "guarantee-of-origin prices (Commerg sends them on Friday)",
      "utc": ["0 14 * * 5"]},
     {"workflow": "fetch_market_notes.yml", "why": "market notes by e-mail, morning and late afternoon on working days",
