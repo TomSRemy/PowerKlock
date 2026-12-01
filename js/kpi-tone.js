@@ -1,95 +1,74 @@
 // ════════════════════════════════════════════════════════════════════
-// KPI TONE — key figures that compare with a reference (vs yesterday,
-// vs normal, vs last year, vs baseload…) are coloured by what the change
-// means for the market: green = easing / favourable, red = tightening /
-// unfavourable (a price rise is red, as everywhere on the site), blue /
-// amber = colder / warmer. The left border of the card and the comparison
-// text take the colour. Rules are matched on the card label.
+// KPI TONE — one colour rule for every change on the site (owner, 1 Dec. 2026, STYLEGUIDE § 6):
+//   red   = it rises,   green = it falls,   grey = steady (less than 0.5 %).
+// The same rule for a price, a production, a capture rate, CO₂, a temperature: the colour says the direction of the
+// change, never whether it is good news (that depends on who reads: a buyer, a producer). The figure itself stays white.
+//   · a key-figure card (.kpi-card) takes the colour of its change on its left border and on the line of the change;
+//   · any change written with an arrow (▲ ▼) anywhere on a page takes the same colour, whatever module wrote it.
+// A card without a change (a level, a share) stays neutral.
 // ════════════════════════════════════════════════════════════════════
 (function () {
   'use strict';
-  const num = s => { const m = String(s).replace(/−/g, '-').replace(/(\d)[\u202f\u00a0 ](?=\d{3}\b)/g, '$1').match(/([+-]?\d+(?:[.,]\d+)?)/); return m ? parseFloat(m[1].replace(',', '.')) : null; };
-  const sign = (re, up) => card => {
-    const leaf = leaves(card).find(e => re.test(e.textContent));
-    if (!leaf) return null;
-    const t = leaf.textContent.replace(/−/g, '-');
-    let v = /▼/.test(t) ? -1 : /▲/.test(t) ? 1 : num(t.match(re)[0]);
-    if (v == null) return null;
-    return { leaf, tone: Math.abs(v) < 1e-9 ? 'flat' : (v > 0) === (up === 'good') ? 'good' : 'bad' };
-  };
-  const valueSign = up => card => {
-    const el = card.querySelector('.kpi-value'); if (!el) return null;
-    const v = num(el.textContent); if (v == null) return null;
-    return { leaf: el, tone: Math.abs(v) < 1e-9 ? 'flat' : (v > 0) === (up === 'good') ? 'good' : 'bad' };
-  };
-  const ofBase = card => {
-    const leaf = leaves(card).find(e => /% of baseload/.test(e.textContent)); if (!leaf) return null;
-    const v = num(leaf.textContent); return v == null ? null : { leaf, tone: v >= 100 ? 'good' : 'bad' };
-  };
-  const temp = card => {
-    const leaf = leaves(card).find(e => /°C vs/.test(e.textContent)); if (!leaf) return null;
-    const v = num(leaf.textContent); return v == null ? null : { leaf, tone: Math.abs(v) < 0.05 ? 'flat' : v < 0 ? 'cold' : 'warm' };
-  };
-  function leaves(card) { return [...card.querySelectorAll('*')].filter(e => !e.children.length && e.textContent.trim()); }
-
-  // [label pattern, rule]
-  const RULES = [
-    [/gas storage/i, sign(/[+-]?\d+(?:[.,]\d+)? pts vs/, 'good')],
-    [/% ?renewable|avg %ren/i, sign(/[▲▼][^v]*vs/, 'good')],
-    [/vs panel avg/i, valueSign('good')],
-    [/yoy demand/i, valueSign('bad')],
-    [/^go .*cal|delta wow/i, sign(/[+-]\d+(?:[.,]\d+)?\s*(?:€|vs last week|vs semaine précédente)/, 'bad')],
-    [/^vs last year$/i, valueSign('good')],
-    [/vs 5-year same date/i, valueSign('bad')],
-    [/(solar|wind) capture/i, ofBase],
-    [/c[sd]s base|spark|dark/i, valueSign('good')],
-    [/next 7 days/i, temp],
-    [/fr vs cheapest/i, valueSign('bad')],
-  ];
-  const CLS = { good: 'kpi-up', bad: 'kpi-down', flat: 'kpi-flat', cold: 'kpi-cold', warm: 'kpi-warm' };
-
-  function apply(card) {
-    const lab = card.querySelector('.kpi-label'); if (!lab) return;
-    // rules are written on the English label: a French label is read back in English (js/i18n.js)
-    const en = window.pkEN ? window.pkEN(lab.textContent.trim()) : lab.textContent.trim();
-    const rule = RULES.find(([re]) => re.test(en) || re.test(lab.textContent.trim()));
-    if (!rule) {
-      // no rule for this label: a card left grey by its page but carrying a coloured change (js/eua.js _fuelChg and the
-      // like: red = price up, green = down) takes that colour, so its title follows the change like every tile (note 81)
-      if (card.classList.contains('kpi-flat') && !card.classList.contains('pk-toned')) {
-        const c = [...card.querySelectorAll('.kpi-meta [style*="color"], .kpi-chg [style*="color"]')].map(e => e.getAttribute('style')).join(' ');
-        const bad = /var\(--down\)/.test(c), good = /var\(--up\)/.test(c);
-        if (bad !== good) { card.classList.remove('kpi-flat'); card.classList.add(bad ? 'kpi-down' : 'kpi-up', 'pk-toned'); }
-      }
-      return;
+  const STEADY = 0.5;   // % : below, a change is steady (grey)
+  const num = s => { const m = String(s).replace(/−/g, '-').replace(/(\d)[   ](?=\d{3}\b)/g, '$1').match(/([+-]?\d+(?:[.,]\d+)?)/); return m ? parseFloat(m[1].replace(',', '.')) : null; };
+  function leaves(el) { return [...el.querySelectorAll('*')].filter(e => !e.children.length && e.textContent.trim()); }
+  // the direction of a change written as text: ▲ / ▼ / = or a signed number followed by %, a unit or « vs »
+  const CHANGE = /[▲▼]|^\s*=\s|(^|\s)[+−-]\s?\d[\d\s.,]*\s?(%|pts?\b|€|\$|GW|MW|TWh|h\b|g\b|°C)|[+−-]\s?\d[\d.,]*[^\n]{0,24}\bvs\b/i;
+  function direction(text, base) {
+    const t = String(text).replace(/−/g, '-');
+    const v = num(t.replace(/^[^\d+-]*/, '')), pct = /%/.test(t);
+    let d = /▲/.test(t) ? 1 : /▼/.test(t) ? -1 : v == null ? 0 : Math.sign(v);
+    if (/^\s*=/.test(t)) d = 0;
+    if (d && v != null) {
+      const rel = pct ? Math.abs(v) : base ? Math.abs(v / base * 100) : null;
+      if (rel != null && rel < STEADY) d = 0;
+      if (!pct && !base && Math.abs(v) < 1e-9) d = 0;
     }
-    let r = null;
-    try { r = rule[1](card); } catch (_) {}
-    Object.values(CLS).forEach(c => card.classList.remove(c));
-    card.classList.remove('pk-toned');
-    card.querySelectorAll('.pk-tone').forEach(e => e.classList.remove('pk-tone', 'pk-tone-good', 'pk-tone-bad', 'pk-tone-flat', 'pk-tone-cold', 'pk-tone-warm'));
-    if (!r) return;
-    card.classList.add(CLS[r.tone], 'pk-toned');
-    if (!r.leaf.classList.contains('kpi-value')) r.leaf.classList.add('pk-tone', 'pk-tone-' + r.tone);
+    return d > 0 ? 'rise' : d < 0 ? 'fall' : 'steady';
+  }
+  const CLS = { rise: 'kpi-down', fall: 'kpi-up', steady: 'kpi-flat' };   // --down is red and --up green in the variables
+  const TONES = ['pk-tone', 'pk-tone-rise', 'pk-tone-fall', 'pk-tone-steady'];
+
+  function card(c) {
+    const meta = [...c.querySelectorAll('.kpi-meta, .kpi-chg, .kpi-sub, .kpi-delta')];
+    const leaf = meta.flatMap(m => [m, ...leaves(m)]).find(e => (!e.children.length || e === meta[0]) && CHANGE.test(e.textContent.trim()) && /vs|J-1|D-1|d\/d|veille|semaine|week|an\b|year|▲|▼/i.test(e.textContent));
+    Object.values(CLS).forEach(k => c.classList.remove(k)); c.classList.remove('pk-toned', 'kpi-cold', 'kpi-warm');
+    c.querySelectorAll('.pk-tone').forEach(e => e.classList.remove(...TONES));
+    if (!leaf) { c.classList.add('kpi-flat'); return; }
+    const value = num((c.querySelector('.kpi-value') || {}).textContent || '');
+    const d = direction(leaf.textContent, value);
+    c.classList.add(CLS[d], 'pk-toned');
+    leaf.classList.add('pk-tone', 'pk-tone-' + d);
+  }
+  // an arrow anywhere (tables, tiles, notes): the text that starts with ▲ ▼ takes the colour of its direction
+  function arrows(root) {
+    root.querySelectorAll('td, span, b, i, small, div, p, s, em').forEach(e => {
+      if (e.children.length > 1 || e.closest('.kpi-card, svg, canvas, .chart-container .pk-legend')) return;
+      const t = e.textContent.trim(); if (!/^[▲▼]/.test(t) || t.length > 60) return;
+      const d = direction(t, null);
+      e.classList.remove(...TONES); e.classList.add('pk-tone', 'pk-tone-' + d);
+    });
   }
 
   let timer = null;
-  const run = () => document.querySelectorAll('.kpi-card').forEach(apply);
+  const run = () => { document.querySelectorAll('.kpi-card').forEach(card); const pg = document.querySelector('.page.active') || document.body; arrows(pg); };
   new MutationObserver(muts => {
     const el = m => m.target.nodeType === 3 ? m.target.parentElement : m.target;
-    if (muts.every(m => { const e = el(m); return e && e.closest && e.closest('#pk-search, .chart-container, .ticker, .topbar, #pkd-toast'); })) return;
+    if (muts.every(m => { const e = el(m); return e && e.closest && e.closest('#pk-search, .ticker, .topbar, #pkd-toast'); })) return;
     clearTimeout(timer); timer = setTimeout(run, 150);
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   window.addEventListener('load', () => setTimeout(run, 500));
+  window.PKTone = { direction, run };
 
   const css = document.createElement('style');
   css.textContent = `
-  .kpi-card.pk-toned { border-left-width: 3px !important; border-left-style: solid !important; }
-  .kpi-card.pk-toned.kpi-up { border-left-color: var(--up) !important; } .kpi-card.pk-toned.kpi-down { border-left-color: var(--down) !important; }
+  .kpi-card.pk-toned { border-left-width: 3px !important; border-left-style: solid !important; box-shadow: none !important; }
+  .kpi-card.pk-toned.kpi-down { border-left-color: var(--down) !important; } .kpi-card.pk-toned.kpi-up { border-left-color: var(--up) !important; }
   .kpi-card.pk-toned.kpi-flat { border-left-color: var(--kpi-flat) !important; }
-  .kpi-card.pk-toned.kpi-cold { border-left-color: #7FC8F8 !important; } .kpi-card.pk-toned.kpi-warm { border-left-color: #FBBF24 !important; }
-  .pk-tone-good { color: var(--up) !important; } .pk-tone-bad { color: var(--down) !important; }
-  .pk-tone-cold { color: #7FC8F8 !important; } .pk-tone-warm { color: #FBBF24 !important; }
+  .kpi-card .kpi-value { color: var(--text) !important; } .kpi-card .kpi-value .kpi-unit { color: var(--text3) !important; }
+  .kpi-card .kpi-label { color: var(--text3) !important; }
+  .pk-tone-rise, .pk-tone-rise * { color: var(--down) !important; } .pk-tone-fall, .pk-tone-fall * { color: var(--up) !important; }
+  .pk-tone-steady, .pk-tone-steady * { color: #8D99AE !important; }
   `;
   document.head.appendChild(css);
 })();

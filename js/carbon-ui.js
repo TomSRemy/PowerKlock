@@ -91,10 +91,9 @@
     _carbRows = rows;
 
     tbody.innerHTML = rows.map((r,i) => {
-      const fr = r.code === 'FR';
       const flag = (window.FLAG_MAP && FLAG_MAP[r.code]) || '';
       return `<tr class="zone-row" data-row-idx="${i}" data-zone="${r.code}" style="cursor:pointer" onclick="toggleCarbonRow(${i},event)" title="Click to drill into the hour">
-      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:${fr?'var(--accent)':'var(--tx2)'};text-align:left"><svg class="row-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;opacity:0.45;vertical-align:0;transition:transform 0.15s ease"><polyline points="9 18 15 12 9 6"/></svg>${flag} ${r.code}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--tx2);text-align:left"><svg class="row-chevron" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;opacity:0.45;vertical-align:0;transition:transform 0.15s ease"><polyline points="9 18 15 12 9 6"/></svg>${flag} ${r.code}</td>
       <td style="font-size:11px;color:var(--tx2);text-align:left">${(typeof ZONE_META !== "undefined" && ZONE_META[r.code] && ZONE_META[r.code].country) || r.name}</td>
       <td style="font-family:'JetBrains Mono',monospace;font-weight:700;color:${cColor(r.ci)};text-align:right">${r.ci.toFixed(0)}</td>
       <td style="font-family:'JetBrains Mono',monospace;color:var(--tx2);text-align:right">${r.pi.toFixed(0)}</td>
