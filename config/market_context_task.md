@@ -24,6 +24,15 @@ and 22:00 Paris, so at 05:47 the latest close is normally yesterday's (on Monday
 and give the day in the text (« à la clôture d'hier », « à la clôture de vendredi »). When the source had not published it
 by 22:00, the latest close is older: still use it, with its day, and never report it as a missing figure.
 
+## A web search just before writing, every morning (the owner, 1 Dec. 2026)
+Never skipped, even when the site's news look complete: after reading the files and just before writing the text, run
+at least these searches (standard mode, the last 24 hours, extended mode when a result is thin or dated):
+1. « European gas prices TTF » and « prix électricité France » for what moved the markets yesterday and overnight;
+2. the geopolitics that move gas, oil or power (Hormuz, Red Sea, Russia and Ukraine, Norway, LNG, sanctions);
+3. French power news of the day: EDF's fleet and outages, RTE, the CRE, the government.
+Use only facts dated and given by two reputable outlets; the figures stay the site's. In the final message, list the
+searches run and what they added to the text (or « rien de nouveau »).
+
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks
 were in the Expert view, from the e-mailed market notes, but in none of the site's news). Search the web every morning:
