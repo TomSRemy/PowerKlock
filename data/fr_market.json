@@ -1,9 +1,9 @@
 {
- "lastUpdate": "2026-12-01T10:01:18.256242+00:00",
+ "lastUpdate": "2026-12-01T12:54:52.794712+00:00",
  "spot": {
-  "value": 229.64,
+  "value": 251.24,
   "unit": "EUR/MWh",
-  "date": "2026-11-30"
+  "date": "2026-12-01"
  },
  "forwardCurve": [
   {
@@ -124,11 +124,11 @@
  "nuclearCapacityDate": null,
  "generationMix": {
   "gas": 6.39,
-  "wind": null,
-  "solar": null,
+  "wind": 4.81,
+  "solar": 1.71,
   "nuclear": 46.48,
   "hydro": 4.29,
-  "other": null
+  "other": 2.6
  },
  "generationMixDate": "2026-11-30",
  "marketInsightsTone": {
@@ -141,9 +141,9 @@
    "label": "France",
    "currency": "EUR",
    "spot": {
-    "value": 229.64,
+    "value": 251.24,
     "unit": "EUR/MWh",
-    "date": "2026-11-30"
+    "date": "2026-12-01"
    },
    "forwardCurve": [
     {
@@ -264,11 +264,11 @@
    "nuclearCapacityDate": null,
    "generationMix": {
     "gas": 6.39,
-    "wind": null,
-    "solar": null,
+    "wind": 4.81,
+    "solar": 1.71,
     "nuclear": 46.48,
     "hydro": 4.29,
-    "other": null
+    "other": 2.6
    },
    "generationMixDate": "2026-11-30"
   },
@@ -276,9 +276,9 @@
    "label": "United Kingdom",
    "currency": "GBP",
    "spot": {
-    "value": 171.65,
+    "value": 198.78,
     "unit": "GBP/MWh",
-    "date": "2026-11-30"
+    "date": "2026-12-01"
    },
    "forwardCurve": [
     {
@@ -410,9 +410,9 @@
    "label": "Germany",
    "currency": "EUR",
    "spot": {
-    "value": 217.59,
+    "value": 237.84,
     "unit": "EUR/MWh",
-    "date": "2026-11-30"
+    "date": "2026-12-01"
    },
    "forwardCurve": [
     {
@@ -544,9 +544,9 @@
    "label": "Netherlands",
    "currency": "EUR",
    "spot": {
-    "value": 202.04,
+    "value": 230.33,
     "unit": "EUR/MWh",
-    "date": "2026-11-30"
+    "date": "2026-12-01"
    },
    "forwardCurve": [
     {
@@ -664,14 +664,14 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": null,
-    "wind": null,
-    "solar": null,
-    "nuclear": null,
-    "coal": null,
-    "other": null
+    "gas": 7.66,
+    "wind": 3.53,
+    "solar": 0.33,
+    "nuclear": 0.48,
+    "coal": 3.21,
+    "other": 0.24
    },
-   "generationMixDate": null
+   "generationMixDate": "2026-11-30"
   }
  }
 }

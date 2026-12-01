@@ -23,11 +23,11 @@
    },
    "generationMix": {
     "gas": 6.39,
-    "wind": null,
-    "solar": null,
+    "wind": 4.81,
+    "solar": 1.71,
     "nuclear": 46.48,
     "hydro": 4.29,
-    "other": null
+    "other": 2.6
    }
   },
   "UK": {
@@ -94,6 +94,14 @@
     "Y+1": 144.05,
     "Y+2": 99.85,
     "Y+3": 86.75
+   },
+   "generationMix": {
+    "gas": 7.66,
+    "wind": 3.53,
+    "solar": 0.33,
+    "nuclear": 0.48,
+    "coal": 3.21,
+    "other": 0.24
    }
   }
  }
