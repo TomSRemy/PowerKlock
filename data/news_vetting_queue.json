@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-01T16:40:57+00:00",
+ "updated": "2026-12-01T17:41:00+00:00",
  "outlets": [
-  {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
-   "n": 2,
-   "first_seen": "2026-12-01"
-  },
   {
    "outlet": "100 transitions",
    "site": "100-transitions.fr",
@@ -14,8 +8,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "ad-hoc-news.de",
-   "site": "ad-hoc-news.de",
+   "outlet": "Abcmoteur",
+   "site": "abcmoteur.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -32,8 +26,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "albania daily news",
+   "site": "albaniandailynews.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Bioenergy Insight Magazine",
    "site": "bioenergy-news.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "bloomingbit",
+   "site": "en.bloomingbit.io",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Boursenews",
+   "site": "boursenews.ma",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -44,20 +56,38 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Coordination Rurale",
    "site": "coordinationrurale.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Idéal Investisseur",
-   "site": "ideal-investisseur.fr",
+   "outlet": "Dealroom",
+   "site": "app.dealroom.co",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
+   "outlet": "extraETF",
+   "site": "extraetf.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Inside Politic",
+   "site": "insidepolitic.co.za",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "L'Alsace",
+   "site": "lalsace.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -74,32 +104,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Le Mag IT",
-   "site": "lemagit.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Mediaterranee.com",
    "site": "mediaterranee.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
+   "outlet": "NBC News",
+   "site": "nbcnews.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "Nepalnews.com",
+   "site": "english.nepalnews.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -110,8 +128,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "openPR.com",
+   "site": "openpr.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Operativ Məlumat Mərkəzi",
+   "site": "operativmm.az",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Portail de l'IE",
    "site": "portail-ie.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Renewable Watch",
+   "site": "renewablewatch.in",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -122,14 +158,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "The Economic Times",
-   "site": "m.economictimes.com",
+   "outlet": "Réussir",
+   "site": "reussir.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -146,6 +176,12 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Urban Acres",
+   "site": "urbanacres.in",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Vietnam Briefing",
    "site": "vietnam-briefing.com",
    "n": 1,
@@ -158,8 +194,20 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "www.bevolt.com",
+   "site": "bevolt.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "XTB.com",
    "site": "xtb.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "БНР Новини",
+   "site": "bnrnews.bg",
    "n": 1,
    "first_seen": "2026-12-01"
   }
