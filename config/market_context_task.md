@@ -5,6 +5,18 @@ before the newsletter (07:00). The owner asked for it on 25 Nov. 2026: the free 
 wrong causes. It is « Le point du matin » of the newsletter: `daily` for 7 O'Klock, `weekly` for PowerBrunch on Monday
 (scripts/news_letter.py › claude_brief). The Expert view (data/market_digest.json) is not touched: the owner likes it as it is.
 
+## First: update the site's prices (the owner, 1 Dec. 2026)
+Before reading any file, start the price collection and wait for it, so the text uses the latest closes (the CO₂ and
+Brent closes of the evening often arrive overnight):
+```
+gh api -X POST repos/TomSRemy/PowerKlock/actions/workflows/fetch_fr_market.yml/dispatches -f ref=main
+sleep 10; id=$(gh api "repos/TomSRemy/PowerKlock/actions/workflows/fetch_fr_market.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
+until s=$(gh api repos/TomSRemy/PowerKlock/actions/runs/$id --jq '.status'); [ "$s" = completed ]; do sleep 15; done
+git fetch origin main && git checkout -B main origin/main
+```
+It takes about three minutes. If it fails or runs beyond 10 minutes, carry on with the files as they are and say it in
+the final message.
+
 ## What to read (branch `main` of TomSRemy/PowerKlock)
 - `data/newsletter_brief.json`: yesterday's text (do not repeat it).
 - `data/market_digest.json`: the site's market context and week-ahead calls (a source among others; check it against the figures).
