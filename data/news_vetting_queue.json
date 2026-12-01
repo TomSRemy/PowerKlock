@@ -1,21 +1,9 @@
 {
- "updated": "2026-12-01T10:41:03+00:00",
+ "updated": "2026-12-01T11:41:05+00:00",
  "outlets": [
   {
-   "outlet": "A News",
-   "site": "anews.com.tr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "ad-hoc-news.de",
-   "site": "ad-hoc-news.de",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "BigGo Finance",
-   "site": "finance.biggo.com",
+   "outlet": "100 transitions",
+   "site": "100-transitions.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -38,12 +26,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "CemNet.com",
-   "site": "cemnet.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "CMB News",
    "site": "commodity-board.com",
    "n": 1,
@@ -62,20 +44,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Foro3D",
-   "site": "foro3d.com",
+   "outlet": "Idéal Investisseur",
+   "site": "ideal-investisseur.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Israel Hayom",
-   "site": "israelhayom.com",
+   "outlet": "Investify",
+   "site": "investify.pk",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -86,20 +68,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Le Journal des Français",
-   "site": "lejdf.fr",
+   "outlet": "La Gazette des Communes",
+   "site": "lagazettedescommunes.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Le Messager",
-   "site": "lemessager.fr",
+   "outlet": "Le Mag IT",
+   "site": "lemagit.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -110,14 +92,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Norway.mw",
+   "site": "norway.mw",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Portail de l'IE",
    "site": "portail-ie.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "SpaceX France",
-   "site": "spacexfrance.com",
+   "outlet": "Reporteri.net",
+   "site": "reporteri.net",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "stephanelarue.com",
+   "site": "stephanelarue.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -128,8 +122,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
+   "outlet": "Urban Acres",
+   "site": "urbanacres.in",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Vietnam Briefing",
+   "site": "vietnam-briefing.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -140,8 +140,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "www.norway.mw",
-   "site": "norway.mw",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "富途牛牛",
+   "site": "news.futunn.com",
    "n": 1,
    "first_seen": "2026-12-01"
   }
