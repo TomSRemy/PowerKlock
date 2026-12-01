@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-01T07:41:00+00:00",
+ "updated": "2026-12-01T08:40:55+00:00",
  "outlets": [
   {
-   "outlet": "arabcanadanews.ca",
-   "site": "arabcanadanews.ca",
+   "outlet": "BigGo Finance",
+   "site": "finance.biggo.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Bioenergy Insight Magazine",
+   "site": "bioenergy-news.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -20,8 +26,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "CemNet.com",
-   "site": "cemnet.com",
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -38,26 +44,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Finimize",
+   "site": "finimize.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Foro3D",
+   "site": "foro3d.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "globaloilshock.com",
    "site": "globaloilshock.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Israel Hayom",
-   "site": "israelhayom.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "L'Auto-Journal",
    "site": "autojournal.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Le Mag IT",
-   "site": "lemagit.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -74,14 +80,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Nepalnews.com",
-   "site": "english.nepalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "Natural Gas Intelligence",
+   "site": "naturalgasintel.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -92,8 +92,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Renewable Energy Industry",
-   "site": "renewable-energy-industry.com",
+   "outlet": "SpaceX France",
+   "site": "spacexfrance.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -104,14 +104,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "urbanacres.in",
-   "site": "urbanacres.in",
+   "outlet": "tovima.com",
+   "site": "tovima.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -124,6 +118,12 @@
   {
    "outlet": "www.norway.mw",
    "site": "norway.mw",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-01"
   }
