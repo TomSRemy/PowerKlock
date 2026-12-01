@@ -1,6 +1,6 @@
 {
- "date": "2026-12-01",
- "updated": "2026-12-01T06:00:58+00:00",
+ "date": "2026-12-02",
+ "updated": "2026-12-01T23:06:19+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -10,32 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 229.63,
+   "value": 251.24,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": -11.76,
-   "pct": -4.9,
-   "d": "2026-12-01",
-   "ref_d": "2026-11-30"
+   "chg": 21.61,
+   "pct": 9.4,
+   "d": "2026-12-02",
+   "ref_d": "2026-12-01"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 22.03,
+   "value": 23.89,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": -9.08,
+   "chg": 1.87,
    "pct": null,
-   "d": "2026-12-01",
-   "ref_d": "2026-11-30"
+   "d": "2026-12-02",
+   "ref_d": "2026-12-01"
   },
   {
    "label": [
@@ -50,40 +50,40 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-12-01",
-   "ref_d": "2026-11-30"
+   "d": "2026-12-02",
+   "ref_d": "2026-12-01"
   },
   {
    "label": [
     "Cal 27 France",
     "Cal 27 France"
    ],
-   "value": 114.97,
+   "value": 117.42,
    "unit": "€/MWh",
    "page": "markets/forwards",
    "src": "EEX",
    "show": "pct",
    "hours": false,
-   "chg": -1.23,
-   "pct": -1.1,
-   "d": "2026-11-27",
-   "ref_d": "2026-11-26"
+   "chg": 0.08,
+   "pct": 0.1,
+   "d": "2026-12-01",
+   "ref_d": "2026-11-30"
   },
   {
    "label": [
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 82.67,
+   "value": 82.27,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": 0.0,
-   "pct": 0.0,
-   "d": "2026-11-29",
-   "ref_d": "2026-11-28"
+   "chg": -2.29,
+   "pct": -2.7,
+   "d": "2026-12-01",
+   "ref_d": "2026-11-30"
   },
   {
    "label": [
@@ -103,141 +103,132 @@
   }
  ],
  "official": [],
- "pubs": [
+ "pubs": [],
+ "cons": [
   {
-   "title": "Debt financing for CDR expands, industry still reliant on carbon credit sales for repayment",
-   "link": "https://carbon-pulse.com/576793/",
-   "source": "Carbon Pulse",
-   "date": "2026-11-30T21:47:10+00:00",
-   "tags": [
-    "carbon",
-    "deal",
-    "report"
-   ]
+   "title": "Projet d’arrêté portant modification des bonifications associées aux fiches d’opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-modification-des-a3490.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-05",
+   "opened": "2026-11-13",
+   "theme": "cee"
+  },
+  {
+   "title": "Projet d’arrêté portant création du programme « Maison électrique » dans le cadre du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3503.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-16",
+   "opened": "2026-11-25",
+   "theme": "cee"
+  },
+  {
+   "title": "Projet d’arrêté modifiant les critères d’éligibilité de la bonification associée de la fiche d’opération standardisée TRA-EQ-130",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-modifiant-les-criteres-d-a3513.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-21",
+   "opened": "2026-11-30",
+   "theme": "cee"
+  },
+  {
+   "title": "Projet d’arrêté portant création du programme « Prêt électrification TPE-PME » dans le cadre du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-pret-a3515.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-22",
+   "opened": "2026-12-01",
+   "theme": "cee"
+  },
+  {
+   "title": "Projet de décret modifiant le décret n° 2026-413 du 29 mai 2026 relatif à l’instruction des demandes d’agrément de modèles de pompes à chaleur en matière de qualité et de résilience industrielle et deux projets d’arrêtés",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-de-decret-modifiant-le-decret-no-2026-413-a3514.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-22",
+   "opened": "2026-12-01",
+   "theme": "other"
   }
  ],
- "cons": [],
- "agenda": [
-  {
-   "date": "2026-12-01",
-   "title": [
-    "Arrêt aux prix négatifs dès 5 MW",
-    "Curtailment at negative prices from 5 MW"
-   ],
-   "text": [
-    "Solaire et éolien terrestre sous obligation d’achat ou complément de rémunération (avant : 10 MW).",
-    "Solar and onshore wind under feed-in tariff or contract for difference (before: 10 MW)."
-   ],
-   "kind": "reg"
-  }
- ],
+ "agenda": [],
  "post": null,
  "posts": [],
  "digest": {
   "weekly": false,
-  "items": [
-   {
-    "text": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire : les producteurs d'électricité nucléaire verront leur rentabilité inchangée.",
-    "text_en": "The CRE proposes a second year without redistribution of nuclear revenues: nuclear electricity producers will see their profitability unchanged.",
-    "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
-    "sources": [
-     "Contexte"
-    ]
-   },
-   {
-    "text": "L'IPVF ouvre la première ligne pilote de modules solaires tandem en Europe : les producteurs d'énergie solaire pourraient améliorer leur efficacité.",
-    "text_en": "IPVF opens Europe's first perovskite-silicon tandem module pilot line: solar energy producers could improve their efficiency.",
-    "title": "IPVF inaugurates Europe’s first 4T perovskite-silicon tandem module pilot line",
-    "link": "https://www.pv-tech.org/pvf-europe-first-4t-perovskite-silicon-tandem-module-pilot-line/",
-    "sources": [
-     "PV Tech"
-    ]
-   },
-   {
-    "text": "La France franchit le cap des 16,5 TWh de capacités installées : les producteurs d'énergie renouvelable pourraient bénéficier d'une augmentation de la demande.",
-    "text_en": "France exceeds 16.5 TWh of installed capacity: renewable energy producers could benefit from an increase in demand.",
-    "title": "La France franchit le cap des 16,5 TWh de capacités installées, les nouveaux projets repartent à la hausse",
-    "link": "https://www.gazdaujourdhui.fr/la-france-franchit-le-cap-des-165-twh-de-capacites-installees-les-nouveaux-projets-repartent-a-la-hausse/",
-    "sources": [
-     "Gaz d'aujourd'hui"
-    ]
-   }
-  ]
+  "items": []
  },
  "top": [
   {
-   "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-   "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
+   "title": "Fabien Roussel mise sur le nucléaire pour réindustrialiser la France",
+   "link": "https://wattselse.com/veille/article/4766/fabien-roussel-mise-sur-le-nucleaire-pour-reindustrialiser-la-france",
    "source": "Watts Else",
-   "date": "2026-11-30T13:00:00+00:00",
+   "date": "2026-12-01T14:22:36+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
-    "regulation",
-    "renewables"
+    "regulation"
    ]
   },
   {
-   "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
-   "source": "Contexte",
-   "date": "2026-11-30T11:43:48+00:00",
+   "title": "France Nucléaire cède Masci",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
+   "source": "Les Echos",
+   "date": "2026-12-01T15:40:20+00:00",
    "n": 1,
    "tags": [
-    "regulation",
+    "fr",
+    "power",
     "watch",
-    "markets",
-    "power"
+    "deal"
    ]
   },
   {
-   "title": "EDF OA – Démo de l’espace producteur",
-   "link": "https://www.enerplan.asso.fr/edf-oa-demo-de-lespace-producteur/",
-   "source": "Enerplan",
-   "date": "2026-11-30T17:23:49+00:00",
+   "title": "EDF Commerce Ouest change de directeur avec l’arrivée d’Olivier Meyrueis",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZ0Y0N053aThKaVMyYl9FNE1fWFlLOXAxbzQ0dllDNExyaXA1a2hyc2NRWDNsT1Q0Wmp4RW5mZ1RJLXFLcjdrVUstRUpLTzBIQ2M0MzVDLVlqekpoMno2dE9UZS12QXBRbEZETVo0YkVLYVoxUXR6b1ZhbktBTnpLZ2dvek9rODhIMVpKalhnUWNEZjY5eDMwMHpUZnZpMlVHdmN2Mkc1SlhnVWhkNzRDamJMamhCa0tEUVBaVXowaFJRUkdu?oc=5",
+   "source": "Le Journal des Entreprises",
+   "date": "2026-12-01T06:09:47+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "regulation",
-    "power",
-    "assoc"
-   ]
-  },
-  {
-   "title": "IPVF inaugurates Europe’s first 4T perovskite-silicon tandem module pilot line",
-   "link": "https://www.pv-tech.org/pvf-europe-first-4t-perovskite-silicon-tandem-module-pilot-line/",
-   "source": "PV Tech",
-   "date": "2026-11-30T12:00:36+00:00",
-   "n": 1,
-   "tags": [
     "power",
     "build",
-    "renewables"
+    "watch"
    ]
   },
   {
-   "title": "La France franchit le cap des 16,5 TWh de capacités installées, les nouveaux projets repartent à la hausse",
-   "link": "https://www.gazdaujourdhui.fr/la-france-franchit-le-cap-des-165-twh-de-capacites-installees-les-nouveaux-projets-repartent-a-la-hausse/",
-   "source": "Gaz d'aujourd'hui",
-   "date": "2026-11-30T13:22:00+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "gas"
-   ]
-  },
-  {
-   "title": "Un an après le sévère avis défavorable du commissaire-enquêteur : comment RTE va relancer en 2027 le dossier à 30 M€ du poste source dans les Corbières",
-   "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxONnNLZmlCOUxhUEM1UlloamJFWEhxekJodThGX1kxekxKZ0JPV1hwWThERWwzaTRTNEg3bC1aeGJ0NXFMZEVoRnY4cGJ5Rjk3ZC1NZzJlOWlGN3ZrTVdwRWkwWnd6eVgwNnBjV1ZHSnJ4Z1JRajNIMDVidFJfOWM2Q0thZ3JpN2l0bllBRldQT3NGWWV6cnkwcXJKU05aQmgwUFFTb3NFUHRlNDlHMklpTGdNc1NzQnJnUUU3X3JPV3ZJcy1laE84Mk9keW5CSWhJVFk2TWNJT1MyaWM5ZExEUzhwa1JNOGdfX3gwOW84aGpfdkozb3hSSXgwWHMxS28yS1hzUXduUDlxRTRJNXEwYVJzdlNZYmVlTU5ZVVNB?oc=5",
-   "source": "L'Indépendant",
-   "date": "2026-11-30T08:30:00+00:00",
+   "title": "Agrivoltaïsme : GLHD supprime une partie de ses effectifs",
+   "link": "https://www.greenunivers.com/2026/12/agrivoltaisme-glhd-supprime-une-partie-de-ses-effectifs-440229/",
+   "source": "GreenUnivers",
+   "date": "2026-12-01T11:19:14+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
-    "watch"
+    "renewables"
+   ]
+  },
+  {
+   "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
+   "link": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
+   "source": "pv magazine",
+   "date": "2026-12-01T15:30:00+00:00",
+   "n": 2,
+   "tags": [
+    "power",
+    "deal",
+    "gas",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
+   "source": "pv magazine France",
+   "date": "2026-12-01T07:30:00+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
+    "fr",
+    "watch",
+    "support",
+    "power"
    ]
   }
  ],
@@ -263,41 +254,127 @@
     "agenda",
     "post"
    ],
-   "headline": "Prix de l'électricité et autoconsommation en débat",
-   "headline_en": "Electricity prices and self-consumption under discussion",
+   "headline": "Négawatt présente un scénario énergétique 100% renouvelable",
+   "headline_en": "Négawatt presents a 100% renewable energy scenario",
    "stories": [
     {
-     "id": "ywelbslvpafvfmln5wu5ioc5",
-     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
      "tags": [
-      "regulation",
-      "watch",
-      "markets",
+      "fr",
       "power",
-      "fr"
+      "renewables",
+      "regulation",
+      "assoc"
      ],
-     "section": "regulation",
      "sources": [
-      "Contexte"
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
      ],
-     "free": [
-      {
-       "source": "Revue économique de France",
-       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPaVpvejdRWXBra0dxdG1WaHk3aVhFRzRRRzNIMmthMHk4SDd5U1hNSy1peFNGclpwYkl0anI0dHh0QnZpTnJzTzlGU0t1S3lIb090eno0ZnFyeFkxM3RFSGd1STRpRHBhNTA3anA2YUEzYUgyVWdaYW1aMTlQZUZUMjVyQU5TTTRCY3QtNkJOc1B3empOQWRtZUdhblIxNWd0MVM5R1pQYXpTSEphVHNxQ2FuM1lHOUJ4eEp1UGJLZWxVSXQtR0lMWWk2RFhOSGVzanNKaXVPMA?oc=5"
-      }
-     ],
+     "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire au titre du versement nucléaire universel.",
-     "what_en": "The CRE proposes a second year without redistributing nuclear revenues under the universal nuclear payment.",
+     "what": "L'association présente, tous les cinq ans, des trajectoires énergétiques visant la neutralité carbone. Ce nouveau scénario table sur un mix 100 % renouvelable en 2050, qui bénéficie au plus grand nombre et réduit les fractures.",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "arretdescontratssolaires",
-     "title": "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-     "link": "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
+     "id": "furjvmwxnxsle4x3zvvu8oc5",
+     "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "support",
+      "power"
+     ],
+     "sources": [
+      "pv magazine France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un contrat à long terme pour l'achat d'électricité",
+     "what_en": "A long-term contract for electricity purchase",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "support",
+      "renewables"
+     ],
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le mouvement déplace la valorisation du surplus solaire en amont, au moment du devis, alors que les mécanismes de soutien se réduisent et que les prix de marché peuvent devenir négatifs ; cela peut transformer l’agrégation en option…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "iquechangementclimatique",
+     "title": "L’adaptation du système électrique au changement climatique",
+     "link": "https://ufe-electricite.fr/adaptation-systeme-electrique-changement-climatique/",
+     "tags": [
+      "fr",
+      "power",
+      "assoc",
+      "gas"
+     ],
+     "sources": [
+      "UFE"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Introduction Alors que la réduction des émissions de gaz à effet serre a longtemps constitué le fil conducteur des politiques publiques mises en place ces dernières années pour limiter le changement climatique et ses effets, adapter…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tialguyanais201649202612",
+     "title": "TotalEnergies : Saft fournira à Eiffage Energie Systèmes 8 batteries destinées au Centre spatial guyanais",
+     "link": "https://www.enerzine.com/saft-fournira-40-mwh-de-stockage-au-centre-spatial-guyanais/201649-2026-12",
+     "tags": [
+      "fr",
+      "markets",
+      "power",
+      "watch",
+      "renewables"
+     ],
+     "sources": [
+      "Enerzine",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des batteries pour le stockage d'énergie",
+     "what_en": "Batteries for energy storage",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "haleursolaireestbienvenu",
+     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
+     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
      "tags": [
       "fr",
       "regulation",
@@ -305,104 +382,57 @@
       "assoc",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Enerplan",
-      "SER"
+      "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire écrit au Premier ministre contre l'arrêt des anciens contrats d'achat solaires.",
-     "what_en": "The solar industry writes to the Prime Minister against ending old solar feed-in contracts.",
+     "what": "The post Le plan d’action national pour la chaleur solaire est bienvenu appeared first on Enerplan .",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "certitudesfiscales440168",
-     "title": "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-     "link": "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
+     "id": "pdtxfqm3jwltbomdd4qxmoc5",
+     "title": "Quel est le meilleur fournisseur d'énergie en 2026 ? Comparatif complet électricité et gaz",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0VKUzJqdjRXX3lJZXRLVlZwZ3dTMUVYbjJKX19VMDNSYUtPaUdHcUJUWnBEN29zZTY1TGhvUldxaE9qX2hYNWpGR3M2d0ZQRzNkd1NXcW55dXVEcW1qcnBBYWJCei00ck5WV0lDYVJTWEdqNUxEdW9yWGo1enM3dFlud0xoVW9tdzVXTUxxLXkzUWEtd0gxYnNwUWZKYWpNQlFLS0g5Qk44dGhWaThTWlJkYVpDTXFQM3JWLTBOMDd4QXM?oc=5",
      "tags": [
       "fr",
-      "power",
-      "regulation",
-      "renewables"
+      "markets",
+      "watch",
+      "gas",
+      "power"
      ],
-     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "Capital.fr"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a voté la suppression de l'exonération d'accise sur l'électricité autoconsommée, alors que l'autoconsommation collective continue de croître.",
-     "what_en": "The Senate voted to end the excise exemption on self-consumed power, while collective self-consumption keeps growing.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "r6uwn0wm0tyjvrrjboaveoc5",
-     "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
+     "id": "m1id2riqkjrmfgyyvlktqoc5",
+     "title": "Which electricity startups survived, and why? What five years of evidence suggest for markets and regulation",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZHY0cXJ0MkRoODdzYUdfSWlLc2RNUGFSUlVTMXQySkRMOWpnOGl2elV0SjRKOTVmVnUtaTh5d0ZnU0VRTTdJNURqOTJULV9ZRTh5LU02d1pzaElER2RES2pSLURuU3k5U0hTRHd5TWExZHItV0UxSHhxWWgxNExLQm9ZcFNqNEJFZEtPbVlkdVN4Mkc4MHdiYWU3WWRoRFRaX3I0Ym1Id2RIQkJrMFgyYVlKTQ?oc=5",
      "tags": [
       "gas",
       "power",
       "regulation",
       "watch"
      ],
-     "section": "markets",
      "sources": [
       "Oxford Institute for Energy Studies"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Perspectives gazières pour l'hiver 2026-2027 : incertitude sur le GNL et stockages européens plus bas que d'habitude.",
-     "what_en": "Gas winter outlook 2026-27: LNG uncertainty and lower-than-usual European storage.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "syufqmufim2k1cdvvegxeoc5",
-     "title": "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le deuxième train de liquéfaction de Golden Pass LNG, au Texas, prend du retard.",
-     "what_en": "The second train of Golden Pass LNG in Texas misses its completion target.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "gnepasselabarredes100twh",
-     "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-     "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La production solaire allemande dépasse 100 TWh sur l'année, au-dessus du lignite et du charbon réunis (90,2 TWh).",
-     "what_en": "German solar output passes 100 TWh this year, above lignite and coal combined (90.2 TWh).",
+     "what": "Étude sur les startups d'électricité qui ont survécu",
+     "what_en": "Study on electricity startups that survived",
      "for_you": null,
      "for_you_en": null
     }
@@ -430,151 +460,10 @@
     "markets",
     "post"
    ],
-   "headline": "La CRE propose une deuxième année sans redistribution",
-   "headline_en": "CRE proposes second year without redistribution",
-   "stories": [
-    {
-     "id": "ywelbslvpafvfmln5wu5ioc5",
-     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
-     "tags": [
-      "regulation",
-      "watch",
-      "markets",
-      "power",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Contexte"
-     ],
-     "free": [
-      {
-       "source": "Revue économique de France",
-       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPaVpvejdRWXBra0dxdG1WaHk3aVhFRzRRRzNIMmthMHk4SDd5U1hNSy1peFNGclpwYkl0anI0dHh0QnZpTnJzTzlGU0t1S3lIb090eno0ZnFyeFkxM3RFSGd1STRpRHBhNTA3anA2YUEzYUgyVWdaYW1aMTlQZUZUMjVyQU5TTTRCY3QtNkJOc1B3empOQWRtZUdhblIxNWd0MVM5R1pQYXpTSEphVHNxQ2FuM1lHOUJ4eEp1UGJLZWxVSXQtR0lMWWk2RFhOSGVzanNKaXVPMA?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire au titre du versement nucléaire universel.",
-     "what_en": "The CRE proposes a second year without redistributing nuclear revenues under the universal nuclear payment.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "arretdescontratssolaires",
-     "title": "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-     "link": "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Enerplan",
-      "SER"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La filière solaire écrit au Premier ministre contre l'arrêt des anciens contrats d'achat solaires.",
-     "what_en": "The solar industry writes to the Prime Minister against ending old solar feed-in contracts.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "certitudesfiscales440168",
-     "title": "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-     "link": "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Sénat a voté la suppression de l'exonération d'accise sur l'électricité autoconsommée, alors que l'autoconsommation collective continue de croître.",
-     "what_en": "The Senate voted to end the excise exemption on self-consumed power, while collective self-consumption keeps growing.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "r6uwn0wm0tyjvrrjboaveoc5",
-     "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
-     "tags": [
-      "gas",
-      "power",
-      "regulation",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Oxford Institute for Energy Studies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Perspectives gazières pour l'hiver 2026-2027 : incertitude sur le GNL et stockages européens plus bas que d'habitude.",
-     "what_en": "Gas winter outlook 2026-27: LNG uncertainty and lower-than-usual European storage.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "syufqmufim2k1cdvvegxeoc5",
-     "title": "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le deuxième train de liquéfaction de Golden Pass LNG, au Texas, prend du retard.",
-     "what_en": "The second train of Golden Pass LNG in Texas misses its completion target.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "gnepasselabarredes100twh",
-     "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-     "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La production solaire allemande dépasse 100 TWh sur l'année, au-dessus du lignite et du charbon réunis (90,2 TWh).",
-     "what_en": "German solar output passes 100 TWh this year, above lignite and coal combined (90.2 TWh).",
-     "for_you": null,
-     "for_you_en": null
-    }
-   ],
-   "ai": true
+   "headline": null,
+   "headline_en": null,
+   "stories": [],
+   "ai": false
   },
   "supplier": {
    "hero_chart": null,
@@ -597,41 +486,139 @@
     "agenda",
     "post"
    ],
-   "headline": "Actualités énergétiques en France",
-   "headline_en": "French energy news",
+   "headline": "Elmy propose une offre d'agrégation pour valoriser le surplus solaire",
+   "headline_en": "Elmy offers an aggregation offer to valorize solar surplus",
    "stories": [
     {
-     "id": "ywelbslvpafvfmln5wu5ioc5",
-     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
      "tags": [
-      "regulation",
-      "watch",
-      "markets",
+      "fr",
       "power",
-      "fr"
+      "regulation",
+      "support",
+      "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Contexte"
+      "Watts Else"
      ],
-     "free": [
-      {
-       "source": "Revue économique de France",
-       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPaVpvejdRWXBra0dxdG1WaHk3aVhFRzRRRzNIMmthMHk4SDd5U1hNSy1peFNGclpwYkl0anI0dHh0QnZpTnJzTzlGU0t1S3lIb090eno0ZnFyeFkxM3RFSGd1STRpRHBhNTA3anA2YUEzYUgyVWdaYW1aMTlQZUZUMjVyQU5TTTRCY3QtNkJOc1B3empOQWRtZUdhblIxNWd0MVM5R1pQYXpTSEphVHNxQ2FuM1lHOUJ4eEp1UGJLZWxVSXQtR0lMWWk2RFhOSGVzanNKaXVPMA?oc=5"
-      }
-     ],
+     "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire au titre du versement nucléaire universel.",
-     "what_en": "The CRE proposes a second year without redistributing nuclear revenues under the universal nuclear payment.",
+     "what": "Le mouvement déplace la valorisation du surplus solaire en amont, au moment du devis, alors que les mécanismes de soutien se réduisent et que les prix de marché peuvent devenir négatifs ; cela peut transformer l’agrégation en option…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "arretdescontratssolaires",
-     "title": "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-     "link": "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "tags": [
+      "fr",
+      "power",
+      "renewables",
+      "regulation",
+      "assoc"
+     ],
+     "sources": [
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Négawatt présente un scénario énergétique avec un mix 100% renouvelable en 2050",
+     "what_en": "Négawatt presents an energy scenario with 100% renewable mix by 2050",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rtiedeseseffectifs440229",
+     "title": "Agrivoltaïsme : GLHD supprime une partie de ses effectifs",
+     "link": "https://www.greenunivers.com/2026/12/agrivoltaisme-glhd-supprime-une-partie-de-ses-effectifs-440229/",
+     "tags": [
+      "fr",
+      "power",
+      "renewables"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Exclusif — Le développeur agrivoltaïque détenu à 50% par EDF Power Solutions a annoncé ce matin à sa quarantaine d’employés qu’une partie d’entre eux allait être licenciée. La L’article Agrivoltaïsme : GLHD supprime une partie de ses…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "danslindustrieelectrique",
+     "title": "OPINION. « Les bons et les mauvais côtés des contrats sur différence dans l'industrie électrique »",
+     "link": "https://www.latribune.fr/article/idees/2907261997002514/opinion-les-bons-et-les-mauvais-cotes-des-contrats-sur-difference-dans-lindustrie-electrique",
+     "tags": [
+      "fr",
+      "markets",
+      "power"
+     ],
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'UE introduit des Contrats sur Différence en 2024 pour soutenir les énergies propres",
+     "what_en": "EU introduces Difference Contracts in 2024 to support clean energy",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "derurgiearretjanvier2027",
+     "title": "Électricité trop chère : pourquoi les aciéries italiennes prolongent leurs arrêts jusqu’au 15 janvier",
+     "link": "https://lenergeek.com/2026/12/01/italie-electricite-siderurgie-arret-janvier-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "markets"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Avec plus de 90 % de son acier produit par voie électrique, l'Italie dispose d'une sidérurgie particulièrement avancée dans le recyclage des métaux. Mais la flambée des prix de l'électricité contraint désormais de nombreuses aciéries à…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nnegawatt68172533244html",
+     "title": "Atteindre la neutralité carbone sans nouveaux réacteurs nucléaires, un objectif tenable selon l’association négaWatt",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/01/atteindre-la-neutralite-carbone-sans-nouveaux-reacteurs-nucleaires-un-objectif-tenable-selon-l-association-negawatt_6817253_3244.html",
+     "tags": [
+      "fr",
+      "gas",
+      "renewables"
+     ],
+     "sources": [
+      "Le Monde · Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L’association s’appuie toujours sur la sobriété, l’efficacité et les renouvelables pour dessiner une trajectoire permettant de se passer du pétrole et du gaz tout en répondant aux enjeux de justice sociale et de qualité de vie.",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "haleursolaireestbienvenu",
+     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
+     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
      "tags": [
       "fr",
       "regulation",
@@ -639,104 +626,36 @@
       "assoc",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Enerplan",
-      "SER"
+      "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire écrit au Premier ministre contre l'arrêt des anciens contrats d'achat solaires.",
-     "what_en": "The solar industry writes to the Prime Minister against ending old solar feed-in contracts.",
+     "what": "Le plan d'action national pour la chaleur solaire vise 6 TWh en 2030 et 10 TWh en 2035",
+     "what_en": "National solar heat action plan aims for 6 TWh in 2030 and 10 TWh in 2035",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "certitudesfiscales440168",
-     "title": "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-     "link": "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
+     "id": "pdtxfqm3jwltbomdd4qxmoc5",
+     "title": "Quel est le meilleur fournisseur d'énergie en 2026 ? Comparatif complet électricité et gaz",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0VKUzJqdjRXX3lJZXRLVlZwZ3dTMUVYbjJKX19VMDNSYUtPaUdHcUJUWnBEN29zZTY1TGhvUldxaE9qX2hYNWpGR3M2d0ZQRzNkd1NXcW55dXVEcW1qcnBBYWJCei00ck5WV0lDYVJTWEdqNUxEdW9yWGo1enM3dFlud0xoVW9tdzVXTUxxLXkzUWEtd0gxYnNwUWZKYWpNQlFLS0g5Qk44dGhWaThTWlJkYVpDTXFQM3JWLTBOMDd4QXM?oc=5",
      "tags": [
       "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Sénat a voté la suppression de l'exonération d'accise sur l'électricité autoconsommée, alors que l'autoconsommation collective continue de croître.",
-     "what_en": "The Senate voted to end the excise exemption on self-consumed power, while collective self-consumption keeps growing.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "r6uwn0wm0tyjvrrjboaveoc5",
-     "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
-     "tags": [
-      "gas",
-      "power",
-      "regulation",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Oxford Institute for Energy Studies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Perspectives gazières pour l'hiver 2026-2027 : incertitude sur le GNL et stockages européens plus bas que d'habitude.",
-     "what_en": "Gas winter outlook 2026-27: LNG uncertainty and lower-than-usual European storage.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "syufqmufim2k1cdvvegxeoc5",
-     "title": "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
-     "tags": [
       "markets",
-      "geopolitics",
       "watch",
-      "gas"
+      "gas",
+      "power"
      ],
-     "section": "markets",
      "sources": [
-      "Baird Maritime"
+      "Capital.fr"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le deuxième train de liquéfaction de Golden Pass LNG, au Texas, prend du retard.",
-     "what_en": "The second train of Golden Pass LNG in Texas misses its completion target.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "gnepasselabarredes100twh",
-     "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-     "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La production solaire allemande dépasse 100 TWh sur l'année, au-dessus du lignite et du charbon réunis (90,2 TWh).",
-     "what_en": "German solar output passes 100 TWh this year, above lignite and coal combined (90.2 TWh).",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -764,146 +683,179 @@
     "agenda",
     "post"
    ],
-   "headline": "Partenariat pour les projets solaires, incertitudes fiscales",
-   "headline_en": "Partnership for solar projects, tax uncertainties",
+   "headline": "HSBC acquiert le business australien d'ib vogt",
+   "headline_en": "HSBC buys ib vogt's Australian business",
    "stories": [
     {
-     "id": "ywelbslvpafvfmln5wu5ioc5",
-     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+     "id": "nbusinesswith4gwpipeline",
+     "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
+     "link": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
      "tags": [
-      "regulation",
-      "watch",
-      "markets",
       "power",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Contexte"
-     ],
-     "free": [
-      {
-       "source": "Revue économique de France",
-       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPaVpvejdRWXBra0dxdG1WaHk3aVhFRzRRRzNIMmthMHk4SDd5U1hNSy1peFNGclpwYkl0anI0dHh0QnZpTnJzTzlGU0t1S3lIb090eno0ZnFyeFkxM3RFSGd1STRpRHBhNTA3anA2YUEzYUgyVWdaYW1aMTlQZUZUMjVyQU5TTTRCY3QtNkJOc1B3empOQWRtZUdhblIxNWd0MVM5R1pQYXpTSEphVHNxQ2FuM1lHOUJ4eEp1UGJLZWxVSXQtR0lMWWk2RFhOSGVzanNKaXVPMA?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire au titre du versement nucléaire universel.",
-     "what_en": "The CRE proposes a second year without redistributing nuclear revenues under the universal nuclear payment.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "arretdescontratssolaires",
-     "title": "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-     "link": "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Enerplan",
-      "SER"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La filière solaire écrit au Premier ministre contre l'arrêt des anciens contrats d'achat solaires.",
-     "what_en": "The solar industry writes to the Prime Minister against ending old solar feed-in contracts.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "certitudesfiscales440168",
-     "title": "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-     "link": "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Sénat a voté la suppression de l'exonération d'accise sur l'électricité autoconsommée, alors que l'autoconsommation collective continue de croître.",
-     "what_en": "The Senate voted to end the excise exemption on self-consumed power, while collective self-consumption keeps growing.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "r6uwn0wm0tyjvrrjboaveoc5",
-     "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
-     "tags": [
+      "deal",
       "gas",
-      "power",
-      "regulation",
-      "watch"
+      "renewables"
      ],
-     "section": "markets",
      "sources": [
-      "Oxford Institute for Energy Studies"
+      "pv magazine",
+      "PV Tech"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Perspectives gazières pour l'hiver 2026-2027 : incertitude sur le GNL et stockages européens plus bas que d'habitude.",
-     "what_en": "Gas winter outlook 2026-27: LNG uncertainty and lower-than-usual European storage.",
+     "what": "HSBC Asset Management is acquiring German developer ib vogt’s Australian business, gaining a 4 GW pipeline of solar, battery energy storage system (BESS) and hybrid projects across New South Wales, Victoria and Tasmania. The post HSBC buys…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "syufqmufim2k1cdvvegxeoc5",
-     "title": "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
+     "id": "furjvmwxnxsle4x3zvvu8oc5",
+     "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
      "tags": [
       "markets",
-      "geopolitics",
+      "fr",
       "watch",
-      "gas"
+      "support",
+      "power"
      ],
-     "section": "markets",
      "sources": [
-      "Baird Maritime"
+      "pv magazine France"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le deuxième train de liquéfaction de Golden Pass LNG, au Texas, prend du retard.",
-     "what_en": "The second train of Golden Pass LNG in Texas misses its completion target.",
+     "what": "Un contrat à long terme pour l'achat d'électricité",
+     "what_en": "A long-term contract for electricity purchase",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     },
     {
-     "id": "gnepasselabarredes100twh",
-     "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-     "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
      "tags": [
       "fr",
       "power",
       "regulation",
       "renewables"
      ],
-     "section": "projects",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La production solaire allemande dépasse 100 TWh sur l'année, au-dessus du lignite et du charbon réunis (90,2 TWh).",
-     "what_en": "German solar output passes 100 TWh this year, above lignite and coal combined (90.2 TWh).",
+     "what": "Le stockage résidentiel modifie la valeur d’une installation photovoltaïque : il déplace une part de la production vers l’autoconsommation et fait évoluer l’offre des installateurs, mais le signal reste issu d’un panel d’éditeur. Source :…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "in1hpsvfqdzbtbxznzwvfoc5",
+     "title": "France Nucléaire cède Masci",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal"
+     ],
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cession de Masci par France Nucléaire peut impacter la structure du marché de l'électricité",
+     "what_en": "The sale of Masci by France Nucléaire may affect the structure of the electricity market",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "ndgrowthofnonlithiumbess",
+     "title": "RE+ 2026 takeaways: Industry resilience, community buy-in, and growth of non-lithium BESS",
+     "link": "https://www.energy-storage.news/re-2026-takeaways-industry-resilience-community-buy-in-and-growth-of-non-lithium-bess/",
+     "tags": [
+      "power",
+      "deal",
+      "renewables"
+     ],
+     "sources": [
+      "Energy-Storage.news"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "RE+ 2026, North America’s largest renewable energy conference and expo, took place on 16-19 November in Las Vegas, Nevada, US, offering unique insights into the current renewables and energy storage market. Among multiple deals, product…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kxss0vmtvf4wkk0deladwoc5",
+     "title": "Russia-Turkey gas deal could weigh on TTF prices – analysts",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaVFNZ2F0MjNNa0M0Q2IxX2Z1U19WUTZmMmF1YnNkNzNwNnpOWTlYa3FKVHE3U25VUHZtc2ZqdkUxWGRXNV9DR2UtU2RpWlhTRTFQTlhMOU1EbjdLWXVsNFZwR2toMGFsdHhUWWVEemlCUWRVcGhBQW90ajZXMnJtaHFES2VOcUZlNzY2RERLQkxsS0VmTVF4Wkk0dEladw?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "geopolitics",
+      "deal"
+     ],
+     "sources": [
+      "Montel News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un accord gazier entre la Russie et la Turquie",
+     "what_en": "Russia-Turkey gas deal",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jfamhtuw96avnlqxqwukioc5",
+     "title": "Global Shipping Carbon Price Deal Unlikely as IMO Deadlock Persists",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4zQ0MtMzhOT1Y5MzdMamlIaXVLMzB1QWpFV3ZPTXN1M1BMcjFkcm1zRlFLQmk2ZUNVTjlYMHFOaDVydEx4cVdieExZX2pRaVJGLTNkbHllc2pjWnpRT29lNVVsZWFyMlNhcTdLa1JFamhTUW96aVNlQXQwUkI?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch",
+      "deal",
+      "carbon",
+      "gas"
+     ],
+     "sources": [
+      "Marine News Magazine",
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un accord sur le prix du carbone pour la navigation",
+     "what_en": "Global shipping carbon price deal",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "deprudenceenfrance440142",
+     "title": "Stockage : Engie adopte une position de prudence en France",
+     "link": "https://www.greenunivers.com/2026/11/stockage-engie-green-adopte-une-position-de-prudence-en-france-440142/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "« En 2030, nous visons un parc de batteries en service en France entre 300 et 400 MW, mais cet objectif peut être revu drastiquement à la baisse », prévient Marion Chotard, directrice du développement d’Engie Green rebaptisé « Engie…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -931,146 +883,175 @@
     "agenda",
     "post"
    ],
-   "headline": "Prix de l'électricité et partenariats pour le solaire",
-   "headline_en": "Electricity prices and solar partnerships",
+   "headline": "Prix de l'électricité et du gaz sous pression",
+   "headline_en": "Electricity and gas prices under pressure",
    "stories": [
     {
-     "id": "ywelbslvpafvfmln5wu5ioc5",
-     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+     "id": "kxss0vmtvf4wkk0deladwoc5",
+     "title": "Russia-Turkey gas deal could weigh on TTF prices – analysts",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaVFNZ2F0MjNNa0M0Q2IxX2Z1U19WUTZmMmF1YnNkNzNwNnpOWTlYa3FKVHE3U25VUHZtc2ZqdkUxWGRXNV9DR2UtU2RpWlhTRTFQTlhMOU1EbjdLWXVsNFZwR2toMGFsdHhUWWVEemlCUWRVcGhBQW90ajZXMnJtaHFES2VOcUZlNzY2RERLQkxsS0VmTVF4Wkk0dEladw?oc=5",
      "tags": [
-      "regulation",
-      "watch",
       "markets",
-      "power",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Contexte"
-     ],
-     "free": [
-      {
-       "source": "Revue économique de France",
-       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPaVpvejdRWXBra0dxdG1WaHk3aVhFRzRRRzNIMmthMHk4SDd5U1hNSy1peFNGclpwYkl0anI0dHh0QnZpTnJzTzlGU0t1S3lIb090eno0ZnFyeFkxM3RFSGd1STRpRHBhNTA3anA2YUEzYUgyVWdaYW1aMTlQZUZUMjVyQU5TTTRCY3QtNkJOc1B3empOQWRtZUdhblIxNWd0MVM5R1pQYXpTSEphVHNxQ2FuM1lHOUJ4eEp1UGJLZWxVSXQtR0lMWWk2RFhOSGVzanNKaXVPMA?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire au titre du versement nucléaire universel.",
-     "what_en": "The CRE proposes a second year without redistributing nuclear revenues under the universal nuclear payment.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "arretdescontratssolaires",
-     "title": "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-     "link": "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Enerplan",
-      "SER"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La filière solaire écrit au Premier ministre contre l'arrêt des anciens contrats d'achat solaires.",
-     "what_en": "The solar industry writes to the Prime Minister against ending old solar feed-in contracts.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "certitudesfiscales440168",
-     "title": "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-     "link": "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Sénat a voté la suppression de l'exonération d'accise sur l'électricité autoconsommée, alors que l'autoconsommation collective continue de croître.",
-     "what_en": "The Senate voted to end the excise exemption on self-consumed power, while collective self-consumption keeps growing.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "r6uwn0wm0tyjvrrjboaveoc5",
-     "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
-     "tags": [
       "gas",
-      "power",
-      "regulation",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "Oxford Institute for Energy Studies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Perspectives gazières pour l'hiver 2026-2027 : incertitude sur le GNL et stockages européens plus bas que d'habitude.",
-     "what_en": "Gas winter outlook 2026-27: LNG uncertainty and lower-than-usual European storage.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "syufqmufim2k1cdvvegxeoc5",
-     "title": "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
       "watch",
-      "gas"
+      "geopolitics",
+      "deal"
      ],
-     "section": "markets",
      "sources": [
-      "Baird Maritime"
+      "Montel News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le deuxième train de liquéfaction de Golden Pass LNG, au Texas, prend du retard.",
-     "what_en": "The second train of Golden Pass LNG in Texas misses its completion target.",
+     "what": "Un accord gazier entre la Russie et la Turquie pourrait peser sur les prix TTF",
+     "what_en": "A Russia-Turkey gas deal could weigh on TTF prices",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "gnepasselabarredes100twh",
-     "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-     "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
+     "id": "danslindustrieelectrique",
+     "title": "OPINION. « Les bons et les mauvais côtés des contrats sur différence dans l'industrie électrique »",
+     "link": "https://www.latribune.fr/article/idees/2907261997002514/opinion-les-bons-et-les-mauvais-cotes-des-contrats-sur-difference-dans-lindustrie-electrique",
+     "tags": [
+      "fr",
+      "markets",
+      "power"
+     ],
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Contrats sur Différence introduits par l'UE en 2024 ont des conséquences sur les prix de l'électricité",
+     "what_en": "The EU's 2024 introduction of Contracts for Difference has consequences for electricity prices",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "derurgiearretjanvier2027",
+     "title": "Électricité trop chère : pourquoi les aciéries italiennes prolongent leurs arrêts jusqu’au 15 janvier",
+     "link": "https://lenergeek.com/2026/12/01/italie-electricite-siderurgie-arret-janvier-2027/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "renewables"
+      "markets"
      ],
-     "section": "projects",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les aciéries italiennes prolongent leurs arrêts jusqu'au 15 janvier en raison des prix élevés de l'électricité",
+     "what_en": "Italian steel mills extend shutdowns until January 15 due to high electricity prices",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "in1hpsvfqdzbtbxznzwvfoc5",
+     "title": "France Nucléaire cède Masci",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal"
+     ],
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cession de Masci par France Nucléaire peut impacter la structure du marché de l'électricité",
+     "what_en": "The sale of Masci by France Nucléaire may affect the structure of the electricity market",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "reindustrialiserlafrance",
+     "title": "Fabien Roussel mise sur le nucléaire pour réindustrialiser la France",
+     "link": "https://wattselse.com/veille/article/4766/fabien-roussel-mise-sur-le-nucleaire-pour-reindustrialiser-la-france",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La production solaire allemande dépasse 100 TWh sur l'année, au-dessus du lignite et du charbon réunis (90,2 TWh).",
-     "what_en": "German solar output passes 100 TWh this year, above lignite and coal combined (90.2 TWh).",
+     "what": "Le débat porte sur le prix et la quantité d’électricité nécessaires aux industriels, deux variables qui conditionnent la localisation et le démarrage des projets, pas seulement sur la production nucléaire. Source : L'Energeek —…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nbusinesswith4gwpipeline",
+     "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
+     "link": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
+     "tags": [
+      "power",
+      "deal",
+      "gas",
+      "renewables"
+     ],
+     "sources": [
+      "pv magazine",
+      "PV Tech"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "HSBC Asset Management acquiert les activités australiennes d'ib vogt avec un portefeuille de 4 GW",
+     "what_en": "HSBC Asset Management acquires ib vogt's Australian business with a 4 GW pipeline",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tialguyanais201649202612",
+     "title": "TotalEnergies : Saft fournira à Eiffage Energie Systèmes 8 batteries destinées au Centre spatial guyanais",
+     "link": "https://www.enerzine.com/saft-fournira-40-mwh-de-stockage-au-centre-spatial-guyanais/201649-2026-12",
+     "tags": [
+      "fr",
+      "markets",
+      "power",
+      "watch",
+      "renewables"
+     ],
+     "sources": [
+      "Enerzine",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des batteries pour le stockage d'énergie",
+     "what_en": "Batteries for energy storage",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "ttpscarbonpulsecom576925",
+     "title": "Euro Markets: EUAs drop 1.5% on late selling as rolling season hits high gear",
+     "link": "https://carbon-pulse.com/576925/",
+     "tags": [
+      "carbon",
+      "markets"
+     ],
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les prix du carbone européen baissent de 1,5% en raison de ventes tardives",
+     "what_en": "European carbon prices drop 1.5% due to late selling",
      "for_you": null,
      "for_you_en": null
     }
@@ -1098,146 +1079,181 @@
     "agenda",
     "post"
    ],
-   "headline": "Suppression de l'exonération d'accise sur l'électricité pour les opérations d'autoconsommation collective",
-   "headline_en": "Removal of tax exemption on electricity for collective self-consumption operations",
+   "headline": "Nouvelles du jour : énergie, climat, industrie",
+   "headline_en": "Today's news: energy, climate, industry",
    "stories": [
     {
-     "id": "ywelbslvpafvfmln5wu5ioc5",
-     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+     "id": "pdtxfqm3jwltbomdd4qxmoc5",
+     "title": "Quel est le meilleur fournisseur d'énergie en 2026 ? Comparatif complet électricité et gaz",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0VKUzJqdjRXX3lJZXRLVlZwZ3dTMUVYbjJKX19VMDNSYUtPaUdHcUJUWnBEN29zZTY1TGhvUldxaE9qX2hYNWpGR3M2d0ZQRzNkd1NXcW55dXVEcW1qcnBBYWJCei00ck5WV0lDYVJTWEdqNUxEdW9yWGo1enM3dFlud0xoVW9tdzVXTUxxLXkzUWEtd0gxYnNwUWZKYWpNQlFLS0g5Qk44dGhWaThTWlJkYVpDTXFQM3JWLTBOMDd4QXM?oc=5",
      "tags": [
-      "regulation",
-      "watch",
+      "fr",
       "markets",
-      "power",
-      "fr"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Contexte"
-     ],
-     "free": [
-      {
-       "source": "Revue économique de France",
-       "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPaVpvejdRWXBra0dxdG1WaHk3aVhFRzRRRzNIMmthMHk4SDd5U1hNSy1peFNGclpwYkl0anI0dHh0QnZpTnJzTzlGU0t1S3lIb090eno0ZnFyeFkxM3RFSGd1STRpRHBhNTA3anA2YUEzYUgyVWdaYW1aMTlQZUZUMjVyQU5TTTRCY3QtNkJOc1B3empOQWRtZUdhblIxNWd0MVM5R1pQYXpTSEphVHNxQ2FuM1lHOUJ4eEp1UGJLZWxVSXQtR0lMWWk2RFhOSGVzanNKaXVPMA?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire au titre du versement nucléaire universel.",
-     "what_en": "The CRE proposes a second year without redistributing nuclear revenues under the universal nuclear payment.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "arretdescontratssolaires",
-     "title": "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-     "link": "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Enerplan",
-      "SER"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La filière solaire écrit au Premier ministre contre l'arrêt des anciens contrats d'achat solaires.",
-     "what_en": "The solar industry writes to the Prime Minister against ending old solar feed-in contracts.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "certitudesfiscales440168",
-     "title": "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-     "link": "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Sénat a voté la suppression de l'exonération d'accise sur l'électricité autoconsommée, alors que l'autoconsommation collective continue de croître.",
-     "what_en": "The Senate voted to end the excise exemption on self-consumed power, while collective self-consumption keeps growing.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "r6uwn0wm0tyjvrrjboaveoc5",
-     "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
-     "tags": [
+      "watch",
       "gas",
-      "power",
-      "regulation",
-      "watch"
+      "power"
      ],
-     "section": "markets",
      "sources": [
-      "Oxford Institute for Energy Studies"
+      "Capital.fr"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Perspectives gazières pour l'hiver 2026-2027 : incertitude sur le GNL et stockages européens plus bas que d'habitude.",
-     "what_en": "Gas winter outlook 2026-27: LNG uncertainty and lower-than-usual European storage.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "syufqmufim2k1cdvvegxeoc5",
-     "title": "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "Baird Maritime"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le deuxième train de liquéfaction de Golden Pass LNG, au Texas, prend du retard.",
-     "what_en": "The second train of Golden Pass LNG in Texas misses its completion target.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "gnepasselabarredes100twh",
-     "title": "La production solaire de l’Allemagne passe la barre des 100 TWh",
-     "link": "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
      "tags": [
       "fr",
       "power",
       "regulation",
       "renewables"
      ],
-     "section": "projects",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La production solaire allemande dépasse 100 TWh sur l'année, au-dessus du lignite et du charbon réunis (90,2 TWh).",
-     "what_en": "German solar output passes 100 TWh this year, above lignite and coal combined (90.2 TWh).",
+     "what": "56,5% des projets photovoltaïques résidentiels intègrent une batterie",
+     "what_en": "56.5% of residential photovoltaic projects include a battery",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tialguyanais201649202612",
+     "title": "TotalEnergies : Saft fournira à Eiffage Energie Systèmes 8 batteries destinées au Centre spatial guyanais",
+     "link": "https://www.enerzine.com/saft-fournira-40-mwh-de-stockage-au-centre-spatial-guyanais/201649-2026-12",
+     "tags": [
+      "fr",
+      "markets",
+      "power",
+      "watch",
+      "renewables"
+     ],
+     "sources": [
+      "Enerzine",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des batteries pour le stockage d'énergie",
+     "what_en": "Batteries for energy storage",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "iquechangementclimatique",
+     "title": "L’adaptation du système électrique au changement climatique",
+     "link": "https://ufe-electricite.fr/adaptation-systeme-electrique-changement-climatique/",
+     "tags": [
+      "fr",
+      "power",
+      "assoc",
+      "gas"
+     ],
+     "sources": [
+      "UFE"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Introduction Alors que la réduction des émissions de gaz à effet serre a longtemps constitué le fil conducteur des politiques publiques mises en place ces dernières années pour limiter le changement climatique et ses effets, adapter…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "tags": [
+      "fr",
+      "power",
+      "renewables",
+      "regulation",
+      "assoc"
+     ],
+     "sources": [
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'association présente, tous les cinq ans, des trajectoires énergétiques visant la neutralité carbone. Ce nouveau scénario table sur un mix 100 % renouvelable en 2050, qui bénéficie au plus grand nombre et réduit les fractures.",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "danslindustrieelectrique",
+     "title": "OPINION. « Les bons et les mauvais côtés des contrats sur différence dans l'industrie électrique »",
+     "link": "https://www.latribune.fr/article/idees/2907261997002514/opinion-les-bons-et-les-mauvais-cotes-des-contrats-sur-difference-dans-lindustrie-electrique",
+     "tags": [
+      "fr",
+      "markets",
+      "power"
+     ],
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'introduction des Contrats sur Différence en 2024 par l'UE, pour soutenir les énergies propres, a une conséquence directe : les fluctuations des prix de l'électricité sont désormais supportées par les finances publiques. Ce système peut…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "furjvmwxnxsle4x3zvvu8oc5",
+     "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "support",
+      "power"
+     ],
+     "sources": [
+      "pv magazine France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un contrat à long terme pour l'achat d'électricité",
+     "what_en": "A long-term contract for electricity purchase",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "derurgiearretjanvier2027",
+     "title": "Électricité trop chère : pourquoi les aciéries italiennes prolongent leurs arrêts jusqu’au 15 janvier",
+     "link": "https://lenergeek.com/2026/12/01/italie-electricite-siderurgie-arret-janvier-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "markets"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Avec plus de 90 % de son acier produit par voie électrique, l'Italie dispose d'une sidérurgie particulièrement avancée dans le recyclage des métaux. Mais la flambée des prix de l'électricité contraint désormais de nombreuses aciéries à…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -1245,7 +1261,14 @@
    "ai": true
   }
  },
- "figure": null,
+ "figure": {
+  "value": "−9,6 %",
+  "dir": "dn",
+  "text": "Gaz TTF recule de 9,6 % en une semaine, à 83,82 €/MWh.",
+  "text_en": "TTF gas falls 9.6 % in a week, to 83.82 €/MWh.",
+  "src": "ICE Endex",
+  "page": "markets/fuels"
+ },
  "weather": {
   "kind": "cloud",
   "label": [
@@ -1253,31 +1276,22 @@
    "Cloudy"
   ],
   "sub": [
-   "prix stables",
-   "prices steady"
+   "prix en hausse",
+   "prices up"
   ]
  },
  "week_ahead": [
   {
-   "date": "2026-12-01",
-   "kind": "event",
-   "title": "Arrêt aux prix négatifs dès 5 MW",
-   "title_en": "Curtailment at negative prices from 5 MW",
-   "text": "Solaire et éolien terrestre sous obligation d’achat ou complément de rémunération (avant : 10 MW).",
-   "text_en": "Solar and onshore wind under feed-in tariff or contract for difference (before: 10 MW).",
-   "link": "https://www.les-energies-renouvelables.eu/article/actualites/reglementations/prix-negatifs-de-lelectricite-ce-qui-change-des-decembre-2026-pour-le-solaire-et-leolien-1401/",
-   "source": "Les Énergies renouvelables"
+   "date": "2026-12-05",
+   "kind": "cons",
+   "title": "Projet d’arrêté portant modification des bonifications associées aux fiches d’opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-modification-des-a3490.html",
+   "source": "Ministère · Énergies et climat"
   }
  ],
  "pinned": null,
- "brief": "Le spot français recule à 230 €/MWh pour ce mardi (−5 %), mais il passe au-dessus de l'Allemagne, qui cède davantage, à 218 €/MWh. Le vent reste faible, à environ 60 % de son niveau habituel, alors que les températures sont au-dessus des normales. Les prévisions ont changé depuis hier. Le froid attendu à partir du 5 décembre serait moins marqué, mais le vent tomberait à environ 40 % de la normale du 4 au 9 décembre. Ce manque de vent devient le principal facteur de tension pour la semaine prochaine. Les stockages de gaz européens sont descendus à 66,0 % le 27 novembre, soit 1,2 point de moins en deux jours, au moment où l'hiver commence.",
- "brief_en": "The French spot eases to 230 €/MWh for this Tuesday (−5%), but it moves above Germany, which falls further, to 218 €/MWh. Wind stays weak, at about 60% of its usual level, while temperatures are above normal. The forecasts have changed since yesterday. The cold expected from 5 December would be milder, but wind would drop to about 40% of normal from 4 to 9 December. This lack of wind becomes the main source of tension for next week. European gas storage fell to 66.0% on 27 November, 1.2 points lower in two days, as winter begins.",
- "brief_links": [
-  {
-   "title": "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-   "source": "Oxford Institute for Energy Studies",
-   "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5"
-  }
- ],
- "brief_auto": "claude"
+ "brief": "La disponibilité du parc nucléaire français s'améliore, compensant partiellement l'irrégularité de la production éolienne. La France exporte peu d'électricité vers ses voisins et doit en importer en début de matinée et de soirée. Les tensions au Moyen-Orient persistent, avec des attaques contre des installations pétrolières saoudiennes et des incidents impliquant des pétroliers autour du détroit d'Ormuz. Les perspectives de renforcement des flux norvégiens de gaz favorisent une certaine détente sur le marché gazier.",
+ "brief_en": "The availability of the French nuclear fleet is improving, partially offsetting the irregularity of wind production. France exports little electricity to its neighbors and must import it in the early morning and evening. Tensions in the Middle East persist, with attacks on Saudi oil facilities and incidents involving tankers around the Strait of Hormuz. The prospects of increased Norwegian gas flows are favoring a certain easing on the gas market.",
+ "brief_links": [],
+ "brief_auto": "context"
 }
