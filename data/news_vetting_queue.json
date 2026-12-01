@@ -1,41 +1,11 @@
 {
- "updated": "2026-12-01T04:40:57+00:00",
+ "updated": "2026-12-01T05:40:56+00:00",
  "outlets": [
   {
-   "outlet": "ChemEngOnline",
-   "site": "chemengonline.com",
-   "n": 2,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Balkan Green Energy News",
-   "site": "balkangreenenergynews.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Barron's",
-   "site": "barrons.com",
+   "outlet": "arabcanadanews.ca",
+   "site": "arabcanadanews.ca",
    "n": 1,
    "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Beinsure",
-   "site": "beinsure.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Benzinga France",
-   "site": "fr.benzinga.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Business Actuality",
-   "site": "businessactuality.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
   },
   {
    "outlet": "Business Post Nigeria",
@@ -44,106 +14,22 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "CEO Magazyn",
-   "site": "ceo.com.pl",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "ChemAnalyst",
-   "site": "chemanalyst.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "Crisis Monitor",
    "site": "crisismonitor.gr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "ee-news.ch",
-   "site": "ee-news.ch",
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
-   "outlet": "El Estrecho Digital",
-   "site": "elestrechodigital.com",
+   "outlet": "Mercomindia.com",
+   "site": "mercomindia.com",
    "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "engine.online",
-   "site": "engine.online",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "FXEmpire",
-   "site": "fxempire.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Horizons-journal",
-   "site": "horizons-journal.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Howl.Link",
-   "site": "t.co",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "ici.fr",
-   "site": "ici.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "L'Indépendant",
-   "site": "lindependant.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "La France Agricole",
-   "site": "lafranceagricole.fr",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "LeQuotidien.sn",
-   "site": "lequotidien.sn",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Les Affaires",
-   "site": "lesaffaires.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "maville.com",
-   "site": "grasse.maville.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Mezha.net",
-   "site": "mezha.net",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "mvapulse.com",
-   "site": "mvapulse.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "Nation Thailand",
@@ -158,40 +44,22 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "ontario.ca",
-   "site": "ontario.ca",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Pipeline and Gas Journal",
-   "site": "pgjonline.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "PR Newswire",
    "site": "prnewswire.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "QUB radio",
-   "site": "qub.ca",
+   "outlet": "Renewable Energy Industry",
+   "site": "renewable-energy-industry.com",
    "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Reporteri",
-   "site": "reporteri.net",
+   "outlet": "The Economic Times",
+   "site": "m.economictimes.com",
    "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Réseau International",
-   "site": "reseauinternational.net",
-   "n": 1,
-   "first_seen": "2026-11-30"
+   "first_seen": "2026-12-01"
   },
   {
    "outlet": "The Times of India",
@@ -206,32 +74,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "upi",
-   "site": "upi.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Utilities Middle East",
-   "site": "utilities-me.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "VOV World",
-   "site": "vovworld.vn",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "World Pipelines",
-   "site": "worldpipelines.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
    "outlet": "World Ports Directory",
    "site": "ports.marinelink.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "www.norway.mw",
+   "site": "norway.mw",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -240,18 +90,6 @@
    "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Yahoo Finance France",
-   "site": "fr.finance.yahoo.com",
-   "n": 1,
-   "first_seen": "2026-11-30"
-  },
-  {
-   "outlet": "Yemen Online",
-   "site": "yemenonline.info",
-   "n": 1,
-   "first_seen": "2026-11-30"
   }
  ]
 }
