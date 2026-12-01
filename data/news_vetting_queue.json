@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T13:41:01+00:00",
+ "updated": "2026-12-01T14:41:00+00:00",
  "outlets": [
   {
    "outlet": "Idéal Investisseur",
@@ -10,6 +10,24 @@
   {
    "outlet": "100 transitions",
    "site": "100-transitions.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Abcmoteur",
+   "site": "abcmoteur.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "africabusinessplus.com",
+   "site": "africabusinessplus.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "albania daily news",
+   "site": "albaniandailynews.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -68,18 +86,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Investify",
-   "site": "investify.pk",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "L'Auto-Journal",
    "site": "autojournal.fr",
    "n": 1,
@@ -92,20 +98,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Le Mag IT",
-   "site": "lemagit.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Mediaterranee.com",
    "site": "mediaterranee.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Modern Diplomacy",
-   "site": "moderndiplomacy.eu",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -118,6 +112,18 @@
   {
    "outlet": "MyBroadband",
    "site": "mybroadband.co.za",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "NewsCord",
+   "site": "newscord.org",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -176,12 +182,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "tovima.com",
-   "site": "tovima.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Urban Acres",
    "site": "urbanacres.in",
    "n": 1,
@@ -194,14 +194,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Watson Farley & Williams",
-   "site": "wfw.com",
+   "outlet": "World Ports Directory",
+   "site": "ports.marinelink.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "World Ports Directory",
-   "site": "ports.marinelink.com",
+   "outlet": "www.bevolt.com",
+   "site": "bevolt.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -212,14 +212,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "XTB.com",
+   "site": "xtb.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "재경일보",
-   "site": "news.jkn.co.kr",
+   "outlet": "وكالة الانباء الاردنية",
+   "site": "petra.gov.jo",
    "n": 1,
    "first_seen": "2026-12-01"
   }
