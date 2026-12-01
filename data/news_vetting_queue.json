@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01T15:41:02+00:00",
+ "updated": "2026-12-01T16:40:57+00:00",
  "outlets": [
   {
-   "outlet": "Idéal Investisseur",
-   "site": "ideal-investisseur.fr",
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
    "n": 2,
    "first_seen": "2026-12-01"
   },
@@ -32,26 +32,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "albania daily news",
-   "site": "albaniandailynews.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Bioenergy Insight Magazine",
    "site": "bioenergy-news.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "bloomingbit",
-   "site": "en.bloomingbit.io",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Brecorder Urdu",
-   "site": "urdu.brecorder.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -62,26 +44,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Coordination Rurale",
    "site": "coordinationrurale.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "eNCA",
-   "site": "enca.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "extraETF",
-   "site": "extraetf.com",
+   "outlet": "Idéal Investisseur",
+   "site": "ideal-investisseur.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -104,6 +74,12 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Le Mag IT",
+   "site": "lemagit.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Mediaterranee.com",
    "site": "mediaterranee.com",
    "n": 1,
@@ -116,8 +92,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "NBC News",
-   "site": "nbcnews.com",
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -134,26 +110,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "openPR.com",
-   "site": "openpr.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Option Finance",
-   "site": "optionfinance.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Portail de l'IE",
    "site": "portail-ie.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Renewable Watch",
-   "site": "renewablewatch.in",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -164,8 +122,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Réussir",
-   "site": "reussir.fr",
+   "outlet": "Securities.io",
+   "site": "securities.io",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -182,32 +140,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Urban Acres",
-   "site": "urbanacres.in",
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
    "outlet": "Vietnam Briefing",
    "site": "vietnam-briefing.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Washington Times",
-   "site": "washingtontimes.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Watson Farley & Williams",
-   "site": "wfw.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
