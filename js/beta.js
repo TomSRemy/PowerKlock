@@ -123,7 +123,7 @@
     [bar, read, subL, tiles,
       sec('pkb-os-da', 'da', 'Day-ahead', 'markets/spot', T('Toute la page Day-ahead', 'The whole Day-ahead page'), [snapL, kpi, intraL, intra, heatCol, anomL, anom].filter(Boolean)),
       sec('pkb-os-neg', 'neg', T('Prix négatifs', 'Negative prices'), 'markets/spot/negative', T('Toute la page Prix négatifs', 'The whole Negative prices page'), [negBox]),
-      sec('pkb-os-fwd', 'fwd', T('Terme', 'Forwards'), 'markets/forwards', T('Toute la page Électricité forwards', 'The whole Power forwards page'), [fwdCol].filter(Boolean)),
+      sec('pkb-os-fwd', 'fwd', 'Forwards', 'markets/forwards', T('Toute la page Forwards', 'The whole Forwards page'), [fwdCol].filter(Boolean)),
       sec('pkb-os-cor', null, T('Ce qui bouge avec le prix à terme', 'What moves with the forward price'), 'tools/compare', T('Comparateur', 'Comparator'), [ctxBox]), fuels,
     ].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
@@ -389,7 +389,7 @@
       tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
         [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
         cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
-        chart2(cal30, cd, dm, nf, null, 2), 'EEX · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Électricité forwards', 'Open Power forwards'));
+        chart2(cal30, cd, dm, nf, null, 2), 'EEX · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Forwards', 'Open Forwards'));
     // tomorrow's price has just come in: the tile says so for a moment
     if (live && tm && !had) { const t = document.getElementById('pkb-et-da'); if (t) t.classList.add('pkb-flash'); }
   }
