@@ -1,6 +1,6 @@
 {
  "name": "PowerKlock data API",
- "updated": "2026-12-01T06:03:53Z",
+ "updated": "2026-12-01T14:55:02Z",
  "usage": "Plain HTTPS GET, JSON, no key. Cite the source of each dataset. Times are Paris delivery days unless stated.",
  "datasets": [
   {
@@ -9,7 +9,7 @@
    "content": "Every bidding zone: average, min, max, peak / off-peak, negative hours and the 96 quarter-hour prices of the latest delivery day.",
    "refresh": "twice a day",
    "source": "ENTSO-E Transparency Platform",
-   "sizeKB": 23
+   "sizeKB": 22
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/daily/{YYYY-MM-DD}.json",
@@ -17,7 +17,7 @@
    "content": "Same content for any delivery day since 2015 (France) / 2020 (other zones).",
    "refresh": "daily",
    "source": "ENTSO-E Transparency Platform",
-   "example": "https://tomsremy.github.io/PowerKlock/data/history/daily/2026-12-01.json"
+   "example": "https://tomsremy.github.io/PowerKlock/data/history/daily/2026-12-02.json"
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/monthly/{YYYY-MM}.json",
@@ -89,7 +89,7 @@
    "content": "Per day, 96 values (MW): nuclear, wind, solar, hydro (run-of-river, lakes, pumped storage), gas, coal, oil, bioenergy, consumption and its D-1 forecast, exchanges, CO₂ intensity.",
    "refresh": "every 3 hours (current month)",
    "source": "RTE éCO2mix — Licence Ouverte Etalab 2.0",
-   "example": "https://tomsremy.github.io/PowerKlock/data/history/rte/2026-11.json"
+   "example": "https://tomsremy.github.io/PowerKlock/data/history/rte/2026-12.json"
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/rte/fr_daily.json",
