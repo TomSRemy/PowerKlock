@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -617,6 +617,342 @@
     "en": "Syrian official news agency."
    },
    "date": "2026-11-30"
+  },
+  "Balkan Green Energy News": {
+   "level": "press",
+   "why": {
+    "fr": "Presse spécialisée énergie des Balkans.",
+    "en": "Balkan energy trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "Beinsure": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'assurance peu connu.",
+    "en": "Little-known insurance site."
+   },
+   "date": "2026-12-01"
+  },
+  "Benzinga France": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier.",
+    "en": "Stock-market site."
+   },
+   "date": "2026-12-01"
+  },
+  "Business Actuality": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-01"
+  },
+  "Business Upturn": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'actualité économique peu connu.",
+    "en": "Little-known business news site."
+   },
+   "date": "2026-12-01"
+  },
+  "CEO Magazyn": {
+   "level": "unverified",
+   "why": {
+    "fr": "Magazine économique polonais peu connu.",
+    "en": "Little-known Polish business magazine."
+   },
+   "date": "2026-12-01"
+  },
+  "ChemAnalyst": {
+   "level": "commercial",
+   "why": {
+    "fr": "Fournisseur de données de prix.",
+    "en": "Price data vendor."
+   },
+   "date": "2026-12-01"
+  },
+  "ChemEngOnline": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du génie chimique.",
+    "en": "Chemical engineering trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "Coinpaper": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site crypto et marchés.",
+    "en": "Crypto and markets site."
+   },
+   "date": "2026-12-01"
+  },
+  "ee-news.ch": {
+   "level": "press",
+   "why": {
+    "fr": "Presse spécialisée énergie suisse.",
+    "en": "Swiss energy trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "El Estrecho Digital": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site local espagnol peu connu.",
+    "en": "Little-known Spanish local site."
+   },
+   "date": "2026-12-01"
+  },
+  "engine.online": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-01"
+  },
+  "Fortune": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine économique américain.",
+    "en": "US business magazine."
+   },
+   "date": "2026-12-01"
+  },
+  "FXEmpire": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de trading et marchés.",
+    "en": "Trading and markets site."
+   },
+   "date": "2026-12-01"
+  },
+  "grafa.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-01"
+  },
+  "Horizons-journal": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-01"
+  },
+  "Howl.Link": {
+   "level": "unverified",
+   "why": {
+    "fr": "Lien raccourci de réseau social.",
+    "en": "Social network short link."
+   },
+   "date": "2026-12-01"
+  },
+  "ici.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Réseau local de France Télévisions et Radio France.",
+    "en": "Local network of France's public broadcasters."
+   },
+   "date": "2026-12-01"
+  },
+  "L'Indépendant": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français.",
+    "en": "French regional daily."
+   },
+   "date": "2026-12-01"
+  },
+  "La France Agricole": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle agricole.",
+    "en": "Farming trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "Lelezard": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agrégateur de communiqués.",
+    "en": "Press release aggregator."
+   },
+   "date": "2026-12-01"
+  },
+  "LeQuotidien.sn": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien sénégalais.",
+    "en": "Senegalese daily."
+   },
+   "date": "2026-12-01"
+  },
+  "Les Affaires": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire économique québécois.",
+    "en": "Quebec business weekly."
+   },
+   "date": "2026-12-01"
+  },
+  "maville.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail local, contenus agrégés.",
+    "en": "Local portal, aggregated content."
+   },
+   "date": "2026-12-01"
+  },
+  "Mezha.net": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site technologique ukrainien peu connu.",
+    "en": "Little-known Ukrainian tech site."
+   },
+   "date": "2026-12-01"
+  },
+  "mvapulse.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-01"
+  },
+  "ontario.ca": {
+   "level": "state",
+   "why": {
+    "fr": "Site du gouvernement de l'Ontario.",
+    "en": "Government of Ontario website."
+   },
+   "date": "2026-12-01"
+  },
+  "Pipeline and Gas Journal": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle des gazoducs.",
+    "en": "Pipeline trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "QUB radio": {
+   "level": "press",
+   "why": {
+    "fr": "Radio québécoise de Québecor.",
+    "en": "Quebecor's Quebec radio."
+   },
+   "date": "2026-12-01"
+  },
+  "Reporteri": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-01"
+  },
+  "RTBF": {
+   "level": "press",
+   "why": {
+    "fr": "Service public audiovisuel belge.",
+    "en": "Belgian public broadcaster."
+   },
+   "date": "2026-12-01"
+  },
+  "Réseau International": {
+   "level": "activist",
+   "why": {
+    "fr": "Site militant, désinformation fréquente.",
+    "en": "Activist site, frequent disinformation."
+   },
+   "date": "2026-12-01"
+  },
+  "Tesla Mag": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog de fans.",
+    "en": "Fan blog."
+   },
+   "date": "2026-12-01"
+  },
+  "TradingPedia": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de trading.",
+    "en": "Trading site."
+   },
+   "date": "2026-12-01"
+  },
+  "Transport Topics": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du transport routier.",
+    "en": "Trucking trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "upi": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse américaine.",
+    "en": "US news agency."
+   },
+   "date": "2026-12-01"
+  },
+  "Utilities Middle East": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle des services publics au Moyen-Orient.",
+    "en": "Middle East utilities trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "VOV World": {
+   "level": "state",
+   "why": {
+    "fr": "Radio d'État vietnamienne.",
+    "en": "Vietnamese state radio."
+   },
+   "date": "2026-12-01"
+  },
+  "World Pipelines": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle des pipelines.",
+    "en": "Pipeline trade press."
+   },
+   "date": "2026-12-01"
+  },
+  "www.jordannews.jo": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site jordanien peu connu.",
+    "en": "Little-known Jordanian site."
+   },
+   "date": "2026-12-01"
+  },
+  "Yahoo Finance France": {
+   "level": "commercial",
+   "why": {
+    "fr": "Portail financier, agrégateur.",
+    "en": "Finance portal, aggregator."
+   },
+   "date": "2026-12-01"
+  },
+  "Yemen Online": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site yéménite peu connu.",
+    "en": "Little-known Yemeni site."
+   },
+   "date": "2026-12-01"
   }
  }
 }
