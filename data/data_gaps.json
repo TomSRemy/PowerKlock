@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-01T14:51:34+00:00",
+"updated": "2026-12-01T16:41:49+00:00",
 "storage": {
 "data_mb": 216.0
 },
@@ -10,18 +10,19 @@
 "what": "What drives the price: last spot week ends on 2026-11-26",
 "repair": "flagged: warehouse sync job (after each data fetch)",
 "since": "2026-12-01T00:41:47+00:00",
-"lastSeen": "2026-12-01T14:51:34+00:00"
-},
+"lastSeen": "2026-12-01T16:41:49+00:00"
+}
+],
+"resolved": [
 {
 "id": "prices:2026-12-02",
 "dataset": "prices",
 "what": "2026-12-02: no day-ahead file",
 "repair": "auto: next fetch",
 "since": "2026-12-01T14:51:33+00:00",
-"lastSeen": "2026-12-01T14:51:34+00:00"
-}
-],
-"resolved": [
+"lastSeen": "2026-12-01T14:51:34+00:00",
+"resolvedAt": "2026-12-01T16:41:49+00:00"
+},
 {
 "id": "rte:2026-11-30",
 "dataset": "rte",
