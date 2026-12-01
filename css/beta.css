@@ -576,3 +576,6 @@ html.pk-beta #m0-official thead th { position: sticky; top: 0; background: var(-
 
 /* Nucléaire is a tab beside Outages & REMIT in the menu: its pointer to that page is not repeated */
 html.pk-beta #hs-nuclear-1 { display: none !important; }
+
+/* a short note beside a section title (Mix › France in detail: « RTE · every quarter-hour ») */
+html.pk-beta .pkb-sec-note { margin-left: 10px; font: 400 11px "JetBrains Mono", monospace; color: var(--text3); text-transform: none; letter-spacing: 0; }

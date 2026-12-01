@@ -521,6 +521,34 @@
     draw();
   })();
 
+  // ── Mix de production › France en détail · RTE (owner, 1 Dec. 2026): the former France system page became a dashboard; its
+  // two charts found nowhere else (production every 15 minutes with consumption and its D-1 forecast, pumped storage and
+  // batteries) live here, shown when France (or Europe) is chosen at the top: only RTE publishes this detail ──
+  (function frDetail() {
+    const after = $('hs-gmdcz'); if (!after || !window.PKW || !PKW.get('fr-sys-prod')) return;
+    const sec = document.createElement('div'); sec.className = 'hist-section hist-section-strong'; sec.id = 'hs-gm-frdetail';
+    const card = (cid, title, sub, h) => '<div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">' + title + '</div><div class="fuel-card-sub" id="' + cid + '-sub">' + sub + '</div></div><span class="source-badge">RTE éCO2mix</span></div><div style="position:relative;height:' + h + 'px"><canvas id="' + cid + '" style="width:100%;height:' + h + 'px"></canvas></div></div>';
+    sec.innerHTML = '<div class="hist-section-header open" onclick="toggleStrongSection(\'hs-gm-frdetail\')"><div class="hist-section-title">' + T('France en détail', 'France in detail') +
+      '<span class="pkb-sec-note">' + T('RTE · tous les quarts d’heure', 'RTE · every quarter-hour') + '</span></div><svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>' +
+      '<div class="hist-section-body open" id="hs-body-gm-frdetail">' + card('gm-fr-prod', T('Production par source et consommation · aujourd’hui', 'Production by source and consumption · today'), T('GW, pas de 15 minutes, consommation prévue la veille en pointillé', 'GW, 15-minute steps, consumption forecast the day before dashed'), 360) +
+      '<div class="fuel-grid-2" style="margin-top:14px">' + card('gm-fr-flex', T('STEP et batteries', 'Pumped storage and batteries'), T('GW, pompage et charge sous zéro', 'GW, pumping and charging below zero'), 300) +
+      card('gm-fr-env', T('Cette année face aux précédentes', 'This year against previous years'), T('Moyennes hebdomadaires', 'Weekly averages'), 300) + '</div></div>';
+    after.after(sec);
+    let done = false;
+    const sub = id => r => { const e = $(id + '-sub'); if (e && r && r.sub) e.textContent = r.sub; };
+    const show = () => {
+      const v = ($('pk-zone') || {}).value, fr = !v || v === 'all' || v.toUpperCase() === 'FR';
+      sec.hidden = !fr;
+      if (fr && !done && sec.offsetParent) { done = true;
+        PKW.draw('fr-sys-prod', 'gm-fr-prod', {}).then(sub('gm-fr-prod'));
+        PKW.draw('fr-sys-flex', 'gm-fr-flex', {}).then(sub('gm-fr-flex'));
+        PKW.draw('fr-sys-envelope', 'gm-fr-env', { series: 'nuclear' }).then(sub('gm-fr-env')); }
+    };
+    document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(show, 50); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) show(); }, { rootMargin: '300px' }).observe(sec);
+    window.addEventListener('hashchange', () => setTimeout(show, 300)); setTimeout(show, 800);
+  })();
+
   // ── The zone chosen at the top reaches the pages' own country selectors (owner, notes 212 and 1 Dec. 2026: the filter at the
   // top applies to as many charts as possible). Only on the open page, when it changes or opens; « Europe » leaves them. ──
   (function zoneBridge() {

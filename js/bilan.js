@@ -16,11 +16,24 @@
     ['bio', ['Bioénergies', 'Bioenergy'], '#4E8A2C'], ['gas', ['Gaz', 'Gas'], '#F79A3E'], ['coal', ['Charbon', 'Coal'], '#83563A'], ['oil', ['Fioul', 'Oil'], '#E0525A']];   // = PK_PAL.fuel
   const BORDER = { GB: ['Grande-Bretagne', 'Great Britain'], CH: ['Suisse', 'Switzerland'], IT: ['Italie', 'Italy'], DE: ['Allemagne', 'Germany'], BE: ['Belgique', 'Belgium'], ES: ['Espagne', 'Spain'] };
   const L = a => T(a[0], a[1]);
-  let D = null, RM = null, RF = null, RC = null, CS = null, year = null;
+  let D = null, RM = null, RF = null, RC = null, CS = null, year = null, ZD = null, zyear = null, zoneNote = null;
+  const ZNAME = { FR: ['France', 'France'], DE_LU: ['Allemagne', 'Germany'], BE: ['Belgique', 'Belgium'], NL: ['Pays-Bas', 'Netherlands'], ES: ['Espagne', 'Spain'],
+    PT: ['Portugal', 'Portugal'], AT: ['Autriche', 'Austria'], CH: ['Suisse', 'Switzerland'], PL: ['Pologne', 'Poland'], CZ: ['Tchéquie', 'Czechia'] };
+  const zoneKey = () => { const e = document.getElementById('pk-zone'), v = e && e.value; if (!v || v === 'all') return null; const u = v.toUpperCase(); return u === 'DE' || u === 'LU' ? 'DE_LU' : u; };
+  const ZF = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], '#FBBF24'],
+    ['biomass', ['Biomasse', 'Biomass'], '#4E8A2C'], ['fossil', ['Fossiles', 'Fossil'], '#F79A3E'], ['other', ['Autres', 'Other'], '#8D99AE']];
   const MON = () => T(['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
 
   async function render() {
     const host = document.getElementById('bilan-host'); if (!host) return;
+    // the zone chosen at the top (owner, 1 Dec. 2026): France keeps its review from RTE, the other countries with a
+    // generation history get theirs from Energy-Charts and ENTSO-E (scripts/build_bilan_zones.py)
+    const zk = zoneKey();
+    if (zk && zk !== 'FR') {
+      if (!ZD) ZD = await fetch((typeof DATA_BASE !== 'undefined' ? DATA_BASE : 'data/') + 'history/bilan_zones.json').then(r => r.ok ? r.json() : null).catch(() => null);
+      if (ZD && ZD.zones && ZD.zones[zk]) return renderZone(host, zk);
+    }
+    zoneNote = zk && zk !== 'FR' ? zk : null;
     if (!D) D = await fetch((typeof DATA_BASE !== 'undefined' ? DATA_BASE : 'data/') + 'history/bilan.json').then(r => r.ok ? r.json() : null).catch(() => null);
     if (!RM) RM = await fetch((typeof DATA_BASE !== 'undefined' ? DATA_BASE : 'data/') + 'residual_mix.json').then(r => r.ok ? r.json() : null).catch(() => null);
     // what only RTE publishes, read every year from its Bilan électrique, and its weather-corrected consumption (ODRÉ):
@@ -42,9 +55,9 @@
     const kpi = (l, v, u, c, t, sp) => `<div class="bl-k"><span class="bl-kl${t ? ' pk-tt-' + t : ''}">${l}</span><span class="bl-kv">${v}<small>${u}</small></span><span class="bl-kc">${c}</span>${sp ? `<span class="bl-kc bl-split">${sp}</span>` : ''}</div>`;
     // forecast view: what is already known and what is projected, side by side on each tile (Tom 2 Nov. 2026)
     const split = (f, n, d = 1, u = '') => FC && f != null && n != null ? T(`fin d’année prévue ${N(f, d)}${u} (projeté +${N(f - n, d)})`, `year-end forecast ${N(f, d)}${u} (projected +${N(f - n, d)})`) : '';
-    // the site's rule (Tom, notes 81 and 107): red when the change pushes prices up (or tightens the system), green when it
-    // eases them, for the title and the change alike; upBad says which way is 'up' for this figure
-    const tn = (d, upBad, eps = 1e-9) => d == null || !isFinite(d) || Math.abs(d) < eps ? '' : (d > 0) === upBad ? 'bad' : 'good';
+        // the site's rule (owner, 1 Dec. 2026, STYLEGUIDE § 6 bis): red when it rises, green when it falls, whatever the
+    // figure; upBad is kept in the calls but no longer decides the colour
+    const tn = (d, upBad, eps = 1e-9) => d == null || !isFinite(d) || Math.abs(d) < eps ? '' : d > 0 ? 'bad' : 'good';
     const ch = (a, b, d = 1, u = ' %', upBad = true) => { const p = pct(a, b); return p == null ? '' : `<span class="${tn(p, upBad) === 'bad' ? 'bl-up' : tn(p, upBad) === 'good' ? 'bl-dn' : ''}">${S(p, d, u)}</span>`; };
     const sp = A.spot || {}, bsp = (B && B.spot) || {};
     // the row of figures only RTE publishes, for a complete year whose Bilan is out (the running year: not yet)
@@ -72,7 +85,8 @@
       T(`Consommation ${S(pct(A.load, B.load), 1, ' %')}, solde ${A.net_export >= 0 ? 'exportateur' : 'importateur'} ${N(Math.abs(A.net_export), 1)} TWh. Spot moyen ${N(sp.avg, 1)} €/MWh (${S(pct(sp.avg, bsp.avg), 0, ' %')}), ${N(sp.neg_h, 0)} heures à prix négatif (${N(bsp.neg_h, 0)} sur la ${live ? 'même période' : 'année'} ${+year - 1}).`,
         `Consumption ${S(pct(A.load, B.load), 1, ' %')}, net ${A.net_export >= 0 ? 'exports' : 'imports'} ${N(Math.abs(A.net_export), 1)} TWh. Average spot ${N(sp.avg, 1)} €/MWh (${S(pct(sp.avg, bsp.avg), 0, ' %')}), ${N(sp.neg_h, 0)} negative-price hours (${N(bsp.neg_h, 0)} in the ${live ? 'same period of' : 'year'} ${+year - 1}).`) : '';
     host.setAttribute('translate', 'no');
-    host.innerHTML = `
+    const zn = zoneNote ? `<p class="bl-note">${T('Pas de bilan pour cette zone : le site n’a l’historique de production que de ', 'No review for this zone: the site has a generation history only for ')}${Object.values(ZNAME).map(L).join(', ')}. ${T('Voici la France.', 'Here is France.')}</p>` : '';
+    host.innerHTML = zn + `
       <div class="bl-head"><div><h1 class="bl-h1">${T('Bilan électrique', 'Power system review')} ${year}${FC ? T(', à date et fin d’année prévue', ', to date and year-end forecast') : live ? T(', à date', ', to date') : ''}</h1>
         <p class="bl-sub">${FC ? T(`Les chiffres : du 1er janvier au ${to}, comparés à la même période de ${+year - 1}. En jaune, la fin d’année prévue : le réalisé, puis la fin de l’année au rythme de ${year} (chaque volume × ${year} à date ÷ la même période de ${+year - 1}), le spot des jours restants à leur forward. Le Bilan de RTE paraît début ${+year + 1}.`, `The figures: 1 January to ${to}, against the same period of ${+year - 1}. In yellow, the year-end forecast: what is known, then the rest of the year at ${year}’s pace (each volume × ${year} to date ÷ the same period of ${+year - 1}), the spot of the days left at their forward. RTE’s Bilan comes out early ${+year + 1}.`) : live ? T(`Du 1er janvier au ${to} ${year}, comparé à la ${vs} · mis à jour chaque jour`, `1 January to ${to} ${year}, against the ${vs} · updated daily`) : T(`Année complète, comparée à ${vs}`, `Full year, against ${vs}`)}</p></div>
         <div class="bl-yrs">${yrs.map(y => `<button type="button" class="bl-y${y === year ? ' on' : ''}" data-y="${y}">${y === y0 ? y + T(' à date', ' to date') : y}</button>`).join('')}</div></div>
@@ -280,5 +294,70 @@
       options: opts({ scales: { x: { ticks: { color: '#7A93AB' }, grid: { display: false } }, y: { ticks: { color: '#7A93AB' }, grid: { color: 'rgba(255,255,255,.05)' }, title: { display: true, text: '%', color: '#7A93AB' } },
         y1: { position: 'right', ticks: { color: '#FBBF24' }, grid: { display: false }, title: { display: true, text: 'TWh', color: '#FBBF24' } } } }) });
   }
+
+  // ── the review of one country (not France): production by source, renewable and low-carbon shares, prices, against the
+  // year before; the same figures for the ten countries side by side ──
+  function renderZone(host, zk) {
+    const Z = ZD.zones[zk], y0 = String(ZD.year), yrs = Object.keys(Z.years).sort().reverse();
+    if (!zyear || !Z.years[zyear]) zyear = y0;
+    const yr = zyear, live = yr === y0 && Z.to.slice(0, 4) === y0, A = Z.years[yr], B = live ? Z.prev_same_period : Z.years[String(+yr - 1)];
+    const nm = L(ZNAME[zk] || [zk, zk]), sp = A.spot || {}, bsp = (B && B.spot) || {};
+    const to = new Date(Z.to + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const vs = live ? T(`même période de ${+yr - 1}`, `same period of ${+yr - 1}`) : String(+yr - 1);
+    const dir = d => d == null || !isFinite(d) || Math.abs(d) < 1e-9 ? '' : d > 0 ? 'bl-up' : 'bl-dn';   // red rises, green falls
+    const chg = (a, b, d = 1, u = ' %') => { const p = pct(a, b); return p == null ? '' : `<span class="${Math.abs(p) < 0.5 ? '' : dir(p)}">${S(p, d, u)}</span>`; };
+    const pts = (a, b) => a == null || b == null ? '' : `<span class="${Math.abs(a - b) < 0.05 ? '' : dir(a - b)}">${S(a - b, 1, ' pt')}</span>`;
+    const kpi = (l, v, u, c) => `<div class="bl-k"><span class="bl-kl">${l}</span><span class="bl-kv">${v}<small>${u}</small></span><span class="bl-kc">${c}</span></div>`;
+    const dS = k => A.by_source[k] - ((B && B.by_source[k]) || 0);
+    const movers = ZF.map(([k, n]) => [n, dS(k)]).filter(x => isFinite(x[1])).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
+    const pp = pct(A.production, B && B.production);
+    const sent = B ? T(`${nm} : production ${pp >= 0 ? 'en hausse' : 'en baisse'} de ${N(Math.abs(pp), 1)} % (${N(A.production, 1)} TWh) ; `, `${nm}: production ${pp >= 0 ? 'up' : 'down'} ${N(Math.abs(pp), 1)} % (${N(A.production, 1)} TWh); `) +
+      movers.map(([n, d]) => `${L(n).toLowerCase()} ${S(d, 1, ' TWh')}`).join(', ') + '. ' +
+      T(`Renouvelable ${N(A.renew_share, 1)} % de la production. Spot moyen ${N(sp.avg, 1)} €/MWh (${S(pct(sp.avg, bsp.avg), 0, ' %')}), ${N(sp.neg_h, 0)} heures à prix négatif.`,
+        `Renewables ${N(A.renew_share, 1)} % of production. Average spot ${N(sp.avg, 1)} €/MWh (${S(pct(sp.avg, bsp.avg), 0, ' %')}), ${N(sp.neg_h, 0)} negative-price hours.`) : '';
+    const peers = Object.keys(ZD.zones).map(k => [k, ZD.zones[k].years[yr]]).filter(x => x[1]).sort((a, b) => (b[1].renew_share || 0) - (a[1].renew_share || 0));
+    host.setAttribute('translate', 'no');
+    host.innerHTML = `
+      <div class="bl-head"><div><h1 class="bl-h1">${T('Bilan électrique', 'Power system review')} ${yr} · ${esc(nm)}${live ? T(', à date', ', to date') : ''}</h1>
+        <p class="bl-sub">${live ? T(`Du 1er janvier au ${to}, comparé à la même période de ${+yr - 1}.`, `From 1 January to ${to}, against the same period of ${+yr - 1}.`) : T(`L’année ${yr} comparée à ${+yr - 1}.`, `The year ${yr} against ${+yr - 1}.`)}
+          ${T('Production d’Energy-Charts, prix day-ahead d’ENTSO-E. Le bilan complet, avec les chiffres de RTE, existe pour la France : choisissez France en haut.', 'Production from Energy-Charts, day-ahead prices from ENTSO-E. The full review, with RTE’s figures, exists for France: choose France at the top.')}</p></div>
+        <div class="bl-yrs">${yrs.map(y => `<button type="button" class="bl-y${y === yr ? ' on' : ''}" data-y="${y}">${y === y0 && live ? y + T(' à date', ' to date') : y}</button>`).join('')}</div></div>
+      <div class="bl-kpis">
+        ${kpi(T('Production', 'Production'), N(A.production, 1), 'TWh', `${chg(A.production, B && B.production)} vs ${vs}`)}
+        ${kpi(T('Renouvelable', 'Renewable'), N(A.renew_share, 1), '%', `${pts(A.renew_share, B && B.renew_share)} · ${T('de la production', 'of production')}`)}
+        ${kpi(T('Bas carbone', 'Low-carbon'), N(A.low_share, 1), '%', `${pts(A.low_share, B && B.low_share)} · ${T('avec le nucléaire', 'with nuclear')}`)}
+        ${kpi(T('Spot moyen', 'Average spot'), N(sp.avg, 1), '€/MWh', `${chg(sp.avg, bsp.avg, 0)} · ${N(bsp.avg, 1)} € ${T('avant', 'before')}`)}
+        ${kpi(T('Heures négatives', 'Negative hours'), N(sp.neg_h, 0), 'h', `<span class="${dir((sp.neg_h || 0) - (bsp.neg_h || 0))}">${S((sp.neg_h || 0) - (bsp.neg_h || 0), 0, ' h')}</span> vs ${vs}`)}
+        ${kpi(T('Au-dessus de 100 €', 'Above 100 €'), N(sp.high_h, 0), 'h', `<span class="${dir((sp.high_h || 0) - (bsp.high_h || 0))}">${S((sp.high_h || 0) - (bsp.high_h || 0), 0, ' h')}</span> vs ${vs}`)}
+      </div>
+      ${sent ? `<p class="bl-lead">${esc(sent)}</p>` : ''}
+      <section class="bl-blk"><div class="bl-t"><h2>${T('Production par filière', 'Production by source')}</h2><span class="bl-src">Energy-Charts · TWh</span></div>
+        <div class="bl-cols"><div class="bl-c" style="height:340px"><canvas id="blz-src"></canvas></div><div class="bl-c" style="height:340px"><canvas id="blz-mon"></canvas></div></div></section>
+      <section class="bl-blk"><div class="bl-t"><h2>${T('Prix', 'Prices')}</h2><span class="bl-src">ENTSO-E day-ahead · €/MWh</span></div>
+        <div class="bl-cols"><div class="bl-c" style="height:300px"><canvas id="blz-spot"></canvas></div><div class="bl-c" style="height:300px"><canvas id="blz-neg"></canvas></div></div></section>
+      <section class="bl-blk"><div class="bl-t"><h2>${T(`Les ${peers.length} pays en ${yr}`, `The ${peers.length} countries in ${yr}`)}</h2><span class="bl-src">${T('rangés par part renouvelable', 'ranked by renewable share')}</span></div>
+        <div style="overflow-x:auto"><table class="bl-tab"><thead><tr><th>${T('Pays', 'Country')}</th><th>${T('Production', 'Production')} (TWh)</th><th>${T('Renouvelable', 'Renewable')}</th><th>${T('Bas carbone', 'Low-carbon')}</th><th>${T('Spot moyen', 'Average spot')} (€/MWh)</th><th>${T('Heures négatives', 'Negative hours')}</th></tr></thead><tbody>
+        ${peers.map(([k, v]) => `<tr${k === zk ? ' class="bl-tot"' : ''}><td>${esc(L(ZNAME[k] || [k, k]))}</td><td>${N(v.production, 1)}</td><td>${N(v.renew_share, 1)} %</td><td>${N(v.low_share, 1)} %</td><td>${N(v.spot && v.spot.avg, 1)}</td><td>${N(v.spot && v.spot.neg_h, 0)}</td></tr>`).join('')}
+        </tbody></table></div></section>
+      <p class="bl-foot">${T('Méthode : production = moyenne journalière par filière d’Energy-Charts (Fraunhofer ISE, « public power », sans l’autoconsommation industrielle) × 24 h, sommée sur l’année ; jours complets seulement. Pour la France, cette source donne 534,5 TWh en 2025 contre 545,8 TWh chez RTE (périmètre plus large) : le bilan France reste celui de RTE. Prix : moyenne des moyennes journalières publiées (base) ; heures négatives et au-dessus de 100 € comptées sur les pas publiés. Renouvelable = hydraulique, biomasse, éolien, solaire ; bas carbone = renouvelable + nucléaire.', 'Method: production = Energy-Charts’ daily mean by source (Fraunhofer ISE, “public power”, without industrial self-consumption) × 24 h, summed over the year; complete days only. For France this source gives 534.5 TWh in 2025 against 545.8 TWh at RTE (wider scope): the France review stays RTE’s. Prices: mean of the published daily averages (baseload); negative hours and hours above 100 € counted on the published steps. Renewable = hydro, biomass, wind, solar; low-carbon = renewable + nuclear.')}</p>`;
+    host.querySelectorAll('.bl-y').forEach(b => b.addEventListener('click', () => { zyear = b.dataset.y; render(); }));
+    const ys = Object.keys(Z.years).sort(), M = MON();
+    mk('blz-src', { type: 'bar', data: { labels: ys, datasets: ZF.map(([k, n, c]) => ({ label: L(n), data: ys.map(y => Z.years[y].by_source[k]), backgroundColor: c })) },
+      options: opts({ scales: { x: { stacked: true, ticks: { color: '#7A93AB' }, grid: { display: false } }, y: { stacked: true, ticks: { color: '#7A93AB' }, grid: { color: 'rgba(255,255,255,.05)' }, title: { display: true, text: T('TWh par an', 'TWh per year'), color: '#7A93AB' } } } }) }, 'bilan-zone-src');
+    const ms = Z.months[yr] || [];
+    mk('blz-mon', { type: 'bar', data: { labels: M, datasets: ZF.map(([k, n, c]) => ({ label: L(n), data: ms.map(m => m ? m.by_source[k] : null), backgroundColor: c })) },
+      options: opts({ scales: { x: { stacked: true, ticks: { color: '#7A93AB' }, grid: { display: false } }, y: { stacked: true, ticks: { color: '#7A93AB' }, grid: { color: 'rgba(255,255,255,.05)' }, title: { display: true, text: T(`TWh par mois, ${yr}`, `TWh per month, ${yr}`), color: '#7A93AB' } } } }) }, 'bilan-zone-mon');
+    const prev = Z.months[String(+yr - 1)] || [];
+    mk('blz-spot', { type: 'line', data: { labels: M, datasets: [
+      { label: String(yr), data: ms.map(m => m && m.spot.avg), borderColor: '#7FC8F8', borderWidth: 2.2, pointRadius: 2, tension: 0 },
+      { label: String(+yr - 1), data: prev.map(m => m && m.spot.avg), borderColor: 'rgba(184,201,217,.6)', borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, tension: 0 }] },
+      options: opts({ scales: { x: { ticks: { color: '#7A93AB' }, grid: { display: false } }, y: { ticks: { color: '#7A93AB' }, grid: { color: 'rgba(255,255,255,.05)' }, title: { display: true, text: T('€/MWh, moyenne du mois', '€/MWh, monthly mean'), color: '#7A93AB' } } } }) }, 'bilan-zone-spot');
+    mk('blz-neg', { type: 'bar', data: { labels: M, datasets: [
+      { label: String(yr), data: ms.map(m => m && m.spot.neg_h), backgroundColor: '#14D3A9' },
+      { label: String(+yr - 1), data: prev.map(m => m && m.spot.neg_h), backgroundColor: 'rgba(184,201,217,.35)' }] },
+      options: opts({ scales: { x: { ticks: { color: '#7A93AB' }, grid: { display: false } }, y: { ticks: { color: '#7A93AB' }, grid: { color: 'rgba(255,255,255,.05)' }, title: { display: true, text: T('heures à prix négatif', 'negative-price hours'), color: '#7A93AB' } } } }) }, 'bilan-zone-neg');
+  }
+  // the review follows the zone chosen at the top, while its page is open
+  document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '') && document.getElementById('bilan-host') && document.getElementById('bilan-host').offsetParent) setTimeout(render, 60); });
   window.PKBilan = { render };
 })();

@@ -402,7 +402,11 @@
   }
 
   // go to a route; push = a new entry in the browser history
+  // addresses of the beta's former pages: France system became a dashboard (owner, 1 Dec. 2026), its address opens the
+  // Power system overview and the address bar says so
+  const MOVED = beta ? { 'system/france': 'system/overview' } : {};
   function go(route, push) {
+    if (MOVED[route]) { route = MOVED[route]; push = false; try { history.replaceState(null, '', '#' + route); } catch (_) {} }
     const t = R[route]; if (!t) return false;
     silent = true;
     try {

@@ -77,10 +77,7 @@
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, carbone : les fondamentaux physiques.', den: 'Generation, demand, flows, carbon: the physical fundamentals.', items: [
-        G('Vue d’ensemble', 'Overview', [
-          P('system/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
-          P('system/france', 'Système France', 'France system', 'ana', 'Le système électrique français du jour : production, consommation, échanges, puis l’historique.', 'The French power system of the day: generation, demand, flows, then history.'),
-        ], true),
+        P('system/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         G('Mix de production', 'Generation mix', [
           P('system/generation', 'Mix de production', 'Generation mix', 'ana', 'La production par filière et par zone, le jour et dans le temps.', 'Generation by technology and zone, for a day and over time.'),
           P('system/generation/nuclear', 'Nucléaire', 'Nuclear', 'ana', 'Disponibilité et production du parc nucléaire français.', 'Availability and output of the French nuclear fleet.'),
@@ -91,7 +88,7 @@
         P('system/demand', 'Consommation', 'Demand', 'ana', 'La consommation par zone : le jour, la prévision des gestionnaires de réseau, l’historique.', 'Demand by zone: the day, the grid operators’ forecast, the history.'),
         P('system/demand/flows', 'Échanges transfrontaliers', 'Cross-border flows', 'ana', 'Les échanges entre zones et le détail de chaque frontière.', 'Flows between zones and the detail of each border.'),
         P('system/france/regions', 'Régions', 'Regions', 'ana', 'Production, capacités et consommation des régions françaises.', 'Generation, capacity and demand of the French regions.'),
-        P('system/bilan', 'Bilan électrique', 'Yearly review', 'ana', 'L’année électrique française en chiffres : prix, production, échanges, records.', 'The French power year in figures: prices, generation, flows, records.'),
+        P('system/bilan', 'Bilan électrique', 'Yearly review', 'ana', 'L’année électrique du pays choisi en haut : production par filière, prix, heures négatives ; pour la France, le bilan complet avec les chiffres de RTE.', 'The power year of the country chosen at the top: production by source, prices, negative hours; for France, the full review with RTE’s figures.'),
       ] },
     { id: 'weather', fr: 'Météo', en: 'Weather', icon: svg('<path d="M7 17.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.8 3.8 0 0 0 1 7.5z"/><path d="M9 21l1-2M13 21l1-2"/>'),
       dfr: 'Le temps qui fait la production et la consommation : villes, prévision à 5 semaines, degrés-jours, réservoirs.', den: 'The weather behind generation and demand: cities, 5-week outlook, degree days, reservoirs.', items: [
@@ -132,7 +129,7 @@
   ];
   // addresses kept outside the menu (shared links): where they sit in the tree
   const HIDDEN = [P('games', 'Jeux', 'Games', 'tool', 'Les jeux du site, hors menu.', 'The site’s games, outside the menu.')];
-  const ALIAS = { 'tools/bess-index': 'markets/bess', 'tools/bess': 'markets/bess', 'markets/fuels/ttf': 'markets/fuels/forwards', 'games': 'about' };
+  const ALIAS = { 'system/france': 'system/overview', 'tools/bess-index': 'markets/bess', 'tools/bess': 'markets/bess', 'markets/fuels/ttf': 'markets/fuels/forwards', 'games': 'about' };
   // pages used together: links at the top of each page
   const SEE = {
     'today': ['markets/spot/overview', 'tools/ppa', 'markets/bess'],
@@ -163,7 +160,6 @@
     'system/carbon': ['tools/carbon'],
     'system/demand': ['system/weather'],
     'system/demand/flows': ['system/map'],
-    'system/france': ['system/generation/nuclear', 'markets/spot'],
     'system/france/regions': ['renewables/capture'],
     'system/bilan': ['renewables/capacity', 'markets/spot'],
     'system/weather': ['tools/forecast', 'system/demand'],
@@ -197,7 +193,7 @@
   const pagesOf = s => s.items.filter(it => !it.ext).reduce((a, it) => a.concat(it.group ? it.pages : [it]), []);
   // a page whose name is used in another section too (« Forwards ») is named with its section in a link
   const twin = p => Object.values(byRoute).some(q => q !== p && L(q) === L(p) && secOf[q.r] !== secOf[p.r]);
-  const link = (p, cls, label) => '<a class="' + cls + '" href="#' + p.r + '" data-route="' + p.r + '">' + esc(label || (twin(p) ? LL(secOf[p.r]) + ' · ' + L(p) : L(p))) + '</a>';
+  const link = (p, cls, label) => '<a class="' + cls + '" href="#' + p.r + '" data-route="' + p.r + '">' + esc(label || L(p)) + '</a>';
 
   // ── the search and the inventory read the menu from here ──
   const entries = () => IA.reduce((a, s) => a.concat(pagesOf(s).map(p => ({ label: (groupOf[p.r] ? L(groupOf[p.r]) + ' › ' : '') + L(p), sub: LL(s), route: p.r }))), [])
@@ -384,7 +380,7 @@
     const hh = '<div class="pkb-head-main">' + (own ? '' : '<' + (h1 ? 'h1' : 'div role="heading" aria-level="2"') + ' class="pkb-head-t">' + (g && g.pages.length > 1 && L(g) !== L(p) ? '<span class="pkb-head-g">' + esc(L(g)) + ' · </span>' : '') + esc(L(p)) + '</' + (h1 ? 'h1' : 'div') + '>') +
       '<p class="pkb-head-d">' + esc(D(p)) + '</p>' +
       (g && g.one ? '<nav class="pkb-sibs pkb-tabs" aria-label="' + esc(L(g)) + '">' + g.pages.map(x => '<a href="#' + x.r + '" data-route="' + x.r + '"' + (x.r === shownAs ? ' class="on" aria-current="page"' : '') + '>' + esc(L(x)) + '</a>').join('') + '</nav>' : '') + '</div>' +
-      (see.length ? '<div class="pkb-see"><span>' + T('Voir aussi', 'See also') + '</span>' + see.map(x => link(x, '')).join('') + '</div>' : '');
+      (see.length ? '<div class="pkb-see"><span>' + T('Voir aussi', 'See also') + '</span>' + see.map(x => link(x, '', twin(x) ? LL(secOf[x.r]) + ' · ' + L(x) : '')).join('') + '</div>' : '');
     if (head.dataset.k !== hh) { const kept = [...head.querySelectorAll('[data-pkb-keep]')]; head.innerHTML = hh; head.dataset.k = hh; kept.forEach(k => head.firstChild.appendChild(k)); }
     // Power spot › Overview: its own header is hidden in the beta layout; the line it carried (market, delivery day) stays here
     if (p.r === 'markets/spot/overview') { const sub = document.getElementById('pr-home-subtitle'); if (sub && !head.contains(sub)) { sub.dataset.pkbKeep = '1'; sub.classList.add('pkb-head-meta'); head.firstChild.appendChild(sub); } }

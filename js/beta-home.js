@@ -152,7 +152,7 @@
  <div class="pkh-s4">${card('flex', 'markets/bess', T('Flexibilité', 'Flexibility'), T('Batteries, spreads, écarts', 'Batteries, spreads, imbalance'),
    bm && bm['2h'] ? num(bm['2h'].pf) : null, T('k€/MW/an', 'k€/MW/yr'), T('batterie 2 h, ', '2 h battery, ') + (bm ? monthName(bm.m) : '') + T(' en rythme annuel', ' at an annual rate') + frOnly,
    'bess-spreads', { zone: isFR ? 'FR' : bz, n: '30' }, T('Spreads batterie TB1 à TB4 · 30 derniers jours', 'Battery spreads TB1 to TB4 · last 30 days'))}</div>
- <div class="pkh-s4">${card('sys', 'system/france', T('Système', 'Power system'), T('Production, consommation, échanges', 'Generation, demand, flows'),
+ <div class="pkh-s4">${card('sys', 'system/overview', T('Système', 'Power system'), T('Production, consommation, échanges', 'Generation, demand, flows'),
    pkLoad ? num(pkLoad) : null, 'GW', T('pointe de consommation prévue aujourd’hui · RTE', 'peak demand forecast today · RTE') + (gm ? '<br>' + T('production ', 'generation ') + dm(fm.generationMixDate) + T(' : ', ': ') + num(gmTot) + ' GW, ' + T('dont nucléaire ', 'of which nuclear ') + num(gm.nuclear) : '') + frOnly,
    'fr-sys-prod', { day: 'latest' }, T('Production par source et consommation, aujourd’hui · RTE', 'Generation by source and demand, today · RTE'))}</div>
  <div class="pkh-s7">${card('ana', 'markets/drivers', T('Analyse', 'Analysis'), T('Ce qui fait le prix, bilan, comparateur', 'What drives the price, review, comparator'),
