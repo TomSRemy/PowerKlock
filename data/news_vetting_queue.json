@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-01T11:41:05+00:00",
+ "updated": "2026-12-01T12:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "Idéal Investisseur",
+   "site": "ideal-investisseur.fr",
+   "n": 2,
+   "first_seen": "2026-12-01"
+  },
   {
    "outlet": "100 transitions",
    "site": "100-transitions.fr",
@@ -8,14 +14,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Bioenergy Insight Magazine",
-   "site": "bioenergy-news.com",
+   "outlet": "Abcmoteur",
+   "site": "abcmoteur.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Boursenews",
-   "site": "boursenews.ma",
+   "outlet": "ad-hoc-news.de",
+   "site": "ad-hoc-news.de",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Bioenergy Insight Magazine",
+   "site": "bioenergy-news.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -44,20 +56,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Idéal Investisseur",
-   "site": "ideal-investisseur.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Investify",
-   "site": "investify.pk",
+   "outlet": "extraETF",
+   "site": "extraetf.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -74,8 +74,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Le Mag IT",
-   "site": "lemagit.fr",
+   "outlet": "Mediaterranee.com",
+   "site": "mediaterranee.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Mercomindia.com",
+   "site": "mercomindia.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -86,14 +98,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "Norway.mw",
+   "site": "norway.mw",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Norway.mw",
-   "site": "norway.mw",
+   "outlet": "openPR.com",
+   "site": "openpr.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -110,14 +122,26 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "stephanelarue.com",
-   "site": "stephanelarue.com",
+   "outlet": "Réussir",
+   "site": "reussir.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
    "outlet": "The Economic Times",
    "site": "m.economictimes.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "The Jerusalem Post",
+   "site": "jpost.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -134,14 +158,20 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Watson Farley & Williams",
+   "site": "wfw.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "World Ports Directory",
    "site": "ports.marinelink.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
+   "outlet": "www.bevolt.com",
+   "site": "bevolt.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -152,8 +182,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "富途牛牛",
-   "site": "news.futunn.com",
+   "outlet": "وكالة الانباء الاردنية",
+   "site": "petra.gov.jo",
    "n": 1,
    "first_seen": "2026-12-01"
   }
