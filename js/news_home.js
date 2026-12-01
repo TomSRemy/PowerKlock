@@ -108,8 +108,11 @@ async function renderNewsHome() {
     const hasSup = rubs.some(x => x.id === 'support');
     const pred = r.research ? base : r.id === 'renewables' && hasSup ? i => !isR(i) && base(i) && !_newsSubj(i).includes('support')   // support texts go to their own section
       : i => !isR(i) && base(i);   // papers only in their own section
-    const its = pick(pred, 4); if (!its.length) return '';
-    return `<section class="nh-sec" style="grid-row: span ${its.length + 1}"><h3><button type="button" class="nh-sec-t" data-rub="${_newsEsc(r.id)}" title="${_newsT('Voir tout le fil de cette rubrique', 'See the whole feed of this section')}">${_newsEsc(r.label || _newsT(r.fr, r.en))} <span aria-hidden="true">→</span></button></h3>
+    const its = pick(pred, 4); if (!its.length && !r.mine) return '';
+    // (owner, 1 Dec. 2026) « My keywords » carries its keywords: each one can be removed, others added, where the articles are read
+    const kwH = r.mine ? `<div class="nh-kw">${kw.map(k => `<span class="nh-kw-c">${_newsEsc(k)}<button type="button" data-kw-rm="${_newsEsc(k)}" aria-label="${_newsT('Retirer', 'Remove')} ${_newsEsc(k)}">×</button></span>`).join('')}<form class="nh-kw-add"><input type="text" placeholder="${_newsT('+ ajouter un mot-clé', '+ add a keyword')}" aria-label="${_newsT('Ajouter un mot-clé', 'Add a keyword')}"></form></div>` : '';
+    const noneH = r.mine && !its.length ? `<p class="nh-it-s">${_newsT('Aucun article récent ne cite ces mots-clés.', 'No recent article mentions these keywords.')}</p>` : '';
+    return `<section class="nh-sec" style="grid-row: span ${its.length + 1 + (r.mine && !its.length ? 1 : 0)}"><h3><button type="button" class="nh-sec-t" data-rub="${_newsEsc(r.id)}" title="${_newsT('Voir tout le fil de cette rubrique', 'See the whole feed of this section')}">${_newsEsc(r.label || _newsT(r.fr, r.en))} <span aria-hidden="true">→</span></button>${kwH}</h3>${noneH}
       ${its.map(i => { const sum = sumOf(i); return `<div class="nh-it${sum ? '' : ' nosum'}">${_nhA(i.link, `<span class="nh-it-t" title="${_newsEsc(i.title)}">${_newsEsc(i.title)}</span>`)}${sum ? `<p class="nh-it-s">${_newsEsc(sum)}</p>` : ''}<span class="nh-it-m"><span class="nh-src" title="${_newsEsc(i.source)}"><span class="nh-src-d">${_nhAgo(i.date)} · </span><span class="nh-src-n">${_newsEsc(i.source)}</span></span>${_newsPills(i)}${_newsPinBtn(i)}</span>${_newsFree(i, 'news-free-row')}</div>`; }).join('')}</section>`;
   }).join('');
   // (owner, note 229) beside the last section when it stands alone: follow a subject, with one or several keywords (the
@@ -150,6 +153,10 @@ async function renderNewsHome() {
 window.renderNewsHome = renderNewsHome;
 
 function _nhWire(host) {
+  // the keywords of « My keywords »: remove one, add others
+  const save = list => (typeof _newsSaveKw === 'function' ? _newsSaveKw(list.join(', ')) : Promise.resolve()).then(() => renderNewsHome());
+  host.querySelectorAll('[data-kw-rm]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); save(_newsKw().filter(k => k !== b.dataset.kwRm.toLowerCase())); }));
+  host.querySelectorAll('.nh-kw-add').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const v = f.querySelector('input').value.split(',').map(x => x.trim()).filter(Boolean); if (v.length) save(_newsKw().concat(v)); }));
   const ff = host.querySelector('.nh-follow-f');
   if (ff) {
     const inp = host.querySelector('#nh-follow-in');

@@ -561,3 +561,4 @@ html.pk-beta #gm-main-kpi-strip .kpi-meta { color: var(--text2) !important; }
 }
 html.pk-beta .pm-mapbox { min-height: 680px; }
 html.pk-beta .pm-legend { top: auto !important; bottom: 12px; right: auto !important; left: 12px; width: 210px; }
+.nh-sec h3 .nh-kw { font: inherit; text-transform: none; letter-spacing: 0; margin: 8px 0 2px; }
