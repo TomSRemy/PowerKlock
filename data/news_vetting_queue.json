@@ -1,9 +1,21 @@
 {
- "updated": "2026-12-01T18:41:00+00:00",
+ "updated": "2026-12-01T19:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "CryptoRank",
+   "site": "cryptorank.io",
+   "n": 2,
+   "first_seen": "2026-12-01"
+  },
   {
    "outlet": "100 transitions",
    "site": "100-transitions.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Abcmoteur",
+   "site": "abcmoteur.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -44,12 +56,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Brecorder Urdu",
-   "site": "urdu.brecorder.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Capmad",
    "site": "capmad.com",
    "n": 1,
@@ -74,12 +80,6 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "CryptoRank",
-   "site": "cryptorank.io",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Dealroom",
    "site": "app.dealroom.co",
    "n": 1,
@@ -88,6 +88,18 @@
   {
    "outlet": "dna.fr",
    "site": "dna.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "extraETF",
+   "site": "extraetf.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "INDIA New England News",
+   "site": "indianewengland.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -116,14 +128,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Middle East Eye",
-   "site": "middleeasteye.net",
+   "outlet": "Norway.mw",
+   "site": "norway.mw",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Norway.mw",
-   "site": "norway.mw",
+   "outlet": "openPR.com",
+   "site": "openpr.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -152,14 +164,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Unite.AI",
+   "site": "unite.ai",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Urban Acres",
+   "site": "urbanacres.in",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Vietnam Briefing",
    "site": "vietnam-briefing.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "World Ports Directory",
-   "site": "ports.marinelink.com",
+   "outlet": "www.bevolt.com",
+   "site": "bevolt.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
