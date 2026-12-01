@@ -679,14 +679,17 @@ window.addEventListener('load', () => setTimeout(() => {
       return r;
     };
   }
-  PK.onPage('*', id => {
+  const onOpen = id => {
     if (id === 'load') once('load', () => setTimeout(PKSpot.load, 300));
     if (id === 'wxcities') once('wx', () => { setTimeout(PKSpot.outlook, 300); setTimeout(() => window.PKHydro && PKHydro.render(), 400); const sel = document.getElementById('wx-country'); if (sel) sel.addEventListener('change', () => PKSpot.outlook()); });
     if (id === 'prices') {   // the Day-Ahead sub-page can be the one open by default
       const da = document.querySelector('[data-subdomain-panel="da"].active');
       if (da) once('da', () => setTimeout(() => { PKSpot.draw(); PKSpot.drawMonthly(); }, 300));
     }
-  });
+  };
+  PK.onPage('*', onOpen);
+  // a page opened directly (an address, a reload) was shown before this listener existed: its charts are drawn now
+  const cur = document.querySelector('.page.active'); if (cur && cur.id) onOpen(cur.id.replace(/^page-/, ''));
   // whatever way the page was opened (menu route, tab, link), each chart draws the first time it shows
   if ('IntersectionObserver' in window) [['spt-monthly', () => PKSpot.drawMonthly()], ['spt-30d', () => PKSpot.draw()], ['cal-history', () => PKSpot.drawCal()]].forEach(([id, fn]) => {
     const cv = document.getElementById(id); if (!cv) return;

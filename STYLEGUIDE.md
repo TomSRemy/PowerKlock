@@ -5,8 +5,10 @@ l'audit du 1er novembre 2026 (`scripts/audit_site.py`, voir `AUDIT_POWERKLOCK.md
 (`css/site.css`, `js/libs.js`, `js/palette.js`). Une valeur qui n'est pas ici se prend dans les variables CSS
 (`:root` de `css/site.css`) ; une couleur ou une taille écrite en dur dans une nouvelle page est un écart.
 
-Règles du propriétaire, rappelées car elles priment sur tout le reste : hausse de prix en rouge, baisse en vert,
-partout ; lignes droites entre les points (pas de lissage) ; vert d'accent avec parcimonie ; chaque texte visible en
+Mis à jour le 1er décembre 2026 (règle des couleurs C et règles de la nouvelle version).
+
+Règles du propriétaire, rappelées car elles priment sur tout le reste : rouge = hausse, vert = baisse, gris = stable,
+pour tout chiffre (§ 6 bis) ; lignes droites entre les points (pas de lissage) ; vert d'accent avec parcimonie ; chaque texte visible en
 français et en anglais ; la source est nommée sous chaque graphique.
 
 ## 1. Gabarit de page
@@ -40,8 +42,10 @@ Trois gabarits suffisent :
 - Espacement entre tuiles : 14 px (grilles) ; 20 px sous une carte isolée.
 - Carte KPI : libellé 10 px Outfit 600 capitales, interlettrage 0,1 em, `var(--text3)` (ou couleur de tendance) ;
   valeur 22 px JetBrains Mono 600 (17 px sous 600 px de large) ; unité 12 px `var(--text3)` ; ligne de détail 11 px.
-- Bordure gauche de tendance : `--up` / `--down` selon le sens favorable du chiffre (prix en hausse = rouge),
-  `--kpi-flat` si neutre. Le libellé d'une carte neutre reste en `var(--text3)` (lisible), jamais en `--kpi-flat`.
+- Bordure gauche de tendance : couleur du sens de la variation (§ 6 bis) : `--down` (rouge) si le chiffre monte,
+  `--up` (vert) s'il baisse, `--kpi-flat` (gris) s'il est stable ou s'il n'a pas de variation. La valeur reste en
+  `var(--text)` et le libellé en `var(--text3)` : seules la bordure et la ligne de variation prennent la couleur.
+  Appliqué par `js/kpi-tone.js`, à ne pas recoder dans une page.
 
 ## 3. Graphiques (Chart.js)
 
@@ -100,9 +104,19 @@ séries de graphiques).
 
 Toujours `var(--…)` :
 fonds `--bg` `#0a0e13`, `--bg2` `#0f1419`, `--bg3` `#151c24`, `--bg4` `#1a2332` ; bordures `--border` `#1e2d3d`,
-`--border2` `#243447` ; accent `--accent` `#14D3A9` ; sémantique `--up` (hausse favorable) `#14D3A9`, `--down` `#ED6965`,
+`--border2` `#243447` ; accent `--accent` `#14D3A9` ; sémantique `--up` (baisse, vert) `#14D3A9`, `--down` (hausse, rouge) `#ED6965` ; les noms viennent de l'ancienne règle et ne disent plus « favorable »,
 `--warn` `#EE9B00` ; texte `--text` `#FFF`, `--text2` `#B8C9D9`, `--text3` `#7A93AB`, `--text4` `#7088A4`.
 Les alias courts (`--tx`, `--tx2`, `--tx3`, `--tx4`, `--bd`, `--dn`) gardent exactement les mêmes valeurs.
+
+## 6 bis. Couleur d'une variation (règle C, 1er décembre 2026)
+
+- **Rouge = hausse, vert = baisse, gris = stable** (variation de moins de 0,5 %), pour tout chiffre : prix,
+  production, taux de capture, CO₂, température, part renouvelable.
+- La couleur dit le sens, pas si c'est une bonne nouvelle : une hausse de prix est une bonne nouvelle pour un
+  producteur et une mauvaise pour un acheteur. Aucune page ne colore selon un « sens favorable ».
+- Toute variation écrite avec une flèche (▲ ▼) prend la couleur de son sens, dans une carte, un tableau ou une
+  phrase (`js/kpi-tone.js`). Une carte sans variation (un niveau, une part) reste grise.
+- Le violet est réservé au nucléaire.
 
 ## 7. Boutons, onglets, filtres
 
@@ -126,3 +140,17 @@ champs dans la police de la page (pas l'Arial du navigateur).
   (espace avant l'unité et avant `%`). Jamais `EUR/MWh` à l'écran.
 - Dates : jours de livraison, heure de Paris ; `1 nov. 2026` dans le texte, `2026-11-01` seulement dans les
   identifiants et les exports.
+
+## 9. Pages de la nouvelle version (bêta)
+
+- **Page d'entrée de section** : chaque section du menu s'ouvre sur un sommaire. En haut, des tuiles vertes à
+  icône : un clic sur une tuile ouvre sa page. Dessous, un bloc par page avec son graphique principal.
+- **Graphiques** : valeur écrite sur chaque barre ; dernière valeur écrite au bout de chaque courbe ; échelle
+  affichée ; graphiques côte à côte alignés, de même hauteur, sans espace vide sous le plus court (un tableau long
+  défile dans sa carte).
+- **Ligne de lecture** : une phrase sous les cartes clés dit ce qu'il faut retenir, en français et en anglais.
+- **Vues** : quand une page a plusieurs vues, des boutons de vue en haut ; une seule vue = pas de boutons.
+- **Menu replié ou téléphone** : les pages de la section apparaissent en onglets en haut de la page.
+- **Filtre de zone** : la zone choisie en haut s'applique à tous les graphiques qui ont un paramètre de pays et
+  aux sélecteurs de pays propres à la page ; la ligne de cette zone s'ouvre dans les tableaux par pays.
+- **Contrôle automatique** : `tests/test_style_rules.py` vérifie ces règles à chaque test du site.

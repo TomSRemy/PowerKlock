@@ -338,7 +338,7 @@ a.pkh-rub:hover { border-color: var(--c); }
 #page-prices [data-subdomain-panel="overview"] > .hist-section { margin-top: 12px; }
 @media (max-width: 900px) { .pkb-et { grid-template-columns: 1fr; } }
 /* menu rail: labels in capitals (owner, note 198) */
-.pkb-rail-b span { text-transform: uppercase; font-size: 9px; letter-spacing: .03em; }
+.pkb-rail-b span { text-transform: uppercase; font-size: 10px; letter-spacing: .03em; }
 #hs-elec-curves .fuel-grid-2 { margin-top: 0; }
 
 .pkb-spk rect { fill: rgba(255,209,102,.38); } .pkb-spk rect.l { fill: #FFD166; }
@@ -500,7 +500,7 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
   .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .pr-home-section-label { display: none; }
   .pkb-pairs #pkb-os-da > .pr-home-chart-card, .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .chart-container { margin: 0 !important; }
 }
-.pkb-b2 em { font-size: 9.5px !important; white-space: nowrap; }
+.pkb-b2 em { font-size: 10px !important; white-space: nowrap; }
 .pkb-c2t.now { color: var(--accent); }
 .pkb-et .pkb-oc { cursor: pointer; }
 .pkb-rd-sw { display: inline-flex; gap: 4px; margin: 4px 0 10px; padding: 3px; border: 1px solid var(--border2); border-radius: 8px; }
@@ -569,3 +569,7 @@ html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position: relative"] 
 html.pk-beta #gm-main-kpi-strip .kpi-value, html.pk-beta #gm-main-kpi-strip .kpi-value * { color: var(--text) !important; }
 html.pk-beta #gm-main-kpi-strip .kpi-meta, html.pk-beta #gm-main-kpi-strip .kpi-meta * { color: var(--text2) !important; }
 html.pk-beta #gm-main-kpi-strip .kpi-value .kpi-unit { color: var(--text3) !important; }
+
+/* M0 page: the 12-month table scrolls inside its card so the pair keeps one height (no empty space under the short table) */
+html.pk-beta #m0-official { max-height: 430px; overflow: auto; }
+html.pk-beta #m0-official thead th { position: sticky; top: 0; background: var(--bg2, #161d26); z-index: 1; }

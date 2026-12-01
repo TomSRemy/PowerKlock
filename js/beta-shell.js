@@ -566,11 +566,11 @@
       box.classList.add('pkb-sized');
       box.style.height = want + 'px'; box.style.minHeight = '0'; box.style.maxHeight = 'none';
       if (c.style.height) c.style.height = want + 'px';
-      // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to 400 px it keeps
+      // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to 480 px it keeps
       // filling its card; beyond, it takes the tall height of the grid and stops growing
       const h = box.getBoundingClientRect().height;
       if (h > want + 24) {
-        if (h > 400) { box.style.flex = '0 0 auto'; box.style.height = '360px'; c.dataset.pkbSized = '360'; if (c.style.height) c.style.height = '360px'; }
+        if (h > 480) { box.style.flex = '0 0 auto'; box.style.height = '360px'; c.dataset.pkbSized = '360'; if (c.style.height) c.style.height = '360px'; }
         else c.dataset.pkbSized = String(Math.round(h));
       }
       try { ch.resize(); } catch (e) { /* the chart resizes by itself on the next frame */ }

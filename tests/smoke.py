@@ -203,7 +203,21 @@ def main():
                     const gaps = [...root.querySelectorAll('.fuel-grid-2 > .chart-container')].filter(vis).map(card => {{
                         const c = card.querySelector('canvas'); if (!c || !vis(c) || !c.getBoundingClientRect().height) return null;   // a hidden chart is not a gap
                         const g = card.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom; return g > 90 ? (c.id || '?') + ' ' + Math.round(g) + 'px' : null; }}).filter(Boolean);
-                    return {{ overflow: document.documentElement.scrollWidth > {width} + 2, undrawn, gaps }};
+                    // the charter (STYLEGUIDE § 5 and § 6 bis): nothing under 10 px; an arrow takes the colour of its
+                    // direction (▲ red, ▼ green); a key figure itself stays white
+                    const rgb = c => (c.match(/\\d+/g) || []).slice(0, 3).map(Number);
+                    const red = c => {{ const [r, g, b] = rgb(c); return r > 180 && g < 130 && b < 130; }};
+                    const green = c => {{ const [r, g, b] = rgb(c); return g > 160 && r < 120; }};
+                    const style = [];
+                    root.querySelectorAll('*').forEach(e => {{
+                        if (!vis(e) || e.closest('svg, canvas, .leaflet-container, [hidden], sub, sup')) return;
+                        if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+                        const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), t = e.textContent.trim();
+                        if (fs > 0 && fs < 9.95) style.push('text under 10 px (' + cs.fontSize + '): ' + t.slice(0, 30));
+                        if (/^▲/.test(t) && green(cs.color) || /^▼/.test(t) && red(cs.color)) style.push('arrow coloured against its direction: ' + t.slice(0, 30));
+                    }});
+                    root.querySelectorAll('.kpi-card .kpi-value').forEach(v => {{ if (vis(v) && (red(getComputedStyle(v).color) || green(getComputedStyle(v).color))) style.push('coloured key figure: ' + v.textContent.trim().slice(0, 20)); }});
+                    return {{ overflow: document.documentElement.scrollWidth > {width} + 2, undrawn, gaps, style: [...new Set(style)].slice(0, 5) }};
                 }})()""")
                 if r['undrawn']:
                     # a chart below the fold is drawn when it comes into view (IntersectionObserver): bring each one there
@@ -223,6 +237,9 @@ def main():
                 for c in r['undrawn']:
                     line = f"[{tag}] canvas {c} not drawn"
                     (warnings if line in KNOWN_WARNINGS or c in LIVE_CANVASES else errors).append(line)
+                for x in r['style']:
+                    line = f"[{tag}] {x}"
+                    (warnings if line in KNOWN_WARNINGS else errors).append(line)
                 for g in r['gaps']:
                     line = f"[{tag}] empty space under chart {g}"
                     (warnings if line in KNOWN_WARNINGS else errors).append(line)
