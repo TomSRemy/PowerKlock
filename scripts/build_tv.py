@@ -320,5 +320,103 @@ for d in days:
 NYs = [[y, round(NY[y])] for y in sorted(NY)]
 add(3, '', '', NYs, True, 'h', 10, 'bar', 'Heures négatives %s' % today[:4])
 data['records'] = recs
+
+# physical flows at each French border, hourly (ENTSO-E via the map job, + = import into France); today, else yesterday
+data['flows'] = None
+for dd in (today, (date.fromisoformat(today) - timedelta(days=1)).isoformat()):
+    fp = os.path.join(D, 'history/flows/%s.json' % dd[:7])
+    if os.path.exists(fp):
+        fr = (json.load(open(fp, encoding='utf-8')).get('days', {}).get(dd) or {}).get('FR')
+        if fr and any(v is not None for b in fr.values() for v in b):
+            data['flows'] = {'day': dd, 'b': fr}
+            break
+
+# evening peak, 17-20 h (the capacity mechanism's evening window): France's net exchange each evening, + = export, GW
+FLD = {}
+
+
+def fl_day(dd):
+    m = dd[:7]
+    if m not in FLD:
+        fp = os.path.join(D, 'history/flows/%s.json' % m)
+        FLD[m] = json.load(open(fp, encoding='utf-8')).get('days', {}) if os.path.exists(fp) else {}
+    return (FLD[m].get(dd) or {}).get('FR')
+
+
+peak = []
+for k in range(12):
+    dd = (date.fromisoformat(paris_today) - timedelta(days=k)).isoformat()
+    fr = fl_day(dd)
+    if not fr:
+        continue
+    ks = [b for b in ('BE', 'DE', 'IT', 'ES', 'CH', 'GB') if b in fr]
+
+    def full(h, fr=fr, ks=ks):
+        return all(h < len(fr[b]) and fr[b][h] is not None for b in ks)
+    # the last hours are zero-filled until every border is published: today needs 20 h in too
+    if not ks or not all(full(h) for h in (17, 18, 19, 20)):
+        continue
+    ev = -sum(fr[b][h] for b in ks for h in (17, 18, 19)) / 3 / 1000
+    hs = [h for h in range(24) if full(h)]
+    dv = -sum(fr[b][h] for b in ks for h in hs) / len(hs) / 1000 if len(hs) >= 20 else None
+    peak.append({'d': dd, 'ev': round(ev, 2), 'day': None if dv is None else round(dv, 2),
+                 'b': {b: round(-sum(fr[b][h] for h in (17, 18, 19)) / 3 / 1000, 2) for b in ks}})
+    if len(peak) == 7:
+        break
+data['peak'] = peak[::-1]
+
+# PP days (capacity mechanism, signalled by RTE the day before) since 1 November; ok = signal read in the last 36 h
+data['pp'] = None
+fp = os.path.join(D, 'rte_pp.json')
+if os.path.exists(fp):
+    PP = json.load(open(fp, encoding='utf-8'))
+    try:
+        fresh = datetime.now(timezone.utc) - datetime.fromisoformat((PP.get('updated') or '').replace('Z', '+00:00')) < timedelta(hours=36)
+    except ValueError:
+        fresh = False
+    td = date.fromisoformat(paris_today)
+    ws = date(td.year if td.month >= 11 else td.year - 1, 11, 1).isoformat()
+    data['pp'] = {'ok': fresh, 'from': ws, 'days': sorted(d for d, v in (PP.get('days') or {}).items() if d >= ws and (v or {}).get('pp'))}
+
+# nuclear unavailability announced by the operator (REMIT), today and the next four weeks, GW at noon UTC
+nev = [e for e in J('history/fr_outages.json')['events'] if e['fuel'] == 'nuclear']
+data['nucfc'] = []
+for k in range(0, 29, 7):
+    t = (datetime.fromisoformat(today + 'T12:00:00+00:00') + timedelta(days=k)).strftime('%Y-%m-%dT%H:%MZ')
+    on = [e for e in nev if e['start'] <= t < e['end']]
+    data['nucfc'].append([t[:10], round(sum(e['unavail'] for e in on) / 1000, 1), len({e['unit'] for e in on})])
+
+# M0 forecast for the next months (data/cre_m0.json: forward base x M0 / price ratio of the same month, last 3 years)
+try:
+    m0j = json.load(open(os.path.join(D, 'cre_m0.json'), encoding='utf-8'))
+    cm = m0j.get('currentMonth'); data['m0m'] = dict(m=cm, **{k: (m0j.get('estimate') or {}).get(cm, {}).get(k) for k in ('base', 'wind', 'solar', 'days')}) if cm else None
+    data['m0fc'] = [{k: r.get(k) for k in ('month', 'base', 'wind', 'windLo', 'windHi', 'solar', 'solarLo', 'solarHi')} for r in m0j.get('forecast', [])[:3]]
+except (OSError, ValueError):
+    data['m0fc'] = []
+
+# every guarantee-of-origin delivery year still quoted (Commerg, AIB renewable, weekly mid)
+go_all = {}
+with open(os.path.join(D, 'go_prices.csv'), encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        if r['product'] == 'GO AIB Renewable' and r['bid'] and int(r['year']) >= int(today[:4]):
+            go_all.setdefault(r['year'], []).append([r['mail_date'], round((float(r['bid']) + float(r['ask'])) / 2 if r['ask'] else float(r['bid']), 3)])
+data['go_all'] = [{'y': y, 'pts': sorted(v)[-26:]} for y, v in sorted(go_all.items()) if len(v) >= 2]
+
+# this week against the same weekdays last year (7 complete days)
+GA = {}
+for y in range(int(today[:4]) - 2, int(today[:4]) + 1):
+    GA.update(gday(y))
+days7 = [d for d in sorted(GA) if d < today][-7:]
+ly7 = [(date.fromisoformat(d) - timedelta(days=364)).isoformat() for d in days7]
+LH = {}
+for y in {d[:4] for d in days7 + ly7}:
+    pth = os.path.join(D, 'history/fr_hourly/%s.json' % y)
+    if os.path.exists(pth): LH.update(json.load(open(pth))['days'])
+def wavg(ds, f):
+    v = [GA[d][f] for d in ds if d in GA and GA[d].get(f) is not None]; return round(sum(v) / len(v) / 1000, 2) if len(v) >= 5 else None
+def lavg(ds):
+    v = [x for x in (hmean(LH.get(d, {}).get('l')) for d in ds) if x is not None]; return round(sum(v) / len(v) / 1000, 2) if len(v) >= 5 else None
+data['wk7'] = {'from': days7[0], 'to': days7[-1], 'rows': [['load', 'Consommation', lavg(days7), lavg(ly7)]] + [[f, n, wavg(days7, f), wavg(ly7, f)] for f, n in
+               (('nuclear', 'Nucléaire'), ('hydro', 'Hydraulique'), ('wind', 'Éolien'), ('solar', 'Solaire'), ('fossil', 'Gaz, charbon, fioul'))]} if days7 else None
 json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 for r in recs: print(r['page'], r['score'], r['title'], len(r['pts']))
