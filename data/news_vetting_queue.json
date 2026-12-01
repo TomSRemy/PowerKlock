@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:40:59+00:00",
+ "updated": "2026-12-01T13:41:01+00:00",
  "outlets": [
   {
    "outlet": "Idéal Investisseur",
@@ -14,20 +14,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Abcmoteur",
-   "site": "abcmoteur.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "ad-hoc-news.de",
-   "site": "ad-hoc-news.de",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Bioenergy Insight Magazine",
    "site": "bioenergy-news.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "bloomingbit",
+   "site": "en.bloomingbit.io",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Boursenews",
+   "site": "boursenews.ma",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -56,8 +56,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "eNCA",
+   "site": "enca.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "extraETF",
    "site": "extraetf.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Investify",
+   "site": "investify.pk",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -74,26 +92,32 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Le Mag IT",
+   "site": "lemagit.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Mediaterranee.com",
    "site": "mediaterranee.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
+   "outlet": "Modern Diplomacy",
+   "site": "moderndiplomacy.eu",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
    "outlet": "Moomoo",
    "site": "moomoo.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "MyBroadband",
+   "site": "mybroadband.co.za",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -128,6 +152,12 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "stephanelarue.com",
+   "site": "stephanelarue.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "The Economic Times",
    "site": "m.economictimes.com",
    "n": 1,
@@ -140,8 +170,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
+   "outlet": "The Sofia Globe",
+   "site": "sofiaglobe.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "tovima.com",
+   "site": "tovima.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -170,8 +206,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "www.bevolt.com",
-   "site": "bevolt.com",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -182,8 +218,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "وكالة الانباء الاردنية",
-   "site": "petra.gov.jo",
+   "outlet": "재경일보",
+   "site": "news.jkn.co.kr",
    "n": 1,
    "first_seen": "2026-12-01"
   }
