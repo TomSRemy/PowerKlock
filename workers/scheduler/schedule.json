@@ -12,8 +12,9 @@
   "jobs": [
     {"workflow": "fetch.yml", "pass_cron": true, "why": "ENTSO-E prices: night, before the market, day-ahead results, retry slots",
      "utc": ["7 4 * * *", "37 5 * * *", "17 11 * * *", "47 12 * * *", "23 16 * * *", "13,43 6-9 * * *", "3,23,53 11-17 * * *"]},
-    {"workflow": "fetch_fr_market.yml", "pass_cron": true, "why": "French market (PowerKlock): after the daily report, around the cockpit refresh, after the auction",
-     "utc": ["30 6 * * *", "7 7 * * *", "43 8 * * *", "30 9 * * *", "0 10 * * *", "19 10 * * *", "53 12 * * *", "37 15 * * *", "23 17 * * *"]},
+    {"workflow": "fetch_fr_market.yml", "pass_cron": true, "why": "French market (PowerKlock): after the daily report, around the cockpit refresh, after the auction; at 20:00 and 22:00 Paris the day's closes, so the next morning's newsletter quotes yesterday's close, not the day before's (the owner, 1 Dec. 2026)",
+     "utc": ["30 6 * * *", "7 7 * * *", "43 8 * * *", "30 9 * * *", "0 10 * * *", "19 10 * * *", "53 12 * * *", "37 15 * * *", "23 17 * * *"],
+     "paris": ["0 20 * * *", "0 22 * * *"]},
     {"workflow": "fetch_forecast.yml", "pass_cron": true, "why": "solar, wind and load forecasts; 06:13 also scores the last 30 days",
      "utc": ["13 6 * * *", "43 6 * * *", "7,37 7-11 * * *", "41 16 * * *", "47 19 * * *"]},
     {"workflow": "fetch_rte.yml", "why": "RTE: previous day complete, PP day signals (the day before), evening",
