@@ -562,3 +562,7 @@ html.pk-beta #gm-main-kpi-strip .kpi-meta { color: var(--text2) !important; }
 html.pk-beta .pm-mapbox { min-height: 680px; }
 html.pk-beta .pm-legend { top: auto !important; bottom: 12px; right: auto !important; left: 12px; width: 210px; }
 .nh-sec h3 .nh-kw { font: inherit; text-transform: none; letter-spacing: 0; margin: 8px 0 2px; }
+/* charts side by side (owner, notes 204 and 238, everywhere): in a pair, the chart grows to the height of its neighbour
+   (a table, a heatmap, a taller card) instead of leaving a gap; the site's chart helper had fixed its box height */
+html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position:relative"],
+html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position: relative"] { max-height: none !important; min-height: 220px; }

@@ -521,6 +521,26 @@
     draw();
   })();
 
+  // ── The zone chosen at the top reaches the pages' own country selectors (owner, notes 212 and 1 Dec. 2026: the filter at the
+  // top applies to as many charts as possible). Only on the open page, when it changes or opens; « Europe » leaves them. ──
+  (function zoneBridge() {
+    const IDS = ['spt-zone', 'spt-m-zone', 'cal-country', 'hz-neg', 'hz-spread', 'gms-zone', 'gm-single-zone', 'gm-hist-zone', 'cb-country', 'load-country', 'ma-zone',
+      'ren-country', 'imb-zone', 'sprh-zone', 'wx-country', 'hydro-country', 'hdd-country', 'cap-country'];
+    const sync = () => {
+      const top = document.getElementById('pk-zone'), v = top && top.value; if (!v || v === 'all') return;
+      const zc = v.toUpperCase(), BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W', GB: 'UK' };
+      const want = [zc, BZ[zc], zc + '_LU'].filter(Boolean);
+      const pg = document.querySelector('.page.active'); if (!pg) return;
+      IDS.forEach(id => { const el = pg.querySelector('#' + id); if (!el || el.tagName !== 'SELECT') return;
+        const opt = [...el.options].find(o => want.includes(String(o.value).toUpperCase())); if (!opt || el.value === opt.value) return;
+        el.value = opt.value; el.dispatchEvent(new Event('change', { bubbles: true })); });
+    };
+    let t = 0; const later = d => { clearTimeout(t); t = setTimeout(sync, d); };
+    document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) later(80); });
+    window.addEventListener('hashchange', () => later(1200));
+    window.addEventListener('load', () => later(2500));
+  })();
+
   // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
   // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
   (function negTabs() {
