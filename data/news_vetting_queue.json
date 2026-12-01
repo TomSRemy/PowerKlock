@@ -1,15 +1,39 @@
 {
- "updated": "2026-12-01T05:40:56+00:00",
+ "updated": "2026-12-01T11:41:05+00:00",
  "outlets": [
   {
-   "outlet": "arabcanadanews.ca",
-   "site": "arabcanadanews.ca",
+   "outlet": "100 transitions",
+   "site": "100-transitions.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Business Post Nigeria",
-   "site": "businesspost.ng",
+   "outlet": "Bioenergy Insight Magazine",
+   "site": "bioenergy-news.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Boursenews",
+   "site": "boursenews.ma",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Capmad",
+   "site": "capmad.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "CMB News",
+   "site": "commodity-board.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Coordination Rurale",
+   "site": "coordinationrurale.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -20,38 +44,74 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Idéal Investisseur",
+   "site": "ideal-investisseur.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "Infomédiaire",
    "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
+   "outlet": "Investify",
+   "site": "investify.pk",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Nation Thailand",
-   "site": "nationthailand.com",
+   "outlet": "L'Auto-Journal",
+   "site": "autojournal.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Nepalnews.com",
-   "site": "english.nepalnews.com",
+   "outlet": "La Gazette des Communes",
+   "site": "lagazettedescommunes.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "PR Newswire",
-   "site": "prnewswire.com",
+   "outlet": "Le Mag IT",
+   "site": "lemagit.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Renewable Energy Industry",
-   "site": "renewable-energy-industry.com",
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Norway.mw",
+   "site": "norway.mw",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Portail de l'IE",
+   "site": "portail-ie.fr",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Reporteri.net",
+   "site": "reporteri.net",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "stephanelarue.com",
+   "site": "stephanelarue.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -62,14 +122,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
+   "outlet": "Urban Acres",
+   "site": "urbanacres.in",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "tovima.com",
-   "site": "tovima.com",
+   "outlet": "Vietnam Briefing",
+   "site": "vietnam-briefing.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -80,14 +140,20 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "www.norway.mw",
-   "site": "norway.mw",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "富途牛牛",
+   "site": "news.futunn.com",
    "n": 1,
    "first_seen": "2026-12-01"
   }

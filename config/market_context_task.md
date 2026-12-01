@@ -18,6 +18,12 @@ wrong causes. It is « Le point du matin » of the newsletter: `daily` for 7 O'K
 - `data/news.json`: the news of the last days (titles and summaries), for regulation and geopolitics. Leave out every item marked `"noai": true` (an outlet whose robots.txt refuses AI use, such as AleaSoft): never read, cite or choose it.
 - `data/newsletter.json` › `markets`: the tiles of the day.
 
+## Forward closes (1 Dec. 2026)
+The forwards (`fr_market_calchain.json`, `fr_forward_monthly.json`) and the commodity closes are collected again at 20:00
+and 22:00 Paris, so at 05:47 the latest close is normally yesterday's (on Monday, Friday's). Check its date in the file
+and give the day in the text (« à la clôture d'hier », « à la clôture de vendredi »). When the source had not published it
+by 22:00, the latest close is older: still use it, with its day, and never report it as a missing figure.
+
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks
 were in the Expert view, from the e-mailed market notes, but in none of the site's news). Search the web every morning:

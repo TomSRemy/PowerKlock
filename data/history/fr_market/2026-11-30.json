@@ -20,6 +20,14 @@
     "Y+1": 117.34,
     "Y+2": 65.44,
     "Y+3": 59.74
+   },
+   "generationMix": {
+    "gas": 6.39,
+    "wind": null,
+    "solar": null,
+    "nuclear": 46.48,
+    "hydro": 4.29,
+    "other": null
    }
   },
   "UK": {
@@ -36,6 +44,15 @@
     "Y+1": 131.93,
     "Y+2": 84.93,
     "Y+3": 69.19
+   },
+   "generationMix": {
+    "gas": 13.15,
+    "wind": 17.37,
+    "solar": 0.71,
+    "nuclear": 4.1,
+    "hydro": 0.47,
+    "biomass": 2.63,
+    "other": 1.02
    }
   },
   "DE": {
@@ -52,6 +69,15 @@
     "Y+1": 144.61,
     "Y+2": 101.73,
     "Y+3": 86.57
+   },
+   "generationMix": {
+    "gas": 10.54,
+    "wind": 13.29,
+    "solar": 1.27,
+    "nuclear": 0,
+    "coal": 15.86,
+    "hydro": 0.2,
+    "other": 0.43
    }
   },
   "NL": {
