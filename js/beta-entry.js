@@ -54,7 +54,7 @@
   // a chart of the site, drawn by its dashboard widget
   const card = c => '<div class="chart-container fuel-card pkb-ec"><div class="fuel-card-head"><div><div class="table-title">' + c.title + '</div>' + (c.sub ? '<div class="fuel-card-sub">' + c.sub + '</div>' : '') + '</div>' +
     (c.src ? '<span class="source-badge">' + c.src + '</span>' : '') + '</div>' + (c.box ? '<div class="pkb-ec-box" data-box="' + c.box + '"></div>'
-      : '<div class="pkb-ec-c" style="height:' + (c.h || 280) + 'px"><canvas id="' + c.cid + '" data-wid="' + c.wid + '" data-p=\'' + JSON.stringify(c.p || {}) + '\'></canvas></div>') + '</div>';
+      : '<div class="pkb-ec-c" data-pkb-own-height="1" style="min-height:' + (c.h || 280) + 'px"><canvas id="' + c.cid + '" data-wid="' + c.wid + '" data-p=\'' + JSON.stringify(c.p || {}) + '\'></canvas></div>') + '</div>';
 
   function page(def) {
     const pg = document.createElement('div');
@@ -79,6 +79,7 @@
       // the charts, one after the other
       await drawCharts();
       for (const b of pg.querySelectorAll('[data-box]')) { try { await def.boxes[b.dataset.box](b); } catch (e) { console.warn('entry box', e); } }
+      setTimeout(() => pg.querySelectorAll('canvas[data-wid]').forEach(c => { const ch = window.Chart && Chart.getChart(c); if (ch) ch.resize(); }), 300);
     };
     // (owner, note 212) the zone chosen at the top: every chart that has a zone setting follows it (France when « Europe »)
     const zoneOf = () => { const sel = document.getElementById('pk-zone'), v = sel && sel.value; if (!v || v === 'all') return null;
@@ -91,7 +92,11 @@
         if (!w) { cv.closest('.pkb-ec').remove(); continue; }
         try {
           if (w.kind === 'html') { const box = cv.parentElement; box.style.height = 'auto'; box.classList.add('pkb-ec-html'); cv.remove(); await w.html(box, PKW.params(cv.dataset.wid, p)); }
-          else await PKW.draw(cv.dataset.wid, cv.id, p);
+          else { await PKW.draw(cv.dataset.wid, cv.id, p);
+            // the chart fills its box, whose height follows the row (owner, note 238)
+            const ch = window.Chart && Chart.getChart(cv), box = cv.parentElement;
+            box.style.height = ''; box.style.maxHeight = 'none'; cv.style.height = '100%';   // the site's chart helper fixes 220 px on the box
+            if (ch) { ch.options.maintainAspectRatio = false; ch.resize(); } }
         } catch (e) { console.warn('entry chart', cv.dataset.wid, e); }
       }
     }
@@ -128,7 +133,9 @@
         const v = y ? y.values : [], ds = y ? y.dates : [], n = v.length, ch = n > 1 ? (v[n - 1] / v[n - 2] - 1) * 100 : null;
         return { pairs: [['TTF Cal ' + String(Y + 1).slice(2), nf(v[n - 1], 2), chP(ch)], ['EUA ' + (e ? e.label : 'Dec-' + String(Y + 1).slice(2)), nf(e && e.value, 2), chP(e && e.varD1Pct)]],
           chart: line(v.slice(-60), ds.slice(-60), null, 2), sub: 'TTF Cal ' + String(Y + 1).slice(2) + ' · 60 ' + T('séances', 'sessions') + ' · ICE Endex · ' + dm(ds[n - 1]) }; },
-      cards: [{ title: T('Contrats TTF à terme · 6 mois', 'TTF forward contracts · 6 months'), src: 'ICE Endex', wid: 'ttf-cal-history', cid: 'pkb-fu-c3', p: { win: '6M' }, h: 300 }] },
+      // (owner, note 237) the table of the contracts next to their chart
+      cards: [{ title: T('Contrats TTF à terme · le jour', 'TTF forward contracts · today'), src: 'ICE Endex', wid: 'ttf-fwd-table', cid: 'pkb-fu-c3t' },
+        { title: T('Contrats TTF à terme · 6 mois', 'TTF forward contracts · 6 months'), src: 'ICE Endex', wid: 'ttf-cal-history', cid: 'pkb-fu-c3', p: { win: '6M' }, h: 300 }] },
     { id: 'pkb-fu-spr', sec: 'pkb-fu-s-spr', route: 'markets/fuels/spreads', ico: 'spread', title: 'Spark & dark spreads', more: T('Ouvrir Spark & dark spreads', 'Open Spark & dark spreads'),
       desc: T('Ce que gagne une centrale au gaz ou au charbon, combustible et CO₂ payés', 'What a gas or coal plant earns, fuel and CO₂ paid'),
       get: async () => { const C = await pkc(), days = await monthsFR(30), dT = await load('d0', () => get('data/history/daily/' + today() + '.json'));

@@ -492,6 +492,10 @@
     new MutationObserver(() => setTimeout(open, 600)).observe(pg, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
   })();
 
+  // ── Gaz & CO₂ › Prix spot (owner, note 236): its own « overview » tab repeated the section's entry page; the day's board,
+  // EUA & TTF and the coal-to-gas switch join the gas hubs and storage, coal and oil keep their tab ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { eua: [['Gas & carbon', ['hs-eua-0', 'hs-eua-1']], ['Coal & oil', ['hs-eua-2']]] });
+
   // ── Prix négatifs: two tabs, « Prix » and « Production à prix négatif » (owner, note 214): who still produces
   // below 0 € (support contracts, obligations, wind and solar by support) gets its own tab ──
   (function negTabs() {

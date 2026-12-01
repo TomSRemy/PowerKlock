@@ -540,3 +540,9 @@ html.pk-beta .pr-tabs-bar .pk-views { gap: 6px; flex-wrap: wrap; }
 html.pk-beta .pr-tabs-bar .pk-views .tab-btn { border: 1px solid var(--border2); border-radius: 8px; padding: 6px 13px; background: var(--bg3); color: var(--text2); font-weight: 500; }
 html.pk-beta .pr-tabs-bar .pk-views .tab-btn:hover { color: var(--text); border-color: var(--accent); }
 html.pk-beta .pr-tabs-bar .pk-views .tab-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+/* entry pages: a chart beside a taller block takes the whole height of the row (owner, note 238) */
+.pkb-os-g.two { align-items: stretch; }
+.pkb-os-g .pkb-ec { display: flex; flex-direction: column; }
+.pkb-os-g .pkb-ec-c { flex: 1 1 auto; position: relative; }
+.pkb-os-g .pkb-ec-c canvas { position: absolute; inset: 0; }
+.pkb-os-g .pkb-ec-html { overflow: auto; }
