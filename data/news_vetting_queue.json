@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T05:40:56+00:00",
+ "updated": "2026-12-01T06:40:55+00:00",
  "outlets": [
   {
    "outlet": "arabcanadanews.ca",
@@ -10,6 +10,18 @@
   {
    "outlet": "Business Post Nigeria",
    "site": "businesspost.ng",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Capmad",
+   "site": "capmad.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "CemNet.com",
+   "site": "cemnet.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -26,8 +38,8 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -44,14 +56,20 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
+   "n": 1,
+   "first_seen": "2026-12-01"
+  },
+  {
    "outlet": "PR Newswire",
    "site": "prnewswire.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Renewable Energy Industry",
-   "site": "renewable-energy-industry.com",
+   "outlet": "Sea News",
+   "site": "seanews.co.uk",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -64,12 +82,6 @@
   {
    "outlet": "The Times of India",
    "site": "timesofindia.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "tovima.com",
-   "site": "tovima.com",
    "n": 1,
    "first_seen": "2026-12-01"
   },
