@@ -45,6 +45,11 @@ at least these searches (standard mode, the last 24 hours, extended mode when a 
 Use only facts dated and given by two reputable outlets; the figures stay the site's. In the final message, list the
 searches run and what they added to the text (or « rien de nouveau »).
 
+## Nuclear availability estimated (1 Dec. 2026)
+`commodities_series.json` › `fr_nuc_avail` may end with estimated days (`estimated_from`: the feed stopped publishing
+the actual availability; the site estimates it from the declared reactor outages). For those days write « environ X GW
+d'après les arrêts déclarés », never as an observed figure.
+
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks
 were in the Expert view, from the e-mailed market notes, but in none of the site's news). Search the web every morning:

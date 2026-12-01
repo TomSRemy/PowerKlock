@@ -204,6 +204,83 @@ def write_ttf_contracts(h):
     print(f"  TTF: {len(got)} contracts quoted today ({', '.join(got)})")
 
 
+from zoneinfo import ZoneInfo
+PARIS_TZ = ZoneInfo("Europe/Paris")
+NUC_FLEET_DAYS = 7
+
+
+def remit_unavailable():
+    """day → mean nuclear MW unavailable over the Paris day from the ENTSO-E REMIT messages (per unit and hour the
+    largest unavailability among its messages); the same calculation as scripts/build_drivers.py, without numpy, which
+    this job does not install"""
+    from datetime import date, timedelta
+    try:
+        j = json.loads((Path(__file__).resolve().parent.parent / "data" / "history" / "fr_outages.json").read_text())
+    except (OSError, ValueError):
+        return None
+    pa = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
+    ev = []
+    for e in j.get("events") or []:
+        try:
+            if e.get("fuel") == "nuclear" and e.get("start") and e.get("end") and e.get("unavail") is not None:
+                ev.append((e.get("unit"), pa(e["start"]), pa(e["end"]), float(e["unavail"]), float(e["nominal"]) if e.get("nominal") else None))
+        except (TypeError, ValueError):
+            continue
+    if not ev:
+        return None
+    first = min(e[1] for e in ev)
+
+    def U(day):
+        d = date.fromisoformat(day)
+        s = datetime(d.year, d.month, d.day, tzinfo=PARIS_TZ).astimezone(timezone.utc)
+        e = (datetime(d.year, d.month, d.day, tzinfo=PARIS_TZ) + timedelta(days=1)).astimezone(timezone.utc)
+        if s < first:
+            return None
+        hours = int((e - s).total_seconds() // 3600)
+        tot = 0.0
+        for h in range(hours):
+            t = s + timedelta(hours=h, minutes=30)
+            per = {}
+            for unit, a, b, x, nom in ev:
+                if a <= t < b:
+                    per[unit] = min(max(per.get(unit, 0.0), x), nom) if nom else max(per.get(unit, 0.0), x)
+            tot += sum(per.values())
+        return tot / hours
+    return U
+
+
+def extend_nuclear(s):
+    """When the feed stops publishing the actual available nuclear capacity (from 27 Nov. 2026 it answers « None »),
+    the days after its last value are estimated as on Markets › What drives the price (scripts/build_drivers.py):
+    the fleet capacity seen over the last 7 published days (published availability + ENTSO-E REMIT unavailability of
+    the day, data/history/fr_outages.json) minus the REMIT unavailability of each later day. The feed's value replaces
+    the estimate as soon as it is published again; the series says which days are estimated (« estimated_from »)."""
+    if not s or not s.get("points"):
+        return
+    from datetime import date, timedelta
+    U = remit_unavailable()
+    if U is None:
+        return
+    pts = [p for p in s["points"] if p[1] is not None]
+    last = pts[-1][0]
+    fleet = [v + U(d) for d, v in pts[-NUC_FLEET_DAYS:] if U(d) is not None]
+    if not fleet:
+        return
+    cap = sum(fleet) / len(fleet)
+    today = datetime.now(timezone.utc).astimezone(PARIS_TZ).date()
+    d, added = date.fromisoformat(last) + timedelta(days=1), []
+    while d <= today:
+        u = U(d.isoformat())
+        if u is not None:
+            added.append([d.isoformat(), round(cap - u, 2)])
+        d += timedelta(days=1)
+    if added:
+        s["points"] = pts + added
+        s["estimated_from"] = added[0][0]
+        s["estimate"] = "fleet capacity over the last 7 published days minus the ENTSO-E REMIT unavailability of the day"
+        print(f"  nuclear availability estimated from {added[0][0]} to {added[-1][0]} (fleet {cap:.0f} MW, REMIT)")
+
+
 def main():
     h = auth_headers(get_token())
     out = {
@@ -219,6 +296,10 @@ def main():
         out["series"].update(fetch_series(h, NUCLEAR))
     except Exception as e:
         print(f"  nuclear availability skipped: {e}")
+    try:
+        extend_nuclear(out["series"].get("fr_nuc_avail"))
+    except Exception as e:   # the estimate must never stop the prices
+        print(f"  nuclear availability estimate skipped: {e}")
     for name, template in CURVES.items():
         print(f"Fetching {name.upper()} forward curve...")
         try:
