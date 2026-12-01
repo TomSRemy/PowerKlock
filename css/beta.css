@@ -156,11 +156,11 @@ html.pk-beta .sidebar:not(.pkb-nav) > * { visibility: hidden; }
 .pkb-tile-2 i { font: 500 11px 'Outfit', 'Inter', sans-serif; font-style: normal; color: var(--text3); }
 html.pk-beta .pkb-hdr { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 10px 24px; }
 html.pk-beta .pkb-hdr > .mrn-hdr-l { flex: 1 1 420px; min-width: 0; }
-html.pk-beta #mrn-stories { flex: 0 1 auto; padding: 2px; margin: 0; gap: 16px; overflow: visible; flex-wrap: wrap; }
-html.pk-beta #mrn-stories .pk-st-c { flex-direction: row; width: auto; gap: 8px; font-size: 12px; }
-html.pk-beta #mrn-stories .pk-st-ring { width: 38px; height: 38px; padding: 2px; flex: none; }
+html.pk-beta #mrn-stories { flex: 0 1 auto; padding: 2px; margin: 0 0 18px; gap: 22px; overflow: visible; flex-wrap: wrap; }   /* (owner, note 224) bigger, and away from the title */
+html.pk-beta #mrn-stories .pk-st-c { flex-direction: row; width: auto; gap: 10px; font-size: 13.5px; }
+html.pk-beta #mrn-stories .pk-st-ring { width: 54px; height: 54px; padding: 2px; flex: none; }
 html.pk-beta #mrn-stories .pk-st-in { border-width: 2px; }
-html.pk-beta #mrn-stories .pk-st-in svg { width: 16px; height: 16px; }
+html.pk-beta #mrn-stories .pk-st-in svg { width: 22px; height: 22px; }
 html.pk-beta #mrn-stories .pk-st-l { max-width: none; }
 html.pk-beta #mrn-first { margin-top: 18px; }
 
@@ -486,3 +486,78 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-ec-box.pkb-sk svg { display: block; }
 @media (max-width: 1100px) { .pkb-os-g.two { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .pkb-et-4 { grid-template-columns: 1fr; } }
+
+/* Électricité › Vue d'ensemble on a wide screen: charts in pairs, same height (owner, note 204; heights set by js/beta.js) */
+@media (min-width: 1500px) {
+  .pkb-pairs { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; }
+  .pkb-pairs > * { grid-column: 1 / -1; }
+  .pkb-pairs > #pkb-os-neg { grid-column: 1 / 2; }
+  .pkb-pairs > #pkb-os-fwd { grid-column: 2 / 3; }
+  .pkb-pairs #pkb-os-da { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+  .pkb-pairs #pkb-os-da > * { grid-column: 1 / -1; }
+  .pkb-pairs #pkb-os-da > .pr-home-chart-card { grid-column: 1 / 2; }
+  .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) { grid-column: 2 / 3; margin-top: 0 !important; }
+  .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .pr-home-section-label { display: none; }
+  .pkb-pairs #pkb-os-da > .pr-home-chart-card, .pkb-pairs #pkb-os-da > div:has(#pr-home-heatmap) > .chart-container { margin: 0 !important; }
+}
+.pkb-b2 em { font-size: 9.5px !important; white-space: nowrap; }
+.pkb-c2t.now { color: var(--accent); }
+.pkb-et .pkb-oc { cursor: pointer; }
+.pkb-rd-sw { display: inline-flex; gap: 4px; margin: 4px 0 10px; padding: 3px; border: 1px solid var(--border2); border-radius: 8px; }
+.pkb-rd-sw button { border: 0; background: transparent; color: var(--text2); font: 500 12.5px Inter, sans-serif; padding: 5px 12px; border-radius: 6px; cursor: pointer; }
+.pkb-rd-sw button.on { background: var(--accent-dim); color: var(--accent); }
+.pkb-rd-sub { margin-bottom: 8px; }
+.pkb-ntabs { display: flex; gap: 6px; margin: 6px 0 16px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+/* Veille: the whole width, more room above the masthead (owner, note 222) */
+html.pkb-veille #page-news, html.pkb-veille #page-regulation { max-width: none; }
+html.pkb-veille .pkb-mast { max-width: none; padding-top: 28px; margin-bottom: 18px; }
+/* Veille › Agenda: whole width, easier to read, filters spaced like the rest of the site (owner, notes 226–228) */
+html.pk-beta .reg-wrap { max-width: none; gap: 16px; }
+html.pk-beta .reg-nl { display: block; columns: 2 460px; column-gap: 36px; }
+html.pk-beta .reg-nl li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.45; }
+html.pk-beta .reg-nl li span { font-size: 12px; color: var(--text3); }
+html.pk-beta .reg-chips { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid var(--border); }
+html.pk-beta .reg-it { font-size: 14px; }
+/* the price spiral lives in Analyse › Spirale des prix, not in the yearly review (owner, note 231) */
+html.pk-beta #bl-spiral { display: none; }
+/* page tabs in the bar (owner, note 211): only when the menu is folded to its icons, or on a phone */
+.pkb-ptabs { display: none; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.pkb-ptabs-s { font: 700 15px 'Outfit', sans-serif; color: var(--text); padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--border2); white-space: nowrap; }
+.pkb-ptabs a { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font: 500 13.5px 'Outfit', sans-serif; text-decoration: none; white-space: nowrap; transition: var(--t-ui); }
+.pkb-ptabs a:hover { color: var(--text); border-color: var(--accent); }
+.pkb-ptabs a.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 600; }
+@media (min-width: 769px) {
+  html.pk-beta body:has(.sidebar.pkb-nav.collapsed) .pkb-ptabs { display: flex; }
+  html.pk-beta body:has(.sidebar.pkb-nav.collapsed) .pkb-crumb { display: none; }
+}
+@media (max-width: 768px) {
+  html.pk-beta .pkb-ptabs { display: flex; width: 100%; order: 5; padding-top: 6px; }
+  html.pk-beta .pkb-ptabs-s { display: none; }
+  html.pk-beta .pkb-ptabs a { padding: 5px 10px; font-size: 12.5px; }
+}
+/* the views of a page (Quotidien, Historique…) stand out in the bar: each one a framed button (owner, note 221) */
+html.pk-beta .pr-tabs-bar .pk-views { gap: 6px; flex-wrap: wrap; }
+html.pk-beta .pr-tabs-bar .pk-views .tab-btn { border: 1px solid var(--border2); border-radius: 8px; padding: 6px 13px; background: var(--bg3); color: var(--text2); font-weight: 500; }
+html.pk-beta .pr-tabs-bar .pk-views .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+html.pk-beta .pr-tabs-bar .pk-views .tab-btn.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); font-weight: 600; }
+/* entry pages: a chart beside a taller block takes the whole height of the row (owner, note 238) */
+.pkb-os-g.two { align-items: stretch; }
+.pkb-os-g .pkb-ec { display: flex; flex-direction: column; }
+.pkb-os-g .pkb-ec-c { flex: 1 1 auto; position: relative; }
+.pkb-os-g .pkb-ec-c canvas { position: absolute; inset: 0; }
+.pkb-os-g .pkb-ec-html { overflow: auto; }
+/* Mix de production: a reading line like Spot's, and neutral cards (colours are for prices) (owner, note 233) */
+.pkb-read { margin: 0 0 14px; padding: 11px 16px; border-left: 3px solid #FFD166; border-radius: 6px; background: rgba(255,209,102,.07); color: var(--text2); font-size: 13.5px; line-height: 1.55; }
+.pkb-read b { color: var(--text); }
+html.pk-beta #gm-main-kpi-strip .kpi-card { border-left-color: var(--kpi-flat) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-label { color: var(--text3) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-value { color: var(--text) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-meta { color: var(--text2) !important; }
+/* Carte d'Europe (owner, note 234): the map gets the room (the country card goes under it), the legend leaves the land */
+@media (min-width: 1251px) and (max-width: 1700px) {
+  html.pk-beta .pm-wrap { grid-template-columns: 230px minmax(0, 1fr) !important; }
+  html.pk-beta .pm-detail-card { grid-column: 1 / -1; }
+  html.pk-beta .pm-detail { max-height: none; }
+}
+html.pk-beta .pm-mapbox { min-height: 680px; }
+html.pk-beta .pm-legend { top: auto !important; bottom: 12px; right: auto !important; left: 12px; width: 210px; }

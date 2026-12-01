@@ -45,7 +45,7 @@
 
   // ── pieces ──
   // a tile: title and icon, description, the key figures, a chart with its scale (or a sentence), the source, the link
-  const tileHTML = (t, d) => '<div class="pr-overview-card pkb-oc" id="' + t.id + '"' + (t.sec ? ' data-sec="' + t.sec + '" role="button" tabindex="0" title="' + T('Voir la section plus bas', 'See the section below') + '"' : '') + '>' +
+  const tileHTML = (t, d) => '<div class="pr-overview-card pkb-oc" id="' + t.id + '"' + ' role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '"' + '>' +
     '<div class="pr-overview-card-title">' + svg(t.ico) + esc(t.title) + '</div><div class="pr-overview-card-desc">' + t.desc + '</div>' +
     (d && d.pairs ? '<div class="pkb-oc-p">' + d.pairs.map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '<u></u>') + '</span>').join('') + '</div>' : '') +
     (d && d.chart ? d.chart : d && d.text ? '<div class="pkb-oc-txt">' + d.text + '</div>' : '<div class="pkb-c2"></div>') +
@@ -54,7 +54,7 @@
   // a chart of the site, drawn by its dashboard widget
   const card = c => '<div class="chart-container fuel-card pkb-ec"><div class="fuel-card-head"><div><div class="table-title">' + c.title + '</div>' + (c.sub ? '<div class="fuel-card-sub">' + c.sub + '</div>' : '') + '</div>' +
     (c.src ? '<span class="source-badge">' + c.src + '</span>' : '') + '</div>' + (c.box ? '<div class="pkb-ec-box" data-box="' + c.box + '"></div>'
-      : '<div class="pkb-ec-c" style="height:' + (c.h || 280) + 'px"><canvas id="' + c.cid + '" data-wid="' + c.wid + '" data-p=\'' + JSON.stringify(c.p || {}) + '\'></canvas></div>') + '</div>';
+      : '<div class="pkb-ec-c" data-pkb-own-height="1" style="min-height:' + (c.h || 280) + 'px"><canvas id="' + c.cid + '" data-wid="' + c.wid + '" data-p=\'' + JSON.stringify(c.p || {}) + '\'></canvas></div>') + '</div>';
 
   function page(def) {
     const pg = document.createElement('div');
@@ -66,8 +66,9 @@
         T('Toute la page ', 'The whole page ') + esc(t.title) + ' →</a></div><div class="pkb-os-g' + (t.cards.length > 1 ? ' two' : '') + '">' + t.cards.map(card).join('') + '</div></section>').join('');
     main.appendChild(pg);
     const tiles = pg.querySelector('.pkb-et');
-    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('[data-sec]'); if (!t || (e.type === 'keydown' && e.key !== 'Enter')) return;
-      const s = document.getElementById(t.dataset.sec); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    // (owner, note 216) a tile opens its page
+    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('.pkb-oc'); if (!t || (e.type === 'keydown' && e.key !== 'Enter')) return;
+      const a = t.querySelector('a[data-route]'); if (a) location.hash = '#' + a.dataset.route; };
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
     let done = false;
     const run = async () => {
@@ -76,16 +77,30 @@
       def.tiles.forEach(async t => { let d = null; try { d = t.get ? await t.get() : null; } catch (e) { console.warn('entry tile', t.id, e); }
         const el = document.getElementById(t.id); if (el) el.outerHTML = tileHTML(t, d || { text: t.text || '' }); });
       // the charts, one after the other
+      await drawCharts();
+      for (const b of pg.querySelectorAll('[data-box]')) { try { await def.boxes[b.dataset.box](b); } catch (e) { console.warn('entry box', e); } }
+      setTimeout(() => pg.querySelectorAll('canvas[data-wid]').forEach(c => { const ch = window.Chart && Chart.getChart(c); if (ch) ch.resize(); }), 300);
+    };
+    // (owner, note 212) the zone chosen at the top: every chart that has a zone setting follows it (France when « Europe »)
+    const zoneOf = () => { const sel = document.getElementById('pk-zone'), v = sel && sel.value; if (!v || v === 'all') return null;
+      const c = v.toUpperCase(), BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W' }; return BZ[c] || c; };
+    async function drawCharts() {
       for (const cv of pg.querySelectorAll('canvas[data-wid]')) {
         const w = window.PKW && PKW.get(cv.dataset.wid); let p = {}; try { p = JSON.parse(cv.dataset.p || '{}'); } catch (_) {}
+        const z = zoneOf(), zp = w && (w.params || []).find(x => x.key === 'zone' || x.key === 'cc' || x.key === 'country');
+        if (z && zp) { const opts = (zp.options || []).map(o => Array.isArray(o) ? o[0] : o), want = zp.key === 'zone' ? z : z.slice(0, 2); if (!opts.length || opts.includes(want)) p[zp.key] = want; }
         if (!w) { cv.closest('.pkb-ec').remove(); continue; }
         try {
           if (w.kind === 'html') { const box = cv.parentElement; box.style.height = 'auto'; box.classList.add('pkb-ec-html'); cv.remove(); await w.html(box, PKW.params(cv.dataset.wid, p)); }
-          else await PKW.draw(cv.dataset.wid, cv.id, p);
+          else { await PKW.draw(cv.dataset.wid, cv.id, p);
+            // the chart fills its box, whose height follows the row (owner, note 238)
+            const ch = window.Chart && Chart.getChart(cv), box = cv.parentElement;
+            box.style.height = ''; box.style.maxHeight = 'none'; cv.style.height = '100%';   // the site's chart helper fixes 220 px on the box
+            if (ch) { ch.options.maintainAspectRatio = false; ch.resize(); } }
         } catch (e) { console.warn('entry chart', cv.dataset.wid, e); }
       }
-      for (const b of pg.querySelectorAll('[data-box]')) { try { await def.boxes[b.dataset.box](b); } catch (e) { console.warn('entry box', e); } }
-    };
+    }
+    document.addEventListener('change', e => { if (done && e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(() => { if (pg.classList.contains('active')) drawCharts(); else done = false; }, 60); });
     new MutationObserver(run).observe(pg, { attributes: true, attributeFilter: ['class'] });
     window.addEventListener('load', () => setTimeout(run, 50));
   }
@@ -118,7 +133,9 @@
         const v = y ? y.values : [], ds = y ? y.dates : [], n = v.length, ch = n > 1 ? (v[n - 1] / v[n - 2] - 1) * 100 : null;
         return { pairs: [['TTF Cal ' + String(Y + 1).slice(2), nf(v[n - 1], 2), chP(ch)], ['EUA ' + (e ? e.label : 'Dec-' + String(Y + 1).slice(2)), nf(e && e.value, 2), chP(e && e.varD1Pct)]],
           chart: line(v.slice(-60), ds.slice(-60), null, 2), sub: 'TTF Cal ' + String(Y + 1).slice(2) + ' · 60 ' + T('séances', 'sessions') + ' · ICE Endex · ' + dm(ds[n - 1]) }; },
-      cards: [{ title: T('Contrats TTF à terme · 6 mois', 'TTF forward contracts · 6 months'), src: 'ICE Endex', wid: 'ttf-cal-history', cid: 'pkb-fu-c3', p: { win: '6M' }, h: 300 }] },
+      // (owner, note 237) the table of the contracts next to their chart
+      cards: [{ title: T('Contrats TTF à terme · le jour', 'TTF forward contracts · today'), src: 'ICE Endex', wid: 'ttf-fwd-table', cid: 'pkb-fu-c3t' },
+        { title: T('Contrats TTF à terme · 6 mois', 'TTF forward contracts · 6 months'), src: 'ICE Endex', wid: 'ttf-cal-history', cid: 'pkb-fu-c3', p: { win: '6M' }, h: 300 }] },
     { id: 'pkb-fu-spr', sec: 'pkb-fu-s-spr', route: 'markets/fuels/spreads', ico: 'spread', title: 'Spark & dark spreads', more: T('Ouvrir Spark & dark spreads', 'Open Spark & dark spreads'),
       desc: T('Ce que gagne une centrale au gaz ou au charbon, combustible et CO₂ payés', 'What a gas or coal plant earns, fuel and CO₂ paid'),
       get: async () => { const C = await pkc(), days = await monthsFR(30), dT = await load('d0', () => get('data/history/daily/' + today() + '.json'));

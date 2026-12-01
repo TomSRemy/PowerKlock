@@ -39,13 +39,28 @@
   const TAG_ROUTE = { spot: 'markets/spot', fwd: 'markets/forwards', neg: 'markets/spot/negative', m0: 'renewables/m0', balancing: 'markets/spot/imbalance', nuclear: 'system/generation/nuclear', capacity: 'renewables/capacity', co2: 'markets/fuels', go: 'markets/go', enr: 'renewables/capture' };
 
   // ── the page ──
-  let theme = '';
+  let theme = '', view = 'list';
+  // (owner, note 227) the coming dates as a calendar too: one month per block, each event in its day, in the colour of its kind
+  function calendar(up) {
+    if (!up.length) return '';
+    // one column per month that holds an event, each event under its day (a grid of empty days said nothing: few events)
+    const by = {}; up.forEach(it => { (by[it.date.slice(0, 7)] = by[it.date.slice(0, 7)] || []).push(it); });
+    return '<div class="reg-cal">' + Object.keys(by).sort().map(k => {
+      const h = new Date(k + '-01T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      return '<div class="reg-cal-m"><div class="reg-cal-h">' + h + '<span>' + by[k].length + '</span></div>' + by[k].map(it => {
+        const d = new Date(it.date + 'T12:00:00Z');
+        const day = it.precision === 'month' ? T('mois', 'month') : d.toLocaleDateString(T('fr-FR', 'en-GB'), { weekday: 'short', timeZone: 'UTC' }) + ' ' + d.getUTCDate();
+        return '<a class="reg-cal-e" href="#reg-' + esc(it.id) + '" data-reg="' + esc(it.id) + '" style="--k:' + (KC[it.kind] || '#7A93AB') + '"><b>' + esc(day) + '</b><span>' + esc(L(it.title)) +
+          '<i>' + (it.scope === 'EU' ? 'UE' : 'France') + ' · ' + esc(L((DATA && DATA.kinds || {})[it.kind] || '')) + '</i></span></a>';
+      }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
   async function render() {
     const host = document.getElementById('reg-host'); if (!host) return;
     const j = await load();
     if (!j) { host.innerHTML = '<div class="fuel-note">' + T('Veille indisponible.', 'Watch not available.') + '</div>'; return; }
     const t = today(), items = j.items.filter(it => !theme || it.kind === theme);
-    const up = items.filter(it => it.date > t).sort((a, b) => a.date.localeCompare(b.date)), past = items.filter(it => it.date <= t).sort((a, b) => b.date.localeCompare(a.date));
+    const up = items.filter(it => it.date >= t).sort((a, b) => a.date.localeCompare(b.date)), past = items.filter(it => it.date <= t).sort((a, b) => b.date.localeCompare(a.date));
     const card = it => `<li class="reg-it${it.date > t ? ' reg-up' : ''}" id="reg-${esc(it.id)}"><div class="reg-d">${esc(fmt(it))}<span class="reg-sc">${it.scope === 'EU' ? '🇪🇺 UE' : '🇫🇷 France'}</span></div>
       <div class="reg-b"><div class="reg-t"><i class="reg-k" style="background:${KC[it.kind] || '#7A93AB'}"></i>${esc(L(it.title))} <span class="reg-th">${esc(L((j.kinds || {})[it.kind] || j.themes[it.theme] || it.theme))}</span></div><p>${esc(L(it.text))}</p>
       <div class="reg-f">${(it.tags || []).map(g => `<a class="reg-tag" href="#${TAG_ROUTE[g] || ''}" data-route="${TAG_ROUTE[g] || ''}">${esc(L(TAG_NAME[g] || [g, g]))}</a>`).join('')}
@@ -53,11 +68,14 @@
     const chips = ['', ...Object.keys(j.kinds)].map(k => `<button type="button" class="reg-chip${k === theme ? ' on' : ''}" data-th="${k}">${k ? `<i class="reg-k" style="background:${KC[k]}"></i>` : ''}${esc(k ? L(j.kinds[k]) : T('Tout', 'All'))} <span>${k ? j.items.filter(it => it.kind === k).length : j.items.length}</span></button>`).join('');
     host.innerHTML = `<div class="reg-news" id="reg-news"></div>
       <div class="reg-chips">${chips}</div>
-      <h3 class="reg-h">${T('À venir', 'Upcoming')} <span>${up.length}</span></h3><ol class="reg-list">${up.map(card).join('') || '<li class="fuel-note">' + T('Rien d’annoncé pour ce thème.', 'Nothing announced for this theme.') + '</li>'}</ol>
+      <h3 class="reg-h">${T('À venir', 'Upcoming')} <span>${up.length}</span><span class="reg-vw"><button type="button" data-vw="list" class="${view === 'list' ? 'on' : ''}">${T('Liste', 'List')}</button><button type="button" data-vw="cal" class="${view === 'cal' ? 'on' : ''}">${T('Calendrier', 'Calendar')}</button></span></h3>${view === 'cal' ? calendar(up) : ''}<ol class="reg-list"${view === 'cal' ? ' hidden' : ''}>${up.map(card).join('') || '<li class="fuel-note">' + T('Rien d’annoncé pour ce thème.', 'Nothing announced for this theme.') + '</li>'}</ol>
       <h3 class="reg-h">${T('Historique', 'History')} <span>${past.length}</span></h3><ol class="reg-list">${past.map(card).join('')}</ol>
       <div class="reg-news" id="reg-jo"></div>
       <p class="fuel-note">${T('Chaque date est vérifiée sur sa source. Les événements apparaissent aussi sur les graphiques qu’ils concernent : en encadré pour les plus importants quand la place le permet, en pointillés sinon. Liste mise à jour au ', 'Each date is checked against its source. Events also show on the charts they concern: as a framed block for the most important ones when there is room, as dashed lines otherwise. List updated on ')}${esc(j.updated)}.</p>`;
     host.querySelectorAll('.reg-chip').forEach(b => b.addEventListener('click', () => { theme = b.dataset.th; render(); }));
+    host.querySelectorAll('[data-vw]').forEach(b => b.addEventListener('click', () => { view = b.dataset.vw; render(); }));
+    // an event of the calendar opens in the list
+    host.querySelectorAll('[data-reg]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const id = a.dataset.reg; view = 'list'; render().then(() => { const el = document.getElementById('reg-' + id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('reg-flash'); } }); }));
     news(); jo();
     const h = location.hash.match(/[?&]m=([\w-]+)/); if (h) { const el = document.getElementById('reg-' + h[1]); if (el) { el.classList.add('reg-hl'); el.scrollIntoView({ block: 'center' }); } }
   }

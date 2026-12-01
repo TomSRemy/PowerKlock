@@ -460,7 +460,7 @@
       const want = window.pkHashRoute === r && window.pkHashParams && +window.pkHashParams.v || 0;
       current = null; go(r, false);
       // Back to an address without a view: the page's first tab again (go() handles an address with one)
-      if (!want && !OWN_PARAMS.has(r)) setTimeout(() => { const b = viewTabs()[0]; if (b && !b.classList.contains('active')) { silent = true; try { b.click(); } finally { silent = false; } } current = null; write(r, false); }, 80);
+      if (!want && !OWN_PARAMS.has(r) && R[r].tab == null) setTimeout(() => { const b = viewTabs()[0]; if (b && !b.classList.contains('active')) { silent = true; try { b.click(); } finally { silent = false; } } current = null; write(r, false); }, 80);
       return;
     }
     // an address typed by hand that is not a page (shared-dashboard and sign-in addresses left alone)

@@ -373,6 +373,12 @@
     const html = '<a href="#' + first.r + '" data-route="' + first.r + '" data-pkb-sec="' + s.id + '">' + esc(LL(s)) + '</a><i>›</i>' +
       (g ? '<a href="#' + g.pages[0].r + '" data-route="' + g.pages[0].r + '">' + esc(L(g)) + '</a><i>›</i>' : '') + '<b>' + esc(L(p)) + '</b>';
     if (crumb.dataset.k !== html) { crumb.innerHTML = html; crumb.dataset.k = html; }
+    // (owner, note 211) the pages of the section as tabs in the bar: shown when the menu is folded to its icons (and on a
+    // phone, where the menu is hidden), so the pages are never listed twice on screen
+    let tabs = bar.querySelector(':scope > .pkb-ptabs');
+    if (!tabs) { tabs = document.createElement('nav'); tabs.className = 'pkb-ptabs'; tabs.setAttribute('aria-label', T('Pages de la rubrique', 'Pages of the section')); crumb.after(tabs); }
+    const th = '<span class="pkb-ptabs-s">' + esc(LL(s)) + '</span>' + pagesOf(s).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="' + (x.r === p.r ? 'on' : '') + '">' + esc(L(x)) + '</a>').join('');
+    if (tabs.dataset.k !== th) { tabs.innerHTML = th; tabs.dataset.k = th; }
     // header under the bar
     let head = root.querySelector(':scope > .pkb-head, :scope > * > .pkb-head');
     if (NO_HEAD.has(p.r)) { if (head) head.remove(); return; }
@@ -394,7 +400,8 @@
   const VEILLE = [
     { k: 'home', fr: 'La Une', en: 'Front page' }, { k: 'feed', fr: 'Le fil', en: 'Live feed' },
     { k: 'official', fr: 'Textes officiels', en: 'Official texts' }, { k: 'agenda', fr: 'Agenda', en: 'Agenda' },
-    { k: 'research', fr: 'Études & recherche', en: 'Studies & research' }, { k: 'letter', fr: 'La lettre', en: 'The letter' }];
+    // (owner, note 223) the studies are a filter of the Archives, not an entry of their own
+    { k: 'letter', fr: 'La lettre', en: 'The letter' }];
   const VEILLE_MORE = [{ k: 'posts', fr: 'Posts LinkedIn', en: 'LinkedIn posts' }, { k: 'archive', fr: 'Archives', en: 'Archives' }, { k: 'sources', fr: 'Sources', en: 'Sources' }];
   let mast = null, lastK = '';
   function veilleGo(k) {
@@ -537,7 +544,7 @@
       if (c.offsetParent === null || c.closest('.pkd-item, .grid-stack-item')) return;
       const ch = Chart.getChart(c), box = c.parentElement; if (!box) return;
       const r = c.getBoundingClientRect();
-      if (KEEP.has(c.id)) return;
+      if (KEEP.has(c.id) || c.closest('[data-pkb-own-height]')) return;   // a box that sets its own height (paired charts of an entry page)
       if (!ch || ch.options.maintainAspectRatio !== false) return;
       if (r.width < 300 || r.height < 120) return;   // sparklines in tiles keep their size
       if (box.querySelectorAll('canvas').length !== 1) return;

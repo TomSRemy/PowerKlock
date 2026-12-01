@@ -159,10 +159,11 @@
         <div style="font-size:12px;font-weight:700;color:var(--tx2)">${flag} ${r.name} · ${(!window.PKI18n || PKI18n.lang !== 'en') ? 'intensité heure par heure' : 'hourly intensity'}</div>
         <button class="pk-btn-ghost" onclick="event.stopPropagation();(function(){var c=window.__carbCharts&&__carbCharts[${idx}];if(c&&c.resetZoom)c.resetZoom();})()" title="Reset zoom">↺ Reset</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px">
         ${_kpi('Cons. intensity', r.ci.toFixed(0)+' g', cColor(r.ci))}
         ${_kpi('Prod. intensity', r.pi.toFixed(0)+' g', cColor(r.pi))}
         ${_kpi('Low-carbon', r.cov.lowCPct.toFixed(0)+' %', 'var(--up)')}
+        ${_kpi('Renewables', r.cov.renPct.toFixed(0)+' %', 'var(--up)')}
         ${_kpi('Residual est.', res.est!=null?res.est+' g':'n/a', 'var(--warn)')}
         ${_kpi('Residual AIB', res.off!=null?res.off+' g':'n/a', 'var(--up)')}
       </div>

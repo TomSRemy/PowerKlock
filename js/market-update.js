@@ -446,7 +446,7 @@ _muReg({
     const mean = _muMean(avg.slice(0, -1).slice(-12));
     _fuelChart(cid, { type: 'bar', data: { labels: months.map(k => _muMon()[+k.slice(5) - 1] + ' ' + k.slice(2, 4)), datasets: [
       { type: 'bar', label: 'Monthly average', data: avg, backgroundColor: avg.map(v => v > mean ? 'rgba(237,105,101,.75)' : 'rgba(20,211,169,.75)'), borderRadius: 3, borderWidth: 0, order: 2 },
-      { type: 'line', label: '12-month mean ' + mean.toFixed(1), data: avg.map(() => Math.round(mean * 10) / 10), borderColor: '#B8C9D9', borderDash: [4, 3], borderWidth: 1.4, pointRadius: 0, order: 1 },
+      { type: 'line', label: ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Moyenne 12 mois ' + mean.toFixed(1).replace('.', ',') : '12-month mean ' + mean.toFixed(1)), data: avg.map(() => Math.round(mean * 10) / 10), borderColor: '#B8C9D9', borderDash: [4, 3], borderWidth: 1.4, pointRadius: 0, order: 1 },
     ] }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh', { beginAtZero: true }) }, plugins: { legend: _muLegend() } }) }, 'spot-monthly-' + (p.zone || 'FR'));
     const cur = avg[avg.length - 1];
     const rank = avg.slice(0, -1).filter(v => v < cur).length / Math.max(1, avg.length - 1);
@@ -464,7 +464,7 @@ _muReg({
     const v = rows.map(r => r[1]), mean = _muMean(v);
     _fuelChart(cid, { type: 'line', data: { labels: rows.map(r => _muDay(r[0])), datasets: [
       { label: 'Daily baseload', data: v, borderColor: '#14D3A9', backgroundColor: 'rgba(20,211,169,.10)', fill: true, borderWidth: 2, pointRadius: 2.5, tension: 0 },
-      { label: '30-day mean ' + mean.toFixed(1), data: v.map(() => Math.round(mean * 10) / 10), borderColor: 'rgba(184,201,217,.7)', borderDash: [4, 3], borderWidth: 1.2, pointRadius: 0 },
+      { label: ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Moyenne 30 jours ' + mean.toFixed(1).replace('.', ',') : '30-day mean ' + mean.toFixed(1)), data: v.map(() => Math.round(mean * 10) / 10), borderColor: 'rgba(184,201,217,.7)', borderDash: [4, 3], borderWidth: 1.2, pointRadius: 0 },
     ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0 } }), y: _fuelAxis('€/MWh') }, plugins: { legend: _muLegend() } }) }, 'spot-30d-' + (p.zone || 'FR'));
     const last = rows[rows.length - 1];
     // the day is already in the reader's language (_muDay), so no i18n template can match this line: it is written in both
@@ -688,7 +688,7 @@ window.addEventListener('load', () => setTimeout(() => {
     }
   });
   // whatever way the page was opened (menu route, tab, link), each chart draws the first time it shows
-  if ('IntersectionObserver' in window) [['spt-monthly', () => PKSpot.drawMonthly()], ['spt-30d', () => PKSpot.draw()]].forEach(([id, fn]) => {
+  if ('IntersectionObserver' in window) [['spt-monthly', () => PKSpot.drawMonthly()], ['spt-30d', () => PKSpot.draw()], ['cal-history', () => PKSpot.drawCal()]].forEach(([id, fn]) => {
     const cv = document.getElementById(id); if (!cv) return;
     new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); if (!(window.Chart && Chart.getChart(cv))) fn(); } }).observe(cv);
   });
