@@ -378,6 +378,8 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
 .l3 .dc .dv{width:100%;flex-direction:row;justify-content:center;gap:12px}.l3 .dc .dv i{width:58px;height:58px;font-size:27px}.l3 .dc .dv span{font-size:21px}.l3 .dc .dm{width:48%}.l3 .dc .dm b{font-size:25px}.l3 .dc .dm span{font-size:15px}.l3 .dc .gz{margin:6px 0 3px}
 .dr4{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}.dr4 span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:21px;font-weight:600}.dr4 .u{color:#FF8D89}.dr4 .d{color:#37E6BF}.dr4 .z{color:var(--tx3);font-weight:400;font-size:18px}
 .l3 .dc{flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly}.l3 .dr4{gap:16px;align-items:flex-start;width:auto}.l3 .dr4 span{flex-direction:row;gap:12px;font-size:24px;white-space:nowrap}
+.wait{display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;font-size:24px;color:#7C91A8}
+.late{color:#F2B544}
 </style>
 </head>
 <body>
@@ -441,6 +443,10 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
 <script>
 {
   const $ = id => document.getElementById(id);
+  // one failing chart must never blank a page: each part draws on its own; on error its box says the data is late
+  window.__tvErr = [];
+  const waitIn = id => { const b = id && $(id); if (b) b.innerHTML = b.tagName.toLowerCase() === 'svg' ? `<text x="50%" y="50%" fill="#7C91A8" font-size="24" text-anchor="middle">Données en attente</text>` : '<div class="wait">Données en attente</div>'; };
+  const safe = (name, f, el) => { try { return f(); } catch (e) { console.error('[TV] ' + name, e); window.__tvErr.push(name + ': ' + (e && e.message)); waitIn(el); } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const nf = (v, d) => v == null ? '–' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const sg = (v, d) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
@@ -961,7 +967,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
       $('fx-spot').innerHTML = `Spot ${esc(fmtD(F.d, { weekday: 'long', day: 'numeric', month: 'short' }))} : <b>${nf(F.p, 0)} €</b>, contre <b>${nf(F.r, 0)} €</b> une semaine plus tôt (<b class="${cls(F.p - F.r)}">${sg(F.p - F.r, 0)} €</b>). Voici ce qui l’explique` + (Math.abs(oth) >= 5 ? ` <span style="color:var(--tx3);font-size:20px">(autres facteurs ${sg(oth, 0)} €)</span>` : '') + '.'; } }
 
   const FUEL = [['Nucléaire', '#A78BDB'], ['Hydraulique', '#4C9BE8'], ['Éolien', '#14D3A9'], ['Solaire', '#FBBF24'], ['Gaz, charbon, fioul', '#ED6965'], ['Bioénergies', '#94D2BD'], ['Autres', '#7A93AB']];
-  function pvc2(D) { const P = D.today_pc; if (!P) return; const s2 = $('c-pvc'), W = s2.clientWidth, H = s2.clientHeight; if (!W) return;
+  function pvc2(D) { const P = D.today_pc; if (!P) { waitIn('c-pvc'); return; } const s2 = $('c-pvc'), W = s2.clientWidth, H = s2.clientHeight; if (!W) return;
     const hrs = [...Array(24).keys()], done = hrs.filter(h => P.n[h] != null && P.l[h] != null), lastH = done.length ? Math.max(...done) : 0, early = !done.length, L = 62, Rm = 16, T = 40, B = 40, o = [unitT('GW')];
     const vals = [].concat(P.l, P.lf).filter(v => v != null), [mn, mx, st] = nice(0, Math.max(...vals) * 1.05), X = h => L + h / 23 * (W - L - Rm), Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
     grid(o, L, Rm, W, Y, mn, mx, st, 'l');
@@ -1008,7 +1014,8 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   function moveLegends() { document.querySelectorAll('.card').forEach(c => { const l = c.querySelector('.ch-hd .lg'), f = c.querySelector('.fig'); if (l && f) f.after(l); }); }
   // ---------- uniform pages: 4 tiles + wide chart + narrow chart ----------
   const putTiles = (id, arr) => { $(id).innerHTML = arr.join(''); };
-  function page2u(D) { const Y = D.system, L = (D.loadn || []).filter(r => r[2] != null && r[3] != null), l = last(L), N = Y.nuc, tot = Y.mix.reduce((a2, m) => a2 + m.mw, 0);
+  function page2u(D) { safe('Réseau, tuiles', () => page2t(D), 't2'); safe('Production et consommation', () => pvc2(D), 'c-pvc'); safe('Tension de l’hiver', () => pkDraw(D), 'c-xb'); }
+  function page2t(D) { const Y = D.system, L = (D.loadn || []).filter(r => r[2] != null && r[3] != null), l = last(L), N = Y.nuc, tot = Y.mix.reduce((a2, m) => a2 + m.mw, 0);
     const low = Y.mix.filter(m => ['Nucléaire', 'Hydraulique', 'Éolien', 'Solaire'].includes(m.n)).reduce((a2, m) => a2 + m.mw, 0) / tot * 100, c = l ? pc(l[2], l[3]) : null;
     const nucM = (Y.mix.find(m => m.n === 'Nucléaire') || {}).mw;
     putTiles('t2', [
@@ -1018,7 +1025,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
         return tile({ cat: 'Carbone', asof: 'maintenant', nm: 'Intensité CO₂', tn: c2 == null ? '' : tone(c2), v: nf(Y.co2, 0), u: 'g/kWh', ch: c2 == null ? '' : `<b class="${cls(c2)}">${sg(c2, 0)} %</b> vs moyenne 30 jours`, sp: spark(a, ''), ft: Y.co2_de ? `<span>${nf(Y.co2_de / Y.co2, 0)} fois moins qu’en Allemagne</span>` : '' }); })(),
       (() => { const a = (Y.low30 || []).map(x => x[1]).filter(v => v != null), m30 = a.length ? a.reduce((z, v) => z + v, 0) / a.length : null, dp = m30 == null ? null : low - m30; // more low-carbon output is good news: green when it rises
         return tile({ cat: 'Mix', asof: 'maintenant', nm: 'Électricité bas carbone', tn: dp == null ? '' : tone(-dp), v: nf(low, 0), u: '%', ch: dp == null ? `sur ${nf(tot / 1000, 1)} GW produits` : (Math.abs(dp) < .05 ? `<b class="">stable</b>` : `<b class="${cls(-dp)}">${sg(dp, 1)} pt${Math.abs(dp) >= 1.95 ? 's' : ''}</b>`) + ' vs moyenne 30 jours', sp: '', ft: `<span>sur ${nf(tot / 1000, 1)} GW produits</span>` }); })()]);
-    pvc2(D); pkDraw(D); }
+    }
 
   // border exchanges: the last known hour per neighbour, and today's net balance hour by hour (positive = export)
   // winter tension: PP day signal of the capacity mechanism, then the nuclear off at the evening peak over the next 5 weeks
@@ -1031,7 +1038,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
         + `<div class="ppr"><div class="ppg">${[...Array(22).keys()].map(i => `<i class="${i < used ? 'on' : ''}"></i>`).join('')}</div><div class="ppn"><b>${used}</b> jour${used > 1 ? 's' : ''} PP sur 22 cet hiver</div></div>`; }
     else { ps.style.display = 'none'; ps.innerHTML = ''; }
     // the last 7 days hour by hour: production by source (site colours, straight lines) and consumption
-    const M = D.mix7 || {}, h = M.h || {}, n = (h.load || []).length, tt = $('nu-t'), ch = $('xbr'), lgd = $('tn-lg'); if (!n) { sv.innerHTML = ''; tt.textContent = ''; ch.innerHTML = ''; lgd.innerHTML = ''; return; }
+    const M = D.mix7 || {}, h = M.h || {}, n = (h.load || []).length, tt = $('nu-t'), ch = $('xbr'), lgd = $('tn-lg'); if (!n) { waitIn('c-xb'); tt.textContent = ''; ch.innerHTML = ''; lgd.innerHTML = ''; return; }
     const S = [['nuc', '#9B6BC4', 'Nucléaire'], ['hyd', '#5CB2F5', 'Hydraulique'], ['win', '#14D3A9', 'Éolien'], ['sol', '#FBBF24', 'Solaire'], ['bio', '#4E8A2C', 'Bio'], ['gas', '#F79A3E', 'Gaz'], ['oth', '#83563A', 'Autres']];
     const tot = [...Array(n).keys()].map(i => S.reduce((z, [k]) => z + (h[k][i] || 0), 0)), sur = tot.map((t, i) => h.load[i] == null ? null : t - h.load[i]), sv2 = sur.filter(v => v != null), avgS = sv2.reduce((z, v) => z + v, 0) / sv2.length;
     const evS = sur.filter((v, i) => v != null && i % 24 >= 17 && i % 24 < 20), evMin = Math.min(...evS);
@@ -1061,14 +1068,13 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     $('wk-sub').textContent = `Moyenne du ${fmtD(K.from, { day: 'numeric', month: 'short' })} au ${fmtD(K.to, { day: 'numeric', month: 'short' })}, comparée aux mêmes jours de ${ly}`; }
 
   // ---------- page 3: why this price, in plain words ----------
-  function page3u(D) { const F = D.wf && D.wf.spot; if (!F) return; const c = F.c || {}, x = F.x || {};
+  function page3u(D) { if (WHY2) { why2(D); return; } const F = D.wf && D.wf.spot; if (!F) return; const c = F.c || {}, x = F.x || {};
     const W2 = { load: [['Forte consommation', 'Consommation modérée'], x.load != null ? `${nf(x.load, 0)} GW consommés` : ''], wind: [['Peu de vent', 'Beaucoup de vent'], x.wind != null ? `${nf(x.wind, 1)} GW d’éolien` : ''],
       sol: [['Peu de soleil', 'Beaucoup de soleil'], ''], nuc: [['Moins de nucléaire', 'Plus de nucléaire'], x.nuc != null ? `${nf(x.nuc, 0)} GW disponibles` : ''], ttf: [['Gaz plus cher', 'Gaz moins cher'], x.ttf != null ? `gaz TTF à ${nf(x.ttf, 0)} €/MWh` : ''] };
     const rows = Object.keys(W2).filter(k => c[k] != null && Math.abs(c[k]) >= .5).map(k => ({ n: W2[k][0][c[k] > 0 ? 0 : 1], d: W2[k][1], v: c[k] }));
     const oth = F.p - F.r - rows.reduce((a2, r) => a2 + r.v, 0); if (Math.abs(oth) >= 2) rows.push({ n: 'Autres facteurs', d: 'échanges, hydraulique, marché', v: oth, o: 1 });
     rows.sort((a2, b2) => b2.v - a2.v); const mx = Math.max(...rows.map(r => Math.abs(r.v))), up = rows.filter(r => r.v > 0).reduce((a2, r) => a2 + r.v, 0), dn = -rows.filter(r => r.v < 0).reduce((a2, r) => a2 + r.v, 0);
     const day = fmtD(F.d, { weekday: 'long', day: 'numeric', month: 'long' });
-    if (WHY2) { why2(D, F, rows, up, dn); return; }
     $('c-w-t').textContent = `Pourquoi le spot du ${day} était à ${nf(F.p, 0)} €`;
     $('eqn').innerHTML = `<span class="q n"><small>Un jour normal</small><b>${nf(F.r, 0)} €</b></span><span class="op">+</span><span class="q u"><small>Ce qui l’a fait monter</small><b>${nf(up, 0)} €</b></span>`
       + `<span class="op">−</span><span class="q d"><small>Ce qui l’a fait baisser</small><b>${nf(dn, 0)} €</b></span><span class="op">=</span><span class="q s"><small>Spot du jour</small><b>${nf(F.p, 0)} €</b></span>`;
@@ -1134,13 +1140,10 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
       return `<div class="fb ${k2}"><div class="fi">${icSv(f.k, c, 58)}${f.n ? `<span class="fa">${(f.up ? '▲' : '▼').repeat(f.n)}</span>` : ''}</div><b>${NM[f.k]}</b>${f.n ? `<span>${esc(f.sub)}</span>` : ''}</div>`; };
     $('drv').className = 'drv fbs'; $('drv').innerHTML = FF.map(bd).join(''); }
 
-  function why2(D, F, rows, up, dn) {
-    const K = { 'Forte consommation': 'load', 'Consommation modérée': 'load', 'Peu de vent': 'wind', 'Beaucoup de vent': 'wind', 'Peu de soleil': 'sol', 'Beaucoup de soleil': 'sol', 'Moins de nucléaire': 'nuc', 'Plus de nucléaire': 'nuc', 'Gaz plus cher': 'ttf', 'Gaz moins cher': 'ttf', 'Autres facteurs': 'oth' };
-    const isT = F.d === D.today, dw = isT ? 'aujourd’hui' : fmtD(F.d, { weekday: 'long', day: 'numeric' });
-    $('c-w-t').textContent = `Pourquoi ${nf(F.p, 0)} € ${dw} ?`;
-    $('eqn').innerHTML = `<span class="q n"><small>Un jour normal</small><b>${nf(F.r, 0)} €</b></span><span class="op">+</span><span class="q u"><small>Ce qui l’a fait monter</small><b>${nf(up, 0)} €</b></span>`
-      + `<span class="op">−</span><span class="q d"><small>Ce qui l’a fait baisser</small><b>${nf(dn, 0)} €</b></span><span class="op">=</span><span class="q s"><small>Spot du jour</small><b>${nf(F.p, 0)} €</b></span>`;
-    whyQ(D);
+  function why2(D) {
+    safe('Ce qui pousse le prix', () => whyQ(D), 'drv');
+    safe('7 prochains jours', () => why7(D), 'nd'); }
+  function why7(D) {
     // the 7 days ahead as forecast cards
     const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1; if (i0 < 0) return; const nd = [];
     for (let i = i0 + 1; i < Math.min(X.days.length, i0 + 8); i++) { const dt = X.temp.mean[i] - X.temp.normal[i], wr = (X.wind.mean[i] / X.wind.normal[i] - 1) * 100; if (isNaN(dt) || isNaN(wr)) continue;
@@ -1280,7 +1283,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
       if (c != null) o.push(`<text x="${cx}" y="${H - 6}" fill="${Math.abs(c) < .5 ? '#B4C4D6' : c > 0 ? '#FF8D89' : '#37E6BF'}" font-size="20" font-weight="600" text-anchor="middle">${Math.abs(c) < .5 ? '= stable' : (c > 0 ? '▲ ' : '▼ ') + nf(Math.abs(c), 0) + ' %'} ${o2.refK}</text>`); });
     sv.innerHTML = o.join(''); }
   function page5u(D) { const Rn = ((D.extra || {}).renew || []).filter(r => r.m < D.today.slice(0, 7)), l = last(Rn), p0 = Rn[Rn.length - 2], mo = fmtD(l.m + '-15', { month: 'long' }), mp = fmtD(p0.m + '-15', { month: 'long' });
-    const P = D.today_pc, E = (D.extra || {}).enr30 || [], day = (a, f) => { const v = [...Array(24).keys()].map(h => a[h] != null ? a[h] : f[h]).filter(x => x != null); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
+    const P = D.today_pc || { w: [], wf: [], s: [], sf: [] }, E = (D.extra || {}).enr30 || [], day = (a, f) => { const v = [...Array(24).keys()].map(h => a[h] != null ? a[h] : f[h]).filter(x => x != null); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
     const wT = day(P.w, P.wf), sT = day(P.s, P.sf), w30 = E.length ? E.reduce((a2, r) => a2 + r[1], 0) / E.length : null, s30 = E.length ? E.reduce((a2, r) => a2 + r[2], 0) / E.length : null;
     const pk = (a, f) => { let b = [-1, -1]; for (let h = 0; h < 24; h++) { const v = a[h] != null ? a[h] : f[h]; if (v != null && v > b[0]) b = [v, h]; } return b; }, wp = pk(P.w, P.wf), spk = pk(P.s, P.sf);
     const cw = pc(wT, w30), cs2 = pc(sT, s30), cmw = pc(l.wM0, p0.wM0), cms = pc(l.sM0, p0.sM0), F1 = (D.m0fc || [])[0];
@@ -1328,7 +1331,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
         + `<div class="crv"><span class="v" style="color:${c}">${nf(b.p, 1)}</span><span class="un">€/MWh</span>${pill}${a ? `<span class="crp">avant ${nf(a.p, 1)} €</span>` : ''}</div>`
         + `<div class="crpic">${row}<span class="crs"><b>${nf(share, 0)} %</b> retenus</span></div><div class="crl">${nf(b.kept, 0)} MW lauréats sur ${nf(b.off, 0)} MW déposés</div></div></div>`; }).join(''); }
   let D = null, built = null, D0 = false;
-  const draw = () => { if (!D) return; if (pg > 0) { [0, page2u, page3u, page4u, page5u, page6u][pg](D); return; } if (pg === 0) { qh(D); monthChart(D, 'c-mo1'); wxDraw(); } else if (pg === 1) { sysPage(D); pvc2(D); ldn(D); } else if (pg === 2) { brunchPage(D); geo(D); } else if (pg === 3) { page2(D); calGas(D); } else { renewPage(D); capChart(D); goChart(D); } };
+  const draw = () => { if (!D) return; if (pg > 0) { safe(PN[pg], () => [0, page2u, page3u, page4u, page5u, page6u][pg](D)); return; } if (pg === 0) { safe('Prix au quart d’heure', () => qh(D), 'qh'); safe('Spot moyen par mois', () => monthChart(D, 'c-mo1'), 'c-mo1'); safe('météo', wxDraw); } else if (pg === 1) { sysPage(D); pvc2(D); ldn(D); } else if (pg === 2) { brunchPage(D); geo(D); } else if (pg === 3) { page2(D); calGas(D); } else { renewPage(D); capChart(D); goChart(D); } };
   let pg = 0, t0 = Date.now(); const PN = ['Combien coûte l\u2019électricité ?', 'Comment tient le réseau ?', 'Pourquoi ce prix ?', 'Que prévoit le marché ?', 'Combien valent l\u2019éolien et le solaire ?', 'Comment se situe la France en Europe ?'], PS = ['Prix', 'Système', 'Pourquoi ça bouge', 'Marché à terme', 'Renouvelables', 'Europe'], DUR = 30000, HS = ['prix', 'systeme', 'pourquoi', 'terme', 'renouvelables', 'europe'];
   const go = n => { pg = (n + PN.length) % PN.length; t0 = Date.now(); ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach((id, i) => $(id).classList.toggle('on', i === pg)); if (pg === 5) euReset();
     [...$('dots').querySelectorAll('i')].forEach((d, i) => d.classList.toggle('on', i === pg)); $('pgname').textContent = PS[pg]; $('ttl').textContent = PN[pg]; draw(); animatePage(pg); };
@@ -1344,8 +1347,11 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     try { let r = await fetch('../data/tv.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null); if (!r || !r.ok) r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const j = await r.json();
       if (built && j.built !== built) { location.reload(); return; }
       D = j; built = j.built; $('err').style.display = 'none';
-      const first = !D0; D0 = true; if (first) moveLegends(); tiles(D); negBar(D); ticker(D); draw(); if (first) animatePage(pg);
+      const first = !D0; D0 = true; if (first) safe('légendes', moveLegends); safe('tuiles', () => tiles(D)); safe('prix négatifs', () => negBar(D)); safe('bandeau', () => ticker(D)); draw(); if (first) safe('animation', () => animatePage(pg));
       $('upd').innerHTML = `Données du ${esc(fmtD(D.today, { day: 'numeric', month: 'long' }).replace(/^1 /, '1er '))} · mise à jour ${esc(new Date(D.built).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}`;
+      // late or missing inputs, said discreetly so the owner sees it and colleagues are not misled
+      { const wr = ((D.health || {}).warn || []).slice(), age = (Date.now() - Date.parse(D.built)) / 60000; if (age > 75) wr.unshift(`écran pas mis à jour depuis ${Math.round(age / 60)} h`);
+        if (wr.length) $('upd').innerHTML += ` · <span class="late">⚠ ${esc(wr.join(' · '))}</span>`; }
     } catch (e) { if (!D) $('err').style.display = 'grid'; }
   }
   load(); setInterval(load, 5 * 60 * 1000); wxLoad(); setInterval(wxLoad, 10 * 60 * 1000); setInterval(draw, 60 * 1000);

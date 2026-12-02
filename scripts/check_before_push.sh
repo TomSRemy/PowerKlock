@@ -23,6 +23,6 @@ echo "▸ Calculations";       python3 tests/test_calculations.py >/dev/null && 
 if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(data/|docs/discussion/)'; then echo "data or discussion only: browser tests skipped"; exit 0; fi
 echo "▸ Site logic";         python3 tests/test_site_logic.py | tail -1 && python3 tests/test_ppa_frozen.py | tail -1 && python3 tests/test_style_rules.py | tail -1
 echo "▸ Same figures everywhere, page weight"; python3 tests/test_consistency.py | tail -1
-if [ "$1" = "--full" ]; then echo "▸ Smoke tests (about 10 minutes)"; python3 tests/smoke.py | tail -3; else echo "▸ Smoke tests: left to Site tests (scripts/check_before_push.sh --full to run them here)"; fi
+if [ "$1" = "--full" ]; then echo "▸ Office TV screen"; python3 tests/test_tv.py | tail -1; echo "▸ Smoke tests (about 10 minutes)"; python3 tests/smoke.py | tail -3; else echo "▸ Smoke tests: left to Site tests (scripts/check_before_push.sh --full to run them here)"; fi
 echo "$sig" > "$stamp"
 echo "✓ fast checks pass: safe to push (Site tests runs the smoke test)"

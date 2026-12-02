@@ -419,5 +419,29 @@ def lavg(ds):
     v = [x for x in (hmean(LH.get(d, {}).get('l')) for d in ds) if x is not None]; return round(sum(v) / len(v) / 1000, 2) if len(v) >= 5 else None
 data['wk7'] = {'from': days7[0], 'to': days7[-1], 'rows': [['load', 'Consommation', lavg(days7), lavg(ly7)]] + [[f, n, wavg(days7, f), wavg(ly7, f)] for f, n in
                (('nuclear', 'Nucléaire'), ('hydro', 'Hydraulique'), ('wind', 'Éolien'), ('solar', 'Solaire'), ('fossil', 'Gaz, charbon, fioul'))]} if days7 else None
+# health of the inputs: what is missing or late, shown discreetly in the screen's footer (and in the job's log)
+pn = datetime.now(ZoneInfo('Europe/Paris'))
+warn = []
+tp = data.get('today_pc') or {}
+nh = max([h for h, v in enumerate(tp.get('n') or []) if v is not None], default=-1)
+if pn.hour >= 9 and nh < 0:
+    warn.append('production RTE du jour absente')
+elif nh >= 0 and pn.hour - nh > 6:
+    warn.append('production RTE arrêtée à %d h' % nh)
+if not any(v is not None for v in (tp.get('lf') or [])):
+    warn.append('prévision de consommation absente')
+if not (data.get('mix7') or {}).get('d'):
+    warn.append('mix des 7 jours absent')
+if not (data.get('wx') or {}).get('days') or paris_today not in data['wx']['days']:
+    warn.append('prévision météo absente')
+ppd = data.get('pp')
+if ppd is not None and not ppd.get('ok') and (pn.month >= 11 or pn.month <= 3):
+    warn.append('jours PP non lus')
+if not (data.get('spot') or {}).get('today'):
+    warn.append('prix spot du jour absent')
+data['health'] = {'warn': warn}
+for w in warn:
+    print('::warning::TV data: ' + w)
+
 json.dump(data, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 for r in recs: print(r['page'], r['score'], r['title'], len(r['pts']))

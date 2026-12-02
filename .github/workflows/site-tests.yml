@@ -48,6 +48,8 @@ jobs:
         run: pip install -q numpy==2.2.6 scipy==1.15.3 pyyaml==6.0.2 && python tests/test_calculations.py && python tests/test_prices_dst.py && python tests/test_bess_optim.py && python tests/test_scheduler.py
       - name: Site logic
         run: python tests/test_site_logic.py && python tests/test_ppa_frozen.py && python tests/test_consistency.py && python tests/test_style_rules.py
+      - name: Office TV screen (every page with real, degraded and missing data)
+        run: python tests/test_tv.py
 
   pages:
     name: pages ${{ matrix.part }}/4
