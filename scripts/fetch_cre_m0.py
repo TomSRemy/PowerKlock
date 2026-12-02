@@ -62,7 +62,7 @@ def official(xlsx_bytes):
     rows = list(ws.iter_rows(values_only=True))
     # the sheet's header and last rows in the log: when PowerKlock's estimate and the CRE disagree, this shows which column was read
     print('CRE « M0 mensuels », header:', [str(c)[:40] for c in (rows[0] if rows else [])], file=sys.stderr)
-    for r in [x for x in rows if month_key(x[0], x[1])][-3:]:
+    for r in [x for x in rows if month_key(x[0], x[1]) and any(num(c) is not None for c in x[2:6])][-3:]:
         print('CRE « M0 mensuels », row:', [str(c)[:30] for c in r], file=sys.stderr)
     for r in rows:
         k = month_key(r[0], r[1])
