@@ -1,21 +1,15 @@
 {
- "updated": "2026-12-02T06:40:59+00:00",
+ "updated": "2026-12-02T07:40:56+00:00",
  "outlets": [
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
-   "n": 2,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Ahraminfo",
-   "site": "french.ahram.org.eg",
+   "outlet": "BOE Report",
+   "site": "boereport.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
+   "outlet": "Crypto Briefing",
+   "site": "cryptobriefing.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -44,14 +38,26 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Kalkine",
-   "site": "kalkine.com.au",
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Mena FN",
-   "site": "menafn.com",
+   "outlet": "MarketWatch",
+   "site": "marketwatch.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -62,26 +68,38 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Paperjam.lu",
+   "site": "delano.lu",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "rsedatanews",
    "site": "rsedatanews.net",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Ship & Bunker",
-   "site": "shipandbunker.com",
+   "outlet": "Securities.io",
+   "site": "securities.io",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
+   "outlet": "Seeking Alpha",
+   "site": "seekingalpha.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "Українські Національні Новини (УНН)",
    "site": "unn.ua",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "برلمان.كوم",
+   "site": "barlamane.com",
    "n": 1,
    "first_seen": "2026-12-02"
   }
