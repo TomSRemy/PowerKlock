@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-02T16:40:59+00:00",
+ "updated": "2026-12-02T17:41:05+00:00",
  "outlets": [
+  {
+   "outlet": "ABC Bourse",
+   "site": "abcbourse.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
   {
    "outlet": "Africa Sustainability Matters",
    "site": "africasustainabilitymatters.com",
@@ -16,6 +22,18 @@
   {
    "outlet": "Andlil",
    "site": "andlil.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "BR-ePaper",
+   "site": "epaper.brecorder.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Brecorder Urdu",
+   "site": "urdu.brecorder.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -50,32 +68,8 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "EXPRO Consulting",
-   "site": "expro.com.ua",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Gulf News",
-   "site": "gulfnews.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
    "outlet": "H2 Mobile",
    "site": "h2-mobile.fr",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "ing think",
-   "site": "think.ing.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -86,20 +80,14 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Mr Mondialisation",
+   "site": "mrmondialisation.org",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Offshore Magazine",
    "site": "offshore-mag.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Paperjam.lu",
-   "site": "delano.lu",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Public Sénat",
-   "site": "publicsenat.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -110,14 +98,32 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "SolarQuarter",
-   "site": "solarquarter.com",
+   "outlet": "The Jerusalem Post",
+   "site": "jpost.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "ToutMontbeliard.com",
    "site": "toutmontbeliard.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Vosges Info",
+   "site": "vosgesinfo.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "énergie-info",
+   "site": "energie-info.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
