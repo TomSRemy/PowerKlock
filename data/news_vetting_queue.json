@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T15:40:58+00:00",
+ "updated": "2026-12-02T16:40:59+00:00",
  "outlets": [
   {
    "outlet": "Africa Sustainability Matters",
@@ -26,14 +26,14 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Conflits : Revue de Géopolitique",
-   "site": "revueconflits.com",
+   "outlet": "Coinpedia",
+   "site": "coinpedia.org",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Dakar92",
-   "site": "dakar92.com",
+   "outlet": "Conflits : Revue de Géopolitique",
+   "site": "revueconflits.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -62,8 +62,26 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Gulf News",
+   "site": "gulfnews.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "H2 Mobile",
    "site": "h2-mobile.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "ing think",
+   "site": "think.ing.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -92,20 +110,26 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "The Jerusalem Post",
-   "site": "jpost.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "The New Indian Express",
-   "site": "newindianexpress.com",
+   "outlet": "SolarQuarter",
+   "site": "solarquarter.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "ToutMontbeliard.com",
    "site": "toutmontbeliard.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "برلمان.كوم",
+   "site": "barlamane.com",
    "n": 1,
    "first_seen": "2026-12-02"
   }
