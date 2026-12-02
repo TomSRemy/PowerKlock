@@ -981,8 +981,10 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     putTiles('t2', [
       tile({ cat: 'Consommation', asof: '7 jours', nm: 'Face à la normale', tn: tone(c), v: l ? nf(l[2], 1) : '–', u: 'GW', ch: `<b class="${cls(c)}">${sg(c, 1)} %</b> vs normale 2016-2025`, sp: spark(L.slice(-30).map(r => r[2]), tone(c)), ft: `<span>normale <b>${l ? nf(l[3], 1) : '–'} GW</b></span>` }),
       tile({ cat: 'Nucléaire', asof: 'maintenant', nm: 'Production', tn: N.unavail > 5 ? 'up' : '', v: nf(nucM / 1000, 1), u: 'GW', ch: `<b class="u">${N.units}</b> réacteurs à l’arrêt`, sp: spark(N.cur.slice(-60).map(x => x[1]), ''), ft: `<span>indisponible <b>${nf(N.unavail, 1)} GW</b></span>` }),
-      tile({ cat: 'Carbone', asof: 'maintenant', nm: 'Intensité CO₂', tn: '', v: nf(Y.co2, 0), u: 'g/kWh', ch: Y.co2_de ? `<b>${nf(Y.co2_de / Y.co2, 0)} fois</b> moins qu’en Allemagne` : '', sp: spark(Y.co2_30.map(x => x[1]), ''), ft: '<span>30 jours</span>' }),
-      tile({ cat: 'Mix', asof: 'maintenant', nm: 'Électricité bas carbone', tn: '', v: nf(low, 0), u: '%', ch: `sur ${nf(tot / 1000, 1)} GW produits`, sp: '', ft: '<span>nucléaire, hydraulique, éolien, solaire</span>' })]);
+      (() => { const a = (Y.co2_30 || []).map(x => x[1]).filter(v => v != null), m30 = a.length ? a.reduce((z, v) => z + v, 0) / a.length : null, c2 = m30 ? pc(Y.co2, m30) : null;
+        return tile({ cat: 'Carbone', asof: 'maintenant', nm: 'Intensité CO₂', tn: c2 == null ? '' : tone(c2), v: nf(Y.co2, 0), u: 'g/kWh', ch: c2 == null ? '' : `<b class="${cls(c2)}">${sg(c2, 0)} %</b> vs moyenne 30 jours`, sp: spark(a, ''), ft: Y.co2_de ? `<span>${nf(Y.co2_de / Y.co2, 0)} fois moins qu’en Allemagne</span>` : '' }); })(),
+      (() => { const a = (Y.low30 || []).map(x => x[1]).filter(v => v != null), m30 = a.length ? a.reduce((z, v) => z + v, 0) / a.length : null, dp = m30 == null ? null : low - m30; // more low-carbon output is good news: green when it rises
+        return tile({ cat: 'Mix', asof: 'maintenant', nm: 'Électricité bas carbone', tn: dp == null ? '' : tone(-dp), v: nf(low, 0), u: '%', ch: dp == null ? `sur ${nf(tot / 1000, 1)} GW produits` : (Math.abs(dp) < .05 ? `<b class="">stable</b>` : `<b class="${cls(-dp)}">${sg(dp, 1)} pt${Math.abs(dp) >= 1.95 ? 's' : ''}</b>`) + ' vs moyenne 30 jours', sp: '', ft: `<span>sur ${nf(tot / 1000, 1)} GW produits</span>` }); })()]);
     pvc2(D); pkDraw(D); }
 
   // border exchanges: the last known hour per neighbour, and today's net balance hour by hour (positive = export)
@@ -1008,7 +1010,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
       const up = top.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' '), dn = base.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).reverse().join(' ');
       o.push(`<polygon points="${up} ${dn}" fill="${c}" fill-opacity=".85" stroke="${c}" stroke-width=".6"/>`); base = top; });
     o.push(`<polyline points="${h.load.map((v, i) => v == null ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#E6EDF3" stroke-width="2.6" stroke-linejoin="round"/>`);
-    const yd = day(D.today, -1); (M.d || []).forEach((d, j) => { const x0 = X(j * 24); if (j) o.push(`<line x1="${x0}" x2="${x0}" y1="${T}" y2="${Y(0)}" stroke="#0B1118" stroke-width="2"/>`);
+    const yd = day(D.today, -1); (M.d || []).forEach((d, j) => { const x0 = X(j * 24); if (j) o.push(`<line x1="${x0}" x2="${x0}" y1="${T}" y2="${Y(0) + 8}" stroke="#E6EDF7" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 5"/>`);
       o.push(`<text x="${X(j * 24 + 12)}" y="${H - 8}" fill="${d === yd ? '#E6EDF7' : '#7C91A8'}" font-size="17" font-weight="${d === yd ? 600 : 400}" text-anchor="middle">${d === yd ? 'hier' : fmtD(d, { weekday: 'short', day: 'numeric' })}</text>`); });
     sv.innerHTML = o.join('');
     // two facts under the chart: the gas peak and the range of wind

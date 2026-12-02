@@ -148,7 +148,10 @@ lyd = (date.fromisoformat(today) - timedelta(days=364)).isoformat()   # same wee
 load = {'actual': ld['actual'], 'forecast': ld['forecast'], 'ly': (fh.get(lyd) or {}).get('l'), 'lyd': lyd, 'peak': ld.get('peak')}
 bde = gm['countries'].get('DE_LU', {}).get('byCode', {})
 co2_de = round(sum(v * FAC.get(k, 700) for k, v in bde.items()) / sum(bde.values())) if bde else None
-system = {'co2_de': co2_de, 'mix': mix, 'total': tot, 'co2': round(co2_now), 'asof': gm['updated'], 'co2_30': co2_30, 'nuc': nuc, 'load': load}
+def lowc(r):   # share of nuclear, hydro, wind and solar in the day's production, %, as the TV tile
+    t = sum(r[f] or 0 for f in DF); return round(sum(r[f] or 0 for f in ('nuclear', 'hydro', 'wind', 'solar')) / t * 100, 1) if t else None
+low30 = [[d, lowc(G26[d])] for d in sorted(G26)[-30:]]
+system = {'co2_de': co2_de, 'mix': mix, 'total': tot, 'co2': round(co2_now), 'asof': gm['updated'], 'co2_30': co2_30, 'low30': low30, 'nuc': nuc, 'load': load}
 
 # ---------- drivers: why prices move ----------
 def hmean(a):
