@@ -1,62 +1,77 @@
 {
  "daily": {
-  "date": "2026-12-02",
-  "updated": "2026-12-01T23:06:05+00:00",
+  "date": "2026-12-03",
+  "updated": "2026-12-02T23:06:05+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "ywelbslvpafvfmln5wu5ioc5",
-    "text": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire : les producteurs de nucléaire pourront conserver leurs revenus",
-    "text_en": "The CRE proposes a second year without redistributing nuclear revenue: nuclear producers will be able to keep their revenue",
-    "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+    "id": "nstructiondehuitnouveaux",
+    "text": "Macron annonce la construction de huit nouveaux réacteurs nucléaires : cela change la stratégie énergétique française",
+    "text_en": "Macron announces the construction of eight new nuclear reactors: this changes France's energy strategy",
+    "title": "Emmanuel Macron va annoncer \"dans quelques jours\" la construction de huit nouveaux réacteurs nucléaires en France",
+    "link": "https://wattselse.com/veille/article/4774/emmanuel-macron-va-annoncer-dans-quelques-jours-la-construction-de-huit-nouveaux",
+    "sources": [
+     "Watts Else",
+     "L'EnerGeek",
+     "L'EnerGeek",
+     "Les Smartgrids",
+     "Selectra",
+     "Boursier.com"
+    ]
+   },
+   {
+    "id": "ndenerparcenproceduredin",
+    "text": "TotalEnergies rachète les actifs solaires d'Enerparc : cela modifie la répartition du marché solaire",
+    "text_en": "TotalEnergies buys Enerparc's solar assets: this changes the solar market share",
+    "title": "TotalEnergies rachète les actifs solaires de l’Allemand Enerparc, en procédure d’insolvabilité",
+    "link": "https://wattselse.com/veille/article/4775/totalenergies-rachete-les-actifs-solaires-de-lallemand-enerparc-en-procedure-din",
+    "sources": [
+     "Watts Else",
+     "pv magazine",
+     "PV Tech",
+     "Le Monde · Énergies",
+     "L'EnerGeek",
+     "Bloomberg.com",
+     "Bloomberg",
+     "energynews.pro",
+     "Boursorama",
+     "Connaissance des Énergies",
+     "Zonebourse Suisse",
+     "Boursier.com",
+     "Boursier.com",
+     "Boursier.com",
+     "Les Echos",
+     "Les Echos"
+    ]
+   },
+   {
+    "id": "gtfsdfpd3zwauvpogtcdwoc5",
+    "text": "L'UE consacre 30% des revenus de la congestion aux projets d'interconnexion : cela favorise la coopération énergétique européenne",
+    "text_en": "The EU allocates 30% of congestion revenue to interconnection projects: this promotes European energy cooperation",
+    "title": "UE RTE-E : les États membres et les députés européens conviennent de consacrer 30 % des revenus issus de la congestion non dépensés aux projets d’interconnexion",
+    "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQS19rOU9Qbm94SlROU2VwN3pxMnR6dkt0bHZCUVpZa1pXNnBJM0pldmI1SHZCaUhQRG1zbXB2bVA1XzQwU2V6Z0Y4blpyQ09CVmNOalZ1aTRldEJqNzU0ZmZlaUdUajYzWGozcWcySXQ1RVlKM29LMVhJbXhmSGE2WDU5SFFEbnRhTm1QcDNEYXNkY0daU0tBSmpWcEctWUxyZ3NHSGlSNEFMam40MXZPYUhKaG04LWpCOFJTa3N4Y21yTTZQTjlTR3RMeGwycWdXU25nYkt2STUxVm1PcnNNQzhUNDFkSXlOWUZUTmVBa3lSbHozbkIxMzc2MTFuVzY4Q2NXLWp2M2E1QTYyaHJvbkdZT0EtYzFIdkdFVkpPbGtFSDFpd3ZwaUVpOGtCdw?oc=5",
     "sources": [
      "Contexte"
     ]
    },
    {
-    "id": "adesgrelonsde5cmdesle1er",
-    "text": "La TVA à 5,5% pour les panneaux solaires change les conditions d'accès : les installateurs devront obtenir une certification produit",
-    "text_en": "The 5.5% VAT for solar panels changes the access conditions: installers will need to obtain product certification",
-    "title": "TVA à 5,5% : les panneaux solaires devront résister à des grêlons de 5 cm dès le 1er décembre",
-    "link": "https://wattselse.com/veille/article/4751/tva-a-55-les-panneaux-solaires-devront-resister-a-des-grelons-de-5-cm-des-le-1er",
+    "id": "hedelelectriciteenfrance",
+    "text": "L'éolien influence le marché de l'électricité en France : cela affecte les prix et la production",
+    "text_en": "Wind power influences the electricity market in France: this affects prices and production",
+    "title": "Comment l’éolien secoue le marché de l’électricité en France",
+    "link": "https://www.revolution-energetique.com/actus/comment-leolien-secoue-le-marche-de-lelectricite-en-france/",
     "sources": [
-     "Watts Else"
+     "Révolution Énergétique"
     ]
    },
    {
-    "id": "nclustereolienenmerde5gw",
-    "text": "TotalEnergies et RWE créent un cluster éolien en mer de 5 GW : les deux entreprises renforcent leur présence sur le marché de l'énergie renouvelable",
-    "text_en": "TotalEnergies and RWE create a 5 GW offshore wind cluster: the two companies strengthen their presence in the renewable energy market",
-    "title": "TotalEnergies et RWE fusionnent trois projets pour créer un cluster éolien en mer de 5 GW en Allemagne",
-    "link": "https://www.energiesdelamer.eu/2026/12/01/allemagne-totalenergies-et-rwe-fusionnent-trois-projets-pour-creer-un-cluster-eolien-en-mer-de-5-gw/",
+    "id": "lvftvd5t3linw9kr0rqqqoc5",
+    "text": "L'Etat veut résilier les contrats de rachat d'électricité pour les panneaux solaires anciens : cela change les conditions pour les producteurs",
+    "text_en": "The state wants to terminate electricity purchase contracts for old solar panels: this changes conditions for producers",
+    "title": "Panneaux solaires posés entre 2006 et 2010, l'Etat veut résilier votre contrat de rachat d'électricité en 2027",
+    "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQlRVNnVUQ1BoMEVTNDBubHJkZnF4QlQ0YnBpZ04wVDVNbko4OFpodDZ4c2QyRjhZLVpGQnFKS1phb2E1TFZUM0tkVWhyS1ZnUlF5S0ZqWGtRSDNOUFg3ODY5MGFRd2NvS291dEU5WWIwZi1WeS1DMFpCZUp5LWVpQkJybER5UjRHZUpJQzhneFE3azR5M1ZmZTc0aHQ0UHVaMi1ILVRSWnNGa25EemN0QTY2eFBOelZHTVFOZXNNUXZYWG83MzNfWEltckl6SDdRbEVEbS1rYlVfTVd5T3liNW9kR0RqQQ?oc=5",
     "sources": [
-     "Énergies de la mer",
-     "Boursier.com",
-     "Les Echos",
-     "Boursier.com"
-    ]
-   },
-   {
-    "id": "etentedugazmarches440188",
-    "text": "Le prix de l'électricité reste élevé malgré une légère détente du gaz : les consommateurs d'électricité continuent à payer des prix élevés",
-    "text_en": "The price of electricity remains high despite a slight easing of gas prices: electricity consumers continue to pay high prices",
-    "title": "L’électricité toujours chère malgré une légère détente du gaz [Marchés]",
-    "link": "https://www.greenunivers.com/2026/11/lelectricite-toujours-chere-malgre-une-legere-detente-du-gaz-marches-440188/",
-    "sources": [
-     "GreenUnivers"
-    ]
-   },
-   {
-    "id": "c2rnvzbudcbmdls3rcck0oc5",
-    "text": "ERG vend plus de 650 GWh d'éolien roumain à D.TRADING : le marché de l'énergie renouvelable se développe en Europe",
-    "text_en": "ERG sells over 650 GWh of Romanian wind power to D.TRADING: the renewable energy market is developing in Europe",
-    "title": "ERG vend plus de 650 GWh d'éolien roumain à D.TRADING sur cinq ans",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaEROaTBEeDUtREd0UzNSX29VY1JtUVoycTZ6aDA4QkVSaFU5ZWlVWnVreG5hY2F0YVZqU0c4amV5Tmp0M2FjdlkyOEpzbUVoblVCQmZ1ampVZ2tGUjJlMXFfTWVpejRESTVBZ2gxWldMaTUwVzhFM0doOVg2T2hLTWc2RnVZbUdCbmdLS3RCck0?oc=5",
-    "sources": [
-     "energynews.pro",
-     "CEEnergynews",
-     "Renewable Watch"
+     "Capital.fr"
     ]
    }
   ]
