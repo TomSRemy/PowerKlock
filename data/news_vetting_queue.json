@@ -1,42 +1,6 @@
 {
- "updated": "2026-12-02T04:41:04+00:00",
+ "updated": "2026-12-02T05:40:56+00:00",
  "outlets": [
-  {
-   "outlet": "BigGo Finance",
-   "site": "finance.biggo.com",
-   "n": 2,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "100 transitions",
-   "site": "100-transitions.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Abcmoteur",
-   "site": "abcmoteur.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "ad-hoc-news.de",
-   "site": "ad-hoc-news.de",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "africabusinessplus.com",
-   "site": "africabusinessplus.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Agenzia Nova",
-   "site": "agenzianova.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
   {
    "outlet": "Ahraminfo",
    "site": "french.ahram.org.eg",
@@ -44,52 +8,28 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "albania daily news",
-   "site": "albaniandailynews.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Barchart.com",
-   "site": "barchart.com",
+   "outlet": "BigGo Finance",
+   "site": "finance.biggo.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Bioenergy Insight Magazine",
-   "site": "bioenergy-news.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "BOE Report",
-   "site": "boereport.com",
+   "outlet": "Echo des Tribunes",
+   "site": "echo-des-tribunes.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Capmad",
-   "site": "capmad.com",
+   "outlet": "Economie Matin",
+   "site": "economiematin.fr",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Dealroom",
-   "site": "app.dealroom.co",
+   "outlet": "H2 Mobile",
+   "site": "h2-mobile.fr",
    "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "dna.fr",
-   "site": "dna.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "extraETF",
-   "site": "extraetf.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "Infomédiaire",
@@ -98,38 +38,8 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "ING Think",
-   "site": "think.ing.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Investify",
-   "site": "investify.pk",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Just-InfoDZ",
-   "site": "just-infodz.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "L'Auto-Journal",
-   "site": "autojournal.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "La Gazette des Communes",
-   "site": "lagazettedescommunes.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Le Mag IT",
-   "site": "lemagit.fr",
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -138,18 +48,6 @@
    "site": "marketwatch.com",
    "n": 1,
    "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Mediaterranee.com",
-   "site": "mediaterranee.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Mercomindia.com",
-   "site": "mercomindia.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
   },
   {
    "outlet": "Moomoo",
@@ -164,34 +62,10 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Norway.mw",
-   "site": "norway.mw",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Offshore Magazine",
    "site": "offshore-mag.com",
    "n": 1,
    "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "openPR.com",
-   "site": "openpr.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Portail de l'IE",
-   "site": "portail-ie.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Reporteri.net",
-   "site": "reporteri.net",
-   "n": 1,
-   "first_seen": "2026-12-01"
   },
   {
    "outlet": "rsedatanews",
@@ -200,34 +74,22 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Réussir",
-   "site": "reussir.fr",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
    "outlet": "Ship & Bunker",
    "site": "shipandbunker.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Unite.AI",
-   "site": "unite.ai",
+   "outlet": "The Vibes",
+   "site": "thevibes.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Vietnam Briefing",
-   "site": "vietnam-briefing.com",
+   "outlet": "Watson Farley & Williams",
+   "site": "wfw.com",
    "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "www.bevolt.com",
-   "site": "bevolt.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "www.tmgm.com",
@@ -236,20 +98,14 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
+   "outlet": "Українські Національні Новини (УНН)",
+   "site": "unn.ua",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "БНР Новини",
-   "site": "bnrnews.bg",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Українські Національні Новини (УНН)",
-   "site": "unn.ua",
+   "outlet": "برلمان.كوم",
+   "site": "barlamane.com",
    "n": 1,
    "first_seen": "2026-12-02"
   }
