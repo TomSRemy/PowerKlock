@@ -727,7 +727,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   const CF = { B01: 230, B02: 1050, B03: 820, B04: 490, B05: 820, B06: 650, B07: 900, B08: 1000, B09: 38, B11: 24, B12: 24, B13: 17, B14: 12, B15: 26, B16: 45, B17: 580, B18: 12, B19: 11, B20: 700 };
   const LOWC = ['B01', 'B09', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B18', 'B19'], RENW = ['B01', 'B09', 'B11', 'B12', 'B13', 'B15', 'B16', 'B18', 'B19'];
   const MIXG = [['Nucléaire', '#A78BDB', ['B14']], ['Hydraulique', '#4C9BE8', ['B11', 'B12', 'B10']], ['Éolien', '#14D3A9', ['B18', 'B19']], ['Solaire', '#FBBF24', ['B16']], ['Gaz, charbon, fioul', '#ED6965', ['B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08']], ['Bioénergies, déchets', '#94D2BD', ['B01', 'B17']]];
-  let EU = null, euH = 0, euTimer = 0, euHold = 0, euMode = 'p';
+  let EU = null, euTimer = 0, euMode = 'p';
   const PZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', NO: 'NO_1', DK: 'DK_W' }, RKP = ['FR', 'DE', 'BE', 'NL', 'ES', 'PT', 'IT', 'CH', 'AT', 'PL', 'CZ', 'DK', 'NO', 'SE', 'FI'];
   const EUN = { FR: 'France', DE: 'Allemagne', BE: 'Belgique', NL: 'Pays-Bas', ES: 'Espagne', PT: 'Portugal', IT: 'Italie', CH: 'Suisse', AT: 'Autriche', PL: 'Pologne', CZ: 'Tchéquie', DK: 'Danemark', NO: 'Norvège', SE: 'Suède', FI: 'Finlande' };
   async function euLoad(D) { if (EU && EU.d === D.today && Date.now() - EU.t < 30 * 60000) return EU; try {
@@ -743,14 +743,15 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   const ramp = (st, v) => { if (v == null) return '#1A2633'; if (v <= st[0][0]) return `rgb(${st[0][1]})`; for (let i = 1; i < st.length; i++) if (v <= st[i][0]) { const t = (v - st[i - 1][0]) / (st[i][0] - st[i - 1][0]); return 'rgb(' + st[i - 1][1].map((c, k) => Math.round(c + (st[i][1][k] - c) * t)).join(',') + ')'; } return `rgb(${last(st)[1]})`; };
   const co2Col = v => ramp([[0, [42, 163, 100]], [150, [245, 235, 77]], [400, [158, 66, 41]], [800, [56, 29, 2]]], v);
   const pxCol = v => ramp([[0, [20, 211, 169]], [100, [245, 235, 77]], [200, [249, 115, 22]], [300, [190, 30, 45]]], v);
-  const pxH = (iso, h) => { const z = EU.Z[PZ[iso] || iso]; if (!z || !z.hourly) return null; const q = z.hourly, n = q.length / 24, v = q.slice(h * n, h * n + n).filter(x => x != null); return v.length ? v.reduce((a2, b) => a2 + b, 0) / v.length : null; };
-  const euV = (iso, h, m) => (m || euMode) === 'p' ? pxH(iso, h) : (EU.C[iso] ? ci(EU.C[iso].gen, h) : null);
+  const pxD = iso => { const z = EU.Z[PZ[iso] || iso]; if (!z) return null; if (z.avg != null) return z.avg; const q = (z.hourly || []).filter(x => x != null); return q.length ? q.reduce((a2, b) => a2 + b, 0) / q.length : null; };
+  // the map stands still: price = the day's average (as the Price page), carbon = the last hour published
+  const euV = (iso, h, m) => (m || euMode) === 'p' ? pxD(iso) : (EU.C[iso] ? ci(EU.C[iso].gen, EU.lastH) : null);
   const euC = (v, m) => (m || euMode) === 'p' ? pxCol(v) : co2Col(v);
-  function euReset() { euMode = 'p'; euH = 0; euHold = 0; clearInterval(euTimer); euTimer = 0; }
+  function euReset() { euMode = 'p'; clearInterval(euTimer); euTimer = 0; }
   function page6u(D) { euLoad(D).then(E => { if (!E || pg !== 5) return; euDraw(E, false, true);
-      if (!euTimer) euTimer = setInterval(() => { if (pg !== 5) { clearInterval(euTimer); euTimer = 0; return; } const top = euMode === 'p' ? 23 : E.lastH;
-        if (euH >= top) { if (++euHold < 5) return; euHold = 0; euMode = euMode === 'p' ? 'c' : 'p'; euH = 0; euDraw(E, true, true); } else { euH++; euDraw(E, true, false); } }, 520); }); }
-  function euDraw(E, step, modeChange) { const sv = $('c-eu'), W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const h = euH, P0 = euMode === 'p';
+      // half the page on prices, half on carbon, with a smooth fade between them
+      if (!euTimer) euTimer = setInterval(() => { if (pg !== 5) { clearInterval(euTimer); euTimer = 0; return; } euMode = euMode === 'p' ? 'c' : 'p'; euDraw(E, true, true); }, DUR / 2); }); }
+  function euDraw(E, step, modeChange) { const sv = $('c-eu'), W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const h = E.lastH, P0 = euMode === 'p';
     if (!step || !sv.querySelector('.cty')) { const x0 = 620, L0 = -11, L1 = 26, B0 = 35.6, B1 = 61.2, kx = Math.cos(48 * Math.PI / 180), sc = H / (B1 - B0), ox = x0 + Math.max(0, (W - x0 - (L1 - L0) * kx * sc) / 2);
       const P = ([lo, la]) => (ox + (lo - L0) * kx * sc).toFixed(1) + ' ' + ((B1 - la) * sc).toFixed(1); let o = '';
       E.g.features.forEach(f => { const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; const d = polys.map(pl => pl.map(r => 'M' + r.map(P).join('L') + 'Z').join('')).join('');
@@ -762,21 +763,21 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     sv.querySelectorAll('.cty').forEach(p2 => { const v = euV(p2.dataset.iso, h); p2.setAttribute('fill', v == null ? '#18222E' : euC(v)); if (p2.dataset.iso === 'FR') { p2.setAttribute('stroke', '#fff'); p2.setAttribute('stroke-width', '3'); } });
     sv.querySelectorAll('.eulb').forEach(g => { const v = euV(g.dataset.iso, h), t = g.querySelector('text'), r = g.querySelector('rect'), fr = g.dataset.iso === 'FR'; t.textContent = v == null ? '' : nf(v, 0);
       const w = t.textContent.length * (fr ? 17 : 12) + (fr ? 30 : 22); r.setAttribute('width', w); r.setAttribute('x', -w / 2); g.style.display = v == null || +g.getAttribute('transform').split(' ')[1].replace(')', '') < 44 ? 'none' : ''; });
-    $('eu-h').innerHTML = `<div><span class="k">${P0 ? 'Day-ahead' : h === E.lastH ? 'Dernière heure connue' : 'Heure'}</span><span class="nv">${h} h</span></div>`;
+    $('eu-h').innerHTML = P0 ? `<div><span class="k">Day-ahead</span><span class="nv">moyenne du jour</span></div>` : `<div><span class="k">Dernière heure connue</span><span class="nv">${h} h</span></div>`;
     if (modeChange || !step) { [...$('eu-m').children].forEach((x, i) => x.classList.toggle('on', i === (P0 ? 0 : 1)));
       $('eu-t').textContent = P0 ? 'Prix spot de l’électricité' : 'Intensité carbone de l’électricité produite';
-      $('c-eu-sub').textContent = P0 ? `€/MWh · ${E.pd === D.today ? 'aujourd’hui' : 'hier'}, heure par heure` : `g CO₂/kWh · ${E.md === D.today ? 'depuis minuit' : 'hier'}, heure par heure`;
+      $('c-eu-sub').textContent = P0 ? `€/MWh · moyenne de la journée, ${E.pd === D.today ? 'aujourd’hui' : 'hier'}` : `g CO₂/kWh · ${E.md === D.today ? 'aujourd’hui' : 'hier'} à ${h} h, dernière heure connue`;
       $('lg-eu').innerHTML = (P0 ? [[0, '0'], [100, '100'], [200, '200'], [300, '300 € et +']] : [[50, '50'], [150, '150'], [300, '300'], [500, '500'], [800, '800 g et +']]).map(([v, t]) => sw(euC(v), t)).join(''); }
     // France on the left
     const fv = euV('FR', h), rank = (P0 ? RKP : Object.keys(E.C)).map(k => [k, euV(k, h)]).filter(x => x[1] != null).sort((a2, b) => a2[1] - b[1]), ri = rank.findIndex(x => x[0] === 'FR') + 1, dv = euV('DE', h);
     const rr = 92, cc = 2 * Math.PI * rr, fr2 = Math.min(1, (fv || 0) / (P0 ? 400 : 500));
     const ring = `<div class="ring"><svg viewBox="0 0 220 220" width="210" height="210"><circle cx="110" cy="110" r="${rr}" fill="none" stroke="#1E2A38" stroke-width="18"/><circle cx="110" cy="110" r="${rr}" fill="none" stroke="${euC(fv)}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${(cc * fr2).toFixed(1)} ${cc.toFixed(1)}" transform="rotate(-90 110 110)" style="transition:stroke-dasharray .5s ease,stroke .5s ease"/>`
       + `<text x="110" y="120" text-anchor="middle" fill="#fff" font-size="64" font-weight="600">${nf(fv, 0)}</text><text x="110" y="152" text-anchor="middle" fill="#7C91A8" font-size="18">${P0 ? '€/MWh' : 'g CO₂/kWh'}</text></svg>`
-      + `<div class="vs"><span class="k">France à ${h} h</span><b class="vb">${ri}<sup>e</sup> ${P0 ? 'moins chère' : 'plus propre'}</b><br>sur ${rank.length} pays`
+      + `<div class="vs"><span class="k">${P0 ? 'France sur la journée' : `France à ${h} h`}</span><b class="vb">${ri}<sup>e</sup> ${P0 ? 'moins chère' : 'plus propre'}</b><br>sur ${rank.length} pays`
       + (dv != null && fv != null ? (P0 ? `<br><b class="${fv > dv ? 'u' : 'd'}">${sg(fv - dv, 0)} €</b> face à l’Allemagne` : `<br><b>${nf(dv / fv, 0)} fois</b> moins que l’Allemagne`) : '') + `</div></div>`;
     let body = '';
     if (P0) { const nb = rank.filter(x => ['FR', 'DE', 'BE', 'ES', 'IT', 'CH', 'NL'].includes(x[0])), mx = Math.max(...nb.map(x => x[1]));
-      body = `<div class="nbh">Ses voisins à ${h} h, du moins cher au plus cher</div><div class="nb">${nb.map(([k, v]) => { const me = k === 'FR', dd = v - fv;
+      body = `<div class="nbh">Ses voisins sur la journée, du moins cher au plus cher</div><div class="nb">${nb.map(([k, v]) => { const me = k === 'FR', dd = v - fv;
         return `<div class="nr${me ? ' me' : ''}"><span>${me ? '▶ ' : ''}${EUN[k]}</span><i style="width:${Math.max(4, v / mx * 100)}%;background:${pxCol(v)}"></i><b>${nf(v, 0)} €</b>${me ? '<em>France</em>' : `<em class="${dd > 0 ? 'u' : 'd'}">${sg(dd, 0)}</em>`}</div>`; }).join('')}</div>`; }
     else { const F = E.C.FR.gen, all = Object.keys(F).filter(c => CF[c] != null || c === 'B10').reduce((a2, c) => a2 + Math.max(0, (F[c] || [])[h] || 0), 0), lc = gsum(F, LOWC, h) / all * 100, rn = gsum(F, RENW, h) / all * 100;
       const mix = MIXG.map(([n, c, codes]) => [n, c, gsum(F, codes, h) / 1000]).filter(x => x[2] > .05);
