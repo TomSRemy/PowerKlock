@@ -203,8 +203,9 @@ extra = {'mtd': {'avg': round(sum(x[1] for x in mtd) / len(mtd), 2) if mtd else 
 # ---------- PowerBrunch-style briefing ----------
 WX = J('weather_outlook.json')['countries']['FR']['series']
 wx = {'days': WX['temp']['days']}
-for k in ('temp', 'wind'):
-    wx[k] = {f: WX[k][f] for f in ('mean', 'p10', 'p90', 'normal', 'actual')}
+for k in ('temp', 'wind', 'solar'):
+    if k in WX:
+        wx[k] = {f: WX[k][f] for f in ('mean', 'p10', 'p90', 'normal', 'actual')}
 FM = J('history/fr_forward_monthly.json')['months']
 mlong = dict((m, v) for m, v in month_long)
 fwdm = []
@@ -213,6 +214,8 @@ for m in sorted(FM)[:6]:
     bench = [b for b in bench if b is not None]
     fwdm.append({'m': m, 'v': FM[m]['value'], 'bench': round(sum(bench) / len(bench), 1) if bench else None, 'from': FM[m]['from']})
 nuc28 = [[d, round((G26[d]['nuclear'] or 0) / 1000, 2), round(((G25.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('nuclear') or 0) / 1000, 2)] for d in [x for x in sorted(G26) if x < today][-21:]]
+# solar output, this year against the same date last year (TV, Pourquoi ce prix)
+sol28 = [[d, round((G26[d]['solar'] or 0) / 1000, 2), round(((G25.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('solar') or 0) / 1000, 2)] for d in [x for x in sorted(G26) if x < today][-21:]]
 FRM = J('drivers/frames.json')
 wf = {'spot': FRM['spot']['w'][-1], 'cal': FRM['cal']['w'][-1], 'm1': FRM['m1']['w'][-1]}
 NB = J('newsletter_brief.json')
@@ -272,7 +275,7 @@ data = {
     'system': system,
     'drivers': drivers,
     'extra': extra,
-    'wx': wx, 'fwdm': fwdm, 'brief': brief, 'wf': wf, 'nuc28': nuc28, 'mixd': mixd, 'today_pc': today_pc, 'loadn': loadn, 'ctx': ctx, 'cre': cre,
+    'wx': wx, 'fwdm': fwdm, 'brief': brief, 'wf': wf, 'nuc28': nuc28, 'sol28': sol28, 'mixd': mixd, 'today_pc': today_pc, 'loadn': loadn, 'ctx': ctx, 'cre': cre,
     'negmonths': negmonths,
     'monthly': monthly,
 }
@@ -372,6 +375,17 @@ for k in range(-7, 0):
         lv = hm(z.get('load'), h)
         mix7['h']['load'].append(round(lv, 2) if lv is not None else None)
 data['mix7'] = mix7
+
+# nuclear off at 18 h Paris, today and the next 8 days, as announced by the operators (REMIT), GW
+nucd8 = []
+for k in range(9):
+    t = (datetime.fromisoformat(today + 'T17:00:00+00:00') + timedelta(days=k)).strftime('%Y-%m-%dT%H:%MZ')
+    per = {}
+    for e in nev:
+        if e['start'] <= t < e['end']:
+            per[e['unit']] = max(per.get(e['unit'], 0), e['unavail'])
+    nucd8.append([t[:10], round(sum(per.values()) / 1000, 1)])
+data['nucd8'] = nucd8
 
 # M0 forecast for the next months (data/cre_m0.json: forward base x M0 / price ratio of the same month, last 3 years)
 try:
