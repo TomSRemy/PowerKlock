@@ -321,50 +321,6 @@ NYs = [[y, round(NY[y])] for y in sorted(NY)]
 add(3, '', '', NYs, True, 'h', 10, 'bar', 'Heures négatives %s' % today[:4])
 data['records'] = recs
 
-# physical flows at each French border, hourly (ENTSO-E via the map job, + = import into France); today, else yesterday
-data['flows'] = None
-for dd in (today, (date.fromisoformat(today) - timedelta(days=1)).isoformat()):
-    fp = os.path.join(D, 'history/flows/%s.json' % dd[:7])
-    if os.path.exists(fp):
-        fr = (json.load(open(fp, encoding='utf-8')).get('days', {}).get(dd) or {}).get('FR')
-        if fr and any(v is not None for b in fr.values() for v in b):
-            data['flows'] = {'day': dd, 'b': fr}
-            break
-
-# evening peak, 17-20 h (the capacity mechanism's evening window): France's net exchange each evening, + = export, GW
-FLD = {}
-
-
-def fl_day(dd):
-    m = dd[:7]
-    if m not in FLD:
-        fp = os.path.join(D, 'history/flows/%s.json' % m)
-        FLD[m] = json.load(open(fp, encoding='utf-8')).get('days', {}) if os.path.exists(fp) else {}
-    return (FLD[m].get(dd) or {}).get('FR')
-
-
-peak = []
-for k in range(12):
-    dd = (date.fromisoformat(paris_today) - timedelta(days=k)).isoformat()
-    fr = fl_day(dd)
-    if not fr:
-        continue
-    ks = [b for b in ('BE', 'DE', 'IT', 'ES', 'CH', 'GB') if b in fr]
-
-    def full(h, fr=fr, ks=ks):
-        return all(h < len(fr[b]) and fr[b][h] is not None for b in ks)
-    # the last hours are zero-filled until every border is published: today needs 20 h in too
-    if not ks or not all(full(h) for h in (17, 18, 19, 20)):
-        continue
-    ev = -sum(fr[b][h] for b in ks for h in (17, 18, 19)) / 3 / 1000
-    hs = [h for h in range(24) if full(h)]
-    dv = -sum(fr[b][h] for b in ks for h in hs) / len(hs) / 1000 if len(hs) >= 20 else None
-    peak.append({'d': dd, 'ev': round(ev, 2), 'day': None if dv is None else round(dv, 2),
-                 'b': {b: round(-sum(fr[b][h] for h in (17, 18, 19)) / 3 / 1000, 2) for b in ks}})
-    if len(peak) == 7:
-        break
-data['peak'] = peak[::-1]
-
 # PP days (capacity mechanism, signalled by RTE the day before) since 1 November; ok = signal read in the last 36 h
 data['pp'] = None
 fp = os.path.join(D, 'rte_pp.json')
@@ -376,7 +332,8 @@ if os.path.exists(fp):
         fresh = False
     td = date.fromisoformat(paris_today)
     ws = date(td.year if td.month >= 11 else td.year - 1, 11, 1).isoformat()
-    data['pp'] = {'ok': fresh, 'from': ws, 'days': sorted(d for d, v in (PP.get('days') or {}).items() if d >= ws and (v or {}).get('pp'))}
+    data['pp'] = {'ok': fresh, 'from': ws, 'via': PP.get('via'), 'known': PP.get('known'),
+                  'days': sorted(d for d, v in (PP.get('days') or {}).items() if d >= ws and (v or {}).get('pp'))}
 
 # nuclear unavailability announced by the operator (REMIT), today and the next four weeks, GW at noon UTC
 nev = [e for e in J('history/fr_outages.json')['events'] if e['fuel'] == 'nuclear']
@@ -385,6 +342,33 @@ for k in range(0, 29, 7):
     t = (datetime.fromisoformat(today + 'T12:00:00+00:00') + timedelta(days=k)).strftime('%Y-%m-%dT%H:%MZ')
     on = [e for e in nev if e['start'] <= t < e['end']]
     data['nucfc'].append([t[:10], round(sum(e['unavail'] for e in on) / 1000, 1), len({e['unit'] for e in on})])
+
+# the last 7 complete delivery days hour by hour: production by source and consumption, GW (TV, Réseau page)
+MIXK = {'nuc': ('nuclear',), 'hyd': ('hydro',), 'win': ('wind',), 'sol': ('solar',), 'bio': ('biomass',)}
+mix7 = {'d': [], 'h': {k: [] for k in ('nuc', 'hyd', 'win', 'sol', 'bio', 'gas', 'oth', 'load')}}
+for k in range(-7, 0):
+    dd = (date.fromisoformat(paris_today) + timedelta(days=k)).isoformat()
+    fp = os.path.join(D, 'history/daily/%s.json' % dd)
+    z = ((json.load(open(fp, encoding='utf-8')).get('zones') or {}).get('FR') or {}) if os.path.exists(fp) else {}
+    n = len(z.get('load') or [])
+    per = n // 24 if n in (24, 96) else 0
+    if not per:
+        continue
+
+    def hm(a, h, per=per):
+        v = [x for x in (a or [])[h * per:(h + 1) * per] if x is not None]
+        return sum(v) / len(v) / 1000 if v else None
+    gas = (z.get('byCode') or {}).get('B04')
+    mix7['d'].append(dd)
+    for h in range(24):
+        for key, (f,) in MIXK.items():
+            mix7['h'][key].append(round(hm(z.get(f), h) or 0, 2))
+        g, fo = hm(gas, h) or 0, hm(z.get('fossil'), h) or 0
+        mix7['h']['gas'].append(round(g, 2))
+        mix7['h']['oth'].append(round(max(0, fo - g) + (hm(z.get('other'), h) or 0), 2))
+        lv = hm(z.get('load'), h)
+        mix7['h']['load'].append(round(lv, 2) if lv is not None else None)
+data['mix7'] = mix7
 
 # M0 forecast for the next months (data/cre_m0.json: forward base x M0 / price ratio of the same month, last 3 years)
 try:

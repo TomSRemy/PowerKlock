@@ -344,7 +344,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
 .pps.u{background:linear-gradient(90deg,rgba(237,105,101,.22),rgba(237,105,101,.06));border-color:rgba(237,105,101,.5)}
 .pps .pt{display:flex;flex-direction:column;min-width:0}.pps .pt span{font-size:16px;color:var(--tx3)}.pps .pt b{font-size:32px;font-weight:700;line-height:1.25}.pps.u .pt b{color:#FF8D89}.pps .pt em{font-style:normal;font-size:16px;color:var(--tx2)}
 .ppr{margin-left:auto;flex:none}.ppg{display:grid;grid-template-columns:repeat(11,17px);gap:5px}.ppg i{width:17px;height:17px;border-radius:5px;background:#26364A}.ppg i.on{background:#ED6965}
-.ppn{font-size:16px;color:var(--tx2);text-align:right;margin-top:8px}.ppn b{color:var(--tx);font-size:20px}
+.ppn{font-size:16px;color:var(--tx2);text-align:right;margin-top:8px}.nuh{font-size:21px;color:var(--tx2);margin:6px 0 0;line-height:1.3}.nuh b{color:var(--tx);font-weight:700}.ppn b{color:var(--tx);font-size:20px}
 .xbc{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:18px;color:var(--tx2);margin:4px 0 2px}.xbc em{font-style:normal;color:var(--tx3);font-size:17px;text-transform:uppercase;letter-spacing:.05em}
 .xbc span{color:var(--tx2);white-space:nowrap}.xbc b{font-weight:600;color:var(--tx2)}.xbc .d b{color:#37E6BF}.xbc .u b{color:#FF8D89}
 .vdt b{line-height:1.24}.vdt span{margin-bottom:2px}
@@ -381,7 +381,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   <div class="pg" id="p2">
     <section class="tiles" id="t2"></section>
     <section class="mid">
-<div class="card"><div class="ch-hd"><div><div class="ct">Production et consommation · aujourd’hui</div><div class="cs mono" id="c-pvc-sub">GW, heure par heure</div></div></div><div class="fig"><svg id="c-pvc" role="img" aria-label="Production française et consommation heure par heure aujourd’hui"></svg></div><div class="lg" id="lg-pvc"></div></div><div class="card"><div class="ch-hd"><div><div class="ct" id="xb-t">La pointe du soir</div><div class="cs" id="xb-s">GW, solde des échanges de 17 h à 20 h · importer le soir = prix des voisins</div></div></div><div class="pps" id="pps"></div><div class="fig xbf"><svg id="c-xb" role="img" aria-label="Solde des échanges de la France à la pointe du soir, sept derniers jours"></svg></div><div class="xbc" id="xbr"></div><div class="lg"><span><i style="width:16px;height:16px;background:#14D3A9;border-radius:4px"></i>La France exporte</span><span><i style="width:16px;height:16px;background:#ED6965;border-radius:4px"></i>Elle importe</span><span><i style="width:26px;height:4px;background:#E6EDF7;border-radius:2px"></i>Moyenne de la journée</span></div></div>    </section>
+<div class="card"><div class="ch-hd"><div><div class="ct">Production et consommation · aujourd’hui</div><div class="cs mono" id="c-pvc-sub">GW, heure par heure</div></div></div><div class="fig"><svg id="c-pvc" role="img" aria-label="Production française et consommation heure par heure aujourd’hui"></svg></div><div class="lg" id="lg-pvc"></div></div><div class="card"><div class="ch-hd"><div><div class="ct" id="xb-t">Tension de l’hiver</div><div class="cs" id="xb-s">Jours de pointe PP (RTE) · production et conso heure par heure, 7 jours (ENTSO-E)</div></div></div><div class="pps" id="pps"></div><div class="nuh" id="nu-t"></div><div class="fig xbf"><svg id="c-xb" role="img" aria-label="Production par filière et consommation, sept derniers jours, heure par heure"></svg></div><div class="xbc" id="xbr"></div><div class="lg" id="tn-lg"></div></div>    </section>
   </div>
   <div class="pg" id="p3">
     <section class="mid mwhy">
@@ -986,32 +986,35 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     pvc2(D); pkDraw(D); }
 
   // border exchanges: the last known hour per neighbour, and today's net balance hour by hour (positive = export)
-  // evening peak (17-20 h): France's net exchange over the last 7 evenings, and the PP day signal of the capacity mechanism
-  function pkDraw(D) { const P = D.peak || [], sv = $('c-xb'); if (!sv) return; const n = P.length, imp = P.filter(p => p.ev < -.3).length;
-    $('xb-t').textContent = !n ? 'La pointe du soir' : imp === 0 ? 'La France exporte même à la pointe du soir' : imp === n ? 'La France importe chaque soir à la pointe' : `La France a importé à la pointe ${imp} soir${imp > 1 ? 's' : ''} sur ${n}`;
-    // PP days: shown in winter once RTE's signal is read
+  // winter tension: PP day signal of the capacity mechanism, then the nuclear off at the evening peak over the next 5 weeks
+  function pkDraw(D) { const sv = $('c-xb'); if (!sv) return; const day = (d, k) => new Date(new Date(d + 'T12:00:00Z') - -k * 864e5).toISOString().slice(0, 10), tm = day(D.today, 1);
     const pp = D.pp, mo = +D.today.slice(5, 7), ps = $('pps');
-    if (pp && pp.ok && (mo >= 11 || mo <= 3)) { const tm = new Date(new Date(D.today + 'T12:00:00Z') - -864e5).toISOString().slice(0, 10), isT = pp.days.includes(D.today), isM = pp.days.includes(tm), used = pp.days.filter(d => d <= tm).length;
+    if (pp && pp.ok && (mo >= 11 || mo <= 3)) { const isT = pp.days.includes(D.today), isM = pp.days.includes(tm), used = pp.days.filter(d => d <= tm).length, kn = pp.via === 'tempo' ? !!(pp.known && pp.known >= tm) : true;
+      const big = isT ? 'Aujourd’hui : jour PP' : isM ? 'Demain : jour PP' : kn ? (pp.via === 'tempo' ? 'Pas de jour PP demain' : 'Pas de jour PP signalé demain') : 'Demain : annonce RTE vers 10 h 30';
       ps.className = 'pps' + (isT || isM ? ' u' : ''); ps.style.display = '';
-      ps.innerHTML = `<div class="pt"><span>Jour PP · mécanisme de capacité (RTE)</span><b>${isT ? 'Aujourd’hui : jour PP' : isM ? 'Demain : jour PP' : 'Pas de jour PP signalé demain'}</b><em>la conso de 7-10 h et 17-20 h fixe le coût capacité des clients</em></div>`
+      ps.innerHTML = `<div class="pt"><span>Jour PP · mécanisme de capacité</span><b>${big}</b><em>la conso de 7-10 h et 17-20 h ces jours-là fixe le coût capacité des clients</em></div>`
         + `<div class="ppr"><div class="ppg">${[...Array(22).keys()].map(i => `<i class="${i < used ? 'on' : ''}"></i>`).join('')}</div><div class="ppn"><b>${used}</b> jour${used > 1 ? 's' : ''} PP sur 22 cet hiver</div></div>`; }
     else { ps.style.display = 'none'; ps.innerHTML = ''; }
-    if (!n) { sv.innerHTML = ''; $('xbr').innerHTML = ''; return; }
-    const W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const vals = P.flatMap(p => [p.ev, p.day]).filter(v => v != null);
-    let [mn, mx, st] = nice(Math.min(0, ...vals) * 1.2, Math.max(0, ...vals) * 1.2); if (mn === 0) mn = -st; if (mx === 0) mx = st;
-    const L = 62, R = 12, T = 40, B = 44, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [unitT('GW')]; grid(o, L, R, W, Y, mn, mx, st, 'l');
-    o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4A6280" stroke-width="2"/>`);
-    const bw = (W - L - R) / n, yd = new Date(new Date(D.today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
-    P.forEach((p, i) => { const cx = L + bw * (i + .5), w = Math.min(74, bw * .56), lastB = i === n - 1, flat = Math.abs(p.ev) < .3, c = flat ? '#7C91A8' : p.ev > 0 ? '#14D3A9' : '#ED6965', y0 = Y(0), y1 = Y(p.ev);
-      o.push(`<rect x="${cx - w / 2}" y="${Math.min(y0, y1)}" width="${w}" height="${Math.max(2, Math.abs(y1 - y0))}" rx="6" fill="${c}" fill-opacity="${lastB ? 1 : .72}"/>`);
-      if (p.day != null) o.push(`<line x1="${cx - w / 2 - 10}" x2="${cx + w / 2 + 10}" y1="${Y(p.day)}" y2="${Y(p.day)}" stroke="#E6EDF7" stroke-width="4" stroke-linecap="round"/>`);
-      const ly = p.ev >= 0 ? Math.min(y1, p.day != null ? Y(p.day) : y1) - 12 : Math.max(y1, p.day != null ? Y(p.day) : y1) + 28;
-      o.push(`<text x="${cx}" y="${ly}" fill="#E6EDF7" font-size="${lastB ? 24 : 20}" font-weight="${lastB ? 700 : 600}" text-anchor="middle">${flat ? '≈ 0' : sg(p.ev, 1)}</text>`);
-      o.push(`<text x="${cx}" y="${H - 10}" fill="${lastB ? '#E6EDF7' : '#7C91A8'}" font-size="18" font-weight="${lastB ? 600 : 400}" text-anchor="middle">${p.d === D.today ? 'ce soir' : p.d === yd ? 'hier' : fmtD(p.d, { weekday: 'short', day: 'numeric' })}</text>`); });
+    // the last 7 days hour by hour: production by source (site colours, straight lines) and consumption
+    const M = D.mix7 || {}, h = M.h || {}, n = (h.load || []).length, tt = $('nu-t'), ch = $('xbr'), lgd = $('tn-lg'); if (!n) { sv.innerHTML = ''; tt.textContent = ''; ch.innerHTML = ''; lgd.innerHTML = ''; return; }
+    const S = [['nuc', '#9B6BC4', 'Nucléaire'], ['hyd', '#5CB2F5', 'Hydraulique'], ['win', '#14D3A9', 'Éolien'], ['sol', '#FBBF24', 'Solaire'], ['bio', '#4E8A2C', 'Bio'], ['gas', '#F79A3E', 'Gaz'], ['oth', '#83563A', 'Autres']];
+    const tot = [...Array(n).keys()].map(i => S.reduce((z, [k]) => z + (h[k][i] || 0), 0)), sur = tot.map((t, i) => h.load[i] == null ? null : t - h.load[i]), sv2 = sur.filter(v => v != null), avgS = sv2.reduce((z, v) => z + v, 0) / sv2.length;
+    const evS = sur.filter((v, i) => v != null && i % 24 >= 17 && i % 24 < 20), evMin = Math.min(...evS);
+    tt.innerHTML = `Production au-dessus de la conso : <b>+${nf(avgS, 1)} GW</b> en moyenne, ${evMin < .5 ? 'presque rien à la pointe du soir' : 'même à la pointe du soir'}`;
+    const W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const o = [unitT('GW')];
+    const mn = 0, st = 20, mx = Math.ceil(Math.max(...tot, ...h.load.filter(v => v != null)) / st) * st; const L = 50, R = 10, T = 30, B = 32, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), X = i => L + (W - L - R) * i / (n - 1); grid(o, L, R, W, Y, mn, mx, st, 'l');
+    let base = Array(n).fill(0);
+    S.forEach(([k, c]) => { const top = base.map((b0, i) => b0 + (h[k][i] || 0)); if (!top.some((v, i) => v > base[i])) { base = top; return; }
+      const up = top.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' '), dn = base.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).reverse().join(' ');
+      o.push(`<polygon points="${up} ${dn}" fill="${c}" fill-opacity=".85" stroke="${c}" stroke-width=".6"/>`); base = top; });
+    o.push(`<polyline points="${h.load.map((v, i) => v == null ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#E6EDF3" stroke-width="2.6" stroke-linejoin="round"/>`);
+    const yd = day(D.today, -1); (M.d || []).forEach((d, j) => { const x0 = X(j * 24); if (j) o.push(`<line x1="${x0}" x2="${x0}" y1="${T}" y2="${Y(0)}" stroke="#0B1118" stroke-width="2"/>`);
+      o.push(`<text x="${X(j * 24 + 12)}" y="${H - 8}" fill="${d === yd ? '#E6EDF7' : '#7C91A8'}" font-size="17" font-weight="${d === yd ? 600 : 400}" text-anchor="middle">${d === yd ? 'hier' : fmtD(d, { weekday: 'short', day: 'numeric' })}</text>`); });
     sv.innerHTML = o.join('');
-    // the last evening, border by border
-    const NM = { GB: 'G.-Bretagne', BE: 'Belgique', DE: 'Allemagne', CH: 'Suisse', IT: 'Italie', ES: 'Espagne' }, lp = P[n - 1];
-    $('xbr').innerHTML = `<em>${lp.d === D.today ? 'Ce soir' : lp.d === yd ? 'Hier soir' : fmtD(lp.d, { weekday: 'long', day: 'numeric' })}</em>` + Object.entries(lp.b).filter(x => Math.abs(x[1]) >= .3).sort((a2, b2) => b2[1] - a2[1]).map(([k, v]) => `<span class="${Math.abs(v) < .05 ? '' : v > 0 ? 'd' : 'u'}">${NM[k] || k} <b>${Math.abs(v) < .05 ? '0' : (v > 0 ? '→ ' : '← ') + nf(Math.abs(v), 1)}</b></span>`).join(''); }
+    // two facts under the chart: the gas peak and the range of wind
+    const gi = h.gas.indexOf(Math.max(...h.gas)), wv = h.win.filter(v => v != null), dg = (M.d || [])[Math.floor(gi / 24)];
+    ch.innerHTML = `<em>Sur 7 jours</em><span>gaz jusqu’à <b>${nf(h.gas[gi], 1)} GW</b> ${dg === yd ? 'hier' : fmtD(dg, { weekday: 'long' })} à ${gi % 24} h</span><span>éolien de <b>${nf(Math.min(...wv), 0)} à ${nf(Math.max(...wv), 0)} GW</b></span>`;
+    lgd.innerHTML = S.filter(([k]) => h[k].some(v => v > .05)).map(([, c, t]) => `<span><i style="width:16px;height:16px;background:${c};border-radius:4px"></i>${t}</span>`).join('') + `<span><i style="width:26px;height:4px;background:#E6EDF3;border-radius:2px"></i>Consommation</span>`; }
 
   // this week against the same weekdays last year: consumption and every source, coloured by their effect on prices
   function wkDraw(D) { const K = D.wk7, el = $('wk'); if (!K || !el) return; const eff = { load: 1, nuclear: -1, hydro: -1, wind: -1, solar: -1, fossil: 1 };
