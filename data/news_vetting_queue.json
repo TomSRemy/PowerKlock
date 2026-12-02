@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-02T07:40:56+00:00",
+ "updated": "2026-12-02T08:41:55+00:00",
  "outlets": [
+  {
+   "outlet": "Kalkine",
+   "site": "kalkine.com.au",
+   "n": 2,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
   {
    "outlet": "BOE Report",
    "site": "boereport.com",
@@ -8,8 +20,8 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Crypto Briefing",
-   "site": "cryptobriefing.com",
+   "outlet": "Business Standard",
+   "site": "business-standard.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -32,32 +44,26 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "InfOccitanie",
+   "site": "infoccitanie.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "ing think",
+   "site": "think.ing.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Just-InfoDZ",
    "site": "just-infodz.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "MarketWatch",
-   "site": "marketwatch.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -74,6 +80,12 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "rsedatanews",
    "site": "rsedatanews.net",
    "n": 1,
@@ -86,20 +98,26 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Seeking Alpha",
-   "site": "seekingalpha.com",
+   "outlet": "TRT World",
+   "site": "trtworld.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Українські Національні Новини (УНН)",
-   "site": "unn.ua",
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "برلمان.كوم",
    "site": "barlamane.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-02"
   }
