@@ -102,6 +102,10 @@ async function renderNewsHome() {
   // else the outlet's own extract (not when it only repeats the title)
   const allSt = Object.values(E.profiles || {}).flatMap(p => p.stories || []);
   const sumOf = i => { const s = allSt.find(x => x.link === i.link && x.what && !x.ctx); return s ? textOf(s) : textOf({ link: i.link, title: i.title }); };
+  // two sections side by side take the same number of rows (the taller one's), so the next pair starts level and the
+  // green section titles line up across the two columns; in one column the spare rows are empty and take no height
+  const _nhAlign = h => { const re = /(class="nh-sec[^"]*" style="grid-row: span )(\d+)"/g, sp = [...h.matchAll(re)].map(m => +m[2]); let k = 0;
+    return h.replace(re, (m, pre) => { const p = k - k % 2; k++; return pre + Math.max(sp[p], sp[p + 1] || 0) + '"'; }); };
   const secH = rubs.map(r => {
     const isR = i => (i.tags || []).includes('research');
     const base = r.mine ? i => _newsMine(i, kw) : r.intl ? i => !_newsIsFr(i) : r.f ? i => _nhMatch(i, r.f) : r.research ? isR : i => _newsSubj(i).some(t => r.topics.includes(t));
@@ -147,7 +151,7 @@ async function renderNewsHome() {
   host.innerHTML = `<div class="nh-tools"><span class="nh-date">${(d => d.charAt(0).toUpperCase() + d.slice(1))(new Date().toLocaleDateString(en ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Paris' }))}</span>
       <button type="button" class="nh-btn" id="nh-perso">⚙ ${_newsT('Personnaliser', 'Customise')}</button>
       ${aside ? `<button type="button" class="nh-btn" id="nh-aside-t">${pref.asideOff ? _newsT('Afficher la colonne', 'Show the column') + ' ⇤' : _newsT('Masquer la colonne', 'Hide the column') + ' ⇥'}</button>` : ''}</div>
-    <div class="nh-grid${pref.asideOff || !aside ? ' noaside' : ''}"><div class="nh-main">${(en && E.brief_en) || E.brief ? `<section class="nh-brief"><div class="nh-k">${_newsT('Le point du matin', 'The morning brief')}</div>${String((en && E.brief_en) || E.brief).split(/\n\s*\n/).map((x, k, a) => `<p>${_newsEsc(x)}${k === a.length - 1 ? ' ' : '</p>'}`).join('')}<a class="nh-brief-a" href="#today">${_newsT('Ce qui a bougé et pourquoi, marché par marché', 'What moved and why, market by market')} →</a></p>${(E.brief_links || []).length ? `<p class="nh-brief-src">${_newsT('À lire', 'Read')} : ${E.brief_links.map(x => _nhA(x.link, `${_newsEsc(x.source)}`)).join(' · ')}</p>` : ''}</section>` : ''}${aside && !pref.asideOff ? `<div class="nh-band">${aside}</div>` : ''}<div class="nh-top">${leadH}${essH}</div><div class="nh-secs">${secH}${followH}</div>${contH}</div>${aside && !pref.asideOff ? `<aside class="nh-aside">${aside}</aside>` : ''}</div>`;
+    <div class="nh-grid${pref.asideOff || !aside ? ' noaside' : ''}"><div class="nh-main">${(en && E.brief_en) || E.brief ? `<section class="nh-brief"><div class="nh-k">${_newsT('Le point du matin', 'The morning brief')}</div>${String((en && E.brief_en) || E.brief).split(/\n\s*\n/).map((x, k, a) => `<p>${_newsEsc(x)}${k === a.length - 1 ? ' ' : '</p>'}`).join('')}<a class="nh-brief-a" href="#today">${_newsT('Ce qui a bougé et pourquoi, marché par marché', 'What moved and why, market by market')} →</a></p>${(E.brief_links || []).length ? `<p class="nh-brief-src">${_newsT('À lire', 'Read')} : ${E.brief_links.map(x => _nhA(x.link, `${_newsEsc(x.source)}`)).join(' · ')}</p>` : ''}</section>` : ''}${aside && !pref.asideOff ? `<div class="nh-band">${aside}</div>` : ''}<div class="nh-top">${leadH}${essH}</div><div class="nh-secs">${_nhAlign(secH + followH)}</div>${contH}</div>${aside && !pref.asideOff ? `<aside class="nh-aside">${aside}</aside>` : ''}</div>`;
   _nhWire(host);
 }
 window.renderNewsHome = renderNewsHome;
