@@ -1,6 +1,6 @@
 {
  "date": "2026-12-02",
- "updated": "2026-12-01T23:06:19+00:00",
+ "updated": "2026-12-02T06:01:08+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -258,118 +258,28 @@
    "headline_en": "Négawatt presents a 100% renewable energy scenario",
    "stories": [
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "desfinancementseuropeens",
+     "title": "Onduleurs – Restrictions des financements européens",
+     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
      "tags": [
       "fr",
-      "power",
-      "renewables",
       "regulation",
-      "assoc"
-     ],
-     "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'association présente, tous les cinq ans, des trajectoires énergétiques visant la neutralité carbone. Ce nouveau scénario table sur un mix 100 % renouvelable en 2050, qui bénéficie au plus grand nombre et réduit les fractures.",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "furjvmwxnxsle4x3zvvu8oc5",
-     "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "power"
-     ],
-     "sources": [
-      "pv magazine France"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un contrat à long terme pour l'achat d'électricité",
-     "what_en": "A long-term contract for electricity purchase",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "support",
-      "renewables"
-     ],
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le mouvement déplace la valorisation du surplus solaire en amont, au moment du devis, alors que les mécanismes de soutien se réduisent et que les prix de marché peuvent devenir négatifs ; cela peut transformer l’agrégation en option…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "iquechangementclimatique",
-     "title": "L’adaptation du système électrique au changement climatique",
-     "link": "https://ufe-electricite.fr/adaptation-systeme-electrique-changement-climatique/",
-     "tags": [
-      "fr",
       "power",
       "assoc",
-      "gas"
-     ],
-     "sources": [
-      "UFE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Introduction Alors que la réduction des émissions de gaz à effet serre a longtemps constitué le fil conducteur des politiques publiques mises en place ces dernières années pour limiter le changement climatique et ses effets, adapter…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tialguyanais201649202612",
-     "title": "TotalEnergies : Saft fournira à Eiffage Energie Systèmes 8 batteries destinées au Centre spatial guyanais",
-     "link": "https://www.enerzine.com/saft-fournira-40-mwh-de-stockage-au-centre-spatial-guyanais/201649-2026-12",
-     "tags": [
-      "fr",
-      "markets",
-      "power",
-      "watch",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Enerzine",
-      "Boursier.com"
+      "Enerplan",
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des batteries pour le stockage d'énergie",
-     "what_en": "Batteries for energy storage",
+     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
+     "what_en": "EU funding is restricted for projects using certain inverters.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
      "id": "haleursolaireestbienvenu",
@@ -382,57 +292,130 @@
       "assoc",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "The post Le plan d’action national pour la chaleur solaire est bienvenu appeared first on Enerplan .",
-     "what_en": null,
+     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
+     "what_en": "The solar industry welcomes the national action plan for solar heat.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "pdtxfqm3jwltbomdd4qxmoc5",
-     "title": "Quel est le meilleur fournisseur d'énergie en 2026 ? Comparatif complet électricité et gaz",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0VKUzJqdjRXX3lJZXRLVlZwZ3dTMUVYbjJKX19VMDNSYUtPaUdHcUJUWnBEN29zZTY1TGhvUldxaE9qX2hYNWpGR3M2d0ZQRzNkd1NXcW55dXVEcW1qcnBBYWJCei00ck5WV0lDYVJTWEdqNUxEdW9yWGo1enM3dFlud0xoVW9tdzVXTUxxLXkzUWEtd0gxYnNwUWZKYWpNQlFLS0g5Qk44dGhWaThTWlJkYVpDTXFQM3JWLTBOMDd4QXM?oc=5",
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
      "tags": [
       "fr",
-      "markets",
-      "watch",
-      "gas",
-      "power"
+      "power",
+      "renewables",
+      "regulation",
+      "assoc"
      ],
+     "section": "regulation",
      "sources": [
-      "Capital.fr"
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
+     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "m1id2riqkjrmfgyyvlktqoc5",
-     "title": "Which electricity startups survived, and why? What five years of evidence suggest for markets and regulation",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZHY0cXJ0MkRoODdzYUdfSWlLc2RNUGFSUlVTMXQySkRMOWpnOGl2elV0SjRKOTVmVnUtaTh5d0ZnU0VRTTdJNURqOTJULV9ZRTh5LU02d1pzaElER2RES2pSLURuU3k5U0hTRHd5TWExZHItV0UxSHhxWWgxNExLQm9ZcFNqNEJFZEtPbVlkdVN4Mkc4MHdiYWU3WWRoRFRaX3I0Ym1Id2RIQkJrMFgyYVlKTQ?oc=5",
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
      "tags": [
-      "gas",
+      "fr",
       "power",
       "regulation",
-      "watch"
+      "support",
+      "renewables"
      ],
+     "section": "supply",
      "sources": [
-      "Oxford Institute for Energy Studies"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Étude sur les startups d'électricité qui ont survécu",
-     "what_en": "Study on electricity startups that survived",
+     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
+     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ategiedachatdelectricite",
+     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
+     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
+     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alehybridedevoltaliaengu",
+     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
+     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
+     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
+     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
      "for_you": null,
      "for_you_en": null
     }
@@ -462,7 +445,170 @@
    ],
    "headline": null,
    "headline_en": null,
-   "stories": [],
+   "stories": [
+    {
+     "id": "desfinancementseuropeens",
+     "title": "Onduleurs – Restrictions des financements européens",
+     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "assoc",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Enerplan",
+      "L'Écho du solaire"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
+     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "haleursolaireestbienvenu",
+     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
+     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "assoc",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Enerplan"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
+     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "tags": [
+      "fr",
+      "power",
+      "renewables",
+      "regulation",
+      "assoc"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
+     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "support",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
+     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ategiedachatdelectricite",
+     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
+     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
+     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alehybridedevoltaliaengu",
+     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
+     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
+     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
+     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "for_you": null,
+     "for_you_en": null
+    }
+   ],
    "ai": false
   },
   "supplier": {
@@ -487,131 +633,29 @@
     "post"
    ],
    "headline": "Elmy propose une offre d'agrégation pour valoriser le surplus solaire",
-   "headline_en": "Elmy offers an aggregation offer to valorize solar surplus",
+   "headline_en": "Elmy offers an aggregation offer to valorize excess solar energy",
    "stories": [
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "desfinancementseuropeens",
+     "title": "Onduleurs – Restrictions des financements européens",
+     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
      "tags": [
       "fr",
-      "power",
       "regulation",
-      "support",
+      "power",
+      "assoc",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Watts Else"
+      "Enerplan",
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le mouvement déplace la valorisation du surplus solaire en amont, au moment du devis, alors que les mécanismes de soutien se réduisent et que les prix de marché peuvent devenir négatifs ; cela peut transformer l’agrégation en option…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
-     "tags": [
-      "fr",
-      "power",
-      "renewables",
-      "regulation",
-      "assoc"
-     ],
-     "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Négawatt présente un scénario énergétique avec un mix 100% renouvelable en 2050",
-     "what_en": "Négawatt presents an energy scenario with 100% renewable mix by 2050",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rtiedeseseffectifs440229",
-     "title": "Agrivoltaïsme : GLHD supprime une partie de ses effectifs",
-     "link": "https://www.greenunivers.com/2026/12/agrivoltaisme-glhd-supprime-une-partie-de-ses-effectifs-440229/",
-     "tags": [
-      "fr",
-      "power",
-      "renewables"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Exclusif — Le développeur agrivoltaïque détenu à 50% par EDF Power Solutions a annoncé ce matin à sa quarantaine d’employés qu’une partie d’entre eux allait être licenciée. La L’article Agrivoltaïsme : GLHD supprime une partie de ses…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "danslindustrieelectrique",
-     "title": "OPINION. « Les bons et les mauvais côtés des contrats sur différence dans l'industrie électrique »",
-     "link": "https://www.latribune.fr/article/idees/2907261997002514/opinion-les-bons-et-les-mauvais-cotes-des-contrats-sur-difference-dans-lindustrie-electrique",
-     "tags": [
-      "fr",
-      "markets",
-      "power"
-     ],
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'UE introduit des Contrats sur Différence en 2024 pour soutenir les énergies propres",
-     "what_en": "EU introduces Difference Contracts in 2024 to support clean energy",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "derurgiearretjanvier2027",
-     "title": "Électricité trop chère : pourquoi les aciéries italiennes prolongent leurs arrêts jusqu’au 15 janvier",
-     "link": "https://lenergeek.com/2026/12/01/italie-electricite-siderurgie-arret-janvier-2027/",
-     "tags": [
-      "fr",
-      "power",
-      "markets"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Avec plus de 90 % de son acier produit par voie électrique, l'Italie dispose d'une sidérurgie particulièrement avancée dans le recyclage des métaux. Mais la flambée des prix de l'électricité contraint désormais de nombreuses aciéries à…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nnegawatt68172533244html",
-     "title": "Atteindre la neutralité carbone sans nouveaux réacteurs nucléaires, un objectif tenable selon l’association négaWatt",
-     "link": "https://www.lemonde.fr/planete/article/2026/12/01/atteindre-la-neutralite-carbone-sans-nouveaux-reacteurs-nucleaires-un-objectif-tenable-selon-l-association-negawatt_6817253_3244.html",
-     "tags": [
-      "fr",
-      "gas",
-      "renewables"
-     ],
-     "sources": [
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L’association s’appuie toujours sur la sobriété, l’efficacité et les renouvelables pour dessiner une trajectoire permettant de se passer du pétrole et du gaz tout en répondant aux enjeux de justice sociale et de qualité de vie.",
-     "what_en": null,
+     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
+     "what_en": "EU funding is restricted for projects using certain inverters.",
      "for_you": null,
      "for_you_en": null
     },
@@ -626,36 +670,130 @@
       "assoc",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le plan d'action national pour la chaleur solaire vise 6 TWh en 2030 et 10 TWh en 2035",
-     "what_en": "National solar heat action plan aims for 6 TWh in 2030 and 10 TWh in 2035",
+     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
+     "what_en": "The solar industry welcomes the national action plan for solar heat.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "pdtxfqm3jwltbomdd4qxmoc5",
-     "title": "Quel est le meilleur fournisseur d'énergie en 2026 ? Comparatif complet électricité et gaz",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0VKUzJqdjRXX3lJZXRLVlZwZ3dTMUVYbjJKX19VMDNSYUtPaUdHcUJUWnBEN29zZTY1TGhvUldxaE9qX2hYNWpGR3M2d0ZQRzNkd1NXcW55dXVEcW1qcnBBYWJCei00ck5WV0lDYVJTWEdqNUxEdW9yWGo1enM3dFlud0xoVW9tdzVXTUxxLXkzUWEtd0gxYnNwUWZKYWpNQlFLS0g5Qk44dGhWaThTWlJkYVpDTXFQM3JWLTBOMDd4QXM?oc=5",
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
      "tags": [
       "fr",
-      "markets",
-      "watch",
-      "gas",
-      "power"
+      "power",
+      "renewables",
+      "regulation",
+      "assoc"
      ],
+     "section": "regulation",
      "sources": [
-      "Capital.fr"
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
+     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "support",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
+     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ategiedachatdelectricite",
+     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
+     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
+     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alehybridedevoltaliaengu",
+     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
+     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
+     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
+     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
      "for_you": null,
      "for_you_en": null
     }
@@ -687,49 +825,144 @@
    "headline_en": "HSBC buys ib vogt's Australian business",
    "stories": [
     {
-     "id": "nbusinesswith4gwpipeline",
-     "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
-     "link": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
+     "id": "desfinancementseuropeens",
+     "title": "Onduleurs – Restrictions des financements européens",
+     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
      "tags": [
+      "fr",
+      "regulation",
       "power",
-      "deal",
-      "gas",
+      "assoc",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine",
-      "PV Tech"
+      "Enerplan",
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "HSBC Asset Management is acquiring German developer ib vogt’s Australian business, gaining a 4 GW pipeline of solar, battery energy storage system (BESS) and hybrid projects across New South Wales, Victoria and Tasmania. The post HSBC buys…",
-     "what_en": null,
+     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
+     "what_en": "EU funding is restricted for projects using certain inverters.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "furjvmwxnxsle4x3zvvu8oc5",
-     "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
+     "id": "haleursolaireestbienvenu",
+     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
+     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
      "tags": [
-      "markets",
       "fr",
-      "watch",
-      "support",
-      "power"
+      "regulation",
+      "power",
+      "assoc",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine France"
+      "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un contrat à long terme pour l'achat d'électricité",
-     "what_en": "A long-term contract for electricity purchase",
+     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
+     "what_en": "The solar industry welcomes the national action plan for solar heat.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "tags": [
+      "fr",
+      "power",
+      "renewables",
+      "regulation",
+      "assoc"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
+     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "support",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
+     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ategiedachatdelectricite",
+     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
+     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
+     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alehybridedevoltaliaengu",
+     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
+     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
+     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
      "id": "ecbatterieestpasseede47a",
@@ -741,121 +974,15 @@
       "regulation",
       "renewables"
      ],
+     "section": "projects",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le stockage résidentiel modifie la valeur d’une installation photovoltaïque : il déplace une part de la production vers l’autoconsommation et fait évoluer l’offre des installateurs, mais le signal reste issu d’un panel d’éditeur. Source :…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "in1hpsvfqdzbtbxznzwvfoc5",
-     "title": "France Nucléaire cède Masci",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "deal"
-     ],
-     "sources": [
-      "Les Echos"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La cession de Masci par France Nucléaire peut impacter la structure du marché de l'électricité",
-     "what_en": "The sale of Masci by France Nucléaire may affect the structure of the electricity market",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ndgrowthofnonlithiumbess",
-     "title": "RE+ 2026 takeaways: Industry resilience, community buy-in, and growth of non-lithium BESS",
-     "link": "https://www.energy-storage.news/re-2026-takeaways-industry-resilience-community-buy-in-and-growth-of-non-lithium-bess/",
-     "tags": [
-      "power",
-      "deal",
-      "renewables"
-     ],
-     "sources": [
-      "Energy-Storage.news"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "RE+ 2026, North America’s largest renewable energy conference and expo, took place on 16-19 November in Las Vegas, Nevada, US, offering unique insights into the current renewables and energy storage market. Among multiple deals, product…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "kxss0vmtvf4wkk0deladwoc5",
-     "title": "Russia-Turkey gas deal could weigh on TTF prices – analysts",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaVFNZ2F0MjNNa0M0Q2IxX2Z1U19WUTZmMmF1YnNkNzNwNnpOWTlYa3FKVHE3U25VUHZtc2ZqdkUxWGRXNV9DR2UtU2RpWlhTRTFQTlhMOU1EbjdLWXVsNFZwR2toMGFsdHhUWWVEemlCUWRVcGhBQW90ajZXMnJtaHFES2VOcUZlNzY2RERLQkxsS0VmTVF4Wkk0dEladw?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "geopolitics",
-      "deal"
-     ],
-     "sources": [
-      "Montel News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord gazier entre la Russie et la Turquie",
-     "what_en": "Russia-Turkey gas deal",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "jfamhtuw96avnlqxqwukioc5",
-     "title": "Global Shipping Carbon Price Deal Unlikely as IMO Deadlock Persists",
-     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE4zQ0MtMzhOT1Y5MzdMamlIaXVLMzB1QWpFV3ZPTXN1M1BMcjFkcm1zRlFLQmk2ZUNVTjlYMHFOaDVydEx4cVdieExZX2pRaVJGLTNkbHllc2pjWnpRT29lNVVsZWFyMlNhcTdLa1JFamhTUW96aVNlQXQwUkI?oc=5",
-     "tags": [
-      "markets",
-      "geopolitics",
-      "watch",
-      "deal",
-      "carbon",
-      "gas"
-     ],
-     "sources": [
-      "Marine News Magazine",
-      "gCaptain"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord sur le prix du carbone pour la navigation",
-     "what_en": "Global shipping carbon price deal",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "deprudenceenfrance440142",
-     "title": "Stockage : Engie adopte une position de prudence en France",
-     "link": "https://www.greenunivers.com/2026/11/stockage-engie-green-adopte-une-position-de-prudence-en-france-440142/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "« En 2030, nous visons un parc de batteries en service en France entre 300 et 400 MW, mais cet objectif peut être revu drastiquement à la baisse », prévient Marion Chotard, directrice du développement d’Engie Green rebaptisé « Engie…",
-     "what_en": null,
+     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
+     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
      "for_you": null,
      "for_you_en": null
     }
@@ -883,175 +1010,168 @@
     "agenda",
     "post"
    ],
-   "headline": "Prix de l'électricité et du gaz sous pression",
-   "headline_en": "Electricity and gas prices under pressure",
+   "headline": "Prix de l'électricité, nucléaire et gaz",
+   "headline_en": "Electricity prices, nuclear and gas",
    "stories": [
     {
-     "id": "kxss0vmtvf4wkk0deladwoc5",
-     "title": "Russia-Turkey gas deal could weigh on TTF prices – analysts",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaVFNZ2F0MjNNa0M0Q2IxX2Z1U19WUTZmMmF1YnNkNzNwNnpOWTlYa3FKVHE3U25VUHZtc2ZqdkUxWGRXNV9DR2UtU2RpWlhTRTFQTlhMOU1EbjdLWXVsNFZwR2toMGFsdHhUWWVEemlCUWRVcGhBQW90ajZXMnJtaHFES2VOcUZlNzY2RERLQkxsS0VmTVF4Wkk0dEladw?oc=5",
+     "id": "desfinancementseuropeens",
+     "title": "Onduleurs – Restrictions des financements européens",
+     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
      "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "geopolitics",
-      "deal"
+      "fr",
+      "regulation",
+      "power",
+      "assoc",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Montel News"
+      "Enerplan",
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un accord gazier entre la Russie et la Turquie pourrait peser sur les prix TTF",
-     "what_en": "A Russia-Turkey gas deal could weigh on TTF prices",
+     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
+     "what_en": "EU funding is restricted for projects using certain inverters.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "danslindustrieelectrique",
-     "title": "OPINION. « Les bons et les mauvais côtés des contrats sur différence dans l'industrie électrique »",
-     "link": "https://www.latribune.fr/article/idees/2907261997002514/opinion-les-bons-et-les-mauvais-cotes-des-contrats-sur-difference-dans-lindustrie-electrique",
+     "id": "haleursolaireestbienvenu",
+     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
+     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
      "tags": [
       "fr",
-      "markets",
-      "power"
+      "regulation",
+      "power",
+      "assoc",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "La Tribune"
+      "Enerplan"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les Contrats sur Différence introduits par l'UE en 2024 ont des conséquences sur les prix de l'électricité",
-     "what_en": "The EU's 2024 introduction of Contracts for Difference has consequences for electricity prices",
+     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
+     "what_en": "The solar industry welcomes the national action plan for solar heat.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "derurgiearretjanvier2027",
-     "title": "Électricité trop chère : pourquoi les aciéries italiennes prolongent leurs arrêts jusqu’au 15 janvier",
-     "link": "https://lenergeek.com/2026/12/01/italie-electricite-siderurgie-arret-janvier-2027/",
+     "id": "enouvelable205048873php4",
+     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
+     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
      "tags": [
       "fr",
       "power",
-      "markets"
+      "renewables",
+      "regulation",
+      "assoc"
      ],
+     "section": "regulation",
      "sources": [
-      "L'EnerGeek"
+      "Actu-Environnement",
+      "négaWatt",
+      "négaWatt"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les aciéries italiennes prolongent leurs arrêts jusqu'au 15 janvier en raison des prix élevés de l'électricité",
-     "what_en": "Italian steel mills extend shutdowns until January 15 due to high electricity prices",
+     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
+     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "in1hpsvfqdzbtbxznzwvfoc5",
-     "title": "France Nucléaire cède Masci",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
      "tags": [
       "fr",
       "power",
-      "watch",
-      "deal"
+      "regulation",
+      "support",
+      "renewables"
      ],
-     "sources": [
-      "Les Echos"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La cession de Masci par France Nucléaire peut impacter la structure du marché de l'électricité",
-     "what_en": "The sale of Masci by France Nucléaire may affect the structure of the electricity market",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "reindustrialiserlafrance",
-     "title": "Fabien Roussel mise sur le nucléaire pour réindustrialiser la France",
-     "link": "https://wattselse.com/veille/article/4766/fabien-roussel-mise-sur-le-nucleaire-pour-reindustrialiser-la-france",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
+     "section": "supply",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le débat porte sur le prix et la quantité d’électricité nécessaires aux industriels, deux variables qui conditionnent la localisation et le démarrage des projets, pas seulement sur la production nucléaire. Source : L'Energeek —…",
-     "what_en": null,
+     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
+     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nbusinesswith4gwpipeline",
-     "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
-     "link": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
-     "tags": [
-      "power",
-      "deal",
-      "gas",
-      "renewables"
-     ],
-     "sources": [
-      "pv magazine",
-      "PV Tech"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "HSBC Asset Management acquiert les activités australiennes d'ib vogt avec un portefeuille de 4 GW",
-     "what_en": "HSBC Asset Management acquires ib vogt's Australian business with a 4 GW pipeline",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tialguyanais201649202612",
-     "title": "TotalEnergies : Saft fournira à Eiffage Energie Systèmes 8 batteries destinées au Centre spatial guyanais",
-     "link": "https://www.enerzine.com/saft-fournira-40-mwh-de-stockage-au-centre-spatial-guyanais/201649-2026-12",
+     "id": "ategiedachatdelectricite",
+     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
+     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
      "tags": [
       "fr",
-      "markets",
       "power",
-      "watch",
+      "regulation",
+      "deal",
       "renewables"
      ],
+     "section": "supply",
      "sources": [
-      "Enerzine",
-      "Boursier.com"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des batteries pour le stockage d'énergie",
-     "what_en": "Batteries for energy storage",
+     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
+     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom576925",
-     "title": "Euro Markets: EUAs drop 1.5% on late selling as rolling season hits high gear",
-     "link": "https://carbon-pulse.com/576925/",
+     "id": "alehybridedevoltaliaengu",
+     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
+     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
      "tags": [
-      "carbon",
-      "markets"
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
      ],
+     "section": "projects",
      "sources": [
-      "Carbon Pulse"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix du carbone européen baissent de 1,5% en raison de ventes tardives",
-     "what_en": "European carbon prices drop 1.5% due to late selling",
+     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
+     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
+     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1079,94 +1199,53 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles du jour : énergie, climat, industrie",
-   "headline_en": "Today's news: energy, climate, industry",
+   "headline": "Les prix de l'électricité impactent les aciéries italiennes",
+   "headline_en": "Italian steel mills affected by electricity prices",
    "stories": [
     {
-     "id": "pdtxfqm3jwltbomdd4qxmoc5",
-     "title": "Quel est le meilleur fournisseur d'énergie en 2026 ? Comparatif complet électricité et gaz",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZ0VKUzJqdjRXX3lJZXRLVlZwZ3dTMUVYbjJKX19VMDNSYUtPaUdHcUJUWnBEN29zZTY1TGhvUldxaE9qX2hYNWpGR3M2d0ZQRzNkd1NXcW55dXVEcW1qcnBBYWJCei00ck5WV0lDYVJTWEdqNUxEdW9yWGo1enM3dFlud0xoVW9tdzVXTUxxLXkzUWEtd0gxYnNwUWZKYWpNQlFLS0g5Qk44dGhWaThTWlJkYVpDTXFQM3JWLTBOMDd4QXM?oc=5",
+     "id": "desfinancementseuropeens",
+     "title": "Onduleurs – Restrictions des financements européens",
+     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
      "tags": [
       "fr",
-      "markets",
-      "watch",
-      "gas",
-      "power"
-     ],
-     "sources": [
-      "Capital.fr"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
       "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "56,5% des projets photovoltaïques résidentiels intègrent une batterie",
-     "what_en": "56.5% of residential photovoltaic projects include a battery",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tialguyanais201649202612",
-     "title": "TotalEnergies : Saft fournira à Eiffage Energie Systèmes 8 batteries destinées au Centre spatial guyanais",
-     "link": "https://www.enerzine.com/saft-fournira-40-mwh-de-stockage-au-centre-spatial-guyanais/201649-2026-12",
-     "tags": [
-      "fr",
-      "markets",
-      "power",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "Enerzine",
-      "Boursier.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des batteries pour le stockage d'énergie",
-     "what_en": "Batteries for energy storage",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "iquechangementclimatique",
-     "title": "L’adaptation du système électrique au changement climatique",
-     "link": "https://ufe-electricite.fr/adaptation-systeme-electrique-changement-climatique/",
-     "tags": [
-      "fr",
       "power",
       "assoc",
-      "gas"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "UFE"
+      "Enerplan",
+      "L'Écho du solaire"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Introduction Alors que la réduction des émissions de gaz à effet serre a longtemps constitué le fil conducteur des politiques publiques mises en place ces dernières années pour limiter le changement climatique et ses effets, adapter…",
-     "what_en": null,
+     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
+     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "haleursolaireestbienvenu",
+     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
+     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "assoc",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Enerplan"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
+     "what_en": "The solar industry welcomes the national action plan for solar heat.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1181,6 +1260,7 @@
       "regulation",
       "assoc"
      ],
+     "section": "regulation",
      "sources": [
       "Actu-Environnement",
       "négaWatt",
@@ -1189,71 +1269,98 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association présente, tous les cinq ans, des trajectoires énergétiques visant la neutralité carbone. Ce nouveau scénario table sur un mix 100 % renouvelable en 2050, qui bénéficie au plus grand nombre et réduit les fractures.",
-     "what_en": null,
+     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
+     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "danslindustrieelectrique",
-     "title": "OPINION. « Les bons et les mauvais côtés des contrats sur différence dans l'industrie électrique »",
-     "link": "https://www.latribune.fr/article/idees/2907261997002514/opinion-les-bons-et-les-mauvais-cotes-des-contrats-sur-difference-dans-lindustrie-electrique",
-     "tags": [
-      "fr",
-      "markets",
-      "power"
-     ],
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'introduction des Contrats sur Différence en 2024 par l'UE, pour soutenir les énergies propres, a une conséquence directe : les fluctuations des prix de l'électricité sont désormais supportées par les finances publiques. Ce système peut…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "furjvmwxnxsle4x3zvvu8oc5",
-     "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "power"
-     ],
-     "sources": [
-      "pv magazine France"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un contrat à long terme pour l'achat d'électricité",
-     "what_en": "A long-term contract for electricity purchase",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "derurgiearretjanvier2027",
-     "title": "Électricité trop chère : pourquoi les aciéries italiennes prolongent leurs arrêts jusqu’au 15 janvier",
-     "link": "https://lenergeek.com/2026/12/01/italie-electricite-siderurgie-arret-janvier-2027/",
+     "id": "npourvaloriserlesurpluss",
+     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
+     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
      "tags": [
       "fr",
       "power",
-      "markets"
+      "regulation",
+      "support",
+      "renewables"
      ],
+     "section": "supply",
      "sources": [
-      "L'EnerGeek"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Avec plus de 90 % de son acier produit par voie électrique, l'Italie dispose d'une sidérurgie particulièrement avancée dans le recyclage des métaux. Mais la flambée des prix de l'électricité contraint désormais de nombreuses aciéries à…",
-     "what_en": null,
+     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
+     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ategiedachatdelectricite",
+     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
+     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "supply",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
+     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alehybridedevoltaliaengu",
+     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
+     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
+     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecbatterieestpasseede47a",
+     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
+     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
+     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1290,8 +1397,8 @@
   }
  ],
  "pinned": null,
- "brief": "La disponibilité du parc nucléaire français s'améliore, compensant partiellement l'irrégularité de la production éolienne. La France exporte peu d'électricité vers ses voisins et doit en importer en début de matinée et de soirée. Les tensions au Moyen-Orient persistent, avec des attaques contre des installations pétrolières saoudiennes et des incidents impliquant des pétroliers autour du détroit d'Ormuz. Les perspectives de renforcement des flux norvégiens de gaz favorisent une certaine détente sur le marché gazier.",
- "brief_en": "The availability of the French nuclear fleet is improving, partially offsetting the irregularity of wind production. France exports little electricity to its neighbors and must import it in the early morning and evening. Tensions in the Middle East persist, with attacks on Saudi oil facilities and incidents involving tankers around the Strait of Hormuz. The prospects of increased Norwegian gas flows are favoring a certain easing on the gas market.",
+ "brief": "Le spot français remonte à 251 €/MWh pour ce mercredi, en hausse de 9 % sur la veille, et reste au-dessus de l'Allemagne, à 238 €/MWh. Cette hausse ne vient pas du gaz : le TTF a cédé 2 % à la clôture d'hier, à 84 €/MWh, et près de 10 % en une semaine. Le nucléaire disponible remonte, à environ 48,5 GW d'après les arrêts déclarés, mais il reste 5 GW sous la prévision de l'exploitant. Les prévisions de vent se sont encore dégradées : il tomberait à environ 30 % de la normale du 4 au 6 décembre, puis resterait faible jusqu'au 10, avec des températures légèrement sous les normales. À la clôture d'hier, le contrat janvier cotait 215 €/MWh et le Cal 27 restait stable à 117 €/MWh.",
+ "brief_en": "The French spot rises again to 251 €/MWh for this Wednesday, up 9% on the day before, and stays above Germany, at 238 €/MWh. The rise does not come from gas: TTF lost 2% at yesterday's close, to 84 €/MWh, and nearly 10% in a week. Available nuclear is recovering, to about 48.5 GW according to the declared outages, but it stays 5 GW below the operator's forecast. The wind forecasts have worsened again: wind would fall to about 30% of normal from 4 to 6 December, then stay weak until the 10th, with temperatures slightly below normal. At yesterday's close, January traded at 215 €/MWh and Cal 27 held steady at 117 €/MWh.",
  "brief_links": [],
- "brief_auto": "context"
+ "brief_auto": "claude"
 }
