@@ -25,7 +25,7 @@ DAILY = os.path.join(ROOT, 'data', 'history', 'daily')
 OUT = os.path.join(ROOT, 'data', 'm0.json')
 DATASET = 'courbes-de-production-mensuelles-eolien-solaire-complement-de-remuneration'
 URL = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/' + DATASET +
-       '/exports/json?select=date,heure,prod_eolienne_mw,prod_solaire_mw&order_by=date_heure')
+       '/exports/json?select=date,heure,prod_eolienne_mw,prod_solaire_mw&order_by=date,heure')   # date_heure no longer exists (Dec. 2026)
 
 
 def load_curves(path=None):
