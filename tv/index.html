@@ -347,7 +347,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
 .ppn{font-size:16px;color:var(--tx2);text-align:right;margin-top:8px}.nuh{font-size:21px;color:var(--tx2);margin:6px 0 0;line-height:1.3}.nuh b{color:var(--tx);font-weight:700}.ppn b{color:var(--tx);font-size:20px}
 .xbc{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:18px;color:var(--tx2);margin:4px 0 2px}.xbc em{font-style:normal;color:var(--tx3);font-size:17px;text-transform:uppercase;letter-spacing:.05em}
 .xbc span{color:var(--tx2);white-space:nowrap}.xbc b{font-weight:600;color:var(--tx2)}.xbc .d b{color:#37E6BF}.xbc .u b{color:#FF8D89}
-.vdt b{line-height:1.24}.vdt span{margin-bottom:2px}
+.vdt b{line-height:1.24;white-space:nowrap}.vdt span{margin-bottom:2px}
 .mid.eu .eul{margin-left:110px}.mid.eu>.card::before{width:880px;background:linear-gradient(90deg,var(--card) 78%,rgba(15,22,32,0))}.mid.eu>.card>.lg{margin-left:710px}
 </style>
 </head>
@@ -385,7 +385,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   </div>
   <div class="pg" id="p3">
     <section class="mid mwhy">
-<div class="card"><div class="ch-hd"><div><div class="ct" id="c-w-t">Pourquoi ce prix</div><div class="cs">Écart au prix d’un jour normal, en €/MWh · calcul PowerKlock</div></div></div><div class="eqn" id="eqn"></div><div class="drv" id="drv"></div><div class="lg"><span><i style="width:16px;height:16px;background:#ED6965;border-radius:4px"></i>Fait monter le prix</span><span><i style="width:16px;height:16px;background:#14D3A9;border-radius:4px"></i>Le fait baisser</span><span><i style="width:16px;height:16px;background:#5B6E86;border-radius:4px"></i>Autres facteurs</span></div></div><div class="card"><div class="ch-hd"><div><div class="ct">Et les 7 prochains jours ?</div><div class="cs">Température et vent face à la normale</div></div></div><div class="nd" id="nd"></div></div>
+<div class="card"><div class="ch-hd"><div><div class="ct" id="c-w-t">Pourquoi ce prix</div><div class="cs" id="c-w-s">Écart au prix d’un jour normal, en €/MWh · calcul PowerKlock</div></div></div><div class="eqn" id="eqn"></div><div class="drv" id="drv"></div><div class="lg"><span><i style="width:16px;height:16px;background:#ED6965;border-radius:4px"></i>Fait monter le prix</span><span><i style="width:16px;height:16px;background:#14D3A9;border-radius:4px"></i>Le fait baisser</span><span><i style="width:16px;height:16px;background:#5B6E86;border-radius:4px"></i>Autres facteurs</span></div></div><div class="card"><div class="ch-hd"><div><div class="ct" id="nd-t">Et les 7 prochains jours ?</div><div class="cs" id="nd-s">Température et vent face à la normale</div></div></div><div class="nd" id="nd"></div></div>
     </section>
   </div>
   <div class="pg" id="p4">
@@ -1036,6 +1036,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     const oth = F.p - F.r - rows.reduce((a2, r) => a2 + r.v, 0); if (Math.abs(oth) >= 2) rows.push({ n: 'Autres facteurs', d: 'échanges, hydraulique, marché', v: oth, o: 1 });
     rows.sort((a2, b2) => b2.v - a2.v); const mx = Math.max(...rows.map(r => Math.abs(r.v))), up = rows.filter(r => r.v > 0).reduce((a2, r) => a2 + r.v, 0), dn = -rows.filter(r => r.v < 0).reduce((a2, r) => a2 + r.v, 0);
     const day = fmtD(F.d, { weekday: 'long', day: 'numeric', month: 'long' });
+    if (WHY2) { why2(D, F, rows, up, dn); return; }
     $('c-w-t').textContent = `Pourquoi le spot du ${day} était à ${nf(F.p, 0)} €`;
     $('eqn').innerHTML = `<span class="q n"><small>Un jour normal</small><b>${nf(F.r, 0)} €</b></span><span class="op">+</span><span class="q u"><small>Ce qui l’a fait monter</small><b>${nf(up, 0)} €</b></span>`
       + `<span class="op">−</span><span class="q d"><small>Ce qui l’a fait baisser</small><b>${nf(dn, 0)} €</b></span><span class="op">=</span><span class="q s"><small>Spot du jour</small><b>${nf(F.p, 0)} €</b></span>`;
@@ -1049,6 +1050,64 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     $('nd').innerHTML = `<div class="ndr ndh"><span>Jour</span><span>Température</span><span>Vent</span><span>Prix</span></div>` + nd.map(r => `<div class="ndr"><span class="ndd">${esc(fmtD(r.d, { weekday: 'short', day: 'numeric' }))}</span>`
       + `<span class="${r.dt < -1 ? 'u' : r.dt > 1 ? 'd' : ''}">${r.dt < -1 ? 'froid ' : r.dt > 1 ? 'doux ' : ''}${sg(r.dt, 1)}°</span><span class="${r.wr < -20 ? 'u' : r.wr > 20 ? 'd' : ''}">${r.wr < -20 ? 'peu ' : r.wr > 20 ? 'fort ' : ''}${sg(r.wr, 0)} %</span>`
       + `<span><b class="pill ${r.pu > 0 ? 'u' : r.pu < 0 ? 'd' : ''}">${r.pu > 0 ? '▲ hausse' : r.pu < 0 ? '▼ baisse' : '→ neutre'}</b></span></div>`).join(''); }
+
+
+  // ---------- page 3, graphic version (mockup, ?why=v2): waterfall from a normal day to the spot, then the 7 days ahead ----------
+  const WHY2 = new URLSearchParams(location.search).get('why') === 'v2';
+  const WIC = { // line icons, 24 x 24
+    load: '<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
+    wind: '<path d="M12 11v10M9 21h6"/><circle cx="12" cy="9" r="1.6"/><path d="M12 7.4V2.5M13.4 9.8l4.3 2.4M10.6 9.8l-4.3 2.4"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+    nuc: '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    ttf: '<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-4.5 3-7 1 2 2 3 3 3 0-2 0-4 0-6z"/>',
+    oth: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
+    temp: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>', start: '<path d="M4 18h16M7 18V9M12 18V6M17 18v-7"/>', end: '<path d="M5 12l5 5 9-10"/>' };
+  const wic = (k, x, y, r, c, bg) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${bg}" stroke="${c}" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(${-r * .55} ${-r * .55}) scale(${r * 1.1 / 24})" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WIC[k] || ''}</g></g>`;
+  function why2(D, F, rows, up, dn) {
+    const K = { 'Forte consommation': 'load', 'Consommation modérée': 'load', 'Peu de vent': 'wind', 'Beaucoup de vent': 'wind', 'Peu de soleil': 'sol', 'Beaucoup de soleil': 'sol', 'Moins de nucléaire': 'nuc', 'Plus de nucléaire': 'nuc', 'Gaz plus cher': 'ttf', 'Gaz moins cher': 'ttf', 'Autres facteurs': 'oth' };
+    const SH = { 'Forte consommation': 'Forte conso', 'Consommation modérée': 'Conso modérée', 'Autres facteurs': 'Autres' };
+    const isT = F.d === D.today, dw = isT ? 'aujourd’hui' : fmtD(F.d, { weekday: 'long', day: 'numeric' });
+    $('c-w-t').textContent = `Pourquoi ${nf(F.p, 0)} € ${dw} ?`; $('c-w-s').textContent = `Du prix d’un jour normal au spot, €/MWh · ${nf(up, 0)} € de hausse, ${nf(dn, 0)} € de baisse · calcul PowerKlock`;
+    $('eqn').style.display = 'none'; const dv = $('drv'); if (!$('c-wf')) dv.innerHTML = '<div class="fig"><svg id="c-wf" role="img" aria-label="Du prix d’un jour normal au spot du jour"></svg></div>';
+    const sv = $('c-wf'), W = sv.clientWidth, H = sv.clientHeight; if (!W) return;
+    const ord = rows.filter(r => r.v > 0 && !r.o).concat(rows.filter(r => r.o), rows.filter(r => r.v < 0 && !r.o));
+    const cols = [{ n: 'Un jour normal', k: 'start', s: 1, v: F.r }].concat(ord.map(r => ({ n: SH[r.n] || r.n, k: K[r.n] || 'oth', d: r.d, v: r.v, o: r.o })), [{ n: 'Spot du jour', k: 'end', e: 1, v: F.p }]);
+    let cum = 0, top = 0; cols.forEach(c => { if (c.s || c.e) { c.a = 0; c.b = c.v; cum = c.v; } else { c.a = cum; cum += c.v; c.b = cum; } top = Math.max(top, c.a, c.b); });
+    const L = 56, R = 8, T = 46, B = 150, [mn, mx, st] = nice(0, top * 1.08), Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [unitT('€/MWh')]; grid(o, L, R, W, Y, mn, mx, st, 'l');
+    const n = cols.length, cw = (W - L - R) / n, bw = Math.min(104, cw * .6);
+    cols.forEach((c, i) => { const cx = L + cw * (i + .5), x = cx - bw / 2, y0 = Y(Math.max(c.a, c.b)), y1 = Y(Math.min(c.a, c.b)), col = c.e ? '#F5F8FC' : c.s ? '#3A5878' : c.o ? '#6B7F96' : c.v > 0 ? '#ED6965' : '#14D3A9';
+      o.push(`<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(3, y1 - y0)}" rx="8" fill="${col}"/>`);
+      if (i < n - 1) { const yy = Y(c.b), nx = L + cw * (i + 1.5) - bw / 2; o.push(`<line x1="${x + bw}" x2="${nx}" y1="${yy}" y2="${yy}" stroke="#7C91A8" stroke-width="1.5" stroke-dasharray="4 4"/>`); }
+      const lab = c.s || c.e ? nf(c.v, 0) + ' €' : sg(c.v, 0) + ' €', big = c.s || c.e;
+      o.push(`<text x="${cx}" y="${y0 - 12}" fill="${c.e ? '#FFFFFF' : c.s || c.o ? '#E6EDF7' : c.v > 0 ? '#FF8D89' : '#37E6BF'}" font-size="${big ? 34 : 28}" font-weight="700" text-anchor="middle">${lab}</text>`);
+      const iy = Y(0) + 40, tint = c.e ? 'rgba(245,248,252,.10)' : c.s ? 'rgba(58,88,120,.25)' : c.o ? 'rgba(107,127,150,.18)' : c.v > 0 ? 'rgba(237,105,101,.16)' : 'rgba(20,211,169,.14)', ic = c.e ? '#F5F8FC' : c.s ? '#9DB2C8' : c.o ? '#9DB2C8' : c.v > 0 ? '#FF8D89' : '#37E6BF';
+      o.push(wic(c.k, cx, iy, 25, ic, tint));
+      const TWO = { 'Un jour normal': ['Un jour', 'normal'], 'Spot du jour': ['Spot', 'du jour'], 'Forte conso': ['Forte', 'conso'], 'Conso modérée': ['Conso', 'modérée'], 'Peu de vent': ['Peu', 'de vent'], 'Beaucoup de vent': ['Beaucoup', 'de vent'], 'Peu de soleil': ['Peu', 'de soleil'], 'Beaucoup de soleil': ['Beaucoup', 'de soleil'], 'Moins de nucléaire': ['Moins de', 'nucléaire'], 'Plus de nucléaire': ['Plus de', 'nucléaire'], 'Gaz plus cher': ['Gaz', 'plus cher'], 'Gaz moins cher': ['Gaz', 'moins cher'], 'Autres': ['Autres', 'facteurs'] }, [l1, l2] = TWO[c.n] || [c.n, ''];
+      o.push(`<text x="${cx}" y="${iy + 50}" fill="#E6EDF7" font-size="19" font-weight="600" text-anchor="middle">${esc(l1)}</text>` + (l2 ? `<text x="${cx}" y="${iy + 73}" fill="#E6EDF7" font-size="19" font-weight="600" text-anchor="middle">${esc(l2)}</text>` : '')); });
+    sv.innerHTML = o.join('');
+    // the 7 days ahead: verdict, then temperature and wind against normal, each as a small diverging chart
+    const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1; if (i0 < 0) return; const nd = [];
+    for (let i = i0 + 1; i < Math.min(X.days.length, i0 + 8); i++) { const dt = X.temp.mean[i] - X.temp.normal[i], wr = (X.wind.mean[i] / X.wind.normal[i] - 1) * 100; if (isNaN(dt) || isNaN(wr)) continue;
+      nd.push({ d: X.days[i], dt, wr, pu: (dt < -1 ? 1 : dt > 1 ? -1 : 0) + (wr < -20 ? 1 : wr > 20 ? -1 : 0) }); }
+    const nU = nd.filter(r => r.pu > 0).length, nD = nd.filter(r => r.pu < 0).length, cold = nd.filter(r => r.dt < -1).length, calm = nd.filter(r => r.wr < -20).length, f1 = nd.find(r => r.pu > 0);
+    $('nd-t').textContent = nU >= nD + 2 ? `Hausse ${nU} jours sur ${nd.length}${cold >= 3 && calm >= 3 ? ' : froid et peu de vent' : cold >= 3 ? ' : froid' : calm >= 3 ? ' : peu de vent' : ''}` : nD >= nU + 2 ? `Baisse ${nD} jours sur ${nd.length}` : 'Semaine sans pression nette';
+    $('nd-s').textContent = 'Température et vent en France face à la normale · Open-Meteo';
+    const nb = $('nd'); if (!$('c-nd')) nb.innerHTML = '<div class="fig"><svg id="c-nd" role="img" aria-label="Les 7 prochains jours : température et vent face à la normale"></svg></div>';
+    const s2 = $('c-nd'), W2 = s2.clientWidth, H2 = s2.clientHeight; if (!W2) return; const q = [], m = nd.length, cw2 = W2 / m;
+    const r0 = 140, rh = (H2 - r0) / 2, rT = [r0, r0 + rh - 8], rW = [r0 + rh + 8, H2];
+    // each row: zero line placed so the bars use the whole height whatever their signs
+    const zk = ([a, b], vals) => { const pos = Math.max(0, ...vals), neg = Math.max(0, ...vals.map(v => -v)), tot = pos + neg || 1, t = a + 58, bt = b - 30; return { z: t + pos / tot * (bt - t), k: (bt - t) / tot }; };
+    const ZT = zk(rT, nd.map(r => r.dt)), ZW = zk(rW, nd.map(r => r.wr));
+    nd.forEach((r, i) => { const cx = cw2 * (i + .5), c = r.pu > 0 ? '#ED6965' : r.pu < 0 ? '#14D3A9' : '#7C91A8';
+      q.push(`<text x="${cx}" y="26" fill="#E6EDF7" font-size="21" font-weight="600" text-anchor="middle">${esc(fmtD(r.d, { weekday: 'short' }))}</text><text x="${cx}" y="50" fill="#7C91A8" font-size="17" text-anchor="middle">${esc(fmtD(r.d, { day: 'numeric', month: 'short' }))}</text>`);
+      q.push(`<circle cx="${cx}" cy="94" r="27" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2"/><text x="${cx}" y="103" fill="${c}" font-size="26" font-weight="700" text-anchor="middle">${r.pu > 0 ? '▲' : r.pu < 0 ? '▼' : '='}</text>`);
+      [[ZT, r.dt, r.dt < -1 ? '#ED6965' : r.dt > 1 ? '#14D3A9' : '#5B6E86', sg(r.dt, 1) + '°'], [ZW, r.wr, r.wr < -20 ? '#ED6965' : r.wr > 20 ? '#14D3A9' : '#5B6E86', sg(r.wr, 0) + ' %']].forEach(([Z, v, col, t]) => {
+        const h = Math.max(3, Math.abs(v) * Z.k), y = v >= 0 ? Z.z - h : Z.z, bw2 = Math.min(46, cw2 * .42);
+        q.push(`<rect x="${cx - bw2 / 2}" y="${y}" width="${bw2}" height="${h}" rx="5" fill="${col}"/>`);
+        q.push(`<text x="${cx}" y="${v >= 0 ? y - 8 : y + h + 22}" fill="#E6EDF7" font-size="18" font-weight="600" text-anchor="middle">${t}</text>`); }); });
+    [[rT, ZT, 'Température face à la normale', 'temp'], [rW, ZW, 'Vent face à la normale', 'wind']].forEach(([[a], Z, t, k]) => {
+      q.unshift(`<line x1="0" x2="${W2}" y1="${Z.z}" y2="${Z.z}" stroke="#2C3D53" stroke-width="1.5"/>`, `<text x="32" y="${a + 22}" fill="#9DB2C8" font-size="18">${t}</text>`, wic(k, 13, a + 16, 12, '#9DB2C8', 'none')); });
+    s2.innerHTML = q.join(''); }
 
   // ---------- page 4: the dynamics of the forwards and what lies ahead ----------
   function page4u(D) { const C = D.cals, ch = (p2, n) => { const l = last(p2), b0 = back(p2, n); return l && b0 ? pc(l[1], b0) : null; }, G = (D.go_all || []).find(g => +g.y === +D.today.slice(0, 4) + 1);
@@ -1122,7 +1181,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     const cx = (D.ctx || []).filter(c => c.tone === 'up' || c.tone === 'down'); if (cx.length) { const sc = cx.reduce((a2, c) => a2 + (c.tone === 'up' ? 1 : -1), 0);
       F.push({ s: Math.sign(sc), n: 'Géopolitique', t: cx.map(c => `${c.t} ${c.tone === 'up' ? '▲' : '▼'}`).join(' · ') + ' · ' + cx[0].x.split(/[,.]/)[0].toLowerCase() }); }
     const sum = F.reduce((a2, f) => a2 + f.s, 0), mxs = Math.max(3, F.length), k = Math.max(-1, Math.min(1, sum / mxs));
-    const C2 = sum >= 2 ? ['Pression à la hausse', 'u'] : sum === 1 ? ['Plutôt à la hausse', 'u'] : sum === 0 ? ['Équilibré', ''] : sum === -1 ? ['Plutôt à la baisse', 'd'] : ['Pression à la baisse', 'd'];
+    const C2 = sum >= 1 ? ['Hausse', 'u'] : sum === 0 ? ['Stable', ''] : ['Baisse', 'd']; // one word, on one line
     // gauge: half circle green → grey → red, needle at the score
     const cxg = 180, cyg = 176, r = 140, arc = (a0, a1, col) => { const p0 = [cxg + r * Math.cos(a0), cyg - r * Math.sin(a0)], p1 = [cxg + r * Math.cos(a1), cyg - r * Math.sin(a1)]; return `<path d="M${p0[0]} ${p0[1]} A${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}" fill="none" stroke="${col}" stroke-width="26"/>`; };
     const seg = [['#14D3A9', Math.PI, Math.PI * .8], ['#4FB9A0', Math.PI * .79, Math.PI * .61], ['#5B6E86', Math.PI * .6, Math.PI * .4], ['#D9786F', Math.PI * .39, Math.PI * .21], ['#ED6965', Math.PI * .2, 0]];
