@@ -5,6 +5,18 @@ before the newsletter (07:00). The owner asked for it on 25 Nov. 2026: the free 
 wrong causes. It is « Le point du matin » of the newsletter: `daily` for 7 O'Klock, `weekly` for PowerBrunch on Monday
 (scripts/news_letter.py › claude_brief). The Expert view (data/market_digest.json) is not touched: the owner likes it as it is.
 
+## First: update the site's prices (the owner, 1 Dec. 2026)
+Before reading any file, start the price collection and wait for it, so the text uses the latest closes (the CO₂ and
+Brent closes of the evening often arrive overnight):
+```
+gh api -X POST repos/TomSRemy/PowerKlock/actions/workflows/fetch_fr_market.yml/dispatches -f ref=main
+sleep 10; id=$(gh api "repos/TomSRemy/PowerKlock/actions/workflows/fetch_fr_market.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
+until s=$(gh api repos/TomSRemy/PowerKlock/actions/runs/$id --jq '.status'); [ "$s" = completed ]; do sleep 15; done
+git fetch origin main && git checkout -B main origin/main
+```
+It takes about three minutes. If it fails or runs beyond 10 minutes, carry on with the files as they are and say it in
+the final message.
+
 ## What to read (branch `main` of TomSRemy/PowerKlock)
 - `data/newsletter_brief.json`: yesterday's text (do not repeat it).
 - `data/market_digest.json`: the site's market context and week-ahead calls (a source among others; check it against the figures).
@@ -23,6 +35,20 @@ The forwards (`fr_market_calchain.json`, `fr_forward_monthly.json`) and the comm
 and 22:00 Paris, so at 05:47 the latest close is normally yesterday's (on Monday, Friday's). Check its date in the file
 and give the day in the text (« à la clôture d'hier », « à la clôture de vendredi »). When the source had not published it
 by 22:00, the latest close is older: still use it, with its day, and never report it as a missing figure.
+
+## A web search just before writing, every morning (the owner, 1 Dec. 2026)
+Never skipped, even when the site's news look complete: after reading the files and just before writing the text, run
+at least these searches (standard mode, the last 24 hours, extended mode when a result is thin or dated):
+1. « European gas prices TTF » and « prix électricité France » for what moved the markets yesterday and overnight;
+2. the geopolitics that move gas, oil or power (Hormuz, Red Sea, Russia and Ukraine, Norway, LNG, sanctions);
+3. French power news of the day: EDF's fleet and outages, RTE, the CRE, the government.
+Use only facts dated and given by two reputable outlets; the figures stay the site's. In the final message, list the
+searches run and what they added to the text (or « rien de nouveau »).
+
+## Nuclear availability estimated (1 Dec. 2026)
+`commodities_series.json` › `fr_nuc_avail` may end with estimated days (`estimated_from`: the feed stopped publishing
+the actual availability; the site estimates it from the declared reactor outages). For those days write « environ X GW
+d'après les arrêts déclarés », never as an observed figure.
 
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks

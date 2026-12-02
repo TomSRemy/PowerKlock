@@ -1,161 +1,113 @@
 {
- "updated": "2026-12-01T11:41:05+00:00",
+ "updated": "2026-12-02T15:40:58+00:00",
  "outlets": [
   {
-   "outlet": "100 transitions",
-   "site": "100-transitions.fr",
+   "outlet": "Africa Sustainability Matters",
+   "site": "africasustainabilitymatters.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Bioenergy Insight Magazine",
-   "site": "bioenergy-news.com",
+   "outlet": "Algerie360",
+   "site": "algerie360.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Boursenews",
-   "site": "boursenews.ma",
+   "outlet": "Andlil",
+   "site": "andlil.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Capmad",
-   "site": "capmad.com",
+   "outlet": "cfo.economictimes.indiatimes.com",
+   "site": "cfo.economictimes.indiatimes.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
+   "outlet": "Conflits : Revue de Géopolitique",
+   "site": "revueconflits.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Coordination Rurale",
-   "site": "coordinationrurale.fr",
+   "outlet": "Dakar92",
+   "site": "dakar92.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Crisis Monitor",
-   "site": "crisismonitor.gr",
+   "outlet": "Echo des Tribunes",
+   "site": "echo-des-tribunes.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Idéal Investisseur",
-   "site": "ideal-investisseur.fr",
+   "outlet": "Economie Matin",
+   "site": "economiematin.fr",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
+   "outlet": "EXPRO Consulting",
+   "site": "expro.com.ua",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Investify",
-   "site": "investify.pk",
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "L'Auto-Journal",
-   "site": "autojournal.fr",
+   "outlet": "H2 Mobile",
+   "site": "h2-mobile.fr",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "La Gazette des Communes",
-   "site": "lagazettedescommunes.com",
+   "outlet": "Offshore Magazine",
+   "site": "offshore-mag.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Le Mag IT",
-   "site": "lemagit.fr",
+   "outlet": "Paperjam.lu",
+   "site": "delano.lu",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
+   "outlet": "Public Sénat",
+   "site": "publicsenat.fr",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Norway.mw",
-   "site": "norway.mw",
+   "outlet": "The Jerusalem Post",
+   "site": "jpost.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Portail de l'IE",
-   "site": "portail-ie.fr",
+   "outlet": "The New Indian Express",
+   "site": "newindianexpress.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Reporteri.net",
-   "site": "reporteri.net",
+   "outlet": "ToutMontbeliard.com",
+   "site": "toutmontbeliard.com",
    "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "stephanelarue.com",
-   "site": "stephanelarue.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "The Economic Times",
-   "site": "m.economictimes.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Urban Acres",
-   "site": "urbanacres.in",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Vietnam Briefing",
-   "site": "vietnam-briefing.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "World Ports Directory",
-   "site": "ports.marinelink.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "富途牛牛",
-   "site": "news.futunn.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   }
  ]
 }

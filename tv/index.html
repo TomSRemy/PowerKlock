@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerKlock TV · Aujourd'hui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: salle de marché, dense mais lisible à 3 m
+   IDEA: la vue Aujourd'hui › Expert de PowerKlock, agrandie pour un écran 50"
+   PICTURE: la courbe au quart d'heure aujourd'hui + demain, au centre
+   COLOUR and TYPE: palette PowerKlock (fond sombre, hausse rouge, baisse vert), Outfit partout, chiffres tabulaires
+   LAYOUT: scène fixe 1920x1080 mise à l'échelle de l'écran */
+:root{color-scheme:dark;--bg:#0a0e13;--bg2:#0f1419;--bg3:#151c24;--tile:#1c242e;--bd:#1e2d3d;--bd2:#243447;
+--tx:#fff;--tx2:#B8C9D9;--tx3:#7A93AB;--up:#ED6965;--dn:#14D3A9;--flat:#4A6280;--hi:#FFFD82;--acc:#14D3A9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--tx)}
+.mono{font-family:Outfit,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;padding:30px 44px;display:flex;flex-direction:column;gap:18px}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:18px}
+.logo{width:54px;height:54px;border-radius:50%;background:#F5C518;position:relative;box-shadow:-6px 4px 0 var(--acc);display:grid;place-items:center}
+.ttl{font-size:38px;font-weight:700;line-height:1}
+.sub{font-size:20px;color:var(--tx2);margin-top:4px}
+.clk{display:flex;align-items:center;gap:28px}
+.upd{font-size:18px;color:var(--tx3);text-align:right;line-height:1.35}
+.time{font-size:60px;font-weight:700;line-height:1}
+.neg{display:none;align-items:center;gap:14px;background:rgba(238,155,0,.14);border:1px solid #EE9B00;border-radius:8px;padding:10px 18px;font-size:22px}
+.neg.on{display:flex}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.t{height:216px;background:var(--tile);border:1px solid var(--bd);border-left:4px solid var(--flat);border-radius:8px;padding:14px 16px 10px;display:flex;flex-direction:column;gap:4px}
+.t.up{border-left-color:var(--up)}.t.dn{border-left-color:var(--dn)}
+.cat{font-size:15px;font-weight:600;color:var(--tx3);display:flex;justify-content:space-between}
+.nm{font-size:21px;font-weight:600;color:var(--tx2)}
+.t.up .nm{color:var(--up)}.t.dn .nm{color:var(--dn)}
+.v{font-size:46px;font-weight:700;line-height:1.05;white-space:nowrap}
+.v small{font-size:17px;color:var(--tx3);font-weight:500;margin-left:6px}
+.ch{font-size:16px;color:var(--tx3);white-space:nowrap;letter-spacing:-.4px}
+.ch b{font-weight:600}.u{color:var(--up)}.d{color:var(--dn)}
+.sp{height:40px;width:100%;display:block;margin-top:2px}
+.ft{font-size:15px;color:var(--tx3);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.ft b{color:var(--tx2)}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.ch-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.ct{font-size:24px;font-weight:600}
+.cs{font-size:17px;color:var(--tx3)}
+.src{font-size:15px;color:var(--tx3);border:1px solid var(--bd2);border-radius:5px;padding:2px 8px;white-space:nowrap}
+.mid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:14px;flex:1 1 0;min-height:0}
+.fig{position:relative;flex:1 1 0;min-height:0}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.lg{display:flex;gap:26px;font-size:17px;color:var(--tx2)}
+.lg span{display:flex;align-items:center;gap:8px}
+.bot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:150px}
+svg text:not([font-family=Outfit]){font-family:Outfit,system-ui,sans-serif}svg text[font-family=Outfit]{font-family:Outfit,system-ui,sans-serif}
+.gl{background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--flat);border-radius:8px;padding:16px 20px;display:flex;gap:18px;align-items:center}
+.gl.up{border-left-color:var(--up)}.gl.dn{border-left-color:var(--dn)}
+.ar{font-size:64px;font-weight:700;line-height:1;width:64px;flex:none;text-align:center;color:var(--tx3)}
+.gl.up .ar{color:var(--up)}.gl.dn .ar{color:var(--dn)}
+.gn{font-size:15px;font-weight:600;color:var(--tx3)}
+.gk{font-size:27px;font-weight:700;margin:2px 0 4px}
+.gt{font-size:18px;color:var(--tx2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pg{display:none;flex-direction:column;gap:18px;flex:1 1 0;min-height:0}.pg.on{display:flex}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;flex:1 1 0;min-height:0}
+.dots{display:flex;gap:10px;align-items:center;font-size:17px;color:var(--tx3)}.dots i{width:12px;height:8px;border-radius:4px;background:#33425A;display:block}.dots i.on{width:36px;background:var(--acc)}
+.ngx{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:14px;flex:1 1 0;min-height:0}
+.ngk{display:flex;flex-direction:column;gap:14px}
+.ngk div{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:20px 24px;flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.ngk .n{font-family:Outfit,system-ui,sans-serif;font-size:64px;font-weight:700;line-height:1}
+.ngk .l{font-size:22px;color:var(--tx2);line-height:1.3}
+.prog{position:absolute;left:0;bottom:0;height:5px;background:var(--acc);width:100%;transform:scaleX(0);transform-origin:left center;will-change:transform}
+.lg i{flex:none;display:block}.cs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-hd>div:first-child{min-width:0;flex:1 1 auto}.lg{flex:none}
+.xp{display:none!important;gap:22px;align-items:center;background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--hi);border-radius:8px;padding:12px 22px;flex:none}
+.xq{margin:0;flex:none;max-width:560px;font-size:30px;font-weight:700;color:var(--hi);line-height:1.2}.x3{margin:0;font-size:19px;line-height:1.35;color:var(--tx)}.x3 b{color:var(--acc)}.x3:empty{display:none}
+.xh{font-size:20px;font-weight:700;color:var(--hi);line-height:1.2}
+.xb{display:flex;align-items:center;gap:36px;width:100%}.x1{margin:0;font-size:22px;line-height:1.35;font-weight:500}.x2{margin:0;font-size:18px;line-height:1.35;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.x1 b,.x2 b{font-weight:700}.x2:empty{display:none}
+.chips{display:grid;grid-template-columns:repeat(3,auto);gap:8px 10px}
+.chip{background:var(--bg3);border-radius:6px;padding:6px 12px;font-size:16px;color:var(--tx2);white-space:nowrap;border-left:3px solid var(--flat)}
+.chip b{font-family:Outfit,system-ui,sans-serif;font-size:18px;color:var(--tx);margin-left:6px}.chip.up{border-left-color:var(--up)}.chip.dn{border-left-color:var(--dn)}
+.x1{flex:1 1 auto}.x2,.x3,.chips{display:none!important}
+.chain{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.ck{display:flex;flex-direction:column;background:var(--bg3);border-radius:8px;padding:8px 16px;border-left:4px solid var(--flat)}
+.ck.up{border-left-color:var(--up)}.ck.dn{border-left-color:var(--dn)}
+.ck small{font-size:16px;color:var(--tx3);font-weight:600}.ck b{font-family:Outfit,system-ui,sans-serif;font-size:30px;font-weight:700;line-height:1.15}
+.ck.up b{color:var(--up)}.ck.dn b{color:var(--dn)}.arw{font-size:34px;color:var(--tx3)}
+.why{display:none;font-size:17px;color:var(--tx2);line-height:1.35;border-top:1px solid var(--bd);padding-top:9px}.why b{color:var(--hi);font-weight:600}
+.mixw{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+.mixl{display:flex;flex-direction:column;gap:6px}
+.mr{display:grid;grid-template-columns:140px minmax(0,1fr) 64px 52px;gap:12px;align-items:center;font-size:18px}
+.mr .bb{height:20px;background:var(--bg);border-radius:4px;overflow:hidden}.mr .bb i{display:block;height:100%;border-radius:4px}
+.mr .g{font-family:Outfit,system-ui,sans-serif;font-weight:700;text-align:right}.mr .pc{font-family:Outfit,system-ui,sans-serif;color:var(--tx3);text-align:right;font-size:17px}
+.co2b{background:var(--bg3);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.cn{font-size:60px;font-weight:700;line-height:1;color:var(--dn)}.cu{font-size:18px;color:var(--tx2)}.cl{font-size:18px;color:var(--tx2);line-height:1.35;margin-top:6px}.cl b{color:var(--tx)}
+.g3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:14px;flex:1 1 0;min-height:0}.wide{grid-column:1 / -1}
+.pg.on{animation:pgIn .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+svg .gr{transform-box:fill-box;transform-origin:50% 100%;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+svg .fi{animation:fadeIn 1.2s ease both}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+.mr .bb i{transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.tick{height:48px;margin:4px -44px 0;border-radius:0;border-width:1px 0;background:#0d141c;overflow:hidden;position:relative;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;flex:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;white-space:nowrap;animation:tick 90s linear infinite}
+.tk span{display:inline-flex;align-items:baseline;gap:10px;padding:0 30px;font-size:20px;color:var(--tx2);border-right:1px solid var(--bd2)}
+.tk .tg{font-style:normal;font-family:Outfit,system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--acc);border:1px solid rgba(20,211,169,.45);border-radius:4px;padding:1px 6px;margin-right:4px;align-self:center}
+.tk b{font-family:Outfit,system-ui,sans-serif;font-size:22px;color:var(--tx)}.tk .u{color:var(--up)}.tk .d{color:var(--dn)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hl{display:flex;align-items:baseline;gap:22px;flex:none;padding:2px 4px}
+.hk{font-size:18px;font-weight:700;color:#0a0e13;background:var(--hi);border-radius:5px;padding:4px 10px;flex:none;transform:translateY(-6px)}
+.ht{font-size:34px;font-weight:700;line-height:1.15;flex:1 1 auto}.hs{font-size:16px;color:var(--tx3);flex:none}
+.g4{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:14px;flex:1 1 0;min-height:0}
+.keys{justify-content:space-around;gap:12px}
+.ky{display:flex;gap:18px;align-items:flex-start}.ky .n{font-family:Outfit,system-ui,sans-serif;font-size:44px;font-weight:700;color:var(--hi);line-height:1;width:44px;flex:none}
+.ky b{display:block;font-size:24px;line-height:1.2}.ky span{display:block;font-size:18px;color:var(--tx2);line-height:1.35;margin-top:4px}
+.g5{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;flex:1 1 0;min-height:0}
+.sto{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px;min-height:0}
+.sc{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:16px;align-items:center;min-height:0;position:relative;overflow:hidden}
+.sc .k{font-family:Outfit,system-ui,sans-serif;font-size:15px;letter-spacing:.06em;color:#7DD3FC;font-weight:700}
+.sc .bg{font-family:Outfit,system-ui,sans-serif;font-size:58px;font-weight:700;line-height:1.05;margin:4px 0}
+.sc .bg small{font-size:20px;color:var(--tx3);font-weight:500;margin-left:6px}
+.sc .bg2{font-family:Outfit,system-ui,sans-serif;font-size:40px}
+.sc .tx{font-size:19px;color:var(--tx2);line-height:1.3}
+.sc svg{width:210px;height:110px}
+.fx-top{flex:none;display:flex;flex-direction:column;gap:10px}
+.fx-spot{font-size:28px;font-weight:500;line-height:1.2;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:12px 22px}.fx-spot b{font-family:Outfit,system-ui,sans-serif}
+.fx-hd,.fr{display:grid;grid-template-columns:270px minmax(0,1fr) 230px 330px;gap:22px;align-items:center}
+.fx-hd{font-family:Outfit,system-ui,sans-serif;font-size:15px;font-weight:500;color:var(--tx3);padding:0 22px;text-transform:uppercase;letter-spacing:.06em}
+.fx{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px;flex:1 1 0;min-height:0}
+.fr{background:var(--bg2);border-left:4px solid var(--bd2);border:1px solid var(--bd);border-radius:8px;padding:12px 22px;min-height:0}
+.fr .nm{font-size:21px;font-weight:600;line-height:1.1;text-transform:uppercase;letter-spacing:.05em;color:#E6EDF7}.fr .vs{font-family:Outfit,system-ui,sans-serif;font-size:34px;font-weight:700;margin-top:6px;line-height:1}
+.fr .vs small{display:block;font-family:Outfit,sans-serif;font-size:16px;color:var(--tx3);font-weight:500;margin-top:6px}
+.fr .ch{position:relative;height:100%;min-height:0}.fr .ch svg{position:absolute;inset:0;width:100%;height:100%}
+.fr .ef{font-family:Outfit,system-ui,sans-serif;font-size:52px;font-weight:700;line-height:1;text-align:center}
+.fr .ef small{display:block;font-family:Outfit,sans-serif;font-size:16px;color:var(--tx3);font-weight:500;margin-top:8px}
+.fr .av{font-size:22px;line-height:1.3;color:var(--tx)}.fr .av b{font-size:24px}
+.fr .av span{display:block;font-size:17px;color:var(--tx2);margin-top:4px}
+.geo{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gi{background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--flat);border-radius:8px;padding:10px 16px;display:flex;gap:14px;align-items:center}
+.gi.up{border-left-color:var(--up)}.gi.dn{border-left-color:var(--dn)}
+.gi .ga{font-size:34px;font-weight:700;color:var(--tx3);flex:none;width:30px;text-align:center}.gi.up .ga{color:var(--up)}.gi.dn .ga{color:var(--dn)}
+.gi b{display:block;font-size:17px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}.gi span{display:block;font-size:16px;color:var(--tx2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;flex:1 1 0;min-height:0}
+.ct{text-transform:uppercase;letter-spacing:.05em;font-size:21px!important;font-weight:600!important;color:#E6EDF7}
+.cs{font-size:16px!important;color:var(--tx3)!important}
+.card>.lg{justify-content:center;flex-wrap:wrap;gap:6px 22px;font-family:Outfit,system-ui,sans-serif;font-size:15px;color:var(--tx2);margin-top:2px}
+.fx-hd span,.nm,.sc .k{letter-spacing:.04em}
+.foot{display:flex;justify-content:space-between;font-size:15px;color:var(--tx3);height:18px}
+.err{position:absolute;inset:0;display:none;place-items:center;font-size:28px;color:var(--tx2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.now{display:flex;align-items:flex-end;gap:26px;font-family:Outfit,system-ui,sans-serif;flex:none}.now>div{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05}
+.now .k{font-size:14px;color:var(--tx3);letter-spacing:.06em;text-transform:uppercase;font-family:Outfit,sans-serif}.now .nv{font-size:44px;font-weight:700;color:#FFFD82}.now .nx{font-size:28px;font-weight:700}
+.now .flip{animation:flip .7s cubic-bezier(.3,.6,.2,1)}@keyframes flip{0%{transform:translateY(-60%);opacity:0}100%{transform:none;opacity:1}}
+.t{height:172px;padding:14px 20px 12px;gap:2px;justify-content:space-between}
+.t .nm{font-size:21px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t.up .nm,.t.dn .nm{color:var(--tx2)}
+.t .v{font-size:58px;line-height:1}.t .v small{font-size:20px}
+.t .ch{font-size:20px;color:var(--tx2);letter-spacing:0;overflow:hidden;text-overflow:ellipsis}.t .ch b{font-weight:700}
+.t .ft{font-size:18px;color:var(--tx3);overflow:hidden;text-overflow:ellipsis}.t .ft b{color:var(--tx2)}
+.cty{transition:fill .9s ease}.mid.eu{grid-template-columns:1fr}
+.eug{flex:1 1 0;min-height:0;display:grid;grid-template-columns:560px 1fr;gap:28px}.eug .fig{min-height:0}
+.eul{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:0 6px 0 4px}
+.eul .big{display:flex;align-items:baseline;gap:12px;font-family:Outfit,system-ui,sans-serif}.eul .big b{font-size:120px;line-height:.9}.eul .big span{font-size:24px;color:var(--tx3);font-family:Outfit,sans-serif}
+.eul .ring{display:flex;align-items:center;gap:24px}.eul .ring svg{flex:none}.eul .vs{font-size:23px;line-height:1.4;color:var(--tx2)}.eul .vs .vb{font-size:32px;color:var(--tx);font-weight:600}.eul .vs .k{display:block;font-size:18px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em}.eul .vs b{color:var(--tx)}
+.eul .k4{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}.eul .k4 div{display:flex;flex-direction:column}.eul .k4 b{font:700 38px Outfit,system-ui,sans-serif}.eul .k4 span{font-size:19px;color:var(--tx3)}
+.eul .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px}.eul .bar i{display:block;height:100%}
+.eul .mx{display:grid;grid-template-columns:auto 1fr auto;gap:8px 14px;align-items:center;font-size:21px;color:var(--tx2)}.eul .mx i{width:14px;height:14px;border-radius:3px;display:block}.eul .mx b{font:700 21px Outfit,system-ui,sans-serif;color:var(--tx);text-align:right}
+
+/* ---------- final TV layer: modern type, rounder cards, KPI tiles, weather ---------- */
+:root{--bg:#080C11;--bg2:#0E141C;--card:#0F1620;--tile:#121A25;--bd:#1B2735;--bd2:#24344A;--tx:#F5F8FC;--tx2:#B4C4D6;--tx3:#7C91A8}
+html,body{background:radial-gradient(1500px 800px at 12% -15%,#102031 0%,var(--bg) 55%)}
+body{font-feature-settings:"tnum" 1,"lnum" 1}
+svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-serif;font-feature-settings:"tnum" 1}
+.ttl{font-size:40px;font-weight:600;letter-spacing:-.015em}.sub{font-size:20px;color:var(--tx3)}
+.time{font-size:66px;font-weight:600;letter-spacing:-.02em}.upd{font-size:17px}
+.dots i{background:#26354A}.dots{font-size:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px 24px 14px;gap:10px}
+.ct{text-transform:none!important;letter-spacing:-.005em!important;font-size:23px!important;font-weight:600!important;color:var(--tx)!important}
+.cs{font-size:17px!important;color:var(--tx3)!important}
+.card>.lg{font-family:Outfit,system-ui,sans-serif!important;font-size:17px!important;color:var(--tx2);gap:8px 26px!important}
+.src{border-radius:999px;font-size:14px;padding:3px 12px}
+.tiles{gap:16px}
+.t{height:184px;background:linear-gradient(180deg,#141E2A 0%,#101822 100%);border:1px solid var(--bd)!important;border-radius:18px;padding:16px 22px 0;position:relative;overflow:hidden;display:block}
+.t .th{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.t .nm{font-size:20px!important;font-weight:500!important;color:var(--tx2)!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t .sec{font-size:17px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:55%}.t .sec b{color:var(--tx);font-weight:600}
+.t .tv{display:flex;align-items:baseline;gap:10px;margin-top:6px;white-space:nowrap}
+.t .v{font-size:60px!important;font-weight:600!important;letter-spacing:-.03em;line-height:1!important}
+.t .un{font-size:20px;color:var(--tx3);font-weight:500}
+.t .tc{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:18px;color:var(--tx3);white-space:nowrap;overflow:hidden}
+.t .tc b{color:var(--tx2);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:600;padding:3px 12px;border-radius:999px;background:rgba(124,145,168,.16);color:var(--tx2);flex:none}
+.pill.u{background:rgba(237,105,101,.17);color:#FF8D89}.pill.d{background:rgba(20,211,169,.15);color:#37E6BF}
+.t .sp{position:absolute;left:0;right:0;bottom:0;width:100%;height:42px;margin:0;display:block}
+.tick{height:52px;background:#0C121A;border:1px solid var(--bd);border-radius:14px}
+.tk span{font-size:20px;color:var(--tx2);padding:0 28px;gap:10px;border-right:1px solid var(--bd)}
+.tk b{font-weight:600;font-size:22px;color:var(--tx)}
+.tk .tg{font-size:13px;font-weight:600;letter-spacing:.08em;border-radius:999px;padding:3px 10px;background:rgba(20,211,169,.08)}
+.foot{font-size:15px}
+.now .nv{font-weight:600;font-size:48px;letter-spacing:-.02em}.now .nx{font-weight:600;font-size:30px}.now .k{font-size:15px}
+.col{display:flex;flex-direction:column;gap:16px;min-height:0}.col>.card:last-child{flex:1 1 0;min-height:0}
+.wx{flex:none;gap:12px}
+.wxb{display:flex;flex-direction:column;gap:14px}
+.wxn{display:flex;align-items:center;gap:16px}.wxn svg{width:82px;height:82px;flex:none}
+.wxt{font-size:62px;font-weight:600;line-height:1;letter-spacing:-.03em}.wxc{font-size:20px;color:var(--tx2);margin-top:4px}
+.wxm{margin-left:auto;text-align:right;font-size:18px;color:var(--tx3);line-height:1.5}.wxm b{color:var(--tx);font-weight:600}
+.wxrh{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;color:var(--tx3);margin-bottom:8px}.wxrh b{font-size:19px;color:var(--tx);font-weight:600}
+.wxbar{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;height:16px}.wxbar i{border-radius:6px;display:block}
+.wxlab{display:grid;grid-template-columns:repeat(4,1fr);font-size:15px;color:var(--tx3);margin-top:6px}
+.wxh{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;border-top:1px solid var(--bd);padding-top:12px}
+.wxh div{display:flex;align-items:center;gap:6px;font-size:17px;color:var(--tx3)}.wxh svg{width:34px;height:34px;flex:none}.wxh b{color:var(--tx);font-weight:600;font-size:19px}
+.wxe{font-size:18px;color:var(--tx3);padding:20px 0}
+
+/* ---------- round 2 ---------- */
+.mid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.t{height:150px;padding:16px 22px}
+.t .tb{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:12px}
+.t .tv{margin-top:0}
+.tcmp{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;min-width:0}
+.tcmp .pill{font-size:25px;padding:6px 16px}
+.cmp{font-size:17px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}.cmp b{color:var(--tx2)}
+.cmp.tx{font-size:19px;color:var(--tx2);white-space:normal;line-height:1.3;max-width:230px}
+.hw{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 10px;background:rgba(14,21,30,.8);border:1px solid var(--bd);border-radius:18px}
+.hw svg{width:44px;height:44px;flex:none}.hwt{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.hwl{font-size:16px;color:var(--tx3)}.hwr{display:flex;align-items:center;gap:10px;font-size:17px;margin-top:5px;white-space:nowrap}
+.hwb{display:grid;grid-template-columns:repeat(4,22px);gap:3px}.hwb i{height:8px;border-radius:4px;display:block}.hwr b{font-weight:600;color:var(--tx2)}.hwr b.rn{color:#8CC4FF}
+.foot #upd{color:var(--tx3)}
+.wk{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-around;min-height:0;padding:4px 0}
+.wr{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:12px}
+.wl b{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600}.wl b i{width:12px;height:12px;border-radius:50%;flex:none}
+.wl span{display:block;font-size:16px;color:var(--tx3);margin:2px 0 0 22px}
+.wb{position:relative;height:30px}.wb::before{content:'';position:absolute;left:50%;top:-8px;bottom:-8px;width:2px;background:#2C3D53}
+.wb span{position:absolute;top:3px;height:24px;border-radius:6px;background:#5B6E86}.wb span.u{background:#ED6965}.wb span.d{background:#14D3A9}
+.wb em{position:absolute;top:1px;font-style:normal;font-size:21px;font-weight:600;color:var(--tx2);white-space:nowrap}.wb em.u{color:#FF8D89}.wb em.d{color:#37E6BF}
+.mid.mwhy{flex:1 1 0}
+.eqn{display:flex;align-items:center;gap:14px;margin:8px 0 6px}
+.eqn .q{display:flex;flex-direction:column;background:#141D28;border:1px solid var(--bd);border-radius:14px;padding:10px 18px;min-width:0}
+.eqn .q small{font-size:16px;color:var(--tx3)}.eqn .q b{font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.eqn .q.u b{color:#FF8D89}.eqn .q.d b{color:#37E6BF}.eqn .q.s{background:#F5F8FC;border-color:#F5F8FC}.eqn .q.s small{color:#4A5A6E}.eqn .q.s b{color:#080C11}
+.eqn .op{font-size:34px;color:var(--tx3);font-weight:300}
+.drv{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-around;min-height:0}
+.dr{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:18px}
+.dl b{display:block;font-size:24px;font-weight:600}.dl span{display:block;font-size:17px;color:var(--tx3);margin-top:2px}
+.db{display:grid;grid-template-columns:1fr 1fr;height:44px}
+.db>div{display:flex;align-items:center;gap:12px}.db .dn{justify-content:flex-end;padding-right:0}.db .dp{border-left:2px solid #2C3D53}
+.db i{display:block;height:36px;border-radius:8px}.db .dn i{border-radius:8px 0 0 8px}.db .dp i{border-radius:0 8px 8px 0}
+.db i.u{background:#ED6965}.db i.d{background:#14D3A9}.db i.o{background:#5B6E86}
+.db em{font-style:normal;font-size:26px;font-weight:600;white-space:nowrap}.db em.u{color:#FF8D89}.db em.d{color:#37E6BF}.db em.o{color:var(--tx2)}
+.nd{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-around;min-height:0}
+.ndr{display:grid;grid-template-columns:1fr 1.3fr 1.1fr 1.2fr;align-items:center;gap:10px;font-size:21px;color:var(--tx2);padding:6px 0;border-bottom:1px solid rgba(28,40,54,.8)}
+.ndr:last-child{border-bottom:none}.ndr.ndh{font-size:16px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em}
+.ndr .ndd{color:var(--tx);font-weight:600}.ndr .u{color:#FF8D89}.ndr .d{color:#37E6BF}.ndr .pill{font-size:19px}
+.mk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px;flex:1 1 0;min-height:0}
+.mc{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px 20px 10px;display:flex;flex-direction:column;min-height:0}
+.mh{display:flex;flex-direction:column}.mn{font-size:24px;font-weight:600}.ms{font-size:16px;color:var(--tx3)}
+.mv{display:flex;align-items:baseline;gap:10px;margin-top:8px;flex-wrap:wrap}.mv .v{font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1}.mv .un{font-size:18px;color:var(--tx3)}
+.mv .pill{margin-left:auto;font-size:20px;align-self:center}.mk7{width:100%;text-align:right;font-size:15px;color:var(--tx3);margin-top:-4px}
+.mf{position:relative;flex:1 1 0;min-height:0;margin-top:4px}.mf>svg{position:absolute;inset:0;width:100%;height:100%}
+.mid.eu>.card{position:relative;overflow:hidden}
+.mid.eu .eug{display:flex;flex:1 1 0;min-height:0}
+.mid.eu .eug .fig{position:absolute;inset:0;z-index:0}
+.mid.eu>.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:760px;background:linear-gradient(90deg,var(--card) 74%,rgba(15,22,32,0));z-index:1;pointer-events:none}
+.mid.eu .ch-hd,.mid.eu .eul,.mid.eu>.card>.lg{position:relative;z-index:2}
+.mid.eu .eul{width:600px;flex:none;transition:opacity .45s ease}.mid.eu .eul.fade{opacity:0}
+.mid.eu>.card>.lg{align-self:center;background:rgba(8,12,17,.72);padding:6px 18px;border-radius:999px;margin-left:600px}
+.mid.eu #eu-h{text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.mt{display:inline-flex;background:#141D28;border:1px solid var(--bd);border-radius:999px;padding:3px;margin-bottom:10px}
+.mt span{font-size:17px;font-weight:600;color:var(--tx3);padding:4px 16px;border-radius:999px;transition:all .5s ease}.mt span.on{background:#F5F8FC;color:#080C11}
+#c-eu .cty{transition:fill .45s linear}#c-eu.morph .cty{transition:fill 1.4s ease}
+.eul .nbh{font-size:16px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em}
+.eul .nb{display:grid;grid-template-columns:150px 1fr 80px;gap:10px 12px;align-items:center;font-size:20px;color:var(--tx2)}
+.eul .nb i{display:block;height:16px;border-radius:5px;transition:width .45s ease}.eul .nb b{text-align:right;color:var(--tx);font-weight:600}.eul .nb .fra{color:var(--tx);font-weight:700}
+.eul .vs b.u{color:#FF8D89}.eul .vs b.d{color:#37E6BF}
+.t{height:156px}.t .tb.col{flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}.t .tb.col .tcmp{align-items:flex-start;text-align:left}
+.t .tb.col .cmp.tx{max-width:none;white-space:nowrap;font-size:19px}
+.cre{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-around;min-height:0;gap:8px}
+.cr{padding:6px 0 10px;border-bottom:1px solid rgba(28,40,54,.9)}.cr:last-child{border-bottom:none}
+.crh{display:flex;justify-content:space-between;align-items:baseline}.crn{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:600}.crn i{width:12px;height:12px;border-radius:50%}
+.crd{font-size:17px;color:var(--tx3)}
+.crv{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}.crv .v{font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1}.crv .un{font-size:18px;color:var(--tx3)}
+.crv .pill{margin-left:auto;font-size:20px;align-self:center}.crp{font-size:17px;color:var(--tx3);align-self:center}
+.crb{height:10px;border-radius:5px;background:#1C2836;overflow:hidden}.crb span{display:block;height:100%;border-radius:5px}
+.crl{font-size:19px;color:var(--tx3);margin-top:2px}.crl b{color:var(--tx);font-weight:600}
+.ol{display:flex;align-items:center;gap:18px;margin:2px 0 4px;background:#141D28;border:1px solid var(--bd);border-radius:14px;padding:10px 16px}.ol svg{width:150px;height:84px;flex:none}
+.olc{display:flex;flex-direction:column;gap:4px}.olc .k{font-size:16px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em}
+.olc b{font-size:30px;font-weight:600;line-height:1.1;letter-spacing:-.02em}.olc b.u{color:#FF8D89}.olc b.d{color:#37E6BF}.olk{font-size:17px;color:var(--tx3)}
+.olf{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-around;min-height:0;margin-top:6px}
+.of{display:flex;align-items:center;gap:18px;padding:8px 0;border-top:1px solid rgba(28,40,54,.9)}.of:first-child{border-top:none}
+.oa{font-style:normal;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1;flex:none;background:rgba(124,145,168,.16);color:var(--tx2)}
+.oa.u{background:rgba(237,105,101,.18);color:#FF8D89}.oa.d{background:rgba(20,211,169,.16);color:#37E6BF}
+.of b{display:block;font-size:24px;font-weight:600}.of span{display:block;font-size:20px;color:var(--tx2);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cr{display:flex;gap:20px;align-items:center}
+.cri{width:92px;height:92px;flex:none;border-radius:50%;background:#141D28;border:1px solid var(--bd2);display:grid;place-items:center}.cri svg{width:52px;height:52px}
+.crm{flex:1 1 auto;min-width:0}
+.crpic{display:flex;align-items:center;gap:6px;margin-top:2px}.crpic .pic{width:30px;height:30px;flex:none}.crs{margin-left:12px;font-size:19px;color:var(--tx3);white-space:nowrap}.crs b{color:var(--tx);font-size:22px;font-weight:600}
+.crv{margin:4px 0 6px}.crv .v{font-size:44px}
+.mid>.card>.pw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 2px}
+.pwk{background:#141D28;border:1px solid var(--bd);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column}
+.pwk span{font-size:16px;color:var(--tx3)}.pwk b{font-size:28px;font-weight:600;color:var(--tx2)}
+.pwk.u{background:rgba(237,105,101,.12);border-color:rgba(237,105,101,.45)}.pwk.u b{color:#FF8D89}.pwk.d{background:rgba(20,211,169,.1);border-color:rgba(20,211,169,.4)}.pwk.d b{color:#37E6BF}
+.gx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{display:flex;align-items:center;gap:12px;background:#141D28;border:1px solid var(--bd);border-radius:14px;padding:8px 12px;min-width:0}
+.gc i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none;background:rgba(124,145,168,.16);color:var(--tx2)}
+.gc.u i{background:rgba(237,105,101,.18);color:#FF8D89}.gc.d i{background:rgba(20,211,169,.16);color:#37E6BF}
+.gc b{display:block;font-size:19px;font-weight:600}.gc span{display:block;font-size:16px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gc div{min-width:0}
+.tick.bfm{display:flex;height:58px;padding:0;overflow:hidden;background:#0C121A;-webkit-mask-image:none;mask-image:none;border-radius:12px}
+.tkl{flex:none;display:flex;align-items:center;gap:12px;background:#C8302C;padding:0 18px;z-index:1;box-shadow:12px 0 18px rgba(8,12,17,.9)}
+.tkl b{font-size:20px;font-weight:700;letter-spacing:.06em;color:#fff}.tkl span{font-size:20px;font-weight:600;color:#fff;background:rgba(0,0,0,.25);padding:2px 10px;border-radius:6px}
+.tkw{position:relative;flex:1 1 auto;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tk span.nwi{color:var(--tx);font-size:20px;font-weight:500}.tk span.nwi i{font-weight:400}
+.tk .tg.nw{font-weight:700;letter-spacing:.06em}
+.pwk.pw1{grid-column:1 / -1;flex-direction:row;align-items:baseline;gap:18px;flex-wrap:wrap}.pwk.pw1 .olk{margin-left:auto}
+.olf[hidden],.gx[hidden],.pw[hidden],.fig[hidden]{display:none!important}
+.pw .vd{grid-column:1 / -1;display:flex;align-items:center;gap:20px;border-radius:18px;padding:16px 22px;background:#18222F;border:1px solid #2C3D53}
+.vd>i{font-style:normal;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:40px;font-weight:700;flex:none;background:#26364A;color:#E6EDF7}
+.vd.u{background:linear-gradient(90deg,rgba(237,105,101,.22),rgba(237,105,101,.06));border-color:rgba(237,105,101,.5)}.vd.u>i{background:#ED6965;color:#fff}
+.vd.d{background:linear-gradient(90deg,rgba(20,211,169,.2),rgba(20,211,169,.05));border-color:rgba(20,211,169,.45)}.vd.d>i{background:#14D3A9;color:#080C11}
+.vdt{display:flex;flex-direction:column;min-width:0}.vdt span{font-size:17px;color:var(--tx2)}.vdt b{font-size:50px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.vd.u .vdt b{color:#FF8D89}.vd.d .vdt b{color:#37E6BF}
+.vdb{margin-left:auto;width:210px;flex:none}.vdr{display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:8px}.vdr .u{color:#FF8D89}.vdr .d{color:#37E6BF}
+.vdbar{display:flex;gap:4px;height:14px}.vdbar em{display:block;border-radius:7px}.vdbar .u{background:#ED6965}.vdbar .d{background:#14D3A9}
+.sub{display:flex;align-items:center;gap:6px}.sub .dots{margin-left:16px;gap:7px}.sub .dots i{width:9px;height:6px}.sub .dots i.on{width:26px}.sub #pgname{display:none}
+.hd{height:76px}
+.hw{gap:16px;padding:8px 18px 8px 12px;height:72px;box-sizing:border-box}
+.hw1{display:flex;align-items:center;gap:8px}.hw1 svg{width:44px;height:44px}
+.hw2{display:flex;flex-direction:column;gap:4px;min-width:0}.hw2 .hwl{font-size:16px;color:var(--tx2);white-space:nowrap}.hw2 .hwr{margin-top:0}
+.hw3{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:1px solid var(--bd2)}
+.hwp{display:flex;gap:14px}.hwp span{display:flex;align-items:center;gap:4px;font-size:15px;color:var(--tx3)}.hwp em{font-style:normal}.hwp svg{width:22px;height:22px}.hwp b{font-size:17px;color:var(--tx);font-weight:600}.hwp .pst{opacity:.4}
+.hwf{font-size:16px;color:var(--tx2);white-space:nowrap}.hwf b{font-weight:600;color:var(--tx)}.hwf b.u{color:#FF8D89}.hwf b.d{color:#37E6BF}.hwf span{color:var(--tx3)}
+.eul .nb{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.eul .nr{display:grid;grid-template-columns:170px 1fr 74px 56px;gap:12px;align-items:center;font-size:20px;color:var(--tx2);padding:5px 10px;border-radius:10px}
+.eul .nr i{display:block;height:14px;border-radius:5px;transition:width .45s ease}.eul .nr b{text-align:right;color:var(--tx);font-weight:600}
+.eul .nr em{font-style:normal;font-size:16px;text-align:right;color:var(--tx3)}.eul .nr em.u{color:#FF8D89}.eul .nr em.d{color:#37E6BF}
+.eul .nr.me{background:#F5F8FC;color:#080C11;font-size:24px;font-weight:700;padding:9px 10px}.eul .nr.me b{color:#080C11;font-size:26px;font-weight:700}.eul .nr.me em{color:#4A5A6E;font-weight:600}
+.eul .nr.me i{height:20px;box-shadow:0 0 0 2px #080C11}
+.xbr{display:flex;flex-direction:column;justify-content:space-around;gap:4px;flex:1.4 1 0;min-height:0}
+.xr{display:grid;grid-template-columns:190px 1fr 90px;align-items:center;gap:12px}.xn{font-size:21px;font-weight:600}
+.xb{position:relative;height:26px}.xb::before{content:'';position:absolute;left:50%;top:-6px;bottom:-6px;width:2px;background:#2C3D53}
+.xb i{position:absolute;top:2px;height:22px;border-radius:6px}.xb i.d{background:#14D3A9}.xb i.u{background:#ED6965}
+.xr b{font-size:22px;font-weight:600;text-align:right;color:var(--tx2)}.xr b.d{color:#37E6BF}.xr b.u{color:#FF8D89}
+.fig.xbf{flex:1 1 0}
+.pps{display:flex;align-items:center;gap:22px;border-radius:16px;padding:12px 20px;background:#18222F;border:1px solid #2C3D53;margin:2px 0 8px}
+.pps.u{background:linear-gradient(90deg,rgba(237,105,101,.22),rgba(237,105,101,.06));border-color:rgba(237,105,101,.5)}
+.pps .pt{display:flex;flex-direction:column;min-width:0}.pps .pt span{font-size:16px;color:var(--tx3)}.pps .pt b{font-size:32px;font-weight:700;line-height:1.25}.pps.u .pt b{color:#FF8D89}.pps .pt em{font-style:normal;font-size:16px;color:var(--tx2)}
+.ppr{margin-left:auto;flex:none}.ppg{display:grid;grid-template-columns:repeat(11,17px);gap:5px}.ppg i{width:17px;height:17px;border-radius:5px;background:#26364A}.ppg i.on{background:#ED6965}
+.ppn{font-size:16px;color:var(--tx2);text-align:right;margin-top:8px}.nuh{font-size:21px;color:var(--tx2);margin:6px 0 0;line-height:1.3}.nuh b{color:var(--tx);font-weight:700}.ppn b{color:var(--tx);font-size:20px}
+.xbc{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:18px;color:var(--tx2);margin:4px 0 2px}.xbc em{font-style:normal;color:var(--tx3);font-size:17px;text-transform:uppercase;letter-spacing:.05em}
+.xbc span{color:var(--tx2);white-space:nowrap}.xbc b{font-weight:600;color:var(--tx2)}.xbc .d b{color:#37E6BF}.xbc .u b{color:#FF8D89}
+.vdt b{line-height:1.24;white-space:nowrap}.vdt span{margin-bottom:2px}
+.mid.eu .eul{margin-left:110px}.mid.eu>.card::before{width:880px;background:linear-gradient(90deg,var(--card) 78%,rgba(15,22,32,0))}.mid.eu>.card>.lg{margin-left:710px}
+.wi{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(157,178,200,.10);border:1.5px solid rgba(157,178,200,.35)}
+.wi.u{background:rgba(237,105,101,.14);border-color:rgba(237,105,101,.5)}.wi.d{background:rgba(20,211,169,.12);border-color:rgba(20,211,169,.45)}
+.it .vv{font-size:32px;font-weight:700}.it .vv.u{color:#FF8D89}.it .vv.d{color:#37E6BF}.it .vv.o{color:var(--tx2)}.it .br{grid-column:2/4;height:8px;border-radius:4px;opacity:.85}
+.nd.dcs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;flex:1 1 0;min-height:0;margin-top:8px}
+.dc{border-radius:16px;background:#141D28;border:1px solid #223246;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:14px 4px;text-align:center}
+.dc.u{background:linear-gradient(180deg,rgba(237,105,101,.16),#141D28 55%);border-color:rgba(237,105,101,.45)}.dc.d{background:linear-gradient(180deg,rgba(20,211,169,.14),#141D28 55%);border-color:rgba(20,211,169,.4)}
+.dc .dd b{display:block;font-size:24px;font-weight:700}.dc .dd span{display:block;font-size:30px;font-weight:300;color:var(--tx2)}
+.dc .dv{display:flex;flex-direction:column;align-items:center;gap:4px}.dc .dv i{font-style:normal;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(157,178,200,.12);color:#9DB2C8}
+.dc .dv.u i{background:#ED6965;color:#fff}.dc .dv.d i{background:#14D3A9;color:#06231C}.dc .dv span{font-size:18px;color:var(--tx2)}.dc .dv.u span{color:#FF8D89}.dc .dv.d span{color:#37E6BF}
+.dc .dm{display:flex;flex-direction:column;align-items:center;gap:2px}.dc .dm b{font-size:24px;font-weight:700;color:var(--tx2)}.dc .dm span{font-size:15px;color:var(--tx3)}.dc .dm.u b{color:#FF8D89}.dc .dm.d b{color:#37E6BF}
+.gz{position:relative;display:block;width:88%;height:10px;border-radius:5px;margin:10px 0 6px;background:linear-gradient(90deg,#ED6965,#2C3D53 42%,#2C3D53 58%,#14D3A9)}
+.gz i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #0B1118;transform:translate(-50%,-50%)}
+.dc{justify-content:space-evenly}.dc .dd span{font-size:34px}.dc .dv i{width:64px;height:64px;font-size:30px}.dc .dm b{font-size:27px}.dc .dm span{font-size:16px}
+.eqn.dialw{display:flex;align-items:center;justify-content:center;gap:34px;margin:6px 0 0}.dvd{display:flex;flex-direction:column;gap:4px}.dvd span{font-size:22px;color:var(--tx2)}
+.dvd b{font-size:104px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--tx)}.dvd b.u{color:#FF8D89}.dvd b.d{color:#37E6BF}.dvd em{font-style:normal;font-size:20px;color:var(--tx3)}
+.drv.fbs{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;align-items:stretch;flex:1 1 0;min-height:0;margin-top:14px}
+.fb{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:8px 4px}
+.fb .fi{position:relative;width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid #3A4A5E;background:rgba(58,74,94,.18)}
+.fb.u .fi{border-color:#ED6965;background:rgba(237,105,101,.16);box-shadow:0 0 28px rgba(237,105,101,.25)}.fb.d .fi{border-color:#14D3A9;background:rgba(20,211,169,.13);box-shadow:0 0 28px rgba(20,211,169,.22)}
+.fb .fa{position:absolute;top:-10px;right:-14px;padding:3px 10px;border-radius:16px;font-size:20px;letter-spacing:-.06em;background:#0B1118;border:2px solid currentColor}.fb.u .fa{color:#FF8D89}.fb.d .fa{color:#37E6BF}
+.fb>b{font-size:22px;font-weight:600;color:var(--tx);letter-spacing:-.01em}.fb.z>b{color:var(--tx3)}.fb>span{font-size:18px;line-height:1.25;color:var(--tx2)}.fb.u>span{color:#FF8D89}.fb.d>span{color:#37E6BF}.fb.z>span{color:var(--tx3)}
+.mid.mwhy.l3{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.l3>.card:first-child{display:grid;grid-template-columns:600px 1fr;grid-template-rows:auto 1fr;column-gap:20px}.l3>.card:first-child>.ch-hd{grid-column:1/3}
+.l3 .eqn.dialw{margin:0;gap:16px}.l3 .eqn.dialw svg{width:300px;height:168px}.l3 .dvd b{font-size:64px}.l3 .dvd span{font-size:17px}.l3 .dvd em{font-size:16px}
+.l3 .drv.fbs{margin-top:0}.l3 .fb{gap:6px;padding:0}.l3 .fb .fi{width:92px;height:92px}.l3 .fb .fi svg{width:42px;height:42px}.l3 .fb>b{font-size:19px}.l3 .fb>span{font-size:15px}
+.l3 .nd.dcs{gap:14px}.l3 .dc{flex-direction:row;flex-wrap:wrap;justify-content:space-around;align-content:space-evenly;padding:14px 10px}.l3 .dc .dd{width:100%}.l3 .dc .dd b{font-size:28px;display:inline}.l3 .dc .dd span{font-size:28px;display:inline;margin-left:8px}
+.l3 .dc .dv{width:100%;flex-direction:row;justify-content:center;gap:12px}.l3 .dc .dv i{width:58px;height:58px;font-size:27px}.l3 .dc .dv span{font-size:21px}.l3 .dc .dm{width:48%}.l3 .dc .dm b{font-size:25px}.l3 .dc .dm span{font-size:15px}.l3 .dc .gz{margin:6px 0 3px}
+.dr4{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}.dr4 span{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:21px;font-weight:600}.dr4 .u{color:#FF8D89}.dr4 .d{color:#37E6BF}.dr4 .z{color:var(--tx3);font-weight:400;font-size:18px}
+.l3 .dc{flex-direction:column;flex-wrap:nowrap;justify-content:space-evenly}.l3 .dr4{gap:16px;align-items:flex-start;width:auto}.l3 .dr4 span{flex-direction:row;gap:12px;font-size:24px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="stage">
+  <header class="hd">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="26" height="32" viewBox="0 0 26 32"><path d="M15 0 L2 18 H11 L8 32 L24 12 H14 Z" fill="#0a0e13"/></svg></div>
+      <div><div class="ttl" id="ttl">Combien coûte l’électricité aujourd’hui ?</div><div class="sub"><span translate="no">PowerKlock</span> · <span id="date">–</span><span class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><span id="pgname">Prix</span></span></div></div>
+    </div>
+    <div class="clk">
+      <div class="hw" id="wx"></div>
+      <div class="time mono" id="clock">--:--</div>
+    </div>
+  </header>
+  <div class="pg on" id="p1">
+  <div class="neg" id="neg" role="status"></div>
+  <section class="tiles" id="tiles"></section>
+  <section class="mid">
+    <div class="card">
+      <div class="ch-hd"><div><div class="ct">Prix au quart d'heure · France</div><div class="cs mono">Day-ahead, €/MWh · aujourd'hui et demain</div></div>
+        <div class="lg"><span><i style="width:26px;height:4px;background:var(--acc);border-radius:2px"></i>Prix</span><span><i style="width:26px;border-top:3px dashed #B8C9D9"></i>Moyenne du jour</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--dn)"></i>Min</span><span><i style="width:12px;height:12px;border-radius:50%;background:var(--up)"></i>Max</span><span><i style="width:26px;border-top:3px dashed var(--hi)"></i>Maintenant</span></div></div>
+      <div class="fig"><svg id="qh" role="img" aria-label="Prix day-ahead France au quart d'heure, aujourd'hui et demain"></svg></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="ch-hd"><div><div class="ct">Spot moyen par mois</div><div class="cs mono">Moyenne base, €/MWh · base de facturation</div></div><span class="src">ENTSO-E</span></div><div class="fig"><svg id="c-mo1" role="img" aria-label="Prix spot moyen France par mois, six derniers mois"></svg></div></div>
+    </div>
+  </section>
+  <section class="xp"><div class="xb"><p class="xq" id="xa-q"></p><p class="x1" id="xa-a"></p><p class="x2" id="xa-b"></p><p class="x3" id="xa-d"></p></div><div class="chips" id="xa-c"></div></section>
+  </div>
+  <div class="pg" id="p2">
+    <section class="tiles" id="t2"></section>
+    <section class="mid">
+<div class="card"><div class="ch-hd"><div><div class="ct">Production et consommation · aujourd’hui</div><div class="cs mono" id="c-pvc-sub">GW, heure par heure</div></div></div><div class="fig"><svg id="c-pvc" role="img" aria-label="Production française et consommation heure par heure aujourd’hui"></svg></div><div class="lg" id="lg-pvc"></div></div><div class="card"><div class="ch-hd"><div><div class="ct" id="xb-t">Tension de l’hiver</div><div class="cs" id="xb-s">Jours de pointe PP (RTE) · production et conso heure par heure, 7 jours (ENTSO-E)</div></div></div><div class="pps" id="pps"></div><div class="nuh" id="nu-t"></div><div class="fig xbf"><svg id="c-xb" role="img" aria-label="Production par filière et consommation, sept derniers jours, heure par heure"></svg></div><div class="xbc" id="xbr"></div><div class="lg" id="tn-lg"></div></div>    </section>
+  </div>
+  <div class="pg" id="p3">
+    <section class="mid mwhy">
+<div class="card"><div class="ch-hd"><div><div class="ct" id="c-w-t">Pourquoi ce prix</div><div class="cs" id="c-w-s">Écart au prix d’un jour normal, en €/MWh · calcul PowerKlock</div></div></div><div class="eqn" id="eqn"></div><div class="drv" id="drv"></div><div class="lg"><span><i style="width:16px;height:16px;background:#ED6965;border-radius:4px"></i>Fait monter le prix</span><span><i style="width:16px;height:16px;background:#14D3A9;border-radius:4px"></i>Le fait baisser</span><span><i style="width:16px;height:16px;background:#5B6E86;border-radius:4px"></i>Autres facteurs</span></div></div><div class="card"><div class="ch-hd"><div><div class="ct" id="nd-t">Et les 7 prochains jours ?</div><div class="cs" id="nd-s">Température et vent face à la normale</div></div></div><div class="nd" id="nd"></div></div>
+    </section>
+  </div>
+  <div class="pg" id="p4">
+    <section class="tiles" id="t4"></section>
+    <section class="mid">
+<div class="card"><div class="ch-hd"><div><div class="ct" id="dy-t">La dynamique des prix à terme</div><div class="cs" id="dy-s">France base, €/MWh, 3 derniers mois</div></div></div><div class="fig"><svg id="c-dy" role="img" aria-label="Prix à terme France Cal 27, 28 et 29 sur trois mois"></svg></div><div class="lg" id="lg-dy"></div></div><div class="card"><div class="ch-hd"><div><div class="ct" id="ol-t">Les 2 prochaines semaines</div><div class="cs">Ce qui poussera le prix de l’électricité · rouge : hausse · vert : baisse</div></div></div><div class="pw" id="pw"></div><div class="fig hm"><svg id="c-hm" role="img" aria-label="Calendrier des facteurs de prix sur trois semaines : froid, vent, nucléaire"></svg></div><div class="gx" id="gx"></div><div class="olf" id="olf" hidden></div></div>
+    </section>
+  </div>
+  <div class="pg" id="p5">
+    <section class="tiles" id="t5"></section>
+    <section class="mid">
+<div class="card"><div class="ch-hd"><div><div class="ct" id="c-cap-t">Prix capturé</div><div class="cs mono" id="c-cap-sub">% du prix moyen du mois</div></div></div><div class="fig"><svg id="c-cap" role="img" aria-label="Prix capturé par l’éolien et le solaire en pourcentage du prix moyen, par mois"></svg></div><div class="lg" id="lg-cap"></div></div><div class="card"><div class="ch-hd"><div><div class="ct">Appels d’offres CRE</div><div class="cs" id="cre-s">Prix moyen des lauréats de la dernière période, €/MWh</div></div></div><div class="cre" id="cre"></div></div>    </section>
+  </div>
+  <div class="pg" id="p6">
+    <section class="mid eu">
+<div class="card"><div class="ch-hd"><div><div class="mt" id="eu-m"><span class="on">Prix</span><span>Carbone</span></div><div class="ct" id="eu-t">Prix spot de l’électricité</div><div class="cs" id="c-eu-sub"></div></div><div class="now" id="eu-h"></div></div><div class="eug"><div class="eul" id="eu-l"></div><div class="fig"><svg id="c-eu" role="img" aria-label="Carte de l’Europe : prix spot puis intensité carbone, heure par heure"></svg></div></div><div class="lg" id="lg-eu"></div></div>
+    </section>
+  </div>
+  <div class="tick" aria-label="Brèves et prix"><div class="tk" id="tk"></div></div>
+  <footer class="foot"><span>Sources : ENTSO-E, RTE, Energy-Charts, cotations à terme France, ICE/EEX, Commerg (GO), CRE, Open-Meteo (Météo-France), via <span translate="no">PowerKlock</span></span><span><span id="upd">Chargement…</span> · hausse en rouge, baisse en vert</span></footer>
+  <div class="prog" id="prog"></div>
+  <div class="err" id="err">Données indisponibles, nouvel essai dans 5 min</div>
+</div>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const nf = (v, d) => v == null ? '–' : v.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sg = (v, d) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
+  const tone = c => c == null || Math.abs(c) < 0.5 ? '' : c > 0 ? 'up' : 'dn';
+  const cls = c => ({ up: 'u', dn: 'd' })[tone(c)] || '';
+  const fmtD = (iso, o) => new Date(iso.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('fr-FR', Object.assign({ timeZone: 'UTC' }, o));
+  const last = p => p && p.length ? p[p.length - 1] : null;
+  const back = (p, n) => { const l = last(p); if (!l) return null; const t = new Date(l[0] + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - n); const k = t.toISOString().slice(0, 10); const r = p.filter(x => x[0] <= k); return r.length ? r[r.length - 1][1] : null; };
+  const pc = (a, b) => a != null && b ? (a / b - 1) * 100 : null;
+
+  // scale the 1920x1080 stage to the screen
+  const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080), st = $('stage');
+    st.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px,${(innerHeight - 1080 * s) / 2}px) scale(${s})`; };
+  addEventListener('resize', fit); fit();
+
+  const paris = () => { const p = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    return { h: +p.find(x => x.type === 'hour').value, m: +p.find(x => x.type === 'minute').value }; };
+  const tick = () => { const t = paris(); $('clock').textContent = String(t.h).padStart(2, '0') + ':' + String(t.m).padStart(2, '0'); if ($('tkc')) $('tkc').textContent = $('clock').textContent;
+    $('date').textContent = new Date().toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
+  tick(); setInterval(tick, 10000);
+
+  let SPK = 0;
+  const spark = (vals, t) => { const v = vals.filter(x => x != null); if (v.length < 2) return '';
+    const mn = Math.min(...v), mx = Math.max(...v), W = 240, H = 42, r = mx - mn || 1, id = 'spk' + (++SPK);
+    const P = v.map((x, i) => [(i / (v.length - 1) * W).toFixed(1), (H - 4 - (x - mn) / r * (H - 12)).toFixed(1)]), pts = P.map(q => q.join(',')).join(' ');
+    const c = t === 'up' ? '#ED6965' : t === 'dn' ? '#14D3A9' : '#5B8DB8';
+    return `<svg class="sp" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".32"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>`
+      + `<polygon points="0,${H} ${pts} ${W},${H}" fill="url(#${id})"/><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; };
+  const TL = { 'Électricité · spot': n => 'Spot ' + n.toLowerCase(), 'Électricité · à terme': n => n, 'Prix négatifs': () => 'Heures à prix négatif', 'Garanties d’origine': n => 'Garanties d’origine ' + n.replace('GO ', ''),
+    'Carbone': () => 'Intensité CO₂', 'Consommation': () => 'Consommation', 'Mix': () => 'Part bas carbone', 'Nucléaire': () => 'Production nucléaire', 'Effet sur le spot': n => 'Effet ' + n.charAt(0).toLowerCase() + n.slice(1) };
+  const tlab = o => o.lab || (/^M0 · /.test(o.cat || '') ? 'M0 ' + (o.nm || '').toLowerCase() + ' · ' + o.cat.slice(5) : o.cat === 'Appel d’offres CRE' ? 'AO CRE · ' + (o.nm || '').toLowerCase() : TL[o.cat] ? TL[o.cat](o.nm || '') : (o.cat + ' · ' + (o.nm || '')).length <= 28 ? o.cat + (o.nm ? ' · ' + o.nm : '') : (o.nm || o.cat));
+  // tiles read from across the room: one label, one big number, one comparison, one extra fact
+  const tile = o => { const f = /<span>([\s\S]*?)<\/span>/.exec(o.ft || ''), sec = f && !/^\s*\d+\s*(j|jours|mois)\s*$/.test(f[1]) && f[1].replace(/<[^>]+>/g, '').length <= 30 ? f[1] : '';
+    const m = /^\s*<b class="(u|d|)">([^<]*)<\/b>\s*([\s\S]*)$/.exec(o.ch || ''); let ch = `<span class="cmp tx">${o.ch || ''}</span>`;
+    if (m) { const v0 = m[2].trim(), ar = !m[1] ? '' : v0[0] === '+' ? '▲ ' : /^[−-]/.test(v0) ? '▼ ' : ''; ch = `<span class="pill ${m[1]}">${ar}${ar ? v0.replace(/^[+−-]\s?/, '') : v0}</span><span class="cmp">${m[3]}</span>`; }
+    return `<div class="t ${o.tn}"><div class="th"><span class="nm">${esc(tlab(o))}</span>${sec ? `<span class="sec">${sec}</span>` : ''}</div><div class="tb${m ? '' : ' col'}"><div class="tv"><span class="v">${o.v}</span><span class="un">${esc(o.u)}</span></div><div class="tcmp">${ch}</div></div></div>`; };
+  const moves = p => { const l = last(p), c1 = p.length > 1 ? pc(l[1], p[p.length - 2][1]) : null, c7 = pc(l[1], back(p, 7));
+    return { c7, html: `<b class="${cls(c1)}">${sg(c1, 1)} %</b> J-1 · <b class="${cls(c7)}">${sg(c7, 1)} %</b> 7 j` }; };
+  const since = (p, n) => { const l = last(p); if (!l) return []; const t = new Date(l[0] + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - n); const k = t.toISOString().slice(0, 10); return p.filter(x => x[0] >= k); };
+  const asof = d => d ? fmtD(d, { day: 'numeric', month: 'short' }) : '';
+
+  function tiles(D) {
+    const T = [], S = D.spot, s30 = D.spot30.map(x => x[1]);
+    { const c = pc(S.today.avg, S.yday && S.yday.avg), tm = S.tomorrow && S.tomorrow.avg != null ? S.tomorrow.avg : null;
+      T.push(tile({ cat: 'Électricité · spot', asof: asof(D.today), nm: 'Aujourd’hui', tn: tone(c), v: nf(S.today.avg, 1), u: '€/MWh',
+        ch: `<b class="${cls(c)}">${sg(c, 1)} %</b> vs hier`, sp: spark(s30, tone(c)), ft: tm != null ? `<span>demain <b class="${cls(pc(tm, S.today.avg))}">${nf(tm, 1)} €</b></span><span>30 j</span>` : '<span>demain : publié vers 13 h</span><span>30 j</span>' })); }
+    { const C = D.cals[0], l = last(C.pts), c7 = pc(l[1], back(C.pts, 7)), c1 = D.cals[1];
+      T.push(tile({ cat: 'Électricité · à terme', asof: asof(l[0]), nm: 'Cal ' + C.y + ' base', tn: tone(c7), v: nf(l[1], 1), u: '€/MWh',
+        ch: `<b class="${cls(c7)}">${sg(c7, 1)} %</b> sur 7 jours`, sp: spark(since(C.pts, 90).map(x => x[1]), tone(c7)), ft: `<span>Cal ${String(c1.y).slice(2)} <b>${nf(last(c1.pts)[1], 1)} €</b></span><span>90 j</span>` })); }
+    { const N = D.negmonths || [], cy = D.today.slice(0, 4), mN = +D.today.slice(5, 7), sm = y => N.filter(x => x[0].startsWith(y) && +x[0].slice(5) <= mN).reduce((a2, x) => a2 + x[1], 0), n1 = sm(cy), dv = pc(n1, sm(String(+cy - 1))), cm = (N.find(x => x[0] === D.today.slice(0, 7)) || [0, 0])[1];
+      T.push(tile({ cat: 'Prix négatifs', asof: cy, nm: 'Heures ≤ 0 €', tn: tone(dv), v: nf(n1, 0), u: 'h', ch: `<b class="${cls(dv)}">${sg(dv, 0)} %</b> vs ${+cy - 1} à date`,
+        sp: spark(N.slice(-13).map(x => x[1]), tone(dv)), ft: `<span>aujourd’hui <b>${nf(S.today.negH || 0, 0)} h</b> · ce mois-ci <b>${nf(cm, 0)} h</b></span><span>13 mois</span>` })); }
+    { const G = D.go.pts, l = last(G), c4 = pc(l[1], back(G, 28));
+      T.push(tile({ cat: 'Garanties d’origine', asof: asof(l[0]), nm: 'GO ' + D.go.y, tn: tone(c4), v: nf(l[1], 2), u: '€/MWh', ch: `<b class="${cls(c4)}">${sg(c4, 1)} %</b> sur 4 semaines`,
+        sp: spark(G.slice(-26).map(x => x[1]), tone(c4)), ft: `<span>plus bas 6 mois <b>${nf(Math.min(...G.slice(-26).map(x => x[1])), 2)} €</b></span><span>6 mois</span>` })); }
+    $('tiles').innerHTML = T.join('');
+  }
+
+  function negBar(D) { const H = q => { if (!q) return null; const hrs = []; for (let h = 0; h < 24; h++) { const s = q.slice(h * 4, h * 4 + 4).filter(x => x != null); if (s.length && s.reduce((a, b) => a + b, 0) / s.length < 0) hrs.push(h); } return hrs; };
+    const parts = [['aujourd’hui', D.spot.today], ['demain', D.spot.tomorrow]].map(([l, d]) => { const h = d && H(d.q); return h && h.length ? `${l} <b>${h.length} h</b> sous 0 € (min <b>${nf(d.min, 1)} €</b>)` : null; }).filter(Boolean);
+    $('neg').innerHTML = parts.length ? `<b style="color:#EE9B00">⚠ Prix négatifs en France</b> · ${parts.join(' · ')}` : ''; $('neg').classList.toggle('on', !!parts.length); }
+
+  function qh(D) { const s = $('qh'), W = s.clientWidth, Hh = s.clientHeight; if (!W) return;
+    const days = [[D.today, D.spot.today], [D.tomorrow, D.spot.tomorrow]], N = 96, L = 70, R = 16, Tp = 34, B = 56, pw = (W - L - R) / (2 * N);
+    const all = days.flatMap(([, d]) => d && d.q ? d.q : []).filter(x => x != null); if (!all.length) { s.innerHTML = ''; return; }
+    let mn = Math.min(0, ...all), mx = Math.max(...all); const st = mx - mn > 200 ? 50 : mx - mn > 80 ? 25 : 10; mn = Math.floor(mn / st) * st; mx = Math.ceil(mx / st) * st;
+    const X = i => L + (i + .5) * pw, Y = v => Tp + (mx - v) / (mx - mn) * (Hh - Tp - B);
+    let o = unitT('€/MWh');
+    for (let v = mn; v <= mx; v += st) o += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(26,45,63,.8)"/><text x="${L - 12}" y="${Y(v) + 6}" fill="#7A93AB" font-size="20" text-anchor="end" font-family="Outfit">${v}</text>`;
+    if (mn < 0) o += `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4A6280" stroke-width="1.5"/>`;
+    o += `<line x1="${L + N * pw}" x2="${L + N * pw}" y1="${Tp - 8}" y2="${Hh - B}" stroke="#243447" stroke-width="2"/>`;
+    days.forEach(([iso, d], k) => { const off = k * N;
+      for (let h = 0; h < 24; h += 3) o += `<text x="${X(off + h * 4)}" y="${Hh - B + 26}" fill="#7A93AB" font-size="19" text-anchor="middle" font-family="Outfit">${h} h</text>`;
+      o += `<text x="${L + (off + N / 2) * pw}" y="${Hh - 6}" fill="#B8C9D9" font-size="21" font-weight="600" text-anchor="middle">${esc(fmtD(iso, { weekday: 'long', day: 'numeric', month: 'short' }))}</text>`;
+      if (!d || !d.q) { o += `<text x="${L + (off + N / 2) * pw}" y="${(Tp + Hh - B) / 2}" fill="#7A93AB" font-size="22" text-anchor="middle">Prix publiés vers 13 h</text>`; return; }
+      const q = d.q, isT = k === 0 && iso === new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }), cut = isT ? paris().h * 4 + Math.floor(paris().m / 15) : -1;
+      const seg = (a2, b2) => { let p2 = '', pen = false; for (let i = a2; i <= b2; i++) { const v = q[i]; if (v == null) { pen = false; continue; } p2 += (pen ? 'L' : 'M') + X(off + i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; } return p2; };
+      if (cut > 0) o += `<path d="${seg(0, cut)}" fill="none" stroke="#3A6080" stroke-width="3" stroke-linejoin="round"/>`;
+      o += `<path d="${seg(Math.max(0, cut), q.length - 1)}" fill="none" stroke="#14D3A9" stroke-width="3" stroke-linejoin="round"/>`;
+      o += `<line x1="${X(off)}" x2="${X(off + N - 1)}" y1="${Y(d.avg)}" y2="${Y(d.avg)}" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="8 7" opacity=".8"/>`;
+      o += `<text x="${L + (off + N / 2) * pw}" y="${Tp - 10}" fill="#B8C9D9" font-size="22" text-anchor="middle" font-family="Outfit">moyenne ${nf(d.avg, 1)} €</text>`;
+      const vals = q.map((v, i) => [v, i]).filter(x => x[0] != null), lo = vals.reduce((a, b) => b[0] < a[0] ? b : a), hi = vals.reduce((a, b) => b[0] > a[0] ? b : a);
+      [[lo, '#14D3A9', 30], [hi, '#ED6965', -16]].forEach(([[v, i], c, dy]) => { const x = X(off + i), anchor = x < L + 60 ? 'start' : x > W - R - 60 ? 'end' : 'middle';
+        o += `<circle cx="${x}" cy="${Y(v)}" r="7" fill="${c}" stroke="#0a0e13" stroke-width="2"/><text x="${x}" y="${Y(v) + dy}" fill="${c}" font-size="21" font-weight="700" text-anchor="${anchor}" font-family="Outfit">${nf(v, 0)}</text>`; });
+    });
+    if (D.today === new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' })) { const t = paris(), x = X(t.h * 4 + Math.floor(t.m / 15));
+      o += `<line x1="${x}" x2="${x}" y1="${Tp}" y2="${Hh - B}" stroke="#FFFD82" stroke-width="2" stroke-dasharray="6 6"/>`; const qi = t.h * 4 + Math.floor(t.m / 15), qv = D.spot.today && D.spot.today.q ? D.spot.today.q[qi] : null; if (qv != null) o += `<circle class="pulse" cx="${x}" cy="${Y(qv)}" r="8" fill="#FFFD82"/><circle cx="${x}" cy="${Y(qv)}" r="7" fill="#FFFD82" stroke="#0a0e13" stroke-width="2"/><text x="${x + 12}" y="${Y(qv) - 12}" fill="#FFFD82" font-size="21" font-weight="700">${nf(qv, 0)} €</text>`; }
+    s.innerHTML = o; }
+
+
+  // ---------- Rouen weather (Open-Meteo, Météo-France model; the TV reads it every 10 minutes) ----------
+  let WX = null;
+  const WXURL = 'https://api.open-meteo.com/v1/forecast?latitude=49.4432&longitude=1.0999&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day'
+    + '&minutely_15=precipitation&forecast_minutely_15=8&hourly=temperature_2m,weather_code,precipitation_probability,is_day&forecast_days=1&timezone=Europe%2FParis';
+  async function wxLoad() { try { const r = await fetch(WXURL, { cache: 'no-store' }); if (!r.ok) throw 0; WX = await r.json(); WX._t = Date.now(); } catch (e) { if (!WX || Date.now() - WX._t > 3 * 3600e3) WX = null; } wxDraw(); }
+  const WXL = c => c === 0 ? 'Ciel dégagé' : c <= 2 ? 'Éclaircies' : c === 3 ? 'Couvert' : c <= 48 ? 'Brouillard' : c <= 57 ? 'Bruine' : c === 61 ? 'Pluie faible' : c === 65 ? 'Forte pluie' : c <= 65 ? 'Pluie'
+    : c <= 67 ? 'Pluie verglaçante' : c <= 77 ? 'Neige' : c <= 82 ? 'Averses' : c <= 86 ? 'Averses de neige' : 'Orage';
+  function wxIcon(c, day) { const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>';
+    const moon = '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/>', cloud = '<path d="M7 17h10a4 4 0 0 0 .2-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 17Z"/>';
+    const sm = '<g transform="translate(-3 -4) scale(.62)"><circle cx="12" cy="12" r="4"/><path d="M12 3.5v1.5M3.5 12H5M6 6l1 1M18 6l-1 1"/></g>', mm = '<g transform="translate(-2 -4) scale(.62)"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/></g>';
+    const up = '<g transform="translate(0 -3)">', dn = '</g>', rain = '<path d="M9 19.5 8 22M13 19.5 12 22M17 19.5 16 22"/>', dots = '<path d="M9 20.5h.01M13 21.5h.01M17 20.5h.01"/>';
+    let o, col = '#B4C4D6';
+    if (c === 0) { o = day ? sun : moon; col = day ? '#FBBF24' : '#E6EDF7'; }
+    else if (c <= 2) o = (day ? sm : mm) + cloud;
+    else if (c === 3) o = cloud;
+    else if (c <= 48) o = '<path d="M4 9h16M3 13h18M5 17h14"/>';
+    else if (c <= 57 || (c >= 71 && c <= 77) || c === 85 || c === 86) { o = up + cloud + dn + dots; col = c >= 71 ? '#E6EDF7' : '#8CC4FF'; }
+    else if (c <= 67 || (c >= 80 && c <= 82)) { o = up + cloud + dn + rain; col = '#8CC4FF'; }
+    else { o = up + cloud + dn + '<path d="m12.5 17.5-2 3h3l-2 3"/>'; col = '#FBBF24'; }
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${o}</svg>`; }
+  function wxDraw() { const el = $('wx'); if (!el) return; if (!WX || !WX.current) { el.innerHTML = ''; el.style.display = 'none'; return; } el.style.display = '';
+    const C = WX.current, M = WX.minutely_15 || {}, Hh = WX.hourly || {}, now = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T').slice(0, 16), hNow = +now.slice(11, 13);
+    const i0 = (M.time || []).findIndex(t => t > now), seg = i0 < 0 ? [] : M.precipitation.slice(i0, i0 + 4).map((v, k) => [M.time[i0 + k], v || 0]);
+    const cls2 = v => v <= 0.02 ? 0 : v < 0.25 ? 1 : v < 1 ? 2 : 3, COL = ['#22324A', '#2B5F9E', '#3D8BEA', '#8CC4FF'], NAME = ['', 'faible', 'modérée', 'forte'];
+    const first = seg.findIndex(x => cls2(x[1]) > 0), hm = t => (+t.slice(11, 13)) + ' h ' + t.slice(14, 16);
+    const rain = !seg.length ? '' : first < 0 ? 'Pas de pluie dans l’heure' : first === 0 ? `Pluie ${NAME[cls2(seg[0][1])]} en ce moment` : `Pluie ${NAME[cls2(seg[first][1])]} vers ${hm(seg[first - 1][0])}`;
+    // morning, afternoon, evening of today: mean temperature and the most severe sky
+    const per = [['Matin', 7, 11], ['Aprèm', 12, 17], ['Soir', 18, 22]].map(([n, a, b]) => { const I = (Hh.time || []).map((t, k) => [+t.slice(11, 13), k]).filter(x => x[0] >= a && x[0] <= b).map(x => x[1]);
+      if (!I.length) return null; const t = I.reduce((z, k) => z + Hh.temperature_2m[k], 0) / I.length, c = Math.max(...I.map(k => Hh.weather_code[k])), pp = Math.max(...I.map(k => Hh.precipitation_probability[k] || 0));
+      return { n, t, c, pp, day: n !== 'Soir', past: hNow > b }; }).filter(Boolean);
+    // France today against normal (the weather that moves the price)
+    const X = D && D.wx, k0 = X ? X.days.indexOf(D.today) : -1, dt = k0 >= 0 ? X.temp.mean[k0] - X.temp.normal[k0] : null, wr = k0 >= 0 ? (X.wind.mean[k0] / X.wind.normal[k0] - 1) * 100 : null;
+    el.innerHTML = `<div class="hw1">${wxIcon(C.weather_code, C.is_day)}<div class="hwt">${nf(C.temperature_2m, 0)}°</div></div>`
+      + `<div class="hw2"><div class="hwl">Rouen · ${WXL(C.weather_code)} · ressenti ${nf(C.apparent_temperature, 0)}°</div>`
+      + (seg.length ? `<div class="hwr"><span class="hwb">${seg.map(x => `<i style="background:${COL[cls2(x[1])]}"></i>`).join('')}</span><b class="${first < 0 ? '' : 'rn'}">${rain}</b></div>` : '') + `</div>`
+      + `<div class="hw3"><div class="hwp">${per.map(p2 => `<span class="${p2.past ? 'pst' : ''}"><em>${p2.n}</em>${wxIcon(p2.c, p2.day)}<b>${nf(p2.t, 0)}°</b></span>`).join('')}</div>`
+      + (dt != null ? `<div class="hwf">France <b class="${dt < -.8 ? 'u' : dt > .8 ? 'd' : ''}">${sg(dt, 1)}°</b> · vent <b class="${wr < -15 ? 'u' : wr > 15 ? 'd' : ''}">${sg(wr, 0)} %</b> <span>vs normale</span></div>` : '') + `</div>`; }
+
+  let nowQ = -1;
+  function nowTick() { if (!D || !D.spot || !D.spot.today || !D.spot.today.q) return; // redraw at each new quarter hour (live price marker, weather periods)
+    const t = paris(), qi = t.h * 4 + Math.floor(t.m / 15), ch = qi !== nowQ; nowQ = qi; if (ch) { if (pg === 0) draw(); wxDraw(); } }
+  setInterval(nowTick, 1000);
+
+  function s30(D) { const s = $('s30'), W = s.clientWidth, Hh = s.clientHeight, P = D.spot30; if (!W || !P.length) return;
+    const L = 56, R = 10, Tp = 16, B = 40, v = P.map(x => x[1]), mx = Math.ceil(Math.max(...v) / 50) * 50, mn = Math.min(0, Math.floor(Math.min(...v) / 50) * 50);
+    const bw = (W - L - R) / P.length, Y = x => Tp + (mx - x) / (mx - mn) * (Hh - Tp - B), avg = v.reduce((a, b) => a + b, 0) / v.length;
+    let o = ''; for (let g = mn; g <= mx; g += 50) o += `<line x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(26,45,63,.8)"/><text x="${L - 10}" y="${Y(g) + 6}" fill="#7A93AB" font-size="19" text-anchor="end" font-family="Outfit">${g}</text>`;
+    P.forEach(([d, x], i) => { const isT = i === P.length - 1; o += `<rect x="${L + i * bw + 2}" y="${Math.min(Y(x), Y(0))}" width="${bw - 4}" height="${Math.abs(Y(0) - Y(x))}" rx="2" fill="${isT ? '#14D3A9' : '#3A6080'}"/>`;
+      if (i % 7 === (P.length - 1) % 7) o += `<text x="${L + (i + .5) * bw}" y="${Hh - 12}" fill="#7A93AB" font-size="19" text-anchor="${isT ? 'end' : 'middle'}" font-family="Outfit">${esc(fmtD(d, { day: 'numeric', month: 'short' }))}</text>`; });
+    o += `<line x1="${L}" x2="${W - R}" y1="${Y(avg)}" y2="${Y(avg)}" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="8 7"/>`;
+    s.innerHTML = o; $('s30sub').textContent = `Moyenne base, €/MWh · moyenne 30 j ${nf(avg, 1)} €`; }
+
+  function story(D) { const O = (D.digest || {}).outlook || {}, M = { up: ['↑', 'up', 'En hausse'], down: ['↓', 'dn', 'En baisse'], flat: ['→', '', 'Stable'] };
+    $('ol').innerHTML = [['power', 'Électricité'], ['gas', 'Gaz'], ['carbon', 'Carbone'], ['oil', 'Pétrole']].map(([k, n]) => { const o = O[k] || {}, [a, c, w] = M[o.tone] || M.flat;
+      return `<div class="gl ${c}"><div class="ar">${a}</div><div><div class="gn">${n} · cette semaine</div><div class="gk">${w}</div><div class="gt">${esc(o.text || '')}</div></div></div>`; }).join(''); }
+
+  const grid = (o, L, R, W, Y, mn, mx, st, side, col) => { while (Math.abs(Y(mn) - Y(mn + st)) < 26 && st < mx - mn) st *= 2; for (let v = Math.ceil(mn / st) * st; v <= mx + 1e-9; v += st) { if (side === 'l') o.push(`<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(26,45,63,.8)"/>`);
+    o.push(`<text x="${side === 'l' ? L - 10 : W - R + 10}" y="${Y(v) + 6}" fill="${col || '#7A93AB'}" font-size="19" text-anchor="${side === 'l' ? 'end' : 'start'}">${nf(v, st < 1 ? 1 : 0)}</text>`); } };
+  const nice = (mn, mx) => { const r = mx - mn, st = r > 400 ? 100 : r > 150 ? 50 : r > 60 ? 20 : r > 25 ? 10 : r > 10 ? 5 : r > 4 ? 1 : r > 1.5 ? .5 : .1; return [Math.floor(mn / st) * st, Math.ceil(mx / st) * st, st]; };
+  // dated lines: S = [{pts, c, w, dash, axis:'l'|'r', lab}]
+  const unitT = u => `<text x="2" y="20" fill="#7C91A8" font-size="18">${esc(u)}</text>`;
+  function lines(id, S, opt) { const s = $(id); if (!s) return; const W = s.clientWidth, H = s.clientHeight; if (!W) return; const L = 62, R = opt && opt.right ? 62 : 74, T = opt && opt.unit ? 40 : 14, B = 40, o = []; if (opt && opt.unit) o.push(unitT(opt.unit));
+    const ds = [...new Set(S.flatMap(x => x.pts.map(p => p[0])))].sort(), d0 = +new Date(ds[0]), d1 = +new Date(ds[ds.length - 1]), X = d => L + (new Date(d) - d0) / (d1 - d0 || 1) * (W - L - R);
+    const ax = {}; ['l', 'r'].forEach(a => { const v = S.filter(x => (x.axis || 'l') === a).flatMap(x => x.pts.map(p => p[1])); if (!v.length) return; const [mn, mx, st] = nice(Math.min(...v), Math.max(...v));
+      ax[a] = { mn, mx, st, Y: y => T + (mx - y) / (mx - mn || 1) * (H - T - B) }; grid(o, L, R, W, ax[a].Y, mn, mx, st, a, a === 'r' ? '#7DD3FC' : null); });
+    const seen = {}, span = (d1 - d0) / 864e5; if (span > 500) ds.forEach(d => { const k = d.slice(0, 4); if (!seen[k]) { seen[k] = 1; o.push(`<text x="${X(d)}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${k}</text>`); } }); else if (opt && opt.days) ds.forEach((d, i) => { if (i % 7 === (ds.length - 1) % 7) o.push(`<text x="${X(d)}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(fmtD(d, { day: 'numeric', month: 'short' }))}</text>`); }); else { let lx = -1e9; ds.forEach(d => { const k = d.slice(0, 7); if (!seen[k] && d.slice(8) <= '07') { seen[k] = 1; if (X(d) - lx < 48) return; lx = X(d); o.push(`<text x="${X(d)}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(fmtD(d, { month: 'short' }))}</text>`); } }); }
+    const labs = [];
+    S.forEach(x => { const Y = ax[x.axis || 'l'].Y; o.push(`<path d="${x.pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${x.c}" stroke-width="${x.w || 3}" ${x.dash ? 'stroke-dasharray="9 6"' : ''} stroke-linejoin="round"/>`);
+      const l = last(x.pts); if (l && x.lab !== false) { o.push(`<circle cx="${X(l[0])}" cy="${Y(l[1])}" r="5" fill="${x.c}"/>`); labs.push({ x: X(l[0]) + 10, y: Y(l[1]) + 6, c: x.c, t: nf(l[1], 1) }); } });
+    labs.sort((a, b) => a.y - b.y).forEach((a, i, A) => { if (i && a.y - A[i - 1].y < 22) a.y = A[i - 1].y + 22; o.push(`<text x="${a.x}" y="${a.y}" fill="${a.c}" font-size="21" font-weight="700">${a.t}</text>`); });
+    s.innerHTML = o.join(''); }
+
+  function monthChart(D, id) { const s = $(id || 'c-mo'), W = s.clientWidth, H = s.clientHeight, cur = D.today.slice(0, 7), mt = (D.extra || {}).mtd;
+    const M = (D.monthly || []).filter(m => m[0] < cur || (m[0] === cur && mt && mt.n >= 5)).slice(id === 'c-mo1' ? -6 : -13); if (!W || !M.length) return;
+    const L = id === 'c-mo1' ? 4 : 62, R = id === 'c-mo1' ? 4 : 14, T = 34, B = 38, [mn, mx, st] = nice(0, Math.max(...M.map(m => m[1]))), Y = v => T + (mx - v) / (mx - mn) * (H - T - B), bw = (W - L - R) / M.length, o = [];
+    if (id !== 'c-mo1') grid(o, L, R, W, Y, mn, mx, st, 'l');
+    M.forEach(([m, v, n], i) => { const cur = i === M.length - 1, x = L + i * bw;
+      o.push(`<rect x="${x + bw * .14}" y="${Y(v)}" width="${bw * .72}" height="${Y(0) - Y(v)}" rx="6" fill="${cur ? '#14D3A9' : '#2B4A68'}"/>`);
+      o.push(`<text x="${x + bw / 2}" y="${Y(v) - 8}" fill="${cur ? '#14D3A9' : '#B8C9D9'}" font-size="19" text-anchor="middle">${nf(v, 0)}</text>`);
+      if (bw >= 50 || (M.length - 1 - i) % 2 === 0) o.push(`<text x="${x + bw / 2}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(new Date(m + '-15T12:00:00Z').toLocaleDateString('fr-FR', { month: 'short', timeZone: 'UTC' }) + ' ' + m.slice(2, 4))}</text>`); });
+    s.innerHTML = o.join(''); }
+
+  function page2(D) { const C = ['#14D3A9', '#FFFD82', '#C4A57B'];
+    lines('c-fwd', D.cals.map((c, i) => ({ pts: since(c.pts, 182), c: C[i], w: i ? 2.5 : 3.5 })));
+    $('lg-fwd').innerHTML = D.cals.map((c, i) => `<span><i style="width:26px;height:4px;background:${C[i]};border-radius:2px"></i>Cal ${String(c.y).slice(2)}</span>`).join('');
+    lines('c-gas', [{ pts: since(D.ttf, 182), c: '#F79A3E', axis: 'l', lab: false }, { pts: since(D.eua, 182), c: '#7DD3FC', axis: 'r', dash: 1, lab: false }], { right: 1 });
+    $('lg-gas').innerHTML = `<span><i style="width:26px;height:4px;background:#F79A3E;border-radius:2px"></i>TTF <b class="mono">${nf(last(D.ttf)[1], 1)}</b></span><span><i style="width:26px;border-top:3px dashed #7DD3FC"></i>EUA <b class="mono">${nf(last(D.eua)[1], 1)}</b></span>`;
+    }
+
+  function negChart(D) { const s = $('c-neg'), W = s.clientWidth, H = s.clientHeight, M = D.negmonths || []; if (!W || !M.length) return;
+    const by = {}; M.forEach(([m, v]) => { (by[m.slice(0, 4)] = by[m.slice(0, 4)] || Array(12).fill(null))[+m.slice(5) - 1] = v; });
+    const ys = Object.keys(by).sort(), C = ['#3A6080', '#7DD3FC', '#14D3A9'].slice(-ys.length), [mn, mx, st] = nice(0, Math.max(10, ...M.map(x => x[1])));
+    const L = 62, R = 14, T = 24, B = 44, gw = (W - L - R) / 12, bw = (gw - 14) / ys.length, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [];
+    grid(o, L, R, W, Y, mn, mx, st, 'l');
+    for (let m = 0; m < 12; m++) { ys.forEach((y, k) => { const v = by[y][m]; if (v == null) return; const x = L + m * gw + 7 + k * bw;
+        o.push(`<rect x="${x}" y="${Y(v)}" width="${bw - 3}" height="${Math.max(Y(0) - Y(v), v > 0 ? 2 : 0)}" rx="2" fill="${C[k]}"/>`);
+        if (k === ys.length - 1 && v >= 1) o.push(`<text x="${x + bw / 2}" y="${Y(v) - 8}" fill="${C[k]}" font-size="19" font-weight="700" text-anchor="middle">${nf(v, 0)}</text>`); });
+      o.push(`<text x="${L + (m + .5) * gw}" y="${H - 14}" fill="#7A93AB" font-size="20" text-anchor="middle">${(gw < 56 ? ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'] : ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'])[m]}</text>`); }
+    s.innerHTML = o.join('');
+    $('lg-neg').innerHTML = ys.map((y, k) => `<span><i style="width:16px;height:16px;background:${C[k]};border-radius:3px"></i>${esc(y)}</span>`).join('');
+    const cy = ys[ys.length - 1], py = String(+cy - 1), mNow = +D.today.slice(5, 7), sum = (y, n) => (by[y] || []).slice(0, n).reduce((a, b) => a + (b || 0), 0);
+    const ytd = sum(cy, mNow), pytd = sum(py, mNow), rec = M.reduce((a, b) => b[1] > a[1] ? b : a), dv = pytd ? (ytd / pytd - 1) * 100 : null;
+    $('neg-sub').textContent = `${nf(ytd, 0)} h en ${cy} · ${sg(dv, 0)} % vs ${py} · record ${nf(rec[1], 0)} h (${fmtD(rec[0] + '-15', { month: 'short', year: 'numeric' })})`; }
+
+  function sysPage(D) { const Y = D.system; if (!Y) return; const tot = Y.mix.reduce((a, m) => a + m.mw, 0); { const big = Y.mix.filter(m => m.mw / tot >= .005 && m.n !== 'Autres'), sm = Y.mix.filter(m => !big.includes(m)).reduce((a, m) => a + m.mw, 0); Y.mix = big.concat(sm ? [{ n: 'Autres', mw: sm, c: '#7A93AB' }] : []); } const mx = Math.max(...Y.mix.map(m => m.mw));
+    $('mix').innerHTML = Y.mix.filter(m => m.mw > 0).map(m => `<div class="mr"><span>${esc(m.n)}</span><span class="bb"><i style="width:${(m.mw / mx * 100).toFixed(1)}%;background:${m.c}"></i></span><span class="g">${nf(m.mw / 1000, 1)}</span><span class="pc">${nf(m.mw / tot * 100, 0)} %</span></div>`).join('');
+    const low = Y.mix.filter(m => ['Nucléaire', 'Hydraulique', 'Éolien', 'Solaire'].includes(m.n)).reduce((a, m) => a + m.mw, 0) / tot * 100;
+    $('mix-sub').textContent = `GW · total ${nf(tot / 1000, 1)} GW · dernière mesure ENTSO-E`;
+    $('co2n').textContent = nf(Y.co2, 0);
+    $('co2c').innerHTML = `<b>${nf(low, 0)} %</b> d'électricité bas carbone (nucléaire et renouvelables).` + (Y.co2_de ? `<br><b>${nf(Y.co2_de / Y.co2, 0)} fois moins</b> qu'en Allemagne au même moment (${nf(Y.co2_de, 0)} g).` : '');
+    // nuclear
+    const N = Y.nuc, yr = D.today.slice(0, 4);
+    lines('c-nuc', [{ pts: N.prev.filter(x => x[0] <= yr + '-12-31'), c: '#4A6280', w: 2.5, lab: false }, { pts: N.cur, c: '#A78BDB', w: 3.5 }]);
+    const avg = a => a.reduce((s2, x) => s2 + x[1], 0) / a.length, cut = last(N.cur)[0], ytd = avg(N.cur), pytd = avg(N.prev.filter(x => x[0] <= cut));
+    $('nuc-sub').textContent = `${N.units} réacteurs à l'arrêt, ${nf(N.unavail, 1)} GW · moy. ${yr} ${nf(ytd, 1)} GW (${sg((ytd / pytd - 1) * 100, 0)} %)`;
+    $('lg-nuc').innerHTML = `<span><i style="width:26px;height:4px;background:#A78BDB;border-radius:2px"></i>${yr}</span><span><i style="width:26px;height:3px;background:#4A6280;border-radius:2px"></i>${+yr - 1}</span>`;
+    // carbon 30 days
+    const C30 = Y.co2_30 || [];
+    lines('c-co2', [{ pts: C30.filter(x => x[2] != null).map(x => [x[0], x[2]]), c: '#4A6280', w: 2.5 }, { pts: C30.map(x => [x[0], x[1]]), c: '#14D3A9', w: 3.5 }], { days: 1 });
+    $('lg-co2') && ($('lg-co2').innerHTML = `<span><i style="width:26px;height:4px;background:#14D3A9;border-radius:2px"></i>${yr}</span><span><i style="width:26px;height:3px;background:#4A6280;border-radius:2px"></i>Même période ${+yr - 1}</span>`); }
+
+  // ---------- explanations ----------
+  const gw = v => nf(Math.abs(v), 1) + ' GW';
+  const NAMES = { load: ['la consommation', 'augmente', 'baisse', 1], wind: ['l’éolien', 'progresse', 'recule', -1], solar: ['le solaire', 'progresse', 'recule', -1], nuc: ['le nucléaire', 'gagne', 'perd', -1] };
+  const effects = d => Object.keys(NAMES).filter(k => d[k] != null).map(k => ({ k, v: d[k], e: d[k] * NAMES[k][3] })).filter(x => Math.abs(x.v) >= .8).sort((a, b) => Math.abs(b.e) - Math.abs(a.e)).slice(0, 2);
+  const phrase = x => `${NAMES[x.k][0]} ${x.v > 0 ? NAMES[x.k][1] : NAMES[x.k][2]} de <b>${gw(x.v)}</b>`;
+  const join = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1] : a[0];
+  const m30 = (a, i) => { const v = a.map(x => x[i]).filter(x => x != null); return v.reduce((s2, x) => s2 + x, 0) / v.length; };
+  const MOIS = d => fmtD(d + '-15', { month: 'long', year: 'numeric' });
+  const ck = (l, v, t) => `<span class="ck ${t || ''}"><small>${l}</small><b>${v}</b></span>`, arw = '<span class="arw" aria-hidden="true">→</span>';
+  const chain = items => '<span class="chain">' + items.filter(Boolean).join(arw) + '</span>';
+  const gv = v => sg(v, 1) + ' GW';
+  function explainPrice(D) { const Z = D.drivers && D.drivers.sys30, S = D.spot; if (!S.today) return;
+    const M = D.monthly || [], ly = M.find(m => m[0] === String(+D.today.slice(0, 4) - 1) + D.today.slice(4, 7)), r = ly ? S.today.avg / ly[1] : null;
+    $('xa-q').textContent = `Pourquoi ${nf(S.today.avg, 0)} € aujourd’hui ?`;
+    const dn = Z.nuclear[0] - Z.nuclear[1], dh = Z.hydro[0] - Z.hydro[1], dg = Z.fossil[0] - Z.fossil[1];
+    $('xa-a').innerHTML = chain([dn < -.5 && ck('Nucléaire', gv(dn), 'up'), dh < -.5 && ck('Hydraulique', gv(dh), 'up'), dg > .5 && ck('Gaz', gv(dg), 'up'),
+      ck('Gaz TTF', nf(last(D.ttf)[1], 0) + ' €', ''), r && ck('Prix vs ' + fmtD(ly[0] + '-15', { month: 'short', year: 'numeric' }), '×' + nf(r, 1), r > 1 ? 'up' : 'dn')]); }
+  function explainSystem(D) { const Z = D.drivers && D.drivers.sys30, C = D.system && D.system.co2_30; if (!Z || !C) return;
+    const more = Z.fossil[0] > Z.fossil[1] + .5, low = (Z.nuclear[0] + Z.hydro[0] + Z.wind[0]) - (Z.nuclear[1] + Z.hydro[1] + Z.wind[1]);
+    $('xs-q').textContent = more ? 'Pourquoi le gaz revient ?' : 'D’où vient notre électricité ?';
+    $('xs-a').innerHTML = chain([ck('Décarboné vs 2025', gv(low), low < 0 ? 'up' : 'dn'), ck('Gaz vs 2025', gv(Z.fossil[0] - Z.fossil[1]), more ? 'up' : 'dn'),
+      ck('CO₂ 30 j', nf(m30(C, 1), 0) + ' g', m30(C, 1) > m30(C, 2) ? 'up' : 'dn'), ck('vs 2025', nf(m30(C, 2), 0) + ' g', '')]); }
+  function explainMarkets(D) { const c = D.cals; if (!c.length) return;
+    $('xm-q').textContent = 'Que prévoit le marché ?';
+    $('xm-a').innerHTML = chain(c.map((x, i) => ck(String(x.y), nf(last(x.pts)[1], 0) + ' €', i === 0 && c[1] && last(x.pts)[1] > last(c[1].pts)[1] * 1.25 ? 'up' : ''))) ; }
+
+  const DSHORT = d => fmtD(d, { day: 'numeric', month: 'short' });
+  function bars(id, rows, keys, opt) { // rows: [label, v1, v2...]; keys: [{c, stack}] ; opt: {line:[values], lineC, step}
+    const s = $(id); if (!s) return; const W = s.clientWidth, H = s.clientHeight; if (!W || !rows.length) return;
+    const stack = opt && opt.stack, vals = rows.flatMap(r => stack ? [r.slice(1).reduce((a, b) => a + (b || 0), 0)] : r.slice(1)).concat((opt && opt.line) || []).filter(x => x != null);
+    const [mn, mx, st] = nice(Math.min(0, ...vals), Math.max(...vals)), L = 62, Rm = 14, T = opt && opt.unit ? 40 : 16, B = 40, gw = (W - L - Rm) / rows.length, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [];
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l'); if (opt && opt.unit) o.push(unitT(opt.unit));
+    rows.forEach((r, i) => { const x0 = L + i * gw + gw * .14, inner = gw * .72;
+      if (stack) { let acc = 0; keys.forEach((k, j) => { const v = r[j + 1] || 0; o.push(`<rect x="${x0}" y="${Y(acc + v)}" width="${inner}" height="${Math.max(Y(acc) - Y(acc + v), 0)}" fill="${k.c}"/>`); acc += v; }); }
+      else { const bw = inner / keys.length; keys.forEach((k, j) => { const v = r[j + 1]; if (v == null) return; o.push(`<rect x="${x0 + j * bw}" y="${Math.min(Y(v), Y(0))}" width="${bw - 2}" height="${Math.abs(Y(0) - Y(v))}" rx="2" fill="${k.c}"/>`); }); }
+      if (opt && opt.label && opt.label(i)) o.push(`<text x="${L + (i + .5) * gw}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(opt.label(i))}</text>`); });
+    if (opt && opt.line) { let d = ''; opt.line.forEach((v, i) => { if (v != null) d += (d ? 'L' : 'M') + (L + (i + .5) * gw).toFixed(1) + ' ' + Y(v).toFixed(1); }); o.push(`<path d="${d}" fill="none" stroke="${opt.lineC}" stroke-width="3" stroke-dasharray="${opt.dash || ''}"/>`); }
+    if (opt && opt.ref != null) o.push(`<line x1="${L}" x2="${W - Rm}" y1="${Y(opt.ref)}" y2="${Y(opt.ref)}" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="8 7"/>`);
+    s.innerHTML = o.join(''); }
+  const sw = (c, t, dash) => `<span><i style="width:${dash ? 26 : 16}px;${dash ? `border-top:3px dashed ${c}` : `height:16px;background:${c};border-radius:3px`}"></i>${t}</span>`;
+
+  function pvcChart(D) { const P = (D.extra || {}).pvc || []; if (!P.length) return;
+    bars('c-pvc', P.map(r => [r[0], r[1], r[2]]), [{ c: '#14D3A9' }, { c: '#3A6080' }], { label: i => i % 7 === (P.length - 1) % 7 ? DSHORT(P[i][0]) : '' });
+    const bal = P.filter(r => r[2] != null).map(r => r[1] - r[2]), mb = bal.reduce((a, b) => a + b, 0) / bal.length;
+    $('c-pvc-sub').textContent = `GW par jour · ${mb >= 0 ? 'export' : 'import'} moyen ${nf(Math.abs(mb), 1)} GW`;
+    $('lg-pvc').innerHTML = sw('#14D3A9', 'Production') + sw('#3A6080', 'Consommation'); }
+
+  function longChart(D) { const s = $('c-long'), W = s.clientWidth, H = s.clientHeight, M = (D.extra || {}).month_long || []; if (!W || !M.length) return;
+    const y0 = +M[0][0].slice(0, 4), yEnd = D.cals.length ? D.cals[D.cals.length - 1].y : +D.today.slice(0, 4), idx = m => (+m.slice(0, 4) - y0) * 12 + (+m.slice(5, 7) - 1), N = (yEnd - y0 + 1) * 12;
+    const vmax = Math.max(...M.map(m => m[1])), [mn, mx, st] = nice(0, vmax * 1.08), L = 62, Rm = 20, T = 20, B = 40, X = i => L + (i + .5) / N * (W - L - Rm), Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [];
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l');
+    for (let y = y0; y <= yEnd; y++) { const x = X((y - y0) * 12 - .5); o.push(`<line x1="${x}" x2="${x}" y1="${T}" y2="${H - B}" stroke="rgba(26,45,63,.7)"/><text x="${X((y - y0) * 12 + 5.5)}" y="${H - 12}" fill="${y > +D.today.slice(0, 4) ? '#FFFD82' : '#7A93AB'}" font-size="20" text-anchor="middle">${y}</text>`); }
+    const xn = X(idx(D.today.slice(0, 7)));
+    o.push(`<rect x="${xn + 6}" y="${T}" width="${W - Rm - xn - 6}" height="${H - B - T}" fill="rgba(255,253,130,.04)"/><text x="${xn + 14}" y="${T + 22}" fill="#FFFD82" font-size="20">Prix à terme</text>`);
+    const pts = M.map(m => [X(idx(m[0])), Y(m[1])]);
+    o.push(`<path d="M${pts[0][0]} ${Y(0)} ${pts.map(p2 => 'L' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1)).join(' ')} L${pts[pts.length - 1][0]} ${Y(0)} Z" fill="rgba(20,211,169,.12)"/>`);
+    o.push(`<path d="${pts.map((p2, i) => (i ? 'L' : 'M') + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1)).join(' ')}" fill="none" stroke="#14D3A9" stroke-width="3.5" stroke-linejoin="round"/>`);
+    const C = ['#FFFD82', '#FFFD82', '#FFFD82']; D.cals.forEach((c, k) => { const v = last(c.pts)[1], xa = X((c.y - y0) * 12 - .5), xb = X((c.y - y0) * 12 + 11.5);
+      o.push(`<line x1="${xa}" x2="${xb}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C[k]}" stroke-width="5" stroke-linecap="round"/><text x="${(xa + xb) / 2}" y="${Y(v) - 14}" fill="${C[k]}" font-size="22" font-weight="700" text-anchor="middle">${nf(v, 0)} €</text>`); });
+    const cur = last(M), Z = D.drivers && D.drivers.sys30;
+    const EV = [['2020-04', 'Covid : la demande chute'], ['2022-08', 'Crise du gaz et arrêts nucléaires'], ['2024-05', 'Le nucléaire revient, les prix baissent']];
+    if (Z && Z.fossil[0] > Z.fossil[1] + .5 && Z.nuclear[0] < Z.nuclear[1]) EV.push([cur[0], 'Moins de nucléaire et d’hydraulique, plus de gaz']);
+    EV.forEach(([m, t]) => { const r = M.find(x => x[0] === m); if (!r) return; const x = X(idx(m)), y = Y(r[1]), top = r[1] > vmax * .6;
+      const ty = top ? y + 6 : Math.max(y - 70, T + 30), anchor = x > W * .8 ? 'end' : x < W * .15 ? 'start' : 'middle', tx = top ? x + 18 : x;
+      o.push(`<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#0a0e13" stroke-width="2"/>`);
+      if (!top) o.push(`<line x1="${x}" x2="${x}" y1="${y - 9}" y2="${ty + 8}" stroke="#B8C9D9" stroke-width="1.5"/>`);
+      o.push(`<text x="${tx}" y="${ty}" fill="#fff" font-size="22" font-weight="600" text-anchor="${top ? 'start' : anchor}" font-family="Outfit">${esc(t)}</text><text x="${tx}" y="${ty + (top ? 22 : -22)}" fill="#B8C9D9" font-size="19" text-anchor="${top ? 'start' : anchor}">${esc(fmtD(m + '-15', { month: 'short', year: 'numeric' }))} · ${nf(r[1], 0)} €</text>`); });
+    s.innerHTML = o.join('');
+    $('lg-long').innerHTML = sw('#14D3A9', 'Spot, moyenne du mois') + sw('#FFFD82', 'Prix à terme (Cal)'); }
+
+  function renewPage(D) { const Rn = ((D.extra || {}).renew || []).filter(r => r.m < D.today.slice(0, 7)); if (!Rn.length) return;
+    const ds = r => r.m + '-01';
+    lines('c-m0', [{ pts: Rn.map(r => [ds(r), r.base]), c: '#7A93AB', w: 2.5, dash: 1 }, { pts: Rn.map(r => [ds(r), r.wM0]), c: '#14D3A9' }, { pts: Rn.map(r => [ds(r), r.sM0]), c: '#FBBF24' }]);
+    $('lg-m0').innerHTML = sw('#14D3A9', 'Éolien') + sw('#FBBF24', 'Solaire') + sw('#7A93AB', 'Spot moyen', 1);
+    const l = last(Rn); $('m0-sub').textContent = `${fmtD(ds(l), { month: 'short' })} : éolien ${nf(l.wM0, 0)} € (${nf(l.wCap / l.base * 100, 0)} %), solaire ${nf(l.sM0, 0)} € (${nf(l.sCap / l.base * 100, 0)} %)`;
+    const E = (D.extra || {}).enr30 || [];
+    bars('c-enr', E.map(r => [r[0], r[1], r[2]]), [{ c: '#14D3A9' }, { c: '#FBBF24' }], { stack: 1, line: E.map(r => r[3]), lineC: '#B8C9D9', dash: '8 6', label: i => i % 7 === (E.length - 1) % 7 ? DSHORT(E[i][0]) : '' });
+    const t1 = E.reduce((a, r) => a + r[1] + r[2], 0) / E.length, t0 = E.reduce((a, r) => a + r[3], 0) / E.length;
+    $('enr-sub').textContent = `GW par jour · moyenne ${nf(t1, 1)} GW, ${sg(pc(t1, t0), 0)} % vs N-1`;
+    $('lg-enr').innerHTML = sw('#14D3A9', 'Éolien') + sw('#FBBF24', 'Solaire') + sw('#B8C9D9', 'Total N-1', 1);
+    negChart(D); creChart(D); }
+
+  // ---------- motion ----------
+  function countUp(el, dur) { const t = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null; if (!t) return;
+    const raw = t.textContent.trim(), m = raw.match(/^([−+-]?)([\d\s ]+)(?:,(\d+))?$/); if (!m) return;
+    const dec = m[3] ? m[3].length : 0, target = parseFloat(m[2].replace(/[\s ]/g, '') + (m[3] ? '.' + m[3] : '')) * (m[1] === '−' || m[1] === '-' ? -1 : 1), t0 = performance.now();
+    const step = now => { const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3); t.textContent = nf(target * e, dec); if (k < 1) requestAnimationFrame(step); else t.textContent = raw; };
+    requestAnimationFrame(step); }
+  function animatePage(i) { const pgEl = $(['p1', 'p2', 'p3', 'p4', 'p5', 'p6'][i]); if (!pgEl) return;
+    pgEl.querySelectorAll('svg').forEach(sv => {
+      sv.querySelectorAll('path').forEach(pa => { if (pa.getAttribute('fill') && pa.getAttribute('fill') !== 'none') { pa.classList.add('fi'); return; }
+        if (pa.getAttribute('stroke-dasharray')) { pa.classList.add('fi'); return; }
+        const L = pa.getTotalLength(); if (!L) return; pa.style.strokeDasharray = L; pa.style.strokeDashoffset = L; pa.getBoundingClientRect();
+        pa.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.3,.6,.2,1)'; pa.style.strokeDashoffset = 0;
+        setTimeout(() => { pa.style.strokeDasharray = ''; pa.style.transition = ''; }, 1700); });
+      sv.querySelectorAll('rect').forEach((r, k) => { if (+r.getAttribute('height') > 0 && !r.closest('.nogrow')) { r.classList.add('gr'); r.style.animationDelay = Math.min(k * 18, 700) + 'ms'; } });
+      sv.querySelectorAll('text,circle,line').forEach(t => t.classList.add('fi')); });
+    pgEl.querySelectorAll('.mr .bb i').forEach(b => { const w = b.style.width; b.style.transition = 'none'; b.style.width = '0'; b.getBoundingClientRect(); b.style.transition = ''; b.style.width = w; });
+    (i === 0 ? document.querySelectorAll('#tiles .v') : pgEl.querySelectorAll('.cn, .mr .g')).forEach(el => countUp(el, 1200)); }
+
+  // ---------- page 6: carbon intensity in Europe, hour by hour since midnight (data/map/<day>.json, ENTSO-E via Energy-Charts; factors of js/carbon.js) ----------
+  const CF = { B01: 230, B02: 1050, B03: 820, B04: 490, B05: 820, B06: 650, B07: 900, B08: 1000, B09: 38, B11: 24, B12: 24, B13: 17, B14: 12, B15: 26, B16: 45, B17: 580, B18: 12, B19: 11, B20: 700 };
+  const LOWC = ['B01', 'B09', 'B11', 'B12', 'B13', 'B14', 'B15', 'B16', 'B18', 'B19'], RENW = ['B01', 'B09', 'B11', 'B12', 'B13', 'B15', 'B16', 'B18', 'B19'];
+  const MIXG = [['Nucléaire', '#A78BDB', ['B14']], ['Hydraulique', '#4C9BE8', ['B11', 'B12', 'B10']], ['Éolien', '#14D3A9', ['B18', 'B19']], ['Solaire', '#FBBF24', ['B16']], ['Gaz, charbon, fioul', '#ED6965', ['B02', 'B03', 'B04', 'B05', 'B06', 'B07', 'B08']], ['Bioénergies, déchets', '#94D2BD', ['B01', 'B17']]];
+  let EU = null, euTimer = 0, euMode = 'p';
+  const PZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', NO: 'NO_1', DK: 'DK_W' }, RKP = ['FR', 'DE', 'BE', 'NL', 'ES', 'PT', 'IT', 'CH', 'AT', 'PL', 'CZ', 'DK', 'NO', 'SE', 'FI'];
+  const EUN = { FR: 'France', DE: 'Allemagne', BE: 'Belgique', NL: 'Pays-Bas', ES: 'Espagne', PT: 'Portugal', IT: 'Italie', CH: 'Suisse', AT: 'Autriche', PL: 'Pologne', CZ: 'Tchéquie', DK: 'Danemark', NO: 'Norvège', SE: 'Suède', FI: 'Finlande' };
+  async function euLoad(D) { if (EU && EU.d === D.today && Date.now() - EU.t < 30 * 60000) return EU; try {
+      // just after midnight the new day has no generation yet and sometimes no file: fall back on the day before
+      const yd = new Date(new Date(D.today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10), get = u => fetch(u + '?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+      const hours = m => m && m.countries && m.countries.FR ? Math.max(...Object.values(m.countries.FR.gen).map(a2 => a2.reduce((k, v, i) => v != null ? i : k, -1))) : -1;
+      const [g, m0, z0] = await Promise.all([get('../data/geo/europe.json'), get(`../data/map/${D.today}.json`), get(`../data/history/daily/${D.today}.json`)]);
+      let m = m0, md = D.today; if (hours(m) < 1) { m = await get(`../data/map/${yd}.json`); md = yd; }
+      const z = z0 || await get(`../data/history/daily/${yd}.json`); if (!g || !m || !z) throw 0;
+      EU = { d: D.today, t: Date.now(), g, C: m.countries, Z: z.zones, lastH: hours(m), md, pd: z0 ? D.today : yd }; } catch (e) { EU = null; } return EU; }
+  const gsum = (G, codes, h) => codes.reduce((a2, c) => a2 + Math.max(0, (G[c] || [])[h] || 0), 0);
+  const ci = (G, h) => { let e = 0, p2 = 0; Object.keys(G).forEach(c => { if (CF[c] == null) return; const v = (G[c] || [])[h]; if (v == null || v <= 0) return; e += v * CF[c]; p2 += v; }); return p2 > 0 ? e / p2 : null; };
+  const ramp = (st, v) => { if (v == null) return '#1A2633'; if (v <= st[0][0]) return `rgb(${st[0][1]})`; for (let i = 1; i < st.length; i++) if (v <= st[i][0]) { const t = (v - st[i - 1][0]) / (st[i][0] - st[i - 1][0]); return 'rgb(' + st[i - 1][1].map((c, k) => Math.round(c + (st[i][1][k] - c) * t)).join(',') + ')'; } return `rgb(${last(st)[1]})`; };
+  const co2Col = v => ramp([[0, [42, 163, 100]], [150, [245, 235, 77]], [400, [158, 66, 41]], [800, [56, 29, 2]]], v);
+  const pxCol = v => ramp([[0, [20, 211, 169]], [100, [245, 235, 77]], [200, [249, 115, 22]], [300, [190, 30, 45]]], v);
+  const pxD = iso => { const z = EU.Z[PZ[iso] || iso]; if (!z) return null; if (z.avg != null) return z.avg; const q = (z.hourly || []).filter(x => x != null); return q.length ? q.reduce((a2, b) => a2 + b, 0) / q.length : null; };
+  // the map stands still: price = the day's average (as the Price page), carbon = the last hour published
+  const euV = (iso, h, m) => (m || euMode) === 'p' ? pxD(iso) : (EU.C[iso] ? ci(EU.C[iso].gen, EU.lastH) : null);
+  const euC = (v, m) => (m || euMode) === 'p' ? pxCol(v) : co2Col(v);
+  function euReset() { euMode = 'p'; clearInterval(euTimer); euTimer = 0; }
+  function page6u(D) { euLoad(D).then(E => { if (!E || pg !== 5) return; euDraw(E, false, true);
+      // half the page on prices, half on carbon, with a smooth fade between them
+      if (!euTimer) euTimer = setInterval(() => { if (pg !== 5) { clearInterval(euTimer); euTimer = 0; return; } euMode = euMode === 'p' ? 'c' : 'p'; euDraw(E, true, true); }, DUR / 2); }); }
+  function euDraw(E, step, modeChange) { const sv = $('c-eu'), W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const h = E.lastH, P0 = euMode === 'p';
+    if (!step || !sv.querySelector('.cty')) { const x0 = 620, L0 = -11, L1 = 26, B0 = 35.6, B1 = 61.2, kx = Math.cos(48 * Math.PI / 180), sc = H / (B1 - B0), ox = x0 + Math.max(0, (W - x0 - (L1 - L0) * kx * sc) / 2);
+      const P = ([lo, la]) => (ox + (lo - L0) * kx * sc).toFixed(1) + ' ' + ((B1 - la) * sc).toFixed(1); let o = '', frP = '';
+      E.g.features.forEach(f => { const g = f.geometry, polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates; const d = polys.map(pl => pl.map(r => 'M' + r.map(P).join('L') + 'Z').join('')).join('');
+        const pth = `<path class="cty" data-iso="${f.properties.iso}" d="${d}" stroke="#0B1016" stroke-width="1.2" fill="#18222E"/>`; if (f.properties.iso === 'FR') frP = pth; else o += pth; });
+      o += frP; // France drawn last, so its white outline is not covered by its neighbours (Belgium, Germany, Switzerland…)
+      E.g.features.forEach(f => { const iso = f.properties.iso; if (!EUN[iso] && !['GB', 'IE', 'HU', 'RO', 'SK', 'GR', 'BG', 'LT', 'LV', 'EE'].includes(iso)) return; let [x, y] = P([f.properties.lx, f.properties.ly]).split(' ').map(Number); const OFF = { BE: [6, -16], CH: [22, 2], LU: [10, 6] }[iso]; if (OFF) { x += OFF[0]; y += OFF[1]; }
+        const fr = iso === 'FR'; o += `<g class="eulb" data-iso="${iso}" transform="translate(${x} ${y})"><rect x="-30" y="${fr ? -24 : -17}" width="60" height="${fr ? 48 : 34}" rx="${fr ? 24 : 17}" fill="${fr ? '#F5F8FC' : 'rgba(8,12,17,.9)'}" stroke="${fr ? 'none' : 'rgba(255,255,255,.14)'}"/><text y="${fr ? 11 : 8}" text-anchor="middle" fill="${fr ? '#080C11' : '#F5F8FC'}" font-size="${fr ? 30 : 21}" font-weight="600"></text></g>`; });
+      sv.innerHTML = o; }
+    sv.classList.toggle('morph', !!modeChange);
+    sv.querySelectorAll('.cty').forEach(p2 => { const v = euV(p2.dataset.iso, h); p2.setAttribute('fill', v == null ? '#18222E' : euC(v)); if (p2.dataset.iso === 'FR') { p2.setAttribute('stroke', '#fff'); p2.setAttribute('stroke-width', '3'); } });
+    sv.querySelectorAll('.eulb').forEach(g => { const v = euV(g.dataset.iso, h), t = g.querySelector('text'), r = g.querySelector('rect'), fr = g.dataset.iso === 'FR'; t.textContent = v == null ? '' : nf(v, 0);
+      const w = t.textContent.length * (fr ? 17 : 12) + (fr ? 30 : 22); r.setAttribute('width', w); r.setAttribute('x', -w / 2); g.style.display = v == null || +g.getAttribute('transform').split(' ')[1].replace(')', '') < 44 ? 'none' : ''; });
+    $('eu-h').innerHTML = P0 ? `<div><span class="k">Day-ahead</span><span class="nv">moyenne du jour</span></div>` : `<div><span class="k">Dernière heure connue</span><span class="nv">${h} h</span></div>`;
+    if (modeChange || !step) { [...$('eu-m').children].forEach((x, i) => x.classList.toggle('on', i === (P0 ? 0 : 1)));
+      $('eu-t').textContent = P0 ? 'Prix spot de l’électricité' : 'Intensité carbone de l’électricité produite';
+      $('c-eu-sub').textContent = P0 ? `€/MWh · moyenne de la journée, ${E.pd === D.today ? 'aujourd’hui' : 'hier'}` : `g CO₂/kWh · ${E.md === D.today ? 'aujourd’hui' : 'hier'} à ${h} h, dernière heure connue`;
+      $('lg-eu').innerHTML = (P0 ? [[0, '0'], [100, '100'], [200, '200'], [300, '300 € et +']] : [[50, '50'], [150, '150'], [300, '300'], [500, '500'], [800, '800 g et +']]).map(([v, t]) => sw(euC(v), t)).join(''); }
+    // France on the left
+    const fv = euV('FR', h), rank = (P0 ? RKP : Object.keys(E.C)).map(k => [k, euV(k, h)]).filter(x => x[1] != null).sort((a2, b) => a2[1] - b[1]), ri = rank.findIndex(x => x[0] === 'FR') + 1, dv = euV('DE', h);
+    const rr = 92, cc = 2 * Math.PI * rr, fr2 = Math.min(1, (fv || 0) / (P0 ? 400 : 500));
+    const ring = `<div class="ring"><svg viewBox="0 0 220 220" width="210" height="210"><circle cx="110" cy="110" r="${rr}" fill="none" stroke="#1E2A38" stroke-width="18"/><circle cx="110" cy="110" r="${rr}" fill="none" stroke="${euC(fv)}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${(cc * fr2).toFixed(1)} ${cc.toFixed(1)}" transform="rotate(-90 110 110)" style="transition:stroke-dasharray .5s ease,stroke .5s ease"/>`
+      + `<text x="110" y="120" text-anchor="middle" fill="#fff" font-size="64" font-weight="600">${nf(fv, 0)}</text><text x="110" y="152" text-anchor="middle" fill="#7C91A8" font-size="18">${P0 ? '€/MWh' : 'g CO₂/kWh'}</text></svg>`
+      + `<div class="vs"><span class="k">${P0 ? 'France sur la journée' : `France à ${h} h`}</span><b class="vb">${ri}<sup>e</sup> ${P0 ? 'moins chère' : 'plus propre'}</b><br>sur ${rank.length} pays`
+      + (dv != null && fv != null ? (P0 ? `<br><b class="${fv > dv ? 'u' : 'd'}">${sg(fv - dv, 0)} €</b> face à l’Allemagne` : `<br><b>${nf(dv / fv, 0)} fois</b> moins que l’Allemagne`) : '') + `</div></div>`;
+    let body = '';
+    if (P0) { const nb = rank.filter(x => ['FR', 'DE', 'BE', 'ES', 'IT', 'CH', 'NL'].includes(x[0])), mx = Math.max(...nb.map(x => x[1]));
+      body = `<div class="nbh">Ses voisins sur la journée, du moins cher au plus cher</div><div class="nb">${nb.map(([k, v]) => { const me = k === 'FR', dd = v - fv;
+        return `<div class="nr${me ? ' me' : ''}"><span>${me ? '▶ ' : ''}${EUN[k]}</span><i style="width:${Math.max(4, v / mx * 100)}%;background:${pxCol(v)}"></i><b>${nf(v, 0)} €</b>${me ? '<em>France</em>' : `<em class="${dd > 0 ? 'u' : 'd'}">${sg(dd, 0)}</em>`}</div>`; }).join('')}</div>`; }
+    else { const F = E.C.FR.gen, all = Object.keys(F).filter(c => CF[c] != null || c === 'B10').reduce((a2, c) => a2 + Math.max(0, (F[c] || [])[h] || 0), 0), lc = gsum(F, LOWC, h) / all * 100, rn = gsum(F, RENW, h) / all * 100;
+      const mix = MIXG.map(([n, c, codes]) => [n, c, gsum(F, codes, h) / 1000]).filter(x => x[2] > .05);
+      body = `<div class="k4"><div><b>${nf(lc, 0)} %</b><span>bas carbone</span></div><div><b>${nf(rn, 0)} %</b><span>renouvelable</span></div></div><div class="bar">${mix.map(([n, c, v]) => `<i style="flex:${v};background:${c}"></i>`).join('')}</div>`
+        + `<div class="mx">${mix.slice().sort((a2, b) => b[2] - a2[2]).slice(0, 4).map(([n, c, v]) => `<i style="background:${c}"></i><span>${n}</span><b>${nf(v, 1)} GW</b>`).join('')}</div>`; }
+    const el = $('eu-l'); if (modeChange) { el.classList.add('fade'); setTimeout(() => { el.innerHTML = ring + body; el.classList.remove('fade'); }, 450); } else el.innerHTML = ring + body; }
+
+  function ticker(D) { const S = D.spot, E = D.extra || {}, Y = D.system || {}, Rn = (E.renew || []).filter(r => r.m < D.today.slice(0, 7)), lr = last(Rn), it = [];
+    const add = (l, v, c, tag) => it.push(`<span><em class="tg">${tag || 'POWER'}</em>${esc(l)} <b>${v}</b>${c != null ? ` <i class="${cls(c)}" style="font-style:normal">${c > 0 ? '▲' : c < 0 ? '▼' : ''}${nf(Math.abs(c), 1)} %</i>` : ''}</span>`);
+    if (S.today) add('Spot FR aujourd’hui', nf(S.today.avg, 1) + ' €', pc(S.today.avg, S.yday && S.yday.avg));
+    if (S.tomorrow && S.tomorrow.avg != null) add('Spot FR demain', nf(S.tomorrow.avg, 1) + ' €', pc(S.tomorrow.avg, S.today.avg));
+    if (E.mtd && E.mtd.avg) add('Moyenne ' + fmtD(D.today, { month: 'long' }), nf(E.mtd.avg, 1) + ' €');
+    D.cals.forEach(c => { const p2 = c.pts, l = last(p2); add('Cal ' + String(c.y).slice(2) + ' base', nf(l[1], 1) + ' €', p2.length > 1 ? pc(l[1], p2[p2.length - 2][1]) : null); });
+    [['ttf', 'TTF', ' €', 'GAZ'], ['eua', 'EUA', ' €/t', 'CO₂'], ['brent', 'Brent', ' $', 'PÉTROLE']].forEach(([k, n, u, tg]) => { const p2 = D[k]; if (p2 && p2.length > 1) add(n, nf(last(p2)[1], 1) + u, pc(last(p2)[1], p2[p2.length - 2][1]), tg); });
+    if (D.go && D.go.pts.length) add('GO ' + D.go.y, nf(last(D.go.pts)[1], 2) + ' €');
+    if (lr) { add('M0 éolien ' + fmtD(lr.m + '-15', { month: 'short' }), nf(lr.wM0, 0) + ' €'); add('M0 solaire ' + fmtD(lr.m + '-15', { month: 'short' }), nf(lr.sM0, 0) + ' €'); }
+    if (Y.co2) add('Carbone', nf(Y.co2, 0) + ' g/kWh');
+    if (Y.nuc) add('Nucléaire indisponible', nf(Y.nuc.unavail, 1) + ' GW');
+    (D.ctx || []).slice(0, 3).forEach(c => it.push(`<span class="nwi"><em class="tg nw" style="color:#FFFD82;border-color:rgba(255,253,130,.5);background:rgba(255,253,130,.06)">${esc(c.t.toUpperCase())}</em>${esc(c.x.split('. ')[0].replace(/\.$/, ''))} <i class="${c.tone === 'up' ? 'u' : c.tone === 'down' ? 'd' : ''}" style="font-style:normal">${c.tone === 'up' ? '▲' : c.tone === 'down' ? '▼' : '→'}</i></span>`));
+    (D.news || []).slice(0, 5).forEach(n => it.push(`<span class="nwi"><em class="tg nw" style="color:#B4C4D6;border-color:rgba(180,196,214,.4);background:rgba(180,196,214,.06)">ACTU</em>${esc(n.t.length > 95 ? n.t.slice(0, 93) + '…' : n.t)}${n.s ? ` <i style="font-style:normal;color:#7C91A8;font-size:17px">${esc(n.s)}</i>` : ''}</span>`));
+    // BFM style: a headline, then two prices, then a headline…
+    const isNews = x => x.indexOf('class="tg nw"') > 0, P = it.filter(x => !isNews(x)), Nw = it.filter(isNews), mix = [];
+    while (P.length || Nw.length) { if (Nw.length) mix.push(Nw.shift()); P.splice(0, 2).forEach(x => mix.push(x)); }
+    const h = mix.join(''); $('tk').innerHTML = h + h; $('tk').style.animationDuration = Math.max(90, mix.length * 9) + 's'; }
+
+  // ---------- PowerBrunch-style page ----------
+  function strips(o, rows, x0, x1, n, y, h, label, vals, colorFn, fmt) { // one row of small anomaly bars
+    const bw = (x1 - x0) / n, mxv = Math.max(...vals.filter(v => v != null).map(Math.abs), 1e-6);
+    o.push(`<line x1="${x0}" x2="${x1}" y1="${y + h / 2}" y2="${y + h / 2}" stroke="#243447"/><text x="${x0 - 10}" y="${y + h / 2 + 6}" fill="#B8C9D9" font-size="19" text-anchor="end" font-family="Outfit">${label}</text>`);
+    vals.forEach((v, i) => { if (v == null) return; const hh = Math.abs(v) / mxv * (h / 2 - 2), yy = v >= 0 ? y + h / 2 - hh : y + h / 2;
+      o.push(`<rect x="${x0 + i * bw + bw * .18}" y="${yy}" width="${bw * .64}" height="${hh}" rx="2" fill="${colorFn(v)}"/>`); }); }
+  function pastChart(D) { const s = $('c-past'), W = s.clientWidth, H = s.clientHeight; if (!W) return; const P = D.spot30.slice(-21), X = D.wx, o = [];
+    const L = 185, Rm = 16, T = 14, Bot = 36, stripH = 56, gap = 14, topH = H - T - Bot - 2 * (stripH + gap), n = P.length, bw = (W - L - Rm) / n;
+    const [mn, mx, st] = nice(0, Math.max(...P.map(p2 => p2[1]))), Y = v => T + (mx - v) / (mx - mn) * topH;
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l'); 
+    const avg = P.reduce((a2, p2) => a2 + p2[1], 0) / n;
+    P.forEach(([d, v], i) => { o.push(`<rect x="${L + i * bw + bw * .12}" y="${Y(v)}" width="${bw * .76}" height="${Y(0) - Y(v)}" rx="2" fill="${v > avg * 1.1 ? '#ED6965' : v < avg * .9 ? '#14D3A9' : '#3A6080'}"/>`);
+      if (i % 7 === (n - 1) % 7) o.push(`<text x="${L + (i + .5) * bw}" y="${H - 10}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(DSHORT(d))}</text>`); });
+    const at = (k, d) => { const i = X.days.indexOf(d); return i < 0 ? null : X[k].actual[i] != null && X[k].normal[i] != null ? [X[k].actual[i], X[k].normal[i]] : null; };
+    const wv = P.map(([d]) => { const a2 = at('wind', d); return a2 ? (a2[0] / a2[1] - 1) * 100 : null; }), tv = P.map(([d]) => { const a2 = at('temp', d); return a2 ? a2[0] - a2[1] : null; });
+    const y1 = T + topH + gap; strips(o, null, L, W - Rm, n, y1, stripH, 'Vent vs normale', wv, v => v < 0 ? '#ED6965' : '#14D3A9');
+    strips(o, null, L, W - Rm, n, y1 + stripH + gap, stripH, 'Température', tv, v => v < 0 ? '#7DD3FC' : '#F79A3E');
+    s.innerHTML = o.join('');
+    $('lg-past').innerHTML = sw('#ED6965', 'Prix au-dessus de la moyenne') + sw('#14D3A9', 'en dessous');
+    $('past-sub').textContent = `Spot €/MWh par jour · vent et température vs normale`; }
+
+  function futChart(D) { const s = $('c-fut'), W = s.clientWidth, H = s.clientHeight, X = D.wx; if (!W || !X) return;
+    const i0 = X.days.indexOf(D.tomorrow), idx = []; for (let i = Math.max(i0, 0); i < X.days.length && idx.length < 14; i++) if (X.temp.mean[i] != null) idx.push(i);
+    if (!idx.length) return; const L = 130, Rm = 16, T = 56, Bot = 36, gap = 30, ph = (H - T - Bot - gap) / 2, n = idx.length, xw = (W - L - Rm) / n, Xc = k => L + (k + .5) * xw, o = [];
+    const risk = idx.map(i => X.temp.mean[i] < X.temp.normal[i] - 1.5 && X.wind.mean[i] < X.wind.normal[i] * .75);
+    let k = 0; while (k < n) { if (!risk[k]) { k++; continue; } let e = k; while (e + 1 < n && risk[e + 1]) e++;
+      o.push(`<rect x="${L + k * xw}" y="2" width="${(e - k + 1) * xw}" height="${H - Bot - 2}" fill="rgba(237,105,101,.13)" rx="6"/><text x="${L + (k + e + 1) / 2 * xw}" y="22" fill="#ED6965" font-size="20" font-weight="700" text-anchor="middle" font-family="Outfit">Froid, peu de vent</text><text x="${L + (k + e + 1) / 2 * xw}" y="42" fill="#ED6965" font-size="19" text-anchor="middle" font-family="Outfit">risque de prix élevés</text>`); k = e + 1; }
+    [['temp', '°C', '#7DD3FC', 'Température'], ['wind', 'GWh/j', '#14D3A9', 'Vent']].forEach(([key, u, c, name], r) => { const S2 = X[key], y0 = T + r * (ph + gap);
+      const vals = idx.flatMap(i => [S2.p10[i], S2.p90[i], S2.normal[i]]).filter(v => v != null), mn = Math.min(...vals), mx = Math.max(...vals), Y = v => y0 + (mx - v) / (mx - mn || 1) * ph;
+      o.push(`<text x="${L - 10}" y="${y0 + 14}" fill="#B8C9D9" font-size="19" text-anchor="end" font-family="Outfit">${name}</text><text x="${L - 10}" y="${y0 + 32}" fill="#7A93AB" font-size="18" text-anchor="end">${u}</text>`);
+      o.push(`<path d="M${idx.map((i, j) => Xc(j) + ' ' + Y(S2.p90[i])).join(' L')} L${idx.map((i, j) => Xc(j) + ' ' + Y(S2.p10[i])).reverse().join(' L')} Z" fill="${c}" fill-opacity=".18"/>`);
+      o.push(`<path d="M${idx.map((i, j) => Xc(j) + ' ' + Y(S2.normal[i])).join(' L')}" fill="none" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="8 6"/>`);
+      o.push(`<path d="M${idx.map((i, j) => Xc(j) + ' ' + Y(S2.mean[i])).join(' L')}" fill="none" stroke="${c}" stroke-width="3.5"/>`); });
+    idx.forEach((i, j) => { if (j % 2 === 0) o.push(`<text x="${Xc(j)}" y="${H - 10 + 0}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(DSHORT(X.days[i]))}</text>`); });
+    s.innerHTML = o.join('');
+    const r0 = risk.indexOf(true), r1 = risk.lastIndexOf(true);
+    $('fut-sub').textContent = r0 >= 0 ? `Tension probable ${DSHORT(X.days[idx[r0]])} - ${DSHORT(X.days[idx[r1]])} · fourchette 10-90 %` : 'Prévision, fourchette 10-90 %';
+    $('lg-fut').innerHTML = sw('#7DD3FC', 'Prévision', 0) + sw('#B8C9D9', 'Normale', 1); }
+
+  function fmChart(D) { const F = D.fwdm || []; if (!F.length) return; const s = $('c-fm'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+    const [mn, mx, st] = nice(0, Math.max(...F.map(f => Math.max(f.v, f.bench || 0)))), L = 62, Rm = 14, T = 26, Bot = 40, gw = (W - L - Rm) / F.length, Y = v => T + (mx - v) / (mx - mn) * (H - T - Bot), o = [];
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l');
+    F.forEach((f, i) => { const x = L + i * gw + gw * .2, w = gw * .6;
+      o.push(`<rect x="${x}" y="${Y(f.v)}" width="${w}" height="${Y(0) - Y(f.v)}" rx="3" fill="${f.bench && f.v > f.bench * 1.3 ? '#ED6965' : '#3A6080'}"/>`);
+      o.push(`<text x="${x + w / 2}" y="${Y(f.v) - 8}" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">${nf(f.v, 0)}</text>`);
+      if (f.bench) o.push(`<line x1="${x - 8}" x2="${x + w + 8}" y1="${Y(f.bench)}" y2="${Y(f.bench)}" stroke="#FFFD82" stroke-width="3"/>`);
+      o.push(`<text x="${x + w / 2}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${esc(fmtD(f.m + '-15', { month: 'short' }).replace('.', ''))}${f.m.endsWith('-01') ? ' ' + f.m.slice(2, 4) : ''}</text>`); });
+    s.innerHTML = o.join('');
+    $('lg-fm').innerHTML = sw('#ED6965', '+30 % ou plus vs habitude') + sw('#3A6080', 'proche'); }
+
+  const WFN = { load: ['Plus de consommation', 'Moins de consommation'], wind: ['Moins de vent', 'Plus de vent'], nuc: ['Moins de nucléaire', 'Plus de nucléaire'], sol: ['Moins de solaire', 'Plus de solaire'], ttf: ['Gaz plus cher', 'Gaz moins cher'] };
+  function wfChart(D) { const F = D.wf && D.wf.spot; if (!F) return; const s = $('c-wf'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+    const items = Object.entries(F.c).filter(([, v]) => v != null && Math.abs(v) >= 1).sort((a2, b2) => Math.abs(b2[1]) - Math.abs(a2[1])).map(([k, v]) => ({ n: WFN[k] ? WFN[k][v > 0 ? 0 : 1] : k, v }));
+    const other = F.p - F.r - items.reduce((a2, x) => a2 + x.v, 0); if (Math.abs(other) >= 1) items.push({ n: 'Autres facteurs', v: other, o: 1 });
+    const d1 = fmtD(F.d, { weekday: 'long', day: 'numeric', month: 'short' }), d0d = new Date(F.d + 'T12:00:00Z'); d0d.setUTCDate(d0d.getUTCDate() - 7); const d0 = fmtD(d0d.toISOString().slice(0, 10), { weekday: 'long', day: 'numeric', month: 'short' });
+    const cols = [{ n: d0, v: F.r, base: 1 }].concat(items).concat([{ n: d1, v: F.p, base: 1 }]);
+    let run = 0; const lv = cols.map(c => { if (c.base) { run = c.v; return [0, c.v]; } const a2 = run; run += c.v; return [a2, run]; });
+    const mx = Math.max(...lv.flat()) * 1.12, mn = Math.min(0, ...lv.flat()), L = 20, Rm = 20, T = 40, Bot = 96, cw = (W - L - Rm) / cols.length, Y = v => T + (mx - v) / (mx - mn) * (H - T - Bot), o = [];
+    o.push(`<line x1="${L}" x2="${W - Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="#243447" stroke-width="2"/>`);
+    cols.forEach((c, i) => { const [a2, b2] = lv[i], x = L + i * cw + cw * .16, w = cw * .68, top = Y(Math.max(a2, b2)), h = Math.max(Math.abs(Y(a2) - Y(b2)), 3);
+      const col = c.base ? '#3A6080' : c.o ? '#7A93AB' : c.v > 0 ? '#ED6965' : '#14D3A9';
+      o.push(`<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="4" fill="${col}"/>`);
+      if (i < cols.length - 1) o.push(`<line x1="${x + w}" x2="${x + cw}" y1="${Y(b2)}" y2="${Y(b2)}" stroke="#4A6280" stroke-width="2" stroke-dasharray="4 4"/>`);
+      o.push(`<text x="${x + w / 2}" y="${top - 12}" fill="${c.base ? '#fff' : col}" font-size="${c.base ? 30 : 28}" font-weight="700" text-anchor="middle">${c.base ? nf(c.v, 0) + ' €' : sg(c.v, 0)}</text>`);
+      const words = c.n.split(' '), half = Math.ceil(words.length / 2), l1 = words.slice(0, half).join(' '), l2 = words.slice(half).join(' ');
+      o.push(`<text x="${x + w / 2}" y="${H - Bot + 34}" fill="${c.base ? '#fff' : '#B8C9D9'}" font-size="22" font-weight="${c.base ? 700 : 500}" text-anchor="middle" font-family="Outfit">${esc(l1)}</text>`);
+      if (l2) o.push(`<text x="${x + w / 2}" y="${H - Bot + 60}" fill="${c.base ? '#fff' : '#B8C9D9'}" font-size="22" font-weight="${c.base ? 700 : 500}" text-anchor="middle" font-family="Outfit">${esc(l2)}</text>`); });
+    s.innerHTML = o.join('');
+    $('wf-sub').textContent = `€/MWh, d\u2019un ${fmtD(d0d.toISOString().slice(0, 10), { weekday: 'long' })} à l\u2019autre · rouge : a fait monter, vert : a fait baisser`; }
+
+  const mini = (vals, ref, c) => { const v = vals.concat(ref || []).filter(x => x != null); if (v.length < 2) return ''; const mn = Math.min(...v), mx = Math.max(...v), W = 210, H = 110, X = i => 6 + i / (vals.length - 1) * (W - 12), Y = y => 8 + (mx - y) / (mx - mn || 1) * (H - 16);
+    const pl = a2 => a2.map((y, i) => y == null ? '' : (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(y).toFixed(1)).join(' ');
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${ref ? `<path d="${pl(ref)}" fill="none" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="6 5"/>` : ''}<path d="${pl(vals)}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/></svg>`; };
+  const miniBars = (vals, refs, labels) => { const mx = Math.max(...vals, ...refs.filter(Boolean)), W = 210, H = 110, bw = W / vals.length;
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${vals.map((v, i) => `<rect x="${i * bw + 4}" y="${H - 18 - v / mx * (H - 26)}" width="${bw - 8}" height="${v / mx * (H - 26)}" rx="3" fill="${refs[i] && v > refs[i] * 1.3 ? '#ED6965' : '#3A6080'}"/>${refs[i] ? `<line x1="${i * bw + 1}" x2="${i * bw + bw - 1}" y1="${H - 18 - refs[i] / mx * (H - 26)}" y2="${H - 18 - refs[i] / mx * (H - 26)}" stroke="#FFFD82" stroke-width="3"/>` : ''}<text x="${i * bw + bw / 2}" y="${H - 2}" fill="#7A93AB" font-size="17" text-anchor="middle">${labels[i]}</text>`).join('')}</svg>`; };
+
+  // one row per price driver: where it stands against normal, its effect on the price, what comes next
+  function fxChart(svg, days, actual, normal, fc, lo, hi, today, bad) { const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+    const vals = [].concat(actual, normal, fc, lo, hi).filter(v => v != null); if (!vals.length) return;
+    const mn = Math.min(...vals), mx = Math.max(...vals), n = days.length, X = i => 8 + i / (n - 1) * (W - 16), Y = v => 6 + (mx - v) / (mx - mn || 1) * (H - 40), o = [];
+    const ti = days.indexOf(today);
+    // gap to normal, coloured by its effect on the price
+    for (let i = 0; i < n - 1; i++) { const v0 = actual[i] != null ? actual[i] : fc[i], v1 = actual[i + 1] != null ? actual[i + 1] : fc[i + 1], n0 = normal[i], n1 = normal[i + 1]; if ([v0, v1, n0, n1].some(v => v == null)) continue;
+      const up = bad((v0 + v1) / 2, (n0 + n1) / 2); o.push(`<path d="M${X(i)} ${Y(v0)} L${X(i + 1)} ${Y(v1)} L${X(i + 1)} ${Y(n1)} L${X(i)} ${Y(n0)} Z" fill="${up ? 'rgba(237,105,101,.38)' : 'rgba(20,211,169,.30)'}"/>`); }
+    if (lo.some(v => v != null)) { const idx = days.map((d, i) => i).filter(i => lo[i] != null && hi[i] != null);
+      if (idx.length > 1) o.push(`<path d="M${idx.map(i => X(i) + ' ' + Y(hi[i])).join(' L')} L${idx.slice().reverse().map(i => X(i) + ' ' + Y(lo[i])).join(' L')} Z" fill="#B8C9D9" fill-opacity=".08"/>`); }
+    const pl = a2 => { let d = '', pen = false; a2.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; }); return d; };
+    o.push(`<path d="${pl(normal)}" fill="none" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="7 6"/>`);
+    o.push(`<path d="${pl(fc)}" fill="none" stroke="#E6EDF7" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/>`);
+    o.push(`<path d="${pl(actual)}" fill="none" stroke="#E6EDF7" stroke-width="3.5"/>`);
+    if (ti >= 0) o.push(`<line x1="${X(ti)}" x2="${X(ti)}" y1="0" y2="${H - 30}" stroke="#FFFD82" stroke-width="2"/><text x="${X(ti)}" y="${H - 10}" fill="#FFFD82" font-size="19" text-anchor="middle">aujourd’hui</text>`);
+    if (n > 2) { o.push(`<text x="8" y="${H - 10}" fill="#7A93AB" font-size="19">${esc(DSHORT(days[0]))}</text><text x="${W - 8}" y="${H - 10}" fill="#7A93AB" font-size="19" text-anchor="end">${esc(DSHORT(days[n - 1]))}</text>`); }
+    svg.innerHTML = o.join(''); }
+
+  function brunchPage(D) { const X = D.wx, F = D.wf && D.wf.spot, rows = []; if (!X) return;
+    const ti = X.days.indexOf(D.today), from = Math.max(ti - 14, 0), to = Math.min(ti + 15, X.days.length), days = X.days.slice(from, to), sl = a2 => a2.slice(from, to);
+    const past7 = (S2, k) => { const v = []; for (let i = Math.max(ti - 7, 0); i < ti; i++) if (S2.actual[i] != null && S2.normal[i] != null) v.push(k(S2.actual[i], S2.normal[i])); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
+    const next = (S2, k, n) => { const v = []; for (let i = ti + 1; i <= Math.min(ti + n, X.days.length - 1); i++) if (S2.mean[i] != null && S2.normal[i] != null) v.push(k(S2.mean[i], S2.normal[i])); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
+    const win = (S2, test) => { let best = null, cur = null; for (let i = ti + 1; i < X.days.length; i++) { const ok = S2.mean[i] != null && S2.normal[i] != null && test(S2.mean[i], S2.normal[i]); if (ok) { cur = cur || [i, i]; cur[1] = i; if (!best || cur[1] - cur[0] > best[1] - best[0]) best = cur.slice(); } else cur = null; } return best && best[1] - best[0] >= 2 ? best : null; };
+    const wtxt = w => `du ${new Date(X.days[w[0]] + 'T12:00:00Z').getUTCDate()} au ${DSHORT(X.days[w[1]])}`;
+    const eff = k => F && F.c[k] != null ? F.c[k] : null, efH = (v, why) => v == null ? '<div class="ef">–</div>' : `<div class="ef ${cls(v)}">${sg(v, 0)} €<small>${why}</small></div>`;
+    const since = F ? 'd’un ' + fmtD(F.d, { weekday: 'long' }) + ' à l’autre' : '';
+    // wind
+    { const S2 = X.wind, w7 = past7(S2, (a2, n2) => (a2 / n2 - 1) * 100), wn = next(S2, (a2, n2) => (a2 / n2 - 1) * 100, 10);
+      rows.push({ id: 'wind', nm: 'Vent', vs: `${sg(w7, 0)} %`, vsS: 'production éolienne, 7 derniers jours', ef: efH(eff('wind'), since),
+        av: (() => { const w = win(S2, (m, n2) => m < n2 * .75); return w ? `<b class="u">Faible ${wtxt(w)}</b><span>${sg(wn, 0)} % vs normale sur 10 jours : soutient les prix</span>` : `<b class="${wn > 10 ? 'd' : ''}">${wn > 10 ? 'Le vent revient' : 'Proche de la normale'}</b><span>${sg(wn, 0)} % vs normale sur 10 jours</span>`; })(),
+        S: S2, bad: (v, n2) => v < n2 }); }
+    // temperature
+    { const S2 = X.temp, t7 = past7(S2, (a2, n2) => a2 - n2), tn = next(S2, (a2, n2) => a2 - n2, 10);
+      rows.push({ id: 'temp', nm: 'Température', vs: `${sg(t7, 1)} °C`, vsS: 'vs normale, 7 derniers jours', ef: efH(eff('load'), 'via la consommation'),
+        av: (() => { const w = win(S2, (m, n2) => m < n2 - 1.5); return w ? `<b class="u">Froid ${wtxt(w)}</b><span>jusqu\u2019à ${nf(Math.min(...X.temp.mean.slice(w[0], w[1] + 1).map((m, j) => m - X.temp.normal[w[0] + j])), 1)} °C sous la normale : plus de consommation</span>` : `<b>${tn > 1 ? 'Douceur à venir' : 'Proche de la normale'}</b><span>${sg(tn, 1)} °C vs normale sur 10 jours</span>`; })(),
+        S: S2, bad: (v, n2) => v < n2 }); }
+    rows.forEach(r => { r.days = days; r.a = sl(r.S.actual); r.n = sl(r.S.normal); r.fc = sl(r.S.mean).map((v, i) => days[i] > D.today ? v : null); r.lo = sl(r.S.p10).map((v, i) => days[i] > D.today ? v : null); r.hi = sl(r.S.p90).map((v, i) => days[i] > D.today ? v : null); });
+    // nuclear vs last year
+    { const N = D.nuc28 || [], l7 = N.slice(-7), d = l7.reduce((a2, r) => a2 + r[1] - r[2], 0) / (l7.length || 1), k = (D.brief.keys || []).find(x => /nucl/i.test(x.bold));
+      rows.push({ id: 'nuc', nm: 'Nucléaire', vs: `${sg(d, 1)} GW`, vsS: 'vs même période l’an dernier', ef: efH(eff('nuc'), since),
+        av: k ? `<b class="d">${esc(k.bold)}</b><span>${esc(k.text)}</span>` : '<b>–</b>', days: N.map(r => r[0]), a: N.map(r => r[1]), n: N.map(r => r[2]), fc: N.map(() => null), lo: [], hi: [], bad: (v, n2) => v < n2 }); }
+    // gas vs its 3-month average
+    { const G = D.ttf.slice(-28), avg = D.ttf.slice(-91).reduce((a2, p2) => a2 + p2[1], 0) / Math.min(D.ttf.length, 91), l = last(D.ttf)[1], O = (D.digest.outlook || {}).gas;
+      rows.push({ id: 'gas', nm: 'Gaz (TTF)', vs: `${sg(pc(l, avg), 0)} %`, vsS: `vs moyenne 3 mois (${nf(avg, 0)} €)`, ef: efH(eff('ttf'), since),
+        av: O ? `<b class="${O.tone === 'up' ? 'u' : O.tone === 'down' ? 'd' : ''}">${O.tone === 'up' ? 'En hausse' : O.tone === 'down' ? 'En baisse' : 'Stable'}</b><span>${esc(O.text)}</span>` : '',
+        days: G.map(p2 => p2[0]), a: G.map(p2 => p2[1]), n: G.map(() => avg), fc: G.map(() => null), lo: [], hi: [], bad: (v, n2) => v > n2 }); }
+    $('fx').innerHTML = rows.map(r => `<div class="fr"><div><div class="nm">${r.nm}</div><div class="vs">${r.vs}<small>${r.vsS}</small></div></div><div class="ch"><svg id="fx-${r.id}" role="img" aria-label="${r.nm} face à la normale"></svg></div>${r.ef}<div class="av">${r.av}</div></div>`).join('');
+    rows.forEach(r => fxChart($('fx-' + r.id), r.days, r.a, r.n, r.fc, r.lo, r.hi, D.today, r.bad));
+    if (F) { const oth = F.p - F.r - Object.values(F.c).reduce((a2, b2) => a2 + (b2 || 0), 0);
+      $('fx-spot').innerHTML = `Spot ${esc(fmtD(F.d, { weekday: 'long', day: 'numeric', month: 'short' }))} : <b>${nf(F.p, 0)} €</b>, contre <b>${nf(F.r, 0)} €</b> une semaine plus tôt (<b class="${cls(F.p - F.r)}">${sg(F.p - F.r, 0)} €</b>). Voici ce qui l’explique` + (Math.abs(oth) >= 5 ? ` <span style="color:var(--tx3);font-size:20px">(autres facteurs ${sg(oth, 0)} €)</span>` : '') + '.'; } }
+
+  const FUEL = [['Nucléaire', '#A78BDB'], ['Hydraulique', '#4C9BE8'], ['Éolien', '#14D3A9'], ['Solaire', '#FBBF24'], ['Gaz, charbon, fioul', '#ED6965'], ['Bioénergies', '#94D2BD'], ['Autres', '#7A93AB']];
+  function pvc2(D) { const P = D.today_pc; if (!P) return; const s2 = $('c-pvc'), W = s2.clientWidth, H = s2.clientHeight; if (!W) return;
+    const hrs = [...Array(24).keys()], done = hrs.filter(h => P.n[h] != null && P.l[h] != null), lastH = done.length ? Math.max(...done) : 0, early = !done.length, L = 62, Rm = 16, T = 40, B = 40, o = [unitT('GW')];
+    const vals = [].concat(P.l, P.lf).filter(v => v != null), [mn, mx, st] = nice(0, Math.max(...vals) * 1.05), X = h => L + h / 23 * (W - L - Rm), Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l');
+    o.push('<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(237,105,101,.10)"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(237,105,101,.55)" stroke-width="3"/></pattern></defs>');
+    const nM = ((D.system.mix || []).find(m => m.n === 'Nucléaire') || {}).mw, nE = early ? (nM || 0) / 1000 : P.n[lastH], pv = (a, f, h) => !early && a[h] != null && h <= lastH ? a[h] : f ? f[h] : null, cons = hrs.map(h => pv(P.l, P.lf, h));
+    const cumA = hrs.map(h => { const n = !early && h <= lastH ? P.n[h] : nE, w = pv(P.w, P.wf, h) || 0, sl = pv(P.s, P.sf, h) || 0; return [n, n + w, n + w + sl]; });
+    let H0 = early ? [] : hrs.filter(h => h <= lastH), cum = H0.map(h => cumA[h]);
+    const area = (lo, hi, c, extra) => o.push(`<path d="M${H0.map((h, i) => X(h) + ' ' + Y(hi(i))).join(' L')} L${H0.slice().reverse().map((h, j) => X(h) + ' ' + Y(lo(H0.length - 1 - j))).join(' L')} Z" fill="${c}" ${extra || ''}/>`);
+    if (lastH < 23) { const k = H0; H0 = hrs.filter(h => h >= lastH); cum = H0.map(h => cumA[h]);
+      area(i => cum[i][2], i => Math.max(cum[i][2], cons[H0[i]]), 'url(#hatch)', 'opacity=".5"'); area(() => 0, i => cum[i][0], '#A78BDB', 'fill-opacity=".4"'); area(i => cum[i][0], i => cum[i][1], '#14D3A9', 'fill-opacity=".4"'); area(i => cum[i][1], i => cum[i][2], '#FBBF24', 'fill-opacity=".45"');
+      o.push(`<line x1="${X(lastH)}" x2="${X(lastH)}" y1="${T}" y2="${H - B}" stroke="#FFFD82" stroke-width="2" stroke-dasharray="6 6"/><text x="${X(lastH) + 10}" y="${T + 22}" fill="#FFFD82" font-size="21" font-family="Outfit">prévision →</text>`);
+      H0 = k; cum = H0.map(h => cumA[h]); }
+    if (H0.length) { area(i => cum[i][2], i => Math.max(cum[i][2], P.l[H0[i]]), 'url(#hatch)');
+    area(() => 0, i => cum[i][0], '#A78BDB'); } if (H0.length) { area(i => cum[i][0], i => cum[i][1], '#14D3A9'); area(i => cum[i][1], i => cum[i][2], '#FBBF24'); }
+    const pl = (a2, from, to) => { let d = '', pen = false; a2.forEach((v, h) => { if (v == null || h < from || h > to) { pen = false; return; } d += (pen ? 'L' : 'M') + X(h).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; }); return d; };
+    o.push(`<path d="${pl(P.lf, lastH, 23)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>`);
+    if (!early) o.push(`<path d="${pl(P.l, 0, lastH)}" fill="none" stroke="#fff" stroke-width="4"/>`);
+    for (let h = 0; h <= 21; h += 3) o.push(`<text x="${X(h)}" y="${H - 12}" fill="#7A93AB" font-size="19" text-anchor="middle">${h} h</text>`);
+    { const pk = cons.indexOf(Math.max(...cons.filter(v => v != null))), cv = cumA[pk][2]; o.push(`<circle cx="${X(pk)}" cy="${Y(cons[pk])}" r="7" fill="#fff" stroke="#111821" stroke-width="3"/><text x="${X(pk)}" y="${Y(cons[pk]) - 16}" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Outfit">pic ${nf(cons[pk], 0)} GW à ${pk} h · ${nf(cons[pk] - cv, 0)} GW à couvrir</text>`); }
+    s2.innerHTML = o.join('');
+    $('c-pvc-sub').textContent = early ? 'GW · prévision de la journée, le réalisé arrive dans la nuit · hachuré : hydraulique, gaz, échanges' : `GW · réalisé jusqu’à ${lastH} h, puis prévision · hachuré : hydraulique, gaz, échanges`;
+    $('lg-pvc').innerHTML = sw('#A78BDB', 'Nucléaire') + sw('#14D3A9', 'Éolien') + sw('#FBBF24', 'Solaire') + `<span><i style="width:16px;height:16px;background:url(#);border:2px solid #ED6965;border-radius:3px"></i>Hydraulique, gaz, échanges</span>` + `<span><i style="width:26px;height:3px;background:#fff"></i>Conso (pointillé : prévue)</span>`; }
+  function ldn(D) { const L = (D.loadn || []).slice(-30); if (!L.length) return; const s2 = $('c-ldn');
+    fxChart(s2, L.map(r => r[0]), L.map(r => r[2]), L.map(r => r[3]), L.map(() => null), [], [], null, (v, n2) => v > n2);
+    const l7 = last(L.filter(r => r[2] != null && r[3] != null)); if (l7) $('c-ldn-sub').textContent = `GW, moyenne 7 jours : ${nf(l7[2], 1)} GW, ${sg(pc(l7[2], l7[3]), 1)} % vs normale 2016-2025`;
+    $('lg-ldn').innerHTML = `<span><i style="width:26px;height:3px;background:#E6EDF7"></i>Conso 7 j</span>` + sw('#B8C9D9', 'Normale', 1) + sw('#ED6965', 'Au-dessus') ; }
+  function geo(D) { const C = (D.ctx || []).slice(0, 3); $('geo').innerHTML = C.map(c => { const t = c.tone === 'up' ? 'up' : c.tone === 'down' ? 'dn' : '';
+    return `<div class="gi ${t}"><span class="ga">${t === 'up' ? '↑' : t === 'dn' ? '↓' : '→'}</span><div><b>${esc(c.t)}</b><span>${esc(c.x.split('. ')[0].replace(/\.$/, ''))}</span></div></div>`; }).join(''); }
+  function creChart(D) { const C = D.cre || []; if (!C.length) return; const T = [['Photovoltaïque sol', '#FBBF24', 'PV sol'], ['Éolien terrestre', '#14D3A9', 'Éolien terrestre'], ['Photovoltaïque bâtiment', '#F79A3E', 'PV bâtiment']];
+    lines('c-cre', T.map(([k, c]) => ({ pts: C.filter(r => r.tech === k).map(r => [r.d, r.p]), c })).filter(x => x.pts.length));
+    const l = last(C); $('cre-sub').textContent = `Dernier : ${l.tech.replace('Photovoltaïque', 'PV').toLowerCase()}, ${fmtD(l.d, { month: 'short', year: 'numeric' })} : ${nf(l.p, 0)} €`;
+    $('lg-cre').innerHTML = T.map(([, c, n]) => sw(c, n)).join(''); }
+  function calGas(D) { const c = D.cals[0]; if (!c) return;
+    lines('c-cg', [{ pts: since(c.pts, 91), c: '#14D3A9', axis: 'l', lab: false }, { pts: since(D.ttf, 91), c: '#F79A3E', axis: 'r', dash: 1, lab: false }], { right: 1 });
+    const ch = (p2, n) => { const l = last(p2), b0 = back(p2, n); return l && b0 ? pc(l[1], b0) : null; }, a2 = ch(c.pts, 91), g2 = ch(D.ttf, 91);
+    $('cg-sub').textContent = `3 mois : Cal ${String(c.y).slice(2)} ${sg(a2, 0)} %, TTF ${sg(g2, 0)} % · ${Math.sign(a2) === Math.sign(g2) ? 'même sens' : 'sens opposés'}`;
+    $('lg-cg').innerHTML = `<span><i style="width:26px;height:4px;background:#14D3A9;border-radius:2px"></i>Cal ${String(c.y).slice(2)} (gauche)</span>` + sw('#F79A3E', 'TTF (droite)', 1); }
+  function goChart(D) { const G = D.go && D.go.pts; if (!G || !G.length) return;
+    lines('c-go', [{ pts: G, c: '#14D3A9' }]); const ch = G.length > 1 ? last(G)[1] - G[0][1] : null;
+    $('go-sub').textContent = `€/MWh, GO ${D.go.y} renouvelable · ${sg(ch, 2)} € en 6 mois`;
+    $('lg-go').innerHTML = `<span><i style="width:26px;height:4px;background:#14D3A9;border-radius:2px"></i>GO ${D.go.y}, mi-fourchette courtiers</span>`; }
+  function moveLegends() { document.querySelectorAll('.card').forEach(c => { const l = c.querySelector('.ch-hd .lg'), f = c.querySelector('.fig'); if (l && f) f.after(l); }); }
+  // ---------- uniform pages: 4 tiles + wide chart + narrow chart ----------
+  const putTiles = (id, arr) => { $(id).innerHTML = arr.join(''); };
+  function page2u(D) { const Y = D.system, L = (D.loadn || []).filter(r => r[2] != null && r[3] != null), l = last(L), N = Y.nuc, tot = Y.mix.reduce((a2, m) => a2 + m.mw, 0);
+    const low = Y.mix.filter(m => ['Nucléaire', 'Hydraulique', 'Éolien', 'Solaire'].includes(m.n)).reduce((a2, m) => a2 + m.mw, 0) / tot * 100, c = l ? pc(l[2], l[3]) : null;
+    const nucM = (Y.mix.find(m => m.n === 'Nucléaire') || {}).mw;
+    putTiles('t2', [
+      tile({ cat: 'Consommation', asof: '7 jours', nm: 'Face à la normale', tn: tone(c), v: l ? nf(l[2], 1) : '–', u: 'GW', ch: `<b class="${cls(c)}">${sg(c, 1)} %</b> vs normale 2016-2025`, sp: spark(L.slice(-30).map(r => r[2]), tone(c)), ft: `<span>normale <b>${l ? nf(l[3], 1) : '–'} GW</b></span>` }),
+      tile({ cat: 'Nucléaire', asof: 'maintenant', nm: 'Production', tn: N.unavail > 5 ? 'up' : '', v: nf(nucM / 1000, 1), u: 'GW', ch: `<b class="u">${N.units}</b> réacteurs à l’arrêt`, sp: spark(N.cur.slice(-60).map(x => x[1]), ''), ft: `<span>indisponible <b>${nf(N.unavail, 1)} GW</b></span>` }),
+      (() => { const a = (Y.co2_30 || []).map(x => x[1]).filter(v => v != null), m30 = a.length ? a.reduce((z, v) => z + v, 0) / a.length : null, c2 = m30 ? pc(Y.co2, m30) : null;
+        return tile({ cat: 'Carbone', asof: 'maintenant', nm: 'Intensité CO₂', tn: c2 == null ? '' : tone(c2), v: nf(Y.co2, 0), u: 'g/kWh', ch: c2 == null ? '' : `<b class="${cls(c2)}">${sg(c2, 0)} %</b> vs moyenne 30 jours`, sp: spark(a, ''), ft: Y.co2_de ? `<span>${nf(Y.co2_de / Y.co2, 0)} fois moins qu’en Allemagne</span>` : '' }); })(),
+      (() => { const a = (Y.low30 || []).map(x => x[1]).filter(v => v != null), m30 = a.length ? a.reduce((z, v) => z + v, 0) / a.length : null, dp = m30 == null ? null : low - m30; // more low-carbon output is good news: green when it rises
+        return tile({ cat: 'Mix', asof: 'maintenant', nm: 'Électricité bas carbone', tn: dp == null ? '' : tone(-dp), v: nf(low, 0), u: '%', ch: dp == null ? `sur ${nf(tot / 1000, 1)} GW produits` : (Math.abs(dp) < .05 ? `<b class="">stable</b>` : `<b class="${cls(-dp)}">${sg(dp, 1)} pt${Math.abs(dp) >= 1.95 ? 's' : ''}</b>`) + ' vs moyenne 30 jours', sp: '', ft: `<span>sur ${nf(tot / 1000, 1)} GW produits</span>` }); })()]);
+    pvc2(D); pkDraw(D); }
+
+  // border exchanges: the last known hour per neighbour, and today's net balance hour by hour (positive = export)
+  // winter tension: PP day signal of the capacity mechanism, then the nuclear off at the evening peak over the next 5 weeks
+  function pkDraw(D) { const sv = $('c-xb'); if (!sv) return; const day = (d, k) => new Date(new Date(d + 'T12:00:00Z') - -k * 864e5).toISOString().slice(0, 10), tm = day(D.today, 1);
+    const pp = D.pp, mo = +D.today.slice(5, 7), ps = $('pps');
+    if (pp && pp.ok && (mo >= 11 || mo <= 3)) { const isT = pp.days.includes(D.today), isM = pp.days.includes(tm), used = pp.days.filter(d => d <= tm).length, kn = pp.via === 'tempo' ? !!(pp.known && pp.known >= tm) : true;
+      const big = isT ? 'Aujourd’hui : jour PP' : isM ? 'Demain : jour PP' : kn ? (pp.via === 'tempo' ? 'Pas de jour PP demain' : 'Pas de jour PP signalé demain') : 'Demain : annonce RTE vers 10 h 30';
+      ps.className = 'pps' + (isT || isM ? ' u' : ''); ps.style.display = '';
+      ps.innerHTML = `<div class="pt"><span>Jour PP · mécanisme de capacité</span><b>${big}</b><em>la conso de 7-10 h et 17-20 h ces jours-là fixe le coût capacité des clients</em></div>`
+        + `<div class="ppr"><div class="ppg">${[...Array(22).keys()].map(i => `<i class="${i < used ? 'on' : ''}"></i>`).join('')}</div><div class="ppn"><b>${used}</b> jour${used > 1 ? 's' : ''} PP sur 22 cet hiver</div></div>`; }
+    else { ps.style.display = 'none'; ps.innerHTML = ''; }
+    // the last 7 days hour by hour: production by source (site colours, straight lines) and consumption
+    const M = D.mix7 || {}, h = M.h || {}, n = (h.load || []).length, tt = $('nu-t'), ch = $('xbr'), lgd = $('tn-lg'); if (!n) { sv.innerHTML = ''; tt.textContent = ''; ch.innerHTML = ''; lgd.innerHTML = ''; return; }
+    const S = [['nuc', '#9B6BC4', 'Nucléaire'], ['hyd', '#5CB2F5', 'Hydraulique'], ['win', '#14D3A9', 'Éolien'], ['sol', '#FBBF24', 'Solaire'], ['bio', '#4E8A2C', 'Bio'], ['gas', '#F79A3E', 'Gaz'], ['oth', '#83563A', 'Autres']];
+    const tot = [...Array(n).keys()].map(i => S.reduce((z, [k]) => z + (h[k][i] || 0), 0)), sur = tot.map((t, i) => h.load[i] == null ? null : t - h.load[i]), sv2 = sur.filter(v => v != null), avgS = sv2.reduce((z, v) => z + v, 0) / sv2.length;
+    const evS = sur.filter((v, i) => v != null && i % 24 >= 17 && i % 24 < 20), evMin = Math.min(...evS);
+    tt.innerHTML = `Production au-dessus de la conso : <b>+${nf(avgS, 1)} GW</b> en moyenne, ${evMin < .5 ? 'presque rien à la pointe du soir' : 'même à la pointe du soir'}`;
+    const W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const o = [unitT('GW')];
+    const mn = 0, st = 20, mx = Math.ceil(Math.max(...tot, ...h.load.filter(v => v != null)) / st) * st; const L = 50, R = 10, T = 30, B = 32, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), X = i => L + (W - L - R) * i / (n - 1); grid(o, L, R, W, Y, mn, mx, st, 'l');
+    let base = Array(n).fill(0);
+    S.forEach(([k, c]) => { const top = base.map((b0, i) => b0 + (h[k][i] || 0)); if (!top.some((v, i) => v > base[i])) { base = top; return; }
+      const up = top.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' '), dn = base.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).reverse().join(' ');
+      o.push(`<polygon points="${up} ${dn}" fill="${c}" fill-opacity=".85" stroke="${c}" stroke-width=".6"/>`); base = top; });
+    o.push(`<polyline points="${h.load.map((v, i) => v == null ? '' : `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#E6EDF3" stroke-width="2.6" stroke-linejoin="round"/>`);
+    const yd = day(D.today, -1); (M.d || []).forEach((d, j) => { const x0 = X(j * 24); if (j) o.push(`<line x1="${x0}" x2="${x0}" y1="${T}" y2="${Y(0) + 8}" stroke="#E6EDF7" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 5"/>`);
+      o.push(`<text x="${X(j * 24 + 12)}" y="${H - 8}" fill="${d === yd ? '#E6EDF7' : '#7C91A8'}" font-size="17" font-weight="${d === yd ? 600 : 400}" text-anchor="middle">${d === yd ? 'hier' : fmtD(d, { weekday: 'short', day: 'numeric' })}</text>`); });
+    sv.innerHTML = o.join('');
+    // two facts under the chart: the gas peak and the range of wind
+    const gi = h.gas.indexOf(Math.max(...h.gas)), wv = h.win.filter(v => v != null), dg = (M.d || [])[Math.floor(gi / 24)];
+    ch.innerHTML = `<em>Sur 7 jours</em><span>gaz jusqu’à <b>${nf(h.gas[gi], 1)} GW</b> ${dg === yd ? 'hier' : fmtD(dg, { weekday: 'long' })} à ${gi % 24} h</span><span>éolien de <b>${nf(Math.min(...wv), 0)} à ${nf(Math.max(...wv), 0)} GW</b></span>`;
+    lgd.innerHTML = S.filter(([k]) => h[k].some(v => v > .05)).map(([, c, t]) => `<span><i style="width:16px;height:16px;background:${c};border-radius:4px"></i>${t}</span>`).join('') + `<span><i style="width:26px;height:4px;background:#E6EDF3;border-radius:2px"></i>Consommation</span>`; }
+
+  // this week against the same weekdays last year: consumption and every source, coloured by their effect on prices
+  function wkDraw(D) { const K = D.wk7, el = $('wk'); if (!K || !el) return; const eff = { load: 1, nuclear: -1, hydro: -1, wind: -1, solar: -1, fossil: 1 };
+    const COL = { load: '#E6EDF7', nuclear: '#A78BDB', hydro: '#4C9BE8', wind: '#14D3A9', solar: '#FBBF24', fossil: '#ED6965' }, ly = +K.to.slice(0, 4) - 1;
+    const rows = K.rows.filter(r => r[2] != null && r[3] != null && r[3] > 0).map(r => ({ k: r[0], n: r[1], v: r[2], l: r[3], c: pc(r[2], r[3]) })), mx = Math.max(25, ...rows.map(r => Math.abs(r.c)));
+    el.innerHTML = rows.map(r => { const e = Math.sign(r.c) * eff[r.k], w = Math.min(32, Math.abs(r.c) / mx * 32), t = Math.abs(r.c) < 1.5 ? '' : e > 0 ? 'u' : 'd', neg = r.c < 0;
+      return `<div class="wr"><div class="wl"><b><i style="background:${COL[r.k]}"></i>${r.n}</b><span>${nf(r.v, 1)} GW · ${nf(r.l, 1)} en ${ly}</span></div>`
+        + `<div class="wb"><span class="${t}" style="${neg ? 'right' : 'left'}:50%;width:${w}%"></span><em class="${t}" style="${neg ? 'right' : 'left'}:calc(50% + ${w}% + 10px)">${sg(r.c, 0)} %</em></div></div>`; }).join('');
+    $('wk-sub').textContent = `Moyenne du ${fmtD(K.from, { day: 'numeric', month: 'short' })} au ${fmtD(K.to, { day: 'numeric', month: 'short' })}, comparée aux mêmes jours de ${ly}`; }
+
+  // ---------- page 3: why this price, in plain words ----------
+  function page3u(D) { const F = D.wf && D.wf.spot; if (!F) return; const c = F.c || {}, x = F.x || {};
+    const W2 = { load: [['Forte consommation', 'Consommation modérée'], x.load != null ? `${nf(x.load, 0)} GW consommés` : ''], wind: [['Peu de vent', 'Beaucoup de vent'], x.wind != null ? `${nf(x.wind, 1)} GW d’éolien` : ''],
+      sol: [['Peu de soleil', 'Beaucoup de soleil'], ''], nuc: [['Moins de nucléaire', 'Plus de nucléaire'], x.nuc != null ? `${nf(x.nuc, 0)} GW disponibles` : ''], ttf: [['Gaz plus cher', 'Gaz moins cher'], x.ttf != null ? `gaz TTF à ${nf(x.ttf, 0)} €/MWh` : ''] };
+    const rows = Object.keys(W2).filter(k => c[k] != null && Math.abs(c[k]) >= .5).map(k => ({ n: W2[k][0][c[k] > 0 ? 0 : 1], d: W2[k][1], v: c[k] }));
+    const oth = F.p - F.r - rows.reduce((a2, r) => a2 + r.v, 0); if (Math.abs(oth) >= 2) rows.push({ n: 'Autres facteurs', d: 'échanges, hydraulique, marché', v: oth, o: 1 });
+    rows.sort((a2, b2) => b2.v - a2.v); const mx = Math.max(...rows.map(r => Math.abs(r.v))), up = rows.filter(r => r.v > 0).reduce((a2, r) => a2 + r.v, 0), dn = -rows.filter(r => r.v < 0).reduce((a2, r) => a2 + r.v, 0);
+    const day = fmtD(F.d, { weekday: 'long', day: 'numeric', month: 'long' });
+    if (WHY2) { why2(D, F, rows, up, dn); return; }
+    $('c-w-t').textContent = `Pourquoi le spot du ${day} était à ${nf(F.p, 0)} €`;
+    $('eqn').innerHTML = `<span class="q n"><small>Un jour normal</small><b>${nf(F.r, 0)} €</b></span><span class="op">+</span><span class="q u"><small>Ce qui l’a fait monter</small><b>${nf(up, 0)} €</b></span>`
+      + `<span class="op">−</span><span class="q d"><small>Ce qui l’a fait baisser</small><b>${nf(dn, 0)} €</b></span><span class="op">=</span><span class="q s"><small>Spot du jour</small><b>${nf(F.p, 0)} €</b></span>`;
+    $('drv').innerHTML = rows.map(r => { const w = Math.abs(r.v) / mx * 88, cl = r.o ? 'o' : r.v > 0 ? 'u' : 'd';
+      return `<div class="dr"><div class="dl"><b>${esc(r.n)}</b><span>${esc(r.d)}</span></div><div class="db"><div class="dn">${r.v < 0 ? `<em class="${cl}">${sg(r.v, 0)} €</em><i class="${cl}" style="width:${w}%"></i>` : ''}</div>`
+        + `<div class="dp">${r.v > 0 ? `<i class="${cl}" style="width:${w}%"></i><em class="${cl}">${sg(r.v, 0)} €</em>` : ''}</div></div></div>`; }).join('');
+    // the next seven days: temperature and wind against normal, and what it means for prices
+    const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1; if (i0 < 0) return; const nd = [];
+    for (let i = i0 + 1; i < Math.min(X.days.length, i0 + 8); i++) { const dt = X.temp.mean[i] - X.temp.normal[i], wr = (X.wind.mean[i] / X.wind.normal[i] - 1) * 100; if (isNaN(dt) || isNaN(wr)) continue;
+      const pu = (dt < -1 ? 1 : dt > 1 ? -1 : 0) + (wr < -20 ? 1 : wr > 20 ? -1 : 0); nd.push({ d: X.days[i], dt, wr, pu }); }
+    $('nd').innerHTML = `<div class="ndr ndh"><span>Jour</span><span>Température</span><span>Vent</span><span>Prix</span></div>` + nd.map(r => `<div class="ndr"><span class="ndd">${esc(fmtD(r.d, { weekday: 'short', day: 'numeric' }))}</span>`
+      + `<span class="${r.dt < -1 ? 'u' : r.dt > 1 ? 'd' : ''}">${r.dt < -1 ? 'froid ' : r.dt > 1 ? 'doux ' : ''}${sg(r.dt, 1)}°</span><span class="${r.wr < -20 ? 'u' : r.wr > 20 ? 'd' : ''}">${r.wr < -20 ? 'peu ' : r.wr > 20 ? 'fort ' : ''}${sg(r.wr, 0)} %</span>`
+      + `<span><b class="pill ${r.pu > 0 ? 'u' : r.pu < 0 ? 'd' : ''}">${r.pu > 0 ? '▲ hausse' : r.pu < 0 ? '▼ baisse' : '→ neutre'}</b></span></div>`).join(''); }
+
+
+  // ---------- page 3, graphic version (mockup, ?why=v2): waterfall from a normal day to the spot, then the 7 days ahead ----------
+  const WHY2 = 'c'; // page 3 shows what pushes the price, without euros (the euro split by regression was dropped: too fragile)
+  const WIC = { // line icons, 24 x 24
+    load: '<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
+    wind: '<path d="M12 11v10M9 21h6"/><circle cx="12" cy="9" r="1.6"/><path d="M12 7.4V2.5M13.4 9.8l4.3 2.4M10.6 9.8l-4.3 2.4"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+    nuc: '<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    ttf: '<path d="M12 3c3 4 6 6 6 10a6 6 0 0 1-12 0c0-3 2-4.5 3-7 1 2 2 3 3 3 0-2 0-4 0-6z"/>',
+    oth: '<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
+    temp: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>', co2: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>', geo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>', start: '<path d="M4 18h16M7 18V9M12 18V6M17 18v-7"/>', end: '<path d="M5 12l5 5 9-10"/>' };
+  const wic = (k, x, y, r, c, bg) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${bg}" stroke="${c}" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(${-r * .55} ${-r * .55}) scale(${r * 1.1 / 24})" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WIC[k] || ''}</g></g>`;
+  const gz = f => `<span class="gz"><i style="left:${(50 + Math.max(-1, Math.min(1, f)) * 46).toFixed(1)}%"></i></span>`;
+  const icSv = (k, c, sz) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${WIC[k] || ''}</svg>`;
+
+  // no euros: what pushes the price, judged against the usual (weather, consumption, nuclear) and against last month (gas, CO2)
+  function whyQ(D) {
+    const st = (v, t) => { const a = Math.abs(v); return a >= t[2] ? 3 : a >= t[1] ? 2 : a >= t[0] ? 1 : 0; }, F = [];
+    const add = (k, nm, up, n) => F.push({ k, nm, up, n });
+    const L2 = (D.loadn || []).filter(r => r[2] != null && r[3] != null), ll = last(L2); if (ll) { const v = (ll[2] / ll[3] - 1) * 100; add('load', v > 0 ? 'Consommation au-dessus de la normale' : 'Consommation sous la normale', v > 0, st(v, [2, 5, 8])); }
+    const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1; if (i0 >= 0) { const dt = X.temp.mean[i0] - X.temp.normal[i0], wr = (X.wind.mean[i0] / X.wind.normal[i0] - 1) * 100;
+      if (!isNaN(dt)) add('temp', dt < 0 ? 'Froid pour la saison' : 'Doux pour la saison', dt < 0, st(dt, [1, 2.5, 4]));
+      if (!isNaN(wr)) add('wind', wr < 0 ? 'Peu de vent' : 'Beaucoup de vent', wr < 0, st(wr, [15, 35, 60])); }
+    const N7 = (D.nuc28 || []).slice(-7).filter(r => r[1] && r[2]); if (N7.length) { const v = N7.reduce((z, r) => z + r[1] - r[2], 0) / N7.length; add('nuc', v < 0 ? 'Moins de nucléaire que l’an dernier' : 'Plus de nucléaire que l’an dernier', v < 0, st(v, [1.5, 3.5, 6])); }
+    const S7 = (D.sol28 || []).slice(-7).filter(r => r[1] != null && r[2]); if (S7.length) { const a2 = S7.reduce((z, r) => z + r[1], 0), b2 = S7.reduce((z, r) => z + r[2], 0), v = (a2 / b2 - 1) * 100; add('sol', v < 0 ? 'Moins de solaire que l’an dernier' : 'Plus de solaire que l’an dernier', v < 0, st(v, [15, 30, 50])); }
+    const m1 = (p2, k, nm) => { if (!p2 || p2.length < 25) return; const v = (last(p2)[1] / back(p2, 30) - 1) * 100; if (isNaN(v)) return; add(k, `${nm} ${v > 0 ? 'en hausse' : 'en baisse'} sur un mois`, v > 0, st(v, [5, 10, 20])); };
+    m1(D.ttf, 'ttf', 'Gaz'); m1(D.eua, 'co2', 'CO₂');
+    const G = (D.ctx || []).filter(c => c.tone === 'up' || c.tone === 'down'); G.forEach(c => add('geo', `${c.tone === 'up' ? 'Tensions' : 'Détente'} : ${c.t}`, c.tone === 'up', 1));
+    // always the same seven factors in the same places, so the screen reads the same way every day
+    const ORD = ['load', 'temp', 'wind', 'sol', 'nuc', 'ttf', 'co2', 'geo'], NM = { load: 'Consommation', temp: 'Température', wind: 'Vent', sol: 'Solaire', nuc: 'Nucléaire', ttf: 'Gaz', co2: 'CO₂', geo: 'Géopolitique' };
+    const SUB = { load: ['au-dessus de la normale', 'sous la normale', 'normale'], temp: ['froid pour la saison', 'doux pour la saison', 'de saison'], wind: ['peu de vent', 'beaucoup de vent', 'normal'], sol: ['moins que l’an dernier', 'plus que l’an dernier', 'comme l’an dernier'],
+      nuc: ['moins que l’an dernier', 'plus que l’an dernier', 'comme l’an dernier'], ttf: ['en hausse sur un mois', 'en baisse sur un mois', 'stable sur un mois'], co2: ['en hausse sur un mois', 'en baisse sur un mois', 'stable sur un mois'], geo: ['tensions', 'détente', 'calme'] };
+    if (!F.some(f => f.k === 'geo')) F.push({ k: 'geo', up: false, n: 0 });
+    const FF = ORD.map(k => { const g = F.filter(f => f.k === k); if (!g.length) return null; const up2 = g.filter(f => f.up && f.n).length, dn2 = g.filter(f => !f.up && f.n).length, f0 = g.sort((a2, b2) => b2.n - a2.n)[0];
+      return { k, n: f0.n, up: f0.up, sub: k === 'geo' && f0.n ? `${f0.up ? 'tensions' : 'détente'} : ${g.filter(x => x.n).map(x => x.nm.split(' : ')[1]).join(', ')}` : SUB[k][f0.n ? (f0.up ? 0 : 1) : 2], up2, dn2 }; }).filter(Boolean);
+    const su = FF.filter(f => f.n && f.up).reduce((z, f) => z + f.n, 0), sd = FF.filter(f => f.n && !f.up).reduce((z, f) => z + f.n, 0), sc2 = (su - sd) / Math.max(su + sd, 3);
+    const vd = su > sd + 1 ? ['Hausse', 'u'] : sd > su + 1 ? ['Baisse', 'd'] : ['Stable', ''];
+    $('drv').closest('section').classList.add('l3');
+    $('c-w-t').textContent = 'Ce qui pousse le prix aujourd’hui'; $('c-w-s').textContent = 'Météo et consommation face à la normale · solaire et nucléaire face à l’an dernier · gaz et CO₂ face au mois dernier · actualité';
+    { const lg = $('drv').parentElement.querySelector('.lg'); if (lg) lg.style.display = 'none'; }
+    // a dial: needle towards the side that weighs more
+    const R = 190, cx = 260, cy = 220, ang = Math.PI * (1 - (sc2 + 1) / 2), nx = cx + Math.cos(ang) * (R - 34), ny = cy - Math.sin(ang) * (R - 34), arc = (a0, a1, c) => { const p0 = [cx + Math.cos(a0) * R, cy - Math.sin(a0) * R], p1 = [cx + Math.cos(a1) * R, cy - Math.sin(a1) * R]; return `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" fill="none" stroke="${c}" stroke-width="34"/>`; };
+    const dial = `<svg viewBox="0 0 520 290" width="560" height="312">${arc(Math.PI, Math.PI * .7, '#14D3A9')}${arc(Math.PI * .69, Math.PI * .56, '#5FD9BE')}${arc(Math.PI * .55, Math.PI * .45, '#3A4A5E')}${arc(Math.PI * .44, Math.PI * .31, '#F29490')}${arc(Math.PI * .3, 0, '#ED6965')}`
+      + `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#F5F8FC" stroke-width="9" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="16" fill="#F5F8FC"/>`
+      + `<text x="${cx - R}" y="${cy + 44}" fill="#37E6BF" font-size="24" font-weight="700" text-anchor="middle">▼ Baisse</text><text x="${cx + R}" y="${cy + 44}" fill="#FF8D89" font-size="24" font-weight="700" text-anchor="middle">Hausse ▲</text></svg>`;
+    $('eqn').style.display = ''; $('eqn').className = 'eqn dialw';
+    $('eqn').innerHTML = `${dial}<div class="dvd"><span>Aujourd’hui, le prix penche vers</span><b class="${vd[1]}">${vd[0]}</b><em>${su ? `${FF.filter(f => f.n && f.up).length} facteur${FF.filter(f => f.n && f.up).length > 1 ? 's' : ''} à la hausse` : 'aucun facteur à la hausse'} · ${sd ? `${FF.filter(f => f.n && !f.up).length} à la baisse` : 'aucun à la baisse'}</em></div>`;
+    const bd = f => { const k2 = f.n ? (f.up ? 'u' : 'd') : 'z', c = f.n ? (f.up ? '#FF8D89' : '#37E6BF') : '#7C91A8';
+      return `<div class="fb ${k2}"><div class="fi">${icSv(f.k, c, 58)}${f.n ? `<span class="fa">${(f.up ? '▲' : '▼').repeat(f.n)}</span>` : ''}</div><b>${NM[f.k]}</b>${f.n ? `<span>${esc(f.sub)}</span>` : ''}</div>`; };
+    $('drv').className = 'drv fbs'; $('drv').innerHTML = FF.map(bd).join(''); }
+
+  function why2(D, F, rows, up, dn) {
+    const K = { 'Forte consommation': 'load', 'Consommation modérée': 'load', 'Peu de vent': 'wind', 'Beaucoup de vent': 'wind', 'Peu de soleil': 'sol', 'Beaucoup de soleil': 'sol', 'Moins de nucléaire': 'nuc', 'Plus de nucléaire': 'nuc', 'Gaz plus cher': 'ttf', 'Gaz moins cher': 'ttf', 'Autres facteurs': 'oth' };
+    const isT = F.d === D.today, dw = isT ? 'aujourd’hui' : fmtD(F.d, { weekday: 'long', day: 'numeric' });
+    $('c-w-t').textContent = `Pourquoi ${nf(F.p, 0)} € ${dw} ?`;
+    $('eqn').innerHTML = `<span class="q n"><small>Un jour normal</small><b>${nf(F.r, 0)} €</b></span><span class="op">+</span><span class="q u"><small>Ce qui l’a fait monter</small><b>${nf(up, 0)} €</b></span>`
+      + `<span class="op">−</span><span class="q d"><small>Ce qui l’a fait baisser</small><b>${nf(dn, 0)} €</b></span><span class="op">=</span><span class="q s"><small>Spot du jour</small><b>${nf(F.p, 0)} €</b></span>`;
+    whyQ(D);
+    // the 7 days ahead as forecast cards
+    const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1; if (i0 < 0) return; const nd = [];
+    for (let i = i0 + 1; i < Math.min(X.days.length, i0 + 8); i++) { const dt = X.temp.mean[i] - X.temp.normal[i], wr = (X.wind.mean[i] / X.wind.normal[i] - 1) * 100; if (isNaN(dt) || isNaN(wr)) continue;
+      const so = X.solar, sr = so && so.normal[i] ? (so.mean[i] / so.normal[i] - 1) * 100 : NaN, sn = so ? so.normal[i] : 0, N8 = D.nucd8 || [], n0 = N8.length ? N8[0][1] : null, nr = N8.find(x => x[0] === X.days[i]), dn = n0 != null && nr ? n0 - nr[1] : NaN;
+      // solar only counts in the verdict when it weighs (spring to autumn); nuclear: GW back (or off) against today
+      nd.push({ d: X.days[i], dt, wr, sr, dn, pu: (dt < -1 ? 1 : dt > 1 ? -1 : 0) + (wr < -20 ? 1 : wr > 20 ? -1 : 0) + (sn > 60 && sr < -25 ? 1 : sn > 60 && sr > 25 ? -1 : 0) + (dn > 2 ? -1 : dn < -2 ? 1 : 0) }); }
+    const nU = nd.filter(r => r.pu > 0).length, nD = nd.filter(r => r.pu < 0).length, cold = nd.filter(r => r.dt < -1).length, calm = nd.filter(r => r.wr < -20).length;
+    $('nd-t').textContent = nU >= nD + 2 ? `Hausse ${nU} jours sur ${nd.length}${cold >= 3 && calm >= 3 ? ' : froid et peu de vent' : cold >= 3 ? ' : froid' : calm >= 3 ? ' : peu de vent' : ''}` : nD >= nU + 2 ? `Baisse ${nD} jours sur ${nd.length}` : 'Semaine sans pression nette';
+    $('nd-s').textContent = 'Selon la météo prévue (froid, vent) et les retours de réacteurs annoncés';
+    // each day: the verdict and, at most, its two reasons as an icon and a word (no figures)
+    const RS = r => { const o2 = [];
+      if (r.dt < -1) o2.push(['temp', 'froid', 1, -r.dt / 3]); else if (r.dt > 1) o2.push(['temp', 'doux', -1, r.dt / 3]);
+      if (r.wr < -20) o2.push(['wind', 'peu de vent', 1, -r.wr / 40]); else if (r.wr > 20) o2.push(['wind', 'du vent', -1, r.wr / 40]);
+      if (r.dn > 2) o2.push(['nuc', '+ nucléaire', -1, r.dn / 3]); else if (r.dn < -2) o2.push(['nuc', '− nucléaire', 1, -r.dn / 3]);
+      const sn = 0; if (!isNaN(r.sr) && r.pu !== undefined && sn) o2.push(['sol', '', 0, 0]);
+      return o2.filter(x => x[2] === Math.sign(r.pu) || r.pu === 0).sort((a2, b2) => b2[3] - a2[3]).slice(0, 2); };
+    $('nd').className = 'nd dcs'; $('nd').innerHTML = nd.map(r => { const k = r.pu > 0 ? 'u' : r.pu < 0 ? 'd' : '', why = RS(r);
+      return `<div class="dc ${k}"><div class="dd"><b>${esc(fmtD(r.d, { weekday: 'short' }))}</b><span>${esc(fmtD(r.d, { day: 'numeric' }))}</span></div>`
+        + `<div class="dv ${k}"><i>${k === 'u' ? '▲' : k === 'd' ? '▼' : '='}</i><span>${k === 'u' ? 'hausse' : k === 'd' ? 'baisse' : 'neutre'}</span></div>`
+        + `<div class="dr4">${why.length ? why.map(x => `<span class="${x[2] > 0 ? 'u' : 'd'}">${icSv(x[0], x[2] > 0 ? '#FF8D89' : '#37E6BF', 34)}${x[1]}</span>`).join('') : '<span class="z">rien de notable</span>'}</div></div>`; }).join(''); }
+
+  // ---------- page 4: the dynamics of the forwards and what lies ahead ----------
+  function page4u(D) { const C = D.cals, ch = (p2, n) => { const l = last(p2), b0 = back(p2, n); return l && b0 ? pc(l[1], b0) : null; }, G = (D.go_all || []).find(g => +g.y === +D.today.slice(0, 4) + 1);
+    const T = (lab, p2, u, dec, n, kl) => { const l = last(p2), c = ch(p2, n), b3 = back(p2, 91);
+      return tile({ lab, tn: tone(c), v: nf(l[1], dec), u, ch: `<b class="${cls(c)}">${sg(c, 1)} %</b> ${kl}`, ft: b3 != null ? `<span>il y a 3 mois <b>${nf(b3, dec)}</b></span>` : '' }); };
+    putTiles('t4', [T('Cal ' + C[0].y + ' base', C[0].pts, '€/MWh', 1, 7, 'sur 7 jours'), T('Cal ' + C[1].y + ' base', C[1].pts, '€/MWh', 1, 7, 'sur 7 jours'),
+      T('Gaz TTF', D.ttf, '€/MWh', 1, 7, 'sur 7 jours'), T('CO₂ EUA', D.eua, '€/t', 1, 7, 'sur 7 jours')]);
+    dyn(D); outlookG(D); }
+  function dyn(D) { const sv = $('c-dy'), W = sv.clientWidth, H = sv.clientHeight; if (!W) return; const C = D.cals, CC = ['#14D3A9', '#7DD3FC', '#A78BDB'];
+    const S = C.map(c => since(c.pts, 91)), all = S.flat().map(p2 => p2[1]), [mn, mx, st] = nice(Math.min(...all) * .9, Math.max(...all) * 1.06), L = 62, Rm = 190, T = 40, B = 40, o = [unitT('€/MWh')];
+    const d0 = +new Date(S[0][0][0]), d1 = +new Date(last(S[0])[0]), X = d => L + (new Date(d) - d0) / (d1 - d0) * (W - L - Rm), Y = v => T + (mx - v) / (mx - mn) * (H - T - B);
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l');
+    let lm = ''; S[0].forEach(p2 => { const m = p2[0].slice(0, 7); if (m !== lm && p2[0].slice(8) <= '07') { lm = m; o.push(`<text x="${X(p2[0])}" y="${H - 10}" fill="#7C91A8" font-size="19" text-anchor="middle">${esc(fmtD(p2[0], { month: 'short' }) + ' ' + p2[0].slice(2, 4))}</text>`); } });
+    const pth = P => P.map((p2, i) => (i ? 'L' : 'M') + X(p2[0]).toFixed(1) + ' ' + Y(p2[1]).toFixed(1)).join(' ');
+    const labs = [];
+    S.forEach((P, k) => { o.push(`<path d="${pth(P)}" fill="none" stroke="${CC[k]}" stroke-width="${k ? 3 : 4}" stroke-linejoin="round"/>`); const l = last(P), c3 = pc(l[1], P[0][1]);
+      o.push(`<circle cx="${X(l[0])}" cy="${Y(l[1])}" r="7" fill="${CC[k]}"/>`); labs.push({ y: Y(l[1]), k, v: l[1], c3 }); });
+    labs.sort((a2, b2) => a2.y - b2.y).forEach((a2, i, A) => { if (i && a2.y - A[i - 1].y < 58) a2.y = A[i - 1].y + 58; });
+    labs.forEach(a2 => { const x = W - Rm + 18; o.push(`<text x="${x}" y="${a2.y - 4}" fill="${CC[a2.k]}" font-size="20" font-weight="600">Cal ${String(C[a2.k].y).slice(2)}  ${nf(a2.v, 1)} €</text>`
+      + `<text x="${x}" y="${a2.y + 22}" fill="${a2.c3 > 0 ? '#FF8D89' : '#37E6BF'}" font-size="18" font-weight="600">${a2.c3 > 0 ? '▲' : '▼'} ${nf(Math.abs(a2.c3), 0)} % en 3 mois</text>`); });
+    sv.innerHTML = o.join('');
+    const c27 = pc(last(S[0])[1], S[0][0][1]), w27 = ch(C[0].pts, 7);
+    $('dy-t').textContent = `Le Cal ${String(C[0].y).slice(2)} a pris ${nf(c27, 0)} % en 3 mois${w27 != null ? `, ${sg(w27, 1)} % cette semaine` : ''}`;
+    $('lg-dy').innerHTML = C.map((c, k) => `<span><i style="width:26px;height:4px;background:${CC[k]};border-radius:2px"></i>Cal ${c.y}</span>`).join('');
+    function ch(p2, n) { const l = last(p2), b0 = back(p2, n); return l && b0 ? pc(l[1], b0) : null; } }
+  // the next three weeks, day by day: cold, wind and nuclear availability, each cell red when it pushes prices up, green when it eases them
+  const OLM = new URLSearchParams(location.search).get('ol') || 'list';
+  function outlookG(D) { const hm = $('c-hm').parentNode; hm.hidden = OLM === 'list'; $('gx').hidden = OLM === 'list'; $('olf').hidden = OLM !== 'list'; $('pw').hidden = OLM === 'cells';
+    $('ol-t').textContent = OLM === 'list' ? 'Les 2 prochaines semaines' : 'Les 3 prochaines semaines'; if (OLM === 'list') return outlookList(D); if (OLM === 'lines') return outlookLines(D); return outlookCal(D); }
+  function outlookCal(D, onlyTop) { const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1, sv = $('c-hm'); if (i0 < 0 || !sv) return; const W = sv.clientWidth, H = sv.clientHeight; if (!W) return;
+    const I = [...Array(21).keys()].map(k => i0 + 1 + k).filter(i => i < X.days.length && X.temp.mean[i] != null && X.wind.mean[i] != null), N = D.nucfc || [];
+    const nucAt = d => { let v = N.length ? N[0][1] : null; N.forEach(r => { if (r[0] <= d) v = r[1]; }); return v; }, n0 = N.length ? N[0][1] : null;
+    const rows = [
+      { n: 'Température', u: '°C vs normale', v: I.map(i => X.temp.mean[i] - X.temp.normal[i]), s: v => v < -.8 ? Math.min(1, -v / 3) : v > .8 ? -Math.min(1, v / 3) : 0, f: v => sg(v, 1) },
+      { n: 'Vent', u: '% vs normale', v: I.map(i => (X.wind.mean[i] / X.wind.normal[i] - 1) * 100), s: v => v < -15 ? Math.min(1, -v / 60) : v > 15 ? -Math.min(1, v / 60) : 0, f: v => sg(v, 0) },
+      { n: 'Nucléaire', u: 'GW à l’arrêt', v: I.map(i => nucAt(X.days[i])), s: v => v == null || n0 == null ? 0 : v - n0 < -1.5 ? -Math.min(1, (n0 - v) / 8) : v - n0 > 1.5 ? Math.min(1, (v - n0) / 8) : 0, f: v => nf(v, 0) }];
+    const col = sc => sc > 0 ? `rgba(237,105,101,${.18 + sc * .8})` : sc < 0 ? `rgba(20,211,169,${.18 - sc * .75})` : '#1C2836';
+    const L = 150, Rm = 6, T = 6, B = 34, n = I.length, cw = (W - L - Rm) / n, rh = (H - T - B) / rows.length, o = [];
+    rows.forEach((r, k) => { const y = T + k * rh;
+      o.push(`<text x="0" y="${y + rh / 2 - 2}" fill="#F5F8FC" font-size="21" font-weight="600">${r.n}</text><text x="0" y="${y + rh / 2 + 22}" fill="#7C91A8" font-size="16">${r.u}</text>`);
+      r.v.forEach((v, i) => o.push(`<rect x="${L + i * cw + 1.5}" y="${y + 6}" width="${cw - 3}" height="${rh - 12}" rx="5" fill="${col(r.s(v))}"/>`));
+      if (OLM === 'cells') r.v.forEach((v, i) => o.push(`<text x="${L + i * cw + cw / 2}" y="${y + rh / 2 + 6}" fill="#F5F8FC" font-size="${cw > 30 ? 15 : 13}" font-weight="600" text-anchor="middle" transform="rotate(-90 ${L + i * cw + cw / 2} ${y + rh / 2})">${r.f(v)}</text>`));
+      else [0, 7, 14].forEach(i => { if (i < n) o.push(`<text x="${L + i * cw + 6}" y="${y + rh - 14}" fill="#F5F8FC" font-size="16" font-weight="600" opacity=".9">${r.f(r.v[i])}</text>`); });
+      const ex = r.s ? r.v.map((v, i) => [Math.abs(r.s(v)), i]).sort((a2, b2) => b2[0] - a2[0])[0] : null;
+      if (OLM !== 'cells' && ex && ex[0] > .45 && ![0, 7, 14].includes(ex[1]) && ![1, 8, 15].includes(ex[1])) o.push(`<text x="${L + ex[1] * cw + cw / 2}" y="${y + rh / 2 + 6}" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">${r.f(r.v[ex[1]])}</text>`); });
+    [0, 7, 14].forEach(i => { if (i < n) o.push(`<line x1="${L + i * cw}" x2="${L + i * cw}" y1="${T}" y2="${H - B + 6}" stroke="#2C3D53" stroke-width="2"/><text x="${L + i * cw + 4}" y="${H - 8}" fill="#B4C4D6" font-size="18">${esc(fmtD(X.days[I[i]], { weekday: 'short', day: 'numeric' }))}</text>`); });
+    if (!onlyTop) sv.innerHTML = o.join('');
+    // the verdict, week by week
+    $('pw').innerHTML = [0, 7, 14].filter(a2 => a2 < n).map(a2 => { const d = I.slice(a2, a2 + 7).map((_, j) => rows.reduce((t, r) => t + r.s(r.v[a2 + j]), 0)), m = d.reduce((t, x) => t + x, 0) / d.length;
+      const v = m > .35 ? ['u', '▲', 'Hausse'] : m < -.35 ? ['d', '▼', 'Baisse'] : ['', '→', 'Neutre'];
+      return `<div class="pwk ${v[0]}"><span>Semaine du ${esc(fmtD(X.days[I[a2]], { day: 'numeric', month: 'short' }))}</span><b>${v[1]} ${v[2]}</b></div>`; }).join('');
+    // gas and geopolitics have no daily forecast: two chips under the calendar
+    const g = ((D.digest || {}).outlook || {}).gas, tt = (() => { const l = last(D.ttf), b0 = back(D.ttf, 7); return l && b0 ? pc(l[1], b0) : null; })(), cx = (D.ctx || []).filter(c => c.tone === 'up' || c.tone === 'down');
+    const chip = (t, n2, txt) => `<div class="gc ${t > 0 ? 'u' : t < 0 ? 'd' : ''}"><i>${t > 0 ? '▲' : t < 0 ? '▼' : '→'}</i><div><b>${n2}</b><span>${txt}</span></div></div>`;
+    $('gx').innerHTML = (g ? chip(g.tone === 'up' ? 1 : g.tone === 'down' ? -1 : 0, 'Gaz', `TTF ${nf(last(D.ttf)[1], 0)} €, ${sg(tt, 0)} % sur 7 j`) : '')
+      + (cx.length ? chip(Math.sign(cx.reduce((a2, c) => a2 + (c.tone === 'up' ? 1 : -1), 0)), 'Géopolitique', cx.map(c => `${c.t} ${c.tone === 'up' ? '▲' : '▼'}`).join(' · ')) : ''); }
+  // outlook: each factor of the coming weeks scored +1 (pushes prices up), −1 (down) or 0, the sum moves the needle
+  function outlookList(D) { const F = [], X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1;
+    if (i0 >= 0) { const rng = [...Array(14).keys()].map(k => i0 + 1 + k).filter(i => i < X.days.length && X.temp.mean[i] != null);
+      const run = (test) => { let b = null, c = null; rng.forEach(i => { if (test(i)) { c = c || [i, i]; c[1] = i; if (!b || c[1] - c[0] > b[1] - b[0]) b = c.slice(); } else c = null; }); return b && b[1] - b[0] >= 2 ? b : null; };
+      const per = b => `du ${new Date(X.days[b[0]] + 'T12:00:00Z').getUTCDate()} au ${fmtD(X.days[b[1]], { day: 'numeric', month: 'short' })}`;
+      const cold = run(i => X.temp.mean[i] < X.temp.normal[i] - 1), warm = run(i => X.temp.mean[i] > X.temp.normal[i] + 1);
+      const tmin = Math.min(...rng.map(i => X.temp.mean[i] - X.temp.normal[i]));
+      F.push(cold ? { s: 1, n: 'Consommation', t: `Froid ${per(cold)}, jusqu’à ${nf(tmin, 1)} °C sous la normale` } : warm ? { s: -1, n: 'Consommation', t: `Douceur ${per(warm)} : moins de chauffage` } : { s: 0, n: 'Consommation', t: 'Températures proches de la normale' });
+      const calm = run(i => X.wind.mean[i] < X.wind.normal[i] * .75), windy = run(i => X.wind.mean[i] > X.wind.normal[i] * 1.25);
+      F.push(calm ? { s: 1, n: 'Éolien', t: `Vent faible ${per(calm)}` } : windy ? { s: -1, n: 'Éolien', t: `Vent fort ${per(windy)}` } : { s: 0, n: 'Éolien', t: 'Vent proche de la normale' }); }
+    const N = D.nucfc || []; if (N.length > 2) { const a2 = N[0][1], b2 = N[2][1], d = b2 - a2;
+      F.push({ s: d < -2 ? -1 : d > 2 ? 1 : 0, n: 'Nucléaire', t: `${nf(a2, 0)} GW à l’arrêt aujourd’hui, ${nf(b2, 0)} GW dans 2 semaines (${N[2][2]} réacteurs)` }); }
+    const g = ((D.digest || {}).outlook || {}).gas, tt = (() => { const l = last(D.ttf), b0 = back(D.ttf, 7); return l && b0 ? pc(l[1], b0) : null; })();
+    if (g) F.push({ s: g.tone === 'up' ? 1 : g.tone === 'down' ? -1 : 0, n: 'Gaz', t: `TTF ${nf(last(D.ttf)[1], 0)} €/MWh, ${sg(tt, 0)} % sur 7 jours · ${g.tone === 'up' ? 'attendu en hausse' : g.tone === 'down' ? 'attendu en baisse' : 'attendu stable'}` });
+    const cx = (D.ctx || []).filter(c => c.tone === 'up' || c.tone === 'down'); if (cx.length) { const sc = cx.reduce((a2, c) => a2 + (c.tone === 'up' ? 1 : -1), 0);
+      F.push({ s: Math.sign(sc), n: 'Géopolitique', t: cx.map(c => `${c.t} ${c.tone === 'up' ? '▲' : '▼'}`).join(' · ') + ' · ' + cx[0].x.split(/[,.]/)[0].toLowerCase() }); }
+    const sum = F.reduce((a2, f) => a2 + f.s, 0), mxs = Math.max(3, F.length), k = Math.max(-1, Math.min(1, sum / mxs));
+    const C2 = sum >= 1 ? ['Hausse', 'u'] : sum === 0 ? ['Stable', ''] : ['Baisse', 'd']; // one word, on one line
+    // gauge: half circle green → grey → red, needle at the score
+    const cxg = 180, cyg = 176, r = 140, arc = (a0, a1, col) => { const p0 = [cxg + r * Math.cos(a0), cyg - r * Math.sin(a0)], p1 = [cxg + r * Math.cos(a1), cyg - r * Math.sin(a1)]; return `<path d="M${p0[0]} ${p0[1]} A${r} ${r} 0 0 1 ${p1[0]} ${p1[1]}" fill="none" stroke="${col}" stroke-width="26"/>`; };
+    const seg = [['#14D3A9', Math.PI, Math.PI * .8], ['#4FB9A0', Math.PI * .79, Math.PI * .61], ['#5B6E86', Math.PI * .6, Math.PI * .4], ['#D9786F', Math.PI * .39, Math.PI * .21], ['#ED6965', Math.PI * .2, 0]];
+    const ang = Math.PI / 2 - k * Math.PI / 2 * .9, nx = cxg + (r - 30) * Math.cos(ang), ny = cyg - (r - 30) * Math.sin(ang);
+    if ($('c-gauge')) $('c-gauge').innerHTML = seg.map(([c, a0, a1]) => arc(a0, a1, c)).join('') + `<line x1="${cxg}" y1="${cyg}" x2="${nx}" y2="${ny}" stroke="#F5F8FC" stroke-width="9" stroke-linecap="round" style="transition:all 1s ease"/><circle cx="${cxg}" cy="${cyg}" r="14" fill="#F5F8FC"/>`
+      + ``;
+    const nu = F.filter(f => f.s > 0).length, nd = F.filter(f => f.s < 0).length;
+    $('pw').innerHTML = `<div class="vd ${C2[1]}"><i>${C2[1] === 'u' ? '▲' : C2[1] === 'd' ? '▼' : '='}</i><div class="vdt"><span>Prix de l’électricité</span><b>${C2[0]}</b></div>`
+      + `<div class="vdb"><div class="vdr"><span class="d">▼ ${nd} baisse</span><span class="u">${nu} hausse ▲</span></div><div class="vdbar"><em class="d" style="flex:${nd || .001}"></em><em class="u" style="flex:${nu || .001}"></em></div></div></div>`;
+    $('olf').innerHTML = F.map(f => `<div class="of"><i class="oa ${f.s > 0 ? 'u' : f.s < 0 ? 'd' : ''}">${f.s > 0 ? '▲' : f.s < 0 ? '▼' : '→'}</i><div><b>${esc(f.n)}</b><span>${esc(f.t)}</span></div></div>`).join(''); }
+  // the same three weeks as curves: temperature and wind against normal (red where they push prices up), nuclear as steps
+  function outlookLines(D) { const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1, sv = $('c-hm'); if (i0 < 0 || !sv) return; const W = sv.clientWidth, H = sv.clientHeight; if (!W) return;
+    outlookCal(D, true); const I = [...Array(21).keys()].map(k => i0 + 1 + k).filter(i => i < X.days.length && X.temp.mean[i] != null && X.wind.mean[i] != null), N = D.nucfc || [];
+    const nucAt = d => { let v = N.length ? N[0][1] : null; N.forEach(r => { if (r[0] <= d) v = r[1]; }); return v; };
+    const P = [{ n: 'Température', u: '°C vs normale', v: I.map(i => X.temp.mean[i] - X.temp.normal[i]), bad: v => v < 0, f: v => sg(v, 1) + '°' },
+      { n: 'Vent', u: '% vs normale', v: I.map(i => (X.wind.mean[i] / X.wind.normal[i] - 1) * 100), bad: v => v < 0, f: v => sg(v, 0) + ' %' },
+      { n: 'Nucléaire', u: 'GW à l’arrêt', v: I.map(i => nucAt(X.days[i])), step: 1, f: v => nf(v, 0) + ' GW' }];
+    const L = 150, Rm = 70, B = 34, n = I.length, ph = (H - B) / 3, X2 = i => L + i / (n - 1) * (W - L - Rm), o = [];
+    P.forEach((r, k) => { const y0 = k * ph + 8, h = ph - 18, v = r.v, mx = Math.max(...v.map(Math.abs)) * 1.15 || 1, lo = r.step ? 0 : -mx, hi = r.step ? Math.max(...v) * 1.25 : mx, Y = x => y0 + (hi - x) / (hi - lo) * h;
+      o.push(`<text x="0" y="${y0 + h / 2 - 2}" fill="#F5F8FC" font-size="21" font-weight="600">${r.n}</text><text x="0" y="${y0 + h / 2 + 22}" fill="#7C91A8" font-size="16">${r.u}</text>`);
+      if (!r.step) { o.push(`<line x1="${L}" x2="${W - Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4A6280" stroke-dasharray="6 5"/><text x="${W - Rm + 8}" y="${Y(0) + 6}" fill="#7C91A8" font-size="15">normale</text>`);
+        const id = 'ln' + k; o.push(`<defs><clipPath id="${id}a"><rect x="${L}" y="${y0}" width="${W}" height="${Y(0) - y0}"/></clipPath><clipPath id="${id}b"><rect x="${L}" y="${Y(0)}" width="${W}" height="${y0 + h - Y(0)}"/></clipPath></defs>`);
+        const area = `M${X2(0)} ${Y(0)} ` + v.map((x, i) => `L${X2(i).toFixed(1)} ${Y(x).toFixed(1)}`).join(' ') + ` L${X2(n - 1)} ${Y(0)} Z`;
+        o.push(`<path d="${area}" fill="#14D3A9" fill-opacity=".45" clip-path="url(#${id}a)"/><path d="${area}" fill="#ED6965" fill-opacity=".6" clip-path="url(#${id}b)"/>`);
+        o.push(`<path d="${v.map((x, i) => (i ? 'L' : 'M') + X2(i).toFixed(1) + ' ' + Y(x).toFixed(1)).join(' ')}" fill="none" stroke="#F5F8FC" stroke-width="2.5"/>`);
+        const ex = v.reduce((b2, x, i) => x < v[b2] ? i : b2, 0); o.push(`<text x="${X2(ex)}" y="${Y(v[ex]) + 22}" fill="#FF8D89" font-size="18" font-weight="700" text-anchor="middle">${r.f(v[ex])}</text>`); }
+      else { let d = ''; v.forEach((x, i) => { d += (i ? `L${X2(i).toFixed(1)} ${Y(v[i - 1]).toFixed(1)} ` : 'M') + `${X2(i).toFixed(1)} ${Y(x).toFixed(1)} `; });
+        o.push(`<path d="${d} L${X2(n - 1)} ${Y(0)} L${X2(0)} ${Y(0)} Z" fill="#14D3A9" fill-opacity=".25"/><path d="${d}" fill="none" stroke="#14D3A9" stroke-width="3"/>`);
+        o.push(`<text x="${X2(0) + 6}" y="${Y(v[0]) - 8}" fill="#F5F8FC" font-size="18" font-weight="600">${r.f(v[0])}</text><text x="${X2(n - 1)}" y="${Y(v[n - 1]) - 8}" fill="#37E6BF" font-size="18" font-weight="600" text-anchor="end">${r.f(v[n - 1])}</text>`); } });
+    [0, 7, 14].forEach(i => { if (i < n) o.push(`<line x1="${X2(i)}" x2="${X2(i)}" y1="4" y2="${H - B + 6}" stroke="#2C3D53" stroke-width="1.5"/><text x="${X2(i) + 4}" y="${H - 8}" fill="#B4C4D6" font-size="18">${esc(fmtD(X.days[I[i]], { weekday: 'short', day: 'numeric' }))}</text>`); });
+    sv.innerHTML = o.join(''); }
+  // columns with the level some weeks ago as a white dashed mark, the value above and the change below
+  function cols(id, items, o2) { const sv = $(id), W = sv.clientWidth, H = sv.clientHeight; if (!W) return;
+    const mx0 = Math.max(...items.map(x => Math.max(x.v, x.ref || 0))), [mn, mx, st] = nice(0, mx0 * 1.18), L = 62, Rm = 10, T = 40, B = 92, n = items.length, sw2 = (W - L - Rm) / n, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [unitT(o2.unit)];
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l');
+    items.forEach((x, i) => { const cx = L + (i + .5) * sw2, bw = Math.min(150, sw2 * .5), id2 = id + 'g' + i, c = x.ref != null ? pc(x.v, x.ref) : null;
+      o.push(`<defs><linearGradient id="${id2}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${x.c}"/><stop offset="1" stop-color="${x.c}" stop-opacity=".55"/></linearGradient></defs>`);
+      o.push(`<rect x="${cx - bw / 2}" y="${Y(x.v)}" width="${bw}" height="${Y(0) - Y(x.v)}" rx="10" fill="url(#${id2})"/>`);
+      o.push(`<text x="${cx}" y="${Y(x.v) - 14}" fill="#F5F8FC" font-size="34" font-weight="600" text-anchor="middle">${nf(x.v, o2.dec)} €</text>`);
+      if (x.ref != null) { o.push(`<line x1="${cx - bw / 2 - 10}" x2="${cx + bw / 2 + 10}" y1="${Y(x.ref)}" y2="${Y(x.ref)}" stroke="#E6EDF7" stroke-width="3" stroke-dasharray="8 6"/>`);
+        o.push(`<text x="${cx + bw / 2 + 14}" y="${Y(x.ref) + 7}" fill="#B4C4D6" font-size="19">${nf(x.ref, o2.dec)}</text>`); }
+      o.push(`<text x="${cx}" y="${H - 58}" fill="#F5F8FC" font-size="23" font-weight="600" text-anchor="middle">${esc(x.k)}</text><text x="${cx}" y="${H - 34}" fill="#7C91A8" font-size="18" text-anchor="middle">${esc(x.k2)}</text>`);
+      if (c != null) o.push(`<text x="${cx}" y="${H - 6}" fill="${Math.abs(c) < .5 ? '#B4C4D6' : c > 0 ? '#FF8D89' : '#37E6BF'}" font-size="20" font-weight="600" text-anchor="middle">${Math.abs(c) < .5 ? '= stable' : (c > 0 ? '▲ ' : '▼ ') + nf(Math.abs(c), 0) + ' %'} ${o2.refK}</text>`); });
+    sv.innerHTML = o.join(''); }
+  function page5u(D) { const Rn = ((D.extra || {}).renew || []).filter(r => r.m < D.today.slice(0, 7)), l = last(Rn), p0 = Rn[Rn.length - 2], mo = fmtD(l.m + '-15', { month: 'long' }), mp = fmtD(p0.m + '-15', { month: 'long' });
+    const P = D.today_pc, E = (D.extra || {}).enr30 || [], day = (a, f) => { const v = [...Array(24).keys()].map(h => a[h] != null ? a[h] : f[h]).filter(x => x != null); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
+    const wT = day(P.w, P.wf), sT = day(P.s, P.sf), w30 = E.length ? E.reduce((a2, r) => a2 + r[1], 0) / E.length : null, s30 = E.length ? E.reduce((a2, r) => a2 + r[2], 0) / E.length : null;
+    const pk = (a, f) => { let b = [-1, -1]; for (let h = 0; h < 24; h++) { const v = a[h] != null ? a[h] : f[h]; if (v != null && v > b[0]) b = [v, h]; } return b; }, wp = pk(P.w, P.wf), spk = pk(P.s, P.sf);
+    const cw = pc(wT, w30), cs2 = pc(sT, s30), cmw = pc(l.wM0, p0.wM0), cms = pc(l.sM0, p0.sM0), F1 = (D.m0fc || [])[0];
+    const Mm = D.m0m && D.m0m.wind != null ? D.m0m : null, fm = Mm ? fmtD(Mm.m + '-15', { month: 'long' }) : '', fw = Mm ? pc(Mm.wind, l.wM0) : null, fs = Mm ? pc(Mm.solar, l.sM0) : null, jd = Mm ? `sur ${Mm.days} jour${Mm.days > 1 ? 's' : ''}` : '';
+    putTiles('t5', [
+      tile({ lab: 'M0 éolien · ' + mo, tn: tone(cmw), v: nf(l.wM0, 1), u: '€/MWh', ch: `<b class="${cls(cmw)}">${sg(cmw, 0)} %</b> vs ${mp}`, ft: `<span>${l.off ? 'publié par la CRE' : 'estimé, CRE à venir'}</span>` }),
+      tile({ lab: 'M0 solaire · ' + mo, tn: tone(cms), v: nf(l.sM0, 1), u: '€/MWh', ch: `<b class="${cls(cms)}">${sg(cms, 0)} %</b> vs ${mp}`, ft: `<span>${l.off ? 'publié par la CRE' : 'estimé, CRE à venir'}</span>` }),
+      Mm ? tile({ lab: 'M0 éolien · ' + fm + ' à date', tn: tone(fw), v: nf(Mm.wind, 1), u: '€/MWh', ch: `<b class="${cls(fw)}">${sg(fw, 0)} %</b> vs ${mo}`, ft: `<span>estimé ${jd}</span>` }) : '',
+      Mm ? tile({ lab: 'M0 solaire · ' + fm + ' à date', tn: tone(fs), v: nf(Mm.solar, 1), u: '€/MWh', ch: `<b class="${cls(fs)}">${sg(fs, 0)} %</b> vs ${mo}`, ft: `<span>estimé ${jd}</span>` }) : '']);
+    capChart(D); creRows(D); }
+  // captured price, % of the month's base price: six months, the last one highlighted with its values
+  function capChart(D) { const Rn0 = ((D.extra || {}).renew || []).filter(r => r.m < D.today.slice(0, 7)).slice(-12), sv = $('c-cap'), W = sv.clientWidth, H = sv.clientHeight; if (!W || !Rn0.length) return;
+    const FC = [], Rn = Rn0.concat(FC.map(f => ({ m: f.month, fc: 1, wCap: f.wind, sCap: f.solar, base: f.base }))), nP = Rn0.length;
+    const V = Rn.map(r => [r.wCap / r.base * 100, r.sCap / r.base * 100]), [mn, mx, st] = nice(0, Math.max(110, ...V.flat()) * 1.08), L = 62, Rm = 14, T = 40, B = 44, gw = (W - L - Rm) / Rn.length, Y = v => T + (mx - v) / (mx - mn) * (H - T - B), o = [unitT('% du prix moyen du mois')];
+    grid(o, L, Rm, W, Y, mn, mx, st, 'l');
+    o.push(`<rect x="${L}" y="${Y(mx)}" width="${W - L - Rm}" height="${Y(100) - Y(mx)}" fill="rgba(20,211,169,.05)"/><line x1="${L}" x2="${W - Rm}" y1="${Y(100)}" y2="${Y(100)}" stroke="#E6EDF7" stroke-width="2" stroke-dasharray="8 6"/>`);
+    if (FC.length) { const xs = L + nP * gw; o.push(`<rect x="${xs}" y="${T - 4}" width="${W - Rm - xs}" height="${Y(0) - T + 4}" fill="rgba(125,211,252,.05)" rx="10"/><line x1="${xs}" x2="${xs}" y1="${T - 4}" y2="${Y(0)}" stroke="#2C3D53" stroke-width="2"/><text x="${xs + (W - Rm - xs) / 2}" y="${T + 18}" fill="#7DD3FC" font-size="19" font-weight="600" text-anchor="middle">PRÉVISION</text>`); }
+    Rn.forEach((r, i) => { const cur = i === nP - 1, x0 = L + i * gw + gw * .14, bw = gw * .72 / 2 - 3, op = cur ? 1 : r.fc ? .16 : .45;
+      [[V[i][0], '#14D3A9'], [V[i][1], '#FBBF24']].forEach(([v, c], k) => { const x = x0 + k * (bw + 6);
+        o.push(`<rect x="${x}" y="${Y(v)}" width="${bw}" height="${Y(0) - Y(v)}" rx="${Math.min(8, bw / 3)}" fill="${c}" fill-opacity="${op}" ${r.fc ? `stroke="${c}" stroke-width="2.5" stroke-dasharray="7 5"` : ''}/>`);
+        if (cur || Rn.length <= 7) o.push(`<text x="${x + bw / 2}" y="${Y(v) - 10}" fill="${cur ? c : '#7C91A8'}" font-size="${Rn.length > 7 ? 20 : cur ? 26 : 19}" font-weight="${cur ? 700 : 500}" text-anchor="middle">${nf(v, 0)}${Rn.length > 7 ? '' : ' %'}</text>`); });
+      o.push(`<text x="${L + (i + .5) * gw}" y="${H - 12}" fill="${cur ? '#F5F8FC' : '#7C91A8'}" font-size="${cur ? 21 : 18}" font-weight="${cur ? 600 : 400}" text-anchor="middle">${esc(fmtD(r.m + '-15', { month: 'short' }) + ' ' + r.m.slice(2, 4))}</text>`); });
+    sv.innerHTML = o.join('');
+    const l = Rn0[nP - 1], lw = V[nP - 1][0], ls = V[nP - 1][1], mo = fmtD(l.m + '-15', { month: 'long' }), f1 = FC[0];
+    $('c-cap-t').textContent = `En ${mo}, le solaire a capté ${nf(ls, 0)} % du prix moyen, l’éolien ${nf(lw, 0)} %`;
+    $('c-cap-sub').textContent = `Prix moyen du mois ${nf(l.base, 0)} € · éolien ${nf(l.wCap, 0)} € · solaire ${nf(l.sCap, 0)} €`;
+    $('lg-cap').innerHTML = sw('#14D3A9', 'Éolien') + sw('#FBBF24', 'Solaire') + sw('#E6EDF7', '100 % = prix moyen', 1) + (FC.length ? `<span><i style="width:16px;height:16px;border:2px dashed #7DD3FC;border-radius:4px"></i>Prévision : M0 tiré des prix à terme</span>` : ''); }
+  // CRE tenders as an infographic: technology pictogram, winners' price, and ten pictograms for the share of MW retained
+  // line pictograms, drawn like the site's icons (js/pk-core.js: 24 grid, round caps)
+  const CREI = {
+    'Éolien terrestre': '<path d="M12 10.6V21M9 21h6"/><circle cx="12" cy="9" r="1.4"/><path d="M12 7.6V2.6M13.25 9.7l4.35 2.5M10.75 9.7l-4.35 2.5"/>',
+    'Photovoltaïque sol': '<path d="M3 14.5 6 5h15l-3 9.5Z"/><path d="M4.5 9.75h15M10 5l-2 9.5M15.5 5l-2 9.5"/><path d="M10.5 14.5V20M7.5 20h6"/>',
+    'Photovoltaïque bâtiment': '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M8 9.2l4-3.3 4 3.3"/><path d="M10 20v-5h4v5"/>'
+  };
+  const lineIc = (k, col, sw) => `<g fill="none" stroke="${col}" stroke-width="${sw || 1.8}" stroke-linecap="round" stroke-linejoin="round">${CREI[k]}</g>`;
+  function creRows(D) { const C = D.cre || [], el = $('cre'); if (!el || !C.length) return;
+    const lastD = C.map(x => x.d).sort().pop(); $('cre-s').textContent = `Prix moyen des lauréats, €/MWh · open data CRE, dernier résultat publié le ${fmtD(lastD, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+    const T = [['Éolien terrestre', '#14D3A9'], ['Photovoltaïque sol', '#FBBF24'], ['Photovoltaïque bâtiment', '#7DD3FC']];
+    el.innerHTML = T.map(([k, c], n) => { const r = C.filter(x => x.tech === k).sort((x, y) => x.d < y.d ? -1 : 1); if (!r.length) return ''; const b = last(r), a = r.length > 1 ? r[r.length - 2] : null, ch = a ? pc(b.p, a.p) : null, share = b.kept / b.off * 100;
+      const pill = ch == null ? '' : `<span class="pill ${Math.abs(ch) < .5 ? '' : ch > 0 ? 'u' : 'd'}">${Math.abs(ch) < .5 ? '= stable' : (ch > 0 ? '▲ ' : '▼ ') + nf(Math.abs(ch), 0) + ' %'}</span>`;
+      const ico = col => `<svg viewBox="0 0 24 24">${lineIc(k, col, 1.6)}</svg>`;
+      const row = [...Array(10).keys()].map(q => { const f = Math.max(0, Math.min(1, share / 10 - q)), id = `crc${n}_${q}`;
+        return `<svg viewBox="0 0 24 24" class="pic"><defs><clipPath id="${id}"><rect x="0" y="0" width="${24 * f}" height="24"/></clipPath></defs>${lineIc(k, '#2E405A', 2)}<g clip-path="url(#${id})">${lineIc(k, c, 2)}</g></svg>`; }).join('');
+      return `<div class="cr"><div class="cri">${ico(c)}</div><div class="crm"><div class="crh"><span class="crn">${esc(k.replace('Photovoltaïque', 'PV'))}</span><span class="crd">${esc(b.per)} · ${esc(fmtD(b.d, { month: 'short', year: 'numeric' }))}</span></div>`
+        + `<div class="crv"><span class="v" style="color:${c}">${nf(b.p, 1)}</span><span class="un">€/MWh</span>${pill}${a ? `<span class="crp">avant ${nf(a.p, 1)} €</span>` : ''}</div>`
+        + `<div class="crpic">${row}<span class="crs"><b>${nf(share, 0)} %</b> retenus</span></div><div class="crl">${nf(b.kept, 0)} MW lauréats sur ${nf(b.off, 0)} MW déposés</div></div></div>`; }).join(''); }
+  let D = null, built = null, D0 = false;
+  const draw = () => { if (!D) return; if (pg > 0) { [0, page2u, page3u, page4u, page5u, page6u][pg](D); return; } if (pg === 0) { qh(D); monthChart(D, 'c-mo1'); wxDraw(); } else if (pg === 1) { sysPage(D); pvc2(D); ldn(D); } else if (pg === 2) { brunchPage(D); geo(D); } else if (pg === 3) { page2(D); calGas(D); } else { renewPage(D); capChart(D); goChart(D); } };
+  let pg = 0, t0 = Date.now(); const PN = ['Combien coûte l\u2019électricité ?', 'Comment tient le réseau ?', 'Pourquoi ce prix ?', 'Que prévoit le marché ?', 'Combien valent l\u2019éolien et le solaire ?', 'Comment se situe la France en Europe ?'], PS = ['Prix', 'Système', 'Pourquoi ça bouge', 'Marché à terme', 'Renouvelables', 'Europe'], DUR = 30000, HS = ['prix', 'systeme', 'pourquoi', 'terme', 'renouvelables', 'europe'];
+  const go = n => { pg = (n + PN.length) % PN.length; t0 = Date.now(); ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach((id, i) => $(id).classList.toggle('on', i === pg)); if (pg === 5) euReset();
+    [...$('dots').querySelectorAll('i')].forEach((d, i) => d.classList.toggle('on', i === pg)); $('pgname').textContent = PS[pg]; $('ttl').textContent = PN[pg]; draw(); animatePage(pg); };
+  let paused = false;
+  // the progress bar moves every frame (smooth), the page turns when it is full
+  const prog = $('prog'); (function frame() { if (!paused) prog.style.transform = `scaleX(${Math.min((Date.now() - t0) / DUR, 1).toFixed(4)})`; requestAnimationFrame(frame); })();
+  setInterval(() => { if (!paused && Date.now() - t0 >= DUR) go(pg + 1); }, 250);
+  addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(pg + 1); else if (e.key === 'ArrowLeft') go(pg - 1); else if (e.key === ' ') { paused = !paused; t0 = Date.now(); } });
+  $('stage').addEventListener('click', () => go(pg + 1));
+  const h0 = HS.indexOf(location.hash.slice(1)); if (h0 > 0) go(h0);
+  let rq = 0; const ro2 = new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(draw); }); document.querySelectorAll('.fig, .fr .ch').forEach(f => ro2.observe(f)); new ResizeObserver(draw).observe($('stage'));
+  async function load() {
+    try { let r = await fetch('../data/tv.json?t=' + Date.now(), { cache: 'no-store' }).catch(() => null); if (!r || !r.ok) r = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; const j = await r.json();
+      if (built && j.built !== built) { location.reload(); return; }
+      D = j; built = j.built; $('err').style.display = 'none';
+      const first = !D0; D0 = true; if (first) moveLegends(); tiles(D); negBar(D); ticker(D); draw(); if (first) animatePage(pg);
+      $('upd').innerHTML = `Données du ${esc(fmtD(D.today, { day: 'numeric', month: 'long' }).replace(/^1 /, '1er '))} · mise à jour ${esc(new Date(D.built).toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}`;
+    } catch (e) { if (!D) $('err').style.display = 'grid'; }
+  }
+  load(); setInterval(load, 5 * 60 * 1000); wxLoad(); setInterval(wxLoad, 10 * 60 * 1000); setInterval(draw, 60 * 1000);
+}
+</script>
+</body>
+</html>

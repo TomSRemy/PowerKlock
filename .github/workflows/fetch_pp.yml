@@ -1,0 +1,55 @@
+name: Fetch PP peak days (capacity mechanism)
+
+# PP peak days of the French capacity mechanism (22 working days, November to March, 7-10 h and 17-20 h)
+# → data/rte_pp.json (scripts/fetch_rte_pp.py). RTE's Signal API first (secrets RTE_CLIENT_ID /
+# RTE_CLIENT_SECRET); when it cannot be read, the red Tempo days, which are the PP days since 1 Nov. 2026.
+# Run several times around RTE's signal (two days before at noon, the day before by 9:30, Tempo colour at 10:30)
+# so the site and the office TV screen say "PP day tomorrow" within the hour.
+
+on:
+  # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
+  workflow_dispatch:
+
+permissions:
+  contents: write              # commits data/rte_pp.json
+
+concurrency:
+  group: fetch-pp
+  cancel-in-progress: false
+
+jobs:
+  fetch-pp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: PP days (RTE Signal API, else red Tempo days)
+        env:
+          RTE_CLIENT_ID: ${{ secrets.RTE_CLIENT_ID }}
+          RTE_CLIENT_SECRET: ${{ secrets.RTE_CLIENT_SECRET }}
+        run: python scripts/fetch_rte_pp.py
+
+      - name: Commit and push if changed
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/rte_pp.json data/rte_pp_raw.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "data: PP peak days $(date -u +%Y-%m-%dT%H:%M)"
+          # a data job may have pushed meanwhile: rebase on it, then push (5 tries)
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 8; done; exit 1
+      - name: E-mail on failure
+        if: failure()
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/notify_failure.py || true

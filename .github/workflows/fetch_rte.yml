@@ -4,8 +4,6 @@ name: Fetch RTE (éCO2mix France, M0 reference prices)
 # - éCO2mix national generation, load and exchanges, Paris quarter-hours
 #   → data/history/rte/YYYY-MM.json + fr_daily.json (scripts/fetch_rte_eco2mix.py).
 #   The site reads today and the two previous days live from ODRÉ.
-# - PP peak days (PP1 / PP2 until Oct. 2026; RTE Data Portal Signal API, secrets
-#   RTE_CLIENT_ID / RTE_CLIENT_SECRET) → data/rte_pp.json.
 # - wind & solar curves of the complément de rémunération, weighted by the
 #   France day-ahead history → data/m0.json (scripts/fetch_rte_m0.py).
 
@@ -72,16 +70,11 @@ jobs:
         run: python scripts/build_bilan.py || echo "::warning::bilan not rebuilt"
       - name: Yearly review of every country (Bilan page, zone chosen at the top)
         run: python scripts/build_bilan_zones.py || echo "::warning::country reviews not rebuilt"
-      - name: PP day signals (needs an RTE Data Portal account)
-        env:
-          RTE_CLIENT_ID: ${{ secrets.RTE_CLIENT_ID }}
-          RTE_CLIENT_SECRET: ${{ secrets.RTE_CLIENT_SECRET }}
-        run: python scripts/fetch_rte_pp.py || echo "::warning::RTE PP signals failed"
       - name: Commit and push
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/history/bilan.json data/history/bilan_zones.json data/residual_mix.json data/m0.json data/history/rte data/history/fr_capture.json data/history/fr_hourly data/history/penetration_curve.json data/cre_m0.json data/history/cr_production.json data/cre_tenders.json data/cspe.json; git add data/rte_pp.json data/rte_pp_raw.json 2>/dev/null || true
+          git add data/history/bilan.json data/history/bilan_zones.json data/residual_mix.json data/m0.json data/history/rte data/history/fr_capture.json data/history/fr_hourly data/history/penetration_curve.json data/cre_m0.json data/history/cr_production.json data/cre_tenders.json data/cspe.json
           if git diff --staged --quiet; then echo "No change"; exit 0; fi
           git commit -q -m "data: RTE éCO2mix France and M0 $(date -u '+%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3 4 5; do

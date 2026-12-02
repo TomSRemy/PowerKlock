@@ -1,13 +1,13 @@
 {
  "daily": {
-  "date": "2026-12-01",
-  "updated": "2026-11-30T23:06:02+00:00",
+  "date": "2026-12-02",
+  "updated": "2026-12-01T23:06:05+00:00",
   "engine": "proxy",
   "items": [
    {
     "id": "ywelbslvpafvfmln5wu5ioc5",
-    "text": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire : les producteurs d'électricité nucléaire verront leur rentabilité inchangée.",
-    "text_en": "The CRE proposes a second year without redistribution of nuclear revenues: nuclear electricity producers will see their profitability unchanged.",
+    "text": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire : les producteurs de nucléaire pourront conserver leurs revenus",
+    "text_en": "The CRE proposes a second year without redistributing nuclear revenue: nuclear producers will be able to keep their revenue",
     "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
     "sources": [
@@ -15,9 +15,32 @@
     ]
    },
    {
+    "id": "adesgrelonsde5cmdesle1er",
+    "text": "La TVA à 5,5% pour les panneaux solaires change les conditions d'accès : les installateurs devront obtenir une certification produit",
+    "text_en": "The 5.5% VAT for solar panels changes the access conditions: installers will need to obtain product certification",
+    "title": "TVA à 5,5% : les panneaux solaires devront résister à des grêlons de 5 cm dès le 1er décembre",
+    "link": "https://wattselse.com/veille/article/4751/tva-a-55-les-panneaux-solaires-devront-resister-a-des-grelons-de-5-cm-des-le-1er",
+    "sources": [
+     "Watts Else"
+    ]
+   },
+   {
+    "id": "nclustereolienenmerde5gw",
+    "text": "TotalEnergies et RWE créent un cluster éolien en mer de 5 GW : les deux entreprises renforcent leur présence sur le marché de l'énergie renouvelable",
+    "text_en": "TotalEnergies and RWE create a 5 GW offshore wind cluster: the two companies strengthen their presence in the renewable energy market",
+    "title": "TotalEnergies et RWE fusionnent trois projets pour créer un cluster éolien en mer de 5 GW en Allemagne",
+    "link": "https://www.energiesdelamer.eu/2026/12/01/allemagne-totalenergies-et-rwe-fusionnent-trois-projets-pour-creer-un-cluster-eolien-en-mer-de-5-gw/",
+    "sources": [
+     "Énergies de la mer",
+     "Boursier.com",
+     "Les Echos",
+     "Boursier.com"
+    ]
+   },
+   {
     "id": "etentedugazmarches440188",
-    "text": "Le prix du gaz ralentit sa course vers le haut : les acheteurs d'électricité pourraient bénéficier d'une légère baisse des coûts.",
-    "text_en": "The price of gas slows down its rise: electricity buyers could benefit from a slight decrease in costs.",
+    "text": "Le prix de l'électricité reste élevé malgré une légère détente du gaz : les consommateurs d'électricité continuent à payer des prix élevés",
+    "text_en": "The price of electricity remains high despite a slight easing of gas prices: electricity consumers continue to pay high prices",
     "title": "L’électricité toujours chère malgré une légère détente du gaz [Marchés]",
     "link": "https://www.greenunivers.com/2026/11/lelectricite-toujours-chere-malgre-une-legere-detente-du-gaz-marches-440188/",
     "sources": [
@@ -25,33 +48,15 @@
     ]
    },
    {
-    "id": "contandemmodulepilotline",
-    "text": "L'IPVF ouvre la première ligne pilote de modules solaires tandem en Europe : les producteurs d'énergie solaire pourraient améliorer leur efficacité.",
-    "text_en": "IPVF opens Europe's first perovskite-silicon tandem module pilot line: solar energy producers could improve their efficiency.",
-    "title": "IPVF inaugurates Europe’s first 4T perovskite-silicon tandem module pilot line",
-    "link": "https://www.pv-tech.org/pvf-europe-first-4t-perovskite-silicon-tandem-module-pilot-line/",
+    "id": "c2rnvzbudcbmdls3rcck0oc5",
+    "text": "ERG vend plus de 650 GWh d'éolien roumain à D.TRADING : le marché de l'énergie renouvelable se développe en Europe",
+    "text_en": "ERG sells over 650 GWh of Romanian wind power to D.TRADING: the renewable energy market is developing in Europe",
+    "title": "ERG vend plus de 650 GWh d'éolien roumain à D.TRADING sur cinq ans",
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaEROaTBEeDUtREd0UzNSX29VY1JtUVoycTZ6aDA4QkVSaFU5ZWlVWnVreG5hY2F0YVZqU0c4amV5Tmp0M2FjdlkyOEpzbUVoblVCQmZ1ampVZ2tGUjJlMXFfTWVpejRESTVBZ2gxWldMaTUwVzhFM0doOVg2T2hLTWc2RnVZbUdCbmdLS3RCck0?oc=5",
     "sources": [
-     "PV Tech"
-    ]
-   },
-   {
-    "id": "l4tnv6mldvcmhvs2joogmoc5",
-    "text": "RTE investit 1,5 milliard d’euros dans le Dunkerquois : les gestionnaires de réseaux pourraient améliorer leur infrastructure.",
-    "text_en": "RTE invests 1.5 billion euros in the Dunkerquois: network managers could improve their infrastructure.",
-    "title": "RTE investit 1,5 milliard d’euros dans le Dunkerquois pour préparer de nouvelles usines",
-    "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZEEyaldDc1JOMW5BZDMzYXRva1RQdE4tb2VHUzQxZ1VrZXo5MVF6TkdFTTA5S1lOMHA4aUNmNTRaT0VEdlhtdElPSmVqTERzWG54Nmx0bUd1a0VZajg4TWpNRWlBb1VWcTlySWF4LVFWNGhfTkpTaERsbEhwb21ZYVljb3JadzNaU00tWmNaT1BBQ1hBUWRlRjk3Rml2MXlsQXNsemNfdDBIaHFHQ0o5UTFhbkhsY3JSbDlQTHZjTkl4TnV6MldVcmhVS2JOOGM?oc=5",
-    "sources": [
-     "Nord Littoral"
-    ]
-   },
-   {
-    "id": "rojetsrepartentalahausse",
-    "text": "La France franchit le cap des 16,5 TWh de capacités installées : les producteurs d'énergie renouvelable pourraient bénéficier d'une augmentation de la demande.",
-    "text_en": "France exceeds 16.5 TWh of installed capacity: renewable energy producers could benefit from an increase in demand.",
-    "title": "La France franchit le cap des 16,5 TWh de capacités installées, les nouveaux projets repartent à la hausse",
-    "link": "https://www.gazdaujourdhui.fr/la-france-franchit-le-cap-des-165-twh-de-capacites-installees-les-nouveaux-projets-repartent-a-la-hausse/",
-    "sources": [
-     "Gaz d'aujourd'hui"
+     "energynews.pro",
+     "CEEnergynews",
+     "Renewable Watch"
     ]
    }
   ]

@@ -1,6 +1,6 @@
 {
  "name": "PowerKlock data API",
- "updated": "2026-12-01T06:03:53Z",
+ "updated": "2026-12-02T15:05:05Z",
  "usage": "Plain HTTPS GET, JSON, no key. Cite the source of each dataset. Times are Paris delivery days unless stated.",
  "datasets": [
   {
@@ -17,7 +17,7 @@
    "content": "Same content for any delivery day since 2015 (France) / 2020 (other zones).",
    "refresh": "daily",
    "source": "ENTSO-E Transparency Platform",
-   "example": "https://tomsremy.github.io/PowerKlock/data/history/daily/2026-12-01.json"
+   "example": "https://tomsremy.github.io/PowerKlock/data/history/daily/2026-12-03.json"
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/monthly/{YYYY-MM}.json",
@@ -33,7 +33,7 @@
    "content": "Per zone, every day: average, min, max, negative hours, peak / off-peak, rolling averages.",
    "refresh": "daily",
    "source": "ENTSO-E Transparency Platform",
-   "sizeKB": 19097
+   "sizeKB": 19100
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/fr_prices/{YYYY}.json",
@@ -89,7 +89,7 @@
    "content": "Per day, 96 values (MW): nuclear, wind, solar, hydro (run-of-river, lakes, pumped storage), gas, coal, oil, bioenergy, consumption and its D-1 forecast, exchanges, CO₂ intensity.",
    "refresh": "every 3 hours (current month)",
    "source": "RTE éCO2mix — Licence Ouverte Etalab 2.0",
-   "example": "https://tomsremy.github.io/PowerKlock/data/history/rte/2026-11.json"
+   "example": "https://tomsremy.github.io/PowerKlock/data/history/rte/2026-12.json"
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/rte/fr_daily.json",
@@ -137,7 +137,7 @@
    "content": "Generation mix, CO₂, renewable share and cross-border flows per country, every hour of a day (last 10 days).",
    "refresh": "every 3 hours",
    "source": "Energy-Charts (Fraunhofer ISE) — CC BY 4.0",
-   "example": "https://tomsremy.github.io/PowerKlock/data/map/2026-12-01.json"
+   "example": "https://tomsremy.github.io/PowerKlock/data/map/2026-12-02.json"
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/crossborder.json",
