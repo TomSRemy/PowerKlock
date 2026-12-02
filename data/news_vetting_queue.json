@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-01T19:40:59+00:00",
+ "updated": "2026-12-02T04:41:04+00:00",
  "outlets": [
   {
-   "outlet": "CryptoRank",
-   "site": "cryptorank.io",
+   "outlet": "BigGo Finance",
+   "site": "finance.biggo.com",
    "n": 2,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "100 transitions",
@@ -38,10 +38,22 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Ahraminfo",
+   "site": "french.ahram.org.eg",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "albania daily news",
    "site": "albaniandailynews.com",
    "n": 1,
    "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Barchart.com",
+   "site": "barchart.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "Bioenergy Insight Magazine",
@@ -50,32 +62,14 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "Boursenews",
-   "site": "boursenews.ma",
+   "outlet": "BOE Report",
+   "site": "boereport.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "Capmad",
    "site": "capmad.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Caspian Post",
-   "site": "caspianpost.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "CMB News",
-   "site": "commodity-board.com",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Coordination Rurale",
-   "site": "coordinationrurale.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -98,10 +92,28 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "INDIA New England News",
-   "site": "indianewengland.com",
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "ING Think",
+   "site": "think.ing.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Investify",
+   "site": "investify.pk",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Just-InfoDZ",
+   "site": "just-infodz.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "L'Auto-Journal",
@@ -116,6 +128,18 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Le Mag IT",
+   "site": "lemagit.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "MarketWatch",
+   "site": "marketwatch.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Mediaterranee.com",
    "site": "mediaterranee.com",
    "n": 1,
@@ -128,10 +152,28 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Nation Thailand",
+   "site": "nationthailand.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Norway.mw",
    "site": "norway.mw",
    "n": 1,
    "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Offshore Magazine",
+   "site": "offshore-mag.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "openPR.com",
@@ -152,26 +194,26 @@
    "first_seen": "2026-12-01"
   },
   {
+   "outlet": "rsedatanews",
+   "site": "rsedatanews.net",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Réussir",
    "site": "reussir.fr",
    "n": 1,
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "The Sofia Globe",
-   "site": "sofiaglobe.com",
+   "outlet": "Ship & Bunker",
+   "site": "shipandbunker.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "Unite.AI",
    "site": "unite.ai",
-   "n": 1,
-   "first_seen": "2026-12-01"
-  },
-  {
-   "outlet": "Urban Acres",
-   "site": "urbanacres.in",
    "n": 1,
    "first_seen": "2026-12-01"
   },
@@ -188,16 +230,28 @@
    "first_seen": "2026-12-01"
   },
   {
-   "outlet": "XTB.com",
-   "site": "xtb.com",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
-   "first_seen": "2026-12-01"
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
   },
   {
    "outlet": "БНР Новини",
    "site": "bnrnews.bg",
    "n": 1,
    "first_seen": "2026-12-01"
+  },
+  {
+   "outlet": "Українські Національні Новини (УНН)",
+   "site": "unn.ua",
+   "n": 1,
+   "first_seen": "2026-12-02"
   }
  ]
 }
