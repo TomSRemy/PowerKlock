@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -953,6 +953,270 @@
     "en": "Little-known Yemeni site."
    },
    "date": "2026-12-01"
+  },
+  "CryptoRank": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site crypto.",
+    "en": "Crypto site."
+   },
+   "date": "2026-12-02"
+  },
+  "100 transitions": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-02"
+  },
+  "Abcmoteur": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site automobile grand public.",
+    "en": "Consumer car site."
+   },
+   "date": "2026-12-02"
+  },
+  "ad-hoc-news.de": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agrégateur d'actualités.",
+    "en": "News aggregator."
+   },
+   "date": "2026-12-02"
+  },
+  "africabusinessplus.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-02"
+  },
+  "Agenzia Nova": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse italienne.",
+    "en": "Italian news agency."
+   },
+   "date": "2026-12-02"
+  },
+  "albania daily news": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site albanais peu connu.",
+    "en": "Little-known Albanian site."
+   },
+   "date": "2026-12-02"
+  },
+  "Bioenergy Insight Magazine": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle de la bioénergie.",
+    "en": "Bioenergy trade press."
+   },
+   "date": "2026-12-02"
+  },
+  "Boursenews": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier marocain.",
+    "en": "Moroccan stock-market site."
+   },
+   "date": "2026-12-02"
+  },
+  "Capmad": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site malgache peu connu.",
+    "en": "Little-known Malagasy site."
+   },
+   "date": "2026-12-02"
+  },
+  "Caspian Post": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site régional peu connu.",
+    "en": "Little-known regional site."
+   },
+   "date": "2026-12-02"
+  },
+  "CMB News": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site de matières premières peu connu.",
+    "en": "Little-known commodities site."
+   },
+   "date": "2026-12-02"
+  },
+  "Coordination Rurale": {
+   "level": "association",
+   "why": {
+    "fr": "Syndicat agricole.",
+    "en": "Farmers' union."
+   },
+   "date": "2026-12-02"
+  },
+  "Dealroom": {
+   "level": "commercial",
+   "why": {
+    "fr": "Base de données de start-up.",
+    "en": "Start-up database."
+   },
+   "date": "2026-12-02"
+  },
+  "dna.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français (DNA).",
+    "en": "French regional daily (DNA)."
+   },
+   "date": "2026-12-02"
+  },
+  "extraETF": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de placements.",
+    "en": "Investment site."
+   },
+   "date": "2026-12-02"
+  },
+  "INDIA New England News": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site communautaire peu connu.",
+    "en": "Little-known community site."
+   },
+   "date": "2026-12-02"
+  },
+  "L'Auto-Journal": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine automobile.",
+    "en": "Car magazine."
+   },
+   "date": "2026-12-02"
+  },
+  "La Gazette des Communes": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle des collectivités.",
+    "en": "Local-government trade press."
+   },
+   "date": "2026-12-02"
+  },
+  "Mediaterranee.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-02"
+  },
+  "Mercomindia.com": {
+   "level": "press",
+   "why": {
+    "fr": "Presse spécialisée énergie en Inde.",
+    "en": "Indian energy trade press."
+   },
+   "date": "2026-12-02"
+  },
+  "Norway.mw": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-02"
+  },
+  "openPR.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Diffusion de communiqués.",
+    "en": "Press release distribution."
+   },
+   "date": "2026-12-02"
+  },
+  "Portail de l'IE": {
+   "level": "association",
+   "why": {
+    "fr": "Portail de l'École de guerre économique.",
+    "en": "Portal of a French economic intelligence school."
+   },
+   "date": "2026-12-02"
+  },
+  "Reporteri.net": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-02"
+  },
+  "Réussir": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle agricole.",
+    "en": "Farming trade press."
+   },
+   "date": "2026-12-02"
+  },
+  "The Sofia Globe": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site bulgare peu connu.",
+    "en": "Little-known Bulgarian site."
+   },
+   "date": "2026-12-02"
+  },
+  "Unite.AI": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site technologique peu connu.",
+    "en": "Little-known tech site."
+   },
+   "date": "2026-12-02"
+  },
+  "Urban Acres": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site immobilier.",
+    "en": "Property site."
+   },
+   "date": "2026-12-02"
+  },
+  "Vietnam Briefing": {
+   "level": "commercial",
+   "why": {
+    "fr": "Publication d'un cabinet de conseil.",
+    "en": "A consultancy's publication."
+   },
+   "date": "2026-12-02"
+  },
+  "www.bevolt.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site commercial.",
+    "en": "Commercial site."
+   },
+   "date": "2026-12-02"
+  },
+  "XTB.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-02"
+  },
+  "БНР Новини": {
+   "level": "state",
+   "why": {
+    "fr": "Radio publique bulgare.",
+    "en": "Bulgarian public radio."
+   },
+   "date": "2026-12-02"
   }
  }
 }
