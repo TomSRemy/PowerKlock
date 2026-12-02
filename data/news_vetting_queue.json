@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T11:40:56+00:00",
+ "updated": "2026-12-02T12:41:01+00:00",
  "outlets": [
   {
    "outlet": "Africa Sustainability Matters",
@@ -10,6 +10,12 @@
   {
    "outlet": "Algerie360",
    "site": "algerie360.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Coinpedia",
+   "site": "coinpedia.org",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -38,8 +44,8 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "EXPRO Consulting",
+   "site": "expro.com.ua",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -50,20 +56,14 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "La Montagne",
-   "site": "lamontagne.fr",
+   "outlet": "ing think",
+   "site": "think.ing.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "Logistics Business",
    "site": "logisticsbusiness.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "MENAFN.com",
-   "site": "menafn.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -80,32 +80,14 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Paperjam.lu",
+   "site": "delano.lu",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "PULPAPERnews.com",
    "site": "pulpapernews.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "The New York Times",
-   "site": "nytimes.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "TodayPress.tv",
-   "site": "todaypress.tv",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "ToutMontbeliard.com",
-   "site": "toutmontbeliard.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Vosges Info",
-   "site": "vosgesinfo.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
