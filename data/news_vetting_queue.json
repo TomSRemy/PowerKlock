@@ -1,15 +1,21 @@
 {
- "updated": "2026-12-02T09:41:02+00:00",
+ "updated": "2026-12-02T10:41:01+00:00",
  "outlets": [
   {
-   "outlet": "La Montagne",
-   "site": "lamontagne.fr",
-   "n": 2,
+   "outlet": "Africa Sustainability Matters",
+   "site": "africasustainabilitymatters.com",
+   "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "Algerie360",
    "site": "algerie360.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "BOE Report",
+   "site": "boereport.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -38,6 +44,12 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Les Smartgrids",
    "site": "les-smartgrids.fr",
    "n": 1,
@@ -56,6 +68,12 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Paperjam.lu",
+   "site": "delano.lu",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "PULPAPERnews.com",
    "site": "pulpapernews.com",
    "n": 1,
@@ -68,8 +86,20 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Seeking Alpha",
+   "site": "seekingalpha.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "The Jerusalem Post",
    "site": "jpost.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "The New York Times",
+   "site": "nytimes.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -86,14 +116,20 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Українські Національні Новини (УНН)",
-   "site": "unn.ua",
+   "outlet": "www.engine.online",
+   "site": "engine.online",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "برلمان.كوم",
    "site": "barlamane.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-02"
   }
