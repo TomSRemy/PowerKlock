@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T13:40:59+00:00",
+ "updated": "2026-12-02T14:40:58+00:00",
  "outlets": [
   {
    "outlet": "Africa Sustainability Matters",
@@ -14,14 +14,8 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Brecorder Urdu",
-   "site": "urdu.brecorder.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Coinpedia",
-   "site": "coinpedia.org",
+   "outlet": "cfo.economictimes.indiatimes.com",
+   "site": "cfo.economictimes.indiatimes.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -50,18 +44,6 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Logistics Business",
-   "site": "logisticsbusiness.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
    "outlet": "Offshore Magazine",
    "site": "offshore-mag.com",
    "n": 1,
@@ -74,14 +56,20 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "SolarQuarter",
+   "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "The Jerusalem Post",
    "site": "jpost.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "The New Indian Express",
-   "site": "newindianexpress.com",
+   "outlet": "The New York Times",
+   "site": "nytimes.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -94,12 +82,6 @@
   {
    "outlet": "ToutMontbeliard.com",
    "site": "toutmontbeliard.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "www.engine.online",
-   "site": "engine.online",
    "n": 1,
    "first_seen": "2026-12-02"
   },
