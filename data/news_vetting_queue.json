@@ -1,27 +1,15 @@
 {
- "updated": "2026-12-02T08:41:55+00:00",
+ "updated": "2026-12-02T09:41:02+00:00",
  "outlets": [
   {
-   "outlet": "Kalkine",
-   "site": "kalkine.com.au",
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
    "n": 2,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "BOE Report",
-   "site": "boereport.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Business Standard",
-   "site": "business-standard.com",
+   "outlet": "Algerie360",
+   "site": "algerie360.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -44,38 +32,26 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "InfOccitanie",
-   "site": "infoccitanie.fr",
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "ing think",
-   "site": "think.ing.com",
+   "outlet": "Les Smartgrids",
+   "site": "les-smartgrids.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Just-InfoDZ",
-   "site": "just-infodz.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "La Montagne",
-   "site": "lamontagne.fr",
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "Offshore Magazine",
    "site": "offshore-mag.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Paperjam.lu",
-   "site": "delano.lu",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -92,32 +68,32 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
+   "outlet": "The Jerusalem Post",
+   "site": "jpost.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "TRT World",
-   "site": "trtworld.com",
+   "outlet": "ToutMontbeliard.com",
+   "site": "toutmontbeliard.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
+   "outlet": "Vosges Info",
+   "site": "vosgesinfo.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Українські Національні Новини (УНН)",
+   "site": "unn.ua",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "برلمان.كوم",
    "site": "barlamane.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-02"
   }
