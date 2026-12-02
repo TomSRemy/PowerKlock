@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-02T18:41:02+00:00",
+ "updated": "2026-12-02T19:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "ABC Bourse",
+   "site": "abcbourse.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
   {
    "outlet": "Africa Sustainability Matters",
    "site": "africasustainabilitymatters.com",
@@ -38,6 +44,24 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "cwibc.co.id",
+   "site": "cwibc.co.id",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Dakar92",
+   "site": "dakar92.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "Deccan Herald",
+   "site": "deccanherald.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "Echo des Tribunes",
    "site": "echo-des-tribunes.com",
    "n": 1,
@@ -50,14 +74,14 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "H2 Mobile",
-   "site": "h2-mobile.fr",
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "La Montagne",
-   "site": "lamontagne.fr",
+   "outlet": "H2 Mobile",
+   "site": "h2-mobile.fr",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -92,6 +116,12 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "SolarQuarter",
+   "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
    "outlet": "The Jerusalem Post",
    "site": "jpost.com",
    "n": 1,
@@ -112,6 +142,12 @@
   {
    "outlet": "Vosges Info",
    "site": "vosgesinfo.fr",
+   "n": 1,
+   "first_seen": "2026-12-02"
+  },
+  {
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
