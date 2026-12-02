@@ -49,7 +49,8 @@ jobs:
             echo "RTE $M fetched again"; python scripts/fetch_rte_eco2mix.py --from "$M" --to "$M" || true
           done
       - name: Compute M0
-        run: python scripts/fetch_rte_m0.py
+        # a failure here must not hold back the éCO2mix data of the steps below (it did on 1-2 Dec. 2026)
+        run: python scripts/fetch_rte_m0.py || echo "::warning::M0 not computed (ODRÉ curves not read)"
       - name: Output of the parks under complément de rémunération (ODRÉ, monthly)
         run: python scripts/fetch_cr_production.py || echo "::warning::CR production not refreshed"
       - name: CRE renewable tender results

@@ -33,8 +33,12 @@ def load_curves(path=None):
         with open(path) as f:
             return json.load(f)
     req = urllib.request.Request(URL, headers={'User-Agent': 'PowerKlock/1.0'})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:   # ODRÉ explains a 400 in the body (renamed field, bad query): show it
+        print(f'ODRÉ answered HTTP {e.code}: {e.read()[:600].decode("utf-8", "replace")}', file=sys.stderr)
+        raise
 
 
 _prices = {}

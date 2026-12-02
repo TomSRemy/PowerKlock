@@ -967,6 +967,8 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     grid(o, L, Rm, W, Y, mn, mx, st, 'l');
     o.push('<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="rgba(237,105,101,.10)"/><line x1="0" y1="0" x2="0" y2="10" stroke="rgba(237,105,101,.55)" stroke-width="3"/></pattern></defs>');
     const nM = ((D.system.mix || []).find(m => m.n === 'Nucléaire') || {}).mw, nE = early ? (nM || 0) / 1000 : P.n[lastH], pv = (a, f, h) => !early && a[h] != null && h <= lastH ? a[h] : f ? f[h] : null, cons = hrs.map(h => pv(P.l, P.lf, h));
+    // no consumption at all (RTE data late): say so instead of a blank card
+    if (!cons.some(v => v != null)) { s2.innerHTML = `<text x="${W / 2}" y="${H / 2}" fill="#7C91A8" font-size="26" text-anchor="middle">Données RTE du jour en attente</text><text x="${W / 2}" y="${H / 2 + 36}" fill="#5B6E86" font-size="20" text-anchor="middle">la courbe revient à la prochaine mise à jour</text>`; return; }
     const cumA = hrs.map(h => { const n = !early && h <= lastH ? P.n[h] : nE, w = pv(P.w, P.wf, h) || 0, sl = pv(P.s, P.sf, h) || 0; return [n, n + w, n + w + sl]; });
     let H0 = early ? [] : hrs.filter(h => h <= lastH), cum = H0.map(h => cumA[h]);
     const area = (lo, hi, c, extra) => o.push(`<path d="M${H0.map((h, i) => X(h) + ' ' + Y(hi(i))).join(' L')} L${H0.slice().reverse().map((h, j) => X(h) + ' ' + Y(lo(H0.length - 1 - j))).join(' L')} Z" fill="${c}" ${extra || ''}/>`);
