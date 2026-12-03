@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T16:32:22+00:00",
+ "updated": "2026-12-03T06:32:05+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
   {
@@ -81,44 +81,6 @@
    "lean": {
     "oil": "down",
     "gas": "up"
-   }
-  },
-  {
-   "desk": "TotalEnergies",
-   "date": "2026-11-24",
-   "link": "https://www.totalenergies.fr/fileadmin/Digital/Entreprises/Flash_info_hebdo/261124-flash-info-hebdo.pdf",
-   "title": "Point Marché Hebdo du 24 nov. 2026",
-   "headlines": [
-    {
-     "section": "Contexte",
-     "headline": "Le TTF a baissé en raison de prévisions météorologiques plus douces en Europe et la reprise des flux norvégiens."
-    },
-    {
-     "section": "Pétrole",
-     "headline": "Les cours du pétrole ont reculé sur la semaine, malgré le Brent maintien d’une prime de risque géopolitique au Moyen- Orient."
-    },
-    {
-     "section": "Carbone",
-     "headline": "Dans l’ensemble, le contrat de référence décembre 2026 a reculé de 7,1 % par rapport à la semaine précédente."
-    },
-    {
-     "section": "Gaz",
-     "headline": "Le TTF Day-Ahead est passé de 84,75 €/MWh le 17 novembre à 88,03 €/MWh le 24 novembre, soit une hausse d’environ 3,9 % sur la semaine glissante."
-    },
-    {
-     "section": "Électricité",
-     "headline": "Le Baseload Cal-27 français est passé de 113,43 €/MWh le 17 novembre à 114,60 €/MWh le 24 novembre, soit une hausse d’environ 1 % sur la semaine glissante."
-    },
-    {
-     "section": "Point focus",
-     "headline": "RTE prévoit de relever à 810 TWh sa prévision de consommation d’électricité en France à l’horizon 2050, soit 26% de plus que dans sa projection d’il y a cinq ans, ont indiqué deux sources à Montel."
-    }
-   ],
-   "lean": {
-    "oil": "flat",
-    "co2": "down",
-    "gas": "up",
-    "power": "up"
    }
   },
   {
