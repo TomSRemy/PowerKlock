@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-03T15:40:57+00:00",
+ "updated": "2026-12-03T16:41:00+00:00",
  "outlets": [
-  {
-   "outlet": "Слободен печат",
-   "site": "slobodenpecat.mk",
-   "n": 2,
-   "first_seen": "2026-12-03"
-  },
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
@@ -64,12 +58,6 @@
   {
    "outlet": "Haute Gironde",
    "site": "hautegironde.fr",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "ING Think",
-   "site": "think.ing.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -152,20 +140,26 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "ИФЗ РАН",
+   "site": "geosirius.ifz.ru",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "Слободен печат",
+   "site": "slobodenpecat.mk",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
    "outlet": "شفق نيوز",
    "site": "shafaq.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "صحيفة سبق الإلكترونية",
-   "site": "sabq.org",
    "n": 1,
    "first_seen": "2026-12-03"
   },
