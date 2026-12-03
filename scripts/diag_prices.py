@@ -3,11 +3,14 @@ auction, classification sequence, resolution, period, number of points, mean pri
 readers keep. Writes data/history/diag_prices.json.   ENTSOE_TOKEN=… python scripts/diag_prices.py"""
 import json, os, re, requests
 from datetime import date, timedelta
-CASES = [('DE_LU', '10Y1001A1001A82H', '2026-09-21'), ('DE_LU', '10Y1001A1001A82H', '2026-10-22'), ('NL', '10YNL----------L', '2026-10-10'), ('FR', '10YFR-RTE------C', '2026-09-21')]
+CASES = [('FR', '10YFR-RTE------C', '2026-11-21'), ('NL', '10YNL----------L', '2026-11-21'), ('FR', '10YFR-RTE------C', '2026-11-20')]   # 21 Nov 2026: France and the Netherlands still missing on 3 Dec
 out = []
 for zone, eic, day in CASES:
     d = date.fromisoformat(day)
-    p0, p1 = (d - timedelta(days=1)).strftime('%Y%m%d') + '2200', d.strftime('%Y%m%d') + '2200'
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    utc = lambda x: datetime(x.year, x.month, x.day, tzinfo=ZoneInfo('Europe/Paris')).astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+    p0, p1 = utc(d), utc(d + timedelta(days=1))   # the Paris day, winter or summer time
     r = requests.get('https://web-api.tp.entsoe.eu/api', params={'securityToken': os.environ['ENTSOE_TOKEN'], 'documentType': 'A44', 'in_Domain': eic, 'out_Domain': eic, 'periodStart': p0, 'periodEnd': p1}, timeout=60)
     x = r.text
     series = []
