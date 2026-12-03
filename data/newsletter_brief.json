@@ -185,6 +185,18 @@
   ],
   "articles": [
     {
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+      "section": "markets",
+      "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
+      "what_en": "European power prices surge to a 2022 high as wind output collapses."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
+      "section": "markets",
+      "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
+      "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans."
+    },
+    {
       "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
       "section": "markets",
       "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
@@ -227,12 +239,6 @@
       "what_en": "Fifteen organisations ask the Prime Minister to withdraw the amendment ending the S06-S10 solar contracts."
     },
     {
-      "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
-      "section": "regulation",
-      "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-      "what_en": "The CRE launches a data collection on solar contracts above 300 kWp."
-    },
-    {
       "link": "https://wattselse.com/veille/article/4775/totalenergies-rachete-les-actifs-solaires-de-lallemand-enerparc-en-procedure-din",
       "section": "deals",
       "what": "TotalEnergies rachète les actifs solaires de l'allemand Enerparc, en procédure d'insolvabilité.",
@@ -249,12 +255,6 @@
       "section": "projects",
       "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
       "what_en": "Three partners launch a €200m venture to repower French wind farms."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVGp0RENkeWdtOWxSb2YzN0FhbDFMU2pfQlpVd3cxX1dVaG8wcGFFd2M3aE9yMGRrazlvcHhXY3NjZ0kxUWhBZkZHbUs4ZVBlc0UycW96QklzYzNRU3BFRFR2LXRldnoyQmZHOWk4cDRib0VfRGhnTGUwZHZBaW1YeEtrSEJYYmU1cV9weV9lQkh3ejdMVzNUdVlxZkpZZTZtcXRyS09kN25LcXhxd2tUZVFMeXlrUlp4VnAw?oc=5",
-      "section": "supply",
-      "what": "EJ Énergies rachète Prest'Elec pour se renforcer dans le Haut-Rhin.",
-      "what_en": "EJ Énergies buys Prest'Elec to grow in the Haut-Rhin."
     }
   ],
   "articles_week": [
@@ -350,6 +350,7 @@
     }
   ],
   "links": [
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
     "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5"
   ],
   "week_title": "Décembre s'ouvre sur un répit, avant une vague de froid du 5 au 14",
