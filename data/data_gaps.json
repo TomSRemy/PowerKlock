@@ -1,9 +1,18 @@
 {
-"updated": "2026-12-03T06:41:51+00:00",
+"updated": "2026-12-03T08:48:38+00:00",
 "storage": {
 "data_mb": 216.4
 },
-"open": [],
+"open": [
+{
+"id": "pricecheck:2026-11-30:CH",
+"dataset": "pricecheck",
+"what": "2026-11-30: CH day-ahead 258.46 €/MWh here, 258.99 at Energy-Charts",
+"repair": "auto: asked again to ENTSO-E",
+"since": "2026-12-03T08:48:37+00:00",
+"lastSeen": "2026-12-03T08:48:38+00:00"
+}
+],
 "resolved": [
 {
 "id": "rte:2026-12-02",
