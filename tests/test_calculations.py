@@ -50,9 +50,21 @@ check('gap over the tolerance flagged', r['differ'] == len(pts) and r['agree'] =
 # ── M0 (data/cre_m0.json): PowerKlock's estimate against the CRE's published values, last 12 months ──
 # Current gaps: base 0.07 mean / 0.34 max, wind 0.08 / 0.45, solar 0.19 / 1.17 €/MWh. The limits leave room
 # for normal revisions and catch a broken method (clock-change days, a unit, a missing month: several €).
+# A month is listed apart only for a documented publication gap, only while its estimate misses days, and only until its
+# deadline: once the day is published again the month is compared as usual, after the deadline the test fails (a decision
+# is due). Shown on every run.
+import calendar
+from datetime import date as _date
+M0_APART = {('base', '2026-11'): ('2027-01-31', 'France, 21 Nov 2026: never published by ENTSO-E ("No matching data found", asked again on '
+                                  '4 Dec 2026, data/history/diag_prices.json) nor by Energy-Charts; estimate on 29 days of 30')}
 d = json.load(open(os.path.join(ROOT, 'data', 'cre_m0.json')))
 for kind, key, lim_mean, lim_max in (('monthly', 'base', 0.15, 0.6), ('wind', 'wind', 0.2, 0.8), ('solar', 'solar', 0.4, 1.5)):
     ms = sorted(m for m in d['official'][kind] if m in d['estimate'] and d['estimate'][m].get(key) is not None)[-12:]
+    for m in list(ms):
+        ap, n = M0_APART.get((key, m)), d['estimate'][m].get('days')
+        if ap and _date.today().isoformat() <= ap[0] and n is not None and n < calendar.monthrange(int(m[:4]), int(m[5:]))[1]:
+            ms.remove(m)
+            print(f'note M0 {key} {m} listed apart until {ap[0]}: {ap[1]}')
     gaps = [abs(d['estimate'][m][key] - d['official'][kind][m]) for m in ms]
     check(f'M0 {key}: estimate vs CRE, 12 months (mean ≤ {lim_mean}, max ≤ {lim_max} €/MWh)',
           len(gaps) >= 10 and statistics.mean(gaps) <= lim_mean and max(gaps) <= lim_max,
