@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T10:41:06+00:00",
+ "updated": "2026-12-03T11:41:07+00:00",
  "outlets": [
+  {
+   "outlet": "Слободен печат",
+   "site": "slobodenpecat.mk",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
@@ -8,26 +14,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Business Post Nigeria",
-   "site": "businesspost.ng",
+   "outlet": "ASHARQ AL-AWSAT English",
+   "site": "english.aawsat.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
    "outlet": "BusinessGreen",
    "site": "businessgreen.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "BusinessToday Malaysia",
-   "site": "businesstoday.com.my",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Energy Global",
-   "site": "energyglobal.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -98,8 +92,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Rouleur Électrique",
-   "site": "rouleur-electrique.fr",
+   "outlet": "RFJ",
+   "site": "rfj.ch",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -128,8 +122,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "WanSquare",
-   "site": "wansquare.com",
+   "outlet": "Unidivers",
+   "site": "unidivers.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -142,6 +142,12 @@
   {
    "outlet": "المتداول العربي",
    "site": "arabictrader.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
