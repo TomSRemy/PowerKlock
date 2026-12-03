@@ -258,7 +258,10 @@ def q2h(a):
         v = [x for x in a[h * k:(h + 1) * k] if x is not None]; out.append(round(sum(v) / len(v) / 1000, 2) if v else None)
     return out
 T0 = FH.get(today, {}); FCT = FC.get(today, {})
-today_pc = {'n': q2h(T0.get('n')), 'w': q2h(T0.get('w')), 's': q2h(T0.get('s')), 'l': q2h(ld.get('actual')), 'lf': q2h(ld.get('forecast')),
+# consumption done so far: RTE éCO2mix, the same source and hour as the production (ENTSO-E's load comes one to two
+# hours later, so the chart stopped at 20 h at 22:15 on 3 Dec 2026); ENTSO-E when RTE has nothing for today
+LR = q2h(T0.get('l'))
+today_pc = {'n': q2h(T0.get('n')), 'w': q2h(T0.get('w')), 's': q2h(T0.get('s')), 'l': LR if any(v is not None for v in LR) else q2h(ld.get('actual')), 'lf': q2h(ld.get('forecast')),
             'wf': q2h(FCT.get('wind')), 'sf': q2h(FCT.get('solar'))}
 
 data = {
