@@ -1,8 +1,8 @@
 {
  "date": "2026-12-03",
  "marketInsightsTone": {
-  "gas": -5,
-  "power": -4,
+  "gas": 4,
+  "power": 3,
   "date": "2026-12-03"
  },
  "countries": {
@@ -10,7 +10,17 @@
    "nuclearCapacity": {
     "actualMW": 49587.92,
     "forecastMW": 53560
-   }
+   },
+   "spot": 396.55
+  },
+  "UK": {
+   "spot": 317.1
+  },
+  "DE": {
+   "spot": 490.98
+  },
+  "NL": {
+   "spot": 475.98
   }
  }
 }
