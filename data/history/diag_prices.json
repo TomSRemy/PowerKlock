@@ -2,22 +2,36 @@
  {
   "zone": "FR",
   "day": "2026-11-21",
+  "window": [
+   "202611202300",
+   "202611212300"
+  ],
   "status": 200,
   "n_series": 0,
   "series": [],
-  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Acknowledgement_MarketDocument\n\txmlns=\"urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0\">\n\t<mRID>9f1119e5-053b-4</mRID>\n\t<createdDateTime>2026-12-03T21:03:07Z</createdDateTime>\n\t<sender_MarketParticipant.mRID codingScheme=\"A01\">10X1001A1001A450</sen"
+  "reason": "No matching data found for Data item ENERGY_PRICES [12.1.D] (10YFR-RTE------C, 10YFR-RTE------C) and interval 2026-11-20T23:00:00Z/2026-11-21T23:00:00Z.",
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Acknowledgement_MarketDocument\n\txmlns=\"urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0\">\n\t<mRID>7cf33c8e-0c96-4</mRID>\n\t<createdDateTime>2026-12-03T23:34:24Z</createdDateTime>\n\t<sender_MarketParticipant.mRID codingScheme=\"A01\">10X1001A1001A450</sen"
  },
  {
   "zone": "NL",
   "day": "2026-11-21",
+  "window": [
+   "202611202300",
+   "202611212300"
+  ],
   "status": 200,
   "n_series": 0,
   "series": [],
-  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Acknowledgement_MarketDocument\n\txmlns=\"urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0\">\n\t<mRID>e94a9d98-b66a-4</mRID>\n\t<createdDateTime>2026-12-03T21:03:19Z</createdDateTime>\n\t<sender_MarketParticipant.mRID codingScheme=\"A01\">10X1001A1001A450</sen"
+  "reason": "No matching data found for Data item ENERGY_PRICES [12.1.D] (10YNL----------L, 10YNL----------L) and interval 2026-11-20T23:00:00Z/2026-11-21T23:00:00Z.",
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Acknowledgement_MarketDocument\n\txmlns=\"urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0\">\n\t<mRID>4b280ce0-1103-4</mRID>\n\t<createdDateTime>2026-12-03T23:34:28Z</createdDateTime>\n\t<sender_MarketParticipant.mRID codingScheme=\"A01\">10X1001A1001A450</sen"
  },
  {
   "zone": "FR",
   "day": "2026-11-20",
+  "window": [
+   "202611192300",
+   "202611202300"
+  ],
   "status": 200,
   "n_series": 1,
   "series": [
@@ -34,6 +48,71 @@
     "mean_of_points": 133.91
    }
   ],
-  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>f72a25eb483b451f8bebd4be46238d71</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
+  "reason": null,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>d429f9d2ea7d4ff882c7793f2f2aff3a</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
+ },
+ {
+  "zone": "DE_LU",
+  "day": "2026-11-21",
+  "window": [
+   "202611202300",
+   "202611212300"
+  ],
+  "status": 200,
+  "n_series": 1,
+  "series": [
+   {
+    "businessType": "A62",
+    "auction.type": "A01",
+    "contract": "A01",
+    "classificationSequence": "2",
+    "curveType": "A03",
+    "resolution": "PT15M",
+    "start": "2026-11-20T23:00Z",
+    "end": "2026-11-21T23:00Z",
+    "points": 96,
+    "mean_of_points": 187.5
+   }
+  ],
+  "reason": null,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>9f250ba5cfcf42dd8387e7f50e076767</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
+ },
+ {
+  "zone": "FR",
+  "day": "2026-11-20 +3 days",
+  "window": [
+   "202611192300",
+   "202611222300"
+  ],
+  "status": 200,
+  "n_series": 2,
+  "series": [
+   {
+    "businessType": "A62",
+    "auction.type": "A01",
+    "contract": "A01",
+    "classificationSequence": null,
+    "curveType": "A03",
+    "resolution": "PT15M",
+    "start": "2026-11-19T23:00Z",
+    "end": "2026-11-20T23:00Z",
+    "points": 87,
+    "mean_of_points": 133.91
+   },
+   {
+    "businessType": "A62",
+    "auction.type": "A01",
+    "contract": "A01",
+    "classificationSequence": null,
+    "curveType": "A03",
+    "resolution": "PT15M",
+    "start": "2026-11-21T23:00Z",
+    "end": "2026-11-22T23:00Z",
+    "points": 93,
+    "mean_of_points": 93.46
+   }
+  ],
+  "reason": null,
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>d712098fcd1a4ef88b5a20625d276643</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
  }
 ]
