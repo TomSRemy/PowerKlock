@@ -1246,6 +1246,86 @@
         "power"
       ],
       "lang": "en"
+    },
+    {
+      "q": "site:montelnews.com power OR gas OR carbon OR France OR Germany",
+      "tags": [
+        "markets",
+        "power",
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:balkangreenenergynews.com",
+      "tags": [
+        "renewables",
+        "markets",
+        "power"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:ee-news.ch électricité OR énergie OR Strom",
+      "tags": [
+        "power",
+        "renewables"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "site:offshore-mag.com gas OR LNG OR wind",
+      "tags": [
+        "gas",
+        "renewables"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:pgjonline.com LNG OR gas OR pipeline Europe",
+      "tags": [
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:worldpipelines.com Europe OR LNG OR gas",
+      "tags": [
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:bioenergy-news.com Europe OR biomethane OR biogas",
+      "tags": [
+        "renewables",
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:h2-mobile.fr hydrogène",
+      "tags": [
+        "renewables"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "site:shipandbunker.com LNG OR Hormuz OR EU ETS",
+      "tags": [
+        "markets",
+        "gas",
+        "carbon"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:utilities-me.com LNG OR gas OR power",
+      "tags": [
+        "gas",
+        "power"
+      ],
+      "lang": "en"
     }
   ],
   "mail_alerts": [

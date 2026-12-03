@@ -261,6 +261,12 @@ watch so it is caught from then on, every day, not only this morning.
 If the news run would end after 06:55 Paris, publish the brief without that article and keep the fix: tomorrow's
 watch catches it.
 
+## Widening the watch every Monday (the owner, 3 Dec. 2026)
+On Monday, after sorting the new outlets, look at the outlets sorted `press` in `data/news_vetting.json` that brought at
+least 3 useful articles on the French or European power, gas or carbon business in the last 7 days (count them in
+`data/news.json`). Propose them in « À valider » as followed sources (a press search `site:<domain>` on those subjects,
+as in `config/news_sources.json`), the energy trade press first. Without an answer the next morning, add them.
+
 ## Sorting new outlets (the owner, 28 Nov. 2026)
 The press searches bring outlets that no list of `config/news_sources.json` › vetting knows: they show « non vérifiée »
 and stay out of the AI. Each morning, sort them:
