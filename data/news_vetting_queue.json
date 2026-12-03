@@ -1,75 +1,9 @@
 {
- "updated": "2026-12-03T04:54:09+00:00",
+ "updated": "2026-12-03T05:41:01+00:00",
  "outlets": [
-  {
-   "outlet": "Conflits : Revue de Géopolitique",
-   "site": "revueconflits.com",
-   "n": 2,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Crisis Monitor",
-   "site": "crisismonitor.gr",
-   "n": 2,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Economie Matin",
-   "site": "economiematin.fr",
-   "n": 2,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Africa Sustainability Matters",
-   "site": "africasustainabilitymatters.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Andlil",
-   "site": "andlil.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "BeInCrypto",
-   "site": "beincrypto.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "BR-ePaper",
-   "site": "epaper.brecorder.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "cfo.economictimes.indiatimes.com",
-   "site": "cfo.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Crypto Briefing",
-   "site": "cryptobriefing.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Echo des Tribunes",
-   "site": "echo-des-tribunes.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "EXPRO Consulting",
-   "site": "expro.com.ua",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -80,40 +14,16 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "GMK Center",
-   "site": "gmk.center",
+   "outlet": "Gocar.be",
+   "site": "gocar.be",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "H2 Mobile",
-   "site": "h2-mobile.fr",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "IFPEN",
-   "site": "ifpenergiesnouvelles.fr",
+   "outlet": "NBC News",
+   "site": "nbcnews.com",
    "n": 1,
    "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Mr Mondialisation",
-   "site": "mrmondialisation.org",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Nation Thailand",
-   "site": "nationthailand.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Offshore Magazine",
-   "site": "offshore-mag.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
   },
   {
    "outlet": "Politique Matin",
@@ -122,8 +32,20 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Public Sénat",
-   "site": "publicsenat.fr",
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "SolarQuarter",
+   "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "The National",
+   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -134,34 +56,10 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "TIME France",
-   "site": "timefrance.fr",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "ToutMontbeliard.com",
-   "site": "toutmontbeliard.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Vosges Info",
-   "site": "vosgesinfo.fr",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
    "outlet": "Ynetnews",
    "site": "ynetnews.com",
    "n": 1,
    "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "énergie-info",
-   "site": "energie-info.fr",
-   "n": 1,
-   "first_seen": "2026-12-02"
   }
  ]
 }
