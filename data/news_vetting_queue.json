@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T07:41:05+00:00",
+ "updated": "2026-12-03T08:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "7sur7.be",
+   "site": "7sur7.be",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
@@ -8,8 +14,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Crypto Briefing",
-   "site": "cryptobriefing.com",
+   "outlet": "Business Post Nigeria",
+   "site": "businesspost.ng",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "BusinessToday Malaysia",
+   "site": "businesstoday.com.my",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -20,14 +32,26 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "L'Automobiliste",
+   "site": "lautomobiliste.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "NBC News",
+   "site": "nbcnews.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Politique Matin",
    "site": "politiquematin.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "The Economic Times",
-   "site": "m.economictimes.com",
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -44,8 +68,32 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "Unidivers",
+   "site": "unidivers.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Ynetnews",
    "site": "ynetnews.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "联合早报",
+   "site": "zaobao.com.sg",
    "n": 1,
    "first_seen": "2026-12-03"
   }
