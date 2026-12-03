@@ -1222,6 +1222,30 @@
         "fr"
       ],
       "lang": "fr"
+    },
+    {
+      "q": "European power prices wind spot Germany",
+      "tags": [
+        "markets",
+        "power"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "prix spot électricité Allemagne vent",
+      "tags": [
+        "markets",
+        "power"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "site:tradingview.com/news electricity OR power price Germany OR France",
+      "tags": [
+        "markets",
+        "power"
+      ],
+      "lang": "en"
     }
   ],
   "mail_alerts": [
