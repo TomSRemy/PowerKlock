@@ -1,21 +1,15 @@
 {
- "updated": "2026-12-02T19:40:59+00:00",
+ "updated": "2026-12-03T04:40:55+00:00",
  "outlets": [
   {
-   "outlet": "ABC Bourse",
-   "site": "abcbourse.com",
-   "n": 1,
+   "outlet": "Economie Matin",
+   "site": "economiematin.fr",
+   "n": 2,
    "first_seen": "2026-12-02"
   },
   {
    "outlet": "Africa Sustainability Matters",
    "site": "africasustainabilitymatters.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Algerie360",
-   "site": "algerie360.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -26,14 +20,20 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "cfo.economictimes.indiatimes.com",
-   "site": "cfo.economictimes.indiatimes.com",
+   "outlet": "BeInCrypto",
+   "site": "beincrypto.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Coinpedia",
-   "site": "coinpedia.org",
+   "outlet": "BR-ePaper",
+   "site": "epaper.brecorder.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "cfo.economictimes.indiatimes.com",
+   "site": "cfo.economictimes.indiatimes.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -44,22 +44,10 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "cwibc.co.id",
-   "site": "cwibc.co.id",
+   "outlet": "Crisis Monitor",
+   "site": "crisismonitor.gr",
    "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Dakar92",
-   "site": "dakar92.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "Deccan Herald",
-   "site": "deccanherald.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-03"
   },
   {
    "outlet": "Echo des Tribunes",
@@ -68,16 +56,16 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Economie Matin",
-   "site": "economiematin.fr",
+   "outlet": "EXPRO Consulting",
+   "site": "expro.com.ua",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-03"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "FlipItMoney",
+   "site": "flipit.money",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-03"
   },
   {
    "outlet": "H2 Mobile",
@@ -86,10 +74,16 @@
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "Le marin",
-   "site": "lemarin.ouest-france.fr",
+   "outlet": "Idéal Investisseur",
+   "site": "ideal-investisseur.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "IFPEN",
+   "site": "ifpenergiesnouvelles.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
   },
   {
    "outlet": "Mr Mondialisation",
@@ -98,32 +92,26 @@
    "first_seen": "2026-12-02"
   },
   {
+   "outlet": "Nation Thailand",
+   "site": "nationthailand.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Offshore Magazine",
    "site": "offshore-mag.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "Public Sénat",
+   "site": "publicsenat.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-03"
   },
   {
    "outlet": "Ship & Bunker",
    "site": "shipandbunker.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "SolarQuarter",
-   "site": "solarquarter.com",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "The Jerusalem Post",
-   "site": "jpost.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
@@ -142,12 +130,6 @@
   {
    "outlet": "Vosges Info",
    "site": "vosgesinfo.fr",
-   "n": 1,
-   "first_seen": "2026-12-02"
-  },
-  {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
    "n": 1,
    "first_seen": "2026-12-02"
   },
