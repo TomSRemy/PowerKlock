@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T12:41:02+00:00",
+ "updated": "2026-12-03T13:41:01+00:00",
  "outlets": [
+  {
+   "outlet": "Слободен печат",
+   "site": "slobodenpecat.mk",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
@@ -8,20 +14,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "ASHARQ AL-AWSAT English",
-   "site": "english.aawsat.com",
+   "outlet": "AOL.co.uk",
+   "site": "aol.co.uk",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
    "outlet": "BusinessGreen",
    "site": "businessgreen.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Data Center Dynamics",
-   "site": "datacenterdynamics.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -40,6 +40,12 @@
   {
    "outlet": "EnergyWatch",
    "site": "energywatch.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "EU NEIGHBOURS east",
+   "site": "euneighbourseast.eu",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -80,8 +86,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
+   "outlet": "marketscreener.com",
+   "site": "marketscreener.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -92,8 +104,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "PRESS Insider",
+   "site": "pressinsider.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -110,14 +122,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "The Telegraph",
-   "site": "telegraph.co.uk",
+   "outlet": "Rouleur Électrique",
+   "site": "rouleur-electrique.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
+   "outlet": "The Telegraph",
+   "site": "telegraph.co.uk",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -128,32 +140,26 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Unidivers",
    "site": "unidivers.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
+   "outlet": "WanSquare",
+   "site": "wansquare.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Слободен печат",
-   "site": "slobodenpecat.mk",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "صحيفة سبق الإلكترونية",
+   "site": "sabq.org",
    "n": 1,
    "first_seen": "2026-12-03"
   },
