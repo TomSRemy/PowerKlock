@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-03T18:40:56+00:00",
+ "updated": "2026-12-03T19:41:00+00:00",
  "outlets": [
   {
    "outlet": "Слободен печат",
    "site": "slobodenpecat.mk",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "深潮TechFlow",
+   "site": "techflowpost.com",
    "n": 2,
    "first_seen": "2026-12-03"
   },
@@ -20,14 +26,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "ASHARQ AL-AWSAT English",
-   "site": "english.aawsat.com",
+   "outlet": "AOL.co.uk",
+   "site": "aol.co.uk",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "DNE Africa",
-   "site": "africa.dailynewsegypt.com",
+   "outlet": "ASHARQ AL-AWSAT English",
+   "site": "english.aawsat.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -68,6 +74,12 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "L'Agefi",
+   "site": "agefi.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "L'Automobiliste",
    "site": "lautomobiliste.fr",
    "n": 1,
@@ -80,26 +92,26 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "Le Matin.ma",
+   "site": "lematin.ma",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Les Smartgrids",
    "site": "les-smartgrids.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Politique Matin",
-   "site": "politiquematin.fr",
+   "outlet": "LesFurets.com",
+   "site": "lesfurets.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
    "outlet": "PRESS Insider",
    "site": "pressinsider.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -128,6 +140,12 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "The National",
+   "site": "thenationalnews.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "theenergyst.com",
    "site": "theenergyst.com",
    "n": 1,
@@ -148,36 +166,6 @@
   {
    "outlet": "WanSquare",
    "site": "wansquare.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "صحيفة سبق الإلكترونية",
-   "site": "sabq.org",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "深潮TechFlow",
-   "site": "techflowpost.com",
    "n": 1,
    "first_seen": "2026-12-03"
   }
