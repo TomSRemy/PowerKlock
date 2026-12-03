@@ -203,12 +203,6 @@
       "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOckRxcXRYYmVOX0tVRFhETTRXQXYzRlRRQThJbnVyV0tFc3BWNmdPcERuNG1PeTdLZkV3amE0U09Hdzc0dUNReUdoaTNnY3JuS2prV3BFekY0bWFaanJtd2YwQlFNR0Rtc3YxejM3R3lSUDJRZ1hVWHVUUjJDSzh6a1dhWnFxNFNRSUFoVU1zUVRSLTlxNzM2TW9xdXJHdllya01nbXJ30gFWQVVfeXFMTW1yU1BHOGVKYjVlU25VcGsyV1o0TTRNZDdmeUgtU093ZnBWMHN3RUljZVNmNWU4VlZLdlg4b0ZYY1czYXVWTEJfTXlWa0tLZTZyYk1mWFE?oc=5",
-      "section": "markets",
-      "what": "Donald Trump écarte un accord avec l'Iran, alors que Washington conteste les attaques de pétroliers dans le détroit d'Ormuz.",
-      "what_en": "Donald Trump rules out a deal with Iran as Washington disputes the tanker attacks in the Strait of Hormuz."
-    },
-    {
       "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
       "section": "markets",
       "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
@@ -219,12 +213,6 @@
       "section": "markets",
       "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
       "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
-      "section": "regulation",
-      "what": "RTE actualise ses Futurs énergétiques 2050 : prolongation du nucléaire, EPR2 et électrification, avec une consommation en hausse de 80 % d'ici 2050.",
-      "what_en": "RTE updates its Energy Futures 2050: nuclear extension, EPR2 and electrification, with consumption up 80% by 2050."
     },
     {
       "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
@@ -255,6 +243,18 @@
       "section": "projects",
       "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
       "what_en": "Three partners launch a €200m venture to repower French wind farms."
+    },
+    {
+      "link": "https://www.lemonde.fr/economie/article/2026/12/02/electricite-les-scenarios-de-rte-prevoient-un-boom-de-la-consommation-et-confortent-la-relance-du-nucleaire_6817521_3234.html",
+      "section": "regulation",
+      "what": "RTE actualise ses Futurs énergétiques 2050 : la consommation d'électricité augmenterait de 80 % d'ici 2050, ce qui conforte la relance du nucléaire.",
+      "what_en": "RTE updates its Energy Futures 2050: power consumption would rise 80% by 2050, which supports the nuclear revival."
+    },
+    {
+      "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
+      "section": "regulation",
+      "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
+      "what_en": "The CRE launches a data collection on solar contracts above 300 kWp."
     }
   ],
   "articles_week": [
