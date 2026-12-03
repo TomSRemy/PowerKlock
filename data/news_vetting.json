@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -1217,6 +1217,190 @@
     "en": "Bulgarian public radio."
    },
    "date": "2026-12-02"
+  },
+  "Economie Matin": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site économique, contenus de qualité inégale.",
+    "en": "Business site of uneven quality."
+   },
+   "date": "2026-12-03"
+  },
+  "Africa Sustainability Matters": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-03"
+  },
+  "Andlil": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-03"
+  },
+  "BeInCrypto": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site crypto.",
+    "en": "Crypto site."
+   },
+   "date": "2026-12-03"
+  },
+  "BR-ePaper": {
+   "level": "press",
+   "why": {
+    "fr": "Édition numérique de Business Recorder (Pakistan).",
+    "en": "Business Recorder's e-paper (Pakistan)."
+   },
+   "date": "2026-12-03"
+  },
+  "cfo.economictimes.indiatimes.com": {
+   "level": "press",
+   "why": {
+    "fr": "Rubrique du quotidien indien Economic Times.",
+    "en": "Section of India's Economic Times."
+   },
+   "date": "2026-12-03"
+  },
+  "Conflits : Revue de Géopolitique": {
+   "level": "press",
+   "why": {
+    "fr": "Revue française de géopolitique.",
+    "en": "French geopolitics review."
+   },
+   "date": "2026-12-03"
+  },
+  "Crisis Monitor": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-03"
+  },
+  "Echo des Tribunes": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-03"
+  },
+  "EXPRO Consulting": {
+   "level": "commercial",
+   "why": {
+    "fr": "Cabinet de conseil ukrainien.",
+    "en": "Ukrainian consultancy."
+   },
+   "date": "2026-12-03"
+  },
+  "FlipItMoney": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de finance personnelle.",
+    "en": "Personal finance site."
+   },
+   "date": "2026-12-03"
+  },
+  "H2 Mobile": {
+   "level": "press",
+   "why": {
+    "fr": "Presse spécialisée hydrogène.",
+    "en": "Hydrogen trade press."
+   },
+   "date": "2026-12-03"
+  },
+  "Idéal Investisseur": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de placements.",
+    "en": "Investment site."
+   },
+   "date": "2026-12-03"
+  },
+  "IFPEN": {
+   "level": "state",
+   "why": {
+    "fr": "Organisme public de recherche (IFP Énergies nouvelles).",
+    "en": "Public research body (IFP Énergies nouvelles)."
+   },
+   "date": "2026-12-03"
+  },
+  "Mr Mondialisation": {
+   "level": "activist",
+   "why": {
+    "fr": "Média militant.",
+    "en": "Activist outlet."
+   },
+   "date": "2026-12-03"
+  },
+  "Nation Thailand": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien thaïlandais.",
+    "en": "Thai daily."
+   },
+   "date": "2026-12-03"
+  },
+  "Offshore Magazine": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle de l'offshore.",
+    "en": "Offshore trade press."
+   },
+   "date": "2026-12-03"
+  },
+  "Public Sénat": {
+   "level": "press",
+   "why": {
+    "fr": "Chaîne parlementaire du Sénat.",
+    "en": "The Senate's parliamentary channel."
+   },
+   "date": "2026-12-03"
+  },
+  "Ship & Bunker": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle des carburants marins.",
+    "en": "Marine fuels trade press."
+   },
+   "date": "2026-12-03"
+  },
+  "TIME France": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu, sans lien établi avec TIME.",
+    "en": "Little-known site, no established link with TIME."
+   },
+   "date": "2026-12-03"
+  },
+  "ToutMontbeliard.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site local peu connu.",
+    "en": "Little-known local site."
+   },
+   "date": "2026-12-03"
+  },
+  "Vosges Info": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site local peu connu.",
+    "en": "Little-known local site."
+   },
+   "date": "2026-12-03"
+  },
+  "énergie-info": {
+   "level": "state",
+   "why": {
+    "fr": "Site d'information du médiateur national de l'énergie.",
+    "en": "Information site of the national energy ombudsman."
+   },
+   "date": "2026-12-03"
   }
  }
 }

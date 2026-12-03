@@ -1,30 +1,30 @@
 {
-  "asof": "2026-12-02",
-  "written": "2026-12-02T04:51:10+00:00",
+  "asof": "2026-12-03",
+  "written": "2026-12-03T04:54:21+00:00",
   "daily": [
     {
-      "topic": "Spot",
-      "topic_en": "Spot",
-      "text": "Le spot français remonte à 251 €/MWh pour ce mercredi, en hausse de 9 % sur la veille, et reste au-dessus de l'Allemagne, à 238 €/MWh.",
-      "text_en": "The French spot rises again to 251 €/MWh for this Wednesday, up 9% on the day before, and stays above Germany, at 238 €/MWh."
+      "topic": "Europe",
+      "topic_en": "Europe",
+      "text": "Le vent s'effondre dans le nord de l'Europe et les prix s'envolent : le spot allemand atteint 558 €/MWh pour ce jeudi, la Belgique 463 €/MWh, et la France monte de 47 %, à 368 €/MWh.",
+      "text_en": "Wind collapses across northern Europe and prices soar: the German spot reaches 558 €/MWh for this Thursday, Belgium 463 €/MWh, and France rises 47% to 368 €/MWh."
     },
     {
-      "topic": "Gaz",
-      "topic_en": "Gas",
-      "text": "Cette hausse ne vient pas du gaz : le TTF a cédé 2 % à la clôture d'hier, à 84 €/MWh, et près de 10 % en une semaine.",
-      "text_en": "The rise does not come from gas: TTF lost 2% at yesterday's close, to 84 €/MWh, and nearly 10% in a week."
+      "topic": "Gaz et Ormuz",
+      "topic_en": "Gas and Hormuz",
+      "text": "Le gaz monte aussi. Le 2 décembre, un méthanier a été touché par un projectile à la sortie du détroit d'Ormuz, et le TTF a pris 6 % à la clôture du même jour, à 88 €/MWh. Une attaque de ce type menace les livraisons de GNL vers l'Europe et renchérit l'électricité les jours où les centrales au gaz fixent le prix, comme aujourd'hui.",
+      "text_en": "Gas is rising too. On 2 December an LNG carrier was hit by a projectile while leaving the Strait of Hormuz, and TTF gained 6% at that day's close, to 88 €/MWh. Such an attack threatens LNG deliveries to Europe and makes power dearer on days when gas plants set the price, as today."
     },
     {
-      "topic": "Nucléaire",
-      "topic_en": "Nuclear",
-      "text": "Le nucléaire disponible remonte, à environ 48,5 GW d'après les arrêts déclarés, mais il reste 5 GW sous la prévision de l'exploitant.",
-      "text_en": "Available nuclear is recovering, to about 48.5 GW according to the declared outages, but it stays 5 GW below the operator's forecast."
+      "topic": "Courbe",
+      "topic_en": "Curve",
+      "text": "La hausse a gagné la courbe : à la clôture d'hier, le contrat janvier a pris 6 %, à 229 €/MWh, et le Cal 27 5 %, à 123 €/MWh.",
+      "text_en": "The rise reached the curve: at yesterday's close, January gained 6% to 229 €/MWh and Cal 27 5% to 123 €/MWh."
     },
     {
-      "topic": "Prévisions",
-      "topic_en": "Outlook",
-      "text": "Les prévisions de vent se sont encore dégradées : il tomberait à environ 30 % de la normale du 4 au 6 décembre, puis resterait faible jusqu'au 10, avec des températures légèrement sous les normales. À la clôture d'hier, le contrat janvier cotait 215 €/MWh et le Cal 27 restait stable à 117 €/MWh.",
-      "text_en": "The wind forecasts have worsened again: wind would fall to about 30% of normal from 4 to 6 December, then stay weak until the 10th, with temperatures slightly below normal. At yesterday's close, January traded at 215 €/MWh and Cal 27 held steady at 117 €/MWh."
+      "topic": "Vent et nucléaire",
+      "topic_en": "Wind and nuclear",
+      "text": "Le répit ne viendra pas du vent : en France, il tomberait à moins de 20 % de la normale vendredi et resterait très faible jusqu'au 10 décembre. Le nucléaire disponible, à environ 49,1 GW d'après les arrêts déclarés, reste 4,5 GW sous la prévision de l'exploitant.",
+      "text_en": "No relief will come from wind: in France it would fall below 20% of normal on Friday and stay very weak until 10 December. Available nuclear, at about 49.1 GW according to the declared outages, stays 4.5 GW below the operator's forecast."
     }
   ],
   "weekly": [
@@ -60,6 +60,35 @@
     }
   ],
   "history": [
+    {
+      "asof": "2026-12-02",
+      "daily": [
+        {
+          "topic": "Spot",
+          "topic_en": "Spot",
+          "text": "Le spot français remonte à 251 €/MWh pour ce mercredi, en hausse de 9 % sur la veille, et reste au-dessus de l'Allemagne, à 238 €/MWh.",
+          "text_en": "The French spot rises again to 251 €/MWh for this Wednesday, up 9% on the day before, and stays above Germany, at 238 €/MWh."
+        },
+        {
+          "topic": "Gaz",
+          "topic_en": "Gas",
+          "text": "Cette hausse ne vient pas du gaz : le TTF a cédé 2 % à la clôture d'hier, à 84 €/MWh, et près de 10 % en une semaine.",
+          "text_en": "The rise does not come from gas: TTF lost 2% at yesterday's close, to 84 €/MWh, and nearly 10% in a week."
+        },
+        {
+          "topic": "Nucléaire",
+          "topic_en": "Nuclear",
+          "text": "Le nucléaire disponible remonte, à environ 48,5 GW d'après les arrêts déclarés, mais il reste 5 GW sous la prévision de l'exploitant.",
+          "text_en": "Available nuclear is recovering, to about 48.5 GW according to the declared outages, but it stays 5 GW below the operator's forecast."
+        },
+        {
+          "topic": "Prévisions",
+          "topic_en": "Outlook",
+          "text": "Les prévisions de vent se sont encore dégradées : il tomberait à environ 30 % de la normale du 4 au 6 décembre, puis resterait faible jusqu'au 10, avec des températures légèrement sous les normales. À la clôture d'hier, le contrat janvier cotait 215 €/MWh et le Cal 27 restait stable à 117 €/MWh.",
+          "text_en": "The wind forecasts have worsened again: wind would fall to about 30% of normal from 4 to 6 December, then stay weak until the 10th, with temperatures slightly below normal. At yesterday's close, January traded at 215 €/MWh and Cal 27 held steady at 117 €/MWh."
+        }
+      ]
+    },
     {
       "asof": "2026-12-01",
       "daily": [
@@ -156,76 +185,76 @@
   ],
   "articles": [
     {
-      "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
-      "section": "regulation",
-      "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-      "what_en": "EU funding is restricted for projects using certain inverters."
-    },
-    {
-      "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
-      "section": "regulation",
-      "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-      "what_en": "The solar industry welcomes the national action plan for solar heat."
-    },
-    {
-      "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
-      "section": "regulation",
-      "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-      "what_en": "The négaWatt association presents its new energy scenario, published every five years."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOaVFNZ2F0MjNNa0M0Q2IxX2Z1U19WUTZmMmF1YnNkNzNwNnpOWTlYa3FKVHE3U25VUHZtc2ZqdkUxWGRXNV9DR2UtU2RpWlhTRTFQTlhMOU1EbjdLWXVsNFZwR2toMGFsdHhUWWVEemlCUWRVcGhBQW90ajZXMnJtaHFES2VOcUZlNzY2RERLQkxsS0VmTVF4Wkk0dEladw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
       "section": "markets",
-      "what": "Selon des analystes, un accord gazier entre la Russie et la Turquie pourrait peser sur les prix du TTF.",
-      "what_en": "According to analysts, a Russia-Turkey gas deal could weigh on TTF prices."
+      "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
+      "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxONEo5Ql9abTNPb2VsQUpVb2I0VWE0Q0w2MG9xc3RFZHBTUXgtYnp3bnEwUzRGZFktNDVvMm9aZURSRVFWV3UzR19JT2FfQU5ZVW5yRWxudkR1eGVvWUVrZlQzSGtkRUpsb29BaDVtQTg3OEVhOVM1WF9tU2ZfQTh3YzhMYXhMeS1RUzlKTnVR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOckRxcXRYYmVOX0tVRFhETTRXQXYzRlRRQThJbnVyV0tFc3BWNmdPcERuNG1PeTdLZkV3amE0U09Hdzc0dUNReUdoaTNnY3JuS2prV3BFekY0bWFaanJtd2YwQlFNR0Rtc3YxejM3R3lSUDJRZ1hVWHVUUjJDSzh6a1dhWnFxNFNRSUFoVU1zUVRSLTlxNzM2TW9xdXJHdllya01nbXJ30gFWQVVfeXFMTW1yU1BHOGVKYjVlU25VcGsyV1o0TTRNZDdmeUgtU093ZnBWMHN3RUljZVNmNWU4VlZLdlg4b0ZYY1czYXVWTEJfTXlWa0tLZTZyYk1mWFE?oc=5",
       "section": "markets",
-      "what": "Le GNL américain afflue vers l'Europe, dont la prime sur l'Asie atteint un plus haut de quatre ans.",
-      "what_en": "US LNG flows to Europe as its premium over Asia hits a four-year high."
+      "what": "Donald Trump écarte un accord avec l'Iran, alors que Washington conteste les attaques de pétroliers dans le détroit d'Ormuz.",
+      "what_en": "Donald Trump rules out a deal with Iran as Washington disputes the tanker attacks in the Strait of Hormuz."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdjdhM0JxSzZNQi1HbUdQZ09iQzR5dmtxNVlBTVNWeldFaWJoLU4tS29XMW5mN0traEgySVA4cWhkQU5DSkEyRUZ5UEJVa2pRN1NhaEpZOVpvTGlnSXB4MnZabW1qWlZFVHQ2S0QxVnkzOUV2UEJ1S0ZyU0c2dzEySmFhYk81WDZ6NFJ2eG10M1F1Q3BTNV9jYnpDX1dHbTRpZHlSMllkODVLS19UWDBrekU5M1lQUjEyZ2RLTzlHcGLSAcYBQVVfeXFMT0NiUVE4a3FRcEZ0TmxzdmFNcjBPTG1hYTZkZlQtcWpxMzQ5QWp1SjNENW16cUdPN2dDcjZFMHhVbzlhcWpQQXBWdE5YWjY1QU1FRzNTVUxoMmVKbDdycFllZ3FaRkJKQWtJUnlzYUUwRGFGODdZMXpKU1BjNGlDSVotekZnUmYtTFE5NkhycW56UTEwQWZOd0h5RFhCRGxQY1BhekgySlo4Sk1yOWFwSUJIaktIU1lzS3ZOMmN6a09uMXBucHNR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
       "section": "markets",
-      "what": "L'Irak exclut de quitter l'Opep malgré le différend sur les quotas de production.",
-      "what_en": "Iraq rules out leaving OPEC despite the dispute over production quotas."
+      "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
+      "what_en": "Oil prices rise after Middle East exports fall."
     },
     {
-      "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
-      "section": "supply",
-      "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-      "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations."
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
+      "section": "markets",
+      "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
+      "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022."
     },
     {
-      "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
-      "section": "supply",
-      "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-      "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients."
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
+      "section": "regulation",
+      "what": "RTE actualise ses Futurs énergétiques 2050 : prolongation du nucléaire, EPR2 et électrification, avec une consommation en hausse de 80 % d'ici 2050.",
+      "what_en": "RTE updates its Energy Futures 2050: nuclear extension, EPR2 and electrification, with consumption up 80% by 2050."
     },
     {
-      "link": "https://www.renews.biz/offshore-wind/rwe-totalenergies-unite-5gw-german-wind-hub/",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
+      "section": "regulation",
+      "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
+      "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval."
+    },
+    {
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOdzdGZ0tZQnZKWEVQbVFxTWVHVTF4SUxaQmp5OVNzZlN1VGZUUDRKeGJ5U01QNWRQTEF5YjRlbGhIVVIycWd0aVFvTVNiMWhsYWNlLVRXTTZOWVY2WDBoRjFZSjVVR3hVTkpkZFBpZzFXVHVpQVlxeEFiS0xJdWloYm5LUVUwc1pSR21XRzNkZ25lSmpwRGNFMEx2eEtNZlhoYUJ6b1ZMSlF0b0lfNFc1SjJwSU1MNVpuV0ZMNXFwXzY5UW1jNFlKbFdyNXlDa2JPbnROZ1ZmM01wRDBIQTlEUVkwUVNwQQ?oc=5",
+      "section": "regulation",
+      "what": "Quinze organisations demandent au Premier ministre de retirer l'amendement qui met fin aux contrats solaires S06-S10.",
+      "what_en": "Fifteen organisations ask the Prime Minister to withdraw the amendment ending the S06-S10 solar contracts."
+    },
+    {
+      "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
+      "section": "regulation",
+      "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
+      "what_en": "The CRE launches a data collection on solar contracts above 300 kWp."
+    },
+    {
+      "link": "https://wattselse.com/veille/article/4775/totalenergies-rachete-les-actifs-solaires-de-lallemand-enerparc-en-procedure-din",
       "section": "deals",
-      "what": "TotalEnergies et RWE créent un ensemble éolien en mer de 5 GW en Allemagne par un échange de participations.",
-      "what_en": "TotalEnergies and RWE create a 5 GW offshore wind cluster in Germany through a share swap."
+      "what": "TotalEnergies rachète les actifs solaires de l'allemand Enerparc, en procédure d'insolvabilité.",
+      "what_en": "TotalEnergies buys the solar assets of Germany's Enerparc, which is insolvent."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOUWc3UXY1Z2FtdjlfYWZnMGFmeGZISVdDQWpheUN4U0VHTFEzZzNsY2dQTHBJNVZDSG4wU1JWbmZFejJOWk9QLW5QcFA0eFFfelB2OFNXanFwbmVfVTlBNWRYUWM4S0tKeC1ZbGEtRVNkTzJmem5lRzYydUJCY2xNMWR4OF9tazRmSEUzdTRnT0hORFZQano3cUY3b2NlMF8zOGtBZkU0MGpfNUpMM2ptd1NzRGxTSEFVMjhFMEZfTDAxQmZiQTk0aDFScjZVQzF3dHA5SlNXbWc?oc=5",
+      "link": "https://www.energylivenews.com/2026/12/02/shell-secures-renewable-power-deal-with-uk-offshore-wind-farms/",
       "section": "deals",
-      "what": "Andera Partners cofonde Meridius, une plateforme dédiée au solaire et au stockage par batteries.",
-      "what_en": "Andera Partners co-founds Meridius, a platform for solar and battery storage."
+      "what": "Shell signe un contrat d'achat d'électricité avec des parcs éoliens en mer britanniques.",
+      "what_en": "Shell signs a power purchase deal with UK offshore wind farms."
     },
     {
-      "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
+      "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
       "section": "projects",
-      "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-      "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana."
+      "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
+      "what_en": "Three partners launch a €200m venture to repower French wind farms."
     },
     {
-      "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-      "section": "projects",
-      "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-      "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January."
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVGp0RENkeWdtOWxSb2YzN0FhbDFMU2pfQlpVd3cxX1dVaG8wcGFFd2M3aE9yMGRrazlvcHhXY3NjZ0kxUWhBZkZHbUs4ZVBlc0UycW96QklzYzNRU3BFRFR2LXRldnoyQmZHOWk4cDRib0VfRGhnTGUwZHZBaW1YeEtrSEJYYmU1cV9weV9lQkh3ejdMVzNUdVlxZkpZZTZtcXRyS09kN25LcXhxd2tUZVFMeXlrUlp4VnAw?oc=5",
+      "section": "supply",
+      "what": "EJ Énergies rachète Prest'Elec pour se renforcer dans le Haut-Rhin.",
+      "what_en": "EJ Énergies buys Prest'Elec to grow in the Haut-Rhin."
     }
   ],
   "articles_week": [
@@ -320,7 +349,9 @@
       "what_en": "The Marseille-Berre deep geothermal project obtains an exclusive exploration permit."
     }
   ],
-  "links": [],
+  "links": [
+    "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5"
+  ],
   "week_title": "Décembre s'ouvre sur un répit, avant une vague de froid du 5 au 14",
   "week_text": "Le spot a fini la semaine à 248 €/MWh en moyenne, porté par le froid, un vent faible et un nucléaire en retrait. La courbe à terme place déjà le pic de l'hiver en janvier.",
   "week_keys": [
