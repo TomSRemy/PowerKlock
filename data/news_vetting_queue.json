@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T17:40:56+00:00",
+ "updated": "2026-12-03T18:40:56+00:00",
  "outlets": [
   {
    "outlet": "Слободен печат",
@@ -10,6 +10,12 @@
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "ACP | Agence Congolaise de Presse",
+   "site": "acp.cd",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -128,14 +134,44 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "TVO - Etusivu",
+   "site": "tvo.fi",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "WanSquare",
    "site": "wansquare.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "شفق نيوز",
    "site": "shafaq.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "صحيفة سبق الإلكترونية",
+   "site": "sabq.org",
    "n": 1,
    "first_seen": "2026-12-03"
   },
