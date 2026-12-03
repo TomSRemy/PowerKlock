@@ -1,77 +1,60 @@
 {
  "daily": {
-  "date": "2026-12-03",
-  "updated": "2026-12-02T23:06:05+00:00",
+  "date": "2026-12-04",
+  "updated": "2026-12-03T23:06:02+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "nstructiondehuitnouveaux",
-    "text": "Macron annonce la construction de huit nouveaux réacteurs nucléaires : cela change la stratégie énergétique française",
-    "text_en": "Macron announces the construction of eight new nuclear reactors: this changes France's energy strategy",
-    "title": "Emmanuel Macron va annoncer \"dans quelques jours\" la construction de huit nouveaux réacteurs nucléaires en France",
-    "link": "https://wattselse.com/veille/article/4774/emmanuel-macron-va-annoncer-dans-quelques-jours-la-construction-de-huit-nouveaux",
+    "id": "alprenforcements20272028",
+    "text": "La CRE valide des renforcements de réseaux gaziers : les coûts de raccordement seront réduits pour les producteurs",
+    "text_en": "The CRE validates gas network reinforcements: connection costs will be reduced for producers",
+    "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+    "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
     "sources": [
-     "Watts Else",
-     "L'EnerGeek",
-     "L'EnerGeek",
-     "Les Smartgrids",
-     "Selectra",
-     "Boursier.com"
+     "L'EnerGeek"
     ]
    },
    {
-    "id": "ndenerparcenproceduredin",
-    "text": "TotalEnergies rachète les actifs solaires d'Enerparc : cela modifie la répartition du marché solaire",
-    "text_en": "TotalEnergies buys Enerparc's solar assets: this changes the solar market share",
-    "title": "TotalEnergies rachète les actifs solaires de l’Allemand Enerparc, en procédure d’insolvabilité",
-    "link": "https://wattselse.com/veille/article/4775/totalenergies-rachete-les-actifs-solaires-de-lallemand-enerparc-en-procedure-din",
+    "id": "eseauxmarcferracci440505",
+    "text": "Des financements privés pour les réseaux électriques : les coûts de modernisation seront réduits pour les gestionnaires",
+    "text_en": "Private financing for power grids: modernization costs will be reduced for managers",
+    "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+    "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
     "sources": [
-     "Watts Else",
-     "pv magazine",
-     "PV Tech",
-     "Le Monde · Énergies",
-     "L'EnerGeek",
-     "Bloomberg.com",
+     "GreenUnivers"
+    ]
+   },
+   {
+    "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+    "text": "La CRE évalue l'efficacité du soutien au photovoltaïque : les subventions seront optimisées pour les producteurs",
+    "text_en": "The CRE assesses the effectiveness of photovoltaic support: subsidies will be optimized for producers",
+    "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
+    "sources": [
+     "Batiactu"
+    ]
+   },
+   {
+    "id": "jkdnk2am5mdmjywdq3zkeoc5",
+    "text": "Les prix de l'électricité en Europe augmentent : les coûts d'approvisionnement seront plus élevés pour les fournisseurs",
+    "text_en": "European power prices rise: supply costs will be higher for suppliers",
+    "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+    "sources": [
      "Bloomberg",
-     "energynews.pro",
-     "Boursorama",
-     "Connaissance des Énergies",
-     "Zonebourse Suisse",
-     "Boursier.com",
-     "Boursier.com",
-     "Boursier.com",
-     "Les Echos",
-     "Les Echos"
+     "TradingView",
+     "Seeking Alpha"
     ]
    },
    {
-    "id": "gtfsdfpd3zwauvpogtcdwoc5",
-    "text": "L'UE consacre 30% des revenus de la congestion aux projets d'interconnexion : cela favorise la coopération énergétique européenne",
-    "text_en": "The EU allocates 30% of congestion revenue to interconnection projects: this promotes European energy cooperation",
-    "title": "UE RTE-E : les États membres et les députés européens conviennent de consacrer 30 % des revenus issus de la congestion non dépensés aux projets d’interconnexion",
-    "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQS19rOU9Qbm94SlROU2VwN3pxMnR6dkt0bHZCUVpZa1pXNnBJM0pldmI1SHZCaUhQRG1zbXB2bVA1XzQwU2V6Z0Y4blpyQ09CVmNOalZ1aTRldEJqNzU0ZmZlaUdUajYzWGozcWcySXQ1RVlKM29LMVhJbXhmSGE2WDU5SFFEbnRhTm1QcDNEYXNkY0daU0tBSmpWcEctWUxyZ3NHSGlSNEFMam40MXZPYUhKaG04LWpCOFJTa3N4Y21yTTZQTjlTR3RMeGwycWdXU25nYkt2STUxVm1PcnNNQzhUNDFkSXlOWUZUTmVBa3lSbHozbkIxMzc2MTFuVzY4Q2NXLWp2M2E1QTYyaHJvbkdZT0EtYzFIdkdFVkpPbGtFSDFpd3ZwaUVpOGtCdw?oc=5",
+    "id": "vembre2026n26nc00238et26",
+    "text": "Les études d'impact pour les parcs solaires doivent être réévaluées : les délais de construction seront plus longs pour les promoteurs",
+    "text_en": "Impact studies for solar parks must be reevaluated: construction delays will be longer for promoters",
+    "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+    "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
     "sources": [
-     "Contexte"
-    ]
-   },
-   {
-    "id": "hedelelectriciteenfrance",
-    "text": "L'éolien influence le marché de l'électricité en France : cela affecte les prix et la production",
-    "text_en": "Wind power influences the electricity market in France: this affects prices and production",
-    "title": "Comment l’éolien secoue le marché de l’électricité en France",
-    "link": "https://www.revolution-energetique.com/actus/comment-leolien-secoue-le-marche-de-lelectricite-en-france/",
-    "sources": [
-     "Révolution Énergétique"
-    ]
-   },
-   {
-    "id": "lvftvd5t3linw9kr0rqqqoc5",
-    "text": "L'Etat veut résilier les contrats de rachat d'électricité pour les panneaux solaires anciens : cela change les conditions pour les producteurs",
-    "text_en": "The state wants to terminate electricity purchase contracts for old solar panels: this changes conditions for producers",
-    "title": "Panneaux solaires posés entre 2006 et 2010, l'Etat veut résilier votre contrat de rachat d'électricité en 2027",
-    "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQlRVNnVUQ1BoMEVTNDBubHJkZnF4QlQ0YnBpZ04wVDVNbko4OFpodDZ4c2QyRjhZLVpGQnFKS1phb2E1TFZUM0tkVWhyS1ZnUlF5S0ZqWGtRSDNOUFg3ODY5MGFRd2NvS291dEU5WWIwZi1WeS1DMFpCZUp5LWVpQkJybER5UjRHZUpJQzhneFE3azR5M1ZmZTc0aHQ0UHVaMi1ILVRSWnNGa25EemN0QTY2eFBOelZHTVFOZXNNUXZYWG83MzNfWEltckl6SDdRbEVEbS1rYlVfTVd5T3liNW9kR0RqQQ?oc=5",
-    "sources": [
-     "Capital.fr"
+     "Gossement Avocats",
+     "Cabinet Gossement AVOCATS"
     ]
    }
   ]

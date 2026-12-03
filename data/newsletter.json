@@ -1,6 +1,6 @@
 {
- "date": "2026-12-03",
- "updated": "2026-12-03T06:01:05+00:00",
+ "date": "2026-12-04",
+ "updated": "2026-12-03T23:06:14+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -10,32 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 368.28,
+   "value": 396.55,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": 117.04,
-   "pct": 46.6,
-   "d": "2026-12-03",
-   "ref_d": "2026-12-02"
+   "chg": 28.27,
+   "pct": 7.7,
+   "d": "2026-12-04",
+   "ref_d": "2026-12-03"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 71.04,
+   "value": 81.03,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": 47.15,
+   "chg": 9.99,
    "pct": null,
-   "d": "2026-12-03",
-   "ref_d": "2026-12-02"
+   "d": "2026-12-04",
+   "ref_d": "2026-12-03"
   },
   {
    "label": [
@@ -50,40 +50,40 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-12-03",
-   "ref_d": "2026-12-02"
+   "d": "2026-12-04",
+   "ref_d": "2026-12-03"
   },
   {
    "label": [
     "Cal 27 France",
     "Cal 27 France"
    ],
-   "value": 123.07,
+   "value": 121.24,
    "unit": "€/MWh",
    "page": "markets/forwards",
    "src": "EEX",
    "show": "pct",
    "hours": false,
-   "chg": 5.65,
-   "pct": 4.8,
-   "d": "2026-12-02",
-   "ref_d": "2026-12-01"
+   "chg": -1.83,
+   "pct": -1.5,
+   "d": "2026-12-03",
+   "ref_d": "2026-12-02"
   },
   {
    "label": [
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 87.58,
+   "value": 82.67,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": 5.31,
-   "pct": 6.5,
-   "d": "2026-12-02",
-   "ref_d": "2026-12-01"
+   "chg": -4.91,
+   "pct": -5.6,
+   "d": "2026-12-03",
+   "ref_d": "2026-12-02"
   },
   {
    "label": [
@@ -105,27 +105,14 @@
  "official": [],
  "pubs": [
   {
-   "title": "Batteries : combien rapporte 1 MW sur le spot en novembre [Observatoire]",
-   "link": "https://www.greenunivers.com/2026/12/batteries-combien-rapporte-1-mw-sur-le-spot-en-novembre-observatoire-440433/",
-   "source": "GreenUnivers",
-   "date": "2026-12-02T15:20:13+00:00",
+   "title": "Carbon capture fuel takes up 80% of operating costs",
+   "link": "https://www.energylivenews.com/2026/12/03/carbon-capture-fuel-takes-up-80-of-operating-costs/",
+   "source": "Energy Live News",
+   "date": "2026-12-03T10:00:00+00:00",
    "tags": [
-    "fr",
     "power",
-    "markets",
+    "carbon",
     "report"
-   ]
-  },
-  {
-   "title": "Actualisation des Futurs énergétiques 2050 - Point d'étape",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPNHhBUTRHa0twcnBLM3dQNWxIanJ5a0tiUW80WWVtZUh1b3FEbFZxZDd1YjFWbEpYYlE5RmRrNEt4X3dqV3JTU053djJWLVdhdzVpckxQZFA1SWVVTm1SbjhGWlp2RUhzWDU0UTFuMnFISktreENfRXltRTN6SXlVbFpJVUplR3Q0MEVGaWNDMA?oc=5",
-   "source": "RTE France",
-   "date": "2026-12-02T12:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "power",
-    "watch"
    ]
   },
   {
@@ -160,20 +147,20 @@
    "theme": "cee"
   },
   {
-   "title": "Projet d’arrêté portant création du programme « Prêt électrification TPE-PME » dans le cadre du dispositif des certificats d’économies d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-pret-a3515.html",
+   "title": "Projet d’arrêté portant création du programme « Adapt’Santé » du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3517.html",
    "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-22",
-   "opened": "2026-12-01",
+   "deadline": "2026-12-24",
+   "opened": "2026-12-03",
    "theme": "cee"
   },
   {
-   "title": "Projet de décret modifiant le décret n° 2026-413 du 29 mai 2026 relatif à l’instruction des demandes d’agrément de modèles de pompes à chaleur en matière de qualité et de résilience industrielle et deux projets d’arrêtés",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-de-decret-modifiant-le-decret-no-2026-413-a3514.html",
+   "title": "Projet d’arrêté prolongeant des bonifications dans le cadre du dispositif des certificats d’économie d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-prolongeant-des-bonifications-dans-a3516.html",
    "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-22",
-   "opened": "2026-12-01",
-   "theme": "other"
+   "deadline": "2026-12-24",
+   "opened": "2026-12-03",
+   "theme": "cee"
   }
  ],
  "agenda": [],
@@ -183,115 +170,112 @@
   "weekly": false,
   "items": [
    {
-    "text": "Macron annonce la construction de huit nouveaux réacteurs nucléaires : cela change la stratégie énergétique française",
-    "text_en": "Macron announces the construction of eight new nuclear reactors: this changes France's energy strategy",
-    "title": "Emmanuel Macron va annoncer \"dans quelques jours\" la construction de huit nouveaux réacteurs nucléaires en France",
-    "link": "https://wattselse.com/veille/article/4774/emmanuel-macron-va-annoncer-dans-quelques-jours-la-construction-de-huit-nouveaux",
+    "text": "La CRE valide des renforcements de réseaux gaziers : les coûts de raccordement seront réduits pour les producteurs",
+    "text_en": "The CRE validates gas network reinforcements: connection costs will be reduced for producers",
+    "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+    "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
     "sources": [
-     "Watts Else",
-     "L'EnerGeek",
-     "L'EnerGeek",
-     "Les Smartgrids",
-     "Selectra",
-     "Boursier.com"
+     "L'EnerGeek"
     ]
    },
    {
-    "text": "L'UE consacre 30% des revenus de la congestion aux projets d'interconnexion : cela favorise la coopération énergétique européenne",
-    "text_en": "The EU allocates 30% of congestion revenue to interconnection projects: this promotes European energy cooperation",
-    "title": "UE RTE-E : les États membres et les députés européens conviennent de consacrer 30 % des revenus issus de la congestion non dépensés aux projets d’interconnexion",
-    "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQS19rOU9Qbm94SlROU2VwN3pxMnR6dkt0bHZCUVpZa1pXNnBJM0pldmI1SHZCaUhQRG1zbXB2bVA1XzQwU2V6Z0Y4blpyQ09CVmNOalZ1aTRldEJqNzU0ZmZlaUdUajYzWGozcWcySXQ1RVlKM29LMVhJbXhmSGE2WDU5SFFEbnRhTm1QcDNEYXNkY0daU0tBSmpWcEctWUxyZ3NHSGlSNEFMam40MXZPYUhKaG04LWpCOFJTa3N4Y21yTTZQTjlTR3RMeGwycWdXU25nYkt2STUxVm1PcnNNQzhUNDFkSXlOWUZUTmVBa3lSbHozbkIxMzc2MTFuVzY4Q2NXLWp2M2E1QTYyaHJvbkdZT0EtYzFIdkdFVkpPbGtFSDFpd3ZwaUVpOGtCdw?oc=5",
+    "text": "Des financements privés pour les réseaux électriques : les coûts de modernisation seront réduits pour les gestionnaires",
+    "text_en": "Private financing for power grids: modernization costs will be reduced for managers",
+    "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+    "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
     "sources": [
-     "Contexte"
+     "GreenUnivers"
     ]
    },
    {
-    "text": "L'éolien influence le marché de l'électricité en France : cela affecte les prix et la production",
-    "text_en": "Wind power influences the electricity market in France: this affects prices and production",
-    "title": "Comment l’éolien secoue le marché de l’électricité en France",
-    "link": "https://www.revolution-energetique.com/actus/comment-leolien-secoue-le-marche-de-lelectricite-en-france/",
+    "text": "La CRE évalue l'efficacité du soutien au photovoltaïque : les subventions seront optimisées pour les producteurs",
+    "text_en": "The CRE assesses the effectiveness of photovoltaic support: subsidies will be optimized for producers",
+    "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
     "sources": [
-     "Révolution Énergétique"
+     "Batiactu"
     ]
    }
   ]
  },
  "top": [
   {
-   "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
-   "source": "Connaissance des Énergies",
-   "date": "2026-12-02T16:58:49+00:00",
-   "n": 2,
-   "tags": [
-    "fr",
-    "regulation",
-    "watch",
-    "power",
-    "markets"
-   ]
-  },
-  {
-   "title": "Les groupes Silicéo et Lhotellier s’associent pour reprendre Terre Solaire",
-   "link": "https://wattselse.com/veille/article/4780/les-groupes-siliceo-et-lhotellier-sassocient-pour-reprendre-terre-solaire",
-   "source": "Watts Else",
-   "date": "2026-12-02T13:00:00+00:00",
+   "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+   "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+   "source": "L'EnerGeek",
+   "date": "2026-12-03T14:31:51+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
+    "gas",
     "regulation",
     "renewables"
    ]
   },
   {
-   "title": "Les recommandations de l’UFE pour l’adaptation du système électrique au changement climatique",
-   "link": "https://www.energiesdelamer.eu/2026/12/02/les-recommandations-de-lufe-pour-ladaptation-du-systeme-electrique-au-changement-climatique/",
-   "source": "Énergies de la mer",
-   "date": "2026-12-02T08:08:27+00:00",
-   "n": 2,
+   "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+   "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
+   "source": "GreenUnivers",
+   "date": "2026-12-03T11:49:47+00:00",
+   "n": 1,
    "tags": [
     "fr",
-    "renewables",
     "power",
+    "regulation"
+   ]
+  },
+  {
+   "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
+   "source": "Batiactu",
+   "date": "2026-12-03T16:34:00+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Mali sets sights on Article 6.2 deals to finance emission cuts",
+   "link": "https://carbon-pulse.com/578048/",
+   "source": "Carbon Pulse",
+   "date": "2026-12-03T16:29:59+00:00",
+   "n": 1,
+   "tags": [
+    "carbon",
+    "regulation"
+   ]
+  },
+  {
+   "title": "Rénovation, chaleur renouvelable, électrification : les acteurs de la transition font front commun",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUDJoNVljYlFydDNobzFWWDNzSkcxcDM0dDB1ZUFsa040SHkxMFpLM3VWcVp4SHJIUHEwRmFzeElacWcwOGc0dHpjZEo0Wm9abWpjTkk3RVFMN1BFWXZwTHpRTllNZ3NQLVlkOWZ1S2E4TzA2TVR0M0JJa0VSWlFtS3lfeVJOSW5lMmc4MnUwLTI5M1VCUXg5eHZKYmRaSnpyelBCRlJodmRsUXVjWXJHM1hiMXFjWlNLUFluVThpYWpmNUkyazNienVJNDE?oc=5",
+   "source": "XPair",
+   "date": "2026-12-03T17:04:51+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "gas",
     "assoc",
-    "gas"
-   ]
-  },
-  {
-   "title": "Électricité : RTE renvoie dos à dos les partisans du « tout-nucléaire » et du « tout-renouvelable »",
-   "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3737169751701914/electricite-rte-renvoie-dos-a-dos-les-partisans-du-tout-nucleaire-et-du-tout-renouvelable",
-   "source": "La Tribune",
-   "date": "2026-12-02T10:09:57+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "power",
-    "renewables"
-   ]
-  },
-  {
-   "title": "UE RTE-E : les États membres et les députés européens conviennent de consacrer 30 % des revenus issus de la congestion non dépensés aux projets d’interconnexion",
-   "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQS19rOU9Qbm94SlROU2VwN3pxMnR6dkt0bHZCUVpZa1pXNnBJM0pldmI1SHZCaUhQRG1zbXB2bVA1XzQwU2V6Z0Y4blpyQ09CVmNOalZ1aTRldEJqNzU0ZmZlaUdUajYzWGozcWcySXQ1RVlKM29LMVhJbXhmSGE2WDU5SFFEbnRhTm1QcDNEYXNkY0daU0tBSmpWcEctWUxyZ3NHSGlSNEFMam40MXZPYUhKaG04LWpCOFJTa3N4Y21yTTZQTjlTR3RMeGwycWdXU25nYkt2STUxVm1PcnNNQzhUNDFkSXlOWUZUTmVBa3lSbHozbkIxMzc2MTFuVzY4Q2NXLWp2M2E1QTYyaHJvbkdZT0EtYzFIdkdFVkpPbGtFSDFpd3ZwaUVpOGtCdw?oc=5",
-   "source": "Contexte",
-   "date": "2026-12-02T07:01:28+00:00",
-   "n": 1,
-   "tags": [
-    "regulation",
     "watch",
-    "power"
+    "renewables"
    ]
   },
   {
-   "title": "Comment l’éolien secoue le marché de l’électricité en France",
-   "link": "https://www.revolution-energetique.com/actus/comment-leolien-secoue-le-marche-de-lelectricite-en-france/",
-   "source": "Révolution Énergétique",
-   "date": "2026-12-02T06:37:57+00:00",
-   "n": 1,
+   "title": "TTE to Expand German Solar Portfolio Through Enerparc Acquisition",
+   "link": "https://www.energymonitor.ai/news/mn8-completes-acquisition-greenbacker/",
+   "source": "Energy Monitor",
+   "date": "2026-12-03T16:12:00+00:00",
+   "n": 3,
    "tags": [
-    "fr",
-    "power",
-    "renewables"
+    "markets",
+    "watch",
+    "deal",
+    "renewables",
+    "power"
    ]
   }
  ],
@@ -317,187 +301,178 @@
     "agenda",
     "post"
    ],
-   "headline": "Macron annonce 8 nouveaux réacteurs nucléaires",
-   "headline_en": "Macron announces 8 new nuclear reactors",
+   "headline": "L'Europe renforce sa résilience énergétique",
+   "headline_en": "Europe strengthens its energy resilience",
    "stories": [
     {
-     "id": "9vmg1osw5ynwxfajhzsewoc5",
-     "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
-      "markets",
+      "fr",
       "power",
-      "watch",
-      "renewables"
+      "deal",
+      "regulation"
      ],
-     "section": "markets",
      "sources": [
-      "Bloomberg.com"
+      "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
-     "what_en": "European power prices surge to a 2022 high as wind output collapses.",
+     "what": "La Commission européenne présente un paquet législatif pour renforcer la sécurité énergétique",
+     "what_en": "The European Commission presents a legislative package to strengthen energy security",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "edmbfbntfdtwepjx3vorqoc5",
-     "title": "European power prices hit 4-yr highs as -10C freeze grips Balkans",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
+     "id": "alprenforcements20272028",
+     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
      "tags": [
-      "markets",
+      "fr",
+      "power",
+      "gas",
+      "regulation",
+      "renewables"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE valide seize renforcements des réseaux gaziers",
+     "what_en": "The CRE validates sixteen gas network reinforcements",
+     "for_you": "57 kilomètres de canalisations prévus",
+     "for_you_en": "57 kilometers of pipelines planned"
+    },
+    {
+     "id": "eseauxmarcferracci440505",
+     "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+     "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Pour financer les 200 Mds€ de modernisation, extension et adaptation du réseau électrique français, les fonds privés pourraient ne pas être de trop. Enedis et RTE assurent pour le moment que le Turpe et l’emprunt public sont suffisants,…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch",
+      "renewables"
+     ],
+     "sources": [
+      "Batiactu"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom578048",
+     "title": "Mali sets sights on Article 6.2 deals to finance emission cuts",
+     "link": "https://carbon-pulse.com/578048/",
+     "tags": [
+      "carbon",
+      "regulation",
+      "fr"
+     ],
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Mali compte sur l'article 6.2 pour financer ses réductions d'émissions",
+     "what_en": "Mali relies on Article 6.2 to finance its emission reductions",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
+     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
       "power",
       "watch"
      ],
-     "section": "markets",
      "sources": [
-      "montelnews"
+      "Sfen",
+      "100 transitions"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
-     "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "z6ddmwamjlbjdstvfmoueoc5",
-     "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
+     "id": "toeuropeanenergysecurity",
+     "title": "Pressrelease: GIE welcomes more integrated approach to European energy security",
+     "link": "https://www.gie.eu/pressrelease-gie-welcomes-more-integrated-approach-to-european-energy-security/",
      "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
+      "gas",
+      "regulation",
+      "power"
      ],
-     "section": "markets",
      "sources": [
-      "Connaissance des Énergies"
+      "GIE"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
-     "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December.",
+     "what": "Gas Infrastructure Europe accueille favorablement la révision du cadre de sécurité énergétique",
+     "what_en": "Gas Infrastructure Europe welcomes the revision of the energy security framework",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "zr1vjbkwvrcz2prnjhtuqoc5",
-     "title": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
-     "what_en": "Oil prices rise after Middle East exports fall.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "d3m1hha1j0c3dsbxg5dleoc5",
-     "title": "Le prix spot français atteint 212 €/MWh en novembre, record depuis 2022",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "markets"
-     ],
-     "section": "markets",
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
-     "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rbvbkmujlazvgy091ukjnoc5",
-     "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
+     "id": "hpywpmnukyaznienvjndeoc5",
+     "title": "Rénovation, chaleur renouvelable, électrification : les acteurs de la transition font front commun",
+     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUDJoNVljYlFydDNobzFWWDNzSkcxcDM0dDB1ZUFsa040SHkxMFpLM3VWcVp4SHJIUHEwRmFzeElacWcwOGc0dHpjZEo0Wm9abWpjTkk3RVFMN1BFWXZwTHpRTllNZ3NQLVlkOWZ1S2E4TzA2TVR0M0JJa0VSWlFtS3lfeVJOSW5lMmc4MnUwLTI5M1VCUXg5eHZKYmRaSnpyelBCRlJodmRsUXVjWXJHM1hiMXFjWlNLUFluVThpYWpmNUkyazNienVJNDE?oc=5",
      "tags": [
       "fr",
       "regulation",
-      "watch",
-      "power",
-      "markets"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies",
-      "TradingView"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
-     "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nchwindrepoweringventure",
-     "title": "Trio launches €200m French wind repowering venture",
-     "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
-     "tags": [
-      "power",
-      "renewables",
-      "build",
-      "fr"
-     ],
-     "section": "projects",
-     "sources": [
-      "reNEWS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
-     "what_en": "Three partners launch a €200m venture to repower French wind farms.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "desdonneescontrats300kwc",
-     "title": "CRE : Lancement d’une campagne de collecte des données contrats > 300 kWc",
-     "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
+      "gas",
       "assoc",
+      "watch",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Enerplan",
-      "CRE"
+      "XPair"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-     "what_en": "The CRE launches a data collection on solar contracts above 300 kWp.",
+     "what": "Les acteurs de la transition énergétique unissent leurs forces.",
+     "what_en": "Energy transition actors join forces.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
@@ -523,190 +498,54 @@
     "markets",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "La CRE valide des renforcements de réseaux gaziers",
+   "headline_en": "CRE validates gas network reinforcements",
    "stories": [
     {
-     "id": "9vmg1osw5ynwxfajhzsewoc5",
-     "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+     "id": "alprenforcements20272028",
+     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
      "tags": [
-      "markets",
+      "fr",
       "power",
-      "watch",
+      "gas",
+      "regulation",
       "renewables"
      ],
-     "section": "markets",
      "sources": [
-      "Bloomberg.com"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
-     "what_en": "European power prices surge to a 2022 high as wind output collapses.",
+     "what": "La CRE a validé seize renforcements de réseaux gaziers. Plus de 57 kilomètres de canalisations sont prévus.",
+     "what_en": "CRE validated sixteen gas network reinforcements. Over 57 kilometers of pipelines are planned.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "edmbfbntfdtwepjx3vorqoc5",
-     "title": "European power prices hit 4-yr highs as -10C freeze grips Balkans",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "montelnews"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
-     "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "z6ddmwamjlbjdstvfmoueoc5",
-     "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
-     "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "zr1vjbkwvrcz2prnjhtuqoc5",
-     "title": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
-     "what_en": "Oil prices rise after Middle East exports fall.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "d3m1hha1j0c3dsbxg5dleoc5",
-     "title": "Le prix spot français atteint 212 €/MWh en novembre, record depuis 2022",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "markets"
-     ],
-     "section": "markets",
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
-     "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rbvbkmujlazvgy091ukjnoc5",
-     "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
+     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
      "tags": [
       "fr",
       "regulation",
       "watch",
-      "power",
-      "markets"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies",
-      "TradingView"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
-     "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nchwindrepoweringventure",
-     "title": "Trio launches €200m French wind repowering venture",
-     "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
-     "tags": [
-      "power",
-      "renewables",
-      "build",
-      "fr"
-     ],
-     "section": "projects",
-     "sources": [
-      "reNEWS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
-     "what_en": "Three partners launch a €200m venture to repower French wind farms.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "desdonneescontrats300kwc",
-     "title": "CRE : Lancement d’une campagne de collecte des données contrats > 300 kWc",
-     "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Enerplan",
-      "CRE"
+      "Batiactu"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-     "what_en": "The CRE launches a data collection on solar contracts above 300 kWp.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
    ],
-   "ai": false
+   "ai": true
   },
   "supplier": {
    "hero_chart": null,
@@ -729,187 +568,181 @@
     "agenda",
     "post"
    ],
-   "headline": "Électricité : actualité du marché et du secteur énergétique",
-   "headline_en": "Electricity: market and energy sector news",
+   "headline": "Statkraft signe un PPA éolien avec RWE et KKR",
+   "headline_en": "Statkraft signs wind PPA with RWE and KKR",
    "stories": [
     {
-     "id": "9vmg1osw5ynwxfajhzsewoc5",
-     "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
      "tags": [
       "markets",
-      "power",
+      "fr",
       "watch",
       "renewables"
      ],
-     "section": "markets",
-     "sources": [
-      "Bloomberg.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
-     "what_en": "European power prices surge to a 2022 high as wind output collapses.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "edmbfbntfdtwepjx3vorqoc5",
-     "title": "European power prices hit 4-yr highs as -10C freeze grips Balkans",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "montelnews"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
-     "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "z6ddmwamjlbjdstvfmoueoc5",
-     "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
-     "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "zr1vjbkwvrcz2prnjhtuqoc5",
-     "title": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
-     "what_en": "Oil prices rise after Middle East exports fall.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "d3m1hha1j0c3dsbxg5dleoc5",
-     "title": "Le prix spot français atteint 212 €/MWh en novembre, record depuis 2022",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "markets"
-     ],
-     "section": "markets",
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
-     "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rbvbkmujlazvgy091ukjnoc5",
-     "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
+     "id": "alprenforcements20272028",
+     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation",
+      "renewables"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE valide seize renforcements des réseaux gaziers",
+     "what_en": "CRE validates sixteen gas network reinforcements",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eseauxmarcferracci440505",
+     "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+     "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Pour financer les 200 Mds€ de modernisation, extension et adaptation du réseau électrique français, les fonds privés pourraient ne pas être de trop. Enedis et RTE assurent pour le moment que le Turpe et l’emprunt public sont suffisants,…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
      "tags": [
       "fr",
       "regulation",
       "watch",
-      "power",
-      "markets"
+      "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Connaissance des Énergies",
-      "TradingView"
+      "Batiactu"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
-     "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nchwindrepoweringventure",
-     "title": "Trio launches €200m French wind repowering venture",
-     "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
+     "id": "tjmzfwb2txdgdld0pvazaoc5",
+     "title": "Face à l’explosion du photovoltaïque dans l’Indre, la DDT alerte sur l'\"anarchie\" et les délais de raccordement",
+     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQLWNwWThqbUFPV0p1WWtSQmZuelBEZVpxeGVJNGFFTlJPTGNZVHFzTWRJdGNrT0JrcE9MNW9WSk5MOC0tMlQ4aVQ0a2dGeElQYU4tX3haZUg4aG1jLU1jaWxUUFBNTVV3OTU3dExQYXFEYk82VjBZcS1iNUlzMWltaUREUjMtQTk5eEhxaXpsSW5PYTRabkFadlJKWVFVQVNyd1Rlb1F4TkF2Y0tMSllFMERCOHNWWDNOU1o3ajFmTjdDUUJzZjEtSDkxZHJOLURUMjFJTFBZS0V5WnpISzBnOWVmTWtJMzFWb2txdGdld0pVazA?oc=5",
      "tags": [
+      "fr",
       "power",
-      "renewables",
+      "watch",
       "build",
-      "fr"
+      "renewables"
      ],
-     "section": "projects",
      "sources": [
-      "reNEWS"
+      "lanouvellerepublique.fr"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
-     "what_en": "Three partners launch a €200m venture to repower French wind farms.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "desdonneescontrats300kwc",
-     "title": "CRE : Lancement d’une campagne de collecte des données contrats > 300 kWc",
-     "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
+     "id": "hpywpmnukyaznienvjndeoc5",
+     "title": "Rénovation, chaleur renouvelable, électrification : les acteurs de la transition font front commun",
+     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUDJoNVljYlFydDNobzFWWDNzSkcxcDM0dDB1ZUFsa040SHkxMFpLM3VWcVp4SHJIUHEwRmFzeElacWcwOGc0dHpjZEo0Wm9abWpjTkk3RVFMN1BFWXZwTHpRTllNZ3NQLVlkOWZ1S2E4TzA2TVR0M0JJa0VSWlFtS3lfeVJOSW5lMmc4MnUwLTI5M1VCUXg5eHZKYmRaSnpyelBCRlJodmRsUXVjWXJHM1hiMXFjWlNLUFluVThpYWpmNUkyazNienVJNDE?oc=5",
      "tags": [
       "fr",
       "regulation",
-      "power",
+      "gas",
       "assoc",
+      "watch",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "Enerplan",
-      "CRE"
+      "XPair"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-     "what_en": "The CRE launches a data collection on solar contracts above 300 kWp.",
+     "what": "Les acteurs de la transition énergétique unissent leurs forces.",
+     "what_en": "Energy transition actors join forces.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne a présenté un nouveau paquet législatif visant à renforcer sa sécurité énergétique avec une meilleure anticipation et des réponses appropriées. En parallèle, elle publie une stratégie pour la fusion nucléaire.",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
+    },
+    {
+     "id": "vud01ivvr3smpas2rluleoc5",
+     "title": "DMEGC Solar sera présent à ENERGAIA 2026 : toute l’équipe réunie pour échanger sur les enjeux de 2027",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeGhoTVlXa1FSZngyVzByNmxiQXBqR0w2Q3lvNF93Zm1zLV95alRuZGVacGIzaTl2Tm1JdnBkUUIxNkwwRVpvNjNSTFJRSE01QXNlcURWbEtLSWtDd3pOT2haejlnNjZ5X29EbUlZX3E4V2VoYlgxSTJudHA5VHItaW9FUlN3M3V1UE5Oa3lCTGo0dFFCMFNoNTYwSS1FYWhpdmtYVkRRSXpURjJRNm0yNVNFVG95T2VUd01IVVR3SmpaS2RLUlE?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "renewables"
+     ],
+     "sources": [
+      "Tecsol Quotidien"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un salon énergétique permettra d'échanger sur les enjeux futurs",
+     "what_en": "An energy fair will allow discussion on future challenges",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
@@ -935,185 +768,175 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouveaux réacteurs nucléaires et centrales solaires",
-   "headline_en": "New nuclear reactors and solar plants",
+   "headline": "L'Europe renforce sa résilience énergétique",
+   "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
-     "id": "9vmg1osw5ynwxfajhzsewoc5",
-     "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne présente un paquet législatif pour renforcer sa sécurité énergétique",
+     "what_en": "The European Commission presents a legislative package to strengthen its energy security",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "sus340millionacquisition",
+     "title": "US ROUNDUP: Enphase & FranklinWh VPPs, EVO’s domestic content ‘midsize’ BESS and Ormat’s US$340 million acquisition",
+     "link": "https://www.energy-storage.news/us-roundup-enphase-franklinwh-vpps-evos-domestic-content-midsize-bess-and-ormats-us340-million-acquisition/",
+     "tags": [
+      "power",
+      "deal"
+     ],
+     "sources": [
+      "Energy-Storage.news"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ormat Technologies acquiert une entreprise pour 340 millions de dollars",
+     "what_en": "Ormat Technologies acquires a company for $340 million",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
      "tags": [
       "markets",
-      "power",
+      "fr",
       "watch",
       "renewables"
      ],
-     "section": "markets",
-     "sources": [
-      "Bloomberg.com"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
-     "what_en": "European power prices surge to a 2022 high as wind output collapses.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "edmbfbntfdtwepjx3vorqoc5",
-     "title": "European power prices hit 4-yr highs as -10C freeze grips Balkans",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "watch"
-     ],
-     "section": "markets",
-     "sources": [
-      "montelnews"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
-     "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "z6ddmwamjlbjdstvfmoueoc5",
-     "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
-     "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "zr1vjbkwvrcz2prnjhtuqoc5",
-     "title": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
-     "what_en": "Oil prices rise after Middle East exports fall.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "d3m1hha1j0c3dsbxg5dleoc5",
-     "title": "Le prix spot français atteint 212 €/MWh en novembre, record depuis 2022",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "markets"
-     ],
-     "section": "markets",
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
-     "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rbvbkmujlazvgy091ukjnoc5",
-     "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
+     "id": "esacquisitiongreenbacker",
+     "title": "TTE to Expand German Solar Portfolio Through Enerparc Acquisition",
+     "link": "https://www.energymonitor.ai/news/mn8-completes-acquisition-greenbacker/",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "watch",
-      "power",
-      "markets"
+      "deal",
+      "renewables",
+      "power"
      ],
-     "section": "regulation",
      "sources": [
-      "Connaissance des Énergies",
+      "Energy Monitor",
+      "PV Tech",
       "TradingView"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
-     "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval.",
+     "what": "MN8 Energy acquiert Greenbacker pour 375 millions de dollars",
+     "what_en": "MN8 Energy acquires Greenbacker for $375 million",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nchwindrepoweringventure",
-     "title": "Trio launches €200m French wind repowering venture",
-     "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
+     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
      "tags": [
-      "power",
-      "renewables",
-      "build",
-      "fr"
+      "fr",
+      "regulation",
+      "watch",
+      "renewables"
      ],
-     "section": "projects",
      "sources": [
+      "Batiactu"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom578047",
+     "title": "Net zero shipping deal threatened by petrostate pushback, as parties fail to come together",
+     "link": "https://carbon-pulse.com/578047/",
+     "tags": [
+      "carbon",
+      "deal",
+      "regulation"
+     ],
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'IMO rencontre des difficultés pour réguler les émissions de gaz à effet de serre",
+     "what_en": "The IMO faces difficulties in regulating greenhouse gas emissions",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "t5rzznnfnhsud3dwl2sncoc5",
+     "title": "ContourGlobal advances 175 MWp of solar, 1.2 GWh of BESS in Europe",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbmVKVjBoYkZDb2lPVDZjX0Fjd3ZHdkxvd3FkU1VOMHk5ZERGWk9SeEM5OXQySk5RV0tUb0taSGEtLXBpamVtLUFTbUZuVy1HdVVOZy1fWkFzcTdLVGFwZHJ1aVZwZTVpZ1pNV1N2VTlLay11aUJGVDFELWlPZUFzbWpSTlRqSk50NWM1U0tXeVpjTTl2MUhJRUt5RzZNNFNhSUd3dWl2Snc?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "power"
+     ],
+     "sources": [
+      "Renewables Now",
       "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
-     "what_en": "Three partners launch a €200m venture to repower French wind farms.",
+     "what": "ContourGlobal développe des projets solaires et de stockage en Europe",
+     "what_en": "ContourGlobal develops solar and storage projects in Europe",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "desdonneescontrats300kwc",
-     "title": "CRE : Lancement d’une campagne de collecte des données contrats > 300 kWc",
-     "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
+     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
+     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
      "tags": [
       "fr",
       "regulation",
       "power",
-      "assoc",
-      "renewables"
+      "watch"
      ],
-     "section": "regulation",
      "sources": [
-      "Enerplan",
-      "CRE"
+      "Sfen",
+      "100 transitions"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-     "what_en": "The CRE launches a data collection on solar contracts above 300 kWp.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -1141,185 +964,172 @@
     "agenda",
     "post"
    ],
-   "headline": "Macron annonce 8 nouveaux réacteurs nucléaires",
-   "headline_en": "Macron announces 8 new nuclear reactors",
+   "headline": "L'Europe renforce sa résilience énergétique",
+   "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
-     "id": "9vmg1osw5ynwxfajhzsewoc5",
-     "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+     "id": "abg9paex2zvfuc3pkddhroc5",
+     "title": "Group-Wide EUA Trading to Shipping Tops 5 Million Allowances: KPI OceanConnect",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcW9qTW9zZG5JQ2NueUNVN2xROWNWazI4SzZTdFZWYzlNczVyZ2Nhd3lySDd0ZG1TUWhNSHJmVlFKOTY2T0tmMU9qRm5vbmNDc2Q2d1hiVDI5MC1Cb0F2RnZtSXlkd2U4Q0c5bjdIMER4VkxURzlHMl9zY1VvV1hZb3lvSzloSkFRcWo0eTJaSWxkVmhELTZFWnN3VlFTWEVFRW9DaVBvcG54WnZKbTlabG9PaEx2ZVFUc3pKdDhR?oc=5",
      "tags": [
       "markets",
-      "power",
-      "watch",
-      "renewables"
+      "gas",
+      "carbon",
+      "watch"
      ],
-     "section": "markets",
      "sources": [
-      "Bloomberg.com"
+      "Ship & Bunker"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
-     "what_en": "European power prices surge to a 2022 high as wind output collapses.",
+     "what": "KPI OceanConnect signale un volume record",
+     "what_en": "KPI OceanConnect reports record volume",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "edmbfbntfdtwepjx3vorqoc5",
-     "title": "European power prices hit 4-yr highs as -10C freeze grips Balkans",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
+     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
+     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
      "tags": [
-      "markets",
+      "fr",
+      "regulation",
       "power",
       "watch"
      ],
-     "section": "markets",
      "sources": [
-      "montelnews"
+      "Sfen",
+      "100 transitions"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
-     "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "z6ddmwamjlbjdstvfmoueoc5",
-     "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
-     "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "zr1vjbkwvrcz2prnjhtuqoc5",
-     "title": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
-     ],
-     "section": "markets",
-     "sources": [
-      "Connaissance des Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
-     "what_en": "Oil prices rise after Middle East exports fall.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "d3m1hha1j0c3dsbxg5dleoc5",
-     "title": "Le prix spot français atteint 212 €/MWh en novembre, record depuis 2022",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
-      "watch",
+      "deal",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Commission européenne présente paquet législatif",
+     "what_en": "European Commission presents legislative package",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom578046",
+     "title": "Four EU countries urge Brussels to shield oil refineries from climate rules",
+     "link": "https://carbon-pulse.com/578046/",
+     "tags": [
+      "carbon",
+      "regulation",
       "markets"
      ],
-     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Quatre pays demandent protection pour raffineries",
+     "what_en": "Four countries ask for refinery protection",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ledemantelementnucleaire",
+     "title": "Nucléaire : à Fessenheim, une fuite de gazole rappelle les risques du démantèlement",
+     "link": "https://lenergeek.com/2026/12/03/fessenheim-fuite-gazole-demantelement-nucleaire/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Plus de six ans après l'arrêt de ses réacteurs, la centrale nucléaire de Fessenheim fait face à une pollution aux hydrocarbures. Quelque 2 500 litres de gazole se sont échappés d'une installation du site, atteignant la nappe phréatique. Un…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "udpbkj5n0xbdvhwuxrxawoc5",
+     "title": "Les inconnues du grand retour du nucléaire en Italie",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWHlHWklRZlZwQUctLS1zVTREb0RrX2dLcERvSkNUeG1UVDREWTdmNld1NHRFanNDYU5ENy1FcEJYMGlnZEhOUlR4V09pMUhTUGJ1cVlvSWcyNzV5OUJiazNMZVhkYW0wWFl2TlJHejAxWWMtUHJJakNUVWViSkpDTEZmYUthZVNCS29JUTM5bUUxejdFcFNYZU5WYmhBb01ubVNnNUdpbkJ5N0xBdVhwUXRXaw?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le retour du nucléaire pose des questions sur les capacités de production et les besoins énergétiques.",
+     "what_en": "The return of nuclear power raises questions about production capacities and energy needs.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "uh0ufzouzc0b0pbmhf3zqoc5",
+     "title": "Manche : diversification de FPMA vers les marchés du nucléaire et de la défense",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOMVVzd2VTN2taNE5BN2VXT0xCR29FRkRHMjhDdjFybFZYZGVrUlR6WFIza01lYkpNWWVFTG5za2VpVWFnb3lwemI1UUJ1Y2JNbk1oNy1VV3l6Wm5mT1NidlRXVW5yNWhmbTVBblF5OWxFc3dWa3JYR1F2aFdOWllITkVsNDh6Z05MQi1jUE51TVpaWngzZUNBUDJBTlN1aE9pd2FYaHBnSjJ4dThzaFNlNFM4dl92V3NjQlJONVpCeFg5ZG1PN3ZES0Q5aXBnWWh6bFJka3JKNkg1S3JyMUh0UFZOUzc0b0pBMHF3ZQ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La diversification vers le nucléaire et la défense peut offrir de nouvelles opportunités pour les entreprises.",
+     "what_en": "Diversification into nuclear and defense markets can offer new opportunities for companies.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables"
+     ],
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
-     "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rbvbkmujlazvgy091ukjnoc5",
-     "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "power",
-      "markets"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies",
-      "TradingView"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
-     "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nchwindrepoweringventure",
-     "title": "Trio launches €200m French wind repowering venture",
-     "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
-     "tags": [
-      "power",
-      "renewables",
-      "build",
-      "fr"
-     ],
-     "section": "projects",
-     "sources": [
-      "reNEWS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
-     "what_en": "Three partners launch a €200m venture to repower French wind farms.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "desdonneescontrats300kwc",
-     "title": "CRE : Lancement d’une campagne de collecte des données contrats > 300 kWc",
-     "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Enerplan",
-      "CRE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-     "what_en": "The CRE launches a data collection on solar contracts above 300 kWp.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -1347,209 +1157,197 @@
     "agenda",
     "post"
    ],
-   "headline": "Macron annonce 8 nouveaux réacteurs nucléaires",
-   "headline_en": "Macron announces 8 new nuclear reactors",
+   "headline": "Nouvelles règles énergétiques en Europe",
+   "headline_en": "New energy rules in Europe",
    "stories": [
     {
-     "id": "9vmg1osw5ynwxfajhzsewoc5",
-     "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5",
+     "id": "eseauxmarcferracci440505",
+     "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+     "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
      "tags": [
-      "markets",
+      "fr",
       "power",
-      "watch",
-      "renewables"
+      "regulation"
      ],
-     "section": "markets",
      "sources": [
-      "Bloomberg.com"
+      "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix de l'électricité européens montent à leur plus haut depuis 2022 avec l'effondrement de la production éolienne.",
-     "what_en": "European power prices surge to a 2022 high as wind output collapses.",
+     "what": "Marc Ferracci suggère d'utiliser des financements privés pour moderniser les réseaux électriques. Les centres de données pourraient financer leur raccordement.",
+     "what_en": "Marc Ferracci suggests using private funding to modernize power grids. Data centers could fund their connection.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "edmbfbntfdtwepjx3vorqoc5",
-     "title": "European power prices hit 4-yr highs as -10C freeze grips Balkans",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU2Vab1V6LVVNZDhjaFljNVlYTi1oaE9COGl3YTRiNEoxZGlGek9iX2dCbXhyYXJsVnhCNVJSN25BeTBwR1Rvem1QUE01aEY5OVBKT0FHeW4yYmN0N29kVlhHV3FFemNZWmV3dXhiamxwcnkzUTFvRzdLR19DS0RxcjdTU01jcngxOWtxZmU5dFZXdDVxaUl6MEdMbFBnTFdtWEpjX3VORQ?oc=5",
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
-      "markets",
+      "fr",
+      "power",
+      "deal",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne présente un paquet législatif pour renforcer la sécurité énergétique. Une stratégie pour la fusion nucléaire est également publiée.",
+     "what_en": "The European Commission presents a legislative package to strengthen energy security. A strategy for nuclear fusion is also published.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alprenforcements20272028",
+     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "regulation",
+      "renewables"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE valide seize renforcements des réseaux gaziers. Plus de 57 kilomètres de canalisations sont prévus en 2027.",
+     "what_en": "The CRE validates sixteen reinforcements of gas networks. More than 57 kilometers of pipelines are planned for 2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "egerlafactureenergetique",
+     "title": "Chauffage au bois : une alternative économique pour alléger la facture énergétique cet hiver ?",
+     "link": "https://wattselse.com/veille/article/4785/chauffage-au-bois-une-alternative-economique-pour-alleger-la-facture-energetique",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le bois de chauffage est une alternative économique pour alléger la facture énergétique. Le coût du bois est de 4,6 c€/kWh contre 23,7 c€/kWh pour l'électricité.",
+     "what_en": "Wood heating is an economic alternative to reduce energy bills. The cost of wood is 4.6 c€/kWh compared to 23.7 c€/kWh for electricity.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
+     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
       "power",
       "watch"
      ],
-     "section": "markets",
      "sources": [
-      "montelnews"
+      "Sfen",
+      "100 transitions"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les prix européens de l'électricité atteignent un plus haut de quatre ans, avec un froid à −10 °C dans les Balkans.",
-     "what_en": "European power prices hit four-year highs as a −10°C freeze grips the Balkans.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "z6ddmwamjlbjdstvfmoueoc5",
-     "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5",
+     "id": "ttpscarbonpulsecom578048",
+     "title": "Mali sets sights on Article 6.2 deals to finance emission cuts",
+     "link": "https://carbon-pulse.com/578048/",
      "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "geopolitics"
+      "carbon",
+      "regulation",
+      "fr"
      ],
-     "section": "markets",
      "sources": [
-      "Connaissance des Énergies"
+      "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un méthanier a été touché par un projectile dans le détroit d'Ormuz le 2 décembre.",
-     "what_en": "An LNG carrier was hit by a projectile in the Strait of Hormuz on 2 December.",
+     "what": "Le Mali compte sur l'article 6.2 pour financer la réduction des émissions. Le pays développe son cadre institutionnel et réglementaire pour les marchés du carbone.",
+     "what_en": "Mali relies on Article 6.2 to finance emission reductions. The country is developing its institutional and regulatory framework for carbon markets.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "zr1vjbkwvrcz2prnjhtuqoc5",
-     "title": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN2xmU0g5ZXB3M25GOFZMQll1SEJOS1V2dFQ4NGJ0YjJhMnlGNnJ5MDFMOGFyc09uQ1RzQXNUYzUxbDlwckswbm8wY3VMR2ZsYWUxTE0wSGlmeUFJMkJnaG5uZG1zX05RR0lOSkY3OGMxY19jU0V6VEhEaGMwUzFNTm9ETWlhZTFIeU50YUZ1R2U1d2RBM0JXZllma3VsWV9nLUhUUE1EU2pwZUYwb0k4ZlRyZ2dwZW9rcUgwc3hMRzR1VjBKWVRCZ2pRNjhtUQ?oc=5",
+     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
      "tags": [
-      "markets",
       "fr",
+      "regulation",
       "watch",
-      "geopolitics"
+      "renewables"
      ],
-     "section": "markets",
      "sources": [
-      "Connaissance des Énergies"
+      "Batiactu"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix du pétrole monte après la baisse des exportations du Moyen-Orient.",
-     "what_en": "Oil prices rise after Middle East exports fall.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "d3m1hha1j0c3dsbxg5dleoc5",
-     "title": "Le prix spot français atteint 212 €/MWh en novembre, record depuis 2022",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcjR4c0plOGVJa0hJSDUyU2FGdFFvLWN1bE9mSDRzY3hKWXlZZFRHX0NwdF9HSUlrTWJsYmlMdDBXc09ObGJWalhmVTlPcTJ3NER2Y0dHM2Y3OFVQQnhlYUNNNHAxaHQzSC1HdE9oU2V4SW1adTZFcWo1aUJWMlF0RHRhZndZRkd3M1hHa1J0c3dsbXg5dlE?oc=5",
+     "id": "znnziyzbcwulqsmxxtug4oc5",
+     "title": "Le prix mondial des batteries remonte de 5% à 117 $/kWh en 2026",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQbk5TUnptQ0NCRWJhNFVheTFSUmpvUjdhRHFMNUlfY2VnWWtOeDlpbk9KT2hHZWp2SjY1T2hGVVlKLWo1eHlXV1hlMExZOTZWOHFiQmMwWno5RlI5Z3pDQWpxb3R2UUFrYjc5ZEx3VUtVUE54dk1JRzdzZ18zNnZIYzBCWUlQSmxxTUg4?oc=5",
      "tags": [
       "fr",
       "power",
-      "watch",
-      "markets"
+      "watch"
      ],
-     "section": "markets",
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix spot français a atteint 212 €/MWh en moyenne en novembre, un record depuis 2022.",
-     "what_en": "The French spot price averaged 212 €/MWh in November, a record since 2022.",
+     "what": "L'augmentation du prix des batteries affecte les coûts de production d'électricité renouvelable",
+     "what_en": "The increase in battery prices affects the costs of renewable electricity production",
      "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rbvbkmujlazvgy091ukjnoc5",
-     "title": "Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "power",
-      "markets"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Connaissance des Énergies",
-      "TradingView"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron va lancer le nouveau programme nucléaire français, soumis au feu vert de Bruxelles.",
-     "what_en": "Emmanuel Macron is to launch France's new nuclear programme, subject to Brussels' approval.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nchwindrepoweringventure",
-     "title": "Trio launches €200m French wind repowering venture",
-     "link": "https://www.renews.biz/onshore-wind/trio-launches-e200m-french-wind-repowering-venture/",
-     "tags": [
-      "power",
-      "renewables",
-      "build",
-      "fr"
-     ],
-     "section": "projects",
-     "sources": [
-      "reNEWS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Trois partenaires lancent une société de 200 millions d'euros pour renouveler des parcs éoliens en France.",
-     "what_en": "Three partners launch a €200m venture to repower French wind farms.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "desdonneescontrats300kwc",
-     "title": "CRE : Lancement d’une campagne de collecte des données contrats > 300 kWc",
-     "link": "https://www.enerplan.asso.fr/cre-lancement-dune-campagne-de-collecte-des-donnees-contrats-300-kwc/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Enerplan",
-      "CRE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE lance une collecte de données sur les contrats solaires de plus de 300 kWc.",
-     "what_en": "The CRE launches a data collection on solar contracts above 300 kWp.",
-     "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
   }
  },
  "figure": {
-  "value": "+47 %",
-  "dir": "up",
-  "text": "Le spot France passe de 251 € à 368 € le MWh en 24 h : la plus forte hausse depuis 10 jours.",
-  "text_en": "France spot moves from €251 to €368 per MWh in 24 h: the largest rise in 10 days.",
-  "src": "ENTSO-E",
-  "page": "markets/spot"
+  "value": "−6,2 %",
+  "dir": "dn",
+  "text": "Gaz TTF recule de 6,2 % en une semaine, à 83,00 €/MWh.",
+  "text_en": "TTF gas falls 6.2 % in a week, to 83.00 €/MWh.",
+  "src": "ICE Endex",
+  "page": "markets/fuels"
  },
  "weather": {
-  "kind": "storm",
+  "kind": "cloud",
   "label": [
-   "Orage",
-   "Storm"
+   "Nuageux",
+   "Cloudy"
   ],
   "sub": [
-   "prix en forte hausse",
-   "prices up sharply"
+   "prix en hausse",
+   "prices up"
   ]
  },
  "week_ahead": [
@@ -1562,19 +1360,8 @@
   }
  ],
  "pinned": null,
- "brief": "Le vent s'effondre dans le nord de l'Europe et les prix s'envolent : le spot allemand atteint 558 €/MWh pour ce jeudi, la Belgique 463 €/MWh, et la France monte de 47 %, à 368 €/MWh. Le gaz monte aussi. Le 2 décembre, un méthanier a été touché par un projectile à la sortie du détroit d'Ormuz, et le TTF a pris 6 % à la clôture du même jour, à 88 €/MWh. Une attaque de ce type menace les livraisons de GNL vers l'Europe et renchérit l'électricité les jours où les centrales au gaz fixent le prix, comme aujourd'hui. La hausse a gagné la courbe : à la clôture d'hier, le contrat janvier a pris 6 %, à 229 €/MWh, et le Cal 27 5 %, à 123 €/MWh. Le répit ne viendra pas du vent : en France, il tomberait à moins de 20 % de la normale vendredi et resterait très faible jusqu'au 10 décembre. Le nucléaire disponible, à environ 49,1 GW d'après les arrêts déclarés, reste 4,5 GW sous la prévision de l'exploitant.",
- "brief_en": "Wind collapses across northern Europe and prices soar: the German spot reaches 558 €/MWh for this Thursday, Belgium 463 €/MWh, and France rises 47% to 368 €/MWh. Gas is rising too. On 2 December an LNG carrier was hit by a projectile while leaving the Strait of Hormuz, and TTF gained 6% at that day's close, to 88 €/MWh. Such an attack threatens LNG deliveries to Europe and makes power dearer on days when gas plants set the price, as today. The rise reached the curve: at yesterday's close, January gained 6% to 229 €/MWh and Cal 27 5% to 123 €/MWh. No relief will come from wind: in France it would fall below 20% of normal on Friday and stay very weak until 10 December. Available nuclear, at about 49.1 GW according to the declared outages, stays 4.5 GW below the operator's forecast.",
- "brief_links": [
-  {
-   "title": "Europe Power Prices Surge to 2022 High as Wind Output Collapses",
-   "source": "Bloomberg.com",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQUctY0ZKb2g4bnZXRjVWT2F5ZGZCNV9iZkdLdWNfQ08tYm55SFZlYlZrMU4zaU9DLUJ5cnpEY2d0M28zOTMwbmlVZ2pVNTdnX0NnS2ZYYmQxMVVVaGxaRElCSE9FeTE0RlhSdEZuUl9pLVRiSGFRTmt4Q2pCblJ3d0NXUk9La3hfWXF5ZlBVQzNXMWJYV3RZOVJZSE42ZkNOM2F5M29vMG1OSW5YNWxFajhzSEw?oc=5"
-  },
-  {
-   "title": "Un méthanier est touché par un projectile dans le détroit d'Ormuz",
-   "source": "Connaissance des Énergies",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUWhCU0NHZGJtRGtqYlJrUG04ZzgzallZcEdrNl9tb1J2VUJfX0s3NUVkNktBbEd0TlBMZmxsNjA4V3dBOGlPcFRzNGpUQ040UWdtU0N4UmlBZGF4WVlGVmx6eDhvbHFpX3VySUZnbzF3cjIxUUVJQWltYWVSYXZsMV9IVEt6YUpYblh1eGp2aUdWOTlOMENZcnI5alJhWmVXSFZuQnZ4X3NGVkNPZ2ppRGhHUlZRb3Z6dDMwamJlbjdsTVFmOUE?oc=5"
-  }
- ],
- "brief_auto": "claude"
+ "brief": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49,6 GW, et la consommation d'électricité devrait augmenter de 26% d'ici 2050. Cela devrait soutenir les prix de l'électricité. Les tensions au Moyen-Orient, notamment les attaques contre des pétroliers, ont fait augmenter les prix du pétrole. Cela devrait avoir un impact sur les prix de l'énergie en Europe. Les exportations de gaz norvégien devraient reprendre, ce qui devrait réduire les tensions sur le marché du gaz et faire baisser les prix.",
+ "brief_en": "French nuclear power plant availability has improved to 49.6 GW, and electricity consumption is expected to increase by 26% by 2050, supporting electricity prices. Tensions in the Middle East, including attacks on oil tankers, have driven up oil prices, which should impact European energy prices. Norwegian gas exports are expected to resume, which should ease tensions in the gas market and lower prices.",
+ "brief_links": [],
+ "brief_auto": "context"
 }
