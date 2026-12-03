@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T19:41:00+00:00",
+ "updated": "2026-12-03T20:55:13+00:00",
  "outlets": [
+  {
+   "outlet": "LesFurets.com",
+   "site": "lesfurets.com",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "Слободен печат",
    "site": "slobodenpecat.mk",
@@ -26,14 +32,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "AOL.co.uk",
-   "site": "aol.co.uk",
+   "outlet": "ASHARQ AL-AWSAT English",
+   "site": "english.aawsat.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "ASHARQ AL-AWSAT English",
-   "site": "english.aawsat.com",
+   "outlet": "DNE Africa",
+   "site": "africa.dailynewsegypt.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -62,6 +68,12 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "European Interest",
+   "site": "europeaninterest.eu",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Gocar.be",
    "site": "gocar.be",
    "n": 1,
@@ -74,8 +86,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "L'Agefi",
-   "site": "agefi.fr",
+   "outlet": "Inkorr",
+   "site": "inkorr.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -104,8 +116,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "LesFurets.com",
-   "site": "lesfurets.com",
+   "outlet": "Politique Matin",
+   "site": "politiquematin.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -140,20 +152,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
    "outlet": "theenergyst.com",
    "site": "theenergyst.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -166,6 +166,12 @@
   {
    "outlet": "WanSquare",
    "site": "wansquare.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "صحيفة سبق الإلكترونية",
+   "site": "sabq.org",
    "n": 1,
    "first_seen": "2026-12-03"
   }
