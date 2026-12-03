@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T13:41:01+00:00",
+ "updated": "2026-12-03T14:41:01+00:00",
  "outlets": [
+  {
+   "outlet": "7sur7.be",
+   "site": "7sur7.be",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "Слободен печат",
    "site": "slobodenpecat.mk",
@@ -8,20 +14,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "7sur7.be",
-   "site": "7sur7.be",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "AOL.co.uk",
-   "site": "aol.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "BusinessGreen",
-   "site": "businessgreen.com",
+   "outlet": "ASHARQ AL-AWSAT English",
+   "site": "english.aawsat.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -86,18 +80,6 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "marketscreener.com",
-   "site": "marketscreener.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
    "outlet": "Politique Matin",
    "site": "politiquematin.fr",
    "n": 1,
@@ -110,6 +92,12 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "Rediff MoneyWiz",
    "site": "money.rediff.com",
    "n": 1,
@@ -118,6 +106,12 @@
   {
    "outlet": "RFJ",
    "site": "rfj.ch",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "RiskAssur",
+   "site": "riskassur-hebdo.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -146,14 +140,26 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Unidivers",
-   "site": "unidivers.fr",
+   "outlet": "WanSquare",
+   "site": "wansquare.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "WanSquare",
-   "site": "wansquare.com",
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
