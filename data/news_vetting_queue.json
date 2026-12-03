@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T16:41:00+00:00",
+ "updated": "2026-12-03T17:40:56+00:00",
  "outlets": [
+  {
+   "outlet": "Слободен печат",
+   "site": "slobodenpecat.mk",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
@@ -22,12 +28,6 @@
   {
    "outlet": "Energy Connects",
    "site": "energyconnects.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Energy Global",
-   "site": "energyglobal.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -110,14 +110,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "RiskAssur",
-   "site": "riskassur-hebdo.com",
+   "outlet": "Rouleur Électrique",
+   "site": "rouleur-electrique.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Rouleur Électrique",
-   "site": "rouleur-electrique.fr",
+   "outlet": "TaiyangNews",
+   "site": "taiyangnews.info",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -128,32 +128,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
    "outlet": "WanSquare",
    "site": "wansquare.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "ИФЗ РАН",
-   "site": "geosirius.ifz.ru",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Слободен печат",
-   "site": "slobodenpecat.mk",
    "n": 1,
    "first_seen": "2026-12-03"
   },
