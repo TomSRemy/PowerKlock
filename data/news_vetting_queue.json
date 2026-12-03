@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-03T08:40:59+00:00",
+ "updated": "2026-12-03T09:40:58+00:00",
  "outlets": [
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -20,8 +26,32 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "BusinessGreen",
+   "site": "businessgreen.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "BusinessToday Malaysia",
    "site": "businesstoday.com.my",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "EnergyWatch",
+   "site": "energywatch.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "European Business Magazine",
+   "site": "europeanbusinessmagazine.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "finance.biggo.com",
+   "site": "finance.biggo.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -32,14 +62,26 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "Haute Gironde",
+   "site": "hautegironde.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "L'Automobiliste",
    "site": "lautomobiliste.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "NBC News",
-   "site": "nbcnews.com",
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "menafn",
+   "site": "menafn.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -56,6 +98,18 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "Rediff MoneyWiz",
+   "site": "money.rediff.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "Rouleur Électrique",
+   "site": "rouleur-electrique.fr",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "The Telegraph",
    "site": "telegraph.co.uk",
    "n": 1,
@@ -68,14 +122,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "Unidivers",
-   "site": "unidivers.fr",
+   "outlet": "WanSquare",
+   "site": "wansquare.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -92,8 +140,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "联合早报",
-   "site": "zaobao.com.sg",
+   "outlet": "深潮TechFlow",
+   "site": "techflowpost.com",
    "n": 1,
    "first_seen": "2026-12-03"
   }
