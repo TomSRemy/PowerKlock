@@ -1,94 +1,23 @@
 [
  {
-  "zone": "DE_LU",
-  "day": "2026-09-21",
+  "zone": "FR",
+  "day": "2026-11-21",
   "status": 200,
-  "n_series": 2,
-  "series": [
-   {
-    "businessType": "A62",
-    "auction.type": "A01",
-    "contract": "A01",
-    "classificationSequence": "2",
-    "curveType": "A03",
-    "resolution": "PT15M",
-    "start": "2026-09-20T22:00Z",
-    "end": "2026-09-21T22:00Z",
-    "points": 96,
-    "mean_of_points": 129.51
-   },
-   {
-    "businessType": "A62",
-    "auction.type": "A01",
-    "contract": "A01",
-    "classificationSequence": "1",
-    "curveType": "A03",
-    "resolution": "PT15M",
-    "start": "2026-09-20T22:00Z",
-    "end": "2026-09-21T22:00Z",
-    "points": 91,
-    "mean_of_points": 101.91
-   }
-  ],
-  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>c45e5a5ac3d047aa90b297101fd4e4b7</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
- },
- {
-  "zone": "DE_LU",
-  "day": "2026-10-22",
-  "status": 200,
-  "n_series": 2,
-  "series": [
-   {
-    "businessType": "A62",
-    "auction.type": "A01",
-    "contract": "A01",
-    "classificationSequence": "2",
-    "curveType": "A03",
-    "resolution": "PT15M",
-    "start": "2026-10-21T22:00Z",
-    "end": "2026-10-22T22:00Z",
-    "points": 95,
-    "mean_of_points": 150.42
-   },
-   {
-    "businessType": "A62",
-    "auction.type": "A01",
-    "contract": "A01",
-    "classificationSequence": "1",
-    "curveType": "A03",
-    "resolution": "PT15M",
-    "start": "2026-10-21T22:00Z",
-    "end": "2026-10-22T22:00Z",
-    "points": 96,
-    "mean_of_points": 148.61
-   }
-  ],
-  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>f214c72f29204df4824b02feea86b2f8</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
+  "n_series": 0,
+  "series": [],
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Acknowledgement_MarketDocument\n\txmlns=\"urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0\">\n\t<mRID>9f1119e5-053b-4</mRID>\n\t<createdDateTime>2026-12-03T21:03:07Z</createdDateTime>\n\t<sender_MarketParticipant.mRID codingScheme=\"A01\">10X1001A1001A450</sen"
  },
  {
   "zone": "NL",
-  "day": "2026-10-10",
+  "day": "2026-11-21",
   "status": 200,
-  "n_series": 1,
-  "series": [
-   {
-    "businessType": "A62",
-    "auction.type": "A01",
-    "contract": "A01",
-    "classificationSequence": null,
-    "curveType": "A03",
-    "resolution": "PT15M",
-    "start": "2026-10-09T22:00Z",
-    "end": "2026-10-10T22:00Z",
-    "points": 96,
-    "mean_of_points": 50.69
-   }
-  ],
-  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>a024d3bacffe45bb8dbb4e1be5aed85a</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
+  "n_series": 0,
+  "series": [],
+  "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Acknowledgement_MarketDocument\n\txmlns=\"urn:iec62325.351:tc57wg16:451-1:acknowledgementdocument:7:0\">\n\t<mRID>e94a9d98-b66a-4</mRID>\n\t<createdDateTime>2026-12-03T21:03:19Z</createdDateTime>\n\t<sender_MarketParticipant.mRID codingScheme=\"A01\">10X1001A1001A450</sen"
  },
  {
   "zone": "FR",
-  "day": "2026-09-21",
+  "day": "2026-11-20",
   "status": 200,
   "n_series": 1,
   "series": [
@@ -99,12 +28,12 @@
     "classificationSequence": null,
     "curveType": "A03",
     "resolution": "PT15M",
-    "start": "2026-09-20T22:00Z",
-    "end": "2026-09-21T22:00Z",
-    "points": 96,
-    "mean_of_points": 142.3
+    "start": "2026-11-19T23:00Z",
+    "end": "2026-11-20T23:00Z",
+    "points": 87,
+    "mean_of_points": 133.91
    }
   ],
-  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>efe8e28082a24f6083cb36f22182f1cf</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
+  "head": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n  <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">\n    <mRID>f72a25eb483b451f8bebd4be46238d71</mRID>\n    <revisionNumber>1</revisionNumber>\n    <type>A44</type>\n    <sender_MarketParticipant.mRID codingScheme=\"A01\">10"
  }
 ]
