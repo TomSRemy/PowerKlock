@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-03T04:48:50.726943+00:00",
+ "lastUpdate": "2026-12-03T06:31:10.407830+00:00",
  "spot": {
   "value": 368.28,
   "unit": "EUR/MWh",
@@ -388,8 +388,8 @@
      "unit": "GBP/MWh",
      "value": 69.56,
      "date": "2026-12-02",
-     "varD1Pct": 1.12,
-     "varW1Pct": 2.35
+     "varD1Pct": 1.13,
+     "varW1Pct": 2.36
     }
    ],
    "forwardCurveDate": "2026-12-02",
