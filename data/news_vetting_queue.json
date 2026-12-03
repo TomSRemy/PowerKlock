@@ -1,21 +1,9 @@
 {
- "updated": "2026-12-03T09:40:58+00:00",
+ "updated": "2026-12-03T10:41:06+00:00",
  "outlets": [
   {
    "outlet": "7sur7.be",
    "site": "7sur7.be",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
-   "n": 1,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "BigGo Finance",
-   "site": "finance.biggo.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -34,6 +22,12 @@
   {
    "outlet": "BusinessToday Malaysia",
    "site": "businesstoday.com.my",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "Energy Global",
+   "site": "energyglobal.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -74,14 +68,14 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
+   "outlet": "Les Smartgrids",
+   "site": "les-smartgrids.fr",
    "n": 1,
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "menafn",
-   "site": "menafn.com",
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
@@ -122,6 +116,18 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "theenergyst.com",
+   "site": "theenergyst.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-03"
+  },
+  {
    "outlet": "WanSquare",
    "site": "wansquare.com",
    "n": 1,
@@ -134,8 +140,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
    "n": 1,
    "first_seen": "2026-12-03"
   },
