@@ -84,10 +84,10 @@ def main():
                     by.setdefault(dt.date().isoformat(), {}).setdefault(dt.hour * 4 + dt.minute // 15, []).append(v)
             s = e + timedelta(days=1)
             time.sleep(8)
-        agree, diff, known = 0, [], []
-        for day, slots in sorted(by.items()):
-            if not (d0.isoformat() <= day <= d1.isoformat()):
-                continue
+        agree, diff, known, unchecked = 0, [], [], []
+        for n in range((d1 - d0).days + 1):   # every stored day of the window, also those Energy-Charts lacks
+            day = (d0 + timedelta(days=n)).isoformat()
+            slots = by.get(day) or {}
             fp = os.path.join(DAILY, day + '.json')
             if not os.path.exists(fp):
                 continue
@@ -98,8 +98,11 @@ def main():
             if len(arr) in (23, 24, 25):   # an hourly series: each hour stands for its four quarter-hours
                 arr = [v for v in arr[:24] for _ in range(4)]
             ours = {i: v for i, v in enumerate(arr) if v is not None}
-            if len(ours) < 92 or any(i not in slots for i in ours):
-                continue   # Energy-Charts does not cover the whole day yet: compared on a later run
+            if len(ours) < 92:
+                continue
+            if any(i not in slots for i in ours):   # Energy-Charts does not cover the whole day (yet): listed, compared on a later run
+                unchecked.append(day)   # 21 Nov 2026: France missing there too, so the wrong day went unseen
+                continue
             o = sum(ours.values()) / len(ours)
             ec = sum(sum(slots[i]) / len(slots[i]) for i in ours) / len(ours)
             row = {'day': day, 'ours': round(o, 2), 'ec': round(ec, 2)}
@@ -109,8 +112,8 @@ def main():
                 diff.append(row)
             else:
                 agree += 1
-        out['zones'][z] = {'agree': agree, 'differ': len(diff), 'days': diff[-120:], 'explained': known, 'checked': out['updated']}
-        print(f'{z:8s} agree {agree:5d}  differ {len(diff):4d}', diff[-3:])
+        out['zones'][z] = {'agree': agree, 'differ': len(diff), 'days': diff[-120:], 'explained': known, 'unchecked': unchecked[-60:], 'checked': out['updated']}
+        print(f'{z:8s} agree {agree:5d}  differ {len(diff):4d}  not checked {len(unchecked)}', diff[-3:], unchecked[-3:])
     json.dump(out, open(OUT, 'w'), indent=0)
 
 

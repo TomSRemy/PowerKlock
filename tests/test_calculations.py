@@ -74,6 +74,20 @@ for f in fp:
         bad.append((f, z['avg'], round(sum(vals) / len(vals), 2)))
 check('FR daily average = mean of its slots (30 last days, clock-change days apart)', not bad, bad[:3])
 
+# ── no stored day holds the next day's prices (21 Nov 2026: France and six zones not yet published, the reader
+# kept 22 Nov; scripts/heal_price_gaps.py asks such days again, or removes them) ──
+fp = sorted(f for f in os.listdir(os.path.join(ROOT, 'data', 'history', 'daily')) if f.endswith('.json'))[-366:]
+def _qh(z):
+    h = z.get('hourly') if isinstance(z, dict) else None
+    return h if h and len({v for v in h if v is not None}) > 4 else None
+copies, nxt = [], {}
+for f in reversed(fp):
+    zs = json.load(open(os.path.join(ROOT, 'data', 'history', 'daily', f))).get('zones') or {}
+    cur = {z: _qh(v) for z, v in zs.items()}
+    copies += [f'{f[:10]} {z}' for z, h in cur.items() if h and h == nxt.get(z)]
+    nxt = cur
+check('no day holds the next day’s prices (365 days, every zone)', not copies, copies[:8])
+
 # ── holes check (scripts/check_data_gaps.py): runs on the repository data, every issue well formed, ids unique ──
 import check_data_gaps as G
 iss = G.checks()
