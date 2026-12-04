@@ -1216,7 +1216,7 @@
       "lang": "en"
     },
     {
-      "q": "site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz",
+      "q": "site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
       "tags": [
         "markets",
         "fr"
@@ -1326,6 +1326,87 @@
         "power"
       ],
       "lang": "en"
+    },
+    {
+      "q": "site:energy.ec.europa.eu",
+      "tags": [
+        "regulation",
+        "power",
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:ec.europa.eu/commission/presscorner energy OR electricity OR gas",
+      "tags": [
+        "regulation"
+      ],
+      "lang": "en",
+      "require": "energy|electricit|\\bgas\\b|\\bgrids?\\b|\\bpower\\b|carbon|emission|\\bets\\b|cbam|methane|renewable|nuclear|fusion|hydrogen|\\blng\\b|\\boil\\b"
+    },
+    {
+      "q": "site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
+      "tags": [
+        "regulation"
+      ],
+      "lang": "en",
+      "require": "energy|electricit|\\bgas\\b|\\bgrids?\\b|\\bpower\\b|carbon|emission|\\bets\\b|cbam|methane|renewable|nuclear|fusion|hydrogen|\\blng\\b|\\boil\\b"
+    },
+    {
+      "q": "site:reuters.com Europe power OR electricity OR gas OR EDF OR nuclear OR LNG OR carbon",
+      "tags": [
+        "markets",
+        "power",
+        "gas"
+      ],
+      "lang": "en",
+      "require": "electricit|power (price|grid|plant|station|market|demand|suppl|deal|purchase)|\\bgrids?\\b|\\bgas\\b|\\blng\\b|reactor|\\bedf\\b|engie|totalenergies|\\brwe\\b|uniper|\\beon\\b|vattenfall|orsted|ørsted|carbon (price|market|border|emission)|emissions? trading|\\bets\\b|wind (farm|power)|offshore wind|solar|renewable|battery|energy (price|bill|crisis|security|market|tax)"
+    },
+    {
+      "q": "site:bloomberg.com Europe power OR gas OR electricity OR EDF OR carbon",
+      "tags": [
+        "markets",
+        "power",
+        "gas"
+      ],
+      "lang": "en",
+      "require": "electricit|\\bpower\\b|\\bgrids?\\b|\\bgas\\b|\\blng\\b|reactor|nuclear|\\bedf\\b|engie|totalenergies|\\brwe\\b|uniper|carbon|emissions?|wind|solar|renewable|battery|energy"
+    },
+    {
+      "q": "site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+      "tags": [
+        "regulation",
+        "power"
+      ],
+      "lang": "en",
+      "require": "energy|electricit|\\bgas\\b|\\bgrids?\\b|\\bpower (price|grid|plant|market)|carbon|emission|\\bets\\b|cbam|renewable|nuclear (power|plant|reactor|energy)|reactor|solar|wind|heat pump|\\blng\\b|\\boil\\b"
+    },
+    {
+      "q": "grève OR \"mouvement social\" OR \"négociations salariales\" EDF OR IEG OR \"industries électriques et gazières\"",
+      "tags": [
+        "fr",
+        "power"
+      ],
+      "lang": "fr",
+      "require": "grève|greve|mouvement social|salari|syndicat|\\bcgt\\b|\\bieg\\b|industries électriques|baisse de production|filtrage|piquet"
+    },
+    {
+      "q": "site:pv-magazine.fr",
+      "tags": [
+        "fr",
+        "power",
+        "renewables"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
+      "tags": [
+        "fr",
+        "gas",
+        "markets"
+      ],
+      "lang": "fr"
     }
   ],
   "mail_alerts": [
@@ -1423,6 +1504,9 @@
       "gouvernement",
       "commission européenne",
       "european commission",
+      "council, european union",
+      "energy\\.ec\\.europa\\.eu",
+      "euronews",
       "\\biea\\b",
       "\\baie\\b",
       "eurelectric",
