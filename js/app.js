@@ -145,10 +145,14 @@
   let zone = 'FR', rng = 'now';
   // the mix day by day (data/history/genmix_daily/<year>.json: daily mean MW by fuel), as stacked bars, with the low-carbon share
   async function mixHistory() {
-    const y = +paris().slice(0, 4), need = rng === '1y' ? [y - 1, y] : [y];
+    // last year's file too for 30 days (in January the window crosses New Year); a day goes by its date, the newer
+    // file wins (a file written before the New Year fix may hold the first days of the next year)
+    const y = +paris().slice(0, 4), need = [y - 1, y];
     const files = await Promise.all(need.map(k => get('history/genmix_daily/' + k + '.json')));
-    const days = [], rows = {};
-    files.forEach(f => { const z = f && f.zones && f.zones[zone]; if (!z) return; z.days.forEach((d, i) => { days.push(d); FUEL.forEach(([k]) => { (rows[k] = rows[k] || []).push((z[k] || [])[i]); }); }); });
+    const byDay = {};
+    files.forEach(f => { const z = f && f.zones && f.zones[zone]; if (!z) return; z.days.forEach((d, i) => { byDay[d] = FUEL.map(([k]) => (z[k] || [])[i]); }); });
+    const days = Object.keys(byDay).sort(), rows = {};
+    FUEL.forEach(([k], j) => { rows[k] = days.map(d => byDay[d][j]); });
     if (!days.length) return '';
     const n = rng === '1y' ? 365 : 30, from = Math.max(0, days.length - n);
     let D = days.slice(from), R = {}; FUEL.forEach(([k]) => { R[k] = (rows[k] || []).slice(from); });

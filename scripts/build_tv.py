@@ -122,18 +122,25 @@ rest = sum(v for k, v in bc.items() if k not in seen)
 if rest: mix.append({'n': 'Autres', 'mw': rest, 'c': '#7A93AB'})
 co2_now = sum(v * FAC.get(k, 700) for k, v in bc.items()) / tot
 DF = {'nuclear': 12, 'hydro': 24, 'wind': 11, 'solar': 45, 'biomass': 230, 'fossil': 490, 'other': 580}
-def gday(year):
-    p = os.path.join(D, 'history/genmix_daily/%d.json' % year)
-    if not os.path.exists(p): return {}
-    z = json.load(open(p))['zones']['FR']
-    return {d: {f: z[f][i] for f in DF} for i, d in enumerate(z['days'])}
-G26, G25 = gday(int(today[:4])), gday(int(today[:4]) - 1)
+def gdays(y1):
+    """{day: {fuel: MW}} for France up to year y1, from the files of y1 - 2 to y1: a day goes by its date, not its
+    file (a file written before the New Year fix may hold the first days of the next year; the newer file wins)"""
+    out = {}
+    for y in range(y1 - 2, y1 + 1):
+        p = os.path.join(D, 'history/genmix_daily/%d.json' % y)
+        if not os.path.exists(p): continue
+        z = json.load(open(p))['zones'].get('FR') or {}
+        out.update({d: {f: z[f][i] for f in DF} for i, d in enumerate(z.get('days', []))})
+    return out
+GALL = gdays(int(today[:4]))
+G26 = {d: v for d, v in GALL.items() if d[:4] == today[:4]}
+G25 = {d: v for d, v in GALL.items() if d[:4] == str(int(today[:4]) - 1)}
 def ci(r):
     t = sum(r[f] or 0 for f in DF); return round(sum((r[f] or 0) * DF[f] for f in DF) / t, 1) if t else None
 co2_30 = []
-for d in sorted(G26)[-30:]:
+for d in sorted(GALL)[-30:]:   # the last 30 days, across New Year in January
     ly = str(int(d[:4]) - 1) + d[4:]
-    co2_30.append([d, ci(G26[d]), ci(G25[ly]) if ly in G25 else None])
+    co2_30.append([d, ci(GALL[d]), ci(GALL[ly]) if ly in GALL else None])
 nuc = {'cur': [[d, round(G26[d]['nuclear'] / 1000, 1)] for d in sorted(G26) if G26[d]['nuclear']],
        'prev': [[str(int(d[:4]) + 1) + d[4:], round(G25[d]['nuclear'] / 1000, 1)] for d in sorted(G25) if G25[d]['nuclear']]}
 nowz = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
@@ -150,7 +157,7 @@ bde = gm['countries'].get('DE_LU', {}).get('byCode', {})
 co2_de = round(sum(v * FAC.get(k, 700) for k, v in bde.items()) / sum(bde.values())) if bde else None
 def lowc(r):   # share of nuclear, hydro, wind and solar in the day's production, %, as the TV tile
     t = sum(r[f] or 0 for f in DF); return round(sum(r[f] or 0 for f in ('nuclear', 'hydro', 'wind', 'solar')) / t * 100, 1) if t else None
-low30 = [[d, lowc(G26[d])] for d in sorted(G26)[-30:]]
+low30 = [[d, lowc(GALL[d])] for d in sorted(GALL)[-30:]]
 system = {'co2_de': co2_de, 'mix': mix, 'total': tot, 'co2': round(co2_now), 'asof': gm['updated'], 'co2_30': co2_30, 'low30': low30, 'nuc': nuc, 'load': load}
 
 # ---------- drivers: why prices move ----------
@@ -165,15 +172,15 @@ def dd(a, b):
     return None if a is None or b is None else round((a - b) / 1000, 2)
 t0, t1 = FH.get(today, {}), FH.get(yd, {})
 d1 = {k: dd(hmean(t0.get(c)), hmean(t1.get(c))) for k, c in (('load', 'l'), ('wind', 'w'), ('solar', 's'), ('nuc', 'n'))}
-if today in G26 and yd in G26: d1['gas'] = dd(G26[today]['fossil'], G26[yd]['fossil'])
+if today in GALL and yd in GALL: d1['gas'] = dd(GALL[today]['fossil'], GALL[yd]['fossil'])
 FC = J('forecast.json')['zones']['FR']['days']
 d2 = {k: dd(hmean(FC.get(tomorrow, {}).get(c)), hmean(FC.get(today, {}).get(c))) for k, c in (('load', 'load'), ('wind', 'wind'), ('solar', 'solar'))}
 wk = lambda d: date.fromisoformat(d).weekday()
-s30 = sorted(G26)[-30:]
+s30 = sorted(GALL)[-30:]
 def avg30(G, ds, f):
     v = [G[d][f] for d in ds if d in G and G[d][f] is not None]; return round(sum(v) / len(v) / 1000, 2) if v else None
 ly30 = [str(int(d[:4]) - 1) + d[4:] for d in s30]
-sys30 = {f: [avg30(G26, s30, f), avg30(G25, ly30, f)] for f in ('fossil', 'nuclear', 'wind', 'hydro')}
+sys30 = {f: [avg30(GALL, s30, f), avg30(GALL, ly30, f)] for f in ('fossil', 'nuclear', 'wind', 'hydro')}
 drivers = {'d1': d1, 'd2': d2, 'wd': [wk(yd), wk(today), wk(tomorrow)], 'sys30': sys30}
 
 # ---------- billing month, long history, prod vs conso, renewables ----------
@@ -186,8 +193,8 @@ for d in days:
         if x and x['avg'] is not None: mm2[d[:7]].append(x['avg'])
 month_long = [[m, round(sum(v) / len(v), 1)] for m, v in sorted(mm2.items())]
 pvc = []
-for d in [x for x in sorted(G26) if x < today][-21:]:
-    prod = sum((G26[d][f] or 0) for f in DF)
+for d in [x for x in sorted(GALL) if x < today][-21:]:
+    prod = sum((GALL[d][f] or 0) for f in DF)
     l = hmean(FH.get(d, {}).get('l'))
     pvc.append([d, round(prod / 1000, 2), round(l / 1000, 2) if l else None])
 CR = J('cre_m0.json'); est, off = CR['estimate'], CR['official']
@@ -196,8 +203,8 @@ for m in sorted(est)[-13:]:
     e = est[m]; ow, osol = off.get('wind', {}).get(m), off.get('solar', {}).get(m)
     renew.append({'m': m, 'base': e.get('baseAll') or e.get('base'), 'wM0': ow if ow is not None else e.get('wind'), 'sM0': osol if osol is not None else e.get('solar'),
                   'wCap': e.get('windCap'), 'sCap': e.get('solarCap'), 'off': ow is not None and osol is not None})
-enr30 = [[d, round((G26[d]['wind'] or 0) / 1000, 2), round((G26[d]['solar'] or 0) / 1000, 2),
-          round(((G25.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('wind') or 0) / 1000 + ((G25.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('solar') or 0) / 1000, 2)] for d in [x for x in sorted(G26) if x < today][-30:]]
+enr30 = [[d, round((GALL[d]['wind'] or 0) / 1000, 2), round((GALL[d]['solar'] or 0) / 1000, 2),
+          round(((GALL.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('wind') or 0) / 1000 + ((GALL.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('solar') or 0) / 1000, 2)] for d in [x for x in sorted(GALL) if x < today][-30:]]
 extra = {'mtd': {'avg': round(sum(x[1] for x in mtd) / len(mtd), 2) if mtd else None, 'n': len(mtd)}, 'month_long': month_long, 'pvc': pvc, 'renew': renew, 'enr30': enr30}
 
 # ---------- PowerBrunch-style briefing ----------
@@ -213,9 +220,9 @@ for m in sorted(FM)[:6]:
     bench = [mlong.get('%d-%s' % (y, m[5:])) for y in (2023, 2024, 2025)]
     bench = [b for b in bench if b is not None]
     fwdm.append({'m': m, 'v': FM[m]['value'], 'bench': round(sum(bench) / len(bench), 1) if bench else None, 'from': FM[m]['from']})
-nuc28 = [[d, round((G26[d]['nuclear'] or 0) / 1000, 2), round(((G25.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('nuclear') or 0) / 1000, 2)] for d in [x for x in sorted(G26) if x < today][-21:]]
+nuc28 = [[d, round((GALL[d]['nuclear'] or 0) / 1000, 2), round(((GALL.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('nuclear') or 0) / 1000, 2)] for d in [x for x in sorted(GALL) if x < today][-21:]]
 # solar output, this year against the same date last year (TV, Pourquoi ce prix)
-sol28 = [[d, round((G26[d]['solar'] or 0) / 1000, 2), round(((G25.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('solar') or 0) / 1000, 2)] for d in [x for x in sorted(G26) if x < today][-21:]]
+sol28 = [[d, round((GALL[d]['solar'] or 0) / 1000, 2), round(((GALL.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('solar') or 0) / 1000, 2)] for d in [x for x in sorted(GALL) if x < today][-21:]]
 FRM = J('drivers/frames.json')
 wf = {'spot': FRM['spot']['w'][-1], 'cal': FRM['cal']['w'][-1], 'm1': FRM['m1']['w'][-1]}
 NB = J('newsletter_brief.json')
@@ -223,8 +230,8 @@ brief = {'asof': NB.get('asof'), 'title': (NB.get('brunch') or {}).get('title') 
 
 # ---------- 5-page build: stacked production, load vs normal, context, CRE tenders ----------
 mixd = []
-for d in [x for x in sorted(G26) if x < today][-21:]:
-    g = G26[d]; l = hmean(FH.get(d, {}).get('l'))
+for d in [x for x in sorted(GALL) if x < today][-21:]:
+    g = GALL[d]; l = hmean(FH.get(d, {}).get('l'))
     mixd.append([d] + [round((g[f] or 0) / 1000, 2) for f in ('nuclear', 'hydro', 'wind', 'solar', 'fossil', 'biomass', 'other')] + [round(l / 1000, 2) if l else None])
 LH = {}
 for y in range(2016, int(today[:4]) + 1):
@@ -407,9 +414,7 @@ with open(os.path.join(D, 'go_prices.csv'), encoding='utf-8') as f:
 data['go_all'] = [{'y': y, 'pts': sorted(v)[-26:]} for y, v in sorted(go_all.items()) if len(v) >= 2]
 
 # this week against the same weekdays last year (7 complete days)
-GA = {}
-for y in range(int(today[:4]) - 2, int(today[:4]) + 1):
-    GA.update(gday(y))
+GA = GALL
 days7 = [d for d in sorted(GA) if d < today][-7:]
 ly7 = [(date.fromisoformat(d) - timedelta(days=364)).isoformat() for d in days7]
 LH = {}
