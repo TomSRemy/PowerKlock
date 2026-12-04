@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-04T16:40:57+00:00",
+ "updated": "2026-12-04T17:41:00+00:00",
  "outlets": [
-  {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 2,
-   "first_seen": "2026-12-04"
-  },
   {
    "outlet": "21News",
    "site": "21news.be",
@@ -14,14 +8,20 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Aju Press",
-   "site": "ajupress.com",
+   "outlet": "agra.fr",
+   "site": "agra.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Corse Matin",
+   "site": "corsematin.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -38,12 +38,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Energies Media",
-   "site": "energiesmedia.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "Energy",
    "site": "energy.ec.europa.eu",
    "n": 1,
@@ -56,26 +50,20 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Gulf Today",
-   "site": "gulftoday.ae",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "IntelliNews",
    "site": "intellinews.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "L'Agefi",
+   "site": "agefi.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "L'Agefi",
-   "site": "agefi.fr",
+   "outlet": "L'Info Durable",
+   "site": "linfodurable.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -88,12 +76,6 @@
   {
    "outlet": "La Presse de Tunisie",
    "site": "lapresse.tn",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Le Pays Roannais",
-   "site": "le-pays.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -122,18 +104,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Solarbytes",
-   "site": "solarbytes.info",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "TF1 Info",
-   "site": "tf1info.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "The National",
    "site": "thenationalnews.com",
    "n": 1,
@@ -142,6 +112,12 @@
   {
    "outlet": "www.marketscreener.com",
    "site": "marketscreener.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
