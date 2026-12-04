@@ -325,14 +325,16 @@ def journal(today, E, ed, wk, mine):
         # Outlook (Word) ignores display:block, padding and background on a link: the tile is a cell of its own, its
         # background given twice (bgcolor for Outlook, style for the others), each line its own link
         href = f'{SITE}#{esc(r.get("page") or "today")}'
-        h = 104 if any(x.get("sub") for x in E["markets"]) else 92
-        cells.append(f'<td width="33%" style="padding:3px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
-                     f'<td height="{h}" style="background:#0a0e13;border-radius:10px;padding:9px 8px 9px 9px;vertical-align:top">'
-                     f'<div style="{f};font-size:11px;line-height:15px;color:#B8C9D9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="{href}" style="color:#B8C9D9;text-decoration:none">{esc(tile_label(r["label"][0]))}</a></div>'
-                     f'<div style="{mono};font-size:18px;line-height:24px;font-weight:700;color:#FFFFFF;margin:2px 0"><a href="{href}" style="color:#FFFFFF;text-decoration:none">{val}</a></div>'
-                     f'<div style="{f};font-size:11px;line-height:15px;color:#7A93AB">{sub or "&nbsp;"}</div>'
-                     + (f'<div style="{mono};font-size:11.5px;line-height:16px;color:{col};white-space:nowrap">{ch}</div>'
-                        f'<div style="{f};font-size:10.5px;line-height:14px;color:#7A93AB;white-space:nowrap">{vs}</div>' if ch else '')
+        # the tiles as cards (the owner, 4 Dec. 2026, mock-up B): a bar on the left in the colour of the change (red up,
+        # green down, grey stable), the figure in a plain bold face with its unit beside it, the change in a pill and the
+        # dates compared on the same line; the old monospace figures and five lines read as a technical dashboard
+        pill_bg = '#1e2d3d' if not c else '#3A1D20' if up else '#0E3A31'
+        unit = f' <span class="tunit" style="{f};font-size:12px;font-weight:400;color:#9FB0C0">{sub}</span>' if sub else ''
+        cells.append(f'<td width="33%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
+                     f'<td class="tcard" height="78" bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col};border-radius:4px;padding:9px 8px 9px 11px;vertical-align:top">'
+                     f'<div style="{f};font-size:12px;line-height:16px;color:#9FB0C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="{href}" style="color:#9FB0C0;text-decoration:none">{esc(tile_label(r["label"][0]))}</a></div>'
+                     f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;white-space:nowrap;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;font-weight:400;color:#9FB0C0">h</span>'}</div>'
+                     + (f'<div style="{f};font-size:11.5px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="background:{pill_bg};color:{col};font-weight:600;padding:1px 6px;border-radius:9px">{"● " + ch if ch == "stable" else ch}</span> <span class="tvs" style="color:#7A93AB">{vs}</span></div>' if ch else '')
                      + '</td></tr></table></td>')
     tiles = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
     srcs = ', '.join(sorted({r.get('src') for r in E.get('markets') or [] if r.get('src')}))
@@ -839,6 +841,8 @@ def responsive(html):
                     f'.fs{v.replace(".", "_")}{{font-size:{small(v)}px!important}}' for v in sorted(sizes, key=float) if small(v) != float(v))
     # « À la hausse / À la baisse » one under the other on a phone (the owner, 29 Nov. 2026)
     rules += '.stk{display:block!important;width:100%!important;box-sizing:border-box}.stkgap{display:block!important;width:100%!important;height:8px!important}'
+    # the price tiles on a phone: the unit under the figure, the dates under the change (the owner, 4 Dec. 2026)
+    rules += '.tunit{display:block!important;margin-top:-2px}.tvs{display:block!important;margin-top:2px;font-size:10.5px!important}.tcard{padding:8px 4px 8px 8px!important}'
     return html, f'<style>@media screen and (max-width:480px){{{rules}}}</style>'
 
 
