@@ -406,7 +406,7 @@
   // Power system overview and the address bar says so
   const MOVED = beta ? { 'system/france': 'system/overview' } : {};
   function go(route, push) {
-    if (MOVED[route]) { route = MOVED[route]; push = false; try { history.replaceState(null, '', '#' + route); } catch (_) {} }
+    if (MOVED[route]) route = MOVED[route];   // write() puts the new address in place of the old (or after the page left, on a click)
     const t = R[route]; if (!t) return false;
     silent = true;
     try {
@@ -436,7 +436,8 @@
   window.pkGo = route => go(route, true);
 
   // an address may carry settings after the page (#tools/compare?s=…): kept for the page, which reads them once
-  const routeOfHash = () => { const m = location.hash.match(/^#([a-z0-9/-]+)(?:\?([^#]*))?$/); if (!m || !R[m[1]]) return null; if (m[2]) { window.pkHashRoute = m[1]; window.pkHashParams = Object.fromEntries(new URLSearchParams(m[2])); } else if (window.pkHashParams) delete window.pkHashParams.v; return m[1]; };
+  // a moved page's old address reads as its new one (the first paint, Back and Forward open the right page)
+  const routeOfHash = () => { const m = location.hash.match(/^#([a-z0-9/-]+)(?:\?([^#]*))?$/), k = m && (MOVED[m[1]] || m[1]); if (!m || !R[k]) return null; if (m[2]) { window.pkHashRoute = k; window.pkHashParams = Object.fromEntries(new URLSearchParams(m[2])); } else if (window.pkHashParams) delete window.pkHashParams.v; return k; };
   const foreignHash = () => /^#(board|solo)=|^#app(\/|$)|access_token=|error_description=/.test(location.hash);   // #app: the phone app (js/app.js) draws itself
 
   // a click on any menu or bar link

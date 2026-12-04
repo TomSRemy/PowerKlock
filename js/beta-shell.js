@@ -196,7 +196,10 @@
   const link = (p, cls, label) => '<a class="' + cls + '" href="#' + p.r + '" data-route="' + p.r + '">' + esc(label || L(p)) + '</a>';
 
   // ── the search and the inventory read the menu from here ──
-  const entries = () => IA.reduce((a, s) => a.concat(pagesOf(s).map(p => ({ label: (groupOf[p.r] ? L(groupOf[p.r]) + ' › ' : '') + L(p), sub: LL(s), route: p.r }))), [])
+  // a group whose first page has its name is not repeated; a twin page names its section (the search keeps one result
+  // per label: both Forwards pages must differ)
+  const inGroup = p => groupOf[p.r] && L(groupOf[p.r]) !== L(p) ? L(groupOf[p.r]) + ' › ' : '';
+  const entries = () => IA.reduce((a, s) => a.concat(pagesOf(s).map(p => ({ label: inGroup(p) + L(p) + (twin(p) ? ' · ' + L(s) : ''), sub: LL(s), route: p.r }))), [])
     .concat(HIDDEN.map(p => ({ label: L(p), sub: T('Hors menu', 'Outside the menu'), route: p.r })));
   if (window.PKNav) PKNav.entries = entries;
   PKBeta.routes = entries;
@@ -351,7 +354,7 @@
     pane.querySelectorAll('.pkb-item').forEach(a => { const on = (a.dataset.routes || a.dataset.route || '').split(' ').includes(shownAs); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     rail.querySelectorAll('.pkb-rail-b').forEach(b => b.classList.toggle('cur', b.dataset.sec === s.id));
     if (sync.last !== route) { showSec(s.id); sync.last = route; }
-    document.title = 'PowerKlock · ' + (g ? L(g) + ' · ' : '') + L(p);
+    document.title = 'PowerKlock · ' + (g && L(g) !== L(p) ? L(g) + ' · ' : '') + L(p);
     veille(s.id === 'intel', route);
     const root = activeRoot(); if (!root) return;
     // path in the sticky bar (a page without a bar gets one)
@@ -460,8 +463,8 @@
     const n = document.querySelector('.pk-beta-note'); if (!n) return;
     let closed = false; try { closed = localStorage.getItem('pk-beta-note') === '0'; } catch (e) { /* ignore */ }
     if (closed) { n.remove(); return; }
-    n.innerHTML = '<span>' + T('<b>Version bêta</b> · rubriques par métier, Électricité et Gaz & CO₂ séparés, pages fusionnées en onglets (Comprendre le prix, Météo & DJU), la Veille en journal « Around the Klock ». Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
-      '<b>Beta</b> · sections by job, Power and Gas & CO₂ apart, pages merged as tabs (Understand the price, Weather & degree days), Intelligence as a newspaper, « Around the Klock ». No chart is removed. “Beta” button at the top to go back to the current version.') +
+    n.innerHTML = '<span>' + T('<b>Version bêta</b> · rubriques par métier, Électricité et Gaz & CO₂ séparés, la Météo en rubrique à part, la Veille en journal « Around the Klock ». Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
+      '<b>Beta</b> · sections by job, Power and Gas & CO₂ apart, Weather as a section of its own, Intelligence as a newspaper, « Around the Klock ». No chart is removed. “Beta” button at the top to go back to the current version.') +
       '</span><button type="button" class="pk-beta-note-x" aria-label="' + T('Fermer', 'Close') + '">×</button>';
     n.querySelector('button').addEventListener('click', () => { n.remove(); try { localStorage.setItem('pk-beta-note', '0'); } catch (e) { /* ignore */ } });
   })();

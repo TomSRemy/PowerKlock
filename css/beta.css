@@ -574,8 +574,10 @@ html.pk-beta #gm-main-kpi-strip .kpi-value .kpi-unit { color: var(--text3) !impo
 html.pk-beta #m0-official { max-height: 430px; overflow: auto; }
 html.pk-beta #m0-official thead th { position: sticky; top: 0; background: var(--bg2, #161d26); z-index: 1; }
 
-/* Nucléaire is a tab beside Outages & REMIT in the menu: its pointer to that page is not repeated */
-html.pk-beta #hs-nuclear-1 { display: none !important; }
+/* Nucléaire is a tab beside Outages & REMIT in the menu: its pointer to that page is not repeated; the section's
+   method note (#nuc-note: how the available capacity is computed) stays visible */
+html.pk-beta #hs-nuclear-1 > .hist-section-header, html.pk-beta #hs-body-nuclear-1 > .table-wrap { display: none !important; }
+html.pk-beta #hs-body-nuclear-1 { display: block !important; }
 
 /* a short note beside a section title (Mix › France in detail: « RTE · every quarter-hour ») */
 html.pk-beta .pkb-sec-note { margin-left: 10px; font: 400 11px "JetBrains Mono", monospace; color: var(--text3); text-transform: none; letter-spacing: 0; }

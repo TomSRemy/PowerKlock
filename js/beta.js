@@ -536,11 +536,18 @@
     after.after(sec);
     let done = false;
     const sub = id => r => { const e = $(id + '-sub'); if (e && r && r.sub) e.textContent = r.sub; };
+    // the chart falls back to an earlier day while today has no RTE data yet: the title then names that day
+    const dayTitle = r => {
+      const e = $('gm-fr-prod-sub'), t = e && e.previousElementSibling; if (!t || !r || !r.day) return;
+      if (r.day === new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })) return;
+      t.textContent = T('Production par source et consommation · ', 'Production by source and consumption · ') + new Date(r.day + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    };
     const show = () => {
-      const v = ($('pk-zone') || {}).value, fr = !v || v === 'all' || v.toUpperCase() === 'FR';
+      // the zone kept by js/scope.js (the hidden select is synced to it only after load, without a change event)
+      const v = window.PKScope && PKScope.get ? PKScope.get() : ($('pk-zone') || {}).value, fr = !v || v === 'all' || v.toUpperCase() === 'FR';
       sec.hidden = !fr;
       if (fr && !done && sec.offsetParent) { done = true;
-        PKW.draw('fr-sys-prod', 'gm-fr-prod', {}).then(sub('gm-fr-prod'));
+        PKW.draw('fr-sys-prod', 'gm-fr-prod', {}).then(r => { sub('gm-fr-prod')(r); dayTitle(r); });
         PKW.draw('fr-sys-flex', 'gm-fr-flex', {}).then(sub('gm-fr-flex'));
         PKW.draw('fr-sys-envelope', 'gm-fr-env', { series: 'nuclear' }).then(sub('gm-fr-env')); }
     };

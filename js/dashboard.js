@@ -281,7 +281,7 @@
     let added = false;
     BUILTIN.forEach(b => {
       if (state.seeded[b.key]) return;
-      if (!state.boards.some(x => x.name === b.name)) state.boards.push({ id: uid(), name: b.name, items: fromTemplate(b.tpl) });
+      if (!state.boards.some(x => x.name === b.name)) state.boards.push({ id: uid(), name: b.name, desc: (TEMPLATES.find(t => t.id === b.tpl) || {}).desc || '', items: fromTemplate(b.tpl) });   // the template's sentence (translated), not the English auto one
       state.seeded[b.key] = true; added = true;
     });
     return added;
