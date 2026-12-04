@@ -1,51 +1,51 @@
 {
- "updated": "2026-12-03T16:32:07+00:00",
- "asof": "2026-12-03",
+ "updated": "2026-12-04T06:31:57+00:00",
+ "asof": "2026-12-04",
  "notes": 6,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49587,92 MW, et la consommation d'électricité devrait augmenter de 26% d'ici 2050. Cela devrait soutenir les prix de l'électricité.",
-   "text_en": "French nuclear power plant availability has improved to 49587.92 MW, and electricity consumption is expected to increase by 26% by 2050, supporting electricity prices.",
+   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49651,75 MW, et la consommation d'électricité devrait augmenter à 810 TWh d'ici 2050. Cela pourrait soutenir les prix de l'électricité.",
+   "text_en": "French nuclear power plant availability has improved to 49651.75 MW, and electricity consumption is expected to increase to 810 TWh by 2050, which could support electricity prices.",
    "tone": "up"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les tensions au Moyen-Orient, notamment les attaques contre des pétroliers, ont fait augmenter les prix du pétrole. Cela devrait avoir un impact sur les prix de l'énergie en Europe.",
-   "text_en": "Tensions in the Middle East, including attacks on oil tankers, have driven up oil prices, which should impact European energy prices.",
+   "text": "Les tensions au Moyen-Orient, notamment les attaques contre des pétroliers, pourraient entraîner des perturbations dans les exportations de pétrole et de gaz, ce qui pourrait faire augmenter les prix.",
+   "text_en": "Tensions in the Middle East, including attacks on oil tankers, could lead to disruptions in oil and gas exports, which could drive up prices.",
    "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "Les exportations de gaz norvégien devraient reprendre, ce qui devrait réduire les tensions sur le marché du gaz et faire baisser les prix.",
-   "text_en": "Norwegian gas exports are expected to resume, which should ease tensions in the gas market and lower prices.",
+   "text": "Les exportations de gaz norvégiennes devraient revenir à des niveaux normaux, ce qui pourrait apporter un certain soulagement au marché gazier.",
+   "text_en": "Norwegian gas exports are expected to return to normal levels, which could bring some relief to the gas market.",
    "tone": "down"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "Les prix du pétrole devraient continuer à augmenter en raison des tensions au Moyen-Orient.",
-   "text_en": "Oil prices are expected to continue rising due to Middle East tensions."
+   "text": "Les prix du pétrole devraient augmenter en raison des tensions au Moyen-Orient",
+   "text_en": "Oil prices are expected to rise due to Middle East tensions"
   },
   "gas": {
-   "tone": "down",
-   "text": "Les prix du gaz devraient baisser en raison de la reprise des exportations norvégiennes.",
-   "text_en": "Gas prices are expected to fall due to the resumption of Norwegian exports."
+   "tone": "up",
+   "text": "Les prix du gaz devraient augmenter en raison des perturbations dans les exportations",
+   "text_en": "Gas prices are expected to rise due to disruptions in exports"
   },
   "power": {
    "tone": "up",
-   "text": "Les prix de l'électricité devraient augmenter en raison de la forte consommation attendue.",
-   "text_en": "Electricity prices are expected to rise due to strong expected demand."
+   "text": "Les prix de l'électricité devraient augmenter en raison de la consommation croissante",
+   "text_en": "Electricity prices are expected to rise due to increasing consumption"
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone devraient rester stables en raison d'une offre et d'une demande équilibrées.",
-   "text_en": "Carbon prices are expected to remain stable due to balanced supply and demand."
+   "text": "Les prix du carbone devraient rester stables",
+   "text_en": "Carbon prices are expected to remain stable"
   }
  }
 }
