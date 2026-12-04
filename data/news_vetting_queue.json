@@ -1,4 +1,95 @@
 {
- "updated": "2026-12-04T08:41:00+00:00",
- "outlets": []
+ "updated": "2026-12-04T09:40:56+00:00",
+ "outlets": [
+  {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 2,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Arabian Business",
+   "site": "arabianbusiness.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Earth.com",
+   "site": "earth.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "EU Today",
+   "site": "eutoday.net",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "finance.biggo.com",
+   "site": "finance.biggo.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "L'Agefi",
+   "site": "agefi.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "La Crème Du Gaming",
+   "site": "lacremedugaming.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Le Journal des Français",
+   "site": "lejdf.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Le Pays Roannais",
+   "site": "le-pays.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Que Choisir",
+   "site": "quechoisir.org",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "RTL",
+   "site": "rtl.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Seeking Alpha",
+   "site": "seekingalpha.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Share Talk",
+   "site": "share-talk.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The Telegraph",
+   "site": "telegraph.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  }
+ ]
 }
