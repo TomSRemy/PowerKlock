@@ -63,6 +63,12 @@ and output by source. Read it before writing and tell the events it shows, with 
   « les liaisons étaient saturées » only when the flows or the exports show it;
 - the opposite, France decoupled and far cheaper or dearer than all its neighbours, is an event too;
 - quarter-hours above 500 €/MWh or at zero and below: give their number and hours when they are unusual.
+- explain every event with articles, or say none does (the owner, 4 Dec. 2026: « il faut trouver des articles qui
+  expliquent ou au moins le dire »): look in `data/news.json` and on the web for articles on that event; put the ones
+  that explain it in `links` (« À lire ») and add their outlet or search to the watch when it was missing. When no
+  article explains the mechanism the figures show, write it in the text: « Aucun article n'explique encore ce mécanisme »,
+  with what the press says instead (4 Dec. 2026: Montel and Bloomberg gave wind and cold, not France taking the German
+  price). The explanation also goes on the site's copy (`daily`), as its own topic right after the record.
 
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks
@@ -257,6 +263,11 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
   `what` (« À retenir »): a short description of the article, 1 to 2 sentences, what happens, who, how much, when; no
   analysis, no opinion, no « impact » line (the owner, 25 Nov. 2026). Use only the title and the public summary of
   news.json: never the text of a paid article.
+  Never the title again (the owner, 4 Dec. 2026: « À retenir ne peut pas redire le titre sinon il sert à rien »): the
+  reader sees the title just above, so `what` gives at least one fact the title does not (volume, term, start date,
+  site, amount, lenders, court and date, what the parties ask). Take it from the public summary, else from a web search
+  on the same news (public pages, press releases, trade press); check that the figure is about the same deal and date.
+  When nothing more can be found, choose another article rather than repeat the title.
 
 ## The watch learns every morning (the owner, 27 Nov. 2026)
 Every outlet used on the web for the brief joins the watch the same morning (the owner, 27 Nov. 2026: « si utilisé,
