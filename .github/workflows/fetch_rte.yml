@@ -69,11 +69,13 @@ jobs:
         run: pip install -q openpyxl==3.1.5 pypdf==6.21.2 && python scripts/fetch_eex_residual_mix.py || echo "::warning::EEX residual mix not read"
       - name: Yearly review (Bilan page)
         run: python scripts/build_bilan.py || echo "::warning::bilan not rebuilt"
+      - name: Yearly review of every country (Bilan page, zone chosen at the top)
+        run: python scripts/build_bilan_zones.py || echo "::warning::country reviews not rebuilt"
       - name: Commit and push
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/history/bilan.json data/residual_mix.json data/m0.json data/history/rte data/history/fr_capture.json data/history/fr_hourly data/history/penetration_curve.json data/cre_m0.json data/history/cr_production.json data/cre_tenders.json data/cspe.json
+          git add data/history/bilan.json data/history/bilan_zones.json data/residual_mix.json data/m0.json data/history/rte data/history/fr_capture.json data/history/fr_hourly data/history/penetration_curve.json data/cre_m0.json data/history/cr_production.json data/cre_tenders.json data/cspe.json
           if git diff --staged --quiet; then echo "No change"; exit 0; fi
           git commit -q -m "data: RTE éCO2mix France and M0 $(date -u '+%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3 4 5; do

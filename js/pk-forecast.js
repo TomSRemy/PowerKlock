@@ -8,7 +8,8 @@
 //     hatched band labelled FORECAST, a dashed "now" line splits it from what
 //     has happened, forecast series are dashed, the card says where the
 //     forecast comes from, when it was published and how far off it usually is
-//   · chart option  plugins.pkFcZone = { from: <index>, now: <index> }
+//   · chart option  plugins.pkFcZone = { from: <index>, now: <index> } (+ label, nowLabel, and nowAt: 'top'
+//     to write the "now" label at the top of the plot area instead of the bottom)
 //   · widgets: fc-48h (chart), fc-tomorrow (key figures)
 // ════════════════════════════════════════════════════════════════════
 (function () {
@@ -117,9 +118,17 @@
         const x = ch.scales.x.getPixelForValue(o.now);
         g.strokeStyle = 'rgba(184,201,217,.7)'; g.setLineDash([3, 3]); g.lineWidth = 1;
         g.beginPath(); g.moveTo(x, a.top); g.lineTo(x, a.bottom); g.stroke();
-        g.setLineDash([]); g.fillStyle = 'rgba(184,201,217,.9)';
+        g.setLineDash([]);
         const nl = window.PKI18n && PKI18n.tr ? PKI18n.tr(o.nowLabel || 'now') : (o.nowLabel || 'now'), tw = g.measureText(nl).width;
-        g.fillText(nl, x - tw - 4, a.bottom - 4);
+        // the label stays inside the plot area: left of the line when it fits there, else right of it (never over the
+        // value axis). nowAt 'top' (charts whose values sit on the time axis, e.g. rain): at the top, on a dark ground,
+        // under the FORECAST chip when it goes right of the line
+        const left = x - tw - 4 >= a.left + 2, lx = left ? x - tw - 4 : x + 4;
+        if (o.nowAt === 'top') {
+          const ly = a.top + (left ? 13 : 31);
+          g.globalAlpha = 0.85; g.fillStyle = css('--bg2') || '#0f1419'; g.fillRect(lx - 3, ly - 10, tw + 6, 14); g.globalAlpha = 1;
+          g.fillStyle = css('--text2') || '#B8C9D9'; g.fillText(nl, lx, ly);
+        } else { g.fillStyle = 'rgba(184,201,217,.9)'; g.fillText(nl, lx, a.bottom - 4); }
       }
       g.restore();
     },

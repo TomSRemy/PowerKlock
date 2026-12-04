@@ -144,6 +144,14 @@
       W('neg-crosszone', 6, 5, { view: 'year', win: '1Y' }), W('cap-compare', 6, 5),
       W('da-intraday', 12, 5),
     ] },
+    // The former page Power system › France system (owner, 1 Dec. 2026): every chart lives on a page of the site, the board
+    // gathers them as one dashboard of the French system (RTE éCO2mix, 15 minutes)
+    { id: 'fr-system', name: 'France system', desc: 'The French power system from RTE éCO2mix: production by source today, CO₂ intensity, exchanges by border, pumped storage and batteries, this year against previous years and monthly production.', items: [
+      W('fr-sys-prod', 12, 6),
+      W('fr-sys-co2', 6, 5), W('fr-sys-exch', 6, 5),
+      W('fr-sys-flex', 6, 5), W('fr-sys-envelope', 6, 5),
+      W('fr-sys-monthly', 12, 5),
+    ] },
     { id: 'mu', name: 'Market update · CATE presentation', desc: 'The market update in the order of the internal presentation, opened by a market introduction (key prices, what moved and why, the next 30 days); then renewables outlook vs normal, nuclear, gas storage, temperature and demand, news, forwards and spot.', items: [
       S('0 · Market introduction'),
       W('today-tiles', 12, 3),
@@ -266,14 +274,14 @@
 
   // Built-in boards: added once to every user's dashboards (then theirs to
   // rename, edit or delete — a deleted one does not come back).
-  const BUILTIN = [{ key: 'mu', name: 'Market update', tpl: 'mu' }];
+  const BUILTIN = [{ key: 'mu', name: 'Market update', tpl: 'mu' }, { key: 'frsys', name: 'France system', tpl: 'fr-system' }];
   function seed() {
     if (!state || !Array.isArray(state.boards)) return false;
     state.seeded = state.seeded || {};
     let added = false;
     BUILTIN.forEach(b => {
       if (state.seeded[b.key]) return;
-      if (!state.boards.some(x => x.name === b.name)) state.boards.push({ id: uid(), name: b.name, items: fromTemplate(b.tpl) });
+      if (!state.boards.some(x => x.name === b.name)) state.boards.push({ id: uid(), name: b.name, desc: (TEMPLATES.find(t => t.id === b.tpl) || {}).desc || '', items: fromTemplate(b.tpl) });   // the template's sentence (translated), not the English auto one
       state.seeded[b.key] = true; added = true;
     });
     return added;

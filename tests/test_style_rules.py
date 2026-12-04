@@ -34,6 +34,8 @@ if var('down') != '#ed6965' or var('up') != '#14d3a9':
 if '<script src="js/kpi-tone.js"></script>' not in read('index.html'):
     errors.append('index.html: js/kpi-tone.js must be loaded on every page')
 # no page colours by a "favourable direction" any more
+if re.search(r'\(d > 0\) === upBad', read('js/bilan.js')):
+    errors.append('js/bilan.js: the review colours a change by its favourable direction (rule C: red rises, green falls)')
 for f in ['STYLEGUIDE.md', 'index.html']:
     if re.search(r'sens favorable du chiffre|favourable direction', read(f), re.I):
         errors.append(f'{f}: still describes the old « favourable direction » colouring')
@@ -55,11 +57,8 @@ for f in ['js/beta.js', 'js/beta-shell.js', 'js/beta-entry.js', 'js/beta-home.js
             if label not in fr and label not in ('All',):
                 errors.append(f'{f}: view label « {label} » has no French in assets/i18n_fr.json')
 
-# 4. Every chart card names its source (CLAUDE.md, Data). The cards listed here get theirs from the widget at draw
-# time or are still to fix; a new card without a source fails.
-KNOWN_NO_SOURCE = {'pp-park-years', 'pp-xc', 'pp-hc', 'cf-accday', 'cn-xc', 'cn-hc', 'mrn-drv', 'mrn-wxt', 'mrn-fload',
-                   'mrn-nucy', 'mrn-fremit', 'mrn-wxw', 'mrn-wxs', 'mrn-hyd', 'mrn-wxp', 'mrn-gsy', 'mrn-cr', 'mrn-creg',
-                   'mrn-crw'}
+# 4. Every chart card names its source (CLAUDE.md, Data): a badge in its head or a note under it. A card without one fails.
+KNOWN_NO_SOURCE = set()
 html = read('index.html')
 starts = [m.start() for m in re.finditer(r'<div class="chart-container', html)]
 for k, a in enumerate(starts):

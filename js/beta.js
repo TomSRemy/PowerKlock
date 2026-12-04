@@ -123,7 +123,7 @@
     [bar, read, subL, tiles,
       sec('pkb-os-da', 'da', 'Day-ahead', 'markets/spot', T('Toute la page Day-ahead', 'The whole Day-ahead page'), [snapL, kpi, intraL, intra, heatCol, anomL, anom].filter(Boolean)),
       sec('pkb-os-neg', 'neg', T('Prix négatifs', 'Negative prices'), 'markets/spot/negative', T('Toute la page Prix négatifs', 'The whole Negative prices page'), [negBox]),
-      sec('pkb-os-fwd', 'fwd', T('Terme', 'Forwards'), 'markets/forwards', T('Toute la page Électricité forwards', 'The whole Power forwards page'), [fwdCol].filter(Boolean)),
+      sec('pkb-os-fwd', 'fwd', 'Forwards', 'markets/forwards', T('Toute la page Forwards', 'The whole Forwards page'), [fwdCol].filter(Boolean)),
       sec('pkb-os-cor', null, T('Ce qui bouge avec le prix à terme', 'What moves with the forward price'), 'tools/compare', T('Comparateur', 'Comparator'), [ctxBox]), fuels,
     ].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
@@ -389,7 +389,7 @@
       tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
         [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
         cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
-        chart2(cal30, cd, dm, nf, null, 2), 'EEX · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Électricité forwards', 'Open Power forwards'));
+        chart2(cal30, cd, dm, nf, null, 2), 'EEX · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Forwards', 'Open Forwards'));
     // tomorrow's price has just come in: the tile says so for a moment
     if (live && tm && !had) { const t = document.getElementById('pkb-et-da'); if (t) t.classList.add('pkb-flash'); }
   }
@@ -519,6 +519,41 @@
     new MutationObserver(() => { clearTimeout(draw.t); draw.t = setTimeout(draw, 200); }).observe(strip, { childList: true, subtree: true, characterData: true });
     new MutationObserver(() => { clearTimeout(draw.t); draw.t = setTimeout(draw, 200); }).observe(tb, { childList: true });
     draw();
+  })();
+
+  // ── Mix de production › France en détail · RTE (owner, 1 Dec. 2026): the former France system page became a dashboard; its
+  // two charts found nowhere else (production every 15 minutes with consumption and its D-1 forecast, pumped storage and
+  // batteries) live here, shown when France (or Europe) is chosen at the top: only RTE publishes this detail ──
+  (function frDetail() {
+    const after = $('hs-gmdcz'); if (!after || !window.PKW || !PKW.get('fr-sys-prod')) return;
+    const sec = document.createElement('div'); sec.className = 'hist-section hist-section-strong'; sec.id = 'hs-gm-frdetail';
+    const card = (cid, title, sub, h) => '<div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">' + title + '</div><div class="fuel-card-sub" id="' + cid + '-sub">' + sub + '</div></div><span class="source-badge">RTE éCO2mix</span></div><div style="position:relative;height:' + h + 'px"><canvas id="' + cid + '" style="width:100%;height:' + h + 'px"></canvas></div></div>';
+    sec.innerHTML = '<div class="hist-section-header open" onclick="toggleStrongSection(\'hs-gm-frdetail\')"><div class="hist-section-title">' + T('France en détail', 'France in detail') +
+      '<span class="pkb-sec-note">' + T('RTE · tous les quarts d’heure', 'RTE · every quarter-hour') + '</span></div><svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>' +
+      '<div class="hist-section-body open" id="hs-body-gm-frdetail">' + card('gm-fr-prod', T('Production par source et consommation · aujourd’hui', 'Production by source and consumption · today'), T('GW, pas de 15 minutes, consommation prévue la veille en pointillé', 'GW, 15-minute steps, consumption forecast the day before dashed'), 360) +
+      '<div class="fuel-grid-2" style="margin-top:14px">' + card('gm-fr-flex', T('STEP et batteries', 'Pumped storage and batteries'), T('GW, pompage et charge sous zéro', 'GW, pumping and charging below zero'), 300) +
+      card('gm-fr-env', T('Cette année face aux précédentes', 'This year against previous years'), T('Moyennes hebdomadaires', 'Weekly averages'), 300) + '</div></div>';
+    after.after(sec);
+    let done = false;
+    const sub = id => r => { const e = $(id + '-sub'); if (e && r && r.sub) e.textContent = r.sub; };
+    // the chart falls back to an earlier day while today has no RTE data yet: the title then names that day
+    const dayTitle = r => {
+      const e = $('gm-fr-prod-sub'), t = e && e.previousElementSibling; if (!t || !r || !r.day) return;
+      if (r.day === new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })) return;
+      t.textContent = T('Production par source et consommation · ', 'Production by source and consumption · ') + new Date(r.day + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    };
+    const show = () => {
+      // the zone kept by js/scope.js (the hidden select is synced to it only after load, without a change event)
+      const v = window.PKScope && PKScope.get ? PKScope.get() : ($('pk-zone') || {}).value, fr = !v || v === 'all' || v.toUpperCase() === 'FR';
+      sec.hidden = !fr;
+      if (fr && !done && sec.offsetParent) { done = true;
+        PKW.draw('fr-sys-prod', 'gm-fr-prod', {}).then(r => { sub('gm-fr-prod')(r); dayTitle(r); });
+        PKW.draw('fr-sys-flex', 'gm-fr-flex', {}).then(sub('gm-fr-flex'));
+        PKW.draw('fr-sys-envelope', 'gm-fr-env', { series: 'nuclear' }).then(sub('gm-fr-env')); }
+    };
+    document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(show, 50); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) show(); }, { rootMargin: '300px' }).observe(sec);
+    window.addEventListener('hashchange', () => setTimeout(show, 300)); setTimeout(show, 800);
   })();
 
   // ── The zone chosen at the top reaches the pages' own country selectors (owner, notes 212 and 1 Dec. 2026: the filter at the

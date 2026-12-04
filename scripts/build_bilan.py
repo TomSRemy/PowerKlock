@@ -16,6 +16,8 @@ import os
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from build_bilan_zones import high_hours
+
 H = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'history')
 SRC = {'nuclear': 'nuclearAvg', 'hydro': 'hydroAvg', 'wind': 'windAvg', 'solar': 'solarAvg', 'bio': 'bioAvg', 'gas': 'gasAvg', 'coal': 'coalAvg', 'oil': 'oilAvg'}
 FOSSIL = ('gas', 'coal', 'oil')
@@ -26,6 +28,8 @@ def main():
     rows = json.load(open(os.path.join(H, 'rte', 'fr_daily.json')))['rows']
     summ = json.load(open(os.path.join(H, 'summary.json')))['zones'].get('FR', [])
     px = {r['d']: r for r in summ if r.get('avg') is not None}
+    # hours above 100 €/MWh counted on the published steps (summary.json's highH is not written by the daily job)
+    hi = high_hours(['FR'], '2015')['FR']
     last = max(r['d'] for r in rows)
     today = datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
     last = min(last, today)
@@ -64,7 +68,7 @@ def main():
                'co2_mt': r1(co2_t / 1e6, 2), 'pumped_storage_twh': r1(ps, 2), 'production_ex_ps': r1(prod_x), 'mix_ex_ps': mix_eex_way, 'co2_g_kwh': r1(co2_t / (prod * 1e6) * 1e3) if prod else None}
         if p:
             mx = max(p, key=lambda r: r['avg'])
-            out['spot'] = {'avg': r1(sum(r['avg'] for r in p) / len(p), 2), 'neg_h': r1(sum(r.get('negH') or 0 for r in p), 0), 'high_h': r1(sum(r.get('highH') or 0 for r in p), 0),
+            out['spot'] = {'avg': r1(sum(r['avg'] for r in p) / len(p), 2), 'neg_h': r1(sum(r.get('negH') or 0 for r in p), 0), 'high_h': r1(sum(hi.get(r['d']) or 0 for r in p), 0),
                            'max_day': mx['d'], 'max_day_avg': r1(mx['avg'], 2), 'days': len(p)}
         return out
 
