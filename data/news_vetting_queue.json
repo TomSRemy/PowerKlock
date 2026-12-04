@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T17:41:00+00:00",
+ "updated": "2026-12-04T18:40:56+00:00",
  "outlets": [
   {
    "outlet": "21News",
@@ -10,6 +10,12 @@
   {
    "outlet": "agra.fr",
    "site": "agra.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Aju Press",
+   "site": "ajupress.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -32,8 +38,20 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "DW.com",
+   "site": "dw.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Earth.com",
    "site": "earth.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Energies Media",
+   "site": "energiesmedia.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -80,6 +98,12 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Le Grand Continent",
+   "site": "legrandcontinent.eu",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Medialot",
    "site": "medialot.fr",
    "n": 1,
@@ -104,8 +128,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
+   "outlet": "Solarbytes",
+   "site": "solarbytes.info",
    "n": 1,
    "first_seen": "2026-12-04"
   },
