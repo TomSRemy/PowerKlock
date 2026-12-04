@@ -21,7 +21,7 @@ else
 fi
 # `|| exit 1`: set -e does not stop on a failure inside an && list (only on its last command), so a failing
 # calculation test let this script end with "safe to push" (seen 3 Dec. 2026)
-echo "▸ Calculations";       { python3 tests/test_calculations.py | grep FAIL || true; } && python3 tests/test_calculations.py >/dev/null && python3 tests/test_prices_dst.py >/dev/null && python3 tests/test_bess_optim.py >/dev/null && python3 tests/test_scheduler.py | tail -1 && python3 tests/test_news_sources.py | tail -1 || exit 1
+echo "▸ Calculations";       { python3 tests/test_calculations.py | grep FAIL || true; } && python3 tests/test_calculations.py >/dev/null && python3 tests/test_prices_dst.py >/dev/null && python3 tests/test_bess_optim.py >/dev/null && python3 tests/test_scheduler.py | tail -1 && python3 tests/test_news_sources.py | tail -1 && python3 tests/test_news_repeats.py | tail -1 || exit 1
 if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^(data/|docs/discussion/)'; then echo "data or discussion only: browser tests skipped"; exit 0; fi
 echo "▸ Site logic";         python3 tests/test_site_logic.py | tail -1 && python3 tests/test_ppa_frozen.py | tail -1 && python3 tests/test_style_rules.py | tail -1 || exit 1
 echo "▸ Same figures everywhere, page weight"; python3 tests/test_consistency.py | tail -1
