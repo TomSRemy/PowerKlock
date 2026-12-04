@@ -24,15 +24,29 @@ const WX = { var: 'temp', cache: new Map() };
 
 function _wxCoords(cc) { const c = WX_CITIES[cc]; return 'latitude=' + c.map(x => x[1]).join(',') + '&longitude=' + c.map(x => x[2]).join(','); }
 function _wxGet(url) {
-  // a timeout: Open-Meteo rate-limited or slow should fail fast (noDataMsg), not hang the page
-  if (!WX.cache.has(url)) WX.cache.set(url, fetch(url, { signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null).then(j => j == null ? null : (Array.isArray(j) ? j : [j])).catch(() => null));
+  // a timeout: Open-Meteo rate-limited or slow should fail fast (noDataMsg), not hang the page; a failed call is not
+  // kept, so the next draw (another variable, the country menu) asks again
+  if (!WX.cache.has(url)) WX.cache.set(url, fetch(url, { signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null).then(j => j == null ? null : (Array.isArray(j) ? j : [j])).catch(() => null)
+    .then(j => { if (j == null) WX.cache.delete(url); return j; }));
   return WX.cache.get(url);
 }
+// Open-Meteo's answer, checked: the list of places when every one has its series, false when it answered without
+// them (an error object, empty lists: "returns nothing"), null when it did not answer (429 rate limit, network)
+const _wxHas = (res, k) => Array.isArray(res) && res.length > 0 && res.every(r => r && r[k] && Array.isArray(r[k].time) && r[k].time.length > 0);
+function _wxChecked(url, keys) {
+  return _wxGet(url).then(res => { if (res == null) return null; if (keys.every(k => _wxHas(res, k))) return res; WX.cache.delete(url); return false; });
+}
+// a card without its chart says why, inside its frame (STYLEGUIDE § 3, Vide): no answer, or an answer without data
+function _wxNoData(cid, res) {
+  if (typeof noDataMsg !== 'function' || !document.getElementById(cid)) return;
+  if (res === false) noDataMsg(cid, 'Open-Meteo sent no data', 'Empty answer; retry later.');
+  else noDataMsg(cid, 'Open-Meteo did not respond', 'Rate limit or network; retry later.');
+}
 function _wxForecast(cc, pastDays) {
-  return _wxGet('https://api.open-meteo.com/v1/forecast?' + _wxCoords(cc) +
+  return _wxChecked('https://api.open-meteo.com/v1/forecast?' + _wxCoords(cc) +
     '&hourly=temperature_2m,wind_speed_100m,shortwave_radiation,precipitation' +
     '&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,shortwave_radiation_sum' +
-    '&past_days=' + pastDays + '&forecast_days=14&timezone=Europe%2FParis&wind_speed_unit=ms');
+    '&past_days=' + pastDays + '&forecast_days=14&timezone=Europe%2FParis&wind_speed_unit=ms', ['hourly', 'daily']);
 }
 // 10-year archive = heavy request for Open-Meteo's quota: keep one copy per
 // country per day in localStorage (best effort, page works without it).
@@ -42,8 +56,8 @@ async function _wxArchive(cc) {
     const c = JSON.parse(localStorage.getItem(key) || 'null');
     if (c && c.end === end && Array.isArray(c.data)) return c.data;
   } catch (_) {}
-  const data = await _wxGet('https://archive-api.open-meteo.com/v1/archive?' + _wxCoords(cc) +
-    '&start_date=2016-01-01&end_date=' + end + '&daily=temperature_2m_mean&timezone=Europe%2FParis');
+  const data = await _wxChecked('https://archive-api.open-meteo.com/v1/archive?' + _wxCoords(cc) +
+    '&start_date=2016-01-01&end_date=' + end + '&daily=temperature_2m_mean&timezone=Europe%2FParis', ['daily']);
   if (data) {
     try {
       const slim = data.map(r => ({ daily: { time: r.daily.time, temperature_2m_mean: r.daily.temperature_2m_mean } }));
@@ -77,7 +91,17 @@ function setWxVar(v, btn) {
 async function loadWeather() {
   const cc = (document.getElementById('wx-country') || {}).value || 'FR';
   const res = await _wxForecast(cc, 7);
-  if (!res) { document.getElementById('wx-kpis').innerHTML = '<div class="fuel-note">Open-Meteo unavailable.</div>'; return; }
+  // the card title follows the variable and country chosen, chart or not
+  document.getElementById('wx-forecast-canvas-title').textContent = WX_VARS[WX.var].label + ' · ' + WX_NAMES[cc];
+  if (!res) {
+    document.getElementById('wx-kpis').innerHTML = '<div class="fuel-note">Open-Meteo unavailable.</div>';
+    // the chart card and the city table say why they are empty, never a blank frame or a spinner that never ends
+    _wxNoData('wx-forecast-canvas', res);
+    const tb = document.getElementById('wx-city-tbody');
+    if (tb) tb.innerHTML = '<tr><td colspan="9" style="text-align:left;color:var(--text3);white-space:normal">' +
+      (res === false ? 'Open-Meteo sent no data for these cities. Change country or reload to retry.' : 'Open-Meteo did not respond (rate limit or network). Change country or reload to retry.') + '</td></tr>';
+    return;
+  }
   const cities = WX_CITIES[cc], today = pkTodayISO();
   const H = res[0].hourly.time, D = res[0].daily.time;
   const nowKey = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).slice(0, 13).replace(' ', 'T') + ':00';
@@ -102,7 +126,6 @@ async function loadWeather() {
     _fuelKpi('Heating demand 14 d', Math.round(dMean.slice(di, di + 14).reduce((s, t) => s + (_hdd(t) || 0), 0)), 'HDD', 'today + 13 days, base 18 °C');
 
   PKW.draw('wx-forecast', 'wx-forecast-canvas', { cc, v: WX.var });
-  document.getElementById('wx-forecast-canvas-title').textContent = WX_VARS[WX.var].label + ' · ' + WX_NAMES[cc];
 
   // City table (today)
   const totW = cities.reduce((s, c) => s + c[3], 0);
@@ -140,7 +163,7 @@ _wxReg({
   defaults: { cc: 'FR', v: 'temp' },
   async draw(cid, p) {
     const res = await _wxForecast(p.cc, 7);
-    if (!res) { noDataMsg(cid, 'Open-Meteo unavailable', ''); return null; }
+    if (!res) { _wxNoData(cid, res); return null; }
     const V = WX_VARS[p.v] || WX_VARS.temp, cities = WX_CITIES[p.cc], H = res[0].hourly.time;
     const nowKey = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).slice(0, 13).replace(' ', 'T') + ':00';
     const nowI = Math.max(0, H.indexOf(nowKey));
@@ -166,7 +189,8 @@ const _wxSeriesCache = new Map();
 function _wxSeries(cc) {
   if (!_wxSeriesCache.has(cc)) _wxSeriesCache.set(cc, (async () => {
     const [fc, ar] = await Promise.all([_wxForecast(cc, 92), _wxArchive(cc)]);
-    if (!fc || !ar) { WX.cache.clear(); _wxSeriesCache.delete(cc); return null; }   // allow a retry
+    // allow a retry (failed calls are not cached); null = no answer, false = an answer without data (as _wxChecked)
+    if (!fc || !ar) { _wxSeriesCache.delete(cc); return fc === null || ar === null ? null : false; }
     const today = pkTodayISO();
     // Archive (≤ today−6) then forecast API (92 d back + 14 ahead)
     const T = new Map();
@@ -198,7 +222,7 @@ _wxReg({
   params: [WX_CC_PARAM, HDD_BACK_PARAM], defaults: { cc: 'FR', back: '60' },
   async draw(cid, p) {
     const S = await _wxSeries(p.cc);
-    if (!S) { noDataMsg(cid, 'Open-Meteo did not respond', 'Rate limit or network; retry later.'); return null; }
+    if (!S) { _wxNoData(cid, S); return null; }
     const today = S.today, series = [];
     for (let d = _renAdd(today, -(+p.back || 60)); d <= S.lastFc; d = _renAdd(d, 1)) series.push(S.day(d));
     const nowIdx = series.findIndex(x => x.d === today);
@@ -217,7 +241,7 @@ _wxReg({
   params: [WX_CC_PARAM], defaults: { cc: 'FR' },
   async draw(cid, p) {
     const S = await _wxSeries(p.cc);
-    if (!S) { noDataMsg(cid, 'Open-Meteo did not respond', 'Rate limit or network; retry later.'); return null; }
+    if (!S) { _wxNoData(cid, S); return null; }
     const { curCum, prevCum, normCum, sStart, today } = S;
     _fuelChart(cid, { type: 'line', data: { labels: curCum.map(x => x.d.slice(8, 10) + '/' + x.d.slice(5, 7)), datasets: [
       _fuelLineDs('Season ' + sStart.slice(0, 4) + '/' + String(+sStart.slice(0, 4) + 1).slice(2), curCum.map(x => x.d <= today ? +x.c.toFixed(1) : null), '#7FC8F8', { borderWidth: 2 }),
@@ -235,9 +259,12 @@ async function renderHDD() {
   if (!kp.innerHTML.trim()) kp.innerHTML = '<div class="fuel-note" style="grid-column:1/-1"><span class="spinner"></span> Loading weather history and 2016–2025 normals…</div>';
   const S = await _wxSeries(cc);
   if (!S) {
-    kp.innerHTML = '<div class="fuel-note" style="grid-column:1/-1">Open-Meteo did not respond (rate limit or network). Change country or reload to retry.</div>';
-    // the weekly chart says why it is empty instead of showing a blank card
-    if (document.getElementById('hdd-weekly') && typeof noDataMsg === 'function') noDataMsg('hdd-weekly', 'Open-Meteo did not respond', 'Rate limit or network; retry later.');
+    const why = S === false ? 'Open-Meteo sent no data for these cities. Change country or reload to retry.' : 'Open-Meteo did not respond (rate limit or network). Change country or reload to retry.';
+    kp.innerHTML = '<div class="fuel-note" style="grid-column:1/-1">' + why + '</div>';
+    // every chart of the page says why it is empty instead of showing a blank card, and the weekly table too
+    ['hdd-canvas', 'hdd-cum', 'hdd-weekly'].forEach(id => _wxNoData(id, S));
+    const tb = document.getElementById('hdd-tbody');
+    if (tb) tb.innerHTML = '<tr><td colspan="7" style="text-align:left;color:var(--text3);white-space:normal">' + why + '</td></tr>';
     return;
   }
   const { today, T, day, series, curCum, prevCum, normCum } = S;

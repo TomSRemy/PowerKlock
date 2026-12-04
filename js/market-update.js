@@ -81,8 +81,9 @@ _muReg({
     const obs = sl(s.actual); let fi = -1; obs.forEach((v, i) => { if (v != null) fi = i; });
     const from = window.PKF ? Math.max(fi + 1, ti >= 0 ? ti : 0) : -1;
     _fuelChart(cid, { type: 'line', data: { labels: days.map(_muDay), datasets: ds }, plugins: window.PKF ? [] : [_muTodayPlugin(ti)],
-      options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0 } }), y: _fuelAxis(s.unit) },
-        plugins: { legend: _muLegend(), pkFcZone: { from: from, now: ti, nowLabel: 'today', label: 'FORECAST · ensemble' } } }) }, 'outlook-' + cc + '-' + p.series);
+      options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0, autoSkipPadding: 14 } }), y: _fuelAxis(s.unit) },
+        // « today » at the top of the plot: rain and solar sit on the time axis, where the label crossed them and the axes
+        plugins: { legend: _muLegend(), pkFcZone: { from: from, now: ti, nowLabel: 'today', nowAt: 'top', label: 'FORECAST · ensemble' } } }) }, 'outlook-' + cc + '-' + p.series);
     const fut = days.map((d, i) => d > _muToday() ? i : -1).filter(i => i >= 0);
     const fm = _muMean(fut.map(i => sl(s.mean)[i])), nm = _muMean(fut.map(i => sl(s.normal)[i]));
     const dev = fm != null && nm ? (p.series === 'temp' ? (fm - nm).toFixed(1) + ' °C' : ((fm / nm - 1) * 100).toFixed(0) + ' %') : '';
@@ -137,7 +138,19 @@ _muReg({
       { label: String(y - 1), data: byYear[y - 1] || [], borderColor: '#7FC8F8', borderWidth: 1.5, pointRadius: 0, fill: false, spanGaps: true },
       { label: String(y), data: byYear[y] || [], borderColor: '#14D3A9', borderWidth: 2.6, pointRadius: 0, fill: false, spanGaps: true },
     ];
-    _fuelChart(cid, { type: 'line', data: { labels: lbl, datasets: ds }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: (v, i) => lbl[i] },
+    // month names at the 1st of each month; one in two (or three) when the 13 do not fit side by side with room
+    // between them (a card of a third of the screen, a phone): every month keeps its grid line
+    const monthTick = function (v, i) {
+      if (!lbl[i]) return '';
+      if (i === 0) {
+        const g = this.ctx, f = window.Chart && Chart.helpers && Chart.helpers.toFont ? Chart.helpers.toFont(this.options.ticks.font).string : '10px monospace';
+        g.save(); g.font = f; const w = Math.max(..._muMon().map(m => g.measureText(m).width)) + 10; g.restore();
+        const per = (this.width || this.maxWidth || 600) / 12.2;
+        this._pkMonStep = per >= w ? 1 : 2 * per >= w ? 2 : 3;
+      }
+      return new Date(Date.UTC(2001, 0, 1 + i)).getUTCMonth() % (this._pkMonStep || 1) ? '' : lbl[i];
+    };
+    _fuelChart(cid, { type: 'line', data: { labels: lbl, datasets: ds }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: monthTick },
         grid: { color: c => lbl[c.index] ? 'rgba(26,45,63,.5)' : 'transparent', drawTicks: false } }), y: _fuelAxis('% full', { min: 0, max: 100 }) },
       plugins: { legend: _muLegend() } }) }, 'gas-storage-years');
     const last = pts[pts.length - 1], ly = pts.filter(([d]) => d.startsWith(String(y - 1)) && d.slice(5) <= last[0].slice(5)).slice(-1)[0];

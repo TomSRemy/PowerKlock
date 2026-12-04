@@ -24,6 +24,15 @@ html.pk-beta #pk-search-btn { display: none; }
   .pkb-search span { display: none; }
   .pkb-search { width: 34px; flex: 0 0 34px; padding: 0; justify-content: center; }
 }
+/* a phone: the account button was cut at the right edge (390 px); tighter gaps and the data status dot left to Data › Data status */
+@media (max-width: 480px) {
+  html.pk-beta .topbar { gap: 5px; }
+  html.pk-beta .topbar-right { gap: 3px; }
+  html.pk-beta .pkb-search { margin-left: 0; }
+  html.pk-beta .topbar-right .pk-status-badge { display: none; }
+  html.pk-beta .topbar-right > * { flex: none; }
+  html.pk-beta #pk-account-btn { white-space: nowrap; max-width: none; padding: 2px 5px; }
+}
 
 /* ── menu: a rail of sections, then the pages of the section ── */
 html.pk-beta .sidebar.pkb-nav { display: grid; grid-template-columns: var(--pkb-rail) minmax(0, 1fr); overflow: hidden; padding: 0; }

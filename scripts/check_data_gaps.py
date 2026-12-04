@@ -24,7 +24,9 @@ Repairs: prices and generation are fetched again by scripts/heal_price_gaps.py a
 slots of the data fetch; the others are flagged here until their job brings them back.
 
 Out  data/data_gaps.json  {"updated", "open": [...], "resolved": [...last 30 days]}
-     issue = {id, dataset, what, since (first seen), lastSeen, repair}
+     issue = {id, dataset, what, repair, what_fr, repair_fr, since (first seen), lastSeen}
+     what and repair are in English; what_fr and repair_fr say the same in French for the French Data status page
+     (js/status.js), with French dates and numbers (2 déc. 2026, 85,4 €/MWh)
 """
 import json, os
 from datetime import date, datetime, timedelta, timezone
@@ -34,6 +36,58 @@ OUT = os.path.join(ROOT, 'data', 'data_gaps.json')
 KEY = ['FR', 'DE_LU', 'BE', 'NL', 'ES', 'PT', 'IT_NORD', 'CH', 'AT']
 NOW = datetime.now(timezone.utc)
 TODAY = NOW.date()
+
+# ── the French lines ──
+# each repair in French (tests/test_calculations.py checks that every repair written below has one)
+REPAIR_FR = {
+    'auto: next fetch': 'auto : prochaine collecte',
+    'auto: retried every 20-30 min, then the history repair': 'auto : nouvel essai toutes les 20 à 30 min, puis réparation de l’historique',
+    'auto: the next day’s finalisation': 'auto : finalisation le lendemain',
+    'flagged: RTE job (3 runs a day)': 'signalé : tâche RTE (3 passages par jour)',
+    'flagged: market job': 'signalé : tâche des marchés',
+    'flagged: market job (daily)': 'signalé : tâche des marchés (quotidienne)',
+    'flagged: not refetched (source keeps its history)': 'signalé : pas relu (la source garde son historique)',
+    'flagged: warehouse sync job (after each data fetch)': 'signalé : synchronisation de l’entrepôt (après chaque collecte)',
+    'flagged: RTE job (ODRÉ monthly)': 'signalé : tâche RTE (ODRÉ, mensuel)',
+    'flagged: holes job, once a day': 'signalé : tâche des trous dans les données, une fois par jour',
+    'auto: next daily check': 'auto : prochain contrôle quotidien',
+    'auto: asked again to ENTSO-E': 'auto : redemandé à ENTSO-E',
+    'older than 30 days: run the repair_prices workflow for this zone': 'plus de 30 jours : lancer la réparation repair_prices pour cette zone',
+    'auto: RTE month fetched again': 'auto : mois RTE relu',
+    'flagged: market job, next run': 'signalé : tâche des marchés, prochain passage',
+    'flagged: check the PowerKlock feed': 'signalé : vérifier le flux PowerKlock',
+    'flagged: split or compact the file': 'signalé : découper ou compacter le fichier',
+    'flagged: move history to R2': 'signalé : déplacer l’historique vers R2',
+    'flagged: clean old files': 'signalé : supprimer les anciens fichiers',
+    'auto: the daily job refetches 14 days': 'auto : la tâche quotidienne relit 14 jours',
+}
+FIELD_FR = {'nuclear': 'nucléaire', 'wind': 'éolien', 'solar': 'solaire', 'hydro': 'hydraulique', 'gas': 'gaz', 'load': 'consommation'}
+MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+MOIS_LONG = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+
+
+def fr_day(d):
+    """a day the French way: 2 déc. 2026 (the ISO date stays in the ids and the English line); text that is not a date stays as it is"""
+    try:
+        d = d if isinstance(d, date) else date.fromisoformat(str(d)[:10])
+    except ValueError:
+        return str(d)
+    return f'{d.day} {MOIS[d.month - 1]} {d.year}'
+
+
+def fr_month(ym):
+    """a month the French way: 2026-10 → octobre 2026"""
+    y, m = str(ym)[:7].split('-')
+    return f'{MOIS_LONG[int(m) - 1]} {y}'
+
+
+def fr_num(v):
+    """a number the French way: 1 234,5 (narrow no-break space between thousands, decimal comma); – when there is none"""
+    if v is None:
+        return '–'
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return format(v, ',').replace(',', ' ').replace('.', ',')
+    return str(v).replace('.', ',')
 
 
 def load(rel):
@@ -81,19 +135,22 @@ def _check_daily_files(add):
         j = load(f'data/history/daily/{d.isoformat()}.json')
         if j is None:
             if d >= date(2020, 1, 1):
-                add('prices', d.isoformat(), f'{d.isoformat()}: no day-ahead file', 'auto: next fetch')
+                add('prices', d.isoformat(), f'{d.isoformat()}: no day-ahead file', 'auto: next fetch',
+                    f'{fr_day(d)} : pas de fichier day-ahead')
             continue
         z = j.get('zones') or {}
         miss = [c for c in KEY if not (isinstance(z.get(c), dict) and z[c].get('avg') is not None)]
         if miss:
-            add('prices', d.isoformat(), f'{d.isoformat()}: no day-ahead price for {", ".join(miss)}', 'auto: retried every 20-30 min, then the history repair')
+            add('prices', d.isoformat(), f'{d.isoformat()}: no day-ahead price for {", ".join(miss)}', 'auto: retried every 20-30 min, then the history repair',
+                f'{fr_day(d)} : pas de prix day-ahead pour {", ".join(miss)}')
         if (TODAY - d).days in range(1, 61):
             fr = z.get('FR') if isinstance(z.get('FR'), dict) else {}
             nuc = fr.get('nuclear')
             n = sum(1 for v in nuc if v is not None) if isinstance(nuc, list) else 0
             size = len(nuc) if isinstance(nuc, list) and len(nuc) in (24, 96) else 96   # hourly files (Energy-Charts history) hold 24 values
             if n < size * 0.92:
-                add('generation', d.isoformat(), f'{d.isoformat()}: France production by source {n}/{size} {"hours" if size == 24 else "quarter-hours"}', 'auto: the next day’s finalisation')
+                add('generation', d.isoformat(), f'{d.isoformat()}: France production by source {n}/{size} {"hours" if size == 24 else "quarter-hours"}', 'auto: the next day’s finalisation',
+                    f'{fr_day(d)} : production France par source {n}/{size} {"heures" if size == 24 else "quarts d’heure"}')
 
 
 def _check_rte(add):
@@ -105,11 +162,13 @@ def _check_rte(add):
         m = load(f'data/history/rte/{d.strftime("%Y-%m")}.json')
         day = ((m or {}).get('days') or {}).get(d.isoformat())
         if not day:
-            add('rte', d.isoformat(), f'{d.isoformat()}: no RTE éCO2mix day', 'flagged: RTE job (3 runs a day)')
+            add('rte', d.isoformat(), f'{d.isoformat()}: no RTE éCO2mix day', 'flagged: RTE job (3 runs a day)',
+                f'{fr_day(d)} : pas de journée RTE éCO2mix')
         else:
             bad = [f for f in ('nuclear', 'wind', 'solar', 'load') if sum(1 for v in (day.get(f) or []) if v is not None) < 88]
             if bad:
-                add('rte', d.isoformat(), f'{d.isoformat()}: RTE éCO2mix incomplete ({", ".join(bad)})', 'flagged: RTE job (3 runs a day)')
+                add('rte', d.isoformat(), f'{d.isoformat()}: RTE éCO2mix incomplete ({", ".join(bad)})', 'flagged: RTE job (3 runs a day)',
+                    f'{fr_day(d)} : RTE éCO2mix incomplet ({", ".join(FIELD_FR[f] for f in bad)})')
         d += timedelta(days=1)
 
 
@@ -117,17 +176,19 @@ def _check_commodities(add):
     """commodity series: last close and business days missing"""
     # commodities
     cs = (load('data/history/commodities_series.json') or {}).get('series') or {}
-    for k, lab in (('brent', 'Brent'), ('ttf', 'TTF day-ahead'), ('eua', 'EUA'), ('coal', 'API2 coal'), ('agsi', 'EU gas storage')):
+    for k, lab, lab_fr in (('brent', 'Brent', 'Brent'), ('ttf', 'TTF day-ahead', 'TTF day-ahead'), ('eua', 'EUA', 'EUA'), ('coal', 'API2 coal', 'Charbon API2'),
+                           ('agsi', 'EU gas storage', 'Stocks de gaz UE')):
         pts = [p[0] for p in (cs.get(k) or {}).get('points') or []]
         if not pts:
-            add('commodities', k, f'{lab}: no series', 'flagged: market job'); continue
+            add('commodities', k, f'{lab}: no series', 'flagged: market job', f'{lab_fr} : pas de série'); continue
         lastd = date.fromisoformat(pts[-1])
         if bdays_between(lastd, TODAY) > 4:
-            add('commodities', k + ':stale', f'{lab}: last close {pts[-1]}', 'flagged: market job (daily)')
+            add('commodities', k + ':stale', f'{lab}: last close {pts[-1]}', 'flagged: market job (daily)', f'{lab_fr} : dernière clôture le {fr_day(lastd)}')
         recent = [date.fromisoformat(p) for p in pts if p >= (TODAY - timedelta(days=120)).isoformat()]
         for a, b in zip(recent, recent[1:]):
             if bdays_between(a, b) - 1 >= 2:
-                add('commodities', f'{k}:{a.isoformat()}', f'{lab}: {bdays_between(a, b) - 1} business days missing after {a.isoformat()}', 'flagged: not refetched (source keeps its history)')
+                add('commodities', f'{k}:{a.isoformat()}', f'{lab}: {bdays_between(a, b) - 1} business days missing after {a.isoformat()}', 'flagged: not refetched (source keeps its history)',
+                    f'{lab_fr} : {bdays_between(a, b) - 1} jours ouvrés manquants après le {fr_day(a)}')
 
 
 def _check_forwards(add):
@@ -138,9 +199,10 @@ def _check_forwards(add):
         y = sorted(ch)[0]
         lastd = date.fromisoformat(ch[y]['dates'][-1])
         if bdays_between(lastd, TODAY) > 4:
-            add('forwards', 'cal1', f'France Cal {y}: last settlement {lastd.isoformat()}', 'flagged: market job (daily)')
+            add('forwards', 'cal1', f'France Cal {y}: last settlement {lastd.isoformat()}', 'flagged: market job (daily)',
+                f'France Cal {y} : dernière cotation le {fr_day(lastd)}')
     else:
-        add('forwards', 'cal1', 'France calendar forwards: no file', 'flagged: market job (daily)')
+        add('forwards', 'cal1', 'France calendar forwards: no file', 'flagged: market job (daily)', 'Forwards calendaires France : pas de fichier')
 
 
 def _check_drivers(add):
@@ -149,12 +211,14 @@ def _check_drivers(add):
     for k, lab, limit in (('spot', 'spot', None), ('cal', 'forward', 4)):
         w = (j.get(k) or {}).get('w') or []
         if not w:
-            add('drivers', k, f'What drives the price: no {lab} frames', 'flagged: warehouse sync job (after each data fetch)'); continue
+            add('drivers', k, f'What drives the price: no {lab} frames', 'flagged: warehouse sync job (after each data fetch)',
+                f'Ce qui fait le prix : aucune semaine {lab}'); continue
         # the spot's latest days can be provisional frames (forecasts, estimated nuclear): watch the last final one
         lastd = date.fromisoformat((j.get(k) or {}).get('firm') or w[-1]['d'])
         late = bdays_between(lastd, TODAY) > limit if limit else (TODAY - lastd).days > 4
         if late:
-            add('drivers', k + ':stale', f'What drives the price: last {lab} week ends on {lastd.isoformat()}', 'flagged: warehouse sync job (after each data fetch)')
+            add('drivers', k + ':stale', f'What drives the price: last {lab} week ends on {lastd.isoformat()}', 'flagged: warehouse sync job (after each data fetch)',
+                f'Ce qui fait le prix : la dernière semaine {lab} se termine le {fr_day(lastd)}')
 
 
 def _check_cr(add):
@@ -164,7 +228,8 @@ def _check_cr(add):
     m2 = (TODAY.replace(day=1) - timedelta(days=40)).replace(day=1)
     months = {k[:7] for k in cr}
     if cr and m2.strftime('%Y-%m') not in months and TODAY.day > 20:
-        add('cr', m2.strftime('%Y-%m'), f'Parks under complément de rémunération: {m2.strftime("%Y-%m")} not published or not read', 'flagged: RTE job (ODRÉ monthly)')
+        add('cr', m2.strftime('%Y-%m'), f'Parks under complément de rémunération: {m2.strftime("%Y-%m")} not published or not read', 'flagged: RTE job (ODRÉ monthly)',
+            f'Parcs sous complément de rémunération : {fr_month(m2.strftime("%Y-%m"))} non publié ou non lu')
 
 
 def _check_price_second_source(add):
@@ -177,7 +242,8 @@ def _check_price_second_source(add):
     except (KeyError, TypeError, ValueError):
         age = 999
     if age > 48:
-        add('pricecheck', 'stale', f'Second source (Energy-Charts) not consulted for {int(age)} h', 'flagged: holes job, once a day')
+        add('pricecheck', 'stale', f'Second source (Energy-Charts) not consulted for {int(age)} h', 'flagged: holes job, once a day',
+            f'Seconde source (Energy-Charts) non consultée depuis {int(age)} h')
     # a zone repaired after its last comparison: its old differences are not shown, the check is pending
     rl = load('data/history/repair_log.json') or {}
     pending = set()
@@ -185,14 +251,16 @@ def _check_price_second_source(add):
         checked = ((pc.get('zones') or {}).get(z) or {}).get('checked') or pc.get('updated') or ''
         if r.get('days_changed') and rl.get('run', '') > checked:
             pending.add(z)
-            add('pricecheck', f'pending:{z}', f"{z}: history repaired on {rl['run'][:16].replace('T', ' ')}, second-source check not run since", 'auto: next daily check')
+            add('pricecheck', f'pending:{z}', f"{z}: history repaired on {rl['run'][:16].replace('T', ' ')}, second-source check not run since", 'auto: next daily check',
+                f"{z} : historique réparé le {fr_day(rl['run'])} à {rl['run'][11:16]}, contrôle par la seconde source pas relancé depuis")
     for z, info in (pc.get('zones') or {}).items():
         if z in pending:
             continue
         for row in info.get('days') or []:
             recent = (NOW.date() - date.fromisoformat(row['day'])).days <= 30
             add('pricecheck', f"{row['day']}:{z}", f"{row['day']}: {z} day-ahead {row['ours']} €/MWh here, {row['ec']} at Energy-Charts",
-                'auto: asked again to ENTSO-E' if recent else 'older than 30 days: run the repair_prices workflow for this zone')
+                'auto: asked again to ENTSO-E' if recent else 'older than 30 days: run the repair_prices workflow for this zone',
+                f"{fr_day(row['day'])} : day-ahead {z} {fr_num(row['ours'])} €/MWh ici, {fr_num(row['ec'])} chez Energy-Charts")
 
 
 def _check_market_second_sources(add):
@@ -200,20 +268,25 @@ def _check_market_second_sources(add):
     # second sources for France production (RTE vs Energy-Charts), Brent and EUR/USD (FRED): scripts/verify_markets.py
     mc = load('data/history/market_check.json') or {}
     for row in ((mc.get('generation') or {}).get('days') or []):
-        add('gencheck', f"{row['day']}:{row['field']}", f"{row['day']}: France {row['field']} {row['rte']} MW (RTE) vs {row['ec']} MW (Energy-Charts), {row['pct']} %", 'auto: RTE month fetched again')
+        add('gencheck', f"{row['day']}:{row['field']}", f"{row['day']}: France {row['field']} {row['rte']} MW (RTE) vs {row['ec']} MW (Energy-Charts), {row['pct']} %", 'auto: RTE month fetched again',
+            f"{fr_day(row['day'])} : {FIELD_FR.get(row['field'], row['field'])} en France {fr_num(row['rte'])} MW (RTE) contre {fr_num(row['ec'])} MW (Energy-Charts), {fr_num(row['pct'])} %")
     for k, lab in (('brent', 'Brent'), ('eurusd', 'EUR/USD')):
         if (mc.get(k) or {}).get('error'):   # a check that compared nothing is a problem, not a pass
-            add('mktcheck', f'{k}:error', f"{lab}: second source not compared ({mc[k]['error']})", 'flagged: market job, next run')
+            add('mktcheck', f'{k}:error', f"{lab}: second source not compared ({mc[k]['error']})", 'flagged: market job, next run',
+                f"{lab} : seconde source non comparée ({mc[k]['error']})")
         if (mc.get(k) or {}).get('stale_since'):
-            add('mktcheck', f'{k}:stale', f"{lab}: same value every day since {mc[k]['stale_since']} while FRED moves (feed stuck?)", 'flagged: check the PowerKlock feed')
+            add('mktcheck', f'{k}:stale', f"{lab}: same value every day since {mc[k]['stale_since']} while FRED moves (feed stuck?)", 'flagged: check the PowerKlock feed',
+                f"{lab} : même valeur chaque jour depuis le {fr_day(mc[k]['stale_since'])} alors que FRED bouge (flux bloqué ?)")
         for row in ((mc.get(k) or {}).get('days') or [])[-10:]:
-            add('mktcheck', f"{row['day']}:{k}", f"{row['day']}: {lab} {row['ours']} here vs {row['ref']} (FRED), {row['pct']} %", 'flagged: market job')
+            add('mktcheck', f"{row['day']}:{k}", f"{row['day']}: {lab} {row['ours']} here vs {row['ref']} (FRED), {row['pct']} %", 'flagged: market job',
+                f"{fr_day(row['day'])} : {lab} {fr_num(row['ours'])} ici contre {fr_num(row['ref'])} (FRED), {fr_num(row['pct'])} %")
     try:
         mage = (NOW - datetime.fromisoformat(mc['updated'])).total_seconds() / 3600
     except (KeyError, TypeError, ValueError):
         mage = 999
     if mage > 48:
-        add('mktcheck', 'stale', f'Second sources for production and markets not consulted for {int(mage)} h', 'flagged: holes job, once a day')
+        add('mktcheck', 'stale', f'Second sources for production and markets not consulted for {int(mage)} h', 'flagged: holes job, once a day',
+            f'Secondes sources de la production et des marchés non consultées depuis {int(mage)} h')
 
 
 def _check_storage(add):
@@ -238,14 +311,17 @@ def _check_storage(add):
                 continue
             if sz > 20e6:
                 rel = os.path.relpath(fp, ROOT)
-                add('storage', 'file:' + rel, f'{rel} is {sz / 1e6:.1f} MB (Cloudflare refuses files over 25 MiB)', 'flagged: split or compact the file')
+                add('storage', 'file:' + rel, f'{rel} is {sz / 1e6:.1f} MB (Cloudflare refuses files over 25 MiB)', 'flagged: split or compact the file',
+                    f'{rel} pèse {fr_num(f"{sz / 1e6:.1f}")} Mo (Cloudflare refuse les fichiers de plus de 25 Mio)')
     if tot > 0.8 * 1e9:
-        add('storage', 'data', f'Data folder {tot / 1e9:.2f} GB (GitHub advises under 1 GB per repository)', 'flagged: move history to R2')
+        add('storage', 'data', f'Data folder {tot / 1e9:.2f} GB (GitHub advises under 1 GB per repository)', 'flagged: move history to R2',
+            f'Dossier data {fr_num(f"{tot / 1e9:.2f}")} Go (GitHub conseille moins de 1 Go par dépôt)')
     r2 = os.environ.get('R2_BUCKET') and _r2_size()
     if r2:
         STORAGE['r2_gb'] = round(r2 / 1e9, 3)
         if r2 > 8e9:
-            add('storage', 'r2', f'R2 bucket {r2 / 1e9:.2f} GB of the 10 GB free (billed beyond)', 'flagged: clean old files')
+            add('storage', 'r2', f'R2 bucket {r2 / 1e9:.2f} GB of the 10 GB free (billed beyond)', 'flagged: clean old files',
+                f'Bucket R2 {fr_num(f"{r2 / 1e9:.2f}")} Go sur les 10 Go gratuits (facturé au-delà)')
 
 
 def _check_activation(add):
@@ -256,13 +332,15 @@ def _check_activation(add):
         for k in range(2, 61):
             d = (TODAY - timedelta(days=k)).isoformat()
             if d >= min(act) and not (act.get(d) or {}).get('mfrr'):
-                add('activation', d, f'{d}: no mFRR activation price', 'auto: the daily job refetches 14 days')
+                add('activation', d, f'{d}: no mFRR activation price', 'auto: the daily job refetches 14 days', f'{fr_day(d)} : pas de prix d’activation mFRR')
 
 
 def checks():
     """every hole and disagreement, one function per kind of data (same order as before the split)"""
     out = []
-    add = lambda dataset, key, what, repair: out.append({'id': f'{dataset}:{key}', 'dataset': dataset, 'what': what, 'repair': repair})
+    # what and repair in English, what_fr (written by each check) and repair_fr (REPAIR_FR) for the French page
+    add = lambda dataset, key, what, repair, what_fr: out.append({'id': f'{dataset}:{key}', 'dataset': dataset, 'what': what, 'repair': repair,
+                                                                  'what_fr': what_fr, 'repair_fr': REPAIR_FR.get(repair)})
     for check in (_check_daily_files, _check_rte, _check_commodities, _check_forwards, _check_drivers, _check_cr,
                   _check_price_second_source, _check_market_second_sources, _check_storage, _check_activation):
         check(add)

@@ -58,6 +58,18 @@ function _fuelAxis(title, extra) {
     title: { display: !!title, text: title, color: C_TX3, font: { size: 10 } } }, extra || {});
 }
 function _fuelXAxis() { const small = window.innerWidth < 700; return { grid: GRID, ticks: { color: C_TX3, font: { size: small ? 9 : 10 }, maxTicksLimit: small ? 4 : 8, maxRotation: 0 } }; }
+// A time axis of ISO days read as short dates in the page's language: « 3 déc. » / « 3 Dec », « déc. 2025 » / « Dec 2025 »
+// over more than 13 months (STYLEGUIDE § 8: the ISO form only in identifiers and exports). Never slanted, and as many
+// as fit with room between them: Chart.js's auto-skip lets one label more than fits, so the padding is generous.
+function _fuelDayAxis(labels) {
+  const en = !!(window.PKI18n && PKI18n.lang === 'en'), n = labels.length;
+  const long = n > 1 && Date.parse(labels[n - 1]) - Date.parse(labels[0]) > 400 * 864e5;
+  const fmt = l => /^\d{4}-\d{2}-\d{2}$/.test(l) ? new Date(l + 'T12:00:00Z').toLocaleDateString(en ? 'en-GB' : 'fr-FR',
+    long ? { month: 'short', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'short', timeZone: 'UTC' }) : l;
+  const ax = _fuelXAxis();
+  ax.ticks = Object.assign({}, ax.ticks, { autoSkip: true, autoSkipPadding: 24, maxRotation: 0, callback(v) { return fmt(String(this.getLabelForValue(v))); } });
+  return ax;
+}
 function _fuelOpts(extra) {
   return Object.assign({
     responsive: true, maintainAspectRatio: false, animation: false,
@@ -243,14 +255,14 @@ _fuelReg({
     if (p.series === 'coal' || p.series === 'oil') {   // one series, one axis (note 92)
       const coal = p.series === 'coal', j1 = _fuelJoin([PKC.asMap(coal ? 'coal' : 'brent', true)], from, to);
       _fuelChart(cid, { type: 'line', data: { labels: j1.labels, datasets: [coal ? _fuelLineDs('API2 ' + PKC.contractLabel('coal') + ' ($/t)', j1.cols[0], C_COAL) : _fuelLineDs('Brent M+1 ($/bbl)', j1.cols[0], C_BRENT)] },
-        options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: _fuelXAxis(), y: _fuelAxis(coal ? '$/t' : '$/bbl') } }) }, coal ? 'coal-api2' : 'brent');
+        options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: _fuelDayAxis(j1.labels), y: _fuelAxis(coal ? '$/t' : '$/bbl') } }) }, coal ? 'coal-api2' : 'brent');
       return;
     }
     const j = _fuelJoin([PKC.asMap('coal', true), PKC.asMap('brent', true)], from, to);
     _fuelChart(cid, { type: 'line', data: { labels: j.labels, datasets: [
       _fuelLineDs('API2 ' + PKC.contractLabel('coal') + ' ($/t)', j.cols[0], C_COAL, { yAxisID: 'y' }),
       _fuelLineDs('Brent M+1 ($/bbl)', j.cols[1], C_BRENT, { yAxisID: 'y1' }),
-    ] }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('$/t', { position: 'left' }), y1: _fuelAxis('$/bbl', { position: 'right', grid: { display: false } }) } }) }, 'coal-oil');
+    ] }, options: _fuelOpts({ scales: { x: _fuelDayAxis(j.labels), y: _fuelAxis('$/t', { position: 'left' }), y1: _fuelAxis('$/bbl', { position: 'right', grid: { display: false } }) } }) }, 'coal-oil');
   },
 });
 

@@ -189,19 +189,39 @@
   const esc = PK.esc;   // js/pk-core.js
   const when = s => s ? new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '–';
   const NAME = { prices: 'Day-ahead prices', generation: 'France production by source', rte: 'RTE éCO2mix', commodities: 'Fuels and carbon', forwards: 'Power forwards', drivers: 'What drives the price', cr: 'Parks under CR (ODRÉ)', activation: 'Activation prices', pricecheck: 'Prices vs second source', gencheck: 'France production vs second source', mktcheck: 'Brent, EUR/USD vs second source', storage: 'Storage' };
+  // the job (scripts/check_data_gaps.py) writes each line in English (what, repair) and in French (what_fr, repair_fr);
+  // a line written before it did (still in "Filled in the last 30 days") is rewritten here, the frequent ones
+  const FRW = [[/^(\d{4}-\d{2}-\d{2}): no day-ahead file$/, '$1 : pas de fichier day-ahead'],
+    [/^(\d{4}-\d{2}-\d{2}): no day-ahead price for (.+)$/, '$1 : pas de prix day-ahead pour $2'],
+    [/^(\d{4}-\d{2}-\d{2}): (\S+) day-ahead (\S+) €\/MWh here, (\S+) at Energy-Charts$/, (m, d, z, a, b) => `${d} : day-ahead ${z} ${a.replace('.', ',')} €/MWh ici, ${b.replace('.', ',')} chez Energy-Charts`],
+    [/^(\d{4}-\d{2}-\d{2}): RTE éCO2mix incomplete \((.+)\)$/, (m, d, l) => `${d} : RTE éCO2mix incomplet (${l.split(', ').map(x => ({ nuclear: 'nucléaire', wind: 'éolien', solar: 'solaire', load: 'consommation' }[x] || x)).join(', ')})`],
+    [/^(\d{4}-\d{2}-\d{2}): no RTE éCO2mix day$/, '$1 : pas de journée RTE éCO2mix'],
+    [/^(\d{4}-\d{2}-\d{2}): no mFRR activation price$/, '$1 : pas de prix d’activation mFRR'],
+    [/^What drives the price: last spot week ends on (\S+)$/, 'Ce qui fait le prix : la dernière semaine spot se termine le $1'],
+    [/^What drives the price: last forward week ends on (\S+)$/, 'Ce qui fait le prix : la dernière semaine forward se termine le $1'],
+    [/^auto: retried every 20-30 min, then the history repair$/, 'auto : nouvel essai toutes les 20 à 30 min, puis réparation de l’historique'],
+    [/^auto: next fetch$/, 'auto : prochaine collecte'], [/^auto: asked again to ENTSO-E$/, 'auto : redemandé à ENTSO-E'],
+    [/^auto: the daily job refetches 14 days$/, 'auto : la tâche quotidienne relit 14 jours'],
+    [/^flagged: RTE job \(3 runs a day\)$/, 'signalé : tâche RTE (3 passages par jour)'],
+    [/^flagged: warehouse sync job \(after each data fetch\)$/, 'signalé : synchronisation de l’entrepôt (après chaque collecte)'],
+    [/^older than 30 days: run the repair_prices workflow for this zone$/, 'plus de 30 jours : lancer la réparation repair_prices pour cette zone']];
+  const fr = () => !!(window.PKI18n && PKI18n.lang !== 'en');
+  const W = s => { if (!fr() || !s) return s; for (const [re, to] of FRW) if (re.test(s)) return s.replace(re, to); return s; };
+  // a line in the page's language: the job's French when it wrote one, else the rewrite above
+  const tx = (i, k) => fr() && i[k + '_fr'] ? i[k + '_fr'] : W(i[k]);
   async function render() {
     const host = document.getElementById('status-gaps'); if (!host) return;
     const j = await fetch(DATA_BASE + 'data_gaps.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
     if (!j) { host.innerHTML = '<div class="fuel-note">The check has not run yet.</div>'; return; }
     // group the open holes by dataset and repair, days listed compactly
     const G = {}; (j.open || []).forEach(i => { const k = i.dataset + '|' + i.repair; (G[k] = G[k] || []).push(i); });
-    const rows = Object.entries(G).map(([k, L]) => { const [ds, rep] = k.split('|'), since = L.reduce((a, i) => i.since < a ? i.since : a, L[0].since);
-      L.sort((a, b) => a.id < b.id ? 1 : -1); const sample = L.slice(0, 4).map(i => esc(i.what)).join('<br>') + (L.length > 4 ? `<br><span class="fuel-note">… and ${L.length - 4} more</span>` : '');
-      return `<tr><td class="l"><b>${esc(NAME[ds] || ds)}</b></td><td>${L.length}</td><td class="l" style="white-space:normal">${sample}</td><td>${when(since)}</td><td class="l" style="white-space:normal">${esc(rep)}</td></tr>`; });
+    const rows = Object.entries(G).map(([k, L]) => { const ds = k.split('|')[0], since = L.reduce((a, i) => i.since < a ? i.since : a, L[0].since);
+      L.sort((a, b) => a.id < b.id ? 1 : -1); const sample = L.slice(0, 4).map(i => esc(tx(i, 'what'))).join('<br>') + (L.length > 4 ? `<br><span class="fuel-note">… and ${L.length - 4} more</span>` : '');
+      return `<tr><td class="l"><b>${esc(NAME[ds] || ds)}</b></td><td>${L.length}</td><td class="l" style="white-space:normal">${sample}</td><td>${when(since)}</td><td class="l" style="white-space:normal">${esc(tx(L.find(i => i.repair_fr) || L[0], 'repair'))}</td></tr>`; });
     const res = (j.resolved || []).slice(0, 12);
     host.innerHTML = `<div class="fuel-note" style="margin-bottom:8px">Checked ${when(j.updated)} (every 2 hours)${j.storage && j.storage.data_mb != null ? ` · data ${j.storage.data_mb} MB${j.storage.r2_gb != null ? `, R2 ${j.storage.r2_gb} GB of 10` : ''}` : ''}. ${j.open.length ? `<b style="color:var(--down)">${j.open.length} hole${j.open.length > 1 ? 's' : ''} open</b>` : '<b style="color:var(--up)">No hole</b>'}: a missing day, zone or slot inside a series biases every average and chart built on it.</div>` +
       (rows.length ? `<div style="overflow-x:auto"><table class="status-table"><thead><tr><th class="l">Data</th><th>Holes</th><th class="l">What is missing</th><th>First seen</th><th class="l">Repair</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '') +
-      (res.length ? `<div class="table-header" style="margin-top:12px"><span class="table-title">Filled in the last 30 days</span></div><div style="overflow-x:auto"><table class="status-table"><thead><tr><th class="l">Data</th><th class="l">What was missing</th><th>First seen</th><th>Filled</th></tr></thead><tbody>${res.map(i => `<tr><td class="l">${esc(NAME[i.dataset] || i.dataset)}</td><td class="l" style="white-space:normal">${esc(i.what)}</td><td>${when(i.since)}</td><td>${when(i.resolvedAt)}</td></tr>`).join('')}</tbody></table></div>` : '');
+      (res.length ? `<div class="table-header" style="margin-top:12px"><span class="table-title">Filled in the last 30 days</span></div><div style="overflow-x:auto"><table class="status-table"><thead><tr><th class="l">Data</th><th class="l">What was missing</th><th>First seen</th><th>Filled</th></tr></thead><tbody>${res.map(i => `<tr><td class="l">${esc(NAME[i.dataset] || i.dataset)}</td><td class="l" style="white-space:normal">${esc(tx(i, 'what'))}</td><td>${when(i.since)}</td><td>${when(i.resolvedAt)}</td></tr>`).join('')}</tbody></table></div>` : '');
   }
   window.PKGaps = { render };
   const go = () => { const h = document.getElementById('status-gaps'); if (!h) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); render(); } }); io.observe(h); };
