@@ -2,6 +2,17 @@
   "_help": "Sources of the News page (Intelligence › News), read by scripts/fetch_news.py every 3 hours. To add a source: add an entry to 'feeds' (any public RSS / Atom feed: name, url, tags among power, gas, carbon, regulation, markets, fr, assoc, report). To follow a subject across the press: add a phrase to 'searches' (Google News, last 7 days, titles and links only). Pages without a feed can only be added with a dedicated reader (see 'pages').",
   "feeds": [
     {
+      "name": "Ministère de la Transition écologique · Presse",
+      "cls": "official",
+      "url": "https://ecologie.gouv.fr/rss-presse.xml",
+      "tags": [
+        "fr",
+        "regulation",
+        "official"
+      ],
+      "require": "électri|electricit|nucléaire|nucleaire|renouvelable|photovolta|solaire|éolien|eolien|hydroélectri|énergie|energie|énergétique|\\bgaz\\b|biométhane|hydrogène|\\bppe\\b|appel d.offres|\\bcre\\b|\\brte\\b|\\bedf\\b|chaleur renouvelable|carbone"
+    },
+    {
       "name": "Carbon Pulse",
       "cls": "carbonpulse",
       "url": "https://carbon-pulse.com/feed/",
