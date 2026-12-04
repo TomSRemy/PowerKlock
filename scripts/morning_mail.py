@@ -302,6 +302,16 @@ def dark_css(html):
             f'<style>{col(og("sc"))}{bg(og("sb"))}{bd(og("sb"))}</style>')
 
 
+def src_line(h):
+    """the outlet of a story, and when several outlets report the same news (fetch_news.py › cluster_stories) the count and
+    the others, plainly (the owner, 4 Dec. 2026: « très clair qu'il y a plusieurs articles sur le sujet »)"""
+    src = list(dict.fromkeys(h.get('sources') or []))
+    if len(src) < 2:
+        return esc(src[0]) if src else ''
+    return (f'{esc(src[0])} · <b style="color:#0B7A62">{len(src)} articles sur cette information</b> : aussi chez '
+            + esc(', '.join(src[1:4])) + (f' et {len(src) - 4} autres' if len(src) > 4 else ''))
+
+
 def tile_label(t):
     """a tile's label on one line in every mail client (the owner, 25 Nov. 2026: tiles of unequal sizes): short words,
     the same meaning (« Spot France aujourd'hui » → « Spot France », « Garanties d'origine 2027 » → « GO 2027 »)"""
@@ -433,7 +443,7 @@ def journal(today, E, ed, wk, mine):
         body.append(row(kick(('Le sujet de la semaine' if wk else 'À la une') + (f' · {lab}' if lab else ''), col or '#0B7A62') +
                         f'<p style="{serif};margin:0 0 10px;font-size:32px;line-height:1.16;font-weight:700">{a(h["link"], h["title"])}</p>' +
                         chart + (f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:{12 if chart else 6}px 0 0"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-left:4px solid #0B7A62;border-radius:0 8px 8px 0;padding:12px 14px"><p style="{f};margin:0;font-size:16.5px;line-height:1.55;color:#121212"><b style="{green}">À retenir.</b> {esc(keep(h))}</p></td></tr></table>' if keep(h) else '') +
-                        f'<p style="{f};margin:10px 0 0;font-size:12.5px;color:#6B6B6B">{esc(" · ".join(h["sources"][:3]))} · <a href="{esc(h["link"])}" style="{green};font-weight:600">Lire l\'article</a></p>' + report(h) + free(h), '#EEF7F3'))
+                        f'<p style="{f};margin:10px 0 0;font-size:12.5px;color:#6B6B6B">{src_line(h)} · <a href="{esc(h["link"])}" style="{green};font-weight:600">Lire l\'article</a></p>' + report(h) + free(h), '#EEF7F3'))
     # ── the figure of the day ──
     fig = E.get('figure')
     if fig and not wk:
@@ -463,7 +473,7 @@ def journal(today, E, ed, wk, mine):
         body.append(row(sec_head +
                         f'<p style="{serif};margin:0 0 6px;font-size:19px;line-height:1.28;font-weight:700">{a(h["link"], h["title"])}</p>' +
                         (f'<p style="{f};margin:0 0 8px;font-size:15px;line-height:1.5;color:#383838"><b style="{green}">À retenir.</b> {esc(keep(h))}</p>' if keep(h) else '') +
-                        f'<p style="{f};margin:0;font-size:12.5px;color:#6B6B6B">{theme_pill(h.get("tags"))}{" " if theme_pill(h.get("tags")) else ""}{esc(" · ".join(h["sources"][:3]))}</p>' + report(h) + free(h)))
+                        f'<p style="{f};margin:0;font-size:12.5px;color:#6B6B6B">{theme_pill(h.get("tags"))}{" " if theme_pill(h.get("tags")) else ""}{src_line(h)}</p>' + report(h) + free(h)))
     # ── your keywords ──
     if mine:
         body.append(row(kick('Vos mots-clés') + ''.join(f'<p style="{f};margin:0;padding:7px 0;border-bottom:1px solid #F2F2F2;font-size:14.5px;line-height:1.4">{a(o["link"], o["title"])} <span style="color:#6B6B6B;font-size:12px">· {esc(o["source"])}</span></p>' for o in mine)))
@@ -805,7 +815,7 @@ def brunch(today, E, st, mine, keep, report, free, img, imgs):
             kp = keep(h)
             inner += (f'<div style="margin:6px 0 14px"><p style="{serif};margin:0 0 6px;font-size:19px;line-height:1.28;font-weight:700">{a(h["link"], h["title"])}</p>'
                       + (f'<p style="{f};margin:0 0 6px;font-size:15px;line-height:1.5;color:#383838"><b style="color:{green}">À retenir.</b> {esc(kp)}</p>' if kp else '')
-                      + f'<p style="{f};margin:0;font-size:12.5px;color:#6B6B6B">{theme_pill(h.get("tags"))}{" " if theme_pill(h.get("tags")) else ""}{esc(" · ".join(h["sources"][:3]))}</p>' + report(h) + free(h) + '</div>')
+                      + f'<p style="{f};margin:0;font-size:12.5px;color:#6B6B6B">{theme_pill(h.get("tags"))}{" " if theme_pill(h.get("tags")) else ""}{src_line(h)}</p>' + report(h) + free(h) + '</div>')
         body.append(row(inner))
     if mine:
         body.append(row(kick('Vos mots-clés') + ''.join(f'<p style="{f};margin:0;padding:7px 0;border-bottom:1px solid #F2F2F2;font-size:14.5px;line-height:1.4">{a(o["link"], o["title"])} <span style="color:#6B6B6B;font-size:12px">· {esc(o["source"])}</span></p>' for o in mine)))

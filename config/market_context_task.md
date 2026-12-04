@@ -257,6 +257,9 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
 - An article found only on the web (see above) and worth the newsletter is not in `data/news.json`, so it cannot be
   chosen yet: the watch must learn to catch it (see « The watch learns every morning » below), then choose it once the
   news run has brought it.
+- One article per news (the owner, 4 Dec. 2026): an item of `data/news.json` with `other_sources` is one fact told by
+  several outlets, its link is the best article; choose that link, never one of `other_sources`, and never two items
+  telling the same fact. The newsletter shows « N articles sur cette information : aussi chez … » by itself.
 - Never an item marked `"noai": true` in `data/news.json` (its outlet refuses AI use): neither in `articles` nor in
   `links`, and its title is not read for the brief.
 - `section`, one of: `regulation` (CRE, ministries, Brussels, tenders, support schemes), `markets` (prices, gas,
