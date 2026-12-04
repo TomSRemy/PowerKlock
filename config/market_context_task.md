@@ -50,6 +50,20 @@ searches run and what they added to the text (or « rien de nouveau »).
 the actual availability; the site estimates it from the declared reactor outages). For those days write « environ X GW
 d'après les arrêts déclarés », never as an observed figure.
 
+## Price events: run the events script before writing (the owner, 4 Dec. 2026: « ce type d'événement est à identifier »)
+After the price update, run `python3 scripts/brief_events.py` (yesterday and today). It prints, from the site's files:
+the rank of the French daily average in its year, the dearest and cheapest quarter-hours with their time, the hours when
+France has the same price as a neighbour and the widest gaps, and at the dearest quarter-hour the French load, exports
+and output by source. Read it before writing and tell the events it shows, with the mechanism the figures give:
+- a yearly high or low leads the text (see « Records first »);
+- a peak France takes from a neighbour: France has the same price as Germany or Belgium only in the hours of its peak
+  while it stays far cheaper the rest of the day, its exports and load at that time say why (3 Dec. 2026: 851 €/MWh at
+  19:00, the German price, with load at 68 GW, every French source at its ceiling and exports falling; the rest of the
+  day the links were full and France stayed near 400 €/MWh). Write « la France a pris le prix allemand » with the hours;
+  « les liaisons étaient saturées » only when the flows or the exports show it;
+- the opposite, France decoupled and far cheaper or dearer than all its neighbours, is an event too;
+- quarter-hours above 500 €/MWh or at zero and below: give their number and hours when they are unusual.
+
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks
 were in the Expert view, from the e-mailed market notes, but in none of the site's news). Search the web every morning:
