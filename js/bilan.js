@@ -141,13 +141,36 @@
       </div>
       <section class="bl-blk" id="bl-rm"></section>
       <section class="bl-blk"><div class="bl-t"><h2>${T('Jalons réglementaires de l’année', 'Regulatory milestones of the year')}</h2><a class="bl-src" href="#intel/regulation" data-route="intel/regulation">${T('Veille réglementaire ›', 'Regulatory watch ›')}</a></div><ul class="bl-reg" id="bl-reg"></ul></section>
-      <p class="bl-foot">${T('Méthode : sommes des données quotidiennes de RTE (éCO2mix consolidé puis temps réel) et des prix day-ahead ENTSO-E. Vérifié sur 2025 contre le Bilan électrique de RTE : nucléaire ', 'Method: sums of RTE’s daily data (éCO2mix consolidated then real time) and ENTSO-E day-ahead prices. Checked on 2025 against RTE’s Bilan électrique: nuclear ')}${N(D.check_2025.nuclear[0], 1)} TWh (RTE ${N(D.check_2025.nuclear[1], 1)}), ${T('production', 'production')} ${N(D.check_2025.production[0], 1)} (${N(D.check_2025.production[1], 1)}), ${T('solde exportateur', 'net exports')} ${N(D.check_2025.net_export[0], 1)} (${N(D.check_2025.net_export[1], 1)}), spot ${N(D.check_2025.spot[0], 1)} € (${N(D.check_2025.spot[1], 0)}), ${T('heures négatives', 'negative hours')} ${N(D.check_2025.neg_h[0], 0)} (${N(D.check_2025.neg_h[1], 0)}). ${T('La consommation est brute (RTE publie aussi une consommation corrigée de la météo) ; toutes les bioénergies comptent comme bas carbone ; les heures au-dessus de 100 € sont comptées sur les pas publiés (heure, puis quart d’heure depuis octobre 2025), RTE en compte 1 807 en 2025 contre 1 829 ici. Les émissions sont le taux de CO₂ d’éCO2mix appliqué à la production : 10,0 Mt en 2025, RTE publie 10,9 Mt dans son bilan (périmètre plus large).', 'Consumption is raw (RTE also publishes a weather-corrected figure); all bioenergy counts as low-carbon; hours above 100 € are counted on the published steps (hour, then quarter-hour since October 2025), RTE counts 1,807 in 2025 against 1,829 here. Emissions are éCO2mix’s CO₂ rate applied to production: 10.0 Mt in 2025, RTE’s review gives 10.9 Mt (wider scope).')}</p>`;
+      <p class="bl-foot">${T('Méthode : sommes des données quotidiennes de RTE (éCO2mix consolidé puis temps réel) et des prix day-ahead ENTSO-E. Vérifié sur 2025 contre le Bilan électrique de RTE : nucléaire ', 'Method: sums of RTE’s daily data (éCO2mix consolidated then real time) and ENTSO-E day-ahead prices. Checked on 2025 against RTE’s Bilan électrique: nuclear ')}${N(D.check_2025.nuclear[0], 1)} TWh (RTE ${N(D.check_2025.nuclear[1], 1)}), ${T('production', 'production')} ${N(D.check_2025.production[0], 1)} (${N(D.check_2025.production[1], 1)}), ${T('solde exportateur', 'net exports')} ${N(D.check_2025.net_export[0], 1)} (${N(D.check_2025.net_export[1], 1)}), spot ${N(D.check_2025.spot[0], 1)} € (${N(D.check_2025.spot[1], 0)}), ${T('heures négatives', 'negative hours')} ${N(D.check_2025.neg_h[0], 0)} (${N(D.check_2025.neg_h[1], 0)}). ${T('La consommation est brute (RTE publie aussi une consommation corrigée de la météo) ; toutes les bioénergies comptent comme bas carbone ; les heures au-dessus de 100 € sont comptées sur les pas publiés (heure, puis quart d’heure depuis octobre 2025), RTE en compte 1 807 en 2025 contre 1 829 ici. Les émissions sont le taux de CO₂ d’éCO2mix appliqué à la production : 10,0 Mt en 2025, RTE publie 10,9 Mt dans son bilan (périmètre plus large).', 'Consumption is raw (RTE also publishes a weather-corrected figure); all bioenergy counts as low-carbon; hours above 100 € are counted on the published steps (hour, then quarter-hour since October 2025), RTE counts 1,807 in 2025 against 1,829 here. Emissions are éCO2mix’s CO₂ rate applied to production: 10.0 Mt in 2025, RTE’s review gives 10.9 Mt (wider scope).')}</p>
+      ${annualSec()}`;
     host.querySelectorAll('.bl-y').forEach(b => b.addEventListener('click', () => { year = b.dataset.y; render(); }));
     charts(A, B, live, vs);
     // the spiral of every hourly price since 2019, with the review's year as a filter (js/spiral.js)
     if (window.PKSpiral) PKSpiral.mount(document.getElementById('bl-spiral'), { year });
     rteCharts();
     residual();
+    annualFill();
+  }
+
+  // the annual balance since 2015, moved from the former France system page (beta only, owner 4 Dec. 2026): the same
+  // table, filled by the same code (js/fr-system.js _frsAnnualTable, RTE daily history data/history/rte/fr_daily.json)
+  const beta = () => document.documentElement.classList.contains('pk-beta');
+  const ANN = { 'RTE history not available.': 'Historique RTE indisponible.', Year: 'Année', Consumption: 'Consommation', Production: 'Production', Nuclear: 'Nucléaire',
+    Hydro: 'Hydraulique', Wind: 'Éolien', Solar: 'Solaire', Fossil: 'Fossiles', 'Net export': 'Solde exportateur', Renewable: 'Renouvelables', 'CO₂ g/kWh': 'CO₂ g/kWh', 'Peak GW': 'Pointe GW' };
+  function annualSec() {
+    if (!beta() || typeof _frsAnnualTable !== 'function') return '';
+    return `<div class="hist-section hist-section-strong bl-annual" id="hs-bl-annual">
+        <div class="hist-section-header open" onclick="toggleStrongSection('hs-bl-annual')"><div class="hist-section-title">${T('Bilan annuel depuis 2015', 'Annual balance since 2015')}<span class="pk-hs-meta">${T('TWh par an', 'TWh per year')}</span></div>
+          <svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="hist-section-body open" id="hs-body-bl-annual">
+          <div class="table-wrap" style="margin-bottom:8px"><div class="table-header"><span class="table-title">${T('Bilan annuel', 'Annual balance')}</span><span class="source-badge">TWh · RTE éCO2mix</span></div>
+            <div id="bl-annual"><div class="loading-row" style="padding:14px"><span class="spinner"></span></div></div></div>
+          <p class="bl-foot" style="margin:6px 0 0">${T('Source : RTE éCO2mix, données nationales (historique consolidé puis temps réel, ODRÉ, licence ouverte Etalab). Énergie annuelle = somme des moyennes journalières × 24 h ; l’année en cours est partielle (nombre de jours entre parenthèses). Fossiles = gaz + charbon + fioul ; renouvelables = hydraulique + éolien + solaire + bioénergies, en part de la production ; CO₂ = intensité de la production française selon RTE (émissions directes), moyenne des jours ; pointe = consommation la plus haute de l’année.', 'Source: RTE éCO2mix national data (consolidated history then real time, ODRÉ, Etalab open licence). Annual energy = sum of daily averages × 24 h; the current year is partial (number of days in brackets). Fossil = gas + coal + oil; renewable = hydro + wind + solar + bioenergy, as a share of production; CO₂ = RTE’s intensity of French generation (direct emissions), mean of the days; peak = highest consumption of the year.')}</p>
+        </div></div>`;
+  }
+  function annualFill() {
+    if (!document.getElementById('bl-annual')) return;
+    _frsAnnualTable('bl-annual', { t: s => T(ANN[s] || s, s), num: v => v == null ? '–' : N(v, 1), days: T('j', 'd'), pct: T('\u202f%', '%') });
   }
 
   function opts(extra) { return Object.assign({ responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', boxWidth: 10, font: { size: 11 } } } },
