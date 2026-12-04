@@ -304,7 +304,8 @@ async function loadRenewables() {
   if (!REN.day) REN.day = await _renLatestDay(zone);
   const day = REN.day;
   document.getElementById('ren-day').textContent = _renFmtDay(day);
-  document.getElementById('ren-intraday-title').textContent = `Intraday output vs price · ${zone} · ${_renFmtDay(day)}`;
+  const _fr = !window.PKI18n || PKI18n.lang !== 'en';
+  document.getElementById('ren-intraday-title').textContent = `${_fr ? 'Production infrajournalière vs prix' : 'Intraday output vs price'} · ${zone} · ${_renFmtDay(day)}`;
 
   // France generation comes from RTE éCO2mix (js/fr-rte.js), other zones from ENTSO-E.
   const srcLbl = { 'ren-intraday': zone === 'FR' ? 'RTE éCO2mix' : 'ENTSO-E', 'ren-fc': zone === 'FR' ? 'RTE actual · ENTSO-E forecast' : 'ENTSO-E',
@@ -337,8 +338,8 @@ async function loadRenewables() {
   const pub = (st.solar || st.wind).filter(v => v != null).length;
   const partial = pub < n ? ` · partial day ${pub}/${n} slots` : '';
   kpis.innerHTML =
-    _fuelKpi('Wind avg', g(st.windAvg), 'GW', wp >= 0 ? `peak ${g(st.wind[wp])} GW at ${lbls[wp]}` : '') +
-    _fuelKpi('Solar avg', g(st.solarAvg), 'GW', sp >= 0 ? `peak ${g(st.solar[sp])} GW at ${lbls[sp]}` : '') +
+    _fuelKpi('Wind avg', g(st.windAvg), 'GW', wp >= 0 ? (_fr ? `pointe ${g(st.wind[wp]).replace('.', ',')} GW à ${lbls[wp]}` : `peak ${g(st.wind[wp])} GW at ${lbls[wp]}`) : '') +
+    _fuelKpi('Solar avg', g(st.solarAvg), 'GW', sp >= 0 ? (_fr ? `pointe ${g(st.solar[sp]).replace('.', ',')} GW à ${lbls[sp]}` : `peak ${g(st.solar[sp])} GW at ${lbls[sp]}`) : '') +
     _fuelKpi('Wind + solar share', vrePct == null ? '–' : vrePct.toFixed(1), '%', 'of published generation' + partial) +
     _fuelKpi('Wind capture', st.wCap == null ? '–' : st.wCap.toFixed(2), '€/MWh', st.wCR == null ? '' : `${st.wCR.toFixed(0)}% of ${st.partial ? 'base on published slots' : 'baseload'} ${st.base.toFixed(2)}`, crTone(st.wCR)) +
     _fuelKpi('Solar capture', st.sCap == null ? '–' : st.sCap.toFixed(2), '€/MWh', st.sCR == null ? '' : `${st.sCR.toFixed(0)}% of ${st.partial ? 'base on published slots' : 'baseload'} ${st.base.toFixed(2)}`, crTone(st.sCR)) +
