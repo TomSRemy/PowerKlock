@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:20:32+00:00",
+ "updated": "2026-12-04T16:40:57+00:00",
  "outlets": [
   {
    "outlet": "Tunisie Numerique",
@@ -22,12 +22,6 @@
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Corse Matin",
-   "site": "corsematin.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -62,6 +56,12 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Gulf Today",
+   "site": "gulftoday.ae",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "IntelliNews",
    "site": "intellinews.com",
    "n": 1,
@@ -88,12 +88,6 @@
   {
    "outlet": "La Presse de Tunisie",
    "site": "lapresse.tn",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Le Grand Continent",
-   "site": "legrandcontinent.eu",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -134,12 +128,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "technplay.com",
-   "site": "technplay.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "TF1 Info",
    "site": "tf1info.fr",
    "n": 1,
@@ -152,14 +140,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Tom’s Hardware",
-   "site": "tomshardware.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "www.marketscreener.com",
+   "site": "marketscreener.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
