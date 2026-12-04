@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T12:41:07+00:00",
+ "updated": "2026-12-04T13:41:02+00:00",
  "outlets": [
   {
    "outlet": "Aju Press",
@@ -10,6 +10,12 @@
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "blue News",
+   "site": "bluewin.ch",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -68,12 +74,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Option Finance",
-   "site": "optionfinance.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "Power Technology",
    "site": "power-technology.com",
    "n": 1,
@@ -104,14 +104,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "www.marketscreener.com",
-   "site": "marketscreener.com",
+   "outlet": "TF1 Info",
+   "site": "tf1info.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
