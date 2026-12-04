@@ -47,6 +47,9 @@
     else { const sc = document.createElement('script'); sc.src = 'js/beta-home.js'; document.body.appendChild(sc); }
     if (document.readyState === 'loading') document.write('<script src="js/beta-entry.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-entry.js'; document.body.appendChild(sc); }
+    // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
   }
 
   const $ = id => document.getElementById(id);

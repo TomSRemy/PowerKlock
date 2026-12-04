@@ -686,4 +686,56 @@ html.pk-beta #api-png img { max-height: 100%; object-fit: contain; }
 }
 @media (max-width: 480px) and (prefers-reduced-motion: reduce) {
   .pkm-r1, .pkm-page, .pkm-filt, .pkm-r2, .pkm-v > svg { transition: none; }
+/* Day-ahead › Quotidien « J et J+1 » (js/beta-da48.js, owner 4 Dec. 2026): J | J+1 cards, the 48 h chart next to the
+   compared zones' J / J+1 table, the « J+1 published » chip in place of the « Tomorrow » button */
+html.pk-beta #btn-tomorrow-hdr { display: none !important; }
+.pkb-day-step { height: 26px; min-width: 26px; padding: 0 6px; border-radius: 5px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font: 600 13px Inter, sans-serif; cursor: pointer; }
+.pkb-day-step:disabled { opacity: .35; cursor: default; }
+.pkb-j1-pill { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--border2); color: var(--text2); font: 600 11px "JetBrains Mono", monospace; white-space: nowrap; }
+.pkb-j1-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--text3); }
+.pkb-j1-pill.on { border-color: rgba(125,211,252,.55); color: #7DD3FC; }
+.pkb-j1-pill.on::before { background: #7DD3FC; }
+.pkb-j1-pill[hidden] { display: none; }
+.pkb-day-step, .pkb-j1-pill { flex-shrink: 0; }
+@media (max-width: 640px) { .pkb-day-step, .pkb-j1-pill .pkb-pl-x { display: none; } .pkb-j1-pill { padding: 0 8px; } }
+html.pk-beta .kpi-strip.pkb-da-kpi { margin-bottom: 14px; }
+.pkb-da-kpi .kpi-card { background: #1c242e; padding: 12px 12px 10px; min-width: 0; overflow: hidden; }
+.pkb-da-kpi .pkb-u { font-size: 10px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text3); }
+.pkb-dual-row { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0 6px; }
+.pkb-dual-c { min-width: 0; }
+.pkb-dual-c.pkb-j1 { border-left: 1px solid var(--border2); padding-left: 10px; }
+.pkb-dual-k { font: 600 10px "JetBrains Mono", monospace; color: var(--text3); }
+.pkb-dual-c.pkb-j1 .pkb-dual-k { color: #7DD3FC; }
+.pkb-da-kpi .pkb-dual .kpi-value { font-size: 16px; letter-spacing: -0.02em; white-space: nowrap; }
+.pkb-dual-s { font: 400 10px "JetBrains Mono", monospace; color: var(--text3); }
+.pkb-da-kpi .kpi-chg { font-size: 11px; line-height: 1.35; }
+.pkb-wait-card { border-style: dashed !important; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(122,147,171,.07) 8px 9px) !important; }
+.pkb-wait-card .kpi-value { font-size: 15px !important; line-height: 1.3; color: var(--text2); }
+.pkb-da-row { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: stretch; margin-bottom: 8px; }
+.pkb-da-chart, .pkb-da-zt { min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px 10px; background: var(--bg2); }
+.pkb-da-chart #cc-chart-wrap { height: 360px !important; }
+.pkb-da-chart #price-compare-canvas { height: 360px !important; }
+.pkb-da-cap { font: 400 10px "JetBrains Mono", monospace; color: var(--text3); margin-top: 4px; line-height: 1.45; }
+.pkb-zt { width: 100%; border-collapse: collapse; font: 400 12px/1.2 "JetBrains Mono", monospace; table-layout: auto; margin-top: 8px; }
+.pkb-zt th { font: 600 10px/1.2 "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--text3); text-align: right; padding: 6px; border-bottom: 1px solid var(--border); }
+.pkb-zt th:first-child, .pkb-zt td:first-child { text-align: left; }
+.pkb-zt td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+.pkb-zt td.pkb-zt-j { color: var(--text2); }
+.pkb-zt td.pkb-zt-j1 { color: #7DD3FC; }
+.pkb-zt tr.pkb-zt-on td { background: rgba(125,211,252,.06); }
+.pkb-zt-wait { color: var(--text3); font-size: 11px; }
+.pkb-da-note { margin: 6px 0 16px; }
+/* the table's two new columns sit after « vs J-1 »: the columns the site hides when empty (renewable share, main fuel)
+   move two places to the right */
+#prices-table.pkb-j1.pk-noren th:nth-child(10), #prices-table.pkb-j1.pk-noren tr.zone-row > td:nth-child(10),
+#prices-table.pkb-j1.pk-nodom th:nth-child(11), #prices-table.pkb-j1.pk-nodom tr.zone-row > td:nth-child(11) { display: table-cell; }
+#prices-table.pkb-j1.pk-noren th:nth-child(12), #prices-table.pkb-j1.pk-noren tr.zone-row > td:nth-child(12),
+#prices-table.pkb-j1.pk-nodom th:nth-child(13), #prices-table.pkb-j1.pk-nodom tr.zone-row > td:nth-child(13) { display: none; }
+html.pk-beta #prices-table.pkb-j1 { min-width: 1240px; }
+/* six J | J+1 cards: 3 then 3 until the cards are wide enough for the two values side by side */
+@media (min-width: 769px) and (max-width: 1499px) { html.pk-beta #pkb-da-kpi.kpi-strip:not(.pkb-wait) { --pkb-k: 3; } }
+@media (max-width: 1180px) { .pkb-da-row { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .pkb-da-chart #cc-chart-wrap, .pkb-da-chart #price-compare-canvas { height: 300px !important; }
+  .pkb-da-chart, .pkb-da-zt { padding: 10px 8px; }
 }
