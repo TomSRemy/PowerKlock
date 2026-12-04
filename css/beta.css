@@ -579,3 +579,9 @@ html.pk-beta #hs-nuclear-1 { display: none !important; }
 
 /* a short note beside a section title (Mix › France in detail: « RTE · every quarter-hour ») */
 html.pk-beta .pkb-sec-note { margin-left: 10px; font: 400 11px "JetBrains Mono", monospace; color: var(--text3); text-transform: none; letter-spacing: 0; }
+
+/* API › Charts for other apps: the live preview (an iframe as tall as the chosen height) and the PNG (wider than tall)
+   sit side by side; the PNG's frame fills its card down to the preview's bottom, the image centred in it like the
+   preview in its own frame, so no empty band is left under the image */
+html.pk-beta #api-png { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 8px; border-radius: 8px; background: var(--bg2); }
+html.pk-beta #api-png img { max-height: 100%; object-fit: contain; }
