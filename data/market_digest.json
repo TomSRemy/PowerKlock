@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:31:57+00:00",
+ "updated": "2026-12-04T16:32:08+00:00",
  "asof": "2026-12-04",
  "notes": 6,
  "engine": "proxy",
@@ -7,45 +7,45 @@
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49651,75 MW, et la consommation d'électricité devrait augmenter à 810 TWh d'ici 2050. Cela pourrait soutenir les prix de l'électricité.",
-   "text_en": "French nuclear power plant availability has improved to 49651.75 MW, and electricity consumption is expected to increase to 810 TWh by 2050, which could support electricity prices.",
+   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49457,37 MW, et les prix de l'électricité ont augmenté. La consommation d'électricité devrait atteindre 810 TWh en 2050.",
+   "text_en": "French nuclear power plant availability has improved to 49457.37 MW, and electricity prices have increased. Electricity consumption is expected to reach 810 TWh by 2050.",
    "tone": "up"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les tensions au Moyen-Orient, notamment les attaques contre des pétroliers, pourraient entraîner des perturbations dans les exportations de pétrole et de gaz, ce qui pourrait faire augmenter les prix.",
-   "text_en": "Tensions in the Middle East, including attacks on oil tankers, could lead to disruptions in oil and gas exports, which could drive up prices.",
+   "text": "Les tensions au Moyen-Orient ont augmenté, avec des attaques contre des pétroliers et des installations pétrolières, ce qui pousse les prix du pétrole à la hausse.",
+   "text_en": "Tensions in the Middle East have increased, with attacks on oil tankers and oil facilities, driving up oil prices.",
    "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "Les exportations de gaz norvégiennes devraient revenir à des niveaux normaux, ce qui pourrait apporter un certain soulagement au marché gazier.",
-   "text_en": "Norwegian gas exports are expected to return to normal levels, which could bring some relief to the gas market.",
-   "tone": "down"
+   "text": "Les exportations de gaz norvégien ont été limitées en raison d'opérations de maintenance et d'arrêts, ce qui a soutenu les prix du gaz.",
+   "text_en": "Norwegian gas exports have been limited due to maintenance and outages, supporting gas prices.",
+   "tone": "up"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "Les prix du pétrole devraient augmenter en raison des tensions au Moyen-Orient",
-   "text_en": "Oil prices are expected to rise due to Middle East tensions"
+   "text": "Les prix du pétrole devraient continuer à augmenter en raison des tensions au Moyen-Orient.",
+   "text_en": "Oil prices are expected to continue rising due to Middle East tensions."
   },
   "gas": {
    "tone": "up",
-   "text": "Les prix du gaz devraient augmenter en raison des perturbations dans les exportations",
-   "text_en": "Gas prices are expected to rise due to disruptions in exports"
+   "text": "Les prix du gaz devraient rester élevés en raison de la demande accrue et des limitations d'approvisionnement.",
+   "text_en": "Gas prices are expected to remain high due to increased demand and supply limitations."
   },
   "power": {
-   "tone": "up",
-   "text": "Les prix de l'électricité devraient augmenter en raison de la consommation croissante",
-   "text_en": "Electricity prices are expected to rise due to increasing consumption"
+   "tone": "flat",
+   "text": "Les prix de l'électricité devraient rester stables, avec une demande et une offre en équilibre.",
+   "text_en": "Electricity prices are expected to remain stable, with balanced demand and supply."
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone devraient rester stables",
-   "text_en": "Carbon prices are expected to remain stable"
+   "text": "Les prix du carbone devraient rester stables, avec une demande et une offre en équilibre.",
+   "text_en": "Carbon prices are expected to remain stable, with balanced demand and supply."
   }
  }
 }
