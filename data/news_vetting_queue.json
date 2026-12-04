@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-04T14:41:02+00:00",
+ "updated": "2026-12-04T15:40:58+00:00",
  "outlets": [
+  {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 2,
+   "first_seen": "2026-12-04"
+  },
   {
    "outlet": "21News",
    "site": "21news.be",
@@ -38,20 +44,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Gulf Today",
-   "site": "gulftoday.ae",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "IntelliNews",
    "site": "intellinews.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -98,8 +92,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
