@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-04T06:40:53+00:00",
+ "updated": "2026-12-04T07:40:55+00:00",
  "outlets": [
   {
-   "outlet": "The Economic Times",
-   "site": "m.economictimes.com",
-   "n": 2,
+   "outlet": "Aju Press",
+   "site": "ajupress.com",
+   "n": 1,
    "first_seen": "2026-12-04"
   },
   {
@@ -14,8 +14,20 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Business Standard",
+   "site": "business-standard.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "BusinessLine",
    "site": "thehindubusinessline.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Ceylon Daily News",
+   "site": "dailynews.lk",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -32,20 +44,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "ING Think",
-   "site": "think.ing.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "L'Agefi",
    "site": "agefi.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "La Crème Du Gaming",
+   "site": "lacremedugaming.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -62,20 +68,20 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The Edge Malaysia",
-   "site": "theedgemalaysia.com",
+   "outlet": "The Economic Times",
+   "site": "m.economictimes.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The New Voice of Ukraine",
+   "site": "english.nv.ua",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
    "outlet": "The Telegraph",
    "site": "telegraph.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "برق الإمارات",
-   "site": "uaebarq.ae",
    "n": 1,
    "first_seen": "2026-12-04"
   }
