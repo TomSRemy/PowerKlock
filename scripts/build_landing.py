@@ -118,25 +118,23 @@ def main():
             hist.append([round(v) if v is not None else None for v in to_n(z['hourly'], 96)])
     pk['hist'] = hist
 
-    # M0, gas, carbon, nuclear available, the French mix and flows
+    # M0, nuclear available, the French mix and flows (no gas or carbon prices: the public page shows no market data)
     pk['m0'] = [[x['month'], x['base'], x['solarM0'], x['windM0'], x.get('complete', True)] for x in load('m0.json')['months'][-13:]]
     c = load('commodities.json')['series']
-    ttf, nuc = points(c['ttf']), points(c['fr_nuc_avail'])
-    pk['ttf'] = ttf[-60:]
-    pk['eua'] = points(c['eua'])[-1]
+    nuc = points(c['fr_nuc_avail'])
     pk['nuc'] = nuc[-30:]
     mix = load('genmix.json')['countries']['FR']
     pk['mix'] = {k: mix.get(k, 0) for k in ('nuclear', 'hydro', 'wind', 'solar', 'fossil', 'biomass')}
     pk['flows'] = load('crossborder.json')['countries']['FR']
 
-    # what drives the price: weekly means (Monday to Sunday) over the last 52 full weeks
+    # what drives the price: weekly means [week, spot, nuclear GW] (Monday to Sunday) over the last 52 full weeks
     spot = {x[0]: x[2] for x in nd}
     for d in days:   # the previous year too
         if d[:4] != year and d >= f'{int(year) - 1}-01-01':
             z = (load(os.path.relpath(days[d], DATA)).get('zones') or {}).get('FR') or {}
             if z.get('avg') is not None:
                 spot[d] = z['avg']
-    ttf_d, nuc_d = dict(ttf), dict(nuc)
+    nuc_d = dict(nuc)
     end = dt.date.fromisoformat(cur)
     end -= dt.timedelta(days=(end.weekday() + 1) % 7)   # the last Sunday on or before the latest day
     start = end - dt.timedelta(days=7 * 52 - 1)
@@ -145,10 +143,8 @@ def main():
         a = start + dt.timedelta(days=7 * i)
         wk = [(a + dt.timedelta(days=k)).isoformat() for k in range(7)]
         s = [spot[x] for x in wk if x in spot]
-        t = [ttf_d[x] for x in wk if x in ttf_d]
         n = [nuc_d[x] for x in wk if x in nuc_d]
-        drv.append([wk[0], round(sum(s) / len(s), 1) if s else None, round(sum(t) / len(t), 2) if t else None,
-                    round(sum(n) / len(n) / 1000, 1) if n else None])
+        drv.append([wk[0], round(sum(s) / len(s), 1) if s else None, round(sum(n) / len(n) / 1000, 1) if n else None])
     pk['drv'] = drv
 
     # PPA benchmark of the pricer (Tools › PPA): the last six months

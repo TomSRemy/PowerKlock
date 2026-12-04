@@ -43,7 +43,7 @@ window.pkLandingStart = function () {
     beta: ['bêta', 'beta'], eyebrow: ['Électricité · France et Europe', 'Power · France and Europe'], discover: ['Découvrir le site', 'Discover the site'], published: ['publié', 'published'],
     note0: ['Données publiques recoupées, méthode publiée · accès gratuit sur validation', 'Public data, cross-checked, method published · free access on approval'], 'b-ppa': ['PPA benchmark · France', 'PPA benchmark · France'], 'u-ppas': ['€/MWh solaire', '€/MWh solar'], 'u-ppaw': ['€/MWh éolien', '€/MWh wind'],
     'k-news': ['Veille', 'Intelligence'], 'l-news': ['Presse, réglementation, articles de recherche, consultations et leurs dates limites, triés par sujet et par impact. Choisissez vos sujets : l\'essentiel arrive chaque matin dans votre boîte mail.', 'Press, regulation, research papers, consultations and their deadlines, sorted by topic and impact. Pick your subjects: what matters lands in your inbox every morning.'],
-    nl: ['Votre veille de marché, chaque jour ouvré', 'Your market brief, every working day'], 'open-news': ['Ouvrir la veille', 'Open the news'], d30: ['30 j', '30 d'], d60: ['60 j', '60 d'], signin: ['Se connecter', 'Sign in'],
+    nl: ['Votre veille de marché, chaque jour ouvré', 'Your market brief, every working day'], 'open-news': ['Ouvrir la veille', 'Open the news'], d30: ['30 j', '30 d'], signin: ['Se connecter', 'Sign in'],
     h1: ['Tout le marché de l\'électricité, <em>au même endroit</em>.', 'The whole power market, <em>in one place</em>.'],
     lead0: ['Les prix day-ahead et forward en Europe, ce qui les fait bouger et ce que valent vos actifs renouvelables. Chaque matin, en un coup d\'œil.', 'Day-ahead and forward prices across Europe, what drives them and what your renewable assets are worth. Every morning, at a glance.'],
     lo: ['Plus bas', 'Low'], hi: ['Plus haut', 'High'], pb: ['Pointe − base', 'Peak − base'], free: ['Gratuit, sur validation', 'Free, on approval'],
@@ -51,7 +51,7 @@ window.pkLandingStart = function () {
     'h2-1': ['Le prix de demain, <em>partout en Europe</em>.', 'Tomorrow\'s price, <em>across Europe</em>.'],
     lead1: ['Les résultats day-ahead de 30&nbsp;zones de marché dès leur publication, vers 13&nbsp;h, et les courbes forward juste à côté. Rejouez la journée heure par heure, survolez un pays pour voir sa courbe.', 'Day-ahead results for 30&nbsp;bidding zones as soon as they are published, around 1&nbsp;pm, with the forward curves next to them. Replay the day hour by hour, hover a country to see its curve.'],
     open1: ['Ouvrir les prix', 'Open prices'], lock: ['après connexion', 'after sign-in'],
-    k2: ['Ce qui fait le prix · France', 'What drives the price · France'], g2u: ['€/MWh, gaz TTF', '€/MWh, TTF gas'],
+    k2: ['Ce qui fait le prix · France', 'What drives the price · France'], g2u: ['€/MWh, spot France', '€/MWh, France spot'],
     'h2-2': ['Comprendre <em>pourquoi</em> les prix bougent.', 'Know <em>why</em> power prices move.'],
     open2: ['Ouvrir Ce qui fait le prix', 'Open What drives the price'],
     k3: ['Outils · PPA, M0, BESS', 'Tools · PPA, M0, BESS'],
@@ -71,7 +71,7 @@ window.pkLandingStart = function () {
     's-heat': ['Prix day-ahead moyen par heure et par mois (€/MWh), blanc = négatif. Source : ENTSO-E, via PowerKlock.', 'Average day-ahead price by hour and month (€/MWh), white = negative. Source: ENTSO-E, via PowerKlock.'],
     'b-flow': ['Flux aux frontières', 'Cross-border flows'], 'b-flow2': ['net', 'net'], 'u-flow': ['GW exportés', 'GW exported'],
     's-flow': ['Échanges commerciaux nets par frontière (GW), dernier relevé. Source : RTE éCO2mix.', 'Net commercial exchanges by border (GW), latest reading. Source: RTE éCO2mix.'],
-    'b-ttf': ['Gaz TTF · day-ahead', 'TTF gas · day-ahead'], 'b-spr': ['Rejouer une journée', 'Replay a day'],
+    'b-spr': ['Rejouer une journée', 'Replay a day'],
     's-spr': ['Éolien et solaire (GW, empilés) et prix day-ahead (€/MWh), France. Source : ENTSO-E, via PowerKlock.', 'Wind and solar (GW, stacked) and day-ahead price (€/MWh), France. Source: ENTSO-E, via PowerKlock.'],
     'b-news': ['Veille · derniers titres', 'News · latest headlines'], 's-news': ['Titres et liens uniquement, jamais le texte des articles.', 'Headlines and links only, never the text of articles.'],
     'b-nl2': ['newsletter', 'newsletter'], 'h-nl': ['Chaque jour ouvré à 7\u00a0h, l\'essentiel sur les sujets que vous suivez. Le lundi à 8\u00a0h, la semaine écoulée en une page.', 'Every working day at 7:00, what matters on the subjects you follow. On Mondays at 08:00, last week on one page.'],
@@ -183,13 +183,12 @@ window.pkLandingStart = function () {
       options: { animation: false, onHover: (e, els) => { const z = els[0] && zoneOf(GEO[els[0].index]); readMap(z || byZ.FR); }, onClick: (e, els) => { const z = els[0] && zoneOf(GEO[els[0].index]); if (z) readMap(z); },
         plugins: { legend: { display: false }, tooltip: { filter: c => c.raw && c.raw.value != null, callbacks: { title: () => '', label: c => { const z = zoneOf(c.raw.feature); return ` ${zn(z)} : ${fmt(mapHour == null ? z[2] : z[6][mapHour], mapHour == null ? 2 : 0)} €/MWh`; } } } },
         scales: { projection: { axis: 'x', projection: 'azimuthalEqualArea', projectionScale: 1 }, color: { axis: 'x', display: false } } } });
-    // 2 · what drives the price: France spot, TTF gas and nuclear available, weekly means over 12 months
+    // 2 · what drives the price: France spot and nuclear available, weekly means over 12 months
     const upTo = (arr, i) => arr.map((v, x) => x <= i ? v : null);
     mk('c-neg', { type: 'line',
       data: { labels: DRV.map(w => wkLab(w[0])), datasets: [
         { label: tr('Spot France', 'France spot'), data: upTo(DRV.map(w => w[1]), B.wk), borderColor: PAL.zone.FR, borderWidth: 2.4, yAxisID: 'p', fill: 'origin', backgroundColor: areaFill(PAL.zone.FR, .18), order: 0 },
-        { label: tr('Gaz TTF', 'TTF gas'), data: upTo(DRV.map(w => w[2]), B.wk), borderColor: PAL.fuel.gas, borderWidth: 2, yAxisID: 'p', order: 1 },
-        { label: tr('Nucléaire disponible (GW)', 'Nuclear available (GW)'), data: upTo(DRV.map(w => w[3]), B.wk), borderColor: PAL.fuel.nuclear, borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'n', order: 2 } ] },
+        { label: tr('Nucléaire disponible (GW)', 'Nuclear available (GW)'), data: upTo(DRV.map(w => w[2]), B.wk), borderColor: PAL.fuel.nuclear, borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'n', order: 2 } ] },
       options: { animation: false, interaction: { mode: 'index', intersect: false }, onHover: (e, els) => readDrv(els[0] ? els[0].index : null),
         plugins: { legend: { display: true, position: 'bottom', labels: { boxWidth: 12, boxHeight: 2 } }, tooltip: { callbacks: { title: c => tr('Semaine du ', 'Week of ') + wkLab(DRV[c[0].dataIndex][0]), label: c => ` ${c.dataset.label} : ${fmt(c.raw, c.dataset.yAxisID === 'n' ? 1 : 0)}${c.dataset.yAxisID === 'n' ? ' GW' : ' €/MWh'}` } } },
         scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 7 } },
@@ -228,8 +227,8 @@ window.pkLandingStart = function () {
   }
   function readDrv(i) {
     const k = i == null ? B.wk : i, w = DRV[k], w0 = DRV[0];
-    nf($('#g2'), w[2]); $('#g2u2').textContent = tr('semaine du ', 'week of ') + wkLab(w[0]) + ' · ×' + fmt(w[2] / w0[2], 1) + tr(' en un an', ' in a year');
-    $('#r2').innerHTML = `${tr('Spot France', 'France spot')} <b>${fmt(w[1], 0)} €/MWh</b> · ${tr('nucléaire', 'nuclear')} <b>${fmt(w[3], 1)} GW</b>`;
+    nf($('#g2'), w[1], 1); $('#g2u2').textContent = tr('semaine du ', 'week of ') + wkLab(w[0]);
+    $('#r2').innerHTML = `${tr('Nucléaire disponible', 'Nuclear available')} <b>${fmt(w[2], 1)} GW</b>` + (k === DRV.length - 1 ? ` · ${tr('un an plus tôt', 'a year earlier')} <b>${fmt(w0[1], 0)} €/MWh</b>, <b>${fmt(w0[2], 1)} GW</b>` : '');
   }
   function readM0(i) {
     const m = M0[i]; nf($('#g3'), m[2]);
@@ -248,10 +247,10 @@ function flowTop(flows) {
   return `<span class="d" style="color:var(--fg2)">${it === top ? tr('vers l\'Italie', 'to Italy') : tr('vers', 'to') + ' ' + name} ${fmt(-top.net / 1000, 1)} GW</span>`;
 }
 function buildTiles() {
-    const ttf = D.ttf[D.ttf.length - 1], nuc = D.nuc[D.nuc.length - 1];
+    const nuc = D.nuc[D.nuc.length - 1];
     $('#tiles').innerHTML = [
       `<div class="tile kpi"><div class="t"><span>Day-ahead base</span><span>FR</span></div><b class="kv">${fmt(T.avg)}</b><small>€/MWh · ${dayS(T.date)}</small><span class="d" style="color:${chg > 0 ? 'var(--up)' : 'var(--down)'}">${chg > 0 ? '▲' : '▼'} ${sgn(chg)} ${tr('vs J−1', 'vs D−1')}</span></div>`,
-      `<div class="tile kpi"><div class="t"><span>TTF day-ahead</span><span>${dayS(ttf[0])}</span></div><b class="kv">${fmt(ttf[1])}</b><small>€/MWh</small><span class="d" style="color:var(--fg2)">EUA ${fmt(D.eua[1])} €/t</span></div>`,
+      `<div class="tile kpi"><div class="t"><span>${tr('Heures négatives', 'Negative hours')}</span><span>FR</span></div><b class="kv">${fmt(D.negYTD, 0)} h</b><small>${T.date.slice(0, 4)} · ${D.negDays} ${tr('jours', 'days')}</small></div>`,
       `<div class="tile kpi hide-s"><div class="t"><span>${tr('Nucléaire dispo.', 'Nuclear avail.')}</span><span>FR</span></div><b class="kv">${fmt(nuc[1] / 1000, 1)}</b><small>GW · ${dayS(nuc[0])}</small><span class="d" style="color:var(--fg2)">${tr('sur 30 j', 'over 30 d')} ${sgn((nuc[1] - D.nuc[0][1]) / 1000, 1)} GW</span></div>`,
       `<div class="tile kpi hide-s"><div class="t"><span>${tr('Exports nets', 'Net exports')}</span><span>FR</span></div><b class="kv">${fmt(-netFR / 1000, 1)}</b><small>GW · ${D.flows.length} ${tr('frontières', 'borders')}</small>${flowTop(D.flows)}</div>`,
       `<div class="tile w2"><div class="t"><span>${tr('Spot France · quart d\'heure', 'France spot · quarter-hour')}</span><span>${dayS(T.date)}</span></div><div class="c"><canvas id="t-spot"></canvas></div></div>`,
@@ -259,7 +258,7 @@ function buildTiles() {
       `<div class="tile w2 hide-s"><div class="t"><span>${tr('Heures négatives par mois', 'Negative hours by month')}</span><span>${T.date.slice(0, 4)}</span></div><div class="c"><canvas id="t-neg"></canvas></div></div>`,
       `<div class="tile w2 hide-s"><div class="t"><span>${tr('Nucléaire disponible · 30 j', 'Nuclear available · 30 d')}</span><span>GW</span></div><div class="c"><canvas id="t-nuc"></canvas></div></div>`,
     ].join('');
-    [...$('#tiles').children].forEach((t, i) => { t.dataset.key = ['kda', 'kttf', 'knuc', 'knet', 'wspot', 'wmix', 'wneg', 'wnuc'][i]; });
+    [...$('#tiles').children].forEach((t, i) => { t.dataset.key = ['kda', 'kneg', 'knuc', 'knet', 'wspot', 'wmix', 'wneg', 'wnuc'][i]; });
     const mini = { plugins: { legend: { display: false } }, animation: false };
     mk('t-spot', { type: 'line', data: { labels: QL, datasets: [{ data: H, borderColor: PAL.zone.FR, borderWidth: 1.8, fill: { target: 'start' }, backgroundColor: areaFill(PAL.zone.FR, .22) }] },
       options: { ...mini, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fmt(c.parsed.y)} €/MWh` } } }, scales: { x: { display: false }, y: { display: false } } } });
@@ -304,9 +303,6 @@ function buildTiles() {
     mk('b-flow', { type: 'bar', data: { labels: fl.map(f => tr(...(FN[f.partner.split(' ')[0]] || [f.partner, f.partner]))), datasets: [{ data: fl.map(f => -f.net / 1000), backgroundColor: fl.map(f => f.net < 0 ? alpha(PAL.fuel.hydro, .85) : alpha(PAL.fuel.gas, .85)), borderRadius: 4, barThickness: 12 }] },
       options: { indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${tr(c.parsed.x >= 0 ? 'export net' : 'import net', c.parsed.x >= 0 ? 'net export' : 'net import')} : ${fmt(Math.abs(c.parsed.x), 2)} GW` } } },
         scales: { x: { ticks: { maxTicksLimit: 4, callback: v => v + ' GW' } }, y: { grid: { display: false }, ticks: { color: PAL.text2 } } } } });
-    mk('b-ttf', { type: 'line', data: { labels: D.ttf.map(x => dayS(x[0])), datasets: [{ label: 'TTF', data: D.ttf.map(x => x[1]), borderColor: PAL.fuel.gas, borderWidth: 2, fill: { target: 'start' }, backgroundColor: areaFill(PAL.fuel.gas, .22), pkKeepColor: true }] },
-      options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fmt(c.parsed.y)} €/MWh` } } },
-        scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 30 } }, y: { position: 'right', ticks: { maxTicksLimit: 4, callback: v => v + ' €' } } } } });
     const S = D.spring, q24 = [...Array(24)].map((_, h) => S.hourly.slice(h * 4, h * 4 + 4).reduce((a, b) => a + b, 0) / 4);
     // wind at the bottom, solar stacked on it, the price on top on its own axis (0 € marked)
     mk('b-spr', { data: { labels: [...Array(24)].map((_, h) => h + ' h'), datasets: [
@@ -316,7 +312,7 @@ function buildTiles() {
       options: { interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: true }, tooltip: { displayColors: true, callbacks: { label: c => ` ${c.dataset.label} : ${fmt(c.parsed.y, c.dataset.yAxisID === 'p' ? 2 : 1)} ${c.dataset.yAxisID === 'p' ? '€/MWh' : 'GW'}` } } },
         scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 18 } }, y: { stacked: true, min: 0, title: { display: true, text: 'GW', color: PAL.text3, font: { size: 10 } }, ticks: { maxTicksLimit: 5 } },
           p: { position: 'right', title: { display: true, text: '€/MWh', color: PAL.text3, font: { size: 10 } }, grid: { color: c => c.tick && c.tick.value === 0 ? 'rgba(255,255,255,.45)' : 'transparent' }, ticks: { maxTicksLimit: 6 } } } } });
-    nf($('#b-nuc-v'), nucL[1] / 1000, 1); nf($('#b-flow-v'), -netFR / 1000, 1); nf($('#b-ttf-v'), D.ttf[D.ttf.length - 1][1]);
+    nf($('#b-nuc-v'), nucL[1] / 1000, 1); nf($('#b-flow-v'), -netFR / 1000, 1);
   }
 
   // ── all texts and figures (run again when the language changes) ──
@@ -334,15 +330,13 @@ function buildTiles() {
     const e0 = D.eu[0], e9 = D.eu[D.eu.length - 1];
     const rkRow = z => `<div class="r${z[0] === 'FR' ? ' fr' : ''}"><span>${esc(zn(z))}</span><span><b>${fmt(z[2], 0)}</b> <i style="color:${z[5] > 0 ? 'var(--up)' : 'var(--down)'}">${z[5] > 0 ? '▲' : '▼'}</i></span></div>`;
     $('#rk').innerHTML = `<div><h4>${tr('Plus chères', 'Dearest')}</h4>${D.eu.slice(0, 3).map(rkRow).join('')}</div><div><h4>France · ${rankFR}/${D.eu.length}</h4>${rkRow(byZ.FR)}<div class="r"><span>${tr('vs hier', 'vs yesterday')}</span><b style="color:${chg > 0 ? 'var(--up)' : 'var(--down)'}">${sgn(byZ.FR[5], 1)}</b></div></div><div><h4>${tr('Moins chères', 'Cheapest')}</h4>${D.eu.slice(-3).map(rkRow).join('')}</div>`;
-    $('#lead2').innerHTML = tr('Gaz, carbone, disponibilité nucléaire, éolien et solaire : chaque semaine, PowerKlock décompose ce qui a fait bouger les prix de l\'électricité en France, du spot aux produits à terme.', 'Gas, carbon, nuclear availability, wind and solar: every week PowerKlock breaks down what moved French power prices, from spot to forwards.');
+    $('#lead2').innerHTML = tr('Disponibilité nucléaire, éolien, solaire, gaz et carbone : chaque semaine, PowerKlock décompose ce qui a fait bouger les prix de l\'électricité en France, du spot aux produits à terme. Ici, le spot et le nucléaire disponible ; l\'analyse complète, gaz et carbone compris, après connexion.', 'Nuclear availability, wind, solar, gas and carbon: every week PowerKlock breaks down what moved French power prices, from spot to forwards. Here, spot and available nuclear; the full analysis, gas and carbon included, after sign-in.');
     const wEnd = (() => { const d = new Date(DRV[DRV.length - 1][0] + 'T12:00:00'); d.setDate(d.getDate() + 6); return d.toISOString().slice(0, 10); })();
-    $('#src2').textContent = tr(` Moyennes par semaine (lundi à dimanche), du ${day(DRV[0][0])} au ${day(wEnd)} : spot France (ENTSO-E, moyenne publiée du jour de livraison), gaz TTF day-ahead et puissance nucléaire disponible (RTE), via PowerKlock. Décomposition détaillée : Marchés › Ce qui fait le prix.`, ` Weekly means (Monday to Sunday), ${day(DRV[0][0])} to ${day(wEnd)}: France spot (ENTSO-E, published average of the delivery day), TTF day-ahead gas and available nuclear capacity (RTE), via PowerKlock. Full split: Markets › What drives the price.`);
+    $('#src2').textContent = tr(` Moyennes par semaine (lundi à dimanche), du ${day(DRV[0][0])} au ${day(wEnd)} : spot France (ENTSO-E, moyenne publiée du jour de livraison) et puissance nucléaire disponible (RTE), via PowerKlock. Décomposition détaillée : Marchés › Ce qui fait le prix.`, ` Weekly means (Monday to Sunday), ${day(DRV[0][0])} to ${day(wEnd)}: France spot (ENTSO-E, published average of the delivery day) and available nuclear capacity (RTE), via PowerKlock. Full split: Markets › What drives the price.`);
     $('#src3').textContent = tr(`M0 mensuelles et prix base (€/MWh), France, 13 derniers mois complets : le graphique de Renouvelables › M0. M0 recalculée par PowerKlock (courbes RTE via ODRÉ, prix ENTSO-E). Prix PPA du pricer publiés le ${day(D.ppa.days[D.ppa.days.length - 1][0])}.`, `Monthly M0 and base price (€/MWh), France, last 13 complete months: the chart of Renewables › M0. M0 recomputed by PowerKlock (RTE curves via ODRÉ, ENTSO-E prices). PPA prices of the pricer published on ${day(D.ppa.days[D.ppa.days.length - 1][0])}.`);
-    $('#src4').textContent = tr('Exemple composé avec le catalogue du site (graphiques et chiffres clés). Sources : ENTSO-E, RTE éCO2mix, données de marché.', 'Example built with the site\'s catalogue (charts and key figures). Sources: ENTSO-E, RTE éCO2mix, market data.');
+    $('#src4').textContent = tr('Exemple composé avec le catalogue du site (graphiques et chiffres clés). Sources : ENTSO-E, RTE (éCO2mix, ODRÉ), via PowerKlock.', 'Example built with the site\'s catalogue (charts and key figures). Sources: ENTSO-E, RTE (éCO2mix, ODRÉ), via PowerKlock.');
     nf($('#g1'), D.eu.length, 0);
     $('#pagesN').textContent = D.pagesN;
-    $('#b-eua').textContent = '· EUA ' + fmt(D.eua[1]) + ' €/t';
-    $('#s-ttf').textContent = tr(`TTF (€/MWh), 60 jours, dernier point ${day(D.ttf[D.ttf.length - 1][0])}. EUA au ${day(D.eua[0])}. Source : données de marché, via PowerKlock.`, `TTF (€/MWh), 60 days, last point ${day(D.ttf[D.ttf.length - 1][0])}. EUA as of ${day(D.eua[0])}. Source: market data, via PowerKlock.`);
     $('#b-spr-d').textContent = day('2026-04-05');
     $('#h-spr').textContent = sprNeg.length ? tr(`Sous zéro de ${hfr(sprNeg[0])} à ${hfr(sprNeg[sprNeg.length - 1] + 1)}, jusqu'à ${fmt(D.spring.min, 0)} €/MWh.`, `Below zero from ${hhmm(sprNeg[0])} to ${hhmm(sprNeg[sprNeg.length - 1] + 1)}, down to ${fmt(D.spring.min, 0)} €/MWh.`) : '';
     const flat3 = MENU.flatMap(([sec, items]) => items.map(p => [tr(...sec), tr(...p)])), third = Math.ceil(flat3.length / 3), mixd = flat3.map((_, i) => flat3[(i * 7) % flat3.length]);
@@ -356,7 +350,7 @@ function buildTiles() {
     $('#s-newsd').textContent = tr(`Derniers titres du fil, ${day(D.news[0][2])} : titres et liens uniquement, jamais le texte des articles.`, `Latest headlines, ${day(D.news[0][2])}: headlines and links only, never the text of articles.`);
     const nucL = D.nuc[D.nuc.length - 1], tk = [
       [tr('Spot FR', 'FR spot'), fmt(T.avg) + ' €/MWh'], [tr('Plus bas', 'Low'), fmt(T.min) + ' €'], [tr('Plus haut', 'High'), fmt(T.max) + ' €'], [tr('Pointe', 'Peak'), fmt(T.peak) + ' €'],
-      ['TTF', fmt(D.ttf[D.ttf.length - 1][1]) + ' €/MWh'], ['EUA', fmt(D.eua[1]) + ' €/t'], [tr('Heures négatives ', 'Negative hours ') + T.date.slice(0, 4), fmt(cumNeg[lastMonth], 0) + ' h'],
+      [tr('Heures négatives ', 'Negative hours ') + T.date.slice(0, 4), fmt(cumNeg[lastMonth], 0) + ' h'],
       [tr('Nucléaire dispo.', 'Nuclear avail.'), fmt(nucL[1] / 1000, 1) + ' GW'], [tr('M0 solaire ', 'Solar M0 ') + mo(+M0[M0.length - 1][0].slice(5) - 1), fmt(M0[M0.length - 1][2]) + ' €'], [tr('M0 éolien ', 'Wind M0 ') + mo(+M0[M0.length - 1][0].slice(5) - 1), fmt(M0[M0.length - 1][3]) + ' €'],
       [tr('Exports nets', 'Net exports'), fmt(-netFR / 1000, 1) + ' GW']];
     const h = tk.map(([a, b]) => `<span class="it">${a}<b>${b}</b></span>`).join('');
@@ -481,14 +475,11 @@ function buildTiles() {
   let swapN = 0;
   const POOL = {
     kpi: [
-      () => ({ key: 'kneg', html: `<div class="t"><span>${tr('Heures négatives', 'Negative hours')}</span><span>FR</span></div><b class="kv">${fmt(D.negYTD, 0)} h</b><small>${T.date.slice(0, 4)} · ${D.negDays} ${tr('jours', 'days')}</small>` }),
       () => { const m = M0[M0.length - 1]; return { key: 'km0', html: `<div class="t"><span>${tr('M0 solaire', 'Solar M0')}</span><span>${mo(+m[0].slice(5) - 1)}</span></div><b class="kv">${fmt(m[2])}</b><small>€/MWh</small><span class="d" style="color:var(--solar)">${Math.round(100 * m[2] / m[1])} % ${tr('du prix base', 'of base')}</span>` }; },
       () => { const l = D.ppa.days[D.ppa.days.length - 1]; return { key: 'kppa', html: `<div class="t"><span>${tr('PPA solaire', 'Solar PPA')}</span><span>${D.ppa.tenor.replace(/-/g, '–')}</span></div><b class="kv">${fmt(l[1])}</b><small>€/MWh · ${tr('éolien', 'wind')} ${fmt(l[2])}</small>` }; },
       () => { const z = D.eu[0]; return { key: 'kzone', html: `<div class="t"><span>${tr('Zone la plus chère', 'Dearest zone')}</span><span>${dayS(T.date)}</span></div><b class="kv">${fmt(z[2])}</b><small>€/MWh · ${zn(z)}</small>` }; },
     ],
     w2: [
-      id => ({ key: 'wttf', html: `<div class="t"><span>${tr('Gaz TTF · 60 j', 'TTF gas · 60 d')}</span><span>€/MWh</span></div><div class="c"><canvas id="${id}"></canvas></div>`,
-        chart: () => mk(id, { type: 'line', data: { labels: D.ttf.map(x => dayS(x[0])), datasets: [{ data: D.ttf.map(x => x[1]), borderColor: PAL.fuel.gas, borderWidth: 1.8, fill: { target: 'start' }, backgroundColor: areaFill(PAL.fuel.gas, .22) }] }, options: { animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fmt(c.parsed.y)} €/MWh` } } }, interaction: { mode: 'index', intersect: false }, scales: { x: { display: false }, y: { display: false } } } }) }),
       id => ({ key: 'wflow', html: `<div class="t"><span>${tr('Échanges nets · France', 'Net exchanges · France')}</span><span>GW</span></div><div class="c"><canvas id="${id}"></canvas></div>`,
         chart: () => { const f = D.flows.slice().sort((a, b) => a.net - b.net); return mk(id, { type: 'bar', data: { labels: f.map(x => x.partner.split(' · ')[0].replace('_LU', '').replace('_NORD', '')), datasets: [{ data: f.map(x => -x.net / 1000), backgroundColor: alpha('#4AA3E0', .85), borderRadius: 3 }] }, options: { animation: false, indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${fmt(c.parsed.x, 1)} GW` } } }, scales: { x: { display: false }, y: { grid: { display: false } } } } }); } }),
       id => ({ key: 'wm0', html: `<div class="t"><span>M0 · ${tr('13 mois', '13 months')}</span><span>${tr('solaire · éolien', 'solar · wind')}</span></div><div class="c"><canvas id="${id}"></canvas></div>`,

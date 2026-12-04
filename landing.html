@@ -471,7 +471,7 @@ html.pk-nodata .scrolly, html.pk-nodata .ticker { display: none; }
     </figure>
 
 <figure class="plate" data-s="2">
-      <div class="cv"><canvas id="c-neg" role="img" aria-label="Prix spot France, gaz TTF et nucléaire disponible, moyennes par semaine, 12 mois"></canvas></div>
+      <div class="cv"><canvas id="c-neg" role="img" aria-label="Prix spot France et nucléaire disponible, moyennes par semaine, 12 mois"></canvas></div>
       <figcaption class="src"><span id="src2"></span></figcaption>
     </figure>
 
@@ -493,15 +493,15 @@ html.pk-nodata .scrolly, html.pk-nodata .ticker { display: none; }
       <span class="kicker" data-i="k1">Prix de l'électricité · Europe</span>
       <div class="giant"><number-flow id="g1"></number-flow><span class="u"><b data-i="g1u">zones de prix</b><span data-i="g1u2">au quart d'heure</span></span></div>
       <h2 data-i="h2-1">La même journée, <em>vue d'Europe</em>.</h2>
-      <p class="lead" data-i="lead1">Le prix de demain dès sa publication, vers 13&nbsp;h, comparé à la veille et aux voisins. Gaz, carbone et garanties d'origine juste à côté.</p>
+      <p class="lead" data-i="lead1">Le prix de demain dès sa publication, vers 13&nbsp;h, comparé à la veille et aux voisins, avec les courbes forward juste à côté.</p>
       <div class="readout" id="r1"></div>
             <div class="rk" id="rk"></div>
       <a class="more desk" href="#acces"><span data-i="open1">Ouvrir les prix</span> <span class="arr">→</span><span class="lock" data-i="lock">après connexion</span></a>
     </article>
     <article class="cap step" id="st-renouvelables" data-s="2">
       <span class="kicker" data-i="k2">Ce qui fait le prix · France</span>
-      <div class="giant"><span id="g2"></span><span class="u"><b data-i="g2u">€/MWh, gaz TTF</b><span id="g2u2"></span></span></div>
-      <h2 data-i="h2-2">Gaz, nucléaire, vent : <em>ce qui fait bouger le prix</em>.</h2>
+      <div class="giant"><span id="g2"></span><span class="u"><b data-i="g2u">€/MWh, spot France</b><span id="g2u2"></span></span></div>
+      <h2 data-i="h2-2">Comprendre <em>pourquoi</em> les prix bougent.</h2>
       <p class="lead" id="lead2"></p>
       <div class="readout" id="r2"></div>
       <a class="more desk" href="#acces"><span data-i="open2">Ouvrir Ce qui fait le prix</span> <span class="arr">→</span><span class="lock" data-i="lock">après connexion</span></a>
@@ -540,18 +540,14 @@ html.pk-nodata .scrolly, html.pk-nodata .ticker { display: none; }
       <h3 data-i="h-heat"></h3>
       <div class="c"><canvas id="b-heat" role="img" aria-label="Prix moyen France par heure et par mois, 2026"></canvas></div>
       <div class="src" data-i="s-heat"></div></article>
-    <article class="cell rv"><div class="t"><span data-i="b-nuc"></span><span data-i="d30"></span></div>
+    <article class="cell c6 rv"><div class="t"><span data-i="b-nuc"></span><span data-i="d30"></span></div>
       <div class="kv"><number-flow id="b-nuc-v"></number-flow><small>GW</small></div>
       <div class="c"><canvas id="b-nuc" role="img" aria-label="Puissance nucléaire disponible en France, 30 jours"></canvas></div>
       <div class="src" data-i="s-nuc"></div></article>
-    <article class="cell rv"><div class="t"><span data-i="b-flow"></span><span data-i="b-flow2"></span></div>
+    <article class="cell c6 rv"><div class="t"><span data-i="b-flow"></span><span data-i="b-flow2"></span></div>
       <div class="kv"><number-flow id="b-flow-v"></number-flow><small data-i="u-flow"></small></div>
       <div class="c"><canvas id="b-flow" role="img" aria-label="Échanges nets de la France par frontière"></canvas></div>
       <div class="src" data-i="s-flow"></div></article>
-    <article class="cell rv"><div class="t"><span data-i="b-ttf"></span><span data-i="d60"></span></div>
-      <div class="kv"><number-flow id="b-ttf-v"></number-flow><small>€/MWh</small><small id="b-eua"></small></div>
-      <div class="c"><canvas id="b-ttf" role="img" aria-label="Prix du gaz TTF, 60 jours"></canvas></div>
-      <div class="src" id="s-ttf"></div></article>
     <article class="cell c12 rv"><div class="t"><span data-i="b-spr"></span><span id="b-spr-d"></span></div>
       <h3 id="h-spr"></h3>
       <div class="c"><canvas id="b-spr" role="img" aria-label="Éolien, solaire et prix, France, 5 avril 2026"></canvas></div>
