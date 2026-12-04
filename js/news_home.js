@@ -177,8 +177,8 @@ function _nhMatch(i, f) {
   if (f.tag && f.tag !== 'all' && !(f.tag === 'mine' ? _newsMine(i, _newsKw()) : _NEWS_TOPICS.includes(f.tag) ? _newsSubj(i).includes(f.tag) : (i.tags || []).includes(f.tag))) return false;
   if (f.q && !(i.title + ' ' + i.snippet + ' ' + i.source).toLowerCase().includes(f.q)) return false;
   if (f.src && i.source !== f.src) return false;
-  if (f.cty && !(i.countries || []).includes(f.cty)) return false;
-  if (f.fr && !_newsIsFr(i)) return false;
+  if (f.cty && !_newsCtyMatch(i, f.cty, !!f.strict, f.eu !== false)) return false;   // older sections (no strict): the loose rule
+  if (f.fr && !f.cty && !_newsIsFr(i)) return false;
   return true;
 }
 
@@ -188,11 +188,12 @@ function _nhOpenFeed(id) {
   _nfResetAll(true);
   if (r && r.f) {
     const f = r.f, set = (k, v) => { const el = document.getElementById(k); if (el) el.value = v || ''; };
-    set('news-search', f.q); set('news-src', f.src); set('news-cty', f.cty); set('news-per', f.per);
-    const fr = document.getElementById('news-fr'); if (fr) { fr.checked = !!f.fr; try { localStorage.setItem('pk-news-fr', f.fr ? '1' : '0'); } catch (_) {} }
+    set('news-search', f.q); set('news-src', f.src); set('news-per', f.per);
+    _newsSetCty(f.cty || (f.fr ? 'FR' : ''));   // the country at the top of the feed: the section's own
+    if (f.cty && f.strict != null) { _newsLS('pk-news-strict', f.strict ? '1' : '0'); _newsLS('pk-news-eu', f.eu === false ? '0' : '1'); }
     _nfFilter(f.tag || 'all');
   } else if (r && r.intl) {
-    const fr = document.getElementById('news-fr'); if (fr) { fr.checked = false; try { localStorage.setItem('pk-news-fr', '0'); } catch (_) {} }
+    _newsSetCty('');   // every country
     _nfFilter('intl');      // Europe and international: the articles that are not about France
   } else _nfFilter(r && r.tag ? r.tag : 'all');
   newsSetView('feed');
@@ -293,19 +294,18 @@ function _nfTokens(n) {
   const toks = [], tagBtn = document.querySelector(`.news-filters .filter-btn[data-tag="${newsFilter}"]`);
   if (newsFilter && newsFilter !== 'all') toks.push(['tag', tagBtn ? tagBtn.textContent.trim() : newsFilter]);
   if (_nfVal('news-search').trim()) toks.push(['q', '« ' + _nfVal('news-search').trim() + ' »']);
-  if (_newsFr()) toks.push(['fr', 'France']);
   const sel = id => { const el = document.getElementById(id); return el && el.value ? el.options[el.selectedIndex].text.replace(/ \(\d+\)$/, '') : ''; };
   if (_nfVal('news-per')) toks.push(['per', sel('news-per')]);
-  if (_nfVal('news-cty')) toks.push(['cty', sel('news-cty')]);
+  // the country is shown at the top of the feed (#nf-cty), not as a label here
   if (_nfVal('news-src')) toks.push(['src', sel('news-src')]);
   if (_nfChk('news-offonly')) toks.push(['off', _newsT('Textes officiels', 'Official texts')]);
   if (_nfChk('news-freeonly')) toks.push(['free', _newsT('Accès libre', 'Free to read')]);
   host.innerHTML = toks.map(([k, l]) => `<button type="button" class="nf-tok" data-tok="${k}" title="${_newsT('Retirer ce filtre', 'Remove this filter')}">${_newsEsc(l)} ✕</button>`).join('');
-  const cnt = ['per', 'cty', 'src', 'off', 'free', 'fr'].filter(k => toks.some(t => t[0] === k)).length, b = document.getElementById('nf-n');
+  const cnt = ['per', 'src', 'off', 'free'].filter(k => toks.some(t => t[0] === k)).length, b = document.getElementById('nf-n');
   if (b) { b.hidden = !cnt; b.textContent = cnt; }
 }
 function _nfResetAll(quiet) {
-  ['news-search', 'news-per', 'news-cty', 'news-src'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  ['news-search', 'news-per', 'news-src'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   ['news-offonly', 'news-freeonly'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; });
   if (!quiet) _nfFilter('all');
 }
@@ -313,9 +313,8 @@ document.addEventListener('click', e => {
   const tok = e.target.closest && e.target.closest('[data-tok]');
   if (tok) {
     const k = tok.dataset.tok, clr = id => { const el = document.getElementById(id); if (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; } };
-    if (k === 'tag') _nfFilter('all'); else if (k === 'q') clr('news-search'); else if (k === 'per') clr('news-per'); else if (k === 'cty') clr('news-cty'); else if (k === 'src') clr('news-src');
+    if (k === 'tag') _nfFilter('all'); else if (k === 'q') clr('news-search'); else if (k === 'per') clr('news-per'); else if (k === 'src') clr('news-src');
     else if (k === 'off') clr('news-offonly'); else if (k === 'free') clr('news-freeonly');
-    else if (k === 'fr') { clr('news-fr'); try { localStorage.setItem('pk-news-fr', '0'); } catch (_) {} }
     renderNews(newsData); return;
   }
   const fb = e.target.closest && e.target.closest('#nf-fbtn');
@@ -326,7 +325,7 @@ document.addEventListener('click', e => {
   if (pop && !pop.hidden && !(e.target.closest && e.target.closest('#nf-pop'))) { pop.hidden = true; const f = document.getElementById('nf-fbtn'); if (f) f.setAttribute('aria-expanded', 'false'); }
   if (e.target.closest && e.target.closest('#nf-save')) {
     const tagBtn = document.querySelector(`.news-filters .filter-btn[data-tag="${newsFilter}"]`);
-    const f = { tag: newsFilter, q: _nfVal('news-search').trim().toLowerCase(), src: _nfVal('news-src'), cty: _nfVal('news-cty'), per: _nfVal('news-per'), fr: _newsFr() };
+    const f = { tag: newsFilter, q: _nfVal('news-search').trim().toLowerCase(), src: _nfVal('news-src'), cty: _newsCty(), strict: _newsStrict(), eu: _newsEU(), per: _nfVal('news-per') };
     const label = [newsFilter !== 'all' && tagBtn ? tagBtn.textContent.trim() : '', f.q ? '« ' + f.q + ' »' : '', f.src].filter(Boolean).join(' · ') || _newsT('Mon fil', 'My feed');
     const p = _nhPrefs(), id = 'c' + Date.now(); p.custom = (p.custom || []).concat({ id, label, f }); p.rubs = [id].concat(p.rubs); _nhSave(p);
     const b = e.target.closest('#nf-save'), old = b.textContent; b.textContent = '✓ ' + _newsT('Ajouté à votre page À la une', 'Added to your Top stories page');

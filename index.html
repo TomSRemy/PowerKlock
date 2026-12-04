@@ -2478,11 +2478,9 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <div class="nf-pop" id="nf-pop" hidden>
             <label class="nf-f"><span>Period</span><select id="news-per" class="fuel-select" onchange="renderNews(newsData)"><option value="">Everything collected</option><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option></select></label>
             <span class="nf-adv" id="news-advanced">
-              <label class="nf-f"><span>Country</span><select id="news-cty" class="fuel-select" onchange="renderNews(newsData)" aria-label="Country"><option value="">All countries</option></select></label>
               <label class="nf-f nf-wide"><span>Source</span><select id="news-src" class="fuel-select" onchange="renderNews(newsData)" aria-label="Source"><option value="">All sources</option></select></label>
             </span>
             <div class="nf-wide nf-checks">
-              <label class="news-fr"><input type="checkbox" id="news-fr"> France focus</label>
               <label><input type="checkbox" id="news-offonly" onchange="renderNews(newsData)"> Official texts only</label>
               <label><input type="checkbox" id="news-freeonly" onchange="renderNews(newsData)"> Free to read only</label>
             </div>
@@ -2499,6 +2497,12 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
             <div class="nf-wide nf-pf"><button type="button" class="pk-btn-ghost" id="nf-reset">Reset</button><button type="button" class="pk-btn-ghost nf-done" id="nf-done">Done</button></div>
           </div>
         </div>
+        <div class="nf-cty" id="nf-cty">
+          <label class="nf-cty-sel"><span>Country:</span><select id="news-cty" class="fuel-select" aria-label="Country"><option value="">All countries</option></select></label>
+          <label class="nf-sw" title="Only the articles whose title or summary are about the country: its companies, regulator, plants and schemes"><input type="checkbox" id="news-strict"><span class="nf-sw-k" aria-hidden="true"></span><span>Strict: articles about the country</span></label>
+          <label class="nf-sw" title="With Strict: also the EU-level articles (Commission, ACER, ETS, TTF…)"><input type="checkbox" id="news-eu"><span class="nf-sw-k" aria-hidden="true"></span><span>+ European topics</span></label>
+        </div>
+        <div class="nf-cty-hint" id="nf-cty-hint"></div>
         <div class="nf-line">
           <span class="nf-tokens" id="nf-tokens"></span><span class="news-count" id="news-count"></span>
           <span class="nf-right">
@@ -5322,6 +5326,10 @@ price    = gas cost × 1 / (1 + exp(−(a − b × (coverage − 100)))) × (1 �
             <h2 class="meth-h2">News and newsletter</h2>
             <h3 class="meth-h3">Collection</h3>
             <p class="meth-p">Every hour (<code>scripts/fetch_news.py</code> → <code>data/news.json</code>): RSS feeds of the trade press and associations, press searches (Google News: titles and links only), the Journal officiel (DILA open data), EUR-Lex, the CRE's pages, RTE's and EEX's publications. No article text is kept. Articles about the same event within 72 hours are grouped into one story with all its outlets.</p>
+            <h3 class="meth-h3">Articles grouped (same news)</h3>
+            <p class="meth-p">Articles are grouped only when they report the same fact: near-identical titles, or the same story with a number or a code in common (an amount, a capacity, a tender round such as S21). A market move (prices, gas, carbon) groups only with the same day’s; two articles published more than 30 hours apart group only with the same headline. The article shown first is the best one: official, then press, then association; free before paid; one with a summary; then the first published. The others are listed under it (« N articles · same news »), each with its outlet, title and date, a link to its own page. No AI decides the groups.</p>
+            <h3 class="meth-h3">Strict country filter</h3>
+            <p class="meth-p">« Strict » keeps the articles that are about the chosen country: the country is named in the title or summary, directly or through its players, regulator, grid operators, plants, laws and support schemes (CRE, Enedis, ARENH, Flamanville… for France), never from the outlet’s language (a French outlet’s article on a Chinese factory is not about France). « + European topics » adds the EU-level articles (Commission, ACER, ENTSO-E, ETS, TTF…), which concern every member state. Strict off: the loose filter of before (the countries the article names, and for France the French sources too). The count under the bar gives the articles kept out of those of the other filters.</p>
             <h3 class="meth-h3">Modo Energy</h3>
             <p class="meth-p">Modo Energy publishes no feed: its research articles are read from the research sitemap (<code>modoenergy.com/research/sitemap.xml</code>, every article with its last change), French version, articles of the last 21 days about France and the rest of Europe only (the market is in the article's address). Each new page is read once for its title and publication date (<code>data/news_modo.json</code>). Their robots.txt allows every reader; their terms forbid copying the content, so only the title and the link are kept.</p>
             <h3 class="meth-h3">Opéra Énergie</h3>
@@ -5549,6 +5557,10 @@ prix     = coût gaz × 1 / (1 + exp(−(a − b × (couverture − 100)))) × (
             <h2 class="meth-h2">Veille et newsletter</h2>
             <h3 class="meth-h3">Collecte</h3>
             <p class="meth-p">Toutes les heures (<code>scripts/fetch_news.py</code> → <code>data/news.json</code>) : flux RSS de la presse spécialisée et des associations, recherches presse (Google News : titres et liens seulement), Journal officiel (open data de la DILA), EUR-Lex, pages de la CRE, publications de RTE et d’EEX. Aucun texte d’article n’est conservé. Les articles sur un même événement à moins de 72 heures d’écart forment un seul sujet, avec tous ses médias.</p>
+            <h3 class="meth-h3">Articles regroupés (même information)</h3>
+            <p class="meth-p">Des articles ne sont regroupés que s’ils rapportent le même fait : des titres presque identiques, ou la même histoire avec un chiffre ou un code en commun (un montant, une puissance, une période d’appel d’offres comme S21). Un mouvement de marché (prix, gaz, carbone) ne se regroupe qu’avec ceux du même jour ; deux articles publiés à plus de 30 heures d’écart ne se regroupent que sur le même titre. L’article montré en premier est le meilleur : officiel, puis presse, puis association ; gratuit avant payant ; avec un résumé ; puis le premier publié. Les autres sont listés dessous (« N articles · même information »), chacun avec son média, son titre et sa date, en lien vers sa propre page. Aucune IA ne décide des groupes.</p>
+            <h3 class="meth-h3">Filtre pays strict</h3>
+            <p class="meth-p">« Strict » garde les articles qui parlent du pays choisi : le pays est nommé dans le titre ou le résumé, directement ou par ses acteurs, son régulateur, ses gestionnaires de réseau, ses centrales, ses lois et ses dispositifs de soutien (CRE, Enedis, ARENH, Flamanville… pour la France), jamais d’après la langue du média (l’article d’un média français sur une usine chinoise ne parle pas de la France). « + sujets européens » ajoute les articles de niveau européen (Commission, ACER, ENTSO-E, ETS, TTF…), qui concernent chaque État membre. Strict désactivé : le filtre large d’avant (les pays que l’article cite et, pour la France, aussi les sources françaises). Le compte sous la barre donne les articles gardés sur ceux des autres filtres.</p>
             <h3 class="meth-h3">Modo Energy</h3>
             <p class="meth-p">Modo Energy ne publie pas de flux : ses articles de recherche sont lus dans le plan du site (<code>modoenergy.com/research/sitemap.xml</code>, chaque article avec sa dernière modification), en version française, et seulement ceux des 21 derniers jours sur la France et le reste de l’Europe (le marché figure dans l’adresse de l’article). Chaque nouvelle page est lue une fois pour son titre et sa date de publication (<code>data/news_modo.json</code>). Leur robots.txt autorise tous les lecteurs ; leurs conditions interdisent de copier le contenu : seuls le titre et le lien sont gardés.</p>
             <h3 class="meth-h3">Opéra Énergie</h3>

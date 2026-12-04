@@ -757,14 +757,14 @@ function renderNewsDigest() {
 }
 
 // who covers a story: official texts, specialised press (the feeds), general press (press searches), as a bar and a count
-function _newsCoverage(item) {
+function _newsCoverage(item, bare) {
   const all = [{ source: item.source, cls: item.cls, official: (item.tags || []).includes('official'), search: !!item.query }].concat(item.other_sources || []);
   if (all.length < 2) return '';
   const kind = o => o.official || o.cls === 'official' || o.cls === 'cre' ? 'off' : o.cls === 'search' || o.search ? 'gen' : 'spe';
   const n = { off: 0, spe: 0, gen: 0 }; all.forEach(o => n[kind(o)]++);
   const bar = ['off', 'spe', 'gen'].filter(k => n[k]).map(k => `<i class="cv-${k}" style="width:${(n[k] / all.length * 100).toFixed(0)}%"></i>`).join('');
   const lbl = { off: _newsT('officiel', 'official'), spe: _newsT('presse spécialisée', 'trade press'), gen: _newsT('presse générale', 'general press') };
-  return `<div class="news-cov" title="${['off', 'spe', 'gen'].filter(k => n[k]).map(k => n[k] + ' ' + lbl[k]).join(' · ')}"><span class="news-covbar">${bar}</span><b>${all.length} ${_newsT('sources', 'sources')}</b> <span>${all.slice(1).map(o => _newsEsc(o.source)).join(' · ')}</span></div>`;
+  return `<div class="news-cov" title="${['off', 'spe', 'gen'].filter(k => n[k]).map(k => n[k] + ' ' + lbl[k]).join(' · ')}"><span class="news-covbar">${bar}</span><b>${all.length} ${_newsT('sources', 'sources')}</b>${bare ? '' : ` <span>${all.slice(1).map(o => _newsEsc(o.source)).join(' · ')}</span>`}</div>`;
 }
 
 // a paid outlet's article: the same story at outlets readable for free (scripts/fetch_news.py, free_coverage). Inside a card
@@ -777,6 +777,27 @@ function _newsKeep(h, en) {
   if (_NEWS_GENERIC.test(y) || y.split(/\s+/).length < 4 || w.toLowerCase().includes(y.toLowerCase().slice(0, 40))) y = '';   // a generic line adds nothing
   return w ? w + (y ? (/[.!?…]$/.test(w) ? ' ' : '. ') + y : '') : y;
 }
+// a story several articles tell (scripts/fetch_news.py › cluster_stories): the article shown first carries the others under
+// other_sources (outlet, link, title, date, summary, level) and group_n, the articles of the group. A badge above the title,
+// then up to two other articles, each a link to its own page, and « + K more » that unfolds the rest in place.
+const _newsGrpN = item => { const o = item && item.other_sources || []; return o.length ? Math.max(+item.group_n || 0, 1 + o.length) : 0; };
+function _newsGrpBadge(item) {
+  const n = _newsGrpN(item); if (!n) return '';
+  return `<span class="nf-grp-b" title="${_newsT('Le même fait rapporté par plusieurs articles : le meilleur est montré en premier', 'The same fact told by several articles: the best one is shown first')}">▤ ${n} ${_newsT('articles · même information', 'articles · same news')}</span>`;
+}
+function _newsGrpList(item) {
+  const o = (item && item.other_sources || []).filter(x => x && /^https?:\/\//.test(x.link || ''));
+  if (!o.length) return '';
+  const ago = d => { if (!d) return ''; const t = new Date(d); return isNaN(t) ? '' : (typeof _nhAgo === 'function' ? _nhAgo(t) : _newsDay(t)); };
+  const li = (x, k) => { const a = ago(x.date);
+    return `<li${k >= 2 ? ' class="nf-grp-x"' : ''}><a href="${_newsEsc(x.link)}" target="_blank" rel="noopener noreferrer" title="${_newsEsc(x.title || x.source)}">${_newsTrust({ trust: x.trust || x.level })}<b>${_newsEsc(x.source)}</b>${x.title ? ` · <i>${_newsEsc(x.title)}</i>` : ''}${a ? ` · <span class="nf-grp-d">${_newsEsc(a)}</span>` : ''}</a></li>`; };
+  const k = o.length - 2;
+  return `<div class="nf-grp-l"><ul>${o.map(li).join('')}</ul>${k > 0 ? `<button type="button" class="nf-grp-more" aria-expanded="false">+ ${k} ${k > 1 ? _newsT('autres articles', 'more') : _newsT('autre article', 'more')} ▾</button>` : ''}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.nf-grp-more'); if (!b) return;
+  const box = b.closest('.nf-grp-l'); box.classList.add('open'); b.setAttribute('aria-expanded', 'true'); b.hidden = true;
+});
 function _newsFree(item, cls) {
   // a major publication (World Energy Outlook, Bilan prévisionnel…): a link to the report itself, on the publisher's site
   const rep = item && item.report_link ? `<div class="news-free news-report${cls ? ' ' + cls : ''}"><span>${_newsT('Le rapport', 'The report')} :</span> <span class="news-free-a" role="link" tabindex="0" data-open="${_newsEsc(item.report_link)}">${_newsEsc(item.report_name || _newsT('sur le site de l’éditeur', 'on the publisher’s site'))} ↗</span></div>` : '';
@@ -913,12 +934,46 @@ function _newsKw() {
 function _newsMine(i, kw) { if (!kw.length) return false; const t = (i.title + ' ' + i.snippet).toLowerCase(); return kw.some(k => t.includes(k)); }
 // France focus: French sources (tag fr) and articles about France; kept in this browser
 const _NEWS_FR = /\b(France|French|Fran[cç]ais\w*|fran[cç]ais\w*|hexagone|Paris|EDF|Engie|TotalEnergies|Flamanville|Bugey|Gravelines|ARENH|Enedis|Elengy|Ademe|ADEME|PPE ?3?|PPE3)\b|\b(RTE|CRE|DGEC)\b/;
-function _newsFr() { try { const v = localStorage.getItem('pk-news-fr'); return v == null ? (!window.PKI18n || PKI18n.lang !== 'en') : v === '1'; } catch (_) { return false; } }   // French site: France first by default
 function _newsIsFr(i) { return (i.tags || []).includes('fr') || _NEWS_FR.test(i.title + ' ' + i.snippet); }
+// The country at the top of the feed (the owner's mock-up, 4 Dec. 2026), in place of the « France focus » box. Strict (on by
+// default): the articles that are ABOUT the country (countries_strict, scripts/fetch_news.py: its players, regulator, plants,
+// schemes in the title or summary, never the outlet's language); « + European topics » adds the EU-level ones. Strict off:
+// the loose rule of before (countries, and for France the French sources and the articles that name France). Kept per browser.
+const _newsLS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { /* private window */ } return null; };
+let _newsCtyV = null;
+function _newsCty() {
+  if (_newsCtyV == null) {
+    let c = _newsLS('pk-news-cty');
+    if (c == null) { const fr = _newsLS('pk-news-fr');   // the old « France focus » box: its choice is kept
+      c = fr != null ? (fr === '1' ? 'FR' : '') : ((!window.PKI18n || PKI18n.lang !== 'en') ? 'FR' : ''); }
+    _newsCtyV = c;
+  }
+  return _newsCtyV;
+}
+function _newsSetCty(c) { _newsCtyV = c || ''; _newsLS('pk-news-cty', _newsCtyV); const el = document.getElementById('news-cty'); if (el) el.value = _newsCtyV; }
+const _newsStrict = () => _newsLS('pk-news-strict') !== '0';
+const _newsEU = () => _newsLS('pk-news-eu') !== '0';
+function _newsFr() { return _newsCty() === 'FR'; }   // read by the Top stories page (js/news_home.js)
+function _newsCtyMatch(i, cty, strict, eu) {
+  if (!cty) return true;
+  const cs = i.countries_strict;
+  if (strict && Array.isArray(cs)) return cs.includes(cty) || (eu && cty !== 'EU' && cs.includes('EU'));
+  return (i.countries || []).includes(cty) || (cty === 'FR' && _newsIsFr(i));   // the loose rule (and files without countries_strict)
+}
+const _NEWS_CN = () => ({ FR: 'France', EU: _newsT('Europe / UE', 'Europe / EU'), DE: _newsT('Allemagne', 'Germany'), BE: _newsT('Belgique', 'Belgium'), ES: _newsT('Espagne', 'Spain'),
+  IT: _newsT('Italie', 'Italy'), NL: _newsT('Pays-Bas', 'Netherlands'), UK: _newsT('Royaume-Uni', 'United Kingdom'), CH: _newsT('Suisse', 'Switzerland') });
+function _newsCtySync() {
+  const on = !!_newsCty(), st = document.getElementById('news-strict'), eu = document.getElementById('news-eu');
+  if (st) { st.checked = _newsStrict(); st.disabled = !on; st.closest('.nf-sw').classList.toggle('off', !on); }
+  if (eu) { eu.checked = _newsEU(); eu.disabled = !on || !_newsStrict() || _newsCty() === 'EU'; eu.closest('.nf-sw').classList.toggle('off', eu.disabled); }
+}
 function _newsWireKw() {
-  const fr = document.getElementById('news-fr');
-  if (fr && !fr.dataset.wired) { fr.dataset.wired = '1'; fr.checked = _newsFr();
-    fr.addEventListener('change', () => { try { localStorage.setItem('pk-news-fr', fr.checked ? '1' : '0'); } catch (_) {} renderNews(newsData); }); }
+  const cs = document.getElementById('news-cty');
+  if (cs && !cs.dataset.wired) { cs.dataset.wired = '1';
+    cs.addEventListener('change', () => { _newsSetCty(cs.value); renderNews(newsData); });
+    [['news-strict', 'pk-news-strict'], ['news-eu', 'pk-news-eu']].forEach(([id, k]) => { const b = document.getElementById(id);
+      if (b) b.addEventListener('change', () => { _newsLS(k, b.checked ? '1' : '0'); renderNews(newsData); }); });
+    _newsCtySync(); }
   const add = document.getElementById('news-add-btn');
   if (add && !add.dataset.wired) { add.dataset.wired = '1'; add.addEventListener('click', () => {
     newsSetView('sources'); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1051,18 +1106,31 @@ function renderNews(items) {
   const kw = _newsKw();
   const kn = document.getElementById('news-kw-n');
   if (kn) kn.textContent = kw.length ? (items || []).filter(i => _newsMine(i, kw)).length + ' matching' : '';
-  const frOnly = _newsFr();
-  _newsFillSelects((items || []).filter(i => !frOnly || _newsIsFr(i)));   // the sources that have articles under the France focus
-  const src = (document.getElementById('news-src') || {}).value || '', cty = (document.getElementById('news-cty') || {}).value || '';
+  const cty = _newsCty(), strict = _newsStrict(), eu = _newsEU(), inCty = i => _newsCtyMatch(i, cty, strict, eu);
+  _newsFillSelects(items || [], (items || []).filter(inCty));   // every country; the sources that have articles in the chosen one
+  _newsCtySync();
+  const src = (document.getElementById('news-src') || {}).value || '';
   const per = +((document.getElementById('news-per') || {}).value || 0), since = per ? Date.now() - per * 864e5 : 0;
   const offOnly = !!(document.getElementById('news-offonly') || {}).checked, freeOnly = !!(document.getElementById('news-freeonly') || {}).checked;
-  let filtered = (items || []).filter(i => (!frOnly || _newsIsFr(i)) &&
+  const base = (items || []).filter(i =>
     (newsFilter === 'all' || newsFilter === 'movers' || (newsFilter === 'mine' ? _newsMine(i, kw) : newsFilter === 'intl' ? !_newsIsFr(i) :
       newsFilter === 'section' ? _newsSubj(i).some(t => (_newsSectionTags || []).includes(t)) || (i.tags || []).some(t => (_newsSectionTags || []).includes(t) && !_NEWS_TOPICS.includes(t)) :
       _NEWS_TOPICS.includes(newsFilter) ? _newsSubj(i).includes(newsFilter) : (i.tags || []).includes(newsFilter))) &&
     (!since || i.date >= since) && (!offOnly || (i.tags || []).includes('official')) && (!freeOnly || !_NEWS_PAID.test(i.source)) &&
-    (!src || i.source === src) && (!cty || (i.countries || []).includes(cty) || (cty === 'FR' && _newsIsFr(i))) &&   // France: same rule as the France focus
+    (!src || i.source === src) &&
     (!q || (i.title + ' ' + i.snippet + ' ' + i.source).toLowerCase().includes(q)));
+  let filtered = base.filter(inCty);
+  const ctyName = cty ? (_NEWS_CN()[cty] || cty) : '';
+  const hint = document.getElementById('nf-cty-hint');
+  if (hint) {
+    const lbl = strict ? (eu && cty !== 'EU' ? _newsT('strict + UE', 'strict + EU') : _newsT('strict', 'strict')) : _newsT('filtre large', 'loose filter');
+    hint.textContent = !cty ? '' : `${filtered.length} ${_newsT('articles', 'articles')} (${lbl}) ${_newsT('sur', 'of')} ${base.length} · ` + (strict
+      ? _newsT(`ceux qui parlent du pays (${ctyName})${eu && cty !== 'EU' ? ' et les sujets européens' : ''}`,
+        `those about the country (${ctyName})${eu && cty !== 'EU' ? ' and EU-level topics' : ''}`)
+      : cty === 'FR' ? _newsT('comme avant : sources françaises et articles qui citent la France', 'as before: French sources and articles that name France')
+        : _newsT(`comme avant : articles qui citent le pays (${ctyName})`, `as before: articles that name the country (${ctyName})`));
+    hint.hidden = !cty;
+  }
   // market movers: what moves prices or the renewable business, last 72 h, highest impact first (readers' votes count)
   if (newsFilter === 'movers') filtered = filtered.filter(i => (i.impact || 0) >= 3 && Date.now() - i.date < 72 * 3600e3).sort((a, b) => (b.impact || 0) - (a.impact || 0));
   else if (_newsSort === 'recent') filtered = filtered.slice().sort((a, b) => b.date - a.date);
@@ -1076,20 +1144,22 @@ function renderNews(items) {
     return;
   }
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${frOnly && newsFilter === 'all' ? _newsT('Pas d’actualité française à la dernière collecte.', 'No French news at the last run.') : newsFilter === 'mine' && !kw.length ? _newsT('Tapez vos mots-clés (Personnaliser) pour suivre vos sujets.', 'Type your keywords (Customise) to follow your subjects.') : newsFilter === 'watch' ? _newsT('Aucun résultat des recherches presse à la dernière collecte.', 'No press-search results at the last run.') : _newsT('Aucun article pour ce filtre.', 'No articles for this filter.')}</div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${newsFilter === 'mine' && !kw.length ? _newsT('Tapez vos mots-clés (Personnaliser) pour suivre vos sujets.', 'Type your keywords (Customise) to follow your subjects.') : cty && base.length ? _newsEsc(_newsT(`Aucun article sur ce pays (${ctyName}) pour ce filtre`, `No article about this country (${ctyName}) for this filter`)) + (strict ? _newsT(' : désactivez « Strict » pour le filtre large.', ': turn « Strict » off for the loose filter.') : '.') : newsFilter === 'mine' && !kw.length ? _newsT('Tapez vos mots-clés (Personnaliser) pour suivre vos sujets.', 'Type your keywords (Customise) to follow your subjects.') : newsFilter === 'watch' ? _newsT('Aucun résultat des recherches presse à la dernière collecte.', 'No press-search results at the last run.') : _newsT('Aucun article pour ce filtre.', 'No articles for this filter.')}</div>`;
     return;
   }
   if (_newsMode === 'list') {
     grid.innerHTML = filtered.map(item => {
-      const link = /^https?:\/\//.test(item.link || '') ? item.link : '#', mine = _newsMine(item, kw), more = (item.other_sources || []).length;
+      const link = /^https?:\/\//.test(item.link || '') ? item.link : '#', mine = _newsMine(item, kw), grp = _newsGrpList(item);
       // as Top stories (the owner, 25 Nov. 2026): the title (2 lines, whole on hover), its summary (2 lines, hidden in the
       // compact view), then the date first, the outlet and the subjects on one line
       const t = new Date(item.date), ago = typeof _nhAgo === 'function' ? _nhAgo(t) : _newsDay(t);
       const sum = typeof _nhSnip === 'function' ? _nhSnip(item.snippet, item.title) : (item.snippet || '');
-      return `<a class="news-row nf-row${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
-        <span class="nf-row-t" title="${_newsEsc(item.title)}">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</span>
+      const row = `<a class="news-row nf-row${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
+        ${_newsGrpBadge(item)}<span class="nf-row-t" title="${_newsEsc(item.title)}">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</span>
         ${sum ? `<span class="nf-row-s">${_newsEsc(sum)}</span>` : ''}
-        <span class="nf-row-m">${_newsTrust(item)}<span class="nf-row-src" title="${_newsEsc(item.source)}"><span class="nf-row-d">${ago} · </span><span class="nf-row-n">${_newsEsc(item.source)}${more ? ` +${more}` : ''}</span></span>${_newsPills(item)}${_newsPinBtn(item)}<span class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</span></span>${_newsFree(item, 'news-free-row')}</a>`;
+        <span class="nf-row-m">${_newsTrust(item)}<span class="nf-row-src" title="${_newsEsc(item.source)}"><span class="nf-row-d">${ago} · </span><span class="nf-row-n">${_newsEsc(item.source)}</span></span>${_newsPills(item)}${_newsPinBtn(item)}<span class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</span></span>${_newsFree(item, 'news-free-row')}</a>`;
+      // a story told by several articles: the other articles under the row, outside its link (each is a link of its own)
+      return grp ? `<div class="nf-grp">${row}${grp}</div>` : row;
     }).join('');
     return;
   }
@@ -1097,18 +1167,19 @@ function renderNews(items) {
     const link = /^https?:\/\//.test(item.link || '') ? item.link : '#';
     const tagsHtml = (item.tags || []).filter(t => t !== 'official').map(t => `<span class="news-tag">${_newsIc(t)}${_newsEsc(_newsTagL(t))}</span>`).join(' ');
     const mine = _newsMine(item, kw);
-    const also = _newsCoverage(item);
-    return `<a class="news-card${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">
-      <div class="news-meta">
+    const grp = _newsGrpList(item), also = _newsCoverage(item, !!grp);
+    const body = `<div class="news-meta">
         ${_newsTrust(item)}<span class="news-source ${_newsEsc(item.cls)}">${_newsEsc(item.source)}</span>
         <span class="news-time" title="${_newsEsc(item.date.toLocaleString('en-GB', { timeZone: 'Europe/Paris' }))}">${formatTimeAgo(item.date)}</span>
       </div>
-      <div class="news-title">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</div>
+      ${_newsGrpBadge(item)}<div class="news-title">${mine ? '<span class="news-star">★</span>' : ''}${(item.tags || []).includes('official') ? `<span class="news-off">${_newsT('Texte officiel', 'Official text')}</span>` : ''}${_newsEsc(item.title)}</div>
       <div class="news-snippet">${_newsEsc(item.snippet)}</div>
       <div>${tagsHtml}${item.query ? ` <span class="news-q">search: ${_newsEsc(item.query)}</span>` : ''}${(item.countries || []).length ? ` <span class="news-q">${_newsEsc(item.countries.join(' · '))}</span>` : ''}</div>
-      ${also}${_newsFree(item)}
-      <div class="news-card-f"><div class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</div>${_newsPinBtn(item)}</div>
-    </a>`;
+      ${also}${_newsFree(item)}`;
+    const foot = `<div class="news-card-f"><div class="news-vote" data-link="${_newsEsc(item.link)}">${_newsVoteBtns(item.link)}</div>${_newsPinBtn(item)}</div>`;
+    // grouped: the card is a box, its article a link, and the other articles links of their own under it (no link in a link)
+    return grp ? `<div class="news-card news-card-g${mine ? ' mine' : ''}"><a class="news-card-a" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">${body}</a>${grp}${foot}</div>`
+      : `<a class="news-card${mine ? ' mine' : ''}" href="${_newsEsc(link)}" target="_blank" rel="noopener noreferrer">${body}${foot}</a>`;
   }).join('');
 }
 
@@ -1124,15 +1195,17 @@ function _newsPills(item) {
   return `<span class="nf-pills">${t.map(pill).join('')}${t.length > 2 ? `<span class="nf-pmore" role="button" tabindex="0" aria-expanded="false" title="${_newsT('Voir les autres sujets', 'Show the other subjects')} : ${_newsEsc(t.slice(2).map(lab).join(' · '))}">+${t.length - 2}</span>` : ''}</span>`;
 }
 
-// selects of the sources and countries present in the feed
-function _newsFillSelects(items) {
-  const fill = (id, vals, all) => { const el = document.getElementById(id); if (!el || el.dataset.n == vals.length) return; const cur = el.value;
-    el.innerHTML = `<option value="">${all}</option>` + vals.map(v => `<option value="${_newsEsc(v[0])}">${_newsEsc(v[1])}</option>`).join(''); el.value = cur; el.dataset.n = vals.length; };
+// selects of the countries present in the feed (strict or loose) and of the sources that have articles in the chosen country
+function _newsFillSelects(all, items) {
+  const fill = (id, vals, first, want) => { const el = document.getElementById(id); if (!el) return; const cur = want != null ? want : el.value;
+    if (el.dataset.n != vals.length) { el.innerHTML = `<option value="">${first}</option>` + vals.map(v => `<option value="${_newsEsc(v[0])}">${_newsEsc(v[1])}</option>`).join(''); el.dataset.n = vals.length; }
+    el.value = cur; if (el.value !== cur) el.value = ''; };
   const cnt = {}; items.forEach(i => { cnt[i.source] = (cnt[i.source] || 0) + 1; });
   fill('news-src', Object.keys(cnt).sort((a, b) => a.localeCompare(b)).map(k => [k, k + ' (' + cnt[k] + ')']), _newsT('Toutes les sources', 'All sources'));
-  const CN = { FR: 'France', EU: _newsT('Europe / UE', 'Europe / EU'), DE: _newsT('Allemagne', 'Germany'), BE: _newsT('Belgique', 'Belgium'), ES: _newsT('Espagne', 'Spain'), IT: _newsT('Italie', 'Italy'), NL: _newsT('Pays-Bas', 'Netherlands'), UK: _newsT('Royaume-Uni', 'United Kingdom') };
-  const cc = [...new Set(['FR', ...items.flatMap(i => i.countries || [])])].sort((a, b) => Object.keys(CN).indexOf(a) - Object.keys(CN).indexOf(b));
-  fill('news-cty', cc.map(c => [c, CN[c] || c]), _newsT('Tous les pays', 'All countries'));
+  const CN = _NEWS_CN(), ord = Object.keys(CN), cty = _newsCty();
+  const cc = [...new Set(['FR', ...(cty ? [cty] : []), ...all.flatMap(i => (i.countries_strict || []).concat(i.countries || []))])]
+    .sort((a, b) => (ord.indexOf(a) + 1 || 99) - (ord.indexOf(b) + 1 || 99));
+  fill('news-cty', cc.map(c => [c, CN[c] || c]), _newsT('Tous les pays', 'All countries'), cty);
 }
 
 // line icons in the site's style (no emojis)
