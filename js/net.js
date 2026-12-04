@@ -40,10 +40,48 @@
     const key = /opendatasoft/.test(url) ? url : url.replace(/[?&](t|v|_)=[^&]*/g, '').replace(/\?$/, '');
     const hit = SHARE.get(key);
     if (hit && Date.now() - hit.at < TTL) return hit.p.then(r => r.clone());
-    const p = timed(input, init).then(r => { if (r.status >= 500) SHARE.delete(key); return r; }, e => { SHARE.delete(key); throw e; });   // a 404 (file not published yet) is an answer too
+    const p = timed(input, init).then(r => { if (r.status >= 500 || r.status === 401 || r.status === 403) SHARE.delete(key); return r; }, e => { SHARE.delete(key); throw e; });   // a 404 (file not published yet) is an answer too
     SHARE.set(key, { at: Date.now(), p });
     setTimeout(() => { if (SHARE.get(key) && SHARE.get(key).p === p) SHARE.delete(key); }, TTL);
     return p.then(r => r.clone());
+  };
+  // market prices under a third-party licence (js/protected-data.js): the site's Worker answers them only to a signed-in,
+  // approved account, so the site's own requests for them carry the user's Supabase access token. Signed out, the request
+  // goes as before (the local test server answers it; the live site refuses it) and a refusal comes back with an empty
+  // body: r.ok is false and r.json() fails, as for a missing file, so each page shows its usual "no data" message.
+  // The token is the one supabase-js keeps in this browser (sb-<project>-auth-token); an expired one is renewed first.
+  const shared = window.fetch, isLocked = window.pkProtectedData;
+  const stored = () => {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^sb-[a-z0-9]+-auth-token$/.test(k)) { const s = JSON.parse(localStorage.getItem(k)); if (s && s.access_token) return s; }
+      }
+    } catch (_) { /* storage blocked: signed out */ }
+    return null;
+  };
+  async function accessToken() {
+    const s = stored();
+    if (!s) return null;
+    if (!s.expires_at || s.expires_at * 1000 > Date.now() + 60000) return s.access_token;
+    const A = window.PKAccount;
+    if (!A || !A.configured) return s.access_token;
+    try { await A.ready(); const c = A.client(); const { data } = c ? await c.auth.getSession() : {}; return data && data.session ? data.session.access_token : null; } catch (_) { return null; }
+  }
+  const lockedPath = url => {
+    try { const u = new URL(url, location.href); if (u.origin !== location.origin) return false; const i = u.pathname.indexOf('/data/'); return i >= 0 && isLocked(u.pathname.slice(i)); } catch (_) { return false; }
+  };
+  if (shared && typeof isLocked === 'function') window.fetch = function (input, init) {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input && input.url;
+    if (!url || !lockedPath(url)) return shared(input, init);
+    return accessToken().then(tok => {
+      if (tok) {
+        const h = new Headers((init && init.headers) || (input instanceof Request ? input.headers : undefined));
+        h.set('Authorization', 'Bearer ' + tok);
+        init = Object.assign({}, init, { headers: h });
+      }
+      return shared(input, init);
+    }).then(r => r.status === 401 || r.status === 403 ? new Response('', { status: r.status, statusText: 'Sign in required' }) : r);
   };
   window.PK_ERRORS = [];
   const keep = (msg, where) => { if (window.PK_ERRORS.length < 50) window.PK_ERRORS.push({ at: new Date().toISOString(), page: (document.querySelector('.page.active') || {}).id || '', msg: String(msg || '').slice(0, 300), where: String(where || '').slice(0, 200) }); };
