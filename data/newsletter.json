@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "updated": "2026-12-03T23:06:14+00:00",
+ "updated": "2026-12-04T06:01:08+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -102,8 +102,35 @@
    "ref_d": "2026-11-20"
   }
  ],
- "official": [],
+ "official": [
+  {
+   "title": "Décret n° 2026-1115 du 2 décembre 2026 relatif aux pharmacies à usage intérieur des titulaires de l'autorisation d'activité de médecine nucléaire",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055181948",
+   "source": "Journal officiel",
+   "date": "2026-12-04T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "build",
+    "power"
+   ]
+  }
+ ],
  "pubs": [
+  {
+   "title": "PLF 2027 : les conseillers partagés sur les hypothèses budgétaires (Rapport)",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNzF0UEFHZU02VG9DQ0tvZERWSlM2UlVpNmhqRGhReUlhb181RDI5dzExTThvMDJnNmVZNXk4Vzh4TFZlMUFla3ljaHJEdG0tblBoZUdJTkJfVFNkV2otMU1fRmZzWlpjckVld2w1bzc3cFJnVWIwb1RaWUJzTTQ2WGpScjJoanBiOFlaeHZtUzQ5T3BocUZHUFVVNVdRNTF5dlZWa0FZVTlOSEZRRnNwV9IBsAFBVV95cUxNNzF0UEFHZU02VG9DQ0tvZERWSlM2UlVpNmhqRGhReUlhb181RDI5dzExTThvMDJnNmVZNXk4Vzh4TFZlMUFla3ljaHJEdG0tblBoZUdJTkJfVFNkV2otMU1fRmZzWlpjckVld2w1bzc3cFJnVWIwb1RaWUJzTTQ2WGpScjJoanBiOFlaeHZtUzQ5T3BocUZHUFVVNVdRNTF5dlZWa0FZVTlOSEZRRnNwVw?oc=5",
+   "source": "Le Matin.ma",
+   "date": "2026-12-03T15:27:00+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "markets",
+    "regulation",
+    "watch"
+   ]
+  },
   {
    "title": "Carbon capture fuel takes up 80% of operating costs",
    "link": "https://www.energylivenews.com/2026/12/03/carbon-capture-fuel-takes-up-80-of-operating-costs/",
@@ -214,6 +241,56 @@
    ]
   },
   {
+   "title": "French yard to build longliner with wind-assist propulsion for Reunimer subsidiary",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeUx6NE1zaWRxR0FxY3JpRTk3QkJGNzZqdkZOa3NHNVVqS2ZiQ2NxSFRoM25wUUhCRm5RbHZUY0hPeEpOMVhWY2tnTGFXVTM4QXZ5dVdzQnpkS2hGY2NhV29DY0pzTnRMTElLSUN4YlNETktObFpiOEFlZmdicjU5VFppbW04UXpxVTNIbDcwLWg1WE1LWTl6blJNQlhQZ3A4d0RiOFpnQmdMd2UzNlhhVERhRGNfVmhXb1hoeEJjVVQ5YVpxdkVKNURkVWFXZ2FPRjVRZUp2TdIB5AFBVV95cUxOaW51bGdNN0QxRV9UWUpkenl1eWlGZ2Y1RGNxWHRGcEZ4Q3F1UE5pN1ZkUjJGcU1pbzYxZ1ZoRkJnY3pnNVlIZTBoYmZsdVNZODdkNGt0NmFVSnlYcEVjNVgxVWVYR2xZZW9DbDZiaUFySmZFZVJsNVYyVHBqbEhSX3NMQzNQNHVkc2JmcGxlY2E1U1dpR2g2T1NiajIyRElhZnNIMnpIOW5GejQtb2FzREJfeVBQQkdxaC1zWTJ3MkZ5Yk5BX1VSYTFhTllzNmwtU2pacjdVcWtyQUJ0REZVbWt4Vk4?oc=5",
+   "source": "Baird Maritime",
+   "date": "2026-12-04T01:48:59+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
+    "geopolitics",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Cézac. Un convoi de transformateurs de RTE tombe en panne, plusieurs routes départementales fermées à la circulation",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRFJhdE9yWkxuZkZobzEzN1A3NEp5V3phcDNMSWREREI5R1lpdi1WQ2JuYmxIQXdYdmpOUExFbUgzZGQzeE9saWFYbWtncnowRzN4bmRtZVkxeldNZXdWNWtERjhxXzV6UFA1NlZraGZQVFZ0RlZXbkw2NHl0eXhadHp5UFpIeWZNV1VyeGJ6RHhCRi0yS1pBMW5sTWxwNnktQjF1VkVZZExKVklaeGRfTUw3ZUV2S1BwZDc5aHZ3blQ2amMxZDh2U05aSG83N29zeWtfQTQ2Mjd5Xy05eGpVajJ6NUlTdw?oc=5",
+   "source": "Haute Gironde",
+   "date": "2026-12-03T09:00:42+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "power",
+    "watch"
+   ]
+  },
+  {
+   "title": "La Vallée de la chimie, fer de lance de la reconquête industrielle en Auvergne-Rhône-Alpes",
+   "link": "https://wattselse.com/veille/article/4804/la-vallee-de-la-chimie-fer-de-lance-de-la-reconquete-industrielle-en-auvergne-rh",
+   "source": "Watts Else",
+   "date": "2026-12-03T21:28:47+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "regulation"
+   ]
+  },
+  {
+   "title": "Sur quelles sources d’énergie la France pourra-t-elle s’appuyer demain ? Les graphiques pour comprendre le débat",
+   "link": "https://www.lemonde.fr/les-decodeurs/article/2026/12/04/sur-quelles-sources-d-energie-la-france-pourra-t-elle-s-appuyer-demain-les-graphiques-pour-comprendre-le-debat_6818188_4355770.html",
+   "source": "Le Monde · Énergies",
+   "date": "2026-12-04T05:00:42+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "renewables"
+   ]
+  },
+  {
    "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
    "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
    "source": "GreenUnivers",
@@ -223,59 +300,6 @@
     "fr",
     "power",
     "regulation"
-   ]
-  },
-  {
-   "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
-   "source": "Batiactu",
-   "date": "2026-12-03T16:34:00+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "regulation",
-    "watch",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Mali sets sights on Article 6.2 deals to finance emission cuts",
-   "link": "https://carbon-pulse.com/578048/",
-   "source": "Carbon Pulse",
-   "date": "2026-12-03T16:29:59+00:00",
-   "n": 1,
-   "tags": [
-    "carbon",
-    "regulation"
-   ]
-  },
-  {
-   "title": "Rénovation, chaleur renouvelable, électrification : les acteurs de la transition font front commun",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUDJoNVljYlFydDNobzFWWDNzSkcxcDM0dDB1ZUFsa040SHkxMFpLM3VWcVp4SHJIUHEwRmFzeElacWcwOGc0dHpjZEo0Wm9abWpjTkk3RVFMN1BFWXZwTHpRTllNZ3NQLVlkOWZ1S2E4TzA2TVR0M0JJa0VSWlFtS3lfeVJOSW5lMmc4MnUwLTI5M1VCUXg5eHZKYmRaSnpyelBCRlJodmRsUXVjWXJHM1hiMXFjWlNLUFluVThpYWpmNUkyazNienVJNDE?oc=5",
-   "source": "XPair",
-   "date": "2026-12-03T17:04:51+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "regulation",
-    "gas",
-    "assoc",
-    "watch",
-    "renewables"
-   ]
-  },
-  {
-   "title": "TTE to Expand German Solar Portfolio Through Enerparc Acquisition",
-   "link": "https://www.energymonitor.ai/news/mn8-completes-acquisition-greenbacker/",
-   "source": "Energy Monitor",
-   "date": "2026-12-03T16:12:00+00:00",
-   "n": 3,
-   "tags": [
-    "markets",
-    "watch",
-    "deal",
-    "renewables",
-    "power"
    ]
   }
  ],
@@ -302,8 +326,82 @@
     "post"
    ],
    "headline": "L'Europe renforce sa résilience énergétique",
-   "headline_en": "Europe strengthens its energy resilience",
+   "headline_en": "Europe strengthens energy resilience",
    "stories": [
+    {
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Les grands armateurs attendent des conditions plus sûres pour traverser le détroit d'Ormuz.",
+     "what_en": "Major shipowners wait for safer conditions to transit the Strait of Hormuz.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une vague de résiliations des contrats de GNL qatariens est jugée peu probable.",
+     "what_en": "A wave of Qatari LNG contract terminations is seen as unlikely.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "34 acteurs de la transition énergétique s'unissent contre les reculs du gouvernement, notamment sur le solaire.",
+     "what_en": "34 energy transition players join forces against the government's backtracking, notably on solar.",
+     "for_you": null,
+     "for_you_en": null
+    },
     {
      "id": "fusionnucleaire48884php4",
      "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
@@ -314,165 +412,63 @@
       "deal",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne présente un paquet législatif pour renforcer la sécurité énergétique",
-     "what_en": "The European Commission presents a legislative package to strengthen energy security",
+     "what": "Face aux crises, l'Union européenne veut renforcer sa résilience énergétique, notamment pour l'approvisionnement en gaz.",
+     "what_en": "Facing crises, the EU wants to strengthen its energy resilience, notably for gas supply.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "alprenforcements20272028",
-     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
-     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
-      "gas",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE valide seize renforcements des réseaux gaziers",
-     "what_en": "The CRE validates sixteen gas network reinforcements",
-     "for_you": "57 kilomètres de canalisations prévus",
-     "for_you_en": "57 kilometers of pipelines planned"
-    },
-    {
-     "id": "eseauxmarcferracci440505",
-     "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
-     "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Pour financer les 200 Mds€ de modernisation, extension et adaptation du réseau électrique français, les fonds privés pourraient ne pas être de trop. Enedis et RTE assurent pour le moment que le Turpe et l’emprunt public sont suffisants,…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
-     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "Batiactu"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom578048",
-     "title": "Mali sets sights on Article 6.2 deals to finance emission cuts",
-     "link": "https://carbon-pulse.com/578048/",
-     "tags": [
-      "carbon",
-      "regulation",
-      "fr"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Mali compte sur l'article 6.2 pour financer ses réductions d'émissions",
-     "what_en": "Mali relies on Article 6.2 to finance its emission reductions",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
-     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Sfen",
-      "100 transitions"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "toeuropeanenergysecurity",
-     "title": "Pressrelease: GIE welcomes more integrated approach to European energy security",
-     "link": "https://www.gie.eu/pressrelease-gie-welcomes-more-integrated-approach-to-european-energy-security/",
-     "tags": [
-      "gas",
-      "regulation",
-      "power"
-     ],
-     "sources": [
-      "GIE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Gas Infrastructure Europe accueille favorablement la révision du cadre de sécurité énergétique",
-     "what_en": "Gas Infrastructure Europe welcomes the revision of the energy security framework",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "hpywpmnukyaznienvjndeoc5",
-     "title": "Rénovation, chaleur renouvelable, électrification : les acteurs de la transition font front commun",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUDJoNVljYlFydDNobzFWWDNzSkcxcDM0dDB1ZUFsa040SHkxMFpLM3VWcVp4SHJIUHEwRmFzeElacWcwOGc0dHpjZEo0Wm9abWpjTkk3RVFMN1BFWXZwTHpRTllNZ3NQLVlkOWZ1S2E4TzA2TVR0M0JJa0VSWlFtS3lfeVJOSW5lMmc4MnUwLTI5M1VCUXg5eHZKYmRaSnpyelBCRlJodmRsUXVjWXJHM1hiMXFjWlNLUFluVThpYWpmNUkyazNienVJNDE?oc=5",
-     "tags": [
-      "fr",
       "regulation",
       "gas",
       "assoc",
-      "watch",
-      "renewables"
+      "renewables",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "XPair"
+      "Hydrogen Europe",
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les acteurs de la transition énergétique unissent leurs forces.",
-     "what_en": "Energy transition actors join forces.",
+     "what": "Bruxelles approuve un régime d'aide néerlandais de 300 millions d'euros pour l'hydrogène renouvelable.",
+     "what_en": "Brussels approves a €300m Dutch state aid scheme for renewable hydrogen.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR.",
+     "what_en": "Statkraft signs a wind PPA of about 345 MW with RWE and KKR.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -502,45 +498,144 @@
    "headline_en": "CRE validates gas network reinforcements",
    "stories": [
     {
-     "id": "alprenforcements20272028",
-     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
-     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
       "gas",
-      "regulation",
-      "renewables"
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'EnerGeek"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a validé seize renforcements de réseaux gaziers. Plus de 57 kilomètres de canalisations sont prévus.",
-     "what_en": "CRE validated sixteen gas network reinforcements. Over 57 kilometers of pipelines are planned.",
+     "what": "Les grands armateurs attendent des conditions plus sûres pour traverser le détroit d'Ormuz.",
+     "what_en": "Major shipowners wait for safer conditions to transit the Strait of Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
-     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
+      "power",
+      "gas",
       "watch",
-      "renewables"
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "Batiactu"
+      "montelnews"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Une vague de résiliations des contrats de GNL qatariens est jugée peu probable.",
+     "what_en": "A wave of Qatari LNG contract terminations is seen as unlikely.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "34 acteurs de la transition énergétique s'unissent contre les reculs du gouvernement, notamment sur le solaire.",
+     "what_en": "34 energy transition players join forces against the government's backtracking, notably on solar.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Face aux crises, l'Union européenne veut renforcer sa résilience énergétique, notamment pour l'approvisionnement en gaz.",
+     "what_en": "Facing crises, the EU wants to strengthen its energy resilience, notably for gas supply.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
+     "tags": [
+      "regulation",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles approuve un régime d'aide néerlandais de 300 millions d'euros pour l'hydrogène renouvelable.",
+     "what_en": "Brussels approves a €300m Dutch state aid scheme for renewable hydrogen.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR.",
+     "what_en": "Statkraft signs a wind PPA of about 345 MW with RWE and KKR.",
      "for_you": null,
      "for_you_en": null
     }
@@ -572,134 +667,78 @@
    "headline_en": "Statkraft signs wind PPA with RWE and KKR",
    "stories": [
     {
-     "id": "kdhdgn2cljvutdjr3j1tgoc5",
-     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
-     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
       "markets",
-      "fr",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alprenforcements20272028",
-     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
-     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
-     "tags": [
-      "fr",
       "power",
       "gas",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE valide seize renforcements des réseaux gaziers",
-     "what_en": "CRE validates sixteen gas network reinforcements",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "eseauxmarcferracci440505",
-     "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
-     "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Pour financer les 200 Mds€ de modernisation, extension et adaptation du réseau électrique français, les fonds privés pourraient ne pas être de trop. Enedis et RTE assurent pour le moment que le Turpe et l’emprunt public sont suffisants,…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
-     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
       "watch",
-      "renewables"
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "Batiactu"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Les grands armateurs attendent des conditions plus sûres pour traverser le détroit d'Ormuz.",
+     "what_en": "Major shipowners wait for safer conditions to transit the Strait of Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "tjmzfwb2txdgdld0pvazaoc5",
-     "title": "Face à l’explosion du photovoltaïque dans l’Indre, la DDT alerte sur l'\"anarchie\" et les délais de raccordement",
-     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQLWNwWThqbUFPV0p1WWtSQmZuelBEZVpxeGVJNGFFTlJPTGNZVHFzTWRJdGNrT0JrcE9MNW9WSk5MOC0tMlQ4aVQ0a2dGeElQYU4tX3haZUg4aG1jLU1jaWxUUFBNTVV3OTU3dExQYXFEYk82VjBZcS1iNUlzMWltaUREUjMtQTk5eEhxaXpsSW5PYTRabkFadlJKWVFVQVNyd1Rlb1F4TkF2Y0tMSllFMERCOHNWWDNOU1o3ajFmTjdDUUJzZjEtSDkxZHJOLURUMjFJTFBZS0V5WnpISzBnOWVmTWtJMzFWb2txdGdld0pVazA?oc=5",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
+      "gas",
       "watch",
-      "build",
-      "renewables"
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "lanouvellerepublique.fr"
+      "montelnews"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Une vague de résiliations des contrats de GNL qatariens est jugée peu probable.",
+     "what_en": "A wave of Qatari LNG contract terminations is seen as unlikely.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "hpywpmnukyaznienvjndeoc5",
-     "title": "Rénovation, chaleur renouvelable, électrification : les acteurs de la transition font front commun",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUDJoNVljYlFydDNobzFWWDNzSkcxcDM0dDB1ZUFsa040SHkxMFpLM3VWcVp4SHJIUHEwRmFzeElacWcwOGc0dHpjZEo0Wm9abWpjTkk3RVFMN1BFWXZwTHpRTllNZ3NQLVlkOWZ1S2E4TzA2TVR0M0JJa0VSWlFtS3lfeVJOSW5lMmc4MnUwLTI5M1VCUXg5eHZKYmRaSnpyelBCRlJodmRsUXVjWXJHM1hiMXFjWlNLUFluVThpYWpmNUkyazNienVJNDE?oc=5",
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
      "tags": [
       "fr",
       "regulation",
       "gas",
       "assoc",
-      "watch",
-      "renewables"
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "XPair"
+      "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les acteurs de la transition énergétique unissent leurs forces.",
-     "what_en": "Energy transition actors join forces.",
+     "what": "34 acteurs de la transition énergétique s'unissent contre les reculs du gouvernement, notamment sur le solaire.",
+     "what_en": "34 energy transition players join forces against the government's backtracking, notably on solar.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
      "id": "fusionnucleaire48884php4",
@@ -711,38 +750,63 @@
       "deal",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne a présenté un nouveau paquet législatif visant à renforcer sa sécurité énergétique avec une meilleure anticipation et des réponses appropriées. En parallèle, elle publie une stratégie pour la fusion nucléaire.",
-     "what_en": null,
+     "what": "Face aux crises, l'Union européenne veut renforcer sa résilience énergétique, notamment pour l'approvisionnement en gaz.",
+     "what_en": "Facing crises, the EU wants to strengthen its energy resilience, notably for gas supply.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vud01ivvr3smpas2rluleoc5",
-     "title": "DMEGC Solar sera présent à ENERGAIA 2026 : toute l’équipe réunie pour échanger sur les enjeux de 2027",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeGhoTVlXa1FSZngyVzByNmxiQXBqR0w2Q3lvNF93Zm1zLV95alRuZGVacGIzaTl2Tm1JdnBkUUIxNkwwRVpvNjNSTFJRSE01QXNlcURWbEtLSWtDd3pOT2haejlnNjZ5X29EbUlZX3E4V2VoYlgxSTJudHA5VHItaW9FUlN3M3V1UE5Oa3lCTGo0dFFCMFNoNTYwSS1FYWhpdmtYVkRRSXpURjJRNm0yNVNFVG95T2VUd01IVVR3SmpaS2RLUlE?oc=5",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
-      "watch",
-      "renewables"
+      "regulation",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Tecsol Quotidien"
+      "Hydrogen Europe",
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un salon énergétique permettra d'échanger sur les enjeux futurs",
-     "what_en": "An energy fair will allow discussion on future challenges",
+     "what": "Bruxelles approuve un régime d'aide néerlandais de 300 millions d'euros pour l'hydrogène renouvelable.",
+     "what_en": "Brussels approves a €300m Dutch state aid scheme for renewable hydrogen.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR.",
+     "what_en": "Statkraft signs a wind PPA of about 345 MW with RWE and KKR.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -772,6 +836,80 @@
    "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Les grands armateurs attendent des conditions plus sûres pour traverser le détroit d'Ormuz.",
+     "what_en": "Major shipowners wait for safer conditions to transit the Strait of Hormuz.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une vague de résiliations des contrats de GNL qatariens est jugée peu probable.",
+     "what_en": "A wave of Qatari LNG contract terminations is seen as unlikely.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "34 acteurs de la transition énergétique s'unissent contre les reculs du gouvernement, notamment sur le solaire.",
+     "what_en": "34 energy transition players join forces against the government's backtracking, notably on solar.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "fusionnucleaire48884php4",
      "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
      "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
@@ -781,33 +919,39 @@
       "deal",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne présente un paquet législatif pour renforcer sa sécurité énergétique",
-     "what_en": "The European Commission presents a legislative package to strengthen its energy security",
+     "what": "Face aux crises, l'Union européenne veut renforcer sa résilience énergétique, notamment pour l'approvisionnement en gaz.",
+     "what_en": "Facing crises, the EU wants to strengthen its energy resilience, notably for gas supply.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "sus340millionacquisition",
-     "title": "US ROUNDUP: Enphase & FranklinWh VPPs, EVO’s domestic content ‘midsize’ BESS and Ormat’s US$340 million acquisition",
-     "link": "https://www.energy-storage.news/us-roundup-enphase-franklinwh-vpps-evos-domestic-content-midsize-bess-and-ormats-us340-million-acquisition/",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "power",
-      "deal"
+      "regulation",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Energy-Storage.news"
+      "Hydrogen Europe",
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Ormat Technologies acquiert une entreprise pour 340 millions de dollars",
-     "what_en": "Ormat Technologies acquires a company for $340 million",
+     "what": "Bruxelles approuve un régime d'aide néerlandais de 300 millions d'euros pour l'hydrogène renouvelable.",
+     "what_en": "Brussels approves a €300m Dutch state aid scheme for renewable hydrogen.",
      "for_you": null,
      "for_you_en": null
     },
@@ -821,122 +965,15 @@
       "watch",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "esacquisitiongreenbacker",
-     "title": "TTE to Expand German Solar Portfolio Through Enerparc Acquisition",
-     "link": "https://www.energymonitor.ai/news/mn8-completes-acquisition-greenbacker/",
-     "tags": [
-      "markets",
-      "watch",
-      "deal",
-      "renewables",
-      "power"
-     ],
-     "sources": [
-      "Energy Monitor",
-      "PV Tech",
-      "TradingView"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "MN8 Energy acquiert Greenbacker pour 375 millions de dollars",
-     "what_en": "MN8 Energy acquires Greenbacker for $375 million",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
-     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "Batiactu"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom578047",
-     "title": "Net zero shipping deal threatened by petrostate pushback, as parties fail to come together",
-     "link": "https://carbon-pulse.com/578047/",
-     "tags": [
-      "carbon",
-      "deal",
-      "regulation"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'IMO rencontre des difficultés pour réguler les émissions de gaz à effet de serre",
-     "what_en": "The IMO faces difficulties in regulating greenhouse gas emissions",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "t5rzznnfnhsud3dwl2sncoc5",
-     "title": "ContourGlobal advances 175 MWp of solar, 1.2 GWh of BESS in Europe",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbmVKVjBoYkZDb2lPVDZjX0Fjd3ZHdkxvd3FkU1VOMHk5ZERGWk9SeEM5OXQySk5RV0tUb0taSGEtLXBpamVtLUFTbUZuVy1HdVVOZy1fWkFzcTdLVGFwZHJ1aVZwZTVpZ1pNV1N2VTlLay11aUJGVDFELWlPZUFzbWpSTlRqSk50NWM1U0tXeVpjTTl2MUhJRUt5RzZNNFNhSUd3dWl2Snc?oc=5",
-     "tags": [
-      "renewables",
-      "watch",
-      "power"
-     ],
-     "sources": [
-      "Renewables Now",
-      "reNEWS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "ContourGlobal développe des projets solaires et de stockage en Europe",
-     "what_en": "ContourGlobal develops solar and storage projects in Europe",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
-     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Sfen",
-      "100 transitions"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR.",
+     "what_en": "Statkraft signs a wind PPA of about 345 MW with RWE and KKR.",
      "for_you": null,
      "for_you_en": null
     }
@@ -964,49 +1001,80 @@
     "agenda",
     "post"
    ],
-   "headline": "L'Europe renforce sa résilience énergétique",
-   "headline_en": "Europe strengthens energy resilience",
+   "headline": "L'Europe renforce sa sécurité énergétique",
+   "headline_en": "Europe strengthens energy security",
    "stories": [
     {
-     "id": "abg9paex2zvfuc3pkddhroc5",
-     "title": "Group-Wide EUA Trading to Shipping Tops 5 Million Allowances: KPI OceanConnect",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcW9qTW9zZG5JQ2NueUNVN2xROWNWazI4SzZTdFZWYzlNczVyZ2Nhd3lySDd0ZG1TUWhNSHJmVlFKOTY2T0tmMU9qRm5vbmNDc2Q2d1hiVDI5MC1Cb0F2RnZtSXlkd2U4Q0c5bjdIMER4VkxURzlHMl9zY1VvV1hZb3lvSzloSkFRcWo0eTJaSWxkVmhELTZFWnN3VlFTWEVFRW9DaVBvcG54WnZKbTlabG9PaEx2ZVFUc3pKdDhR?oc=5",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
       "markets",
+      "power",
       "gas",
-      "carbon",
-      "watch"
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "Ship & Bunker"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "KPI OceanConnect signale un volume record",
-     "what_en": "KPI OceanConnect reports record volume",
+     "what": "Les grands armateurs attendent des conditions plus sûres pour traverser le détroit d'Ormuz.",
+     "what_en": "Major shipowners wait for safer conditions to transit the Strait of Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
-     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "watch"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "Sfen",
-      "100 transitions"
+      "montelnews"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Une vague de résiliations des contrats de GNL qatariens est jugée peu probable.",
+     "what_en": "A wave of Qatari LNG contract terminations is seen as unlikely.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "34 acteurs de la transition énergétique s'unissent contre les reculs du gouvernement, notamment sur le solaire.",
+     "what_en": "34 energy transition players join forces against the government's backtracking, notably on solar.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1020,97 +1088,41 @@
       "deal",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Commission européenne présente paquet législatif",
-     "what_en": "European Commission presents legislative package",
+     "what": "Face aux crises, l'Union européenne veut renforcer sa résilience énergétique, notamment pour l'approvisionnement en gaz.",
+     "what_en": "Facing crises, the EU wants to strengthen its energy resilience, notably for gas supply.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom578046",
-     "title": "Four EU countries urge Brussels to shield oil refineries from climate rules",
-     "link": "https://carbon-pulse.com/578046/",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "carbon",
       "regulation",
-      "markets"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Quatre pays demandent protection pour raffineries",
-     "what_en": "Four countries ask for refinery protection",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ledemantelementnucleaire",
-     "title": "Nucléaire : à Fessenheim, une fuite de gazole rappelle les risques du démantèlement",
-     "link": "https://lenergeek.com/2026/12/03/fessenheim-fuite-gazole-demantelement-nucleaire/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Plus de six ans après l'arrêt de ses réacteurs, la centrale nucléaire de Fessenheim fait face à une pollution aux hydrocarbures. Quelque 2 500 litres de gazole se sont échappés d'une installation du site, atteignant la nappe phréatique. Un…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "udpbkj5n0xbdvhwuxrxawoc5",
-     "title": "Les inconnues du grand retour du nucléaire en Italie",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWHlHWklRZlZwQUctLS1zVTREb0RrX2dLcERvSkNUeG1UVDREWTdmNld1NHRFanNDYU5ENy1FcEJYMGlnZEhOUlR4V09pMUhTUGJ1cVlvSWcyNzV5OUJiazNMZVhkYW0wWFl2TlJHejAxWWMtUHJJakNUVWViSkpDTEZmYUthZVNCS29JUTM5bUUxejdFcFNYZU5WYmhBb01ubVNnNUdpbkJ5N0xBdVhwUXRXaw?oc=5",
-     "tags": [
-      "fr",
-      "power",
+      "gas",
+      "assoc",
+      "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Les Echos"
+      "Hydrogen Europe",
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le retour du nucléaire pose des questions sur les capacités de production et les besoins énergétiques.",
-     "what_en": "The return of nuclear power raises questions about production capacities and energy needs.",
+     "what": "Bruxelles approuve un régime d'aide néerlandais de 300 millions d'euros pour l'hydrogène renouvelable.",
+     "what_en": "Brussels approves a €300m Dutch state aid scheme for renewable hydrogen.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "uh0ufzouzc0b0pbmhf3zqoc5",
-     "title": "Manche : diversification de FPMA vers les marchés du nucléaire et de la défense",
-     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOMVVzd2VTN2taNE5BN2VXT0xCR29FRkRHMjhDdjFybFZYZGVrUlR6WFIza01lYkpNWWVFTG5za2VpVWFnb3lwemI1UUJ1Y2JNbk1oNy1VV3l6Wm5mT1NidlRXVW5yNWhmbTVBblF5OWxFc3dWa3JYR1F2aFdOWllITkVsNDh6Z05MQi1jUE51TVpaWngzZUNBUDJBTlN1aE9pd2FYaHBnSjJ4dThzaFNlNFM4dl92V3NjQlJONVpCeFg5ZG1PN3ZES0Q5aXBnWWh6bFJka3JKNkg1S3JyMUh0UFZOUzc0b0pBMHF3ZQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "L'Usine Nouvelle"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La diversification vers le nucléaire et la défense peut offrir de nouvelles opportunités pour les entreprises.",
-     "what_en": "Diversification into nuclear and defense markets can offer new opportunities for companies.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
@@ -1122,14 +1134,15 @@
       "watch",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR.",
+     "what_en": "Statkraft signs a wind PPA of about 345 MW with RWE and KKR.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1157,26 +1170,80 @@
     "agenda",
     "post"
    ],
-   "headline": "Nouvelles règles énergétiques en Europe",
-   "headline_en": "New energy rules in Europe",
+   "headline": "Nouvelles du jour sur l'énergie",
+   "headline_en": "Today's energy news",
    "stories": [
     {
-     "id": "eseauxmarcferracci440505",
-     "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
-     "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
-      "regulation"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "GreenUnivers"
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Les grands armateurs attendent des conditions plus sûres pour traverser le détroit d'Ormuz.",
+     "what_en": "Major shipowners wait for safer conditions to transit the Strait of Hormuz.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Marc Ferracci suggère d'utiliser des financements privés pour moderniser les réseaux électriques. Les centres de données pourraient financer leur raccordement.",
-     "what_en": "Marc Ferracci suggests using private funding to modernize power grids. Data centers could fund their connection.",
+     "what": "Une vague de résiliations des contrats de GNL qatariens est jugée peu probable.",
+     "what_en": "A wave of Qatari LNG contract terminations is seen as unlikely.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "34 acteurs de la transition énergétique s'unissent contre les reculs du gouvernement, notamment sur le solaire.",
+     "what_en": "34 energy transition players join forces against the government's backtracking, notably on solar.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1190,142 +1257,63 @@
       "deal",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne présente un paquet législatif pour renforcer la sécurité énergétique. Une stratégie pour la fusion nucléaire est également publiée.",
-     "what_en": "The European Commission presents a legislative package to strengthen energy security. A strategy for nuclear fusion is also published.",
+     "what": "Face aux crises, l'Union européenne veut renforcer sa résilience énergétique, notamment pour l'approvisionnement en gaz.",
+     "what_en": "Facing crises, the EU wants to strengthen its energy resilience, notably for gas supply.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "alprenforcements20272028",
-     "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
-     "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
+      "regulation",
       "gas",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE valide seize renforcements des réseaux gaziers. Plus de 57 kilomètres de canalisations sont prévus en 2027.",
-     "what_en": "The CRE validates sixteen reinforcements of gas networks. More than 57 kilometers of pipelines are planned for 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "egerlafactureenergetique",
-     "title": "Chauffage au bois : une alternative économique pour alléger la facture énergétique cet hiver ?",
-     "link": "https://wattselse.com/veille/article/4785/chauffage-au-bois-une-alternative-economique-pour-alleger-la-facture-energetique",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le bois de chauffage est une alternative économique pour alléger la facture énergétique. Le coût du bois est de 4,6 c€/kWh contre 23,7 c€/kWh pour l'électricité.",
-     "what_en": "Wood heating is an economic alternative to reduce energy bills. The cost of wood is 4.6 c€/kWh compared to 23.7 c€/kWh for electricity.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "pxyk1zaxpebgd2dtdvmgmoc5",
-     "title": "Futurs énergétiques 2050 : la prolongation du parc nucléaire ouvre de nouvelles perspectives",
-     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb3hFVk1pNHNqODJqM2RyX1BlUUt6X0pFbXJCQVd4X2ZMZ0JLX2tTVWxVdW5qd3QzOHBEb0VxaUttcGU5Q1M2VDVSczNFMEtRMVVkbHoteGhGNjBXSzBpc193b0NUYW80ck1sU3dXdXkzWHpITWJpSTRDcm1IRzV6NjNiVUNTeW9FWDhCam91NmJRTUxXUzFoX2tUdmhobXdTaERxNG11LWpXYk1ZaXpEbGd2dTdvMGM?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
+      "assoc",
+      "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Sfen",
-      "100 transitions"
+      "Hydrogen Europe",
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Bruxelles approuve un régime d'aide néerlandais de 300 millions d'euros pour l'hydrogène renouvelable.",
+     "what_en": "Brussels approves a €300m Dutch state aid scheme for renewable hydrogen.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom578048",
-     "title": "Mali sets sights on Article 6.2 deals to finance emission cuts",
-     "link": "https://carbon-pulse.com/578048/",
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
      "tags": [
-      "carbon",
-      "regulation",
-      "fr"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Mali compte sur l'article 6.2 pour financer la réduction des émissions. Le pays développe son cadre institutionnel et réglementaire pour les marchés du carbone.",
-     "what_en": "Mali relies on Article 6.2 to finance emission reductions. The country is developing its institutional and regulatory framework for carbon markets.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "xnbnzhcz3oznuxyzdz3qqoc5",
-     "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
-     "tags": [
+      "markets",
       "fr",
-      "regulation",
       "watch",
       "renewables"
      ],
-     "sources": [
-      "Batiactu"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "znnziyzbcwulqsmxxtug4oc5",
-     "title": "Le prix mondial des batteries remonte de 5% à 117 $/kWh en 2026",
-     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQbk5TUnptQ0NCRWJhNFVheTFSUmpvUjdhRHFMNUlfY2VnWWtOeDlpbk9KT2hHZWp2SjY1T2hGVVlKLWo1eHlXV1hlMExZOTZWOHFiQmMwWno5RlI5Z3pDQWpxb3R2UUFrYjc5ZEx3VUtVUE54dk1JRzdzZ18zNnZIYzBCWUlQSmxxTUg4?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
+     "section": "deals",
      "sources": [
       "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'augmentation du prix des batteries affecte les coûts de production d'électricité renouvelable",
-     "what_en": "The increase in battery prices affects the costs of renewable electricity production",
+     "what": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR.",
+     "what_en": "Statkraft signs a wind PPA of about 345 MW with RWE and KKR.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1360,8 +1348,8 @@
   }
  ],
  "pinned": null,
- "brief": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49,6 GW, et la consommation d'électricité devrait augmenter de 26% d'ici 2050. Cela devrait soutenir les prix de l'électricité. Les tensions au Moyen-Orient, notamment les attaques contre des pétroliers, ont fait augmenter les prix du pétrole. Cela devrait avoir un impact sur les prix de l'énergie en Europe. Les exportations de gaz norvégien devraient reprendre, ce qui devrait réduire les tensions sur le marché du gaz et faire baisser les prix.",
- "brief_en": "French nuclear power plant availability has improved to 49.6 GW, and electricity consumption is expected to increase by 26% by 2050, supporting electricity prices. Tensions in the Middle East, including attacks on oil tankers, have driven up oil prices, which should impact European energy prices. Norwegian gas exports are expected to resume, which should ease tensions in the gas market and lower prices.",
+ "brief": "Le spot français monte encore, à 397 €/MWh pour ce vendredi (+8 %), alors que l'Allemagne recule à 491 €/MWh et les Pays-Bas à 476 €/MWh. La France reste moins chère que ses voisins du nord. Le gaz a effacé sa hausse de la veille : à la clôture d'hier, le TTF a cédé 6 %, à 83 €/MWh, avec davantage de cargaisons de GNL orientées vers l'Europe. Le contrat janvier a suivi, à 215 €/MWh (−6 %), et le Cal 27 recule à 121 €/MWh. La pression reste du côté du vent : il tomberait à environ 12 % de la normale samedi. Le froid s'installerait ensuite à partir du 7 décembre, avec des températures plus de 3 °C sous les normales le 8. Le nucléaire disponible, à environ 49,7 GW d'après les arrêts déclarés, reste près de 5 GW sous la prévision de l'exploitant.",
+ "brief_en": "The French spot rises again, to 397 €/MWh for this Friday (+8%), while Germany eases to 491 €/MWh and the Netherlands to 476 €/MWh. France stays cheaper than its northern neighbours. Gas gave back the previous day's rise: at yesterday's close, TTF lost 6% to 83 €/MWh, with more LNG cargoes heading for Europe. January followed, at 215 €/MWh (−6%), and Cal 27 eased to 121 €/MWh. The pressure stays on the wind side: it would fall to about 12% of normal on Saturday. The cold would then settle in from 7 December, with temperatures more than 3°C below normal on the 8th. Available nuclear, at about 49.7 GW according to the declared outages, stays nearly 5 GW below the operator's forecast.",
  "brief_links": [],
- "brief_auto": "context"
+ "brief_auto": "claude"
 }
