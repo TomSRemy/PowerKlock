@@ -372,6 +372,7 @@
     if (!tabs) { tabs = document.createElement('nav'); tabs.className = 'pkb-ptabs'; tabs.setAttribute('aria-label', T('Pages de la rubrique', 'Pages of the section')); crumb.after(tabs); }
     const th = '<span class="pkb-ptabs-s">' + esc(LL(s)) + '</span>' + pagesOf(s).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="' + (x.r === p.r ? 'on' : '') + '">' + esc(L(x)) + '</a>').join('');
     if (tabs.dataset.k !== th) { tabs.innerHTML = th; tabs.dataset.k = th; }
+    phoneBar(bar, s, p);
     // header under the bar
     let head = root.querySelector(':scope > .pkb-head, :scope > * > .pkb-head');
     if (NO_HEAD.has(p.r)) { if (head) head.remove(); return; }
@@ -388,6 +389,213 @@
     // Power spot › Overview: its own header is hidden in the beta layout; the line it carried (market, delivery day) stays here
     if (p.r === 'markets/spot/overview') { const sub = document.getElementById('pr-home-subtitle'); if (sub && !head.contains(sub)) { sub.dataset.pkbKeep = '1'; sub.classList.add('pkb-head-meta'); head.firstChild.appendChild(sub); } }
   }
+  // ── phones (up to 480 px): one compact bar (mockup validated by the owner, 4 Dec. 2026) ──
+  // Line 1: the section in small capitals over the page name ▾ (the pages of the section), and « Filters » with the
+  // active values. Line 2: the page's views as one row of chips that scrolls sideways. « Filters » opens a sheet at the
+  // bottom of the screen holding the page's own controls: moved there, not copied, so they keep their listeners and
+  // their state; they go back into the bar when the sheet closes or the screen grows past 480 px. Scrolling down folds
+  // the chips (the active view joins the title); scrolling up brings them back. Desktop and tablet are untouched.
+  const PH = window.matchMedia('(max-width: 480px)');
+  const SVG = (w, body, sw) => '<svg width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  const I_CHEV = SVG(14, '<polyline points="6 9 12 15 18 9"/>', 2.6);
+  const I_FILT = SVG(16, '<line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/>', 2.2);
+  const I_TICK = SVG(16, '<polyline points="5 12 10 17 19 7"/>', 2.6), I_NEXT = SVG(16, '<polyline points="9 6 15 12 9 18"/>', 2.4);
+  // what the compact bar replaces (path, page tabs, separators) or holds itself; anything else in the bar goes to the sheet
+  const PH_KEEP = '.pkb-crumb, .pkb-ptabs, .pr-breadcrumb, .pr-tabs-separator, .tabs-nav, .pkm, .pkm-ph';
+  let ph = null;   // the bar made compact: { bar, st, box, parts… }
+  // move an element and leave a hidden marker where it was, to put it back in the same place
+  const park = (el, into) => { if (!el.pkmPh) { const m = document.createElement('i'); m.className = 'pkm-ph'; m.hidden = true; el.before(m); el.pkmPh = m; } if (el.parentNode !== into) into.appendChild(el); };
+  const unpark = el => { if (el.pkmPh) { el.pkmPh.replaceWith(el); el.pkmPh = null; } };
+  const shown = (el, stop) => { for (let x = el; x && x !== stop; x = x.parentElement) if (x.hidden || getComputedStyle(x).display === 'none') return false; return true; };
+  const setTx = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  // the filters' short summary: « 7 zones · 04/12 », « FR · 04/12 »
+  const MON = { jan: 1, janv: 1, feb: 2, fev: 2, 'fév': 2, 'févr': 2, mar: 3, mars: 3, apr: 4, avr: 4, may: 5, mai: 5, jun: 6, juin: 6, jul: 7, juil: 7,
+    aug: 8, 'aoû': 8, 'août': 8, aou: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12, 'déc': 12 };
+  const SHORT = { 'All zones': ['Toutes zones', 'All zones'], 'Latest data': ['Dernier jour', 'Latest day'] };
+  const two = n => String(n).padStart(2, '0');
+  const monthOf = w => { w = w.toLowerCase(); return MON[w] || MON[w.slice(0, 4)] || MON[w.slice(0, 3)]; };
+  function shortDate(t) {
+    let m = t.match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return m[3] + '/' + m[2];
+    m = t.match(/(?:^|\D)(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?(?:\D|$)/); if (m && +m[2] <= 12) return two(m[1]) + '/' + two(m[2]);
+    m = t.match(/(?:^|\s)(\d{1,2})\s+([a-zéû]{3,5})\.?(?:\s|$)/i); if (m && monthOf(m[2])) return two(m[1]) + '/' + two(monthOf(m[2]));
+    m = t.match(/(?:^|\s)([a-z]{3,4})\.?\s+(\d{1,2})(?:\D|$)/i); if (m && monthOf(m[1])) return two(m[2]) + '/' + two(monthOf(m[1]));
+    return null;
+  }
+  const shortTx = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t) return ''; const d = shortDate(t); return d || (t.length > 16 ? t.slice(0, 15).trim() + '…' : t); };
+  function summary(items) {
+    const out = [], add = t => {
+      t = String(t || '').replace(/\s+/g, ' ').trim();
+      const w = SHORT[window.pkEN ? pkEN(t) : t]; if (w) t = T(w[0], w[1]);
+      t = shortTx(t); if (t && /[\p{L}\p{N}]/u.test(t) && !out.includes(t)) out.push(t);
+    };
+    items.forEach(root => root.querySelectorAll('select, input, button, .updated-badge, .pk-gf-group').forEach(el => {
+      if (!shown(el, root) || el.closest('[id*="popup"], [class*="popup"], .pkm-hide')) return;
+      const grp = el.closest('.pk-gf-group');
+      if (grp && grp !== el) return;   // a group of period buttons: its active button says it
+      if (grp) { const a = el.querySelector('.active'); if (a) add(a.textContent); return; }
+      if (el.matches('select')) { const o = el.selectedOptions[0]; if (o) add(/^[A-Z]{2}(_[A-Z0-9]+)?$/.test(el.value) ? el.value.split('_')[0] : o.textContent); return; }
+      if (el.matches('input')) { if (!/^(checkbox|radio|search|hidden|button)$/.test(el.type) && el.value) add(shortDate(el.value) || el.value); return; }
+      if (el.matches('.updated-badge, .pk-gf-zone-btn, .date-picker-btn, .active, [aria-pressed="true"]')) add(el.textContent);
+    }));
+    return out;
+  }
+  function phBuild(bar, st) {
+    let box = bar.querySelector(':scope > .pkm');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'pkm';
+      box.innerHTML = '<div class="pkm-r1">' +
+        '<button type="button" class="pkm-page" aria-haspopup="true" aria-expanded="false" title="' + T('Autres pages de la rubrique', 'Other pages of the section') + '"><span class="pkm-tx"><span class="pkm-k"></span>' +
+        '<span class="pkm-v"><span class="pkm-vt"><span class="pkm-vn"></span><span class="pkm-vv"></span></span>' + I_CHEV + '</span></span></button>' +
+        '<button type="button" class="pkm-filt" aria-haspopup="dialog" aria-expanded="false" hidden>' + I_FILT +
+        '<span class="pkm-tx"><span class="pkm-k">' + T('Filtres', 'Filters') + '</span><span class="pkm-v pkm-sum"></span></span><span class="pkm-n"></span></button></div>' +
+        '<div class="pkm-r2" role="group" aria-label="' + T('Vues de la page', 'Views of the page') + '"><nav class="pkm-pages" aria-label="' + T('Pages de la rubrique', 'Pages of the section') + '"></nav></div>' +
+        '<div class="pkm-veil" hidden></div>' +
+        '<div class="pkm-menu" role="menu" hidden></div>' +
+        '<div class="pkm-sheet" role="dialog" aria-modal="true" aria-label="' + T('Filtres', 'Filters') + '" tabindex="-1" hidden><div class="pkm-grab"></div>' +
+        '<div class="pkm-sh-t"><b>' + T('Filtres', 'Filters') + '</b><span></span></div><div class="pkm-sh-body"></div>' +
+        '<p class="pkm-sh-note">' + T('Les filtres s’appliquent tout de suite à toute la page.', 'Filters apply at once to the whole page.') + '</p>' +
+        '<div class="pkm-sh-b"><button type="button" class="pkm-reset" hidden>' + T('Réinitialiser', 'Reset') + '</button><button type="button" class="pkm-done">' + T('Terminé', 'Done') + '</button></div></div>';
+      bar.appendChild(box);
+      box.querySelector('.pkm-page').addEventListener('click', () => phMenu(!(ph && ph.menuOn)));
+      box.querySelector('.pkm-filt').addEventListener('click', () => phSheet(true));
+      box.querySelector('.pkm-veil').addEventListener('click', () => { phMenu(false); phSheet(false); });
+      box.querySelector('.pkm-done').addEventListener('click', () => phSheet(false));
+      box.querySelector('.pkm-reset').addEventListener('click', () => { if (ph && ph.resetEl) ph.resetEl.click(); phLater(); });
+      box.querySelector('.pkm-menu').addEventListener('click', e => {
+        if (e.target.closest('.pkm-all')) { phMenu(false); showSec(ph ? ph.s.id : shownSec); if (typeof window.toggleMobileSidebar === 'function') toggleMobileSidebar(); return; }
+        if (e.target.closest('a')) phMenu(false);
+      });
+      // a filter changed in the sheet: the button's summary follows (now, and once the page has redrawn)
+      const sh = box.querySelector('.pkm-sheet');
+      ['change', 'click', 'input'].forEach(k => sh.addEventListener(k, phLater));
+      sh.addEventListener('click', () => { setTimeout(phFit, 40); setTimeout(phFit, 350); });
+    }
+    const q = s => box.querySelector(s);
+    return { bar, st, box, k: q('.pkm-page .pkm-k'), vn: q('.pkm-vn'), vv: q('.pkm-vv'), page: q('.pkm-page'), filt: q('.pkm-filt'), sum: q('.pkm-sum'), n: q('.pkm-n'),
+      r2: q('.pkm-r2'), pages: q('.pkm-pages'), veil: q('.pkm-veil'), menu: q('.pkm-menu'), sheet: q('.pkm-sheet'), sub: q('.pkm-sh-t span'), body: q('.pkm-sh-body'),
+      reset: q('.pkm-reset'), items: [] };
+  }
+  function phoneBar(bar, s, p) {
+    if (!PH.matches || document.documentElement.classList.contains('pkb-veille')) { phOff(); return; }
+    const st = bar.closest('.pr-tabs-sticky'); if (!st) return;
+    if (ph && ph.bar !== bar) phOff();
+    if (!ph) { ph = phBuild(bar, st); phY = -1; }
+    ph.s = s; ph.p = p;
+    if (!st.classList.contains('pkm-on')) st.classList.add('pkm-on');
+    setTx(ph.k, LL(s)); setTx(ph.vn, L(p));
+    // the views: every row of view tabs of the bar goes into the chip row (the buttons themselves, still in the bar)
+    bar.querySelectorAll(':scope > .tabs-nav').forEach(n => park(n, ph.r2));
+    const btns = [...ph.r2.querySelectorAll('.tabs-nav .tab-btn')].filter(b => shown(b, ph.r2));
+    // a page without views shows the pages of its section there, so the bar keeps one height on every page
+    const pk = btns.length ? '' : pagesOf(s).map(x => x.r + (x.r === p.r ? '*' : '')).join(' ');
+    if (ph.pages.dataset.k !== pk) {
+      ph.pages.innerHTML = btns.length ? '' : pagesOf(s).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="pkm-chip' + (x.r === p.r ? ' active" aria-current="page' : '') + '">' + esc(L(x)) + '</a>').join('');
+      ph.pages.dataset.k = pk;
+    }
+    const act = btns.length ? btns.filter(b => b.classList.contains('active')) : [];
+    setTx(ph.vv, act.length ? ' · ' + act.map(b => b.textContent.trim()).join(' · ') : '');
+    const on = act[0] || ph.pages.querySelector('.active'), ak = on ? on.textContent + pk : '';
+    if (on && ph.ak !== ak) {   // the active chip is brought into view
+      ph.ak = ak;
+      requestAnimationFrame(() => { const r = ph && ph.r2; if (!r) return; const a = on.getBoundingClientRect(), b = r.getBoundingClientRect(); if (a.left < b.left || a.right > b.right - 28) r.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); });
+    }
+    // the filters (and anything else the bar held) wait for the sheet
+    if (!ph.open) ph.items = [...bar.children].filter(x => !x.matches(PH_KEEP));
+    const live = ph.items.filter(x => !x.hidden && x.style.display !== 'none' && x.querySelector('select, input, button, a, [role="button"]'));
+    ph.filt.hidden = !live.length;
+    const parts = summary(live);
+    setTx(ph.sum, parts.slice(0, 2).join(' · ') || T('Réglages', 'Settings'));
+    setTx(ph.n, parts.length ? String(parts.length) : '');
+    ph.filt.setAttribute('aria-label', T('Filtres', 'Filters') + (parts.length ? ' : ' + parts.join(', ') : ''));
+  }
+  let phT = 0;
+  const phLater = () => { clearTimeout(phT); phT = setTimeout(() => { if (ph) phoneBar(ph.bar, ph.s, ph.p); setTimeout(() => { if (ph) phoneBar(ph.bar, ph.s, ph.p); }, 700); }, 60); };
+  function phLift() {   // the bar above the rest of the screen while its menu or sheet is open
+    const up = !!(ph.menuOn || ph.open);
+    ph.veil.hidden = !up; ph.st.style.zIndex = up ? '1000' : '';
+    document.documentElement.classList.toggle('pkm-lock', up);
+  }
+  function phMenu(on) {
+    if (!ph || !!ph.menuOn === on) return;
+    if (on) phSheet(false);
+    ph.menuOn = on;
+    if (on) {
+      const pg = pagesOf(ph.s), cur = ph.p.r;
+      ph.menu.innerHTML = '<div class="pkm-menu-h"><span>' + esc(LL(ph.s)) + '</span><span>' + pg.length + ' ' + (pg.length > 1 ? 'pages' : 'page') + '</span></div>' +
+        pg.map(x => '<a role="menuitem" href="#' + x.r + '" data-route="' + x.r + '"' + (x.r === cur ? ' class="on" aria-current="page"' : '') + '><span>' + esc(L(x)) + '</span>' + (x.r === cur ? I_TICK : '') + '</a>').join('') +
+        '<button type="button" role="menuitem" class="pkm-all"><span>' + T('Toutes les rubriques', 'All sections') + '</span>' + I_NEXT + '</button>';
+      const r = ph.st.getBoundingClientRect();
+      Object.assign(ph.menu.style, { top: Math.round(r.bottom + 6) + 'px', left: Math.round(r.left) + 'px', width: Math.round(r.width) + 'px', maxHeight: 'calc(100dvh - ' + Math.round(r.bottom + 18) + 'px)' });
+    }
+    ph.menu.hidden = !on;
+    ph.page.setAttribute('aria-expanded', on ? 'true' : 'false');
+    phLift();
+    if (on) { const a = ph.menu.querySelector('a.on') || ph.menu.querySelector('a'); if (a) a.focus({ preventScroll: true }); }
+  }
+  function phSheet(on) {
+    if (!ph || !!ph.open === on) return;
+    if (on) phMenu(false);
+    ph.open = on;
+    if (on) {
+      ph.items.forEach(x => park(x, ph.body));
+      setTx(ph.sub, L(ph.p) + ph.vv.textContent);
+      // « Reset » only where the page has one (its own button then stays out of the sheet's list)
+      ph.resetEl = [...ph.body.querySelectorAll('button')].find(b => /^(reset|clear|clear all)$/i.test((window.pkEN ? pkEN(b.textContent.trim()) : b.textContent.trim()))) || null;
+      if (ph.resetEl) ph.resetEl.classList.add('pkm-hide');
+      ph.reset.hidden = !ph.resetEl;
+    } else {
+      if (ph.resetEl) ph.resetEl.classList.remove('pkm-hide');
+      phUnfit();
+      ph.items.forEach(unpark);
+    }
+    ph.sheet.hidden = !on;
+    // a short sheet lets the controls' own popups overflow it; a tall one scrolls
+    ph.body.classList.toggle('pkm-scroll', on && ph.sheet.scrollHeight > innerHeight * 0.86);
+    ph.filt.setAttribute('aria-expanded', on ? 'true' : 'false');
+    phLift();
+    (on ? ph.sheet : ph.filt).focus({ preventScroll: true });
+    phLater();
+  }
+  // a control's own popup opened from the sheet (zone list, calendar) is kept on the screen: one fixed to the window
+  // is lifted so its bottom stays visible, one hung under its button opens above it instead; both put back on close
+  const phFitted = new Map();
+  function phFit() {
+    if (!ph || !ph.open) return;
+    const cands = [...ph.body.querySelectorAll('[class*="popup"], [id*="popup"], [id*="panel"]'), ...document.querySelectorAll('[style*="position:fixed"], [style*="position: fixed"]')];
+    cands.forEach(el => {
+      if (el.contains(ph.box) || el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return;
+      const r = el.getBoundingClientRect(); if (!r.height || r.bottom <= innerHeight - 8) return;
+      if (!phFitted.has(el)) phFitted.set(el, { top: el.style.top, bottom: el.style.bottom, maxHeight: el.style.maxHeight });
+      if (getComputedStyle(el).position === 'fixed') { const h = Math.min(r.height, innerHeight - 16); el.style.maxHeight = h + 'px'; el.style.top = Math.max(8, innerHeight - 8 - h) + 'px'; }
+      else { el.style.top = 'auto'; el.style.bottom = 'calc(100% + 4px)'; }
+    });
+  }
+  const phUnfit = () => { phFitted.forEach((v, el) => Object.assign(el.style, v)); phFitted.clear(); };
+  function phOff() {
+    if (!ph) return;
+    phSheet(false); phMenu(false);
+    [...ph.r2.querySelectorAll(':scope > .tabs-nav')].forEach(unpark);
+    ph.st.classList.remove('pkm-on', 'pkm-min');
+    ph = null;
+  }
+  PH.addEventListener('change', () => { if (!PH.matches) phOff(); else later(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ph) { phMenu(false); phSheet(false); } });
+  // scrolling down folds the chips, scrolling up brings them back (a few pixels of margin, and a pause after each
+  // change so the page moving under the bar is not read as a scroll)
+  let phY = -1, phAcc = 0, phQuiet = 0;
+  document.addEventListener('scroll', e => {
+    if (!ph) return;
+    const t = e.target, el = t === document ? document.scrollingElement : t;
+    if (!el || (t !== document && !(el.matches && el.matches('main.main')))) return;
+    const y = el.scrollTop, d = phY < 0 ? 0 : y - phY; phY = y;
+    if (ph.open || ph.menuOn || Date.now() < phQuiet) return;
+    let min = ph.st.classList.contains('pkm-min');
+    if (y < 60) min = false;
+    else { phAcc = (d > 0) === (phAcc > 0) ? phAcc + d : d; if (phAcc > 24) min = true; else if (phAcc < -24) min = false; }
+    if (min !== ph.st.classList.contains('pkm-min')) { ph.st.classList.toggle('pkm-min', min); phAcc = 0; phQuiet = Date.now() + 350; }
+  }, { capture: true, passive: true });
+
   // ── Veille in its own layout, « Around the Klock » (owner, 29 Nov. 2026): a newspaper masthead, its own entries,
   // no market menu; the same pages and views underneath (News' tabs, Events and changes) ──
   const VEILLE = [
