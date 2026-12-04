@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T16:07:24+00:00",
+ "updated": "2026-12-04T16:20:32+00:00",
  "outlets": [
   {
    "outlet": "Tunisie Numerique",
@@ -26,6 +26,12 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Corse Matin",
+   "site": "corsematin.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "DCmag",
    "site": "dcmag.fr",
    "n": 1,
@@ -34,6 +40,12 @@
   {
    "outlet": "Earth.com",
    "site": "earth.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Energies Media",
+   "site": "energiesmedia.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -50,14 +62,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "ing think",
-   "site": "think.ing.com",
+   "outlet": "IntelliNews",
+   "site": "intellinews.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "IntelliNews",
-   "site": "intellinews.com",
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -70,6 +82,18 @@
   {
    "outlet": "La Crème Du Gaming",
    "site": "lacremedugaming.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "La Presse de Tunisie",
+   "site": "lapresse.tn",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Le Grand Continent",
+   "site": "legrandcontinent.eu",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -98,14 +122,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "Que Choisir",
+   "site": "quechoisir.org",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Que Choisir",
-   "site": "quechoisir.org",
+   "outlet": "Solarbytes",
+   "site": "solarbytes.info",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -116,26 +140,26 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "TF1 Info",
+   "site": "tf1info.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "The National",
    "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "tv5monde",
-   "site": "information.tv5monde.com",
+   "outlet": "Tom’s Hardware",
+   "site": "tomshardware.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "www.marketscreener.com",
-   "site": "marketscreener.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
