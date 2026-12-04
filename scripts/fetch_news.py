@@ -32,7 +32,7 @@ PER_SEARCH = 8
 DILA_JORF = "https://echanges.dila.gouv.fr/OPENDATA/JORF/"
 EU_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
 # energy texts in the Journal officiel (title or ministry) and in EUR-Lex (English title)
-JO_KEEP = re.compile(r"électricit|énergie|énergétique|\bCRE\b|commission de régulation|gaz naturel|biométhane|nucléaire|renouvelable|photovolta|éolien|hydroélectri|stockage d'énergie|réseau public de (transport|distribution)|tarif d'achat|complément de rémunération|capacité|hydrogène|carburant|chaleur renouvelable", re.I)
+JO_KEEP = re.compile(r"électricit|énergie|énergétique|\bCRE\b|commission de régulation|gaz naturel|biométhane|nucléaire|renouvelable|photovolta|éolien|hydroélectri|stockage d'énergie|réseau public de (transport|distribution)|tarif d'achat|complément de rémunération|capacité|hydrogène|carburant|chaleur renouvelable|appel d.offres portant sur la réalisation et l.exploitation|dialogue concurrentiel|soutien à la production", re.I)
 # health texts that say « nucléaire » (the owner, 4 Dec. 2026: a decree on nuclear medicine pharmacies reached the newsletter)
 JO_SKIP = re.compile(r"index nationaux du bâtiment|indice des prix|nomination|délégation de signature|avis de vacance|liste des emplois|tableau d'avancement|admission à la retraite|concours|"
                      r"médecine nucléaire|radiopharm|pharmacie|imagerie médicale|radiothérapie|dispositifs? médica|établissements? de santé", re.I)
@@ -74,7 +74,7 @@ KEYWORDS = {
 
     "gas": r"\b(gas|gaz|lng|gnl|ttf|pipeline|gazoduc|regasification|regazéification|storage level|stockages? de gaz|nbp|peg|grtgaz|terega|biométhane|biomethane)\b",
     "carbon": r"\b(carbon|co2|ets|eua|emission|decarboni[sz]|net[- ]zero|climate)\b",
-    "regulation": r"\b(regulat\w*|réglement\w*|directive|commission de régulation|commission européenne|european commission|acer|cre|network code|code de réseau|tarifs? réglementés?|trve|tarif d.achat|tarif d.utilisation|loi|décret|decree|arrêté|consultation publique|public consultation|ministère de l.(énergie|économie)|auction design|appel d'offres|tender|ppe\d?|arenh|vnu|turpe|accise|capacity mechanism|mécanisme de capacité|cfd|complément de rémunération|remit|ofgem|bundesnetzagentur)\b",
+    "regulation": r"\b(regulat\w*|réglement\w*|directive|commission de régulation|commission européenne|european commission|acer|cre|network code|code de réseau|tarifs? réglementés?|trve|tarif d.achat|tarif d.utilisation|loi|décret|decree|arrêté|consultation publique|public consultation|ministère de l.(énergie|économie)|auction design|appel d.offres|dialogue concurrentiel|tender|ppe\d?|arenh|vnu|turpe|accise|capacity mechanism|mécanisme de capacité|cfd|complément de rémunération|remit|ofgem|bundesnetzagentur)\b",
     "markets": r"\b(wholesale|prix de gros|marché de gros|trading|futures|forward|spot|day-ahead|intraday|ppas?|power purchase|prix (de l.électricité|du gaz|négatifs?)|negative prices?|power prices?|gas prices?|eex|epex|ttf|peg|cal(endar)? 2\d|baseload)\b",
     # reference reports: periodic studies, barometers, observatories, outlooks, residual mix
     # a published report, not any article with « report » in it (« -report » wire titles, « reported »): a report noun with
@@ -428,29 +428,136 @@ def read_feed(url, r):
         raise ValueError("the address gives a web page, not a feed (or a bot check for automated readers)")
 
 
+def _cre_cards(content):
+    """the cards of a CRE listing: link, title, labels and the dates printed under each (« Date du document »,
+    « Date de mise en ligne » or « Mis à jour »)"""
+    s = content.decode("utf-8", "ignore") if isinstance(content, bytes) else content
+    cards = []
+    for blk in s.split('data-document-url="')[1:]:
+        url = blk.split('"', 1)[0]
+        t = re.search(r"<h3[^>]*>\s*<a[^>]*>(.*?)</a>", blk, re.S)
+        if not t:
+            continue
+        times = {}
+        for label, when in re.findall(r"([^<>]{0,80})<time datetime=\"([^\"]+)\"", blk):
+            label = clean(label).lower()
+            key = "online" if "en ligne" in label else "updated" if "mis à jour" in label else "doc"
+            times.setdefault(key, parse_date(when))
+        cards.append({"title": clean(t.group(1), 220), "link": urljoin("https://www.cre.fr/", url),
+                      "labels": [clean(x) for x in re.findall(r'<span class="label[^"]*">([^<]*)</span>', blk)], "times": times})
+    return cards
+
+
+def _cre_date(times):
+    """the day a CRE document reached the site: its « mise en ligne », unless it is a document of long ago moved to the
+    new site (2024 reports put online again in Nov. 2026). A délibération goes online one to three weeks after its vote:
+    dated by its vote, the CRE's opinion on the PPE3 « neutre » tender (voted 5 Nov., online 16 Nov. 2026) came in
+    eleven days old, below the day's news"""
+    doc, online = times.get("doc"), times.get("online")
+    if online and (not doc or online - doc <= timedelta(days=31)):
+        return online
+    return doc or online
+
+
 def read_cre(content):
     """CRE news listing (no RSS): title, link and publication time of each card."""
-    s = content.decode("utf-8", "ignore")
-    out = []
-    for url, title, when in re.findall(r'data-document-url="([^"]+)".*?<h3[^>]*>\s*<a[^>]*>(.*?)</a>.*?<time datetime="([^"]+)"', s, re.S):
-        out.append({"title": clean(title, 220), "link": "https://www.cre.fr" + url if url.startswith("/") else url,
-                    "date": parse_date(when), "snippet": ""})
-    return out
+    return [{"title": c["title"], "link": c["link"], "date": _cre_date(c["times"]), "snippet": ""} for c in _cre_cards(content)]
 
 
 def read_cre_consultations(content):
-    """CRE consultations publiques listing (no RSS): title, link, status label and document date of each card."""
-    s = content.decode("utf-8", "ignore")
+    """CRE consultations publiques listing (no RSS): title, link, status label and publication time of each card."""
+    return [{"title": c["title"], "link": c["link"], "date": _cre_date(c["times"]), "snippet": clean((c["labels"] or [""])[0], 60)}
+            for c in _cre_cards(content)]
+
+
+# CRE tenders (« Appels d'offres »): one page per tender, which the CRE completes period after period (cahier des charges
+# and its changes, the notice in the EU Official Journal, questions and answers, results). The listing gives the day a
+# tender page was created and the day it was last changed; a page changed in the last days is opened (one or two pages a
+# day; robots.txt allows /documents/, the sorted or paged listing is not read: « Disallow: /*?tx_solr* ») and each dated
+# line of those days becomes an item. The owner expected the PPE3 « neutre » tender (1.5 GW, Nov. 2026) the day it came out
+CRE_TENDER_DAYS = 10
+_CRE_DMY = r"(\d{2})/(\d{2})/(\d{4})"
+_CRE_DATED = re.compile(r"^(?:MAJ\s+)?" + _CRE_DMY + r"(?:\s*\(maj\))?\s*[:\-–]?\s*(.*)$", re.I)   # « 24/09/2026 : Un cahier des charges modificatif… », « MAJ 02/12/2026 - »
+_CRE_PUBLISHED = re.compile(r"\b(?:publiée?s?|rendues? publiques?|mise? en ligne)\s+le\s+" + _CRE_DMY, re.I)   # « Avis … au JOUE, publié le 06/10/2026 »
+_CRE_NOT_NEWS = re.compile(r"page mise à jour|date limite|d.ici le|fixée? au|à compter du|date du document|date de mise en ligne", re.I)
+
+
+def _paris_noon(y, m, d):
+    from zoneinfo import ZoneInfo
+    return datetime(int(y), int(m), int(d), 12, tzinfo=ZoneInfo("Europe/Paris")).astimezone(timezone.utc)
+
+
+def cre_tender_updates(page, since):
+    """the dated lines of a CRE tender page from the day `since` on: {"YYYY-MM-DD": [what was published that day]}"""
+    s = page.decode("utf-8", "ignore") if isinstance(page, bytes) else page
+    a, b = s.find("<main"), s.find("</main>")
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", s[max(a, 0): b if b > a else len(s)], flags=re.S)
+    lines = [ln for ln in (clean(x) for x in re.split(r"<[^>]+>", body)) if ln]
+    found = {}
+    for i, ln in enumerate(lines):
+        if _CRE_NOT_NEWS.search(ln):
+            continue
+        day, text = None, ""
+        m = _CRE_DATED.match(ln)
+        if m:
+            day, text = (m.group(3), m.group(2), m.group(1)), m.group(4).strip(" -–:")
+            if len(text) < 12 and i + 1 < len(lines) and not re.match(_CRE_DMY, lines[i + 1]):
+                text = (text + " " + lines[i + 1]).strip(" -–:")      # the date on its own line, what changed on the next
+        elif _CRE_PUBLISHED.search(ln):
+            m = _CRE_PUBLISHED.search(ln)
+            day, text = (m.group(3), m.group(2), m.group(1)), ln
+        else:
+            m = re.search(r"délibération du " + FR_DATE, ln, re.I)     # the results: « délibération du 15 octobre 2026 relative à la … période »
+            if m and m.group(3):
+                day, text = (m.group(3), FR_MONTHS[m.group(2).lower()], m.group(1)), ln
+        if not day or not text:
+            continue
+        try:
+            when = _paris_noon(*day)
+        except ValueError:
+            continue
+        if when.date() >= since.date():
+            texts = found.setdefault(when.date().isoformat(), [])
+            if text not in texts:
+                texts.append(text)
+    return found
+
+
+def _tender_short(title):
+    """« Appel d'offres portant sur la réalisation et l'exploitation d'Installations de production d'électricité à partir de
+    l'énergie solaire … » → « Appel d'offres à partir de l'énergie solaire … »: the subject, without the words they all share"""
+    return re.sub(r"\s*portant sur la réalisation et l.exploitation d.[iI]nstallations de production (?:d.électricité\s*)?", " ", title).strip()
+
+
+def read_cre_tenders(content, fetch=None, now=None):
+    """CRE tenders listing (no RSS): each tender page on the day it was created, and what was added to a page changed in
+    the last days (its dated lines: cahier des charges, period opened, EU notice, questions and answers, results)"""
+    now = now or datetime.now(timezone.utc)
+    fetch = fetch or (lambda u: requests.get(u, headers=UA, timeout=25).content if robots_ok(u) else b"")
+    since = now - timedelta(days=CRE_TENDER_DAYS)
+    today = now.date().isoformat()
     out = []
-    for url, title, status, when in re.findall(
-            r'data-document-url="([^"]+)".*?<h3[^>]*>\s*<a[^>]*>(.*?)</a>.*?<span class="label[^"]*">([^<]*)</span>.*?<time datetime="([^"]+)"',
-            s, re.S):
-        out.append({"title": clean(title, 220), "link": "https://www.cre.fr" + url if url.startswith("/") else url,
-                    "date": parse_date(when), "snippet": clean(status, 60)})
+    for c in _cre_cards(content):
+        doc, upd = c["times"].get("doc") or c["times"].get("online"), c["times"].get("updated")
+        snippet = " · ".join(x for x in c["labels"] if x)
+        out.append({"title": c["title"], "link": c["link"], "date": doc or upd, "snippet": snippet})
+        # opened: changed in the last days, after the day it was created (offshore tenders only show « Mis à jour »)
+        if not (upd and since <= upd <= now + timedelta(hours=1) and (not doc or upd - doc > timedelta(hours=12))):
+            continue
+        try:
+            found = {k: v for k, v in cre_tender_updates(fetch(c["link"]), since).items() if k <= today}
+        except requests.RequestException:
+            found = {}
+        if not found and doc:      # changed, but nothing dated on the page: the tender, on the day of the change
+            out.append({"title": c["title"], "link": c["link"] + "#maj-" + upd.date().isoformat(), "date": upd, "snippet": snippet})
+        for day, texts in found.items():
+            when = upd if upd.date().isoformat() == day else _paris_noon(*day.split("-"))
+            out.append({"title": clean(_tender_short(c["title"]) + " : " + " ; ".join(texts), 220),
+                        "link": c["link"] + "#maj-" + day, "date": when, "snippet": clean(" ; ".join(texts) + " · " + snippet, 400)})
     return out
 
 
-READERS = {"cre": read_cre, "cre_consultations": read_cre_consultations}
+READERS = {"cre": read_cre, "cre_consultations": read_cre_consultations, "cre_tenders": read_cre_tenders}
 
 
 def gnews(q, lang="fr"):
@@ -533,6 +640,47 @@ SELECT DISTINCT ?celex ?date ?en ?fr WHERE {{
         items.append({"title": clean(title, 220), "link": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:" + celex,
                       "date": parse_date(b["date"]["value"] + "T12:00:00+00:00"), "snippet": "CELEX " + celex})
     return items
+
+
+# the State's support tenders as published in the EU Official Journal (TED, the EU public-procurement notices: free search
+# API, no key, reuse allowed): each period of a French tender (solar, onshore wind, « neutre », hydro, biomethane,
+# hydrogen, offshore) opens with a notice, the same day as the CRE page. The ministry's own press releases are not read:
+# presse.economie.gouv.fr forbids its feed (« Disallow: /feed/ ») and www.economie.gouv.fr answers scripts with a bot check
+TED_API = "https://api.ted.europa.eu/v3/notices/search"
+TED_BUYER = re.compile(r"minist|DGEC|énergie et du climat", re.I)        # the ministry in charge of energy, under its successive names
+TED_KEEP = re.compile(r"appel d.offres|\bAO\b|mise en concurrence|dialogue concurrentiel|soutien à la production", re.I)
+TED_SKIP = re.compile(r"assistance à maîtrise|maîtrise d.(?:œ|oe)uvre|accord-cadre|travaux|nettoyage|maintenance|logiciel|étude", re.I)
+
+
+def ted_title(title):
+    """« France – Énergie solaire – Appel d'offres portant sur … » → « Appel d'offres portant sur … » (country and CPV label off)"""
+    parts = re.split(r"\s+[–-]\s+", title or "", maxsplit=2)
+    return parts[2] if len(parts) == 3 and parts[0] == "France" else title or ""
+
+
+def ted_items(notices):
+    """TED search results → items: the French State's energy tenders only"""
+    items = []
+    for n in notices:
+        buyers = (n.get("buyer-name") or {}).get("fra") or sum((v for v in (n.get("buyer-name") or {}).values()), [])
+        title = ted_title(((n.get("notice-title") or {}).get("fra") or ""))
+        num = n.get("publication-number") or ""
+        if not (num and title and any(TED_BUYER.search(b) for b in buyers) and TED_KEEP.search(title)) or TED_SKIP.search(title):
+            continue
+        items.append({"title": clean(title, 220), "link": f"https://ted.europa.eu/fr/notice/-/detail/{num}",
+                      "date": parse_date((n.get("publication-date") or "")[:10] + "T09:00:00+01:00"),
+                      "snippet": " · ".join(x for x in (clean(buyers[0], 90) if buyers else "", "JOUE " + num) if x)})
+    return items
+
+
+def ted(days=10):
+    since = datetime.fromordinal(datetime.now(timezone.utc).date().toordinal() - days).strftime("%Y%m%d")
+    names = " OR ".join(f'buyer-name~"{b}"' for b in ("transition écologique", "transition énergétique", "chargé de l Energie", "énergie et du climat"))
+    q = {"query": f"buyer-country=FRA AND publication-date>={since} AND ({names})",
+         "fields": ["publication-number", "publication-date", "notice-title", "buyer-name", "notice-type"], "limit": 100}
+    r = requests.post(TED_API, json=q, headers=UA, timeout=60)
+    r.raise_for_status()
+    return ted_items(r.json().get("notices") or [])
 
 
 CONSULT = Path("data/consultations.json")
@@ -975,7 +1123,8 @@ PUBLISHERS = {"rte": ("RTE", "rte", rte_news, ["fr", "power", "markets"]), "eex"
               "aleasoft": ("AleaSoft", "aleasoft", aleasoft_news, ["power", "markets"], {"noai": True})}
 
 
-OFFICIAL = {"jorf": ("Journal officiel", jorf, ["fr", "regulation", "official"]), "eurlex": ("EUR-Lex", eurlex, ["regulation", "official"])}
+OFFICIAL = {"jorf": ("Journal officiel", jorf, ["fr", "regulation", "official"]), "eurlex": ("EUR-Lex", eurlex, ["regulation", "official"]),
+            "ted": ("TED (Union européenne)", ted, ["fr", "regulation", "official"])}
 
 
 _PREV_DATES = None

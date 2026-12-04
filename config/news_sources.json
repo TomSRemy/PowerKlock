@@ -551,7 +551,7 @@
     {
       "name": "CRE — Appels d'offres",
       "cls": "cre",
-      "reader": "cre",
+      "reader": "cre_tenders",
       "url": "https://www.cre.fr/documents/appels-doffres.html",
       "tags": [
         "fr",
