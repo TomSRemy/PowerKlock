@@ -27,7 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from morning_mail import load as dload, spot   # noqa: E402
-from news_digest import PARIS, PROXY, energy, focus, sid, similar, top_posts   # noqa: E402
+from news_digest import PARIS, PROXY, energy, focus, same_story, sid, similar, top_posts   # noqa: E402
 import news_charts   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1433,10 +1433,12 @@ def main():
     if not weekly:
         seen_links = {l for v in past.values() for l in v.get("links") or []}
         seen_titles = [t for v in past.values() for t in v.get("titles") or []]
-        fresh = lambda i: i.get("link") not in seen_links and not any(similar(i.get("title", ""), t) for t in seen_titles)  # noqa: E731
+        # « same story », not « similar »: similar() is made to keep one edition varied and pairs titles that only share
+        # the sector's words (4 Dec. 2026: 6 of 12 articles dropped, a Nobian PPA paired with a hydrogen pipeline
+        # contract, an Arkolia loan with a CRE decision on RTE; the owner saw 5 articles)
+        fresh = lambda i: i.get("link") not in seen_links and not any(same_story(i.get("title", ""), t) for t in seen_titles)  # noqa: E731
         # Claude's choices (claude_articles) only lose the links already sent: the morning task already left out the
-        # stories told before, and « similar » is loose (4 Dec. 2026: 6 of 12 articles dropped, a Nobian PPA paired with
-        # a hydrogen pipeline contract, an Arkolia loan with a CRE decision on RTE; the owner saw 5 articles)
+        # stories told before
         items_claude = [i for i in items if i.get("link") not in seen_links]
         before = len(items)
         items = [i for i in items if fresh(i)]
