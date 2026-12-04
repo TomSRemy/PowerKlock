@@ -67,6 +67,7 @@
   .kpi-card.pk-toned.kpi-flat { border-left-color: var(--kpi-flat) !important; }
   .kpi-card .kpi-value { color: var(--text) !important; } .kpi-card .kpi-value .kpi-unit { color: var(--text3) !important; }
   .kpi-card .kpi-label { color: var(--text3) !important; }
+  .bl-k .bl-kl { color: var(--text3) !important; }   /* the review's tiles: the label stays neutral, only the change is coloured */
   .pk-tone-rise, .pk-tone-rise * { color: var(--down) !important; } .pk-tone-fall, .pk-tone-fall * { color: var(--up) !important; }
   .pk-tone-steady, .pk-tone-steady * { color: #8D99AE !important; }
   `;

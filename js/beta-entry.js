@@ -126,7 +126,7 @@
           sub: 'TTF · 90 ' + T('jours', 'days') + (p ? ' · PEG ' + nf(p.v, 2) : '') + (a ? ' · ' + T('stockage UE ', 'EU storage ') + nf(a.v) + ' %' : '') }; },
       cards: [{ title: T('EUA et TTF · 3 mois', 'EUA and TTF · 3 months'), src: 'ICE · EEX', wid: 'fuel-eua-ttf', cid: 'pkb-fu-c1', p: { period: '3M' } },
         { title: T('Stockage de gaz de l’UE', 'EU gas storage'), src: 'GIE AGSI', wid: 'fuel-storage', cid: 'pkb-fu-c2' }] },
-    { id: 'pkb-fu-fwd', sec: 'pkb-fu-s-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: T('Courbes forward', 'Forward curves'), more: T('Ouvrir Courbes forward', 'Open Forward curves'),
+    { id: 'pkb-fu-fwd', sec: 'pkb-fu-s-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: 'Forwards', more: T('Ouvrir Forwards', 'Open Forwards'),
       desc: T('Gaz TTF et CO₂ à terme, contrats calendaires', 'TTF gas and CO₂ forward, calendar contracts'),
       get: async () => { const c = await load('com', () => get('data/commodities.json')), y = c && c.calYears && c.calYears.ttf && c.calYears.ttf[String(Y + 1)];
         const e = c && c.curves && (c.curves.eua || []).find(x => x.tenor === 'Dec-' + String(Y + 1).slice(2));
@@ -192,7 +192,7 @@
           chart: bars(ms.map(m => +((m['2h'] && m['2h'].pf) || 0).toFixed(0)), ms.map(m => MS[+String(m.m).slice(5, 7) - 1].slice(0, 1).toUpperCase())),
           sub: T('Batterie 2 h, mois par mois en rythme annuel · 12 derniers mois glissants', '2 h battery, month by month at an annual rate · last 12 months') }; },
       cards: [{ title: T('Indice BESS France · 1 an', 'French BESS index · 1 year'), src: 'PowerKlock', wid: 'bess-index', cid: 'pkb-fl-c1' }] },
-    { id: 'pkb-fl-spr', sec: 'pkb-fl-s-spr', route: 'markets/spot/spread', ico: 'spread', title: 'Spreads', more: T('Ouvrir Spreads', 'Open Spreads'),
+    { id: 'pkb-fl-spr', sec: 'pkb-fl-s-spr', route: 'markets/spot/spread', ico: 'spread', title: T('Écarts horaires', 'Hourly spreads'), more: T('Ouvrir Écarts horaires', 'Open Hourly spreads'),
       desc: T('Écart entre heures chères et heures bon marché du jour, France', 'Gap between dear and cheap hours of the day, France'),
       get: async () => { const days = await monthsFR(30), l = days[days.length - 1], sp = days.map(x => x.max - x.min);
         return { pairs: [[T('max − min ', 'max − min ') + dm(l && l.d), nf(l && l.max - l.min), '€/MWh'], [T('moyenne 30 j', '30-day average'), nf(sp.reduce((a, v) => a + v, 0) / (sp.length || 1)), '€/MWh']],
@@ -240,6 +240,10 @@
           text: top.map(x => '<span class="pkb-oc-row"><span>' + esc(String(x.partner).split(' · ')[1] || x.partner) + '</span><b>' + (x.net > 0 ? T('import ', 'import ') : T('export ', 'export ')) + nf(Math.abs(x.net) / 1000, 2) + ' GW</b></span>').join(''),
           sub: T('Dernière heure publiée · ENTSO-E', 'Latest hour published · ENTSO-E') }; },
       cards: [{ title: T('Échanges commerciaux par frontière · aujourd’hui', 'Commercial exchanges by border · today'), src: 'ENTSO-E', wid: 'fr-sys-exch', cid: 'pkb-sy-c4' }] },
+    { id: 'pkb-sy-bil', sec: 'pkb-sy-s-bil', route: 'system/bilan', ico: 'bilan', title: T('Bilan électrique', 'Power review'), more: T('Ouvrir Bilan électrique', 'Open Power review'),
+      desc: T('L’année en cours face aux années précédentes', 'The current year against previous years'),
+      text: T('Production, consommation, prix et émissions de l’année, comparés aux années passées, mois par mois.', 'Generation, demand, prices and emissions of the year, against past years, month by month.'),
+      cards: [{ title: T('France · cette année face aux précédentes', 'France · this year against previous years'), src: 'RTE', wid: 'fr-sys-envelope', cid: 'pkb-sy-c5', p: { series: 'nuclear' } }] },
   ] });
 
   // ═══ Analyse ═══
@@ -248,10 +252,6 @@
       desc: T('Les fondamentaux qui ont fait bouger le spot et les échéances, semaine par semaine', 'The fundamentals that moved the spot and the maturities, week by week'),
       text: T('Consommation, éolien, solaire, nucléaire, gaz, CO₂ et charbon : la part de chacun dans la variation de la semaine.', 'Demand, wind, solar, nuclear, gas, CO₂ and coal: each one’s share in the week’s move.'),
       cards: [{ title: T('Fondamentaux → échéances · dernière semaine', 'Fundamentals → maturities · latest week'), src: 'PowerKlock', box: 'sk' }] },
-    { id: 'pkb-an-bil', sec: 'pkb-an-s-bil', route: 'system/bilan', ico: 'bilan', title: T('Bilan électrique', 'Power review'), more: T('Ouvrir Bilan électrique', 'Open Power review'),
-      desc: T('L’année en cours face aux années précédentes', 'The current year against previous years'),
-      text: T('Production, consommation, prix et émissions de l’année, comparés aux années passées, mois par mois.', 'Generation, demand, prices and emissions of the year, against past years, month by month.'),
-      cards: [{ title: T('France · cette année face aux précédentes', 'France · this year against previous years'), src: 'RTE', wid: 'fr-sys-envelope', cid: 'pkb-an-c1', p: { series: 'nuclear' } }] },
     { id: 'pkb-an-cmp', sec: 'pkb-an-s-cmp', route: 'tools/compare', ico: 'cmp', title: T('Comparateur', 'Comparator'), more: T('Ouvrir le Comparateur', 'Open the Comparator'),
       desc: T('N’importe quelles séries du site sur un graphique, et ce qui bouge ensemble', 'Any series of the site on one chart, and what moves together'),
       text: T('Corrélations, avance et retard, corrélation glissante : le gaz, le CO₂ et les Cal en exemple ci-dessous.', 'Correlations, leads and lags, rolling correlation: gas, CO₂ and the Cal as an example below.'),

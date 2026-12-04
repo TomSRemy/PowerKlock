@@ -34,6 +34,8 @@ if var('down') != '#ed6965' or var('up') != '#14d3a9':
 if '<script src="js/kpi-tone.js"></script>' not in read('index.html'):
     errors.append('index.html: js/kpi-tone.js must be loaded on every page')
 # no page colours by a "favourable direction" any more
+if re.search(r'\(d > 0\) === upBad', read('js/bilan.js')):
+    errors.append('js/bilan.js: the review colours a change by its favourable direction (rule C: red rises, green falls)')
 for f in ['STYLEGUIDE.md', 'index.html']:
     if re.search(r'sens favorable du chiffre|favourable direction', read(f), re.I):
         errors.append(f'{f}: still describes the old « favourable direction » colouring')
