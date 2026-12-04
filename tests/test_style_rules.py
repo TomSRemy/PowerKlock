@@ -55,11 +55,8 @@ for f in ['js/beta.js', 'js/beta-shell.js', 'js/beta-entry.js', 'js/beta-home.js
             if label not in fr and label not in ('All',):
                 errors.append(f'{f}: view label « {label} » has no French in assets/i18n_fr.json')
 
-# 4. Every chart card names its source (CLAUDE.md, Data). The cards listed here get theirs from the widget at draw
-# time or are still to fix; a new card without a source fails.
-KNOWN_NO_SOURCE = {'pp-park-years', 'pp-xc', 'pp-hc', 'cf-accday', 'cn-xc', 'cn-hc', 'mrn-drv', 'mrn-wxt', 'mrn-fload',
-                   'mrn-nucy', 'mrn-fremit', 'mrn-wxw', 'mrn-wxs', 'mrn-hyd', 'mrn-wxp', 'mrn-gsy', 'mrn-cr', 'mrn-creg',
-                   'mrn-crw'}
+# 4. Every chart card names its source (CLAUDE.md, Data): a badge in its head or a note under it. A card without one fails.
+KNOWN_NO_SOURCE = set()
 html = read('index.html')
 starts = [m.start() for m in re.finditer(r'<div class="chart-container', html)]
 for k, a in enumerate(starts):
