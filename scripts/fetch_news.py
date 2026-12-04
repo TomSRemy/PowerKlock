@@ -33,7 +33,9 @@ DILA_JORF = "https://echanges.dila.gouv.fr/OPENDATA/JORF/"
 EU_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
 # energy texts in the Journal officiel (title or ministry) and in EUR-Lex (English title)
 JO_KEEP = re.compile(r"électricit|énergie|énergétique|\bCRE\b|commission de régulation|gaz naturel|biométhane|nucléaire|renouvelable|photovolta|éolien|hydroélectri|stockage d'énergie|réseau public de (transport|distribution)|tarif d'achat|complément de rémunération|capacité|hydrogène|carburant|chaleur renouvelable", re.I)
-JO_SKIP = re.compile(r"index nationaux du bâtiment|indice des prix|nomination|délégation de signature|avis de vacance|liste des emplois|tableau d'avancement|admission à la retraite|concours", re.I)
+# health texts that say « nucléaire » (the owner, 4 Dec. 2026: a decree on nuclear medicine pharmacies reached the newsletter)
+JO_SKIP = re.compile(r"index nationaux du bâtiment|indice des prix|nomination|délégation de signature|avis de vacance|liste des emplois|tableau d'avancement|admission à la retraite|concours|"
+                     r"médecine nucléaire|radiopharm|pharmacie|imagerie médicale|radiothérapie|dispositifs? médica|établissements? de santé", re.I)
 EU_KEEP = r"electricit|energy|natural gas|gas (market|storage|supply)|renewable|hydrogen (?!peroxide)|nuclear|ACER|emission allowance|emissions trading|allowances surrendered|greenhouse gas|fuels"
 
 
