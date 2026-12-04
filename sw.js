@@ -3,7 +3,7 @@
 // copy is kept so the app still opens, with its last data, without a network. Only the site's own files are kept: the
 // page, its scripts, styles and images, and the data files the app reads. It also shows the alert notifications
 // (scripts/alerts.py sends them through Web Push) and opens the app's Alerts tab when one is touched.
-const CACHE = 'pk-v1';
+const CACHE = 'pk-v2';   // v2 (Dec. 2026): drops the copies of the licensed market files kept before
 const KEEP = /^\/(index\.html)?$|^\/(js|css|assets)\/|^\/data\/[^/]+\.json$|^\/data\/history\/daily\/|^\/manifest\.webmanifest$/;
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/css/site.css', '/js/app.js', '/assets/logo-header.png']).catch(() => {}))); });
@@ -15,7 +15,8 @@ self.addEventListener('fetch', e => {
   const nav = r.mode === 'navigate';
   if (!nav && !KEEP.test(u.pathname)) return;
   e.respondWith(fetch(r).then(res => {
-    if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(nav ? '/' : r, copy)); }
+    if (res.ok && res.type === 'basic' && !/no-store/.test(res.headers.get('Cache-Control') || '')) {   // licensed market prices (no-store) are never kept
+      const copy = res.clone(); caches.open(CACHE).then(c => c.put(nav ? '/' : r, copy)); }
     return res;
   }).catch(() => caches.match(nav ? '/' : r, { ignoreSearch: true }).then(m => m || (nav ? caches.match('/') : Response.error()))));
 });

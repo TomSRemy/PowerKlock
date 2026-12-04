@@ -4,6 +4,7 @@
 // migration 033); the Worker checks it with public.mcp_check() (400 tool calls a day) and answers from the files the site
 // already publishes (data/…): read only, the same figures as the site, each result with its source.
 import { passages, search } from '../ask/index.js';
+import '../../js/protected-data.js';
 
 const PROTOCOL = '2025-03-26';
 const paris = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
@@ -11,8 +12,11 @@ const addDays = (d, n) => { const t = new Date(d + 'T12:00:00Z'); t.setUTCDate(t
 const r1 = v => v == null || !isFinite(v) ? null : Math.round(v * 10) / 10;
 const r2 = v => v == null || !isFinite(v) ? null : Math.round(v * 100) / 100;
 
+// the licensed market files (js/protected-data.js) are refused by the site to anyone not signed in, this Worker included:
+// it reads them where the site's Worker does, on GitHub (the connector is itself for approved accounts only)
+const RAW = 'https://raw.githubusercontent.com/TomSRemy/PowerKlock/main';
 async function data(env, path, ttl = 600) {
-  const r = await fetch(`${env.SITE}/data/${path}`, { cf: { cacheTtl: ttl, cacheEverything: true } });
+  const r = await fetch(`${globalThis.pkProtectedData('data/' + path) ? RAW : env.SITE}/data/${path}`, { cf: { cacheTtl: ttl, cacheEverything: true } });
   if (!r.ok) return null;
   return path.endsWith('.csv') ? r.text() : r.json();
 }

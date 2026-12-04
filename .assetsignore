@@ -20,3 +20,11 @@ wrangler.jsonc
 .env*
 workers
 worker.js
+# market prices under a third-party licence (js/protected-data.js): only worker.js answers them, to approved accounts
+data/fr_market.json
+data/history/fr_market
+data/history/fr_market_*.json
+data/commodities.json
+data/history/commodities_series.json
+data/history/ttf_contracts.json
+data/history/fr_forward_monthly.json

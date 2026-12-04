@@ -20,6 +20,7 @@ import requests
 
 PARIS = ZoneInfo('Europe/Paris')
 BASES = [sys.argv[1]] if len(sys.argv) > 1 else ['https://powerklock.com/', 'https://tomsremy.github.io/PowerKlock/']
+RAW = 'https://raw.githubusercontent.com/TomSRemy/PowerKlock/main/'   # what the site's Worker serves data from
 STATE = os.environ.get('MONITOR_STATE', 'monitor_state.json')
 now = datetime.now(timezone.utc)
 paris = now.astimezone(PARIS)
@@ -80,7 +81,8 @@ else:
             ok.append('prévision de demain présente')
     for path, key, hours, label in [('data/news.json', 'updated', 12, 'actualités'), ('data/commodities.json', 'updated', 96, 'clôtures de marché'),
                                     ('data/forecast.json', 'updated', 12, 'prévisions des gestionnaires de réseau'), ('data/history/rte/fr_daily.json', 'updated', 48, 'système français (RTE)')]:
-        j, code = get(base, path)
+        # the market closes are licensed (js/protected-data.js): the site refuses them to a visitor; read where it reads them
+        j, code = get(RAW if path == 'data/commodities.json' else base, path)
         a = age_h(j.get(key)) if isinstance(j, dict) else None
         if a is None:
             problems['donnees-' + label] = f'{label} illisibles ({path}, {code})'
