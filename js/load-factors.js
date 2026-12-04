@@ -45,7 +45,7 @@
           v[z][t] = {};
           ys.forEach((y, k) => {
             const doc = gm[k], zd = doc && doc.zones && doc.zones[z]; if (!zd || !zd[t]) return;
-            const vals = zd[t].filter(x => x != null); if (vals.length < 330) return;     // full years only
+            const vals = zd[t].filter((x, i) => x != null && String((zd.days || [])[i]).slice(0, 4) === String(y)); if (vals.length < 330) return;     // full years only (days of that year: an older file may hold a few of the next)
             const c1 = capAt(y), c0 = capAt(y - 1), c = c1 != null && c0 != null ? (c0 + c1) / 2 : c1;
             // a fleet opening or closing during the year (German nuclear 2023) gives no meaningful factor
             if (c1 == null || c1 < 0.05 || (c0 != null && c0 < 0.05)) return;
