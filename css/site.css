@@ -3523,6 +3523,11 @@ html:not([lang="fr"]) .pk-fr-only{display:none !important}
 
 /* Bilan électrique (js/bilan.js) */
 .bl-wrap { max-width: none; display: grid; gap: 22px; padding: 6px 0 30px; }
+/* the annual balance since 2015 (beta, from the former France system page): headers wrap so the table fits a laptop width;
+   on a phone it scrolls inside its card */
+.bl-annual .fuel-table th { white-space: normal; vertical-align: bottom; min-width: 7ch; }
+.bl-annual .fuel-table td, .bl-annual .fuel-table th { padding-left: 6px; padding-right: 6px; }
+.bl-annual .fuel-table td:first-child { white-space: nowrap; }
 .bl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
 .bl-h1 { margin: 0; font: 600 22px 'Outfit', sans-serif; color: var(--text); } .bl-sub { margin: 4px 0 0; font-size: 13px; color: var(--text3); }
 .bl-yrs { display: flex; gap: 5px; flex-wrap: wrap; } .bl-y { font-size: 12.5px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg2); color: var(--text2); cursor: pointer; } .bl-y.on { border-color: var(--accent); color: var(--accent); }

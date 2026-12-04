@@ -540,7 +540,9 @@
     inner.querySelector('.pkd-fs')?.addEventListener('click', () => fullscreen(inner, it));
     inner.querySelector('.pkd-go')?.addEventListener('click', () => {
       const w = PKW.get(it.wid);
-      if (w && typeof showPage === 'function') showPage(w.page);
+      // the beta retired the France system page (owner, 4 Dec. 2026): its charts open Power system › Generation (Mix)
+      if (w && w.page === 'frsystem' && document.documentElement.classList.contains('pk-beta') && window.PKNav) PKNav.go('system/generation');
+      else if (w && typeof showPage === 'function') showPage(w.page);
     });
     return el;
   }
