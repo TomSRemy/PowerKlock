@@ -262,6 +262,46 @@ def outlook(html):
     return BG.sub(lambda m: f'<{m[1]} bgcolor="{m[4]}"{m[2]}style="{m[3]}background:{m[4]}', html)
 
 
+KEEP_TAG = re.compile(r'<(\w+)([^<>]*?)\sstyle="([^"]*)"')
+
+
+def keep_dark(html):
+    """the dark band and its tiles kept in their colours by the mail clients that recolour a mail in dark mode (the owner,
+    4 Dec. 2026: the band and the tiles came out light grey-blue with dark text): every element of a dark block that has
+    its own text or background colour gets a class naming that colour (pkc… text, pkb… background); dark_css() gives
+    the colour back with !important where Outlook.com, the new Outlook and the Outlook apps recolour (they mark what they
+    changed with data-ogsc / data-ogsb) and where a client applies prefers-color-scheme: dark (Apple Mail, Outlook iOS,
+    Android and Mac). Only the dark blocks: the white body follows the reader's dark mode as before"""
+    def tag(m):
+        c = re.findall(r'(?:^|;)\s*color:\s*#([0-9A-Fa-f]{6})', m[3])
+        b = re.findall(r'(?:^|;)\s*background:\s*#([0-9A-Fa-f]{6})', m[3])
+        # the tiles' bar and the band's rule: border-left / border-bottom (pkl…, pku…)
+        e = [('pk' + 'lu'[k] + x.lower()) for k, side in enumerate(('left', 'bottom')) for x in re.findall(rf'border-{side}:\s*\d+px solid #([0-9A-Fa-f]{{6}})', m[3])[-1:]]
+        cls = ' '.join((['pkc' + c[-1].lower()] if c else []) + (['pkb' + b[-1].lower()] if b else []) + e)
+        if not cls:
+            return m[0]
+        attrs = m[2].replace('class="', f'class="{cls} ', 1) if 'class="' in m[2] else f'{m[2]} class="{cls}"'
+        return f'<{m[1]}{attrs} style="{m[3]}"'
+    return KEEP_TAG.sub(tag, html)
+
+
+def dark_css(html):
+    """the rules that give keep_dark()'s colours back, each kind in a <style> of its own: a client that does not know a
+    selector (Gmail and [data-ogsc]) may drop the whole block, never the others"""
+    cs = sorted(set(re.findall(r'\bpkc([0-9a-f]{6})\b', html)))
+    bs = sorted(set(re.findall(r'\bpkb([0-9a-f]{6})\b', html)))
+    ls = sorted(set(re.findall(r'\bpk([lu][0-9a-f]{6})\b', html)))
+    if not cs and not bs:
+        return ''
+    col = lambda sel: ''.join(sel(f'.pkc{x}') + f'{{color:#{x}!important}}' for x in cs)  # noqa: E731
+    # the background colour alone: a background-image (PowerBrunch's band gradient, light_only's) stays as written
+    bg = lambda sel: ''.join(sel(f'.pkb{x}') + f'{{background-color:#{x}!important}}' for x in bs)  # noqa: E731
+    bd = lambda sel: ''.join(sel(f'.pk{x}') + f'{{border-{"left" if x[0] == "l" else "bottom"}-color:#{x[1:]}!important}}' for x in ls)  # noqa: E731
+    og = lambda a: lambda k: f'[data-og{a}] {k},{k}[data-og{a}]'  # noqa: E731
+    return (f'<style>@media (prefers-color-scheme:dark){{{col(lambda k: k)}{bg(lambda k: k)}{bd(lambda k: k)}}}</style>'
+            f'<style>{col(og("sc"))}{bg(og("sb"))}{bd(og("sb"))}</style>')
+
+
 def tile_label(t):
     """a tile's label on one line in every mail client (the owner, 25 Nov. 2026: tiles of unequal sizes): short words,
     the same meaning (« Spot France aujourd'hui » → « Spot France », « Garanties d'origine 2027 » → « GO 2027 »)"""
@@ -295,7 +335,8 @@ def journal(today, E, ed, wk, mine):
 
     # ── header: brand, date, title, weather, tiles ──
     w = E.get('weather') or {}
-    wx = (f'<td style="text-align:right;vertical-align:bottom;white-space:nowrap">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], w["label"][0], 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
+    # the icon with an empty alt: images blocked, its label beside it says the same, and a cut « Nu… » was shown
+    wx = (f'<td style="text-align:right;vertical-align:bottom;white-space:nowrap">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
           f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px"><b>{esc(w["label"][0])}</b><br><span style="color:#6B6B6B">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else '<td></td>'
     cells = []
     for r in E.get('markets') or []:
@@ -327,20 +368,23 @@ def journal(today, E, ed, wk, mine):
         href = f'{SITE}#{esc(r.get("page") or "today")}'
         # the tiles as cards (the owner, 4 Dec. 2026, mock-up B): a bar on the left in the colour of the change (red up,
         # green down, grey stable), the figure in a plain bold face with its unit beside it, the change in a pill and the
-        # dates compared on the same line; the old monospace figures and five lines read as a technical dashboard
+        # dates compared on the same line; the old monospace figures and five lines read as a technical dashboard.
+        # Without the <style> (Gmail for other accounts' addresses) the unit and the dates wrap under the figure and the
+        # pill instead of running into the next tile: each piece unbreakable, the lines free to wrap; Outlook (Word)
+        # pads no span, so the pill gets a space on each side there
         pill_bg = '#1e2d3d' if not c else '#3A1D20' if up else '#0E3A31'
-        unit = f' <span class="tunit" style="{f};font-size:12px;font-weight:400;color:#9FB0C0">{sub}</span>' if sub else ''
+        unit = f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">{sub}</span>' if sub else ''
         cells.append(f'<td width="33%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
                      f'<td class="tcard" height="78" bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col};border-radius:4px;padding:9px 8px 9px 11px;vertical-align:top">'
                      f'<div style="{f};font-size:12px;line-height:16px;color:#9FB0C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="{href}" style="color:#9FB0C0;text-decoration:none">{esc(tile_label(r["label"][0]))}</a></div>'
-                     f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;white-space:nowrap;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;font-weight:400;color:#9FB0C0">h</span>'}</div>'
-                     + (f'<div style="{f};font-size:11.5px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="background:{pill_bg};color:{col};font-weight:600;padding:1px 6px;border-radius:9px">{"● " + ch if ch == "stable" else ch}</span> <span class="tvs" style="color:#7A93AB">{vs}</span></div>' if ch else '')
+                     f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none;white-space:nowrap">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">h</span>'}</div>'
+                     + (f'<div style="{f};font-size:11.5px;line-height:18px"><span style="background:{pill_bg};color:{col};font-weight:600;padding:1px 6px;border-radius:9px;white-space:nowrap"><!--[if mso]>&nbsp;<![endif]-->{"● " + ch if ch == "stable" else ch}<!--[if mso]>&nbsp;<![endif]--></span> <span class="tvs" style="color:#7A93AB;white-space:nowrap">{vs}</span></div>' if ch else '')
                      + '</td></tr></table></td>')
     tiles = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
     srcs = ', '.join(sorted({r.get('src') for r in E.get('markets') or [] if r.get('src')}))
     brief_sep = f'</p><p style="{f};margin:10px 0 0;font-size:15.5px;line-height:1.6;color:#121212">'   # the brief's second paragraph
     head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0">'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="{f};font-size:13px;color:#6B6B6B;vertical-align:middle"><a href="{SITE}" style="text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle")}</a><span style="vertical-align:middle;margin-left:10px">{frday(today)}</span></td>'
+            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="{f};font-size:13px;color:#6B6B6B;vertical-align:middle"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a><span style="vertical-align:middle;margin-left:10px">{frday(today)}</span></td>'
             f'</tr></table>'
             f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:8px 0 12px"><tr><td style="vertical-align:bottom"><p style="{serif};margin:0;font-size:32px;font-weight:700;color:#121212">{TITLE[wk]}</p>'
             f'<p style="{f};margin:3px 0 0;font-size:13.5px;color:#6B6B6B">{SUB[wk]}{" · semaine du " + frday(today - timedelta(days=7)) if wk else ""}</p></td>{wx}</tr></table>'
@@ -457,7 +501,7 @@ def journal(today, E, ed, wk, mine):
     html = outlook('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F1EF;border-collapse:collapse"><tr><td align="center" style="padding:16px 6px">'
                    '<!--[if mso]><table role="presentation" width="680" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
                    '<table role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;border-collapse:collapse;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;background:#FFFFFF;border-radius:12px">'
-                   + dark(head) + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
+                   + keep_dark(dark(head)) + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
     text = f'{TITLE[wk]} · {frday(today)}\n\n' + '\n'.join(f'{r["label"][0]} : {n(r["value"])} {r["unit"]}' for r in E.get('markets') or []) + '\n\n' + \
         '\n'.join(f'• {h["title"]}\n  {h.get("what") or ""}\n  {h["link"]}' for h in st) + f'\n\n{SITE}#intel/news\n'
     subject = f'{TITLE[wk]} · {frday(today)}' if not wk else f'PowerBrunch · la semaine du {frday(today - timedelta(days=7))}'
@@ -554,7 +598,7 @@ def brunch_v2(today, E, img, imgs):
         trs = ''.join('<tr>' + ''.join(cells[i:i + 2]) + ('<td></td>' if len(cells[i:i + 2]) == 1 else '') + '</tr>' for i in range(0, len(cells), 2))
         return f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed;margin:10px 0 0">{trs}</table>'
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
-            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle")}</a>'
+            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
             f'<p style="{serif};margin:12px 0 0;font-size:34px;line-height:1.1;font-weight:700;color:#FFFFFF">Power<span style="color:#14D3A9">Brunch</span></p>'
             f'<p style="{f};margin:4px 0 0;font-size:13.5px;color:#9FB0C0">L’analyse de marché de la semaine · {span}</p></td></tr>')
@@ -576,10 +620,10 @@ def brunch_v2(today, E, img, imgs):
         up = r['pct'] > 0
         col = '#ED6965' if up else '#14D3A9'
         lab, u = WHAT[r['key']]
-        body.append(row(f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0a0e13" style="background:#0a0e13;border-radius:10px;padding:16px 18px">'
+        body.append(row(keep_dark(f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0a0e13" style="background:#0a0e13;border-radius:10px;padding:16px 18px">'
                         f'<table role="presentation" style="border-collapse:collapse"><tr><td style="{mono};font-size:42px;font-weight:700;color:{col};padding-right:18px;white-space:nowrap;vertical-align:middle">{"+" if up else "−"}{abs(r["pct"]):.0f} %</td>'
                         f'<td style="{f};font-size:14.5px;line-height:1.5;color:#E8EEF4;vertical-align:middle"><b>Le chiffre de la semaine.</b> La {"hausse" if up else "baisse"} {lab}, '
-                        f'de {num(r["prev"])} à {num(r["value"])} {u}.</td></tr></table></td></tr></table>'))
+                        f'de {num(r["prev"])} à {num(r["value"])} {u}.</td></tr></table></td></tr></table>')))
     for sec in B.get('sections') or []:
         inner = kick(sec.get('kicker') or '') + h3(sec.get('title'))
         ch = sec.get('chart')
@@ -654,7 +698,7 @@ def brunch_v2(today, E, img, imgs):
     html = outlook('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F1EF;border-collapse:collapse"><tr><td align="center" style="padding:16px 6px">'
                    '<!--[if mso]><table role="presentation" width="680" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
                    '<table role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;border-collapse:collapse;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;background:#FFFFFF;border-radius:12px">'
-                   + head + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
+                   + keep_dark(head) + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
     text = f'PowerBrunch · {span}\n\n{B["title"]}\n\n' + '\n\n'.join(B['lead']) + '\n\n' + '\n\n'.join(
         (sec.get('title') or '') + '\n' + '\n'.join(sec['text']) for sec in B.get('sections') or []) + f'\n\n{SITE}#intel/news\n'
     return f'PowerBrunch · {B["title"]}', text, html + ''.join(f'<!--img:{x}-->' for x in dict.fromkeys(imgs))
@@ -677,7 +721,7 @@ def brunch(today, E, st, mine, keep, report, free, img, imgs):
     span = f'semaine du {start.day}{"" if start.month == end.month else " " + MONTHS[start.month - 1]} au {end.day} {MONTHS[end.month - 1]}'
     # ── the dark band: brand, date, title in two colours ──
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
-            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle")}</a>'
+            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
             f'<p style="{serif};margin:12px 0 0;font-size:34px;line-height:1.1;font-weight:700;color:#FFFFFF">Power<span style="color:#14D3A9">Brunch</span></p>'
             f'<p style="{f};margin:4px 0 0;font-size:13.5px;color:#9FB0C0">La semaine servie à point · {span}</p></td></tr>')
@@ -710,9 +754,9 @@ def brunch(today, E, st, mine, keep, report, free, img, imgs):
     if sw:
         pct = (sw[0] / sw[1] - 1) * 100
         col = '#ED6965' if pct > 0 else '#14D3A9'
-        body.append(row(f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0a0e13" style="background:#0a0e13;border-radius:10px;padding:16px 18px">'
+        body.append(row(keep_dark(f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0a0e13" style="background:#0a0e13;border-radius:10px;padding:16px 18px">'
                         f'<table role="presentation" style="border-collapse:collapse"><tr><td style="{mono};font-size:36px;font-weight:700;color:{col};padding-right:18px;white-space:nowrap;vertical-align:middle">{"+" if pct > 0 else "−"}{abs(pct):.0f} %</td>'
-                        f'<td style="{f};font-size:14.5px;line-height:1.5;color:#E8EEF4;vertical-align:middle"><b>Le chiffre de la semaine.</b> La {"hausse" if pct > 0 else "baisse"} du spot France sur la semaine, de {n(sw[1], 0)} € à {n(sw[0], 0)} € en moyenne.</td></tr></table></td></tr></table>'))
+                        f'<td style="{f};font-size:14.5px;line-height:1.5;color:#E8EEF4;vertical-align:middle"><b>Le chiffre de la semaine.</b> La {"hausse" if pct > 0 else "baisse"} du spot France sur la semaine, de {n(sw[1], 0)} € à {n(sw[0], 0)} € en moyenne.</td></tr></table></td></tr></table>')))
     # ── the week in figures (the edition's tiles: the change is over the week) ──
     mk = E.get('markets') or []
     if mk:
@@ -776,7 +820,7 @@ def brunch(today, E, st, mine, keep, report, free, img, imgs):
     html = outlook('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F1EF;border-collapse:collapse"><tr><td align="center" style="padding:16px 6px">'
                    '<!--[if mso]><table role="presentation" width="680" align="center" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
                    '<table role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;border-collapse:collapse;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;background:#FFFFFF;border-radius:12px">'
-                   + head + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
+                   + keep_dark(head) + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
     text = f'PowerBrunch · {span}\n\n' + (f'{wl.get("title")}\n{wl.get("text") or ""}\n\n' if wl.get('title') else '') + \
         '\n'.join(f'• {h["title"]}\n  {h.get("what") or ""}\n  {h["link"]}' for h in st) + f'\n\n{SITE}#intel/news\n'
     return f'PowerBrunch · la {span}', text, html + ''.join(f'<!--img:{x}-->' for x in dict.fromkeys(imgs))
@@ -822,7 +866,7 @@ def mine_for(kw, exclude, monday):
 LIGHT_ONLY = re.compile(r'background:(#[0-9A-Fa-f]{6})(?!;background-image)')
 
 
-RESP_FS = re.compile(r'<(\w+)((?:(?!class=)[^>])*?)\sstyle="([^"]*?font-size:(\d+(?:\.\d+)?)px[^"]*)"')
+RESP_FS = re.compile(r'<(\w+)([^<>]*?)\sstyle="([^"]*?font-size:(\d+(?:\.\d+)?)px[^"]*)"')
 
 
 def responsive(html):
@@ -832,7 +876,10 @@ def responsive(html):
     sizes = set()
     def tag(m):
         sizes.add(m[4])
-        return f'<{m[1]}{m[2]} class="fs{m[4].replace(".", "_")}" style="{m[3]}"'
+        fs = 'fs' + m[4].replace('.', '_')
+        # an element that has a class already (keep_dark's colours, the tiles') gets the size's class beside it
+        attrs = m[2].replace('class="', f'class="{fs} ', 1) if 'class="' in m[2] else f'{m[2]} class="{fs}"'
+        return f'<{m[1]}{attrs} style="{m[3]}"'
     html = RESP_FS.sub(tag, html)
     def small(v):
         v = float(v)
@@ -849,12 +896,13 @@ def responsive(html):
 def light_only(html):
     """the mail as a whole document that asks to stay in its own colours (the owner, 25 Nov. 2026: a reader in dark mode
     saw the colours inverted): Apple Mail, iOS Mail and Outlook read the color-scheme meta; the Gmail apps do not, but
-    they leave a background-image alone, so every coloured background is given again as a plain gradient"""
+    they leave a background-image alone, so every coloured background is given again as a plain gradient; the dark band
+    and its tiles get their colours back where Outlook and the dark-mode media query recolour them (dark_css)"""
     html = LIGHT_ONLY.sub(lambda m: f'background:{m[1]};background-image:linear-gradient({m[1]},{m[1]})', html)
     html, css = responsive(html)
     return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">'
-            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}</head>'
+            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{dark_css(html)}</head>'
             f'<body style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
 
 

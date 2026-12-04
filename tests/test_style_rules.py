@@ -76,7 +76,29 @@ for need in ['## 6 bis', 'Rouge = hausse, vert = baisse, gris = stable', '## 9. 
     if need not in guide:
         errors.append(f'STYLEGUIDE.md: « {need} » is missing')
 
+# 6. The newsletter's dark band and price tiles keep their colours in the mail clients that recolour a mail in dark
+# mode (the owner, 4 Dec. 2026) and their layout in a client that drops the <style> (Gmail for other addresses)
+sys.path.insert(0, str(ROOT / 'scripts'))
+import morning_mail as mm  # noqa: E402
+from datetime import date  # noqa: E402
+E = json.loads(read('data/newsletter.json')) if (ROOT / 'data/newsletter.json').exists() else {}
+if E.get('profiles') and E.get('markets'):
+    mail = mm.light_only(mm.render_letter(date.fromisoformat(E['date']), E, next(iter(E['profiles'])))[2])
+    styles = re.findall(r'<style>(.*?)</style>', mail, re.S)
+    if not any(s.startswith('@media (prefers-color-scheme:dark)') and '.pkb0a0e13{background-color:#0a0e13!important}' in s for s in styles):
+        errors.append('morning_mail: no prefers-color-scheme rule gives the band back its #0a0e13')
+    og = [s for s in styles if '[data-ogsb]' in s]
+    if not og or '@media' in og[0] or '.pkb121a23' not in og[0] or '[data-ogsc] .pkcffffff' not in og[0]:
+        errors.append('morning_mail: the Outlook.com rules ([data-ogsc]/[data-ogsb]) for the band and tiles are missing or not in a <style> of their own')
+    cards = re.findall(r'<td class="[^"]*\btcard\b[^"]*"[^>]*>', mail)
+    if not cards or any('bgcolor="#121a23"' not in c or 'pkb121a23' not in c for c in cards):
+        errors.append('morning_mail: every price tile needs bgcolor (Outlook) and its keep_dark class')
+    if not re.search(r'class="fs22 pkcffffff"', mail):
+        errors.append('morning_mail: the tile figure lost its phone font-size class (fsN) next to its colour classes')
+    if re.search(r'line-height:18px;white-space:nowrap;overflow:hidden', mail):
+        errors.append('morning_mail: the pill line of a tile must be free to wrap (no <style> on a phone)')
+
 if errors:
     print('\n'.join('✗ ' + e for e in errors))
     sys.exit(1)
-print('✓ style rules: colours of a change, 10 px floor, French view labels, sources, charter')
+print('✓ style rules: colours of a change, 10 px floor, French view labels, sources, charter, newsletter dark mode')
