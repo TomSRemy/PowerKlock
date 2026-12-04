@@ -1344,7 +1344,16 @@ def main():
     # the newest articles, but official texts and reports of the last 30 days always stay: with many outlets, a Journal
     # officiel text of a few days back would otherwise fall out of the file
     month = (now - timedelta(days=30)).isoformat(timespec="seconds")
-    keep = [r for r in out if r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))]
+    # and the articles the morning brief chose today (data/newsletter_brief.json): the edition is built from this file,
+    # so an article chosen at 05:50 must still be here at 06:00 (4 Dec. 2026: an OilPrice article without a date fell
+    # to the bottom, was cut by MAX_ITEMS and the newsletter lost it)
+    try:
+        nb = json.loads((OUT.parent / "newsletter_brief.json").read_text())
+        chosen = {a.get("link") for k in ("articles", "articles_week") for a in nb.get(k) or [] if isinstance(a, dict)}
+        chosen |= set(nb.get("links") or []) | set(nb.get("links_week") or [])
+    except (OSError, ValueError, AttributeError):
+        chosen = set()
+    keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or r["link"] in chosen]
     rest = [r for r in out if r not in keep][: max(0, MAX_ITEMS - len(keep))]
     items = sorted(keep + rest, key=lambda i: i["date"], reverse=True)
     OUT.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "items": items, "sources": status},

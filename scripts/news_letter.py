@@ -1429,10 +1429,15 @@ def main():
     # Saturday's and Sunday's, built in the night for the site only, are never sent, so their articles stay free for Monday
     past = {d: v for d, v in (hist.get("days") or {}).items() if d < today.isoformat() and d >= (today - timedelta(days=10)).isoformat()
             and date.fromisoformat(d).weekday() < 5}
+    items_claude = items
     if not weekly:
         seen_links = {l for v in past.values() for l in v.get("links") or []}
         seen_titles = [t for v in past.values() for t in v.get("titles") or []]
         fresh = lambda i: i.get("link") not in seen_links and not any(similar(i.get("title", ""), t) for t in seen_titles)  # noqa: E731
+        # Claude's choices (claude_articles) only lose the links already sent: the morning task already left out the
+        # stories told before, and « similar » is loose (4 Dec. 2026: 6 of 12 articles dropped, a Nobian PPA paired with
+        # a hydrogen pipeline contract, an Arkolia loan with a CRE decision on RTE; the owner saw 5 articles)
+        items_claude = [i for i in items if i.get("link") not in seen_links]
         before = len(items)
         items = [i for i in items if fresh(i)]
         print(f"{before - len(items)} articles already in an earlier edition, left out")
@@ -1568,7 +1573,7 @@ def main():
                     news_charts.draw(spec, os.path.join(news_charts.IMG, f"{t}_{key}.png"))
                     charts[key] = {"img": f"newsletter_img/{t}_{key}.png", "title": spec["title"], "src": spec["src"], "page": spec["page"]}
                 hero = charts[key]
-        cl = claude_articles(edition["date"], weekly, items)
+        cl = claude_articles(edition["date"], weekly, items_claude)
         if cl:
             # the articles Claude chose this morning (config/market_context_task.md): every section, a short description
             # and a neutral impact under each (the owner, 25 Nov. 2026); every profile gets them, each reader's order follows

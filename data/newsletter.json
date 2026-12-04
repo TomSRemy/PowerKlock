@@ -329,6 +329,40 @@
    "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "watch",
+      "gas",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
+     ],
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "lvxd3fsvwrdbjhksm9ruqoc5",
      "title": "Major shipowners await safer conditions to transit Hormuz",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
@@ -425,6 +459,31 @@
      "for_you_en": null
     },
     {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "enewableh2getseuapproval",
      "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
@@ -449,6 +508,31 @@
      "for_you_en": null
     },
     {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
      "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
@@ -467,6 +551,52 @@
      "report_name": null,
      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -498,6 +628,40 @@
    "headline_en": "CRE validates gas network reinforcements",
    "stories": [
     {
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "watch",
+      "gas",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
+     ],
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "lvxd3fsvwrdbjhksm9ruqoc5",
      "title": "Major shipowners await safer conditions to transit Hormuz",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
@@ -594,6 +758,31 @@
      "for_you_en": null
     },
     {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "enewableh2getseuapproval",
      "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
@@ -618,6 +807,31 @@
      "for_you_en": null
     },
     {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
      "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
@@ -636,6 +850,52 @@
      "report_name": null,
      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -667,6 +927,40 @@
    "headline_en": "Statkraft signs wind PPA with RWE and KKR",
    "stories": [
     {
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "watch",
+      "gas",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
+     ],
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "lvxd3fsvwrdbjhksm9ruqoc5",
      "title": "Major shipowners await safer conditions to transit Hormuz",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
@@ -763,6 +1057,31 @@
      "for_you_en": null
     },
     {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "enewableh2getseuapproval",
      "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
@@ -787,6 +1106,31 @@
      "for_you_en": null
     },
     {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
      "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
@@ -805,6 +1149,52 @@
      "report_name": null,
      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -836,6 +1226,40 @@
    "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "watch",
+      "gas",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
+     ],
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "lvxd3fsvwrdbjhksm9ruqoc5",
      "title": "Major shipowners await safer conditions to transit Hormuz",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
@@ -932,6 +1356,31 @@
      "for_you_en": null
     },
     {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "enewableh2getseuapproval",
      "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
@@ -956,6 +1405,31 @@
      "for_you_en": null
     },
     {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
      "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
@@ -974,6 +1448,52 @@
      "report_name": null,
      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1005,6 +1525,40 @@
    "headline_en": "Europe strengthens energy security",
    "stories": [
     {
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "watch",
+      "gas",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
+     ],
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "lvxd3fsvwrdbjhksm9ruqoc5",
      "title": "Major shipowners await safer conditions to transit Hormuz",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
@@ -1101,6 +1655,31 @@
      "for_you_en": null
     },
     {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "enewableh2getseuapproval",
      "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
@@ -1125,6 +1704,31 @@
      "for_you_en": null
     },
     {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
      "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
@@ -1143,6 +1747,52 @@
      "report_name": null,
      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1174,6 +1824,40 @@
    "headline_en": "Today's energy news",
    "stories": [
     {
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "watch",
+      "gas",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
+     ],
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "lvxd3fsvwrdbjhksm9ruqoc5",
      "title": "Major shipowners await safer conditions to transit Hormuz",
      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
@@ -1270,6 +1954,31 @@
      "for_you_en": null
     },
     {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "enewableh2getseuapproval",
      "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
@@ -1294,6 +2003,31 @@
      "for_you_en": null
     },
     {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
      "id": "kdhdgn2cljvutdjr3j1tgoc5",
      "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
@@ -1312,6 +2046,52 @@
      "report_name": null,
      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
