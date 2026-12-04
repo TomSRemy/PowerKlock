@@ -25,7 +25,10 @@
   // event, so a direct load or a reload would read 'all' there and draw France under another zone
   const zoneKey = () => {
     if (window.PKScope && PKScope.zone) return PKScope.zone() || null;
-    const e = document.getElementById('pk-zone'), v = e && e.value; if (!v || v === 'all') return null; const u = v.toUpperCase(); return u === 'DE' || u === 'LU' ? 'DE_LU' : u;
+    // js/scope.js loads after the page's first render: read the zone it keeps in the browser, then the select
+    let v = null; try { v = localStorage.getItem('pk-scope'); } catch (_) {}
+    if (!v) { const e = document.getElementById('pk-zone'); v = e && e.value; }
+    if (!v || v === 'all') return null; const u = v.toUpperCase(); return u === 'DE' || u === 'LU' ? 'DE_LU' : u;
   };
   let seq = 0, drawn;   // the latest render wins (a slow first download must not draw over a later zone); the zone drawn
   const ZF = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], '#FBBF24'],
@@ -60,7 +63,7 @@
     // the tiles keep what is known in front (against the same period last year); the forecast to the year's end goes
     // underneath in yellow (Tom 2 Nov. 2026)
     const live = year === y0, A = D.years[year], B = live ? cur.prev_same_period : D.years[String(+year - 1)];
-    const to = new Date(D.to + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const to = new Date(D.to + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, T('1er ', '1 '));   // « 1er décembre » in French
     const vs = live ? T(`même période de ${+year - 1}`, `same period of ${+year - 1}`) : String(+year - 1);
     const yrs = Object.keys(D.years).sort().reverse();
     const kpi = (l, v, u, c, t, sp) => `<div class="bl-k"><span class="bl-kl${t ? ' pk-tt-' + t : ''}">${l}</span><span class="bl-kv">${v}<small>${u}</small></span><span class="bl-kc">${c}</span>${sp ? `<span class="bl-kc bl-split">${sp}</span>` : ''}</div>`;
@@ -319,7 +322,7 @@
     if (!zyear || !Z.years[zyear]) zyear = Z.years[y0] ? y0 : yrs[0];   // a zone whose series stops earlier opens on its last year
     const yr = zyear, live = yr === y0 && Z.to.slice(0, 4) === y0, A = Z.years[yr], B = live ? Z.prev_same_period : Z.years[String(+yr - 1)];
     const nm = L(ZNAME[zk] || [zk, zk]), sp = A.spot || {}, bsp = (B && B.spot) || {};
-    const to = new Date(Z.to + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+    const to = new Date(Z.to + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(/^1 /, T('1er ', '1 '));   // « 1er décembre » in French
     const vs = live ? T(`même période de ${+yr - 1}`, `same period of ${+yr - 1}`) : String(+yr - 1);
     // red rises, green falls, grey when the change is under 0.5 % of the earlier figure (rule C)
     const dir = p => p == null || !isFinite(p) || Math.abs(p) < 0.5 ? '' : p > 0 ? 'bl-up' : 'bl-dn';
