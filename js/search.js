@@ -9,11 +9,16 @@
   let idx = null;
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const esc = PK.esc;   // js/pk-core.js
+  // pages the beta has retired (owner, 4 Dec. 2026): the France system page is not listed there; its catalogue charts open
+  // Power system › Generation, where their detail lives (its annual table moved to the Yearly review)
+  const isBeta = () => document.documentElement.classList.contains('pk-beta');
+  const RETIRED = { frsystem: 'system/generation' };
+  const retired = page => isBeta() && Object.prototype.hasOwnProperty.call(RETIRED, page);
   function build() {
     const out = [];
     if (window.PKNav) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, go: () => PKNav.go(e.route) }));
     document.querySelectorAll('#sidebar .sidebar-item[onclick*="showPage"], #sidebar .sidebar-subitem[data-page]').forEach(el => {
-      const m = el.getAttribute('onclick').match(/showPage\('([^']+)'\)/); if (!m) return;
+      const m = el.getAttribute('onclick').match(/showPage\('([^']+)'\)/); if (!m || retired(m[1])) return;
       const sec = el.closest('.sidebar-section');
       const group = sec ? (sec.querySelector('.sidebar-section-label') || {}).textContent : '';
       out.push({ kind: 'Page', label: el.textContent.trim(), sub: (group || '').trim(), go: () => window.showPage(m[1]) });
@@ -25,7 +30,7 @@
     // sections of every page (tools included): open the page, the view tab holding the section, and scroll to it
     document.querySelectorAll('.page[id^="page-"] .hist-section-strong[id]').forEach(sec => {
       const t = sec.querySelector('.hist-section-title'); if (!t) return;
-      const page = sec.closest('.page').id.slice(5), meta = (t.querySelector('.pk-hs-meta') || {}).textContent || '';
+      const page = sec.closest('.page').id.slice(5), meta = (t.querySelector('.pk-hs-meta') || {}).textContent || ''; if (retired(page)) return;
       const label = [...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(); if (!label) return;
       const navEl = document.getElementById('nav-' + page), pageName = (window.PKNav && PKNav.pageLabel(page)) || (navEl ? navEl.textContent.trim() : page);
       out.push({ kind: 'Section', label: pageName + ' › ' + label, sub: meta.trim(), go: () => openSection(page, sec) });
@@ -37,7 +42,7 @@
     const seen = new Set(out.map(o => norm(o.label)));
     document.querySelectorAll('.page[id^="page-"] .chart-container .table-title, .page[id^="page-"] .fuel-card .table-title').forEach(t => {
       const label = t.textContent.replace(/\s+/g, ' ').trim(); if (!label || label.length < 4 || seen.has(norm(label))) return; seen.add(norm(label));
-      const card = t.closest('.chart-container, .fuel-card'), page = t.closest('.page').id.slice(5);
+      const card = t.closest('.chart-container, .fuel-card'), page = t.closest('.page').id.slice(5); if (retired(page)) return;
       const pageName = (window.PKNav && PKNav.pageLabel(page)) || page, sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || '';
       out.push({ kind: 'Chart', label, sub: pageName + (sub ? ' · ' + sub.trim() : ''), go: () => openCard(page, card) });
     });
@@ -75,6 +80,7 @@
   const tr = q => norm(q).split(/\s+/).filter(Boolean).map(w => FR[w] || w).join(' ');
   function openChart(w) {
     if (!w.page) return;
+    if (retired(w.page) && window.PKNav) { PKNav.go(RETIRED[w.page]); return; }
     if (w.page === 'prices') window.showPage('prices'); else window.showPage(w.page);
     setTimeout(() => {
       const c = w.pageCanvas && document.getElementById(w.pageCanvas);

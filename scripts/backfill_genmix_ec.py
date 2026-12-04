@@ -10,7 +10,7 @@ the Generation mix › Historical view, where the ENTSO-E backfill never ran.
 
 The Netherlands' solar is mostly behind the meter and missing from the public series.
     python scripts/backfill_genmix_ec.py                 # 2020 → today
-    python scripts/backfill_genmix_ec.py --recent        # last 40 days
+    python scripts/backfill_genmix_ec.py --recent        # last 40 days (each day in the file of its own year)
 """
 import json
 import os
@@ -72,8 +72,45 @@ def by_paris_hour(pw):
     return out
 
 
-def main():
-    today = date.today()
+def write_year(y, days):
+    """Merges {day: {zone: {fuel: 24 hourly MW}}} (days of year y only) into data/history/genmix_daily/<y>.json:
+    the refetched days replace the stored ones, the others are kept, days stay sorted, and the monthly average
+    day is recomputed for the months refetched."""
+    yp = os.path.join(H, 'genmix_daily', f'{y}.json')
+    os.makedirs(os.path.dirname(yp), exist_ok=True)
+    doc = json.load(open(yp)) if os.path.exists(yp) else {'year': y, 'unit': 'MW', 'fuels': FUELS, 'source': 'Energy-Charts public power (Fraunhofer ISE)', 'zones': {}}
+    for z in ZONES:
+        ds = sorted(d for d in days if z in days[d])
+        if not ds:
+            continue
+        old = doc['zones'].get(z, {})
+        series = {d: {f: v for f, v in zip(FUELS, [old[f][i] for f in FUELS])} for i, d in enumerate(old.get('days', []))} if old else {}
+        for d in ds:
+            series[d] = {f: round(sum(x for x in days[d][z][f] if x is not None) / 24) for f in FUELS}
+        keys = sorted(series)
+        prof = {f: [[0.0] * 24 for _ in range(12)] for f in FUELS}
+        cnt = [[0] * 24 for _ in range(12)]
+        for d in ds:
+            m = int(d[5:7]) - 1
+            for h in range(24):
+                cnt[m][h] += 1
+                for f in FUELS:
+                    prof[f][m][h] += days[d][z][f][h] or 0
+        zdoc = {'days': keys, **{f: [series[d][f] for d in keys] for f in FUELS}}
+        zdoc['profile'] = {f: [[round(prof[f][m][h] / cnt[m][h]) if cnt[m][h] else None for h in range(24)] for m in range(12)] for f in FUELS}
+        if old.get('profile'):     # months not refetched keep their profile
+            for f in FUELS:
+                for m in range(12):
+                    if not any(cnt[m]):
+                        zdoc['profile'][f][m] = old['profile'][f][m]
+        doc['zones'][z] = zdoc
+    doc['updated'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    with open(yp, 'w') as fh:
+        json.dump(doc, fh, separators=(',', ':'))
+
+
+def main(today=None):
+    today = today or date.today()
     if '--recent' in sys.argv:
         spans = [(today - timedelta(days=40), today)]
     else:
@@ -123,39 +160,11 @@ def main():
                 with open(path, 'w') as fh:
                     json.dump(j, fh, separators=(',', ':'))
                 added += 1
-        # 2) compact yearly series for the charts
-        yp = os.path.join(H, 'genmix_daily', f'{y}.json')
-        os.makedirs(os.path.dirname(yp), exist_ok=True)
-        doc = json.load(open(yp)) if os.path.exists(yp) else {'year': y, 'unit': 'MW', 'fuels': FUELS, 'source': 'Energy-Charts public power (Fraunhofer ISE)', 'zones': {}}
-        for z in ZONES:
-            ds = sorted(d for d in days if z in days[d])
-            if not ds:
-                continue
-            old = doc['zones'].get(z, {})
-            series = {d: {f: v for f, v in zip(FUELS, [old[f][i] for f in FUELS])} for i, d in enumerate(old.get('days', []))} if old else {}
-            for d in ds:
-                series[d] = {f: round(sum(x for x in days[d][z][f] if x is not None) / 24) for f in FUELS}
-            keys = sorted(series)
-            prof = {f: [[0.0] * 24 for _ in range(12)] for f in FUELS}
-            cnt = [[0] * 24 for _ in range(12)]
-            for d in ds:
-                m = int(d[5:7]) - 1
-                for h in range(24):
-                    cnt[m][h] += 1
-                    for f in FUELS:
-                        prof[f][m][h] += days[d][z][f][h] or 0
-            zdoc = {'days': keys, **{f: [series[d][f] for d in keys] for f in FUELS}}
-            zdoc['profile'] = {f: [[round(prof[f][m][h] / cnt[m][h]) if cnt[m][h] else None for h in range(24)] for m in range(12)] for f in FUELS}
-            if old.get('profile'):     # months not refetched keep their profile
-                for f in FUELS:
-                    for m in range(12):
-                        if not any(cnt[m]):
-                            zdoc['profile'][f][m] = old['profile'][f][m]
-            doc['zones'][z] = zdoc
-        doc['updated'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
-        with open(yp, 'w') as fh:
-            json.dump(doc, fh, separators=(',', ':'))
-        print(y, 'daily files updated:', added, flush=True)
+        # 2) compact yearly series for the charts: each day in the file of its own year (the recent window
+        # crosses New Year in January: its days of the new year go to the new year's file, created if needed)
+        for yy in sorted({int(d[:4]) for d in days}) or [y]:
+            write_year(yy, {d: zs for d, zs in days.items() if int(d[:4]) == yy})
+        print(a.year, 'daily files updated:', added, flush=True)
 
 
 if __name__ == '__main__':

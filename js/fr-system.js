@@ -209,20 +209,23 @@ _frsReg({
   },
 });
 
-async function _frsAnnualTable() {
-  const host = document.getElementById('frs-annual'); if (!host) return;
-  const rows = await _frsDaily(); if (!rows) { host.innerHTML = '<div class="fuel-note">RTE history not available.</div>'; return; }
+// the annual balance since 2015 (RTE daily history): on the France system page, and in the beta's Yearly review for France
+// (js/bilan.js, owner 4 Dec. 2026), which passes its own host and French labels (its host is not translated by the page)
+async function _frsAnnualTable(hostId, o) {
+  const host = document.getElementById(hostId || 'frs-annual'); if (!host) return;
+  const t = (o && o.t) || (s => s), dd = (o && o.days) || 'd';
+  const rows = await _frsDaily(); if (!rows) { host.innerHTML = '<div class="fuel-note">' + t('RTE history not available.') + '</div>'; return; }
   const by = {};
   rows.forEach(r => { (by[r.d.slice(0, 4)] = by[r.d.slice(0, 4)] || []).push(r); });
-  const f1 = v => v == null ? '–' : v.toFixed(1);
+  const f1 = (o && o.num) || (v => v == null ? '–' : v.toFixed(1));
   const lines = Object.entries(by).sort((a, b) => b[0].localeCompare(a[0])).map(([y, a]) => {
     const twh = k => a.reduce((s, r) => s + (r[k] || 0) * 24, 0) / 1e6;
     const prod = FRS_SOURCES.reduce((s, [k]) => s + twh(k), 0);
     const ren = twh('hydroAvg') + twh('windAvg') + twh('solarAvg') + twh('bioAvg');
     const co2 = a.filter(r => r.co2Avg != null), peak = Math.max(...a.map(r => r.loadMax || 0));
-    return `<tr><td>${y}${a.length < 365 ? ' <span style="color:var(--text3)">(' + a.length + ' d)</span>' : ''}</td><td>${f1(twh('loadAvg'))}</td><td>${f1(prod)}</td><td>${f1(twh('nuclearAvg'))}</td><td>${f1(twh('hydroAvg'))}</td><td>${f1(twh('windAvg'))}</td><td>${f1(twh('solarAvg'))}</td><td>${f1(twh('gasAvg') + twh('coalAvg') + twh('oilAvg'))}</td><td>${f1(-twh('exchAvg'))}</td><td>${prod ? Math.round(ren / prod * 100) : '–'}%</td><td>${co2.length ? Math.round(co2.reduce((s, r) => s + r.co2Avg, 0) / co2.length) : '–'}</td><td>${peak ? (peak / 1000).toFixed(1) : '–'}</td></tr>`;
+    return `<tr><td>${y}${a.length < 365 ? ' <span style="color:var(--text3)">(' + a.length + ' ' + dd + ')</span>' : ''}</td><td>${f1(twh('loadAvg'))}</td><td>${f1(prod)}</td><td>${f1(twh('nuclearAvg'))}</td><td>${f1(twh('hydroAvg'))}</td><td>${f1(twh('windAvg'))}</td><td>${f1(twh('solarAvg'))}</td><td>${f1(twh('gasAvg') + twh('coalAvg') + twh('oilAvg'))}</td><td>${f1(-twh('exchAvg'))}</td><td>${prod ? Math.round(ren / prod * 100) : '–'}${o && o.pct || '%'}</td><td>${co2.length ? Math.round(co2.reduce((s, r) => s + r.co2Avg, 0) / co2.length) : '–'}</td><td>${peak ? f1(peak / 1000) : '–'}</td></tr>`;
   }).join('');
-  host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Year</th><th>Consumption</th><th>Production</th><th>Nuclear</th><th>Hydro</th><th>Wind</th><th>Solar</th><th>Fossil</th><th>Net export</th><th>Renewable</th><th>CO₂ g/kWh</th><th>Peak GW</th></tr></thead><tbody>${lines}</tbody></table></div>`;
+  host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">${t('Year')}</th>${['Consumption', 'Production', 'Nuclear', 'Hydro', 'Wind', 'Solar', 'Fossil', 'Net export', 'Renewable', 'CO₂ g/kWh', 'Peak GW'].map(h => '<th>' + t(h) + '</th>').join('')}</tr></thead><tbody>${lines}</tbody></table></div>`;
 }
 
 async function _frsKpis(day, R) {
