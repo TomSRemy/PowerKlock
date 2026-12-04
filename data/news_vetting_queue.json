@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-04T13:41:02+00:00",
+ "updated": "2026-12-04T14:41:02+00:00",
  "outlets": [
+  {
+   "outlet": "21News",
+   "site": "21news.be",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
   {
    "outlet": "Aju Press",
    "site": "ajupress.com",
@@ -10,12 +16,6 @@
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "blue News",
-   "site": "bluewin.ch",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -38,14 +38,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "IntelliNews",
-   "site": "intellinews.com",
+   "outlet": "Gulf Today",
+   "site": "gulftoday.ae",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Journal Chrétien",
-   "site": "chretiens.com",
+   "outlet": "IntelliNews",
+   "site": "intellinews.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -74,14 +74,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Power Technology",
-   "site": "power-technology.com",
+   "outlet": "METissue",
+   "site": "metissue.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "Power Technology",
+   "site": "power-technology.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -92,26 +92,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Seeking Alpha",
-   "site": "seekingalpha.com",
+   "outlet": "The New Voice of Ukraine",
+   "site": "english.nv.ua",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "technplay.com",
-   "site": "technplay.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "TF1 Info",
-   "site": "tf1info.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
