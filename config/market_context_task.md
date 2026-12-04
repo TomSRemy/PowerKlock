@@ -175,6 +175,10 @@ Not the same text every day (the owner, 25 Nov. 2026):
   a quiet day can be 2 topics, a day with a CRE decision or a reversal starts with it.
 - Vary the angle: one day the curve, another the producers' capture price, the negative hours, a neighbour, the month
   ahead, a fuel, a regulation's effect on prices. Lead with the surprise of the day, not with the spot by habit.
+- Records first (the owner, 4 Dec. 2026: « rien sur le pic de prix d'hier, record sur l'année ? »): before writing, rank
+  today's spot and yesterday's among the year's daily averages (`data/history/summary_fr.json`) and look at the highest
+  quarter-hour of the day (`data/history/daily/<D>.json` › `hourly`); a yearly (or multi-year) high or low, for the spot,
+  a neighbour or a forward, is the lead of the text, with its cause.
 - Every sentence must follow from the one before: no topic that drops in without a link (the owner, 27 Nov. 2026:
   « tombe comme un cheveu sur la soupe »). A sentence the reasoning does not need is cut.
 - Do not reuse a sentence of the example or of `history` word for word.
