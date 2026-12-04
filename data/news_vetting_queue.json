@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-03T20:55:13+00:00",
+ "updated": "2026-12-04T04:40:57+00:00",
  "outlets": [
+  {
+   "outlet": "7sur7.be",
+   "site": "7sur7.be",
+   "n": 2,
+   "first_seen": "2026-12-03"
+  },
   {
    "outlet": "LesFurets.com",
    "site": "lesfurets.com",
@@ -8,21 +14,15 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "The Economic Times",
+   "site": "m.economictimes.com",
+   "n": 2,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Слободен печат",
    "site": "slobodenpecat.mk",
    "n": 2,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "深潮TechFlow",
-   "site": "techflowpost.com",
-   "n": 2,
-   "first_seen": "2026-12-03"
-  },
-  {
-   "outlet": "7sur7.be",
-   "site": "7sur7.be",
-   "n": 1,
    "first_seen": "2026-12-03"
   },
   {
@@ -38,10 +38,16 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "DNE Africa",
-   "site": "africa.dailynewsegypt.com",
+   "outlet": "BusinessLine",
+   "site": "thehindubusinessline.com",
    "n": 1,
-   "first_seen": "2026-12-03"
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Earth.com",
+   "site": "earth.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
   },
   {
    "outlet": "Energy Connects",
@@ -68,10 +74,10 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "European Interest",
-   "site": "europeaninterest.eu",
+   "outlet": "Global Banking & Finance Review",
+   "site": "globalbankingandfinance.com",
    "n": 1,
-   "first_seen": "2026-12-03"
+   "first_seen": "2026-12-04"
   },
   {
    "outlet": "Gocar.be",
@@ -86,10 +92,16 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "Inkorr",
-   "site": "inkorr.com",
+   "outlet": "ING Think",
+   "site": "think.ing.com",
    "n": 1,
-   "first_seen": "2026-12-03"
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "L'Agefi",
+   "site": "agefi.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
   },
   {
    "outlet": "L'Automobiliste",
@@ -116,6 +128,18 @@
    "first_seen": "2026-12-03"
   },
   {
+   "outlet": "National Herald",
+   "site": "nationalheraldindia.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Oklahoma Energy Today",
+   "site": "okenergytoday.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Politique Matin",
    "site": "politiquematin.fr",
    "n": 1,
@@ -126,6 +150,18 @@
    "site": "pressinsider.com",
    "n": 1,
    "first_seen": "2026-12-03"
+  },
+  {
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Que Choisir",
+   "site": "quechoisir.org",
+   "n": 1,
+   "first_seen": "2026-12-04"
   },
   {
    "outlet": "Rediff MoneyWiz",
@@ -146,10 +182,16 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "TaiyangNews",
-   "site": "taiyangnews.info",
+   "outlet": "The Edge Malaysia",
+   "site": "theedgemalaysia.com",
    "n": 1,
-   "first_seen": "2026-12-03"
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The Telegraph",
+   "site": "telegraph.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-04"
   },
   {
    "outlet": "theenergyst.com",
@@ -170,8 +212,8 @@
    "first_seen": "2026-12-03"
   },
   {
-   "outlet": "صحيفة سبق الإلكترونية",
-   "site": "sabq.org",
+   "outlet": "深潮TechFlow",
+   "site": "techflowpost.com",
    "n": 1,
    "first_seen": "2026-12-03"
   }
