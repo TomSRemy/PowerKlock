@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-04T19:41:07+00:00",
+ "updated": "2026-12-04T23:41:00+00:00",
  "outlets": [
   {
-   "outlet": "21News",
-   "site": "21news.be",
+   "outlet": "A News",
+   "site": "anews.com.tr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -14,8 +14,32 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Asian Power",
+   "site": "asian-power.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Atlasinfo",
+   "site": "atlasinfo.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "BeBeez International",
+   "site": "bebeez.eu",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "BusinessToday Malaysia",
+   "site": "businesstoday.com.my",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -44,14 +68,32 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Energies Media",
+   "site": "energiesmedia.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Energy",
    "site": "energy.ec.europa.eu",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Energy Digital",
+   "site": "energydigital.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "EU Today",
    "site": "eutoday.net",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "FOREX.com",
+   "site": "forex.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -68,14 +110,20 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "L'Info Durable",
+   "site": "linfodurable.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "La Crème Du Gaming",
    "site": "lacremedugaming.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "La Presse de Tunisie",
-   "site": "lapresse.tn",
+   "outlet": "Le Grand Continent",
+   "site": "legrandcontinent.eu",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -86,8 +134,20 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Le Pays Roannais",
+   "site": "le-pays.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Medialot",
    "site": "medialot.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "mesinfos",
+   "site": "mesinfos.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -104,6 +164,12 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Oil & Gas Journal",
+   "site": "ogj.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Power Technology",
    "site": "power-technology.com",
    "n": 1,
@@ -116,8 +182,38 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
+   "outlet": "technplay.com",
+   "site": "technplay.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The Economic Times",
+   "site": "m.economictimes.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The New Voice of Ukraine",
+   "site": "english.nv.ua",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Tom’s Hardware",
+   "site": "tomshardware.fr",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Tunisie Numerique",
+   "site": "tunisienumerique.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "www.marketscreener.com",
+   "site": "marketscreener.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
