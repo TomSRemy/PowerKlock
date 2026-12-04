@@ -130,5 +130,30 @@ for _txt, _want in [('<p>Prices ROSE, rising and Higher</p><p>tightening</p>', 3
 check('commentary tone: scores and date only, no text', insights_tone({'gas': '<p>higher</p>', 'power': ''}, '2026-11-20') == {'gas': 1, 'date': '2026-11-20'})
 check('commentary tone: nothing read, nothing written', insights_tone({}, '2026-11-20') is None)
 
+# ── the morning brief's price events (scripts/brief_events.py): peak coupling and year-long reference points ──
+import brief_events as BE
+def _snap(fr, de, be):
+    return {'zones': {'FR': {'avg': None, 'hourly': fr}, 'DE_LU': {'hourly': de}, 'BE': {'hourly': be}}}
+# France 100 all day but 800 from 18:00 to 19:00, at the German and Belgian price; Germany 300 the rest of the day
+_fr = [800.0 if 72 <= i < 76 else 100.0 for i in range(96)]
+_de = [800.0 if 72 <= i < 76 else 300.0 for i in range(96)]
+_s = BE.day_stats('2026-12-03', _snap(_fr, _de, list(_de)))
+_c = _s['coupling']
+check('brief events: France taking the German peak is a peak coupling',
+      _c and _c['rest_gap'] == 200 and _c['rest_fr'] == 100 and [(e['from'], e['to'], e['with'], e['max']) for e in _c['episodes']]
+      == [('18:00', '19:00', ['BE', 'DE_LU'], 800.0)], _c)
+check('brief events: max quarter-hour, its time, count above 500, widest German gap',
+      (_s['max'], _s['max_t'], _s['n500'], _s['de_gap']) == (800.0, '18:00', 4, {'gap': 200.0, 't': '00:00'}), _s)
+check('brief events: Germany under 100 €/MWh dearer the rest of the day, no peak coupling',
+      BE.day_stats('2026-12-03', _snap(_fr, [800.0 if 72 <= i < 76 else 150.0 for i in range(96)], list(_fr)))['coupling'] is None)
+check('brief events: same price off-peak only, no peak coupling',
+      BE.day_stats('2026-12-03', _snap(_fr, [100.0 if i < 4 else 900.0 for i in range(96)], [0.0] * 96))['coupling'] is None)
+_old = [dict(_s, d='2026-01-10', max=900.0, max_t='19:00', n500=2),
+        dict(_s, d='2026-06-01', max=500.0, max_t='08:00', n500=0, coupling=None)]
+_ref = BE.references(dict(_s, d='2026-12-03'), _old)
+check('brief events: rank in the year and the last dearer day', _ref[0].endswith('rank 2 of 3 in 2026 · dearest since 2026-01-10 (900 at 19:00)'), _ref)
+check('brief events: last day with as many quarter-hours above 500', 'none' not in _ref[1] and 'never' in _ref[1], _ref)
+check('brief events: last peak coupling of similar size', '2026-01-10: 18:00–19:00' in _ref[3], _ref)
+
 print('FAILED' if fails else 'PASSED', f'({len(fails)} failed)')
 sys.exit(1 if fails else 0)

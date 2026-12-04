@@ -9,20 +9,30 @@ Prints, for each day asked (default: yesterday and today, Paris):
   · the hours when France takes a neighbour's price (gap under 1 €/MWh) and the widest gaps: France coupled to a
     neighbour imports its price (3 Dec. 2026: 851 €/MWh at 19:00, the German price, while France stayed near
     400 €/MWh the rest of the day, its links saturated by exports);
-  · at the dearest quarter-hour, French load, exports and what each source produced.
+  · at the dearest quarter-hour, French load, exports and what each source produced;
+  · year-long reference points: the rank of the day's dearest quarter-hour in its year and the last day with a dearer
+    one (« le quart d'heure le plus cher depuis … »), the last day with as many quarter-hours above 500 €/MWh, and the
+    last earlier « peak coupling » of similar size (see peak_coupling).
 A reading aid, not a cause: the brief still gives a cause only when the figures or the news give it.
 
     python3 scripts/brief_events.py [YYYY-MM-DD ...]
+    python3 scripts/brief_events.py --year 2026            # one line per day, then the top days and every peak coupling
+    python3 scripts/brief_events.py --scan 2026-11-01 2026-12-04
+The reference points are computed on the fly from every daily file since 2015 (about 2 s; no summary file).
 """
 import json
 import os
 import sys
 from datetime import date, datetime, timedelta
+from functools import lru_cache
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'history')
 NEIGHBOURS = ['DE_LU', 'BE', 'CH', 'IT_NORD', 'ES']
+COUPLE_ZONES = ['DE_LU', 'BE']   # the neighbours whose peak France takes
+FIRST_DAY = '2015-01-01'         # the first daily file
+COUPLE_GAP = 100                 # €/MWh: Germany dearer than France by at least this, on average, the rest of the day
 
 
 def load(*p):
@@ -46,6 +56,130 @@ def year_rank(day):
     hi = 1 + sum(r['avg'] > me['avg'] for r in yr)
     lo = 1 + sum(r['avg'] < me['avg'] for r in yr)
     return me['avg'], hi, lo, len(yr)
+
+
+def day_stats(day, snap=None):
+    """The day's figures for the year-long reference points, or None without French prices."""
+    snap = snap if snap is not None else load('daily', day + '.json')
+    z = (snap or {}).get('zones') or {}
+    fr = (z.get('FR') or {}).get('hourly') or []
+    n = len(fr)
+    idx = [i for i in range(n) if fr[i] is not None]
+    if n < 24 or not idx:
+        return None
+    mx = max(idx, key=lambda i: fr[i])
+    de = (z.get('DE_LU') or {}).get('hourly') or []
+    gap = None
+    if len(de) == n:
+        g = [(de[i] - fr[i], i) for i in idx if de[i] is not None]
+        if g:
+            v, gi = max(g, key=lambda x: abs(x[0]))
+            gap = {'gap': round(v, 2), 't': hhmm(gi, n)}
+    return {'d': day, 'avg': z['FR'].get('avg'), 'max': fr[mx], 'max_t': hhmm(mx, n),
+            'n500': sum(1 for i in idx if fr[i] > 500), 'de_gap': gap, 'coupling': peak_coupling(z, n)}
+
+
+def peak_coupling(z, n):
+    """France takes Germany's or Belgium's price (gap under 1 €/MWh) during its dearest quarter-hours (the top eighth
+    of the day, above its median) while Germany stays at least COUPLE_GAP €/MWh dearer, on average, in the other quarter-hours.
+    Returns None, or {rest_gap: Germany minus France outside the coupled quarter-hours, rest_fr: France's average
+    there, episodes: the runs of consecutive coupled quarter-hours that touch the dearest ones}."""
+    fr = z['FR']['hourly']
+    series = {nb: (z.get(nb) or {}).get('hourly') or [] for nb in COUPLE_ZONES}
+    series = {nb: h for nb, h in series.items() if len(h) == n}
+    de = series.get('DE_LU')
+    if not de:
+        return None
+    idx = [i for i in range(n) if fr[i] is not None]
+    ranked = sorted(idx, key=lambda i: -fr[i])
+    median = fr[ranked[len(ranked) // 2]]
+    peak = {i for i in ranked[:max(1, -(-n // 8))] if fr[i] > median}   # a flat day has no peak to take
+    same = {i: [nb for nb, h in series.items() if h[i] is not None and abs(h[i] - fr[i]) < 1] for i in idx}
+    coupled = {i for i, nbs in same.items() if nbs}
+    rest = [i for i in idx if i not in coupled and de[i] is not None]
+    if not coupled & peak or not rest:
+        return None
+    rest_gap = sum(de[i] - fr[i] for i in rest) / len(rest)
+    if rest_gap < COUPLE_GAP:
+        return None
+    episodes, run = [], []
+    for i in range(n + 1):
+        if i < n and i in coupled:
+            run.append(i)
+            continue
+        if set(run) & peak:
+            top = max(run, key=lambda j: fr[j])
+            episodes.append({'from': hhmm(run[0], n), 'to': hhmm(run[-1] + 1, n) if run[-1] + 1 < n else '24:00',
+                             'with': sorted({nb for j in run for nb in same[j]}), 'max': fr[top], 'max_t': hhmm(top, n)})
+        run = []
+    return {'rest_gap': round(rest_gap, 1), 'rest_fr': round(sum(fr[i] for i in rest) / len(rest), 1), 'episodes': episodes}
+
+
+@lru_cache(maxsize=None)
+def _stats(day):
+    return day_stats(day)
+
+
+def scan(first, last):
+    """day_stats for every day from first to last (ISO dates, included) that has French prices."""
+    out, d, end = [], date.fromisoformat(first), date.fromisoformat(last)
+    while d <= end:
+        s = _stats(d.isoformat())
+        if s:
+            out.append(s)
+        d += timedelta(days=1)
+    return out
+
+
+def fmt_coupling(c):
+    return (' · '.join(f'{e["from"]}–{e["to"]} with {"/".join(e["with"])}, up to {e["max"]:.0f} €/MWh at {e["max_t"]}'
+                       for e in c['episodes'])
+            + f' (the rest of the day France {c["rest_fr"]:.0f} €/MWh, Germany {c["rest_gap"]:+.0f} above)')
+
+
+def references(me, before):
+    """Reference points for the day `me` (day_stats) against `before`: every earlier day, oldest first. Before
+    1 Oct. 2025 each hourly price fills its four quarter-hours, so « dearest quarter-hour since » meets hourly prices there."""
+    lines = []
+    yr = [s for s in before if s['d'][:4] == me['d'][:4]]
+    rank = 1 + sum(s['max'] > me['max'] for s in yr)
+    higher = next((s for s in reversed(before) if s['max'] > me['max']), None)
+    since = (f'dearest since {higher["d"]} ({higher["max"]:.0f} at {higher["max_t"]})' if higher
+             else f'dearest since the history starts ({before[0]["d"]})' if before else '')
+    lines.append(f'dearest quarter-hour {me["max"]:.0f} €/MWh at {me["max_t"]}: rank {rank} of {len(yr) + 1} in {me["d"][:4]}'
+                 + (' · ' + since if since else ''))
+    if me['n500']:
+        more = next((s for s in reversed(before) if s['n500'] >= me['n500']), None)
+        lines.append(f'{me["n500"]} quarter-hours above 500 €/MWh: '
+                     + (f'as many or more last on {more["d"]} ({more["n500"]})' if more else 'never as many before'))
+    c = me['coupling']
+    if c:
+        alike = next((s for s in reversed(before) if s['coupling'] and s['coupling']['rest_gap'] >= 0.75 * c['rest_gap']), None)
+        anyc = next((s for s in reversed(before) if s['coupling']), None)
+        lines.append('peak coupling: ' + fmt_coupling(c))
+        lines.append('  last one of similar size (Germany at least 75 % as far above the rest of the day): '
+                     + (f'{alike["d"]}: {fmt_coupling(alike["coupling"])}' if alike else 'none since the history starts')
+                     + (f' · last of any size {anyc["d"]}' if anyc and anyc is not alike else ''))
+    return lines
+
+
+def report_year(stats):
+    """--year / --scan: one line per day, then the ten dearest quarter-hours and every peak coupling."""
+    for s in stats:
+        g = s['de_gap']
+        print(f'{s["d"]}  avg {s["avg"] if s["avg"] is not None else "–":>7}  max {s["max"]:7.2f} at {s["max_t"]}'
+              f'  >500: {s["n500"]:2d}' + (f'  widest DE−FR {g["gap"]:+.0f} at {g["t"]}' if g else '')
+              + ('  PEAK COUPLING' if s['coupling'] else ''))
+    print('\n== ten dearest quarter-hours (one per day)')
+    for s in sorted(stats, key=lambda s: -s['max'])[:10]:
+        print(f'  {s["d"]}  {s["max"]:.2f} €/MWh at {s["max_t"]}  (day avg {s["avg"]}, {s["n500"]} quarter-hours above 500)')
+    print(f'\n== peak coupling (France at the price of {" or ".join(COUPLE_ZONES)} in its dearest quarter-hours, '
+          f'Germany ≥ {COUPLE_GAP} €/MWh dearer the rest of the day)')
+    eps = [s for s in stats if s['coupling']]
+    for s in eps:
+        print(f'  {s["d"]}  {fmt_coupling(s["coupling"])}')
+    if not eps:
+        print('  none')
 
 
 def main(days):
@@ -92,10 +226,18 @@ def main(days):
                 parts.append(f'{lab} {a[i] / 1000:.1f} GW')
         if parts:
             print(f'  at {hhmm(i, n)}: ' + ', '.join(parts))
+        me = day_stats(day, snap)
+        before = scan(FIRST_DAY, (date.fromisoformat(day) - timedelta(days=1)).isoformat())
+        for line in references(me, before):
+            print('  ' + line)
 
 
 if __name__ == '__main__':
     args = sys.argv[1:]
+    if args[:1] in (['--year'], ['--scan']):
+        first, last = (args[1] + '-01-01', args[1] + '-12-31') if args[0] == '--year' else (args[1], args[2])
+        report_year(scan(first, last))
+        sys.exit(0)
     if not args:
         t = datetime.now(ZoneInfo('Europe/Paris')).date()
         args = [(t - timedelta(days=1)).isoformat(), t.isoformat()]

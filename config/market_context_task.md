@@ -54,7 +54,12 @@ d'après les arrêts déclarés », never as an observed figure.
 After the price update, run `python3 scripts/brief_events.py` (yesterday and today). It prints, from the site's files:
 the rank of the French daily average in its year, the dearest and cheapest quarter-hours with their time, the hours when
 France has the same price as a neighbour and the widest gaps, and at the dearest quarter-hour the French load, exports
-and output by source. Read it before writing and tell the events it shows, with the mechanism the figures give:
+and output by source. Its last lines give the reference points over the whole history (since 2015): the rank of the
+dearest quarter-hour in its year and the last day with a dearer one, the last day with as many quarter-hours above
+500 €/MWh, and the last « peak coupling » of similar size. Use them for the « depuis » of the text (« le quart d'heure le
+plus cher depuis le 30 août 2022 »); before Oct. 2025 the files hold hourly prices, so say « prix horaire » for a date
+before then. `--year 2026` lists every day, the ten dearest quarter-hours and every peak coupling of the year.
+Read it before writing and tell the events it shows, with the mechanism the figures give:
 - a yearly high or low leads the text (see « Records first »);
 - a peak France takes from a neighbour: France has the same price as Germany or Belgium only in the hours of its peak
   while it stays far cheaper the rest of the day, its exports and load at that time say why (3 Dec. 2026: 851 €/MWh at
