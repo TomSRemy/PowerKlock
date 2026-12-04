@@ -97,6 +97,164 @@ COUNTRIES = {
     "NL": r"\b(netherlands|dutch|pays-bas|néerlandais\w*|tennet)\b",
     "EU": r"\b(eu|europe\w*|européen\w*|brussels|bruxelles|acer|entso-e|commission)\b",
 }
+# countries_strict: the countries an article is ABOUT, from its own words (title + extract), never from the outlet's
+# language or tags (a French outlet's article on a Chinese factory is not French). The News page's strict country
+# filter reads it; « countries » above stays as it was (looser: the impact score and the archive use it).
+# Tiers, per country:
+# - STRONG: a name only that country's market uses (regulators, grid operators, laws, plants, regions, ministers), in
+#   English and French; acronyms in capitals only (« CRE », not « cre »);
+# - WEAK: a name also used abroad (EDF, Engie, Paris, EPR, London, National Grid): counts only when the text names no
+#   other country (« EDF » alone: the French group; « EDF's Hinkley Point C »: the UK);
+# - FRENCH DOMESTIC: a French text on the State, Parliament, local councils, a tender or a household's bill that names
+#   no other country is about France (« Électricité : les offres à prix dynamiques obligatoires dès 2028 »);
+# - PUBLISHER: a French or EU public body (or national trade body) publishing its own texts (CRE, Journal officiel, RTE,
+#   the ministry, SER, ACER, EUR-Lex): about its own country even when the title does not name it. A press outlet never counts.
+# EU: European institutions and EU-wide rules or benchmarks (Commission, Parliament, Council, ACER, ENTSO-E, ETS, CBAM,
+# TTF…) and « Europe »/« European » as a region: they concern every member state, and the filter can add them to each country.
+CS_STRONG = {
+    "FR": (r"\b(france|french|fran[cç]ais\w*|hexagon\w*|outre-mer|overseas territor\w*|zones? non interconnect[ée]es|"
+           r"m[ée]tropolitaine?s?|en m[ée]tropole|corse|corsica|guadeloupe|martinique|guyane|french guiana|la r[ée]union|r[ée]union island|"
+           r"guyanais\w*|smic|appels? d.offres? neutre|ao neutre|\w+-sur-(seine|loire|marne|rh[ôo]ne|sa[ôo]ne)|futurs [ée]nerg[ée]tiques|mayotte|nouvelle-cal[ée]donie|new caledonia|polyn[ée]sie|saint-pierre-et-miquelon|"
+           r"enedis|natran|grtgaz|t[ée]r[ée]ga|storengy|grdf|elengy|ademe|caisse des d[ée]p[ôo]ts|banque des territoires|"
+           r"compagnie nationale du rh[ôo]ne|orano|framatome|irsn|cig[ée]o|"
+           r"commission de r[ée]gulation de l.[ée]nergie|m[ée]diateur national de l.[ée]nergie|"
+           r"arenh|versement nucl[ée]aire universel|trve|tarifs? r[ée]glement[ée]s?( de vente)?|tarif bleu|"
+           r"heures? creuses|heures? pleines|jours? rouges?|option tempo|offre tempo|tempo (rouge|blanc|bleu)|"
+           r"ppe ?[1-3]|programmation pluriannuelle de l.[ée]nergie|cspe|accises? sur l.[ée]lectricit[ée]|ticfe|turpe|atrd|atrt|"
+           r"certificats? d.[ée]conomies? d.[ée]nergie|maprim[ée]r[ée]nov|ch[eè]que [ée]nergie|bouclier tarifaire|prix rep[eè]re|"
+           r"agrivolta[iï]sme|loi aper|loi climat|loi (de )?(finances|souverainet[ée])|projet de loi de finances|"
+           r"minist[eè]re de la transition|minist[eè]re de l.(industrie|[ée]nergie|[ée]conomie)|minist[eè]re charg[ée] de l.[ée]nergie|"
+           r"ministre (d[ée]l[ée]gu[ée]e? )?(de|à|charg[ée]e? de) l.(industrie|[ée]nergie|[ée]conomie)|ministre de la transition|"
+           r"matignon|[ée]lys[ée]e|bercy|commission mixte paritaire|passoires? thermiques?|assembl[ée]e nationale|conseil d.[ée]tat|conseil constitutionnel|"
+           r"cour des comptes(?! europ)|journal officiel(?! de l.union| of the eu)|l[ée]gifrance|"
+           r"macron|lecornu|bayrou|barnier|pannier-runacher|lescure|ferracci|rassemblement national|"
+           r"flamanville|penly|gravelines|tricastin|fessenheim|chinon|paluel|cattenom|bugey|blayais|golfech|civaux|"
+           r"belleville-sur-loire|dampierre|saint-laurent-des-eaux|nogent-sur-seine|cruas|saint-alban|chooz|cordemais|"
+           r"saint-avold|gardanne|fos-sur-mer|marseille[- ]fos|montoir|saint-nazaire|saint-brieuc|f[ée]camp|courseulles|"
+           r"yeu-noirmoutier|dieppe-le tr[ée]port|ol[ée]ron|centre manche|golfe du lion|eolmed|provence grand large|"
+           r"dunkerque|dunkirk|le havre|la hague|epr ?2|"
+           r"auvergne|rh[ôo]ne-alpes|bourgogne|franche-comt[ée]|(?<!grande-)bretagne|brittany|normandie|normandy|occitanie|nouvelle-aquitaine|"
+           r"hauts-de-france|[iî]le-de-france|pays de la loire|provence|paca|centre-val de loire|grand est|"
+           r"lyon|marseille|toulouse|bordeaux|nantes|strasbourg|grenoble|montpellier|rennes|"
+           r"charente\w*|creuse|gironde|vend[ée]e|bouches-du-rh[ôo]ne|haute-savoie|is[eè]re|vosges|moselle|loire-atlantique|maine-et-loire|"
+           r"ille-et-vilaine|c[ôo]tes-d.armor|finist[eè]re|morbihan|manche|calvados|seine-maritime|pas-de-calais|aisne|"
+           r"seine-et-marne|yvelines|essonne|hauts-de-seine|seine-saint-denis|val-de-marne|val-d.oise|eure-et-loir|loir-et-cher|"
+           r"indre-et-loire|deux-s[eè]vres|haute-vienne|corr[eè]ze|dordogne|lot-et-garonne|pyr[ée]n[ée]es-\w+|haute-garonne|"
+           r"tarn-et-garonne|aveyron|loz[eè]re|ard[eè]che|dr[ôo]me|vaucluse|alpes-de-haute-provence|hautes-alpes|alpes-maritimes|"
+           r"h[ée]rault|pyr[ée]n[ée]es-orientales|puy-de-d[ôo]me|haute-loire|cantal|allier|ni[eè]vre|sa[ôo]ne-et-loire|c[ôo]te-d.or|"
+           r"haute-sa[ôo]ne|haute-marne|meurthe-et-moselle|meuse|bas-rhin|haut-rhin|ardennes|marne|seine-et-oise|loire-atlantique|"
+           r"n[ée]gawatt|amorce|cholet|rouen|caen|brest|lorient|dijon|metz|nancy|reims|amiens|clermont-ferrand|limoges|poitiers|"
+           r"orl[ée]ans|perpignan|toulon|avignon|n[îi]mes|saint-[ée]tienne|le mans|angers|la rochelle|pau|bayonne)\b",
+           r"\b(CRE|RTE(?! News| One| Player)|DGEC|EDF OA|ASNR?|NEBEF|PEG|SRD|VNU|AO ?PPE|ZNI|PLF ?20\d\d|PLFSS|ACC|DPE)\b|\b(fiches?|dispositif|programmes?|obligations?|primes?|march[ée]|les|des) CEE\b|(?<!\()(?<!groupe )\bPPE\b(?!\))"
+           r"|(?:tarifs?|contrats?|arr[êe]t[ée]s?|guichet)\W+(?:\w+\W+){0,3}«?\s?S ?(?:0?6|10|17|21)\b|\bS ?(?:0?6|10|17|21)\b(?=.{0,40}(?:tarif|contrat|arr[êe]t[ée]|guichet|photovolta))"),
+    "DE": (r"\b(germany|german\w*|allemagne|allemand\w*|deutschland|deutsche?n?(?! bank)|berlin|bundesnetzagentur|bnetza|"
+           r"bundestag|bundesrat|bundesregierung|bundeskartellamt|wirtschaftsministerium|habeck|katherina reiche|merz|scholz|"
+           r"ampel|l[äa]nder|bavaria|bayern|bavi[eè]re|baden-w[üu]rttemberg|north rhine|nordrhein|lower saxony|niedersachsen|basse-saxe|"
+           r"saxony|saxe|sachsen|schleswig-holstein|hamburg|hambourg|munich|m[üu]nchen|frankfurt|francfort|brandenburg|"
+           r"hesse|hessen|mecklenburg|rhineland|tennet (germany|deutschland|de)|50hertz|amprion|transnetbw|kwkg|enwg|"
+           r"kraftwerksstrategie|energiewende|bdew|smard|rwe|e\.on|enbw|uniper|leag|steag|sefe|"
+           r"trading hub europe|nord stream|brunsb[üu]ttel|wilhelmshaven|lubmin|neckarwestheim|emsland)\b",
+           r"\b(EEG|BNetzA|EON|EWE|BMWK|BMWE)\b"),
+    "BE": (r"\b(belgi\w*|belge\w*|engie electrabel|electrabel|doel|tihange|luminus|zeebrugge|princess elisabeth|princesse [ée]lisabeth|"
+           r"flanders|flandres?|vlaanderen|wallonia|wallonie|antwerp|anvers|ghent|de croo|de wever|bihet|"
+           r"fluvius|sibelga|cwape|brugel|febeg)\b",
+           r"\b(Elia|CREG|VREG|ORES|Gand)\b"),
+    "ES": (r"\b(spain|spanish|espagne|espagnol\w*|españa|iberia\w*|ib[ée]rique\w*|red el[ée]ctrica|redeia|cnmc|mibel|omie|miteco|"
+           r"iberdrola|endesa|naturgy|repsol|acciona|solaria|madrid|barcelona|barcelone|catalonia|catalogne|catalu[nñ]a|"
+           r"andalusia|andalousie|andaluc[ií]a|valencia|galicia|galice|extremadura|almaraz|cofrentes|"
+           r"vandell[oó]s|aagesen)\b",
+           r"\b(REE)\b"),
+    "IT": (r"\b(ital\w*|terna|arera|enel|edison|snam|a2a|saras|milan|milano|sicil\w*|sardinia|sardaigne|sardegna|meloni|"
+           r"pichetto|fer[ -]x|macse|conto energia|rimini|rome)\b",
+           r"\b(GME|PUN|MASE|Eni|ERG)\b"),
+    "NL": (r"\b(netherlands|dutch|pays-bas|n[ée]erlandais\w*|holland\w*|nederland\w*|tennet(?! (germany|deutschland|de)\b)|groningen|gasunie|"
+           r"eneco|essent|rotterdam|amsterdam|eemshaven|borssele|ijmuiden|hollandse kust|den helder|maasvlakte)\b",
+           r"\b(ACM|GTS)\b"),
+    "UK": (r"\b(united kingdom|grande-bretagne|britain|british|royaume-uni|britanni\w*|england|angleterre|scotland|scottish|[ée]cosse|[ée]cossais\w*|wales|welsh|"
+           r"pays de galles|northern ireland|ofgem|neso|elexon|desnz|miliband|starmer|rachel reeves|great british energy|gb energy|"
+           r"allocation round|clean power 2030|hinkley|sizewell|dogger bank|hornsea|crown estate|drax|centrica|scottishpower|"
+           r"ovo energy|octopus energy|teesside|uk ets|national wealth fund|livres? sterling)\b",
+           r"\b(UK|U\.K\.|GB|SSE|REMA|CfD AR\d|AR[5-9])\b|£ ?\d"),
+    "CH": (r"\b(switzerland|swiss|suisses?|schweiz\w*|helv[ée]ti\w*|swissgrid|elcom|alpiq|bkw|zurich|z[üu]rich|geneva|gen[eè]ve|"
+           r"g[öo]sgen|leibstadt|beznau)\b", None),
+    "EU": (r"\b(european union|union europ[ée]enne|european commission|commission europ[ée]enne|commission de l.ue|eu commission|"
+           r"european parliament|parlement europ[ée]en|meps|eurod[ée]put[ée]s?|council of the eu|conseil de l.ue|european council|"
+           r"conseil europ[ée]en|eu ministers|ministres europ[ée]ens|energy council|conseil [ée]nergie|"
+           r"acer|entso-?e|entso-?g|eu ets|ets ?2|cbam|m[ée]canisme d.ajustement carbone aux fronti[eè]res|"
+           r"carbon border adjustment|repowereu|fit for 55|green deal|pacte vert|clean industrial deal|affordable energy action plan|"
+           r"electricity market design|r[ée]forme du march[ée] (europ[ée]en )?de l.[ée]lectricit[ée]|network codes?|codes? de r[ée]seau|"
+           r"von der leyen|j[øo]rgensen|hoekstra|ribera|s[ée]journ[ée]|eurostat|eur-lex|eurelectric|"
+           r"european investment bank|banque europ[ée]enne d.investissement|innovation fund|fonds pour l.innovation|hydrogen bank|"
+           r"european court|cour de justice de l.union|cjeu|cjue|net-zero industry act|critical raw materials act|"
+           r"renewable energy directive|directive (europ[ée]enne )?(sur les )?[ée]nergies renouvelables|red ?iii|"
+           r"energy efficiency directive|epbd|taxonom\w*|state aid|aides? d.[ée]tat|market coupling|couplage des march[ée]s|"
+           r"single day-ahead coupling|sdac|sidc|ttf|gas storage targets?|eua|euas|march[ée] (europ[ée]en )?du carbone|r[ée]vision du march[ée] du carbone|bruxelles|brussels|europe|european|europ[ée]en\w*)\b",
+           r"\b(EU|UE|EC|REMIT|JOUE|NZIA|DG ENER|DG COMP)\b"),
+}
+CS_WEAK = {
+    "FR": r"\b(edf(?! (energy|renewables?|power solutions|luminus|en|re)\b)|engie(?! (electrabel|brasil|chile|north america|impact)\b)|"
+          r"totalenergies|bpifrance|paris(?![- ](agreement|accord|climate|club|saint|hilton|aligned|goals?|targets?|olymp\w*)\b)|s[ée]nat|epr)\b",
+    "UK": r"\b(london|londres|national grid)\b",
+    # « la Commission » / « the Commission » with a capital and no national body after it (« Commission de régulation »,
+    # « commission mixte paritaire », « Commission des finances »): the European Commission, in a text naming no country
+    "EU": r"(?-i:\bETS\b)|(?-i:\b(La|la|The|the) Commission\b)(?! (de|des|du|d.|mixte|juridique|nationale|r[ée]gionale|parlementaire|d[ée]partementale|locale|for|on|of)\b)",
+}
+# a French text on French public life (State, Parliament, local councils), or on a household's bill or a tender, that names
+# no other country: about France. Public life counts beside an EU cue (« le gouvernement transpose la directive »), the
+# bill and tenders only alone (« les prix du gaz européen » is the EU's)
+CS_FR_PUBLIC = re.compile(
+    r"\b(gouvernement|l.[ée]tat|[ée]lus|[ée]lections?|pr[ée]sidentielles?|municipales|d[ée]put[ée]s?|s[ée]nateurs?|parlementaires|"
+    r"amendements?|projet de loi|proposition de loi|d[ée]crets?|arr[êe]t[ée]s?|premi[eè]re? ministre|ministre|pr[ée]fets?|pr[ée]fecture|"
+    r"collectivit[ée]s?|communes?|mairies?|maires?|d[ée]partements?|intercommunalit[ée]s?|enqu[êe]te publique|consultation locale|d[ée]bat public|permis de construire|concertation)\b", re.I)
+CS_FR_HOME = re.compile(
+    r"\b(r[ée]gions?|factures?|fournisseurs? (d.[ée]lectricit[ée]|d.[ée]nergie|alternatifs?)|consommateurs|m[ée]nages|foyers|particuliers|"
+    r"prix (de l.[ée]lectricit[ée]|du gaz|de l.[ée]nergie|du kwh)|ce qui change (au|en|d[eè]s)|"
+    r"offres? (de march[ée]|de gaz|d.[ée]lectricit[ée]|à prix fixe|à prix dynamique)|prix (fixes?|dynamiques?)|appels? d.offres?|guichet|"
+    r"tarifs?|payer|obligation d.achat|compl[ée]ment de r[ée]mun[ée]ration|autoconsommation|raccordement|r[ée]sidentiel\w*|installateurs?|"
+    r"logements?|copropri[ée]t\w*|chaleur renouvelable|fonds chaleur|r[ée]novation [ée]nerg[ée]tique)\b", re.I)
+# places outside the countries above: a weak or domestic cue does not hold in a text about elsewhere
+CS_ELSEWHERE = re.compile(
+    r"\b(united states|u\.s\.|usa|america\w*|am[ée]ricain\w*|[ée]tats-unis|washington|texas|california|californie|new york|trump|biden|"
+    r"canad\w*|qu[ée]bec\w*|mexi\w*|brazil\w*|br[ée]sil\w*|chile\w*|chili\w*|argentin\w*|colombi\w*|peru|p[ée]rou|"
+    r"chin\w*|japan\w*|japon\w*|kore\w*|cor[ée]e\w*|india\w*|inde|indien\w*|pakistan\w*|bangladesh\w*|vietnam\w*|viet nam|indon[ée]si\w*|"
+    r"philippin\w*|malaysia\w*|malaisie|thai\w*|australi\w*|new zealand|nouvelle-z[ée]lande|"
+    r"saudi|saoudi\w*|arabie|russe\w*|moldav\w*|guin[ée]\w*|s[ée]n[ée]gal\w*|c[ôo]te d.ivoire|ivory coast|camero\w*|ghana\w*|emirat\w*|uae|qatar\w*|oman|kuwait|iran\w*|iraq\w*|irak\w*|isra[ëe]l\w*|egypt\w*|[ée]gypt\w*|morocc\w*|maroc\w*|"
+    r"alg[ée]ri\w*|tunisi\w*|niger\w*|kenya\w*|south africa|afrique du sud|turk\w*|turqu\w*|turc|t[üu]rkiye|"
+    r"russi\w*|ukrain\w*|norw\w*|norv[eè]g\w*|swed\w*|su[eè]de|su[ée]dois\w*|finland\w*|finlande|finnish|finlandais\w*|denmark|danish|danemark|danois\w*|"
+    r"ireland|irish|irlande|irlandais\w*|poland|polish|pologne|polonais\w*|czech|tch[eè]qu\w*|slovak\w*|hungar\w*|hongr\w*|"
+    r"romania\w*|roumani\w*|bulgari\w*|greece|greek|gr[eè]ce|grec\w*|portugal|portugu\w*|austria\w*|autrich\w*|"
+    r"croati\w*|serbi\w*|slov[ée]ni\w*|baltic|baltique|eston\w*|latvi\w*|lithuan\w*|kazakh\w*|uzbek\w*|azerba\w*|singapo\w*|taiwan\w*)\b", re.I)
+CS_PUBLISHER = {"FR": re.compile(r"^(CRE\b|Journal officiel|RTE( France)?$|SDES$|TotalEnergies Entreprises|Op[ée]ra [ÉE]nergie|Minist[eè]re |TED \(|Enedis|SER$|UFE$|AFIEG|UNIDEN|ANODE|FNCCR|"
+                                 r"Observ.ER|GIMELEC|France Hydrog[eè]ne|SFEN|Enerplan|[ÉE]nergie Partag[ée]e|n[ée]gaWatt|Amorce$)"),
+                "EU": re.compile(r"^(ACER|EUR-Lex|ENTSO|GIE$|European Commission|Commission europ)"),
+                "CH": re.compile(r"^ElCom"), "DE": re.compile(r"^SMARD")}
+_CS = {c: (re.compile(i, re.I), re.compile(s) if s else None) for c, (i, s) in CS_STRONG.items()}
+# a feed's footer names the outlet (« The post … appeared first on Hydrogen Europe »); a Danish developer is called
+# « European Energy »
+_CS_BOILER = re.compile(r"(the post .{0,300}? appeared first on .*$|\bEuropean Energy(?= [a-z]+s\b))", re.I)
+_CW = {c: re.compile(i, re.I) for c, i in CS_WEAK.items()}
+_FR_WORDS = re.compile(r"\b(?:(?:le|la|les|des|du|de|un|une|et|est|à|en|sur|pour|dans|avec|qui|aux|au|ce|cette|ces|votre|vos|nos|leur|sont|selon|d[èe]s|par)\b|[dlj][’'](?=\w))", re.I)
+
+
+def countries_strict(title, snippet="", source=""):
+    """the countries an article is about (title + extract; see CS_STRONG), in a fixed order, EU last"""
+    text = _CS_BOILER.sub('', f"{title or ''} · {snippet or ''}")
+    found = {c for c, (ci, cs) in _CS.items() if ci.search(text) or (cs and cs.search(text))}
+    found |= {c for c, rx in CS_PUBLISHER.items() if rx.search(source or "")}
+    if not found - {"EU"} and not CS_ELSEWHERE.search(text):
+        found |= {c for c, rx in _CW.items() if rx.search(text)}
+        if not found - {"EU"} and len(_FR_WORDS.findall(text)) >= 2 and (
+                CS_FR_PUBLIC.search(text) or ("EU" not in found and CS_FR_HOME.search(text))):
+            found.add("FR")
+    return [c for c in CS_STRONG if c in found]
+
+
+def merged_strict(recs):
+    """one story told by several outlets: the countries any of them names"""
+    got = {c for r in recs for c in r.get("countries_strict") or []}
+    return [c for c in CS_STRONG if c in got]
+
+
 # the subjects shown on the News page, most telling first (an article about a CfD tender is « Régulation » before « Électricité »)
 TOPIC_ORDER = ["regulation", "support", "renewables", "markets", "gas", "deal", "build", "geopolitics", "carbon", "power"]
 # how much a category moves prices or the renewable business; readers' votes add to it (data/news_prefs.json)
@@ -293,6 +451,7 @@ def group_major(out):
             primary["tags"] = list(dict.fromkeys(primary["tags"] + [t for r in others for t in r["tags"]]))
             primary["topics"] = sorted(set(primary.get("topics") or []) | {t for r in others for t in r.get("topics") or []}, key=TOPIC_ORDER.index)
             primary["countries"] = list(dict.fromkeys(primary["countries"] + [c for r in others for c in r["countries"]]))
+            primary["countries_strict"] = merged_strict([primary] + others)
             seen = {primary["link"]}
             os_ = []
             for r in others:
@@ -1168,8 +1327,12 @@ def add_items(out, items, src, now, limit, extra=None):
         countries = [c for c, rx in COUNTRIES.items() if re.search(rx, blob)]
         if "fr" in src.get("tags", []) and "FR" not in countries:
             countries.insert(0, "FR")
-        rec = {"source": it.get("domain") or src["name"], "cls": src.get("cls", "search"), "title": it["title"], "link": it["link"],
+        source = it.get("domain") or src["name"]
+        rec = {"source": source, "cls": src.get("cls", "search"), "title": it["title"], "link": it["link"],
                "snippet": it["snippet"], "date": it["date"].isoformat(timespec="seconds"), "tags": tags, "countries": countries,
+               # the countries the article is about, from its own words (the News page's strict country filter); a public
+               # body's own feed counts as its country, a press search's outlet never does
+               "countries_strict": countries_strict(it["title"], it["snippet"], "" if src.get("cls", "search") == "search" else source),
                # the article's own subjects, from its words only (not the outlet's), most telling first: the subject pills
                # and the sections of the News page
                "topics": sorted((t for t in found if t in TOPIC_ORDER), key=TOPIC_ORDER.index)}
@@ -1336,6 +1499,7 @@ def cluster_stories(out, threshold=0.42):
         others = [r for r in recs if r is not primary]
         primary["tags"] = list(dict.fromkeys(primary["tags"] + [t for r in others for t in r["tags"]]))
         primary["countries"] = list(dict.fromkeys(primary["countries"] + [c for r in others for c in r["countries"]]))
+        primary["countries_strict"] = merged_strict(recs)
         primary["impact"] = round(primary["impact"] + 0.9 * math.log2(len(recs)), 2)   # covered by several outlets: the real story of the day (5 outlets: +2.1)
         primary["other_sources"] = [{"source": r["source"], "link": r["link"], "cls": r.get("cls", "")} for r in others]
         merged.append(primary)
