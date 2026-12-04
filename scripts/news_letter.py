@@ -225,7 +225,8 @@ def adds_nothing(what, title):
 def best_text(i, limit=1500):
     """the best readable article of a story: its own page, else the other outlets on it, else the free ones of a paid
     story (« Aussi en accès libre »); the first that gives a text"""
-    urls = [i.get("link")] + [o.get("link") for o in i.get("other_sources") or []] + [f.get("link") for f in i.get("free") or []]
+    # an outlet that may not be given to an AI step (noai, marked under other_sources by fetch_news.py) is never read
+    urls = [i.get("link")] + [o.get("link") for o in i.get("other_sources") or [] if not o.get("noai")] + [f.get("link") for f in i.get("free") or []]
     for u in urls:
         t = page_text(u, limit)
         if t:
