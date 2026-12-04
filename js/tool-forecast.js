@@ -94,12 +94,14 @@
     while (lo > 0 && c[lo] == null) lo--; while (hi < c.length - 1 && c[hi] == null) hi++;
     const v = c[lo] != null ? c[lo] : c[hi]; return v != null ? v : v1;
   }
-  async function runFleet(F, st) {
+  async function runFleet(F, st, tok) {
     const pts = gridPts(F.box), cap = F.m.capacityMW;
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${pts.map(p => p[0]).join(',')}&longitude=${pts.map(p => p[1]).join(',')}&timezone=Europe%2FParis&wind_speed_unit=ms&forecast_days=16&past_days=2&hourly=`
       + (S.tech === 'solar' ? 'global_tilted_irradiance,temperature_2m&tilt=30&azimuth=0' : 'wind_speed_120m');
-    let J; try { J = await getJSON(url); } catch (e) { if (st) st.textContent = TT('Prévision météo indisponible : ', 'Weather forecast not available: ') + e.message; return; }
+    let J; try { J = await getJSON(url); } catch (e) { if (tok === RUN) noForecast(st, e); return; }
+    if (tok !== RUN) return;
     J = Array.isArray(J) ? J : [J];
+    if (!J.length || !J.every(x => hasHours(x, S.tech === 'solar' ? ['global_tilted_irradiance', 'temperature_2m'] : ['wind_speed_120m']))) { noForecast(st, 'empty'); return; }
     const T = J[0].hourly.time, n = T.length;
     const P = T.map((t, i) => {
       if (S.tech === 'solar') { const v = J.map(x => fleetLF.solar(x.hourly.global_tilted_irradiance[i], x.hourly.temperature_2m[i])); if (v.some(x => x == null)) return null; return cap * fleetCorr(F.m.model, t, v.reduce((a, b) => a + b, 0) / v.length); }
@@ -107,6 +109,7 @@
       const v1 = w.map(fleetLF.wind).reduce((a, b) => a + b, 0) / w.length;
       return cap * fleetCorr(F.m.model, t, v1, w.reduce((a, b) => a + b, 0) / w.length);
     });
+    if (!P.some(v => v != null)) { noForecast(st, 'empty'); return; }   // hours without values: axes alone are not a forecast
     const band = { lo: new Array(n).fill(null), hi: new Array(n).fill(null) };
     const now = new Date(), nowKey = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).format(now).replace(' ', 'T').slice(0, 13) + ':00';
     render({ T, P, band, iNow: T.indexOf(nowKey), cap });
@@ -126,6 +129,21 @@
   }
 
   async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('weather service ' + r.status); return r.json(); }
+  // No forecast: Open-Meteo refused (429 = too many requests), was not reached, or answered without the hours. The status
+  // line says why, both chart cards say it inside their frame (STYLEGUIDE § 3, never an empty frame), and the figures
+  // of an earlier forecast (another park, another hour) are cleared so they are not read as this one.
+  const hasHours = (j, keys) => !!(j && j.hourly && Array.isArray(j.hourly.time) && j.hourly.time.length && keys.every(k => Array.isArray(j.hourly[k])));
+  function noForecast(st, e) {
+    const empty = e === 'empty', code = !empty && /\b(\d{3})\b/.exec((e && e.message) || '');
+    if (st) st.textContent = TT('Prévision météo indisponible : ', 'Weather forecast not available: ') + (empty ? TT('Open-Meteo n’a renvoyé aucune donnée', 'Open-Meteo sent no data')
+      : code ? TT('Open-Meteo a répondu ', 'Open-Meteo answered ') + code[1] + (code[1] === '429' ? TT(' (trop de demandes)', ' (too many requests)') : '') : TT('Open-Meteo injoignable (réseau)', 'Open-Meteo not reachable (network)'));
+    const k = $('fc-kpis'); if (k) k.innerHTML = '';
+    const m = $('fc-market'); if (m) m.innerHTML = '';
+    S.csvRows = null;
+    if (typeof noDataMsg === 'function') ['fc-hourly', 'fc-daily'].forEach(id => empty ? noDataMsg(id, 'Open-Meteo sent no data', 'Empty answer; retry later.')
+      : noDataMsg(id, 'Open-Meteo did not respond', 'Rate limit or network; retry later.'));
+  }
+  let RUN = 0;   // the latest forecast asked for: an older one answering later (or failing later) must not replace it
   const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
   const addDay = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
   async function dayPrices(iso, zone) {
@@ -138,11 +156,12 @@
   }
 
   async function run() {
+    const tok = ++RUN;
     priceSite();
-    const st = $('fc-status'); if (st) st.textContent = 'Fetching the weather forecast…';
+    const st = $('fc-status'); if (st) st.textContent = TT('Prévision météo en cours de chargement…', 'Fetching the weather forecast…');
     save();
     const fi = $('fc-fleetinfo'); if (fi) fi.innerHTML = '';
-    if (S.scope !== 'site') { const F = fleetOf(await calFr()); if (F) return runFleet(F, st); S.scope = 'site'; vis(); }
+    if (S.scope !== 'site') { const F = fleetOf(await calFr()); if (tok !== RUN) return; if (F) return runFleet(F, st, tok); S.scope = 'site'; vis(); }
     const base = `latitude=${S.lat}&longitude=${S.lon}&timezone=Europe%2FParis&wind_speed_unit=ms&forecast_days=16`;
     const det = S.tech === 'solar'
       ? `https://api.open-meteo.com/v1/forecast?${base}&past_days=2&hourly=global_tilted_irradiance,shortwave_radiation,temperature_2m&tilt=${S.tilt}&azimuth=${S.az}`
@@ -151,7 +170,9 @@
     const oth = `https://api.open-meteo.com/v1/forecast?${base}&past_days=2&models=${OTHER[S.tech].join(',')}&hourly=` + (S.tech === 'solar' ? `global_tilted_irradiance&tilt=${S.tilt}&azimuth=${S.az}` : 'wind_speed_100m');
     let D, E, O, C;
     try { [D, E, O, C] = await Promise.all([getJSON(det), getJSON(ens).catch(() => null), getJSON(oth).catch(() => null), calFr()]); }
-    catch (e) { if (st) st.textContent = TT('Prévision météo indisponible : ', 'Weather forecast not available: ') + e.message; return; }
+    catch (e) { if (tok === RUN) noForecast(st, e); return; }
+    if (tok !== RUN) return;
+    if (!hasHours(D, S.tech === 'solar' ? ['global_tilted_irradiance', 'shortwave_radiation', 'temperature_2m'] : [])) { noForecast(st, 'empty'); return; }
     const h = D.hourly, T = h.time, n = T.length;
     // central forecast: average of the weather models available for the hour (best model + Météo-France, ICON, GFS)
     const oh = O && O.hourly, oIdx = oh ? new Map(oh.time.map((t, k) => [t, k])) : null;
@@ -216,6 +237,8 @@
     }
     const now = new Date(), nowKey = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false }).format(now).replace(' ', 'T').slice(0, 13) + ':00';
     const iNow = T.indexOf(nowKey);
+    if (tok !== RUN) return;   // the P50 look-up above waits for Open-Meteo too
+    if (!P.some(v => v != null)) { noForecast(st, 'empty'); return; }   // hours without values: axes alone are not a forecast
     render({ T, P, band, iNow });
     // in French by default (the status line mixes figures and words: the page translation could not match it)
     const calTxt = !sc && p50k ? TT(`niveau calé sur le P50 saisi (${S.p50} kWh/kWc, modèle ×${p50k.toFixed(2)})`, `level set on the P50 entered (${S.p50} kWh/kWc, model ×${p50k.toFixed(2)})`)

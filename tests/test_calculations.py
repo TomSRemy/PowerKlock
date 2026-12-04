@@ -105,6 +105,17 @@ import check_data_gaps as G
 iss = G.checks()
 check('holes check: every issue has id, dataset, what, repair', all(set(i) >= {'id', 'dataset', 'what', 'repair'} for i in iss), iss[:1])
 check('holes check: ids unique', len({i['id'] for i in iss}) == len(iss), len(iss))
+check('holes check: every issue also in French (what_fr, repair_fr)', all(i.get('what_fr') and i.get('repair_fr') for i in iss),
+      [i for i in iss if not (i.get('what_fr') and i.get('repair_fr'))][:1])
+# every line the job can write, not only today's: each add() passes its French line, each repair has its French
+import ast as _ast
+_adds = [n for n in _ast.walk(_ast.parse(open(os.path.join(ROOT, 'scripts', 'check_data_gaps.py'), encoding='utf-8').read()))
+         if isinstance(n, _ast.Call) and getattr(n.func, 'id', '') == 'add']
+_reps = {c.value for n in _adds if len(n.args) > 3 for c in _ast.walk(n.args[3]) if isinstance(c, _ast.Constant) and isinstance(c.value, str)}
+check('holes check: every add() writes a French line', len(_adds) > 20 and all(len(n.args) == 5 for n in _adds), [n.lineno for n in _adds if len(n.args) != 5])
+check('holes check: every repair has its French', _reps and _reps <= set(G.REPAIR_FR), sorted(_reps - set(G.REPAIR_FR)))
+check('holes check: French dates and numbers', (G.fr_day('2026-12-02'), G.fr_day('2026-12-02T14:05:00+00:00'), G.fr_month('2026-10'), G.fr_num(1234.5), G.fr_num(-0.4), G.fr_num(None))
+      == ('2 déc. 2026', '2 déc. 2026', 'octobre 2026', '1 234,5', '-0,4', '–'))
 
 # ── site notes (scripts/notes_sync.py): replies file read safely, export keeps open + recent, first names only ──
 import datetime as _ndt, tempfile as _tf, pathlib as _pl
