@@ -1,6 +1,6 @@
 {
- "date": "2026-12-02",
- "updated": "2026-12-02T06:01:08+00:00",
+ "date": "2026-12-04",
+ "updated": "2026-12-04T06:01:08+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -10,32 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 251.24,
+   "value": 396.55,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": 21.61,
-   "pct": 9.4,
-   "d": "2026-12-02",
-   "ref_d": "2026-12-01"
+   "chg": 28.27,
+   "pct": 7.7,
+   "d": "2026-12-04",
+   "ref_d": "2026-12-03"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 23.89,
+   "value": 81.03,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": 1.87,
+   "chg": 9.99,
    "pct": null,
-   "d": "2026-12-02",
-   "ref_d": "2026-12-01"
+   "d": "2026-12-04",
+   "ref_d": "2026-12-03"
   },
   {
    "label": [
@@ -50,40 +50,40 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-12-02",
-   "ref_d": "2026-12-01"
+   "d": "2026-12-04",
+   "ref_d": "2026-12-03"
   },
   {
    "label": [
     "Cal 27 France",
     "Cal 27 France"
    ],
-   "value": 117.42,
+   "value": 121.24,
    "unit": "€/MWh",
    "page": "markets/forwards",
    "src": "EEX",
    "show": "pct",
    "hours": false,
-   "chg": 0.08,
-   "pct": 0.1,
-   "d": "2026-12-01",
-   "ref_d": "2026-11-30"
+   "chg": -1.83,
+   "pct": -1.5,
+   "d": "2026-12-03",
+   "ref_d": "2026-12-02"
   },
   {
    "label": [
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 82.27,
+   "value": 82.67,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": -2.29,
-   "pct": -2.7,
-   "d": "2026-12-01",
-   "ref_d": "2026-11-30"
+   "chg": -4.91,
+   "pct": -5.6,
+   "d": "2026-12-03",
+   "ref_d": "2026-12-02"
   },
   {
    "label": [
@@ -103,7 +103,45 @@
   }
  ],
  "official": [],
- "pubs": [],
+ "pubs": [
+  {
+   "title": "PLF 2027 : les conseillers partagés sur les hypothèses budgétaires (Rapport)",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNzF0UEFHZU02VG9DQ0tvZERWSlM2UlVpNmhqRGhReUlhb181RDI5dzExTThvMDJnNmVZNXk4Vzh4TFZlMUFla3ljaHJEdG0tblBoZUdJTkJfVFNkV2otMU1fRmZzWlpjckVld2w1bzc3cFJnVWIwb1RaWUJzTTQ2WGpScjJoanBiOFlaeHZtUzQ5T3BocUZHUFVVNVdRNTF5dlZWa0FZVTlOSEZRRnNwV9IBsAFBVV95cUxNNzF0UEFHZU02VG9DQ0tvZERWSlM2UlVpNmhqRGhReUlhb181RDI5dzExTThvMDJnNmVZNXk4Vzh4TFZlMUFla3ljaHJEdG0tblBoZUdJTkJfVFNkV2otMU1fRmZzWlpjckVld2w1bzc3cFJnVWIwb1RaWUJzTTQ2WGpScjJoanBiOFlaeHZtUzQ5T3BocUZHUFVVNVdRNTF5dlZWa0FZVTlOSEZRRnNwVw?oc=5",
+   "source": "Le Matin.ma",
+   "date": "2026-12-03T15:27:00+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "markets",
+    "regulation",
+    "watch"
+   ]
+  },
+  {
+   "title": "Carbon capture fuel takes up 80% of operating costs",
+   "link": "https://www.energylivenews.com/2026/12/03/carbon-capture-fuel-takes-up-80-of-operating-costs/",
+   "source": "Energy Live News",
+   "date": "2026-12-03T10:00:00+00:00",
+   "tags": [
+    "power",
+    "carbon",
+    "report"
+   ]
+  },
+  {
+   "title": "Webinaire de l’Observatoire – Restitution de BIODIVoltaïque",
+   "link": "https://www.enerplan.asso.fr/webinaire-de-lobservatoire-restitution-de-biodivoltaique/",
+   "source": "Enerplan",
+   "date": "2026-12-02T10:57:02+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "power",
+    "assoc",
+    "report"
+   ]
+  }
+ ],
  "cons": [
   {
    "title": "Projet d’arrêté portant modification des bonifications associées aux fiches d’opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’énergie",
@@ -122,28 +160,20 @@
    "theme": "cee"
   },
   {
-   "title": "Projet d’arrêté modifiant les critères d’éligibilité de la bonification associée de la fiche d’opération standardisée TRA-EQ-130",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-modifiant-les-criteres-d-a3513.html",
+   "title": "Projet d’arrêté portant création du programme « Adapt’Santé » du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3517.html",
    "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-21",
-   "opened": "2026-11-30",
+   "deadline": "2026-12-24",
+   "opened": "2026-12-03",
    "theme": "cee"
   },
   {
-   "title": "Projet d’arrêté portant création du programme « Prêt électrification TPE-PME » dans le cadre du dispositif des certificats d’économies d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-pret-a3515.html",
+   "title": "Projet d’arrêté prolongeant des bonifications dans le cadre du dispositif des certificats d’économie d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-prolongeant-des-bonifications-dans-a3516.html",
    "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-22",
-   "opened": "2026-12-01",
+   "deadline": "2026-12-24",
+   "opened": "2026-12-03",
    "theme": "cee"
-  },
-  {
-   "title": "Projet de décret modifiant le décret n° 2026-413 du 29 mai 2026 relatif à l’instruction des demandes d’agrément de modèles de pompes à chaleur en matière de qualité et de résilience industrielle et deux projets d’arrêtés",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-de-decret-modifiant-le-decret-no-2026-413-a3514.html",
-   "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-22",
-   "opened": "2026-12-01",
-   "theme": "other"
   }
  ],
  "agenda": [],
@@ -151,14 +181,82 @@
  "posts": [],
  "digest": {
   "weekly": false,
-  "items": []
+  "items": [
+   {
+    "text": "La CRE valide des renforcements de réseaux gaziers : les coûts de raccordement seront réduits pour les producteurs",
+    "text_en": "The CRE validates gas network reinforcements: connection costs will be reduced for producers",
+    "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+    "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+    "sources": [
+     "L'EnerGeek"
+    ]
+   },
+   {
+    "text": "Des financements privés pour les réseaux électriques : les coûts de modernisation seront réduits pour les gestionnaires",
+    "text_en": "Private financing for power grids: modernization costs will be reduced for managers",
+    "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+    "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
+    "sources": [
+     "GreenUnivers"
+    ]
+   },
+   {
+    "text": "La CRE évalue l'efficacité du soutien au photovoltaïque : les subventions seront optimisées pour les producteurs",
+    "text_en": "The CRE assesses the effectiveness of photovoltaic support: subsidies will be optimized for producers",
+    "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
+    "sources": [
+     "Batiactu"
+    ]
+   }
+  ]
  },
  "top": [
   {
-   "title": "Fabien Roussel mise sur le nucléaire pour réindustrialiser la France",
-   "link": "https://wattselse.com/veille/article/4766/fabien-roussel-mise-sur-le-nucleaire-pour-reindustrialiser-la-france",
+   "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+   "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
+   "source": "L'EnerGeek",
+   "date": "2026-12-03T14:31:51+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "gas",
+    "regulation",
+    "renewables"
+   ]
+  },
+  {
+   "title": "French yard to build longliner with wind-assist propulsion for Reunimer subsidiary",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeUx6NE1zaWRxR0FxY3JpRTk3QkJGNzZqdkZOa3NHNVVqS2ZiQ2NxSFRoM25wUUhCRm5RbHZUY0hPeEpOMVhWY2tnTGFXVTM4QXZ5dVdzQnpkS2hGY2NhV29DY0pzTnRMTElLSUN4YlNETktObFpiOEFlZmdicjU5VFppbW04UXpxVTNIbDcwLWg1WE1LWTl6blJNQlhQZ3A4d0RiOFpnQmdMd2UzNlhhVERhRGNfVmhXb1hoeEJjVVQ5YVpxdkVKNURkVWFXZ2FPRjVRZUp2TdIB5AFBVV95cUxOaW51bGdNN0QxRV9UWUpkenl1eWlGZ2Y1RGNxWHRGcEZ4Q3F1UE5pN1ZkUjJGcU1pbzYxZ1ZoRkJnY3pnNVlIZTBoYmZsdVNZODdkNGt0NmFVSnlYcEVjNVgxVWVYR2xZZW9DbDZiaUFySmZFZVJsNVYyVHBqbEhSX3NMQzNQNHVkc2JmcGxlY2E1U1dpR2g2T1NiajIyRElhZnNIMnpIOW5GejQtb2FzREJfeVBQQkdxaC1zWTJ3MkZ5Yk5BX1VSYTFhTllzNmwtU2pacjdVcWtyQUJ0REZVbWt4Vk4?oc=5",
+   "source": "Baird Maritime",
+   "date": "2026-12-04T01:48:59+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
+    "geopolitics",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Cézac. Un convoi de transformateurs de RTE tombe en panne, plusieurs routes départementales fermées à la circulation",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRFJhdE9yWkxuZkZobzEzN1A3NEp5V3phcDNMSWREREI5R1lpdi1WQ2JuYmxIQXdYdmpOUExFbUgzZGQzeE9saWFYbWtncnowRzN4bmRtZVkxeldNZXdWNWtERjhxXzV6UFA1NlZraGZQVFZ0RlZXbkw2NHl0eXhadHp5UFpIeWZNV1VyeGJ6RHhCRi0yS1pBMW5sTWxwNnktQjF1VkVZZExKVklaeGRfTUw3ZUV2S1BwZDc5aHZ3blQ2amMxZDh2U05aSG83N29zeWtfQTQ2Mjd5Xy05eGpVajJ6NUlTdw?oc=5",
+   "source": "Haute Gironde",
+   "date": "2026-12-03T09:00:42+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "power",
+    "watch"
+   ]
+  },
+  {
+   "title": "La Vallée de la chimie, fer de lance de la reconquête industrielle en Auvergne-Rhône-Alpes",
+   "link": "https://wattselse.com/veille/article/4804/la-vallee-de-la-chimie-fer-de-lance-de-la-reconquete-industrielle-en-auvergne-rh",
    "source": "Watts Else",
-   "date": "2026-12-01T14:22:36+00:00",
+   "date": "2026-12-03T21:28:47+00:00",
    "n": 1,
    "tags": [
     "fr",
@@ -167,68 +265,27 @@
    ]
   },
   {
-   "title": "France Nucléaire cède Masci",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
-   "source": "Les Echos",
-   "date": "2026-12-01T15:40:20+00:00",
+   "title": "Sur quelles sources d’énergie la France pourra-t-elle s’appuyer demain ? Les graphiques pour comprendre le débat",
+   "link": "https://www.lemonde.fr/les-decodeurs/article/2026/12/04/sur-quelles-sources-d-energie-la-france-pourra-t-elle-s-appuyer-demain-les-graphiques-pour-comprendre-le-debat_6818188_4355770.html",
+   "source": "Le Monde · Énergies",
+   "date": "2026-12-04T05:00:42+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
-    "watch",
-    "deal"
+    "renewables"
    ]
   },
   {
-   "title": "EDF Commerce Ouest change de directeur avec l’arrivée d’Olivier Meyrueis",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZ0Y0N053aThKaVMyYl9FNE1fWFlLOXAxbzQ0dllDNExyaXA1a2hyc2NRWDNsT1Q0Wmp4RW5mZ1RJLXFLcjdrVUstRUpLTzBIQ2M0MzVDLVlqekpoMno2dE9UZS12QXBRbEZETVo0YkVLYVoxUXR6b1ZhbktBTnpLZ2dvek9rODhIMVpKalhnUWNEZjY5eDMwMHpUZnZpMlVHdmN2Mkc1SlhnVWhkNzRDamJMamhCa0tEUVBaVXowaFJRUkdu?oc=5",
-   "source": "Le Journal des Entreprises",
-   "date": "2026-12-01T06:09:47+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "power",
-    "build",
-    "watch"
-   ]
-  },
-  {
-   "title": "Agrivoltaïsme : GLHD supprime une partie de ses effectifs",
-   "link": "https://www.greenunivers.com/2026/12/agrivoltaisme-glhd-supprime-une-partie-de-ses-effectifs-440229/",
+   "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+   "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
    "source": "GreenUnivers",
-   "date": "2026-12-01T11:19:14+00:00",
+   "date": "2026-12-03T11:49:47+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
-    "renewables"
-   ]
-  },
-  {
-   "title": "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
-   "link": "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/",
-   "source": "pv magazine",
-   "date": "2026-12-01T15:30:00+00:00",
-   "n": 2,
-   "tags": [
-    "power",
-    "deal",
-    "gas",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
-   "source": "pv magazine France",
-   "date": "2026-12-01T07:30:00+00:00",
-   "n": 1,
-   "tags": [
-    "markets",
-    "fr",
-    "watch",
-    "support",
-    "power"
+    "regulation"
    ]
   }
  ],
@@ -254,168 +311,278 @@
     "agenda",
     "post"
    ],
-   "headline": "Négawatt présente un scénario énergétique 100% renouvelable",
-   "headline_en": "Négawatt presents a 100% renewable energy scenario",
+   "headline": "L'Europe renforce sa résilience énergétique",
+   "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
-     "id": "desfinancementseuropeens",
-     "title": "Onduleurs – Restrictions des financements européens",
-     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
+      "watch",
+      "gas",
       "renewables"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan",
-      "L'Écho du solaire"
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "haleursolaireestbienvenu",
-     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
-     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
-      "renewables"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
+     "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
+     "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
+     "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
+     "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
       "renewables",
-      "regulation",
-      "assoc"
+      "watch"
      ],
      "section": "regulation",
      "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
       "regulation",
-      "support",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
+     "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "supply",
+     "section": "deals",
      "sources": [
-      "Watts Else"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
+     "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ategiedachatdelectricite",
-     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "watch",
       "deal",
       "renewables"
      ],
-     "section": "supply",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alehybridedevoltaliaengu",
-     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
      "section": "projects",
      "sources": [
-      "Watts Else"
+      "Les Echos"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -443,173 +610,283 @@
     "markets",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "La CRE valide des renforcements de réseaux gaziers",
+   "headline_en": "CRE validates gas network reinforcements",
    "stories": [
     {
-     "id": "desfinancementseuropeens",
-     "title": "Onduleurs – Restrictions des financements européens",
-     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
+      "watch",
+      "gas",
       "renewables"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan",
-      "L'Écho du solaire"
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "haleursolaireestbienvenu",
-     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
-     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
-      "renewables"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
+     "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
+     "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
+     "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
+     "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
       "renewables",
-      "regulation",
-      "assoc"
+      "watch"
      ],
      "section": "regulation",
      "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
       "regulation",
-      "support",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
+     "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "supply",
+     "section": "deals",
      "sources": [
-      "Watts Else"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
+     "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ategiedachatdelectricite",
-     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "watch",
       "deal",
       "renewables"
      ],
-     "section": "supply",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alehybridedevoltaliaengu",
-     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
      "section": "projects",
      "sources": [
-      "Watts Else"
+      "Les Echos"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
    ],
-   "ai": false
+   "ai": true
   },
   "supplier": {
    "hero_chart": null,
@@ -632,168 +909,278 @@
     "agenda",
     "post"
    ],
-   "headline": "Elmy propose une offre d'agrégation pour valoriser le surplus solaire",
-   "headline_en": "Elmy offers an aggregation offer to valorize excess solar energy",
+   "headline": "Statkraft signe un PPA éolien avec RWE et KKR",
+   "headline_en": "Statkraft signs wind PPA with RWE and KKR",
    "stories": [
     {
-     "id": "desfinancementseuropeens",
-     "title": "Onduleurs – Restrictions des financements européens",
-     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
+      "watch",
+      "gas",
       "renewables"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan",
-      "L'Écho du solaire"
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "haleursolaireestbienvenu",
-     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
-     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
-      "renewables"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
+     "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
+     "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
+     "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
+     "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
       "renewables",
-      "regulation",
-      "assoc"
+      "watch"
      ],
      "section": "regulation",
      "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
       "regulation",
-      "support",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
+     "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "supply",
+     "section": "deals",
      "sources": [
-      "Watts Else"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
+     "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ategiedachatdelectricite",
-     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "watch",
       "deal",
       "renewables"
      ],
-     "section": "supply",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alehybridedevoltaliaengu",
-     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
      "section": "projects",
      "sources": [
-      "Watts Else"
+      "Les Echos"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -821,168 +1208,278 @@
     "agenda",
     "post"
    ],
-   "headline": "HSBC acquiert le business australien d'ib vogt",
-   "headline_en": "HSBC buys ib vogt's Australian business",
+   "headline": "L'Europe renforce sa résilience énergétique",
+   "headline_en": "Europe strengthens energy resilience",
    "stories": [
     {
-     "id": "desfinancementseuropeens",
-     "title": "Onduleurs – Restrictions des financements européens",
-     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
+      "watch",
+      "gas",
       "renewables"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan",
-      "L'Écho du solaire"
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "haleursolaireestbienvenu",
-     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
-     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
-      "renewables"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
+     "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
+     "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
+     "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
+     "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
       "renewables",
-      "regulation",
-      "assoc"
+      "watch"
      ],
      "section": "regulation",
      "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
       "regulation",
-      "support",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
+     "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "supply",
+     "section": "deals",
      "sources": [
-      "Watts Else"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
+     "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ategiedachatdelectricite",
-     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "watch",
       "deal",
       "renewables"
      ],
-     "section": "supply",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alehybridedevoltaliaengu",
-     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
      "section": "projects",
      "sources": [
-      "Watts Else"
+      "Les Echos"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1010,168 +1507,278 @@
     "agenda",
     "post"
    ],
-   "headline": "Prix de l'électricité, nucléaire et gaz",
-   "headline_en": "Electricity prices, nuclear and gas",
+   "headline": "L'Europe renforce sa sécurité énergétique",
+   "headline_en": "Europe strengthens energy security",
    "stories": [
     {
-     "id": "desfinancementseuropeens",
-     "title": "Onduleurs – Restrictions des financements européens",
-     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
+      "watch",
+      "gas",
       "renewables"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan",
-      "L'Écho du solaire"
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "haleursolaireestbienvenu",
-     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
-     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
-      "renewables"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
+     "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
+     "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
+     "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
+     "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
       "renewables",
-      "regulation",
-      "assoc"
+      "watch"
      ],
      "section": "regulation",
      "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
       "regulation",
-      "support",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
+     "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "supply",
+     "section": "deals",
      "sources": [
-      "Watts Else"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
+     "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ategiedachatdelectricite",
-     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "watch",
       "deal",
       "renewables"
      ],
-     "section": "supply",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alehybridedevoltaliaengu",
-     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
      "section": "projects",
      "sources": [
-      "Watts Else"
+      "Les Echos"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1199,168 +1806,278 @@
     "agenda",
     "post"
    ],
-   "headline": "Les prix de l'électricité impactent les aciéries italiennes",
-   "headline_en": "Italian steel mills affected by electricity prices",
+   "headline": "Nouvelles du jour sur l'énergie",
+   "headline_en": "Today's energy news",
    "stories": [
     {
-     "id": "desfinancementseuropeens",
-     "title": "Onduleurs – Restrictions des financements européens",
-     "link": "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
+     "id": "jkdnk2am5mdmjywdq3zkeoc5",
+     "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
+      "watch",
+      "gas",
       "renewables"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan",
-      "L'Écho du solaire"
+      "Bloomberg.com",
+      "TradingView",
+      "Seeking Alpha"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "TradingView",
+       "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORlQ3Z0owRlZveG5kX0ZSTEJ5aVJlQVhkVGJPM0paMW5KM3FRQUNsa1NWdm4tTXhQV2h0Um56NmtNRXNCTjJiT2htbmZlSzRFZXh1bWRscjVYeWtteTlVT05QeHlkc2lpbG5qdkFqRElKZjFXYVY2WXlneE5fZl9rUjFrb3pITXpFNFhfeDRBWHI3UElNdmVtZWxma2U2Z01NWlN4ODcwWG1VT2pxWkp2NGNhVXlrcHNIQ2w0WXBNMTJ6d1QwSnFfcUJzQm8xQWM5V2F2OHp2akJuZw?oc=5"
+      },
+      {
+       "source": "Seeking Alpha",
+       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPZUdXc1VYREtVMlVKTEZrenJiaGlqNVFESmtUc01vNHFiMXA5dzhoVk9OVnc3d3BuX1k5dDFPWEE4anFmZU4xamJLSHdNcEYzMV8zajV4VjI1SFlieWE3SXQ0Y2hseFY1X0pMRjN6OFpQbFI4dUpWbGRlRTNmeVlXOVUzLTBSbU5KUkYyZEJZdmJZWWZtVkhtMDZYMTdocC16aHFvOGE1TXF6U2JiVWlpWjFTSVBCTHAyUXVDNWxsSFZLV05wd3NvYUZ0WmJIYjhZNHc?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les financements européens sont restreints pour les projets utilisant certains onduleurs.",
-     "what_en": "EU funding is restricted for projects using certain inverters.",
+     "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
+     "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "haleursolaireestbienvenu",
-     "title": "Le plan d’action national pour la chaleur solaire est bienvenu",
-     "link": "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
+     "id": "lvxd3fsvwrdbjhksm9ruqoc5",
+     "title": "Major shipowners await safer conditions to transit Hormuz",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
      "tags": [
-      "fr",
-      "regulation",
+      "markets",
       "power",
-      "assoc",
-      "renewables"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
-     "section": "regulation",
+     "section": "markets",
      "sources": [
-      "Enerplan"
+      "montelnews"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "EnergyNow.com",
+       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPanFPeURLQld1VFAzdnR3RzdGZ0ZycncyM1M2NXVUc0x5OUkyUThaRkFfb2E5THhOSWgxSjFFSjUydUFFVTJRbXVzR0swMjI1OHU1cHh6VzVRN296T2dIRjUxN2ctN1hnR3VvQy1wMjQ1aW9McDhWeFoyNEpwRHVXV1ktTnBWVFByc2RfNHhEaUlRTjlNUDV5VXBUeW0wdHF5Z3cwTUNtdFdWeUw5?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La filière solaire salue le plan d'action national pour la chaleur solaire.",
-     "what_en": "The solar industry welcomes the national action plan for solar heat.",
+     "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
+     "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "enouvelable205048873php4",
-     "title": "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-     "link": "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
+     "id": "zlvfpkcmljbhzkagxwzleoc5",
+     "title": "Wave of Qatari LNG contract terminations “unlikely”",
+     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
+     "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "hsbs0wzwjeb0wxquhfx0uoc5",
+     "title": "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "gas",
+      "assoc",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
+     "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fusionnucleaire48884php4",
+     "title": "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
+     "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
      "tags": [
       "fr",
       "power",
+      "deal",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
+     "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembre2026n26nc00238et26",
+     "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+     "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "build",
       "renewables",
-      "regulation",
-      "assoc"
+      "watch"
      ],
      "section": "regulation",
      "sources": [
-      "Actu-Environnement",
-      "négaWatt",
-      "négaWatt"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'association négaWatt présente son nouveau scénario énergétique, publié tous les cinq ans.",
-     "what_en": "The négaWatt association presents its new energy scenario, published every five years.",
+     "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
+     "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npourvaloriserlesurpluss",
-     "title": "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-     "link": "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
+     "id": "enewableh2getseuapproval",
+     "title": "Dutch €300m state aid scheme for renewable H2 gets EU approval",
+     "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
      "tags": [
-      "fr",
-      "power",
       "regulation",
-      "support",
+      "gas",
+      "assoc",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Hydrogen Europe",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
+     "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "withfivehydrogenprojects",
+     "title": "Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site",
+     "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "pv magazine",
+      "ChemEngOnline",
+      "Energy Digital"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
+     "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kdhdgn2cljvutdjr3j1tgoc5",
+     "title": "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "supply",
+     "section": "deals",
      "sources": [
-      "Watts Else"
+      "energynews.pro"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Elmy propose aux installateurs une offre d'agrégation pour valoriser le surplus des installations solaires.",
-     "what_en": "Elmy offers installers an aggregation service to sell the surplus of solar installations.",
+     "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
+     "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ategiedachatdelectricite",
-     "title": "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-     "link": "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
+     "id": "faeehzuu1izvzcmhfnsuuoc5",
+     "title": "MaxSolar signe avec InCommodities un PPA solaire-batterie dans le nord de l'Allemagne",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
+     "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein).",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nrxbyyjdhd2foru84ouvzoc5",
+     "title": "« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "watch",
       "deal",
       "renewables"
      ],
-     "section": "supply",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Faradae associe batteries, pilotage et stratégie d'achat d'électricité pour ses clients.",
-     "what_en": "Faradae combines batteries, control and a power-buying strategy for its clients.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "alehybridedevoltaliaengu",
-     "title": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-     "link": "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
      "section": "projects",
      "sources": [
-      "Watts Else"
+      "Les Echos"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane.",
-     "what_en": "Entech will build the 135 MWh battery of Voltalia's hybrid plant in French Guiana.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ecbatterieestpasseede47a",
-     "title": "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-     "link": "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La part des projets photovoltaïques résidentiels avec batterie est passée de 47 % à 56,5 % depuis janvier.",
-     "what_en": "The share of residential solar projects with a battery rose from 47% to 56.5% since January.",
+     "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
+     "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1369,10 +2086,10 @@
   }
  },
  "figure": {
-  "value": "−9,6 %",
+  "value": "−6,2 %",
   "dir": "dn",
-  "text": "Gaz TTF recule de 9,6 % en une semaine, à 83,82 €/MWh.",
-  "text_en": "TTF gas falls 9.6 % in a week, to 83.82 €/MWh.",
+  "text": "Gaz TTF recule de 6,2 % en une semaine, à 83,00 €/MWh.",
+  "text_en": "TTF gas falls 6.2 % in a week, to 83.00 €/MWh.",
   "src": "ICE Endex",
   "page": "markets/fuels"
  },
@@ -1397,8 +2114,19 @@
   }
  ],
  "pinned": null,
- "brief": "Le spot français remonte à 251 €/MWh pour ce mercredi, en hausse de 9 % sur la veille, et reste au-dessus de l'Allemagne, à 238 €/MWh. Cette hausse ne vient pas du gaz : le TTF a cédé 2 % à la clôture d'hier, à 84 €/MWh, et près de 10 % en une semaine. Le nucléaire disponible remonte, à environ 48,5 GW d'après les arrêts déclarés, mais il reste 5 GW sous la prévision de l'exploitant. Les prévisions de vent se sont encore dégradées : il tomberait à environ 30 % de la normale du 4 au 6 décembre, puis resterait faible jusqu'au 10, avec des températures légèrement sous les normales. À la clôture d'hier, le contrat janvier cotait 215 €/MWh et le Cal 27 restait stable à 117 €/MWh.",
- "brief_en": "The French spot rises again to 251 €/MWh for this Wednesday, up 9% on the day before, and stays above Germany, at 238 €/MWh. The rise does not come from gas: TTF lost 2% at yesterday's close, to 84 €/MWh, and nearly 10% in a week. Available nuclear is recovering, to about 48.5 GW according to the declared outages, but it stays 5 GW below the operator's forecast. The wind forecasts have worsened again: wind would fall to about 30% of normal from 4 to 6 December, then stay weak until the 10th, with temperatures slightly below normal. At yesterday's close, January traded at 215 €/MWh and Cal 27 held steady at 117 €/MWh.",
- "brief_links": [],
+ "brief": "Le spot français atteint 397 €/MWh pour ce vendredi (+8 %), son plus haut de l'année, au lendemain du précédent record (368 €/MWh, avec un quart d'heure à 865 €/MWh). La cause reste la même : le vent est presque absent en France comme dans le nord de l'Europe. L'Allemagne recule à 491 €/MWh et les Pays-Bas à 476 €/MWh, et la France reste moins chère que ses voisins du nord. Le pic de jeudi soir vient du couplage avec l'Allemagne. De 18 h 45 à 20 h, la France a pris le prix allemand et belge, de 865 à 650 €/MWh, alors qu'elle restait entre 230 et 470 €/MWh hors de la pointe. À 18 h 45, la consommation atteignait 68 GW et les filières pilotables tournaient à leur maximum : 46,5 GW de nucléaire, 15,9 GW d'hydraulique, 7,6 GW de gaz, pour 1,6 GW d'éolien. Les exportations sont tombées de 9 GW à 5,8 GW. Les lignes vers l'Allemagne n'étaient plus saturées et les deux prix se sont rejoints. Le même couplage revient ce vendredi, à 8 h (693 €/MWh) et en soirée. Aucun article n'explique encore ce mécanisme : Montel et Bloomberg attribuent la hausse européenne au vent absent et au froid. Le gaz a effacé sa hausse de la veille : à la clôture d'hier, le TTF a cédé 6 %, à 83 €/MWh, avec davantage de cargaisons de GNL orientées vers l'Europe. Le contrat janvier a suivi, à 215 €/MWh (−6 %), et le Cal 27 recule à 121 €/MWh. La pression reste du côté du vent : il tomberait à environ 12 % de la normale samedi. Le froid s'installerait ensuite à partir du 7 décembre, avec des températures plus de 3 °C sous les normales le 8. Le nucléaire disponible, à environ 49,7 GW d'après les arrêts déclarés, reste près de 5 GW sous la prévision de l'exploitant.",
+ "brief_en": "The French spot reaches 397 €/MWh for this Friday (+8%), its highest of the year, the day after the previous record (368 €/MWh, with one quarter-hour at 865 €/MWh). The cause is unchanged: wind is almost absent in France as in northern Europe. Germany eases to 491 €/MWh and the Netherlands to 476 €/MWh, and France stays cheaper than its northern neighbours. Thursday evening's peak comes from coupling with Germany. From 18:45 to 20:00, France took the German and Belgian price, from 865 to 650 €/MWh, while it stayed between 230 and 470 €/MWh outside the peak. At 18:45, load reached 68 GW and dispatchable sources ran at their maximum: 46.5 GW of nuclear, 15.9 GW of hydro, 7.6 GW of gas, with 1.6 GW of wind. Exports fell from 9 GW to 5.8 GW. The lines to Germany were no longer congested and the two prices met. The same coupling returns this Friday, at 08:00 (693 €/MWh) and in the evening. No article explains this mechanism yet: Montel and Bloomberg put the European rise down to absent wind and the cold. Gas gave back the previous day's rise: at yesterday's close, TTF lost 6% to 83 €/MWh, with more LNG cargoes heading for Europe. January followed, at 215 €/MWh (−6%), and Cal 27 eased to 121 €/MWh. The pressure stays on the wind side: it would fall to about 12% of normal on Saturday. The cold would then settle in from 7 December, with temperatures more than 3°C below normal on the 8th. Available nuclear, at about 49.7 GW according to the declared outages, stays nearly 5 GW below the operator's forecast.",
+ "brief_links": [
+  {
+   "title": "Water deficits, cold snap to keep Europe’s power prices firm",
+   "source": "montelnews",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNGs0OF9mTWNTQzdUa1dvYUFZNG9NUE5pTXJ5bmJIY0t4YmQxdjYyMkZCY1o4Nk5RNmVOOUJCWmJBVng1NTRGMXlrMTdoODlhMmZwNEtJTmpCQ3M4ZDNpOXJ6SEs2a1k5ekg4RVkyTU9JYzI2VHpoYTBsMmNSYUh4bEJPNVJaQkNJeXRQT2Zad3pJNFZfQTVnZ2pFSW1DcXM?oc=5"
+  },
+  {
+   "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+   "source": "Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5"
+  }
+ ],
  "brief_auto": "claude"
 }

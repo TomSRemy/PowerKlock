@@ -1,113 +1,131 @@
 {
- "updated": "2026-12-02T15:40:58+00:00",
+ "updated": "2026-12-04T19:41:07+00:00",
  "outlets": [
   {
-   "outlet": "Africa Sustainability Matters",
-   "site": "africasustainabilitymatters.com",
+   "outlet": "21News",
+   "site": "21news.be",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Algerie360",
-   "site": "algerie360.com",
+   "outlet": "agra.fr",
+   "site": "agra.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Andlil",
-   "site": "andlil.com",
+   "outlet": "BigGo Finance",
+   "site": "finance.biggo.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "cfo.economictimes.indiatimes.com",
-   "site": "cfo.economictimes.indiatimes.com",
+   "outlet": "Corse Matin",
+   "site": "corsematin.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Conflits : Revue de Géopolitique",
-   "site": "revueconflits.com",
+   "outlet": "DCmag",
+   "site": "dcmag.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Dakar92",
-   "site": "dakar92.com",
+   "outlet": "DW.com",
+   "site": "dw.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Echo des Tribunes",
-   "site": "echo-des-tribunes.com",
+   "outlet": "Earth.com",
+   "site": "earth.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Economie Matin",
-   "site": "economiematin.fr",
+   "outlet": "Energy",
+   "site": "energy.ec.europa.eu",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "EXPRO Consulting",
-   "site": "expro.com.ua",
+   "outlet": "EU Today",
+   "site": "eutoday.net",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
+   "outlet": "IntelliNews",
+   "site": "intellinews.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "H2 Mobile",
-   "site": "h2-mobile.fr",
+   "outlet": "L'Agefi",
+   "site": "agefi.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Offshore Magazine",
-   "site": "offshore-mag.com",
+   "outlet": "La Crème Du Gaming",
+   "site": "lacremedugaming.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Paperjam.lu",
-   "site": "delano.lu",
+   "outlet": "La Presse de Tunisie",
+   "site": "lapresse.tn",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Public Sénat",
-   "site": "publicsenat.fr",
+   "outlet": "Le marin",
+   "site": "lemarin.ouest-france.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "Medialot",
+   "site": "medialot.fr",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The Jerusalem Post",
-   "site": "jpost.com",
+   "outlet": "METissue",
+   "site": "metissue.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The New Indian Express",
-   "site": "newindianexpress.com",
+   "outlet": "Natural Gas Intelligence",
+   "site": "naturalgasintel.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
   },
   {
-   "outlet": "ToutMontbeliard.com",
-   "site": "toutmontbeliard.com",
+   "outlet": "Power Technology",
+   "site": "power-technology.com",
    "n": 1,
-   "first_seen": "2026-12-02"
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Que Choisir",
+   "site": "quechoisir.org",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The National",
+   "site": "thenationalnews.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
   }
  ]
 }

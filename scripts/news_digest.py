@@ -111,6 +111,97 @@ def similar(a, b):
     return len(w(a) & w(b)) >= 2
 
 
+# « already in an earlier edition »: stricter than similar(), which kept today's articles out of the letter when they
+# only shared the sector's words with an earlier one (4 Dec. 2026: a Nobian solar PPA for a hydrogen site paired with a
+# hydrogen pipeline contract, an Arkolia €150m financing with a CRE cut of €4m on RTE's budget, a MaxSolar PPA in
+# Germany with Germany's solar output). Labelled pairs: tests/test_news_repeats.py.
+FUNC = set("""les des une pour sur avec son ses aux par dans est sont qui que quoi comment pourquoi plus moins entre après avant
+ vers chez sous dont tout tous toute toutes cette ces leur leurs nos vos notre votre elle ils elles pas mais encore très fait
+ sans the and for with from that this its are was has have will into over after than more how why what who not but amid says
+ without below above under five cinq three trois two deux key clé""".split())
+GENERIC = COMMON | set("""hydrogen hydrogène green vert verte solar solaire photovoltaïque photovoltaic ppa contract contrat wind éolien
+ éolienne eolien offshore onshore gas gaz power prix budget production projet project financement financing funding fund
+ million milliard billion euro eur mwh twh gwh battery batterie bess storage stockage nucléaire nuclear renouvelable renewable
+ transition énergétique electric électrique data center centre plant site parc farm pipeline signe sign signed win launch lance
+ lancé accord deal agreement record high plan first premier première scale centrale pilot ground break global oil pétrole supply
+ approvisionnement sécurité security loi law commission finance tarif achat stock winter hiver appel offre tender auction
+ capacity capacité fossile fossil temps réel risque guerre war mer sea baisse hausse rise fall asset actif acquisition présente
+ present résidentiel residential ministre minister gouvernement government état state président company group groupe entreprise
+ marchés markets janvier février mars avril mai juin juillet août septembre octobre novembre décembre january february march april
+ june july august september october november december an ans year years jour day mois month semaine week dix ten cent lng gnl
+ target objectif guarantee garantie origin origine biomethane biométhane national nationale network brent crude brut dollar
+ industry industrie trend tendance chaleur heat appelle call""".split())
+# places name a region, not an event: « détroit d'Ormuz » or « Allemagne » in two titles is two stories
+PLACES = set("""france allemagne germany german europe européen européenne espagne spain spanish italie italy royaume uni britain
+ british pologne poland belgique belgium suisse switzerland portugal pays bas netherlands dutch chine china chinese inde india
+ iran hormuz ormuz détroit strait golfe gulf moyen orient middle east russie russia ukraine états unis canada japon japan
+ australie australia texas californie california paris bruxelles brussels russe russian nord north sud south ouest west
+ world monde""".split())
+
+
+def _stem(x):
+    """the word without its plural: « réacteurs » and « réacteur », « contrats » and « contrat » are one word"""
+    return x[:-1] if len(x) > 4 and x[-1] in "sx" else x
+
+
+_STOP = {_stem(w) for w in FUNC | GENERIC | PLACES}   # compared with the words without their plural; years are not names either
+
+
+def _words(t):
+    """(word, is_name) in order: a name is written with a capital inside the title (« Macron », « négaWatt »), in
+    capitals (« RTE », « IPVF ») or mixes letters and digits (« PPE3 », « S10 »; « S06 » is read as « S6 »)"""
+    raw = re.findall(r"[A-Za-z0-9À-ÿ]+", re.sub(r"\b([A-Za-z])0+(\d)", r"\1\2", t))
+    out = []
+    for k, w in enumerate(raw):
+        name = (len(w) > 1 and w.isupper()) or any(c.isupper() for c in w[1:]) or (k > 0 and w[0].isupper()) \
+            or (re.search(r"\d", w) and re.search(r"[A-Za-zÀ-ÿ]", w))
+        out.append((_stem(w.lower()), bool(name)))
+    return out
+
+
+def _chargrams(t):
+    """character 4–5-grams of each word, as sklearn's TfidfVectorizer(analyzer="char_wb") makes them (no sklearn here:
+    the Site tests run without it)"""
+    g = {}
+    for w in re.sub(r"\s+", " ", t.lower()).split():
+        w = " " + w + " "
+        for n in (4, 5):
+            for o in range(max(1, len(w) - n + 1)):
+                g[w[o:o + n]] = g.get(w[o:o + n], 0) + 1
+            if len(w) <= n:
+                break                                   # a short word counts once, as in sklearn
+    return g
+
+
+def chargram_cos(a, b):
+    """the cosine of similar(): tf-idf of the 4–5-grams over the two titles (smooth idf), as sklearn computes it"""
+    ga, gb = _chargrams(a), _chargrams(b)
+    idf = lambda k: 1.0 if (k in ga and k in gb) else 1.0 + math.log(1.5)   # noqa: E731
+    va = {k: v * idf(k) for k, v in ga.items()}
+    vb = {k: v * idf(k) for k, v in gb.items()}
+    na, nb = math.sqrt(sum(v * v for v in va.values())), math.sqrt(sum(v * v for v in vb.values()))
+    return sum(v * vb[k] for k, v in va.items() if k in vb) / (na * nb) if na and nb else 0.0
+
+
+def same_story(a, b):
+    """two titles telling the same story, for an article already given in an earlier edition: close wording (4–5-gram
+    cosine ≥ 0.5), or two distinctive words in common, one of them a name or a code (« PPE3 » and « Neutre »,
+    « Macron » and « réacteurs », « RTE » and « consommation »). Not distinctive: the sector's words (solar, PPA,
+    hydrogen, contract, budget, financing…), places, months, and the words of one name (« Siemens Gamesa »,
+    « EEX Customer Information » count once when they follow each other in both titles)."""
+    if chargram_cos(a, b) >= 0.5:
+        return True
+    keep = lambda ws: [(k, w, n) for k, (w, n) in enumerate(ws) if (len(w) > 2 or n and re.search(r"\d", w)) and w not in _STOP
+                                and not re.fullmatch(r"(19|20)\d\d", w)]   # noqa: E731
+    wa, wb = keep(_words(a)), keep(_words(b))
+    common = {w for _, w, _ in wa} & {w for _, w, _ in wb}
+    if len(common) < 2 or not any(n and w in common for _, w, n in wa + wb):
+        return False
+    # shared words written one right after the other in both titles are one name: count the groups
+    pairs = lambda ws: {(w, v) for k, w, _ in ws for j, v, _ in ws if j == k + 1 and w in common and v in common}   # noqa: E731
+    return len(common) - len(pairs(wa) & pairs(wb)) >= 2
+
+
 def sid(i):
     return re.sub(r"[^a-z0-9]", "", i["link"].lower())[-24:]
 

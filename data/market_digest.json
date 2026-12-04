@@ -1,51 +1,51 @@
 {
- "updated": "2026-12-02T06:32:06+00:00",
- "asof": "2026-12-02",
+ "updated": "2026-12-04T16:32:08+00:00",
+ "asof": "2026-12-04",
  "notes": 6,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français s'améliore, ce qui compense partiellement l'irrégularité de la production éolienne. Les prix de l'électricité en France sont sous pression en raison de la demande accrue due aux températures plus froides. La consommation d'électricité en France devrait augmenter de 26% d'ici 2050.",
-   "text_en": "French nuclear power plant availability is improving, which partially compensates for the irregularity of wind power production. French electricity prices are under pressure due to increased demand from colder temperatures. France's electricity consumption is expected to increase by 26% by 2050.",
+   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49457,37 MW, et les prix de l'électricité ont augmenté. La consommation d'électricité devrait atteindre 810 TWh en 2050.",
+   "text_en": "French nuclear power plant availability has improved to 49457.37 MW, and electricity prices have increased. Electricity consumption is expected to reach 810 TWh by 2050.",
    "tone": "up"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les tensions au Moyen-Orient, notamment les attaques contre les installations pétrolières saoudiennes, font craindre une perturbation de l'approvisionnement en pétrole. Cela pourrait entraîner une hausse des prix du pétrole.",
-   "text_en": "Tensions in the Middle East, particularly attacks on Saudi oil facilities, are raising concerns about potential disruptions to oil supplies, which could lead to higher oil prices.",
+   "text": "Les tensions au Moyen-Orient ont augmenté, avec des attaques contre des pétroliers et des installations pétrolières, ce qui pousse les prix du pétrole à la hausse.",
+   "text_en": "Tensions in the Middle East have increased, with attacks on oil tankers and oil facilities, driving up oil prices.",
    "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "La production de gaz norvégienne est en hausse, ce qui pourrait contribuer à réduire les prix du gaz en Europe. Cependant, les perturbations des exportations de GNL du Golfe persique pourraient limiter cet effet.",
-   "text_en": "Norwegian gas production is increasing, which could help reduce European gas prices. However, disruptions to Gulf LNG exports could limit this effect.",
-   "tone": "flat"
+   "text": "Les exportations de gaz norvégien ont été limitées en raison d'opérations de maintenance et d'arrêts, ce qui a soutenu les prix du gaz.",
+   "text_en": "Norwegian gas exports have been limited due to maintenance and outages, supporting gas prices.",
+   "tone": "up"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "Les prix du pétrole devraient augmenter en raison des tensions au Moyen-Orient",
-   "text_en": "Oil prices are expected to rise due to Middle East tensions"
+   "text": "Les prix du pétrole devraient continuer à augmenter en raison des tensions au Moyen-Orient.",
+   "text_en": "Oil prices are expected to continue rising due to Middle East tensions."
   },
   "gas": {
-   "tone": "flat",
-   "text": "Les prix du gaz devraient rester stables en raison de l'augmentation de la production norvégienne",
-   "text_en": "Gas prices are expected to remain stable due to increased Norwegian production"
+   "tone": "up",
+   "text": "Les prix du gaz devraient rester élevés en raison de la demande accrue et des limitations d'approvisionnement.",
+   "text_en": "Gas prices are expected to remain high due to increased demand and supply limitations."
   },
   "power": {
-   "tone": "up",
-   "text": "Les prix de l'électricité devraient augmenter en raison de la demande accrue due aux températures plus froides",
-   "text_en": "Electricity prices are expected to rise due to increased demand from colder temperatures"
+   "tone": "flat",
+   "text": "Les prix de l'électricité devraient rester stables, avec une demande et une offre en équilibre.",
+   "text_en": "Electricity prices are expected to remain stable, with balanced demand and supply."
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone devraient rester stables en raison de la faible volatilité des prix",
-   "text_en": "Carbon prices are expected to remain stable due to low price volatility"
+   "text": "Les prix du carbone devraient rester stables, avec une demande et une offre en équilibre.",
+   "text_en": "Carbon prices are expected to remain stable, with balanced demand and supply."
   }
  }
 }

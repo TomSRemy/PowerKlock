@@ -50,9 +50,21 @@ check('gap over the tolerance flagged', r['differ'] == len(pts) and r['agree'] =
 # ── M0 (data/cre_m0.json): PowerKlock's estimate against the CRE's published values, last 12 months ──
 # Current gaps: base 0.07 mean / 0.34 max, wind 0.08 / 0.45, solar 0.19 / 1.17 €/MWh. The limits leave room
 # for normal revisions and catch a broken method (clock-change days, a unit, a missing month: several €).
+# A month is listed apart only for a documented publication gap, only while its estimate misses days, and only until its
+# deadline: once the day is published again the month is compared as usual, after the deadline the test fails (a decision
+# is due). Shown on every run.
+import calendar
+from datetime import date as _date
+M0_APART = {('base', '2026-11'): ('2027-01-31', 'France, 21 Nov 2026: never published by ENTSO-E ("No matching data found", asked again on '
+                                  '4 Dec 2026, data/history/diag_prices.json) nor by Energy-Charts; estimate on 29 days of 30')}
 d = json.load(open(os.path.join(ROOT, 'data', 'cre_m0.json')))
 for kind, key, lim_mean, lim_max in (('monthly', 'base', 0.15, 0.6), ('wind', 'wind', 0.2, 0.8), ('solar', 'solar', 0.4, 1.5)):
     ms = sorted(m for m in d['official'][kind] if m in d['estimate'] and d['estimate'][m].get(key) is not None)[-12:]
+    for m in list(ms):
+        ap, n = M0_APART.get((key, m)), d['estimate'][m].get('days')
+        if ap and _date.today().isoformat() <= ap[0] and n is not None and n < calendar.monthrange(int(m[:4]), int(m[5:]))[1]:
+            ms.remove(m)
+            print(f'note M0 {key} {m} listed apart until {ap[0]}: {ap[1]}')
     gaps = [abs(d['estimate'][m][key] - d['official'][kind][m]) for m in ms]
     check(f'M0 {key}: estimate vs CRE, 12 months (mean ≤ {lim_mean}, max ≤ {lim_max} €/MWh)',
           len(gaps) >= 10 and statistics.mean(gaps) <= lim_mean and max(gaps) <= lim_max,
@@ -73,6 +85,20 @@ for f in fp:
     if vals and z.get('avg') is not None and abs(sum(vals) / len(vals) - z['avg']) > 0.6:
         bad.append((f, z['avg'], round(sum(vals) / len(vals), 2)))
 check('FR daily average = mean of its slots (30 last days, clock-change days apart)', not bad, bad[:3])
+
+# ── no stored day holds the next day's prices (21 Nov 2026: France and six zones not yet published, the reader
+# kept 22 Nov; scripts/heal_price_gaps.py asks such days again, or removes them) ──
+fp = sorted(f for f in os.listdir(os.path.join(ROOT, 'data', 'history', 'daily')) if f.endswith('.json'))[-366:]
+def _qh(z):
+    h = z.get('hourly') if isinstance(z, dict) else None
+    return h if h and len({v for v in h if v is not None}) > 4 else None
+copies, nxt = [], {}
+for f in reversed(fp):
+    zs = json.load(open(os.path.join(ROOT, 'data', 'history', 'daily', f))).get('zones') or {}
+    cur = {z: _qh(v) for z, v in zs.items()}
+    copies += [f'{f[:10]} {z}' for z, h in cur.items() if h and h == nxt.get(z)]
+    nxt = cur
+check('no day holds the next day’s prices (365 days, every zone)', not copies, copies[:8])
 
 # ── holes check (scripts/check_data_gaps.py): runs on the repository data, every issue well formed, ids unique ──
 import check_data_gaps as G
@@ -103,6 +129,31 @@ for _txt, _want in [('<p>Prices ROSE, rising and Higher</p><p>tightening</p>', 3
     check(f'commentary tone {_txt!r}', tone_score(_txt) == _want, tone_score(_txt))
 check('commentary tone: scores and date only, no text', insights_tone({'gas': '<p>higher</p>', 'power': ''}, '2026-11-20') == {'gas': 1, 'date': '2026-11-20'})
 check('commentary tone: nothing read, nothing written', insights_tone({}, '2026-11-20') is None)
+
+# ── the morning brief's price events (scripts/brief_events.py): peak coupling and year-long reference points ──
+import brief_events as BE
+def _snap(fr, de, be):
+    return {'zones': {'FR': {'avg': None, 'hourly': fr}, 'DE_LU': {'hourly': de}, 'BE': {'hourly': be}}}
+# France 100 all day but 800 from 18:00 to 19:00, at the German and Belgian price; Germany 300 the rest of the day
+_fr = [800.0 if 72 <= i < 76 else 100.0 for i in range(96)]
+_de = [800.0 if 72 <= i < 76 else 300.0 for i in range(96)]
+_s = BE.day_stats('2026-12-03', _snap(_fr, _de, list(_de)))
+_c = _s['coupling']
+check('brief events: France taking the German peak is a peak coupling',
+      _c and _c['rest_gap'] == 200 and _c['rest_fr'] == 100 and [(e['from'], e['to'], e['with'], e['max']) for e in _c['episodes']]
+      == [('18:00', '19:00', ['BE', 'DE_LU'], 800.0)], _c)
+check('brief events: max quarter-hour, its time, count above 500, widest German gap',
+      (_s['max'], _s['max_t'], _s['n500'], _s['de_gap']) == (800.0, '18:00', 4, {'gap': 200.0, 't': '00:00'}), _s)
+check('brief events: Germany under 100 €/MWh dearer the rest of the day, no peak coupling',
+      BE.day_stats('2026-12-03', _snap(_fr, [800.0 if 72 <= i < 76 else 150.0 for i in range(96)], list(_fr)))['coupling'] is None)
+check('brief events: same price off-peak only, no peak coupling',
+      BE.day_stats('2026-12-03', _snap(_fr, [100.0 if i < 4 else 900.0 for i in range(96)], [0.0] * 96))['coupling'] is None)
+_old = [dict(_s, d='2026-01-10', max=900.0, max_t='19:00', n500=2),
+        dict(_s, d='2026-06-01', max=500.0, max_t='08:00', n500=0, coupling=None)]
+_ref = BE.references(dict(_s, d='2026-12-03'), _old)
+check('brief events: rank in the year and the last dearer day', _ref[0].endswith('rank 2 of 3 in 2026 · dearest since 2026-01-10 (900 at 19:00)'), _ref)
+check('brief events: last day with as many quarter-hours above 500', 'none' not in _ref[1] and 'never' in _ref[1], _ref)
+check('brief events: last peak coupling of similar size', '2026-01-10: 18:00–19:00' in _ref[3], _ref)
 
 print('FAILED' if fails else 'PASSED', f'({len(fails)} failed)')
 sys.exit(1 if fails else 0)

@@ -23,7 +23,7 @@ import requests
 
 OUT = Path("data/news.json")
 PER_SOURCE = 15
-MAX_ITEMS = 450   # about 50 outlets and 60 press searches: 300 pushed out articles only a few days old
+MAX_ITEMS = 700   # about 50 outlets and 100 press searches; 450 pushed out articles chosen for the newsletter between two runs (the owner, 3 Dec. 2026); older ones stay in the archive (news.article)
 UA = {"User-Agent": "Mozilla/5.0 (PowerKlock news fetcher; +https://github.com/TomSRemy/PowerKlock)"}
 
 CONFIG = Path("config/news_sources.json")
@@ -32,8 +32,10 @@ PER_SEARCH = 8
 DILA_JORF = "https://echanges.dila.gouv.fr/OPENDATA/JORF/"
 EU_SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
 # energy texts in the Journal officiel (title or ministry) and in EUR-Lex (English title)
-JO_KEEP = re.compile(r"électricit|énergie|énergétique|\bCRE\b|commission de régulation|gaz naturel|biométhane|nucléaire|renouvelable|photovolta|éolien|hydroélectri|stockage d'énergie|réseau public de (transport|distribution)|tarif d'achat|complément de rémunération|capacité|hydrogène|carburant|chaleur renouvelable", re.I)
-JO_SKIP = re.compile(r"index nationaux du bâtiment|indice des prix|nomination|délégation de signature|avis de vacance|liste des emplois|tableau d'avancement|admission à la retraite|concours", re.I)
+JO_KEEP = re.compile(r"électricit|énergie|énergétique|\bCRE\b|commission de régulation|gaz naturel|biométhane|nucléaire|renouvelable|photovolta|éolien|hydroélectri|stockage d'énergie|réseau public de (transport|distribution)|tarif d'achat|complément de rémunération|capacité|hydrogène|carburant|chaleur renouvelable|appel d.offres portant sur la réalisation et l.exploitation|dialogue concurrentiel|soutien à la production", re.I)
+# health texts that say « nucléaire » (the owner, 4 Dec. 2026: a decree on nuclear medicine pharmacies reached the newsletter)
+JO_SKIP = re.compile(r"index nationaux du bâtiment|indice des prix|nomination|délégation de signature|avis de vacance|liste des emplois|tableau d'avancement|admission à la retraite|concours|"
+                     r"médecine nucléaire|radiopharm|pharmacie|imagerie médicale|radiothérapie|dispositifs? médica|établissements? de santé", re.I)
 EU_KEEP = r"electricit|energy|natural gas|gas (market|storage|supply)|renewable|hydrogen (?!peroxide)|nuclear|ACER|emission allowance|emissions trading|allowances surrendered|greenhouse gas|fuels"
 
 
@@ -72,7 +74,7 @@ KEYWORDS = {
 
     "gas": r"\b(gas|gaz|lng|gnl|ttf|pipeline|gazoduc|regasification|regazéification|storage level|stockages? de gaz|nbp|peg|grtgaz|terega|biométhane|biomethane)\b",
     "carbon": r"\b(carbon|co2|ets|eua|emission|decarboni[sz]|net[- ]zero|climate)\b",
-    "regulation": r"\b(regulat\w*|réglement\w*|directive|commission de régulation|commission européenne|european commission|acer|cre|network code|code de réseau|tarifs? réglementés?|trve|tarif d.achat|tarif d.utilisation|loi|décret|decree|arrêté|consultation publique|public consultation|ministère de l.(énergie|économie)|auction design|appel d'offres|tender|ppe\d?|arenh|vnu|turpe|accise|capacity mechanism|mécanisme de capacité|cfd|complément de rémunération|remit|ofgem|bundesnetzagentur)\b",
+    "regulation": r"\b(regulat\w*|réglement\w*|directive|commission de régulation|commission européenne|european commission|acer|cre|network code|code de réseau|tarifs? réglementés?|trve|tarif d.achat|tarif d.utilisation|loi|décret|decree|arrêté|consultation publique|public consultation|ministère de l.(énergie|économie)|auction design|appel d.offres|dialogue concurrentiel|tender|ppe\d?|arenh|vnu|turpe|accise|capacity mechanism|mécanisme de capacité|cfd|complément de rémunération|remit|ofgem|bundesnetzagentur)\b",
     "markets": r"\b(wholesale|prix de gros|marché de gros|trading|futures|forward|spot|day-ahead|intraday|ppas?|power purchase|prix (de l.électricité|du gaz|négatifs?)|negative prices?|power prices?|gas prices?|eex|epex|ttf|peg|cal(endar)? 2\d|baseload)\b",
     # reference reports: periodic studies, barometers, observatories, outlooks, residual mix
     # a published report, not any article with « report » in it (« -report » wire titles, « reported »): a report noun with
@@ -95,6 +97,164 @@ COUNTRIES = {
     "NL": r"\b(netherlands|dutch|pays-bas|néerlandais\w*|tennet)\b",
     "EU": r"\b(eu|europe\w*|européen\w*|brussels|bruxelles|acer|entso-e|commission)\b",
 }
+# countries_strict: the countries an article is ABOUT, from its own words (title + extract), never from the outlet's
+# language or tags (a French outlet's article on a Chinese factory is not French). The News page's strict country
+# filter reads it; « countries » above stays as it was (looser: the impact score and the archive use it).
+# Tiers, per country:
+# - STRONG: a name only that country's market uses (regulators, grid operators, laws, plants, regions, ministers), in
+#   English and French; acronyms in capitals only (« CRE », not « cre »);
+# - WEAK: a name also used abroad (EDF, Engie, Paris, EPR, London, National Grid): counts only when the text names no
+#   other country (« EDF » alone: the French group; « EDF's Hinkley Point C »: the UK);
+# - FRENCH DOMESTIC: a French text on the State, Parliament, local councils, a tender or a household's bill that names
+#   no other country is about France (« Électricité : les offres à prix dynamiques obligatoires dès 2028 »);
+# - PUBLISHER: a French or EU public body (or national trade body) publishing its own texts (CRE, Journal officiel, RTE,
+#   the ministry, SER, ACER, EUR-Lex): about its own country even when the title does not name it. A press outlet never counts.
+# EU: European institutions and EU-wide rules or benchmarks (Commission, Parliament, Council, ACER, ENTSO-E, ETS, CBAM,
+# TTF…) and « Europe »/« European » as a region: they concern every member state, and the filter can add them to each country.
+CS_STRONG = {
+    "FR": (r"\b(france|french|fran[cç]ais\w*|hexagon\w*|outre-mer|overseas territor\w*|zones? non interconnect[ée]es|"
+           r"m[ée]tropolitaine?s?|en m[ée]tropole|corse|corsica|guadeloupe|martinique|guyane|french guiana|la r[ée]union|r[ée]union island|"
+           r"guyanais\w*|smic|appels? d.offres? neutre|ao neutre|\w+-sur-(seine|loire|marne|rh[ôo]ne|sa[ôo]ne)|futurs [ée]nerg[ée]tiques|mayotte|nouvelle-cal[ée]donie|new caledonia|polyn[ée]sie|saint-pierre-et-miquelon|"
+           r"enedis|natran|grtgaz|t[ée]r[ée]ga|storengy|grdf|elengy|ademe|caisse des d[ée]p[ôo]ts|banque des territoires|"
+           r"compagnie nationale du rh[ôo]ne|orano|framatome|irsn|cig[ée]o|"
+           r"commission de r[ée]gulation de l.[ée]nergie|m[ée]diateur national de l.[ée]nergie|"
+           r"arenh|versement nucl[ée]aire universel|trve|tarifs? r[ée]glement[ée]s?( de vente)?|tarif bleu|"
+           r"heures? creuses|heures? pleines|jours? rouges?|option tempo|offre tempo|tempo (rouge|blanc|bleu)|"
+           r"ppe ?[1-3]|programmation pluriannuelle de l.[ée]nergie|cspe|accises? sur l.[ée]lectricit[ée]|ticfe|turpe|atrd|atrt|"
+           r"certificats? d.[ée]conomies? d.[ée]nergie|maprim[ée]r[ée]nov|ch[eè]que [ée]nergie|bouclier tarifaire|prix rep[eè]re|"
+           r"agrivolta[iï]sme|loi aper|loi climat|loi (de )?(finances|souverainet[ée])|projet de loi de finances|"
+           r"minist[eè]re de la transition|minist[eè]re de l.(industrie|[ée]nergie|[ée]conomie)|minist[eè]re charg[ée] de l.[ée]nergie|"
+           r"ministre (d[ée]l[ée]gu[ée]e? )?(de|à|charg[ée]e? de) l.(industrie|[ée]nergie|[ée]conomie)|ministre de la transition|"
+           r"matignon|[ée]lys[ée]e|bercy|commission mixte paritaire|passoires? thermiques?|assembl[ée]e nationale|conseil d.[ée]tat|conseil constitutionnel|"
+           r"cour des comptes(?! europ)|journal officiel(?! de l.union| of the eu)|l[ée]gifrance|"
+           r"macron|lecornu|bayrou|barnier|pannier-runacher|lescure|ferracci|rassemblement national|"
+           r"flamanville|penly|gravelines|tricastin|fessenheim|chinon|paluel|cattenom|bugey|blayais|golfech|civaux|"
+           r"belleville-sur-loire|dampierre|saint-laurent-des-eaux|nogent-sur-seine|cruas|saint-alban|chooz|cordemais|"
+           r"saint-avold|gardanne|fos-sur-mer|marseille[- ]fos|montoir|saint-nazaire|saint-brieuc|f[ée]camp|courseulles|"
+           r"yeu-noirmoutier|dieppe-le tr[ée]port|ol[ée]ron|centre manche|golfe du lion|eolmed|provence grand large|"
+           r"dunkerque|dunkirk|le havre|la hague|epr ?2|"
+           r"auvergne|rh[ôo]ne-alpes|bourgogne|franche-comt[ée]|(?<!grande-)bretagne|brittany|normandie|normandy|occitanie|nouvelle-aquitaine|"
+           r"hauts-de-france|[iî]le-de-france|pays de la loire|provence|paca|centre-val de loire|grand est|"
+           r"lyon|marseille|toulouse|bordeaux|nantes|strasbourg|grenoble|montpellier|rennes|"
+           r"charente\w*|creuse|gironde|vend[ée]e|bouches-du-rh[ôo]ne|haute-savoie|is[eè]re|vosges|moselle|loire-atlantique|maine-et-loire|"
+           r"ille-et-vilaine|c[ôo]tes-d.armor|finist[eè]re|morbihan|manche|calvados|seine-maritime|pas-de-calais|aisne|"
+           r"seine-et-marne|yvelines|essonne|hauts-de-seine|seine-saint-denis|val-de-marne|val-d.oise|eure-et-loir|loir-et-cher|"
+           r"indre-et-loire|deux-s[eè]vres|haute-vienne|corr[eè]ze|dordogne|lot-et-garonne|pyr[ée]n[ée]es-\w+|haute-garonne|"
+           r"tarn-et-garonne|aveyron|loz[eè]re|ard[eè]che|dr[ôo]me|vaucluse|alpes-de-haute-provence|hautes-alpes|alpes-maritimes|"
+           r"h[ée]rault|pyr[ée]n[ée]es-orientales|puy-de-d[ôo]me|haute-loire|cantal|allier|ni[eè]vre|sa[ôo]ne-et-loire|c[ôo]te-d.or|"
+           r"haute-sa[ôo]ne|haute-marne|meurthe-et-moselle|meuse|bas-rhin|haut-rhin|ardennes|marne|seine-et-oise|loire-atlantique|"
+           r"n[ée]gawatt|amorce|cholet|rouen|caen|brest|lorient|dijon|metz|nancy|reims|amiens|clermont-ferrand|limoges|poitiers|"
+           r"orl[ée]ans|perpignan|toulon|avignon|n[îi]mes|saint-[ée]tienne|le mans|angers|la rochelle|pau|bayonne)\b",
+           r"\b(CRE|RTE(?! News| One| Player)|DGEC|EDF OA|ASNR?|NEBEF|PEG|SRD|VNU|AO ?PPE|ZNI|PLF ?20\d\d|PLFSS|ACC|DPE)\b|\b(fiches?|dispositif|programmes?|obligations?|primes?|march[ée]|les|des) CEE\b|(?<!\()(?<!groupe )\bPPE\b(?!\))"
+           r"|(?:tarifs?|contrats?|arr[êe]t[ée]s?|guichet)\W+(?:\w+\W+){0,3}«?\s?S ?(?:0?6|10|17|21)\b|\bS ?(?:0?6|10|17|21)\b(?=.{0,40}(?:tarif|contrat|arr[êe]t[ée]|guichet|photovolta))"),
+    "DE": (r"\b(germany|german\w*|allemagne|allemand\w*|deutschland|deutsche?n?(?! bank)|berlin|bundesnetzagentur|bnetza|"
+           r"bundestag|bundesrat|bundesregierung|bundeskartellamt|wirtschaftsministerium|habeck|katherina reiche|merz|scholz|"
+           r"ampel|l[äa]nder|bavaria|bayern|bavi[eè]re|baden-w[üu]rttemberg|north rhine|nordrhein|lower saxony|niedersachsen|basse-saxe|"
+           r"saxony|saxe|sachsen|schleswig-holstein|hamburg|hambourg|munich|m[üu]nchen|frankfurt|francfort|brandenburg|"
+           r"hesse|hessen|mecklenburg|rhineland|tennet (germany|deutschland|de)|50hertz|amprion|transnetbw|kwkg|enwg|"
+           r"kraftwerksstrategie|energiewende|bdew|smard|rwe|e\.on|enbw|uniper|leag|steag|sefe|"
+           r"trading hub europe|nord stream|brunsb[üu]ttel|wilhelmshaven|lubmin|neckarwestheim|emsland)\b",
+           r"\b(EEG|BNetzA|EON|EWE|BMWK|BMWE)\b"),
+    "BE": (r"\b(belgi\w*|belge\w*|engie electrabel|electrabel|doel|tihange|luminus|zeebrugge|princess elisabeth|princesse [ée]lisabeth|"
+           r"flanders|flandres?|vlaanderen|wallonia|wallonie|antwerp|anvers|ghent|de croo|de wever|bihet|"
+           r"fluvius|sibelga|cwape|brugel|febeg)\b",
+           r"\b(Elia|CREG|VREG|ORES|Gand)\b"),
+    "ES": (r"\b(spain|spanish|espagne|espagnol\w*|españa|iberia\w*|ib[ée]rique\w*|red el[ée]ctrica|redeia|cnmc|mibel|omie|miteco|"
+           r"iberdrola|endesa|naturgy|repsol|acciona|solaria|madrid|barcelona|barcelone|catalonia|catalogne|catalu[nñ]a|"
+           r"andalusia|andalousie|andaluc[ií]a|valencia|galicia|galice|extremadura|almaraz|cofrentes|"
+           r"vandell[oó]s|aagesen)\b",
+           r"\b(REE)\b"),
+    "IT": (r"\b(ital\w*|terna|arera|enel|edison|snam|a2a|saras|milan|milano|sicil\w*|sardinia|sardaigne|sardegna|meloni|"
+           r"pichetto|fer[ -]x|macse|conto energia|rimini|rome)\b",
+           r"\b(GME|PUN|MASE|Eni|ERG)\b"),
+    "NL": (r"\b(netherlands|dutch|pays-bas|n[ée]erlandais\w*|holland\w*|nederland\w*|tennet(?! (germany|deutschland|de)\b)|groningen|gasunie|"
+           r"eneco|essent|rotterdam|amsterdam|eemshaven|borssele|ijmuiden|hollandse kust|den helder|maasvlakte)\b",
+           r"\b(ACM|GTS)\b"),
+    "UK": (r"\b(united kingdom|grande-bretagne|britain|british|royaume-uni|britanni\w*|england|angleterre|scotland|scottish|[ée]cosse|[ée]cossais\w*|wales|welsh|"
+           r"pays de galles|northern ireland|ofgem|neso|elexon|desnz|miliband|starmer|rachel reeves|great british energy|gb energy|"
+           r"allocation round|clean power 2030|hinkley|sizewell|dogger bank|hornsea|crown estate|drax|centrica|scottishpower|"
+           r"ovo energy|octopus energy|teesside|uk ets|national wealth fund|livres? sterling)\b",
+           r"\b(UK|U\.K\.|GB|SSE|REMA|CfD AR\d|AR[5-9])\b|£ ?\d"),
+    "CH": (r"\b(switzerland|swiss|suisses?|schweiz\w*|helv[ée]ti\w*|swissgrid|elcom|alpiq|bkw|zurich|z[üu]rich|geneva|gen[eè]ve|"
+           r"g[öo]sgen|leibstadt|beznau)\b", None),
+    "EU": (r"\b(european union|union europ[ée]enne|european commission|commission europ[ée]enne|commission de l.ue|eu commission|"
+           r"european parliament|parlement europ[ée]en|meps|eurod[ée]put[ée]s?|council of the eu|conseil de l.ue|european council|"
+           r"conseil europ[ée]en|eu ministers|ministres europ[ée]ens|energy council|conseil [ée]nergie|"
+           r"acer|entso-?e|entso-?g|eu ets|ets ?2|cbam|m[ée]canisme d.ajustement carbone aux fronti[eè]res|"
+           r"carbon border adjustment|repowereu|fit for 55|green deal|pacte vert|clean industrial deal|affordable energy action plan|"
+           r"electricity market design|r[ée]forme du march[ée] (europ[ée]en )?de l.[ée]lectricit[ée]|network codes?|codes? de r[ée]seau|"
+           r"von der leyen|j[øo]rgensen|hoekstra|ribera|s[ée]journ[ée]|eurostat|eur-lex|eurelectric|"
+           r"european investment bank|banque europ[ée]enne d.investissement|innovation fund|fonds pour l.innovation|hydrogen bank|"
+           r"european court|cour de justice de l.union|cjeu|cjue|net-zero industry act|critical raw materials act|"
+           r"renewable energy directive|directive (europ[ée]enne )?(sur les )?[ée]nergies renouvelables|red ?iii|"
+           r"energy efficiency directive|epbd|taxonom\w*|state aid|aides? d.[ée]tat|market coupling|couplage des march[ée]s|"
+           r"single day-ahead coupling|sdac|sidc|ttf|gas storage targets?|eua|euas|march[ée] (europ[ée]en )?du carbone|r[ée]vision du march[ée] du carbone|bruxelles|brussels|europe|european|europ[ée]en\w*)\b",
+           r"\b(EU|UE|EC|REMIT|JOUE|NZIA|DG ENER|DG COMP)\b"),
+}
+CS_WEAK = {
+    "FR": r"\b(edf(?! (energy|renewables?|power solutions|luminus|en|re)\b)|engie(?! (electrabel|brasil|chile|north america|impact)\b)|"
+          r"totalenergies|bpifrance|paris(?![- ](agreement|accord|climate|club|saint|hilton|aligned|goals?|targets?|olymp\w*)\b)|s[ée]nat|epr)\b",
+    "UK": r"\b(london|londres|national grid)\b",
+    # « la Commission » / « the Commission » with a capital and no national body after it (« Commission de régulation »,
+    # « commission mixte paritaire », « Commission des finances »): the European Commission, in a text naming no country
+    "EU": r"(?-i:\bETS\b)|(?-i:\b(La|la|The|the) Commission\b)(?! (de|des|du|d.|mixte|juridique|nationale|r[ée]gionale|parlementaire|d[ée]partementale|locale|for|on|of)\b)",
+}
+# a French text on French public life (State, Parliament, local councils), or on a household's bill or a tender, that names
+# no other country: about France. Public life counts beside an EU cue (« le gouvernement transpose la directive »), the
+# bill and tenders only alone (« les prix du gaz européen » is the EU's)
+CS_FR_PUBLIC = re.compile(
+    r"\b(gouvernement|l.[ée]tat|[ée]lus|[ée]lections?|pr[ée]sidentielles?|municipales|d[ée]put[ée]s?|s[ée]nateurs?|parlementaires|"
+    r"amendements?|projet de loi|proposition de loi|d[ée]crets?|arr[êe]t[ée]s?|premi[eè]re? ministre|ministre|pr[ée]fets?|pr[ée]fecture|"
+    r"collectivit[ée]s?|communes?|mairies?|maires?|d[ée]partements?|intercommunalit[ée]s?|enqu[êe]te publique|consultation locale|d[ée]bat public|permis de construire|concertation)\b", re.I)
+CS_FR_HOME = re.compile(
+    r"\b(r[ée]gions?|factures?|fournisseurs? (d.[ée]lectricit[ée]|d.[ée]nergie|alternatifs?)|consommateurs|m[ée]nages|foyers|particuliers|"
+    r"prix (de l.[ée]lectricit[ée]|du gaz|de l.[ée]nergie|du kwh)|ce qui change (au|en|d[eè]s)|"
+    r"offres? (de march[ée]|de gaz|d.[ée]lectricit[ée]|à prix fixe|à prix dynamique)|prix (fixes?|dynamiques?)|appels? d.offres?|guichet|"
+    r"tarifs?|payer|obligation d.achat|compl[ée]ment de r[ée]mun[ée]ration|autoconsommation|raccordement|r[ée]sidentiel\w*|installateurs?|"
+    r"logements?|copropri[ée]t\w*|chaleur renouvelable|fonds chaleur|r[ée]novation [ée]nerg[ée]tique)\b", re.I)
+# places outside the countries above: a weak or domestic cue does not hold in a text about elsewhere
+CS_ELSEWHERE = re.compile(
+    r"\b(united states|u\.s\.|usa|america\w*|am[ée]ricain\w*|[ée]tats-unis|washington|texas|california|californie|new york|trump|biden|"
+    r"canad\w*|qu[ée]bec\w*|mexi\w*|brazil\w*|br[ée]sil\w*|chile\w*|chili\w*|argentin\w*|colombi\w*|peru|p[ée]rou|"
+    r"chin\w*|japan\w*|japon\w*|kore\w*|cor[ée]e\w*|india\w*|inde|indien\w*|pakistan\w*|bangladesh\w*|vietnam\w*|viet nam|indon[ée]si\w*|"
+    r"philippin\w*|malaysia\w*|malaisie|thai\w*|australi\w*|new zealand|nouvelle-z[ée]lande|"
+    r"saudi|saoudi\w*|arabie|russe\w*|moldav\w*|guin[ée]\w*|s[ée]n[ée]gal\w*|c[ôo]te d.ivoire|ivory coast|camero\w*|ghana\w*|emirat\w*|uae|qatar\w*|oman|kuwait|iran\w*|iraq\w*|irak\w*|isra[ëe]l\w*|egypt\w*|[ée]gypt\w*|morocc\w*|maroc\w*|"
+    r"alg[ée]ri\w*|tunisi\w*|niger\w*|kenya\w*|south africa|afrique du sud|turk\w*|turqu\w*|turc|t[üu]rkiye|"
+    r"russi\w*|ukrain\w*|norw\w*|norv[eè]g\w*|swed\w*|su[eè]de|su[ée]dois\w*|finland\w*|finlande|finnish|finlandais\w*|denmark|danish|danemark|danois\w*|"
+    r"ireland|irish|irlande|irlandais\w*|poland|polish|pologne|polonais\w*|czech|tch[eè]qu\w*|slovak\w*|hungar\w*|hongr\w*|"
+    r"romania\w*|roumani\w*|bulgari\w*|greece|greek|gr[eè]ce|grec\w*|portugal|portugu\w*|austria\w*|autrich\w*|"
+    r"croati\w*|serbi\w*|slov[ée]ni\w*|baltic|baltique|eston\w*|latvi\w*|lithuan\w*|kazakh\w*|uzbek\w*|azerba\w*|singapo\w*|taiwan\w*)\b", re.I)
+CS_PUBLISHER = {"FR": re.compile(r"^(CRE\b|Journal officiel|RTE( France)?$|SDES$|TotalEnergies Entreprises|Op[ée]ra [ÉE]nergie|Minist[eè]re |TED \(|Enedis|SER$|UFE$|AFIEG|UNIDEN|ANODE|FNCCR|"
+                                 r"Observ.ER|GIMELEC|France Hydrog[eè]ne|SFEN|Enerplan|[ÉE]nergie Partag[ée]e|n[ée]gaWatt|Amorce$)"),
+                "EU": re.compile(r"^(ACER|EUR-Lex|ENTSO|GIE$|European Commission|Commission europ)"),
+                "CH": re.compile(r"^ElCom"), "DE": re.compile(r"^SMARD")}
+_CS = {c: (re.compile(i, re.I), re.compile(s) if s else None) for c, (i, s) in CS_STRONG.items()}
+# a feed's footer names the outlet (« The post … appeared first on Hydrogen Europe »); a Danish developer is called
+# « European Energy »
+_CS_BOILER = re.compile(r"(the post .{0,300}? appeared first on .*$|\bEuropean Energy(?= [a-z]+s\b))", re.I)
+_CW = {c: re.compile(i, re.I) for c, i in CS_WEAK.items()}
+_FR_WORDS = re.compile(r"\b(?:(?:le|la|les|des|du|de|un|une|et|est|à|en|sur|pour|dans|avec|qui|aux|au|ce|cette|ces|votre|vos|nos|leur|sont|selon|d[èe]s|par)\b|[dlj][’'](?=\w))", re.I)
+
+
+def countries_strict(title, snippet="", source=""):
+    """the countries an article is about (title + extract; see CS_STRONG), in a fixed order, EU last"""
+    text = _CS_BOILER.sub('', f"{title or ''} · {snippet or ''}")
+    found = {c for c, (ci, cs) in _CS.items() if ci.search(text) or (cs and cs.search(text))}
+    found |= {c for c, rx in CS_PUBLISHER.items() if rx.search(source or "")}
+    if not found - {"EU"} and not CS_ELSEWHERE.search(text):
+        found |= {c for c, rx in _CW.items() if rx.search(text)}
+        if not found - {"EU"} and len(_FR_WORDS.findall(text)) >= 2 and (
+                CS_FR_PUBLIC.search(text) or ("EU" not in found and CS_FR_HOME.search(text))):
+            found.add("FR")
+    return [c for c in CS_STRONG if c in found]
+
+
+def merged_strict(recs):
+    """one story told by several outlets: the countries any of them names"""
+    got = {c for r in recs for c in r.get("countries_strict") or []}
+    return [c for c in CS_STRONG if c in got]
+
+
 # the subjects shown on the News page, most telling first (an article about a CfD tender is « Régulation » before « Électricité »)
 TOPIC_ORDER = ["regulation", "support", "renewables", "markets", "gas", "deal", "build", "geopolitics", "carbon", "power"]
 # how much a category moves prices or the renewable business; readers' votes add to it (data/news_prefs.json)
@@ -291,12 +451,13 @@ def group_major(out):
             primary["tags"] = list(dict.fromkeys(primary["tags"] + [t for r in others for t in r["tags"]]))
             primary["topics"] = sorted(set(primary.get("topics") or []) | {t for r in others for t in r.get("topics") or []}, key=TOPIC_ORDER.index)
             primary["countries"] = list(dict.fromkeys(primary["countries"] + [c for r in others for c in r["countries"]]))
+            primary["countries_strict"] = merged_strict([primary] + others)
             seen = {primary["link"]}
             os_ = []
             for r in others:
-                for o in [{"source": r["source"], "link": r["link"], "cls": r.get("cls", "")}] + list(r.get("other_sources") or []):
+                for o in [_other(r)] + list(r.get("other_sources") or []):
                     if o["link"] not in seen:
-                        seen.add(o["link"]); os_.append({"source": o["source"], "link": o["link"], "cls": o.get("cls", "")})
+                        seen.add(o["link"]); os_.append(o)
                 drop.add(id(r))
             primary["other_sources"] = list(primary.get("other_sources") or []) + [o for o in os_ if o["link"] not in {x["link"] for x in primary.get("other_sources") or []}]
             primary["impact"] = round(max(r["impact"] for r in week) + 0.9 * math.log2(1 + len(primary["other_sources"])), 2)
@@ -426,29 +587,136 @@ def read_feed(url, r):
         raise ValueError("the address gives a web page, not a feed (or a bot check for automated readers)")
 
 
+def _cre_cards(content):
+    """the cards of a CRE listing: link, title, labels and the dates printed under each (« Date du document »,
+    « Date de mise en ligne » or « Mis à jour »)"""
+    s = content.decode("utf-8", "ignore") if isinstance(content, bytes) else content
+    cards = []
+    for blk in s.split('data-document-url="')[1:]:
+        url = blk.split('"', 1)[0]
+        t = re.search(r"<h3[^>]*>\s*<a[^>]*>(.*?)</a>", blk, re.S)
+        if not t:
+            continue
+        times = {}
+        for label, when in re.findall(r"([^<>]{0,80})<time datetime=\"([^\"]+)\"", blk):
+            label = clean(label).lower()
+            key = "online" if "en ligne" in label else "updated" if "mis à jour" in label else "doc"
+            times.setdefault(key, parse_date(when))
+        cards.append({"title": clean(t.group(1), 220), "link": urljoin("https://www.cre.fr/", url),
+                      "labels": [clean(x) for x in re.findall(r'<span class="label[^"]*">([^<]*)</span>', blk)], "times": times})
+    return cards
+
+
+def _cre_date(times):
+    """the day a CRE document reached the site: its « mise en ligne », unless it is a document of long ago moved to the
+    new site (2024 reports put online again in Nov. 2026). A délibération goes online one to three weeks after its vote:
+    dated by its vote, the CRE's opinion on the PPE3 « neutre » tender (voted 5 Nov., online 16 Nov. 2026) came in
+    eleven days old, below the day's news"""
+    doc, online = times.get("doc"), times.get("online")
+    if online and (not doc or online - doc <= timedelta(days=31)):
+        return online
+    return doc or online
+
+
 def read_cre(content):
     """CRE news listing (no RSS): title, link and publication time of each card."""
-    s = content.decode("utf-8", "ignore")
-    out = []
-    for url, title, when in re.findall(r'data-document-url="([^"]+)".*?<h3[^>]*>\s*<a[^>]*>(.*?)</a>.*?<time datetime="([^"]+)"', s, re.S):
-        out.append({"title": clean(title, 220), "link": "https://www.cre.fr" + url if url.startswith("/") else url,
-                    "date": parse_date(when), "snippet": ""})
-    return out
+    return [{"title": c["title"], "link": c["link"], "date": _cre_date(c["times"]), "snippet": ""} for c in _cre_cards(content)]
 
 
 def read_cre_consultations(content):
-    """CRE consultations publiques listing (no RSS): title, link, status label and document date of each card."""
-    s = content.decode("utf-8", "ignore")
+    """CRE consultations publiques listing (no RSS): title, link, status label and publication time of each card."""
+    return [{"title": c["title"], "link": c["link"], "date": _cre_date(c["times"]), "snippet": clean((c["labels"] or [""])[0], 60)}
+            for c in _cre_cards(content)]
+
+
+# CRE tenders (« Appels d'offres »): one page per tender, which the CRE completes period after period (cahier des charges
+# and its changes, the notice in the EU Official Journal, questions and answers, results). The listing gives the day a
+# tender page was created and the day it was last changed; a page changed in the last days is opened (one or two pages a
+# day; robots.txt allows /documents/, the sorted or paged listing is not read: « Disallow: /*?tx_solr* ») and each dated
+# line of those days becomes an item. The owner expected the PPE3 « neutre » tender (1.5 GW, Nov. 2026) the day it came out
+CRE_TENDER_DAYS = 10
+_CRE_DMY = r"(\d{2})/(\d{2})/(\d{4})"
+_CRE_DATED = re.compile(r"^(?:MAJ\s+)?" + _CRE_DMY + r"(?:\s*\(maj\))?\s*[:\-–]?\s*(.*)$", re.I)   # « 24/09/2026 : Un cahier des charges modificatif… », « MAJ 02/12/2026 - »
+_CRE_PUBLISHED = re.compile(r"\b(?:publiée?s?|rendues? publiques?|mise? en ligne)\s+le\s+" + _CRE_DMY, re.I)   # « Avis … au JOUE, publié le 06/10/2026 »
+_CRE_NOT_NEWS = re.compile(r"page mise à jour|date limite|d.ici le|fixée? au|à compter du|date du document|date de mise en ligne", re.I)
+
+
+def _paris_noon(y, m, d):
+    from zoneinfo import ZoneInfo
+    return datetime(int(y), int(m), int(d), 12, tzinfo=ZoneInfo("Europe/Paris")).astimezone(timezone.utc)
+
+
+def cre_tender_updates(page, since):
+    """the dated lines of a CRE tender page from the day `since` on: {"YYYY-MM-DD": [what was published that day]}"""
+    s = page.decode("utf-8", "ignore") if isinstance(page, bytes) else page
+    a, b = s.find("<main"), s.find("</main>")
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", s[max(a, 0): b if b > a else len(s)], flags=re.S)
+    lines = [ln for ln in (clean(x) for x in re.split(r"<[^>]+>", body)) if ln]
+    found = {}
+    for i, ln in enumerate(lines):
+        if _CRE_NOT_NEWS.search(ln):
+            continue
+        day, text = None, ""
+        m = _CRE_DATED.match(ln)
+        if m:
+            day, text = (m.group(3), m.group(2), m.group(1)), m.group(4).strip(" -–:")
+            if len(text) < 12 and i + 1 < len(lines) and not re.match(_CRE_DMY, lines[i + 1]):
+                text = (text + " " + lines[i + 1]).strip(" -–:")      # the date on its own line, what changed on the next
+        elif _CRE_PUBLISHED.search(ln):
+            m = _CRE_PUBLISHED.search(ln)
+            day, text = (m.group(3), m.group(2), m.group(1)), ln
+        else:
+            m = re.search(r"délibération du " + FR_DATE, ln, re.I)     # the results: « délibération du 15 octobre 2026 relative à la … période »
+            if m and m.group(3):
+                day, text = (m.group(3), FR_MONTHS[m.group(2).lower()], m.group(1)), ln
+        if not day or not text:
+            continue
+        try:
+            when = _paris_noon(*day)
+        except ValueError:
+            continue
+        if when.date() >= since.date():
+            texts = found.setdefault(when.date().isoformat(), [])
+            if text not in texts:
+                texts.append(text)
+    return found
+
+
+def _tender_short(title):
+    """« Appel d'offres portant sur la réalisation et l'exploitation d'Installations de production d'électricité à partir de
+    l'énergie solaire … » → « Appel d'offres à partir de l'énergie solaire … »: the subject, without the words they all share"""
+    return re.sub(r"\s*portant sur la réalisation et l.exploitation d.[iI]nstallations de production (?:d.électricité\s*)?", " ", title).strip()
+
+
+def read_cre_tenders(content, fetch=None, now=None):
+    """CRE tenders listing (no RSS): each tender page on the day it was created, and what was added to a page changed in
+    the last days (its dated lines: cahier des charges, period opened, EU notice, questions and answers, results)"""
+    now = now or datetime.now(timezone.utc)
+    fetch = fetch or (lambda u: requests.get(u, headers=UA, timeout=25).content if robots_ok(u) else b"")
+    since = now - timedelta(days=CRE_TENDER_DAYS)
+    today = now.date().isoformat()
     out = []
-    for url, title, status, when in re.findall(
-            r'data-document-url="([^"]+)".*?<h3[^>]*>\s*<a[^>]*>(.*?)</a>.*?<span class="label[^"]*">([^<]*)</span>.*?<time datetime="([^"]+)"',
-            s, re.S):
-        out.append({"title": clean(title, 220), "link": "https://www.cre.fr" + url if url.startswith("/") else url,
-                    "date": parse_date(when), "snippet": clean(status, 60)})
+    for c in _cre_cards(content):
+        doc, upd = c["times"].get("doc") or c["times"].get("online"), c["times"].get("updated")
+        snippet = " · ".join(x for x in c["labels"] if x)
+        out.append({"title": c["title"], "link": c["link"], "date": doc or upd, "snippet": snippet})
+        # opened: changed in the last days, after the day it was created (offshore tenders only show « Mis à jour »)
+        if not (upd and since <= upd <= now + timedelta(hours=1) and (not doc or upd - doc > timedelta(hours=12))):
+            continue
+        try:
+            found = {k: v for k, v in cre_tender_updates(fetch(c["link"]), since).items() if k <= today}
+        except requests.RequestException:
+            found = {}
+        if not found and doc:      # changed, but nothing dated on the page: the tender, on the day of the change
+            out.append({"title": c["title"], "link": c["link"] + "#maj-" + upd.date().isoformat(), "date": upd, "snippet": snippet})
+        for day, texts in found.items():
+            when = upd if upd.date().isoformat() == day else _paris_noon(*day.split("-"))
+            out.append({"title": clean(_tender_short(c["title"]) + " : " + " ; ".join(texts), 220),
+                        "link": c["link"] + "#maj-" + day, "date": when, "snippet": clean(" ; ".join(texts) + " · " + snippet, 400)})
     return out
 
 
-READERS = {"cre": read_cre, "cre_consultations": read_cre_consultations}
+READERS = {"cre": read_cre, "cre_consultations": read_cre_consultations, "cre_tenders": read_cre_tenders}
 
 
 def gnews(q, lang="fr"):
@@ -531,6 +799,47 @@ SELECT DISTINCT ?celex ?date ?en ?fr WHERE {{
         items.append({"title": clean(title, 220), "link": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:" + celex,
                       "date": parse_date(b["date"]["value"] + "T12:00:00+00:00"), "snippet": "CELEX " + celex})
     return items
+
+
+# the State's support tenders as published in the EU Official Journal (TED, the EU public-procurement notices: free search
+# API, no key, reuse allowed): each period of a French tender (solar, onshore wind, « neutre », hydro, biomethane,
+# hydrogen, offshore) opens with a notice, the same day as the CRE page. The ministry's own press releases are not read:
+# presse.economie.gouv.fr forbids its feed (« Disallow: /feed/ ») and www.economie.gouv.fr answers scripts with a bot check
+TED_API = "https://api.ted.europa.eu/v3/notices/search"
+TED_BUYER = re.compile(r"minist|DGEC|énergie et du climat", re.I)        # the ministry in charge of energy, under its successive names
+TED_KEEP = re.compile(r"appel d.offres|\bAO\b|mise en concurrence|dialogue concurrentiel|soutien à la production", re.I)
+TED_SKIP = re.compile(r"assistance à maîtrise|maîtrise d.(?:œ|oe)uvre|accord-cadre|travaux|nettoyage|maintenance|logiciel|étude", re.I)
+
+
+def ted_title(title):
+    """« France – Énergie solaire – Appel d'offres portant sur … » → « Appel d'offres portant sur … » (country and CPV label off)"""
+    parts = re.split(r"\s+[–-]\s+", title or "", maxsplit=2)
+    return parts[2] if len(parts) == 3 and parts[0] == "France" else title or ""
+
+
+def ted_items(notices):
+    """TED search results → items: the French State's energy tenders only"""
+    items = []
+    for n in notices:
+        buyers = (n.get("buyer-name") or {}).get("fra") or sum((v for v in (n.get("buyer-name") or {}).values()), [])
+        title = ted_title(((n.get("notice-title") or {}).get("fra") or ""))
+        num = n.get("publication-number") or ""
+        if not (num and title and any(TED_BUYER.search(b) for b in buyers) and TED_KEEP.search(title)) or TED_SKIP.search(title):
+            continue
+        items.append({"title": clean(title, 220), "link": f"https://ted.europa.eu/fr/notice/-/detail/{num}",
+                      "date": parse_date((n.get("publication-date") or "")[:10] + "T09:00:00+01:00"),
+                      "snippet": " · ".join(x for x in (clean(buyers[0], 90) if buyers else "", "JOUE " + num) if x)})
+    return items
+
+
+def ted(days=10):
+    since = datetime.fromordinal(datetime.now(timezone.utc).date().toordinal() - days).strftime("%Y%m%d")
+    names = " OR ".join(f'buyer-name~"{b}"' for b in ("transition écologique", "transition énergétique", "chargé de l Energie", "énergie et du climat"))
+    q = {"query": f"buyer-country=FRA AND publication-date>={since} AND ({names})",
+         "fields": ["publication-number", "publication-date", "notice-title", "buyer-name", "notice-type"], "limit": 100}
+    r = requests.post(TED_API, json=q, headers=UA, timeout=60)
+    r.raise_for_status()
+    return ted_items(r.json().get("notices") or [])
 
 
 CONSULT = Path("data/consultations.json")
@@ -973,7 +1282,8 @@ PUBLISHERS = {"rte": ("RTE", "rte", rte_news, ["fr", "power", "markets"]), "eex"
               "aleasoft": ("AleaSoft", "aleasoft", aleasoft_news, ["power", "markets"], {"noai": True})}
 
 
-OFFICIAL = {"jorf": ("Journal officiel", jorf, ["fr", "regulation", "official"]), "eurlex": ("EUR-Lex", eurlex, ["regulation", "official"])}
+OFFICIAL = {"jorf": ("Journal officiel", jorf, ["fr", "regulation", "official"]), "eurlex": ("EUR-Lex", eurlex, ["regulation", "official"]),
+            "ted": ("TED (Union européenne)", ted, ["fr", "regulation", "official"])}
 
 
 _PREV_DATES = None
@@ -1017,8 +1327,12 @@ def add_items(out, items, src, now, limit, extra=None):
         countries = [c for c, rx in COUNTRIES.items() if re.search(rx, blob)]
         if "fr" in src.get("tags", []) and "FR" not in countries:
             countries.insert(0, "FR")
-        rec = {"source": it.get("domain") or src["name"], "cls": src.get("cls", "search"), "title": it["title"], "link": it["link"],
+        source = it.get("domain") or src["name"]
+        rec = {"source": source, "cls": src.get("cls", "search"), "title": it["title"], "link": it["link"],
                "snippet": it["snippet"], "date": it["date"].isoformat(timespec="seconds"), "tags": tags, "countries": countries,
+               # the countries the article is about, from its own words (the News page's strict country filter); a public
+               # body's own feed counts as its country, a press search's outlet never does
+               "countries_strict": countries_strict(it["title"], it["snippet"], "" if src.get("cls", "search") == "search" else source),
                # the article's own subjects, from its words only (not the outlet's), most telling first: the subject pills
                # and the sections of the News page
                "topics": sorted((t for t in found if t in TOPIC_ORDER), key=TOPIC_ORDER.index)}
@@ -1085,15 +1399,8 @@ def vetting_queue(kept, auto, owner, now):
     print(f"  vetting queue: {len(q)} unknown outlet(s) for the morning task")
 
 
-def vet_sources(out, cfg, verdicts=({}, {})):
-    """the press searches' outlets sorted (the owner, 28 Nov. 2026, config/news_sources.json › vetting): a blocked outlet
-    (off-topic, forum, social network) is never kept; every article gets a trust level, « official » (the official
-    texts), « press » (a configured feed or trusted press), « state » (a government or state outlet), « activist » (militant
-    or with a very marked political line), « commercial » (comparison sites, brokers, stock-market and data vendors),
-    « association » (associations, NGOs, think tanks and trade bodies) or « unverified » (anything else). All but press
-    and official show a badge; all but these and association are noai: never given to an AI step. An outlet the owner
-    sorted on the site takes the owner's level; one in no list takes the morning task's (data/news_vetting.json).
-    When a press outlet covers the same story it leads, and a paid lead gives way to a free press outlet."""
+def trust_levels(cfg, verdicts=({}, {})):
+    """the trust level of an outlet (see vet_sources) and the blocked outlets' pattern"""
     v = cfg.get("vetting") or {}
     rx = lambda key, extra=(): re.compile("|".join(list(v.get(key) or []) + list(extra)) or "$^", re.I)  # noqa: E731
     blocked, state, activist, commercial, assoc = rx("blocked"), rx("state"), rx("activist"), rx("commercial"), rx("association")
@@ -1119,28 +1426,56 @@ def vet_sources(out, cfg, verdicts=({}, {})):
         if o.get("cls") not in ("search", "", None) or trusted.search(src):
             return "press"
         return auto.get(src.strip().lower(), "unverified")
-    press = lambda o: level(o) in ("official", "press", "association")  # noqa: E731
+    return level, blocked
+
+
+AI_LEVELS = ("official", "press", "association")   # the only levels an AI step may read
+
+
+def vet_sources(out, cfg, verdicts=({}, {})):
+    """the press searches' outlets sorted (the owner, 28 Nov. 2026, config/news_sources.json › vetting): a blocked outlet
+    (off-topic, forum, social network) is never kept; every article gets a trust level, « official » (the official
+    texts), « press » (a configured feed or trusted press), « state » (a government or state outlet), « activist » (militant
+    or with a very marked political line), « commercial » (comparison sites, brokers, stock-market and data vendors),
+    « association » (associations, NGOs, think tanks and trade bodies) or « unverified » (anything else). All but press
+    and official show a badge; all but these and association are noai: never given to an AI step. An outlet the owner
+    sorted on the site takes the owner's level; one in no list takes the morning task's (data/news_vetting.json).
+    When a press outlet covers the same story it leads, and a paid lead gives way to a free press outlet."""
+    level, blocked = trust_levels(cfg, verdicts)
+    press = lambda o: level(o) in AI_LEVELS  # noqa: E731
     kept, dropped = [], 0
     for rec in out:
         others = [o for o in rec.get("other_sources") or [] if not blocked.search(o.get("source") or "")]
         if blocked.search(rec.get("source") or "") or not press(rec):
             lead = next((o for o in others if press(o)), None)
-            if lead:            # a press outlet of the same story leads; the title stays (it names the same event)
-                old = {"source": rec["source"], "link": rec["link"], "cls": rec.get("cls", "")}
+            if lead:            # a press outlet of the same story leads, with its own title and extract when it has them
+                old = _other(rec, level)
                 others = [o for o in others if o is not lead] + ([] if blocked.search(rec.get("source") or "") else [old])
-                rec = dict(rec, source=lead["source"], link=lead["link"], cls=lead.get("cls") or "search", site=lead.get("site") or "")
+                rec = dict(rec, source=lead["source"], link=lead["link"], cls=lead.get("cls") or "search", site=lead.get("site") or "",
+                           title=lead.get("title") or rec["title"], snippet=lead.get("snippet", ""), date=lead.get("date") or rec["date"])
+                if lead.get("noai"):
+                    rec["noai"] = True
+                else:
+                    rec.pop("noai", None)
             elif blocked.search(rec.get("source") or ""):
                 dropped += 1
                 continue
         if PAYWALL.search(rec["source"] + " " + rec["link"]):
             free = next((o for o in others if press(o) and not PAYWALL.search(o["source"] + " " + o["link"])), None)
             if free:
-                others = [o for o in others if o is not free] + [{"source": rec["source"], "link": rec["link"], "cls": rec.get("cls", "")}]
-                rec = dict(rec, source=free["source"], link=free["link"], cls=free.get("cls") or "search", site=free.get("site") or "")
+                others = [o for o in others if o is not free] + [_other(rec, level)]
+                rec = dict(rec, source=free["source"], link=free["link"], cls=free.get("cls") or "search", site=free.get("site") or "",
+                           title=free.get("title") or rec["title"], snippet=free.get("snippet") or rec.get("snippet") or "", date=free.get("date") or rec["date"])
+                if free.get("noai"):
+                    rec["noai"] = True
         rec["other_sources"] = others
         rec["trust"] = level(rec)
         if rec["trust"] in ("state", "activist", "commercial", "unverified"):
             rec["noai"] = True
+        if others:
+            rec["group_n"] = 1 + len(others)     # the articles of the story, the one shown first included
+        else:
+            rec.pop("group_n", None)
         kept.append(rec)
     VETTING["blocked"] = blocked
     n = __import__("collections").Counter(r["trust"] for r in kept)
@@ -1148,46 +1483,358 @@ def vet_sources(out, cfg, verdicts=({}, {})):
     return kept
 
 
-def cluster_stories(out, threshold=0.42):
-    """Group records that cover the same story across outlets (published within 72 h of each other): titles compared by
-    character 4–5-grams (TF-IDF cosine), which also pairs a French and an English title about the same event. The most
-    relevant record stays, the others go under other_sources, so one card shows "+N sources" instead of near-duplicates."""
+# Story groups (the owner, 4 Dec. 2026: « regroupe si l'article dit la même chose. Deux articles avec S21 par exemple
+# peuvent traiter des choses très différentes. Le meilleur article en vedette. »): articles are grouped only when they
+# report the same fact (one announcement, one decision, one price move, one deal), not when they share a subject or a word.
+# 1. candidate pairs: two outlets, published within 72 h, with close titles (4–5-gram cosine ≥ 0.25, dates left out) or a
+#    distinctive name, code or number in common (one written in few titles of the run: « EDF » alone ties nothing);
+# 2. the decision: the proxy's model reads date, outlet, title and extract of both and lists the pairs that report the
+#    same fact (batches of AI_BATCH pairs, at most MAX_AI_PAIRS a run, the closest first); a second, stricter reading
+#    checks the pairs it kept (the first alone merged two acquisitions, a vote and the law's signing). A pair needs both;
+#    published more than 30 h apart it also needs nearly the same words. The answers are cached in data/news_groups.json
+#    (keyed by the two links) so a pair is asked once. An article of an outlet an AI step may not read (noai, or a level
+#    other than official, press, association) is never sent: its pairs, the pairs over the limit and all pairs when the
+#    proxy fails follow the strict rule same_fact_rule(), not cached.
+#    The AI reading is OFF unless the job sets NEWS_GROUPS_AI=1: the proxy runs on Workers AI's free allocation (10,000
+#    neurons a day, shared with the newsletter, the digest and Ask), which a few hundred pairs used up on 4 Dec. 2026,
+#    and the model still kept a few pairs that were only the same subject (S21 and S06-S10, a vote and the law's
+#    signing). Without it, every pair follows the strict rule;
+# 3. a group joins two groups only when each article of one was judged the same fact as more than half of the other
+#    (A~B and B~C do not put C with A unless A~C too), never two articles of one outlet, all within 72 h;
+# 4. the article shown first is the best one: official, then press, then association, then the others; free before paid;
+#    a real extract; the first published; the most relevant. The others stay under other_sources with title, date and
+#    extract, and the lead gets group_n (the number of articles).
+GROUPS_CACHE = Path("data/news_groups.json")
+GROUP_HOURS = 72          # a group spans at most 72 h
+MAX_AI_PAIRS = 60         # pairs asked a run (about 15 runs a day); the rest wait for the next run, the rule meanwhile
+AI_BATCH = 30             # pairs per call: on longer lists the model got careless toward the end (4 Dec. 2026)
+TRUST_RANK = {"official": 3, "press": 2, "association": 1}
+GROUPS_PROXY = "https://powerklock-ai.tom-s-remy.workers.dev"   # the AI proxy of the newsletter (scripts/news_digest.py)
+GROUPS_ASK = """Tu tries les articles d'une veille énergie. Pour chaque paire [id, a, b], dis si les deux articles rapportent
+LE MÊME FAIT précis : la même annonce, la même décision, le même mouvement de prix du même jour, le même contrat, la même
+opération, le même rapport publié, éventuellement dans deux langues ou avec d'autres mots. C'est le même fait seulement si les
+acteurs principaux (entreprise, autorité, projet) ET l'événement sont les mêmes.
+Pas le même fait : deux articles qui partagent seulement un sujet, un pays ou un mot-clé ; deux acquisitions, deux financements
+ou deux contrats d'entreprises différentes ; une même entreprise qui annonce deux choses ; deux bilans de marché de deux jours
+différents. Exemple : deux articles sur le tarif S21, l'un sur sa révision et l'autre sur un recours en justice, sont deux
+faits différents. Dans le doute : différents.
+Réponds uniquement en JSON, sans texte autour : {"same": ["p1", "p7"]} avec les seuls identifiants des paires qui rapportent
+le même fait ({"same": []} si aucune)."""
+GROUPS_CHECK = """Tu vérifies des regroupements d'articles d'une veille énergie. Pour chaque paire [id, a, b], réponds « même
+fait » seulement si les deux articles racontent exactement le même événement : le même acteur fait la même chose (la même
+annonce, la même décision, le même accord, la même opération, le même chiffre publié, le même mouvement de prix le même
+jour), éventuellement dans deux langues. Un lecteur qui a lu l'un n'apprendrait rien de nouveau sur l'événement principal en
+lisant l'autre.
+Pas le même fait : deux décisions ou annonces différentes d'un même acteur (Macron annonce 8 EPR2 / Macron soutient les petits
+réacteurs) ; deux étapes d'un même dossier (le vote d'une assemblée puis la signature de la loi ; un projet puis la décision ;
+une annonce puis une réaction, un éloge ou une protestation à son sujet) ; deux projets, deux financements, deux textes ou
+deux accords différents ; deux pays différents ; un article général et un article précis.
+Réponds uniquement en JSON : {"same": ["p1", "p4"]} avec les seuls identifiants des paires qui racontent le même fait
+({"same": []} si aucune)."""
+
+
+def _fold(t):
     import unicodedata
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    from sklearn.metrics.pairwise import cosine_similarity
+    return unicodedata.normalize("NFKD", (t or "").lower()).encode("ascii", "ignore").decode()
+
+
+# dates in a title (« Point Marché Hebdo du 1 déc. 2026 », « Rapport de marché du 1 déc. 2026 ») tell nothing of the fact
+_MONTHS = r"(?:janv|janvier|f[ée]vr|f[ée]vrier|mars|avr|avril|mai|juin|juil|juillet|ao[uû]t|sept|septembre|oct|octobre|nov|novembre|d[ée]c|d[ée]cembre|" \
+          r"jan|january|feb|february|mar|march|apr|april|may|june?|july?|aug|august|sep|september|october|november|dec|december)"
+_DATE_RE = re.compile(r"\b(?:\d{1,2}(?:er|st|nd|rd|th)?\s+" + _MONTHS + r"\b\.?(?:\s+(?:19|20)\d\d)?|" + _MONTHS + r"\b\.?\s+\d{1,2}(?:,?\s+(?:19|20)\d\d)?|(?:19|20)\d\d)", re.I)
+# a market move (« Oil falls as… », « Le pétrole en baisse… »): such headlines come back every day in nearly the same words
+_MARKET = re.compile(r"\b(oil|crude|brent|wti|gas|ttf|lng|power|electricity|prices?|stocks?|p[ée]trole|baril|brut|gaz|gnl|prix|[ée]lectricit[ée]|cours|bourse)\b", re.I)
+_MOVE = re.compile(r"\b(rise[sn]?|rising|fall(s|en)?|jumps?|drops?|gains?|surges?|slips?|rebounds?|retreats?|extends?|edges?|climbs?|tumbles?|settles?|"
+                   r"soars?|sinks?|steady|hausse|baisse|recule|grimpe|chute|monte|bondit|repli|flamb\w*|d[ée]gringol\w*)\b|%", re.I)
+
+
+def _plain(t):
+    return re.sub(r"\s+", " ", _DATE_RE.sub(" ", t or "")).strip()
+
+
+def market_move(t):
+    return bool(_MARKET.search(t or "") and _MOVE.search(t or ""))
+
+
+def _title_vectors(titles):
+    """TF-IDF of the titles' character 4–5-grams over the run (sublinear tf, smooth idf, unit length), as sklearn's
+    TfidfVectorizer(analyzer="char_wb", ngram_range=(4, 5), sublinear_tf=True) makes them (no sklearn needed)"""
+    from news_digest import _chargrams
+    grams = [_chargrams(_fold(_plain(t))) for t in titles]
+    df = {}
+    for g in grams:
+        for k in g:
+            df[k] = df.get(k, 0) + 1
+    n, vecs = len(titles), []
+    for g in grams:
+        v = {k: (1 + math.log(c)) * (math.log((1 + n) / (1 + df[k])) + 1) for k, c in g.items()}
+        norm = math.sqrt(sum(x * x for x in v.values())) or 1.0
+        vecs.append({k: x / norm for k, x in v.items()})
+    return vecs
+
+
+def _cos(a, b):
+    if len(a) > len(b):
+        a, b = b, a
+    return sum(x * b[k] for k, x in a.items() if k in b)
+
+
+def _key_tokens(title):
+    """the title's names and codes (« Macron », « RTE », « S21 », « PPE3 ») and its numbers (« 900 »; a year is left
+    out): what can tie two titles about the same fact, read as news_digest.same_story reads them"""
+    from news_digest import _STOP, _words
+    out = set()
+    for w, name in _words(title):
+        if w in _STOP or re.fullmatch(r"(19|20)\d\d", w):
+            continue
+        if re.fullmatch(r"\d+", w):
+            if int(w) >= 10:
+                out.add(w)
+        elif name and (len(w) > 2 or re.search(r"\d", w)):
+            out.add(w)
+    return out
+
+
+# (not « one », « un », « first », « premier »: too common in other senses)
+_NUMWORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+             "third": 3, "fourth": 4, "fifth": 5, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "huit": 8, "dix": 10,
+             "deuxième": 2, "troisième": 3}
+
+
+def _numbers(t):
+    """the numbers a title gives (« Two tankers », « 3rd tanker », « 1,5 GW », « $754m »), years and dates left out"""
+    t = _plain(t).lower()
+    got = {re.sub(r"[,.]", "", n).lstrip("0") for n in re.findall(r"\d+(?:[.,]\d+)?", t)}
+    got |= {str(v) for w, v in _NUMWORDS.items() if re.search(r"\b" + w + r"\b", t)}
+    return {n for n in got if n}
+
+
+def same_fact_rule(ta, tb, cos=None, hours=0.0):
+    """the strict rule, for the articles no AI step may read and when the proxy fails: nearly the same words (cosine of
+    the titles' 4–5-grams, dates left out, ≥ 0.5), or the same story by news_digest.same_story with a number or code in
+    common and a second distinctive word (« S21 » alone, « EDF » alone, a place or the sector's words never suffice). A market move (« Oil
+    falls… ») comes back every day in the same words: only the same headline (≥ 0.7) within 24 h. More than 30 h apart
+    (a new tanker hit in Hormuz, « to file for bankruptcy » then « files for bankruptcy »): only the same headline (≥ 0.8).
+    A short title (« Energy security of supply », « maritime insurance Archives ») says too little: nearly the same words.
+    Two titles giving numbers with none in common (« Two oil tankers catch fire » two days before « Three oil tankers
+    catch fire ») tell two facts, unless the headline is the same; a number in one title only asks for close words."""
+    from news_digest import chargram_cos, same_story
+    cos = chargram_cos(_fold(_plain(ta)), _fold(_plain(tb))) if cos is None else cos
+    na, nb = _numbers(ta), _numbers(tb)
+    if na and nb and not na & nb and cos < 0.9:
+        return False
+    if bool(na) != bool(nb) and cos < 0.7:   # « Two oil tankers… » and « Oil tanker explodes… »: one count only
+        return False
+    if market_move(ta) or market_move(tb):
+        return cos >= 0.7 and hours <= 24
+    if hours > 30:
+        return cos >= 0.8
+    if min(len(_plain(ta).split()), len(_plain(tb).split())) < 5:
+        return cos >= 0.9
+    if cos >= 0.5:
+        return True
+    common = _key_tokens(ta) & _key_tokens(tb)
+    num = {w for w in common if re.search(r"\d", w)}
+    return bool(num) and same_story(ta, tb)     # same_story asks for a second distinctive word besides the number
+
+
+def best_article(recs, level):
+    """the article of a story shown first: trust (official, press, association, the others), free to read, with a real
+    extract, the first published, the most relevant"""
+    def key(r):
+        sn = len(r.get("snippet") or "")
+        return (TRUST_RANK.get(level(r), 0), not PAYWALL.search((r.get("source") or "") + " " + (r.get("link") or "")),
+                2 if sn >= 120 else 1 if sn >= 40 else 0, -datetime.fromisoformat(r["date"]).timestamp(), r.get("impact") or 0)
+    return max(recs, key=key)
+
+
+def _other(r, level=None):
+    """an article under other_sources: enough for the site to list it (title, outlet, link, date)"""
+    o = {"source": r["source"], "link": r["link"], "cls": r.get("cls", ""), "title": r.get("title") or "", "date": r.get("date") or ""}
+    if r.get("snippet"):
+        o["snippet"] = r["snippet"][:300]
+    if level:
+        o["trust"] = level(r)
+    if r.get("noai") or (level and level(r) not in AI_LEVELS):
+        o["noai"] = True
+    return o
+
+
+def _pair_key(a, b):
+    return "\n".join(sorted((a["link"], b["link"])))
+
+
+def ask_same_facts(recs, pairs, system=GROUPS_ASK):
+    """one call to the proxy: the pairs [(i, j)] of recs it says report the same fact (a set of (i, j)). Raises on any
+    failure, so the caller falls back to the rule. Never given a record an AI step may not read (the caller sorts them)."""
+    import urllib.request
+    ids = {}
+    for i, j in pairs:
+        for k in (i, j):
+            ids.setdefault(k, f"a{len(ids) + 1}")
+    arts = [{"id": ids[k], "date": recs[k]["date"][:10], "media": recs[k]["source"], "titre": recs[k]["title"],
+             "extrait": (recs[k].get("snippet") or "")[:160]} for k in ids]
+    pid = {f"p{n + 1}": p for n, p in enumerate(pairs)}
+    payload = {"articles": arts, "paires": [[q, ids[i], ids[j]] for q, (i, j) in pid.items()]}
+    msg = {"max_tokens": 600, "system": system, "messages": [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
+    req = urllib.request.Request(GROUPS_PROXY, data=json.dumps(msg).encode(), headers={"Content-Type": "application/json", "User-Agent": "PowerKlock-news-groups"})
+    r = json.load(urllib.request.urlopen(req, timeout=90))
+    parts = [b.get("text") for b in r.get("content", []) if b.get("type") == "text"]
+    ans = next((x for x in parts if isinstance(x, dict)), None)   # the proxy sometimes hands back the JSON already parsed
+    if ans is None:
+        m = re.search(r"\{.*\}", "".join(x for x in parts if isinstance(x, str)), re.S)
+        if not m:
+            raise ValueError("no JSON in the answer")
+        ans = json.loads(m.group(0))
+    same = ans.get("same")
+    if not isinstance(same, list):
+        raise ValueError("no « same » list in the answer")
+    return {pid[str(q)] for q in same if str(q) in pid}
+
+
+def ai_same_facts(recs, pairs, ask=ask_same_facts):
+    """{pair: "yes" | "no"} for the pairs the AI could judge (a failed batch leaves its pairs out): "yes" when
+    kept by the first reading AND by the check, "no" otherwise (the check also turned down true pairs: not a veto)"""
+    first, out = set(), {}
+    for k in range(0, len(pairs), AI_BATCH):
+        batch = pairs[k:k + AI_BATCH]
+        try:
+            yes = ask(recs, batch, GROUPS_ASK)
+        except Exception as e:
+            print(f"  story groups: AI reading failed ({str(e)[:100]})")
+            continue
+        out.update({p: "no" for p in batch if p not in yes})
+        first |= yes
+    first = sorted(first)
+    for k in range(0, len(first), AI_BATCH):
+        batch = first[k:k + AI_BATCH]
+        try:
+            yes = ask(recs, batch, GROUPS_CHECK)
+        except Exception as e:
+            print(f"  story groups: AI check failed ({str(e)[:100]})")
+            continue
+        out.update({p: "yes" if p in yes else "no" for p in batch})
+    return out
+
+
+def cluster_stories(out, level=None, use_ai=True, now=None, cache_path=GROUPS_CACHE):
+    """Group the records that report the same fact (see above). The best record stays, the others go under
+    other_sources, so one card shows "+N sources" instead of near-duplicates. use_ai: False for the rule alone (tests),
+    or a function standing for ask_same_facts."""
+    level = level or (lambda r: "press")
+    now = now or datetime.now(timezone.utc)
     if len(out) < 2:
         return out
-    norm = [unicodedata.normalize("NFKD", r["title"].lower()).encode("ascii", "ignore").decode() for r in out]
-    sim = cosine_similarity(TfidfVectorizer(analyzer="char_wb", ngram_range=(4, 5), sublinear_tf=True).fit_transform(norm))
-    dates = [datetime.fromisoformat(r["date"]) for r in out]
-    parent = list(range(len(out)))
-
-    def root(a):
-        while parent[a] != a:
-            parent[a] = parent[parent[a]]
-            a = parent[a]
-        return a
+    vecs = _title_vectors([r["title"] for r in out])
+    toks = [_key_tokens(r["title"]) for r in out]
+    df = {}
+    for t in toks:
+        for w in t:
+            df[w] = df.get(w, 0) + 1
+    rare = max(3, len(out) // 100)          # a name in more titles than this ties nothing by itself
+    dates = [datetime.fromisoformat(r["date"]).timestamp() for r in out]
+    readable = [not r.get("noai") and level(r) in AI_LEVELS for r in out]
+    cands = {}
     for a in range(len(out)):
         for b in range(a + 1, len(out)):
-            if sim[a, b] >= threshold and out[a]["source"] != out[b]["source"] and abs((dates[a] - dates[b]).total_seconds()) <= 72 * 3600:
-                parent[root(b)] = root(a)
-    groups = {}
-    for k in range(len(out)):
-        groups.setdefault(root(k), []).append(k)
-    groups = list(groups.values())
+            h = abs(dates[a] - dates[b]) / 3600
+            if out[a]["source"] == out[b]["source"] or h > GROUP_HOURS:
+                continue
+            shared = {w for w in toks[a] & toks[b] if df[w] <= rare}
+            c = _cos(vecs[a], vecs[b])
+            if c >= 0.25 or shared:
+                cands[(a, b)] = (c, c + 0.15 * len(shared), h)
+    # the decision for each candidate pair: True (same fact) or False, and the pairs surely different (veto): turned down
+    # by the AI's check, or a day or more apart with other words
+    try:
+        cache = json.loads(cache_path.read_text(encoding="utf-8")).get("pairs") or {}
+    except (OSError, ValueError, AttributeError):
+        cache = {}
+    decided, veto, to_ask = {}, set(), []
+
+    def rule(p):
+        c, _, h = cands[p]
+        ta, tb = out[p[0]]["title"], out[p[1]]["title"]
+        decided[p] = same_fact_rule(ta, tb, c, h)
+        if not decided[p] and h > 30 and (c < 0.7 or market_move(ta) or market_move(tb)):
+            veto.add(p)
+    for (a, b), (c, score, h) in cands.items():
+        k = _pair_key(out[a], out[b])
+        if not (readable[a] and readable[b]):
+            rule((a, b))
+        elif k in cache:
+            decided[(a, b)] = bool(cache[k].get("same"))
+            if cache[k].get("veto"):
+                veto.add((a, b))
+        else:
+            to_ask.append(((a, b), score))
+    to_ask.sort(key=lambda x: -x[1])
+    asked = [p for p, _ in to_ask[:MAX_AI_PAIRS]] if use_ai else []
+    judged = ai_same_facts(out, asked, use_ai if callable(use_ai) else ask_same_facts) if asked else {}
+    for p, said in judged.items():
+        c, _, h = cands[p]
+        move = market_move(out[p[0]]["title"]) or market_move(out[p[1]]["title"])
+        no = h > 30 and c < 0.7     # a day or more apart: a new step or a new move, unless the same words
+        # the same headline at two outlets is the same fact, whatever the model said (it missed « Grid bottlenecks push
+        # balancing costs to £740 million » twice), except a market move, told every day in the same words
+        same = (said == "yes" and not no) or (c >= 0.8 and h <= 30 and not move)
+        decided[p] = same
+        if no and not same:
+            veto.add(p)
+        cache[_pair_key(out[p[0]], out[p[1]])] = {"same": same, "veto": p in veto, "at": now.isoformat(timespec="seconds")}
+    for p, _ in to_ask:
+        if p not in decided:            # over the call's limit, or the proxy failed: the strict rule, not cached
+            rule(p)
+    if use_ai:
+        links = {r["link"] for r in out}
+        keep = {k: v for k, v in cache.items() if all(x in links for x in k.split("\n"))}
+        try:
+            cache_path.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "pairs": keep}, ensure_ascii=False, separators=(",", ":")))
+        except OSError:
+            pass
+    # groups: the surest pairs first; two groups join only when no pair across them is surely different, each article of
+    # one was judged the same fact as more than half the articles of the other (A and B the same, B and C the same: C
+    # joins A and B only if also judged the same as A; a group of three takes a fourth judged the same as two of them),
+    # no outlet comes twice and all stay within 72 h of each other
+    group = {k: [k] for k in range(len(out))}
+    of = list(range(len(out)))
+    for a, b in sorted((p for p, ok in decided.items() if ok), key=lambda p: -cands[p][1]):
+        ga, gb = of[a], of[b]
+        if ga == gb:
+            continue
+        A, B = group[ga], group[gb]
+        same = lambda x, y: decided.get((min(x, y), max(x, y)), False)  # noqa: E731
+        if any((min(x, y), max(x, y)) in veto for x in A for y in B):
+            continue
+        if any(2 * sum(same(x, y) for y in B) <= len(B) for x in A) or any(2 * sum(same(x, y) for x in A) <= len(A) for y in B):
+            continue
+        if {out[x]["source"] for x in A} & {out[y]["source"] for y in B}:
+            continue
+        if max(dates[x] for x in A + B) - min(dates[x] for x in A + B) > GROUP_HOURS * 3600:
+            continue
+        group[ga] = A + B
+        for y in B:
+            of[y] = ga
+        del group[gb]
     merged = []
-    for g in groups:
+    for g in sorted(group.values(), key=min):
         if len(g) == 1:
             merged.append(out[g[0]])
             continue
         recs = [out[k] for k in g]
-        primary = max(recs, key=lambda r: (r["impact"], r["date"]))
-        others = [r for r in recs if r is not primary]
+        primary = best_article(recs, level)
+        others = sorted((r for r in recs if r is not primary), key=lambda r: (-TRUST_RANK.get(level(r), 0), r["date"]))
         primary["tags"] = list(dict.fromkeys(primary["tags"] + [t for r in others for t in r["tags"]]))
         primary["countries"] = list(dict.fromkeys(primary["countries"] + [c for r in others for c in r["countries"]]))
-        primary["impact"] = round(primary["impact"] + 0.9 * math.log2(len(recs)), 2)   # covered by several outlets: the real story of the day (5 outlets: +2.1)
-        primary["other_sources"] = [{"source": r["source"], "link": r["link"], "cls": r.get("cls", "")} for r in others]
+        primary["countries_strict"] = merged_strict(recs)
+        topics = set(primary.get("topics") or []) | {t for r in others for t in r.get("topics") or []}
+        primary["topics"] = sorted(topics, key=lambda t: TOPIC_ORDER.index(t) if t in TOPIC_ORDER else len(TOPIC_ORDER))
+        primary["impact"] = round(max(r["impact"] for r in recs) + 0.9 * math.log2(len(recs)), 2)   # covered by several outlets: the real story of the day (5 outlets: +2.1)
+        primary["other_sources"] = [_other(r, level) for r in others]
         merged.append(primary)
+    n = [r for r in merged if r.get("other_sources")]
+    print(f"  story groups: {len(cands)} candidate pairs, {len(judged)} of {len(asked)} judged by the AI, "
+          f"{sum(decided.values())} judged the same fact; {len(n)} groups of {sum(1 + len(r['other_sources']) for r in n)} articles")
     return merged
 
 
@@ -1332,7 +1979,8 @@ def main():
         if {"official", "report"} & set(rec["tags"]):
             rec["theme"] = cons_theme(rec["title"])     # the same themes as the consultations (Official texts tab)
     verdicts = vetting_verdicts(os.environ.get("SUPABASE_DB_URL"))
-    out = vet_sources(group_major(cluster_stories(out)), cfg, verdicts)
+    ai = os.environ.get("NEWS_GROUPS_AI") == "1"      # off by default: see « Story groups »
+    out = vet_sources(group_major(cluster_stories(out, trust_levels(cfg, verdicts)[0], use_ai=ai, now=now)), cfg, verdicts)
     vetting_queue(out, verdicts[1], verdicts[0], now)
     free_coverage(out, now)
     out.sort(key=lambda i: i["date"], reverse=True)
@@ -1344,7 +1992,16 @@ def main():
     # the newest articles, but official texts and reports of the last 30 days always stay: with many outlets, a Journal
     # officiel text of a few days back would otherwise fall out of the file
     month = (now - timedelta(days=30)).isoformat(timespec="seconds")
-    keep = [r for r in out if r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))]
+    # and the articles the morning brief chose today (data/newsletter_brief.json): the edition is built from this file,
+    # so an article chosen at 05:50 must still be here at 06:00 (4 Dec. 2026: an OilPrice article without a date fell
+    # to the bottom, was cut by MAX_ITEMS and the newsletter lost it)
+    try:
+        nb = json.loads((OUT.parent / "newsletter_brief.json").read_text())
+        chosen = {a.get("link") for k in ("articles", "articles_week") for a in nb.get(k) or [] if isinstance(a, dict)}
+        chosen |= set(nb.get("links") or []) | set(nb.get("links_week") or [])
+    except (OSError, ValueError, AttributeError):
+        chosen = set()
+    keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or r["link"] in chosen]
     rest = [r for r in out if r not in keep][: max(0, MAX_ITEMS - len(keep))]
     items = sorted(keep + rest, key=lambda i: i["date"], reverse=True)
     OUT.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "items": items, "sources": status},

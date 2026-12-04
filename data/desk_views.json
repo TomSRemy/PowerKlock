@@ -1,7 +1,69 @@
 {
- "updated": "2026-12-02T06:31:53+00:00",
+ "updated": "2026-12-04T16:31:51+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
+  {
+   "desk": "ENGIE",
+   "date": "2026-12-03",
+   "link": null,
+   "title": "Energy Market News 03/12/2026: cold weather and lack of wind support electricity prices",
+   "headlines": [
+    {
+     "section": "Global context",
+     "headline": "Markets rebound"
+    },
+    {
+     "section": "Oil",
+     "headline": "Supply tensions surge once again"
+    },
+    {
+     "section": "Gas",
+     "headline": "Weather conditions are keeping the market under pressure"
+    }
+   ],
+   "lean": {
+    "oil": "up",
+    "gas": "up"
+   }
+  },
+  {
+   "desk": "TotalEnergies",
+   "date": "2026-12-01",
+   "link": "https://www.totalenergies.fr/fileadmin/Digital/Entreprises/Flash_info_hebdo/261201-flash-info-hebdo.pdf",
+   "title": "Point Marché Hebdo du 1 déc. 2026",
+   "headlines": [
+    {
+     "section": "Contexte",
+     "headline": "Les prix ont augmenté dans un contexte de baisse des températures, entraînant une hausse de la demande."
+    },
+    {
+     "section": "Pétrole",
+     "headline": "Le cours du pétrole Brent a progressé d’environ 7% sur la semaine glissante, passant de 89,37 $/b le 23 novembre à 95,66 $/b le 30 novembre, soutenue par les tensions La recrudescence des attaques contre des pétroliers p"
+    },
+    {
+     "section": "Carbone",
+     "headline": "Dans l’ensemble, le contrat de référence décembre 2026 a progressé de 4,1 % par rapport à la semaine Le secteur de l’énergie semble pour l’instant largement dissocié du marché du carbone."
+    },
+    {
+     "section": "Gaz",
+     "headline": "Le TTF Day-Ahead est passé de 85,63 €/MWh le 23 novembre à 85,85 €/MWh le 30 novembre, soit une légère hausse d’environ 0,26 % sur la semaine glissante."
+    },
+    {
+     "section": "Électricité",
+     "headline": "Le marché spot a connu une forte progression en milieu de semaine, avec un pic à près de 300 €/MWh vendredi 27 novembre, avant de se replier nettement durant le week-end."
+    },
+    {
+     "section": "Point focus",
+     "headline": "Le gestionnaire de réseau de transport français RTE a confirmé mercredi avoir relevé son estimation centrale de la consommation d'électricité du pays en 2050 à 810 TWh, soit une hausse de 26 % par rapport à sa projection"
+    }
+   ],
+   "lean": {
+    "oil": "up",
+    "co2": "up",
+    "gas": "up",
+    "power": "up"
+   }
+  },
   {
    "desk": "ElCom",
    "date": "2026-12-01",
@@ -57,68 +119,6 @@
     "gas": "down",
     "co2": "up",
     "oil": "flat"
-   }
-  },
-  {
-   "desk": "ENGIE",
-   "date": "2026-11-26",
-   "link": null,
-   "title": "Energy Market News 26/11/2026: weather and storage levels keep pressure on the gas markets",
-   "headlines": [
-    {
-     "section": "Global context",
-     "headline": "The drop in energy prices is boosting confidence in the United States"
-    },
-    {
-     "section": "Oil",
-     "headline": "Renewed geopolitical tensions halt the fall in prices"
-    },
-    {
-     "section": "Gas",
-     "headline": "Weather conditions and storage levels are keeping pressure on the markets"
-    }
-   ],
-   "lean": {
-    "oil": "down",
-    "gas": "up"
-   }
-  },
-  {
-   "desk": "TotalEnergies",
-   "date": "2026-11-24",
-   "link": "https://www.totalenergies.fr/fileadmin/Digital/Entreprises/Flash_info_hebdo/261124-flash-info-hebdo.pdf",
-   "title": "Point Marché Hebdo du 24 nov. 2026",
-   "headlines": [
-    {
-     "section": "Contexte",
-     "headline": "Le TTF a baissé en raison de prévisions météorologiques plus douces en Europe et la reprise des flux norvégiens."
-    },
-    {
-     "section": "Pétrole",
-     "headline": "Les cours du pétrole ont reculé sur la semaine, malgré le Brent maintien d’une prime de risque géopolitique au Moyen- Orient."
-    },
-    {
-     "section": "Carbone",
-     "headline": "Dans l’ensemble, le contrat de référence décembre 2026 a reculé de 7,1 % par rapport à la semaine précédente."
-    },
-    {
-     "section": "Gaz",
-     "headline": "Le TTF Day-Ahead est passé de 84,75 €/MWh le 17 novembre à 88,03 €/MWh le 24 novembre, soit une hausse d’environ 3,9 % sur la semaine glissante."
-    },
-    {
-     "section": "Électricité",
-     "headline": "Le Baseload Cal-27 français est passé de 113,43 €/MWh le 17 novembre à 114,60 €/MWh le 24 novembre, soit une hausse d’environ 1 % sur la semaine glissante."
-    },
-    {
-     "section": "Point focus",
-     "headline": "RTE prévoit de relever à 810 TWh sa prévision de consommation d’électricité en France à l’horizon 2050, soit 26% de plus que dans sa projection d’il y a cinq ans, ont indiqué deux sources à Montel."
-    }
-   ],
-   "lean": {
-    "oil": "flat",
-    "co2": "down",
-    "gas": "up",
-    "power": "up"
    }
   },
   {

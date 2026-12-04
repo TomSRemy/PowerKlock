@@ -175,8 +175,20 @@
 },
 "2026-12-02": {
 "oil": "up",
-"gas": "flat",
+"gas": "down",
+"power": "flat",
+"carbon": "flat"
+},
+"2026-12-03": {
+"oil": "up",
+"gas": "down",
 "power": "up",
+"carbon": "flat"
+},
+"2026-12-04": {
+"oil": "up",
+"gas": "up",
+"power": "flat",
 "carbon": "flat"
 }
 }

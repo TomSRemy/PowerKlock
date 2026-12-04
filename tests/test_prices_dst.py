@@ -79,3 +79,15 @@ assert all(abs(p['price'] - 100) < 1e-6 for p in pts), pts[:2]
 v = es._parse_prices_xml(xb, es._parse_dt('202110142200'), es._parse_dt('202110152200'))
 assert all(abs(x - 100) < 1e-6 for x in v), v[:2]
 print('ok BGN prices converted to euros by both readers')
+
+# 21 Nov 2026: France not yet published for the day, the next day already out. A request on the UTC day
+# (21 Nov 00:00 → 22 Nov 00:00 UTC) gets only the 22 Nov period, which touches it for one hour: no price
+# for 21 Nov, never the 22 Nov prices filed under 21 Nov. With both days published, 21 Nov is kept.
+nxt = doc('2026-11-21T23:00Z', '2026-11-22T23:00Z', 'PT15M', [90.0] * 96)
+assert fd.parse_prices(nxt, '202611210000', '202611220000') == [], 'next day filed under the day asked for'
+assert all(v is None for v in es._parse_prices_xml(nxt, es._parse_dt('202611210000'), es._parse_dt('202611220000'))), 'backfill reader: next day kept'
+both = nxt.replace('<TimeSeries>', '<TimeSeries><Period><timeInterval><start>2026-11-20T23:00Z</start><end>2026-11-21T23:00Z</end></timeInterval>'
+                   '<resolution>PT15M</resolution>' + ''.join(f'<Point><position>{i + 1}</position><price.amount>190</price.amount></Point>' for i in range(96))
+                   + '</Period></TimeSeries><TimeSeries>', 1)
+assert all(p['price'] == 190 for p in fd.parse_prices(both, '202611210000', '202611220000')), 'day asked for not kept'
+print('ok a day not yet published stays empty (the next day is not filed under it)')

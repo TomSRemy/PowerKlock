@@ -50,6 +50,31 @@ searches run and what they added to the text (or « rien de nouveau »).
 the actual availability; the site estimates it from the declared reactor outages). For those days write « environ X GW
 d'après les arrêts déclarés », never as an observed figure.
 
+## Price events: run the events script before writing (the owner, 4 Dec. 2026: « ce type d'événement est à identifier »)
+After the price update, run `python3 scripts/brief_events.py` (yesterday and today). It prints, from the site's files:
+the rank of the French daily average in its year, the dearest and cheapest quarter-hours with their time, the hours when
+France has the same price as a neighbour and the widest gaps, and at the dearest quarter-hour the French load, exports
+and output by source. Its last lines give the reference points over the whole history (since 2015): the rank of the
+dearest quarter-hour in its year and the last day with a dearer one, the last day with as many quarter-hours above
+500 €/MWh, and the last « peak coupling » of similar size. Use them for the « depuis » of the text (« le quart d'heure le
+plus cher depuis le 30 août 2022 »); before Oct. 2025 the files hold hourly prices, so say « prix horaire » for a date
+before then. `--year 2026` lists every day, the ten dearest quarter-hours and every peak coupling of the year.
+Read it before writing and tell the events it shows, with the mechanism the figures give:
+- a yearly high or low leads the text (see « Records first »);
+- a peak France takes from a neighbour: France has the same price as Germany or Belgium only in the hours of its peak
+  while it stays far cheaper the rest of the day, its exports and load at that time say why (3 Dec. 2026: 851 €/MWh at
+  19:00, the German price, with load at 68 GW, every French source at its ceiling and exports falling; the rest of the
+  day the links were full and France stayed near 400 €/MWh). Write « la France a pris le prix allemand » with the hours;
+  « les liaisons étaient saturées » only when the flows or the exports show it;
+- the opposite, France decoupled and far cheaper or dearer than all its neighbours, is an event too;
+- quarter-hours above 500 €/MWh or at zero and below: give their number and hours when they are unusual.
+- explain every event with articles, or say none does (the owner, 4 Dec. 2026: « il faut trouver des articles qui
+  expliquent ou au moins le dire »): look in `data/news.json` and on the web for articles on that event; put the ones
+  that explain it in `links` (« À lire ») and add their outlet or search to the watch when it was missing. When no
+  article explains the mechanism the figures show, write it in the text: « Aucun article n'explique encore ce mécanisme »,
+  with what the press says instead (4 Dec. 2026: Montel and Bloomberg gave wind and cold, not France taking the German
+  price). The explanation also goes on the site's copy (`daily`), as its own topic right after the record.
+
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks
 were in the Expert view, from the e-mailed market notes, but in none of the site's news). Search the web every morning:
@@ -175,6 +200,10 @@ Not the same text every day (the owner, 25 Nov. 2026):
   a quiet day can be 2 topics, a day with a CRE decision or a reversal starts with it.
 - Vary the angle: one day the curve, another the producers' capture price, the negative hours, a neighbour, the month
   ahead, a fuel, a regulation's effect on prices. Lead with the surprise of the day, not with the spot by habit.
+- Records first (the owner, 4 Dec. 2026: « rien sur le pic de prix d'hier, record sur l'année ? »): before writing, rank
+  today's spot and yesterday's among the year's daily averages (`data/history/summary_fr.json`) and look at the highest
+  quarter-hour of the day (`data/history/daily/<D>.json` › `hourly`); a yearly (or multi-year) high or low, for the spot,
+  a neighbour or a forward, is the lead of the text, with its cause.
 - Every sentence must follow from the one before: no topic that drops in without a link (the owner, 27 Nov. 2026:
   « tombe comme un cheveu sur la soupe »). A sentence the reasoning does not need is cut.
 - Do not reuse a sentence of the example or of `history` word for word.
@@ -239,6 +268,11 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
   `what` (« À retenir »): a short description of the article, 1 to 2 sentences, what happens, who, how much, when; no
   analysis, no opinion, no « impact » line (the owner, 25 Nov. 2026). Use only the title and the public summary of
   news.json: never the text of a paid article.
+  Never the title again (the owner, 4 Dec. 2026: « À retenir ne peut pas redire le titre sinon il sert à rien »): the
+  reader sees the title just above, so `what` gives at least one fact the title does not (volume, term, start date,
+  site, amount, lenders, court and date, what the parties ask). Take it from the public summary, else from a web search
+  on the same news (public pages, press releases, trade press); check that the figure is about the same deal and date.
+  When nothing more can be found, choose another article rather than repeat the title.
 
 ## The watch learns every morning (the owner, 27 Nov. 2026)
 Every outlet used on the web for the brief joins the watch the same morning (the owner, 27 Nov. 2026: « si utilisé,
@@ -260,6 +294,12 @@ watch so it is caught from then on, every day, not only this morning.
    watch's improvement log; when the same gap comes back after a fix, say it in the final message.
 If the news run would end after 06:55 Paris, publish the brief without that article and keep the fix: tomorrow's
 watch catches it.
+
+## Widening the watch every Monday (the owner, 3 Dec. 2026)
+On Monday, after sorting the new outlets, look at the outlets sorted `press` in `data/news_vetting.json` that brought at
+least 3 useful articles on the French or European power, gas or carbon business in the last 7 days (count them in
+`data/news.json`). Propose them in « À valider » as followed sources (a press search `site:<domain>` on those subjects,
+as in `config/news_sources.json`), the energy trade press first. Without an answer the next morning, add them.
 
 ## Sorting new outlets (the owner, 28 Nov. 2026)
 The press searches bring outlets that no list of `config/news_sources.json` › vetting knows: they show « non vérifiée »

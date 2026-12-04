@@ -408,6 +408,8 @@ def _parse_prices_xml(xml_text, req_start=None, req_end=None):
     # sequence 1 is the European market coupling (SDAC, the reference price, as SMARD and Energy-Charts
     # publish it), 2 another auction. Among the periods covering the day best, sequence 1 wins.
     best = max(candidates, key=lambda c: (overlap_seconds(c), -c['seq'])) if (req_start and req_end) else min(candidates, key=lambda c: c['seq'])
+    if req_start and req_end and overlap_seconds(best) < (req_end - req_start).total_seconds() / 2:
+        return [None] * 96   # only a neighbouring day touches the request: the day asked for is not published (see fetch_data.parse_prices)
     best = _in_eur(best)   # prices published in another currency (BGN, RON…) → euros
     if best is None:
         return [None] * 96

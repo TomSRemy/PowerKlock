@@ -25,7 +25,7 @@ DAILY = os.path.join(ROOT, 'data', 'history', 'daily')
 OUT = os.path.join(ROOT, 'data', 'm0.json')
 DATASET = 'courbes-de-production-mensuelles-eolien-solaire-complement-de-remuneration'
 URL = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/' + DATASET +
-       '/exports/json?select=date,heure,prod_eolienne_mw,prod_solaire_mw&order_by=date_heure')
+       '/exports/json?select=date,heure,prod_eolienne_mw,prod_solaire_mw&order_by=date,heure')   # date_heure no longer exists (Dec. 2026)
 
 
 def load_curves(path=None):
@@ -33,8 +33,12 @@ def load_curves(path=None):
         with open(path) as f:
             return json.load(f)
     req = urllib.request.Request(URL, headers={'User-Agent': 'PowerKlock/1.0'})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:   # ODRÉ explains a 400 in the body (renamed field, bad query): show it
+        print(f'ODRÉ answered HTTP {e.code}: {e.read()[:600].decode("utf-8", "replace")}', file=sys.stderr)
+        raise
 
 
 _prices = {}

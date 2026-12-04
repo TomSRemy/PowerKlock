@@ -27,7 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from morning_mail import load as dload, spot   # noqa: E402
-from news_digest import PARIS, PROXY, energy, focus, sid, similar, top_posts   # noqa: E402
+from news_digest import PARIS, PROXY, energy, focus, same_story, sid, similar, top_posts   # noqa: E402
 import news_charts   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -225,7 +225,8 @@ def adds_nothing(what, title):
 def best_text(i, limit=1500):
     """the best readable article of a story: its own page, else the other outlets on it, else the free ones of a paid
     story (« Aussi en accès libre »); the first that gives a text"""
-    urls = [i.get("link")] + [o.get("link") for o in i.get("other_sources") or []] + [f.get("link") for f in i.get("free") or []]
+    # an outlet that may not be given to an AI step (noai, marked under other_sources by fetch_news.py) is never read
+    urls = [i.get("link")] + [o.get("link") for o in i.get("other_sources") or [] if not o.get("noai")] + [f.get("link") for f in i.get("free") or []]
     for u in urls:
         t = page_text(u, limit)
         if t:
@@ -1429,10 +1430,17 @@ def main():
     # Saturday's and Sunday's, built in the night for the site only, are never sent, so their articles stay free for Monday
     past = {d: v for d, v in (hist.get("days") or {}).items() if d < today.isoformat() and d >= (today - timedelta(days=10)).isoformat()
             and date.fromisoformat(d).weekday() < 5}
+    items_claude = items
     if not weekly:
         seen_links = {l for v in past.values() for l in v.get("links") or []}
         seen_titles = [t for v in past.values() for t in v.get("titles") or []]
-        fresh = lambda i: i.get("link") not in seen_links and not any(similar(i.get("title", ""), t) for t in seen_titles)  # noqa: E731
+        # « same story », not « similar »: similar() is made to keep one edition varied and pairs titles that only share
+        # the sector's words (4 Dec. 2026: 6 of 12 articles dropped, a Nobian PPA paired with a hydrogen pipeline
+        # contract, an Arkolia loan with a CRE decision on RTE; the owner saw 5 articles)
+        fresh = lambda i: i.get("link") not in seen_links and not any(same_story(i.get("title", ""), t) for t in seen_titles)  # noqa: E731
+        # Claude's choices (claude_articles) only lose the links already sent: the morning task already left out the
+        # stories told before
+        items_claude = [i for i in items if i.get("link") not in seen_links]
         before = len(items)
         items = [i for i in items if fresh(i)]
         print(f"{before - len(items)} articles already in an earlier edition, left out")
@@ -1568,7 +1576,7 @@ def main():
                     news_charts.draw(spec, os.path.join(news_charts.IMG, f"{t}_{key}.png"))
                     charts[key] = {"img": f"newsletter_img/{t}_{key}.png", "title": spec["title"], "src": spec["src"], "page": spec["page"]}
                 hero = charts[key]
-        cl = claude_articles(edition["date"], weekly, items)
+        cl = claude_articles(edition["date"], weekly, items_claude)
         if cl:
             # the articles Claude chose this morning (config/market_context_task.md): every section, a short description
             # and a neutral impact under each (the owner, 25 Nov. 2026); every profile gets them, each reader's order follows

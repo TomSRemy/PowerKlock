@@ -1,62 +1,60 @@
 {
  "daily": {
-  "date": "2026-12-02",
-  "updated": "2026-12-01T23:06:05+00:00",
+  "date": "2026-12-04",
+  "updated": "2026-12-03T23:06:02+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "ywelbslvpafvfmln5wu5ioc5",
-    "text": "La CRE propose une deuxième année sans redistribution des revenus du nucléaire : les producteurs de nucléaire pourront conserver leurs revenus",
-    "text_en": "The CRE proposes a second year without redistributing nuclear revenue: nuclear producers will be able to keep their revenue",
-    "title": "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire",
-    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
+    "id": "alprenforcements20272028",
+    "text": "La CRE valide des renforcements de réseaux gaziers : les coûts de raccordement seront réduits pour les producteurs",
+    "text_en": "The CRE validates gas network reinforcements: connection costs will be reduced for producers",
+    "title": "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
+    "link": "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
     "sources": [
-     "Contexte"
+     "L'EnerGeek"
     ]
    },
    {
-    "id": "adesgrelonsde5cmdesle1er",
-    "text": "La TVA à 5,5% pour les panneaux solaires change les conditions d'accès : les installateurs devront obtenir une certification produit",
-    "text_en": "The 5.5% VAT for solar panels changes the access conditions: installers will need to obtain product certification",
-    "title": "TVA à 5,5% : les panneaux solaires devront résister à des grêlons de 5 cm dès le 1er décembre",
-    "link": "https://wattselse.com/veille/article/4751/tva-a-55-les-panneaux-solaires-devront-resister-a-des-grelons-de-5-cm-des-le-1er",
-    "sources": [
-     "Watts Else"
-    ]
-   },
-   {
-    "id": "nclustereolienenmerde5gw",
-    "text": "TotalEnergies et RWE créent un cluster éolien en mer de 5 GW : les deux entreprises renforcent leur présence sur le marché de l'énergie renouvelable",
-    "text_en": "TotalEnergies and RWE create a 5 GW offshore wind cluster: the two companies strengthen their presence in the renewable energy market",
-    "title": "TotalEnergies et RWE fusionnent trois projets pour créer un cluster éolien en mer de 5 GW en Allemagne",
-    "link": "https://www.energiesdelamer.eu/2026/12/01/allemagne-totalenergies-et-rwe-fusionnent-trois-projets-pour-creer-un-cluster-eolien-en-mer-de-5-gw/",
-    "sources": [
-     "Énergies de la mer",
-     "Boursier.com",
-     "Les Echos",
-     "Boursier.com"
-    ]
-   },
-   {
-    "id": "etentedugazmarches440188",
-    "text": "Le prix de l'électricité reste élevé malgré une légère détente du gaz : les consommateurs d'électricité continuent à payer des prix élevés",
-    "text_en": "The price of electricity remains high despite a slight easing of gas prices: electricity consumers continue to pay high prices",
-    "title": "L’électricité toujours chère malgré une légère détente du gaz [Marchés]",
-    "link": "https://www.greenunivers.com/2026/11/lelectricite-toujours-chere-malgre-une-legere-detente-du-gaz-marches-440188/",
+    "id": "eseauxmarcferracci440505",
+    "text": "Des financements privés pour les réseaux électriques : les coûts de modernisation seront réduits pour les gestionnaires",
+    "text_en": "Private financing for power grids: modernization costs will be reduced for managers",
+    "title": "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]",
+    "link": "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
     "sources": [
      "GreenUnivers"
     ]
    },
    {
-    "id": "c2rnvzbudcbmdls3rcck0oc5",
-    "text": "ERG vend plus de 650 GWh d'éolien roumain à D.TRADING : le marché de l'énergie renouvelable se développe en Europe",
-    "text_en": "ERG sells over 650 GWh of Romanian wind power to D.TRADING: the renewable energy market is developing in Europe",
-    "title": "ERG vend plus de 650 GWh d'éolien roumain à D.TRADING sur cinq ans",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaEROaTBEeDUtREd0UzNSX29VY1JtUVoycTZ6aDA4QkVSaFU5ZWlVWnVreG5hY2F0YVZqU0c4amV5Tmp0M2FjdlkyOEpzbUVoblVCQmZ1ampVZ2tGUjJlMXFfTWVpejRESTVBZ2gxWldMaTUwVzhFM0doOVg2T2hLTWc2RnVZbUdCbmdLS3RCck0?oc=5",
+    "id": "xnbnzhcz3oznuxyzdz3qqoc5",
+    "text": "La CRE évalue l'efficacité du soutien au photovoltaïque : les subventions seront optimisées pour les producteurs",
+    "text_en": "The CRE assesses the effectiveness of photovoltaic support: subsidies will be optimized for producers",
+    "title": "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
     "sources": [
-     "energynews.pro",
-     "CEEnergynews",
-     "Renewable Watch"
+     "Batiactu"
+    ]
+   },
+   {
+    "id": "jkdnk2am5mdmjywdq3zkeoc5",
+    "text": "Les prix de l'électricité en Europe augmentent : les coûts d'approvisionnement seront plus élevés pour les fournisseurs",
+    "text_en": "European power prices rise: supply costs will be higher for suppliers",
+    "title": "European power tops €900/MW as wind production plunges, drawing on gas stockpiles (UNG:NYSEARCA)",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+    "sources": [
+     "Bloomberg",
+     "TradingView",
+     "Seeking Alpha"
+    ]
+   },
+   {
+    "id": "vembre2026n26nc00238et26",
+    "text": "Les études d'impact pour les parcs solaires doivent être réévaluées : les délais de construction seront plus longs pour les promoteurs",
+    "text_en": "Impact studies for solar parks must be reevaluated: construction delays will be longer for promoters",
+    "title": "Solaire : l’autorité environnementale doit être saisie de nouveau en cas de compléments substantiels de l’étude d’impact après son premier avis (CAA Nancy, 30 novembre 2026, n° 26NC00238 et 26NC00247)",
+    "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+    "sources": [
+     "Gossement Avocats",
+     "Cabinet Gossement AVOCATS"
     ]
    }
   ]

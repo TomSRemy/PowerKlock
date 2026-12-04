@@ -2,6 +2,17 @@
   "_help": "Sources of the News page (Intelligence › News), read by scripts/fetch_news.py every 3 hours. To add a source: add an entry to 'feeds' (any public RSS / Atom feed: name, url, tags among power, gas, carbon, regulation, markets, fr, assoc, report). To follow a subject across the press: add a phrase to 'searches' (Google News, last 7 days, titles and links only). Pages without a feed can only be added with a dedicated reader (see 'pages').",
   "feeds": [
     {
+      "name": "Ministère de la Transition écologique · Presse",
+      "cls": "official",
+      "url": "https://ecologie.gouv.fr/rss-presse.xml",
+      "tags": [
+        "fr",
+        "regulation",
+        "official"
+      ],
+      "require": "électri|electricit|nucléaire|nucleaire|renouvelable|photovolta|solaire|éolien|eolien|hydroélectri|énergie|energie|énergétique|\\bgaz\\b|biométhane|hydrogène|\\bppe\\b|appel d.offres|\\bcre\\b|\\brte\\b|\\bedf\\b|chaleur renouvelable|carbone"
+    },
+    {
       "name": "Carbon Pulse",
       "cls": "carbonpulse",
       "url": "https://carbon-pulse.com/feed/",
@@ -551,7 +562,7 @@
     {
       "name": "CRE — Appels d'offres",
       "cls": "cre",
-      "reader": "cre",
+      "reader": "cre_tenders",
       "url": "https://www.cre.fr/documents/appels-doffres.html",
       "tags": [
         "fr",
@@ -1216,10 +1227,195 @@
       "lang": "en"
     },
     {
-      "q": "site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz",
+      "q": "site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
       "tags": [
         "markets",
         "fr"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "European power prices wind spot Germany",
+      "tags": [
+        "markets",
+        "power"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "prix spot électricité Allemagne vent",
+      "tags": [
+        "markets",
+        "power"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "site:tradingview.com/news electricity OR power price Germany OR France",
+      "tags": [
+        "markets",
+        "power"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:montelnews.com power OR gas OR carbon OR France OR Germany",
+      "tags": [
+        "markets",
+        "power",
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:balkangreenenergynews.com",
+      "tags": [
+        "renewables",
+        "markets",
+        "power"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:ee-news.ch électricité OR énergie OR Strom",
+      "tags": [
+        "power",
+        "renewables"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "site:offshore-mag.com gas OR LNG OR wind",
+      "tags": [
+        "gas",
+        "renewables"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:pgjonline.com LNG OR gas OR pipeline Europe",
+      "tags": [
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:worldpipelines.com Europe OR LNG OR gas",
+      "tags": [
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:bioenergy-news.com Europe OR biomethane OR biogas",
+      "tags": [
+        "renewables",
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:h2-mobile.fr hydrogène",
+      "tags": [
+        "renewables"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "site:shipandbunker.com LNG OR Hormuz OR EU ETS",
+      "tags": [
+        "markets",
+        "gas",
+        "carbon"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:utilities-me.com LNG OR gas OR power",
+      "tags": [
+        "gas",
+        "power"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:energy.ec.europa.eu",
+      "tags": [
+        "regulation",
+        "power",
+        "gas"
+      ],
+      "lang": "en"
+    },
+    {
+      "q": "site:ec.europa.eu/commission/presscorner energy OR electricity OR gas",
+      "tags": [
+        "regulation"
+      ],
+      "lang": "en",
+      "require": "energy|electricit|\\bgas\\b|\\bgrids?\\b|\\bpower\\b|carbon|emission|\\bets\\b|cbam|methane|renewable|nuclear|fusion|hydrogen|\\blng\\b|\\boil\\b"
+    },
+    {
+      "q": "site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
+      "tags": [
+        "regulation"
+      ],
+      "lang": "en",
+      "require": "energy|electricit|\\bgas\\b|\\bgrids?\\b|\\bpower\\b|carbon|emission|\\bets\\b|cbam|methane|renewable|nuclear|fusion|hydrogen|\\blng\\b|\\boil\\b"
+    },
+    {
+      "q": "site:reuters.com Europe power OR electricity OR gas OR EDF OR nuclear OR LNG OR carbon",
+      "tags": [
+        "markets",
+        "power",
+        "gas"
+      ],
+      "lang": "en",
+      "require": "electricit|power (price|grid|plant|station|market|demand|suppl|deal|purchase)|\\bgrids?\\b|\\bgas\\b|\\blng\\b|reactor|\\bedf\\b|engie|totalenergies|\\brwe\\b|uniper|\\beon\\b|vattenfall|orsted|ørsted|carbon (price|market|border|emission)|emissions? trading|\\bets\\b|wind (farm|power)|offshore wind|solar|renewable|battery|energy (price|bill|crisis|security|market|tax)"
+    },
+    {
+      "q": "site:bloomberg.com Europe power OR gas OR electricity OR EDF OR carbon",
+      "tags": [
+        "markets",
+        "power",
+        "gas"
+      ],
+      "lang": "en",
+      "require": "electricit|\\bpower\\b|\\bgrids?\\b|\\bgas\\b|\\blng\\b|reactor|nuclear|\\bedf\\b|engie|totalenergies|\\brwe\\b|uniper|carbon|emissions?|wind|solar|renewable|battery|energy"
+    },
+    {
+      "q": "site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+      "tags": [
+        "regulation",
+        "power"
+      ],
+      "lang": "en",
+      "require": "energy|electricit|\\bgas\\b|\\bgrids?\\b|\\bpower (price|grid|plant|market)|carbon|emission|\\bets\\b|cbam|renewable|nuclear (power|plant|reactor|energy)|reactor|solar|wind|heat pump|\\blng\\b|\\boil\\b"
+    },
+    {
+      "q": "grève OR \"mouvement social\" OR \"négociations salariales\" EDF OR IEG OR \"industries électriques et gazières\"",
+      "tags": [
+        "fr",
+        "power"
+      ],
+      "lang": "fr",
+      "require": "grève|greve|mouvement social|salari|syndicat|\\bcgt\\b|\\bieg\\b|industries électriques|baisse de production|filtrage|piquet"
+    },
+    {
+      "q": "site:pv-magazine.fr",
+      "tags": [
+        "fr",
+        "power",
+        "renewables"
+      ],
+      "lang": "fr"
+    },
+    {
+      "q": "NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
+      "tags": [
+        "fr",
+        "gas",
+        "markets"
       ],
       "lang": "fr"
     }
@@ -1319,6 +1515,9 @@
       "gouvernement",
       "commission européenne",
       "european commission",
+      "council, european union",
+      "energy\\.ec\\.europa\\.eu",
+      "euronews",
       "\\biea\\b",
       "\\baie\\b",
       "eurelectric",
