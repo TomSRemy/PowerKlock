@@ -86,7 +86,7 @@
     // ── forwards of the zone (EEX), France when the zone has none ──
     const fc = {}; ((fm && fm.forwardCurve) || []).forEach(c => { fc[c.tenor] = c; });
     const fwdOK = !!FWD[zc] && FWD[zc] === 'FR';   // the front page file carries France; other countries: their page
-    const fw = (lab, k) => { const c = fc[k]; return c ? tile('markets/forwards', lab + (fwdOK ? '' : ' · ' + T('France', 'France')), num(c.value, 2), '€/MWh', chg(c.varD1Pct) + ' · EEX ' + dm(c.date), edge(c.varD1Pct)) : ''; };
+    const fw = (lab, k) => { const c = fc[k]; return c ? tile('markets/forwards', lab + (fwdOK ? '' : ' · ' + T('France', 'France')), num(c.value, 2), '€/MWh', chg(c.varD1Pct) + ' · ' + dm(c.date), edge(c.varD1Pct)) : ''; };
     const m1 = fc['M+1'], mlab = m1 && m1.contract ? m1.contract.replace(/^FR\s+/, '').replace(/\s+base$/, '') : 'M+1';
     const cal = k => { const c = fc[k]; return c && c.contract ? c.contract.replace(/^FR\s+/, '').replace(/\s+base$/, '').replace('Cal', 'Cal ') : k; };
 
@@ -173,7 +173,7 @@
   ${cons.map(x => `<a class="pkh-dl" href="${esc(x.link)}" target="_blank" rel="noopener"><b>${dm(x.deadline)}</b><span>${esc(x.title.slice(0, 100))}${x.title.length > 100 ? '…' : ''}<i>${T('consultation', 'consultation')} · ${esc(x.source)}</i></span></a>`).join('')}
   ${link('dashboards', `<div class="kl" style="margin-top:14px">${T('Mes tableaux de bord', 'My dashboards')}</div><div class="rd" style="font-size:13.5px;margin-top:4px">${T('Composez votre écran avec n’importe quel graphique du site.', 'Build your own screen with any chart of the site.')} <span style="color:var(--accent);font-weight:600">${T('Ouvrir', 'Open')} ›</span></div>`, 'pkh-dash')}</div>
 </div>
-<div class="pkh-foot">${T('Sources : ENTSO-E, RTE (ODRÉ), EEX, CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), EEX, CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
+<div class="pkh-foot">${T('Sources : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
     built = true; building = false;
     drawWidgets();
   }

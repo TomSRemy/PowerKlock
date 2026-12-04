@@ -124,7 +124,7 @@
         return { pairs: [['TTF ' + dm(t && t.d), nf(t && t.v, 2), chP(t && t.pct)], ['EUA ' + C.contractLabel('eua'), nf(e && e.v, 2), chP(e && e.pct)]],
           chart: line(s.map(x => x[1]), s.map(x => x[0]), s.reduce((a, x) => a + x[1], 0) / (s.length || 1), 1),
           sub: 'TTF · 90 ' + T('jours', 'days') + (p ? ' · PEG ' + nf(p.v, 2) : '') + (a ? ' · ' + T('stockage UE ', 'EU storage ') + nf(a.v) + ' %' : '') }; },
-      cards: [{ title: T('EUA et TTF · 3 mois', 'EUA and TTF · 3 months'), src: 'ICE · EEX', wid: 'fuel-eua-ttf', cid: 'pkb-fu-c1', p: { period: '3M' } },
+      cards: [{ title: T('EUA et TTF · 3 mois', 'EUA and TTF · 3 months'), src: 'Market data', wid: 'fuel-eua-ttf', cid: 'pkb-fu-c1', p: { period: '3M' } },
         { title: T('Stockage de gaz de l’UE', 'EU gas storage'), src: 'GIE AGSI', wid: 'fuel-storage', cid: 'pkb-fu-c2' }] },
     { id: 'pkb-fu-fwd', sec: 'pkb-fu-s-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: 'Forwards', more: T('Ouvrir Forwards', 'Open Forwards'),
       desc: T('Gaz TTF et CO₂ à terme, contrats calendaires', 'TTF gas and CO₂ forward, calendar contracts'),
