@@ -1,15 +1,21 @@
 {
- "updated": "2026-12-04T05:40:56+00:00",
+ "updated": "2026-12-04T06:40:53+00:00",
  "outlets": [
   {
-   "outlet": "Aju Press",
-   "site": "ajupress.com",
-   "n": 1,
+   "outlet": "The Economic Times",
+   "site": "m.economictimes.com",
+   "n": 2,
    "first_seen": "2026-12-04"
   },
   {
    "outlet": "Arabian Business",
    "site": "arabianbusiness.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "BusinessLine",
+   "site": "thehindubusinessline.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -20,8 +26,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Global Banking & Finance Review",
-   "site": "globalbankingandfinance.com",
+   "outlet": "Euronews.com",
+   "site": "fr.euronews.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "ING Think",
+   "site": "think.ing.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -32,14 +44,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Markets.com",
-   "site": "markets.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -50,14 +56,14 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The Economic Times",
-   "site": "economictimes.indiatimes.com",
+   "outlet": "Report.az",
+   "site": "report.az",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The New Voice of Ukraine",
-   "site": "english.nv.ua",
+   "outlet": "The Edge Malaysia",
+   "site": "theedgemalaysia.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -68,14 +74,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Tunisie Numerique",
-   "site": "tunisienumerique.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "شفق نيوز",
-   "site": "shafaq.com",
+   "outlet": "برق الإمارات",
+   "site": "uaebarq.ae",
    "n": 1,
    "first_seen": "2026-12-04"
   }
