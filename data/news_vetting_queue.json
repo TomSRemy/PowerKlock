@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T10:40:57+00:00",
+ "updated": "2026-12-04T11:41:00+00:00",
  "outlets": [
   {
    "outlet": "Tunisie Numerique",
@@ -16,6 +16,12 @@
   {
    "outlet": "BigGo Finance",
    "site": "finance.biggo.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "DCmag",
+   "site": "dcmag.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -38,8 +44,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "ing think",
-   "site": "think.ing.com",
+   "outlet": "Gulf Today",
+   "site": "gulftoday.ae",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -68,8 +74,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
+   "outlet": "Option Finance",
+   "site": "optionfinance.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -80,8 +86,20 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Share Talk",
-   "site": "share-talk.com",
+   "outlet": "The New Voice of Ukraine",
+   "site": "english.nv.ua",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "The Telegraph",
+   "site": "telegraph.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
    "first_seen": "2026-12-04"
   }
