@@ -1,60 +1,17 @@
 {
-"run": "2026-12-03",
+"run": "2026-12-04",
 "log": [
 {
 "day": "2026-11-21",
-"zone": "HU",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-11-21",
-"zone": "HR",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-11-21",
-"zone": "SK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-11-21",
-"zone": "RO",
-"result": "copy of the next day removed (no document for the day)"
+"zone": "FR",
+"result": "empty",
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>b31b89a2f0bb4bfd"
 },
 {
 "day": "2026-11-21",
 "zone": "NL",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-11-21",
-"zone": "GR",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-11-21",
-"zone": "FR",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-09-25",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-04-19",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-01-21",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2025-11-22",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
+"result": "empty",
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>97d6a019b8be4768"
 }
 ]
 }
