@@ -151,7 +151,7 @@
     const oth = `https://api.open-meteo.com/v1/forecast?${base}&past_days=2&models=${OTHER[S.tech].join(',')}&hourly=` + (S.tech === 'solar' ? `global_tilted_irradiance&tilt=${S.tilt}&azimuth=${S.az}` : 'wind_speed_100m');
     let D, E, O, C;
     try { [D, E, O, C] = await Promise.all([getJSON(det), getJSON(ens).catch(() => null), getJSON(oth).catch(() => null), calFr()]); }
-    catch (e) { if (st) st.textContent = 'Weather forecast not available: ' + e.message; return; }
+    catch (e) { if (st) st.textContent = TT('Prévision météo indisponible : ', 'Weather forecast not available: ') + e.message; return; }
     const h = D.hourly, T = h.time, n = T.length;
     // central forecast: average of the weather models available for the hour (best model + Météo-France, ICON, GFS)
     const oh = O && O.hourly, oIdx = oh ? new Map(oh.time.map((t, k) => [t, k])) : null;

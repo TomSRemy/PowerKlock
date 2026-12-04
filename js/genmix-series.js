@@ -78,7 +78,9 @@
       ...(prevTot.some(v => v != null) ? [{ type: 'line', label: 'Total, same day last year', data: prevTot, borderColor: '#FFFFFF', borderDash: [4, 3], borderWidth: 1.4, pointRadius: 0, fill: false }] : []),
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } },
       scales: { x: Object.assign(_fuelXAxis(), { stacked: true, grid: { display: false }, ticks: { color: C_TX3, font: { size: 10 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } }), y: Object.assign(_fuelAxis('GW, daily average', { beginAtZero: true }), { stacked: true }) } }) }, 'genmix-daily-by-fuel');
-    setSub('gms-daily-sub', `${ZONES[zone]} · ${a} → ${b} · ${many ? 'weekly averages' : 'daily averages'} by fuel${prevTot.some(v => v != null) ? ' · dashed: total on the same day a year before' : ''}`);
+    const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
+    const ZFR = { FR: 'France', DE_LU: 'Allemagne', BE: 'Belgique', NL: 'Pays-Bas', ES: 'Espagne', PT: 'Portugal', AT: 'Autriche', CH: 'Suisse', PL: 'Pologne', CZ: 'Tchéquie' };
+    setSub('gms-daily-sub', `${T(ZFR[zone] || ZONES[zone], ZONES[zone])} · ${a} → ${b} · ${many ? T('moyennes hebdomadaires', 'weekly averages') : T('moyennes journalières', 'daily averages')} ${T('par filière', 'by fuel')}${prevTot.some(v => v != null) ? T(' · pointillé : total du même jour un an plus tôt', ' · dashed: total on the same day a year before') : ''}`);
     // 2 · average day of the period, by fuel (from the monthly average days, weighted by the days of each month)
     const w = {}; ds.forEach(d => { const k = d.slice(0, 7); w[k] = (w[k] || 0) + 1; });
     const avg = Object.fromEntries(FUELS.map(f => [f, Array(24).fill(0)])); let tot = 0;
