@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -1401,6 +1401,238 @@
     "en": "Information site of the national energy ombudsman."
    },
    "date": "2026-12-03"
+  },
+  "LesFurets.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Comparateur.",
+    "en": "Comparison site."
+   },
+   "date": "2026-12-04"
+  },
+  "Слободен печат": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien macédonien.",
+    "en": "Macedonian daily."
+   },
+   "date": "2026-12-04"
+  },
+  "深潮TechFlow": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site crypto chinois.",
+    "en": "Chinese crypto site."
+   },
+   "date": "2026-12-04"
+  },
+  "7sur7.be": {
+   "level": "press",
+   "why": {
+    "fr": "Site d'information belge.",
+    "en": "Belgian news site."
+   },
+   "date": "2026-12-04"
+  },
+  "ACP | Agence Congolaise de Presse": {
+   "level": "state",
+   "why": {
+    "fr": "Agence de presse d'État congolaise.",
+    "en": "Congolese state news agency."
+   },
+   "date": "2026-12-04"
+  },
+  "ASHARQ AL-AWSAT English": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien panarabe, propriété saoudienne.",
+    "en": "Pan-Arab daily, Saudi-owned."
+   },
+   "date": "2026-12-04"
+  },
+  "DNE Africa": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-04"
+  },
+  "Energy Connects": {
+   "level": "commercial",
+   "why": {
+    "fr": "Média d'un organisateur de salons énergie.",
+    "en": "An energy trade-show organiser's outlet."
+   },
+   "date": "2026-12-04"
+  },
+  "EnergyWatch": {
+   "level": "press",
+   "why": {
+    "fr": "Presse spécialisée énergie danoise.",
+    "en": "Danish energy trade press."
+   },
+   "date": "2026-12-04"
+  },
+  "EU NEIGHBOURS east": {
+   "level": "state",
+   "why": {
+    "fr": "Portail financé par l'UE.",
+    "en": "EU-funded portal."
+   },
+   "date": "2026-12-04"
+  },
+  "European Business Magazine": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-04"
+  },
+  "European Interest": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-04"
+  },
+  "Gocar.be": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site automobile.",
+    "en": "Car site."
+   },
+   "date": "2026-12-04"
+  },
+  "Haute Gironde": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire local français.",
+    "en": "French local weekly."
+   },
+   "date": "2026-12-04"
+  },
+  "Inkorr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-04"
+  },
+  "L'Automobiliste": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site automobile.",
+    "en": "Car site."
+   },
+   "date": "2026-12-04"
+  },
+  "La Presse": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien québécois.",
+    "en": "Quebec daily."
+   },
+   "date": "2026-12-04"
+  },
+  "Le Matin.ma": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien marocain.",
+    "en": "Moroccan daily."
+   },
+   "date": "2026-12-04"
+  },
+  "Les Smartgrids": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site spécialisé peu connu.",
+    "en": "Little-known specialist site."
+   },
+   "date": "2026-12-04"
+  },
+  "Politique Matin": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-04"
+  },
+  "PRESS Insider": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-04"
+  },
+  "Rediff MoneyWiz": {
+   "level": "commercial",
+   "why": {
+    "fr": "Portail financier indien.",
+    "en": "Indian finance portal."
+   },
+   "date": "2026-12-04"
+  },
+  "RFJ": {
+   "level": "press",
+   "why": {
+    "fr": "Radio régionale suisse.",
+    "en": "Swiss regional radio."
+   },
+   "date": "2026-12-04"
+  },
+  "Rouleur Électrique": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog automobile.",
+    "en": "Car blog."
+   },
+   "date": "2026-12-04"
+  },
+  "TaiyangNews": {
+   "level": "press",
+   "why": {
+    "fr": "Presse spécialisée solaire.",
+    "en": "Solar trade press."
+   },
+   "date": "2026-12-04"
+  },
+  "theenergyst.com": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle énergie britannique.",
+    "en": "UK energy trade press."
+   },
+   "date": "2026-12-04"
+  },
+  "TVO - Etusivu": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site finlandais, lien avec l'énergie incertain.",
+    "en": "Finnish site, energy link unclear."
+   },
+   "date": "2026-12-04"
+  },
+  "WanSquare": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique marocain.",
+    "en": "Moroccan business outlet."
+   },
+   "date": "2026-12-04"
+  },
+  "صحيفة سبق الإلكترونية": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site saoudien.",
+    "en": "Saudi site."
+   },
+   "date": "2026-12-04"
   }
  }
 }
