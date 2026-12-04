@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T18:40:56+00:00",
+ "updated": "2026-12-04T19:41:07+00:00",
  "outlets": [
   {
    "outlet": "21News",
@@ -10,12 +10,6 @@
   {
    "outlet": "agra.fr",
    "site": "agra.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Aju Press",
-   "site": "ajupress.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -50,12 +44,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Energies Media",
-   "site": "energiesmedia.com",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "Energy",
    "site": "energy.ec.europa.eu",
    "n": 1,
@@ -80,12 +68,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "L'Info Durable",
-   "site": "linfodurable.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "La Crème Du Gaming",
    "site": "lacremedugaming.fr",
    "n": 1,
@@ -98,8 +80,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Le Grand Continent",
-   "site": "legrandcontinent.eu",
+   "outlet": "Le marin",
+   "site": "lemarin.ouest-france.fr",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -116,6 +98,12 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Natural Gas Intelligence",
+   "site": "naturalgasintel.com",
+   "n": 1,
+   "first_seen": "2026-12-04"
+  },
+  {
    "outlet": "Power Technology",
    "site": "power-technology.com",
    "n": 1,
@@ -128,14 +116,8 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Solarbytes",
-   "site": "solarbytes.info",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "www.marketscreener.com",
-   "site": "marketscreener.com",
+   "outlet": "The National",
+   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
