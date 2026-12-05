@@ -686,6 +686,7 @@ html.pk-beta #api-png img { max-height: 100%; object-fit: contain; }
 }
 @media (max-width: 480px) and (prefers-reduced-motion: reduce) {
   .pkm-r1, .pkm-page, .pkm-filt, .pkm-r2, .pkm-v > svg { transition: none; }
+}
 /* Day-ahead › Quotidien « J et J+1 » (js/beta-da48.js, owner 4 Dec. 2026): J | J+1 cards, the 48 h chart next to the
    compared zones' J / J+1 table, the « J+1 published » chip in place of the « Tomorrow » button */
 html.pk-beta #btn-tomorrow-hdr { display: none !important; }
