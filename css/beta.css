@@ -4,7 +4,7 @@
    top bar, a path and a short page header on every page, one chart grid.
    Every rule is scoped to html.pk-beta: the current site is untouched.
    ════════════════════════════════════════════════════════════════════ */
-html.pk-beta { --sidebar-w: 272px; --pkb-rail: 72px; --pkb-r: 10px; --pkb-chart: 320px; --pkb-chart-pair: 300px; --pkb-chart-small: 220px; --pkb-chart-max: 460px; }
+html.pk-beta { --sidebar-w: 272px; --pkb-rail: 80px; --pkb-r: 10px; --pkb-chart: 320px; --pkb-chart-pair: 300px; --pkb-chart-small: 220px; --pkb-chart-max: 460px; }
 
 /* ── top bar: logo · search · zone · actions ── */
 html.pk-beta .topbar { gap: 12px; padding: 0 16px; }
@@ -39,7 +39,7 @@ html.pk-beta .sidebar.pkb-nav { display: grid; grid-template-columns: var(--pkb-
 .pkb-legacy { display: none !important; }
 .pkb-rail { display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; border-right: 1px solid var(--border); background: var(--bg); overflow-y: auto; scrollbar-width: none; }
 .pkb-rail::-webkit-scrollbar { display: none; }
-.pkb-rail-b { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 2px 7px; border: 0; border-radius: 9px; background: transparent; color: var(--text3); font: 600 10px/1.15 'Outfit', 'Inter', sans-serif; letter-spacing: .01em; text-align: center; cursor: pointer; transition: var(--t-ui); }
+.pkb-rail-b { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 0 7px; border: 0; border-radius: 9px; background: transparent; color: var(--text3); font: 600 10px/1.15 'Outfit', 'Inter', sans-serif; letter-spacing: .01em; text-align: center; cursor: pointer; transition: var(--t-ui); }
 .pkb-rail-b svg { width: 20px; height: 20px; flex: none; }
 .pkb-rail-b:hover { color: var(--text); background: var(--bg3); }
 .pkb-rail-b.sel { color: var(--text); background: var(--bg3); }
@@ -347,7 +347,7 @@ a.pkh-rub:hover { border-color: var(--c); }
 #page-prices [data-subdomain-panel="overview"] > .hist-section { margin-top: 12px; }
 @media (max-width: 900px) { .pkb-et { grid-template-columns: 1fr; } }
 /* menu rail: labels in capitals (owner, note 198) */
-.pkb-rail-b span { text-transform: uppercase; font-size: 10px; letter-spacing: .03em; }
+.pkb-rail-b span { text-transform: uppercase; font-size: 10px; letter-spacing: .01em; max-width: 100%; }
 #hs-elec-curves .fuel-grid-2 { margin-top: 0; }
 
 .pkb-spk rect { fill: rgba(255,209,102,.38); } .pkb-spk rect.l { fill: #FFD166; }
@@ -686,6 +686,7 @@ html.pk-beta #api-png img { max-height: 100%; object-fit: contain; }
 }
 @media (max-width: 480px) and (prefers-reduced-motion: reduce) {
   .pkm-r1, .pkm-page, .pkm-filt, .pkm-r2, .pkm-v > svg { transition: none; }
+}
 /* Day-ahead › Quotidien « J et J+1 » (js/beta-da48.js, owner 4 Dec. 2026): J | J+1 cards, the 48 h chart next to the
    compared zones' J / J+1 table, the « J+1 published » chip in place of the « Tomorrow » button */
 html.pk-beta #btn-tomorrow-hdr { display: none !important; }

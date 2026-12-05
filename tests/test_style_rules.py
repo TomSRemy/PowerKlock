@@ -19,6 +19,13 @@ def read(p):
 
 
 # 1. Colour of a change (STYLEGUIDE § 6 bis): red = rise, green = fall, grey = steady under 0.5 %, the figure white
+# every stylesheet closes each block it opens: one missing brace (a merge, 4 Dec. 2026) silently confined
+# every later rule of css/beta.css to phones with reduced motion
+import glob as _glob
+for _css in sorted(_glob.glob('css/*.css')):
+    _s = re.sub(r'/\*.*?\*/', '', read(_css), flags=re.S)
+    if _s.count('{') != _s.count('}'):
+        errors.append(f'{_css}: {_s.count("{")} opening braces for {_s.count("}")} closing ones')
 tone = read('js/kpi-tone.js')
 if not re.search(r"rise:\s*'kpi-down',\s*fall:\s*'kpi-up',\s*steady:\s*'kpi-flat'", tone):
     errors.append('kpi-tone.js: a rise must take kpi-down (red), a fall kpi-up (green), steady kpi-flat (grey)')
