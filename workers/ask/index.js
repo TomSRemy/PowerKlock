@@ -311,6 +311,30 @@ function pageInfo(html) {
   const image = /^https:\/\/(media|static)\.licdn\.com\//.test(img) && img.length <= 1000 ? img : '';
   return { desc, author, image };
 }
+// the preview tags the phone read on the page it had open (the iPhone shortcut runs a few lines on the post open in
+// Safari and sends og:title, og:description and og:image only), as a JSON text « tags » or as separate fields
+function tagsInfo(body) {
+  let t = body.tags;
+  if (typeof t === 'string') { try { t = JSON.parse(t); } catch { t = null; } }
+  t = t && typeof t === 'object' ? t : {};
+  const pick = (...k) => { for (const x of k) { const v = t[x] ?? body[x]; if (typeof v === 'string' && v.trim()) return v; } return ''; };
+  const title = pick('title', 'og_title').replace(/\s+/g, ' ').trim(), img = pick('image', 'og_image').trim();
+  const desc = pick('desc', 'og_description').replace(/[ \t\r]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500);
+  const sent = !!(title || desc || img);
+  const author = ((title.match(/^(.{2,80}?)\s+(?:on|sur)\s+LinkedIn\s*:/i) || [])[1] || (title.match(/\|\s*([^|]{2,80}?)\s*\|\s*LinkedIn\s*$/i) || [])[1] || '').trim();
+  const image = /^https:\/\/(media|static)\.licdn\.com\//.test(img) && img.length <= 1000 ? img : '';
+  return { sent, desc, author, image, title, url: typeof t.url === 'string' ? t.url : '' };
+}
+// why a post came without its text (warehouse migration 050 › news_post.desc_reason)
+const LOGIN = /authwall|sign ?up|log ?in|s.inscrire|se connecter|s.identifier/i;
+async function sharePost(env, args) {
+  const call = a => fetch(`${env.SUPABASE_URL}/rest/v1/rpc/share_post`, {
+    method: 'POST', headers: { apikey: env.SUPABASE_KEY, Authorization: `Bearer ${env.SUPABASE_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(a) });
+  let r = await call(args);
+  // a database without migration 050 yet: the same call without the reason
+  if (!r.ok && (r.status === 404 || r.status === 400)) { const { p_reason: _, ...rest } = args; r = await call(rest); }
+  return r.ok ? r.json() : { ok: false, reason: 'database ' + r.status };
+}
 async function share(req, env) {
   const text = (msg, status = 200) => new Response(msg, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (req.method !== 'POST') return text('Envoyez le post avec POST.', 405);
@@ -325,7 +349,8 @@ async function share(req, env) {
     try { body = JSON.parse(raw); } catch { body = { url: raw }; }
   }
   const all = [body.url, body.text, body.input].filter(Boolean).map(String).join(' ');
-  let url = (all.match(/(?:https?:\/\/)?([a-z]+\.)?linkedin\.com\/[^\s"'<>]+/i) || [])[0];
+  const tg = tagsInfo(body);
+  let url = ((all + ' ' + tg.url).match(/(?:https?:\/\/)?([a-z]+\.)?linkedin\.com\/[^\s"'<>]+/i) || [])[0];
   // the LinkedIn app often shares a short link (lnkd.in/…): follow it to the post's own address
   const short = !url && (all.match(/(?:https?:\/\/)?lnkd\.in\/[A-Za-z0-9_-]+/i) || [])[0];
   if (short) url = await unshorten(short.replace(/^(?!https?:)/, 'https://'));
@@ -335,15 +360,16 @@ async function share(req, env) {
   // a shortcut field left as typed words (« Saisie fournie », « Entrée de raccourci ») instead of its variable is no note
   let note = String(body.note || '').trim();
   if (/^(saisie fournie|entrée de raccourci|provided input|shortcut input|texte demandé|ask for input)$/i.test(note)) note = '';
-  const info = pageInfo(body.page || (/<meta/i.test(all) ? all : ''));
-  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/share_post`, {
-    method: 'POST', headers: { apikey: env.SUPABASE_KEY, Authorization: `Bearer ${env.SUPABASE_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_key: key, p_url: url, p_author: info.author || linkedinAuthor(url) || null, p_note: note.slice(0, 200) || null, p_desc: info.desc || null, p_image: info.image || null }) });
-  const j = r.ok ? await r.json() : { ok: false, reason: 'database ' + r.status };
-  const plus = info.desc ? (info.image ? ' avec son texte et son image' : ' avec son texte') : '';
-  // what the phone sent, in a few words, so a share that lacks the text says why (the owner, 27 Nov. 2026)
+  // the preview tags the phone read on the open page first; else a page the phone sent (older shortcuts)
   const pg = String(body.page || '');
-  const diag = info.desc ? '' : !pg ? ' · page non reçue' : /<meta/i.test(pg) ? ' · page sans texte public' : /authwall|login|signup|se connecter|s’identifier/i.test(pg) ? ' · LinkedIn demande une connexion' : ` · page reçue sans balises (${Math.round(pg.length / 1024)} Ko)`;
+  const info = tg.sent ? tg : pageInfo(pg || (/<meta/i.test(all) ? all : ''));
+  // why there is no text, kept with the post (migration 050) and said in the notification (the owner, 27 Nov. 2026)
+  const reason = info.desc ? null : tg.sent ? (LOGIN.test(tg.title) ? 'login' : 'no_desc')
+    : !pg ? 'link_only' : /<meta/i.test(pg) ? (LOGIN.test(metaOf(pg, ['og:title', 'twitter:title'])) ? 'login' : 'no_desc') : LOGIN.test(pg) ? 'login' : 'no_meta';
+  const j = await sharePost(env, { p_key: key, p_url: url, p_author: info.author || linkedinAuthor(url) || null, p_note: note.slice(0, 200) || null, p_desc: info.desc || null, p_image: info.image || null, p_reason: reason });
+  const plus = info.desc ? (info.image ? ' avec son texte et son image' : ' avec son texte') : '';
+  const diag = { link_only: ' · lien seul (partagez depuis Safari pour avoir le texte)', login: ' · LinkedIn demande une connexion', no_desc: ' · page sans texte public',
+    no_meta: ` · page reçue sans balises (${Math.round(pg.length / 1024)} Ko)` }[reason] || '';
   const nt = note ? '' : ' · pas de commentaire';
   if (j.ok) return text(j.already ? `Déjà dans PowerKlock ✓${j.updated ? ' (complété)' : ''}${diag}${nt}` : `Ajouté à PowerKlock${plus} ✓${diag}${nt}`);
   const why = { 'unknown key': 'Clé d’envoi inconnue : elle a peut-être été remplacée. Recopiez-la depuis Mon compte.', 'not approved': 'Votre compte attend validation.',
