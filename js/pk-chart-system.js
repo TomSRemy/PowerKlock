@@ -167,6 +167,57 @@
     });
   }
 
+  // ── Prices in steps (owner's rule, 5 Dec. 2026): a product delivered over a time step (day-ahead quarter-hour or
+  // hour, intraday, imbalance) has one price over its whole step, so its line is drawn flat over the step instead of
+  // joining the points (joining invents prices in between; the area under the line must equal volume × price).
+  // Physical quantities (generation, load, flows) and series of one point per day or month keep straight lines.
+  // A price dataset is a line whose axis (or label) is in €/MWh, £/MWh or $/MWh, on an x axis finer than a day.
+  // The time shown is the start of the step: 'after' holds each value until the next point.
+  // Opt out per dataset with pkSteps: false (or an explicit stepped), per chart with options.plugins.pkSteps = false.
+  var PRICE_UNIT = /(€|£|\$|EUR|GBP)\s*\/\s*MWh/i;
+  var TIME_OF_DAY = /^\s*\d{1,2}(:\d{2}|\s*h(\d{2})?)\s*$/i;
+  var DATETIME = /\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}/;
+  function axisTitle(o, id) {
+    var sc = o.scales && o.scales[id];
+    var t = sc && sc.title && sc.title.display !== false && sc.title.text;
+    return Array.isArray(t) ? t.join(' ') : (t || '');
+  }
+  function subDaily(cfg, d) {
+    // hours of the day numbered 0–23 under an x axis titled « hour » / « heure »
+    var xt = axisTitle(cfg.options || {}, d.xAxisID || 'x'), lb = (cfg.data && cfg.data.labels) || [];
+    if (/\b(hour|heure)/i.test(xt) && lb.length && lb.length <= 25) return true;
+    var xs = [];
+    var data = Array.isArray(d.data) ? d.data : [];
+    if (data.length && data[0] && typeof data[0] === 'object' && !Array.isArray(data[0]) && 'x' in data[0]) xs = data.map(function (p) { return p && p.x; });
+    else xs = (cfg.data && cfg.data.labels) || [];
+    var str = xs.filter(function (v) { return typeof v === 'string' && v; });
+    if (str.length >= 6) {
+      var n = 0; for (var i = 0; i < str.length; i++) if (TIME_OF_DAY.test(str[i]) || DATETIME.test(str[i])) n++;
+      return n >= str.length * 0.8;
+    }
+    var num = xs.map(function (v) { return v instanceof Date ? v.getTime() : typeof v === 'number' ? v : NaN; }).filter(function (v) { return !isNaN(v); });
+    if (num.length >= 6 && num[0] > 1e11) {   // epoch milliseconds: median step under 20 hours
+      var st = []; for (var k = 1; k < num.length; k++) st.push(Math.abs(num[k] - num[k - 1]));
+      st.sort(function (a, b) { return a - b; });
+      return st[Math.floor(st.length / 2)] < 20 * 3600e3;
+    }
+    return false;
+  }
+  function applyPriceSteps(chart) {
+    var cfg = chart.config || chart;
+    var o = cfg.options || {};
+    if (o.plugins && o.plugins.pkSteps === false) return;
+    var n = 0;
+    ((cfg.data && cfg.data.datasets) || []).forEach(function (d) {
+      if (!d || d.pkSteps === false || ('stepped' in d && !d._pkStep)) return;
+      if ((d.type || cfg.type) !== 'line' || o.indexAxis === 'y') return;
+      var unit = axisTitle(o, d.yAxisID || 'y') + ' ' + (typeof d.label === 'string' ? d.label : '');
+      if (d.pkSteps !== true && !(PRICE_UNIT.test(unit) && subDaily(cfg, d))) return;
+      d.stepped = 'after'; d._pkStep = 1; n++;
+    });
+    chart._pkSteps = n;
+  }
+
   // ── Chart.js defaults (STYLEGUIDE § 3): Chart.defaults now reach every chart
   // (the duplicate bundle that used to override them is gone, see libs.js).
   if (window.Chart && Chart.defaults) {
@@ -188,6 +239,7 @@
       id: 'pkPalette',
       beforeUpdate: function (chart) {
         applyPalette(chart);
+        applyPriceSteps(chart);
         // guard for the "no smoothing" rule, whatever a chart asked for
         ((chart.config.data && chart.config.data.datasets) || []).forEach(function (d) { if (d && d.tension) d.tension = 0; if (d && d.cubicInterpolationMode === 'monotone') d.cubicInterpolationMode = 'default'; });
         // 10 px floor for text drawn on the canvas (STYLEGUIDE § 5: nothing under 10 px)
@@ -212,6 +264,7 @@
   window.pkZoneColor = pkZoneColor;
   window.pkAlpha = pkAlpha;
   window.pkApplyPalette = applyPalette;
+  window.pkApplyPriceSteps = applyPriceSteps;
   window.pkFuelKey = fuelKey;
   window.pkZoneKey = zoneKey;
 })();

@@ -691,14 +691,14 @@
     _mkChart('ma-canvas-price', 'line', {
       labels: labels,
       datasets: [{
-        label: 'DA Price', endLabel: ZONE_NAME[STATE.zone] || STATE.zone, data: f.price,
+        label: 'DA Price', endLabel: ZONE_NAME[STATE.zone] || STATE.zone, data: f.price, pkSteps: true,   // a price per delivery step: flat over the step
         borderColor: '#E6EDF3', borderWidth: 1.6, pointRadius: 0,
         tension: 0, spanGaps: false,
       }, {
         label: 'Gas plant cost', endLabel: 'Gas plant cost', data: f.srmc,
         borderColor: DRIVER_COLOURS.ttf, borderWidth: 1.3, borderDash: [6, 4], pointRadius: 0, tension: 0, fill: false,
       }, {
-        label: (_fr() ? 'Prix ' : '') + (ZONE_SHORT[STATE.data.nbZone] || '') + (_fr() ? '' : ' price'), endLabel: ZONE_NAME[STATE.data.nbZone] || 'Neighbour', data: f.nbPrice,
+        label: (_fr() ? 'Prix ' : '') + (ZONE_SHORT[STATE.data.nbZone] || '') + (_fr() ? '' : ' price'), endLabel: ZONE_NAME[STATE.data.nbZone] || 'Neighbour', data: f.nbPrice, pkSteps: true,
         borderColor: 'rgba(127,200,248,0.75)', borderWidth: 1, pointRadius: 0, tension: 0, fill: false, spanGaps: false,
       }],
     }, (function () {   // the key moments, numbered on the price chart (same numbers as the cards above)

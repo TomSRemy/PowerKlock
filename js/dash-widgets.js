@@ -143,9 +143,9 @@
       const d = keys[keys.length - 1], s = await da(d), q = i => s ? (s.length === 96 ? s[i] : s[Math.floor(i / 4)]) : null;
       const lbl = Array.from({ length: 96 }, (_, i) => String(Math.floor(i / 4)).padStart(2, '0') + ':' + String(i % 4 * 15).padStart(2, '0'));
       const same = days[d].long.every((v, i) => v === days[d].short[i]);
-      const ds = [_fuelLineDs(same ? _mT('Prix des écarts', 'Imbalance price') : _mT('Écart, excédent', 'Imbalance, excess'), days[d].long, '#14D3A9', { stepped: true })];
-      if (!same) ds.push(_fuelLineDs(_mT('Écart, déficit', 'Imbalance, deficit'), days[d].short, '#ED6965', { stepped: true }));
-      ds.push(_fuelLineDs('Day-ahead', lbl.map((_, i) => q(i)), '#7A93AB', { stepped: true, borderDash: [4, 3] }));
+      const ds = [_fuelLineDs(same ? _mT('Prix des écarts', 'Imbalance price') : _mT('Écart, excédent', 'Imbalance, excess'), days[d].long, '#14D3A9', { stepped: 'after' })];
+      if (!same) ds.push(_fuelLineDs(_mT('Écart, déficit', 'Imbalance, deficit'), days[d].short, '#ED6965', { stepped: 'after' }));
+      ds.push(_fuelLineDs('Day-ahead', lbl.map((_, i) => q(i)), '#7A93AB', { stepped: 'after', borderDash: [4, 3] }));
       _fuelChart(cid, { type: 'line', data: { labels: lbl, datasets: ds }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: (v, i) => i % 16 === 0 ? lbl[i] : '' } }), y: _fuelAxis('€/MWh') } }) }, 'fr-imbalance-day');
       const gap = s ? mean(days[d].short.map((v, i) => v != null && q(i) != null ? Math.abs(v - q(i)) : null)) : null;
       return { sub: _mDay(d) + (gap != null ? _mT(' · écart moyen au day-ahead ', ' · mean gap to the day-ahead ') + _mN(gap, 1) + ' €/MWh' : '') };
