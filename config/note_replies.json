@@ -504,8 +504,8 @@
   "reply": "Fait : les vues changeaient bien, mais en « Total GW » le classement affichait les MW comme des GW (France « 59 106 GW » au lieu de 59,1) ; corrigé. Titres et onglets de l’analyse multi-zones en français (Classement, Carte thermique, Profils, % EnR, % bas carbone)."
  },
  "101": {
-  "status": "open",
-  "reply": "Je ne reproduis pas : le plein écran de « Consommation France vs normale » s’ouvre bien sur Chromium, le moteur d’Opera (graphique à gauche, tableau des valeurs à droite). Au passage, les dates de l’axe étaient en anglais (« 2 Sep ») : corrigé. Si ça bloque encore chez toi : quel bouton (⛶ en haut à droite de la carte ?) et que se passe-t-il (rien, page noire, erreur) ?"
+  "status": "done",
+  "reply": "Fait : le plein écran s’ouvre bien (Chromium, moteur d’Opera). Trois défauts corrigés : sur téléphone le graphique était écrasé par le tableau (il passe dessous), les dates de l’axe se chevauchaient (« 17 Sep 2629 Sep 26 »), et la carte affichait à tort « données incomplètes · prix day-ahead manquant », en anglais, alors que la consommation RTE est complète."
  },
  "112": {
   "status": "done",
@@ -752,16 +752,16 @@
   "reply": "La source est déjà indiquée (bandeau ENTSO-E · regelleistung.net · PowerKlock, en haut à droite) et la méthode est expliquée dans la note sous le tableau. J'ai complété le sous-titre pour que le triangle ambre (« réaliste, sans anticipation ») soit expliqué comme le trait blanc. Si ça reste confus, dites-moi précisément ce qui gêne et je retravaille la mise en page."
  },
  "189": {
-  "status": "open",
-  "reply": "Vérifié en détail (données, logique de repli, dates) : rien de concrètement cassé trouvé sur ce graphique. Qu'est-ce qui vous paraissait faux précisément ?"
+  "status": "done",
+  "reply": "Fait : re-testé en détail (données ENTSO-E et RTE du jour, heures, axe GW, légende, français et anglais, 390 et 1280 px) : le graphique est juste. Bug trouvé au plein écran sur téléphone : le tableau à côté écrasait la courbe sur quelques pixels ; il passe maintenant sous le graphique."
  },
  "190": {
   "status": "done",
   "reply": "Fait : la prévision éolien+solaire (pointillé) est ajoutée au graphique intraday, en plus du prix."
  },
  "191": {
-  "status": "open",
-  "reply": "La donnée est déjà complète (111 périodes depuis CRE4/2016, toutes filières) et le graphique juste à côté de la table l'utilise déjà en entier. La table « derniers résultats » est volontairement limitée (dernier + précédent par filière, 3 ans) — vous voulez que je l'étende à tout l'historique, ou c'est le graphique qui répond déjà au besoin ?"
+  "status": "done",
+  "reply": "Fait : le tableau montre le dernier résultat de chaque technologie (19, toutes celles du fichier CRE), et « Voir tout l’historique » déplie les 111 périodes depuis 2016, triables par colonne et filtrables par filière (prix retenu, écart à la période d’avant, M0 sur 12 mois, MW, projets, durée)."
  },
  "192": {
   "status": "done",

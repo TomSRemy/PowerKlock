@@ -178,7 +178,7 @@ _muReg({
       { label: 'Normal 2016–2025', data: nv, borderColor: 'rgba(184,201,217,.75)', borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, fill: false },
       { label: 'Consumption, 7-day average', data: roll7, borderColor: '#7FC8F8', borderWidth: 2.2, pointRadius: 0, fill: { target: 0, above: 'rgba(238,155,0,.20)', below: 'rgba(20,211,169,.20)' } },
       { label: 'Daily consumption', data: act, borderColor: 'rgba(127,200,248,.35)', borderWidth: 1, pointRadius: 0, fill: false },
-    ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0, callback(v) { const l = this.getLabelForValue(v); return long ? _muDay(l) + ' ' + l.slice(2, 4) : l; } } }), y: _fuelAxis('GWh/day') }, plugins: { legend: _muLegend() } }) }, 'consumption-vs-normal');
+    ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0, autoSkipPadding: 14, callback(v) { const l = this.getLabelForValue(v); return long ? _muDay(l) + ' ' + l.slice(2, 4) : l; } } }), y: _fuelAxis('GWh/day') }, plugins: { legend: _muLegend() } }) }, 'consumption-vs-normal');
     const a7 = roll7[roll7.length - 1], n7 = _muMean(nv.slice(-7));
     const dv = n7 ? ((a7 / n7 - 1) * 100 >= 0 ? '+' : '') + ((a7 / n7 - 1) * 100).toFixed(1) + ' %' : '';
     return { sub: _muT(`7 derniers jours : ${a7 ? a7.toFixed(0) : '–'} GWh/jour, ${dv} vs normale`, `Last 7 days ${a7 ? a7.toFixed(0) : '–'} GWh/day, ${dv} vs normal`) };

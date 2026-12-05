@@ -15,6 +15,9 @@
   const ZN = { FR: 'France|French|Fran[cç]ais|\\bFR\\b', DE_LU: 'Germany|German|Allemagne|\\bDE\\b', BE: 'Belgi|\\bBE\\b', NL: 'Netherlands|Dutch|Pays-Bas|\\bNL\\b', ES: 'Spain|Spanish|Espagne|\\bES\\b',
     PT: 'Portugal|\\bPT\\b', IT_NORD: 'Italy|Itali|IT[ _]NORD|\\bIT\\b', CH: 'Switzerland|Swiss|Suisse|\\bCH\\b', AT: 'Austria|Autriche|\\bAT\\b' };
   const COM = { brent: 'Brent|oil', ttf: 'TTF|gas', eua: 'EUA|carbon|CO₂', coal: 'coal|API2', agsi: 'storage' };
+  const PRICE_WORDS = /pri[cx]e?|€|spot|day-ahead|capture|spread|baseload|peak|M0|revenue|revenu|value|valeur|cost|co[uû]t|cannibal|negative|n[ée]gati/i;
+  const PHYS_WORDS = /consumption|consommation|\bload\b|demand|demande|generation|production|output|nuclear|nucl[ée]aire|temperature|température|weather|m[ée]t[ée]o|\bHDD\b|\bCDD\b|flows?\b|[ée]changes|GWh|TWh|\bGW\b/i;
+  const MON_FR = { janv: 1, 'févr': 2, mars: 3, avr: 4, mai: 5, juin: 6, juil: 7, 'août': 8, sept: 9, oct: 10, nov: 11, 'déc': 12 };
   const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
   // each hole: the day it concerns and what a chart must be about to be affected
   function parse(j) {
@@ -29,7 +32,7 @@
       else if (i.dataset === 'gencheck') re = '(France|French|\\bFR\\b).*?(production|generation|output|nuclear|nucl[ée]aire|wind|[ée]olien|solar|solaire|hydro|\\bload\\b|consumption|consommation|gas)|(production|generation|output|nuclear|nucl[ée]aire|wind|[ée]olien|solar|solaire|hydro|\\bload\\b|consumption|consommation).*?(France|French|\\bFR\\b)';
       else if (i.dataset === 'mktcheck') re = /eurusd/.test(i.id) ? 'EUR/USD|EURUSD' : 'Brent|oil';
       else if (i.dataset === 'pricecheck') { const z = (i.id.split(':')[1] || ''); re = ZN[z] || null; if (re) return { day, re: new RegExp(re), what: i.what.replace(/^\d{4}-\d{2}-\d{2}: /, '') + ' (prices being checked)', ds: i.dataset }; }
-      return re ? { day, re: new RegExp(re, i.dataset === 'prices' ? '' : 'i'), what: i.what, ds: i.dataset } : null;
+      return re ? { day, re: new RegExp(re, i.dataset === 'prices' ? '' : 'i'), what: i.what, whatFr: i.what_fr || null, ds: i.dataset } : null;
     }).filter(Boolean);
   }
   // the dates a chart covers, from its labels (2026-10-24, 2026-10, 24 Oct)
@@ -42,11 +45,14 @@
       m = s.match(/^(\d{4})-(\d{2})$/); if (m) return m[0] + '-01';
       m = s.match(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/); if (m) return yr + '-' + String(MON[m[2]]).padStart(2, '0') + '-' + m[1].padStart(2, '0');
       m = s.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{2}|\d{4})$/); if (m) return (m[2].length === 2 ? '20' + m[2] : m[2]) + '-' + String(MON[m[1]]).padStart(2, '0') + '-01';
+      // the same axes written in French (« 7 nov. », « déc. 25 »): the French site showed no warning on them
+      m = s.match(/(\d{1,2}) (janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)\.?/); if (m) return yr + '-' + String(MON_FR[m[2]]).padStart(2, '0') + '-' + m[1].padStart(2, '0');
+      m = s.match(/^(janv|févr|mars|avr|mai|juin|juil|août|sept|oct|nov|déc)\.? (\d{2}|\d{4})$/); if (m) return (m[2].length === 2 ? '20' + m[2] : m[2]) + '-' + String(MON_FR[m[1]]).padStart(2, '0') + '-01';
       return null; };
     const a = iso(L[0]), b = iso(L[L.length - 1]);
     if (!a || !b) return null;
     let lo = a < b ? a : b, hi = a < b ? b : a;
-    if (/^(\d{4}-\d{2}|[A-Z][a-z]{2} \d{2,4})$/.test(String(L[L.length - 1]))) hi = hi.slice(0, 8) + '31';   // a monthly axis covers its last month
+    if (/^(\d{4}-\d{2}|[A-Z][a-z]{2} \d{2,4}|[a-zéû]{3,5}\.? \d{2,4})$/.test(String(L[L.length - 1]))) hi = hi.slice(0, 8) + '31';   // a monthly axis covers its last month
     return [lo, hi];
   }
   // next to the card's title when there is one, else on the chart's corner
@@ -61,7 +67,9 @@
       if (title) title.insertAdjacentElement('afterend', b);
       else { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(b); } }
     const fr = !window.PKI18n || PKI18n.lang !== 'en', T = (f, e) => fr ? f : e;
-    const what = h => fr ? h.what.replace(/RTE éCO2mix incomplete/, 'RTE éCO2mix incomplet').replace(/\bnuclear\b/, 'nucléaire').replace(/\bwind\b/, 'éolien').replace(/\bsolar\b/, 'solaire').replace(/\bload\b/, 'consommation') : h.what;
+    // French: the job's own French line (what_fr, its date written « 21 nov. 2026 : »), else the English one with its words swapped
+    //   (the English line showed on the French site: « no day-ahead price for FR, NL », note 101)
+    const what = h => fr && h.whatFr ? h.whatFr.replace(/^\d{1,2} \S+ \d{4} : /, h.day ? h.day + ': ' : '') : fr ? h.what.replace(/RTE éCO2mix incomplete/, 'RTE éCO2mix incomplet').replace(/\bnuclear\b/, 'nucléaire').replace(/\bwind\b/, 'éolien').replace(/\bsolar\b/, 'solaire').replace(/\bload\b/, 'consommation') : h.what;
     b.textContent = T('⚠ données incomplètes · ', '⚠ incomplete data · ') + (list.length === 1 ? what(list[0]).replace(/^\d{4}-\d{2}-\d{2}: /, list[0].day ? list[0].day.slice(5) + ' · ' : '') : list.length + T(' trous sur la période', ' gaps in this period'));
     b.title = T('Ce graphique couvre des données manquantes :\n', 'This chart covers data that is missing:\n') + list.slice(0, 12).map(h => '· ' + what(h)).join('\n') + (list.length > 12 ? '\n…' : '') + T('\nMoyennes et totaux sur la période biaisés tant que ce n’est pas comblé (vérifié toutes les 2 heures). Clic : état des données.', '\nAverages and totals over this period are biased until it is filled (checked every 2 hours). Click for Data status.');
   }
@@ -75,7 +83,11 @@
       .map(x => (x.options[x.selectedIndex] || {}).text || '').join(' ');
     const text = chosen + ' ' + ((card && (card.querySelector('.table-title, .pkd-title') || {}).textContent) || '') + ' ' +
       ((ch.data.datasets || []).map(d => d.label || '').join(' ')) + ' ' + ((card && card.querySelector('.fuel-card-sub, .pkd-sub') || {}).textContent || '');
-    badge(ch, holes.filter(h => (!h.day || (h.day >= sp[0] && h.day <= sp[1])) && h.re.test(text)));
+    // a missing day-ahead price concerns the charts of prices only: a chart of physical quantities of the same country
+    //   (consumption, generation, weather) is drawn from another source and keeps no hole (note 101: « France consumption
+    //   vs normal », RTE data, carried the warning of a missing French price)
+    const physical = !PRICE_WORDS.test(text) && PHYS_WORDS.test(text);
+    badge(ch, holes.filter(h => (!h.day || (h.day >= sp[0] && h.day <= sp[1])) && h.re.test(text) && !((h.ds === 'prices' || h.ds === 'pricecheck') && physical)));
   }
   const plugin = { id: 'pkGuard', afterUpdate(ch) { try { check(ch); } catch (_) {} } };
   async function start() {
