@@ -126,7 +126,7 @@
     [bar, read, subL, tiles,
       sec('pkb-os-da', 'da', 'Day-ahead', 'markets/spot', T('Toute la page Day-ahead', 'The whole Day-ahead page'), [snapL, kpi, intraL, intra, heatCol, anomL, anom].filter(Boolean)),
       sec('pkb-os-neg', 'neg', T('Prix négatifs', 'Negative prices'), 'markets/spot/negative', T('Toute la page Prix négatifs', 'The whole Negative prices page'), [negBox]),
-      sec('pkb-os-fwd', 'fwd', 'Forwards', 'markets/forwards', T('Toute la page Forwards', 'The whole Forwards page'), [fwdCol].filter(Boolean)),
+      sec('pkb-os-fwd', 'fwd', T('Prix à terme', 'Forwards'), 'markets/forwards', T('Toute la page Prix à terme', 'The whole Forwards page'), [fwdCol].filter(Boolean)),
       sec('pkb-os-cor', null, T('Ce qui bouge avec le prix à terme', 'What moves with the forward price'), 'tools/compare', T('Comparateur', 'Comparator'), [ctxBox]), fuels,
     ].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
@@ -160,7 +160,7 @@
     // a tile takes you down to its section; its own link opens the page
     // (owner, note 216) a tile opens its page; its section further down is reached by scrolling
     const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('[data-sec]'); if (!t) return;
-      if (e.type === 'keydown' && e.key !== 'Enter') return; const a = t.querySelector('a[data-route]'); if (a) location.hash = '#' + a.dataset.route; };
+      if (e.type === 'keydown' && e.key !== 'Enter') return; const a = t.querySelector('a[data-route]'); if (a) { if (window.pkGo) pkGo(a.dataset.route); else location.hash = '#' + a.dataset.route; } };
     // the zone chosen at the top: the tiles and the diagram follow it, the charts underline it
     const spr = document.createElement('div'); spr.className = 'pkb-spr'; if (fwdCol) fwdCol.appendChild(spr);
     new MutationObserver(eqLater).observe(spr, { childList: true, subtree: true });
@@ -389,10 +389,10 @@
         (nP != null ? T('Janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + '<b>' + nf(nP, 0) + ' h</b>, ' + T('soit ', 'so ') + (nP ? (nY >= nP ? '+' : '−') + nf(Math.abs((nY / nP - 1) * 100)) + ' %' : '') + T(' cette année', ' this year') : '') +
           (negRec >= 0 ? '<br>' + T('Record du mois en ', 'Monthly record in ') + Y + T(' : ', ': ') + MON[negRec] + ', <b>' + nf(negM[negRec], 0) + ' h</b>' : ''),
         bars2(negM, MON, nf), (mode === 'b' && nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ' : '') + 'ENTSO-E', T('Ouvrir Prix négatifs', 'Open Negative prices')) +
-      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
+      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Prix à terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
         [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
         cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
-        chart2(cal30, cd, dm, nf, null, 2), 'Market data · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Forwards', 'Open Forwards'));
+        chart2(cal30, cd, dm, nf, null, 2), 'Market data · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Prix à terme', 'Open Forwards'));
     // tomorrow's price has just come in: the tile says so for a moment
     if (live && tm && !had) { const t = document.getElementById('pkb-et-da'); if (t) t.classList.add('pkb-flash'); }
   }
@@ -593,6 +593,18 @@
       if (v === 'g') window.dispatchEvent(new Event('resize')); };
     bar.addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) show(b.dataset.v); });
     show('p');
+  })();
+
+  // ── Today = the Expert view only (owner, note 240, 5 Dec. 2026: « enlever Coup d’œil et Découverte ») ──
+  // One view, so js/views.js draws no tabs; Quick look and Discovery stay in the document, hidden (their blocks are
+  // still the dashboard widgets « Today · Quick look » and « Today · Discovery »). An old link to one of them
+  // (#today?v=0 or ?v=1) opens Expert: with no tabs, js/nav-v2.js drops the ?v= from the address.
+  (function todayExpert() {
+    if (/[?&]pkbhome=1/.test(location.search)) return;   // the older trial below sets its own Today
+    const ids = ['mrn2', 'hs-morning-2', 'hs-morning-fund', 'hs-morning-3', 'hs-morning-4', 'hs-morning-fc', 'hs-morning-idx'];
+    window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { morning: [['Expert', ids]] });
+    // the first-visit line pointed to Discovery
+    ['mrn-quick', 'mrn-learn', 'mrn-first'].forEach(id => { const x = $(id); if (x) { x.style.display = 'none'; x.dataset.pkbOff = '1'; } });
   })();
 
   // ── Today (structure S1): one view (owner, 23 Nov. 2026: keep the expert view only). Its first screen already holds

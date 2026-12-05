@@ -68,7 +68,7 @@
     const tiles = pg.querySelector('.pkb-et');
     // (owner, note 216) a tile opens its page
     const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('.pkb-oc'); if (!t || (e.type === 'keydown' && e.key !== 'Enter')) return;
-      const a = t.querySelector('a[data-route]'); if (a) location.hash = '#' + a.dataset.route; };
+      const a = t.querySelector('a[data-route]'); if (a) { if (window.pkGo) pkGo(a.dataset.route); else location.hash = '#' + a.dataset.route; } };
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
     let done = false;
     const run = async () => {
@@ -126,7 +126,7 @@
           sub: 'TTF · 90 ' + T('jours', 'days') + (p ? ' · PEG ' + nf(p.v, 2) : '') + (a ? ' · ' + T('stockage UE ', 'EU storage ') + nf(a.v) + ' %' : '') }; },
       cards: [{ title: T('EUA et TTF · 3 mois', 'EUA and TTF · 3 months'), src: 'Market data', wid: 'fuel-eua-ttf', cid: 'pkb-fu-c1', p: { period: '3M' } },
         { title: T('Stockage de gaz de l’UE', 'EU gas storage'), src: 'GIE AGSI', wid: 'fuel-storage', cid: 'pkb-fu-c2' }] },
-    { id: 'pkb-fu-fwd', sec: 'pkb-fu-s-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: 'Forwards', more: T('Ouvrir Forwards', 'Open Forwards'),
+    { id: 'pkb-fu-fwd', sec: 'pkb-fu-s-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: T('Prix à terme', 'Forwards'), more: T('Ouvrir Prix à terme', 'Open Forwards'),
       desc: T('Gaz TTF et CO₂ à terme, contrats calendaires', 'TTF gas and CO₂ forward, calendar contracts'),
       get: async () => { const c = await load('com', () => get('data/commodities.json')), y = c && c.calYears && c.calYears.ttf && c.calYears.ttf[String(Y + 1)];
         const e = c && c.curves && (c.curves.eua || []).find(x => x.tenor === 'Dec-' + String(Y + 1).slice(2));

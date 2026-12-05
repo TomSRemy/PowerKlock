@@ -257,7 +257,8 @@ html.pkb-veille #page-regulation > .pr-tabs-sticky, html.pkb-veille .pkb-head, h
 .pkh-hero { margin: 0 -32px; padding: 0 32px; border-bottom: 1px solid var(--border); background: radial-gradient(1200px 420px at 15% -10%, var(--accent-dim-strong, rgba(20,211,169,.16)), transparent 60%); }
 .pkh-hg { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; padding: 32px 0 30px; align-items: stretch; }
 .pkh-hg > *, .pkh-og > *, .pkh-bento > div, .pkh-chips > * { min-width: 0; }
-.pkh-h1 { font: 600 34px/1.2 'Outfit', sans-serif; margin: 12px 0 0; letter-spacing: -.01em; color: var(--text); }
+/* the morning sentence (owner, note 241: « texte trop gros »): a headline a step above the page titles (22 px), fluid with the screen */
+.pkh-h1 { font: 600 clamp(19px, 0.6vw + 16px, 24px)/1.3 'Outfit', sans-serif; margin: 12px 0 0; letter-spacing: -.005em; color: var(--text); text-wrap: pretty; }
 .pkh-lead { margin: 14px 0 0; color: var(--text2); font-size: 16px; line-height: 1.65; }
 .pkh-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
 @media (min-width: 1600px) { .pkh-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -296,7 +297,8 @@ a.pkh-rub:hover { border-color: var(--c); }
 .pkh-rub .rl { font: 11px/1.5 'JetBrains Mono', monospace; color: var(--text3); margin: 3px 0 12px; }
 .pkh-fr { color: var(--text2); }
 .pkh-rub .rc-w { position: relative; height: 220px; margin-top: auto; border-radius: 6px; border: 1px solid var(--border); background: var(--bg2); padding: 6px; box-sizing: border-box; }
-.pkh-big .rc-w { height: 260px; } .pkh-ana .rc-w { height: 280px; }
+.pkh-big .rc-w, .pkh-sys .rc-w { height: 260px; } .pkh-ana .rc-w { height: 280px; }
+.pkh-nl-n { font: 700 24px 'Source Serif 4', Georgia, serif !important; }
 .pkh-rub .rc-w canvas { width: 100% !important; height: 100% !important; }
 .pkh-rub .rc-w.pkh-html { height: auto; min-height: 220px; overflow: hidden; }
 .pkh-rub .rc { font: 10.5px 'JetBrains Mono', monospace; color: var(--text3); margin-top: 7px; }
@@ -318,7 +320,7 @@ a.pkh-rub:hover { border-color: var(--c); }
 .pkh-foot { padding: 0 0 36px; font-size: 12px; color: var(--text3); }
 .pkh-foot a { color: var(--accent) !important; }
 @media (max-width: 1180px) { .pkh-hg { grid-template-columns: 1fr; } .pkh-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pkh-bento > div { grid-column: span 6; } .pkh-bento > div:first-child { grid-column: span 12; } .pkh-atk { grid-template-columns: 1fr; } }
-@media (max-width: 760px) { .pkh { padding: 0 16px; } .pkh-hero { margin: 0 -16px; padding: 0 16px; } .pkh-hg { padding: 22px 0; } .pkh-h1 { font-size: 26px; }
+@media (max-width: 760px) { .pkh { padding: 0 16px; } .pkh-hero { margin: 0 -16px; padding: 0 16px; } .pkh-hg { padding: 22px 0; }
   .pkh-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pkh-bento { gap: 12px; padding: 20px 0; } .pkh-bento > div { grid-column: span 12 !important; }
   .pkh-rub .rh .rd { display: none; } .pkh-oc b { font-size: 18px; } .pkh-oc .p { gap: 10px; } .pkh-orig { padding: 16px; } .pkh-rub .rc-w { height: 200px; } }
 #pkh .pk-tool, #pkh .pkw-star, #pkh .pk-chart-tools, #pkh .pk-auto-period { display: none !important; }
