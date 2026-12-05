@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-05T13:41:53+00:00",
+ "updated": "2026-12-05T14:20:57+00:00",
  "outlets": [
   {
    "outlet": "2424.mg",
    "site": "2424.mg",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Ahraminfo",
+   "site": "french.ahram.org.eg",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -52,6 +58,12 @@
   {
    "outlet": "Mehr News Agency",
    "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "NeozOne",
+   "site": "neozone.org",
    "n": 1,
    "first_seen": "2026-12-05"
   },
