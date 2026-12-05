@@ -736,8 +736,8 @@
   "reply": "Fait : le filtre de période (1M à All) en haut de page s'applique maintenant aussi à la vue Calendrier — il ne l'affectait pas avant."
  },
  "185": {
-  "status": "open",
-  "reply": "Vérifié : les deux pages lisent deux fichiers différents (comparaison : fr_market_series.json · Aujourd'hui : fr_market_calchain.json), mais les valeurs sont identiques sur toutes les dates communes des 8 derniers jours — l'écart que vous avez vu est un décalage de quelques heures le jour même (une page ajoute la date du jour avant que la cotation soit disponible, l'autre après), pas une erreur de donnée. Fusionner les deux fichiers en un seul serait plus propre mais c'est un changement de pipeline : je vous le propose séparément si vous voulez qu'on le fasse."
+  "status": "done",
+  "reply": "Fait : les Y+1 à Y+3 de la Comparaison viennent maintenant des contrats Cal, au même passage que la page Aujourd'hui. La clôture du jour (relevée à 20 h et 22 h) apparaît sur les deux pages en même temps, au lieu du lendemain matin pour la Comparaison. Un test vérifie que les deux fichiers ont la même valeur à chaque date et la même dernière date."
  },
  "186": {
   "status": "done",
