@@ -417,8 +417,8 @@ function _mrnSpotChart(k, cid, prob) {
   days.forEach((d, di) => { for (let s = 0; s < S; s++) lbl.push(s === 0 ? _mDay(d) : s % Q === 0 ? H(s / Q) : ''); if (di < 2) for (let g = 0; g < GAP; g++) lbl.push(''); });
   const pad = a => a.slice(0, S).concat(Array(Math.max(0, S - a.length)).fill(null)), NS = Array(S).fill(null), G = Array(GAP).fill(null), J = (x, y, z) => x.concat(G, y, G, z);
   const real = J(pad(yd), pad(tod), tmr ? pad(tmr) : NS);
-  const ds = [_fuelLineDs(_mT('Prix réel', 'Actual price'), real, '#14D3A9', { borderWidth: 1.8, spanGaps: false, yAxisID: 'y', stepped: true })];
-  if (fc) ds.push(_fuelLineDs(_mT('Prévision', 'Forecast'), J(NS, NS, pad(fc)), '#7FC8F8', { borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'y', stepped: true }));
+  const ds = [_fuelLineDs(_mT('Prix réel', 'Actual price'), real, '#14D3A9', { borderWidth: 1.8, spanGaps: false, yAxisID: 'y', stepped: 'after' })];
+  if (fc) ds.push(_fuelLineDs(_mT('Prévision', 'Forecast'), J(NS, NS, pad(fc)), '#7FC8F8', { borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'y', stepped: 'after' }));
   if (prob && fc && k.fc.prob) { const pr = rep(k.fc.prob);
     ds.push({ type: 'bar', label: _mT('Probabilité de prix négatif (%)', 'Chance of a negative price (%)'), data: J(NS, NS, pad(pr.map(p => p == null ? null : Math.round(p * 100)))),
       backgroundColor: J(NS, NS, pad(pr).map(p => p != null && p >= .5 ? 'rgba(237,105,101,.55)' : 'rgba(127,200,248,.3)')), borderWidth: 0, barPercentage: 1, categoryPercentage: 1, yAxisID: 'y2', order: 5 }); }
@@ -1050,14 +1050,19 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 async function _mrnProd(cid) {
   cid = cid || 'mrn-prod';
   if (!document.getElementById(cid) || typeof _frsDay !== 'function') return;
-  const back = +(MRN.prodBack || 0), tmr = !!MRN.prodTmr, t = _mrnToday();
+  const back = +(MRN.prodBack || 0), tmr = !!MRN.prodTmr, t = _mrnToday(), seq = MRN.prodSeq = (MRN.prodSeq || 0) + 1;
   const days = []; for (let i = back; i >= 0; i--) days.push(_mrnAdd(t, -i)); if (tmr) days.push(_mrnAdd(t, 1));
   const [Rs, fcc, tso] = await Promise.all([Promise.all(days.map(d => d > t ? null : _frsDay(d).catch(() => null))),
     _mrnGet('fcc', DATA_BASE + 'fr_fc_combined.json').catch(() => null), _mrnGet('fcj', DATA_BASE + 'forecast.json').catch(() => null)]);
+  const has = R => R && Array.isArray(R.nuclear) && R.nuclear.some(v => v != null);
+  // just after midnight RTE has published nothing for the new day yet (its first quarter-hour comes around 00:30): « D »
+  // shows the day that just ended before it, instead of an empty chart that sent the reader to « D-1 » (5 Dec. 2026)
+  let early = false;
+  if (!back && !has(Rs[0])) { const y = _mrnAdd(t, -1), Ry = await _frsDay(y).catch(() => null); if (has(Ry)) { days.unshift(y); Rs.unshift(Ry); early = true; } }
+  if (seq !== MRN.prodSeq) return;   // a newer draw (pill, refresh) started meanwhile
   const N = days.length * 96, blank = () => new Array(N).fill(null);
   // one series over all the days, 96 quarter-hours each (the file's slots, Paris clock)
   const cat = f => { if (!Rs.some(R => R && Array.isArray(f(R)))) return null; const o = blank(); Rs.forEach((R, j) => { const a = R && f(R); if (Array.isArray(a)) a.slice(0, 96).forEach((v, i) => { o[j * 96 + i] = v; }); }); return o; };
-  const has = R => R && Array.isArray(R.nuclear);
   if (!Rs.some(has)) { noDataMsg(cid, _mT('Données RTE indisponibles', 'RTE data not available'), ''); return; }
   const split = Rs.some(R => R && Array.isArray(R.windOnshore) && R.windOnshore.some(v => v != null));
   const nuc = cat(R => R.nuclear);
@@ -1108,8 +1113,29 @@ async function _mrnProd(cid) {
       plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } }, zoom: ZOOM_CFG,
         pkFcZone: { from: last + 1 < N ? last + 1 : -1, now: now > last ? now : -1, label: _mT('PRÉVISION', 'FORECAST'), nowLabel: _mT('maintenant', 'now') } } }) }, 'fr-production-' + days[0] + '-' + days[days.length - 1]);
   const s = document.getElementById(cid + '-sub');
-  if (s) s.textContent = _mT('Production par source et consommation, au quart d’heure. En pointillés après la dernière donnée : prévisions, non empilées (éolien et solaire PowerKlock, consommation RTE J-1, demain celle du gestionnaire de réseau).',
+  // the latest published quarter-hour, said in words: a late source shows at a glance
+  const ld = days[Math.floor(last / 96)], at = last < 0 ? '' : (ld === t ? '' : _mDay(ld) + ' ') + hm(last);
+  if (s) s.textContent = (at ? _mT('Dernier quart d’heure publié par RTE : ' + at + '. ', 'Latest quarter-hour published by RTE: ' + at + '. ') : '') +
+    (early ? _mT('Nouveau jour pas encore publié (vers 00 h 30) : la veille est montrée. ', 'New day not published yet (around 00:30): the day before is shown. ') : '') +
+    _mT('Production par source et consommation, au quart d’heure. En pointillés après la dernière donnée : prévisions, non empilées (éolien et solaire PowerKlock, consommation RTE J-1, demain celle du gestionnaire de réseau).',
     'Production by source and consumption, quarter-hours. Dashed after the latest data: forecasts, not stacked (wind and solar by PowerKlock, consumption RTE D-1, tomorrow the TSO’s).');
+  MRN.prodAt = Date.now();
+}
+// drawn again every 5 minutes while it is on screen, and when the page or the phone app comes back: it was drawn once per
+// visit, so a page left open showed the production of the time it was opened (the owner, 5 Dec. 2026). RTE publishes every
+// quarter-hour on ODRÉ; js/fr-rte.js reads today again when its copy is over 5 minutes old. Not while the reader is zoomed in.
+function _mrnProdLive() {
+  if (MRN.prodLive) return; MRN.prodLive = true;
+  const tick = force => {
+    const cv = document.getElementById('mrn-prod'), sec = cv && cv.closest('.hist-section');
+    if (!cv || document.hidden || !cv.parentElement.offsetParent || (sec && sec.classList.contains('collapsed'))) return;   // the box, not the canvas: a « no data » message hides the canvas
+    if (!force && MRN.prodAt && Date.now() - MRN.prodAt < 4.5 * 60e3) return;
+    const ch = window.Chart && Chart.getChart(cv); if (ch && typeof ch.isZoomedOrPanned === 'function' && ch.isZoomedOrPanned()) return;
+    delete MRN.cache.fcc; delete MRN.cache.fcj;   // the forecasts are rewritten several times a day too
+    _mrnProd();
+  };
+  setInterval(() => tick(false), 60e3);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(false); });
 }
 // the pills and the « tomorrow » box of the production chart (note 177)
 function _mrnProdCtl() {
@@ -1171,7 +1197,7 @@ async function renderMorning() {
     'hs-morning-idx': () => { if (MRN.k) _mrnFund(MRN.k);
       if (PKW.get('fc-neg')) PKW.draw('fc-neg', 'mrn-neg', {}).then(r => sub('mrn-neg-sub', r));
       if (PKW.get('fc-combined')) { PKW.draw('fc-combined', 'mrn-fcc', { tech: 'wind' }).then(r => sub('mrn-fcc-sub', r)); PKW.draw('fc-combined', 'mrn-fcs', { tech: 'solar' }).then(r => sub('mrn-fcs-sub', r)); } },
-    'hs-morning-4': () => { _mrnTiles2(); _mrnProdCtl(); _mrnProd(); if (PKW.get('fr-sys-monthly')) PKW.draw('fr-sys-monthly', 'mrn-sysm', { view: 'twh', win: 'All' }); },
+    'hs-morning-4': () => { _mrnTiles2(); _mrnProdCtl(); _mrnProd(); _mrnProdLive(); if (PKW.get('fr-sys-monthly')) PKW.draw('fr-sys-monthly', 'mrn-sysm', { view: 'twh', win: 'All' }); },
   };
   Object.entries(lazy).forEach(([id, fn]) => {
     const sec = document.getElementById(id); if (!sec) return;

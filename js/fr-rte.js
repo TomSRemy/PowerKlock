@@ -20,8 +20,8 @@
     hydro: 'hydraulique', hydroRoR: 'hydraulique_fil_eau_eclusee', hydroLake: 'hydraulique_lacs', hydroPS: 'hydraulique_step_turbinage',
     pumping: 'pompage', gas: 'gaz', coal: 'charbon', oil: 'fioul', bio: 'bioenergies', batteryCharge: 'stockage_batterie',
     batteryDischarge: 'destockage_batterie', load: 'consommation', loadForecastD1: 'prevision_j1', exchanges: 'ech_physiques', co2: 'taux_co2' };
-  const months = new Map();   // 'YYYY-MM' → Promise<json|null>
-  const live = new Map();     // 'YYYY-MM-DD' → Promise<day|null>
+  const months = new Map();   // 'YYYY-MM' → { at, p: Promise<json|null>, empty }
+  const live = new Map();     // 'YYYY-MM-DD' → { at, p: Promise<day|null>, empty }
   const base = () => (typeof DATA_BASE !== 'undefined' && DATA_BASE ? DATA_BASE : 'data/');
   // every call gives up after 3 s (it answers in well under 1 s when up): when the live RTE source (ODRÉ) hangs, the pages that wait for it (Today) still draw
   // the rest instead of staying blank (29 Oct. 2026: its requests stayed pending for minutes)
@@ -31,15 +31,24 @@
   function addDays(iso, n) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
   function todayParis() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); }
 
+  // Fresh copies: a page left open (or the phone app brought back) asked again for today got the copy read when it
+  // opened, hours old (the owner, 5 Dec. 2026: « Production France en ce moment » often not up to date). The days that can
+  // still change (today, the two days before) and this month's file are read again after FRESH_MS; an empty answer
+  // (the new day not published yet, ODRÉ not answering) after RETRY_MS. Older days and months stay as read.
+  const FRESH_MS = 5 * 60e3, RETRY_MS = 60e3;
+  const stale = (e, mutable) => !e || (mutable && Date.now() - e.at > (e.empty ? RETRY_MS : FRESH_MS));
+  const keep = (map, k, p) => { const e = { at: Date.now(), p, empty: false }; map.set(k, e); p.then(v => { if (!v) e.empty = true; }); return p; };
+
   function monthFile(ym) {
-    if (!months.has(ym)) months.set(ym, nativeFetch(base() + 'history/rte/' + ym + '.json').then(r => r.ok ? r.json() : null).catch(() => null));
-    return months.get(ym);
+    const e = months.get(ym), mutable = ym >= addDays(todayParis(), -LIVE_DAYS).slice(0, 7);
+    if (!stale(e, mutable)) return e.p;
+    return keep(months, ym, nativeFetch(base() + 'history/rte/' + ym + '.json').then(r => r.ok ? r.json() : null).catch(() => null));
   }
   function liveDay(iso) {
-    if (!live.has(iso)) {
+    if (stale(live.get(iso), true)) {
       const where = `date="${iso}"`;
       const url = ODRE + '?select=' + ['heure'].concat(Object.values(COLS)).join(',') + '&where=' + encodeURIComponent(where) + '&order_by=date_heure';
-      live.set(iso, nativeFetch(url).then(r => r.ok ? r.json() : null).then(rows => {
+      keep(live, iso, nativeFetch(url).then(r => r.ok ? r.json() : null).then(rows => {
         if (!Array.isArray(rows) || !rows.length) return null;
         const day = { ds: 'tr-live', res: 15 };
         rows.forEach(r => {
@@ -51,7 +60,7 @@
         return day.nuclear && day.nuclear.some(v => v != null) ? day : null;
       }).catch(() => null));
     }
-    return live.get(iso);
+    return live.get(iso).p;
   }
 
   async function rteDay(iso) {

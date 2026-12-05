@@ -42,40 +42,79 @@ def _num(x):
         return None
 
 
-def fetch_area(code, start, till, key):
-    """Rows [date, full, gis, wgv, netWithdrawal] for one area, oldest first."""
+def _get(url, key):
+    req = urllib.request.Request(url, headers={'x-key': key, 'User-Agent': 'PowerKlock gas storage job'})
+    for k in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            if k == 4:
+                raise
+            print(f'  {e}, retrying')
+            time.sleep(5 * (k + 1))
+
+
+def _row(d):
+    day, full = d.get('gasDayStart'), _num(d.get('full'))
+    if not day or full is None:
+        return None
+    wd = _num(d.get('netWithdrawal'))
+    if wd is None:
+        inj, wit = _num(d.get('injection')), _num(d.get('withdrawal'))
+        wd = None if inj is None or wit is None else wit - inj
+    return [day, round(full, 2), _num(d.get('gasInStorage')), _num(d.get('workingGasVolume')), None if wd is None else round(wd, 1)]
+
+
+def fetch_range(code, start, till, key):
+    """Rows of one area between two days (at most a year: two pages). AGSI+ sometimes answers a page with no data or
+    with a wrong page count, without an error (first run, 5 Dec. 2026: Germany got its last 300 days only, Italy,
+    Austria and Spain lost 300 days in the middle): the range is asked again until every day of it has come."""
     params = {'type': 'EU'} if code == 'EU' else {'country': code}
-    rows, page, last = [], 1, 1
-    while page <= last:
-        q = dict(params, **{'from': start, 'till': till, 'size': 300, 'page': page})
-        url = API + '?' + urllib.parse.urlencode(q)
-        req = urllib.request.Request(url, headers={'x-key': key, 'User-Agent': 'PowerKlock gas storage job'})
-        for k in range(5):
-            try:
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    j = json.load(r)
-                break
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
-                if k == 4:
-                    raise
-                print(f'  {code} page {page}: {e}, retrying')
-                time.sleep(5 * (k + 1))
-        last = int(j.get('last_page') or 1)
-        for d in j.get('data') or []:
-            day = d.get('gasDayStart')
-            full = _num(d.get('full'))
-            if not day or full is None:
-                continue
-            wd = _num(d.get('netWithdrawal'))
-            if wd is None:
-                inj, wit = _num(d.get('injection')), _num(d.get('withdrawal'))
-                wd = None if inj is None or wit is None else wit - inj
-            rows.append([day, round(full, 2), _num(d.get('gasInStorage')), _num(d.get('workingGasVolume')),
-                         None if wd is None else round(wd, 1)])
-        page += 1
-        time.sleep(0.4)
-    rows.sort(key=lambda r: r[0])
-    return rows
+    want = (min(date.fromisoformat(till), date.today()) - date.fromisoformat(start)).days + 1
+    best = {}
+    for attempt in range(4):
+        got, page, last = {}, 1, 1
+        while page <= last:
+            q = dict(params, **{'from': start, 'till': till, 'size': 300, 'page': page})
+            j = _get(API + '?' + urllib.parse.urlencode(q), key)
+            last = max(last, int(j.get('last_page') or 1))
+            for d in j.get('data') or []:
+                r = _row(d)
+                if r:
+                    got[r[0]] = r
+            page += 1
+            time.sleep(0.6)
+        best.update(got)   # the days of every attempt add up
+        # the gas day of today and yesterday may not be published yet
+        if len(best) >= want - 2:
+            break
+        print(f'  {code} {start} → {till}: {len(best)} days of {want}, asking again')
+        time.sleep(10 * (attempt + 1))
+    return best
+
+
+def fetch_area(code, start, till, key):
+    """Rows [date, full, gis, wgv, netWithdrawal] for one area, oldest first, fetched a year at a time."""
+    rows, d0, end = {}, date.fromisoformat(start), date.fromisoformat(till)
+    while d0 <= end:
+        d1 = min(end, date(d0.year, 12, 31))
+        rows.update(fetch_range(code, d0.isoformat(), d1.isoformat(), key))
+        d0 = d1 + timedelta(days=1)
+    return [rows[k] for k in sorted(rows)]
+
+
+def first_gap(rows, since):
+    """First day of a hole of a week or more since `since` (None when there is none): where the next run starts again.
+    A day or two missing here and there is AGSI+'s own gap, not asked again every run."""
+    have = {r[0] for r in rows}
+    d, last, run = date.fromisoformat(since), date.fromisoformat(rows[-1][0]) if rows else date.fromisoformat(since), 0
+    while d <= last:
+        run = 0 if d.isoformat() in have else run + 1
+        if run >= 7:
+            return d - timedelta(days=6)
+        d += timedelta(days=1)
+    return None
 
 
 # ── gas years: 1 April to 31 March, 365 slots (29 February is left out, so a slot is always the same calendar day)
@@ -143,7 +182,7 @@ def _q(v, q):
     return v[lo] + (v[hi] - v[lo]) * (k - lo)
 
 
-def build_area(rows):
+def build_area(rows, scenario=True):
     if not rows:
         return None
     today = rows[-1]
@@ -152,7 +191,7 @@ def build_area(rows):
     full = by_gas_year(rows, 1)
     years = [g for g in range(cur - BAND_YEARS, cur + 1) if g in full]
     band = [g for g in range(cur - BAND_YEARS, cur) if g in full]
-    i0, paths = projection(rows, today)
+    i0, paths = projection(rows, today) if scenario else (slot(d0) or slot(d0 - timedelta(days=1)), {})
     stats = {'min': [], 'max': [], 'mean': []}
     for i in range(365):
         v = [full[g][i] for g in band if full[g][i] is not None]
@@ -177,7 +216,7 @@ def build_area(rows):
 def build_view(hist):
     areas = {}
     for code, a in hist['areas'].items():
-        v = build_area(a['rows'])
+        v = build_area(a['rows'], scenario=code == 'EU')   # the scenario to 31 March for the EU alone (owner, 5 Dec. 2026)
         if v:
             v['name'] = a['name']
             areas[code] = v
@@ -211,13 +250,23 @@ def main():
             hist = json.load(f)
     till = date.today().isoformat()
     for code, name in AREAS.items():
-        old = hist['areas'].get(code, {}).get('rows', [])
-        start = START if not old else (date.fromisoformat(old[-1][0]) - timedelta(days=REFETCH_DAYS)).isoformat()
+        area = hist['areas'].get(code, {})
+        old = area.get('rows', [])
+        # 'from': the first day AGSI+ has for the area, known once a run asked from START and got every year;
+        # from the first missing day if the history has a hole, else the last REFETCH_DAYS days (revisions)
+        since = area.get('from', START)
+        gap = first_gap(old, since) if old else date.fromisoformat(START)
+        recent = date.fromisoformat(old[-1][0]) - timedelta(days=REFETCH_DAYS) if old else gap
+        start = min(gap, recent).isoformat() if gap else recent.isoformat()
         new = fetch_area(code, start, till, key)
         merged = {r[0]: r for r in old}
         merged.update({r[0]: r for r in new})
         rows = [merged[k] for k in sorted(merged)]
         hist['areas'][code] = {'name': name, 'rows': rows}
+        if start == START and new:
+            hist['areas'][code]['from'] = new[0][0]
+        elif 'from' in area:
+            hist['areas'][code]['from'] = area['from']
         print(f'{code}: {len(new)} rows fetched from {start}, {len(rows)} in all, last {rows[-1][0] if rows else "-"}')
     if not hist['areas'].get('EU', {}).get('rows'):
         sys.exit('AGSI+ returned no EU data')

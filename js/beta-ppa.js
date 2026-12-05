@@ -94,7 +94,26 @@
   }
 
   // ── the five fields ──
+  // a select shows one line only: its chosen text is written in a box that wraps, the select lies over it (invisible)
+  // and still opens the browser's own list
+  function wrapSelects() {
+    document.querySelectorAll('#pkb-pp-price .pkb-pp-in select').forEach(sel => {
+      if (sel.parentElement.classList.contains('pkb-pp-sel')) return;
+      const box = document.createElement('span'); box.className = 'pkb-pp-sel';
+      const txt = document.createElement('span'); txt.className = 'pkb-pp-sel-t'; txt.setAttribute('aria-hidden', 'true');
+      sel.before(box); box.append(txt, sel);
+      sel.addEventListener('change', syncSelects);
+    });
+    syncSelects();
+  }
+  function syncSelects() {
+    document.querySelectorAll('#pkb-pp-price .pkb-pp-sel').forEach(box => {
+      const sel = box.querySelector('select'), t = box.firstChild, o = sel && sel.options[sel.selectedIndex];
+      if (t) t.textContent = o ? o.textContent : '';
+    });
+  }
   function wire() {
+    wrapSelects();
     $('pkb-pp-tech').addEventListener('change', e => drive('pp-tech', e.target.value));
     $('pkb-pp-conv').addEventListener('change', e => drive('pp-conv', e.target.value));
     $('pkb-pp-margin').addEventListener('change', e => drive('pp-margin', e.target.value));
@@ -145,6 +164,7 @@
     $('pkb-pp-park').innerHTML = (B.useAsset ? `<option value="asset" selected>${esc(T('Courbe : ', 'Curve: ') + (B.assetName || ''))}${vol ? ' · ' + vol : ''}</option><option value="nat">${T('Profil national', 'National profile')}</option>`
       : `<option value="nat" selected>${T('Profil national', 'National profile')}${vol ? ' · ' + vol : ''}</option>`)
       + `<option value="file">${T('Charger une courbe…', 'Load a curve…')}</option><option value="loc">${T('Localiser le parc…', 'Locate the park…')}</option>`;
+    syncSelects();
     // the line under the fields: the forwards used and their date, the hedge, the advanced settings
     const cal = B.tenor.map((y, i) => `Cal ${y} ${nf(B.fwds[i])}`).join(' · ');
     const lastQ = B.known.length ? B.known[B.known.length - 1] : null, beyond = lastQ != null && t1 > lastQ;

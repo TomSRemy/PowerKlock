@@ -526,7 +526,8 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
       o += `<text x="${L + (off + N / 2) * pw}" y="${Hh - 6}" fill="#B8C9D9" font-size="21" font-weight="600" text-anchor="middle">${esc(fmtD(iso, { weekday: 'long', day: 'numeric', month: 'short' }))}</text>`;
       if (!d || !d.q) { o += `<text x="${L + (off + N / 2) * pw}" y="${(Tp + Hh - B) / 2}" fill="#7A93AB" font-size="22" text-anchor="middle">Prix publiés vers 13 h</text>`; return; }
       const q = d.q, isT = k === 0 && iso === new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }), cut = isT ? paris().h * 4 + Math.floor(paris().m / 15) : -1;
-      const seg = (a2, b2) => { let p2 = '', pen = false; for (let i = a2; i <= b2; i++) { const v = q[i]; if (v == null) { pen = false; continue; } p2 += (pen ? 'L' : 'M') + X(off + i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; } return p2; };
+      // a quarter-hour has one price: a flat step over its quarter-hour (owner's rule, 5 Dec. 2026), never a line joining two prices
+      const seg = (a2, b2) => { let p2 = '', pen = false; for (let i = a2; i <= b2; i++) { const v = q[i]; if (v == null) { pen = false; continue; } const xa = (L + (off + i) * pw).toFixed(1), xb = (L + (off + i + 1) * pw).toFixed(1), y = Y(v).toFixed(1); p2 += (pen ? 'L' : 'M') + xa + ' ' + y + 'L' + xb + ' ' + y; pen = true; } return p2; };
       if (cut > 0) o += `<path d="${seg(0, cut)}" fill="none" stroke="#3A6080" stroke-width="3" stroke-linejoin="round"/>`;
       o += `<path d="${seg(Math.max(0, cut), q.length - 1)}" fill="none" stroke="#14D3A9" stroke-width="3" stroke-linejoin="round"/>`;
       o += `<line x1="${X(off)}" x2="${X(off + N - 1)}" y1="${Y(d.avg)}" y2="${Y(d.avg)}" stroke="#B8C9D9" stroke-width="2" stroke-dasharray="8 7" opacity=".8"/>`;

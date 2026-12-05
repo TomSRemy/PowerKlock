@@ -46,18 +46,19 @@
         P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : la lecture du jour, une tuile par page avec son chiffre clé, le profil de 7 zones, et le reste replié.', 'The entry of the section: today’s read, one tile per page with its key figure, the profile of 7 zones, and the rest folded.'),
         P('markets/spot', 'Day-ahead', 'Day-ahead', 'ana', 'Les prix day-ahead de toutes les zones pour un jour de livraison, puis l’historique et la comparaison de zones.', 'Day-ahead prices of every zone for a delivery day, then history and zone comparison.'),
         P('markets/spot/negative', 'Prix négatifs', 'Negative prices', 'ana', 'Heures à prix négatif par zone : le jour, la période, les profils et la prévision.', 'Negative-price hours by zone: the day, the period, the profiles and the forecast.'),
-        P('markets/forwards', 'Forwards', 'Forwards', 'ana', 'La courbe à terme de la France et de ses voisins : tableau des échéances, comparaison, contrats calendaires.', 'The forward curve of France and its neighbours: board of maturities, comparison, calendar contracts.'),
+        P('markets/forwards', 'Prix à terme', 'Forwards', 'ana', 'La courbe à terme de la France et de ses voisins : tableau des échéances, comparaison, contrats calendaires.', 'The forward curve of France and its neighbours: board of maturities, comparison, calendar contracts.'),
       ] },
     { id: 'fuels', fr: 'Gaz & CO₂', en: 'Gas & CO₂', lfr: 'Gaz, carbone, pétrole', len: 'Gas, carbon & oil', icon: svg('<path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 8 8.5 9 6c1 2 2 3 3 3.5C12 7 12 5 12 3z"/>'),
       dfr: 'Gaz, quotas de CO₂, charbon et pétrole, au comptant et à terme, et la marge des centrales.', den: 'Gas, CO₂ allowances, coal and oil, spot and forward, and power plants’ margins.', items: [
         P('fuels/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         P('markets/fuels', 'Prix spot', 'Spot prices', 'ana', 'Gaz TTF, quotas EUA, charbon et pétrole : niveaux du jour et historique.', 'TTF gas, EUA allowances, coal and oil: today’s levels and history.'),
-        P('markets/fuels/forwards', 'Forwards', 'Forwards', 'ana', 'Courbes à terme du gaz et du carbone, contrats et cotations TTF.', 'Gas and carbon forward curves, TTF contracts and settlements.'),
+        P('markets/fuels/forwards', 'Prix à terme', 'Forwards', 'ana', 'Courbes à terme du gaz et du carbone, contrats et cotations TTF.', 'Gas and carbon forward curves, TTF contracts and settlements.'),
         P('markets/fuels/spreads', 'Spark & dark spreads', 'Spark & dark spreads', 'ana', 'Marge d’une centrale à gaz ou à charbon, par zone, au jour le jour et dans le temps.', 'Margin of a gas or coal plant, by zone, day by day and over time.'),
       ] },
     { id: 'ren', fr: 'ENR & PPA', en: 'RES & PPA', lfr: 'Renouvelables & PPA', len: 'Renewables & PPA', icon: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
       dfr: 'Ce que vaut la production renouvelable : capture, M0, garanties d’origine, parc installé.', den: 'What renewable output is worth: capture, M0, guarantees of origin, installed fleet.', items: [
         P('renewables/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
+        P('renewables/ppa-ref', 'Référence PPA', 'PPA benchmark', 'ana', 'Le prix d’un PPA France pay-as-produced, solaire et éolien, recalculé chaque jour par le pricer du site : son niveau, ce qui le fait bouger et ce qui le rend incertain.', 'The price of a French pay-as-produced PPA, solar and wind, recomputed every day by the site’s pricer: its level, what moves it and what makes it uncertain.'),
         P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison européenne.', 'Solar and wind capture rates, cannibalisation, forward capture, European comparison.'),
         P('renewables/m0', 'M0 & appels d’offres CRE', 'M0 & CRE tenders', 'ana', 'Le prix de marché de référence M0, estimé avant la publication de la CRE, et les résultats des appels d’offres.', 'The M0 reference market price, estimated before the CRE publishes it, and tender results.'),
         G('Garanties d’origine', 'Guarantees of origin', [
@@ -141,7 +142,8 @@
     'markets/fuels/forwards': ['markets/forwards'],
     'markets/fuels/spreads': ['markets/forwards', 'system/generation'],
     'intel/analysis': ['system/replay', 'tools/compare'],
-    'tools/ppa': ['renewables/capture', 'renewables/m0', 'markets/forwards', 'markets/go', 'tools/forecast'],
+    'tools/ppa': ['renewables/ppa-ref', 'renewables/capture', 'renewables/m0', 'markets/forwards', 'markets/go', 'tools/forecast'],
+    'renewables/ppa-ref': ['tools/ppa', 'markets/forwards', 'renewables/capture', 'markets/go'],
     'renewables/capture': ['tools/ppa', 'markets/spot/negative', 'renewables/capacity'],
     'renewables/m0': ['tools/ppa', 'markets/go/auctions'],
     'tools/forecast': ['tools/ppa', 'system/weather', 'markets/spot/imbalance'],
@@ -172,7 +174,7 @@
     'status': ['methodology', 'api'], 'methodology': ['status', 'api'], 'api': ['status', 'methodology'], 'about': ['methodology', 'status'],
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
-  const ROOT = { 'home': 'pkhome', 'fuels/overview': 'pkb-fuels', 'renewables/overview': 'pkb-ren', 'flex/overview': 'pkb-flex', 'system/overview': 'pkb-sys', 'analysis/overview': 'pkb-ana', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
+  const ROOT = { 'home': 'pkhome', 'fuels/overview': 'pkb-fuels', 'renewables/overview': 'pkb-ren', 'renewables/ppa-ref': 'pkb-ppaRef', 'flex/overview': 'pkb-flex', 'system/overview': 'pkb-sys', 'analysis/overview': 'pkb-ana', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
     'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward',
     'markets/fuels': 'eua', 'markets/fuels/forwards': 'euafwd', 'markets/fuels/spreads': 'spark', 'markets/go': 'goprices', 'markets/bess': 'bess',
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
@@ -239,7 +241,7 @@
     showSec(b.dataset.sec, collapsed ? !(nav.classList.contains('pkb-fly') && shownSec === b.dataset.sec) : false);
     // (owner, 30 Nov. 2026) a section opens on its entry page, its first page; a page of that section already open stays
     const sec = IA.find(x => x.id === b.dataset.sec), cur = (location.hash.match(/^#([a-z0-9/-]+)/) || [])[1];
-    if (sec && !collapsed && !(cur && secOf[cur] === sec)) { const first = pagesOf(sec)[0]; if (first) location.hash = '#' + first.r; }
+    if (sec && !collapsed && !(cur && secOf[cur] === sec)) { const first = pagesOf(sec)[0]; if (first) { if (window.pkGo) pkGo(first.r); else location.hash = '#' + first.r; } }
   });
   document.addEventListener('click', e => { if (nav.classList.contains('pkb-fly') && (!nav.contains(e.target) || e.target.closest('a[data-route]'))) nav.classList.remove('pkb-fly'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('pkb-fly'); });
@@ -602,7 +604,7 @@
     { k: 'home', fr: 'La Une', en: 'Front page' }, { k: 'feed', fr: 'Le fil', en: 'Live feed' },
     { k: 'official', fr: 'Textes officiels', en: 'Official texts' }, { k: 'agenda', fr: 'Agenda', en: 'Agenda' },
     // (owner, note 223) the studies are a filter of the Archives, not an entry of their own
-    { k: 'letter', fr: 'La lettre', en: 'The letter' }];
+    { k: 'letter', fr: 'Newsletter', en: 'Newsletter' }];
   const VEILLE_MORE = [{ k: 'posts', fr: 'Posts LinkedIn', en: 'LinkedIn posts' }, { k: 'archive', fr: 'Archives', en: 'Archives' }, { k: 'sources', fr: 'Sources', en: 'Sources' }];
   let mast = null, lastK = '';
   function veilleGo(k) {

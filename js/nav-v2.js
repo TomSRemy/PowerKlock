@@ -102,7 +102,7 @@
   if (beta) R.infographics = { page: 'infographics' };   // the page is added by js/beta-shell.js
   if (beta) R.home = { page: 'pkhome' };   // the beta home, added by js/beta-home.js
   // the entry page of each section (js/beta-entry.js)
-  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' } });
+  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'renewables/ppa-ref': { page: 'pkb-ppaRef' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' } });
   // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
   const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 
@@ -472,6 +472,16 @@
     if (/^#[a-z]/i.test(location.hash) && !foreignHash()) { notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.'); current = null; go('today', false); }
   });
 
+  // a script that sets location.hash (a tile, the rail of the beta) relies on popstate, which not every browser fires on a
+  // change of the hash alone (note 242: Day-ahead, Negative prices and Forwards stayed on the overview): hashchange opens
+  // the page then, unless popstate already did
+  window.addEventListener('hashchange', () => {
+    if (foreignHash()) return;
+    const r = routeOfHash(); if (!r) return;
+    if ((current || '').split('?')[0] === r || detect() === r) return;
+    current = null; go(r, false);
+  });
+
   // the page of the address is shown as soon as the page structure is there (DOMContentLoaded), not once
   // every script and data file has loaded: until then the default page (Prices) stays hidden, so it is
   // never painted and then swapped (LCP, layout shift). The full navigation, with each page's loader,
@@ -619,7 +629,9 @@
       return out;
     },
     go: r => go(r, true),
-    pageLabel: id => pageLabel[id] || null,   // menu name of a page (quick search)
+    // menu name of a page (quick search); a page of the beta's own menu (Référence PPA, the entry pages) by its entry there
+    pageLabel: id => pageLabel[id] || (() => { const r = Object.keys(R).find(k => R[k].page === id), N = window.PKNav;
+      const e = r && N && typeof N.entries === 'function' ? N.entries().find(x => x.route === r) : null; return e ? e.label : null; })(),
   };
 })();
 

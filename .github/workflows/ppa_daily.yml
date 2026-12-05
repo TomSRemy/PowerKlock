@@ -1,7 +1,8 @@
 name: PPA benchmark and correlation watch (daily)
 
 # The site's PPA pricer run every day with its default settings, French solar and wind
-# → data/history/ppa_benchmark.json (scripts/ppa_daily.py). After the last forward refresh (12:53 UTC).
+# → data/history/ppa_benchmark.json (scripts/ppa_daily.py), and the same pricer run again with one input changed
+# → data/history/ppa_sensitivity.json (scripts/ppa_daily.py --sens). After the last forward refresh (12:53 UTC).
 
 on:
   # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
@@ -38,6 +39,8 @@ jobs:
         run: python scripts/ppa_guard.py
       - name: Price the day
         run: python scripts/ppa_daily.py
+      - name: What the price becomes when one input moves (Renewables › PPA benchmark; about 4 minutes)
+        run: python scripts/ppa_daily.py --sens || echo "::warning::PPA sensitivities not computed (the page says so)"
       - name: Capture implied by the peak / base forwards (in observation)
         run: python scripts/build_mkt_implied.py || echo "::warning::market-implied capture not computed"
       - name: Correlation breaks (Comparator, alerts)
@@ -46,7 +49,7 @@ jobs:
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/history/ppa_benchmark.json data/corr_watch.json data/history/mkt_implied.json
+          git add data/history/ppa_benchmark.json data/history/ppa_sensitivity.json data/corr_watch.json data/history/mkt_implied.json
           if git diff --staged --quiet; then
             echo "No change — skipping commit."
             exit 0

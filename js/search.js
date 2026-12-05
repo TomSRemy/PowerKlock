@@ -14,9 +14,15 @@
   const isBeta = () => document.documentElement.classList.contains('pk-beta');
   const RETIRED = { frsystem: 'system/generation' };
   const retired = page => isBeta() && Object.prototype.hasOwnProperty.call(RETIRED, page);
+  const FRL = () => !window.PKI18n || PKI18n.lang !== 'en';
+  // the words people type for a page whose menu name says it differently (owner, note 29: « bilan carbone » found nothing)
+  const SYN = {
+    'tools/carbon': 'bilan carbone empreinte carbone empreinte scope 2 scope2 ges gaz a effet de serre emissions facteur d emission csrd esrs bilan ges carbon footprint ghg emissions footprint',
+    'system/carbon': 'intensite carbone co2 gco2 g/kwh heures vertes contenu carbone emissions du reseau carbon intensity green hours grid emissions',
+  };
   function build() {
     const out = [];
-    if (window.PKNav) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, go: () => PKNav.go(e.route) }));
+    if (window.PKNav) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, syn: SYN[e.route] || '', go: () => PKNav.go(e.route) }));
     document.querySelectorAll('#sidebar .sidebar-item[onclick*="showPage"], #sidebar .sidebar-subitem[data-page]').forEach(el => {
       const m = el.getAttribute('onclick').match(/showPage\('([^']+)'\)/); if (!m || retired(m[1])) return;
       const sec = el.closest('.sidebar-section');
@@ -48,7 +54,7 @@
     });
     // labels in both languages: the English the code is written in and the French shown on screen
     const fr = s => (window.PKI18n && PKI18n.tr ? PKI18n.tr(s) : s);
-    out.forEach(o => { o.labelFr = fr(o.label); o.key = norm(o.label + ' ' + o.labelFr + ' ' + o.sub + ' ' + fr(o.sub)); o.lk = norm(o.label + ' ' + o.labelFr); });
+    out.forEach(o => { o.labelFr = fr(o.label); o.key = norm(o.label + ' ' + o.labelFr + ' ' + o.sub + ' ' + fr(o.sub) + ' ' + (o.syn || '')); o.lk = norm(o.label + ' ' + o.labelFr); });
     // one result per title (a chart of the catalogue and its card on the page read the same)
     const once = new Set();
     return out.filter(o => { const k = o.kind[0] + norm(o.labelFr); if (once.has(k)) return false; once.add(k); return true; });
@@ -126,7 +132,7 @@
     const bg = document.createElement('div');
     bg.id = 'pk-search';
     bg.innerHTML = `<div class="pk-s-box" role="dialog" aria-label="Search"><input type="search" placeholder="${window.PKI18n && PKI18n.lang !== 'en' ? 'Chercher une page ou un graphique… (ex. capture, nucléaire, appels d’offres, forward)' : 'Search a page or a chart…  (e.g. capture, nuclear, tenders, forward)'}" aria-label="Search">
-      <div class="pk-s-list" role="listbox"></div><div class="pk-s-foot">↑↓ to move · Enter to open · Esc to close</div></div>`;
+      <div class="pk-s-list" role="listbox"></div><div class="pk-s-foot">${FRL() ? '↑↓ pour se déplacer · Entrée pour ouvrir · Échap pour fermer' : '↑↓ to move · Enter to open · Esc to close'}</div></div>`;
     document.body.appendChild(bg);
     const input = bg.querySelector('input'), list = bg.querySelector('.pk-s-list');
     let res = [], sel = 0;
@@ -134,7 +140,7 @@
       const q = input.value.trim();
       res = q ? idx.map(o => [o, score(o, q)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]) : idx.filter(o => o.kind === 'Page').slice(0, 12);
       sel = Math.min(sel, Math.max(0, res.length - 1));
-      list.innerHTML = res.map((o, i) => `<div class="pk-s-row${i === sel ? ' on' : ''}" data-i="${i}" role="option"><span class="pk-s-k ${o.kind.toLowerCase()}">${o.kind}</span><span class="pk-s-l">${esc(o.labelFr || o.label)}</span><span class="pk-s-sub">${esc(o.sub)}</span></div>`).join('') || '<div class="pk-s-empty">No match</div>';
+      list.innerHTML = res.map((o, i) => `<div class="pk-s-row${i === sel ? ' on' : ''}" data-i="${i}" role="option"><span class="pk-s-k ${o.kind.toLowerCase()}">${FRL() ? ({ Page: 'Page', Section: 'Section', Chart: 'Graphique' }[o.kind] || o.kind) : o.kind}</span><span class="pk-s-l">${esc(o.labelFr || o.label)}</span><span class="pk-s-sub">${esc(o.sub)}</span></div>`).join('') || `<div class="pk-s-empty">${FRL() ? 'Aucun résultat' : 'No match'}</div>`;
       list.querySelectorAll('.pk-s-row').forEach(r => r.addEventListener('click', () => go(+r.dataset.i)));
     };
     const go = i => { const o = res[i]; if (!o) return; close(); o.go(); };
@@ -170,7 +176,7 @@
   .pk-s-box{width:min(640px,100%);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
   .pk-s-box input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);font:15px 'Inter',sans-serif;padding:14px 16px;outline:none}
   .pk-s-list{max-height:52vh;overflow-y:auto;padding:6px}
-  .pk-s-row{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
+  .pk-s-row{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
   .pk-s-row.on,.pk-s-row:hover{background:var(--accent-dim)}
   .pk-s-k{grid-row:1/3;align-self:center;font:600 9.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);border:1px solid var(--border2);border-radius:4px;text-align:center;padding:2px 0}
   .pk-s-k.page{display:block;padding:2px 0;color:var(--accent);border-color:rgba(20,211,169,.4)}
