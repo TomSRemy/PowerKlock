@@ -120,7 +120,7 @@
     // short names in the chart (390 px), full ones in the table
     const SH = fr() ? { none: 'Aucune', b2b: 'Back to back', b2b70: 'B2B 70 %', delta0: 'Delta signature', minvar: 'Variance min.', dyn: 'Delta dynamique' }
       : { none: 'None', b2b: 'Back to back', b2b70: 'B2B 70 %', delta0: 'Delta at signing', minvar: 'Min. variance', dyn: 'Dynamic delta' };
-    _fuelChart('pp-hedge-chart', { type: 'bar', data: { labels: st.map(r => SH[r.k]), datasets: [
+    (window.pkPpaChart || _fuelChart)('pp-hedge-chart', { type: 'bar', data: { labels: st.map(r => SH[r.k]), datasets: [
       { label: fr() ? 'P10 – P90' : 'P10 – P90', data: st.map(r => [+r.p10.toFixed(2), +r.p90.toFixed(2)]), backgroundColor: st.map(r => r.k === best.k ? 'rgba(127,200,248,.95)' : 'rgba(159,180,199,.85)'), barThickness: 2, order: 3 },
       { type: 'line', label: '_lo', data: st.map(r => +r.p10.toFixed(2)), showLine: false, pointStyle: 'line', rotation: 90, pointRadius: 7, borderWidth: 2, borderColor: 'rgba(159,180,199,.95)', order: 2 },
       { type: 'line', label: '_hi', data: st.map(r => +r.p90.toFixed(2)), showLine: false, pointStyle: 'line', rotation: 90, pointRadius: 7, borderWidth: 2, borderColor: 'rgba(159,180,199,.95)', order: 2 },
