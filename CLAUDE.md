@@ -52,6 +52,14 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   filters), then collapsible `.hist-section.hist-section-strong` sections, standard `.kpi-card`.
 - Rising prices in red, falling in green, everywhere. Straight lines between data points (no smoothing that invents
   values). Charts side by side start at the same height; titles and units wrap, never cut.
+- Every `.kpi-card` carries a comparison (previous period, last year, or national for a region) and takes its
+  colour from `js/kpi-tone.js` (rise red, fall green, grey only when steady under 0.5 %); never a row of grey cards.
+- A chart compares what matters to the reader (a region against the national figure, a day against the day before),
+  never two unrelated series joined by lines.
+- Explanations and sources under a chart stay short (one line: source and what is shown); anything longer (method,
+  caveats, formulas) goes in a folded « Méthode et sources » block the reader can open.
+- Mockups follow these same rules: build them inside the real beta page with the site's own classes and Chart.js,
+  so nothing the owner has already asked for needs saying twice.
 - Check small screens: 390, 1024, 1180 and 1280 px wide, no horizontal scroll.
 - Shared dashboards (`#solo=`) contain no link back to the rest of the site.
 
