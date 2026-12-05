@@ -472,6 +472,16 @@
     if (/^#[a-z]/i.test(location.hash) && !foreignHash()) { notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.'); current = null; go('today', false); }
   });
 
+  // a script that sets location.hash (a tile, the rail of the beta) relies on popstate, which not every browser fires on a
+  // change of the hash alone (note 242: Day-ahead, Negative prices and Forwards stayed on the overview): hashchange opens
+  // the page then, unless popstate already did
+  window.addEventListener('hashchange', () => {
+    if (foreignHash()) return;
+    const r = routeOfHash(); if (!r) return;
+    if ((current || '').split('?')[0] === r || detect() === r) return;
+    current = null; go(r, false);
+  });
+
   // the page of the address is shown as soon as the page structure is there (DOMContentLoaded), not once
   // every script and data file has loaded: until then the default page (Prices) stays hidden, so it is
   // never painted and then swapped (LCP, layout shift). The full navigation, with each page's loader,

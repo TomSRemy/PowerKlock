@@ -178,7 +178,7 @@ _muReg({
       { label: 'Normal 2016–2025', data: nv, borderColor: 'rgba(184,201,217,.75)', borderDash: [5, 4], borderWidth: 1.4, pointRadius: 0, fill: false },
       { label: 'Consumption, 7-day average', data: roll7, borderColor: '#7FC8F8', borderWidth: 2.2, pointRadius: 0, fill: { target: 0, above: 'rgba(238,155,0,.20)', below: 'rgba(20,211,169,.20)' } },
       { label: 'Daily consumption', data: act, borderColor: 'rgba(127,200,248,.35)', borderWidth: 1, pointRadius: 0, fill: false },
-    ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0, callback(v) { const l = this.getLabelForValue(v); return long ? _muDay(l) + ' ' + l.slice(2, 4) : l; } } }), y: _fuelAxis('GWh/day') }, plugins: { legend: _muLegend() } }) }, 'consumption-vs-normal');
+    ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 10, maxRotation: 0, autoSkipPadding: 14, callback(v) { const l = this.getLabelForValue(v); return long ? _muDay(l) + ' ' + l.slice(2, 4) : l; } } }), y: _fuelAxis('GWh/day') }, plugins: { legend: _muLegend() } }) }, 'consumption-vs-normal');
     const a7 = roll7[roll7.length - 1], n7 = _muMean(nv.slice(-7));
     const dv = n7 ? ((a7 / n7 - 1) * 100 >= 0 ? '+' : '') + ((a7 / n7 - 1) * 100).toFixed(1) + ' %' : '';
     return { sub: _muT(`7 derniers jours : ${a7 ? a7.toFixed(0) : '–'} GWh/jour, ${dv} vs normale`, `Last 7 days ${a7 ? a7.toFixed(0) : '–'} GWh/day, ${dv} vs normal`) };
@@ -370,15 +370,35 @@ window.PKCeu = {
   async draw() {
     const conv = (document.getElementById('ceu-conv') || {}).value || 'all';
     ['solar', 'wind'].forEach(t => PKW.draw('ren-capture-europe', 'ceu-' + t, { tech: t, conv }));
+    return PKCeu.table();
+  },
+  async table() {
+    const conv = (document.getElementById('ceu-conv') || {}).value || 'all';
     const j = await _muGet('ccap', 'history/country_capture.json'), C = j && j.countries, tb = document.getElementById('ceu-table'); if (!C || !tb) return;
-    const y = [...new Set(Object.values(C).flatMap(c => Object.keys(c.years || {})))].sort().pop(), sfx = conv === 'pos' ? 'Pos' : '';
+    const all = [...new Set(Object.values(C).flatMap(c => Object.keys(c.years || {})))].sort(), sfx = conv === 'pos' ? 'Pos' : '';
+    const full = y => MU_CEU.every(([c]) => !C[c] || !C[c].years[y] || C[c].years[y].complete !== false);
+    // the beta (owner, 5 Dec. 2026): the year is chosen above the table (the last full year first) and the table shows
+    // each country's hours at a negative price (negH)
+    const beta = !!(window.PKBeta && PKBeta.on);
+    if (beta && (!window._ceuYear || !all.includes(window._ceuYear))) window._ceuYear = all.filter(full).pop() || all[all.length - 1];
+    const y = beta ? window._ceuYear : all[all.length - 1];
     const f = (v, d) => v == null || !isFinite(v) ? '–' : v.toFixed(d);
     const rows = MU_CEU.filter(([c]) => C[c] && C[c].years[y]).map(([c, n]) => { const r = C[c].years[y], u = c === 'UK' ? '£' : '€';
-      return `<tr><td class="l" style="text-align:left;font-weight:600">${_muCeuName(c, n)}</td><td>${f(r.base, 1)} ${u}</td><td>${f(r['solarRate' + sfx] * 100, 1)} %</td><td>${f(r['solarRate' + sfx] * r.base, 1)} ${u}</td><td>${f(r['windRate' + sfx] * 100, 1)} %</td><td>${f(r['windRate' + sfx] * r.base, 1)} ${u}</td></tr>`; });
-    tb.innerHTML = `<thead><tr><th style="text-align:left">${_muT('Pays', 'Country')}</th><th>${_muT('Base', 'Baseload')}</th><th>${_muT('Taux solaire', 'Solar rate')}</th><th>${_muT('Prix capté solaire', 'Solar capture price')}</th><th>${_muT('Taux éolien', 'Wind rate')}</th><th>${_muT('Prix capté éolien', 'Wind capture price')}</th></tr></thead><tbody>${rows.join('')}</tbody>`;
-    const t = document.getElementById('ceu-table-title'); if (t) t.textContent = _muT(`${y} à date`, `${y} to date`);
-    const nt = document.getElementById('ceu-note'); if (nt) nt.textContent = _muT('Taux de capture = prix moyen pondéré par la production ÷ prix base de l’année, prix day-ahead et production publics d’Energy-Charts (Fraunhofer ISE). « Heures à prix > 0 » : les heures à prix négatif ne comptent pas, comme pour un parc qui s’arrête. Grande-Bretagne en £/MWh. Pays-Bas : Energy-Charts ne couvre qu’une partie du solaire (pas les toitures), le taux solaire y est indicatif. * année en cours, à date.',
+      return `<tr><td class="l" style="text-align:left;font-weight:600">${_muCeuName(c, n)}</td><td>${f(r.base, 1)} ${u}</td><td>${f(r['solarRate' + sfx] * 100, 1)} %</td><td>${f(r['solarRate' + sfx] * r.base, 1)} ${u}</td><td>${f(r['windRate' + sfx] * 100, 1)} %</td><td>${f(r['windRate' + sfx] * r.base, 1)} ${u}</td>${beta ? `<td>${r.negH == null ? '–' : r.negH}</td>` : ''}</tr>`; });
+    tb.innerHTML = `<thead><tr><th style="text-align:left">${_muT('Pays', 'Country')}</th><th>${_muT('Base', 'Baseload')}</th><th>${_muT('Taux solaire', 'Solar rate')}</th><th>${_muT('Prix capté solaire', 'Solar capture price')}</th><th>${_muT('Taux éolien', 'Wind rate')}</th><th>${_muT('Prix capté éolien', 'Wind capture price')}</th>${beta ? `<th>${_muT('Heures &lt; 0', 'Hours &lt; 0')}</th>` : ''}</tr></thead><tbody>${rows.join('')}</tbody>`;
+    const t = document.getElementById('ceu-table-title'); if (t) t.textContent = full(y) ? (beta ? _muT(`${y} · année complète`, `${y} · full year`) : y) : _muT(`${y} à date`, `${y} to date`);
+    if (beta && t) {
+      const head = t.parentElement; let g = head.querySelector('.pkw-period');
+      if (!g) { g = document.createElement('div'); g.className = 'pk-gf-group pkw-period'; g.style.marginLeft = 'auto'; g.style.marginRight = '10px'; head.insertBefore(g, head.querySelector('.source-badge')); }
+      g.innerHTML = all.slice(-4).reverse().map(v => `<button type="button" class="pk-gf-btn${v === y ? ' active' : ''}" data-y="${v}">${full(v) ? v : _muT(v + ' à date', v + ' to date')}</button>`).join('');
+      g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { window._ceuYear = b.dataset.y; PKCeu.table(); }));
+    }
+    const nt = document.getElementById('ceu-note'), long = _muT('Taux de capture = prix moyen pondéré par la production ÷ prix base de l’année, prix day-ahead et production publics d’Energy-Charts (Fraunhofer ISE). « Heures à prix > 0 » : les heures à prix négatif ne comptent pas, comme pour un parc qui s’arrête. Grande-Bretagne en £/MWh. Pays-Bas : Energy-Charts ne couvre qu’une partie du solaire (pas les toitures), le taux solaire y est indicatif. * année en cours, à date.',
       'Capture rate = production-weighted average price ÷ the year’s baseload, from Energy-Charts (Fraunhofer ISE) public day-ahead prices and production. “Hours with price > 0”: negative hours left out, as for a park that stops. Great Britain in £/MWh. Netherlands: Energy-Charts covers only part of the solar fleet (not rooftops), so its solar rate is indicative. * current year, to date.');
+    // the beta: one short source line, the method folded (owner, 5 Dec. 2026)
+    if (nt && beta) nt.innerHTML = _muT('Source : Energy-Charts (Fraunhofer ISE), prix day-ahead et production publics. Grande-Bretagne en £/MWh.', 'Source: Energy-Charts (Fraunhofer ISE), public day-ahead prices and production. Great Britain in £/MWh.') +
+      '<details class="pk-meth"><summary>' + _muT('Méthode et sources', 'Method and sources') + '</summary><div class="pk-meth-b"><p>' + long + '</p><p>' + _muT('« Heures &lt; 0 » : nombre d’heures de l’année à prix day-ahead négatif (data/history/country_capture.json, negH).', '“Hours &lt; 0”: hours of the year with a negative day-ahead price (data/history/country_capture.json, negH).') + '</p></div></details>';
+    else if (nt) nt.textContent = long;
   },
 };
 (function () {
