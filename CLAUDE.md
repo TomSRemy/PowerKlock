@@ -52,6 +52,10 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   filters), then collapsible `.hist-section.hist-section-strong` sections, standard `.kpi-card`.
 - Rising prices in red, falling in green, everywhere. Straight lines between data points (no smoothing that invents
   values). Charts side by side start at the same height; titles and units wrap, never cut.
+- **Prices in steps**: a price delivered over a time step (day-ahead quarter-hour or hour, intraday, imbalance) is drawn
+  flat over its whole step (one price per step; joining the points invents prices in between). Physical quantities
+  (generation, load, flows, weather) and series of one point per day or month keep straight lines. The chart system
+  (`js/pk-chart-system.js`, pkSteps) applies it to lines in €/MWh on an axis finer than a day; opt out with `pkSteps: false`.
 - Check small screens: 390, 1024, 1180 and 1280 px wide, no horizontal scroll.
 - Shared dashboards (`#solo=`) contain no link back to the rest of the site.
 

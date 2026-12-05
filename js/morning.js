@@ -417,8 +417,8 @@ function _mrnSpotChart(k, cid, prob) {
   days.forEach((d, di) => { for (let s = 0; s < S; s++) lbl.push(s === 0 ? _mDay(d) : s % Q === 0 ? H(s / Q) : ''); if (di < 2) for (let g = 0; g < GAP; g++) lbl.push(''); });
   const pad = a => a.slice(0, S).concat(Array(Math.max(0, S - a.length)).fill(null)), NS = Array(S).fill(null), G = Array(GAP).fill(null), J = (x, y, z) => x.concat(G, y, G, z);
   const real = J(pad(yd), pad(tod), tmr ? pad(tmr) : NS);
-  const ds = [_fuelLineDs(_mT('Prix réel', 'Actual price'), real, '#14D3A9', { borderWidth: 1.8, spanGaps: false, yAxisID: 'y', stepped: true })];
-  if (fc) ds.push(_fuelLineDs(_mT('Prévision', 'Forecast'), J(NS, NS, pad(fc)), '#7FC8F8', { borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'y', stepped: true }));
+  const ds = [_fuelLineDs(_mT('Prix réel', 'Actual price'), real, '#14D3A9', { borderWidth: 1.8, spanGaps: false, yAxisID: 'y', stepped: 'after' })];
+  if (fc) ds.push(_fuelLineDs(_mT('Prévision', 'Forecast'), J(NS, NS, pad(fc)), '#7FC8F8', { borderWidth: 1.6, borderDash: [5, 4], yAxisID: 'y', stepped: 'after' }));
   if (prob && fc && k.fc.prob) { const pr = rep(k.fc.prob);
     ds.push({ type: 'bar', label: _mT('Probabilité de prix négatif (%)', 'Chance of a negative price (%)'), data: J(NS, NS, pad(pr.map(p => p == null ? null : Math.round(p * 100)))),
       backgroundColor: J(NS, NS, pad(pr).map(p => p != null && p >= .5 ? 'rgba(237,105,101,.55)' : 'rgba(127,200,248,.3)')), borderWidth: 0, barPercentage: 1, categoryPercentage: 1, yAxisID: 'y2', order: 5 }); }
