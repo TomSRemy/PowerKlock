@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-05T15:05:02+00:00",
+ "updated": "2026-12-05T16:55:20+00:00",
  "outlets": [
+  {
+   "outlet": "business-times.fr",
+   "site": "business-times.fr",
+   "n": 2,
+   "first_seen": "2026-12-05"
+  },
   {
    "outlet": "2424.mg",
    "site": "2424.mg",
@@ -8,8 +14,8 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "business-times.fr",
-   "site": "business-times.fr",
+   "outlet": "Brief IA",
+   "site": "briefia.fr",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -20,8 +26,26 @@
    "first_seen": "2026-12-05"
   },
   {
+   "outlet": "Expats.cz",
+   "site": "expats.cz",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "FOREX.com",
    "site": "forex.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Gulf Times",
+   "site": "gulf-times.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Génération NT",
+   "site": "generation-nt.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -50,6 +74,12 @@
    "first_seen": "2026-12-05"
   },
   {
+   "outlet": "Modern.az",
+   "site": "modern.az",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "NeozOne",
    "site": "neozone.org",
    "n": 1,
@@ -62,12 +92,6 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Solarbytes",
-   "site": "solarbytes.info",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
    "outlet": "The Times of India",
    "site": "timesofindia.indiatimes.com",
    "n": 1,
@@ -76,6 +100,12 @@
   {
    "outlet": "TotalEnergies.com",
    "site": "totalenergies.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "TSA - Tout Sur l'Algérie",
+   "site": "tsa-algerie.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
