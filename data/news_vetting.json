@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -1633,6 +1633,302 @@
     "en": "Saudi site."
    },
    "date": "2026-12-04"
+  },
+  "A News": {
+   "level": "state",
+   "why": {
+    "fr": "Chaîne turque d'information proche du gouvernement.",
+    "en": "Turkish news channel close to the government."
+   },
+   "date": "2026-12-05"
+  },
+  "agra.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse agricole française.",
+    "en": "French agricultural news agency."
+   },
+   "date": "2026-12-05"
+  },
+  "Asian Power": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine professionnel du secteur électrique en Asie.",
+    "en": "Trade magazine of Asia's power sector."
+   },
+   "date": "2026-12-05"
+  },
+  "Atlasinfo": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information franco-marocain peu connu.",
+    "en": "Little-known French-Moroccan news site."
+   },
+   "date": "2026-12-05"
+  },
+  "BeBeez International": {
+   "level": "press",
+   "why": {
+    "fr": "Média italien spécialisé dans le capital-investissement.",
+    "en": "Italian private-capital news outlet."
+   },
+   "date": "2026-12-05"
+  },
+  "BigGo Finance": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agrégateur de contenus financiers.",
+    "en": "Financial content aggregator."
+   },
+   "date": "2026-12-05"
+  },
+  "Brecorder Urdu": {
+   "level": "press",
+   "why": {
+    "fr": "Édition en ourdou de Business Recorder, quotidien économique pakistanais.",
+    "en": "Urdu edition of Business Recorder, a Pakistani business daily."
+   },
+   "date": "2026-12-05"
+  },
+  "BusinessToday Malaysia": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique malaisien.",
+    "en": "Malaysian business outlet."
+   },
+   "date": "2026-12-05"
+  },
+  "data.consilium.europa.eu": {
+   "level": "press",
+   "why": {
+    "fr": "Portail du Conseil de l'Union européenne : source officielle.",
+    "en": "Portal of the Council of the European Union: official source."
+   },
+   "date": "2026-12-05"
+  },
+  "DCmag": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine professionnel français des centres de données.",
+    "en": "French data-centre trade magazine."
+   },
+   "date": "2026-12-05"
+  },
+  "DW.com": {
+   "level": "press",
+   "why": {
+    "fr": "Service public international de radiodiffusion allemand.",
+    "en": "Germany's international public broadcaster."
+   },
+   "date": "2026-12-05"
+  },
+  "Earth.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site de vulgarisation environnementale.",
+    "en": "Popular environment site."
+   },
+   "date": "2026-12-05"
+  },
+  "Energies Media": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'actualité énergie peu connu.",
+    "en": "Little-known energy news site."
+   },
+   "date": "2026-12-05"
+  },
+  "Energy": {
+   "level": "press",
+   "why": {
+    "fr": "Site de la Direction générale de l'énergie de la Commission européenne : source officielle.",
+    "en": "Site of the European Commission's energy department: official source."
+   },
+   "date": "2026-12-05"
+  },
+  "Energy Digital": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site professionnel proche du contenu sponsorisé.",
+    "en": "Trade site close to sponsored content."
+   },
+   "date": "2026-12-05"
+  },
+  "Engineerine": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'ingénierie grand public.",
+    "en": "General-audience engineering site."
+   },
+   "date": "2026-12-05"
+  },
+  "EU Today": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information européen peu connu.",
+    "en": "Little-known European news site."
+   },
+   "date": "2026-12-05"
+  },
+  "IntelliNews": {
+   "level": "press",
+   "why": {
+    "fr": "Agence d'information économique sur les marchés émergents (bne IntelliNews).",
+    "en": "Business news agency on emerging markets (bne IntelliNews)."
+   },
+   "date": "2026-12-05"
+  },
+  "L'Agefi": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien financier français.",
+    "en": "French financial daily."
+   },
+   "date": "2026-12-05"
+  },
+  "L'Info Durable": {
+   "level": "press",
+   "why": {
+    "fr": "Média français sur le développement durable.",
+    "en": "French sustainability news outlet."
+   },
+   "date": "2026-12-05"
+  },
+  "La Crème Du Gaming": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site de jeux vidéo, hors sujet.",
+    "en": "Video-game site, off topic."
+   },
+   "date": "2026-12-05"
+  },
+  "Le Grand Continent": {
+   "level": "press",
+   "why": {
+    "fr": "Revue française de géopolitique européenne.",
+    "en": "French review of European geopolitics."
+   },
+   "date": "2026-12-05"
+  },
+  "Le marin": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire maritime du groupe Ouest-France.",
+    "en": "Maritime weekly of the Ouest-France group."
+   },
+   "date": "2026-12-05"
+  },
+  "Le Pays Roannais": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire régional français.",
+    "en": "French regional weekly."
+   },
+   "date": "2026-12-05"
+  },
+  "METissue": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-05"
+  },
+  "Middle East Eye": {
+   "level": "unverified",
+   "why": {
+    "fr": "Média sur le Moyen-Orient à la ligne discutée : à recouper.",
+    "en": "Middle East outlet with a debated line: cross-check."
+   },
+   "date": "2026-12-05"
+  },
+  "Natural Gas Intelligence": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel du gaz naturel en Amérique du Nord.",
+    "en": "North American natural gas trade outlet."
+   },
+   "date": "2026-12-05"
+  },
+  "Oil & Gas Journal": {
+   "level": "press",
+   "why": {
+    "fr": "Revue professionnelle historique du pétrole et du gaz.",
+    "en": "Long-standing oil and gas trade journal."
+   },
+   "date": "2026-12-05"
+  },
+  "Power Technology": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel du secteur électrique (GlobalData).",
+    "en": "Power-sector trade outlet (GlobalData)."
+   },
+   "date": "2026-12-05"
+  },
+  "Que Choisir": {
+   "level": "association",
+   "why": {
+    "fr": "Magazine de l'association de consommateurs UFC-Que Choisir.",
+    "en": "Magazine of the UFC-Que Choisir consumer association."
+   },
+   "date": "2026-12-05"
+  },
+  "Renew Economy": {
+   "level": "press",
+   "why": {
+    "fr": "Média australien spécialisé dans les énergies renouvelables.",
+    "en": "Australian renewable energy news outlet."
+   },
+   "date": "2026-12-05"
+  },
+  "technplay.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site technologique inconnu.",
+    "en": "Unknown technology site."
+   },
+   "date": "2026-12-05"
+  },
+  "The Economic Times": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien économique indien.",
+    "en": "Indian business daily."
+   },
+   "date": "2026-12-05"
+  },
+  "Tom’s Hardware": {
+   "level": "press",
+   "why": {
+    "fr": "Média technologique grand public.",
+    "en": "Consumer technology outlet."
+   },
+   "date": "2026-12-05"
+  },
+  "Tunisie Numerique": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information tunisien peu connu.",
+    "en": "Little-known Tunisian news site."
+   },
+   "date": "2026-12-05"
+  },
+  "www.marketscreener.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier.",
+    "en": "Stock-market site."
+   },
+   "date": "2026-12-05"
+  },
+  "شفق نيوز": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agence irakienne peu connue ici : à recouper.",
+    "en": "Iraqi agency little known here: cross-check."
+   },
+   "date": "2026-12-05"
   }
  }
 }
