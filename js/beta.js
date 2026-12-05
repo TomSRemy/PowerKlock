@@ -50,6 +50,9 @@
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
+    // Outils › Pricer PPA: 4 tabs, the five fields, the price that counts, the cascade in 8 bars (notes 173 and 174)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ppa.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa.js'; document.body.appendChild(sc); }
   }
 
   const $ = id => document.getElementById(id);

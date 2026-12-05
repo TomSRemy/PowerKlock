@@ -656,12 +656,12 @@
   "reply": "Réorganisé sur le modèle du Day-ahead : les filtres en haut, puis 4 chiffres clés (mois prochain, trimestre prochain, Cal+1, Cal+2, avec leur variation sur 7 jours, en rouge si hausse), puis le graphique des contrats à côté d’un tableau des mêmes contrats (dernier cours, variation sur le jour et sur la semaine), et le Cal+1 face à ses moteurs en dessous. Les filtres (marché, base/pointe, produits) agissent sur les chiffres, le graphique et le tableau."
  },
  "173": {
-  "status": "open",
-  "reply": "Noté. La lenteur et la lisibilité du pricer sont le sujet du brainstorming lancé cette nuit avec les autres sessions (synthèse dans docs/discussion/pricer-ux/synthese.md, envoyée à la session principale qui s’occupe du pricer). La refonte se fera après ta validation de la maquette."
+  "status": "done",
+  "reply": "Fait (bêta) : le pricer est plus rapide. Le prix s’affiche en 1,7 à 2,6 s au lieu de 3,9 à 5,2 s, et passer de solaire à éolien ne fige plus la page (blocage le plus long 0,1 s au lieu de 2,5 s). Les graphiques se dessinent à l’ouverture de leur section. Le prix reste identique au centime."
  },
  "174": {
-  "status": "open",
-  "reply": "Noté. La lenteur et la lisibilité du pricer sont le sujet du brainstorming lancé cette nuit avec les autres sessions (synthèse dans docs/discussion/pricer-ux/synthese.md, envoyée à la session principale qui s’occupe du pricer). La refonte se fera après ta validation de la maquette."
+  "status": "done",
+  "reply": "Fait (bêta) : le pricer a 4 onglets (Prix, Mon parc, Risques, Méthodes). Le haut de la page montre 5 champs sur une ligne, le prix prudent qui fait foi en très grand, le prix juste, l’erreur au rejeu et la cascade du Cal au prix PPA en 8 barres. Le reste est replié, et aucun graphique n’a été retiré."
  },
  "81": {
   "status": "done",

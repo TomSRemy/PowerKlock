@@ -52,6 +52,15 @@
   // every chart still waiting whose card shows (exports read the pictures)
   ppaChart.flush = () => [...LZ.keys()].forEach(id => { const cv = $(id); if (cv && cv.offsetParent !== null) { const a = LZ.get(id); LZ.delete(id); if (LZO) LZO.unobserve(cv); _fuelChart(id, a[0], a[1]); } });
   window.pkPpaChart = ppaChart;
+  // the observer only sees a canvas inside the scrolled area of the page: a section, block or tab opened further down
+  // draws its waiting charts at once, so a chart is never left blank once its card shows
+  const LZW = () => { const pg = $('page-ppapricer'); if (!pg || !window.MutationObserver) return; let q = new Set(), raf = 0;
+    new MutationObserver(ms => { ms.forEach(m => { const e = m.target; if (e.tagName === 'DETAILS' || (e.classList && (e.classList.contains('hist-section') || e.classList.contains('page')))) q.add(e); });
+      if (!q.size || raf || !LZ.size) { if (!LZ.size) q.clear(); return; }
+      raf = requestAnimationFrame(() => { const els = [...q]; q = new Set(); raf = 0;
+        [...LZ.keys()].forEach(id => { const cv = $(id); if (!cv || cv.offsetParent === null || !els.some(e => e.contains(cv))) return; const a = LZ.get(id); LZ.delete(id); if (LZO) LZO.unobserve(cv); _fuelChart(id, a[0], a[1]); }); });
+    }).observe(pg, { subtree: true, attributes: true, attributeFilter: ['class', 'style', 'open', 'hidden'] }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', LZW); else LZW();
   const get = path => fetch(DATA_BASE + path).then(r => r.ok ? r.json() : null).catch(() => null);
   const thisYear = () => +(typeof pkTodayISO === 'function' ? pkTodayISO() : new Date().toISOString()).slice(0, 4);
   const nowFrac = () => { const d = new Date(); const y = d.getUTCFullYear(); return y + (d - Date.UTC(y, 0, 1)) / (365.25 * 864e5); };
@@ -1268,10 +1277,11 @@
     el.innerHTML = (gap != null ? `<span><b style="color:${col(gap)}">${gap >= 0 ? '+' : '−'}${f2(Math.abs(gap))}</b> <span>€/MWh vs the price shown</span></span>` : '') +
       (prob != null ? `<span><b>${(prob * 100).toFixed(0)} %</b> <span>chance of loss (capacity trend, 10 000 futures)</span></span><span><b style="color:${pnl >= 0 ? '#14D3A9' : '#ED6965'}">${pnl >= 0 ? '+' : '−'}${f0(Math.abs(pnl))}</b> <span>k€ per year expected</span></span>` : '');
   }
-  function renderSumWf(o) {
-    if (!$('pp-sum-wf') || !o) return;
+  // the published price line by line ([label, value, total?]): drawn below, and read by the beta's price block (js/beta-ppa.js)
+  function sumWfSteps(o) {
+    if (!o) return null;
     const use = methodVals(o).filter(m => inPrice(m) && m.v != null && m.fair != null && m.ref != null);
-    if (!use.length) return;
+    if (!use.length) return null;
     const ref = wmean(use, 'ref'), fair = wmean(use, 'fair'), price = wmean(use, 'v');
     const risk = price - (fair - o.imb + o.goW - o.margin);
     // the published price alone (the generator): the profile split into its monthly and hourly parts, the risk into
@@ -1295,6 +1305,12 @@
         ...(addE ? [['Additional discount', -addE]] : []),
         ['Imbalance cost', -o.imb], ['GO', o.goW], ['Margin', -o.margin], ['PPA price', price, 1]]
       : [['Cal forward', ref, 1], [S.tech === 'wind' ? 'Wind profile' : 'Solar profile', fair - ref], ['Risk', risk], ['Imbalance', -o.imb], ['GO', o.goW], ['Margin', -o.margin], ['PPA price', price, 1]];
+    return { st, gen, price };
+  }
+  function renderSumWf(o) {
+    if (!$('pp-sum-wf') || !o) return;
+    const W = sumWfSteps(o); if (!W) return;
+    const { st, gen } = W;
     const sub = $('pp-sum-wf-sub'), subT = gen ? '€/MWh · the published price, line by line' : '€/MWh · average of the methods ticked';
     if (sub) sub.textContent = window.PKI18n ? PKI18n.tr(subT) : subT;
     let run0 = 0;
@@ -1512,6 +1528,7 @@
   function advCount() {
     const n = ADV.filter(k => S[k] != null).length + (S.years ? 1 : 0) + ['model', 'hedge', 'pct'].filter(k => S[k] !== S0[k]).length;
     const e = $('pp-adv-n'); if (e) e.textContent = n ? n + ' changed' : '';
+    return n;
   }
   // long notes fold to two lines; a click opens them
   function clampNotes() { document.querySelectorAll('#page-ppapricer .fuel-note').forEach(n => { if (!n.dataset.clamp) { n.dataset.clamp = '1'; n.classList.add('pp-clamp'); n.title = FRDOC() ? 'Cliquer pour lire toute la note' : 'Click to read the whole note'; n.addEventListener('click', () => { n.classList.toggle('pp-clamp'); n.title = n.classList.contains('pp-clamp') ? 'Click to read the whole note' : ''; }); } }); }
@@ -2430,13 +2447,13 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   // the forward shape and the weather simulation, after the price is on screen: computed in slices, then only the parts
   // that show them are drawn again (the published price does not depend on them)
   let refsBusy = null;
-  async function refsFill(o) {
+  async function refsFill(o, wantWx) {
     if (!o || !o.refsRun) return;
     if (refsBusy === o) return; refsBusy = o;
     const f = fp();
     try {
       for (let k = 0; k < 3; k++) {
-        const needF = o.m3 === undefined, needW = o.m4 === undefined && (S.view === 'compare' || S.method === 'wx');
+        const needF = o.m3 === undefined, needW = o.m4 === undefined && (wantWx || S.view === 'compare' || S.method === 'wx');
         if (!needF && !needW) break;
         if (needF) await o.refsRun.fpc();
         if (S.last !== o || fp() !== f) return;
@@ -2447,6 +2464,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
         const band = $('pp-band'); if (!(band && band.contains(document.activeElement))) renderBand(o);
         try { renderDoc(o); renderCompare(o); renderWx(o); renderFpc(o); } catch (e) { console.warn('[ppa] refs render', e); }
         clampNotes();
+        document.dispatchEvent(new CustomEvent('pk-ppa-refs'));
       }
     } finally { if (refsBusy === o) refsBusy = null; }
   }
@@ -2628,5 +2646,23 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     const go = () => { if (!PRE && !S.last) PRE = load().then(() => { const k = preKey(); return compute(S, true).then(o => ({ k, o })); }); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true }); else go();
     load().catch(() => {}); } } catch (_) {}
-  window.PKPpa = { compute: () => compute(), state: S, run, avg4Of, m0Years, last: () => S.last };
+  // the beta's price block (js/beta-ppa.js): what the published price is made of, read from the last run
+  function brief() {
+    const o = S.last; if (!o || !D) return null;
+    const I = o.modelRiskInfo || null;
+    return { gen: GEN_ONLY(), pub: o.ppaGen, tech: S.tech, tenor: o.tenor, m0: o.m0, m1: o.m1, fwds: o.fwds, fwdDate: D.fwdDate, known: Object.keys(D.fwd).map(Number).sort(),
+      hedge: o.hedgeUsed, imb: o.imb, goW: o.goW, margin: o.margin, add: o.add, volume: o.volume, useAsset: !!o.useAsset, assetName: S.assetName, lo: o.ppaGenLo, hi: o.ppaGenHi,
+      mae: I && I.maeEur, maeN: I && I.n, modelRisk: o.modelRiskDyn, wf: sumWfSteps(o), adv: advCount(), auto: o.auto, ppaRefs: { pct: o.ppaPct, build: o.ppaBuild, fpc: o.ppaFpc, wx: o.ppaWx, eu: o.ppaEu } };
+  }
+  // the published price of the other technology on the same inputs (the national profile): forward shape and weather
+  // simulation left out (not in that price), kept per inputs
+  const OTH = new Map();
+  async function otherTech() {
+    const st = Object.assign({}, S, { tech: S.tech === 'wind' ? 'solar' : 'wind', years: null, asset: null, assetName: '', mw: null, volume: null, view: 'method', method: 'build', last: null, wxLast: null });
+    const k = wxKey(st); if (OTH.has(k)) return OTH.get(k);
+    const o = await compute(st, true), v = o && !o.missing && GEN_ONLY() ? o.ppaGen : null;
+    if (v != null) { OTH.set(k, v); if (OTH.size > 12) OTH.delete(OTH.keys().next().value); }
+    return v;
+  }
+  window.PKPpa = { compute: () => compute(), state: S, run, avg4Of, m0Years, last: () => S.last, brief, otherTech, refs: wx => refsFill(S.last, wx) };
 })();
