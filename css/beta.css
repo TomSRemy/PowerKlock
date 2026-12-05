@@ -756,3 +756,9 @@ html.pk-beta {
 }
 html.pk-beta .pk-beta-btn.on { background: rgba(255, 253, 130, .1); }
 html.pk-beta .pk-beta-note { border-color: rgba(255, 253, 130, .35); border-left-color: var(--accent); background: rgba(255, 253, 130, .05); }
+
+/* Renouvelables & PPA › Référence PPA (js/beta-ppa-ref.js): four key figures in one row, two by two on a phone */
+#page-pkb-ppaRef .kpi-strip.ppr-k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 14px; }
+@media (max-width: 760px) { #page-pkb-ppaRef .kpi-strip.ppr-k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#page-pkb-ppaRef .fuel-grid-2 > [hidden] { display: none !important; }
+#page-pkb-ppaRef #ppr-tab td, #page-pkb-ppaRef #ppr-tab th { white-space: nowrap; }

@@ -185,5 +185,32 @@ _p2 = GS.projection(_g, ['2026-12-01', 10.0, 100.0, 1000.0, None])[1]
 check('gas storage: a replayed path never goes below 0 %', min(_p2[2025]) == 0.0, min(_p2[2025]))
 check('gas storage: 7-day mean needs 4 values', GS.rolling7([1, 2, 3, None, 5, 6, 7, 8]) == [None, None, None, None, 3, 3, 4, 5])
 
+# ── PPA benchmark (scripts/ppa_daily.py): every record priced on the Cal settlements of its own date ──
+# (2 to 21 Nov. 2026 the records carried an earlier session's forwards, the record of 4 Nov. the close of 3 Nov.;
+# recomputed on 5 Dec. 2026 with --fix-forwards)
+import ppa_daily as PD
+_sd = [(_date(2026, 10, 1) + _dt.timedelta(days=k)).isoformat() for k in range(45)]
+_sd = [d for d in _sd if _date.fromisoformat(d).weekday() < 5]   # sessions: weekdays
+_chain = {y: {'dates': _sd, 'values': [round(base + 6 * ((k * 7919 + i * 104729) % 97) / 97, 2) for k in range(len(_sd))]}
+          for i, (y, base) in enumerate((('2027', 110.0), ('2028', 63.0), ('2029', 58.0)))}
+_w = (0.35, 0.33, 0.32)
+def _rec(sess, extra=None):
+    r = round(sum(w * _chain[y]['values'][_chain[y]['dates'].index(sess)] for w, y in zip(_w, ('2027', '2028', '2029'))), 2)
+    return dict({'tenor': '2027-2028-2029', 'solar': {'ref': r}, 'wind': {'ref': r}}, **(extra or {}))
+_days = {d: _rec(d) for d in _chain['2027']['dates']}
+_days['2026-11-07'] = _rec('2026-11-06')   # a Saturday prices Friday's close
+_days['2026-11-08'] = _rec('2026-11-06')
+check('PPA benchmark: records on their own session are not flagged', PD.stale_rows({'days': _days}, _chain) == [], PD.stale_rows({'days': _days}, _chain))
+_days['2026-11-10'] = _rec('2026-11-09')   # the run of 10 Nov. on the close of 9 Nov.
+check('PPA benchmark: a record on the previous session is flagged', PD.stale_rows({'days': _days}, _chain) == [('2026-11-10', '2026-11-10', '2026-11-09')], PD.stale_rows({'days': _days}, _chain))
+_days['2026-11-10'] = _rec('2026-11-10', {'fwd': {y: _chain[y]['values'][_sd.index('2026-11-09')] for y in _chain}})
+check('PPA benchmark: a record storing the forwards it read is checked Cal by Cal', [x[0] for x in PD.stale_rows({'days': _days}, _chain)] == ['2026-11-10'])
+with open(os.path.join(ROOT, 'data', 'history', 'ppa_benchmark.json')) as _f:
+    _bench = json.load(_f)
+with open(os.path.join(ROOT, 'data', 'history', 'fr_market_calchain.json')) as _f:
+    _ch = json.load(_f)['FR']['years']
+_stale = PD.stale_rows(_bench, _ch)
+check('PPA benchmark: every published record carries the forwards of its own date', not _stale, _stale[:5])
+
 print('FAILED' if fails else 'PASSED', f'({len(fails)} failed)')
 sys.exit(1 if fails else 0)

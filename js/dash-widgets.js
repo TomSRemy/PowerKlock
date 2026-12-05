@@ -25,7 +25,7 @@
   const addMonths = (ym, n) => { const [y, m] = ym.split('-').map(Number), d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); };
   const R = def => PKW.register(Object.assign({ source: 'PowerKlock' }, def));
   const TECH = { key: 'tech', label: 'Technology', inTitle: true, options: [['both', 'Solar and wind'], ['solar', 'Solar'], ['wind', 'Wind']] };
-  const COL = { solar: '#FBBF24', wind: '#7FC8F8' };
+  const COL = { solar: (window.pkFuelColor && pkFuelColor('solaire')) || '#FBBF24', wind: (window.pkFuelColor && pkFuelColor('éolien')) || '#7FC8F8' };   // the site's fuel colours
 
   // ── PPA benchmark ──
   R({ id: 'ppa-benchmark', title: 'PPA benchmark · France', category: 'renewables', page: 'ppapricer', size: { w: 6, h: 5 },
@@ -97,26 +97,70 @@
       const st = j.strip.split('-');
       return { sub: _mT('Batterie 1 MW, 2 h · forward ', '1 MW, 2 h battery · forward ') + _mN(L.v, 1) + _mT(' k€/MW/an', ' k€/MW/yr') + (wk ? ' (' + _mS(L.v - j.forward[wk].v, 1) + _mT(' sur 7 j)', ' on 7 d)') : '') + ' · Cal ' + st[0] + '–' + st[st.length - 1] };
     } });
-  // ── what moved the PPA benchmark between two dates: forwards, capture (shape and cannibalisation), GO, imbalance ──
-  //    ppa = ref × R + go − imb − margin, R = (ppa − go + imb + margin) ÷ ref (what one forward MWh is worth once shaped)
-  //    Δppa = Δref × R₀ (forwards) + ref₁ × ΔR (capture) + Δgo (GO) − Δimb (imbalance): the four add up exactly
+  // ── what moved the PPA benchmark between two dates (5 Dec. 2026, Renewables › PPA benchmark) ──
+  //    The first day's price is recomputed by the daily job with TODAY's model on that day's Cal settlements
+  //    (scripts/ppa_daily.py --sens → data/history/ppa_sensitivity.json › bridge). On one model the price is
+  //    Σ weight × Cal × capture − premium − imbalance + GO − margin, so:
+  //      each Cal   weight × (Cal₁ − Cal₀) × that year's capture (today's weights and captures)
+  //      premium    − (premium₁ − premium₀), the risk premium's response to the new price level
+  //      GO, imbalance  the change of the GO value and of the imbalance cost between the two published records
+  //      residual   all the rest: the published price of the first day against its recomputation (weekly update of the
+  //                 expected capture, code changes, data read again); shown on its own, in grey
+  //    The bars add up exactly to the end price. A rise is red, a fall green (site rule).
+  //    Until 5 Dec. 2026 the bridge wrote the price as forward × R and put in « Capture » all that was not forward,
+  //    GO or imbalance (premium, model updates, the curve's slope), with the rises in green.
+  const SINCE = '2026-11-02';   // the first daily run of the scenario generator
+  const sensF = () => get('ppasens', 'history/ppa_sensitivity.json');
+  window.PKPpaBridge = async (tech, win) => {
+    const [j, s] = await Promise.all([bench(), sensF()]);
+    if (!j || !j.days) return null;
+    const ks = Object.keys(j.days).sort();
+    const d1 = s && s.day && j.days[s.day] ? s.day : ks[ks.length - 1];
+    const B = s && s.day === d1 && s.bridge && s.bridge[win], b = s && s.base && s.base[tech];
+    const d0 = B ? B.d0 : win === 'since' ? (ks.find(d => d >= SINCE) || ks[0]) : (ks.filter(d => d <= new Date(Date.parse(d1) - (+win || 30) * 864e5).toISOString().slice(0, 10)).pop() || ks[0]);
+    const a = j.days[d0] && j.days[d0][tech], z = j.days[d1] && j.days[d1][tech];
+    if (!a || !z) return null;
+    const parts = [];
+    if (B && b && B[tech] && b.years) {
+      const cal = b.years.map(y => [y.y, y.wt * (y.fwd - B.fwd[String(y.y)]) * y.cap]);
+      const sum = cal.reduce((x, c) => x + c[1], 0), fair = b.fair - B[tech].fair;   // the same up to rounding: spread on the Cal bars
+      cal.forEach(([y, v]) => parts.push(['Cal ' + String(y).slice(2), Math.abs(sum) > 1e-9 ? v * fair / sum : fair / cal.length, 'mkt', y]));
+      parts.push([_mT('Prime', 'Premium'), -(b.prem - B[tech].prem), 'mkt']);
+      parts.push(['GO', z.go - a.go, 'mkt']);
+      parts.push([_mT('Écarts', 'Imbalance'), -(z.imb - a.imb), 'mkt']);
+      const known = parts.reduce((x, q) => x + q[1], 0);
+      parts.push([_mT('Résidu', 'Residual'), z.ppa - a.ppa - known, 'res']);
+    } else {
+      // no recomputation for this window (the job's sensitivities missing that day): forwards as a block, the rest residual
+      const M = 1, Rr = x => (x.ppa - x.go + x.imb + M) / x.ref;
+      parts.push([_mT('Forwards', 'Forwards'), (z.ref - a.ref) * Rr(a), 'mkt']);
+      parts.push(['GO', z.go - a.go, 'mkt']);
+      parts.push([_mT('Écarts', 'Imbalance'), -(z.imb - a.imb), 'mkt']);
+      parts.push([_mT('Résidu', 'Residual'), z.ppa - a.ppa - parts.reduce((x, q) => x + q[1], 0), 'res']);
+    }
+    const mkt = parts.filter(q => q[2] === 'mkt').reduce((x, q) => x + q[1], 0);
+    return { d0, d1, p0: a.ppa, p1: z.ppa, parts, mkt, res: parts[parts.length - 1][1], exact: !!B, s0: B ? B.session : null };
+  };
+  const dmy = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7), z0 = v => Math.abs(v) < 0.005 ? 0 : v;   // no « −0.00 »
   R({ id: 'ppa-bridge', title: 'PPA benchmark · what moved it', category: 'renewables', page: 'ppapricer', size: { w: 6, h: 5 },
-    desc: 'The change of the PPA benchmark over a week, a month or a year, split into the part due to the forwards, to the capture (production profile and cannibalisation), to the GO and to the imbalance cost.',
-    params: [{ key: 'tech', label: 'Technology', inTitle: true, options: [['solar', 'Solar'], ['wind', 'Wind']] }, { key: 'win', label: 'Over', options: [['7', '7 days'], ['30', '30 days'], ['365', '1 year']] }], defaults: { tech: 'solar', win: '30' },
+    desc: 'The change of the PPA benchmark over a week, a month, since 2 Nov. 2026 or a year, split into each Cal contract, the risk premium, the GO, the imbalance cost and, on its own, the residual of the model (the first day recomputed with today’s model).',
+    params: [{ key: 'tech', label: 'Technology', inTitle: true, options: [['solar', 'Solar'], ['wind', 'Wind']] }, { key: 'win', label: 'Over', options: [['7', '7 days'], ['30', '30 days'], ['since', 'Since 2 Nov.'], ['365', '1 year']] }], defaults: { tech: 'solar', win: '30' },
     async draw(cid, p) {
-      const j = await bench(); if (!j || !j.days) { noDataMsg(cid, _mT('Benchmark pas encore calculé', 'Benchmark not computed yet'), ''); return null; }
-      const ks = Object.keys(j.days).sort(), d1 = ks[ks.length - 1], lim = new Date(Date.parse(d1) - (+p.win || 30) * 864e5).toISOString().slice(0, 10), d0 = ks.filter(d => d <= lim).pop() || ks[0];
-      const a = j.days[d0][p.tech], b = j.days[d1][p.tech]; if (!a || !b) return null;
-      const M = 1, Rr = x => (x.ppa - x.go + x.imb + M) / x.ref;   // the pricer's default margin, 1 €/MWh
-      const parts = [[_mT('Forwards', 'Forwards'), (b.ref - a.ref) * Rr(a)], [_mT('Capture', 'Capture'), b.ref * (Rr(b) - Rr(a))], ['GO', b.go - a.go], [_mT('Écarts', 'Imbalance'), -(b.imb - a.imb)]];
-      let run = a.ppa; const bars = [[_mT('Début ', 'Start ') + d0, [0, a.ppa], '#7A93AB']];
-      parts.forEach(([l, v]) => { bars.push([l, [run, run + v], v >= 0 ? '#14D3A9' : '#ED6965']); run += v; });
-      bars.push([_mT('Fin ', 'End ') + d1, [0, b.ppa], COL[p.tech]]);
+      const r = await PKPpaBridge(p.tech, p.win || '30');
+      if (!r) { noDataMsg(cid, _mT('Benchmark pas encore calculé', 'Benchmark not computed yet'), ''); return null; }
+      const small = window.innerWidth < 700, UP = '#ED6965', DN = '#14D3A9', RES = 'rgba(122,147,171,0.6)';
+      const SH = { 'Prime': 'Prm', 'Premium': 'Prm', 'Écarts': 'Éc.', 'Imbalance': 'Imb', 'Résidu': 'Rés.', 'Residual': 'Res', 'Forwards': 'Fwd' };
+      let run = r.p0; const bars = [[dmy(r.d0), [0, r.p0], '#7A93AB']];
+      r.parts.forEach(([l, v, k]) => { bars.push([small ? (SH[l] || l.replace(/^Cal /, 'C')) : l, [run, run + v], k === 'res' ? RES : v >= 0 ? UP : DN]); run += v; });
+      bars.push([dmy(r.d1), [0, r.p1], COL[p.tech]]);
+      const lo = Math.min(...bars.slice(1, -1).map(x => Math.min(...x[1])), r.p0, r.p1), hi = Math.max(...bars.map(x => Math.max(...x[1])));
+      const pad = Math.max(1, (hi - lo) * 0.15);
       _fuelChart(cid, { type: 'bar', data: { labels: bars.map(x => x[0]), datasets: [{ label: '€/MWh', data: bars.map(x => x[1]), backgroundColor: bars.map(x => x[2]), borderWidth: 0 }] },
-        options: _fuelOpts({ plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const r = c.raw; return Array.isArray(r) ? (c.dataIndex === 0 || c.dataIndex === bars.length - 1 ? _mN(r[1], 2) : _mS(r[1] - r[0], 2)) + ' €/MWh' : ''; } } } },
-          scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh', { beginAtZero: false }) } }) }, 'ppa-bridge');
-      const big = parts.slice().sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]))[0];
-      return { sub: (p.tech === 'solar' ? _mT('Solaire ', 'Solar ') : _mT('Éolien ', 'Wind ')) + _mN(a.ppa, 2) + ' → ' + _mN(b.ppa, 2) + ' €/MWh (' + _mS(b.ppa - a.ppa, 2) + ')' + _mT(' · surtout ', ' · mostly ') + big[0].toLowerCase() + ' ' + _mS(big[1], 2) };
+        options: _fuelOpts({ plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const v = c.raw; return Array.isArray(v) ? (c.dataIndex === 0 || c.dataIndex === bars.length - 1 ? _mN(v[1], 2) : _mS(v[1] - v[0], 2)) + ' €/MWh' : ''; } } } },
+          scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: small ? 8 : 10 }, maxRotation: 0, autoSkip: false } }),
+            y: _fuelAxis('€/MWh', { min: Math.max(0, Math.floor(lo - pad)), max: Math.ceil(hi + pad * 0.3) }) } }) }, 'ppa-bridge');
+      return { sub: (p.tech === 'solar' ? _mT('Solaire ', 'Solar ') : _mT('Éolien ', 'Wind ')) + _mN(r.p0, 2) + ' → ' + _mN(r.p1, 2) + ' €/MWh (' + _mS(r.p1 - r.p0, 2) + ') · ' +
+        _mT('marché ', 'market ') + _mS(z0(r.mkt), 2) + _mT(', modèle ', ', model ') + _mS(z0(r.res), 2) };
     } });
 
   // ── France imbalance price ──
