@@ -3944,11 +3944,30 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <div class="fuel-card-head"><div><div class="table-title">European gas hubs</div><div class="fuel-card-sub" id="fuel-hubs-sub">Day-ahead · TTF, PEG, THE, NBP converted to €/MWh</div></div><span class="source-badge">Market data</span></div>
           <div style="position:relative;height:320px"><canvas id="fuel-hubs" style="width:100%;height:320px"></canvas></div>
         </div>
-        <div class="chart-container fuel-card">
+        <div class="chart-container fuel-card" id="fuel-gas-years-card">
             <div class="fuel-card-head"><div><div class="table-title">EU gas storage · this year and last year against 2019 onwards</div><div class="fuel-card-sub" id="fuel-gas-years-sub">% full, one line per year</div></div><span class="source-badge">GIE AGSI</span></div>
             <div style="position:relative;height:320px"><canvas id="fuel-gas-years" style="width:100%;height:320px"></canvas></div>
           </div>
       </div>
+<!-- EU gas storage from GIE AGSI+ (data/gas_storage.json, js/gas-storage.js); hidden until the file exists, the chart above stands in -->
+<div id="gsto" hidden>
+  <div class="kpi-strip fuel-kpis" id="gsto-kpis"></div>
+  <div class="fuel-grid-2 pk-stack">
+    <div class="chart-container fuel-card">
+      <div class="fuel-card-head"><div><div class="table-title">EU gas storage · gas year and projection to 31 March</div><div class="fuel-card-sub" id="gsto-eu-sub"></div></div><span class="source-badge">GIE AGSI+</span></div>
+      <div style="position:relative;height:340px"><canvas id="gsto-eu" style="width:100%;height:340px"></canvas></div>
+    </div>
+    <div class="chart-container fuel-card">
+      <div class="fuel-card-head"><div><div class="table-title">EU daily net withdrawal</div><div class="fuel-card-sub">7-day moving average, GWh/d · positive = withdrawal, negative = injection</div></div><span class="source-badge">GIE AGSI+</span></div>
+      <div style="position:relative;height:340px"><canvas id="gsto-wd" style="width:100%;height:340px"></canvas></div>
+    </div>
+  </div>
+  <div class="chart-container fuel-card">
+    <div class="fuel-card-head"><div><div class="table-title">Main storage countries</div><div class="fuel-card-sub">% full by gas year, read like the EU chart · dashed = projection to 31 March</div></div><span class="source-badge">GIE AGSI+</span></div>
+    <div class="gsto-grid" id="gsto-ctry"></div>
+  </div>
+  <p class="fuel-note" id="gsto-note"></p>
+</div>
                   </div>
       </div>
       <div class="hist-section hist-section-strong" id="hs-eua-2">
@@ -5298,6 +5317,7 @@ price    = gas cost × 1 / (1 + exp(−(a − b × (coverage − 100)))) × (1 �
             <h2 class="meth-h2">Carbon, fuels &amp; spreads</h2>
             <h3 class="meth-h3">Sources</h3>
             <p class="meth-p">Gas (TTF, PEG, THE, NBP day-ahead; JKM front-month), EUA December contracts, API2 coal (ARA CIF, front calendar year), Brent front-month, EUR/USD and GBP/USD, EU gas storage (GIE AGSI) and French nuclear available capacity are daily closes refreshed every trading day (<code>data/commodities.json</code>). Values are daily settlements/closes; the date shown is the trading date.</p>
+            <p class="meth-p"><strong>Gas storage (Fuel &amp; EUA prices › Gas).</strong> GIE AGSI+ (agsi.gie.eu), every gas day (06:00 to 06:00 CET) since 2011 for the EU and its six largest storage countries (Germany, France, Italy, Netherlands, Austria, Spain): gas in storage and working gas volume (TWh), filling level (%), injection and withdrawal (GWh/d), read each evening after AGSI+'s two publications and again the next morning for revisions (<code>data/gas_storage.json</code>, every day in <code>data/history/gas_storage.json</code>). Curves run over the gas year, 1 April to 31 March (29 February left out). Band and mean: the five previous gas years on the same day. Gap to the mean in TWh = gap in points × today's working gas volume. Net withdrawal = withdrawal − injection, 7-day trailing mean. Projection to 31 March: for each past winter with complete data, its day-by-day change in stock (TWh) from the same calendar day is added to today's stock and divided by today's working gas volume (floored at 0 %); the median and the range of these paths are shown, the tightest winter named. It replays past weather and demand, it is not a forecast. The EU target line is the 90 % to be reached at any time between 1 October and 1 December (Regulation (EU) 2022/1032 as amended in 2025).</p>
             <p class="meth-p">EUA and coal histories are those of a single benchmark contract (e.g. EUA Dec-26, API2 Cal-27), not a rolled continuous series: earlier points include the contract's carry.</p>
             <h3 class="meth-h3">Clean spark &amp; clean dark spreads</h3>
             <p class="meth-p"><strong>CSS</strong> = power − TTF ÷ 49.13% − EUA × 0.411 tCO₂/MWh (CCGT, 0.202 tCO₂/MWh<sub>th</sub>). <strong>CDS</strong> = power − API2 (converted at the EUR/USD close) ÷ (6.978 MWh/t × 36%) − EUA × 0.947 tCO₂/MWh (coal, 0.341 tCO₂/MWh<sub>th</sub>). Day-ahead spreads use TTF day-ahead traded the day before delivery; forward spreads use power and TTF on the same tenor and the EUA December contract of the delivery year. Peak = 08:00–20:00.</p>
@@ -5529,6 +5549,7 @@ prix     = coût gaz × 1 / (1 + exp(−(a − b × (couverture − 100)))) × (
             <h2 class="meth-h2">Carbone, combustibles et spreads</h2>
             <h3 class="meth-h3">Sources</h3>
             <p class="meth-p">Gaz (TTF, PEG, THE, NBP day-ahead ; JKM premier mois), EUA échéance décembre, charbon API2 (CIF ARA, première année calendaire), Brent premier mois, EUR/USD et GBP/USD, stocks de gaz UE (GIE AGSI) et capacité nucléaire française disponible : clôtures quotidiennes mises à jour chaque jour de bourse (<code>data/commodities.json</code>). La date affichée est la date de cotation.</p>
+            <p class="meth-p"><strong>Stocks de gaz (Prix combustibles &amp; EUA › Gaz).</strong> GIE AGSI+ (agsi.gie.eu), chaque journée gazière (6 h à 6 h, heure de Paris) depuis 2011 pour l'UE et ses six principaux pays de stockage (Allemagne, France, Italie, Pays-Bas, Autriche, Espagne) : stock et volume utile (TWh), taux de remplissage (%), injection et soutirage (GWh/j), lus chaque soir après les deux publications d'AGSI+ puis le lendemain matin pour les révisions (<code>data/gas_storage.json</code>, chaque jour dans <code>data/history/gas_storage.json</code>). Les courbes suivent l'année gazière, du 1er avril au 31 mars (29 février exclu). Bande et moyenne : les cinq années gazières précédentes au même jour. Écart à la moyenne en TWh = écart en points × volume utile du jour. Soutirage net = soutirage − injection, moyenne mobile sur 7 jours. Projection au 31 mars : pour chaque hiver passé complet, la variation jour par jour de son stock (TWh) depuis le même jour calendaire est ajoutée au stock du jour puis divisée par le volume utile actuel (plancher 0 %) ; on affiche la médiane et la fourchette de ces trajectoires, et l'hiver le plus tendu. C'est un rejeu de la météo et de la demande passées, pas une prévision. La ligne d'objectif UE correspond aux 90 % à atteindre à un moment entre le 1er octobre et le 1er décembre (règlement (UE) 2022/1032 modifié en 2025).</p>
             <p class="meth-p">Les historiques EUA et charbon sont ceux d’un seul contrat de référence (par exemple EUA Déc-26, API2 Cal-27), pas une série continue reconstituée : les points anciens intègrent le portage du contrat.</p>
             <h3 class="meth-h3">Clean spark et clean dark spreads</h3>
             <p class="meth-p"><strong>CSS</strong> = électricité − TTF ÷ 49,13 % − EUA × 0,411 tCO₂/MWh (CCGT, 0,202 tCO₂/MWh<sub>th</sub>). <strong>CDS</strong> = électricité − API2 (converti au cours EUR/USD) ÷ (6,978 MWh/t × 36 %) − EUA × 0,947 tCO₂/MWh (charbon, 0,341 tCO₂/MWh<sub>th</sub>). Les spreads day-ahead utilisent le TTF day-ahead coté la veille de la livraison ; les spreads à terme utilisent l’électricité et le TTF de la même échéance et l’EUA de décembre de l’année de livraison. Pointe = 08:00–20:00.</p>
@@ -5801,6 +5822,7 @@ prix     = coût gaz × 1 / (1 + exp(−(a − b × (couverture − 100)))) × (
 <script src="js/storage.js"></script>
 <script src="js/remit-units.js"></script>
 <script src="js/eua.js"></script>
+<script src="js/gas-storage.js"></script>
 <script src="js/overview-extra.js"></script>
 <script src="js/bess.js"></script>
 <script src="js/bess-boa.js"></script>

@@ -3021,6 +3021,14 @@
   .fuel-grid-2 { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; margin-bottom:14px; }
   /* Long time series and intraday profiles get the full width (Prices › Day-Ahead model); compact charts stay side by side */
   .fuel-grid-2.pk-stack, .pk-stack { grid-template-columns:minmax(0,1fr) !important; }
+  /* EU gas storage (GIE AGSI+): five key figures, then the six countries in small charts */
+  #gsto-kpis { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .gsto-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:10px 18px; }
+  .gsto-c-name { font-size:11px; color:var(--text2); font-weight:600; margin:2px 0 2px 4px; }
+  .gsto-c-name b { color:var(--text); font-weight:600; margin-left:4px; }
+  .gsto-c-name i { color:var(--text3); font-style:normal; font-weight:400; margin-left:6px; }
+  @media (max-width: 1100px) { #gsto-kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width: 640px) { #gsto-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   /* M0 tables */
   .m0-rng { display:block; font-size: 10px; color:var(--text3); }
   .m0-gap { font-size: 10px; color:var(--text3); margin-left:6px; }
