@@ -1,0 +1,52 @@
+name: Fetch gas storage (GIE AGSI+)
+
+# EU and six largest storage countries, every gas day since 2011 (scripts/fetch_gas_storage.py)
+# → data/history/gas_storage.json (every day) and data/gas_storage.json (Carbon & Fuels › Gas).
+# AGSI+ publishes the previous gas day at 18:00 and 19:30 CET and revises it the following days.
+
+on:
+  # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
+  workflow_dispatch:
+
+concurrency:
+  group: fetch-gas-storage
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch
+        env:
+          AGSI_API_KEY: ${{ secrets.AGSI_API_KEY }}
+        run: python scripts/fetch_gas_storage.py
+      - name: Commit and push
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add data/gas_storage.json data/history/gas_storage.json
+          if git diff --staged --quiet; then echo "No change"; exit 0; fi
+          git commit -q -m "data: gas storage $(date -u '+%Y-%m-%d')"
+          BR="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X theirs origin "$BR" && git push origin "HEAD:$BR" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((5 + RANDOM % 20))
+          done
+          exit 1
+
+      - name: E-mail on failure
+        if: failure()
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/notify_failure.py || true
