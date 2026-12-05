@@ -187,9 +187,9 @@ async function renderM0() {
   const j = await _m0Load(), ann = document.getElementById('m0-annual');
   if (j && ann) {
     const a = j.official.annual, w = j.official.winter, f = v => v == null ? '–' : v.toFixed(2);
-    ann.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Year</th><th>Annual M0</th><th style="text-align:left">Contractual winter</th><th>Winter M0</th></tr></thead><tbody>` +
+    ann.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Year</th><th>${PK.fr() ? 'M0 annuel' : 'Annual M0'}</th><th style="text-align:left">${PK.fr() ? 'Hiver contractuel' : 'Contractual winter'}</th><th>${PK.fr() ? 'M0 d’hiver' : 'Winter M0'}</th></tr></thead><tbody>` +
       Object.keys(a).sort().reverse().map((y, i) => { const wk = Object.keys(w).sort().reverse()[i]; return `<tr><td style="text-align:left">${y}</td><td>${f(a[y])}</td><td style="text-align:left">${wk || ''}</td><td>${wk ? f(w[wk]) : ''}</td></tr>`; }).join('') +
-      `</tbody></table></div><div class="fuel-note">CRE: annual M0 = mean of the day-ahead prices ≥ 0 of the year; winter M0 = 20 % spot (≥ 0) of the winter + 15 % M11 + 15 % M12 + 50 % Q1 forwards.</div>`;
+      `</tbody></table></div><div class="fuel-note">${PK.fr() ? 'CRE : M0 annuel = moyenne des prix day-ahead ≥ 0 de l’année ; M0 d’hiver = 20 % spot (≥ 0) de l’hiver + 15 % M11 + 15 % M12 + 50 % Q1 à terme.' : 'CRE: annual M0 = mean of the day-ahead prices ≥ 0 of the year; winter M0 = 20 % spot (≥ 0) of the winter + 15 % M11 + 15 % M12 + 50 % Q1 forwards.'}</div>`;
   }
 }
 function m0SetView(v, btn) {
