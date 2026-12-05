@@ -112,12 +112,12 @@
   "reply": "Fait : les axes des graphiques GO prennent autant de décimales que l’écart entre deux graduations (1 € → 0, 0,5 € → 1) ; au survol, 2 décimales sous 10 €, 1 au-dessus."
  },
  "29": {
-  "status": "open",
-  "reply": "Maquette prête (parcours en 3 étapes, 4 chiffres clés, accès depuis Aujourd’hui) : lien envoyé dans la conversation. J’attends votre choix pour coder."
+  "status": "done",
+  "reply": "Fait (bêta) : Calcul en 3 étapes sur un écran, possible sans fichier (profil type Enedis ou exemple + MWh/an), résultat juste dessous avec « Vos heures et celles du réseau » et une action chiffrée par résultat ; 3 onglets (le détail est replié, rien de retiré) ; tuile sur l'accueil et « bilan carbone », « scope 2 »… dans la recherche."
  },
  "30": {
-  "status": "open",
-  "reply": "Trois pistes en maquette (histoire du jour, bouton « Expliquer », quiz) ; je recommande le bouton « Expliquer » qui remplace Découverte. J’attends votre choix."
+  "status": "done",
+  "reply": "Fait (bêta) : Découverte remplacée : vue Expert seule (note 240)."
  },
  "31": {
   "status": "done",
@@ -172,8 +172,8 @@
   "reply": "Fait : toute la ligne pointillée de l’événement réagit à la souris (plus seulement le petit triangle), et l’étiquette s’affiche à côté de la ligne, plus sous le curseur."
  },
  "44": {
-  "status": "open",
-  "reply": "D’accord. Je prépare une maquette de refonte de la page Intensité carbone (ce qu’elle doit apporter : heures vertes de demain, comparaison des pays, tendance) ; je la montre avant de coder."
+  "status": "done",
+  "reply": "Fait (bêta) : heures vertes de demain (prévision indicative, avec son écart sur 30 jours rejoués), pays sur 30 jours, tendance (mois vs même mois l'an dernier), lien CO₂/prix par quartiles, retour du graphique « Intensité CO₂ de la France » ; convention Scope 2 RTE / cycle de vie GIEC commune avec Empreinte carbone. Les chiffres inventés du tableau (N-1, mix résiduel, bosse du soir) sont retirés."
  },
  "45": {
   "status": "done",

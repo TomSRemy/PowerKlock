@@ -50,6 +50,9 @@
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
+    // the two carbon pages, linked: Outils › Empreinte carbone and Système › Intensité carbone (owner, notes 29 and 44, 5 Dec. 2026)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-carbon.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-carbon.js'; document.body.appendChild(sc); }
   }
   // Système › Régions enriched (region and month in the bar), Compare countries linked to it, GO prices by region
   // (owner, 5 Dec. 2026, notes 72 and 187)
@@ -498,6 +501,8 @@
     let done = false;
     const open = () => {
       if (done || !pg.classList.contains('active') || typeof window.toggleCarbonRow !== 'function') return;
+      // folded under the new sections (js/beta-carbon.js, note 44): France opens when the reader unfolds the board
+      if (pg.querySelector('#carb-board-section.collapsed')) return;
       const sel = document.getElementById('pk-zone'), v = sel && sel.value && sel.value !== 'all' ? sel.value.toUpperCase() : 'FR';
       const BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD' }, code = BZ[v] || v;
       const tr = pg.querySelector('tr.zone-row[data-zone="' + code + '"]') || pg.querySelector('tr.zone-row[data-zone="FR"]'); if (!tr) return;

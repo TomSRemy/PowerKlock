@@ -58,7 +58,7 @@ for n, line in enumerate(read('css/beta.css').splitlines(), 1):
 
 # 3. Every view label of the new version exists in French (STYLEGUIDE § 8)
 fr = json.loads(read('assets/i18n_fr.json'))
-for f in ['js/beta.js', 'js/beta-shell.js', 'js/beta-entry.js', 'js/beta-home.js']:
+for f in ['js/beta.js', 'js/beta-shell.js', 'js/beta-entry.js', 'js/beta-home.js', 'js/beta-carbon.js']:
     for block in re.findall(r'PKBeta\.views[^;]*?\{(.*?)\}\);', read(f), re.S):
         for label in re.findall(r"\[\s*'([^']+)'\s*,\s*(?:\[|ids)", block):
             if label not in fr and label not in ('All',):
