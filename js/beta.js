@@ -474,8 +474,9 @@
 
   // ── Capture & cannibalisation (owner, notes 220 and 221): the captured price and the cannibalisation in one view (the
   // rolling capture rate is a captured price, it sat under Cannibalisation); the comparison of countries keeps its tab.
-  // M0 stays third: its menu entry opens that tab. ──
-  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture & cannibalisation', ['hs-renewables-1', 'hs-renewables-cannib']],
+  // (note 49) the views are pages of the menu: Daily is « Production ENR », M0 is « M0 & appels d'offres », the other
+  // three are the views of « Capture & cannibalisation » (js/beta-shell.js SPLIT); the order keeps the addresses' tabs. ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture rates', ['hs-renewables-1', 'hs-renewables-cannib']],
     ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
 
   // ── Consommation (owner, note 232): the forecast tab held one chart; it joins the day, next to the actual load ──

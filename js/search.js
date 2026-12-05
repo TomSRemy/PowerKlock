@@ -32,7 +32,7 @@
       const t = sec.querySelector('.hist-section-title'); if (!t) return;
       const page = sec.closest('.page').id.slice(5), meta = (t.querySelector('.pk-hs-meta') || {}).textContent || ''; if (retired(page)) return;
       const label = [...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(); if (!label) return;
-      const navEl = document.getElementById('nav-' + page), pageName = (window.PKNav && PKNav.pageLabel(page)) || (navEl ? navEl.textContent.trim() : page);
+      const navEl = document.getElementById('nav-' + page), pageName = (window.PKNav && PKNav.pageLabel(page, sec)) || (navEl ? navEl.textContent.trim() : page);
       out.push({ kind: 'Section', label: pageName + ' › ' + label, sub: meta.trim(), go: () => openSection(page, sec) });
     });
     if (window.PKW) PKW.list().forEach(w => {
@@ -43,7 +43,7 @@
     document.querySelectorAll('.page[id^="page-"] .chart-container .table-title, .page[id^="page-"] .fuel-card .table-title').forEach(t => {
       const label = t.textContent.replace(/\s+/g, ' ').trim(); if (!label || label.length < 4 || seen.has(norm(label))) return; seen.add(norm(label));
       const card = t.closest('.chart-container, .fuel-card'), page = t.closest('.page').id.slice(5); if (retired(page)) return;
-      const pageName = (window.PKNav && PKNav.pageLabel(page)) || page, sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || '';
+      const pageName = (window.PKNav && PKNav.pageLabel(page, card)) || page, sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || '';
       out.push({ kind: 'Chart', label, sub: pageName + (sub ? ' · ' + sub.trim() : ''), go: () => openCard(page, card) });
     });
     // labels in both languages: the English the code is written in and the French shown on screen
