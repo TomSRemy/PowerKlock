@@ -81,9 +81,9 @@
     ];
     if (p) {
       if (!thin) ds.push(
-        { label: T('Projection : min-max des hivers rejoués', 'Projection: min-max of the replayed winters'), data: pad(p.max, p.from), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(20,211,169,.13)' },
+        { label: T('Scénario : min-max des hivers rejoués', 'Scenario: min-max of the replayed winters'), data: pad(p.max, p.from), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(20,211,169,.13)' },
         { label: '_pmin', data: pad(p.min, p.from), borderWidth: 0, pointRadius: 0, fill: false });
-      ds.push({ label: T('Projection médiane', 'Median projection'), data: pad(p.median, p.from), borderColor: C_CUR, borderDash: [5, 4], borderWidth: 1.8 * w, pointRadius: 0, fill: false });
+      ds.push({ label: T('Scénario médian', 'Median scenario'), data: pad(p.median, p.from), borderColor: C_CUR, borderDash: [5, 4], borderWidth: 1.8 * w, pointRadius: 0, fill: false });
     }
     return ds;
   }
@@ -100,7 +100,7 @@
         gap == null ? '' : `${sg(twh(gap), 0)} TWh vs ${nf(a.mean5, 1)} % (${r})`, gap == null ? null : gap >= 0 ? 'up' : 'down') +
       _fuelKpi(T('Un an plus tôt', 'A year earlier'), nf(a.lastYear, 1), '%',
         ly == null ? '' : `${T('même jour', 'same day')}, ${gy(a.gasYear - 1)} · ${sg(ly, 1)} pts`) +
-      _fuelKpi(T('Projection au 31 mars', 'Projection to 31 March'), p ? nf(p.median[p.median.length - 1], 0) : '–', '%',
+      _fuelKpi(T('Scénario au 31 mars', 'Scenario to 31 March'), p ? nf(p.median[p.median.length - 1], 0) : '–', '%',
         p ? `${T('médiane de', 'median of')} ${p.winters.length} ${T('hivers rejoués', 'replayed winters')} · ${T('plus tendu', 'tightest')} (${gy(p.tightest.year)}) : ${nf(p.tightest.end, 0)} %` : '') +
       _fuelKpi(T('Soutirage net (7 j)', 'Net withdrawal (7 d)'), w ? nf(w.last7, 0) : '–', T('GWh/j', 'GWh/d'),
         w && w.mean5 != null ? `${T('moyenne 5 ans au même jour', '5-year mean, same day')} : ${nf(w.mean5, 0)} ${T('GWh/j', 'GWh/d')}` : '',
@@ -152,8 +152,8 @@
     const p = j.areas.EU.projection, w = p ? p.winters : [];
     const span = w.length ? `${gy(w[0])} → ${gy(w[w.length - 1])}` : '';
     document.getElementById('gsto-note').textContent = T(
-      `Source : GIE AGSI+ (agsi.gie.eu), journée gazière de 6 h à 6 h. Taux = stock ÷ volume utile. Projection : les variations jour par jour du stock (TWh) de chacun des ${w.length} hivers passés complets (${span}) rejouées depuis le stock du jour, en % du volume utile actuel ; c'est un scénario de météo et de demande passées, pas une prévision. Bande et moyenne : les 5 années gazières précédentes. Soutirage net = soutirage − injection.`,
-      `Source: GIE AGSI+ (agsi.gie.eu), gas day from 6:00 to 6:00. Level = stock ÷ working gas volume. Projection: the day-by-day change in stock (TWh) of each of the ${w.length} complete past winters (${span}) replayed from today's stock, as % of today's working gas volume; a scenario of past weather and demand, not a forecast. Band and mean: the 5 previous gas years. Net withdrawal = withdrawal − injection.`);
+      `Source : GIE AGSI+ (agsi.gie.eu), journée gazière de 6 h à 6 h. Taux = stock ÷ volume utile. Scénario au 31 mars (UE seulement) : les variations jour par jour du stock (TWh) de chacun des ${w.length} hivers passés complets (${span}) rejouées depuis le stock du jour, en % du volume utile actuel ; c'est un scénario de météo et de demande passées, pas une prévision. Bande et moyenne : les 5 années gazières précédentes. Soutirage net = soutirage − injection.`,
+      `Source: GIE AGSI+ (agsi.gie.eu), gas day from 6:00 to 6:00. Level = stock ÷ working gas volume. Scenario to 31 March (EU only): the day-by-day change in stock (TWh) of each of the ${w.length} complete past winters (${span}) replayed from today's stock, as % of today's working gas volume; a scenario of past weather and demand, not a forecast. Band and mean: the 5 previous gas years. Net withdrawal = withdrawal − injection.`);
   }
 
   // called when the Gas tab of Carbon & Fuels is drawn; true when the AGSI+ view is shown

@@ -182,7 +182,7 @@ def _q(v, q):
     return v[lo] + (v[hi] - v[lo]) * (k - lo)
 
 
-def build_area(rows):
+def build_area(rows, scenario=True):
     if not rows:
         return None
     today = rows[-1]
@@ -191,7 +191,7 @@ def build_area(rows):
     full = by_gas_year(rows, 1)
     years = [g for g in range(cur - BAND_YEARS, cur + 1) if g in full]
     band = [g for g in range(cur - BAND_YEARS, cur) if g in full]
-    i0, paths = projection(rows, today)
+    i0, paths = projection(rows, today) if scenario else (slot(d0) or slot(d0 - timedelta(days=1)), {})
     stats = {'min': [], 'max': [], 'mean': []}
     for i in range(365):
         v = [full[g][i] for g in band if full[g][i] is not None]
@@ -216,7 +216,7 @@ def build_area(rows):
 def build_view(hist):
     areas = {}
     for code, a in hist['areas'].items():
-        v = build_area(a['rows'])
+        v = build_area(a['rows'], scenario=code == 'EU')   # the scenario to 31 March for the EU alone (owner, 5 Dec. 2026)
         if v:
             v['name'] = a['name']
             areas[code] = v
