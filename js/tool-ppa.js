@@ -31,6 +31,27 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id);
+  // The pricer's charts are built when their card is on screen (an open tab or section), not all at once: 46 charts
+  // for the 5 of the first screen took 0.7 s. A hidden canvas keeps the newest config and is drawn when it shows
+  // (an IntersectionObserver with a wide margin fires as soon as the canvas has a box, wherever it is on the page).
+  const LZ = new Map(); let LZO = null;
+  // hidden by a tab, a folded section or a closed block, read from attributes only (offsetParent forced a layout per
+  // chart after each render). A miss either way is harmless: a hidden chart drawn now, or a shown one drawn by the observer
+  const hiddenFast = cv => { for (let e = cv.parentElement; e && e !== document.body; e = e.parentElement) {
+    if (e.hidden || e.style.display === 'none' || (e.tagName === 'DETAILS' && !e.open)) return true;
+    const c = e.classList; if (c.contains('collapsed') || (c.contains('page') && !c.contains('active'))) return true; } return false; };
+  function ppaChart(id, cfg, file) {
+    const cv = $(id), pg = $('page-ppapricer');
+    if (!cv || !pg || !pg.contains(cv) || !hiddenFast(cv) || !window.IntersectionObserver) { LZ.delete(id); return _fuelChart(id, cfg, file); }
+    if (typeof CHARTS !== 'undefined' && CHARTS[id]) { CHARTS[id].destroy(); delete CHARTS[id]; }   // drawn on older inputs
+    LZ.set(id, [cfg, file]);
+    LZO = LZO || new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; LZO.unobserve(e.target); const a = LZ.get(e.target.id); if (!a) return; LZ.delete(e.target.id); _fuelChart(e.target.id, a[0], a[1]); }), { rootMargin: '20000px 0px' });
+    LZO.observe(cv);
+    return null;
+  }
+  // every chart still waiting whose card shows (exports read the pictures)
+  ppaChart.flush = () => [...LZ.keys()].forEach(id => { const cv = $(id); if (cv && cv.offsetParent !== null) { const a = LZ.get(id); LZ.delete(id); if (LZO) LZO.unobserve(cv); _fuelChart(id, a[0], a[1]); } });
+  window.pkPpaChart = ppaChart;
   const get = path => fetch(DATA_BASE + path).then(r => r.ok ? r.json() : null).catch(() => null);
   const thisYear = () => +(typeof pkTodayISO === 'function' ? pkTodayISO() : new Date().toISOString()).slice(0, 4);
   const nowFrac = () => { const d = new Date(); const y = d.getUTCFullYear(); return y + (d - Date.UTC(y, 0, 1)) / (365.25 * 864e5); };
@@ -41,6 +62,8 @@
   let D = null;   // reference data
   const S0 = JSON.parse(JSON.stringify(S));   // defaults, for the site charts (Renewables › Cannibalisation)
 
+  // hands the main thread back for a moment (a message, not a timer: no 4 ms clamp), so a long pricing never freezes the page
+  const yieldNow = () => new Promise(r => { if (typeof MessageChannel === 'undefined') { setTimeout(r, 0); return; } const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   // ── Maths ─────────────────────────────────────────────────────────
   function percentile(arr, p) {   // numpy linear interpolation
     const a = arr.filter(v => v != null && isFinite(v)).slice().sort((x, y) => x - y);
@@ -59,7 +82,10 @@
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
   // ── Reference data ────────────────────────────────────────────────
-  async function load() {
+  // one load for every caller (the page's first run and the early start below share it)
+  let LP = null;
+  const load = () => D ? Promise.resolve(D) : LP || (LP = load0().catch(e => { LP = null; throw e; }));
+  async function load0() {
     if (D) return D;
     // the methods' weights in the published average (scripts/ppa_weights.py): inverse of their past error, solar
     const pwts = get('history/ppa_weights.json').catch(() => null);
@@ -404,7 +430,9 @@
     return { f: gw => r.ic + r.sl * Math.log(gw), r2: r.r2, sl: r.sl, use: use.map(x => x.year) };
   }
 
-  async function compute(st = S) {
+  // defer = true (the page's own run): when the published price is the generator's, the forward shape and the weather
+  // simulation (references, not in the price) are left for after the price is on screen (refsFill)
+  async function compute(st = S, defer = false) {
     await load();
     // Partial stop at prices < 0 (contract parameter, decided 27 Oct. 2026): a share k of the output at those hours is
     // stopped and not paid, the rest runs and is paid the negative price. Each method is priced with full stop and with
@@ -419,7 +447,7 @@
       const keys = ['ppaBuild', 'ppaFpc', 'ppaWx', 'ppaEu', 'ppaPct', 'ppa'];
       oc.partial = { k, ns, stop: Object.fromEntries(keys.map(x => [x, oc[x]])), run: Object.fromEntries(keys.map(x => [x, oa[x]])) };
       keys.forEach(x => { oc[x] = mix(oc[x], oa[x]); });
-      oc.st = st;
+      oc.st = st; delete oc.refsRun;   // its methods are blends of two pricings: a missing one needs a full run, not refsFill
       return oc;
     }
     const nat = nationalYears(st);
@@ -567,11 +595,11 @@
       sigL: LIQ && LIQ.sigStep ? LIQ.sigStep : 0, lastQ, liq: LIQ, capBeta: BETA, capBetaDiag: st.conv === 'pos' ? null : captureBetaDiag(st),
       tenor, negHours, negShare, nhReg, nhFitYears, shLast, fwds, fwdAuto, ref, refW, goVal, goMkt, goW, fair, sdW, volume, mw, lf, degr, disc, imb, margin, add, volRisk, priceRisk, alpha, volStress, spotStress, sigV, sigF, rho, years, auto };
     // Monte Carlo: the realised value of one MWh of the contract, 10,000 trajectories
-    if (!st.noMC) o.mc = simulate(o, st);
+    if (!st.noMC) { o.mc = simulate(o, st); await yieldNow(); }
     // the published price's P10–P90 (scripts/ppa_daily.py): the same futures, but the capture drift set to the measured
     // spread of the published average's errors (scripts/ppa_bias.py bandSigma: σ(h) = a √h, widened by the Student t of
     // its n errors) instead of the capacity trend's own, about twice as wide; volume and forward risks unchanged
-    if (o.mc && D.bias && D.bias.bandSigma) {
+    if (o.mc && D.bias && D.bias.bandSigma) { await yieldNow();
       const bs = (D.bias.bandSigma[st.tech] || {})[st.conv === 'all' ? 'all' : 'curt'];
       if (bs && bs.a > 0 && bs.n > 2) { const z = t90(bs.n - 1) * Math.sqrt(1 + 1 / bs.n); o.bandSig0 = bs.a * z / 1.2816; o.mcBand = simulate(Object.assign({}, o, { sig0: o.bandSig0 }), st); }
     }
@@ -593,9 +621,10 @@
     o.ppaPct = (o.pdMode === 'past' ? ref - ref * sdPct : capPD) - ref * (add / 100 + volRisk / 100 + priceRisk / 100) - imb + goVal - margin;
     o.qU = o.mc ? qtl(o.mc.Us, alpha / 100) : fair;
     // where the premium comes from: the same simulation with one source of risk at a time
-    if (o.mc) {
+    if (o.mc) { await yieldNow();   // the page stays responsive between the Monte Carlo runs (same draws, same order)
       const one = over => { const m = simulate(Object.assign({}, o, over), st); return fair - qtl(m.Us, alpha / 100); };
-      o.premSrc = { shape: one({ sigV: 0, sigF: 0 }), volume: one({ sig0: 0, sigF: 0 }), price: one({ sig0: 0, sigV: 0 }) };
+      const shape = one({ sigV: 0, sigF: 0 }); await yieldNow(); const volume = one({ sig0: 0, sigF: 0 }); await yieldNow();
+      o.premSrc = { shape, volume, price: one({ sig0: 0, sigV: 0 }) };
     }
     o.premium = fair - o.qU;
     o.ppaBuild = o.qU - refW * add / 100 - imb + goW - margin;
@@ -640,15 +669,17 @@
       if (g.length < 2) return BAND && BAND[String(y)]; const t = clamp(T, g[0], g[g.length - 1]); let i = 0; while (i < g.length - 2 && g[i + 1] < t) i++;
       const w = (t - g[i]) / (g[i + 1] - g[i]), a = B[String(g[i])], b = B[String(g[i + 1])], ip = k => a[k] == null || b[k] == null ? null : a[k] * (1 - w) + b[k] * w;
       return { p10: ip('p10'), p25: ip('p25'), p50: ip('p50'), p90: ip('p90') }; };
-    if (o.gen && BAND && o.mc) {
+    if (o.gen && BAND && o.mc) { await yieldNow();   // the page stays responsive between the Monte Carlo runs (same draws, same order)
       const sg = years.map(r => { const b = bandOf(r.y); return b && b.p50 != null && b.p25 != null && b.p50 > b.p25 ? (b.p50 - b.p25) / 0.6745 / Math.sqrt(Math.max(1, r.y - o.lastYr)) : null; }).filter(v => v != null);
       if (sg.length) {
         o.sigGen = mean(sg); const mg = simulate(Object.assign({}, o, { sig0: o.sigGen }), st); o.premiumGen = fair - qtl(mg.Us, alpha / 100);
+        await yieldNow();
         // the volume risk's share: the premium less the same Monte Carlo with the production held at its P50
         const m0 = simulate(Object.assign({}, o, { sig0: o.sigGen, sigV: 0 }), st); o.premVolGen = Math.max(0, o.premiumGen - (fair - qtl(m0.Us, alpha / 100)));   // below 0 is the draws' noise
         // the liquidity risk's share: the premium less the same Monte Carlo with every year hedged on its own Cal
         if (years.some(r => r.liqK > 0) && o.sigL > 0) { const mL = simulate(Object.assign({}, o, { sig0: o.sigGen, sigL: 0 }), st); o.liqRisk = Math.max(0, o.premiumGen - (fair - qtl(mL.Us, alpha / 100))); }
         else o.liqRisk = 0;
+        await yieldNow();
         // the premium once the price level is no longer the buyer's (indexed products: Cal or month fixed at a date, the
         // buyer hedging at that same price): what is left is capture drift and volume (js/ppa-products.js)
         const mN = simulate(Object.assign({}, o, { sig0: o.sigGen, noPriceRisk: true }), st); o.premNoPrice = Math.max(0, fair - qtl(mN.Us, alpha / 100));
@@ -662,7 +693,7 @@
     // 0, 3.4 below −1 €), so the premium does too
     const ER = D.errR && D.errR[st.tech];
     o.modelRiskDyn = null;
-    if (ER && o.gen && o.mc) {
+    if (ER && o.gen && o.mc) { await yieldNow();   // the page stays responsive between the Monte Carlo runs (same draws, same order)
       const Tq = stopTeff(st), Ts = Object.keys(ER).map(Number).sort((a, b) => a - b), now = new Date().getUTCFullYear() + new Date().getUTCMonth() / 12;
       // the quantile over all the replay's horizons together ('all'): by horizon it rests on 46 overlapping cases and is
       // not smooth, so the horizon enters through hGrow below
@@ -725,7 +756,11 @@
         // ratio (UH): the same draws serve every hedge ratio (common random numbers), U = UA + ratio × UH
         const run_ = x => simulate(Object.assign({}, o, { sig0: 0, years: yG }, x), st);
         const PAt = (m, h) => { const u = new Float64Array(m.N); for (let i = 0; i < m.N; i++) u[i] = m.UA[i] + h * m.UH[i]; return o.genFair - qtl(u.sort(), alpha / 100); };
-        const mN = run_({ noPriceRisk: true, sigV: 0, sigL: 0 }), mL = run_({ noPriceRisk: true, sigV: 0 }), mH = run_({ sigV: 0 }), mA = run_({}), mV = run_({ noPriceRisk: true });
+        const mN = run_({ noPriceRisk: true, sigV: 0, sigL: 0 }); await yieldNow();
+        const mL = run_({ noPriceRisk: true, sigV: 0 }); await yieldNow();
+        const mH = run_({ sigV: 0 }); await yieldNow();
+        const mA = run_({}); await yieldNow();
+        const mV = run_({ noPriceRisk: true }); await yieldNow();
         const hedged = st.hedge !== 'open';
         o.inclHedge = st.inclHedge !== false; o.inclVol = st.inclVol !== false; o.inclBal = st.inclBal !== false;
         //  · balancing: the imbalance cost of a year strays from the last 12 months' (its P75, from the monthly costs)
@@ -765,7 +800,9 @@
         // review): with the captured price a share of the spot, a solar park's value moves with about its capture rate
         // of the baseload, so a 100 % baseload hedge over-hedges it (about 60 % for solar, near 100 % for wind). The
         // published price uses that ratio by default (a desk hedges at the delta); a ratio entered overrides it
-        const grid = hedged ? Array.from({ length: 21 }, (_, k) => premAt(k / 20)) : [premAt(0)];
+        const grid = [];   // 21 hedge ratios, in slices
+        if (hedged) for (let k = 0; k <= 20; k++) { grid.push(premAt(k / 20)); if (k % 5 === 4) await yieldNow(); } else grid.push(premAt(0));
+        await yieldNow();
         const best = grid.reduce((b, x) => x.prem < b.prem - 1e-9 ? x : b, grid[0]);
         o.hedgeBest = { pct: Math.round(best.h * 100), prem: best.prem };
         o.hedgeAuto = hedged && st.hedgePct == null;
@@ -818,23 +855,33 @@
     o.method = st.method;
     // asset-specific FPC method (three pricings): js/ppa-fpc.js
     o.capPathFor = capPath;
-    if (!st.noMC && window.PKFpc) { try { o.m3 = await PKFpc.compute(o, st, D); } catch (e) { console.warn('[ppa] fpc', e); o.m3 = null; } }
-    o.ppaFpc = o.m3 ? o.m3.ppa : null;
+    const fpcRun = async () => { o.m3 = null; if (!st.noMC && window.PKFpc) { try { o.m3 = await PKFpc.compute(o, st, D); } catch (e) { console.warn('[ppa] fpc', e); o.m3 = null; } }
+      o.ppaFpc = o.m3 ? o.m3.ppa : null; };
     // Monte Carlo on simulated weather (js/ppa-wx.js): heavier, run on its tab and on Compare
-    if (!st.noMC && window.PKWx && (st.method === 'wx' || st.view === 'compare')) {
+    const wxRun = async () => { o.m4 = null;
+    if (!st.noMC && window.PKWx) {
       // the month levels: the site's monthly forward curve (data/history/fr_forward_monthly.json, as the capacity
       // trend's k and the European model), scaled to the year's Cal; the forward shape's months only if it is missing
       const fwMY = y => { const M = D.fwM; if (!M) return null; const v = []; for (let m = 1; m <= 12; m++) { const e = M[`${y}-${String(m).padStart(2, '0')}`]; if (!e || !(e.value > 0)) return null; v.push(e.value); } return v; };
-      const monthLevel = (y, m) => { const i = o.tenor.indexOf(y); if (m === 0) return fwds[i]; const v = fwMY(y);
+      const monthLevel0 = (y, m) => { const i = o.tenor.indexOf(y); if (m === 0) return fwds[i]; const v = fwMY(y);
         if (v) { let a = 0, n = 0; v.forEach((x, k) => { const dm = new Date(Date.UTC(y, k + 1, 0)).getUTCDate(); a += x * dm; n += dm; }); return v[m - 1] * fwds[i] / (a / n); }
         const r = o.m3 && o.m3.fwd.find(f => f.y === y); return r && r.months[m - 1] != null ? r.months[m - 1] : fwds[i]; };
+      // the same level for every day of a month: worked out once (it was read 130,000 times per pricing)
+      const mlC = new Map(), monthLevel = (y, m) => { const k = y * 100 + m; if (!mlC.has(k)) mlC.set(k, monthLevel0(y, m)); return mlC.get(k); };
       // model risk measured on the historical replay: the weather method's own past errors (2022 left out)
       if (!BT) BT = await get('history/ppa_backtest.json');
       const bt = BT ? BT.rows.filter(r => r.tech === st.tech && r.year !== 2022) : [];
       const sigModel = bt.length >= 3 ? Math.sqrt(mean(bt.map(r => (r.weather - r.actual) ** 2))) : 0;
-      try { o.m4 = await PKWx.compute(o, st, D, capPath, monthLevel, 120, sigModel); } catch (e) { console.warn('[ppa] wx', e); o.m4 = null; }
+      // the same inputs give the same simulation: kept for the session (a tab switch or an undo does not run it again)
+      const key = wxKey(st);
+      if (WXC.has(key)) o.m4 = WXC.get(key);
+      else { try { o.m4 = await PKWx.compute(o, st, D, capPath, monthLevel, 120, sigModel); } catch (e) { console.warn('[ppa] wx', e); o.m4 = null; }
+        if (o.m4) { WXC.set(key, o.m4); if (WXC.size > 12) WXC.delete(WXC.keys().next().value); } }
     }
-    o.ppaWx = o.m4 ? o.m4.ppa : null;
+    o.ppaWx = o.m4 ? o.m4.ppa : null; };
+    o.ppaFpc = null; o.ppaWx = null;
+    o.refsRun = { fpc: fpcRun, wx: wxRun };
+    if (!(defer && GEN_ONLY() && st.method !== 'fpc' && st.method !== 'wx')) { await fpcRun(); if (st.method === 'wx' || st.view === 'compare') await wxRun(); }
     o.ppa = st.method === 'pct' ? o.ppaPct : st.method === 'fpc' && o.m3 ? o.ppaFpc : st.method === 'wx' && o.m4 ? o.ppaWx : o.ppaBuild;
     o.goP = st.method === 'pct' ? goVal : goW;
     o.refP = st.method === 'pct' ? ref : refW;
@@ -1253,7 +1300,7 @@
     let run0 = 0;
     const bars = st.map(([l, v, t]) => { if (t) { run0 = v; return [0, v]; } const a = run0; run0 += v; return [a, run0]; });
     const col = st.map(([, v, t], i) => t ? (i ? '#14D3A9' : '#8D99AE') : v < 0 ? '#ED6965' : '#14D3A9');
-    _fuelChart('pp-sum-wf', { type: 'bar', data: { labels: st.map(x => window.PKI18n ? PKI18n.tr(x[0]) : x[0]), datasets: [{ label: '€/MWh', data: bars.map(b => [+b[0].toFixed(2), +b[1].toFixed(2)]), backgroundColor: col, borderRadius: 3, barPercentage: 0.7 }] },
+    ppaChart('pp-sum-wf', { type: 'bar', data: { labels: st.map(x => window.PKI18n ? PKI18n.tr(x[0]) : x[0]), datasets: [{ label: '€/MWh', data: bars.map(b => [+b[0].toFixed(2), +b[1].toFixed(2)]), backgroundColor: col, borderRadius: 3, barPercentage: 0.7 }] },
       // lying down when the published price is split line by line: ten names stay readable in a third of the page
       options: _fuelOpts({ indexAxis: gen ? 'y' : 'x', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const v = st[c.dataIndex]; return ' ' + (v[2] ? '' : v[1] >= 0 ? '+' : '−') + f2(Math.abs(v[1])) + ' €/MWh'; } } }, pkHoverReadout: false },
         scales: gen ? { y: Object.assign(_fuelXAxis(), { grid: { display: false }, ticks: { autoSkip: false, font: { size: 10 } } }), x: _fuelAxis('€/MWh', { beginAtZero: true }) }
@@ -1270,7 +1317,7 @@
     const fair = wmean(use, 'fair'), ref = wmean(use, 'ref'), price = wmean(use, 'v');
     const tr = x => window.PKI18n ? PKI18n.tr(x) : x;
     const L = [['Cal forward ± 10 %', fair * 0.10], ['Capture rate ± 5 points', ref * 0.05], ['Imbalance cost ± 1 €/MWh', 1], ['GO value ± 1 €/MWh', 1], ['Margin ± 0.5 €/MWh', 0.5]];
-    _fuelChart('pp-sens', { type: 'bar', data: { labels: L.map(x => tr(x[0])), datasets: [
+    ppaChart('pp-sens', { type: 'bar', data: { labels: L.map(x => tr(x[0])), datasets: [
       { label: tr('Input lower'), data: L.map(([l, d]) => +(l.startsWith('Imbalance') || l.startsWith('Margin') ? d : -d).toFixed(2)), backgroundColor: L.map(([l]) => l.startsWith('Imbalance') || l.startsWith('Margin') ? '#ED6965AA' : '#14D3A9AA'), borderRadius: 3 },
       { label: tr('Input higher'), data: L.map(([l, d]) => +(l.startsWith('Imbalance') || l.startsWith('Margin') ? -d : d).toFixed(2)), backgroundColor: L.map(([l]) => l.startsWith('Imbalance') || l.startsWith('Margin') ? '#14D3A9AA' : '#ED6965AA'), borderRadius: 3 },
     ] }, options: _fuelOpts({ indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + (c.raw >= 0 ? '+' : '−') + f2(Math.abs(c.raw)) + ' €/MWh → ' + f2(price + c.raw) + ' €/MWh' } }, pkHoverReadout: false },
@@ -1317,7 +1364,7 @@
     rows.forEach(r => { if (hH[r[0]]) { hH[r[0]][bi(r[3])]++; nH[r[0]]++; } if (r[0] === yLast && run(r[3])) { const k = bi(r[3]); hG[k] += r[4]; nG += r[4]; } });
     const blab = bins.map((b, i) => i === 0 ? '< −40' : i === bins.length - 1 ? '≥ 250' : String(b));
     const RAMP = ['#5E5444', '#7D6E52', '#A08C63', '#C7AC78', '#EBCB8B'], ramp = occY.map((_, i) => RAMP[RAMP.length - occY.length + i]);
-    _fuelChart('pp-ph-occ', { type: 'bar', data: { labels: blab, datasets: [
+    ppaChart('pp-ph-occ', { type: 'bar', data: { labels: blab, datasets: [
       { label: (fr ? 'Part de la production, ' : 'Share of output, ') + yLast, data: hG.map(v => nG ? +(v / nG * 100).toFixed(2) : null), backgroundColor: 'rgba(127,200,248,.55)', borderRadius: 2, order: 9 }]
       .concat(occY.map((y, i) => ({ type: 'line', label: (fr ? 'Part des heures, ' : 'Share of hours, ') + y, data: hH[y].map(v => nH[y] ? +(v / nH[y] * 100).toFixed(2) : null),
         borderColor: ramp[i], backgroundColor: ramp[i], borderWidth: y === yLast ? 2.4 : 1.4, pointRadius: 0, tension: 0, order: i }))) },
@@ -1334,7 +1381,7 @@
     rows.forEach(([y, , , p, g]) => { const a = A[y]; if (run(p) && p < a.ps / a.pn) a.gBelow += g; });
     // 2 · cannibalisation by year
     const below = y => A[y].g ? Math.round(A[y].gBelow / A[y].g * 100) : null;
-    _fuelChart('pp-ph-cy', { type: 'bar', data: { labels: years.map(y => below(y) == null ? String(y) : [String(y), below(y) + ' %']), datasets: [
+    ppaChart('pp-ph-cy', { type: 'bar', data: { labels: years.map(y => below(y) == null ? String(y) : [String(y), below(y) + ' %']), datasets: [
       { label: tr('Average spot'), data: years.map(y => +(A[y].ps / A[y].pn).toFixed(2)), backgroundColor: 'rgba(212,190,150,.75)', borderRadius: 3 },
       { label: tr('Captured price'), data: years.map(y => A[y].g ? +(A[y].gp / A[y].g).toFixed(2) : null), backgroundColor: 'rgba(127,200,248,.85)', borderRadius: 3 }] },
       options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', font: { size: 10 }, boxWidth: 10 } },
@@ -1347,7 +1394,7 @@
     const fullP = years.filter(y => y < ty && A[y].gt > 0), pK = useA ? 1000 : 1e6, pU = useA ? 'GWh' : 'TWh';
     const prodAvg = fullP.length ? mean(fullP.map(y => A[y].gt / pK)) : null;
     const annCard = $('pp-annual') && $('pp-annual').closest('.chart-container'); if (annCard) annCard.hidden = false;
-    _fuelChart('pp-annual', { type: 'bar', data: { labels: years.map(ylab), datasets: [
+    ppaChart('pp-annual', { type: 'bar', data: { labels: years.map(ylab), datasets: [
       { label: (fr ? 'Production, ' : 'Production, ') + pU, data: years.map(y => A[y].gt ? +(A[y].gt / pK).toFixed(useA ? 2 : 1) : null), backgroundColor: years.map(y => y < ty ? 'rgba(127,200,248,.85)' : 'rgba(127,200,248,.35)'), borderRadius: 3, order: 2 },
       { type: 'line', label: fr ? 'Moyenne des années complètes' : 'Average of the complete years', data: years.map(() => prodAvg != null ? +prodAvg.toFixed(useA ? 2 : 1) : null), borderColor: '#D4BE96', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 0, tension: 0, order: 1 }] },
       options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', font: { size: 10 }, boxWidth: 10 } } },
@@ -1360,14 +1407,14 @@
     const rng = f => MN.map((_, i) => { const v = per(i + 1, f); return v.length ? [+Math.min(...v).toFixed(2), +Math.max(...v).toFixed(2)] : null; });
     const avg = f => MN.map((_, i) => { const v = per(i + 1, f); return v.length ? +mean(v).toFixed(2) : null; });
     const volU = useA ? 'MWh' : 'GWh', volK = useA ? 1 : 1000, vol = b => b.g / volK;
-    _fuelChart('pp-ph-vol', { type: 'bar', data: { labels: MN, datasets: [
+    ppaChart('pp-ph-vol', { type: 'bar', data: { labels: MN, datasets: [
       { label: tr('Min – max over the years'), data: rng(vol), backgroundColor: 'rgba(127,200,248,.85)', barThickness: 2, order: 3 },
       { type: 'line', label: '_lo', data: rng(vol).map(v => v && v[0]), showLine: false, pointStyle: 'line', pointRadius: 7, borderWidth: 2, borderColor: 'rgba(127,200,248,.85)', order: 2 },
       { type: 'line', label: '_hi', data: rng(vol).map(v => v && v[1]), showLine: false, pointStyle: 'line', pointRadius: 7, borderWidth: 2, borderColor: 'rgba(127,200,248,.85)', order: 2 },
       { type: 'line', label: tr('Average'), data: avg(vol), borderColor: '#7FC8F8', backgroundColor: '#7FC8F8', showLine: false, pointRadius: 5, pointStyle: 'rectRot', order: 1 }] },
       options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', font: { size: 10 }, boxWidth: 10, filter: it => !/^_/.test(it.text) } } }, scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis(volU, { beginAtZero: true }) } }) }, 'ppa-volume-spread');
     const cap = b => b.g ? b.gp / b.g : null, spot = b => b.ps / b.pn;
-    _fuelChart('pp-ph-cap', { type: 'bar', data: { labels: MN, datasets: [
+    ppaChart('pp-ph-cap', { type: 'bar', data: { labels: MN, datasets: [
       { label: tr('Captured price, min – max over the years'), data: rng(cap), backgroundColor: 'rgba(224,123,57,.85)', barThickness: 2, order: 4 },
       { type: 'line', label: '_lo', data: rng(cap).map(v => v && v[0]), showLine: false, pointStyle: 'line', pointRadius: 7, borderWidth: 2, borderColor: 'rgba(224,123,57,.85)', order: 3 },
       { type: 'line', label: '_hi', data: rng(cap).map(v => v && v[1]), showLine: false, pointStyle: 'line', pointRadius: 7, borderWidth: 2, borderColor: 'rgba(224,123,57,.85)', order: 3 },
@@ -1382,7 +1429,7 @@
     const ds5 = [{ label: tr('Average spot'), data: ks.map(k => +spot(M[k]).toFixed(2)), borderColor: '#D4BE96', borderWidth: 1.5, pointRadius: 0, tension: 0 },
       { label: useA ? tr('Park captured price') : tr('National captured price'), data: ks.map(k => cap(M[k]) != null ? +cap(M[k]).toFixed(2) : null), borderColor: '#7FC8F8', borderWidth: 2, pointRadius: 0, tension: 0 }];
     if (useA) ds5.push({ label: tr('National captured price (≈ M0)'), data: ks.map(k => M[k].n ? +(M[k].np / M[k].n).toFixed(2) : null), borderColor: '#9FB4C7', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 0, tension: 0 });
-    _fuelChart('pp-ph-ts', { type: 'line', data: { labels: ml, datasets: ds5 }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh') } }) }, 'ppa-monthly-captured');
+    ppaChart('pp-ph-ts', { type: 'line', data: { labels: ml, datasets: ds5 }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh') } }) }, 'ppa-monthly-captured');
     // 6 · hour by hour (last complete year): spot, the park's captured price, the national one
     const HH = Array.from({ length: 24 }, () => ({ ps: 0, pn: 0, gp: 0, g: 0, np: 0, n: 0 }));
     rows.forEach(([y, , h, p, g, nv]) => { if (y !== yLast) return; const b = HH[h]; b.ps += p; b.pn++; if (run(p)) { b.gp += g * p; b.g += g; } b.np += nv * p; b.n += nv; });
@@ -1391,7 +1438,7 @@
     const ds6 = [{ label: tr('Average spot'), data: HH.map(b => b.pn ? +(b.ps / b.pn).toFixed(2) : null), borderColor: '#D4BE96', borderWidth: 1.5, pointRadius: 2, tension: 0 },
       { label: useA ? tr('Park captured price') : tr('National captured price'), data: HH.map(b => b.g > gMin ? +(b.gp / b.g).toFixed(2) : null), borderColor: '#7FC8F8', borderWidth: 2, pointRadius: 2, tension: 0 }];
     if (useA) ds6.push({ label: tr('National captured price (≈ M0)'), data: HH.map(b => b.n > 0.02 * Math.max(...HH.map(x => x.n)) ? +(b.np / b.n).toFixed(2) : null), borderColor: '#9FB4C7', borderWidth: 1.5, borderDash: [4, 3], pointRadius: 2, tension: 0 });
-    _fuelChart('pp-ph-hour', { type: 'line', data: { labels: Array.from({ length: 24 }, (_, h) => String(h)), datasets: ds6 },
+    ppaChart('pp-ph-hour', { type: 'line', data: { labels: Array.from({ length: 24 }, (_, h) => String(h)), datasets: ds6 },
       options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { title: { display: true, text: fr ? 'heure (Paris)' : 'hour (Paris)', color: '#8D99AE', font: { size: 10 } } }), y: _fuelAxis('€/MWh') } }) }, 'ppa-captured-by-hour');
     const shh = $('pp-ph-hour-sub'); if (shh) shh.textContent = fr ? `€/MWh · ${yLast}, moyenne par heure de la journée (heures avec moins de 2 % de la production de l’heure la plus productive : pas de prix capté)` : `€/MWh · ${yLast}, average by hour of the day (hours with under 2 % of the busiest hour’s output: no captured price)`;
     const sts = $('pp-ph-ts-sub'); if (sts) sts.textContent = useA ? (fr ? '€/MWh · le parc face au prix capté national de la filière (proche du M0 de la CRE)' : '€/MWh · the park against the national captured price of the technology (close to the CRE M0)')
@@ -1414,7 +1461,7 @@
     const pa = $('pp-prof-asset'); if (pa) { const c = pa.closest('.chart-container'); if (c) c.style.display = o.useAsset ? '' : 'none'; }
     // production paid by delivery year, and what the hours at prices < 0 take away
     const lost = o.years.map((r, i) => S.conv === 'all' || r.negShare == null ? 0 : o.volume * Math.pow(1 - o.degr, i) * r.negShare);
-    _fuelChart('pp-park-years', { type: 'bar', data: { labels: o.years.map(r => String(r.y)), datasets: [
+    ppaChart('pp-park-years', { type: 'bar', data: { labels: o.years.map(r => String(r.y)), datasets: [
       { label: 'Production paid', data: o.years.map(r => Math.round(r.ev)), backgroundColor: S.tech === 'wind' ? '#7FC8F8CC' : '#FBBF24CC', borderRadius: 3, stack: 's' },
       { label: 'Not paid, prices < 0', data: lost.map(Math.round), backgroundColor: '#ED696566', borderRadius: 3, stack: 's' },
     ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { stacked: true, grid: { display: false } }), y: _fuelAxis('MWh', { stacked: true, beginAtZero: true }) } }) }, 'ppa-park-years');
@@ -1455,7 +1502,7 @@
     else if (!BT) get('history/ppa_backtest.json').then(j => { if (j) { BT = j; renderResBar(S.last); } });
     // the published price first (the scenario generator, Tom 31 Oct. 2026); the five methods after it are references only
     const pub = GEN_ONLY() && o.ppaGen != null ? `<span class="pp-rb pp-rb-pub" title="The price the site publishes: the scenario generator (v2), its risk premium from the full Monte Carlo">Published price <b>${f2(o.ppaGen)}</b></span><span class="lbl">Reference methods</span>` : '';
-    host.innerHTML = `<span class="lbl">PPA price · €/MWh</span>` + pub + RB.map(([k, l, tab]) => `<button type="button" class="pp-rb${cur === k ? ' on' : ''}" data-rb-tab="${tab}" title="Open the ${l} tab">${l} ${val[k] != null ? '<b>' + f2(val[k]) + '</b>' : `<span class="na">${k === 'eu' ? 'no forecast past 2030' : 'open its tab'}</span>`}</button>`).join('') + rel;
+    host.innerHTML = `<span class="lbl">PPA price · €/MWh</span>` + pub + RB.map(([k, l, tab]) => `<button type="button" class="pp-rb${cur === k ? ' on' : ''}" data-rb-tab="${tab}" title="Open the ${l} tab">${l} ${val[k] != null ? '<b>' + f2(val[k]) + '</b>' : `<span class="na">${k === 'eu' ? 'no forecast past 2030' : (k === 'fpc' && o.m3 === undefined && o.refsRun) || (k === 'wx' && o.m4 === undefined && o.refsRun && S.view === 'compare') ? 'computing…' : 'open its tab'}</span>`}</button>`).join('') + rel;
     // tabs are found by their English label: in French their text is translated (pkEN gives it back)
     host.querySelectorAll('[data-rb-tab]').forEach(b => b.addEventListener('click', e => { e.preventDefault();
       const t = [...document.querySelectorAll('#page-ppapricer .pk-views .tab-btn')].find(x => (window.pkEN ? pkEN(x.textContent.trim()) : x.textContent.trim()) === b.dataset.rbTab); if (t) t.click(); }));
@@ -1557,7 +1604,7 @@
     let acc = 0; const bars = st2.map(([l, v], i) => { if (i === 0) { acc = v; return [0, v]; } const a = acc; acc += v; return [a, acc]; });
     bars.push([0, o.ppa]);
     const labels = st2.map(s => s[0].split(' ')).concat([['PPA', 'price']]), colsW = st2.map(([, v], i) => i === 0 ? 'rgba(127,200,248,.75)' : v < 0 ? 'rgba(237,105,101,.8)' : 'rgba(20,211,169,.8)').concat('#FBBF24');
-    _fuelChart('pp-waterfall', { type: 'bar', data: { labels, datasets: [{ label: '€/MWh', data: bars, backgroundColor: colsW, borderRadius: 3, borderSkipped: false }] },
+    ppaChart('pp-waterfall', { type: 'bar', data: { labels, datasets: [{ label: '€/MWh', data: bars, backgroundColor: colsW, borderRadius: 3, borderSkipped: false }] },
       options: _fuelOpts({ plugins: { legend: { display: false }, pkHoverReadout: false, tooltip: { enabled: true, callbacks: { label: c => { const r = c.raw; const v = c.dataIndex === 0 || c.dataIndex === labels.length - 1 ? r[1] : r[1] - r[0]; return ' ' + (v > 0 && c.dataIndex && c.dataIndex < labels.length - 1 ? '+' : '') + v.toFixed(2) + ' €/MWh'; } } } },
         scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false }, ticks: { color: C_TX2, font: { size: 10 }, autoSkip: false, maxRotation: 0 } }), y: _fuelAxis('€/MWh', { beginAtZero: true }) } }) }, 'ppa-waterfall');
     // year table
@@ -1565,7 +1612,7 @@
       o.years.map(r => `<tr><td style="text-align:left">${r.y}</td><td>${f2(r.fwd)}</td><td>${pc(r.fsd)} <span class="pp-hint">± ${(r.sig * 100).toFixed(1)}</span></td><td>${f2(r.cp)}</td><td title="${r.negShare != null ? (FRDOC() ? (r.negShare * 100).toFixed(1).replace('.', ',') + ' % de la production à des prix < 0' : (r.negShare * 100).toFixed(1) + ' % of the output at prices < 0') : ''}">${f0(r.negH)}</td><td>${f0(r.ev)}</td><td class="${r.pnlK >= 0 ? 'pp-pos' : 'pp-neg'}">${sgn(r.pnlK)}</td></tr>`).join('') +
       `</tbody></table></div><div class="fuel-note">${o.years.some(r => r.kq != null && Math.abs(r.kq - 1) > 0.0005) ? (FRDOC() ? `Facteur des mois cotés k (le niveau lu mois par mois, comme le reste de l’outil) : ${o.years.map(r => r.y + ' ' + (r.kq || 1).toFixed(3)).join(', ')} ; valeur captée = forward × k × capture. ` : `Quoted-month factor k (the level read month by month, as the rest of the tool does): ${o.years.map(r => r.y + ' ' + (r.kq || 1).toFixed(3)).join(', ')}; capture value = forward × k × capture. `) : ''}Shape discount ${MODEL_T[o.model]}, from ${o.lastYr} (${pc(o.proj(o.lastYr))}, ${o.useAsset ? 'asset' : 'national'}); ± = 1 σ of the projection. Negative hours projected with the solar build-out${S.conv === 'pos' ? '; with the PPA Dashboard convention the output at prices < 0 is not paid, so the volume paid shrinks as they grow' : ''}. P&L = production × (capture − imbalance + GO − PPA price), central case.</div>`;
     // P&L vs percentile
-    _fuelChart('pp-pnl', { type: 'line', data: { labels: o.pcts.map(p => 'P' + p), datasets: [
+    ppaChart('pp-pnl', { type: 'line', data: { labels: o.pcts.map(p => 'P' + p), datasets: [
       { label: 'Annual P&L (k€)', data: o.pnlCurve.map(v => Math.round(v)), borderColor: '#FFFFFF', borderWidth: 2, pointRadius: 0, fill: { target: { value: 0 }, above: 'rgba(20,211,169,.18)', below: 'rgba(237,105,101,.22)' } },
     ] }, options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 11, maxRotation: 0 } }), y: _fuelAxis('k€ per year') } }) }, 'ppa-pnl-percentile');
     $('pp-pnl-sub').textContent = `If cannibalisation came back like the years ${o.sel.join(', ')}: production × (forward × (1 − shape discount at each percentile) − imbalance + GO − PPA)` + (o.be ? ` · break-even P${o.be}` : ' · no loss up to P100');
@@ -1652,7 +1699,7 @@
     }
     const legendClick = (e, item, legend) => { const ch = legend.chart, c = ch.data.datasets[item.datasetIndex].cc; const now = !ch.data.datasets[item.datasetIndex].hidden;
       ch.data.datasets.forEach(d => { if (d.cc === c) d.hidden = now; }); if (c !== 'PPE') hide[c] = now; ch.update(); };
-    _fuelChart(cid, { type: 'scatter', data: { datasets: ds }, plugins: [labelPlugin(marks)],
+    ppaChart(cid, { type: 'scatter', data: { datasets: ds }, plugins: [labelPlugin(marks)],
       options: _fuelOpts({ interaction: { mode: 'nearest', intersect: true }, plugins: { pkHoverReadout: false,
         legend: { display: true, position: 'bottom', onClick: legendClick, labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8, filter: (it, data) => !data.datasets[it.datasetIndex].trend } },
         tooltip: { enabled: true, filter: it => !it.dataset.trend, callbacks: { label: c => c.raw.gw ? ` France PPE3 ${c.raw.yr}: ${c.raw.gw} GW` : ` ${CNAME[c.raw.c]} ${c.raw.yr}: ${c.raw.x.toFixed(1)} ${mode === 'gw' ? 'GW' : '%'} · capture ${c.raw.y.toFixed(1)} %` } } },
@@ -1671,7 +1718,7 @@
     if (!cv) return;
     const ds = Object.keys(cv).filter(c => CNAME[c]).map(c => ({ label: CNAME[c], data: cv[c].map(([x, y, n]) => ({ x, y, n })), borderColor: CCOL[c], backgroundColor: CCOL[c],
       borderWidth: c === 'FR' ? 2.8 : 1.6, pointRadius: c === 'FR' ? 3.5 : 2.5, tension: 0, fill: false }));
-    _fuelChart(cid, { type: 'line', data: { datasets: ds }, options: _fuelOpts({ interaction: { mode: 'nearest', intersect: false },
+    ppaChart(cid, { type: 'line', data: { datasets: ds }, options: _fuelOpts({ interaction: { mode: 'nearest', intersect: false },
       plugins: { pkHoverReadout: false, legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } },
         tooltip: { enabled: true, callbacks: { label: c => ` ${c.dataset.label}: ${c.raw.y.toFixed(0)} % of the month's average price at ${c.raw.x - D.hc.bin / 2}–${c.raw.x + D.hc.bin / 2} % ${tech} (${c.raw.n} hours)` } } },
       scales: { x: Object.assign(_fuelAxis(`${tech} output, % of the load that hour (${mode === 'own' ? 'own country' : 'France + Germany + Belgium + Spain'})`), { type: 'linear', min: 0 }),
@@ -1710,7 +1757,7 @@
     const iP50 = ds.findIndex(d => d.label === 'P50 — tenor');
     const marks = o.tenor.map((y, k) => ({ ds: iP50, i: Y.indexOf(y), text: Math.round((1 - o.proj(y)) * 100) + '%', dy: k % 2 ? 22 : -14, box: true }))
       .concat(ppe.map(t => ({ ds: ds.findIndex(d => d.label === 'PPE3 ' + t.yr), i: Y.indexOf(t.yr), text: t.yr + ' ' + Math.round((o.model === 'capacity' ? t.cpA : t.cp) * 100) + '%', dy: -14, color: '#3FA6B4' })));
-    if (has('proj')) _fuelChart(ids.proj, { type: 'line', data: { labels: Y, datasets: ds }, plugins: [labelPlugin(marks), shadePlugin(excluded.map(y => Y.indexOf(y)))],
+    if (has('proj')) ppaChart(ids.proj, { type: 'line', data: { labels: Y, datasets: ds }, plugins: [labelPlugin(marks), shadePlugin(excluded.map(y => Y.indexOf(y)))],
       options: _fuelOpts({ layout: { padding: { right: 46, top: 10 } }, plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10, filter: it => !/^_/.test(it.text) } } },
         scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0 } }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-capture-projection');
     setT('projSub', `Projection ${MODEL_T[o.model]} from ${lastY} · ${o.useAsset ? 'asset' : 'national'} years used ${o.sel.join(', ')}${excluded.length ? ' (shaded: left out)' : ''} · bands ± ${(o.sig0 * 100).toFixed(1)} pts × √years · tenor ${o.tenor[0]}–${o.tenor[o.tenor.length - 1]} · this is step 2 of the price`);
@@ -1734,7 +1781,7 @@
       ];
       const marks2 = pts.map((p, i) => ({ ds: 0, i, text: String(p.yr) + (p.partial ? ' YTD' : ''), dy: p.partial ? 20 : -11, color: p.partial ? '#FBBF24' : '#B8C9D9' }))
         .concat(ppe.map((t, i) => ({ ds: 2, i, text: `PPE3 ${t.yr}: ${t.gw} GW → ${Math.round(t.cp * 100)}%`, dy: -14, color: '#ED6965' })));
-      if (has('capfit')) _fuelChart(ids.capfit, { type: 'scatter', data: { datasets: ds2 }, plugins: [labelPlugin(marks2)],
+      if (has('capfit')) ppaChart(ids.capfit, { type: 'scatter', data: { datasets: ds2 }, plugins: [labelPlugin(marks2)],
         options: _fuelOpts({ interaction: { mode: 'nearest', intersect: true }, plugins: { pkHoverReadout: false, tooltip: { enabled: true, callbacks: { label: c => ` ${c.raw.yr || ''} ${c.raw.x.toFixed(1)} GW · ${c.raw.y.toFixed(1)} %` } } },
           layout: { padding: { right: 30, top: 10 } }, scales: { x: Object.assign(_fuelAxis(tech + ' installed capacity (GW)'), { type: 'linear' }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-cp-vs-capacity');
       setT('capfitSub', `Each point = one year (${(st.conv === 'curt' ? 'curtailment at prices < 0' : st.conv === 'pos' ? 'hours > 0 €/MWh' : 'all hours')}). Log fit on ${fit.use.join(', ')}; PPE3 targets ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + g + ' GW').join(', ')}${o.model === 'capacity' ? ' · drives the projection (anchored on ' + lastY + ')' : ''}.`);
@@ -1750,7 +1797,7 @@
         borderColor: CCOL[c], backgroundColor: CCOL[c], borderWidth: c === 'FR' ? 2.8 : 1.5, pointRadius: yrs.map(y => D.cc[c].years[y] && !D.cc[c].years[y].complete ? 2 : 3.5), borderDash: c === 'FR' ? undefined : [], tension: 0, fill: false, spanGaps: true,
         segment: { borderDash: g => D.cc[c].years[yrs[g.p1DataIndex]] && !D.cc[c].years[yrs[g.p1DataIndex]].complete ? [4, 4] : undefined } }));
       const i22 = yrs.indexOf('2022');
-      _fuelChart(ids.xcy, { type: 'line', data: { labels: yrs.map(y => D.cc.FR && D.cc.FR.years[y] && !D.cc.FR.years[y].complete ? y + ' YTD' : y), datasets: ds4 }, plugins: i22 >= 0 ? [shadePlugin([i22])] : [],
+      ppaChart(ids.xcy, { type: 'line', data: { labels: yrs.map(y => D.cc.FR && D.cc.FR.years[y] && !D.cc.FR.years[y].complete ? y + ' YTD' : y), datasets: ds4 }, plugins: i22 >= 0 ? [shadePlugin([i22])] : [],
         options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } },
           scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-capture-countries-years');
       setT('xcySub', `${st.conv === 'pos' ? 'Hours > 0 €' : 'All hours'} · shaded: 2022 gas crisis · dashed: year to date · coupled markets move together · output from Energy-Charts (ENTSO-E) for every country, so France here differs from the RTE-based rate of the other charts (solar 2025: 58.8 % vs 55.9 %)`);
@@ -1762,7 +1809,7 @@
       const hist = NY.map(y => D.negH[y] ? Math.round(y < ty ? D.negH[y].h : D.negH[y].ann) : null);
       const proj = NY.map(y => y >= last ? (y === last ? D.negH[y].h : Math.round(o.negHours(y) || 0)) : null);
       const share = NY.map(y => y > last && o.negShare(y) != null ? Math.round(o.negShare(y) * 1000) / 10 : null);
-      _fuelChart(ids.negh, { type: 'bar', data: { labels: NY, datasets: [
+      ppaChart(ids.negh, { type: 'bar', data: { labels: NY, datasets: [
         { label: 'Hours at or below 0 €/MWh, France', data: hist, backgroundColor: NY.map(y => y >= ty ? 'rgba(237,105,101,.35)' : 'rgba(237,105,101,.8)'), borderRadius: 3, yAxisID: 'y' },
         { type: 'line', label: 'Projection (solar build-out to PPE3)', data: proj, borderColor: '#FFFFFF', borderDash: [5, 4], borderWidth: 2, pointRadius: NY.map(y => tenorSet.has(y) ? 4 : 2), spanGaps: true, fill: false, yAxisID: 'y' },
         { type: 'line', label: tech + ' output at prices < 0 (%)', data: share, borderColor: tc, borderWidth: 1.6, pointRadius: 2, fill: false, yAxisID: 'y1' },
@@ -1776,7 +1823,7 @@
     const hrs = [...Array(24).keys()].map(h => h + 'h');
     const profChart = (cid, grid, unit, file) => {
       const avg = hrs.map((_, h) => { const v = grid.map(r => r[h]).filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100 : null; });
-      _fuelChart(cid, { type: 'line', data: { labels: hrs, datasets: grid.map((r, m) => ({ label: MONTHS[m], data: r, borderColor: MCOL[m], borderWidth: 1.2, pointRadius: 0, tension: 0, fill: false }))
+      ppaChart(cid, { type: 'line', data: { labels: hrs, datasets: grid.map((r, m) => ({ label: MONTHS[m], data: r, borderColor: MCOL[m], borderWidth: 1.2, pointRadius: 0, tension: 0, fill: false }))
         .concat([{ label: 'Annual average', data: avg, borderColor: '#FFFFFF', borderWidth: 2.6, pointRadius: 2.5, tension: 0, fill: false }]) },
         options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, file);
     };
@@ -1791,7 +1838,7 @@
       const g2 = grid.map((r, m) => r.map((v, h) => cnt[m][h] ? Math.round(v / cnt[m][h] * 100) / 100 : null));
       if (has('profAsset')) profChart(ids.profAsset, g2, 'MW', 'ppa-profile-asset'); setT('profAssetSub', `Same view for ${st.assetName}, all years of the curve`);
       const yrsN = Object.keys(yearE).length || 1, natMW = prof ? prof.map(r => Math.round(r.reduce((a, b) => a + (b || 0), 0) / 24)) : [];
-      if (has('monthly')) _fuelChart(ids.monthly, { type: 'bar', data: { labels: MONTHS, datasets: [
+      if (has('monthly')) ppaChart(ids.monthly, { type: 'bar', data: { labels: MONTHS, datasets: [
         { label: st.assetName + ' (GWh per month, average year)', data: monthE.map((v, m) => monthDays[m] ? Math.round(v / 1e6 * (30.4 / (monthDays[m] / yrsN)) / yrsN * 100) / 100 : null), backgroundColor: tc, borderRadius: 3, yAxisID: 'y' },
         { type: 'line', label: 'National average MW', data: natMW, borderColor: '#FFFFFF', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 3, yAxisID: 'y1' },
       ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis('GWh / month', { beginAtZero: true }), y1: _fuelAxis('MW national', { position: 'right', beginAtZero: true, grid: { display: false } }) } }) }, 'ppa-monthly-production');
@@ -1799,7 +1846,7 @@
       ['profAsset'].filter(has).forEach(k => noDataMsg(ids[k], 'Load an asset production curve above', 'Same view for the asset'));
       if (ids === IDS) ['profAsset'].filter(has).forEach(k => { const c = $(ids[k]).closest('.chart-container'); if (c) c.hidden = true; });
       const natMW = prof ? prof.map(r => Math.round(r.reduce((a, b) => a + (b || 0), 0) / 24)) : [];
-      if (has('monthly')) _fuelChart(ids.monthly, { type: 'line', data: { labels: MONTHS, datasets: [{ label: 'National average MW', data: natMW, borderColor: '#FFFFFF', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 3 }] },
+      if (has('monthly')) ppaChart(ids.monthly, { type: 'line', data: { labels: MONTHS, datasets: [{ label: 'National average MW', data: natMW, borderColor: '#FFFFFF', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 3 }] },
         options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('MW national', { beginAtZero: true }) } }) }, 'ppa-monthly-production');
     }
     // rolling capture
@@ -1816,14 +1863,14 @@
       if (span > 540) return d.slice(0, 4) !== p.slice(0, 4) ? d.slice(0, 4) : null;   // one line per calendar year
       const every = span > 200 ? 3 : 1;   // one line per quarter, or per month on a short window
       return d.slice(5, 7) !== p.slice(5, 7) && (+d.slice(5, 7) - 1) % every === 0 ? MSH[+d.slice(5, 7) - 1] + ' ' + d.slice(2, 4) : null; } }) });
-    if (has('rollPct')) _fuelChart(ids.rollPct, { type: 'line', data: { labels: L, datasets: [
+    if (has('rollPct')) ppaChart(ids.rollPct, { type: 'line', data: { labels: L, datasets: [
       { label: TT('30 jours', '30 days'), data: idx.map(i => R.w30[i] && pc1(R.w30[i].pct)), borderColor: 'rgba(127,200,248,.55)', borderDash: [2, 2], borderWidth: 1, pointRadius: 0, fill: false },
       { label: TT('90 jours', '90 days'), data: idx.map(i => R.w90[i] && pc1(R.w90[i].pct)), borderColor: '#7FC8F8', borderDash: [6, 3], borderWidth: 1.4, pointRadius: 0, fill: false },
       { label: TT('365 jours', '365 days'), data: idx.map(i => R.w365[i] && pc1(R.w365[i].pct)), borderColor: tc, borderWidth: 2.4, pointRadius: 0, fill: false },
       { label: TT('Année civile', 'Calendar year'), data: calY, stepped: 'before', borderColor: '#E6EDF3', borderDash: [8, 4], borderWidth: 2.6, pointRadius: 0, fill: false,
         segment: { borderColor: c => L[c.p0DataIndex].slice(0, 4) !== L[c.p1DataIndex].slice(0, 4) ? 'transparent' : undefined } },   // no riser between two years
     ] }, options: _fuelOpts({ scales: { x: xCal, y: _fuelAxis(TT('taux de capture, % du baseload', 'capture rate, % of baseload')) } }) }, 'ppa-rolling-capture-rate');
-    if (has('rollEur')) _fuelChart(ids.rollEur, { type: 'line', data: { labels: L, datasets: [
+    if (has('rollEur')) ppaChart(ids.rollEur, { type: 'line', data: { labels: L, datasets: [
       { label: 'Baseload, 365 days', data: idx.map(i => R.w365[i] && R.w365[i].base != null ? Math.round(R.w365[i].base * 10) / 10 : null), borderColor: '#B8C9D9', borderWidth: 1.8, pointRadius: 0, fill: false },
       { label: tech + ' captured price, 365 days', data: idx.map(i => R.w365[i] && R.w365[i].cp != null ? Math.round(R.w365[i].cp * 10) / 10 : null), borderColor: tc, borderWidth: 2.4, pointRadius: 0, fill: { target: 0, above: 'rgba(20,211,169,.12)', below: 'rgba(237,105,101,.18)' } },
       { label: tech + ' captured price, 90 days', data: idx.map(i => R.w90[i] && R.w90[i].cp != null ? Math.round(R.w90[i].cp * 10) / 10 : null), borderColor: tc, borderDash: [4, 3], borderWidth: 1, pointRadius: 0, fill: false },
@@ -1845,7 +1892,7 @@
     const pick = q => order[Math.min(mc.N - 1, Math.floor(q * (mc.N - 1)))][1];
     const hi3 = [[pick(0.05), 'Bad future', '#ED6965'], [pick(0.5), 'Middle future', '#FFFFFF'], [pick(0.95), 'Good future', '#14D3A9']];
     const bg = Array.from({ length: 12 }, (_, k) => Math.floor((k + 0.5) * mc.N / 12));
-    const series = (get, central, unit, file, cid) => _fuelChart(cid, { type: 'line', data: { labels: L0, datasets: [
+    const series = (get, central, unit, file, cid) => ppaChart(cid, { type: 'line', data: { labels: L0, datasets: [
       ...bg.map(i => ({ label: '_f' + i, data: Y.map((r, t) => +get(t, i, r).toFixed(1)), borderColor: 'rgba(184,201,217,.22)', borderWidth: 1, pointRadius: 0, fill: false })),
       { label: 'Central case', data: Y.map(central), borderColor: '#B8C9D9', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 0, fill: false },
       ...hi3.map(([i, lbl, col]) => ({ label: `${lbl} · ${f2(mc.U[i])} €/MWh`, data: Y.map((r, t) => +get(t, i, r).toFixed(1)), borderColor: col, borderWidth: 2.2, pointRadius: 3, backgroundColor: col, fill: false })),
@@ -1858,7 +1905,7 @@
     // 2a · the premium, source by source
     if (o.premSrc) {
       const src = [['Cannibalisation drift', o.premSrc.shape, '#FBBF24'], ['Production', o.premSrc.volume, '#7FC8F8'], ['Price level' + (mc.hedged ? ' (hedged)' : ''), o.premSrc.price, '#E07B39'], ['All together', o.premium, '#ED6965']];
-      _fuelChart('pp-mc-src', { type: 'bar', data: { labels: src.map(x => x[0]), datasets: [{ label: '€/MWh', data: src.map(x => +x[1].toFixed(2)), backgroundColor: src.map(x => x[2]), borderRadius: 3 }] },
+      ppaChart('pp-mc-src', { type: 'bar', data: { labels: src.map(x => x[0]), datasets: [{ label: '€/MWh', data: src.map(x => +x[1].toFixed(2)), backgroundColor: src.map(x => x[2]), borderRadius: 3 }] },
         options: _fuelOpts({ indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: _fuelAxis('risk premium, €/MWh', { beginAtZero: true }), y: Object.assign(_fuelXAxis(), { grid: { display: false } }) } }) }, 'ppa-risk-premium-sources');
     }
     // 2b · price → chance of loss and expected P&L
@@ -1866,7 +1913,7 @@
     for (let p = Math.floor(o.fair - 25); p <= Math.ceil(Math.max(o.fair + 5, o.ppaPct + 3)); p += 0.5) ps.push(p);
     const lossAt = p => { const c = p + base; let lo = 0, hi = mc.N; while (lo < hi) { const m = (lo + hi) >> 1; if (mc.Us[m] < c) lo = m + 1; else hi = m; } return lo / mc.N; };
     const mark = (val, col, txt, pos) => ({ type: 'line', xMin: val, xMax: val, borderColor: col, borderWidth: 1.6, borderDash: [5, 4], label: { display: true, content: txt, position: pos, backgroundColor: 'rgba(15,20,25,.85)', color: col, font: { size: 10 } } });
-    _fuelChart('pp-mc-curve', { type: 'line', data: { datasets: [
+    ppaChart('pp-mc-curve', { type: 'line', data: { datasets: [
       { label: 'Chance of loss (%)', data: ps.map(p => ({ x: p, y: +(lossAt(p) * 100).toFixed(1) })), borderColor: '#ED6965', borderWidth: 2, pointRadius: 0, yAxisID: 'y' },
       { label: 'Expected P&L (k€ per year)', data: ps.map(p => ({ x: p, y: Math.round(vAvg * (mc.mean - base - p) / 1000) })), borderColor: '#14D3A9', borderWidth: 2, pointRadius: 0, yAxisID: 'y1' },
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } }, pkHoverReadout: false,
@@ -1884,13 +1931,13 @@
     mc.Us.forEach(v => { const b = Math.floor((v - lo) / w); if (b >= 0 && b < nb) hU[b]++; });
     const midsU = hU.map((_, b) => lo + (b + 0.5) * w), cut = o.ppa + o.imb - o.goP;
     const vline = (val, color, text, pos) => ({ type: 'line', xMin: (val - lo) / w - 0.5, xMax: (val - lo) / w - 0.5, borderColor: color, borderWidth: 2, borderDash: [5, 4], label: { display: true, content: text, position: pos || 'start', backgroundColor: 'rgba(15,20,25,.85)', color, font: { size: 10 } } });
-    _fuelChart('pp-mc-u', { type: 'bar', data: { labels: midsU.map(v => v.toFixed(1)), datasets: [
+    ppaChart('pp-mc-u', { type: 'bar', data: { labels: midsU.map(v => v.toFixed(1)), datasets: [
       { label: 'Trajectories', data: hU.map(v => +(v / mc.N * 100).toFixed(2)), backgroundColor: midsU.map(v => v < cut ? 'rgba(237,105,101,.75)' : 'rgba(20,211,169,.7)'), borderWidth: 0, barPercentage: 1, categoryPercentage: 1 },
     ] }, options: _fuelOpts({ plugins: { legend: { display: false }, annotation: { annotations: { cv: vline(o.fair, '#B8C9D9', 'capture value ' + f2(o.fair)), pp: vline(cut, '#FBBF24', 'PPA price + costs ' + f2(cut), 'end') } } },
       scales: { x: Object.assign(_fuelXAxis(), { title: { display: true, text: '€/MWh earned by the contract (hedge included) · red = below the PPA price + costs', color: C_TX3, font: { size: 10 } } }), y: _fuelAxis('% of trajectories', { beginAtZero: true }) } }) }, 'ppa-montecarlo-value');
     // fan chart, annual P&L
     const L = o.tenor.map(String), B = A.bands, r0 = v => Math.round(v);
-    _fuelChart('pp-mc-fan', { type: 'line', data: { labels: L, datasets: [
+    ppaChart('pp-mc-fan', { type: 'line', data: { labels: L, datasets: [
       { label: '_p5', data: B[5].map(r0), borderWidth: 0, pointRadius: 0, fill: false },
       { label: 'P5–P95', data: B[95].map(r0), borderWidth: 0, pointRadius: 0, backgroundColor: 'rgba(127,200,248,.12)', fill: '-1' },
       { label: '_p10', data: B[10].map(r0), borderWidth: 0, pointRadius: 0, fill: false },
@@ -1905,7 +1952,7 @@
     const lo2 = A.cum[Math.floor(mc.N * 0.005)], hi2 = A.cum[Math.floor(mc.N * 0.995)], w2 = (hi2 - lo2) / nb || 1, hist = new Array(nb).fill(0);
     A.cum.forEach(v => { const b = Math.floor((v - lo2) / w2); if (b >= 0 && b < nb) hist[b]++; });
     const mids = hist.map((_, b) => lo2 + (b + 0.5) * w2);
-    _fuelChart('pp-mc-hist', { type: 'bar', data: { labels: mids.map(v => Math.round(v).toLocaleString('en-GB')), datasets: [
+    ppaChart('pp-mc-hist', { type: 'bar', data: { labels: mids.map(v => Math.round(v).toLocaleString('en-GB')), datasets: [
       { label: 'Trajectories', data: hist.map(v => +(v / mc.N * 100).toFixed(2)), backgroundColor: mids.map(v => v < 0 ? 'rgba(237,105,101,.75)' : 'rgba(20,211,169,.7)'), borderWidth: 0, barPercentage: 1, categoryPercentage: 1 },
     ] }, options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: Object.assign(_fuelXAxis(), { title: { display: true, text: 'total P&L over the tenor, k€', color: C_TX3, font: { size: 10 } } }), y: _fuelAxis('% of trajectories', { beginAtZero: true }) } }) }, 'ppa-montecarlo-distribution');
     const f1 = v => (v * 100).toFixed(1) + ' %';
@@ -1921,20 +1968,20 @@
     if (!w) { el.innerHTML = '<b>How this method works.</b> Thousands of possible years are simulated: the weather, then the national solar and wind production on the capacity projected for each delivery year, then the hourly prices that this production causes. Open this tab to run it (a few seconds).'; return; }
     el.innerHTML = `<b>How this method works.</b> ${w.N} years are simulated for each delivery year. Each day draws sun and wind from what that month has really seen (with the persistence of real weather, so calm or sunny spells last), puts it on the capacity installed that year (${f0(w.capS[0])} GW of solar and ${f0(w.capW[0])} GW of wind in ${o.tenor[0]}), and takes consumption and nuclear from a recent real day. The price of each hour follows from what is left to produce once solar, wind and nuclear are counted (the net residual load): the lower it is, the lower the price, as measured on ${w.recent.join(' and ')}. Each simulated year then averages exactly its Cal. ${w.sigModel ? `On top of the weather, each simulated delivery carries a model-risk deviation of ± ${(w.sigModel * 100).toFixed(1)} capture-rate points, the size of this method’s errors in the historical replay (Compare tab): weather alone gives a band far too narrow. ` : ''}<b>Correlated</b> uses the prices of the same simulated year, <b>decorrelated</b> the prices of another one: the gap is the cannibalisation.${biasLine(o, 'weather')}`;
     const L = w.years.map(r => String(r.y));
-    _fuelChart('pp-wx-rates', { type: 'bar', data: { labels: L, datasets: [
+    ppaChart('pp-wx-rates', { type: 'bar', data: { labels: L, datasets: [
       { label: 'P10–P90 of the simulated years', data: w.years.map(r => [+(r.p10 * 100).toFixed(1), +(r.p90 * 100).toFixed(1)]), backgroundColor: 'rgba(127,200,248,.35)', borderColor: '#7FC8F8', borderWidth: 1, barPercentage: 0.4, grouped: false },
       { type: 'line', label: 'Correlated (average)', data: w.years.map(r => +(r.rate * 100).toFixed(1)), borderColor: '#FFFFFF', backgroundColor: '#FFFFFF', pointRadius: 5, showLine: false },
       { type: 'line', label: 'Decorrelated (average)', data: w.years.map(r => +(r.rateD * 100).toFixed(1)), borderColor: '#B8C9D9', backgroundColor: '#B8C9D9', pointStyle: 'rect', pointRadius: 5, showLine: false },
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } }, pkHoverReadout: false }, scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis('capture rate, % of the Cal') } }) }, 'ppa-wx-capture-rates');
     if (w.week) { const mx = Math.max(...w.week.map(p => p.v)) || 1;
-      _fuelChart('pp-wx-week', { type: 'line', data: { labels: w.week.map((p, k) => k % 24 === 0 ? 'day ' + (k / 24 + 1) : ''), datasets: [
+      ppaChart('pp-wx-week', { type: 'line', data: { labels: w.week.map((p, k) => k % 24 === 0 ? 'day ' + (k / 24 + 1) : ''), datasets: [
         { label: 'Simulated price, €/MWh', data: w.week.map(p => +p.p.toFixed(1)), borderColor: '#FFFFFF', borderWidth: 1.4, pointRadius: 0, yAxisID: 'y' },
         { label: (S.tech === 'solar' ? 'Solar' : 'Wind') + ' production (relative)', data: w.week.map(p => +(p.v / mx * 100).toFixed(1)), borderColor: S.tech === 'solar' ? '#FBBF24' : '#14D3A9', backgroundColor: S.tech === 'solar' ? 'rgba(251,191,36,.18)' : 'rgba(20,211,169,.18)', borderWidth: 1, pointRadius: 0, fill: 'origin', yAxisID: 'y1' },
       ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, autoSkip: false, maxRotation: 0, font: { size: 10 } } }), y: _fuelAxis('€/MWh'), y1: _fuelAxis('% of peak', { position: 'right', beginAtZero: true, max: 100, grid: { display: false } }) } }) }, 'ppa-wx-week'); }
     const U = w.U, lo = U[0], hi = U[U.length - 1], nb = 24, bw = (hi - lo) / nb || 1, h = new Array(nb).fill(0);
     U.forEach(v => { const k = Math.min(nb - 1, Math.floor((v - lo) / bw)); h[k]++; });
     const mids = h.map((_, k) => lo + (k + 0.5) * bw);
-    _fuelChart('pp-wx-u', { type: 'bar', data: { labels: mids.map(v => v.toFixed(1)), datasets: [{ label: '% of simulated deliveries', data: h.map(v => +(v / U.length * 100).toFixed(1)), backgroundColor: mids.map(v => v < w.qU ? 'rgba(237,105,101,.75)' : 'rgba(20,211,169,.7)'), barPercentage: 1, categoryPercentage: 1 }] },
+    ppaChart('pp-wx-u', { type: 'bar', data: { labels: mids.map(v => v.toFixed(1)), datasets: [{ label: '% of simulated deliveries', data: h.map(v => +(v / U.length * 100).toFixed(1)), backgroundColor: mids.map(v => v < w.qU ? 'rgba(237,105,101,.75)' : 'rgba(20,211,169,.7)'), barPercentage: 1, categoryPercentage: 1 }] },
       options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: Object.assign(_fuelXAxis(), { title: { display: true, text: '€ earned per MWh, before costs · red = below the price kept (' + f2(w.qU) + ')', color: C_TX3, font: { size: 10 } } }), y: _fuelAxis('% of deliveries', { beginAtZero: true }) } }) }, 'ppa-wx-value');
     $('pp-wx-table').innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Delivery</th><th>Cal</th><th>Capture rate</th><th>P10 – P90</th><th>Decorrelated</th><th>Cannibalisation</th><th>Capture €/MWh</th></tr></thead><tbody>` +
       w.years.map(r => `<tr><td style="text-align:left">${r.y}</td><td>${f2(r.cal)}</td><td>${pc(r.rate)}</td><td>${pc(r.p10)} – ${pc(r.p90)}</td><td>${pc(r.rateD)}</td><td>${pc(r.cannib)}</td><td>${f2(r.capture)}</td></tr>`).join('') + '</tbody></table></div>' +
@@ -1949,7 +1996,7 @@
     if (!BT) { $('pp-bt-table').innerHTML = '<div class="fuel-note">Replay not available.</div>'; return; }
     const tech = S.tech, rs = BT.rows.filter(r => r.tech === tech), M = [['dashboard', 'Past discount', '#B8C9D9'], ['step', 'Capacity trend', '#14D3A9'], ['fpc', 'Forward shape', '#FBBF24'], ['weather', 'Weather simulation', '#E07B39']];
     const L = rs.map(r => String(r.year)), p1 = v => +(v * 100).toFixed(1);
-    _fuelChart('pp-bt-chart', { type: 'line', data: { labels: L, datasets: [
+    ppaChart('pp-bt-chart', { type: 'line', data: { labels: L, datasets: [
       { label: 'Actual', data: rs.map(r => p1(r.actual)), borderColor: '#FFFFFF', backgroundColor: '#FFFFFF', borderWidth: 2.6, pointRadius: 4, fill: false },
       ...M.map(([k, l, c]) => ({ label: l, data: rs.map(r => p1(r[k])), borderColor: c, backgroundColor: c, borderWidth: 1.4, borderDash: [5, 3], pointRadius: 3, fill: false })),
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-backtest');
@@ -2008,7 +2055,7 @@
     if (FANM === 'avg') ds.push({ label: fr ? 'Fourchette des méthodes' : 'Range of the methods', data: yrs.map(y => { const i = iOf(y); return i >= 0 ? sc(P[i].max, y) : null; }), borderColor: c + '99', borderDash: [3, 3], borderWidth: 1.2, pointRadius: 0, fill: false, tension: 0 },
       { label: '_min', data: yrs.map(y => { const i = iOf(y); return i >= 0 ? sc(P[i].min, y) : null; }), borderColor: c + '99', borderDash: [3, 3], borderWidth: 1.2, pointRadius: 0, fill: false, tension: 0 });
     if (unit === 'rate') ds.push({ label: fr ? 'Réalisé' : 'Realised', data: yrs.map(y => { const h = past.find(x => x.year === y); return h ? +(h.cpPct * 100).toFixed(1) : null; }), borderColor: C_TX2, backgroundColor: C_TX2, borderWidth: 2, pointRadius: 3, fill: false, tension: 0 });
-    _fuelChart('pp-fanm', { type: 'line', data: { labels: yrs.map(String), datasets: ds }, options: _fuelOpts({
+    ppaChart('pp-fanm', { type: 'line', data: { labels: yrs.map(String), datasets: ds }, options: _fuelOpts({
       plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8, filter: it => !/^_/.test(it.text) } },
         tooltip: { callbacks: { label: x => /^_/.test(x.dataset.label) || x.raw == null ? null : ` ${x.dataset.label}: ${unit === 'value' ? f2(x.raw) + ' €/MWh' : (fr ? String(x.raw).replace('.', ',') : x.raw) + ' %'}` } } },
       scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis(unit === 'value' ? (fr ? '€ par MWh produit' : '€ per MWh produced') : (fr ? 'capture, % du Cal' : 'capture, % of the Cal')) } }) }, 'ppa-fan-by-method');
@@ -2034,7 +2081,7 @@
       const lbl = y => y + (D[y].partial ? (fr ? ' (à date)' : ' (to date)') : '');
       const ds = [{ label: fr ? 'Réalisé' : 'Realised', data: ys.map(y => D[y].actual), borderColor: '#E6EDF3', backgroundColor: '#E6EDF3', borderWidth: 3.2, pointRadius: 4, fill: false, tension: 0 }]
         .concat(M.map(([k, n, col]) => ({ label: n, data: ys.map(y => D[y][k]), borderColor: col, backgroundColor: col, borderWidth: k === 'avg4' ? 2.4 : 1.6, borderDash: k === 'avg4' ? [5, 4] : [], pointRadius: 2.5, fill: false, tension: 0 })));
-      _fuelChart('pp-vsa', { type: 'line', data: { labels: ys.map(lbl), datasets: ds }, options: _fuelOpts({
+      ppaChart('pp-vsa', { type: 'line', data: { labels: ys.map(lbl), datasets: ds }, options: _fuelOpts({
         plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } },
           tooltip: { callbacks: { label: x => x.raw == null ? null : ` ${x.dataset.label}: ${n2(x.raw)} €/MWh` } } },
         scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis(fr ? 'valeur d’un MWh produit, €/MWh' : 'value of one MWh produced, €/MWh') } }) }, 'ppa-methods-vs-actual');
@@ -2115,12 +2162,12 @@
       ['European price model', o.ppaEu, o.eu && mc ? atA(0.10) + o.euFair - o.fair : null, o.eu && mc ? atA(0.50) + o.euFair - o.fair : null, '#5B9BD5']].filter(x => x[1] != null);
     $('pp-cmp-kpis').innerHTML = meth.map(([l, v, lo, hi]) => _fuelKpi(l, f2(v), '€/MWh', lo != null ? `${f2(lo)} – ${f2(hi)} at 10–50 % risk` : 'risks entered by hand')).join('') +
       _fuelKpi('Spread', f2(Math.max(...meth.map(x => x[1])) - Math.min(...meth.map(x => x[1]))), '€/MWh', 'highest − lowest method');
-    _fuelChart('pp-cmp-price', { type: 'bar', data: { labels: meth.map(x => window.PKI18n ? PKI18n.tr(x[0]) : x[0]), datasets: [
+    ppaChart('pp-cmp-price', { type: 'bar', data: { labels: meth.map(x => window.PKI18n ? PKI18n.tr(x[0]) : x[0]), datasets: [
       { label: 'Range', data: meth.map(x => x[2] != null ? [x[2], x[3]] : null), backgroundColor: meth.map(x => x[4] + '33'), borderColor: meth.map(x => x[4]), borderWidth: 1, barPercentage: 0.25, grouped: false },
       { label: 'PPA price', data: meth.map(x => +x[1].toFixed(2)), backgroundColor: meth.map(x => x[4] + 'CC'), borderRadius: 3, barPercentage: 0.6, grouped: false },
     ] }, options: _fuelOpts({ plugins: { legend: { display: false }, tooltip: { enabled: true, callbacks: { label: c => Array.isArray(c.raw) ? ` range ${f2(c.raw[0])} – ${f2(c.raw[1])} €/MWh` : ` ${f2(c.raw)} €/MWh` } }, pkHoverReadout: false },
       scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis('€/MWh', { beginAtZero: true }) } }) }, 'ppa-methods-price');
-    _fuelChart('pp-cmp-years', { type: 'bar', data: { labels: o.tenor.map(String), datasets: [
+    ppaChart('pp-cmp-years', { type: 'bar', data: { labels: o.tenor.map(String), datasets: [
       { label: 'Forward (Cal)', type: 'line', data: o.years.map(r => +r.fwd.toFixed(2)), borderColor: '#7FC8F8', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 3, fill: false },
       { label: 'Past discount', data: o.years.map((r, i) => +(r.fwd * (1 - (o.sdPctY ? o.sdPctY[i] : o.sdCh))).toFixed(2)), backgroundColor: '#B8C9D9AA', borderRadius: 3 },
       { label: 'Capacity trend', data: o.years.map(r => +r.cp.toFixed(2)), backgroundColor: '#14D3A9AA', borderRadius: 3 },
@@ -2147,7 +2194,7 @@
       ];
       const sub = $('pp-cmp-cannib-sub');
       if (sub) sub.textContent = tr('Capture rate, % of the Cal · realised, then each method’s projection from') + ' ' + last.year + (past.some(x => !x.complete) ? ' · ' + tr('◆ = year to date') : '');
-      _fuelChart('pp-cmp-cannib', { type: 'line', data: { labels: yrs.map(String), datasets: ds }, options: _fuelOpts({
+      ppaChart('pp-cmp-cannib', { type: 'line', data: { labels: yrs.map(String), datasets: ds }, options: _fuelOpts({
         plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } },
           tooltip: { callbacks: { label: c => c.raw == null ? null : ` ${c.dataset.label}: ${FRDOC() ? c.raw.toFixed(1).replace('.', ',') : c.raw.toFixed(1)} %` } } },
         scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis(tr('capture rate, % of the Cal')) } }) }, 'ppa-cannibalisation-by-method');
@@ -2179,15 +2226,15 @@
     const m3 = o.m3, sec = $('hs-pp-fpc'); if (!sec) return;
     if (!m3) { $('pp-fpc-note').textContent = 'Not enough hourly history for the years used.'; return; }
     const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], cols = ['#7FC8F8', '#FBBF24', '#E07B39', '#14D3A9', '#ED6965'];
-    _fuelChart('pp-fpc-curve', { type: 'line', data: { labels: MO, datasets: m3.fwd.map((r, i) => ({ label: 'FPC ' + r.y + ' · Cal ' + f2(r.cal), data: r.months.map(v => v == null ? null : +v.toFixed(1)), borderColor: cols[i % 5], borderWidth: 2, pointRadius: 3, fill: false })) },
+    ppaChart('pp-fpc-curve', { type: 'line', data: { labels: MO, datasets: m3.fwd.map((r, i) => ({ label: 'FPC ' + r.y + ' · Cal ' + f2(r.cal), data: r.months.map(v => v == null ? null : +v.toFixed(1)), borderColor: cols[i % 5], borderWidth: 2, pointRadius: 3, fill: false })) },
       options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh, monthly average') } }) }, 'ppa-fpc-monthly');
     const W = m3.week, mx = Math.max(...W.map(p => p.prod)) || 1;
-    _fuelChart('pp-fpc-week', { type: 'line', data: { labels: W.map(p => p.h === 0 ? p.d.slice(5) : ''), datasets: [
+    ppaChart('pp-fpc-week', { type: 'line', data: { labels: W.map(p => p.h === 0 ? p.d.slice(5) : ''), datasets: [
       { label: 'FPC, €/MWh', data: W.map(p => +p.v.toFixed(1)), borderColor: '#FFFFFF', borderWidth: 1.6, pointRadius: 0, fill: false, yAxisID: 'y' },
       { label: 'Expected production (relative)', data: W.map(p => +(p.prod / mx * 100).toFixed(1)), borderColor: S.tech === 'solar' ? '#FBBF24' : '#14D3A9', backgroundColor: S.tech === 'solar' ? 'rgba(251,191,36,.18)' : 'rgba(20,211,169,.18)', borderWidth: 1.2, pointRadius: 0, fill: 'origin', yAxisID: 'y1' },
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, autoSkip: false, maxRotation: 0, font: { size: 10 } } }), y: _fuelAxis('€/MWh'), y1: _fuelAxis('% of peak', { position: 'right', beginAtZero: true, max: 100, grid: { display: false } }) } }) }, 'ppa-fpc-week');
     const H = m3.hist, Ys = H.map(x => x.y).concat(m3.fwd.map(r => r.y)), pp = v => v == null ? null : +(v * 100).toFixed(1);
-    _fuelChart('pp-fpc-years', { type: 'bar', data: { labels: Ys, datasets: [
+    ppaChart('pp-fpc-years', { type: 'bar', data: { labels: Ys, datasets: [
       { type: 'line', label: '(1) Historical profile cost', data: Ys.map(y => { const x = H.find(h => h.y === y); return x ? pp(x.hist) : null; }), borderColor: '#7FC8F8', backgroundColor: '#7FC8F8', borderWidth: 0, pointRadius: 5, showLine: false },
       { type: 'line', label: '(3) Decorrelated profile cost', data: Ys.map(y => { const x = H.find(h => h.y === y); return x ? pp(x.decorr) : null; }), borderColor: '#B8C9D9', backgroundColor: '#B8C9D9', borderWidth: 0, pointRadius: 4, pointStyle: 'rect', showLine: false },
       { label: 'Cannibalisation (1) − (3)', data: Ys.map(y => { const x = H.find(h => h.y === y); return x ? pp(x.cannib) : null; }), backgroundColor: 'rgba(237,105,101,.8)', borderRadius: 3 },
@@ -2308,6 +2355,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   // ── PowerPoint report: the price, its steps, the charts that make it ──
   async function pptxReport() {
     const o = S.last, btn = $('pp-pptx'); if (!o || !window.PKExport || !PKExport.deck) return;
+    ppaChart.flush();
     const label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing…';
     try {
       const card = id => { const e = $(id); return e && e.closest('.chart-container'); };
@@ -2373,6 +2421,35 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   }
 
   let busy = false, again = false;
+  // the weather simulation by inputs (wxKey): an asset curve counts by identity, not by its file name
+  const WXC = new Map(), AID = new WeakMap(); let aidN = 0;
+  function wxKey(st) {
+    const a = st.asset ? (AID.get(st.asset) || (AID.set(st.asset, ++aidN), aidN)) : null;
+    return JSON.stringify(Object.assign({}, st, { method: null, view: null, last: null, wxLast: null, offer: null, asset: a }));
+  }
+  // the forward shape and the weather simulation, after the price is on screen: computed in slices, then only the parts
+  // that show them are drawn again (the published price does not depend on them)
+  let refsBusy = null;
+  async function refsFill(o) {
+    if (!o || !o.refsRun) return;
+    if (refsBusy === o) return; refsBusy = o;
+    const f = fp();
+    try {
+      for (let k = 0; k < 3; k++) {
+        const needF = o.m3 === undefined, needW = o.m4 === undefined && (S.view === 'compare' || S.method === 'wx');
+        if (!needF && !needW) break;
+        if (needF) await o.refsRun.fpc();
+        if (S.last !== o || fp() !== f) return;
+        if (needW) await o.refsRun.wx();
+        if (S.last !== o || fp() !== f) return;
+        // what shows these two methods: the bar of prices, the method cards, the comparison, their own tabs
+        renderResBar(o);
+        const band = $('pp-band'); if (!(band && band.contains(document.activeElement))) renderBand(o);
+        try { renderDoc(o); renderCompare(o); renderWx(o); renderFpc(o); } catch (e) { console.warn('[ppa] refs render', e); }
+        clampNotes();
+      }
+    } finally { if (refsBusy === o) refsBusy = null; }
+  }
   // the partial stop, said under the price: the share stopped, the two cases blended, the charts showing the full stop
   // years past the last quoted Cal: said under the price, with the liquidity risk taken off
   // the scenario generator missing, put back from an earlier week, or older than 10 days (Tom 1 Nov. 2026: on
@@ -2412,11 +2489,19 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     busy = true;
     const cpf = $('pp-curtpct-field'); if (cpf) cpf.hidden = S.conv !== 'part';
     const stf = $('pp-stopt-field'); if (stf) stf.hidden = S.conv !== 'curt' && S.conv !== 'part';
-    try { await load(); const o = await compute();
+    try { await load();
+      // the pricing started with the page (below) is used when the inputs have not changed since
+      let o = null; const pre = PRE; PRE = null;
+      if (pre) { const p = await pre.catch(() => null); if (p && p.k === preKey()) o = p.o; }
+      if (!o) o = await compute(S, true);
+      await yieldNow();   // the drawing in its own task
       if (o.missing) { S.last = null; renderForwards(o); renderYears(o); renderAuto(o); try { renderMarket(o); } catch (e) { console.warn('[ppa] market', e); }
         $('pp-status').innerHTML = `<b>No market price for Cal ${o.missing.join(', ')}.</b> Enter your forward for ${o.missing.length > 1 ? 'these years' : 'this year'} (step 2), or end the delivery in ${o.missing[0] - 1}. Nothing is priced until then.`;
         $('pp-kpis').innerHTML = ''; $('pp-build').innerHTML = ''; busy = false; if (again) { again = false; run(); } return; }
-      S.last = o; renderForwards(o); render(o); partialNote(o); liqNote(o); genNote(o); renderScen(); document.dispatchEvent(new CustomEvent('pk-ppa-run')); try { renderMarket(o); } catch (e) { console.warn('[ppa] market', e); } try { renderMC(o); } catch (e) { console.warn('[ppa] mc', e); } $('pp-status').textContent = ''; }
+      S.last = o; renderForwards(o); render(o); partialNote(o); liqNote(o); genNote(o); renderScen();
+      await yieldNow(); document.dispatchEvent(new CustomEvent('pk-ppa-run'));
+      await yieldNow(); try { renderMarket(o); } catch (e) { console.warn('[ppa] market', e); } try { renderMC(o); } catch (e) { console.warn('[ppa] mc', e); } $('pp-status').textContent = '';
+      if (o.m3 === undefined || o.m4 === undefined) setTimeout(() => refsFill(o), 0); }
     catch (e) { console.warn('[ppa]', e); $('pp-status').textContent = 'Pricing failed: ' + e.message; }
     busy = false; if (again) { again = false; run(); }
   }
@@ -2489,7 +2574,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     const m = VIEW_METHOD[e.detail.label];
     const was = S.view;
     S.view = ['Inputs & price', 'The park', 'Compare & price'].includes(e.detail.label) ? 'compare' : 'method';
-    if (S.view === 'compare' && was !== 'compare' && S.last && !S.last.m4 && $('page-ppapricer').dataset.wired) { run(); return; }
+    if (S.view === 'compare' && was !== 'compare' && S.last && !S.last.m4 && $('page-ppapricer').dataset.wired) { if (S.last.m4 === undefined && S.last.refsRun) refsFill(S.last); else run(); return; }
     if (m && m !== S.method) { S.method = m; if ($('page-ppapricer') && $('page-ppapricer').dataset.wired) run(); }
     else if (S.last) { renderAuto(S.last); renderResBar(S.last); renderBand(S.last); renderSumWf(S.last); }
   });
@@ -2535,5 +2620,13 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     return o.years.map((r, i) => { const c = o.gen[i].capture, b = B && B[String(r.y)], k = b && b.p50 ? c / b.p50 : null;
       return { y: r.y, fwd: r.fwd, capture: c, m0: r.fwd * c, p10: k ? r.fwd * b.p10 * k : null, p90: k ? r.fwd * b.p90 * k : null, w: r.wt }; });
   }
+  // opened straight on the pricer: its data loads and the price is computed while the rest of the page loads (the
+  // page's first run uses it if no input has changed in between: preKey)
+  let PRE = null;
+  const preKey = () => wxKey(S) + '|' + S.method + '|' + (window.PKPpaHedge && PKPpaHedge.bidask != null ? PKPpaHedge.bidask : 0.10);
+  try { if (/^#(tools\/ppa|ppapricer)\b/.test(location.hash) && typeof DATA_BASE !== 'undefined' && DATA_BASE) {
+    const go = () => { if (!PRE && !S.last) PRE = load().then(() => { const k = preKey(); return compute(S, true).then(o => ({ k, o })); }); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true }); else go();
+    load().catch(() => {}); } } catch (_) {}
   window.PKPpa = { compute: () => compute(), state: S, run, avg4Of, m0Years, last: () => S.last };
 })();
