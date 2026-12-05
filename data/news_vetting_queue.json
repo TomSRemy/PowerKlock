@@ -1,4 +1,95 @@
 {
- "updated": "2026-12-05T12:45:55+00:00",
- "outlets": []
+ "updated": "2026-12-05T13:41:53+00:00",
+ "outlets": [
+  {
+   "outlet": "2424.mg",
+   "site": "2424.mg",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "business-times.fr",
+   "site": "business-times.fr",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Closer",
+   "site": "closermag.fr",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Devdiscourse",
+   "site": "devdiscourse.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "FOREX.com",
+   "site": "forex.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "i24NEWS",
+   "site": "i24news.tv",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Le Bien Public",
+   "site": "bienpublic.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Le Revenu",
+   "site": "lerevenu.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Parole de mamans",
+   "site": "paroledemamans.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Solarbytes",
+   "site": "solarbytes.info",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "The Times of India",
+   "site": "timesofindia.indiatimes.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "TotalEnergies.com",
+   "site": "totalenergies.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "TSA - Tout Sur l'Algérie",
+   "site": "tsa-algerie.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "وكالة سبأ",
+   "site": "saba.ye",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  }
+ ]
 }

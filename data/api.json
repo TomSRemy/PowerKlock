@@ -1,6 +1,6 @@
 {
  "name": "PowerKlock data API",
- "updated": "2026-12-05T13:08:59Z",
+ "updated": "2026-12-05T13:50:58Z",
  "usage": "Plain HTTPS GET, JSON, no key. Cite the source of each dataset. Times are Paris delivery days unless stated.",
  "datasets": [
   {
