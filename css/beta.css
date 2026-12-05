@@ -386,7 +386,7 @@ html.pk-beta #page-prices [data-subdomain-panel="overview"] #pr-home-kpi-strip {
 .pkb-c2x { display: flex; justify-content: space-between; margin-top: 4px; font: 10px 'JetBrains Mono', monospace; color: var(--text3); }
 .pkb-b2 { display: flex; align-items: flex-end; gap: 4px; height: 84px; }
 .pkb-b2 span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
-.pkb-b2 s { display: block; width: 100%; border-radius: 2px 2px 0 0; background: rgba(20,211,169,.35); text-decoration: none; }
+.pkb-b2 s { display: block; width: 100%; border-radius: 2px 2px 0 0; background: rgba(122,147,171,.35); text-decoration: none; }
 .pkb-b2 span.l s { background: var(--accent); }
 .pkb-b2 em { font: normal 600 10px 'JetBrains Mono', monospace; color: var(--text2); min-height: 13px; }
 .pkb-b2 i { font: normal 10px 'JetBrains Mono', monospace; color: var(--text3); margin-top: 3px; }
