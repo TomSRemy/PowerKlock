@@ -1006,7 +1006,7 @@ function renderNewsSources() {
 // Outlets sorted automatically (the owner, 28 Nov. 2026): the morning task gives each new outlet of the press searches a
 // level from its name and address (data/news_vetting.json); the news admin sees them here and can change any of them
 // (public.news_vetting, warehouse migration 047), read first by the next news run. Admin only.
-const _NEWS_LEVELS = [['press', 'presse', 'press'], ['association', 'association', 'association'], ['commercial', 'commercial', 'commercial'],
+const _NEWS_LEVELS = [['official', 'officiel', 'official'], ['press', 'presse', 'press'], ['association', 'association', 'association'], ['commercial', 'commercial', 'commercial'],
   ['state', 'média d’État', 'state media'], ['activist', 'média engagé', 'activist outlet'], ['unverified', 'non vérifiée', 'unverified']];
 async function renderNewsVetting() {
   const host = document.getElementById('news-vetting'); if (!host) return;
