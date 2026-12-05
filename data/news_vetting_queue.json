@@ -1,15 +1,9 @@
 {
- "updated": "2026-12-05T20:40:55+00:00",
+ "updated": "2026-12-05T23:40:54+00:00",
  "outlets": [
   {
    "outlet": "business-times.fr",
    "site": "business-times.fr",
-   "n": 2,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "وكالة سبأ",
-   "site": "saba.ye",
    "n": 2,
    "first_seen": "2026-12-05"
   },
@@ -20,8 +14,20 @@
    "first_seen": "2026-12-05"
   },
   {
+   "outlet": "AD HOC NEWS",
+   "site": "ad-hoc-news.de",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "Ahraminfo",
    "site": "french.ahram.org.eg",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "ANI News",
+   "site": "aninews.in",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -38,14 +44,14 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Devdiscourse",
-   "site": "devdiscourse.com",
+   "outlet": "Brief IA",
+   "site": "briefia.fr",
    "n": 1,
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "ET EnergyWorld",
-   "site": "energy.economictimes.indiatimes.com",
+   "outlet": "Devdiscourse",
+   "site": "devdiscourse.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -86,6 +92,12 @@
    "first_seen": "2026-12-05"
   },
   {
+   "outlet": "Le Journal de Mayotte",
+   "site": "lejournaldemayotte.yt",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "Le Populaire du Centre",
    "site": "lepopulaire.fr",
    "n": 1,
@@ -98,8 +110,14 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
+   "outlet": "Le1.ma",
+   "site": "le1.ma",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "LesEco.ma",
+   "site": "leseco.ma",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -128,20 +146,14 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
    "outlet": "The New Region",
    "site": "thenewregion.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
+   "outlet": "The Times of Israel",
+   "site": "timesofisrael.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -154,6 +166,18 @@
   {
    "outlet": "TSA - Tout Sur l'Algérie",
    "site": "tsa-algerie.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "TVA Nouvelles",
+   "site": "tvanouvelles.ca",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "وكالة سبأ",
+   "site": "saba.ye",
    "n": 1,
    "first_seen": "2026-12-05"
   }
