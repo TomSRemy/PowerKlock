@@ -1264,14 +1264,21 @@
     if (!host || !cl) return;
     const { data: st, error } = await cl.rpc('share_key_status');
     if (error) return;   // not approved yet, or the database is not ready
+    // the shortcut reads only the preview tags (og:title, og:description, og:image) of the post open in Safari, as a
+    // link preview does, and sends them with the link (the owner, 5 Dec. 2026); from the LinkedIn app, the link alone
+    const JS = `var m=n=>(document.querySelector('meta[property="'+n+'"],meta[name="'+n+'"]')||{}).content||'';completion(JSON.stringify({url:location.href,title:m('og:title'),desc:m('og:description'),image:m('og:image')}));`;
     const how = open => `<details class="pkd-mcp-guide"${open ? ' open' : ''}><summary>How to set up the iPhone shortcut</summary><ol class="pkd-mcp-how">
       <li>In the Shortcuts app: + › name it « Send to PowerKlock ».</li>
-      <li>Add the action « Ask for input »: question « A note? ».</li>
+      <li>Touch ⓘ › Show in Share Sheet. Receives: Safari web pages and URLs.</li>
+      <li>Add the action « If »: Shortcut input › Type › is › Safari web page.</li>
+      <li><span>Inside « If », add « Run JavaScript on Web Page » with this script (it reads only the preview: title, text, image):</span> <code>${esc(JS)}</code></li>
+      <li>Leave « Otherwise » empty.</li>
+      <li>Once, in Settings › Shortcuts › Advanced: turn on Allow Running Scripts.</li>
+      <li>After « End If », add the action « Ask for input »: question « A note? ».</li>
       <li><span>Add the action « Get contents of URL » with this address:</span> <code>${SHARE_URL}</code></li>
-      <li>Show more › Method POST › Headers: Authorization = Bearer followed by a space and your key › Request body JSON: url = Shortcut input, note = Provided input.</li>
-      <li>Add the action « Show notification » with the result of « Get contents of URL » (it reads « Added to PowerKlock ✓ »).</li>
-      <li>At the top, touch « Nowhere » › tick Share sheet. OK.</li>
-      <li>In LinkedIn: Share › Share via… › Send to PowerKlock. You stay in LinkedIn.</li></ol></details>`;
+      <li>Show more › Method POST › Headers: Authorization = Bearer followed by a space and your key › Request body JSON: url = Shortcut input, note = Provided input, tags = If Result.</li>
+      <li>Add the action « Show notification » with the result of « Get contents of URL » (it reads « Added to PowerKlock with its text ✓ »).</li>
+      <li>On the phone, open the post in Safari (in LinkedIn: ⋯ › Open in browser), then Share › Send to PowerKlock. From the LinkedIn app, only the link is sent.</li></ol></details>`;
     const draw = key => {
       host.innerHTML = `<div class="pkd-mcp"><div class="pkd-acc-t">Send LinkedIn posts from your phone</div>
         <p class="pkd-p">A personal key for a phone shortcut: a LinkedIn post shared to PowerKlock lands in News › LinkedIn posts, without leaving LinkedIn. The key can only add a post in your name, 50 a day.</p>
