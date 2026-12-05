@@ -757,3 +757,17 @@ html.pk-beta {
 }
 html.pk-beta .pk-beta-btn.on { background: rgba(255, 253, 130, .1); }
 html.pk-beta .pk-beta-note { border-color: rgba(255, 253, 130, .35); border-left-color: var(--accent); background: rgba(255, 253, 130, .05); }
+
+/* Régions enriched, Compare countries, GO by region (js/beta-regions.js, 5 Dec. 2026): the folded « Méthode et sources »
+   block under a chart, the capture rate under a capture price, the « See also » line */
+html.pk-beta details.pk-meth { margin: 4px 0 12px; font-size: 11px; color: var(--text3); }
+html.pk-beta details.pk-meth > summary { cursor: pointer; list-style: none; font: 700 10.5px 'Outfit', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text2); }
+html.pk-beta details.pk-meth > summary::-webkit-details-marker { display: none; }
+html.pk-beta details.pk-meth > summary::before { content: '▸ '; }
+html.pk-beta details.pk-meth[open] > summary::before { content: '▾ '; }
+html.pk-beta .pk-meth-b { margin-top: 6px; line-height: 1.5; max-width: 110ch; }
+html.pk-beta .pk-meth-b p { margin: 0 0 6px; }
+html.pk-beta .kpi-card .pkr-rate { font: 400 11px 'JetBrains Mono', monospace !important; color: var(--text2) !important; margin: 2px 0 0 !important; line-height: 1.35 !important; }
+html.pk-beta .kpi-card .pkr-rate span { color: var(--text3); }
+html.pk-beta .pkr-see a { color: var(--accent); text-decoration: none; }
+html.pk-beta .pkr-see a:hover { text-decoration: underline; }

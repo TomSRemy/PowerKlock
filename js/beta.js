@@ -51,6 +51,10 @@
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
   }
+  // Système › Régions enriched (region and month in the bar), Compare countries linked to it, GO prices by region
+  // (owner, 5 Dec. 2026, notes 72 and 187)
+  if (document.readyState === 'loading') document.write('<script src="js/beta-regions.js"><\/script>');
+  else { const sc = document.createElement('script'); sc.src = 'js/beta-regions.js'; document.body.appendChild(sc); }
 
   const $ = id => document.getElementById(id);
   const crumbBar = parts => {
@@ -477,6 +481,12 @@
   // M0 stays third: its menu entry opens that tab. ──
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture & cannibalisation', ['hs-renewables-1', 'hs-renewables-cannib']],
     ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
+
+  // ── Régions (owner, 5 Dec. 2026, mockup « Régions enrichie »): the chosen region and month first (key figures, capture
+  // price against national, gap to the M0, capture rate, generation and consumption), then the daily board and the capacity,
+  // each under its own tab (js/beta-regions.js builds the new sections) ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { regions: [['Overview', ['hs-reg-month', 'hs-reg-m0', 'hs-reg-pc']], ['Captured price & M0', ['hs-reg-month', 'hs-reg-m0']],
+    ['Production & consumption', ['hs-reg-pc', 'hs-regions-0']], ['Capacity & consumption', ['hs-regions-1']]] });
 
   // ── Consommation (owner, note 232): the forecast tab held one chart; it joins the day, next to the actual load ──
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { load: [['Daily', ['hs-load-0', 'hs-load-fc']], ['History', ['hs-load-hist']]] });

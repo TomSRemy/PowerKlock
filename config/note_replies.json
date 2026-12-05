@@ -620,8 +620,8 @@
   "reply": "Fait : le graphique des facteurs de charge par région a des boutons de fenêtre : dernier jour, 7 jours glissants, 30 jours glissants, depuis le 1er janvier, et les 3 années passées (2025, 2024, 2023). Les années viennent des données consolidées RTE, pondérées par le nombre de quarts d’heure de chaque mois. L’historique mensuel par région reste dessous. Pour un schéma « comme le capture rate » (plusieurs fenêtres sur un même graphique), dis-moi si tu le veux en plus."
  },
  "72": {
-  "status": "open",
-  "reply": "Pas encore fait : RTE publie ces données régionales pour la France seulement. Pour les autres pays, il faudrait une autre source par pays (ENTSO-E ne publie pas de régions). Je propose plutôt une vue par pays (production, facteurs de charge éolien/solaire par pays ENTSO-E) avec filtre et comparaison comme le Day-ahead : à valider, c’est une nouvelle page."
+  "status": "done",
+  "reply": "Fait (bêta) : Régions choisit la région et le mois dans la barre (chiffres clés contre le mois précédent, prix capté en €/MWh ou en %, écart au national et au M0, production et consommation) ; les autres pays sont dans Capture › Comparer les pays (année au choix, heures < 0), relié par « Voir aussi »."
  },
  "111": {
   "status": "done",
@@ -744,8 +744,8 @@
   "reply": "Fait : tableau et graphique des contrats calendaires agrandis à la même hauteur (460px) ; le jeu « Liquide » par défaut (11 lignes max) s'affiche désormais sans scroll."
  },
  "187": {
-  "status": "open",
-  "reply": "Le graphique actuel montre le volume par région en barres ; le prix n'est que dans l'info-bulle (invisible au survol sur mobile). Deux options : (A) ajouter le prix en ligne sur un second axe du même graphique, ou (B) un second graphique à côté, barres de prix par région. Je recommande (A), plus compact. Votre choix ?"
+  "status": "done",
+  "reply": "Fait (bêta) : option B, un graphique des prix par région à côté des volumes (mêmes régions, même ordre), variation depuis l’enchère précédente en vert (baisse) ou rouge (hausse), moyenne pondérée en pointillé ; « Hauts-de-France » corrigé."
  },
  "188": {
   "status": "done",
