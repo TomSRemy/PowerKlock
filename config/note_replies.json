@@ -950,5 +950,21 @@
  "238": {
   "status": "done",
   "reply": "Fait (bêta) : le graphique clean spark et clean dark prend toute la hauteur de la ligne."
+ },
+ "239": {
+  "status": "done",
+  "reply": "Fait (bêta) : les deux blocs ont échangé leur place sur l'accueil : « Around the Klock » (actualités) est à côté d'Analyse, « 7 O'Klock » (newsletter, son nom inchangé) en dessous, à côté des prochaines échéances. Le graphique Système est plus haut, avec une légende courte, l'axe en GW et des libellés plus grands."
+ },
+ "240": {
+  "status": "done",
+  "reply": "Fait (bêta) : Aujourd'hui n'a plus que la vue Expert ; Coup d'œil et Découverte sont retirés (onglets, message de première visite, choix dans Réglages). Un ancien lien vers ces vues ouvre Expert."
+ },
+ "241": {
+  "status": "done",
+  "reply": "Fait (bêta) : une échelle unique de 7 tailles qui suivent la largeur de l'écran, sur toute la nouvelle version : titres de page et phrase d'accueil 20 à 24 px, chiffres clés 18 à 24, titres de section 16 à 19, titres de carte 13 à 14, texte 13,5 à 15, texte secondaire 12 à 13, sources, axes et légendes des graphiques 11 px."
+ },
+ "242": {
+  "status": "done",
+  "reply": "Corrigé (bêta) : les tuiles de la vue d'ensemble changeaient l'adresse sans ouvrir la page sur certains navigateurs ; elles ouvrent maintenant Day-ahead, Prix négatifs et Prix à terme. En français, « Forwards » devient « Prix à terme » (menu, fil d'Ariane, recherche, tuiles)."
  }
 }
