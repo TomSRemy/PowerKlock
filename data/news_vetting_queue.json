@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:41:00+00:00",
+ "updated": "2026-12-05T02:40:55+00:00",
  "outlets": [
   {
    "outlet": "A News",
@@ -12,6 +12,12 @@
    "site": "agra.fr",
    "n": 1,
    "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Ahraminfo",
+   "site": "french.ahram.org.eg",
+   "n": 1,
+   "first_seen": "2026-12-05"
   },
   {
    "outlet": "Asian Power",
@@ -38,16 +44,22 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Brecorder Urdu",
+   "site": "urdu.brecorder.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "BusinessToday Malaysia",
    "site": "businesstoday.com.my",
    "n": 1,
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Corse Matin",
-   "site": "corsematin.com",
+   "outlet": "data.consilium.europa.eu",
+   "site": "data.consilium.europa.eu",
    "n": 1,
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-05"
   },
   {
    "outlet": "DCmag",
@@ -88,12 +100,6 @@
   {
    "outlet": "EU Today",
    "site": "eutoday.net",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "FOREX.com",
-   "site": "forex.com",
    "n": 1,
    "first_seen": "2026-12-04"
   },
@@ -146,16 +152,16 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "mesinfos",
-   "site": "mesinfos.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "METissue",
    "site": "metissue.com",
    "n": 1,
    "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Middle East Eye",
+   "site": "middleeasteye.net",
+   "n": 1,
+   "first_seen": "2026-12-05"
   },
   {
    "outlet": "Natural Gas Intelligence",
@@ -194,12 +200,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "The New Voice of Ukraine",
-   "site": "english.nv.ua",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "Tom’s Hardware",
    "site": "tomshardware.fr",
    "n": 1,
@@ -218,10 +218,10 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
+   "outlet": "شفق نيوز",
+   "site": "shafaq.com",
    "n": 1,
-   "first_seen": "2026-12-04"
+   "first_seen": "2026-12-05"
   }
  ]
 }
