@@ -176,7 +176,7 @@
  <div class="pkh-rub pkh-nl" style="--c:var(--accent)"><div class="rn pkh-nl-n" translate="no">7 O’Klock</div>
   <div class="rd" style="font-size:13px;margin-top:4px">${T('Le point du matin par e-mail, du lundi au vendredi à 7 h. PowerBrunch, l’analyse de la semaine, le lundi.', 'The morning point by e-mail, Monday to Friday at 7. PowerBrunch, the week’s analysis, on Monday.')}</div>
   <div class="kl" style="margin-top:14px">${T('Les dernières éditions', 'The latest editions')}</div>
-  ${eds.map(d => `<div class="pkh-ed"><b>${esc(wd(d))}</b><span>${esc(((hist.days[d].brief || '').split(/(?<=\.)\s/)[0] || '').slice(0, 130))}</span></div>`).join('')}
+  ${eds.map(d => `<div class="pkh-ed"><b>${esc(wd(d))}</b><span>${T(esc(((hist.days[d].brief || '').split(/(?<=\.)\s/)[0] || '').slice(0, 130)), 'The morning point, written in French')}</span></div>`).join('')}
   <button type="button" class="pkh-sub" data-pkh-sub>${T('S’abonner', 'Subscribe')}</button></div>
  <div class="pkh-box"><div class="kl">${T('Prochaines échéances', 'Coming dates')}</div>
   ${ag.map(a => `<div class="pkh-dl"><b>${dm(a.date)}</b><span>${esc((a.title || [])[EN ? 1 : 0])}<i>${T('agenda', 'agenda')} · ${esc(((a.text || [])[EN ? 1 : 0] || '').slice(0, 110))}</i></span></div>`).join('')}
