@@ -1699,10 +1699,10 @@
    "date": "2026-12-05"
   },
   "data.consilium.europa.eu": {
-   "level": "press",
+   "level": "official",
    "why": {
-    "fr": "Portail du Conseil de l'Union européenne : source officielle.",
-    "en": "Portal of the Council of the European Union: official source."
+    "fr": "Portail du Conseil de l'Union européenne.",
+    "en": "Portal of the Council of the European Union."
    },
    "date": "2026-12-05"
   },
@@ -1739,10 +1739,10 @@
    "date": "2026-12-05"
   },
   "Energy": {
-   "level": "press",
+   "level": "official",
    "why": {
-    "fr": "Site de la Direction générale de l'énergie de la Commission européenne : source officielle.",
-    "en": "Site of the European Commission's energy department: official source."
+    "fr": "Site de la Direction générale de l'énergie de la Commission européenne.",
+    "en": "Site of the European Commission's energy department."
    },
    "date": "2026-12-05"
   },

@@ -309,7 +309,8 @@ The press searches bring outlets that no list of `config/news_sources.json` › 
 and stay out of the AI. Each morning, sort them:
 1. Read `data/news_vetting_queue.json` (outlet name, web address, number of articles). Read only these fields: never
    open, read or quote the articles of these outlets (they are noai), and do not visit their sites.
-2. For each outlet, from what you know of it: `press` (a known newsroom: general, business or trade press, agency,
+2. For each outlet, from what you know of it: `official` (an institution publishing its own texts: an EU institution,
+   a ministry, a regulator, a grid operator; the owner, 5 Dec. 2026), `press` (a known newsroom: general, business or trade press, agency,
    public-service broadcaster of a democracy), `state` (government-owned or -controlled outlet or agency), `activist`
    (militant or with a very marked political line), `commercial` (comparison site, broker, stock-market or price site,
    data vendor, content marketing), `association` (association, NGO, think tank, trade body), `unverified` (in doubt,

@@ -1351,7 +1351,9 @@ VETTING = {"blocked": re.compile("$^")}   # the blocked outlets, also left out o
 
 VETTING_AUTO = Path("data/news_vetting.json")          # outlets sorted by the morning task (Claude), by name and address only
 VETTING_QUEUE = Path("data/news_vetting_queue.json")   # unknown outlets waiting for it
-LEVELS = ("press", "state", "activist", "commercial", "association", "unverified")
+# « official » for an institution met through the press searches (the owner, 5 Dec. 2026: the Commission and the Council
+# of the EU showed « presse »); the owner's choice on the site (public.news_vetting) keeps its own list until a migration
+LEVELS = ("official", "press", "state", "activist", "commercial", "association", "unverified")
 
 
 def vetting_verdicts(db):
