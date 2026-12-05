@@ -1,36 +1,30 @@
 {
-  "asof": "2026-12-04",
-  "written": "2026-12-04T04:51:27+00:00",
+  "asof": "2026-12-05",
+  "written": "2026-12-05T04:52:20+00:00",
   "daily": [
     {
       "topic": "Spot",
       "topic_en": "Spot",
-      "text": "Le spot français atteint 397 €/MWh pour ce vendredi (+8 %), son plus haut de l'année, au lendemain du précédent record (368 €/MWh, avec un quart d'heure à 865 €/MWh). La cause reste la même : le vent est presque absent en France comme dans le nord de l'Europe. L'Allemagne recule à 491 €/MWh et les Pays-Bas à 476 €/MWh, et la France reste moins chère que ses voisins du nord.",
-      "text_en": "The French spot reaches 397 €/MWh for this Friday (+8%), its highest of the year, the day after the previous record (368 €/MWh, with one quarter-hour at 865 €/MWh). The cause is unchanged: wind is almost absent in France as in northern Europe. Germany eases to 491 €/MWh and the Netherlands to 476 €/MWh, and France stays cheaper than its northern neighbours."
+      "text": "Le spot français redescend à 263 €/MWh pour ce samedi, en baisse de 34 % sur vendredi : la consommation prévue recule d'environ 3 GW en moyenne avec le week-end, alors que le vent reste à un quart de son niveau habituel. La France cote désormais au niveau de ses voisins, avec 272 €/MWh en Allemagne et 266 €/MWh en Belgique.",
+      "text_en": "The French spot falls back to 263 €/MWh for this Saturday, down 34% on Friday: forecast demand drops by about 3 GW on average with the weekend, while wind stays at a quarter of its usual level. France now trades level with its neighbours, at 272 €/MWh in Germany and 266 €/MWh in Belgium."
     },
     {
-      "topic": "Le pic de jeudi soir",
-      "topic_en": "Thursday evening's peak",
-      "text": "Le pic de jeudi soir vient du couplage avec l'Allemagne. De 18 h 45 à 20 h, la France a pris le prix allemand et belge, de 865 à 650 €/MWh, alors qu'elle restait entre 230 et 470 €/MWh hors de la pointe. À 18 h 45, la consommation atteignait 68 GW et les filières pilotables tournaient à leur maximum : 46,5 GW de nucléaire, 15,9 GW d'hydraulique, 7,6 GW de gaz, pour 1,6 GW d'éolien. Les exportations sont tombées de 9 GW à 5,8 GW. Les lignes vers l'Allemagne n'étaient plus saturées et les deux prix se sont rejoints. Le même couplage revient ce vendredi, à 8 h (693 €/MWh) et en soirée. Aucun article n'explique encore ce mécanisme : Montel et Bloomberg attribuent la hausse européenne au vent absent et au froid.",
-      "text_en": "Thursday evening's peak comes from coupling with Germany. From 18:45 to 20:00, France took the German and Belgian price, from 865 to 650 €/MWh, while it stayed between 230 and 470 €/MWh outside the peak. At 18:45, load reached 68 GW and dispatchable sources ran at their maximum: 46.5 GW of nuclear, 15.9 GW of hydro, 7.6 GW of gas, with 1.6 GW of wind. Exports fell from 9 GW to 5.8 GW. The lines to Germany were no longer congested and the two prices met. The same coupling returns this Friday, at 08:00 (693 €/MWh) and in the evening. No article explains this mechanism yet: Montel and Bloomberg put the European rise down to absent wind and the cold."
+      "topic": "Froid et vent",
+      "topic_en": "Cold and wind",
+      "text": "Cette détente devrait être courte. Le froid s'installe dès lundi, avec des températures près de 3 °C sous les normales du 7 au 9 décembre, et le vent tomberait mardi à moins d'un cinquième de la normale. Il ne retrouverait des niveaux proches de l'habitude qu'à partir du 10.",
+      "text_en": "This easing should be short. The cold sets in from Monday, with temperatures nearly 3°C below normal from 7 to 9 December, and wind would drop on Tuesday to less than a fifth of normal. It would only get back close to usual levels from the 10th."
     },
     {
-      "topic": "Gaz et courbe",
-      "topic_en": "Gas and curve",
-      "text": "Le gaz a effacé sa hausse de la veille : à la clôture d'hier, le TTF a cédé 6 %, à 83 €/MWh, avec davantage de cargaisons de GNL orientées vers l'Europe. Le contrat janvier a suivi, à 215 €/MWh (−6 %), et le Cal 27 recule à 121 €/MWh.",
-      "text_en": "Gas gave back the previous day's rise: at yesterday's close, TTF lost 6% to 83 €/MWh, with more LNG cargoes heading for Europe. January followed, at 215 €/MWh (−6%), and Cal 27 eased to 121 €/MWh."
+      "topic": "Courbe et gaz",
+      "topic_en": "Curve and gas",
+      "text": "La courbe a déjà intégré une partie de la détente : à la clôture de vendredi, le contrat janvier a cédé 4 %, à 206 €/MWh, et le Cal 27 reste à 121 €/MWh. Le gaz a reculé à 81 €/MWh, alors que les stocks européens, à 63 % au 2 décembre, se vident au rythme le plus rapide depuis 2016.",
+      "text_en": "The curve has already priced part of the easing: at Friday's close, January lost 4% to 206 €/MWh and Cal 27 stays at 121 €/MWh. Gas fell to 81 €/MWh, while European storage, at 63% on 2 December, is emptying at its fastest pace since 2016."
     },
     {
-      "topic": "Vent et froid",
-      "topic_en": "Wind and cold",
-      "text": "La pression reste du côté du vent : il tomberait à environ 12 % de la normale samedi. Le froid s'installerait ensuite à partir du 7 décembre, avec des températures plus de 3 °C sous les normales le 8.",
-      "text_en": "The pressure stays on the wind side: it would fall to about 12% of normal on Saturday. The cold would then settle in from 7 December, with temperatures more than 3°C below normal on the 8th."
-    },
-    {
-      "topic": "Nucléaire",
-      "topic_en": "Nuclear",
-      "text": "Le nucléaire disponible, à environ 49,7 GW d'après les arrêts déclarés, reste près de 5 GW sous la prévision de l'exploitant.",
-      "text_en": "Available nuclear, at about 49.7 GW according to the declared outages, stays nearly 5 GW below the operator's forecast."
+      "topic": "Ormuz",
+      "topic_en": "Hormuz",
+      "text": "Le Brent a lui aussi reculé vendredi, à 92 $/b, malgré de nouvelles annonces iraniennes de pétroliers touchés par des mines dans le détroit d'Ormuz. Le risque reste entier pour le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe et ferait monter le gaz, donc l'électricité les jours où les centrales au gaz fixent le prix.",
+      "text_en": "Brent also fell on Friday, to 92 $/b, despite new Iranian claims of tankers hit by mines in the Strait of Hormuz. The risk remains for gas: an attack on LNG carriers would cut LNG deliveries to Europe and lift gas, and therefore power on the days gas plants set the price."
     }
   ],
   "weekly": [
@@ -66,6 +60,41 @@
     }
   ],
   "history": [
+    {
+      "asof": "2026-12-04",
+      "daily": [
+        {
+          "topic": "Spot",
+          "topic_en": "Spot",
+          "text": "Le spot français atteint 397 €/MWh pour ce vendredi (+8 %), son plus haut de l'année, au lendemain du précédent record (368 €/MWh, avec un quart d'heure à 865 €/MWh). La cause reste la même : le vent est presque absent en France comme dans le nord de l'Europe. L'Allemagne recule à 491 €/MWh et les Pays-Bas à 476 €/MWh, et la France reste moins chère que ses voisins du nord.",
+          "text_en": "The French spot reaches 397 €/MWh for this Friday (+8%), its highest of the year, the day after the previous record (368 €/MWh, with one quarter-hour at 865 €/MWh). The cause is unchanged: wind is almost absent in France as in northern Europe. Germany eases to 491 €/MWh and the Netherlands to 476 €/MWh, and France stays cheaper than its northern neighbours."
+        },
+        {
+          "topic": "Le pic de jeudi soir",
+          "topic_en": "Thursday evening's peak",
+          "text": "Le pic de jeudi soir vient du couplage avec l'Allemagne. De 18 h 45 à 20 h, la France a pris le prix allemand et belge, de 865 à 650 €/MWh, alors qu'elle restait entre 230 et 470 €/MWh hors de la pointe. À 18 h 45, la consommation atteignait 68 GW et les filières pilotables tournaient à leur maximum : 46,5 GW de nucléaire, 15,9 GW d'hydraulique, 7,6 GW de gaz, pour 1,6 GW d'éolien. Les exportations sont tombées de 9 GW à 5,8 GW. Les lignes vers l'Allemagne n'étaient plus saturées et les deux prix se sont rejoints. Le même couplage revient ce vendredi, à 8 h (693 €/MWh) et en soirée. Aucun article n'explique encore ce mécanisme : Montel et Bloomberg attribuent la hausse européenne au vent absent et au froid.",
+          "text_en": "Thursday evening's peak comes from coupling with Germany. From 18:45 to 20:00, France took the German and Belgian price, from 865 to 650 €/MWh, while it stayed between 230 and 470 €/MWh outside the peak. At 18:45, load reached 68 GW and dispatchable sources ran at their maximum: 46.5 GW of nuclear, 15.9 GW of hydro, 7.6 GW of gas, with 1.6 GW of wind. Exports fell from 9 GW to 5.8 GW. The lines to Germany were no longer congested and the two prices met. The same coupling returns this Friday, at 08:00 (693 €/MWh) and in the evening. No article explains this mechanism yet: Montel and Bloomberg put the European rise down to absent wind and the cold."
+        },
+        {
+          "topic": "Gaz et courbe",
+          "topic_en": "Gas and curve",
+          "text": "Le gaz a effacé sa hausse de la veille : à la clôture d'hier, le TTF a cédé 6 %, à 83 €/MWh, avec davantage de cargaisons de GNL orientées vers l'Europe. Le contrat janvier a suivi, à 215 €/MWh (−6 %), et le Cal 27 recule à 121 €/MWh.",
+          "text_en": "Gas gave back the previous day's rise: at yesterday's close, TTF lost 6% to 83 €/MWh, with more LNG cargoes heading for Europe. January followed, at 215 €/MWh (−6%), and Cal 27 eased to 121 €/MWh."
+        },
+        {
+          "topic": "Vent et froid",
+          "topic_en": "Wind and cold",
+          "text": "La pression reste du côté du vent : il tomberait à environ 12 % de la normale samedi. Le froid s'installerait ensuite à partir du 7 décembre, avec des températures plus de 3 °C sous les normales le 8.",
+          "text_en": "The pressure stays on the wind side: it would fall to about 12% of normal on Saturday. The cold would then settle in from 7 December, with temperatures more than 3°C below normal on the 8th."
+        },
+        {
+          "topic": "Nucléaire",
+          "topic_en": "Nuclear",
+          "text": "Le nucléaire disponible, à environ 49,7 GW d'après les arrêts déclarés, reste près de 5 GW sous la prévision de l'exploitant.",
+          "text_en": "Available nuclear, at about 49.7 GW according to the declared outages, stays nearly 5 GW below the operator's forecast."
+        }
+      ]
+    },
     {
       "asof": "2026-12-03",
       "daily": [
@@ -220,76 +249,58 @@
   ],
   "articles": [
     {
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMUNYM3VlbGtNMy1JQlpld3VCbnpnSC0yQUZSMmNzaUh2b0dfN2pPd1JKMzhGWVIweXd6Y1ozNmY5Nm1XZHdfVzhKbXRNTEpnVUhuc01YT2pnUy1XSjctX0U0U3JtenhId0RwRy1wTFRYZDJlb29lcG5XQ0JDR0pDT1pfQjVKLXlBWWJzejBuNXlLX3k2dnJUMmJ1UDBTbm1rcG9OclAzckxYUQ?oc=5",
       "section": "markets",
-      "what": "Le vent faible oblige l'Allemagne et ses voisins à faire tourner leurs centrales à gaz, qui puisent dans des stocks déjà entamés avant le cœur de l'hiver.",
-      "what_en": "Weak wind forces Germany and its neighbours to run their gas plants, drawing on storage already depleted before the heart of winter."
+      "what": "Après une première annonce le 1er décembre, les Gardiens de la révolution revendiquent trois nouveaux pétroliers touchés, des affirmations qu'aucune source indépendante n'a vérifiées.",
+      "what_en": "After a first claim on 1 December, the Revolutionary Guards claim three more tankers hit, claims no independent source has verified."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWWFTX29WR2V5RldOeG5ZUTNIRm9nczVselpSS2FXdnpvS0ZsTWFUTGgwX0tVby1iS1hlSlNKNjZHYVdVbUpRNkptaTJGQ3VPdHhaXzFVUmlQTU5BSk0zTC1nRmxMV003OFN3c3ZQWVNQWEJUZjA1QXJyVDRJX0ItYXRGeDBKRHZkeHpxRS1BbG9BUjBpNmF2cV9BOFA4YjFTUmZ4N0thSXFjNl94YWtYSUJhQ0podw?oc=5",
       "section": "markets",
-      "what": "Sans garanties de sécurité, les grands armateurs gardent leurs navires hors du détroit, par lequel passait environ un cinquième du GNL mondial avant le conflit.",
-      "what_en": "Without security guarantees, major shipowners keep their vessels out of the strait, through which about a fifth of the world's LNG passed before the conflict."
+      "what": "Le Brent a clôturé vendredi à 92 $/b, en baisse de 1 %, les craintes sur la demande pesant davantage que le risque à Ormuz.",
+      "what_en": "Brent closed on Friday at 92 $/b, down 1%, as demand worries weighed more than the Hormuz risk."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
+      "link": "https://www.enerzine.com/gaz-en-europe-les-stocks-fondent-au-plus-vite-depuis-2016-les-prix-chutent-quand-meme/202011-2026-12",
       "section": "markets",
-      "what": "Orlen a été en novembre le premier acheteur à résilier, mais les juristes n'attendent pas d'effet domino : beaucoup d'acheteurs préfèrent garder leurs volumes dans un marché tendu.",
-      "what_en": "Orlen became the first buyer to cancel in November, but lawyers expect no domino effect: many buyers prefer to keep their volumes in a tight market."
+      "what": "À 63,3 % au 2 décembre, les stocks de l'UE sont déjà sous leur niveau de l'entrée de l'hiver précédent, alors que les grands froids n'ont pas commencé.",
+      "what_en": "At 63.3% on 2 December, EU storage is already below its level at the start of last winter, before the coldest weeks have begun."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUUJVd082QXlQYVM4YndEWFdHMVB0SFpxSTdocXVRYUtXdERLcHNJMG00TXlNNzhZSWhVaE8yeXMxdzR6bldUR0dSSFd1b0VZN3Q0aXlsYTVOYzhka0hDNGVEWnMtTWNIcW05N2V4T3NpZkNEU1Y0eHZUcF9rcV9jUWJWNmVJM2lxRzZ1Z2ZwbVhlX2JBcHZ6THFTdl9MM3dfajVBTF9lckdTNWdpZFFSZEd30gG3AUFVX3lxTE14Z3FKZ3FqMThCWFNLajM3cEZqdzdlUmhMMEFlMXh0R20tT0tMRHF4dm1TNjdqNVhFOE1KSGJIWFZoUTdlaXJ4Y0MwOXFMU1JfYnFyemYzRmhDRndpR1ZXSXBmbHYyU0sydUgzWkowd1RvR05sR2ttUzlLZFA3elQxUGNaeXREQ1RkS2c2VFpodGNMOU9GX0hyVXVQTzl4emdxc0llT2FWdTNhMjd5UkdOUnJhTlNodw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQWi1pWmhrM09ZSU5zekZvdW03OFdVRGtMYVNHaXdVMXFoa0JzMjcyY3hoS3VPbWIwcmZKUEVXU1drWDNZUTZqc0dRU3JaODV0RWRwQTFzeHFXZjh6S0tvcU9yZHllNmVYQWVVQ0RrbGxvam55NFZpOWhSdW5nNUxSZkNZS1VxVHZIXzd3WUEzbUFhaW0yYk5LMWxaVmpYemtHenhMLVBFZ2g1N29EbmRudTBvMzh4RGZ3XzFvZkhaaVVDZHJHQXYyNmJYSTlGMDVHOTVWR2FNWHVEZjdoREdzek1ialJkdw?oc=5",
       "section": "markets",
-      "what": "L'interdiction européenne des importations de GNL russe s'applique à partir de 2027, et l'Ukraine a déjà frappé un méthanier russe en Méditerranée en mars.",
-      "what_en": "The EU ban on Russian LNG imports applies from 2027, and Ukraine already struck a Russian LNG carrier in the Mediterranean in March."
+      "what": "Réunis à Paris, les alliés de l'Ukraine prévoient d'intercepter davantage de navires de cette flotte, qui transporte le pétrole russe hors des sanctions.",
+      "what_en": "Meeting in Paris, Ukraine's allies plan to intercept more ships of this fleet, which carries Russian oil outside the sanctions."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
       "section": "regulation",
-      "what": "Les signataires, réseaux d'élus et filières renouvelables, demandent de ne pas sacrifier les moyens de la transition à la rigueur budgétaire.",
-      "what_en": "The signatories, local authority networks and renewable industries, ask that the transition's funding not be sacrificed to budget cuts."
+      "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+      "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference."
     },
     {
-      "link": "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOM0Z0Mk1ScnRiSVJSSHZVWkNkdlVvRHQ4dUNuUUJtNnp1b0ZTbkNacXZpYk1zX3k4bkpYZVJwbUlwa1BGZUpkRVlyRGZtamRWajFndU9fTjNkc2pnRl9CZVJMRTJZM3Fmd1JCazQ1OGd4ell5cFM4WTNDcU16clZtNFBzOGxOQnhlVWVJbGw3d2FBUGhxYkxabG5vRlJMUkNZYlVib2k0OG40NDRZdHk1SGtZeTZ6REFnWWpZYy03YWxpWUkzSTBBSXJuenRhZzZyUkJhYmhUTk9yTTZHSlFXcFpROTZERU9sdEhXTnBn?oc=5",
       "section": "regulation",
-      "what": "Bruxelles présente un paquet législatif pour mieux anticiper les crises d'approvisionnement et publie en parallèle une stratégie pour la fusion nucléaire.",
-      "what_en": "Brussels presents a legislative package to better anticipate supply crises and publishes a nuclear fusion strategy alongside."
+      "what": "La réforme, à l'article 82 du projet de loi de finances 2027, résilierait les contrats solaires S06-S10 de plus de 250 kWc, payés en moyenne 567 €/MWh selon la CRE.",
+      "what_en": "The reform, in article 82 of the 2027 finance bill, would terminate the S06-S10 solar contracts above 250 kWp, paid 567 €/MWh on average according to the CRE."
     },
     {
-      "link": "https://www.gossement-avocats.com/blog/solaire-lautorite-environnementale-doit-etre-saisie-de-nouveau-en-cas-de-complements-substantiels-de-letude-dimpact-apres-son-premier-avis-caa-nancy-30-novembre-2026-n-26nc00238-et-26/",
+      "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
       "section": "regulation",
-      "what": "La cour administrative d'appel de Nancy a annulé le 30 novembre le permis d'un parc solaire au sol dans le Jura, pour quatre motifs d'illégalité.",
-      "what_en": "On 30 November the Nancy administrative court of appeal annulled the permit of a ground-mounted solar park in the Jura, on four grounds of illegality."
+      "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+      "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables."
     },
     {
-      "link": "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
+      "link": "https://www.greenunivers.com/2026/12/tarif-dachat-hydro-h16-et-chaudieres-industrielles-hybrides-au-programme-du-cse-440606/",
       "section": "regulation",
-      "what": "Il s'ajoute au régime de 780 M€ validé en août, qui doit soutenir environ 400 MW d'électrolyse aux Pays-Bas.",
-      "what_en": "It comes on top of the €780m scheme cleared in August, meant to support about 400 MW of electrolysis in the Netherlands."
+      "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+      "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016."
     },
     {
-      "link": "https://www.pv-magazine.com/2026/12/03/eu-signs-grant-agreements-with-five-hydrogen-projects/",
-      "section": "deals",
-      "what": "Nobian achète 110 MW, environ 41 % d'un parc ENGIE à Stadskanaal (Groningue), avec des livraisons à partir de 2027 et le volume plein en 2029.",
-      "what_en": "Nobian buys 110 MW, about 41% of an ENGIE park at Stadskanaal (Groningen), with deliveries from 2027 and the full volume in 2029."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
-      "section": "deals",
-      "what": "Le contrat porte sur environ un quart des 1,4 GW de Norfolk Vanguard East, parc offshore britannique en construction et attendu d'ici 2030.",
-      "what_en": "The contract covers about a quarter of the 1.4 GW Norfolk Vanguard East, a British offshore farm under construction and due by 2030."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeWNMWUI5dVNTV1BKbjhYbDdhMUE1dFRJUm96dDh4SlhyY0NNenY3ZE5zcUZRYktaLUs1UkFQZ3VmYXlsbUgzV3d1UmJlVXE2M19aTHNZbjR5ZU9LcGEweXFCVmhrYVQ1SEt0aVlRc3RobEJHUkV2Q3Q3eHRZZmlQQ25rNmZCSm9ZcW4wQW90NGk3dkZRNnpXZ3VXUEFaeEhzUU1IZVZCMHFnSUU?oc=5",
-      "section": "deals",
-      "what": "Le contrat de sept ans, sans aide publique, démarre début 2028 pour 69 MW de solaire et une batterie de 30 MW / 60 MWh à Großenwiehe (Schleswig-Holstein).",
-      "what_en": "The seven-year, subsidy-free contract starts in early 2028 for 69 MW of solar and a 30 MW / 60 MWh battery at Großenwiehe (Schleswig-Holstein)."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSWVqS0picWo3U1p2NkI2UHkwSGtZOTJhdTBCenVrNl8ycEZ4b2llMGh4UmZobk94dGZMMnV0S2pNODU3bGQtZTBoanBhcWxaSjJxT2FrNktCMllnOVpmdTF4anlBX2dNMENDdUtkeWJCUVhJb2RvZTBvMXVoLUQtdzZMemJQeW1YUU9ybGhDY245YmRjc21lZExBZVBoQ1JXSXZvVjA5Q01iZ0RsM25Rb0ZIbFRtRTVJWThFMGd3Z0g5Rjg1SWpTMGZIWl9nbU5kbGdNWEM3aTk4OEVxZ1BFelFoUURKeDFNbmxiWl9tbG1xS3otNlRmQm0zRlFDSnJtZnIwVWVCV1JfbnVnRXBYYjdHd2FoRU84OUVZ?oc=5",
-      "section": "projects",
-      "what": "La dette verte de 150 M€, arrangée par la Caisse d'Épargne CEPAC et Crédit Agricole Transitions & Énergies, finance 180 MW de projets solaires du programme Kaizen.",
-      "what_en": "The €150m green loan, arranged by Caisse d'Épargne CEPAC and Crédit Agricole Transitions & Énergies, funds 180 MW of solar projects in the Kaizen programme."
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
+      "section": "supply",
+      "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+      "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract."
     }
   ],
   "articles_week": [
@@ -385,8 +396,8 @@
     }
   ],
   "links": [
-    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNNGs0OF9mTWNTQzdUa1dvYUFZNG9NUE5pTXJ5bmJIY0t4YmQxdjYyMkZCY1o4Nk5RNmVOOUJCWmJBVng1NTRGMXlrMTdoODlhMmZwNEtJTmpCQ3M4ZDNpOXJ6SEs2a1k5ekg4RVkyTU9JYzI2VHpoYTBsMmNSYUh4bEJPNVJaQkNJeXRQT2Zad3pJNFZfQTVnZ2pFSW1DcXM?oc=5",
-    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSmJLUnJ1OFBtQ2twRTJ4NFBFRjZIMUxoalh1REZ5UEEyT2R4S3pWLXgzd192ZHFjdVlBV181UHhyVUVHcWdmVEFlQmNhTmtObUs5ZHcyTGxmV2hoMjZKZEdZaGRVVnJGVWdVM0R4MkZRYVhBQWdIdnVrRGlvNUNjdmFfWXhta2l2UlExZjlqcFJqaTJNMW8tYWFjcUdNMVNXU3l0akJKdnk2am5MdmJyWDQ3ZkE?oc=5"
+    "https://www.enerzine.com/gaz-en-europe-les-stocks-fondent-au-plus-vite-depuis-2016-les-prix-chutent-quand-meme/202011-2026-12",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMUNYM3VlbGtNMy1JQlpld3VCbnpnSC0yQUZSMmNzaUh2b0dfN2pPd1JKMzhGWVIweXd6Y1ozNmY5Nm1XZHdfVzhKbXRNTEpnVUhuc01YT2pnUy1XSjctX0U0U3JtenhId0RwRy1wTFRYZDJlb29lcG5XQ0JDR0pDT1pfQjVKLXlBWWJzejBuNXlLX3k2dnJUMmJ1UDBTbm1rcG9OclAzckxYUQ?oc=5"
   ],
   "week_title": "Décembre s'ouvre sur un répit, avant une vague de froid du 5 au 14",
   "week_text": "Le spot a fini la semaine à 248 €/MWh en moyenne, porté par le froid, un vent faible et un nucléaire en retrait. La courbe à terme place déjà le pic de l'hiver en janvier.",
