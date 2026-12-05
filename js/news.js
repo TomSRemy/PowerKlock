@@ -1378,7 +1378,8 @@ const PAGE_LOADERS = {
   imbalance:  () => drawImbalance(),
   analysis:   () => { if (typeof loadMarketAnalysis === 'function') loadMarketAnalysis(); },
   carbonintensity: () => { if (typeof initCarbon === 'function') initCarbon(); },
-  eua:        () => { drawEUA(); if (window.PKW) PKW.draw('gas-storage-years', 'fuel-gas-years', {}).then(r => { const e = document.getElementById('fuel-gas-years-sub'); if (e && r && r.sub) e.textContent = r.sub; }); },
+  // EU gas storage: the GIE AGSI+ view (js/gas-storage.js)
+  eua:        () => { drawEUA(); if (window.drawGasStorage) drawGasStorage(); },
   euafwd:     () => drawEUAFwd(),
   spark:      () => typeof renderSpark!=="undefined"&&renderSpark(),
   goprices:   () => typeof renderGO!=="undefined"&&renderGO(),

@@ -60,6 +60,10 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   caveats, formulas) goes in a folded « Méthode et sources » block the reader can open.
 - Mockups follow these same rules: build them inside the real beta page with the site's own classes and Chart.js,
   so nothing the owner has already asked for needs saying twice.
+- **Prices in steps**: a price delivered over a time step (day-ahead quarter-hour or hour, intraday, imbalance) is drawn
+  flat over its whole step (one price per step; joining the points invents prices in between). Physical quantities
+  (generation, load, flows, weather) and series of one point per day or month keep straight lines. The chart system
+  (`js/pk-chart-system.js`, pkSteps) applies it to lines in €/MWh on an axis finer than a day; opt out with `pkSteps: false`.
 - Check small screens: 390, 1024, 1180 and 1280 px wide, no horizontal scroll.
 - Shared dashboards (`#solo=`) contain no link back to the rest of the site.
 

@@ -166,5 +166,24 @@ check('brief events: rank in the year and the last dearer day', _ref[0].endswith
 check('brief events: last day with as many quarter-hours above 500', 'none' not in _ref[1] and 'never' in _ref[1], _ref)
 check('brief events: last peak coupling of similar size', '2026-01-10: 18:00–19:00' in _ref[3], _ref)
 
+# ── EU gas storage (scripts/fetch_gas_storage.py): gas-year slots and the projection to 31 March
+import fetch_gas_storage as GS
+check('gas storage: 1 April is slot 0, 31 March slot 364, 29 February has none',
+      (GS.slot(_date(2026, 4, 1)), GS.slot(_date(2027, 3, 31)), GS.slot(_date(2028, 2, 29)), GS.slot(_date(2028, 3, 1))) == (0, 364, None, 334))
+check('gas storage: January belongs to the gas year begun the April before', GS.gas_year(_date(2027, 1, 15)) == 2026)
+_g = []   # two past winters, 1000 TWh volume: winter A loses 1 TWh a day from 1 December, winter B 2 TWh; today 1 Dec. 2026 at 50 %
+for _y, _r in ((2024, 1.0), (2025, 2.0)):
+    _d0 = _date(_y, 4, 1)
+    for _k in range(365 + (1 if _y == 2027 else 0)):
+        _d = _d0 + _dt.timedelta(days=_k)
+        _n = max(0, (_d - _date(_y, 12, 1)).days)
+        _g.append([_d.isoformat(), None, 800.0 - _r * _n, 1000.0, None])
+_i0, _paths = GS.projection(_g, ['2026-12-01', 50.0, 500.0, 1000.0, None])
+check('gas storage: projection replays each winter in TWh from today, as % of today\'s volume',
+      _i0 == 244 and len(_paths[2024]) == 121 and abs(_paths[2024][-1] - 38.0) < 1e-9 and abs(_paths[2025][-1] - 26.0) < 1e-9, (_i0, _paths.get(2024, [None])[-1]))
+_p2 = GS.projection(_g, ['2026-12-01', 10.0, 100.0, 1000.0, None])[1]
+check('gas storage: a replayed path never goes below 0 %', min(_p2[2025]) == 0.0, min(_p2[2025]))
+check('gas storage: 7-day mean needs 4 values', GS.rolling7([1, 2, 3, None, 5, 6, 7, 8]) == [None, None, None, None, 3, 3, 4, 5])
+
 print('FAILED' if fails else 'PASSED', f'({len(fails)} failed)')
 sys.exit(1 if fails else 0)

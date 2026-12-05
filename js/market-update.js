@@ -117,7 +117,7 @@ _muReg({
 
 // ── 3. EU gas storage by year ──
 _muReg({
-  id: 'gas-storage-years', title: 'EU gas storage by year', category: 'fuels', page: 'eua', pageCanvas: 'fuel-gas-years', source: 'GIE AGSI',
+  id: 'gas-storage-years', title: 'EU gas storage by year', category: 'fuels', page: 'eua', source: 'GIE AGSI+',
   desc: 'Aggregate EU gas storage filling level (%): this year and last year against the range and mean of the earlier years since 2019.',
   async draw(cid) {
     const j = await _muGet('cs', 'history/commodities_series.json');

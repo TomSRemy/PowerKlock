@@ -39,6 +39,8 @@
      "utc": ["47 9 * * *"]},
     {"workflow": "fetch_hydro.yml", "why": "hydro reservoirs, published midweek",
      "utc": ["20 9 * * 3,4"]},
+    {"workflow": "fetch_gas_storage.yml", "why": "EU gas storage (GIE AGSI+): after the two evening publications of the previous gas day (18:00 and 19:30 CET), and in the morning for late revisions",
+     "paris": ["17 19 * * *", "47 20 * * *", "13 8 * * *"]},
     {"workflow": "fetch_gb.yml", "why": "Great Britain, every Monday",
      "utc": ["23 6 * * 1"]},
     {"workflow": "fetch_go_auctions.yml", "why": "EEX guarantee-of-origin auctions, Monday",
