@@ -1,18 +1,6 @@
 {
- "updated": "2026-12-05T08:40:56+00:00",
+ "updated": "2026-12-05T11:30:00+00:00",
  "outlets": [
-  {
-   "outlet": "euro petrole",
-   "site": "euro-petrole.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "FOREX.com",
-   "site": "forex.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
   {
    "outlet": "i24NEWS",
    "site": "i24news.tv",
@@ -20,8 +8,14 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Le Populaire du Centre",
-   "site": "lepopulaire.fr",
+   "outlet": "Le Bien Public",
+   "site": "bienpublic.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Le Revenu",
+   "site": "lerevenu.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -46,6 +40,18 @@
   {
    "outlet": "TotalEnergies.com",
    "site": "totalenergies.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "TSA - Tout Sur l'Algérie",
+   "site": "tsa-algerie.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "وكالة سبأ",
+   "site": "saba.ye",
    "n": 1,
    "first_seen": "2026-12-05"
   }
