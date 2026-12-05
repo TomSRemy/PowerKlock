@@ -134,24 +134,66 @@ if (window.PKW) {
       return { sub: `${rows.length} periods since ${first.slice(0, 4)} · last: ${last.tech} ${last.ao} ${last.period}, ${last.price.toFixed(2)} €/MWh (${last.result})` };
     },
   });
+  // every tender of the CRE file (data/cre_tenders.json › tech): English label, technology group, M0 to compare with
+  // (null: no market reference — self-consumption is a premium on self-consumed power, not a full price)
+  const AO_TECH = {
+    'Photovoltaïque sol': ['Solar, ground', 'solar', 'solar'], 'Photovoltaïque bâtiment': ['Solar, rooftop', 'solar', 'solar'],
+    'Petit Photovoltaïque bâtiment': ['Solar, small rooftop', 'solar', 'solar'], 'Solaire innovant': ['Innovative solar (CRE4)', 'solar', 'solar'],
+    'Innovant': ['Innovative solar (PPE2)', 'solar', 'solar'], 'Fessenheim': ['Solar, Fessenheim area', 'solar', 'solar'],
+    'Éolien terrestre': ['Onshore wind', 'wind', 'wind'], 'Neutre': ['Technology-neutral', 'neutral', 'solar'], 'Photovoltaïque/éolien': ['Solar or wind (2018)', 'neutral', 'solar'],
+    'Hydroélectricité 1': ['Hydro 1', 'hydro', null], 'Hydroélectricité 2': ['Hydro 2', 'hydro', null], 'Biomasse': ['Biomass', 'biomass', null],
+    'Autoconsommation 1': ['Self-consumption 1', 'self', null], 'Autoconsommation 2': ['Self-consumption 2', 'self', null], 'Autoconsommation ZNI': ['Self-consumption, island grids', 'self', null],
+    'ZNI': ['Island grids (PPE)', 'zni', null], 'ZNI 1': ['Island grids 1', 'zni', null], 'ZNI 2': ['Island grids 2', 'zni', null], 'Photovoltaïque ZNI avec stockage': ['Solar with storage, island grids', 'zni', null],
+  };
+  const AO_GROUP = [['solar', 'Solar'], ['wind', 'Onshore wind'], ['neutral', 'Technology-neutral'], ['hydro', 'Hydro'], ['biomass', 'Biomass'], ['self', 'Self-consumption'], ['zni', 'Island grids']];
+  const _aoTech = k => AO_TECH[k] || [k, 'other', null];
   PKW.register({
     id: 'cre-tenders-table', kind: 'html', title: 'CRE tenders · latest results', category: 'renewables', page: 'renewables', source: 'CRE open data', size: { w: 12, h: 5 },
-    desc: 'Latest period of each CRE renewable tender: date, volume offered and kept, average price kept, and its gap to the M0 of the 12 months before (negative: the market paid more than the tender price, the contract pays back).',
+    desc: 'Latest period of each CRE renewable tender: date, volume offered and kept, average price kept, and its gap to the M0 of the 12 months before (negative: the market paid more than the tender price, the contract pays back). The full history of every period since 2016 opens below, sortable and filtered by technology.',
     async html(host) {
       const [ao, j] = await Promise.all([_aoLoad(), _m0Load()]);
       if (!ao) { host.innerHTML = '<div class="fuel-note">Tender results not available.</div>'; return; }
-      const f = v => v == null ? '–' : v.toFixed(2);
-      // every tender with a result in the last three years, newest result first (note 111), not only the four of the chart
-      const AO_EXTRA = { 'Petit Photovoltaïque bâtiment': ['Solar, small rooftop', 'solar'], 'Innovant': ['Innovative solar', 'solar'], 'Autoconsommation 2': ['Self-consumption', null]   /* a premium on self-consumed power, not a full price: no M0 comparison */, 'ZNI': ['Non-interconnected zones', null] };
-      const since = new Date(Date.now() - 3 * 365.25 * 864e5).toISOString().slice(0, 10), fresh = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
-      const techs = [...new Set(ao.rows.filter(r => r.result && r.result >= since).map(r => r.tech))];
-      const rows = techs.map(k => { const def = M0_AO.find(x => x[0] === k), lab = def ? def[1] : (AO_EXTRA[k] || [k])[0], t = def ? def[3] : (AO_EXTRA[k] || [])[1] || null;
-        const rs = ao.rows.filter(r => r.tech === k && r.result).sort((a, b) => a.result < b.result ? -1 : 1); return rs.length ? [lab, t, rs[rs.length - 1], rs[rs.length - 2]] : null; })
-        .filter(Boolean).sort((a, b) => a[2].result < b[2].result ? 1 : -1);
+      const f = v => v == null ? '–' : v.toFixed(2), sg = v => v == null ? '–' : (v > 0 ? '+' : '') + f(v), cls = v => v > 0 ? 'mu-up' : v < 0 ? 'mu-dn' : '';
+      const fresh = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
+      const all = ao.rows.filter(r => r.result).sort((a, b) => a.result < b.result ? -1 : a.result > b.result ? 1 : 0);
+      // each period with its technology, the price of the period before in the same tender and the M0 of the 12 months before
+      const prev = {};
+      const H = all.map(r => { const [lab, grp, t] = _aoTech(r.tech), p = prev[r.tech]; prev[r.tech] = r;
+        const m0 = j && t ? _m0Trail(j.official[t], r.result.slice(0, 7)) : null;
+        return { r, lab, grp, m0, gap: m0 != null && r.price != null ? r.price - m0 : null, dp: p && r.price != null && p.price != null ? r.price - p.price : null }; });
+      // the latest result of each technology, newest first (note 191)
+      const last = Object.values(H.reduce((o, h) => (o[h.r.tech] = h, o), {})).sort((a, b) => a.r.result < b.r.result ? 1 : -1);
+      const mw = r => `${r.kept_mw != null ? Math.round(r.kept_mw) : '–'} / ${r.offered_mw != null ? Math.round(r.offered_mw) : '–'}`;
+      const round = r => `${r.ao || ''}${r.ao && r.period ? ' ' : ''}${r.period || ''}` || '–';
+      const first = all.length ? all.reduce((a, r) => r.deposit && r.deposit < a ? r.deposit : a, all[0].result).slice(0, 4) : '';
       host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Tender</th><th style="text-align:left">Period</th><th>Result</th><th>MW kept / offered</th><th>Price kept</th><th>vs previous</th><th>M0, 12 months</th><th>Price − M0</th></tr></thead><tbody>` +
-        rows.map(([lab, t, r, p]) => { const m0 = j && t ? _m0Trail(j.official[t], r.result.slice(0, 7)) : null, g = m0 != null ? r.price - m0 : null, dp = p ? r.price - p.price : null;
-          return `<tr><td style="text-align:left">${lab}${r.result >= fresh ? ' <span class="mu-new">NEW</span>' : ''}</td><td style="text-align:left">${r.ao} ${r.period}</td><td>${r.result}</td><td>${r.kept_mw != null ? Math.round(r.kept_mw) : '–'} / ${r.offered_mw != null ? Math.round(r.offered_mw) : '–'}</td><td><b>${f(r.price)}</b></td><td class="${dp > 0 ? 'mu-up' : dp < 0 ? 'mu-dn' : ''}">${dp == null ? '–' : (dp > 0 ? '+' : '') + f(dp)}</td><td>${f(m0)}</td><td class="${g > 0 ? 'mu-up' : g < 0 ? 'mu-dn' : ''}">${g == null ? '–' : (g > 0 ? '+' : '') + f(g)}</td></tr>`; }).join('') +
-        `</tbody></table></div><div class="fuel-note">€/MWh. Price kept: average of the projects the CRE proposes to keep. Price − M0 below zero: over the last 12 months the market paid that technology more than the tender price, so the contract would pay back. Source: CRE open data, updated at each result.</div>`;
+        last.map(h => `<tr><td style="text-align:left">${h.lab}${h.r.result >= fresh ? ' <span class="mu-new">NEW</span>' : ''}</td><td style="text-align:left">${round(h.r)}</td><td>${h.r.result}</td><td>${mw(h.r)}</td><td><b>${f(h.r.price)}</b></td><td class="${cls(h.dp)}">${sg(h.dp)}</td><td>${f(h.m0)}</td><td class="${cls(h.gap)}">${sg(h.gap)}</td></tr>`).join('') +
+        `</tbody></table></div>` +
+        `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px"><button type="button" class="pk-gf-btn m0-ao-more" aria-expanded="false">Show the full history</button><span class="fuel-note" style="margin:0">${all.length} periods since ${first}</span></div>` +
+        `<div class="m0-ao-hist" hidden><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0"><span class="fuel-toolbar-lbl">Technology</span><select class="country-select m0-ao-grp" aria-label="Technology"><option value="">All technologies</option>` +
+        AO_GROUP.filter(([g]) => H.some(h => h.grp === g)).map(([g, l]) => `<option value="${g}">${l}</option>`).join('') + `</select><span class="fuel-note m0-ao-n" style="margin:0"></span></div>` +
+        `<div style="overflow-x:auto"><table class="fuel-table m0-ao-htab"><thead><tr></tr></thead><tbody></tbody></table></div></div>` +
+        `<div class="fuel-note">€/MWh. Price kept: average of the projects the CRE proposes to keep. vs previous: gap to the period before in the same tender. Price − M0 below zero: over the 12 months before the result the market paid that technology more than the tender price, so the contract would pay back (solar M0 for solar and technology-neutral tenders, wind M0 for wind; none for hydro, biomass, island grids and self-consumption, whose price is a premium). Source: CRE open data, updated at each result.</div>`;
+      // full history: click a column title to sort (again to reverse), filter by technology
+      const COLS = [['result', 'Result', h => h.r.result, 1], ['lab', 'Tender', h => h.lab, 0], ['round', 'Period', h => round(h.r), 0], ['deposit', 'Deposit', h => h.r.deposit || '', 1],
+        ['n', 'Projects', h => h.r.kept_n, 1], ['mw', 'MW kept / offered', h => h.r.kept_mw, 1], ['price', 'Price kept', h => h.r.price, 1], ['dp', 'vs previous', h => h.dp, 1],
+        ['m0', 'M0, 12 months', h => h.m0, 1], ['gap', 'Price − M0', h => h.gap, 1], ['years', 'Years', h => h.r.years, 1]];
+      let key = 'result', dir = -1;
+      const tab = host.querySelector('.m0-ao-htab'), sel = host.querySelector('.m0-ao-grp'), nEl = host.querySelector('.m0-ao-n');
+      const draw = () => {
+        const c = COLS.find(x => x[0] === key), g = sel.value;
+        const rows = H.filter(h => !g || h.grp === g).sort((a, b) => { const x = c[2](a), y = c[2](b);
+          if (x == null || x === '') return y == null || y === '' ? 0 : 1; if (y == null || y === '') return -1;   // blanks last, whatever the order
+          return (x < y ? -1 : x > y ? 1 : 0) * dir || (a.r.result < b.r.result ? 1 : -1); });
+        tab.tHead.rows[0].innerHTML = COLS.map(([k, t, , num]) => `<th style="text-align:${num ? 'right' : 'left'}" aria-sort="${k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-k="${k}" title="Sort" style="all:unset;cursor:pointer">${t}</button>${k === key ? (dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+        tab.tBodies[0].innerHTML = rows.map(h => `<tr><td>${h.r.result}</td><td class="l">${h.lab}</td><td class="l">${round(h.r)}</td><td>${h.r.deposit || '–'}</td><td>${h.r.kept_n != null ? Math.round(h.r.kept_n) : '–'}</td><td>${mw(h.r)}</td><td><b>${f(h.r.price)}</b></td><td class="${cls(h.dp)}">${sg(h.dp)}</td><td>${f(h.m0)}</td><td class="${cls(h.gap)}">${sg(h.gap)}</td><td>${h.r.years != null ? Math.round(h.r.years) : '–'}</td></tr>`).join('');
+        nEl.textContent = `${rows.length} periods`;
+      };
+      tab.tHead.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; const k = b.dataset.k; if (k === key) dir = -dir; else { key = k; dir = COLS.find(x => x[0] === k)[3] ? -1 : 1; } draw(); });
+      sel.addEventListener('change', draw);
+      const more = host.querySelector('.m0-ao-more'), box = host.querySelector('.m0-ao-hist');
+      more.addEventListener('click', () => { const open = box.hidden; box.hidden = !open; more.setAttribute('aria-expanded', String(open)); more.classList.toggle('active', open);
+        more.textContent = open ? 'Hide the full history' : 'Show the full history'; if (open) draw(); });
     },
   });
 }

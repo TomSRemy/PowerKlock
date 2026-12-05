@@ -3742,6 +3742,11 @@ html body .pm-o-l, html body .pkf-t-l, html body .mrn2-tc { white-space: normal;
 
 /* a CRE tender result of the last 45 days (note 111) */
 .mu-new { font: 600 10px 'JetBrains Mono', monospace; letter-spacing: .06em; color: #F4B740; border: 1px solid rgba(244,183,64,.5); border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 1px; }
+/* full history of the CRE tenders (note 191): tender names and column titles wrap so the table fits the card */
+.m0-ao-htab th { white-space: normal; vertical-align: bottom; }
+.m0-ao-htab td, .m0-ao-htab th { padding-left: 7px; padding-right: 7px; }
+.m0-ao-htab td.l { white-space: normal; min-width: 12ch; }
+.m0-ao-htab th button:focus-visible { outline: 1px solid var(--accent); }
 
 /* ── Night audit, 1 Nov. 2026 (AUDIT_POWERKLOCK.md, part A) ── */
 /* a flat key figure keeps its grey left border; its name stays readable (#4A6280 read 2.5:1 on the card) */
