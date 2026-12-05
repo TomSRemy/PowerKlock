@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T02:40:55+00:00",
+ "updated": "2026-12-05T04:29:46+00:00",
  "outlets": [
   {
    "outlet": "A News",
@@ -12,12 +12,6 @@
    "site": "agra.fr",
    "n": 1,
    "first_seen": "2026-12-04"
-  },
-  {
-   "outlet": "Ahraminfo",
-   "site": "french.ahram.org.eg",
-   "n": 1,
-   "first_seen": "2026-12-05"
   },
   {
    "outlet": "Asian Power",
@@ -98,6 +92,12 @@
    "first_seen": "2026-12-04"
   },
   {
+   "outlet": "Engineerine",
+   "site": "engineerine.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "EU Today",
    "site": "eutoday.net",
    "n": 1,
@@ -146,12 +146,6 @@
    "first_seen": "2026-12-04"
   },
   {
-   "outlet": "Medialot",
-   "site": "medialot.fr",
-   "n": 1,
-   "first_seen": "2026-12-04"
-  },
-  {
    "outlet": "METissue",
    "site": "metissue.com",
    "n": 1,
@@ -186,6 +180,12 @@
    "site": "quechoisir.org",
    "n": 1,
    "first_seen": "2026-12-04"
+  },
+  {
+   "outlet": "Renew Economy",
+   "site": "reneweconomy.com.au",
+   "n": 1,
+   "first_seen": "2026-12-05"
   },
   {
    "outlet": "technplay.com",
