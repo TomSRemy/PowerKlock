@@ -953,7 +953,7 @@
  },
  "239": {
   "status": "done",
-  "reply": "Fait (bêta) : la carte newsletter de l'accueil s'appelle « Around the Klock ». Le graphique Système est plus haut, avec une légende courte (nucléaire, hydraulique, éolien, solaire, gaz, consommation), l'axe en GW et des libellés plus grands."
+  "reply": "Fait (bêta) : les deux blocs ont échangé leur place sur l'accueil : « Around the Klock » (actualités) est à côté d'Analyse, « 7 O'Klock » (newsletter, son nom inchangé) en dessous, à côté des prochaines échéances. Le graphique Système est plus haut, avec une légende courte, l'axe en GW et des libellés plus grands."
  },
  "240": {
   "status": "done",
@@ -961,7 +961,7 @@
  },
  "241": {
   "status": "done",
-  "reply": "Fait (bêta) : la phrase du point du matin est plus petite et suit la largeur de l'écran (19 à 24 px, juste au-dessus des titres de page). Pour le reste du site : relevé des tailles fait, une échelle unique vous est proposée avant tout changement."
+  "reply": "Fait (bêta) : une échelle unique de 7 tailles qui suivent la largeur de l'écran, sur toute la nouvelle version : titres de page et phrase d'accueil 20 à 24 px, chiffres clés 18 à 24, titres de section 16 à 19, titres de carte 13 à 14, texte 13,5 à 15, texte secondaire 12 à 13, sources, axes et légendes des graphiques 11 px."
  },
  "242": {
   "status": "done",

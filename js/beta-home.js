@@ -158,16 +158,17 @@
  <div class="pkh-s7">${card('ana', 'markets/drivers', T('Analyse', 'Analysis'), T('Ce qui fait le prix, bilan, comparateur', 'What drives the price, review, comparator'),
    null, '', T('Ce qui a fait bouger le spot et les échéances cette semaine, facteur par facteur', 'What moved the spot and the maturities this week, factor by factor'),
    'drivers-sankey', {}, T('Fondamentaux → échéances', 'Fundamentals → maturities'), 'pkh-ana')}</div>
- <div class="pkh-s5"><div class="pkh-rub pkh-nl" style="--c:var(--accent)"><div class="rn pkh-nl-n" translate="no">Around the <span style="color:var(--accent)">Klock</span></div>
+ <div class="pkh-s5"><div class="pkh-box pkh-news">${link('intel/news', '<span translate="no">Around the <span style="color:var(--accent)">Klock</span></span>', 'pkh-atk-n')}
+  <div class="rd" style="margin:2px 0 10px">${T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe')}</div>
+  ${top.map(t => `<a class="pkh-hl" href="${esc(t.link)}" target="_blank" rel="noopener"><span class="hs">${esc(t.source)}</span>${esc(t.title)}</a>`).join('')}</div></div>
+</div>
+<!-- (owner, note 239) the news « Around the Klock » sits next to Analysis, the newsletter « 7 O’Klock » below -->
+<div class="pkh-atk">
+ <div class="pkh-rub pkh-nl" style="--c:var(--accent)"><div class="rn pkh-nl-n" translate="no">7 O’Klock</div>
   <div class="rd" style="font-size:13px;margin-top:4px">${T('Le point du matin par e-mail, du lundi au vendredi à 7 h. PowerBrunch, l’analyse de la semaine, le lundi.', 'The morning point by e-mail, Monday to Friday at 7. PowerBrunch, the week’s analysis, on Monday.')}</div>
   <div class="kl" style="margin-top:14px">${T('Les dernières éditions', 'The latest editions')}</div>
   ${eds.map(d => `<div class="pkh-ed"><b>${esc(wd(d))}</b><span>${esc(((hist.days[d].brief || '').split(/(?<=\.)\s/)[0] || '').slice(0, 130))}</span></div>`).join('')}
-  <button type="button" class="pkh-sub" data-pkh-sub>${T('S’abonner', 'Subscribe')}</button></div></div>
-</div>
-<div class="pkh-atk">
- <div class="pkh-box">${link('intel/news', '<span translate="no">Around the <span style="color:var(--accent)">Klock</span></span>', 'pkh-atk-n')}
-  <div class="rd" style="margin:2px 0 10px">${T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe')}</div>
-  ${top.map(t => `<a class="pkh-hl" href="${esc(t.link)}" target="_blank" rel="noopener"><span class="hs">${esc(t.source)}</span>${esc(t.title)}</a>`).join('')}</div>
+  <button type="button" class="pkh-sub" data-pkh-sub>${T('S’abonner', 'Subscribe')}</button></div>
  <div class="pkh-box"><div class="kl">${T('Prochaines échéances', 'Coming dates')}</div>
   ${ag.map(a => `<div class="pkh-dl"><b>${dm(a.date)}</b><span>${esc((a.title || [])[EN ? 1 : 0])}<i>${T('agenda', 'agenda')} · ${esc(((a.text || [])[EN ? 1 : 0] || '').slice(0, 110))}</i></span></div>`).join('')}
   ${cons.map(x => `<a class="pkh-dl" href="${esc(x.link)}" target="_blank" rel="noopener"><b>${dm(x.deadline)}</b><span>${esc(x.title.slice(0, 100))}${x.title.length > 100 ? '…' : ''}<i>${T('consultation', 'consultation')} · ${esc(x.source)}</i></span></a>`).join('')}
@@ -179,6 +180,7 @@
   }
 
   // the site's own charts, by the dashboard widgets (js/widgets.js), compact: small legend, few ticks
+  const CAP = () => (window.PKBeta && PKBeta.fsCaption && PKBeta.fsCaption()) || 11;   // axes and legends: the type scale's caption size
   async function drawWidgets() {
     if (!window.PKW) return;
     for (const cv of document.querySelectorAll('#pkh canvas[data-wid]')) {
@@ -194,7 +196,7 @@
         const ch = window.Chart && Chart.getChart(cv);
         if (ch) {
           const o = ch.options;
-          if (o.plugins && o.plugins.legend) o.plugins.legend.labels = Object.assign({}, o.plugins.legend.labels, { font: { size: 10 }, boxWidth: 10, boxHeight: 2, padding: 8 });
+          if (o.plugins && o.plugins.legend) o.plugins.legend.labels = Object.assign({}, o.plugins.legend.labels, { font: { size: CAP() }, boxWidth: 10, boxHeight: 2, padding: 8 });
           Object.values(o.scales || {}).forEach(s => { s.ticks = Object.assign({}, s.ticks, { maxTicksLimit: 5, autoSkip: true, maxRotation: 0 }); if (s.title) s.title.display = false; });
           // a long legend would crush the chart: the caption under it names the series, the page shows them all
           if (o.plugins && o.plugins.legend && ch.data.datasets.length > 7) o.plugins.legend.display = false;
@@ -208,10 +210,10 @@
             o.plugins.legend.display = true;
             // set one by one: copying Chart.js option objects wholesale breaks its resolver on wide screens
             const lb = o.plugins.legend.labels;
-            lb.font = { size: 11 }; lb.boxWidth = 10; lb.boxHeight = 8; lb.padding = 7; lb.filter = it => MAIN.has(en(it && it.text));
+            lb.font = { size: CAP() }; lb.boxWidth = 10; lb.boxHeight = 8; lb.padding = 7; lb.filter = it => MAIN.has(en(it && it.text));
             const y = o.scales && o.scales.y;
-            if (y) { y.ticks.font = { size: 11 }; y.ticks.callback = v => v + ' GW'; }
-            if (o.scales && o.scales.x) o.scales.x.ticks.font = { size: 11 };
+            if (y) { y.ticks.font = { size: CAP() }; y.ticks.callback = v => v + ' GW'; }
+            if (o.scales && o.scales.x) o.scales.x.ticks.font = { size: CAP() };
           }
           ch.data.datasets.forEach(d => { if ((d.type || ch.config.type) === 'line') { d.pointRadius = 0; d.pointHoverRadius = 3; } });
           // dates on the x axis as dd/mm, so five of them fit in a card

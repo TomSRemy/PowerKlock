@@ -257,8 +257,8 @@ html.pkb-veille #page-regulation > .pr-tabs-sticky, html.pkb-veille .pkb-head, h
 .pkh-hero { margin: 0 -32px; padding: 0 32px; border-bottom: 1px solid var(--border); background: radial-gradient(1200px 420px at 15% -10%, var(--accent-dim-strong, rgba(20,211,169,.16)), transparent 60%); }
 .pkh-hg { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; padding: 32px 0 30px; align-items: stretch; }
 .pkh-hg > *, .pkh-og > *, .pkh-bento > div, .pkh-chips > * { min-width: 0; }
-/* the morning sentence (owner, note 241: « texte trop gros »): a headline a step above the page titles (22 px), fluid with the screen */
-.pkh-h1 { font: 600 clamp(19px, 0.6vw + 16px, 24px)/1.3 'Outfit', sans-serif; margin: 12px 0 0; letter-spacing: -.005em; color: var(--text); text-wrap: pretty; }
+/* the morning sentence (owner, note 241: « texte trop gros »): the page-title level of the type scale below */
+.pkh-h1 { font: 600 var(--pk-fs-page)/1.3 'Outfit', sans-serif; margin: 12px 0 0; letter-spacing: -.005em; color: var(--text); text-wrap: pretty; }
 .pkh-lead { margin: 14px 0 0; color: var(--text2); font-size: 16px; line-height: 1.65; }
 .pkh-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
 @media (min-width: 1600px) { .pkh-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -298,7 +298,7 @@ a.pkh-rub:hover { border-color: var(--c); }
 .pkh-fr { color: var(--text2); }
 .pkh-rub .rc-w { position: relative; height: 220px; margin-top: auto; border-radius: 6px; border: 1px solid var(--border); background: var(--bg2); padding: 6px; box-sizing: border-box; }
 .pkh-big .rc-w, .pkh-sys .rc-w { height: 260px; } .pkh-ana .rc-w { height: 280px; }
-.pkh-nl-n { font: 700 24px 'Source Serif 4', Georgia, serif !important; }
+.pkh-nl-n { font-weight: 700; }
 .pkh-rub .rc-w canvas { width: 100% !important; height: 100% !important; }
 .pkh-rub .rc-w.pkh-html { height: auto; min-height: 220px; overflow: hidden; }
 .pkh-rub .rc { font: 10.5px 'JetBrains Mono', monospace; color: var(--text3); margin-top: 7px; }
@@ -688,6 +688,7 @@ html.pk-beta #api-png img { max-height: 100%; object-fit: contain; }
 }
 @media (max-width: 480px) and (prefers-reduced-motion: reduce) {
   .pkm-r1, .pkm-page, .pkm-filt, .pkm-r2, .pkm-v > svg { transition: none; }
+}
 /* Day-ahead › Quotidien « J et J+1 » (js/beta-da48.js, owner 4 Dec. 2026): J | J+1 cards, the 48 h chart next to the
    compared zones' J / J+1 table, the « J+1 published » chip in place of the « Tomorrow » button */
 html.pk-beta #btn-tomorrow-hdr { display: none !important; }
@@ -758,3 +759,33 @@ html.pk-beta {
 }
 html.pk-beta .pk-beta-btn.on { background: rgba(255, 253, 130, .1); }
 html.pk-beta .pk-beta-note { border-color: rgba(255, 253, 130, .35); border-left-color: var(--accent); background: rgba(255, 253, 130, .05); }
+
+/* ── Type scale of the new version (owner, note 241, validated 5 Dec. 2026): seven levels, one source ──
+   Sizes follow the screen width between a phone (390 px) and a laptop (1280 px). Only the beta reads them;
+   the charts take --pk-fs-caption for their axes and legends (js/beta.js). */
+html.pk-beta {
+  --pk-fs-page: clamp(20px, .5vw + 18px, 24px);      /* page title, the home's morning sentence */
+  --pk-fs-kpi: clamp(18px, .7vw + 15.5px, 24px);     /* key figures */
+  --pk-fs-section: clamp(16px, .4vw + 14.5px, 19px); /* section titles */
+  --pk-fs-card: clamp(13px, .2vw + 12.2px, 14px);    /* card and chart titles */
+  --pk-fs-body: clamp(13.5px, .25vw + 12.5px, 15px); /* running text */
+  --pk-fs-small: clamp(12px, .1vw + 11.6px, 13px);   /* secondary text, card subtitles */
+  --pk-fs-caption: 11px;                             /* sources, axes, legends, notes */
+}
+html.pk-beta .pkb-head-t, html.pk-beta .pkh-h1, html.pk-beta #mrn-date, html.pk-beta .pkb-sm-top h1 { font-size: var(--pk-fs-page) !important; line-height: 1.25; }
+html.pk-beta .kpi-card .kpi-value, html.pk-beta .kpi-value, html.pk-beta .pr-home-kpi-value, html.pk-beta .ma-kpi-val, html.pk-beta .bl-kv, html.pk-beta .mrn2-tv,
+html.pk-beta .pkb-oc-p b, html.pk-beta .pkh-st .kv, html.pk-beta .pkh-rub .rv .kv, html.pk-beta .pkh-oc b { font-size: var(--pk-fs-kpi) !important; }
+html.pk-beta .hist-section-strong .hist-section-title, html.pk-beta .hist-section-title, html.pk-beta .pkb-os-h h2, html.pk-beta .pkh-oh b,
+html.pk-beta .pkh-rub .rn, html.pk-beta .pkh-atk-n { font-size: var(--pk-fs-section) !important; }
+html.pk-beta .table-title, html.pk-beta .pr-overview-card-title, html.pk-beta .pkb-sm-name { font-size: var(--pk-fs-card) !important; }
+html.pk-beta main, html.pk-beta .pkb-head-d, html.pk-beta .pkh-lead, html.pk-beta .pkh-ctx p, html.pk-beta .mrn-promise, html.pk-beta p.meth-p, html.pk-beta .pkh-hl,
+html.pk-beta .pkh-dl span, html.pk-beta .pkh-ed { font-size: var(--pk-fs-body); }
+html.pk-beta .fuel-card-sub, html.pk-beta .pk-hs-meta, html.pk-beta .pr-overview-card-desc, html.pk-beta .pkh-rub .rd, html.pk-beta .pkh-oh span,
+html.pk-beta .pkh-rub .rl, html.pk-beta .pkh-dl i, html.pk-beta .kpi-unit, html.pk-beta .pkb-oc-p u { font-size: var(--pk-fs-small) !important; }
+html.pk-beta .source-badge, html.pk-beta .fuel-note, html.pk-beta .kpi-label, html.pk-beta .kpi-meta, html.pk-beta .kpi-chg, html.pk-beta .pkh-rub .rc,
+html.pk-beta .pkh .kl, html.pk-beta .pkh-st .s, html.pk-beta .pkh-oc i, html.pk-beta .pkb-oc-p i { font-size: var(--pk-fs-caption) !important; }
+/* long titles wrap, never cut */
+html.pk-beta .table-title, html.pk-beta .pkb-head-t, html.pk-beta .pr-overview-card-title, html.pk-beta .pkh-rub .rn { overflow-wrap: anywhere; }
+/* the news « Around the Klock » next to Analysis (owner, note 239): as tall as its neighbour */
+html.pk-beta .pkh-bento > .pkh-s5 { display: flex; flex-direction: column; }
+html.pk-beta .pkh-news { flex: 1; }

@@ -53,6 +53,30 @@
   }
 
   const $ = id => document.getElementById(id);
+
+  // ── Charts follow the type scale (owner, note 241): axes, axis titles and legends at the caption size of
+  // css/beta.css (--pk-fs-caption, 11 px), whatever size each chart asked for. The config is set before the chart is
+  // built, so every chart of the site gets it; a font given as a function is left to the chart ──
+  PKBeta.fsCaption = () => { try { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pk-fs-caption')) || 11; } catch (_) { return 11; } };
+  (function chartType() {
+    const Base = window.Chart; if (!Base || Base._pkBetaType) return;
+    const fix = f => (typeof f === 'function' ? f : Object.assign({}, f || {}, { size: PKBeta.fsCaption() }));
+    const prep = cfg => {
+      const o = cfg && cfg.options; if (!o || typeof o !== 'object') return;
+      Object.values(o.scales || {}).forEach(s => {
+        if (!s || typeof s !== 'object') return;
+        s.ticks = s.ticks || {}; s.ticks.font = fix(s.ticks.font);
+        if (s.title) s.title.font = fix(s.title.font);
+        if (s.pointLabels) s.pointLabels.font = fix(s.pointLabels.font);
+      });
+      const lg = o.plugins && o.plugins.legend;
+      if (lg && typeof lg === 'object') { lg.labels = lg.labels || {}; lg.labels.font = fix(lg.labels.font); }
+    };
+    const Typed = class extends Base { constructor(item, cfg) { try { prep(cfg); } catch (e) { console.warn('beta chart type', e); } super(item, cfg); } };
+    Typed._pkBetaType = true;
+    window.Chart = Typed;
+    try { Base.defaults.font.size = PKBeta.fsCaption(); } catch (_) {}
+  })();
   const crumbBar = parts => {
     const bar = document.createElement('div');
     bar.className = 'pr-tabs-sticky pk-beta-bar';
