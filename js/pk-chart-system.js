@@ -57,6 +57,19 @@
     tenor: ['#C6E3FB', '#93C6F4', '#62A6E8', '#3F86D2', '#2D68B0'],   // M+1 … Y+3 (ordinal, validated)
   };
 
+  // Beta palette: the logo's yellow is the accent and the first zone (FR); NL takes the mint FR leaves.
+  // The "now" marker turns light grey, text is softened, solar moves to a deeper gold. Off beta: unchanged.
+  var _pkBeta = false;
+  try { _pkBeta = localStorage.getItem('pk-beta') === '1'; } catch (e) { /* storage blocked */ }
+  var _pkBq = /[?&]beta=([01])/.exec(location.search); if (_pkBq) _pkBeta = _pkBq[1] === '1';
+  if (_pkBeta) {
+    PK_PAL.ink.text = '#DCE4EE';
+    PK_PAL.now = '#B8C9D9';
+    PK_PAL.fuel.solar = '#F5A524';
+    PK_PAL.zone.FR = '#FFFD82'; PK_PAL.zone.NL = '#14D3A9';
+    PK_PAL.series[0] = '#FFFD82'; PK_PAL.series[4] = '#14D3A9';
+  }
+
   // FR + EN labels → fuel key. Order matters (offshore before wind, pumped before hydro).
   var FUEL_RX = [
     ['windOff', /(é|e)olien (en )?mer|offshore|wind off/i],

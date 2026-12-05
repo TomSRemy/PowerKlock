@@ -34,6 +34,11 @@ var SERIES_POOL = [
   '#7DD3FC',  // 7. Sky (GB)
   '#8BC34A',  // 8. Green (CH)
 ];  // order validated on #0f1419: worst adjacent CVD ΔE 10.6, normal 21.9 (sitepass/a3/out/palette_validation.txt)
+// Beta palette: FR takes the logo's yellow, NL takes the mint (see js/pk-chart-system.js).
+var PK_BETA_PAL = false;
+try { PK_BETA_PAL = localStorage.getItem('pk-beta') === '1'; } catch (e) { /* storage blocked */ }
+(function () { var q = /[?&]beta=([01])/.exec(location.search); if (q) PK_BETA_PAL = q[1] === '1'; })();
+if (PK_BETA_PAL) { SERIES_POOL[0] = '#FFFD82'; SERIES_POOL[4] = '#14D3A9'; }
 var SERIES_NEUTRAL = '#7A93AB';
 var SERIES_MAX_DISTINCT = 8;
 
@@ -151,7 +156,7 @@ function nowLineAnnotation(opts) {
     value: xIdx,
     xMin: xIdx,
     xMax: xIdx,
-    borderColor: 'rgba(255, 253, 130, 0.7)',
+    borderColor: PK_BETA_PAL ? 'rgba(184, 201, 217, 0.7)' : 'rgba(255, 253, 130, 0.7)',
     borderWidth: 1.2,
     borderDash: [3, 3],
     label: {
@@ -161,7 +166,7 @@ function nowLineAnnotation(opts) {
       position: 'start',
       yAdjust: 8,
       color: '#0A1218',
-      backgroundColor: '#FFFD82',
+      backgroundColor: PK_BETA_PAL ? '#B8C9D9' : '#FFFD82',
       borderRadius: 2,
       font: { size: 9, weight: '700', family: "'IBM Plex Mono', monospace" },
       padding: { top: 1, bottom: 1, left: 5, right: 5 },
