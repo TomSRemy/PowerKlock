@@ -33,6 +33,24 @@
   // Residual mix CO2 factors (g/kWh) quoted from the AIB European Residual Mix
   // results (www.aib-net.org), France and Belgium only; other countries: entered by the user.
   const RM = { FR: { 2022: 124.96, 2023: 40.74, 2024: 23.52, 2025: 17.11 }, BE: { 2022: 144.27, 2023: 167.49, 2024: 131.73, 2025: 171.01 } };
+  // Grid-intensity convention (beta, shared with Système › Intensité carbone, kept in this browser): « rte » = RTE's CO₂
+  // rate (direct emissions of combustion, GHG Protocol Scope 2 location-based); « lca » = the same quarter-hours of French
+  // generation × the life-cycle factors of js/carbon.js (IPCC AR5 medians). Outside the beta: always RTE.
+  const conv = () => { try { return window.PKBeta && PKBeta.on && localStorage.getItem('pk-co2-conv') === 'lca' ? 'lca' : 'rte'; } catch (_) { return 'rte'; } };
+  const convTag = () => conv() === 'lca' ? _c('cycle de vie (GIEC)', 'life cycle (IPCC)') : _c('Scope 2 · RTE', 'Scope 2 · RTE');
+  const LCA_FIELDS = { nuclear: 'B14', windOnshore: 'B19', windOffshore: 'B18', solar: 'B16', hydroRoR: 'B11', hydroLake: 'B12', hydroPS: 'B10', gas: 'B04', coal: 'B05', oil: 'B06', bio: 'B01', batteryDischarge: 'B25' };
+  const lcaCache = new WeakMap();
+  function lcaDay(r) {   // the day's RTE record with co2 replaced by the life-cycle intensity of the same quarter-hours
+    if (!r || !window.CARBON_FACTORS) return r;
+    if (lcaCache.has(r)) return lcaCache.get(r);
+    const n = (r.co2 || r.nuclear || []).length, co2 = new Array(n).fill(null);
+    for (let q = 0; q < n; q++) {
+      let num = 0, tot = 0;
+      for (const k in LCA_FIELDS) { const v = r[k] ? r[k][q] : null; if (v != null && v > 0) { num += v * CARBON_FACTORS[LCA_FIELDS[k]].co2; tot += v; } }
+      co2[q] = tot > 0 ? num / tot : null;
+    }
+    const out = Object.assign({}, r, { co2 }); lcaCache.set(r, out); return out;
+  }
 
   // ── Parsing ───────────────────────────────────────────────────────
   // A row → { y, m, d, hh, mi } in Paris local time (naive), or null.
@@ -167,7 +185,8 @@
     const R = {}, P = {};
     rte.forEach(f => { if (f && f.days) Object.assign(R, f.days); });
     prices.forEach(f => { if (f && f.days) Object.assign(P, f.days); });
-    return days.map(d => ({ d, e: S.cons.slots.get(d), r: R[d] || null, p: P[d] || null }));
+    const lca = conv() === 'lca';
+    return days.map(d => ({ d, e: S.cons.slots.get(d), r: R[d] ? (lca ? lcaDay(R[d]) : R[d]) : null, p: P[d] || null }));
   }
 
   // Load flexibility: each day, move a share of the energy from the most
@@ -313,6 +332,8 @@
     o.pvHint = Math.max(10, Math.round(o.avgKW / 10) * 10);
     o.pvAuto = solar(rows, o.pvHint, +st.pvYield || 1150);
     o.flexAuto = st.flexPct ? o.flex : flex(rows, 10, 'cost');
+    o.flexCO2 = flex(rows, 10, 'co2');   // the same 10 % moved to the least carbon-intensive hours instead (beta: the actions of the result)
+    o.conv = conv();
     try { o.fixed = await fixedPrice(o, st.fixPeriod, o.shp); } catch (e) { console.warn('[carbon] fixed price', e); o.fixed = null; }
     o.acc = accSim(o, rows, st);
     return o;
@@ -455,7 +476,7 @@
     const eL = em(o.emLocation, small), eM = em(o.emMarket, small);
     const K = (n, v, u, sub) => `<div class="cf-k"><span class="cf-k-n">${n}</span><span class="cf-k-v">${v}<small>${u}</small></span><span class="cf-k-s">${sub}</span></div>`;
     big.innerHTML = [
-      K(_c('Émissions (location-based)', 'Emissions (location-based)'), eL[0], eL[1], `${f1(o.ciHourly)} g/kWh${timing == null ? '' : ` · <b class="${timing <= 0 ? 'cf-dn' : 'cf-up'}">${timing > 0 ? '+' : ''}${timing.toFixed(1)} %</b> ${_c('vs moyenne France', 'vs French average')}`}`),
+      K(_c('Émissions (location-based)', 'Emissions (location-based)'), eL[0], eL[1], `${f1(o.ciHourly)} g/kWh (${convTag()})${timing == null ? '' : ` · <b class="${timing <= 0 ? 'cf-dn' : 'cf-up'}">${timing > 0 ? '+' : ''}${timing.toFixed(1)} %</b> ${_c('vs moyenne France', 'vs French average')}`}`),
       K(_c('Émissions (market-based)', 'Emissions (market-based)'), eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor') : esc(o.factorRestSrc)),
       K(_c('Coût de votre profil au spot', 'Your profile on the spot'), Math.abs(o.cost) >= 1000 ? f1(o.cost / 1000) : f0(o.cost), Math.abs(o.cost) >= 1000 ? 'k€' : '€', shape == null ? '' : `<b class="${shape > 0 ? 'cf-up' : 'cf-dn'}">${shape > 0 ? '+' : ''}${shape.toFixed(1)} %</b> ${_c('vs prix base', 'vs baseload')} · ${f2(o.costAvg)} €/MWh`),
       K(_c('Ce que vous pourriez gagner', 'What you could save'), gain == null ? '–' : Math.abs(gain) >= 1000 ? f1(gain / 1000) : f0(gain), gain != null && Math.abs(gain) >= 1000 ? _c('k€/an', 'k€/yr') : _c('€/an', '€/yr'), _c(`en décalant ${S.settings.flexPct || 10} % de chaque jour vers les heures les moins chères`, `moving ${S.settings.flexPct || 10} % of each day to the cheapest hours`)),
@@ -467,7 +488,7 @@
     const yE = o.E / 1000 * yr;
     $('cf-sentence').innerHTML = _c(`Vous consommez <b>${f0(yE)} MWh par an</b>, ${when} : ${shape == null ? '' : shape > 0 ? 'un peu plus cher que le prix base' : 'moins cher que le prix base'}${timing == null ? '' : ', ' + (timing <= 0 ? 'moins carboné que la moyenne française' : 'plus carboné que la moyenne française')}.${pv}`,
       `You use <b>${f0(yE)} MWh a year</b>, ${when}: ${shape == null ? '' : shape > 0 ? 'a little dearer than baseload' : 'cheaper than baseload'}${timing == null ? '' : ', ' + (timing <= 0 ? 'cleaner than the French average' : 'more carbon-intensive than the French average')}.${pv}`);
-    try { localStorage.setItem('pk-cf-last', JSON.stringify({ at: new Date().toISOString().slice(0, 10), meta: S.meta, mwh: yE, ciH: o.ciHourly, timing, emL: o.emLocation, emM: o.emMarket, costAvg: o.costAvg, shape, gain })); } catch (_) {}
+    try { localStorage.setItem('pk-cf-last', JSON.stringify({ at: new Date().toISOString().slice(0, 10), meta: S.meta, mwh: yE, ciH: o.ciHourly, conv: o.conv, timing, emL: o.emLocation, emM: o.emMarket, costAvg: o.costAvg, shape, gain })); } catch (_) {}
   }
   // the client sheet: the summary as one PowerPoint slide (js/export.js)
   async function clientSheet(btn) {
@@ -485,7 +506,7 @@
     $('cf-kpis').innerHTML = [
       _fuelKpi('Consumption', o.E < 100000 ? f2(o.E / 1000) : f1(o.E / 1000), 'MWh', _c(`${o.days.length} jours · moyenne ${f0(o.avgKW)} kW`, `${o.days.length} days · average ${f0(o.avgKW)} kW`)),
       _fuelKpi('Peak power', f0(o.peak.v), 'kW', _c(`talon ${f0(o.baseKW)} kW · facteur de charge ${pc(o.loadFactor)}`, `base ${f0(o.baseKW)} kW · load factor ${pc(o.loadFactor)}`)),
-      _fuelKpi('Location-based', eL[0], eL[1], `${f1(o.ciHourly)} g/kWh · ${_c('moment', 'timing')} ${timing == null ? '–' : (timing > 0 ? '+' : '') + timing.toFixed(1) + ' %'}`, timing == null ? '' : timing <= 0 ? 'up' : 'down'),
+      _fuelKpi('Location-based', eL[0], eL[1], `${f1(o.ciHourly)} g/kWh (${convTag()}) · ${_c('moment', 'timing')} ${timing == null ? '–' : (timing > 0 ? '+' : '') + timing.toFixed(1) + ' %'}`, timing == null ? '' : timing <= 0 ? 'up' : 'down'),
       _fuelKpi('Market-based', eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor') : `${f1(o.emMarket / o.E)} g/kWh`),
       _fuelKpi('Spot cost', f2(o.costAvg), '€/MWh', shape == null ? '' : `${shape > 0 ? '+' : ''}${shape.toFixed(1)} % ${_c('vs base', 'vs baseload')} · ${eur(o.cost)}`, shape == null ? '' : shape > 0 ? 'down' : 'up'),
       _fuelKpi('Renewable coverage', o.coverage ? Math.round(o.coverage * 100) : '0', '%', o.hourly != null ? _c(`heure par heure ${pc(o.hourly)}`, `hour by hour ${pc(o.hourly)}`) : 'GOs + PPA, annual volume', o.coverage >= 0.999 ? 'up' : ''),
@@ -770,7 +791,7 @@
   // ── Reporting ─────────────────────────────────────────────────────
   function renderReport(o) {
     const rows = [
-      ['Location-based · quarter-hourly (RTE éCO2mix)', t(o.emLocation), o.ciHourly, 'Consumption × French grid intensity at the same quarter-hour. The most precise view of the physical impact of your consumption timing.'],
+      [o.conv === 'lca' ? _c('Location-based · au quart d’heure (cycle de vie GIEC)', 'Location-based · quarter-hourly (IPCC life cycle)') : 'Location-based · quarter-hourly (RTE éCO2mix)', t(o.emLocation), o.ciHourly, o.conv === 'lca' ? _c('Consommation × intensité du mix français au même quart d’heure, en cycle de vie (facteurs GIEC AR5 : construction et combustible compris). Pour le GHG Protocol Scope 2, repassez sur « Scope 2 · RTE ».', 'Consumption × intensity of the French mix at the same quarter-hour, life cycle (IPCC AR5 factors: construction and fuel included). For the GHG Protocol Scope 2, switch back to « Scope 2 · RTE ».') : 'Consumption × French grid intensity at the same quarter-hour. The most precise view of the physical impact of your consumption timing.'],
       ['Location-based · period average', t(o.emAnnualMethod), o.ciAnnual, 'Consumption × national consumption-weighted intensity over the same period: the usual location-based figure when hourly data are not used.'],
       ...(o.emAnnualFactor != null ? [['Location-based · your reporting factor', t(o.emAnnualFactor), +S.settings.annualFactor, 'Consumption × the annual factor you entered (e.g. the factor of your carbon accounting database), for consistency with your other reports.']] : []),
       ['Market-based', t(o.emMarket), o.emMarket != null ? o.emMarket / o.E : null, _c(`Garanties d’origine et volume du PPA (${f1(o.covered)} MWh) à 0 g ; le reste (${f1(o.E / 1000 - o.covered)} MWh) ${o.factorRest != null ? 'au ' + esc(o.factorRestSrc) + ' (' + f1(o.factorRest) + ' g/kWh)' : 'demande un facteur de mix résiduel'}.`, `Guarantees of origin and PPA volume (${f1(o.covered)} MWh) at 0 g; the rest (${f1(o.E / 1000 - o.covered)} MWh) ${o.factorRest != null ? 'at the ' + esc(o.factorRestSrc) + ' (' + f1(o.factorRest) + ' g/kWh)' : 'needs a residual mix factor'}.`)],
@@ -827,6 +848,7 @@
     // charts drawn in hidden view tabs get their size when shown
     document.querySelectorAll('#cf-results canvas').forEach(c => { const ch = window.Chart && Chart.getChart(c); if (ch) ch.resize(); });
     sumbar(o);
+    document.dispatchEvent(new CustomEvent('pk-cf-result', { detail: o }));
     steps(3); const see = $('cf-see'); if (see) see.hidden = false;
     // first result: open the Overview (the inputs stay one click away)
     if (!S.shown) { S.shown = true; const t = tabBtn('Overview'); if (t) t.click(); }

@@ -62,11 +62,11 @@
   async function build() {
     if (building) return; building = true;
     const today = parisDay(0), tomorrow = parisDay(1), yesterday = parisDay(-1), ym = today.slice(0, 7), Y = today.slice(0, 4);
-    const [dT, dTm, dY, mon, nl, fm, com, ppa, m0, bess, goCsv, goA, load, hist, negP] = await Promise.all([
+    const [dT, dTm, dY, mon, nl, fm, com, ppa, m0, bess, goCsv, goA, load, hist, negP, ci] = await Promise.all([
       get('data/history/daily/' + today + '.json'), get('data/history/daily/' + tomorrow + '.json'), get('data/history/daily/' + yesterday + '.json'),
       get('data/history/monthly/' + ym + '.json'), get('data/newsletter.json'), get('data/fr_market.json'), get('data/commodities.json'),
       get('data/history/ppa_benchmark.json'), get('data/m0.json'), get('data/history/bess_da.json'), getText('data/go_prices.csv'),
-      get('data/go_auctions.json'), get('data/load.json'), get('data/newsletter_history.json'), get('data/history/neg_profile.json')]);
+      get('data/go_auctions.json'), get('data/load.json'), get('data/newsletter_history.json'), get('data/history/neg_profile.json'), get('data/carbon_insights.json')]);
     const zc = zoneSel(), bz = BZ[zc] || zc;
     const zDay = d => d && d.zones && (d.zones[bz] || null);
     const zt = zDay(dT), zy = zDay(dY), ztm = zDay(dTm);
@@ -100,6 +100,14 @@
     const aucP = t => { const x = auc && auc.by_technology.find(b => b.technology === t); return x ? x.price_eur_mwh : null; };
     const b2 = bess && bess.summary_ltm && bess.summary_ltm['2h'], b4 = bess && bess.summary_ltm && bess.summary_ltm['4h'];
     const yNext = String(+Y + 1), yNext2 = String(+Y + 2);
+    // carbon footprint (owner, note 29): the reader's own last result from Outils › Empreinte carbone (this browser),
+    // else tomorrow's French grid from data/carbon_insights.json (same convention as the two carbon pages)
+    let cfL = null; try { cfL = JSON.parse(lsG('pk-cf-last') || 'null'); } catch (_) { cfL = null; }
+    const ciConv = lsG('pk-co2-conv') === 'lca' ? 'lca' : 'rte', ciT = ci && ci.conv && ci.conv[ciConv] && ci.conv[ciConv].tomorrow;
+    const hh = h => String(h).padStart(2, '0') + 'h';
+    const ciGreen = ciT && ciT.green && ciT.green.length ? hh(ciT.green[0]) + '–' + hh(ciT.green[ciT.green.length - 1] + 1) : null;
+    const cfTile = cfL && cfL.emL != null && cfL.mwh ? pair('tools/carbon', T('Empreinte carbone · votre site', 'Carbon footprint · your site'), T('t CO₂/an', 't CO₂/yr'), num(cfL.ciH * cfL.mwh / 1000, 1), 'g/kWh · ' + (cfL.conv === 'lca' ? T('GIEC', 'IPCC') : 'RTE'), num(cfL.ciH, 1), T('Calculer la vôtre', 'Work out yours'))
+      : ciT ? pair('tools/carbon', T('Empreinte carbone · réseau ', 'Carbon footprint · grid ') + dm(ciT.day), T('g/kWh estimés · ', 'g/kWh est. · ') + (ciConv === 'lca' ? T('GIEC', 'IPCC') : 'RTE'), num(ciT.mean, 1), T('heures vertes', 'green hours'), ciGreen, T('Calculer la vôtre', 'Work out yours')) : '';
 
     // ── sections ──
     const monDays = (mon && mon.zones && mon.zones[bz] || []).filter(x => x.d <= today);
@@ -137,6 +145,7 @@
   ${goMid(yNext) != null ? pair('markets/go', T('GO renouvelables · €/MWh', 'Renewable GOs · €/MWh'), 'Cal ' + yNext, num(goMid(yNext), 2), 'Cal ' + yNext2, num(goMid(yNext2), 2), T('GO prix Europe', 'GO EU prices')) : ''}
   ${auc ? pair('markets/go/auctions', T('Enchère GO France · ', 'French GO auction · ') + monthName(auc.auction_month), T('solaire', 'solar'), num(aucP('Solar'), 2), T('éolien', 'wind'), num(aucP('Wind'), 2), T('Enchères France', 'French auctions')) : ''}
   ${b2 ? pair('markets/bess', T('Batterie · k€/MW/an', 'Battery · k€/MW/yr'), '2 h', num(b2.pf), '4 h', num(b4 && b4.pf), T('Batteries', 'Batteries')) : ''}
+  ${cfTile}
  </div></div>
 </div></div>
 <div class="pkh-bento">
