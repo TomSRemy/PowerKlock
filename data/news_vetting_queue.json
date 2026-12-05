@@ -1,15 +1,9 @@
 {
- "updated": "2026-12-05T14:20:57+00:00",
+ "updated": "2026-12-05T14:41:05+00:00",
  "outlets": [
   {
    "outlet": "2424.mg",
    "site": "2424.mg",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Ahraminfo",
-   "site": "french.ahram.org.eg",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -88,12 +82,6 @@
   {
    "outlet": "TotalEnergies.com",
    "site": "totalenergies.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "TSA - Tout Sur l'Algérie",
-   "site": "tsa-algerie.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
