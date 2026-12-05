@@ -803,3 +803,8 @@ html.pk-beta .table-title, html.pk-beta .pkb-head-t, html.pk-beta .pr-overview-c
 /* the news « Around the Klock » next to Analysis (owner, note 239): as tall as its neighbour */
 html.pk-beta .pkh-bento > .pkh-s5 { display: flex; flex-direction: column; }
 html.pk-beta .pkh-news { flex: 1; }
+/* Renouvelables & PPA › Référence PPA (js/beta-ppa-ref.js): four key figures in one row, two by two on a phone */
+#page-pkb-ppaRef .kpi-strip.ppr-k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 14px; }
+@media (max-width: 760px) { #page-pkb-ppaRef .kpi-strip.ppr-k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#page-pkb-ppaRef .fuel-grid-2 > [hidden] { display: none !important; }
+#page-pkb-ppaRef #ppr-tab td, #page-pkb-ppaRef #ppr-tab th { white-space: nowrap; }

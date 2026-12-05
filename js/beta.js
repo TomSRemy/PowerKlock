@@ -53,6 +53,9 @@
     // the two carbon pages, linked: Outils › Empreinte carbone and Système › Intensité carbone (owner, notes 29 and 44, 5 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-carbon.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-carbon.js'; document.body.appendChild(sc); }
+    // Renouvelables & PPA › Référence PPA (owner, 5 Dec. 2026, mockup « Référence PPA v2 »)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ppa-ref.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa-ref.js'; document.body.appendChild(sc); }
   }
   // Système › Régions enriched (region and month in the bar), Compare countries linked to it, GO prices by region
   // (owner, 5 Dec. 2026, notes 72 and 187)
