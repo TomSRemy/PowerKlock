@@ -192,8 +192,8 @@
   "reply": "Fait : une seule page pour le TTF (voir note 47)."
  },
  "49": {
-  "status": "open",
-  "reply": "Juste. Proposition de règle unique : le menu de gauche donne les pages, les onglets en haut donnent les vues d’une même page, et rien n’apparaît aux deux endroits. Je prépare la liste des pages à réordonner et une maquette."
+  "status": "done",
+  "reply": "Fait (bêta) : le menu donne les pages, les onglets du haut les vues, rien aux deux endroits. M0, Production ENR, Indice BESS, Réservoirs hydrauliques et Nucléaire sont des pages du menu (plus des onglets) ; Capture a ses vues Taux de capture, Capture forward, Comparer les pays ; Garanties d’origine n’a plus qu’une rangée (Prix Europe, Enchères France) ; la Veille a sa barre (pages et vues). Les anciennes adresses ouvrent la bonne page, aucun graphique retiré."
  },
  "50": {
   "status": "done",

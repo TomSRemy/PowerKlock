@@ -61,6 +61,9 @@ html.pk-beta .sidebar.pkb-nav { display: grid; grid-template-columns: var(--pkb-
 .pkb-pane-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px; padding: 10px; border-top: 1px solid var(--border); }
 .pkb-pane-foot a, .pkb-pane-foot button { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 4px 9px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--text3); font: 11px 'Outfit', 'Inter', sans-serif; text-decoration: none; cursor: pointer; }
 .pkb-pane-foot a:hover, .pkb-pane-foot button:hover { color: var(--accent); border-color: var(--accent); }
+.pkb-pane-foot a.pkb-games { margin-left: auto; padding: 4px 6px; border-color: transparent; opacity: .45; }
+.pkb-pane-foot a.pkb-games:hover, .pkb-pane-foot a.pkb-games:focus-visible { opacity: 1; }
+.pkb-pane-foot a.pkb-games svg { width: 15px; height: 15px; }
 .pkb-pane .pk-nv-zone { padding: 10px 10px 0; }
 /* collapsed (Ctrl+B, or a narrow window): the rail stays, a section opens beside it */
 html.pk-beta .sidebar.pkb-nav.collapsed { width: var(--pkb-rail) !important; min-width: var(--pkb-rail) !important; overflow: visible; grid-template-columns: var(--pkb-rail); }
@@ -86,10 +89,6 @@ html.pk-beta .pr-tabs-bar { border-radius: var(--pkb-r); padding: 7px 12px; min-
 .pkb-head-main { flex: 1 1 420px; min-width: 0; }
 .pkb-head-t { font: 600 22px/1.2 'Outfit', 'Inter', sans-serif; letter-spacing: -.01em; color: var(--text); margin: 0; }
 .pkb-head-d { margin: 5px 0 0; max-width: 84ch; font-size: 13px; line-height: 1.5; color: var(--text2); }
-.pkb-sibs { display: inline-flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; padding: 3px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg2); max-width: 100%; }
-.pkb-sibs a { padding: 5px 12px; border-radius: 6px; font-size: 13px; color: var(--text2); text-decoration: none; white-space: nowrap; transition: var(--t-ui); }
-.pkb-sibs a:hover { color: var(--text); background: var(--bg3); }
-.pkb-sibs a.on { background: var(--accent-dim); color: var(--accent); font-weight: 600; }
 .pkb-see { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; max-width: 520px; padding-top: 4px; font-size: 11px; color: var(--text3); }
 .pkb-see > span { font: 600 10px 'Outfit', 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 .pkb-see a { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--text2); font-size: 11px; text-decoration: none; white-space: nowrap; transition: var(--t-ui); }
@@ -100,7 +99,6 @@ html.pk-beta .pr-tabs-bar { border-radius: var(--pkb-r); padding: 7px 12px; min-
   .pkb-crumb a, .pkb-crumb i { display: none; }
   .pkb-head-t { font-size: 20px; }
   .pkb-see { justify-content: flex-start; }
-  .pkb-sibs { display: flex; flex-wrap: nowrap; overflow-x: auto; }
 }
 
 /* ── beta notice: one slim line, can be closed ── */
@@ -217,32 +215,29 @@ html.pk-beta #pk-search .pk-s-k.page { display: block; padding: 2px 0; margin: 0
   .pkb-tile-2 { gap: 12px; }
   .pkb-orig-h span { display: none; }
 }
-/* pages merged into one entry of the menu (brief of 25 Nov. 2026): their views read as the tabs of one page */
-.pkb-sibs.pkb-tabs a { font-size: 14px; padding: 6px 14px; }
 /* a block that is a PowerKlock model rather than published data (owner's note 202) */
 .pk-beta-tool { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font: 600 10.5px/1.6 'JetBrains Mono', monospace; letter-spacing: .04em; vertical-align: middle; text-transform: none; }
 /* ── Veille as its own newspaper, « Around the Klock » (owner, 29 Nov. 2026) ── */
 @media (min-width: 769px) { html.pkb-veille .sidebar.pkb-nav { display: none; } }
-html.pkb-veille #page-news > .pr-tabs-sticky,
-html.pkb-veille #page-regulation > .pr-tabs-sticky, html.pkb-veille .pkb-head, html.pkb-veille .pkb-crumb { display: none !important; }
-.pkb-mast { max-width: 1180px; margin: 0 auto 8px; padding: 14px 20px 0; text-align: center; border-bottom: 1px solid var(--border); }
+html.pkb-veille .pkb-head { display: none !important; }
+/* (note 49) the bar under the masthead: the pages of Veille as on any page whose menu is out of sight, then the views */
+@media (min-width: 769px) {
+  html.pk-beta.pkb-veille .pkb-ptabs { display: flex; }
+  html.pk-beta.pkb-veille .pkb-crumb { display: none; }
+}
+.pkb-mast { max-width: 1180px; margin: 0 auto 8px; padding: 14px 20px 16px; text-align: center; border-bottom: 1px solid var(--border); }
 .pkb-mast-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; color: var(--text3); text-align: left; }
 .pkb-mast-top a { color: var(--text3); text-decoration: none; }
 .pkb-mast-top a:hover { color: var(--accent); }
 .pkb-mast-top > span:first-of-type { display: inline-block; }
 .pkb-mast-top > span:first-of-type::first-letter { text-transform: uppercase; }
-.pkb-mast-ask { margin-left: auto; min-height: 36px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font: 600 13px 'Inter', sans-serif; cursor: pointer; }
+.pkb-mast-letter { margin-left: auto; min-height: 36px; padding: 0 12px; border: 0; background: transparent; color: var(--text2); font: 500 13px 'Inter', sans-serif; cursor: pointer; }
+.pkb-mast-letter:hover { color: var(--accent); }
+.pkb-mast-ask { min-height: 36px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font: 600 13px 'Inter', sans-serif; cursor: pointer; }
 .pkb-mast-name { margin-top: 6px; font: 700 clamp(30px, 5vw, 46px)/1.1 'Source Serif 4', Georgia, serif; color: var(--text); }
 .pkb-mast-name span { color: var(--accent); }
 .pkb-mast-by { margin-top: 2px; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .14em; color: var(--text3); }
 .pkb-mast-tag { margin-top: 6px; font-size: 14px; color: var(--text2); }
-.pkb-mast-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin-top: 14px; border-top: 1px solid var(--border); }
-.pkb-mast-nav a { padding: 12px 0; color: var(--text2); text-decoration: none; border-bottom: 2px solid transparent; font-size: 15px; }
-.pkb-mast-nav a:hover { color: var(--text); }
-.pkb-mast-nav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
-.pkb-mast-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; padding: 4px 0 10px; font-size: 12px; }
-.pkb-mast-more a { color: var(--text3); text-decoration: none; }
-.pkb-mast-more a.on, .pkb-mast-more a:hover { color: var(--accent); }
 .pkb-mast-upd { font: 12px 'JetBrains Mono', monospace; color: var(--text3); }
 
 /* ── beta home « Accueil » (js/beta-home.js, owner 29 Nov. 2026, mockup accueil7) ── */

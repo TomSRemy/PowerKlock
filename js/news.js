@@ -874,6 +874,12 @@ document.addEventListener('click', e => {
   const d = b.previousElementSibling; if (!d) return;
   const open = d.classList.toggle('open'); b.setAttribute('aria-expanded', open); b.textContent = open ? _newsT('Réduire', 'Show less') : _newsT('Lire la suite', 'Read more');
 });
+// why a post shared from the phone has no text (warehouse migration 050, workers/ask › POST /share), shown to whoever shared it
+const _NEWS_POST_WHY = { link_only: ['Sans texte : lien seul, partagé depuis l’app LinkedIn. Partagez-le depuis Safari pour avoir son aperçu.', 'No text: link only, shared from the LinkedIn app. Share it from Safari to get its preview.'],
+  login: ['Sans texte : LinkedIn demandait de se connecter sur la page ouverte.', 'No text: LinkedIn asked to sign in on the open page.'],
+  no_desc: ['Sans texte : la page ne donne pas d’aperçu public.', 'No text: the page gives no public preview.'],
+  no_meta: ['Sans texte : la page reçue n’avait pas de balises d’aperçu.', 'No text: the page received had no preview tags.'] };
+const _newsPostWhy = k => _NEWS_POST_WHY[k] ? _newsT(..._NEWS_POST_WHY[k]) : '';
 // the post's dates: published (from its address, when it says) and shared to PowerKlock
 const _newsPostWhen = p => { const d = _newsPostDate(p.url);
   return (d ? _newsT('Publié le ', 'Published ') + _newsDay(d) + ' · ' : '') + _newsT('partagé ', 'shared ') + formatTimeAgo(new Date(p.created_at)); };
@@ -885,7 +891,9 @@ async function renderNewsPosts() {
   await A.ready();
   if (!A.user) { off(_newsT('Connectez-vous pour lire et partager les posts LinkedIn de l’équipe.', 'Sign in to read and share the team’s LinkedIn posts.')); return; }
   const cl = A.client();
-  const { data, error } = await cl.from('news_post').select('id, url, author, note, description, image, added_by, created_at').order('created_at', { ascending: false }).limit(40);
+  const cols = 'id, url, author, note, description, image, added_by, created_at';
+  let { data, error } = await cl.from('news_post').select(cols + ', desc_reason').order('created_at', { ascending: false }).limit(40);
+  if (error) ({ data, error } = await cl.from('news_post').select(cols).order('created_at', { ascending: false }).limit(40));   // before migration 050
   if (error) { sec.hidden = true; return; }
   sec.hidden = false; _newsPosts = data || [];
   host.innerHTML = `<div class="news-post-add">
@@ -902,7 +910,7 @@ async function renderNewsPosts() {
     <div class="news-posts">${_newsPosts.length ? _newsPosts.map(p => { const tp = _newsPostTopics(p); return `<div class="news-post">
       <a href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer"><b>${_newsEsc(p.author || _newsAuthorOf(p.url) || 'LinkedIn')}</b>${_newsPostTitle(p.url) ? `<span class="news-post-t">${_newsEsc(_newsPostTitle(p.url))}</span>` : ''}${p.note ? `<span>${_newsEsc(p.note)}</span>` : ''}</a>
       ${p.image ? `<a class="news-post-img" href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${_newsEsc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}
-      ${p.description ? `<p class="news-post-d">${_newsEsc(p.description)}</p>${_newsPostMore(p.description)}` : ''}
+      ${p.description ? `<p class="news-post-d">${_newsEsc(p.description)}</p>${_newsPostMore(p.description)}` : p.desc_reason && p.added_by === A.user.id ? `<p class="news-post-why">${_newsEsc(_newsPostWhy(p.desc_reason))}</p>` : ''}
       ${tp.length ? `<div class="news-post-tags">${tp.map(t => `<span class="news-tag">${_newsIc(t)}${_newsEsc(_newsTagL(t))}</span>`).join(' ')}</div>` : ''}
       <div class="news-post-when">${_newsEsc(_newsPostWhen(p))}</div>
       <div class="news-post-f"><a class="news-post-go" href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer">${_newsT('Ouvrir sur LinkedIn ↗', 'Open on LinkedIn ↗')}</a><div class="news-vote" data-link="${_newsEsc(p.url)}">${_newsVoteBtns(p.url)}</div>${p.added_by === A.user.id ? `<button type="button" class="pk-btn-ghost" data-pdel="${p.id}">✕</button>` : ''}</div></div>`; }).join('')
