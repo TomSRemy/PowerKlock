@@ -281,6 +281,22 @@ def extend_nuclear(s):
         print(f"  nuclear availability estimated from {added[0][0]} to {added[-1][0]} (fleet {cap:.0f} MW, REMIT)")
 
 
+GAS_STORAGE = Path("data") / "history" / "gas_storage.json"   # read, not written: AGSI+ open data, stays public
+
+
+def agsi_from_gie(series):
+    """EU gas storage straight from GIE AGSI+ (data/history/gas_storage.json, written by fetch_gas_storage.py), so every
+    page, widget, the TV screen and the newsletters show the same figure as Carbon & Fuels › Gas (owner, 5 Dec. 2026).
+    The market-data series stays only if the AGSI+ file is missing."""
+    try:
+        rows = json.loads(GAS_STORAGE.read_text())["areas"]["EU"]["rows"]
+    except (OSError, KeyError, ValueError):
+        print("  AGSI+ file missing: EU gas storage from the market-data feed")
+        return
+    series["agsi"] = {"name": "EU gas storage (GIE AGSI+)", "unit": "% full", "contract": "GIE AGSI+ EU",
+                      "points": [[r[0], r[1]] for r in rows if r[1] is not None]}
+
+
 def main():
     h = auth_headers(get_token())
     out = {
@@ -291,6 +307,7 @@ def main():
     }
     print("Fetching commodity series...")
     out["series"].update(fetch_series(h, SERIES))
+    agsi_from_gie(out["series"])
     print("Fetching FR nuclear availability...")
     try:
         out["series"].update(fetch_series(h, NUCLEAR))

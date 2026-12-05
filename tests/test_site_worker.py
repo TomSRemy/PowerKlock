@@ -44,7 +44,7 @@ for name in ('fetch_fr_market.py', 'fetch_commodities.py'):
     for p in re.findall(r'Path\("(data/[^"]+\.json)"\)', open(os.path.join(ROOT, 'scripts', name), encoding='utf-8').read()):
         check(locked(p), f'scripts/{name} writes {p}: add it to js/protected-data.js (or say here why it is not licensed)')
 # indicators computed from them stay public
-for p in ['data/prices.json', 'data/history/ppa_benchmark.json', 'data/market_digest.json', 'data/landing.json', 'data/history/daily/2026-12-01.json']:
+for p in ['data/prices.json', 'data/gas_storage.json', 'data/history/gas_storage.json', 'data/history/ppa_benchmark.json', 'data/market_digest.json', 'data/landing.json', 'data/history/daily/2026-12-01.json']:
     check(not locked(p), f'{p} should stay public')
 
 # the static assets leave them out (gitignore patterns), so only the Worker can answer them
