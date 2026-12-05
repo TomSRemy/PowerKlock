@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:55:20+00:00",
+ "updated": "2026-12-05T17:40:55+00:00",
  "outlets": [
   {
    "outlet": "business-times.fr",
@@ -10,6 +10,24 @@
   {
    "outlet": "2424.mg",
    "site": "2424.mg",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Ahraminfo",
+   "site": "french.ahram.org.eg",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "AOL.com",
+   "site": "aol.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Atlantico",
+   "site": "atlantico.fr",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -68,18 +86,6 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Modern.az",
-   "site": "modern.az",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
    "outlet": "NeozOne",
    "site": "neozone.org",
    "n": 1,
@@ -88,6 +94,12 @@
   {
    "outlet": "Parole de mamans",
    "site": "paroledemamans.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Reda KOHEN",
+   "site": "kohenavocats.fr",
    "n": 1,
    "first_seen": "2026-12-05"
   },
