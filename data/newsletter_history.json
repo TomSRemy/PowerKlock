@@ -1,51 +1,6 @@
 {
  "_about": "links, titles and brief of the last 10 editions of 7 O'Klock (scripts/news_letter.py): never twice the same article",
  "days": {
-  "2026-11-25": {
-   "links": [
-    "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOMG5iWWJHQl9LNW5sNVM4ODhBbGNfVDB1WVpveHNxTlI0Ym5xU2ZvRFhKck1ya0tReEFWTVliU2xCMk9KSWRuTDB1X01sZTc4bFNmSmtadzF5MmJOaFNwVmN4cmpOQi1ZSlEycWhnQ1V0SmdrVXpHRW83RHFJSW9yelJlR04teG9VMmt2R01yQnhvcjNLOVduUXBYUGZvQWVXMmVFWG5mVDYxN1pRWEtSUmhRcTJySnEwNkhuamhfUFZDdFM3UUFkWmk1a3FWR0lQNmVwQzBodXdIVUxLb1pQUFg0ZHRHdk55Z3pHQ01neWZoQXo5VEhGa1FYQQ?oc=5",
-    "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOTnF6bU5SVWZhWm5ncTRYbWIycERCRzByTUpEck4xVkRfd1o5NXg3YzFocWNyTmpHTmg3Z0dkTTYwZ2NzSm1RMnM2MUNfVXBnYjczUlNrd194eHJhaEZEZ3cwbWlwMzZnaHdvNlNFa3haRV83UnFmRVcxV2g5UHpuV0NPaGo4dVpwN09ocFBDcW1zVkI2T3lWVXAxUmh6ZlcwWUl1VklCejhLZmVYM1V2M0wwQ21EVFNGU21NVGo2TkZ5NHh4bG95blFoU042N0t0VnlvVjBn0gHbAUFVX3lxTE9McGpxNUwyLXBxdEdUN2J6Nzh5eUxZRE0wa2IwMkxxRFFqY241QjdmZGZlVWE2aEx6dFUyWkxHU0FVdWhJMnJxS1JmRS1ycE1MMjR5VkdpUFJXeFhkMUNnM0xZM2MzTXZjVzJXajJqVlJadjJKMzZGWlZpZmhUaW5rOHdwLUI3RXlUbjZIcF8yZXU4SGZUZHdMY2NLWFJRZGsySnJ1dGhZZFlLV3lVUDhuMFE1V2ExdS1ZWHFpNUR3ZGpsMzRDbkt6eTRSVzN0RlNOZXFGdVlhS0RUaw?oc=5",
-    "https://news.google.com/rss/articles/CBMibEFVX3lxTFBGdEhObE5VX2FiUEpvSV91Q1hrU25kN2toeThSYlhNZThmcUVjWmNyUHpnQ3RuUGVOSm1HdkMteEo4QnBVUjZfdUZZaFRQS0wta0JzNklKSU1ZV2hxTm54Z0xGMWRjWV9pVXE3Yw?oc=5",
-    "https://news.google.com/rss/articles/CBMibkFVX3lxTFBXN1U5TkRRQTlnTWFmZFlBd3ljZHVkcFdMQll4VkxlWUNyMzdIUXR6LWtUeElzWEJjcndsU0QzVEJJVGVkUWNsbkx6WnR0R25oWkFZU19HZnBUTVhwNS0tTTZQcV91UlhjRVN5M1hR?oc=5",
-    "https://news.google.com/rss/articles/CBMibkFVX3lxTFBiTk95MHY0QWtpcEt6eFpNeTdseXRTVHlLdWZIa0ZwSndRdWhEVkdkM1d3a2o4U2xvQUdiX3VOUnVud0Nad3JJbmZYTk1wMjg2YlZIN3IzWld1NWFtX1QzR2ZzazlCcmI1ejNsa3lR?oc=5",
-    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPS1RDUzhLaGd2Nlh6WHNHTXdxUC16YU1yLU55Nm52dzdMdFBHQ0ZFWUI0YWZ4VUNJT2Ric0kwUmUya2RKODk2eWEtSU4tVEJSUnlYVlZnMGw2blU4YVdOd1gyZ05URHpPUlIzcXZuUm11RkljN0FxdW9FTVJQbFdUWjUyZ2ZyckN0alB2SVNaVUhYV1dsQlFUeVIzb1k?oc=5",
-    "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQUtpVDBCWmNJaFZoLTRGelNhUGl6YTUwUjZKblRQTktMdzJteXlnckQ4QWZ3eUsxSkFyV0t1NDMxREFWd21DZlp1dTJld3hTMDZTTkdFMmFkUzdwM3B4cklkM2hYdHNVVV9MTVlxclBvaWVZbWg3WElWTjJHTmR6YlYtTm0zRlRZdGMxV1V0WmhQYUtfdm40dWRTdjl0Q3RzSjVJQVNYbXFzamM1?oc=5",
-    "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVVBTdm9hZ19ISW56dDJMYkk0ZWZnNEVFREtSMXBMRV9lcHNlYk5jVnBTcVJEdzJ6eGxaSFBvS3RsekxoWnA1ZFFhaXBBdTRmaUM1WVBfYUVsUzRLRkpfUW95RUlWeGFBNlNfaDdudjBYVGhMZVBZWGxtZVlTdVItYkdGbXB0Q1VfbVNac0prWDNQLTU4SE9BOGtyMjgwNjhGMGdjSmdRWnhYUTU1QmwtbTNn?oc=5",
-    "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOaTBuMGhGQ1NPWlk3MGtwdFZtRWpSY2FpQ2VvZDlTZXZsdmVkM0pRTWE4MXdIR2RkNkV0dmlmNEdTdWMxZTBScngyd29HUGtWd0RxaHEzQXB2S09ta0s4aXRUOEVWbnlnZmRqR3dZbzZqVV9NcllKeVJSak1OV2FXQU9PUVFVdlc1YjVOSFFUaUd4RHlBb2h1VGZnbmNYTXZWQ0U1S0lsTnVMbm5reEpQdS0wVE9CUkdhVFBRZFhfckU?oc=5",
-    "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNmgxTTFIdUtKMGJva1llaThVM3JQemlFRE8ya0ZjUVpqVFpkT1BycnFHTklEaGY3VE8zMDd4OXF2a3ItNUZ2UU0tNmhqU2ExcDVGS2NhMmFFVVZRSlZRWTZNSVpUVVJHbjA2Y0NKaXU2SkJQWUZETXdJNndMd3BFMDdMYksyWlkydk55TmxRRDI3bjBNOFByb3RnS05WVHo4UFMzVXFWSDVUZTFIRGJVeWR6Nm5iak1MRUNUVXdUZG5hQUE?oc=5",
-    "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15754&cHash=37d2fe488d9037538fc85697101d7cfe",
-    "https://www.greenunivers.com/2026/11/les-turbines-siemens-gamesa-de-15-mw-choisies-pour-un-parc-eolien-flottant-439481/",
-    "https://www.greenunivers.com/2026/11/renouvelables-data-centers-le-congres-americain-prepare-un-choc-de-simplification-439521/",
-    "https://www.lechodusolaire.fr/allemagne-la-coalition-soriente-vers-le-maintien-du-tarif-dachat-des-petites-toitures-solaires/?utm_source=rss&utm_medium=rss&utm_campaign=allemagne-la-coalition-soriente-vers-le-maintien-du-tarif-dachat-des-petites-toitures-solaires",
-    "https://www.lechodusolaire.fr/appel-doffres-ppe3-neutre-la-cre-approuve-le-cahier-des-charges-et-reclame-un-plancher-de-remuneration/?utm_source=rss&utm_medium=rss&utm_campaign=appel-doffres-ppe3-neutre-la-cre-approuve-le-cahier-des-charges-et-reclame-un-plancher-de-remuneration",
-    "https://www.lechodusolaire.fr/nw-investit-200-me-dans-400-batteries-de-stockage-dont-300-en-france/?utm_source=rss&utm_medium=rss&utm_campaign=nw-investit-200-me-dans-400-batteries-de-stockage-dont-300-en-france",
-    "https://www.lechodusolaire.fr/tcl-sunpower-lance-en-europe-une-batterie-a-onduleur-integre-pour-les-petits-sites-professionnels/?utm_source=rss&utm_medium=rss&utm_campaign=tcl-sunpower-lance-en-europe-une-batterie-a-onduleur-integre-pour-les-petits-sites-professionnels",
-    "https://www.pv-magazine.com/2026/11/24/france-may-tie-5-5-solar-vat-rate-to-rg5-hail-resistance/",
-    "https://www.renews.biz/offshore-wind/nkt-starts-ijmuiden-ver-beta-cable-production/"
-   ],
-   "titles": [
-    "Allemagne : la coalition s’oriente vers le maintien du tarif d’achat des petites toitures solaires",
-    "Appel d’offres PPE3 Neutre : la CRE approuve le cahier des charges et réclame un plancher de rémunération",
-    "BESS : Incidences, Eliosfair et deux SEML s’associent pour développer 50 MVA de stockage d’ici 2030",
-    "EDF Hydro Méditerranée injectera 700 millions d’euros dans la chaîne Durance-Verdon d’ici 2035 - https://horticulture-abadie-pyrenees.com/",
-    "EDF UK boss: 'Kicking gas off the grid an outrageously expensive mistake'",
-    "EEX Customer Information - Adjustment of the EU EUA Auction Calendar",
-    "France may tie 5.5% solar VAT rate to RG5 hail resistance",
-    "Grenergy conclut au Pérou un macro PPA renouvelable de 900 GWh par an pendant 15 ans à partir de 2029",
-    "Les turbines Siemens Gamesa de 15 MW choisies pour un parc éolien flottant",
-    "NKT starts IJmuiden Ver Beta cable production",
-    "NW investit 200 M€ dans 400 batteries de stockage, dont 300 en France",
-    "Prix du gaz : le marché parie sur la détente, ce que les cours de 2027 et 2028 racontent ce 24 novembre",
-    "RTE : la CRE réduit de près de 4 millions d’euros le budget de résilience du réseau",
-    "RTE devrait relever de 26 % ses prévisions de consommation électrique à l’horizon 2050",
-    "RTE enfouit 22 km de lignes entre la Moselle et la Meurthe-et-Moselle",
-    "Radiateurs à 10 % de puissance en moins : la mesure que RTE peut décider avant de couper le courant",
-    "Renouvelables, data centers : le Congrès américain prépare un choc de simplification",
-    "TCL SunPower lance en Europe une batterie à onduleur intégré pour les petits sites professionnels",
-    "« C'est inquiétant » : les banques financent encore trop les énergies fossiles par rapport aux renouvelables"
-   ],
-   "brief": "Le froid s'accentue, tendant le marché : le spot français s'inscrit à 255 €/MWh. La consommation en hausse et la demande résiduelle élevée appellent davantage de centrales au gaz, qui fixent le prix. Or le gaz se tend, porté par les tensions au Moyen-Orient et des stocks européens plus bas qu'il y a un an. Le Cal 27 monte peu : le marché mise sur une disponibilité nucléaire en hausse pour passer l'hiver."
-  },
   "2026-11-26": {
    "links": [
     "https://carbon-pulse.com/575547/",
@@ -351,6 +306,63 @@
     "fin-obligation-achat.fr : préparer la fin du tarif d’achat solaire"
    ],
    "brief": "Le spot français redescend à 263 €/MWh pour ce samedi, en baisse de 34 % sur vendredi : la consommation prévue recule d'environ 3 GW en moyenne avec le week-end, alors que le vent reste à un quart de son niveau habituel. La France cote désormais au niveau de ses voisins, avec 272 €/MWh en Allemagne et 266 €/MWh en Belgique. Cette détente devrait être courte. Le froid s'installe dès lundi, avec des températures près de 3 °C sous les normales du 7 au 9 décembre, et le vent tomberait mardi à moins d'un cinquième de la normale. Il ne retrouverait des niveaux proches de l'habitude qu'à partir du 10. La courbe a déjà intégré une partie de la détente : à la clôture de vendredi, le contrat janvier a cédé 4 %, à 206 €/MWh, et le Cal 27 reste à 121 €/MWh. Le gaz a reculé à 81 €/MWh, alors que les stocks européens, à 63 % au 2 décembre, se vident au rythme le plus rapide depuis 2016. Le Brent a lui aussi reculé vendredi, à 92 $/b, malgré de nouvelles annonces iraniennes de pétroliers touchés par des mines dans le détroit d'Ormuz. Le risque reste entier pour le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe et ferait monter le gaz, donc l'électricité les jours où les centrales au gaz fixent le prix."
+  },
+  "2026-12-06": {
+   "links": [
+    "https://carbon-pulse.com/578564/",
+    "https://carbon-pulse.com/578631/",
+    "https://carbon-pulse.com/578650/",
+    "https://lenergeek.com/2026/12/04/francois-hollande-lci-nucleaire-renouvelables-electrifier-usages/",
+    "https://lenergeek.com/2026/12/05/explosion-sur-un-site-nucleaire-en-russie-ce-que-lon-sait-de-sarov-cette-ville-ultrasecrete-disparue-sous-lurss/",
+    "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLUxiUm4yMmo2M1ZqdXI1cDBQQ1VtSXA5aXVDNzQ0NzhhZlBpcUJBNTgyNXduOHU4dXJsMWp6RmE4MXl5N29BaEFMdXg3ZFhiY3c2T1QwdFFmN1dHb1JJbjZZRnRBOUxPbHdvSmZqeGlGNWhfZFhPLUhfWk5TeXRJaHNyOE1xdFBUbTZxaGg2Vm1NZmlMcXdrSE1Ka3N0a2l2TDBaVHpaWnUzS3pKTmVZZ1c4WUozZVBPamFqRTBlTUdnaEJzVEVHS1pJY1BzU2VTS3h5d2ZaX2Y?oc=5",
+    "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOUhkcFZfUmJyLU84a1ltOG43VW84QXZUMnJjdVBsMzhFVHRMWmxPRkx4akVKd3FuWFZRMFdGREtRdXoxSmtfNEY0NVlsTU9iVHhleXJTQTMzUjhvN1huNTJISnN6V05IR09uZ3haS0VjUGV6N0pqVTdlYWJGSVFsWEExMzNPTkVQX3l3NVVXWGFzN2JPdmFtOVloZlhrVUFNLTB2SGxBZ2NJd2cxeXFrT1JKX2Rjdy1PbldhUkhBNnY5emZCaUJYRENUSE96Qk1SZlk5SjhtWm9TQQ?oc=5",
+    "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOM0Z0Mk1ScnRiSVJSSHZVWkNkdlVvRHQ4dUNuUUJtNnp1b0ZTbkNacXZpYk1zX3k4bkpYZVJwbUlwa1BGZUpkRVlyRGZtamRWajFndU9fTjNkc2pnRl9CZVJMRTJZM3Fmd1JCazQ1OGd4ell5cFM4WTNDcU16clZtNFBzOGxOQnhlVWVJbGw3d2FBUGhxYkxabG5vRlJMUkNZYlVib2k0OG40NDRZdHk1SGtZeTZ6REFnWWpZYy03YWxpWUkzSTBBSXJuenRhZzZyUkJhYmhUTk9yTTZHSlFXcFpROTZERU9sdEhXTnBn?oc=5",
+    "https://news.google.com/rss/articles/CBMikgJBVV95cUxOTW9NY0w5S0JTVzR5bUp3V2Y5YWg1dzdtVUhJR2hRRnlhN0VxZ01mV1VyUFVDM183aUxlbV9IeGpqWVhLYnVETC1BUjkySm5Fa1lPa2FvUzBYMy1Pdl9fdnhTYzdaaGNiXy1ib2xJYjcxbkVzM3ozcUt6SmJ4T2ZQcEdPblo5TDJPNU5aX2dOeEVDNm9QZFZvX1V5LXE1dFdITjVyZE9HR280dmJDUUlYS3llYWlqTVVNY29waGtzQWdhYV91dC1Na0wxVjVWUDVjT0V1VjlYNzRLRzlXZFdaSmUtS0psbWxqbE5XckRlT3BSWExXSU1rUGgtQndvR2R2c0NaOEpFejNMVzdyeTZxUU13?oc=5",
+    "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR1NXd2V4cm9VYjR6ZmpGZ3B4aWxQX1l5SlMzTmhHaXZsd3FKZHZmaFBHRTItaWxxdWxqanMydnJFOFprX1R5OGRMUkJsM1JLazhhNTFDbjM0Zi1oLU40OUNTNWtSbzVuVjZ0NFRhaWdYNGZxVXo0TnhaOFFEUGhCQmpiVmVmUzZPRWlPUVIxNm9sN1NGdjI0R0JGSWpsaVE?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUmRHZnAtcG5rRl9LNEtsZ3pzUGVEalV3elRrWlZWQVRVdUVTRDVIMUpCaWNGSkh3TkxQcGlRbHd5SDI0OFBFZ2RXaExuMjhLb21CcVNtNE5ERHpfZUNSUXpxSzM2NHExcDN0V0hIcVNnMF80YlFvNDRSV0lJSWx5NnhSSC1Nb25rWDhEU2ZMZFFDZkJrMHN4MGlxWUNqcEhheW54eg?oc=5",
+    "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcnpOQzBhQ3NMS1lMeDJCeWRoajZMLWp6d2M0X0phVmFaSGh3c1lPQjBudDJBWVk4MUtieVpiVEoxWThpOXJZYjZ0Vlh6bXpRQzI5clhDZ0ZxVkVHQjBuTWZROG14UGI4dUViell1TkFaT2xKbnEyUFFTMWwzZ0xQYS11Y0xHZ3NxZHhPRTg1b0ZvQVFobXl5MmlkbVdDLWdTcUh1cDBXQUxLTlFYZm1sc2xBTkZ6Zw?oc=5",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaUU0NjdaR3pnLWxGaTJqYVBKckFaNDBhYmJNX2xpUG5WYkxsRUpCRXI2SFBsVkNvd3ZyZ2NqN0hSSWpVdXBFdnBoTW9acmRpV3VKdThhNEJvc1ctOUMyRUdIbzFJUGJlRTBKenB0WjA0SzJ2WU1YMk1VRmJNOVZ6Ty0wdmtuY0t5OXZCRHRjZXRZcVh1WjJVZlZrZFppT3dISWlEQUtHbWxjOWNpelVhbFhjQUY1MWc?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxOekIwcUlhZDVZY0NDNkxOU1RUdzB4NDczTWVnWUlURDhRcU8tSkswRG5zTVk3anltTHJlNXhPYnBJak9SeXBzWGVHTjVhZzFISEh1bWt5V3pNblp3T2RIU1oyYm5hOHgwOGc5VUROYjlYcGY5VXQ3WUUxMXhJNWlKNlNBQnlwNFpsd0U4ZUtlS3FsU003ekV0NS1OTElVbi1ENUNPWE1oQ1VtaUdHSTZpZ2k2djFPa0hOOWFlNnFZaw?oc=5",
+    "https://news.google.com/rss/articles/CBMiwwJBVV95cUxOOC1rcmZGSnhtT2d4Tlh2a3pvMnVRSS1wWS1lNGpycUtMQmRpQzYwUFA2aUdCaTBLZU14NEp2aW9IM3RsbVFmZXV3TW9tR1pfVDZUeGJTZkRmUWhrYUlMN2lRUWJsZ0tyVDJSd3M1NDRfXy0xM0xXT3Rmbk9FSENfemxnT05Sd1dmdFRNWnhHNVB0Njk3Z3hNSjljOW5IMXFhT25WMW5sX0kteDQzdUc5ZkdHcDNBRzZ4TnFpX25wRnlYd1UzZFBvWWVybllYTXg0eTlmS1l6b0pQQzFaWjFpSHZjVFlYNG1YcjhycERzUzVPaXd5S2ktOHJMd1k5N3JNVlluT2t5dHlLX2lSTkYycGVsQVRhSkoyZlllcjg1cTUyQ1FMaC1ubDVXV20yeG5iak5FSzVKdkJfejU3M0pPT1RYWQ?oc=5",
+    "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
+    "https://wattselse.com/veille/article/4822/au-texas-ce-fournisseur-delectricite-offre-jusqua-15-heures-de-recharge-gratuite",
+    "https://www.energiesdelamer.eu/2026/12/04/venez-voir-ou-revoir-les-videos-de-la-semaine/",
+    "https://www.greenunivers.com/2026/12/eolien-en-mer-la-revision-des-tarifs-souhaitee-par-edf-fait-des-envieux-440647/",
+    "https://www.greenunivers.com/2026/12/valeco-prepare-une-premiere-grosse-batterie-de-trois-heures-440673/",
+    "https://www.lemonde.fr/economie/article/2026/12/04/la-suede-confrontee-a-une-nouvelle-envolee-des-prix-de-l-electricite_6818240_3234.html",
+    "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
+    "https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/",
+    "https://www.revolution-energetique.com/actus/enedis-contraint-de-deployer-20-groupes-electrogenes-apres-un-incendie-criminel/",
+    "https://www.world-nuclear-news.org/articles/eu-launches-fusion-energy-strategy"
+   ],
+   "titles": [
+    "Asia spot LNG prices slip to $27 as supply rises; EU storage at decade low",
+    "Au Texas, ce fournisseur d'électricité offre jusqu'à 15 heures de recharge gratuite à domicile chaque jour",
+    "CFTC: Producers reduce CCA, RGA net shorts",
+    "Chevron lance des études sismiques pour du gaz en mer Ionienne",
+    "Draft EU CBAM extension deal introduces changes to certificate holding requirements, electricity provisions",
+    "EU launches fusion energy strategy",
+    "Electrification des transports routiers, fin du gaz naturel... 109 territoires français vont recevoir le coup de pouce du gouvernement",
+    "Enedis contraint de déployer 20 groupes électrogènes après un incendie criminel",
+    "Eolien en mer : la révision des tarifs souhaitée par EDF fait des envieux",
+    "Explosion sur un site nucléaire en Russie, ce que l’on sait de Sarov, cette ville ultrasecrète disparue sous l’URSS",
+    "FSC opens consultation on draft forest carbon credit rules",
+    "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
+    "La Suède confrontée à une nouvelle envolée des prix de l’électricité",
+    "Le stockage par batterie n’est pas un marché, c’en sont quatre",
+    "Neuf organisations demandent à Macron de retirer une réforme des contrats renouvelables",
+    "Réforme des contrats solaires : EDF, TotalEnergies et le Medef demandent à Emmanuel Macron de faire plier Matignon",
+    "Solaire : pourquoi Amarenco réunit 147 centrales dans un seul financement",
+    "Sur LCI, François Hollande défend le nucléaire, les renouvelables et l’électrification des usages",
+    "Tourmaline Expands International Natural Gas Price Exposure in Deal With Centalion",
+    "Une explosion tue cinq employés sur le site nucléaire russe de Sarov",
+    "Valeco prépare une première grosse batterie, de trois heures",
+    "Venez voir ou revoir les vidéos de la semaine !",
+    "fin-obligation-achat.fr : préparer la fin du tarif d’achat solaire",
+    "Éolien en mer : la France lance un appel d'offres géant pour démultiplier ses capacités",
+    "‘Standalone PV is pretty much dead in Germany’"
+   ],
+   "brief": "Spot France à 246 €/MWh pour aujourd’hui (−6 % sur la veille). Sur le Cal 2027 (121 €/MWh), le gaz seul pèserait ≈ +2,4 € sur la semaine : la France monte plus que le gaz seul (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot monte sur la semaine (+21 %). Plus froid et moins de vent que la normale sur 1 semaine : plus de gaz brûlé, des prix en hausse. Nucléaire disponible 50,4 GW (+3,4 GW sur la semaine, −3,2 GW sur un an). 4,0 GW sous la prévision de l’exploitant (54,5 GW) : plus de gaz appelé, un soutien aux prix. Gaz TTF à 81 €/MWh (−4,4 % sur 7 jours). Stocks UE −11,1 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : +0,4 € sur le coût d’une centrale gaz sur la semaine (EUA à 85,3 €/t)."
   }
  }
 }
