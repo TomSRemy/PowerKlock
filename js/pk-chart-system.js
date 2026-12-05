@@ -170,6 +170,9 @@
     return Array.isArray(t) ? t.join(' ') : (t || '');
   }
   function subDaily(cfg, d) {
+    // hours of the day numbered 0–23 under an x axis titled « hour » / « heure »
+    var xt = axisTitle(cfg.options || {}, d.xAxisID || 'x'), lb = (cfg.data && cfg.data.labels) || [];
+    if (/\b(hour|heure)/i.test(xt) && lb.length && lb.length <= 25) return true;
     var xs = [];
     var data = Array.isArray(d.data) ? d.data : [];
     if (data.length && data[0] && typeof data[0] === 'object' && !Array.isArray(data[0]) && 'x' in data[0]) xs = data.map(function (p) { return p && p.x; });

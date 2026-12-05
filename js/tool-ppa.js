@@ -1928,7 +1928,7 @@
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } }, pkHoverReadout: false }, scales: { x: Object.assign(_fuelXAxis(), { grid: { display: false } }), y: _fuelAxis('capture rate, % of the Cal') } }) }, 'ppa-wx-capture-rates');
     if (w.week) { const mx = Math.max(...w.week.map(p => p.v)) || 1;
       _fuelChart('pp-wx-week', { type: 'line', data: { labels: w.week.map((p, k) => k % 24 === 0 ? 'day ' + (k / 24 + 1) : ''), datasets: [
-        { label: 'Simulated price, €/MWh', data: w.week.map(p => +p.p.toFixed(1)), borderColor: '#FFFFFF', borderWidth: 1.4, pointRadius: 0, yAxisID: 'y' },
+        { label: 'Simulated price, €/MWh', data: w.week.map(p => +p.p.toFixed(1)), pkSteps: true, borderColor: '#FFFFFF', borderWidth: 1.4, pointRadius: 0, yAxisID: 'y' },
         { label: (S.tech === 'solar' ? 'Solar' : 'Wind') + ' production (relative)', data: w.week.map(p => +(p.v / mx * 100).toFixed(1)), borderColor: S.tech === 'solar' ? '#FBBF24' : '#14D3A9', backgroundColor: S.tech === 'solar' ? 'rgba(251,191,36,.18)' : 'rgba(20,211,169,.18)', borderWidth: 1, pointRadius: 0, fill: 'origin', yAxisID: 'y1' },
       ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, autoSkip: false, maxRotation: 0, font: { size: 10 } } }), y: _fuelAxis('€/MWh'), y1: _fuelAxis('% of peak', { position: 'right', beginAtZero: true, max: 100, grid: { display: false } }) } }) }, 'ppa-wx-week'); }
     const U = w.U, lo = U[0], hi = U[U.length - 1], nb = 24, bw = (hi - lo) / nb || 1, h = new Array(nb).fill(0);
@@ -2183,7 +2183,7 @@
       options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh, monthly average') } }) }, 'ppa-fpc-monthly');
     const W = m3.week, mx = Math.max(...W.map(p => p.prod)) || 1;
     _fuelChart('pp-fpc-week', { type: 'line', data: { labels: W.map(p => p.h === 0 ? p.d.slice(5) : ''), datasets: [
-      { label: 'FPC, €/MWh', data: W.map(p => +p.v.toFixed(1)), borderColor: '#FFFFFF', borderWidth: 1.6, pointRadius: 0, fill: false, yAxisID: 'y' },
+      { label: 'FPC, €/MWh', data: W.map(p => +p.v.toFixed(1)), pkSteps: true, borderColor: '#FFFFFF', borderWidth: 1.6, pointRadius: 0, fill: false, yAxisID: 'y' },
       { label: 'Expected production (relative)', data: W.map(p => +(p.prod / mx * 100).toFixed(1)), borderColor: S.tech === 'solar' ? '#FBBF24' : '#14D3A9', backgroundColor: S.tech === 'solar' ? 'rgba(251,191,36,.18)' : 'rgba(20,211,169,.18)', borderWidth: 1.2, pointRadius: 0, fill: 'origin', yAxisID: 'y1' },
     ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } }, scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, autoSkip: false, maxRotation: 0, font: { size: 10 } } }), y: _fuelAxis('€/MWh'), y1: _fuelAxis('% of peak', { position: 'right', beginAtZero: true, max: 100, grid: { display: false } }) } }) }, 'ppa-fpc-week');
     const H = m3.hist, Ys = H.map(x => x.y).concat(m3.fwd.map(r => r.y)), pp = v => v == null ? null : +(v * 100).toFixed(1);
