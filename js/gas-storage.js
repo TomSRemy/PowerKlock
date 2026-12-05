@@ -1,7 +1,6 @@
 // EU gas storage (Carbon & Fuels › Gas): GIE AGSI+ per country, written by scripts/fetch_gas_storage.py into
-// data/gas_storage.json. Key figures, the EU filling level by gas year (1 April → 31 March) with the projection to
-// 31 March, the EU daily net withdrawal and the six largest storage countries. Until the file exists the page keeps
-// the year-by-year chart from the market-data feed (#fuel-gas-years).
+// data/gas_storage.json. Key figures, the EU filling level by gas year (1 April → 31 March) with the scenario to
+// 31 March, the EU daily net withdrawal and the six largest storage countries.
 (function () {
   const fr = () => !window.PKI18n || PKI18n.lang !== 'en';
   const T = (f, e) => fr() ? f : e;
@@ -163,8 +162,6 @@
     const j = await load();
     if (!j) return false;
     box.hidden = false;
-    const old = document.getElementById('fuel-gas-years-card');
-    if (old) old.style.display = 'none';
     kpis(j); drawEU(j); drawWithdrawal(j); drawCountries(j); note(j);
     return true;
   };
