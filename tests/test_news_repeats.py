@@ -57,9 +57,21 @@ SAME = [
      'Négawatt présente un nouveau scénario énergétique qui « répare et protège »'),
     ('Sarawak Shell sanctions Teja/Pepulut gas project offshore Malaysia',
      'TotalEnergies : approuve le développement gazier de Teja et Pepulut pour alimenter Malaysia LNG'),
+    # 6 Dec. 2026: one name and the same capacity; one phrase and close wording; a story retold in French
+    ("Romania hosts Nala Renewables' 99.2 MW wind farm supplying Apple", 'Nala inaugurates 99MW Romanian wind farm'),
+    ('Tarification dynamique : la CRE précise les offres et prolonge le régime transitoire',
+     'Prix de l’électricité : la CRE redéfinit les offres à tarification dynamique'),
+    ("Plusieurs pétroliers ont explosé et pris feu dans le détroit d'Ormuz.", "Téhéran affirme que cinq pétroliers ont explosé autour du détroit d'Ormuz"),
+    ('European Energy’s 1.1GW solar project backed under CIS initiative', 'European Energy wins CIS backing for 1.1 GW Australian solar farm'),
+    ('National Wealth Fund commits £1.2bn to National Grid’s network upgrade',
+     'Le National Wealth Fund s’engage à hauteur de 1,2 milliard de livres sterling pour soutenir le programme d’investissement du National Grid Electricity Transmission (NGET) – 2'),
 ]
 
 DIFFERENT = [
+    # 6 Dec. 2026: frequent actors alone are not one story; a site's menu words are not a phrase
+    ('Flamanville 3 : l’ASNR donne une nouvelle autorisation à EDF, mais pas celle de redémarrer',
+     'L’ASNR n’est toujours pas convaincue par la solution d’EDF pour renforcer les piscines'),
+    ('Maritime Videos Maritime Reporter Middle East Port', 'Maritime Videos Maritime Accidents South-East Asia'),
     ('Nobian Signs 11-Year ENGIE Solar PPA for Green Hydrogen Site',
      'Wood wins FEED contract for Spain-France green hydrogen pipeline'),
     ("« Les énergies renouvelables vont revenir sur le devant de la scène » : Arkolia décroche un financement de 150 millions d'euros et se diversifie",
