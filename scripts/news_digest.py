@@ -183,23 +183,48 @@ def chargram_cos(a, b):
     return sum(v * vb[k] for k, v in va.items() if k in vb) / (na * nb) if na and nb else 0.0
 
 
+# frequent actors: two titles naming only « ASNR » and « EDF » are two stories (Flamanville 3 restart permit / the pools'
+# reinforcement, 27 Nov. 2026); another distinctive word is needed
+ACTORS = {"edf", "rte", "asnr", "engie", "enedi", "grdf", "grtgaz", "eex", "entso", "acer", "iea", "aie", "totalenergie", "ademe",
+          "irsn", "uniper", "rwe", "orano", "framatome", "elia", "tennet", "ofgem", "bnetza"}
+# a quantity with its unit (« 99.2 MW », « 99MW », « 1.1GW », « 1,2 milliard »)
+_QTY = re.compile(r"(\d+(?:[.,]\d+)?)\s*(mw|gw|gwh|twh|mwh|kw|mds?|m€|md€|bn|million|milliard)", re.I)
+
+
+def _qty(t):
+    return {(round(float(n.replace(",", ".")), 0), u.lower()) for n, u in _QTY.findall(t)}
+
+
 def same_story(a, b):
-    """two titles telling the same story, for an article already given in an earlier edition: close wording (4–5-gram
-    cosine ≥ 0.5), or two distinctive words in common, one of them a name or a code (« PPE3 » and « Neutre »,
-    « Macron » and « réacteurs », « RTE » and « consommation »). Not distinctive: the sector's words (solar, PPA,
-    hydrogen, contract, budget, financing…), places, months, and the words of one name (« Siemens Gamesa »,
-    « EEX Customer Information » count once when they follow each other in both titles)."""
-    if chargram_cos(a, b) >= 0.5:
+    """two titles telling the same story, for an article already given in an earlier edition:
+    - close wording (4–5-gram cosine ≥ 0.5);
+    - or one shared name that is not a frequent actor and the same quantity (« Nala … 99.2 MW » / « Nala … 99MW »);
+    - or the same two distinctive ordinary words one after the other in both (« tarification dynamique ») with fairly
+      close wording (cosine ≥ 0.3);
+    - or two distinctive words in common, one of them a name or a code (« PPE3 » and « Neutre », « Macron » and
+      « réacteurs », « RTE » and « consommation »), but not frequent actors alone (« ASNR » and « EDF »).
+    Not distinctive: the sector's words (solar, PPA, hydrogen, contract, budget, financing…), places, months, and the
+    words of one name (« Siemens Gamesa », « EEX Customer Information » count once when they follow each other in both
+    titles). Checked on the pairs of tests/test_news_repeats.py and tests/test_newsletter.py (70 of 74, 6 Dec. 2026)."""
+    cos = chargram_cos(a, b)
+    if cos >= 0.5:
         return True
     keep = lambda ws: [(k, w, n) for k, (w, n) in enumerate(ws) if (len(w) > 2 or n and re.search(r"\d", w)) and w not in _STOP
                                 and not re.fullmatch(r"(19|20)\d\d", w)]   # noqa: E731
     wa, wb = keep(_words(a)), keep(_words(b))
     common = {w for _, w, _ in wa} & {w for _, w, _ in wb}
-    if len(common) < 2 or not any(n and w in common for _, w, n in wa + wb):
-        return False
-    # shared words written one right after the other in both titles are one name: count the groups
+    # shared words written one right after the other in both titles are one name or one phrase
     pairs = lambda ws: {(w, v) for k, w, _ in ws for j, v, _ in ws if j == k + 1 and w in common and v in common}   # noqa: E731
-    return len(common) - len(pairs(wa) & pairs(wb)) >= 2
+    shared = pairs(wa) & pairs(wb)
+    names = {w for _, w, n in wa + wb if n}
+    if (names & common) - ACTORS and any(x[0] == y[0] or (x[0] and abs(x[0] - y[0]) / max(x[0], y[0]) <= 0.02)
+                                          for x in _qty(a) for y in _qty(b)):
+        return True
+    if cos >= 0.3 and any(w not in names and v not in names for w, v in shared):
+        return True
+    if len(common) < 2 or not names & common or not common - ACTORS:
+        return False
+    return len(common) - len(shared) >= 2
 
 
 def sid(i):
