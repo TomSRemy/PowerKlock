@@ -900,7 +900,7 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
 
 /* ── The cards of each section's entry page (js/beta-cards.js, model « Cards », owner 6 Dec. 2026).
    Alignment: each card spans 9 rows of the grid and shares them (subgrid), so in a row the titles, figures,
-   mini charts and source lines start at the same y and the cards end together. Spans per section fill every row. ── */
+   mini charts and source lines start at the same y and the cards end together. All cards of a section share one width. ── */
 .pkb-ovc-box { display: flex; flex-direction: column; gap: 14px; min-width: 0; margin-bottom: 18px; }
 .pkb-ovc-box > .pr-home-section-label { margin: 8px 0 -4px; }
 .pkb-ov3-moved { border: 1px solid var(--border); border-left: 3px solid #FFD166; border-radius: 10px; background: var(--bg3); padding: 12px 16px; }
@@ -936,13 +936,14 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
 .pkb-ovc-rng .bar s { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1px; border-radius: 2px; background: var(--text); }
 .pkb-ovc-rng .lb { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 10.5px; color: var(--text3); }
 .pkb-ovc-rng .lb span:nth-child(2) { color: var(--text); font-weight: 600; }
+/* every card of a section has the same width (owner, 6 Dec. 2026): no span; the column count follows the number of
+   cards (class nN on the grid); a last row may hold fewer cards, never a stretched one */
 @media (min-width: 700px) {
-  .pkb-ovc-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pkb-ovc.s2-2 { grid-column: span 2; }
+  .pkb-ovc-g.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 3 and 6 cards: three per row while a card keeps 260 px, else two */
+  .pkb-ovc-g.n3, .pkb-ovc-g.n6 { grid-template-columns: repeat(auto-fill, minmax(max(260px, calc((100% - 28px) / 3)), 1fr)); }
 }
 @media (min-width: 1200px) {
-  .pkb-ovc-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pkb-ovc.s2-2 { grid-column: auto; }
-  .pkb-ovc.s4-2 { grid-column: span 2; }
-  .pkb-ovc.s4-4 { grid-column: span 4; }
+  .pkb-ovc-g.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pkb-ovc-g.n3, .pkb-ovc-g.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

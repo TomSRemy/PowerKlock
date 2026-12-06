@@ -24,6 +24,9 @@
   const SYN = {
     'tools/carbon': 'bilan carbone empreinte carbone empreinte scope 2 scope2 ges gaz a effet de serre emissions facteur d emission csrd esrs bilan ges carbon footprint ghg emissions footprint',
     'system/carbon': 'intensite carbone co2 gco2 g/kwh heures vertes contenu carbone emissions du reseau carbon intensity green hours grid emissions',
+    // (owner, 6 Dec. 2026) renamed pages keep their old names in the search
+    'markets/spot/imbalance': 'equilibrage balancing prix des ecarts imbalance prices desequilibre ecarts imbalance reserves prix de reglement des ecarts settlement price mfrr activations balancing ajustement',
+    'markets/spot/spread': 'ecarts horaires hourly spreads tb1 tb2 tb3 tb4 spread intrajournalier intraday spread batterie battery',
   };
   const routeOfA = a => (a.dataset.route || (a.getAttribute('href') || '').replace(/^#/, '')).split('?')[0];
   function build() {
