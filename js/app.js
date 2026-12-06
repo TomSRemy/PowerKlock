@@ -206,7 +206,7 @@
   // prices in steps (CLAUDE.md): one flat price over each quarter-hour, never joined point to point
   function steps(series, colors, h = 130) {
     const all = series.flat().filter(x => x != null); if (!all.length) return '';
-    let mx = Math.max(...all), mn = Math.min(...all, 0); const pad = (mx - mn) * 0.04 || 1; mx += pad;
+    let mx = Math.max(...all), mn = Math.min(...all); const pad = (mx - mn) * 0.06 || 1; mx += pad; mn = mn < 0 ? mn - pad : mn - pad;   // the axis fits the prices (a zero line when they go negative)
     const n = Math.max(...series.map(s => s.length)), w = 300 / n, y = v => (h - 2 - (v - mn) / ((mx - mn) || 1) * (h - 6)).toFixed(1);
     const zero = mn < 0 ? `<line x1="0" x2="300" y1="${y(0)}" y2="${y(0)}" stroke="var(--border2)" stroke-dasharray="3 3"/>` : '';
     return `<svg class="pa-line" viewBox="0 0 300 ${h}" preserveAspectRatio="none">${zero}${series.map((s, k) => { let d = '', open = false;
@@ -265,7 +265,7 @@
         return `<line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${sx}" y2="${sy}" stroke="${col}" stroke-width="${wdt}" stroke-linecap="round" opacity=".9"/><path d="${head}" fill="${col}"/>
           <circle cx="${p[0]}" cy="${p[1]}" r="20" fill="var(--bg3)" stroke="var(--border2)"/><text x="${p[0]}" y="${p[1] - 3}" text-anchor="middle" class="pa-xn">${code.slice(0, 2)}</text><text x="${p[0]}" y="${p[1] + 10}" text-anchor="middle" class="pa-xv">${nf(Math.abs(x.net) / 1000, 1)}</text>
           ${gp != null ? `<text x="${p[0]}" y="${p[1] + (p[1] < F[1] ? -26 : 33)}" text-anchor="middle" class="pa-xg" fill="${col}">${sgn(gp, 0)} €</text>` : ''}`; }).join('');
-      out.push(blk(T('Interconnexions', 'Interconnections'), `<div class="pa-card pa-xmap"><svg viewBox="0 0 320 240">${ar}<circle cx="${F[0]}" cy="${F[1]}" r="32" fill="rgba(20,211,169,.1)" stroke="var(--accent)"/><text x="${F[0]}" y="${F[1] - 4}" text-anchor="middle" class="pa-xn">FR</text><text x="${F[0]}" y="${F[1] + 12}" text-anchor="middle" class="pa-xv">${net < 0 ? '→' : '←'} ${nf(Math.abs(net) / 1000, 1)}</text></svg>
+      out.push(blk(T('Interconnexions', 'Interconnections'), `<div class="pa-card pa-xmap"><svg viewBox="0 0 320 268"><g transform="translate(0,16)">${ar}<circle cx="${F[0]}" cy="${F[1]}" r="32" fill="rgba(20,211,169,.1)" stroke="var(--accent)"/><text x="${F[0]}" y="${F[1] - 4}" text-anchor="middle" class="pa-xn">FR</text><text x="${F[0]}" y="${F[1] + 12}" text-anchor="middle" class="pa-xv">${net < 0 ? '→' : '←'} ${nf(Math.abs(net) / 1000, 1)}</text></g></svg>
         <div class="pa-lg"><span><i style="background:#ED6965"></i>${T('voisin plus cher', 'neighbour dearer')}</span><span><i style="background:#14D3A9"></i>${T('moins cher', 'cheaper')}</span><span>GW</span></div></div>`,
         'ENTSO-E',
         T('Flux physiques de la dernière heure en GW (épaisseur de la flèche ; au centre, le solde de la France, → export, ← import) et écart de prix spot du jour entre le voisin et la France, en €/MWh (rouge : le voisin est plus cher, vert : moins cher). L’électricité va en général vers le pays le plus cher.', 'Physical flows of the latest hour in GW (arrow width; in the middle, France\'s balance, → export, ← import) and the day\'s spot price gap between the neighbour and France, in €/MWh (red: the neighbour is dearer, green: cheaper). Power usually flows towards the dearer country.')));
