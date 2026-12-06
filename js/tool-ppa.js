@@ -1585,7 +1585,7 @@
       step('1 · Weather', wm.N + ' years', 'daily sun and wind drawn from each month’s real distribution, with persistence · <a href="#hs-pp-wx" data-go="hs-pp-wx">simulation</a>'),
       step('2 · Production', f0(wm.capS[0]) + ' GW solar · ' + f0(wm.capW[0]) + ' GW wind', `installed in ${T0} on the PPE3 path, hourly shape of a real day`),
       step('3 · Prices', 'Cal ' + f2(wm.years[0].cal), `forward curve × effect of net residual load, measured on ${wm.recent.join('–')}; each year rescaled to its Cal`),
-      step('4 · Capture value', f2(wm.fair) + ' €/MWh', `capture rate ${pc(wm.years[0].rate)} in ${T0}, cannibalisation ${pc(wm.years[0].cannib)}`),
+      step('4 · Capture value', f2(wm.fair) + ' €/MWh', FRDOC() ? `taux de capture ${pc(wm.years[0].rate).replace('.', ',')} en ${T0}, cannibalisation ${pc(wm.years[0].cannib).replace('.', ',')}` : `capture rate ${pc(wm.years[0].rate)} in ${T0}, cannibalisation ${pc(wm.years[0].cannib)}`),
       step('5 · Risk premium', '−' + f2(wm.premium) + ' €/MWh', `${o.alpha} % of simulated deliveries earn less`),
       step('PPA price', f2(o.ppa) + ' €/MWh', `imbalance −${f2(o.imb)}, GO +${f2(o.goW)}, margin −${f2(o.margin)}`, 'final'),
     ].join('') : fm ? [
@@ -1802,7 +1802,9 @@
       if (has('capfit')) ppaChart(ids.capfit, { type: 'scatter', data: { datasets: ds2 }, plugins: [labelPlugin(marks2)],
         options: _fuelOpts({ interaction: { mode: 'nearest', intersect: true }, plugins: { pkHoverReadout: false, tooltip: { enabled: true, callbacks: { label: c => ` ${c.raw.yr || ''} ${c.raw.x.toFixed(1)} GW · ${c.raw.y.toFixed(1)} %` } } },
           layout: { padding: { right: 30, top: 10 } }, scales: { x: Object.assign(_fuelAxis(tech + ' installed capacity (GW)'), { type: 'linear' }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-cp-vs-capacity');
-      setT('capfitSub', `Each point = one year (${(st.conv === 'curt' ? 'curtailment at prices < 0' : st.conv === 'pos' ? 'hours > 0 €/MWh' : 'all hours')}). Log fit on ${fit.use.join(', ')}; PPE3 targets ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + g + ' GW').join(', ')}${o.model === 'capacity' ? ' · drives the projection (anchored on ' + lastY + ')' : ''}.`);
+      setT('capfitSub', FRDOC()
+        ? `Chaque point = une année (${(st.conv === 'curt' ? 'arrêt aux prix < 0' : st.conv === 'pos' ? 'heures > 0 €/MWh' : 'toutes les heures')}). Ajustement logarithmique sur ${fit.use.join(', ')} ; objectifs PPE3 ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + String(g).replace('.', ',') + ' GW').join(', ')}${o.model === 'capacity' ? ' · fait la projection (ancrée sur ' + lastY + ')' : ''}.`
+        : `Each point = one year (${(st.conv === 'curt' ? 'curtailment at prices < 0' : st.conv === 'pos' ? 'hours > 0 €/MWh' : 'all hours')}). Log fit on ${fit.use.join(', ')}; PPE3 targets ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + g + ' GW').join(', ')}${o.model === 'capacity' ? ' · drives the projection (anchored on ' + lastY + ')' : ''}.`);
     } else if (has('capfit')) noDataMsg(ids.capfit, 'Installed capacity not available', '');
     // France and its neighbours: capture rate against installed capacity, one colour per country with its trend (log fit)
     if (has('xc') && D.cc) drawXC(ids.xc, ids.xcSub, st);
