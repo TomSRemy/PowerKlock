@@ -17,10 +17,10 @@ async function drawNuclear() {
   const chg = prev ? last[1] - prev[1] : null;
   document.getElementById('nuc-upd').textContent = 'Operator data · ' + _fuelDate(last[0]);
   document.getElementById('nuc-kpis').innerHTML =
-    _fuelKpi('Available', GW(last[1]), 'GW', chg == null ? '' : `<span style="color:${chg >= 0 ? 'var(--up)' : 'var(--down)'}">${chg >= 0 ? '▲' : '▼'} ${(Math.abs(chg) / 1000).toFixed(2)} GW</span> d/d`) +
+    _fuelKpi('Available', GW(last[1]), 'GW', chg == null ? '' : `<span style="color:${chg > 0 ? 'var(--down)' : 'var(--up)'}">${chg >= 0 ? '▲' : '▼'} ${(Math.abs(chg) / 1000).toFixed(2)} GW</span> d/d`) +
     _fuelKpi('Unavailable', GW(FR_NUC_INSTALLED_MW - last[1]), 'GW', `of ${GW(FR_NUC_INSTALLED_MW)} GW installed`, 'down') +
     _fuelKpi('Availability factor', (last[1] / FR_NUC_INSTALLED_MW * 100).toFixed(1), '%', _fuelDate(last[0])) +
-    _fuelKpi('vs last year', ly == null ? '–' : _fuelSigned((last[1] - ly) / 1000, 1), 'GW', ly == null ? '' : `same weekday ${_fuelDate(lyISO)}: ${GW(ly)} GW`, ly == null ? null : (last[1] >= ly ? 'up' : 'down')) +
+    _fuelKpi('vs last year', ly == null ? '–' : _fuelSigned((last[1] - ly) / 1000, 1), 'GW', ly == null ? '' : `same weekday ${_fuelDate(lyISO)}: ${GW(ly)} GW`, ly == null ? null : (last[1] > ly ? 'down' : 'up')) +
     _fuelKpi('YTD average', GW(ytdAvg), 'GW', (ytdAvg / FR_NUC_INSTALLED_MW * 100).toFixed(1) + '% availability') +
     _fuelKpi('Operator forecast', GW(fcLast && fcLast[1]), 'GW', fcLast ? 'as published ' + _fuelDate(fcLast[0]) : '');
 
@@ -294,9 +294,9 @@ async function drawImbalance() {
     const sd = Math.sqrt(vI.reduce((s, v) => s + (v - avgI) ** 2, 0) / vI.length);
     document.getElementById('imb-kpis').innerHTML =
       _fuelKpi('Latest imbalance price', _fuelFmt(ip[lastI]), '€/MWh', `${lbl[lastI]} · system ${im.sys[lastI] < 0 ? 'short' : 'long'} ${Math.abs(im.sys[lastI]).toFixed(0)} MW`) +
-      _fuelKpi('Average', _fuelFmt(avgI), '€/MWh', `${vI.length}/96 quarter-hours`) +
+      _fuelKpi('Average', _fuelFmt(avgI), '€/MWh', avgDA != null ? `<span>${_fuelSigned(avgI - avgDA)} € vs day-ahead · </span>${vI.length}/96 quarter-hours` : `${vI.length}/96 quarter-hours`) +
       _fuelKpi('Day-ahead (same slots)', _fuelFmt(avgDA), '€/MWh', 'BE, ENTSO-E') +
-      _fuelKpi('Imbalance − DA', vp.length ? _fuelSigned(vp.reduce((a, b) => a + b, 0) / vp.length) : '–', '€/MWh', vp.length ? `max |spread| ${Math.max(...vp.map(Math.abs)).toFixed(0)} €/MWh` : '', vp.length ? (vp.reduce((a, b) => a + b, 0) > 0 ? 'down' : 'up') : null) +
+      _fuelKpi('Imbalance − DA', vp.length ? _fuelSigned(vp.reduce((a, b) => a + b, 0) / vp.length) : '–', '€/MWh', vp.length ? `max |spread| ${Math.max(...vp.map(Math.abs)).toFixed(0)} €/MWh` : '') +
       _fuelKpi('Volatility', sd.toFixed(1), '€/MWh', 'std dev of quarter-hour prices') +
       _fuelKpi('System short', nS ? (short / nS * 100).toFixed(0) : '–', '%', `${short} of ${nS} quarter-hours`);
     PKW.draw('imb-intraday', 'imb-intraday', { day, im, da });
@@ -330,14 +330,14 @@ async function renderRemit() {
   // Same calendar day, previous 5 years
   const prevYears = [1, 2, 3, 4, 5].map(k => PKC.valueOn('fr_nuc_avail', (+last[0].slice(0, 4) - k) + last[0].slice(4), true)).filter(v => v != null);
   const avg5 = prevYears.length ? prevYears.reduce((a, b) => a + b, 0) / prevYears.length : null;
-  const fcLast = fc[fc.length - 1];
+  const fcLast = fc[fc.length - 1], prevD = av.length > 1 ? av[av.length - 2] : null;
   const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
   const upd = document.getElementById('remit-upd'); if (upd) upd.textContent = T('Données exploitant · ', 'Operator data · ') + _fuelDate(last[0]);
   const kp = document.getElementById('remit-kpis'); if (!kp) return;
   kp.innerHTML =
-    _fuelKpi(T('Nucléaire FR indisponible', 'FR nuclear unavailable'), un(last[1]).toFixed(1), 'GW', _fuelDate(last[0]), 'down') +
+    _fuelKpi(T('Nucléaire FR indisponible', 'FR nuclear unavailable'), un(last[1]).toFixed(1), 'GW', prevD ? `${_fuelSigned(un(last[1]) - un(prevD[1]), 1)} GW vs ${_fuelDate(prevD[0])} · ${_fuelDate(last[0])}` : _fuelDate(last[0])) +
     _fuelKpi(T('Part du parc', 'Share of fleet'), ((I - last[1]) / I * 100).toFixed(1), '%', T('sur 63,0 GW installés', 'of 63.0 GW installed')) +
-    _fuelKpi(T('vs même date sur 5 ans', 'vs 5-year same date'), avg5 == null ? '–' : _fuelSigned(un(last[1]) - un(avg5), 1), 'GW', avg5 == null ? '' : T(`moyenne 5 ans : ${un(avg5).toFixed(1)} GW indisponibles`, `5y avg ${un(avg5).toFixed(1)} GW unavailable`), avg5 == null ? null : (last[1] >= avg5 ? 'up' : 'down')) +
+    _fuelKpi(T('vs même date sur 5 ans', 'vs 5-year same date'), avg5 == null ? '–' : _fuelSigned(un(last[1]) - un(avg5), 1), 'GW', avg5 == null ? '' : T(`${_fuelSigned(un(last[1]) - un(avg5), 1)} GW vs moyenne 5 ans (${un(avg5).toFixed(1)} GW indisponibles)`, `${_fuelSigned(un(last[1]) - un(avg5), 1)} GW vs 5y avg (${un(avg5).toFixed(1)} GW unavailable)`)) +
     _fuelKpi(T('Prévision de l’exploitant', 'Operator forecast'), fcLast ? un(fcLast[1]).toFixed(1) : '–', 'GW', fcLast ? T('indisponibles, au ', 'unavailable, as of ') + _fuelDate(fcLast[0]) : '') +
     _fuelKpi(T('Max sur 180 jours', '180-day max'), Math.max(...av.slice(-180).map(p => un(p[1]))).toFixed(1), 'GW', T('indisponibles', 'unavailable')) +
     _fuelKpi(T('Min sur 180 jours', '180-day min'), Math.min(...av.slice(-180).map(p => un(p[1]))).toFixed(1), 'GW', T('indisponibles', 'unavailable'));

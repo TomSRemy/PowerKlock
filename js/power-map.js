@@ -175,7 +175,7 @@
       // arr = import into c from n
       E[key] = arr.map(v => v == null ? null : (c === a ? -v : v));
     }));
-    return { date: dateISO, C, E, refs, reporters: Object.keys(fd), hasGen: !!(mapF && mapF.countries) || !!(C.FR && C.FR.gen && Object.keys(C.FR.gen).length) };
+    return { date: dateISO, C, E, refs, reporters: Object.keys(fd), hasMap: !!(mapF && mapF.countries), hasGen: !!(mapF && mapF.countries) || !!(C.FR && C.FR.gen && Object.keys(C.FR.gen).length) };
   }
 
   // Values of one country at hour h (null = daily average)
@@ -371,8 +371,14 @@
     const eu = totG ? withCo2.reduce((a, s) => a + s.co2 * s.total, 0) / totG : null;
     const best = withCo2.slice().sort((a, b) => a.co2 - b.co2)[0], worst = withCo2.slice().sort((a, b) => b.co2 - a.co2)[0];
     const pr = list.filter(s => s.price != null).sort((a, b) => b.price - a.price);
-    const k = (lbl, val, sub) => `<div class="kpi-card kpi-flat pm-kpi"><div class="kpi-label">${lbl}</div><div class="kpi-value">${val}</div><div class="kpi-meta">${sub}</div></div>`;
+    const k = (lbl, val, sub) => `<div class="kpi-card pm-kpi"><div class="kpi-label">${lbl}</div><div class="kpi-value">${val}</div><div class="kpi-meta">${sub}</div></div>`;
     const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en, nC = n => n + (n === 1 ? T(' pays', ' country') : T(' pays', ' countries'));
+    // comparisons from the files already loaded (the day before's prices, the day's own average): the change first in
+    // the line, js/kpi-tone.js colours it (rise red, fall green)
+    const hh = S.avg ? null : S.hour, sgn = (v, d) => (v >= 0 ? '+' : '−') + T(Math.abs(v).toFixed(d).replace('.', ','), Math.abs(v).toFixed(d));
+    const prevP = x => { const d = S.data.C[x.c]; if (!d) return null; return hh != null ? (Array.isArray(d.pricePrev) ? d.pricePrev[hh] : null) : x.basePrev; };
+    const vsPrev = (a, b, u, d) => a != null && b != null ? sgn(a - b, d) + u + T(' vs la veille · ', ' vs the day before · ') : '';
+    const rangeOf = a => a.length ? Math.max(...a) - Math.min(...a) : null;
     if (METRICS[S.metric].market) {
       const h = S.avg ? null : S.hour;
       const val = s => h != null ? s.price : s.base;
@@ -382,20 +388,29 @@
       let best = null;
       Object.keys(S.data.E).forEach(key => { const [a, b] = key.split('|'); const x = S.snaps[a], y = S.snaps[b]; if (!x || !y || val(x) == null || val(y) == null) return;
         const d = Math.abs(val(x) - val(y)); if (!best || d > best.d) best = { a, b, d }; });
+      const PP = P.map(prevP).filter(v => v != null), avgPrev = PP.length === P.length && PP.length ? PP.reduce((a, v) => a + v, 0) / PP.length : null;
+      const rng = rangeOf(P.map(val)), rngPrev = PP.length === P.length ? rangeOf(PP) : null;
       host.innerHTML =
-        k(h != null ? T('Prix moyen', 'Average price') : T('Base moyenne', 'Average baseload'), avgP == null ? '–' : T(avgP.toFixed(1).replace('.', ','), avgP.toFixed(1)) + '<small> €/MWh</small>', nC(P.length) + T(', moyenne simple', ', simple mean')) +
-        k(T('Le moins cher → le plus cher', 'Cheapest → most expensive'), P.length ? val(P[0]).toFixed(0) + ' → ' + val(P[P.length - 1]).toFixed(0) + '<small> €/MWh</small>' : '–', P.length ? flag(P[0].c) + ' ' + NAMES[P[0].c] + ' · ' + flag(P[P.length - 1].c) + ' ' + NAMES[P[P.length - 1].c] : '') +
+        k(h != null ? T('Prix moyen', 'Average price') : T('Base moyenne', 'Average baseload'), avgP == null ? '–' : T(avgP.toFixed(1).replace('.', ','), avgP.toFixed(1)) + '<small> €/MWh</small>', vsPrev(avgP, avgPrev, ' €', 1) + nC(P.length) + T(', moyenne simple', ', simple mean')) +
+        k(T('Le moins cher → le plus cher', 'Cheapest → most expensive'), P.length ? val(P[0]).toFixed(0) + ' → ' + val(P[P.length - 1]).toFixed(0) + '<small> €/MWh</small>' : '–', (P.length > 1 ? vsPrev(rng, rngPrev, T(' € d’écart', ' € range'), 0) : '') + (P.length ? flag(P[0].c) + ' ' + NAMES[P[0].c] + ' · ' + flag(P[P.length - 1].c) + ' ' + NAMES[P[P.length - 1].c] : '')) +
         k(h != null ? T('Prix négatifs à cette heure', 'Negative prices now') : T('Pays avec des heures négatives', 'Countries with negative hours'), negN + '<small> ' + T('pays', negN === 1 ? 'country' : 'countries') + '</small>', h != null ? T('à ', 'at ') + String(h).padStart(2, '0') + ':00' : T('day-ahead, ce jour', 'day-ahead, this day')) +
         k(T('Plus grand écart à une frontière', 'Widest border spread'), best ? best.d.toFixed(1) + '<small> €/MWh</small>' : '–', best ? flag(best.a) + ' ' + best.a + ' ↔ ' + flag(best.b) + ' ' + best.b + ' · ' + T('congestion', 'congestion') : '');
       return;
     }
+    // the hour against the same countries' daily average (production intensity, same files)
+    const dayCo2 = cs => { let w = 0, e = 0; cs.forEach(x => { const d = snapshot(x.c, null); if (d && d.co2Prod != null && d.total) { w += d.total; e += d.co2Prod * d.total; } }); return w ? e / w : null; };
+    const hourCo2 = cs => { let w = 0, e = 0; cs.forEach(x => { if (x.co2Prod != null && x.total) { w += x.total; e += x.co2Prod * x.total; } }); return w ? e / w : null; };
+    const vsDay = cs => hh == null ? '' : (a => (b => a != null && b != null ? sgn(a - b, 0) + T(' g vs moyenne du jour · ', ' g vs day average · ') : '')(dayCo2(cs)))(hourCo2(cs));
+    const vsEu = x => eu != null && x ? sgn(x.co2 - eu, 0) + T(' g vs moyenne Europe · ', ' g vs Europe average · ') : '';
+    const prs = pr.map(x => prevP(x)).filter(v => v != null);
     host.innerHTML =
-      (withCo2.length > 1 ? k(T('Moyenne Europe', 'Europe average'), eu == null ? '–' : Math.round(eu) + '<small> g/kWh</small>', nC(withCo2.length) + T(', pondéré par la production', ', weighted by generation')) +
-      k(T('Le plus bas carbone', 'Cleanest'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', best ? NAMES[best.c] : '') +
-      k(T('Le plus carboné', 'Most carbon-intensive'), worst ? flag(worst.c) + ' ' + Math.round(worst.co2) + '<small> g/kWh</small>' : '–', worst ? NAMES[worst.c] : '')
-      : k(T('Intensité carbone', 'Carbon intensity'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', best ? NAMES[best.c] : '')) +   // one country in view: one card, not cleanest and dirtiest at once
+      (withCo2.length > 1 ? k(T('Moyenne Europe', 'Europe average'), eu == null ? '–' : Math.round(eu) + '<small> g/kWh</small>', vsDay(withCo2) + nC(withCo2.length) + T(', pondéré par la production', ', weighted by generation')) +
+      k(T('Le plus bas carbone', 'Cleanest'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', vsEu(best) + (best ? NAMES[best.c] : '')) +
+      k(T('Le plus carboné', 'Most carbon-intensive'), worst ? flag(worst.c) + ' ' + Math.round(worst.co2) + '<small> g/kWh</small>' : '–', vsEu(worst) + (worst ? NAMES[worst.c] : ''))
+      : k(T('Intensité carbone', 'Carbon intensity'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', (best ? vsDay([best]) : '') + (best ? NAMES[best.c] : ''))) +   // one country in view: one card, not cleanest and dirtiest at once
       k(T('Écart de prix', 'Price range'), pr.length ? Math.round(pr[pr.length - 1].price) + ' → ' + Math.round(pr[0].price) + '<small> €/MWh</small>' : '–',
-        pr.length ? flag(pr[pr.length - 1].c) + ' ' + pr[pr.length - 1].c + ' · ' + flag(pr[0].c) + ' ' + pr[0].c : '');
+        (pr.length > 1 && prs.length === pr.length ? vsPrev(rangeOf(pr.map(x => x.price)), rangeOf(prs), T(' € d’écart', ' € range'), 0) : pr.length === 1 ? vsPrev(pr[0].price, prevP(pr[0]), ' €', 0) : '') +
+        (pr.length ? flag(pr[pr.length - 1].c) + ' ' + pr[pr.length - 1].c + ' · ' + flag(pr[0].c) + ' ' + pr[0].c : ''));
   }
   const LEG_NOTES = {
     co2: 'Consumption-based where all borders are known, production-based elsewhere · life-cycle factors (IPCC)',
@@ -464,7 +479,8 @@
       ${neigh.length ? `<div class="pm-o-sep">Neighbours ${h != null ? 'at ' + String(h).padStart(2, '0') + ':00' : '(daily base)'} · price, spread, physical flow</div>
         <div class="pm-nb">${neigh.map(x => `<div class="pm-nb-r"><span>${flag(x.n)} ${NAMES[x.n] || x.n}</span><span>${f1(x.pn)}</span><span style="color:${x.sp == null ? 'var(--tx3)' : Math.abs(x.sp) < 1 ? 'var(--tx3)' : x.sp > 0 ? '#F97316' : '#60A5FA'}">${x.sp == null ? '–' : Math.abs(x.sp) < 1 ? 'coupled' : sg(x.sp)}</span><span>${x.mw >= 0 ? '← ' : '→ '}${fmtMW(Math.abs(x.mw))}</span></div>`).join('')}</div>` : ''}
       <div class="pm-d-sec">24 h day-ahead price <span>this day vs previous day</span></div>
-      <div class="pm-d-chart small"><canvas id="pm-chart-price"></canvas></div>`;
+      <div class="pm-d-chart small"><canvas id="pm-chart-price"></canvas></div>
+      <div class="pm-d-src chart-source">Source: ENTSO-E day-ahead prices, this day and the day before</div>`;
     const bar = (lbl, v, col, extra) => `<div class="pm-o-row"><span class="pm-o-l">${lbl}</span><span class="pm-o-b">${v < 0 ? `<i class="neg" style="width:${Math.abs(v) / mxBar * 50}%;background:${col}"></i>` : `<i style="width:${v / mxBar * 100}%;background:${col}"></i>`}</span><span class="pm-o-v">${fmtMW(v)}${extra || ''}</span></div>`;
     host.innerHTML = `
       <div class="pm-d-h"><span class="pm-d-flag">${flag(c)}</span><div><div class="pm-d-name">${NAMES[c] || c}</div><div class="pm-d-when">${dateLbl} · ${when} · ${s.src || 'Energy-Charts'}</div></div>
@@ -479,15 +495,16 @@
       <div class="pm-d-sec">Electricity origin <span>${s.co2Basis === 'consumption' ? 'consumption-based intensity' : 'production-based intensity'}</span></div>
       <div class="pm-origin">
         ${gs.sort((a, b) => b.v - a.v).map(x => bar(x.g.label, x.v, x.g.color, ` <em>${Math.round(x.v / tot * 100)}%</em>`)).join('')}
-        ${fl.length ? '<div class="pm-o-sep">Cross-border (physical, + import)</div>' + fl.map(f => bar(flag(f.n) + ' ' + (NAMES[f.n] || f.n), f.mw, f.mw >= 0 ? '#94A3B8' : '#475569')).join('') : ''}
+        ${fl.length ? '<div class="pm-o-sep">Cross-border (physical, + import) · Energy-Charts</div>' + fl.map(f => bar(flag(f.n) + ' ' + (NAMES[f.n] || f.n), f.mw, f.mw >= 0 ? '#94A3B8' : '#475569')).join('') : ''}
         ${s.load != null ? `<div class="pm-o-foot">Load ${fmtMW(s.load)} · generation ${fmtMW(s.total)}${s.net != null ? ' · net ' + (s.net >= 0 ? 'import ' : 'export ') + fmtMW(Math.abs(s.net)) : ''}</div>` : ''}
       </div>
       ${METRICS[S.metric].market ? '' : market}
       <div class="pm-d-sec">24 h generation mix and price</div>
       <div class="pm-d-chart"><canvas id="pm-chart-mix"></canvas></div>
+      <div class="pm-d-src chart-source">Source: ${s.src === 'RTE éCO2mix' ? 'RTE éCO2mix (ODRÉ)' : 'Energy-Charts (Fraunhofer ISE, CC BY 4.0)'} · ENTSO-E day-ahead</div>
       <div class="pm-d-sec">24 h carbon intensity</div>
       <div class="pm-d-chart small"><canvas id="pm-chart-co2"></canvas></div>
-      <div class="pm-d-src">Generation: ${s.src === 'RTE éCO2mix' ? 'RTE éCO2mix (ODRÉ)' : 'Energy-Charts.info (Fraunhofer ISE, CC BY 4.0) from ENTSO-E and national sources'} · flows: Energy-Charts physical flows · prices: ENTSO-E day-ahead · emission factors: IPCC life-cycle medians.</div>`;
+      <div class="pm-d-src chart-source">Source: ${s.src === 'RTE éCO2mix' ? 'RTE éCO2mix (ODRÉ)' : 'Energy-Charts (Fraunhofer ISE, CC BY 4.0)'} · emission factors IPCC (life-cycle medians)</div>`;
     drawDetailCharts(c);
   }
   function drawDetailCharts(c) {
@@ -551,6 +568,16 @@
     const play = document.getElementById('pm-play'); if (play) play.textContent = S.playing ? '❚❚' : '▶';
     const upd = document.getElementById('pm-upd');
     if (upd) upd.textContent = S.data.hasGen ? 'Energy-Charts · RTE · ENTSO-E' : 'Prices only for this day';
+    // "Today" just after midnight: no generation file yet, the latest day that has one is shown, and the reader is told
+    const fr = !window.PKI18n || PKI18n.lang !== 'en', kp = document.getElementById('pm-kpis');
+    let note = document.getElementById('pm-fallback');
+    if (S.fallback && kp) {
+      if (!note) { note = document.createElement('div'); note.id = 'pm-fallback'; note.className = 'pm-gap'; note.style.cssText = 'font-size:12px;color:var(--text2);margin:0 0 10px;padding:7px 10px;border-left:3px solid var(--accent,#14D3A9);background:rgba(20,211,169,.06);border-radius:4px'; kp.before(note); }
+      const d = new Date(S.data.date + 'T12:00:00Z').toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+      note.textContent = fr ? `Production européenne du jour pas encore publiée : la carte montre le ${d}, dernier jour disponible.` : `Today's European generation is not published yet: the map shows ${d}, the latest day available.`;
+      note.setAttribute('translate', 'no');   // already written in the reader's language
+      note.hidden = false;
+    } else if (note) note.hidden = true;
   }
   function redraw() { drawMap(); drawRanking(); drawKpis(); drawLegend(); drawDetail(); syncControls(); }
 
@@ -562,9 +589,14 @@
     const date = typeof n === 'string' ? n : addDays(today, n === 1 ? 1 : n === -1 ? -1 : 0);
     const dp = document.getElementById('pm-date'); if (dp) { dp.value = date; dp.max = addDays(today, 1); dp.min = addDays(today, -30); }
     const upd = document.getElementById('pm-upd'); if (upd) upd.textContent = 'Loading…';
-    S.data = await loadDay(date);
+    S.data = await loadDay(date); S.fallback = null;
+    // today before its first generation file (just after midnight): the latest day with one, said above the map
+    for (let k = 1; n === 0 && !S.data.hasMap && k <= 3; k++) {   // Europe's file not out yet (RTE may already have France)
+      const alt = await loadDay(addDays(date, -k));
+      if (alt.hasMap) { S.data = alt; S.fallback = { asked: date }; }
+    }
     if (n === 1 && !METRICS[S.metric].market) S.metric = 'price';   // tomorrow: prices only
-    S.hour = n === 0 ? Math.min(latestHour(), parisHour()) : n === 1 ? 12 : typeof n === 'string' ? 12 : latestHour();
+    S.hour = n === 0 && !S.fallback ? Math.min(latestHour(), parisHour()) : n === 1 ? 12 : typeof n === 'string' ? 12 : latestHour();
     redraw();
   }
 
@@ -667,7 +699,7 @@
   .pm-nb-r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pm-mgroup{display:flex;align-items:center;gap:6px}.pm-mgroup-l{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);font-weight:600}
   .pm-d-chart{position:relative;height:260px} .pm-d-chart.small{height:200px}
-  .pm-d-src{font-size:10px;color:var(--tx3);line-height:1.45;margin-top:12px}
+  .pm-d-src{font-size:10px;color:var(--tx3);line-height:1.45;margin-top:4px}
   .pm-empty{padding:18px;color:var(--tx3);font-size:12px;text-align:center}
   @media (max-width:1250px){.pm-wrap{grid-template-columns:220px minmax(0,1fr)}.pm-detail-card{grid-column:1/-1}.pm-detail{max-height:none}}
   @media (max-width:760px){.pm-leg-n{display:none}.pm-wrap{grid-template-columns:minmax(0,1fr)}.pm-mapbox{min-height:420px;order:1}.pm-detail-card{order:2}.pm-side{order:3;max-height:420px}

@@ -550,7 +550,7 @@ if (window.PKW) PKW.register({
       ${chg == null ? '' : `<span class="mu-day-chg ${chg >= 0 ? 'up' : 'down'}">${chg >= 0 ? '▲' : '▼'} ${chg >= 0 ? '+' : ''}${T(chg.toFixed(1).replace('.', ','), chg.toFixed(1))} %<span class="mu-day-vs"> ${T('vs veille', 'vs previous day')}</span></span>`}</div>
       <div class="mu-day-k"><div class="lo"><b>${T('Min', 'Min')}</b> ${n2(h[lo])} € ${T('à', 'at')} ${lo} h</div>
       <div class="hi"><b>${T('Max', 'Max')}</b> ${n2(h[hi])} € ${T('à', 'at')} ${hi} h</div></div>
-      <div class="mu-day-c"><canvas id="${cid}"></canvas></div>${dstNote}</div>`;
+      <div class="mu-day-c"><canvas id="${cid}"></canvas></div>${dstNote}<div class="fuel-note mu-day-src">${fcast ? T('Source : prévision PowerKlock (prix ENTSO-E, météo)', 'Source: PowerKlock forecast (ENTSO-E prices, weather)') : T('Source : ENTSO-E, prix day-ahead', 'Source: ENTSO-E day-ahead prices')}</div></div>`;
     // the cheapest and the dearest 3 hours of the day, each band labelled with its start and end
     const bands = { id: 'muBands', beforeDatasetsDraw(ch) { const a = ch.chartArea, x = ch.scales.x, g = ch.ctx;
       [[wl, 'rgba(20,211,169,.12)', '#0E9F7E', T('MOINS CHER', 'CHEAPEST')], [wh, 'rgba(237,105,101,.12)', '#D64545', T('PLUS CHER', 'DEAREST')]].forEach(([s, c, tc, t]) => {

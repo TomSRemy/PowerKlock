@@ -127,10 +127,14 @@
     var stats = COUNTRIES.map(function (c) {
       var cs = PF.snap.countries[c.code];
       var y1 = tenorRow(cs, 'Y+1');
+      // the change published with the settlement (EEX: vs the day before, vs a week before): kpi-tone colours the card
+      var en = window.PKI18n && PKI18n.lang === 'en', sg = function (v) { return (v >= 0 ? '+' : '−') + num(Math.abs(v), 2); };
+      var m = [y1 && y1.varD1Pct != null ? sg(y1.varD1Pct) + ' % ' + (en ? 'vs D-1' : 'vs J-1') : '', y1 && y1.varW1Pct != null ? sg(y1.varW1Pct) + ' % ' + (en ? 'vs W-1' : 'vs S-1') : ''].filter(Boolean).join(' · ');
       return {
         l: c.flag + ' ' + c.label + ' · Y+1',
         v: num(y1 && y1.value, 2),
-        u: pfSym(cs.currency) + '/MWh'
+        u: pfSym(cs.currency) + '/MWh',
+        m: m
       };
     });
     if (typeof window.setStats === 'function') window.setStats('prfwd-kpi-strip', stats);

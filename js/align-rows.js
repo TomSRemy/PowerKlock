@@ -41,13 +41,21 @@
       g.cards.forEach(([, w, off]) => { if (mx - off > 1 && mx - off < 140) { w.style.marginTop = (parseFloat(getComputedStyle(w).marginTop) || 0) + (mx - off) + 'px'; moved = true; } }); });
     return moved;
   }
-  let t = null; const later = () => { clearTimeout(t); t = setTimeout(align, 250); };
+  // 250 ms after the last change, but never more than a second late: some pages change text several times a second
+  // (thousands of mutations in 3 s on Generation), which kept pushing the alignment back until it never ran
+  let t = null, since = 0;
+  const later = () => { clearTimeout(t); const now = Date.now(); if (!since) since = now;
+    t = setTimeout(() => { since = 0; align(); }, now - since > 1000 ? 0 : 250); };
   window.addEventListener('resize', later);
   window.addEventListener('load', () => {
     later();
     const main = document.querySelector('main.main') || document.body;
     new MutationObserver(ms => { if (ms.some(m => !(m.target.closest && m.target.closest('.chart-container canvas, .pk-tooltip, .chartjs-tooltip')))) later(); })
       .observe(main, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    // a layout change without a DOM change (web fonts arriving, a chart resizing itself) rewraps a subtitle: the rows
+    // were lined up before it and stayed 14 px apart (audit, 5 Dec. 2026). A page that changes height is lined up again.
+    if (window.ResizeObserver) { const ro = new ResizeObserver(later); document.querySelectorAll('main .page').forEach(p => ro.observe(p)); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   });
   window.PKAlign = align;
 })();
