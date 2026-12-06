@@ -52,11 +52,12 @@ Trois gabarits suffisent :
 | Propriété | Norme |
 |---|---|
 | En-tête de carte | `.fuel-card-head` : titre `.table-title` (11 px, 600, capitales, 0,08 em, `var(--text2)`), sous-titre `.fuel-card-sub` (11 px mono, `var(--text3)`) avec unité et période, badge source `.source-badge` à droite |
-| Hauteur | 280 px (paire côte à côte) ou 320 px (pleine largeur) ; 360 px pour les profils horaires ; rien sous 180 px |
+| Hauteur | Version actuelle : 280 px (paire côte à côte) ou 320 px (pleine largeur) ; 360 px pour les profils horaires ; rien sous 180 px. Bêta (6 déc. 2026) : quatre hauteurs choisies selon le contenu (`js/beta-shell.js`, `chartLevel`) : S 220 px (12 barres au plus, une courte série), M 300 px (cas courant, empilement de 5 sources ou plus), L 400 px (6 courbes ou plus, légende sur trois lignes, deux axes avec 4 séries), XL 480 px (carte de chaleur, 10 courbes ou plus, légende sur cinq lignes) ; `options.pkHeight` force un niveau ; barres horizontales : 22 px par ligne ; graphiques côte à côte à la même hauteur ; un graphique de 4 barres va en demi-largeur |
 | Graduations | 10 px, `#7A93AB` (`var(--text3)`), police JetBrains Mono |
 | Grille | `rgba(26,45,63,.5)`, sans traits de graduation (`GRID` de `js/libs.js`) |
 | Légende | en bas, 10 px de texte ; aucune légende pour une seule série. Le repère reprend la forme de la série : trait pour une courbe (pointillé si la courbe l'est), case pour des barres ou une aire, rond pour des points (règle commune dans `js/libs.js`) |
 | Trait | 1,5 px (2 px pour la série principale), `tension: 0`, `pointRadius: 0` sauf marqueurs voulus |
+| Unité de style (bêta) | `js/pk-chart-system.js` (`pkUnifyChart`, valeurs dans `PK_CHART_STYLE`) ramène avant chaque dessin : grille `rgba(26,45,63,.5)`, graduations `#7A93AB` (noms des barres horizontales `#B8C9D9`), titres d'axe `#7A93AB`, légende en bas avec repère 10 px, traits 1 / 1,5 / 2 / 2,5 px, barres arrondies 3 px (0 empilées) et 44 px de large au plus (26 px à l'horizontale), 14 px au moins entre deux étiquettes de l'axe horizontal, titre dessiné dans le graphique en 12 px gras à gauche, infobulle sombre des graphiques ronds comme le relevé au survol. Les couleurs qui portent un sens (axe teinté comme sa série, fonction) restent ; `plugins.pkUnify = false` pour s'en exclure |
 | Zoom | rectangle à la souris (`ZOOM_CFG`), bouton « ↺ Annuler le zoom » et double-clic pour revenir (`js/zoom-reset.js`) |
 | Survol | lecture `pkHoverReadout` (ligne verticale et encadré), valeurs avec leur unité, au format de la langue |
 | Axes | titre d'axe = unité (`€/MWh`, `GW`, `%`) quand le titre de la carte ne la donne pas |

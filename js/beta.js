@@ -150,7 +150,7 @@
     [intra, fwdCard].filter(Boolean).forEach(n => key.appendChild(n));
     src(intra, T('Source : ENTSO-E · prix day-ahead du jour au quart d’heure, zone par zone', 'Source: ENTSO-E · today’s day-ahead prices by quarter-hour, zone by zone'));
     if (fwdCard) src(fwdCard, T('Source : données de marché · contrats base France, Allemagne, Pays-Bas, Royaume-Uni', 'Source: market data · baseload contracts France, Germany, Netherlands, UK'));
-    const ic = $('pr-home-intraday-canvas'); if (ic && ic.parentElement) { ic.parentElement.dataset.pkbOwnHeight = '1'; ic.parentElement.style.height = '280px'; }
+    const ic = $('pr-home-intraday-canvas'); if (ic && ic.parentElement) { ic.parentElement.dataset.pkbOwnHeight = '1'; ic.parentElement.style.height = '300px'; }
     // the heatmap and the anomalies: two sections at the end of Day-ahead › Historique
     const hsec = (id, title, meta, nodes) => {
       const s = document.createElement('div'); s.className = 'hist-section hist-section-strong'; s.id = id;
