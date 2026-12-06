@@ -21,11 +21,13 @@ jobs:
           python-version: "3.12"
       - name: Check
         run: python scripts/check_cre_tenders.py
+      - name: Tenders open now (CRE page « Appels d'offres », status « En cours »)
+        run: python scripts/fetch_cre_open_tenders.py
       - name: Keep the count for the next check
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/cre_tenders_check.json
+          git add data/cre_tenders_check.json data/auction_calendar.json
           git diff --cached --quiet || git commit -m "data: CRE tenders check $(date +%Y-%m-%d)"
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 8; done; exit 1
       - name: E-mail on failure

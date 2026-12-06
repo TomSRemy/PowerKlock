@@ -76,6 +76,18 @@
   // Veille › « Suivre un dossier ou une entreprise » in place of « Suivre un sujet » (owner, note 243, 5 Dec. 2026; mockup)
   if (document.readyState === 'loading') document.write('<script src="js/beta-news-follow.js"><\/script>');
   else { const sc = document.createElement('script'); sc.src = 'js/beta-news-follow.js'; document.body.appendChild(sc); }
+  // the auction calendar (owner, 6 Dec. 2026: js/beta-auctions.js, data/auction_calendar.json), fetched only when a page
+  // that shows it opens: GO, Prix spot (fuels), Capacité, M0 & appels d'offres, Évolutions et événements
+  (function () {
+    // Methodology loads the script for its paragraph only, not the data
+    let S = null;
+    const script = () => S || (S = new Promise(res => { const sc = document.createElement('script'); sc.src = 'js/beta-auctions.js';
+      sc.onload = () => res(window.PKAuctions || null); sc.onerror = () => res(null); document.body.appendChild(sc); }));
+    window.pkAuctions = () => script().then(A => (A ? A.ready : null));
+    const want = () => /^#(markets\/go|markets\/fuels\/?$|markets\/fuels\?|markets\/capacity|renewables\/m0|intel\/regulation)/.test(location.hash) ? window.pkAuctions()
+      : /^#methodology/.test(location.hash) && script();
+    window.addEventListener('hashchange', want); window.addEventListener('load', want);
+  })();
 
   const $ = id => document.getElementById(id);
 
