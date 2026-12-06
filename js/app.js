@@ -89,96 +89,116 @@
   const axis = () => `<div class="pa-axis"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>`;
   const hourly = arr => { if (!Array.isArray(arr) || !arr.length) return []; const per = arr.length / 24; if (per <= 1) return arr.slice(0, 24); const out = []; for (let i = 0; i < 24; i++) { const v = arr.slice(i * per, (i + 1) * per).filter(x => x != null); out.push(v.length ? v.reduce((a, b) => a + b, 0) / v.length : null); } return out; };
 
-  // ── Today: the market at a glance (the owner, 6 Dec. 2026: « what do I want to see quickly on my phone? ») ──
-  // the spot of tomorrow (or today) against the day before, the forward curve and its drivers, what the assets earn this
-  // month, the next days and the next dates; the morning brief folded to three lines
+  // ── Today, v2: a chart or a picture per block, one line of figures at most, the explanations behind « i »
+  // (the owner, 6 Dec. 2026: « beaucoup de texte, je préfère une approche plus graphique ») ──
   const avgOf = a => { const v = (a || []).filter(x => x != null); return v.length ? v.reduce((p, q) => p + q, 0) / v.length : null; };
   const dirOf = (c, base) => c == null || isNaN(c) ? 'flat' : Math.abs(base ? c / base * 100 : c) < 0.5 ? 'flat' : c > 0 ? 'up' : 'down';   // rise red, fall green, steady grey under 0.5 %
+  const cls = d => d === 'up' ? 'up' : d === 'down' ? 'dn' : 'fl';
   const sgn = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d);
-  const chg = (c, txt, base) => { const d = dirOf(c, base); return `<i class="${d === 'up' ? 'up' : d === 'down' ? 'dn' : ''}">${d === 'up' ? '▲' : d === 'down' ? '▼' : '='}</i> ${txt}`; };
-  // a KPI tile: label, figure, unit, the change and what it compares with
-  const tile = (l, v, u, c, txt, ref, base, href) => `<${href ? `a href="${href}" data-full` : 'div'} class="pa-tile pa-${dirOf(c, base)}"><span>${l}</span><b>${v}${u ? `<em>${u}</em>` : ''}</b><small>${c == null ? '' : chg(c, txt, base)}${ref ? ` <em>${ref}</em>` : ''}</small></${href ? 'a' : 'div'}>`;
-  const spread2 = hs => { const v = hs.filter(x => x != null).sort((a, b) => a - b); return v.length >= 4 ? (v[v.length - 1] + v[v.length - 2] - v[0] - v[1]) / 2 : null; };
+  const arr = d => d === 'up' ? '▲' : d === 'down' ? '▼' : '=';
+  const COL = { up: '#ED6965', down: '#14D3A9', flat: '#8D99AE' };
   const shortDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString(en() ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const monthName = ym => new Date(ym + '-15T12:00:00Z').toLocaleDateString(en() ? 'en-GB' : 'fr-FR', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+  // a block: title, the picture, one short grey source line; the method and caveats behind « i »
+  const blk = (title, body, source, info, right) => body ? `<section class="pa-sec"><h3 class="pa-k"><span>${title}</span>${right ? `<em class="pa-kd">${right}</em>` : ''}${info ? `<button type="button" class="pa-i" data-i aria-label="${T('Méthode et sources', 'Method and sources')}">i</button>` : ''}</h3>${body}${info ? `<p class="pa-info" hidden>${info}</p>` : ''}${source ? `<p class="pa-src">${source}</p>` : ''}</section>` : '';
+  // a sparkline: one point per session or week, straight lines (CLAUDE.md), the last point in the colour of its change
+  function spark(v, dir, h = 30) {
+    const s = v.filter(x => x != null); if (s.length < 2) return '';
+    const mx = Math.max(...s), mn = Math.min(...s), n = v.length, X = i => (i * 100 / (n - 1)).toFixed(1), Y = x => (h - 3 - (x - mn) / ((mx - mn) || 1) * (h - 6)).toFixed(1);
+    const pts = v.map((x, i) => x == null ? null : X(i) + ',' + Y(x)).filter(Boolean);
+    return `<svg class="pa-spk" viewBox="0 0 100 ${h}" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--text3)" stroke-width="1.4" vector-effect="non-scaling-stroke"/><circle cx="${X(n - 1)}" cy="${Y(v[n - 1])}" r="2.6" fill="${COL[dir]}" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  const spread2 = hs => { const v = hs.filter(x => x != null).sort((a, b) => a - b); return v.length >= 4 ? (v[v.length - 1] + v[v.length - 2] - v[0] - v[1]) / 2 : null; };
+  const goCsv = () => C['go_prices.csv'] || (C['go_prices.csv'] = fetch(BASE() + 'go_prices.csv?t=' + Math.floor(Date.now() / 3e5)).then(r => r.ok ? r.text() : '').catch(() => ''));
   async function today() {
-    const [E, tmr, tdy, ydy, neg, pp, fm, cm, cap, bd, ev] = await Promise.all([get('newsletter.json'), get('history/daily/' + paris(1) + '.json'), get('history/daily/' + paris() + '.json'), get('history/daily/' + paris(-1) + '.json'),
-      get('neg_forecast.json'), get('rte_pp.json'), get('fr_market.json'), get('commodities.json'), get('history/fr_capture.json'), get('history/bess_da.json'), get('events.json')]);
+    const [E, tmr, tdy, ydy, neg, pp, fm, cm, fc, cap, bd, ev, ac, gc] = await Promise.all([get('newsletter.json'), get('history/daily/' + paris(1) + '.json'), get('history/daily/' + paris() + '.json'), get('history/daily/' + paris(-1) + '.json'),
+      get('neg_forecast.json'), get('rte_pp.json'), get('fr_market.json'), get('commodities.json'), get('history/fr_market_contracts_FR.json'), get('history/fr_capture.json'), get('history/bess_da.json'), get('events.json'), get('auction_calendar.json'), goCsv()]);
     const out = [`<h2 class="pa-h">${T('Aujourd’hui', 'Today')}</h2><div class="pa-date">${dayName(paris(), true)}</div>`];
     const FR = j => j && j.zones && j.zones.FR && j.zones.FR.avg != null ? j.zones.FR : null;
-    // 1. the France spot: tomorrow against today once published (about 13:00), else today against yesterday
+    // 1. the France spot: tomorrow against today once published (about 13:00), else today against yesterday; bars = one price per hour
     const hasT = !!FR(tmr), D = hasT ? [paris(1), FR(tmr)] : FR(tdy) ? [paris(), FR(tdy)] : null, R = hasT ? FR(tdy) : FR(ydy);
     if (D) {
       const z = D[1], hs = hourly(z.hourly), rh = R ? hourly(R.hourly) : [], v = hs.filter(x => x != null), mn = Math.min(...v), mx = Math.max(...v), lo = [...v].sort((a, b) => a - b)[Math.floor(v.length / 4)];
-      const c = R ? z.avg - R.avg : null, pb = z.peakAvg != null ? z.peakAvg - z.avg : null, pbR = R && R.peakAvg != null ? R.peakAvg - R.avg : null, sp = spread2(hs), spR = spread2(rh);
-      const nh = z.negH != null ? z.negH : z.negHours, nhR = R ? (R.negH != null ? R.negH : R.negHours) : null;
+      const c = R ? z.avg - R.avg : null, d = dirOf(c, R && R.avg), pb = z.peakAvg != null ? z.peakAvg - z.avg : null, sp = spread2(hs), spR = spread2(rh), nh = z.negH != null ? z.negH : z.negHours;
       const tf = !hasT && neg && neg.days && neg.days[paris(1)] ? avgOf(neg.days[paris(1)].price) : null;
-      out.push(`<section class="pa-sec pa-hero"><h3 class="pa-k">${hasT ? T('Spot France · demain', 'France spot · tomorrow') : T('Spot France · aujourd’hui', 'France spot · today')}</h3><div class="pa-card">
-        <div class="pa-hv"><b>${nf(z.avg, 2)}</b><span>€/MWh · ${esc(dayName(D[0]))}</span></div>
-        <div class="pa-hc">${c != null ? chg(c, sgn(c, 2) + ' € (' + sgn(c / R.avg * 100, 1) + ' %)', R.avg) + ' ' + (hasT ? T('vs aujourd’hui', 'vs today') : T('vs hier', 'vs yesterday')) : ''}</div>
-        <div class="pa-hk"><div><small>${T('Pointe − base', 'Peak − base')}</small><b>${sgn(pb, 1)} €</b>${pbR != null ? `<i class="${dirOf(pb - pbR, Math.abs(pbR)) === 'up' ? 'up' : dirOf(pb - pbR, Math.abs(pbR)) === 'down' ? 'dn' : ''}">${sgn(pb - pbR, 1)}</i>` : ''}</div>
-          <div><small>${T('Spread 2 h', '2 h spread')}</small><b>${nf(sp, 0)} €</b>${spR != null ? `<i class="${dirOf(sp - spR, spR) === 'up' ? 'up' : dirOf(sp - spR, spR) === 'down' ? 'dn' : ''}">${sgn(sp - spR, 0)}</i>` : ''}</div>
-          <div><small>${T('Heures ≤ 0 €', 'Hours ≤ 0 €')}</small><b>${nf(nh, nh % 1 ? 2 : 0)} h</b>${nhR != null ? `<i>${hasT ? T('auj.', 'today') : T('hier', 'yday')} ${nf(nhR, nhR % 1 ? 2 : 0)} h</i>` : ''}</div></div>
-        ${bars(hs, lo)}${axis()}
-        <p class="pa-note">${T('Creux', 'Low')} ${hs.indexOf(mn)} h · ${nf(mn, 0)} € &nbsp;·&nbsp; ${T('pic', 'high')} ${hs.indexOf(mx)} h · ${nf(mx, 0)} €${tf != null ? `<br>${T('Demain publié vers 13 h · prévision PowerKlock', 'Tomorrow out about 13:00 · PowerKlock forecast')} <b>${nf(tf, 0)} €/MWh</b>` : ''}</p></div>
-        ${src(T('ENTSO-E, moyenne publiée du jour, un prix par heure. Spread 2 h : 2 heures les plus chères moins 2 moins chères.', 'ENTSO-E, published daily average, one price per hour. 2 h spread: 2 dearest hours minus 2 cheapest.'))}</section>`);
+      out.push(blk(hasT ? T('Spot France · demain', 'France spot · tomorrow') : T('Spot France · aujourd’hui', 'France spot · today'), `<div class="pa-card pa-hero">
+        <div class="pa-hv"><b>${nf(z.avg, 2)}</b><span>€/MWh</span>${c != null ? `<i class="${cls(d)}">${arr(d)} ${sgn(c / R.avg * 100, 1)} %</i>` : ''}${tf != null ? `<span class="pa-chip">${T('demain', 'tomorrow')} ≈ ${nf(tf, 0)} €</span>` : ''}</div>
+        ${bars(hs, lo)}<div class="pa-axis"><span>0 h</span><span>↓ ${hs.indexOf(mn)} h · ${nf(mn, 0)}</span><span>↑ ${hs.indexOf(mx)} h · ${nf(mx, 0)}</span><span>24 h</span></div>
+        <div class="pa-hk"><div><small>${T('Pointe − base', 'Peak − base')}</small><b>${sgn(pb, 1)}</b></div><div><small>${T('Spread 2 h', '2 h spread')}</small><b class="${spR != null ? cls(dirOf(sp - spR, spR)) : ''}">${nf(sp, 0)}</b></div><div><small>${T('Heures ≤ 0', 'Hours ≤ 0')}</small><b>${nf(nh, nh % 1 ? 2 : 0)} h</b></div></div></div>`,
+        'ENTSO-E · ' + esc(dayName(D[0])),
+        T('Moyenne publiée du jour de livraison et un prix par heure (barres plates). Variation contre ', 'Published average of the delivery day and one price per hour (flat bars). Change against ') + (hasT ? T('aujourd’hui', 'today') : T('hier', 'yesterday')) + T('. Spread 2 h : moyenne des 2 heures les plus chères moins celle des 2 moins chères, ce que capte une batterie de 2 h sur un cycle. Demain est publié vers 13 h ; avant, la prévision PowerKlock.', '. 2 h spread: mean of the 2 dearest hours minus the 2 cheapest, what a 2 h battery captures on one cycle. Tomorrow comes out about 13:00; before, the PowerKlock forecast.')));
     }
-    // 2. the morning brief, three lines, unfolded on a tap
+    // 2. the morning brief, two lines, unfolded on a tap
     const brief = E && ((en() && E.brief_en) || E.brief);
     if (brief) out.push(`<div class="pa-card pa-brief pa-fold"><p><b>${T('Le point du matin.', 'The morning brief.')}</b> ${esc(String(brief).split(/\n\s*\n/)[0])}</p><button type="button" class="pa-more" data-more>${T('Lire la suite', 'Read more')}</button></div>`);
-    // 3. the forward curve and its drivers: Cal+1, Q+1, M+1 France, TTF M+1, EUA, GO, each against the previous session
+    // 3. the forward curve and its drivers: each tile its last 30 sessions, its price and its change on the session before
+    const CF = (fc && fc.FR) || {}, byName = n => Object.values(CF).find(x => x.marketName === n);
     const FC = (fm && fm.forwardCurve) || [], f = t => FC.find(x => x.tenor === t);
-    const pct = (r, lbl, href, u = '€/MWh') => r && r.value != null ? tile(lbl + ' <em>' + esc(r.label || String(r.contract || '').replace(/^FR |\s*base$/g, '')) + '</em>', nf(r.value, 2), u, r.varD1Pct, sgn(r.varD1Pct, 1) + ' %', T('vs veille', 'vs prior'), 0, href) : '';
-    const ser = k => { const p = cm && cm.series && cm.series[k] && cm.series[k].points; if (!p || p.length < 2) return null; const a = p[p.length - 1], b = p[p.length - 2]; return { value: a[1], varD1Pct: b[1] ? (a[1] / b[1] - 1) * 100 : null, label: T('déc.', 'Dec'), date: a[0] }; };
-    const ttf = cm && cm.curves && cm.curves.ttf ? cm.curves.ttf.find(x => x.tenor === 'M+1') : null;
-    const go = ((E && E.markets) || []).find(r => /^GO|Garanties|Guarantees/i.test(r.label[0] || ''));
-    const fw = [pct(f('Y+1'), 'Cal+1', '#markets/forwards'), pct(f('Q+1'), 'Q+1', '#markets/forwards'), pct(f('M+1'), 'M+1', '#markets/forwards'), pct(ttf, 'TTF', '#markets/fuels'), pct(ser('eua'), 'EUA', '#markets/fuels', '€/t'),
-      go ? tile('GO <em>2027</em>', nf(go.value, 2), '€/MWh', go.pct, sgn(go.pct, 1) + ' %', T('vs semaine', 'vs week'), 0, '#markets/go') : ''].join('');
-    if (fw) out.push(sec(T('Courbe et commodités', 'Curve and commodities') + (fm && fm.forwardCurveDate ? ` <em class="pa-kd">${T('séance du', 'session of')} ${esc(shortDate(fm.forwardCurveDate))}</em>` : ''), `<div class="pa-tiles pa-t3">${fw}</div>${src(T('EEX (électricité France, base) · TTF et EUA : relevés quotidiens PowerKlock · GO : Commerg', 'EEX (France power, baseload) · TTF and EUA: PowerKlock daily closes · GO: Commerg'))}`));
-    // 4. what the assets earn this month: solar and wind capture rates and hours ≤ 0 € (data/history/fr_capture.json), month to date
-    //    against the same days of last year; a 2 h battery's spot revenue (data/history/bess_da.json) against its 30-day mean
-    const as = [];
+    const last30 = pts => pts.slice(-30);
+    const ft = (lbl, pts, u, href, dec = 2) => { if (!pts || pts.length < 2) return ''; const v = pts.map(p => p[1]), a = v[v.length - 1], b = v[v.length - 2], p = b ? (a / b - 1) * 100 : 0, d = dirOf(p);
+      return `<a class="pa-ft" href="${href}" data-full><span>${lbl}</span><b>${nf(a, dec)}<em>${u}</em></b><i class="${cls(d)}">${arr(d)} ${nf(Math.abs(p), 1)} %</i>${spark(v.slice(-30), d)}</a>`; };
+    const fpts = t => { const r = f(t), c = r && byName(r.contract); return c && c.points ? last30(Object.entries(c.points).sort((x, y) => x[0].localeCompare(y[0]))) : null; };
+    const fname = t => { const r = f(t); return r ? String(r.contract).replace(/^FR |\s*base$/g, '').replace(/^Q(\d) (\d\d)$/, 'Q$1-$2') : t; };
+    const cy = f('Y+1') ? String(f('Y+1').contract).match(/20\d\d/) : null, ty = cm && cm.calYears && cm.calYears.ttf && cy ? cm.calYears.ttf[cy[0]] : null;
+    const ttfPts = ty ? last30(ty.dates.map((d, i) => [d, ty.values[i]])) : null;
+    const eua = cm && cm.series && cm.series.eua, euaPts = eua ? last30(eua.points) : null;
+    const goPts = gc && cy ? last30(gc.split('\n').slice(1).map(l => l.split(',')).filter(r => r[4] === 'GO AIB Renewable' && r[5] === cy[0] && r[6]).map(r => [r[1], r[7] ? (+r[6] + +r[7]) / 2 : +r[6]]).sort((x, y) => x[0].localeCompare(y[0]))) : null;
+    const fw = [ft('Cal+1 <s>' + fname('Y+1') + '</s>', fpts('Y+1'), '€', '#markets/forwards'), ft('Q+1 <s>' + fname('Q+1') + '</s>', fpts('Q+1'), '€', '#markets/forwards'), ft('M+1 <s>' + fname('M+1') + '</s>', fpts('M+1'), '€', '#markets/forwards'),
+      ft('TTF <s>Cal' + (cy ? cy[0].slice(2) : '') + '</s>', ttfPts, '€', '#markets/fuels'), ft('EUA <s>' + (eua ? String(eua.contract || '').replace(/^CO2 EUA /, '') : '') + '</s>', euaPts, '€/t', '#markets/fuels'), ft('GO <s>' + (cy ? cy[0] : '') + '</s>', goPts, '€', '#markets/go')].join('');
+    if (fw) out.push(blk(T('Courbe et commodités', 'Curve and commodities'), `<div class="pa-fts">${fw}</div>`, 'EEX · ICE · Commerg',
+      T('Électricité France base (EEX), gaz TTF Cal et quotas EUA (relevés quotidiens PowerKlock), garanties d’origine (Commerg, chaque semaine). Courbe grise : 30 dernières séances (30 semaines pour les GO). Pourcentage : variation sur la séance précédente, en rouge si le prix monte, en vert s’il baisse. Prix en €/MWh, EUA en €/t.', 'France baseload power (EEX), TTF Cal gas and EUA allowances (PowerKlock daily closes), guarantees of origin (Commerg, weekly). Grey line: last 30 sessions (30 weeks for GO). Percentage: change on the previous session, red if the price rises, green if it falls. Prices in €/MWh, EUA in €/t.'),
+      fm && fm.forwardCurveDate ? esc(shortDate(fm.forwardCurveDate)) : ''));
+    // 4. the assets, month to date against the same days a year earlier: a bar for now, a tick for last year
+    const rows = []; let ref = '';
     if (cap && cap.days && cap.days.length) {
       const ix = {}; cap.fields.forEach((k, i) => { ix[k] = i + 1; });
-      const last = cap.days[cap.days.length - 1][0], ym = last.slice(0, 7), dd = last.slice(8), lym = (+ym.slice(0, 4) - 1) + ym.slice(4);
+      const last = cap.days[cap.days.length - 1][0], ym = last.slice(0, 7), dd = last.slice(8), lym = (+ym.slice(0, 4) - 1) + ym.slice(4); ref = monthName(lym);
       const agg = m => { const r = cap.days.filter(d => d[0].slice(0, 7) === m && d[0].slice(8) <= dd); if (!r.length) return null; const s = k => r.reduce((a, d) => a + (d[ix[k]] || 0), 0);
         const base = s('pSum') / s('pN'); return { s: s('sE') ? s('sR') / s('sE') / base * 100 : null, w: s('wE') ? s('wR') / s('wE') / base * 100 : null, n: r.reduce((a, d) => a + (d[ix.pN] ? (d[ix.pN] - d[ix.pNPos]) / d[ix.pN] * 24 : 0), 0) }; };
-      const a = agg(ym), b = agg(lym), ref = T('vs', 'vs') + ' ' + monthName(lym);
-      if (a) {
-        if (a.s != null) as.push(tile(T('Capture solaire', 'Solar capture'), nf(a.s, 0), '%', b && b.s != null ? a.s - b.s : null, sgn(b ? a.s - b.s : 0, 0) + ' pts', ref, 0, '#markets/capture'));
-        if (a.w != null) as.push(tile(T('Capture éolien', 'Wind capture'), nf(a.w, 0), '%', b && b.w != null ? a.w - b.w : null, sgn(b ? a.w - b.w : 0, 0) + ' pts', ref, 0, '#markets/capture'));
-        as.push(tile(T('Heures ≤ 0 €', 'Hours ≤ 0 €'), nf(a.n, a.n % 1 ? 1 : 0), 'h', b ? a.n - b.n : null, sgn(b ? a.n - b.n : 0, 0) + ' h', ref, b ? Math.max(1, b.n) : 0, '#markets/spot/negative'));
-      }
+      const a = agg(ym), b = agg(lym) || {};
+      if (a) { if (a.s != null) rows.push([T('Capture solaire', 'Solar capture'), a.s, b.s, '%', 0, 120]); if (a.w != null) rows.push([T('Capture éolien', 'Wind capture'), a.w, b.w, '%', 0, 120]);
+        rows.push([T('Heures ≤ 0 €', 'Hours ≤ 0 €'), a.n, b.n, 'h', a.n % 1 ? 1 : 0, Math.max(1, a.n, b.n || 0) * 1.25]); }
     }
-    const BD = bd && bd.days || [];
-    if (BD.length) { const l = BD[BD.length - 1], m30 = avgOf(BD.slice(-31, -1).map(x => x['2h'] && x['2h'].pf)), v = l['2h'] && l['2h'].pf;
-      if (v != null) as.push(tile(T('Batterie 2 h, spot', 'Battery 2 h, spot'), nf(v, 0), T('€/MW/j', '€/MW/d'), m30 != null ? v - m30 : null, sgn(m30 != null ? (v / m30 - 1) * 100 : 0, 0) + ' %', T('vs moy. 30 j', 'vs 30-d avg'), m30, '#tools/bess')); }
-    if (as.length) out.push(sec(T('Vos actifs · mois en cours', 'Your assets · month to date'), `<div class="pa-tiles">${as.join('')}</div>${src(T('RTE éCO2mix × spot ENTSO-E (capture : prix capté ÷ base, même période N-1) · batterie : arbitrage day-ahead optimal, 2 cycles/j au plus', 'RTE éCO2mix × ENTSO-E spot (capture: captured price ÷ baseload, same days a year earlier) · battery: optimal day-ahead arbitrage, at most 2 cycles a day'))}`));
-    // 5. the next days: PowerKlock's price forecast and the risk of negative hours (data/neg_forecast.json)
-    const ND = neg && neg.days ? Object.keys(neg.days).filter(d => d > (D ? D[0] : paris())).sort().slice(0, 5) : [];
-    if (ND.length) out.push(sec(T('Les prochains jours', 'The next days'), `<div class="pa-days">${ND.map(d => { const m = avgOf(neg.days[d].price), eh = neg.days[d].expected_hours;
-      return `<div><small>${esc(dayName(d))}</small><b>${nf(m, 0)}</b><span class="${eh >= 1 ? 'pa-negk' : ''}">${eh ? nf(eh, 1) + ' h ≤ 0' : '€/MWh'}</span></div>`; }).join('')}</div>${src(T('Prévision PowerKlock du spot France, moyenne du jour, et heures négatives attendues.', 'PowerKlock forecast of the France spot, daily average, and expected negative hours.'))}`));
-    // 6. the next dates: RTE peak days, consultations closing, dated regulation (data/events.json)
-    const ag = [];
-    if (pp && pp.days) Object.keys(pp.days).filter(d => d >= paris() && (pp.days[d].pp || pp.days[d].pp1 || pp.days[d].pp2)).sort().slice(0, 2).forEach(d => ag.push([d, T('Jour de pointe PP', 'Peak day PP') + (pp.days[d].pp2 ? ' 2' : pp.days[d].pp1 ? ' 1' : ''), 'RTE', 'pp']));
-    ((E && E.cons) || []).filter(c => c.deadline && c.deadline >= paris()).forEach(c => ag.push([c.deadline, T('Fin de consultation · ', 'Consultation closes · ') + c.title, c.source, 'cons']));
-    ((ev && ev.items) || []).filter(x => x.date >= paris()).forEach(x => ag.push([x.date, (x.short || x.title)[en() ? 1 : 0], (x.source || [])[0] || '', 'reg']));
-    if (ag.length) out.push(sec(T('Agenda', 'Calendar'), `<div class="pa-card pa-list pa-ag">${ag.sort((a, b) => a[0].localeCompare(b[0])).slice(0, 5).map(([d, l, s, k]) => `<div><span class="pa-dt pa-dt-${k}"><b>${esc(new Date(d + 'T12:00:00Z').getUTCDate())}</b>${esc(new Date(d + 'T12:00:00Z').toLocaleDateString(en() ? 'en-GB' : 'fr-FR', { month: 'short', timeZone: 'UTC' }).replace('.', ''))}${d.slice(0, 4) !== paris().slice(0, 4) ? ' ' + d.slice(2, 4) : ''}</span><b>${esc(l)}<small>${esc(s)}</small></b></div>`).join('')}</div>${src(T('RTE (jours PP), ministère (consultations), PowerKlock › Événements (dates vérifiées à la source)', 'RTE (PP days), ministry (consultations), PowerKlock › Events (dates checked at the source)'))}`));
+    // a 2 h battery's day-ahead revenue, month to date against the same month a year earlier (monthly means: one quiet or wild
+    // day does not swing it like a single day against a 30-day mean)
+    const BM = (bd && bd.months) || [], bm = BM[BM.length - 1], bl = bm ? BM.find(x => x.m === (+bm.m.slice(0, 4) - 1) + bm.m.slice(4)) : null;
+    if (bm && bm['2h']) rows.push([T('Batterie 2 h', 'Battery 2 h'), bm['2h'].pf, bl && bl['2h'] ? bl['2h'].pf : null, T('€/MW/j', '€/MW/d'), 0, Math.max(bm['2h'].pf, (bl && bl['2h'] ? bl['2h'].pf : 0)) * 1.2]);
+    if (rows.length) out.push(blk(T('Vos actifs · mois en cours', 'Your assets · month to date'), `<div class="pa-card pa-bul">${rows.map(([l, v, r, u, dec, max]) => { const d = r != null ? dirOf(v - r, Math.abs(r) || 1) : 'flat';
+        return `<div><span>${l}</span><div class="pa-bt"><i class="${cls(d)}" style="width:${Math.min(100, v / max * 100).toFixed(1)}%"></i>${r != null ? `<u style="left:${Math.min(100, r / max * 100).toFixed(1)}%"></u>` : ''}</div><b>${nf(v, dec)}<em>${u}</em></b><small>${r != null ? nf(r, dec) : '–'}</small></div>`; }).join('')}
+      <div class="pa-bl"><span><i class="pa-bl-b"></i>${T('mois en cours', 'month to date')}</span><span><i class="pa-bl-t"></i>${esc(ref || T('N-1', 'a year ago'))}</span></div></div>`,
+      'RTE éCO2mix × ENTSO-E · PowerKlock',
+      T('Taux de capture : prix moyen pondéré par la production ÷ prix base, sur les jours écoulés du mois, comparé aux mêmes jours un an plus tôt (trait blanc). En décembre, la capture solaire dépasse souvent 100 % (déc. 2023 : 104 %, déc. 2024 : 106 %) : chaque jour le solaire capte un peu moins que la base, mais il produit plus les jours où les prix sont hauts (ciel dégagé et froid), ce qui relève la moyenne du mois. Heures ≤ 0 € : heures de prix nul ou négatif. Batterie 2 h : revenu de l’arbitrage day-ahead optimal, 2 cycles par jour au plus, moyenne par jour du mois comparée au même mois un an plus tôt.', 'Capture rate: production-weighted average price ÷ baseload price, over the days of the month so far, against the same days a year earlier (white tick). In December solar capture often tops 100 % (Dec 2023: 104 %, Dec 2024: 106 %): each day solar captures a little less than baseload, but it produces more on the days when prices are high (clear, cold skies), which lifts the month\'s average. Hours ≤ 0 €: hours at a zero or negative price. Battery 2 h: revenue of the optimal day-ahead arbitrage, at most 2 cycles a day, mean per day of the month against the same month a year earlier.')));
+    // 5. the next days: today's average, then PowerKlock's forecast, as columns; a blue dot when negative hours are expected
+    const ND = neg && neg.days ? Object.keys(neg.days).filter(d => d > (D ? D[0] : paris())).sort().slice(0, 6) : [];
+    if (D && ND.length) { const cols = [[D[0], D[1].avg, 0, true], ...ND.map(d => [d, avgOf(neg.days[d].price), neg.days[d].expected_hours || 0, false])], mxc = Math.max(...cols.map(x => x[1] || 0)) || 1;
+      out.push(blk(T('Les prochains jours', 'The next days'), `<div class="pa-card pa-cols">${cols.map(([d, v, eh, real]) => `<div><b>${nf(v, 0)}</b><i class="${real ? 'real' : ''}" style="height:${(12 + 78 * (v || 0) / mxc).toFixed(0)}%"></i>${eh >= 0.5 ? '<u></u>' : ''}<small>${esc(dayName(d))}</small></div>`).join('')}</div>`,
+        T('PowerKlock · €/MWh', 'PowerKlock · €/MWh'), T('Première colonne : spot publié. Suivantes : prévision PowerKlock du spot France, moyenne du jour (fourchette dans la vue Expert). Point bleu : au moins une demi-heure de prix négatif attendue.', 'First column: published spot. Next: PowerKlock forecast of the France spot, daily average (range in the Expert view). Blue dot: at least half an hour of negative prices expected.'))); }
+    // 6. the next 30 days on one strip, a lane per kind; a tap on a dot names it (data/rte_pp.json, data/auction_calendar.json,
+    //    newsletter consultations, data/events.json)
+    const t0 = Date.parse(paris() + 'T12:00:00Z'), day = d => Math.round((Date.parse(d + 'T12:00:00Z') - t0) / 864e5), H30 = 30;
+    const LN = [['pp', T('PP', 'PP'), '#E7B25C'], ['eua', 'EUA', '#B48CF0'], ['go', 'GO', '#4FC3D9'], ['cons', T('Consult.', 'Consult.'), '#F28FB1'], ['reg', T('Régl.', 'Reg.'), '#C4A57B']], ev2 = [];
+    if (pp && pp.days) Object.keys(pp.days).filter(d => pp.days[d].pp || pp.days[d].pp1 || pp.days[d].pp2).forEach(d => ev2.push(['pp', d, T('Jour de pointe PP', 'Peak day PP') + (pp.days[d].pp2 ? ' 2' : pp.days[d].pp1 ? ' 1' : '') + ' · RTE']));
+    ((ac && ac.auctions) || []).forEach(x => ev2.push([x.type === 'go_fr' ? 'go' : 'eua', x.date, (en() ? x.label_en : x.label_fr) + ' · EEX']));
+    ((E && E.cons) || []).filter(c => c.deadline).forEach(c => ev2.push(['cons', c.deadline, T('Fin de consultation · ', 'Consultation closes · ') + c.title]));
+    ((ev && ev.items) || []).forEach(x => ev2.push(['reg', x.date, (x.short || x.title)[en() ? 1 : 0] + ' · ' + ((x.source || [])[0] || '')]));
+    const win = ev2.filter(x => day(x[1]) >= 0 && day(x[1]) < H30).sort((a, b) => a[1].localeCompare(b[1]));
+    const nx = win.find(x => x[0] !== 'eua') || win[0], later = ev2.filter(x => day(x[1]) >= H30 && x[0] !== 'eua').sort((a, b) => a[1].localeCompare(b[1]))[0];
+    if (win.length || later) out.push(blk(T('Agenda · 30 jours', 'Calendar · 30 days'), `<div class="pa-card pa-tl">${LN.map(([k, l, col]) => `<div class="pa-ln"><span>${l}</span><div>${win.filter(x => x[0] === k).map(x => `<button type="button" data-tip="${esc(shortDate(x[1]) + ' · ' + x[2])}" style="left:${(day(x[1]) / (H30 - 1) * 100).toFixed(1)}%;background:${col}" aria-label="${esc(x[2])}"></button>`).join('')}</div></div>`).join('')}
+      <div class="pa-ln pa-lax"><span></span><div>${[0, 7, 14, 21, 28].map(k => `<em style="left:${(k / (H30 - 1) * 100).toFixed(1)}%">${esc(shortDate(new Date(t0 + k * 864e5).toISOString().slice(0, 10)))}</em>`).join('')}</div></div>
+      <p class="pa-tip" data-tipout>${nx ? `<b>${esc(shortDate(nx[1]))}</b> ${esc(nx[2])}` : ''}${later ? `<br><span>${T('ensuite', 'then')} : ${esc(shortDate(later[1]))} ${esc(later[2])}</span>` : ''}</p></div>`,
+      'RTE · EEX · ' + T('ministère', 'ministry') + ' · PowerKlock',
+      T('Une ligne par type : jours de pointe PP (RTE), enchères de quotas EUA et ETS2 et enchères de garanties d’origine de l’État (EEX), fins de consultation publique (ministère), échéances réglementaires (PowerKlock › Événements, dates vérifiées à la source). Touchez un point pour le nommer.', 'One line per kind: PP peak days (RTE), EUA and ETS2 allowance auctions and the State\'s guarantee-of-origin auctions (EEX), public consultations closing (ministry), regulatory deadlines (PowerKlock › Events, dates checked at the source). Tap a dot to name it.')));
     out.push(full('#today?v=2', T('Vue Expert complète', 'Full Expert view')));
     return out.join('');
   }
 
-  // ── Grid: what holds the French prices (the owner, 6 Dec. 2026: « vision réseau un peu faible ») ──
-  // nuclear available and the units offline, imbalance prices against the spot, flows with the price gap to each
-  // neighbour, the mix now with its CO₂, consumption against its forecast and the temperature outlook
+  // ── Grid, v2: what holds the French prices, in pictures (the owner, 6 Dec. 2026: « vision réseau un peu faible ») ──
   // the mix's CO₂ intensity, renewable and low-carbon shares: the factors and colours of the site's Generation mix page
   // (js/genmix.js › GM_FUEL_META), so both give the same figure (Methodology)
   const META = () => window.GM_FUEL_META || { nuclear: { co2: 12, color: '#9B6BC4' }, wind: { co2: 11, color: '#14D3A9' }, solar: { co2: 45, color: '#FBBF24' }, hydro: { co2: 24, color: '#5CB2F5' }, biomass: { co2: 230, color: '#4E8A2C' }, fossil: { co2: 650, color: '#ED6965' }, other: { co2: 400, color: '#8D99AE' } };
-  const FUEL = [['nuclear', T('Nucléaire', 'Nuclear')], ['hydro', T('Hydraulique', 'Hydro')], ['wind', T('Éolien', 'Wind')], ['solar', T('Solaire', 'Solar')], ['fossil', T('Fossile (gaz, charbon, fioul)', 'Fossil (gas, coal, oil)')], ['biomass', T('Biomasse', 'Biomass')], ['other', T('Autres', 'Other')]]
+  const FUEL = [['nuclear', T('Nucléaire', 'Nuclear')], ['hydro', T('Hydraulique', 'Hydro')], ['wind', T('Éolien', 'Wind')], ['solar', T('Solaire', 'Solar')], ['fossil', T('Fossile', 'Fossil')], ['biomass', T('Biomasse', 'Biomass')], ['other', T('Autres', 'Other')]]
     .map(([k, l]) => [k, l, (META()[k] || {}).color || '#8D99AE']);
-  const ZN = { FR: ['🇫🇷', 'France', 'France'], DE_LU: ['🇩🇪', 'Allemagne', 'Germany'], ES: ['🇪🇸', 'Espagne', 'Spain'], BE: ['🇧🇪', 'Belgique', 'Belgium'], NL: ['🇳🇱', 'Pays-Bas', 'Netherlands'], GB: ['🇬🇧', 'Grande-Bretagne', 'Great Britain'], PT: ['🇵🇹', 'Portugal', 'Portugal'],
-    IT_NORD: ['🇮🇹', 'Italie Nord', 'Italy North'], CH: ['🇨🇭', 'Suisse', 'Switzerland'], AT: ['🇦🇹', 'Autriche', 'Austria'], DK_W: ['🇩🇰', 'Danemark Ouest', 'Denmark West'], DK_E: ['🇩🇰', 'Danemark Est', 'Denmark East'],
-    PL: ['🇵🇱', 'Pologne', 'Poland'], CZ: ['🇨🇿', 'Tchéquie', 'Czechia'], NO_2: ['🇳🇴', 'Norvège Sud', 'Norway South'], SE_4: ['🇸🇪', 'Suède Sud', 'Sweden South'], LU: ['🇱🇺', 'Luxembourg', 'Luxembourg'], IE_SEM: ['🇮🇪', 'Irlande', 'Ireland'] };
+  const ZN = { FR: ['🇫🇷', 'France', 'France'], DE_LU: ['🇩🇪', 'Allemagne', 'Germany'], ES: ['🇪🇸', 'Espagne', 'Spain'], BE: ['🇧🇪', 'Belgique', 'Belgium'], GB: ['🇬🇧', 'Grande-Bretagne', 'Great Britain'], IT_NORD: ['🇮🇹', 'Italie Nord', 'Italy North'], CH: ['🇨🇭', 'Suisse', 'Switzerland'] };
   function co2(m) { const M = META(); let e = 0, t = 0;
     FUEL.forEach(([k]) => { const x = m[k] || 0; if (x > 0) { e += x * ((M[k] || {}).co2 || 0); t += x; } });
     if (!t) return null; const ren = (m.wind || 0) + (m.solar || 0) + (m.hydro || 0) + (m.biomass || 0);
@@ -197,64 +217,83 @@
   async function grid() {
     if (!approved()) return `<h2 class="pa-h">${T('Réseau', 'Grid')}</h2>` + signIn(T('Ce qui tient les prix : nucléaire disponible et tranches à l’arrêt, prix d’écart, échanges et écarts de prix avec les voisins, mix et consommation.', 'What holds the prices: nuclear available and units offline, imbalance prices, flows and price gaps with the neighbours, mix and consumption.'));
     const mo = paris().slice(0, 7), pm = (() => { const d = new Date(mo + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
-    const [g, ld, fc, xb, pr, cm, ou, im, imP, wx] = await Promise.all([get('genmix.json'), get('load.json'), get('forecast.json'), get('crossborder.json'), get('prices.json'), get('commodities.json'), get('history/fr_outages.json'),
-      get('history/fr_imbalance_price/' + mo + '.json'), get('history/fr_imbalance_price/' + pm + '.json'), get('weather_outlook.json')]);
+    const [g, ld, fc, xb, pr, cm, ou, im, imP, wx, td] = await Promise.all([get('genmix.json'), get('load.json'), get('forecast.json'), get('crossborder.json'), get('prices.json'), get('commodities.json'), get('history/fr_outages.json'),
+      get('history/fr_imbalance_price/' + mo + '.json'), get('history/fr_imbalance_price/' + pm + '.json'), get('weather_outlook.json'), get('history/daily/' + paris() + '.json')]);
     const m = (g && g.countries && g.countries.FR) || {}, tot = m.total || FUEL.reduce((a, [k]) => a + (m[k] || 0), 0), c = co2(m);
     const upd = g && g.updated ? new Date(g.updated).toLocaleTimeString(en() ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '';
-    const out = [`<h2 class="pa-h">${T('Réseau', 'Grid')} <span class="pa-hf">🇫🇷</span></h2><div class="pa-date">${T('ce qui tient les prix', 'what holds the prices')}${upd ? ' · ' + T('mis à jour', 'updated') + ' ' + upd : ''}</div>`];
-    // 1. nuclear: available now against a week earlier and the operator's forecast; the units offline (ENTSO-E REMIT)
+    const out = [`<h2 class="pa-h">${T('Réseau', 'Grid')} <span class="pa-hf">🇫🇷</span></h2><div class="pa-date">${T('ce qui tient les prix', 'what holds the prices')}${upd ? ' · ' + upd : ''}</div>`];
+    // 1. nuclear: 14 days available (line) and the operator's forecast (dashed); the units offline as bars sized by GW
     const NA = cm && cm.series && cm.series.fr_nuc_avail, NF = cm && cm.series && cm.series.fr_nuc_avail_fc;
-    if (NA && NA.points && NA.points.length > 7) {
-      const P = NA.points, l = P[P.length - 1], wk = [...P].reverse().find(p => p[0] <= new Date(Date.parse(l[0] + 'T12:00:00Z') - 7 * 864e5).toISOString().slice(0, 10)) || P[P.length - 8];
-      const fcv = NF && NF.points ? (NF.points.find(p => p[0] === l[0]) || NF.points[NF.points.length - 1])[1] : null;
+    if (NA && NA.points && NA.points.length > 14) {
+      const P = NA.points.slice(-14), l = P[P.length - 1], w0 = P[P.length - 8], fmap = {}; ((NF && NF.points) || []).forEach(p => { fmap[p[0]] = p[1]; });
+      const ch = (l[1] - w0[1]) / 1000, d = dirOf(ch, w0[1] / 1000);
       const best = {}; ((ou && ou.events) || []).forEach(e => { if (e.fuel === 'nuclear' && (!best[e.id] || e.rev > best[e.id].rev)) best[e.id] = e; });
       const now = new Date().toISOString().slice(0, 16) + 'Z', off = Object.values(best).filter(e => e.start <= now && now < e.end && e.unavail > 0).sort((a, b) => b.unavail - a.unavail);
-      const offGW = off.reduce((a, e) => a + e.unavail, 0) / 1000, est = NA.estimated_from && l[0] >= NA.estimated_from;
-      const back = off.filter(e => e.unavail >= 500).sort((a, b) => a.end.localeCompare(b.end))[0];   // the next unit of at least 500 MW to come back
-      out.push(sec(T('Nucléaire', 'Nuclear'), `<div class="pa-tiles">${tile(T('Disponible', 'Available'), nf(l[1] / 1000, 1), 'GW', (l[1] - wk[1]) / 1000, sgn((l[1] - wk[1]) / 1000, 1) + ' GW', T('vs', 'vs') + ' ' + shortDate(wk[0]), wk[1] / 1000)}
-        ${fcv ? tile(T('Prévision exploitant', 'Operator forecast'), nf(fcv / 1000, 1), 'GW', (l[1] - fcv) / 1000, sgn((l[1] - fcv) / 1000, 1) + ' GW', T('réel', 'actual'), fcv / 1000) : ''}</div>
-        ${off.length ? `<div class="pa-card pa-list pa-off"><div class="pa-oh"><b>${off.length} ${T(off.length > 1 ? 'tranches à l’arrêt' : 'tranche à l’arrêt', off.length > 1 ? 'units offline' : 'unit offline')}</b><span class="pa-mono">${nf(offGW, 1)} GW</span></div>
-          ${off.slice(0, 5).map(e => `<div><b>${esc(unitName(e.unit))}<small class="pa-ty pa-ty-${e.type === 'forced' ? 'f' : 'p'}">${e.type === 'forced' ? T('fortuit', 'forced') : T('programmé', 'planned')}</small></b><span class="pa-mono">${nf(e.unavail / 1000, 2)} GW</span><span class="pa-ret">${T('retour', 'back')} ${esc(shortDate(e.end.slice(0, 10)))}</span></div>`).join('')}
-          ${back ? `<p class="pa-note">${T('Prochain retour :', 'Next return:')} <b>${esc(unitName(back.unit))}</b>, ${esc(shortDate(back.end.slice(0, 10)))} (+${nf(back.unavail / 1000, 1)} GW)</p>` : ''}</div>` : ''}
-        ${src(T('PowerKlock (disponibilité', 'PowerKlock (availability') + (est ? T(', estimée les derniers jours', ', estimated over the last days') : '') + ') · ' + T('ENTSO-E REMIT, indisponibilités en cours', 'ENTSO-E REMIT, current unavailabilities'))}`));
+      const offGW = off.reduce((a, e) => a + e.unavail, 0) / 1000, mxu = off.length ? off[0].unavail : 1;
+      out.push(blk(T('Nucléaire disponible', 'Nuclear available'), `<div class="pa-card"><div class="pa-hv pa-hv2"><b>${nf(l[1] / 1000, 1)}</b><span>GW</span><i class="${cls(d)}">${arr(d)} ${sgn(ch, 1)} GW · 7 ${T('j', 'd')}</i></div>
+        ${line([P.map(p => p[1] / 1000), P.map(p => fmap[p[0]] != null ? fmap[p[0]] / 1000 : null)], ['#9B6BC4', '#8D99AE'], 90)}<div class="pa-axis"><span>${esc(shortDate(P[0][0]))}</span><span>${esc(shortDate(l[0]))}</span></div>
+        <div class="pa-lg"><span><i style="background:#9B6BC4"></i>${T('disponible', 'available')}</span><span><i class="pa-dash"></i>${T('prévision exploitant', 'operator forecast')}</span></div>
+        ${off.length ? `<div class="pa-hbh"><b>${off.length}</b> ${T('tranches à l’arrêt', 'units offline')} · <b>${nf(offGW, 1)} GW</b></div><div class="pa-hbs">${off.slice(0, 6).map(e => `<div><span>${esc(unitName(e.unit))}</span><div><i class="${e.type === 'forced' ? 'f' : ''}" style="width:${(e.unavail / mxu * 100).toFixed(0)}%"></i></div><small>${esc(shortDate(e.end.slice(0, 10)))}</small></div>`).join('')}</div>
+          <div class="pa-lg"><span><i style="background:#8D99AE"></i>${T('programmé', 'planned')}</span><span><i style="background:#E7B25C"></i>${T('fortuit', 'forced')}</span><span>${T('date : retour prévu', 'date: due back')}</span></div>` : ''}</div>`,
+        'ENTSO-E REMIT · PowerKlock',
+        T('Disponibilité du parc nucléaire chaque jour sur 14 jours (estimée les derniers jours à partir des indisponibilités déclarées) et prévision de l’exploitant en pointillé. Barres : tranches à l’arrêt en ce moment, longueur selon la puissance indisponible, avec la date de retour déclarée.', 'Nuclear fleet availability each day over 14 days (estimated over the last days from the declared unavailabilities), operator forecast dashed. Bars: units offline now, length by the power unavailable, with the declared return date.')));
     }
-    // 2. balancing: the imbalance prices of the latest day published against that day's spot, by quarter-hour
+    // 2. balancing: imbalance prices of the latest day published against that day's spot, by quarter-hour, in steps
     const ID = Object.assign({}, (imP && imP.days) || {}, (im && im.days) || {}), idays = Object.keys(ID).sort();
     if (idays.length) {
-      const d = idays[idays.length - 1], dp = idays[idays.length - 2], [da, daP] = await Promise.all([get('history/daily/' + d + '.json'), dp ? get('history/daily/' + dp + '.json') : null]);
+      const dd = idays[idays.length - 1], dp = idays[idays.length - 2], [da, daP] = await Promise.all([get('history/daily/' + dd + '.json'), dp ? get('history/daily/' + dp + '.json') : null]);
       const sp = da && da.zones && da.zones.FR && da.zones.FR.hourly, spP = daP && daP.zones && daP.zones.FR && daP.zones.FR.hourly;
-      const gap = (I, S) => { if (!I || !S || S.length !== I.short.length) return null; const v = I.short.map((x, i) => x != null && S[i] != null ? x - S[i] : null).filter(x => x != null); return avgOf(v); };
-      const mxOf = I => I ? Math.max(...I.short.filter(x => x != null)) : null;
-      const g0 = gap(ID[d], sp), g1 = dp ? gap(ID[dp], spP) : null, x0 = mxOf(ID[d]), x1 = dp ? mxOf(ID[dp]) : null;
-      out.push(sec(T('Équilibrage', 'Balancing') + ` <em class="pa-kd">${esc(dayName(d))}</em>`, `<div class="pa-tiles">${g0 != null ? tile(T('Écart déficit − spot', 'Short − spot gap'), sgn(g0, 1), '€/MWh', g1 != null ? g0 - g1 : null, sgn(g1 != null ? g0 - g1 : 0, 1) + ' €', T('vs veille', 'vs prior'), Math.max(1, Math.abs(g1 || 0))) : ''}
-        ${x0 != null ? tile(T('Prix d’écart max', 'Max imbalance price'), nf(x0, 0), '€/MWh', x1 != null ? x0 - x1 : null, sgn(x1 != null ? x0 - x1 : 0, 0) + ' €', T('vs veille', 'vs prior'), x1) : ''}</div>
-        <div class="pa-card">${steps([sp && sp.length === ID[d].short.length ? sp : [], ID[d].short, ID[d].long], ['#6CB4F5', '#E7B25C', '#B48CF0'])}${axis()}
-        <div class="pa-lg"><span><i style="background:#6CB4F5"></i>Spot</span><span><i style="background:#E7B25C"></i>${T('Déficit (court)', 'Short')}</span><span><i style="background:#B48CF0"></i>${T('Excédent (long)', 'Long')}</span></div></div>
-        ${src(T('ENTSO-E, prix d’écart France (A85) et spot, au quart d’heure, en escalier', 'ENTSO-E, France imbalance prices (A85) and spot, by quarter-hour, in steps'))}`));
+      const gap = (I, S) => { if (!I || !S || S.length !== I.short.length) return null; return avgOf(I.short.map((x, i) => x != null && S[i] != null ? x - S[i] : null)); };
+      const g0 = gap(ID[dd], sp), g1 = dp ? gap(ID[dp], spP) : null, x0 = Math.max(...ID[dd].short.filter(x => x != null)), dg = g1 != null && g0 != null ? dirOf(g0 - g1, Math.max(1, Math.abs(g1))) : 'flat';
+      out.push(blk(T('Équilibrage', 'Balancing'), `<div class="pa-card"><div class="pa-hv pa-hv2">${g0 != null ? `<b>${sgn(g0, 0)}</b><span>€ ${T('déficit − spot', 'short − spot')}</span><i class="${cls(dg)}">${arr(dg)}</i>` : ''}<span class="pa-chip">max ${nf(x0, 0)} €</span></div>
+        ${steps([sp && sp.length === ID[dd].short.length ? sp : [], ID[dd].short, ID[dd].long], ['#6CB4F5', '#E7B25C', '#B48CF0'])}${axis()}
+        <div class="pa-lg"><span><i style="background:#6CB4F5"></i>Spot</span><span><i style="background:#E7B25C"></i>${T('déficit', 'short')}</span><span><i style="background:#B48CF0"></i>${T('excédent', 'long')}</span></div></div>`,
+        'ENTSO-E · ' + esc(dayName(dd)),
+        T('Prix d’écart France (ENTSO-E A85) du dernier jour publié, au quart d’heure, en escalier : ce que paie un responsable d’équilibre en déficit (court) ou reçoit en excédent (long), face au spot du même jour. Chiffre : écart moyen entre le prix de déficit et le spot, flèche : sens de la variation sur la veille. C’est le coût du profil pour l’agrégation et la valeur de la flexibilité.', 'France imbalance prices (ENTSO-E A85) of the latest day published, by quarter-hour, in steps: what a balance responsible party pays when short or gets when long, against the same day\'s spot. Figure: average gap between the short price and the spot, arrow: direction of the change on the day before. It is the profile cost for aggregation and the value of flexibility.')));
     }
-    // 3. flows: France's net position, each border's direction and the day-ahead price gap that explains it
+    // 3. flows: France in the middle, an arrow per border sized by GW, coloured by the neighbour's price against France
     const X = (xb && xb.countries && xb.countries.FR) || [], net = X.reduce((a, x) => a + (x.net || 0), 0);
     const PZ = {}; ((pr && pr.zones) || []).forEach(z => { PZ[z.code] = z.today; });
-    if (X.length) { const mxg = Math.max(...X.map(x => Math.abs(x.net))) || 1;
-      out.push(sec(T('Interconnexions', 'Interconnections'), `<div class="pa-card pa-list pa-xb"><div class="pa-oh"><b>${net < 0 ? T('La France exporte', 'France exports') : T('La France importe', 'France imports')}</b><span class="pa-mono">${nf(Math.abs(net) / 1000, 1)} GW</span></div>
-        ${X.slice().sort((p, q) => Math.abs(q.net) - Math.abs(p.net)).map(x => { const code = String(x.partner).split(' · ')[0], z = ZN[code], gp = PZ[code] != null && PZ.FR != null ? PZ[code] - PZ.FR : null;
-          return `<div><b>${z ? z[0] + ' ' + z[en() ? 2 : 1] : esc(code)}</b><span class="pa-xbar"><i class="${x.net < 0 ? 'ex' : 'im'}" style="width:${(Math.abs(x.net) / mxg * 100).toFixed(0)}%"></i></span><span class="pa-mono ${x.net < 0 ? '' : 'im'}">${x.net < 0 ? '→' : '←'} ${nf(Math.abs(x.net) / 1000, 1)}</span><span class="pa-gap">${gp == null ? '–' : sgn(gp, 0) + ' €'}</span></div>`; }).join('')}
-        <p class="pa-note">${T('→ export, ← import, en GW · dernière colonne : prix du voisin moins prix France, spot du jour', '→ export, ← import, in GW · last column: neighbour price minus France price, today’s spot')}</p></div>
-        ${src(T('ENTSO-E · flux physiques, dernière heure ; spot base du jour', 'ENTSO-E · physical flows, latest hour; today’s baseload spot'))}`)); }
-    // 4. the mix now, with its low-carbon share and CO₂ on one line
-    if (tot) out.push(sec(T('Mix en ce moment', 'Mix now'), `<div class="pa-card"><div class="pa-mixk"><div><b>${c ? nf(c.low * 100, 0) : '–'} %</b><small>${T('bas-carbone', 'low-carbon')}</small></div><div><b>${c ? nf(c.g, 0) : '–'}</b><small>gCO₂/kWh</small></div><div><b>${nf(tot / 1000, 1)}</b><small>${T('GW produits', 'GW generated')}</small></div></div>
-      <div class="pa-stack">${FUEL.map(([k, , col]) => m[k] > 0 ? `<i style="width:${(m[k] / tot * 100).toFixed(2)}%;background:${col}"></i>` : '').join('')}</div>
-      <div class="pa-mixl">${FUEL.filter(([k]) => m[k] > 0).sort((a, b) => m[b[0]] - m[a[0]]).map(([k, l, col]) => `<span><i style="background:${col}"></i>${l.replace(/ \(.*\)/, '')} <b>${nf(m[k] / 1000, 1)}</b></span>`).join('')}</div></div>
-      ${src('ENTSO-E · ' + T('dernière heure publiée, GW · CO₂ estimé avec les facteurs de la page Mix (Méthodologie)', 'latest hour published, GW · CO₂ estimated with the Mix page factors (Methodology)'))}`));
+    if (X.length) {
+      const POS = { GB: [62, 48], BE: [168, 26], DE_LU: [270, 62], CH: [276, 140], IT_NORD: [238, 212], ES: [62, 200] }, F = [160, 122], mxg = Math.max(...X.map(x => Math.abs(x.net))) || 1;
+      const ar = X.map(x => { const code = String(x.partner).split(' · ')[0], p = POS[code]; if (!p) return '';
+        const gp = PZ[code] != null && PZ.FR != null ? PZ[code] - PZ.FR : null, col = COL[gp == null ? 'flat' : dirOf(gp, PZ.FR)], wdt = (1.5 + 9 * Math.abs(x.net) / mxg).toFixed(1);
+        const dx = p[0] - F[0], dy = p[1] - F[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, a0 = [F[0] + ux * 34, F[1] + uy * 34], a1 = [p[0] - ux * 22, p[1] - uy * 22], [s, e] = x.net < 0 ? [a0, a1] : [a1, a0];
+        const ang = Math.atan2(e[1] - s[1], e[0] - s[0]), hs = 7 + +wdt * 0.6;
+        const head = `M${e[0].toFixed(1)},${e[1].toFixed(1)} L${(e[0] - hs * Math.cos(ang - 0.5)).toFixed(1)},${(e[1] - hs * Math.sin(ang - 0.5)).toFixed(1)} L${(e[0] - hs * Math.cos(ang + 0.5)).toFixed(1)},${(e[1] - hs * Math.sin(ang + 0.5)).toFixed(1)}Z`;
+        const sx = (e[0] - Math.cos(ang) * hs * 0.8).toFixed(1), sy = (e[1] - Math.sin(ang) * hs * 0.8).toFixed(1);
+        return `<line x1="${s[0].toFixed(1)}" y1="${s[1].toFixed(1)}" x2="${sx}" y2="${sy}" stroke="${col}" stroke-width="${wdt}" stroke-linecap="round" opacity=".9"/><path d="${head}" fill="${col}"/>
+          <circle cx="${p[0]}" cy="${p[1]}" r="20" fill="var(--bg3)" stroke="var(--border2)"/><text x="${p[0]}" y="${p[1] - 3}" text-anchor="middle" class="pa-xn">${code.slice(0, 2)}</text><text x="${p[0]}" y="${p[1] + 10}" text-anchor="middle" class="pa-xv">${nf(Math.abs(x.net) / 1000, 1)}</text>
+          ${gp != null ? `<text x="${p[0]}" y="${p[1] + (p[1] < F[1] ? -26 : 33)}" text-anchor="middle" class="pa-xg" fill="${col}">${sgn(gp, 0)} €</text>` : ''}`; }).join('');
+      out.push(blk(T('Interconnexions', 'Interconnections'), `<div class="pa-card pa-xmap"><svg viewBox="0 0 320 240">${ar}<circle cx="${F[0]}" cy="${F[1]}" r="32" fill="rgba(20,211,169,.1)" stroke="var(--accent)"/><text x="${F[0]}" y="${F[1] - 4}" text-anchor="middle" class="pa-xn">FR</text><text x="${F[0]}" y="${F[1] + 12}" text-anchor="middle" class="pa-xv">${net < 0 ? '→' : '←'} ${nf(Math.abs(net) / 1000, 1)}</text></svg>
+        <div class="pa-lg"><span><i style="background:#ED6965"></i>${T('voisin plus cher', 'neighbour dearer')}</span><span><i style="background:#14D3A9"></i>${T('moins cher', 'cheaper')}</span><span>GW</span></div></div>`,
+        'ENTSO-E',
+        T('Flux physiques de la dernière heure en GW (épaisseur de la flèche ; au centre, le solde de la France, → export, ← import) et écart de prix spot du jour entre le voisin et la France, en €/MWh (rouge : le voisin est plus cher, vert : moins cher). L’électricité va en général vers le pays le plus cher.', 'Physical flows of the latest hour in GW (arrow width; in the middle, France\'s balance, → export, ← import) and the day\'s spot price gap between the neighbour and France, in €/MWh (red: the neighbour is dearer, green: cheaper). Power usually flows towards the dearer country.')));
+    }
+    // 4. the mix: now as one stacked bar, and today so far as a stacked area by quarter-hour (data/history/daily/<today>.json)
+    const z = td && td.zones && td.zones.FR;
+    if (tot) {
+      let area = '';
+      if (z && Array.isArray(z.nuclear)) { const n = z.nuclear.length, tt = [...Array(n)].map((_, i) => FUEL.reduce((a, [k]) => a + ((z[k] || [])[i] || 0), 0)), lastI = tt.map((v, i) => v > 0 ? i : -1).reduce((a, b) => Math.max(a, b), -1), mxa = Math.max(...tt) * 1.05 || 1;
+        if (lastI > 3) { const base = Array(lastI + 1).fill(0), X0 = i => (i * 300 / (n - 1)).toFixed(1), Y0 = v => (100 - v / mxa * 100).toFixed(1);
+          area = `<svg class="pa-line pa-area" viewBox="0 0 300 100" preserveAspectRatio="none">${FUEL.map(([k, , col]) => { const lo = base.slice(), hi = base.map((b, i) => b + ((z[k] || [])[i] || 0)); hi.forEach((v, i) => { base[i] = v; });
+            if (!hi.some((v, i) => v > lo[i])) return ''; return `<path d="M${hi.map((v, i) => X0(i) + ',' + Y0(v)).join(' L')} L${lo.map((v, i) => X0(i) + ',' + Y0(v)).reverse().join(' L')}Z" fill="${col}" opacity=".9"/>`; }).join('')}</svg>${axis()}`; } }
+      out.push(blk(T('Mix de production', 'Generation mix'), `<div class="pa-card"><div class="pa-hv pa-hv2"><b>${c ? nf(c.low * 100, 0) : '–'}</b><span>% ${T('bas-carbone', 'low-carbon')}</span><span class="pa-chip">${c ? nf(c.g, 0) : '–'} gCO₂/kWh</span><span class="pa-chip">${nf(tot / 1000, 1)} GW</span></div>
+        <div class="pa-stack">${FUEL.map(([k, , col]) => m[k] > 0 ? `<i style="width:${(m[k] / tot * 100).toFixed(2)}%;background:${col}"></i>` : '').join('')}</div>${area}
+        <div class="pa-lg pa-lgw">${FUEL.filter(([k]) => m[k] > 0).map(([k, l, col]) => `<span><i style="background:${col}"></i>${l}</span>`).join('')}</div></div>`,
+        'ENTSO-E · ' + (upd ? T('dernière heure', 'latest hour') + ' ' + upd : ''),
+        T('Barre : production de la dernière heure publiée, par filière. Aire : la journée en cours au quart d’heure, en MW empilés. CO₂ estimé avec les facteurs de la page Mix de production (Méthodologie) ; bas-carbone = nucléaire + renouvelables.', 'Bar: generation of the latest hour published, by fuel. Area: today so far by quarter-hour, stacked MW. CO₂ estimated with the Generation mix page factors (Methodology); low-carbon = nuclear + renewables.')));
+    }
     // 5. consumption: today's forecast (data/forecast.json) and what was measured (data/load.json); the temperature outlook
     const fz = fc && fc.zones && fc.zones.FR, fd = fz && fz.days && fz.days[paris()];
     const W = wx && wx.countries && wx.countries.FR && wx.countries.FR.series && wx.countries.FR.series.temp;
-    let tw = ''; if (W && W.days) { const k = W.days.map((d, i) => d >= paris() && W.mean[i] != null && W.normal[i] != null ? W.mean[i] - W.normal[i] : null).filter(x => x != null).slice(0, 14);
-      if (k.length) { const a = avgOf(k); tw = `<p class="pa-note">${T('Températures, 2 semaines :', 'Temperatures, 2 weeks:')} <b class="${a > 0.5 ? 'up' : a < -0.5 ? 'dn' : ''}">${sgn(a, 1)} °C</b> ${T('vs normale', 'vs normal')} · ${a < -0.5 ? T('plus froid, conso en hausse', 'colder, higher demand') : a > 0.5 ? T('plus doux, conso en baisse', 'milder, lower demand') : T('proche de la normale', 'close to normal')}</p>`; } }
+    let ta = null; if (W && W.days) { const k = W.days.map((d, i) => d >= paris() && W.mean[i] != null && W.normal[i] != null ? W.mean[i] - W.normal[i] : null).filter(x => x != null).slice(0, 14); if (k.length) ta = avgOf(k); }
     if (fd && fd.load) { const f = hourly(fd.load), L = ld && ld.countries && ld.countries.FR, a = L && Array.isArray(L.actual) ? hourly(L.actual) : [];
-      const pk = Math.max(...f.filter(x => x != null)), ph = f.indexOf(pk);
-      out.push(sec(T('Consommation', 'Consumption'), `<div class="pa-card"><div class="pa-ch"><span>${T('Réalisé et prévision', 'Actual and forecast')} · ${dayName(paris())}</span><b>${T('pic', 'peak')} ${nf(pk / 1000, 1)} GW ${T('à', 'at')} ${ph} h</b></div>
-        ${line([a.length ? a : [], f], ['#14D3A9', '#6CB4F5'])}${axis()}<div class="pa-lg">${a.some(x => x != null) ? `<span><i style="background:#14D3A9"></i>${T('Réalisé', 'Actual')}</span>` : ''}<span><i style="background:#6CB4F5"></i>${T('Prévision du jour', 'Day forecast')}</span></div>${tw}</div>${src(T('ENTSO-E (consommation) · Open-Meteo (températures)', 'ENTSO-E (load) · Open-Meteo (temperatures)'))}`)); }
+      const pk = Math.max(...f.filter(x => x != null)), ph = f.indexOf(pk), dt = ta == null ? 'flat' : dirOf(ta);
+      out.push(blk(T('Consommation', 'Consumption'), `<div class="pa-card"><div class="pa-hv pa-hv2"><b>${nf(pk / 1000, 1)}</b><span>GW ${T('pic', 'peak')} · ${ph} h</span>${ta != null ? `<span class="pa-chip ${cls(dt)}">${sgn(ta, 1)} °C · 14 ${T('j', 'd')}</span>` : ''}</div>
+        ${line([a.length ? a : [], f], ['#14D3A9', '#6CB4F5'])}${axis()}<div class="pa-lg">${a.some(x => x != null) ? `<span><i style="background:#14D3A9"></i>${T('réalisé', 'actual')}</span>` : ''}<span><i class="pa-dash" style="border-color:#6CB4F5"></i>${T('prévision', 'forecast')}</span></div></div>`,
+        'ENTSO-E · Open-Meteo',
+        T('Consommation France du jour : réalisé et prévision, en GW. Pastille : écart moyen de température à la normale sur les 14 prochains jours (plus froid : la consommation monte).', 'France load today: actual and forecast, in GW. Chip: average temperature gap to normal over the next 14 days (colder: demand rises).'))); }
     out.push(full('#genmix', T('Toutes les données du système électrique', 'All the power system data')));
     return out.join('');
   }
@@ -412,6 +451,8 @@
   function wire(m) {
     m.querySelectorAll('[data-full]').forEach(a => a.addEventListener('click', () => leave()));
     m.querySelectorAll('[data-auth]').forEach(b => b.addEventListener('click', () => window.PKDash && PKDash.openAuth && PKDash.openAuth(b.dataset.auth)));
+    m.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => { const p = b.closest('.pa-sec').querySelector('.pa-info'); if (p) { p.hidden = !p.hidden; b.classList.toggle('on', !p.hidden); } }));
+    m.querySelectorAll('[data-tip]').forEach(b => b.addEventListener('click', () => { const o = b.closest('.pa-tl').querySelector('[data-tipout]'); if (o) o.textContent = b.dataset.tip; }));
     m.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => { const c = b.closest('.pa-fold'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? T('Réduire', 'Show less') : T('Lire la suite', 'Read more'); }));
     m.querySelectorAll('[data-nv]').forEach(b => b.addEventListener('click', () => { nv = b.dataset.nv; draw(); }));
     const ask = m.querySelector('#pa-ask'); if (ask) ask.addEventListener('click', () => { const d = document.getElementById('ask-drawer'); if (d && d.parentNode !== document.body) document.body.appendChild(d);   // out of the hidden News page
