@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T13:03:28+00:00",
+ "updated": "2026-12-06T13:54:18+00:00",
  "outlets": [
   {
    "outlet": "FOREX.com",
@@ -28,6 +28,12 @@
   {
    "outlet": "Brief IA",
    "site": "briefia.fr",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "İlke Haber Ajansı",
+   "site": "ilkha.com",
    "n": 1,
    "first_seen": "2026-12-06"
   },
