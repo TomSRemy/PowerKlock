@@ -50,6 +50,9 @@
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
+    // Outils › Pricer PPA: 4 tabs, the five fields, the price that counts, the cascade in 8 bars (notes 173 and 174)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ppa.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa.js'; document.body.appendChild(sc); }
     // the two carbon pages, linked: Outils › Empreinte carbone and Système › Intensité carbone (owner, notes 29 and 44, 5 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-carbon.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-carbon.js'; document.body.appendChild(sc); }
@@ -508,8 +511,9 @@
 
   // ── Capture & cannibalisation (owner, notes 220 and 221): the captured price and the cannibalisation in one view (the
   // rolling capture rate is a captured price, it sat under Cannibalisation); the comparison of countries keeps its tab.
-  // M0 stays third: its menu entry opens that tab. ──
-  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture & cannibalisation', ['hs-renewables-1', 'hs-renewables-cannib']],
+  // (note 49) the views are pages of the menu: Daily is « Production ENR », M0 is « M0 & appels d'offres », the other
+  // three are the views of « Capture & cannibalisation » (js/beta-shell.js SPLIT); the order keeps the addresses' tabs. ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture rates', ['hs-renewables-1', 'hs-renewables-cannib']],
     ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
 
   // ── Régions (owner, 5 Dec. 2026, mockup « Régions enrichie »): the chosen region and month first (key figures, capture

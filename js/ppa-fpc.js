@@ -24,6 +24,7 @@
   'use strict';
   const C = {};
   const getY = y => C[y] || (C[y] = fetch(DATA_BASE + 'history/fr_hourly/' + y + '.json').then(r => r.ok ? r.json() : null).catch(() => null));
+  const yieldNow = () => new Promise(r => { if (typeof MessageChannel === 'undefined') { setTimeout(r, 0); return; } const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
   const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const dtype = iso => { const w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w === 0 ? 2 : w === 6 ? 1 : 0; };   // 0 weekday, 1 Saturday, 2 Sunday
   const daysOf = y => { const out = [], d = new Date(Date.UTC(y, 0, 1)); while (d.getUTCFullYear() === y) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); } return out; };
@@ -126,7 +127,7 @@
     const assetH = st.asset && o.useAsset ? (() => { const out = {}; st.asset.slots.forEach((a, d) => { const h = []; for (let k = 0; k < 24; k++) { let s = 0, n = 0; for (let q = 0; q < 4; q++) { const v = a[k * 4 + q]; if (v != null) { s += v * 4 / 1000; n++; } } h.push(n ? s / n : null); } out[d] = h; }); return out; })() : null;
     const prodOf = (y, d) => assetH ? (assetH[d] || null) : ((H[y].days[d] || {})[tech] || null);
     // (1) historical and (3) decorrelated, per year
-    const hist = yrs.map(y => {
+    const histOf = y => {
       const days = Object.keys(H[y].days).sort();
       const P = [], V = [], S = [], M = [];
       const mAvg = {}; for (let m = 1; m <= 12; m++) { const v = []; days.filter(d => +d.slice(5, 7) === m).forEach(d => H[y].days[d].p.forEach(p => p != null && v.push(p))); mAvg[m] = mean(v); }
@@ -148,7 +149,9 @@
         const hs = profileCost(pick(V), pick(P), mk, baseAll), ds = profileCost(pick(V), pick(Pt), mkD, baseAll);
         bySeason[sn] = hs == null || ds == null ? null : hs - ds; });
       return h == null || d == null ? null : { y, hist: h, decorr: d, cannib: h - d, season: bySeason, gw: drvCap[y] || null };
-    }).filter(Boolean);
+    };
+    // one year at a time, handing the main thread back in between (the page stays responsive; same figures)
+    const hist = []; for (const y of yrs) { await yieldNow(); const r = histOf(y); if (r) hist.push(r); }
     if (!hist.length) return null;
     // projection of the cannibalisation: a + b·ln(GW), anchored on the last year used; or flat at the average
     const fitPts = hist.filter(x => x.gw);
@@ -174,7 +177,9 @@
     const userY = new Set(o.tenor.filter(y => st.fwd[y] != null));
     const quotes = (D.fwdRows || []).filter(q => { const p = periodOf(q.contract); return !(p && p.kind === 'year' && userY.has(+p.a.slice(0, 4))); })
       .concat([...userY].map(y => ({ contract: 'FR Cal' + y + ' base', value: st.fwd[y] })));
+    await yieldNow();
     const F = buildFPC(K, o.tenor, quotes);
+    await yieldNow();
     const fwd = o.tenor.map((y, i) => {
       const Mo = o.monthsOf ? o.monthsOf(y) : null;   // a year delivered in part: its months only
       const pts = F.pts.filter(p => +p.d.slice(0, 4) === y && (!Mo || Mo.includes(+p.d.slice(5, 7))));

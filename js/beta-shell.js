@@ -7,7 +7,7 @@
 //     and the pages of the chosen section beside it, never folded;
 //   · a search field in the top bar (the quick search, Ctrl+K);
 //   · on every page: the path Section › Page in the sticky bar, then the
-//     page's name, one sentence on what it answers, its sister pages and
+//     page's name, one sentence on what it answers and
 //     "see also" links to the pages used with it;
 //   · a site map page (#sitemap) listing every page and its views;
 //   · the origination line on Today (PPA reference price, capture, M0,
@@ -29,11 +29,20 @@
   // ── the site by job. P(route, fr, en, template, what the page answers fr, en); G(group fr, en, pages) ──
   // templates: dash = dashboard, ana = analysis, tool = tool or reference
   const P = (r, fr, en, tpl, dfr, den) => ({ r, fr, en, tpl, dfr, den });
-  // one = true: pages merged into one entry of the menu, shown as tabs of one page (brief of 25 Nov. 2026: a merge never
-  // rewrites a page, every former address keeps opening its own tab)
-  const G = (fr, en, pages, one) => ({ group: true, fr, en, pages, one: !!one });
-  // a link to one view (tab) of a page that lives in another section: shown in the menu, not counted as a page
-  const X = (r, fr, en, tab, dfr, den) => ({ ext: true, r, fr, en, tab, dfr, den });
+  const G = (fr, en, pages) => ({ group: true, fr, en, pages });
+  // (owner, note 49) the menu gives the PAGES, the tabs of the bar (.pr-tabs-bar) give the VIEWS of one page, and nothing
+  // is in both places: no menu entry opens a tab, no row of tabs under a title leads to other pages.
+  // Some pages of the menu are a part of one page of the site (the same HTML, other views): SPLIT names, for each of
+  // these addresses, the views (English labels) it shows; the page's other views belong to the other addresses.
+  const SPLIT = {
+    'renewables/production': ['Daily'],
+    'renewables/capture': ['Capture rates', 'Forward capture', 'Compare countries'],
+    'renewables/m0': ['M0 & tenders'],
+    'markets/bess': ['Europe', 'Day-ahead value', 'Reserves', 'Revenue streams', 'Capacity mechanism', 'Method'],
+    'tools/bess-index': ['Index'],
+    'system/weather': ['Daily', '5-week outlook'],
+    'system/weather/hydro': ['Hydro reservoirs'],
+  };
   const IA = [
     { id: 'home', fr: 'Accueil', en: 'Home', icon: svg('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>'),
       dfr: 'Le marché du jour et vos propres tableaux.', den: 'Today’s market and your own boards.', items: [
@@ -59,30 +68,29 @@
       dfr: 'Ce que vaut la production renouvelable : capture, M0, garanties d’origine, parc installé.', den: 'What renewable output is worth: capture, M0, guarantees of origin, installed fleet.', items: [
         P('renewables/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         P('renewables/ppa-ref', 'Référence PPA', 'PPA benchmark', 'ana', 'Le prix d’un PPA France pay-as-produced, solaire et éolien, recalculé chaque jour par le pricer du site : son niveau, ce qui le fait bouger et ce qui le rend incertain.', 'The price of a French pay-as-produced PPA, solar and wind, recomputed every day by the site’s pricer: its level, what moves it and what makes it uncertain.'),
-        P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison européenne.', 'Solar and wind capture rates, cannibalisation, forward capture, European comparison.'),
+        P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison des pays.', 'Solar and wind capture rates, cannibalisation, forward capture, country comparison.'),
         P('renewables/m0', 'M0 & appels d’offres CRE', 'M0 & CRE tenders', 'ana', 'Le prix de marché de référence M0, estimé avant la publication de la CRE, et les résultats des appels d’offres.', 'The M0 reference market price, estimated before the CRE publishes it, and tender results.'),
-        G('Garanties d’origine', 'Guarantees of origin', [
-          P('markets/go', 'Prix Europe', 'EU prices', 'ana', 'Prix des garanties d’origine par millésime et par technologie.', 'Guarantee of origin prices by vintage and technology.'),
-          P('markets/go/auctions', 'Enchères France', 'France auctions', 'ana', 'Résultats mensuels des enchères françaises (EEX), par technologie et par région.', 'Monthly results of the French auctions (EEX), by technology and region.'),
-        ], true),
+        // (note 49) one page, two views in the bar: Prix Europe, Enchères France (#markets/go/auctions opens the second)
+        P('markets/go', 'Garanties d’origine', 'Guarantees of origin', 'ana', 'Prix européens des garanties d’origine par millésime et par technologie, et résultats mensuels des enchères françaises (EEX).', 'European guarantee of origin prices by vintage and technology, and monthly results of the French auctions (EEX).'),
         P('renewables/capacity', 'Capacité installée', 'Installed capacity', 'ana', 'Le parc installé par filière et par pays, année par année et en comparaison.', 'Installed fleet by technology and country, year by year and compared.'),
-        X('renewables/capture', 'Production ENR et prévision vs réalisé', 'RES output and forecast vs actual', 'Daily', 'Production éolienne et solaire du jour face au prix, et la prévision de la veille face au réalisé.', 'Today’s wind and solar output against the price, and the day-ahead forecast against the actual.'),
+        // (note 49) a page of its own: the Daily view of the renewables page, no longer a tab of Capture
+        P('renewables/production', 'Production ENR et prévision vs réalisé', 'RES output and forecast vs actual', 'ana', 'Production éolienne et solaire du jour face au prix, et la prévision de la veille face au réalisé.', 'Today’s wind and solar output against the price, and the day-ahead forecast against the actual.'),
       ] },
     { id: 'flex', fr: 'Flexibilité', en: 'Flexibility', lfr: 'Flexibilité & BESS', len: 'Flexibility & BESS', icon: svg('<rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M11.5 9.2 9 12.3h3.6L10 15"/>'),
       dfr: 'Ce que vaut la flexibilité : batteries, réserves, prix négatifs, spreads, écarts.', den: 'What flexibility is worth: batteries, reserves, negative prices, spreads, imbalance.', items: [
         P('flex/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
         P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus, mécanisme de capacité, indice BESS.', 'Battery revenues: Europe, day-ahead value, reserves, revenue streams, capacity mechanism, BESS index.'),
-        X('tools/bess-index', 'Indice BESS', 'BESS index', '', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
+        // (note 49) a page of its own: the Index view of the battery page, no longer a tab of Batteries
+        P('tools/bess-index', 'Indice BESS', 'BESS index', 'ana', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
         P('markets/spot/spread', 'Écarts horaires', 'Hourly spreads', 'ana', 'Écarts de prix dans la journée : spreads batterie TB1 à TB4 et spread intrajournalier.', 'Price spreads within the day: battery spreads TB1 to TB4 and the intraday spread.'),
         P('markets/spot/imbalance', 'Déséquilibre', 'Imbalance', 'ana', 'Le prix de règlement des écarts face au day-ahead, et les activations mFRR.', 'The imbalance settlement price against day-ahead, and mFRR activations.'),
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, carbone : les fondamentaux physiques.', den: 'Generation, demand, flows, carbon: the physical fundamentals.', items: [
         P('system/overview', 'Vue d’ensemble', 'Overview', 'dash', 'L’entrée de la rubrique : une tuile par page avec son chiffre clé, puis une section par page.', 'The entry of the section: one tile per page with its key figure, then one section per page.'),
-        G('Mix de production', 'Generation mix', [
-          P('system/generation', 'Mix de production', 'Generation mix', 'ana', 'La production par filière et par zone, le jour et dans le temps.', 'Generation by technology and zone, for a day and over time.'),
-          P('system/generation/nuclear', 'Nucléaire', 'Nuclear', 'ana', 'Disponibilité et production du parc nucléaire français.', 'Availability and output of the French nuclear fleet.'),
-        ], true),
+        // (note 49) Nuclear is a page: an entry of the menu, not a tab under Generation mix
+        P('system/generation', 'Mix de production', 'Generation mix', 'ana', 'La production par filière et par zone, le jour et dans le temps.', 'Generation by technology and zone, for a day and over time.'),
+        P('system/generation/nuclear', 'Nucléaire', 'Nuclear', 'ana', 'Disponibilité et production du parc nucléaire français.', 'Availability and output of the French nuclear fleet.'),
         P('system/generation/outages', 'Indisponibilités & REMIT', 'Outages & REMIT', 'ana', 'Les arrêts déclarés des centrales, unité par unité, et les plateformes de transparence.', 'Declared plant outages, unit by unit, and the transparency platforms.'),
         P('system/map', 'Carte d’Europe', 'Europe map', 'ana', 'Prix, production et échanges de chaque zone sur la carte, heure par heure.', 'Price, generation and flows of every zone on the map, hour by hour.'),
         P('system/carbon', 'Intensité carbone', 'Carbon intensity', 'ana', 'Le contenu carbone de l’électricité produite, par zone.', 'The carbon content of the power generated, by zone.'),
@@ -93,9 +101,10 @@
       ] },
     { id: 'weather', fr: 'Météo', en: 'Weather', icon: svg('<path d="M7 17.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.8 3.8 0 0 0 1 7.5z"/><path d="M9 21l1-2M13 21l1-2"/>'),
       dfr: 'Le temps qui fait la production et la consommation : villes, prévision à 5 semaines, degrés-jours, réservoirs.', den: 'The weather behind generation and demand: cities, 5-week outlook, degree days, reservoirs.', items: [
-        P('system/weather', 'Prévisions', 'Forecasts', 'ana', 'Météo des grandes villes, prévision à 5 semaines et réservoirs hydrauliques.', 'Weather of the main cities, 5-week outlook and hydro reservoirs.'),
+        P('system/weather', 'Prévisions', 'Forecasts', 'ana', 'Météo des grandes villes et prévision à 5 semaines.', 'Weather of the main cities and 5-week outlook.'),
         P('system/weather/hdd', 'Degrés-jours', 'Degree days', 'ana', 'Degrés-jours de chauffage et de climatisation, au jour et à la semaine.', 'Heating and cooling degree days, daily and weekly.'),
-        X('system/weather', 'Réservoirs hydrauliques', 'Hydro reservoirs', 'Hydro reservoirs', 'L’énergie stockée dans les barrages, cette année face aux précédentes, en France et en Europe.', 'Energy stored in hydro reservoirs, this year against earlier years, in France and Europe.'),
+        // (note 49) a page of its own: the reservoirs are not a forecast; no longer a tab of Forecasts
+        P('system/weather/hydro', 'Réservoirs hydrauliques', 'Hydro reservoirs', 'ana', 'L’énergie stockée dans les barrages, cette année face aux précédentes, en France et en Europe.', 'Energy stored in hydro reservoirs, this year against earlier years, in France and Europe.'),
       ] },
     { id: 'analysis', fr: 'Analyse', en: 'Analysis', icon: svg('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
       dfr: 'Comprendre ce qui s’est passé : moteurs du prix, lecture croisée, journée rejouée, séries comparées.', den: 'Understand what happened: price drivers, cross reading, replayed day, compared series.', items: [
@@ -130,7 +139,7 @@
   ];
   // addresses kept outside the menu (shared links): where they sit in the tree
   const HIDDEN = [P('games', 'Jeux', 'Games', 'tool', 'Les jeux du site, hors menu.', 'The site’s games, outside the menu.')];
-  const ALIAS = { 'system/france': 'system/overview', 'tools/bess-index': 'markets/bess', 'tools/bess': 'markets/bess', 'markets/fuels/ttf': 'markets/fuels/forwards', 'games': 'about' };
+  const ALIAS = { 'system/france': 'system/overview', 'markets/go/auctions': 'markets/go', 'tools/bess': 'markets/bess', 'markets/fuels/ttf': 'markets/fuels/forwards' };
   // pages used together: links at the top of each page
   const SEE = {
     'today': ['markets/spot/overview', 'tools/ppa', 'markets/bess'],
@@ -144,20 +153,21 @@
     'intel/analysis': ['system/replay', 'tools/compare'],
     'tools/ppa': ['renewables/ppa-ref', 'renewables/capture', 'renewables/m0', 'markets/forwards', 'markets/go', 'tools/forecast'],
     'renewables/ppa-ref': ['tools/ppa', 'markets/forwards', 'renewables/capture', 'markets/go'],
+    'renewables/production': ['renewables/capture', 'tools/forecast', 'markets/spot/negative'],
     'renewables/capture': ['tools/ppa', 'markets/spot/negative', 'renewables/capacity'],
-    'renewables/m0': ['tools/ppa', 'markets/go/auctions'],
-    'tools/forecast': ['tools/ppa', 'system/weather', 'markets/spot/imbalance'],
-    'markets/go': ['tools/ppa'],
-    'markets/go/auctions': ['renewables/m0'],
+    'renewables/m0': ['tools/ppa', 'markets/go'],
+    'tools/forecast': ['tools/ppa', 'renewables/production', 'system/weather', 'markets/spot/imbalance'],
+    'markets/go': ['tools/ppa', 'renewables/m0'],
     'renewables/capacity': ['renewables/capture', 'system/generation'],
-    'markets/bess': ['tools/boa', 'markets/spot/spread', 'markets/spot/imbalance'],
+    'markets/bess': ['tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance'],
+    'tools/bess-index': ['markets/bess', 'tools/boa'],
     'tools/boa': ['markets/bess', 'markets/spot/spread'],
     'markets/spot/negative': ['renewables/capture', 'markets/bess', 'markets/spot'],
     'markets/spot/spread': ['markets/bess', 'tools/boa', 'markets/spot'],
     'markets/spot/imbalance': ['markets/bess', 'tools/boa', 'tools/forecast'],
     'system/map': ['system/demand/flows', 'system/replay'],
-    'system/generation': ['markets/spot', 'renewables/capacity'],
-    'system/generation/nuclear': ['markets/forwards'],
+    'system/generation': ['system/generation/nuclear', 'markets/spot', 'renewables/capacity'],
+    'system/generation/nuclear': ['system/generation', 'system/generation/outages', 'markets/forwards'],
     'system/generation/outages': ['markets/forwards'],
     'system/carbon': ['tools/carbon'],
     'system/demand': ['system/weather'],
@@ -166,6 +176,7 @@
     'system/bilan': ['renewables/capacity', 'markets/spot'],
     'system/weather': ['tools/forecast', 'system/demand'],
     'system/weather/hdd': ['system/demand', 'markets/fuels'],
+    'system/weather/hydro': ['system/generation', 'system/weather'],
     'intel/news': ['intel/analysis'],
     'intel/regulation': ['renewables/m0'],
     'tools/compare': ['intel/analysis'],
@@ -181,18 +192,22 @@
     'system/generation/outages': 'remit', 'system/demand': 'load', 'system/demand/flows': 'crossborder', 'system/france': 'frsystem', 'system/france/regions': 'regions',
     'system/weather': 'wxcities', 'system/weather/hdd': 'wxhdd', 'system/carbon': 'carbonintensity', 'system/replay': 'replay', 'tools/ppa': 'ppapricer', 'tools/boa': 'boa',
     'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
-    'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about' };
+    'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about',
+    'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities' };
   // five page types (owner, 23 Nov. 2026; docs/ETAT_DES_LIEUX_STRUCTURES.md § 3): S1 dashboard, S2 analysis, S3 list,
   // S4 tool, S5 reference
   const TPL = { dash: ['S1 · Tableau de bord', 'S1 · Dashboard'], ana: ['S2 · Analyse', 'S2 · Analysis'], list: ['S3 · Liste', 'S3 · List'], tool: ['S4 · Outil', 'S4 · Tool'], ref: ['S5 · Référence', 'S5 · Reference'] };
   const TPL_OF = { 'system/generation/outages': 'list', 'intel/news': 'list', 'intel/regulation': 'list', 'status': 'list', 'methodology': 'ref', 'api': 'ref', 'about': 'ref' };
 
   const L = o => T(o.fr, o.en), LL = s => T(s.lfr || s.fr, s.len || s.en), D = o => T(o.dfr, o.den);
+  // a tab is one of these views (English labels): read in English, or the label put in French (two English labels can share a French one)
+  const isView = (b, labels) => { const t = b.textContent.trim(), en = window.pkEN ? pkEN(t) : t;
+    return labels.some(l => l === t || l === en || (window.PKI18n && PKI18n.tr && PKI18n.tr(l) === t)); };
   const byRoute = {}, secOf = {}, groupOf = {};
-  IA.forEach(s => s.items.filter(it => !it.ext).forEach(it => (it.group ? it.pages : [it]).forEach(p => { byRoute[p.r] = p; secOf[p.r] = s; if (it.group) groupOf[p.r] = it; })));
+  IA.forEach(s => s.items.forEach(it => (it.group ? it.pages : [it]).forEach(p => { byRoute[p.r] = p; secOf[p.r] = s; if (it.group) groupOf[p.r] = it; })));
   HIDDEN.forEach(p => { byRoute[p.r] = p; secOf[p.r] = IA[IA.length - 1]; });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });
-  const pagesOf = s => s.items.filter(it => !it.ext).reduce((a, it) => a.concat(it.group ? it.pages : [it]), []);
+  const pagesOf = s => s.items.reduce((a, it) => a.concat(it.group ? it.pages : [it]), []);
   // a page whose name is used in another section too (« Forwards ») is named with its section in a link
   const twin = p => Object.values(byRoute).some(q => q !== p && L(q) === L(p) && secOf[q.r] !== secOf[p.r]);
   const link = (p, cls, label) => '<a class="' + cls + '" href="#' + p.r + '" data-route="' + p.r + '">' + esc(label || L(p)) + '</a>';
@@ -204,6 +219,13 @@
   const entries = () => IA.reduce((a, s) => a.concat(pagesOf(s).map(p => ({ label: inGroup(p) + L(p) + (twin(p) ? ' · ' + L(s) : ''), sub: LL(s), route: p.r }))), [])
     .concat(HIDDEN.map(p => ({ label: L(p), sub: T('Hors menu', 'Outside the menu'), route: p.r })));
   if (window.PKNav) PKNav.entries = entries;
+  // the search names a chart or a section by the page of the menu that shows it (a split page: by the section it sits in)
+  const SEC_ROUTE = { 'hs-renewables-0': 'renewables/production', 'hs-renewables-2': 'renewables/m0', 'hs-bess-idx': 'tools/bess-index', 'hs-wxcities-hydro': 'system/weather/hydro' };
+  const pageLabel0 = window.PKNav && PKNav.pageLabel;
+  if (pageLabel0) PKNav.pageLabel = (id, el) => {
+    const sec = el && el.closest && el.closest('.hist-section[id]'), r = (sec && SEC_ROUTE[sec.id]) || Object.keys(ROOT).find(x => ROOT[x] === id && byRoute[x]);
+    return r && byRoute[r] ? L(byRoute[r]) : pageLabel0(id);
+  };
   PKBeta.routes = entries;
   PKBeta.tree = () => IA.map(s => ({ id: s.id, name: LL(s), pages: pagesOf(s).map(p => ({ route: p.r, name: L(p), group: groupOf[p.r] ? L(groupOf[p.r]) : '', tpl: p.tpl })) }));
 
@@ -219,10 +241,12 @@
   const pane = document.createElement('div');
   pane.className = 'pkb-pane';
   pane.innerHTML = IA.map(s => '<section class="pkb-sec" data-sec="' + s.id + '" hidden><div class="pkb-sec-t">' + esc(LL(s)) + '</div><div class="pkb-sec-d">' + esc(D(s)) + '</div>' +
-    s.items.map(it => it.ext ? '<a class="pkb-item pkb-ext" href="#' + it.r + '"' + (it.tab ? ' data-pkb-tab="' + esc(it.tab) + '"' : '') + ' title="' + esc(D(it)) + '">' + esc(L(it)) + '</a>' :
-      it.one ? '<a class="pkb-item" href="#' + it.pages[0].r + '" data-route="' + it.pages[0].r + '" data-routes="' + it.pages.map(p => p.r).join(' ') + '">' + esc(L(it)) + '</a>' : it.group ? '<div class="pkb-group"><div class="pkb-group-t">' + esc(L(it)) + '</div>' + it.pages.map(p => link(p, 'pkb-item')).join('') + '</div>' : link(it, 'pkb-item')).join('') +
+    s.items.map(it => it.group ? '<div class="pkb-group"><div class="pkb-group-t">' + esc(L(it)) + '</div>' + it.pages.map(p => link(p, 'pkb-item')).join('') + '</div>' : link(it, 'pkb-item')).join('') +
     '</section>').join('') +
-    '<div class="pkb-pane-foot">' + '<button type="button" data-pkb-search>' + T('Rechercher', 'Search') + ' · Ctrl K</button></div>';
+    '<div class="pkb-pane-foot">' + '<button type="button" data-pkb-search>' + T('Rechercher', 'Search') + ' · Ctrl K</button>' +
+    // the games stay out of the menu (owner, 5 Dec. 2026): one small muted button at its foot leads to them
+    '<a class="pkb-games" href="#games" data-route="games" title="' + T('Jeux', 'Games') + '" aria-label="' + T('Jeux', 'Games') + '">' +
+    svg('<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/>') + '</a></div>';
   nav.appendChild(rail); nav.appendChild(pane); nav.appendChild(legacy);
   if (zoneM) pane.insertBefore(zoneM, pane.firstChild);   // phones: the zone choice stays in the drawer
   nav.classList.add('pkb-nav');
@@ -250,17 +274,6 @@
   // phone; only the owner's own fold button (the sidebar toggle) narrows it to the rail
   nav.classList.remove('collapsed');
 
-  // a menu link to one view of a page (X items): open the page, then that view
-  nav.addEventListener('click', e => {
-    const a = e.target.closest('a[data-pkb-tab]'); if (!a) return;
-    const want = a.dataset.pkbTab;
-    const pick = (n) => {
-      const b = [...document.querySelectorAll('main .page.active .tabs-nav .tab-btn, main .page.active .pk-views .tab-btn')].find(x => x.offsetParent !== null && (window.pkEN ? pkEN(x.textContent.trim()) : x.textContent.trim()) === want);
-      if (b) { b.click(); return; }
-      if (n > 0) setTimeout(() => pick(n - 1), 250);
-    };
-    setTimeout(() => pick(12), 200);
-  });
 
   // ── Infographics: charts of their own (the price spiral first; the review keeps its own, filtered by year) ──
   const ig = document.createElement('div');
@@ -304,14 +317,14 @@
   const rootOf = r => { const k = ROOT[r]; if (!k) return null; const [pid, sub] = k.split(':'); return sub ? document.querySelector('#page-' + pid + ' [data-subdomain-panel="' + sub + '"]') : document.getElementById('page-' + pid); };
   const viewsOf = r => { const root = rootOf(r); if (!root) return [];
     const bar = root.querySelector('.pr-tabs-bar .pk-views:not(.pk-subviews), .pr-tabs-bar .tabs-nav:not(.pk-subviews)');
-    return bar ? [...bar.querySelectorAll('.tab-btn')].map(b => b.textContent.trim()).filter(Boolean) : []; };
+    return bar ? [...bar.querySelectorAll('.tab-btn')].filter(b => !SPLIT[r] || isView(b, SPLIT[r])).map(b => b.textContent.trim()).filter(Boolean) : []; };
   function drawSitemap() {
     const row = p => { const v = viewsOf(p.r);
       return '<div class="pkb-sm-row" data-k="' + esc((L(p) + ' ' + D(p) + ' ' + v.join(' ')).toLowerCase()) + '">' + link(p, '') + '<span class="pkb-tpl">' + T(...TPL[p.tpl]) + '</span><p>' + esc(D(p)) + '</p>' +
-        (v.length > 1 ? '<div class="pkb-sm-views">' + v.map((t, i) => '<a href="#' + p.r + (i ? '?v=' + i : '') + '">' + esc(t) + '</a>').join('') + '</div>' : '') + '</div>'; };
+        (v.length > 1 ? '<div class="pkb-sm-views">' + v.map((t, i) => '<a href="#' + p.r + (i && !SPLIT[p.r] ? '?v=' + i : '') + '"' + (SPLIT[p.r] ? ' data-pkb-view="' + esc(t) + '"' : '') + '>' + esc(t) + '</a>').join('') + '</div>' : '') + '</div>'; };
     document.getElementById('pkb-sm-grid').innerHTML = IA.map(s => '<div class="pkb-sm-card"><div class="pkb-sm-h"><span class="pkb-sm-ic">' + s.icon + '</span><span class="pkb-sm-name">' + esc(LL(s)) +
       '</span><span class="pkb-sm-n">' + pagesOf(s).length + ' ' + T('pages', 'pages') + '</span></div><p class="pkb-sm-d">' + esc(D(s)) + '</p>' +
-      s.items.filter(it => !it.ext).map(it => it.group ? '<div class="pkb-sm-g">' + esc(L(it)) + '</div>' + it.pages.map(row).join('') : row(it)).join('') +
+      s.items.map(it => it.group ? '<div class="pkb-sm-g">' + esc(L(it)) + '</div>' + it.pages.map(row).join('') : row(it)).join('') +
       (s.id === 'data' ? HIDDEN.map(row).join('') : '') + '</div>').join('');
   }
   drawSitemap();
@@ -327,11 +340,11 @@
     });
   });
   // a view link of the site map (#route?v=2) opens that view
-  sm.addEventListener('click', e => { const a = e.target.closest('.pkb-sm-views a'); if (!a || e.button !== 0 || e.metaKey || e.ctrlKey) return; e.preventDefault(); location.hash = a.getAttribute('href'); window.dispatchEvent(new PopStateEvent('popstate')); });
+  sm.addEventListener('click', e => { const a = e.target.closest('.pkb-sm-views a'); if (!a || e.button !== 0 || e.metaKey || e.ctrlKey) return; e.preventDefault(); wantView = a.dataset.pkbView ? { v: a.dataset.pkbView, until: Date.now() + 1500 } : null; if (wantView) [400, 900, 1400].forEach(t => setTimeout(later, t)); location.hash = a.getAttribute('href'); window.dispatchEvent(new PopStateEvent('popstate')); });
 
   // ── every page: path, header, sister pages, see also ──
   // the page on screen: the address says it; where the address cannot follow (a frame without history), the document does
-  const WHERE = Object.assign({ 'infographics': 'infographics', 'markets/go/auctions': 'goprices', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'tools/bess': 'bess',
+  const WHERE = Object.assign({ 'infographics': 'infographics', 'markets/go/auctions': 'goprices', 'tools/bess': 'bess',
     'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap' }, ROOT);
   const activePage = () => document.querySelector('main #page-mydash.active') || document.querySelector('main .page.active');   // a dashboard is shown over the page left behind
   const domKey = () => { const pg = activePage(); if (!pg) return null;
@@ -348,6 +361,40 @@
     if (pg.id === 'page-prices') return pg.querySelector('.subdomain-panel.active') || [...pg.querySelectorAll('[data-subdomain-panel]')].find(x => x.offsetParent !== null) || pg;
     return pg; };
   const NO_HEAD = new Set(['home', 'today', 'sitemap']);   // these pages carry their own title
+  // (note 49) a page of the menu that is a part of one page of the site shows only its own views (SPLIT): the other tabs
+  // are hidden, and a page left with one view has no row of tabs. A view opened from elsewhere (the search, a link)
+  // moves the address to the page that owns it (js/nav-v2.js asks PKBeta.routeOf).
+  const splitOf = route => WHERE[route] && Object.keys(SPLIT).filter(r => WHERE[r] === WHERE[route]);
+  PKBeta.routeOf = (pid, cur) => {
+    cur = String(cur || '').split('?')[0];
+    const own = Object.keys(SPLIT).filter(r => WHERE[r] === pid); if (!own.length) return null;
+    const pg = document.getElementById('page-' + pid), nv = pg && pg.querySelector('.pk-views:not(.pk-subviews)');
+    const act = nv && nv.querySelector('.tab-btn.active'); if (!act) return own.includes(cur) ? cur : null;
+    return own.includes(cur) && isView(act, SPLIT[cur]) ? cur : (own.find(r => isView(act, SPLIT[r])) || null);
+  };
+  let wantView = null;   // a view asked by the site map, held while its page opens (the page opens its first view on the way)
+  function scopeViews(root, route) {
+    const nv = root.querySelector('.pk-views:not(.pk-subviews)'); if (!nv) return;
+    if (!nv.pkbSep) { const sp = nv.previousElementSibling; nv.pkbSep = sp && sp.classList.contains('pr-tabs-separator') ? sp : null; }
+    const allow = SPLIT[route];
+    const btns = [...nv.querySelectorAll('.tab-btn')], ok = b => !allow || isView(b, allow);
+    btns.forEach(b => { const d = ok(b) ? '' : 'none'; if (b.style.display !== d) b.style.display = d; });
+    const mine = btns.filter(ok), one = mine.length < 2 ? 'none' : '';
+    if (nv.style.display !== one) nv.style.display = one;
+    if (nv.pkbSep && nv.pkbSep.style.display !== one) nv.pkbSep.style.display = one;
+    if (!allow || !mine.length) return;
+    if (wantView && Date.now() > wantView.until) wantView = null;
+    const want = wantView && mine.find(b => b.textContent.trim() === wantView.v);
+    const act = btns.find(b => b.classList.contains('active'));
+    if (want && want !== act) want.click();
+    else if (!act || !ok(act)) mine[0].click();
+  }
+  // the guarantees of origin: one page, its two views named as the menu used to name them (note 49)
+  function goViews() {
+    const n = document.getElementById('go-tabs-nav'); if (!n || n.dataset.pkb) return;
+    n.dataset.pkb = '1';
+    n.querySelectorAll('.tab-btn').forEach(b => { b.textContent = b.dataset.tab === 'auctions' ? T('Enchères France', 'France auctions') : T('Prix Europe', 'EU prices'); });
+  }
   function sync() {
     let route = curRoute();
     const shownAs = byRoute[route] ? route : (ALIAS[route] || 'today');
@@ -359,6 +406,8 @@
     document.title = 'PowerKlock · ' + (g && L(g) !== L(p) ? L(g) + ' · ' : '') + L(p);
     veille(s.id === 'intel', route);
     const root = activeRoot(); if (!root) return;
+    if (splitOf(shownAs).length) scopeViews(root, shownAs);
+    if (shownAs === 'markets/go') goViews();
     // path in the sticky bar (a page without a bar gets one)
     let bar = root.querySelector('.pr-tabs-bar');
     if (!bar) { const st = document.createElement('div'); st.className = 'pr-tabs-sticky pkb-bar'; st.innerHTML = '<div class="pr-tabs-bar"></div>'; root.insertBefore(st, root.firstChild); bar = st.firstChild; }
@@ -384,8 +433,7 @@
     const own = [...root.querySelectorAll('h1:not(.pkb-head-t):not(.pk-sr)')].some(h => h.offsetParent !== null);
     const h1 = !root.querySelector('h1:not(.pkb-head-t)');
     const hh = '<div class="pkb-head-main">' + (own ? '' : '<' + (h1 ? 'h1' : 'div role="heading" aria-level="2"') + ' class="pkb-head-t">' + (g && g.pages.length > 1 && L(g) !== L(p) ? '<span class="pkb-head-g">' + esc(L(g)) + ' · </span>' : '') + esc(L(p)) + '</' + (h1 ? 'h1' : 'div') + '>') +
-      '<p class="pkb-head-d">' + esc(D(p)) + '</p>' +
-      (g && g.one ? '<nav class="pkb-sibs pkb-tabs" aria-label="' + esc(L(g)) + '">' + g.pages.map(x => '<a href="#' + x.r + '" data-route="' + x.r + '"' + (x.r === shownAs ? ' class="on" aria-current="page"' : '') + '>' + esc(L(x)) + '</a>').join('') + '</nav>' : '') + '</div>' +
+      '<p class="pkb-head-d">' + esc(D(p)) + '</p></div>' +
       (see.length ? '<div class="pkb-see"><span>' + T('Voir aussi', 'See also') + '</span>' + see.map(x => link(x, '', twin(x) ? LL(secOf[x.r]) + ' · ' + L(x) : '')).join('') + '</div>' : '');
     if (head.dataset.k !== hh) { const kept = [...head.querySelectorAll('[data-pkb-keep]')]; head.innerHTML = hh; head.dataset.k = hh; kept.forEach(k => head.firstChild.appendChild(k)); }
     // Power spot › Overview: its own header is hidden in the beta layout; the line it carried (market, delivery day) stays here
@@ -479,7 +527,7 @@
       reset: q('.pkm-reset'), items: [] };
   }
   function phoneBar(bar, s, p) {
-    if (!PH.matches || document.documentElement.classList.contains('pkb-veille')) { phOff(); return; }
+    if (!PH.matches) { phOff(); return; }
     const st = bar.closest('.pr-tabs-sticky'); if (!st) return;
     if (ph && ph.bar !== bar) phOff();
     if (!ph) { ph = phBuild(bar, st); phY = -1; }
@@ -598,63 +646,62 @@
     if (min !== ph.st.classList.contains('pkm-min')) { ph.st.classList.toggle('pkm-min', min); phAcc = 0; phQuiet = Date.now() + 350; }
   }, { capture: true, passive: true });
 
-  // ── Veille in its own layout, « Around the Klock » (owner, 29 Nov. 2026): a newspaper masthead, its own entries,
-  // no market menu; the same pages and views underneath (News' tabs, Events and changes) ──
-  const VEILLE = [
-    { k: 'home', fr: 'La Une', en: 'Front page' }, { k: 'feed', fr: 'Le fil', en: 'Live feed' },
-    { k: 'official', fr: 'Textes officiels', en: 'Official texts' }, { k: 'agenda', fr: 'Agenda', en: 'Agenda' },
-    // (owner, note 223) the studies are a filter of the Archives, not an entry of their own
-    { k: 'letter', fr: 'Newsletter', en: 'Newsletter' }];
-  const VEILLE_MORE = [{ k: 'posts', fr: 'Posts LinkedIn', en: 'LinkedIn posts' }, { k: 'archive', fr: 'Archives', en: 'Archives' }, { k: 'sources', fr: 'Sources', en: 'Sources' }];
-  let mast = null, lastK = '';
-  function veilleGo(k) {
-    lastK = k;
-    if (k === 'letter') { if (window.PKSetup) PKSetup.settings('newsletter'); return; }
-    if (k === 'agenda') { location.hash = '#intel/regulation'; return; }
-    const run = () => {
-      if (typeof window.newsSetView !== 'function') return false;
-      newsSetView(k === 'research' ? 'archive' : k);
-      if (k === 'research') {
-        const pick = n => { const sel = document.getElementById('arc-kind'); if (sel) { sel.value = 'research'; sel.dispatchEvent(new Event('change')); } else if (n > 0) setTimeout(() => pick(n - 1), 200); };
-        pick(15);
-      }
-      veilleMark(k); return true;
+  // ── Veille in its own layout, « Around the Klock » (owner, 29 Nov. 2026): a newspaper masthead, no market menu; the
+  // same pages and views underneath. (note 49) Like every page, the views of News are the tabs of its bar (named as the
+  // masthead named them), and the two pages of Veille, News and Events and changes (the agenda), sit in that bar too,
+  // as on any page whose menu is out of sight ──
+  const VEILLE_TABS = { home: ['La Une', 'Front page'], feed: ['Le fil', 'Live feed'], official: ['Textes officiels', 'Official texts'], posts: ['Posts LinkedIn', 'LinkedIn posts'], archive: ['Archives', 'Archives'], sources: ['Sources', 'Sources'] };
+  let mast = null, veilleIn = false;
+  // (owner, 5 Dec. 2026) entering News without a view in the address reopens the last view the reader chose (this
+  // browser), else « La Une »; an address naming a view (#intel/news?v=2) opens that view
+  const VKEY = 'pkb-veille-view';
+  document.addEventListener('click', e => { const b = e.isTrusted && e.target.closest && e.target.closest('#news-tabs .tab-btn[data-nv]'); if (b) { try { localStorage.setItem(VKEY, b.dataset.nv); } catch (_) { /* ignore */ } } }, true);
+  function veilleLast() {
+    // the view asked: the one the address names, else the last one chosen here
+    const m = location.hash.match(/[?&]v=(\d+)/), btns = [...document.querySelectorAll('#news-tabs .tab-btn[data-nv]')];
+    let k = m ? (btns[+m[1]] || {}).dataset : null; k = k ? k.nv : null;
+    if (!m) { try { k = localStorage.getItem(VKEY); } catch (_) { /* ignore */ } }
+    if (!k || k === 'home') return;
+    // once News has wired its tabs (it opens its own saved view then) and js/nav-v2.js has opened the address
+    const pick = n => {
+      if (!/^#intel\/news(\?|$)/.test(location.hash) || !document.getElementById('page-news').classList.contains('active')) return;
+      const t = document.getElementById('news-tabs'), b = t && t.querySelector('.tab-btn[data-nv="' + k + '"]');
+      if (b && t.dataset.wired) setTimeout(() => { if (!b.classList.contains('active')) b.click(); }, 300);
+      else if (n > 0) setTimeout(() => pick(n - 1), 250);
     };
-    if (!/^#intel\/news/.test(location.hash)) { location.hash = '#intel/news'; setTimeout(run, 400); } else run();
-  }
-  function veilleMark(k) {
-    if (!mast) return;
-    if (!k) {
-      if (/^#intel\/regulation/.test(location.hash)) k = 'agenda';
-      else { const b = document.querySelector('#news-tabs .tab-btn.active'); k = b ? b.dataset.nv : 'home'; const sel = document.getElementById('arc-kind'); if (k === 'archive' && ((sel && sel.value === 'research') || lastK === 'research')) k = 'research'; }
-    }
-    mast.querySelectorAll('[data-pkb-v]').forEach(a => { const on = a.dataset.pkbV === k; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    setTimeout(() => pick(60), 200);
   }
   function veille(on, route) {
     document.documentElement.classList.toggle('pkb-veille', on);
+    const enter = on && route === 'intel/news' && !veilleIn;
+    veilleIn = on && route === 'intel/news';
+    if (enter) veilleLast();
     if (!on) return;
     if (!mast) {
       mast = document.createElement('header');
       mast.className = 'pkb-mast';
       const day = new Date().toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
       mast.innerHTML = '<div class="pkb-mast-top"><a href="#today" data-route="today">‹ ' + T('Tous les marchés', 'All markets') + '</a><span>' + esc(day) + '</span>' +
+        '<button type="button" class="pkb-mast-letter">' + T('Newsletter', 'Newsletter') + '</button>' +
         '<button type="button" class="pkb-mast-ask">' + T('Demander à Ask', 'Ask a question') + '</button></div>' +
         '<div class="pkb-mast-name" translate="no">Around the <span>Klock</span></div>' +
-        '<div class="pkb-mast-tag">' + T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe') + '</div>' +
-        '<nav class="pkb-mast-nav" aria-label="' + T('Veille', 'Intelligence') + '">' + VEILLE.map(v => '<a href="#intel/news" data-pkb-v="' + v.k + '">' + esc(T(v.fr, v.en)) + '</a>').join('') + '</nav>' +
-        '<div class="pkb-mast-more">' + VEILLE_MORE.map(v => '<a href="#intel/news" data-pkb-v="' + v.k + '">' + esc(T(v.fr, v.en)) + '</a>').join('') + '</div>';
+        '<div class="pkb-mast-tag">' + T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe') + '</div>';
       mast.addEventListener('click', e => {
-        const a = e.target.closest('[data-pkb-v]'); if (a) { e.preventDefault(); veilleGo(a.dataset.pkbV); return; }
+        if (e.target.closest('.pkb-mast-letter')) { if (window.PKSetup) PKSetup.settings('newsletter'); return; }
         if (e.target.closest('.pkb-mast-ask')) { if (typeof window.askOpen === 'function') askOpen(); else { const b = document.getElementById('ask-open'); if (b) b.click(); } }
       });
-      document.addEventListener('click', e => { if (e.target.closest('#news-tabs .tab-btn')) setTimeout(() => veilleMark(), 50); });
     }
     const pg = activePage();
     if (pg && mast.parentNode !== pg) pg.insertBefore(mast, pg.firstChild);
-    // the time of the last update moves into the masthead; the bar it sat in (path, tabs, Ask) is replaced by it
+    // the time of the last update moves into the masthead, Ask is the masthead's button: the bar keeps the path and the views
     const upd = document.getElementById('news-updated'), top = mast.querySelector('.pkb-mast-top');
-    if (upd && top && upd.parentNode !== top) { upd.classList.add('pkb-mast-upd'); top.insertBefore(upd, top.querySelector('.pkb-mast-ask')); }
-    veilleMark();
+    if (upd && top && upd.parentNode !== top) { upd.classList.add('pkb-mast-upd'); top.insertBefore(upd, top.querySelector('.pkb-mast-letter')); }
+    const f = upd && document.querySelector('#page-news .pr-tabs-bar-filters'); if (f && f.style.display !== 'none') f.style.display = 'none';
+    document.querySelectorAll('#news-tabs .tab-btn[data-nv]').forEach(b => {
+      const t = VEILLE_TABS[b.dataset.nv], tx = b.firstChild; if (!t || b.dataset.pkb) return;
+      b.dataset.pkb = '1';
+      if (tx && tx.nodeType === 3) tx.textContent = T(t[0], t[1]) + (b.children.length ? ' ' : ''); else b.insertBefore(document.createTextNode(T(t[0], t[1])), b.firstChild);
+    });
   }
 
   let syncT = 0;

@@ -223,7 +223,7 @@ _imbReg({
     _fuelChart(cid, { type: 'bar', data: { labels: lbl, datasets: [
       { type: 'line', label: 'Imbalance price', data: im.price, borderColor: '#ED6965', borderWidth: 1.6, pointRadius: 0, tension: 0, yAxisID: 'y', order: -2 },
       { type: 'line', label: 'Day-ahead', data: da || [], borderColor: '#FFFFFF', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0, yAxisID: 'y', order: -1 },
-      { label: 'System imbalance (MW)', data: im.sys, backgroundColor: im.sys.map(v => v == null ? 'transparent' : v < 0 ? 'rgba(237,105,101,.28)' : 'rgba(20,211,169,.28)'), yAxisID: 'y1', barPercentage: 1, categoryPercentage: 1 },
+      { label: PK.fr() ? 'Déséquilibre du système (MW)' : 'System imbalance (MW)', data: im.sys, backgroundColor: im.sys.map(v => v == null ? 'transparent' : v < 0 ? 'rgba(237,105,101,.28)' : 'rgba(20,211,169,.28)'), yAxisID: 'y1', barPercentage: 1, categoryPercentage: 1 },
     ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 13, maxRotation: 0 } }),
       y: _fuelAxis('€/MWh', { position: 'left' }), y1: _fuelAxis('MW', { position: 'right', grid: { display: false } }) },
       plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10 } }, zoom: ZOOM_CFG,
@@ -242,9 +242,9 @@ _imbReg({
     const avgs = H.days.map(d => { const v = H.byDay[d].map(r => r.imbalanceprice).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
     const sds = H.days.map((d, k) => { const v = H.byDay[d].map(r => r.imbalanceprice).filter(x => x != null); const m = avgs[k]; return v.length ? Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length) : null; });
     _fuelChart(cid, { type: 'line', data: { labels: H.days, datasets: [
-      _fuelLineDs('Imbalance avg', avgs.map(_r2), '#ED6965', { borderWidth: 2, pointRadius: 2 }),
+      _fuelLineDs(PK.fr() ? 'Prix des écarts, moyenne' : 'Imbalance avg', avgs.map(_r2), '#ED6965', { borderWidth: 2, pointRadius: 2 }),
       _fuelLineDs('Day-ahead avg', H.das.map(a => _r2(a ? _renMean(a) : null)), '#FFFFFF', { borderDash: [4, 3], pointRadius: 2 }),
-      _fuelLineDs('Imbalance std dev', sds.map(_r2), '#FBBF24', { borderWidth: 1.2, pointRadius: 0 }),
+      _fuelLineDs(PK.fr() ? 'Prix des écarts, écart-type' : 'Imbalance std dev', sds.map(_r2), '#FBBF24', { borderWidth: 1.2, pointRadius: 0 }),
     ] }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh') } }) }, 'be-imbalance-' + p.n + 'd');
     return { sub: H.days.length + ' days' };
   },

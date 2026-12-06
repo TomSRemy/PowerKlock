@@ -119,7 +119,7 @@
     walk(document.body);
     show();
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    window.PKI18n = { tr, lang, num: fmtText, walk };   // walk(el): translate a block at once, before it is painted
+    window.PKI18n = { tr, lang, num: fmtText, walk, ready: true };   // walk(el): translate a block at once, before it is painted
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   window.PKI18n = { tr: s => s, lang, num: s => s, walk: () => {} };

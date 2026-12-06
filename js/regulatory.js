@@ -12,6 +12,9 @@
   'use strict';
   const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
   const L = a => Array.isArray(a) ? T(a[0], a[1]) : a;
+  // source names written in French in data/events.json, in English on the English page
+  const SRC_EN = { 'Commission européenne': 'European Commission', 'Wikipedia (synthèse sourcée)': 'Wikipedia (sourced summary)', 'Conseil de l’UE': 'Council of the EU',
+    'Ministère de la Transition écologique': 'French Ministry for the Ecological Transition' };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // which charts show which milestones (widget id → tags)
   const WIDGET_TAGS = {
@@ -64,7 +67,7 @@
     const card = it => `<li class="reg-it${it.date > t ? ' reg-up' : ''}" id="reg-${esc(it.id)}"><div class="reg-d">${esc(fmt(it))}<span class="reg-sc">${it.scope === 'EU' ? '🇪🇺 UE' : '🇫🇷 France'}</span></div>
       <div class="reg-b"><div class="reg-t"><i class="reg-k" style="background:${KC[it.kind] || '#7A93AB'}"></i>${esc(L(it.title))} <span class="reg-th">${esc(L((j.kinds || {})[it.kind] || j.themes[it.theme] || it.theme))}</span></div><p>${esc(L(it.text))}</p>
       <div class="reg-f">${(it.tags || []).map(g => `<a class="reg-tag" href="#${TAG_ROUTE[g] || ''}" data-route="${TAG_ROUTE[g] || ''}">${esc(L(TAG_NAME[g] || [g, g]))}</a>`).join('')}
-      ${it.source ? `<a class="reg-src" href="${esc(it.source[1])}" target="_blank" rel="noopener">${T('Source', 'Source')} : ${esc(it.source[0])} ↗</a>` : ''}</div></div></li>`;
+      ${it.source ? `<a class="reg-src" href="${esc(it.source[1])}" target="_blank" rel="noopener">${T('Source :', 'Source:')} ${esc(T(it.source[0], SRC_EN[it.source[0]] || it.source[0]))} ↗</a>` : ''}</div></div></li>`;
     const chips = ['', ...Object.keys(j.kinds)].map(k => `<button type="button" class="reg-chip${k === theme ? ' on' : ''}" data-th="${k}">${k ? `<i class="reg-k" style="background:${KC[k]}"></i>` : ''}${esc(k ? L(j.kinds[k]) : T('Tout', 'All'))} <span>${k ? j.items.filter(it => it.kind === k).length : j.items.length}</span></button>`).join('');
     host.innerHTML = `<div class="reg-news" id="reg-news"></div>
       <div class="reg-chips">${chips}</div>

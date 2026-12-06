@@ -55,7 +55,8 @@ JS_VIEW_KEY = r"""
   const pg = document.querySelector('main .page.active'); if (!pg) return location.hash;
   const sub = [...pg.querySelectorAll('[data-subdomain-panel]')].find(e => e.offsetParent);
   const act = [...pg.querySelectorAll('.pr-tabs-bar .tabs-nav .tab-btn.active, .pk-subviews .tab-btn.active, #go-tabs-nav .tab-btn.active, .pkd-tab.active')]
-    .filter(e => e.offsetParent !== null).map(e => (window.pkEN ? pkEN(e.textContent.trim()) : e.textContent.trim()));
+    // a hidden row of views still names the view on screen (beta, note 49: a page of the menu that is one view of a page)
+    .filter(e => e.offsetParent !== null || e.closest('.pk-views:not(.pk-subviews)')).map(e => (window.pkEN ? pkEN(e.textContent.trim()) : e.textContent.trim()));
   return pg.id + '/' + (sub ? sub.dataset.subdomainPanel : '') + '/' + act.join('>');
 }
 """

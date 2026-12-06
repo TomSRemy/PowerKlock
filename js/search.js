@@ -14,50 +14,63 @@
   const isBeta = () => document.documentElement.classList.contains('pk-beta');
   const RETIRED = { frsystem: 'system/generation' };
   const retired = page => isBeta() && Object.prototype.hasOwnProperty.call(RETIRED, page);
-  const FRL = () => !window.PKI18n || PKI18n.lang !== 'en';
+  const offMenu = page => retired(page) || (isBeta() && page === 'games');   // the games stay outside the beta's menu
+  // labels in both languages: the English the code is written in and the French shown on screen
+  const fr = s => (window.PKI18n && PKI18n.tr ? PKI18n.tr(s) : s);
+  // a chart of the catalogue in French: its source part by part, its description when translated, else its page's name
+  const subFr = w => { const d = w.desc && fr(w.desc), pg = window.PKNav && w.page && PKNav.pageLabel(w.page);
+    return [(w.source || '').split(' · ').map(fr).join(' · '), d && (d !== w.desc || !window.PKI18n || PKI18n.lang === 'en') ? d : pg ? fr(pg) : ''].filter(Boolean).join(' · '); };
   // the words people type for a page whose menu name says it differently (owner, note 29: « bilan carbone » found nothing)
   const SYN = {
     'tools/carbon': 'bilan carbone empreinte carbone empreinte scope 2 scope2 ges gaz a effet de serre emissions facteur d emission csrd esrs bilan ges carbon footprint ghg emissions footprint',
     'system/carbon': 'intensite carbone co2 gco2 g/kwh heures vertes contenu carbone emissions du reseau carbon intensity green hours grid emissions',
   };
+  const routeOfA = a => (a.dataset.route || (a.getAttribute('href') || '').replace(/^#/, '')).split('?')[0];
   function build() {
     const out = [];
-    if (window.PKNav) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, syn: SYN[e.route] || '', go: () => PKNav.go(e.route) }));
-    document.querySelectorAll('#sidebar .sidebar-item[onclick*="showPage"], #sidebar .sidebar-subitem[data-page]').forEach(el => {
+    // beta: the pages as its menu lists them (js/beta-shell.js), same names, same links (a link to a tab included)
+    const menu = isBeta() ? document.querySelectorAll('.pkb-pane .pkb-sec') : [];
+    menu.forEach(sec => {
+      const secName = ((sec.querySelector('.pkb-sec-t') || {}).textContent || '').trim();
+      sec.querySelectorAll('a.pkb-item').forEach(a => out.push({ kind: 'Page', label: a.textContent.trim(), sub: secName, syn: SYN[routeOfA(a)] || '', go: () => a.click() }));
+    });
+    if (window.PKNav && !menu.length) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, syn: SYN[e.route] || '', go: () => PKNav.go(e.route) }));
+    // a page's menu name (beta: a page outside its menu is left out)
+    const pageName = (page, el) => (window.PKNav && PKNav.pageLabel(page, el)) || (isBeta() ? null : page);
+    if (!menu.length) document.querySelectorAll('#sidebar .sidebar-item[onclick*="showPage"], #sidebar .sidebar-subitem[data-page]').forEach(el => {
       const m = el.getAttribute('onclick').match(/showPage\('([^']+)'\)/); if (!m || retired(m[1])) return;
       const sec = el.closest('.sidebar-section');
       const group = sec ? (sec.querySelector('.sidebar-section-label') || {}).textContent : '';
       out.push({ kind: 'Page', label: el.textContent.trim(), sub: (group || '').trim(), go: () => window.showPage(m[1]) });
     });
-    document.querySelectorAll('.sidebar-subitem[onclick*="prSelectSubdomain"]').forEach(el => {
+    if (!menu.length) document.querySelectorAll('.sidebar-subitem[onclick*="prSelectSubdomain"]').forEach(el => {
       const m = el.getAttribute('onclick').match(/prSelectSubdomain\('([^']+)'\)/); if (!m) return;
       out.push({ kind: 'Page', label: 'Prices › ' + el.textContent.trim(), sub: 'Power', go: () => { window.showPage('prices'); window.prSelectSubdomain(m[1]); } });
     });
     // sections of every page (tools included): open the page, the view tab holding the section, and scroll to it
     document.querySelectorAll('.page[id^="page-"] .hist-section-strong[id]').forEach(sec => {
       const t = sec.querySelector('.hist-section-title'); if (!t) return;
-      const page = sec.closest('.page').id.slice(5), meta = (t.querySelector('.pk-hs-meta') || {}).textContent || ''; if (retired(page)) return;
+      const page = sec.closest('.page').id.slice(5), meta = (t.querySelector('.pk-hs-meta') || {}).textContent || ''; if (offMenu(page)) return;
       const label = [...t.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim(); if (!label) return;
-      const navEl = document.getElementById('nav-' + page), pageName = (window.PKNav && PKNav.pageLabel(page)) || (navEl ? navEl.textContent.trim() : page);
-      out.push({ kind: 'Section', label: pageName + ' › ' + label, sub: meta.trim(), go: () => openSection(page, sec) });
+      const navEl = document.getElementById('nav-' + page), name = (window.PKNav && PKNav.pageLabel(page, sec)) || (isBeta() ? null : navEl ? navEl.textContent.trim() : page); if (!name) return;
+      out.push({ kind: 'Section', label: fr(name) + ' › ' + label, sub: meta.trim(), go: () => openSection(page, sec) });
     });
-    if (window.PKW) PKW.list().forEach(w => {
-      out.push({ kind: 'Chart', label: w.title, sub: [w.source, w.desc].filter(Boolean).join(' · '), w, go: () => openChart(w) });
+    if (window.PKW) PKW.list().forEach(w => { if (isBeta() && w.page === 'games') return;
+      out.push({ kind: 'Chart', label: w.title, sub: [w.source, w.desc].filter(Boolean).join(' · '), subFr: subFr(w), w, go: () => openChart(w) });
     });
     // every card on every page by the title it shows (French when the site is in French), so what you read is what you find
     const seen = new Set(out.map(o => norm(o.label)));
     document.querySelectorAll('.page[id^="page-"] .chart-container .table-title, .page[id^="page-"] .fuel-card .table-title').forEach(t => {
       const label = t.textContent.replace(/\s+/g, ' ').trim(); if (!label || label.length < 4 || seen.has(norm(label))) return; seen.add(norm(label));
-      const card = t.closest('.chart-container, .fuel-card'), page = t.closest('.page').id.slice(5); if (retired(page)) return;
-      const pageName = (window.PKNav && PKNav.pageLabel(page)) || page, sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || '';
-      out.push({ kind: 'Chart', label, sub: pageName + (sub ? ' · ' + sub.trim() : ''), go: () => openCard(page, card) });
+      const card = t.closest('.chart-container, .fuel-card'), page = t.closest('.page').id.slice(5); if (offMenu(page)) return;
+      const name = pageName(page, card), sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || ''; if (!name) return;
+      out.push({ kind: 'Chart', label, sub: fr(name) + (sub ? ' · ' + sub.trim() : ''), go: () => openCard(page, card) });
     });
-    // labels in both languages: the English the code is written in and the French shown on screen
-    const fr = s => (window.PKI18n && PKI18n.tr ? PKI18n.tr(s) : s);
-    out.forEach(o => { o.labelFr = fr(o.label); o.key = norm(o.label + ' ' + o.labelFr + ' ' + o.sub + ' ' + fr(o.sub) + ' ' + (o.syn || '')); o.lk = norm(o.label + ' ' + o.labelFr); });
-    // one result per title (a chart of the catalogue and its card on the page read the same)
+    out.forEach(o => { o.labelFr = fr(o.label); o.subFr = o.subFr || fr(o.sub); o.key = norm(o.label + ' ' + o.labelFr + ' ' + o.sub + ' ' + o.subFr + ' ' + (o.syn || '')); o.lk = norm(o.label + ' ' + o.labelFr); });
+    // one result per title (a chart of the catalogue and its card on the page read the same); the beta's pages of the same
+    // name in two sections (« Vue d’ensemble ») are told apart by their section
     const once = new Set();
-    return out.filter(o => { const k = o.kind[0] + norm(o.labelFr); if (once.has(k)) return false; once.add(k); return true; });
+    return out.filter(o => { const k = o.kind[0] + norm(o.labelFr) + (menu.length && o.kind === 'Page' ? '|' + norm(o.sub) : ''); if (once.has(k)) return false; once.add(k); return true; });
   }
 
   function openCard(page, card) {
@@ -132,7 +145,7 @@
     const bg = document.createElement('div');
     bg.id = 'pk-search';
     bg.innerHTML = `<div class="pk-s-box" role="dialog" aria-label="Search"><input type="search" placeholder="${window.PKI18n && PKI18n.lang !== 'en' ? 'Chercher une page ou un graphique… (ex. capture, nucléaire, appels d’offres, forward)' : 'Search a page or a chart…  (e.g. capture, nuclear, tenders, forward)'}" aria-label="Search">
-      <div class="pk-s-list" role="listbox"></div><div class="pk-s-foot">${FRL() ? '↑↓ pour se déplacer · Entrée pour ouvrir · Échap pour fermer' : '↑↓ to move · Enter to open · Esc to close'}</div></div>`;
+      <div class="pk-s-list" role="listbox"></div><div class="pk-s-foot">${window.PKI18n && PKI18n.lang !== 'en' ? '↑↓ pour choisir · Entrée pour ouvrir · Échap pour fermer' : '↑↓ to move · Enter to open · Esc to close'}</div></div>`;
     document.body.appendChild(bg);
     const input = bg.querySelector('input'), list = bg.querySelector('.pk-s-list');
     let res = [], sel = 0;
@@ -140,7 +153,7 @@
       const q = input.value.trim();
       res = q ? idx.map(o => [o, score(o, q)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]) : idx.filter(o => o.kind === 'Page').slice(0, 12);
       sel = Math.min(sel, Math.max(0, res.length - 1));
-      list.innerHTML = res.map((o, i) => `<div class="pk-s-row${i === sel ? ' on' : ''}" data-i="${i}" role="option"><span class="pk-s-k ${o.kind.toLowerCase()}">${FRL() ? ({ Page: 'Page', Section: 'Section', Chart: 'Graphique' }[o.kind] || o.kind) : o.kind}</span><span class="pk-s-l">${esc(o.labelFr || o.label)}</span><span class="pk-s-sub">${esc(o.sub)}</span></div>`).join('') || `<div class="pk-s-empty">${FRL() ? 'Aucun résultat' : 'No match'}</div>`;
+      list.innerHTML = res.map((o, i) => `<div class="pk-s-row${i === sel ? ' on' : ''}" data-i="${i}" role="option"><span class="pk-s-k ${o.kind.toLowerCase()}">${window.PKI18n && PKI18n.lang !== 'en' ? ({ Page: 'Page', Section: 'Section', Chart: 'Graphique' }[o.kind] || o.kind) : o.kind}</span><span class="pk-s-l">${esc(o.labelFr || o.label)}</span><span class="pk-s-sub">${esc(o.subFr || o.sub)}</span></div>`).join('') || '<div class="pk-s-empty">' + (window.PKI18n && PKI18n.lang !== 'en' ? 'Aucun résultat' : 'No match') + '</div>';
       list.querySelectorAll('.pk-s-row').forEach(r => r.addEventListener('click', () => go(+r.dataset.i)));
     };
     const go = i => { const o = res[i]; if (!o) return; close(); o.go(); };
@@ -176,7 +189,7 @@
   .pk-s-box{width:min(640px,100%);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
   .pk-s-box input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);font:15px 'Inter',sans-serif;padding:14px 16px;outline:none}
   .pk-s-list{max-height:52vh;overflow-y:auto;padding:6px}
-  .pk-s-row{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
+  .pk-s-row{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
   .pk-s-row.on,.pk-s-row:hover{background:var(--accent-dim)}
   .pk-s-k{grid-row:1/3;align-self:center;font:600 9.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);border:1px solid var(--border2);border-radius:4px;text-align:center;padding:2px 0}
   .pk-s-k.page{display:block;padding:2px 0;color:var(--accent);border-color:rgba(20,211,169,.4)}
