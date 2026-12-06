@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-06T17:40:58+00:00",
+ "updated": "2026-12-06T20:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "Securities.io",
+   "site": "securities.io",
+   "n": 2,
+   "first_seen": "2026-12-06"
+  },
   {
    "outlet": "24 Heures",
    "site": "24heures.ch",
@@ -14,6 +20,24 @@
    "first_seen": "2026-12-06"
   },
   {
+   "outlet": "Arab News",
+   "site": "arabnews.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Armees.com",
+   "site": "armees.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Bota Sot",
+   "site": "botasot.info",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
    "outlet": "Brief IA",
    "site": "briefia.fr",
    "n": 1,
@@ -22,6 +46,12 @@
   {
    "outlet": "FOREX.com",
    "site": "forex.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Fox News",
+   "site": "foxnews.com",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -58,12 +88,6 @@
   {
    "outlet": "Marie France, magazine féminin",
    "site": "mariefrance.fr",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Securities.io",
-   "site": "securities.io",
    "n": 1,
    "first_seen": "2026-12-06"
   },
