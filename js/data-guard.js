@@ -68,6 +68,9 @@
   }
   function check(ch) {
     if (!holes.length) return badge(ch, []);
+    // a chart of a source the data check does not watch (reserve prices: regelleistung.net) opts out with plugins.pkGuard: false,
+    // so a day-ahead hole is not reported on it because its title says « France »
+    if (ch.options && ch.options.plugins && ch.options.plugins.pkGuard === false) return badge(ch, []);
     const sp = span(ch); if (!sp) return badge(ch, []);
     const card = ch.canvas && ch.canvas.closest('.chart-container, .pkd-item, .fuel-card, .grid-stack-item');
     // the zone or market chosen for the chart: menus in the card, or in its section's controls

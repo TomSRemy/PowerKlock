@@ -1413,7 +1413,7 @@ const PAGE_LOADERS = {
   // below now also fires that first render.
   renewables: () => { loadRenewables(); if (window.PKCaptureFwd) setTimeout(PKCaptureFwd.render, 300); },
   nuclear:    () => { drawNuclear(); if (window.PKW) PKW.draw('nuc-monthly-years', 'nuc-monthly', {}).then(r => { const e = document.getElementById('nuc-monthly-sub'); if (e && r && r.sub) e.textContent = r.sub; }); },
-  imbalance:  () => drawImbalance(),
+  imbalance:  () => { drawImbalance(); if (window.PKReserves) PKReserves.refresh(); },   // Balancing: its Reserves view (js/reserves.js)
   analysis:   () => { if (typeof loadMarketAnalysis === 'function') loadMarketAnalysis(); },
   carbonintensity: () => { if (typeof initCarbon === 'function') initCarbon(); },
   // EU gas storage: the GIE AGSI+ view (js/gas-storage.js)

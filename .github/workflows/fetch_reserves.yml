@@ -3,7 +3,7 @@ name: Reserves (FCR, aFRR) and debt rate
 # What a battery is paid for holding reserve in France and the cost of money (scripts/fetch_reserves.py)
 # → data/history/reserves_fr.json, read by Markets › Batteries (Reserves view) and Tools › BOA pricer.
 #   · FCR: French settlement price of the common European auction (regelleistung.net daily results export)
-#   · aFRR: ENTSO-E Transparency, procured balancing capacity prices (A89), when France publishes them
+#   · aFRR: ENTSO-E Transparency, procured balancing capacity prices (A15, aFRR A51), when France publishes them
 #   · ECB data API: euro area AAA 10-year spot rate
 # The last 21 days are fetched again each time (late corrections); the FCR auction for D is held on D-1 morning.
 

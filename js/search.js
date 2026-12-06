@@ -23,6 +23,9 @@
   // the words people type for a page whose menu name says it differently (owner, note 29: « bilan carbone » found nothing)
   const SYN = {
     'tools/carbon': 'bilan carbone empreinte carbone empreinte scope 2 scope2 ges gaz a effet de serre emissions facteur d emission csrd esrs bilan ges carbon footprint ghg emissions footprint',
+    // Balancing: imbalance prices, reserve prices and activations (owner, 6 Dec. 2026)
+    'markets/spot/imbalance': 'equilibrage reserves reserve fcr afrr mfrr ecarts prix des ecarts desequilibre activations capacite d equilibrage regelleistung balancing reserves imbalance activation',
+    'markets/bess': 'batteries bess stockage reserves fcr afrr revenus batterie battery revenue',
     'system/carbon': 'intensite carbone co2 gco2 g/kwh heures vertes contenu carbone emissions du reseau carbon intensity green hours grid emissions',
   };
   const routeOfA = a => (a.dataset.route || (a.getAttribute('href') || '').replace(/^#/, '')).split('?')[0];
@@ -92,7 +95,7 @@
   // French words typed in the search find the English labels
   const FR = { negatif: 'negative', negatifs: 'negative', prix: 'price', eolien: 'wind', eolienne: 'wind', solaire: 'solar', nucleaire: 'nuclear', charbon: 'coal', gaz: 'gas',
     prevision: 'forecast', previsions: 'forecast', consommation: 'consumption', carbone: 'carbon', parc: 'park', production: 'output', capacite: 'capacity', echanges: 'flows',
-    stockage: 'storage', hydraulique: 'hydro', meteo: 'weather', garanties: 'guarantees', origine: 'origin', facture: 'bill', fourniture: 'supply', ecarts: 'imbalance',
+    stockage: 'storage', hydraulique: 'hydro', meteo: 'weather', garanties: 'guarantees', origine: 'origin', facture: 'bill', fourniture: 'supply', ecarts: 'imbalance', equilibrage: 'balancing', reserve: 'reserves',
     desequilibre: 'imbalance', interconnexion: 'flows', marche: 'market', actualites: 'news', alerte: 'alert', alertes: 'alerts', cannibalisation: 'cannibalisation',
     complement: 'complément', remuneration: 'complément', agregation: 'aggregation', taux: 'rate', cout: 'cost', couts: 'cost', fixe: 'fixed', regions: 'regions', region: 'region',
     ao: 'tender', aos: 'tender', appel: 'tender', appels: 'tender', offre: 'tender', offres: 'tender', cre: 'cre', spot: 'spot', terme: 'forward', jour: 'day', nucleaire: 'nuclear', indispo: 'unavailability', indisponibilites: 'unavailability', reservoirs: 'reservoirs', stocks: 'storage', go: 'go', ppa: 'ppa', m0: 'm0', capture: 'capture', convertisseur: 'converter', comparateur: 'comparator', rejouer: 'replay' };
