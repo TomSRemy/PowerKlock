@@ -1,21 +1,9 @@
 {
- "updated": "2026-12-06T02:41:00+00:00",
+ "updated": "2026-12-06T04:51:53+00:00",
  "outlets": [
   {
    "outlet": "business-times.fr",
    "site": "business-times.fr",
-   "n": 2,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Gulf Times",
-   "site": "gulf-times.com",
-   "n": 2,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Le1.ma",
-   "site": "le1.ma",
    "n": 2,
    "first_seen": "2026-12-05"
   },
@@ -56,16 +44,28 @@
    "first_seen": "2026-12-05"
   },
   {
+   "outlet": "FOREX.com",
+   "site": "forex.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Gulf Times",
+   "site": "gulf-times.com",
+   "n": 1,
+   "first_seen": "2026-12-05"
+  },
+  {
    "outlet": "Génération NT",
    "site": "generation-nt.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "i24NEWS",
-   "site": "i24news.tv",
+   "outlet": "Jordan News",
+   "site": "jordannews.jo",
    "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
    "outlet": "Le Bien Public",
@@ -110,6 +110,12 @@
    "first_seen": "2026-12-05"
   },
   {
+   "outlet": "SteelRadar",
+   "site": "steelradar.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
    "outlet": "The Times of Israel",
    "site": "timesofisrael.com",
    "n": 1,
@@ -134,10 +140,10 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "وكالة سبأ",
-   "site": "saba.ye",
+   "outlet": "Yakın Doğu Haber",
+   "site": "ydh.com.tr",
    "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   }
  ]
 }
