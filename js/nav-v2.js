@@ -419,6 +419,10 @@
   function go(route, push) {
     if (MOVED[route]) route = MOVED[route];   // write() puts the new address in place of the old (or after the page left, on a click)
     const t = R[route]; if (!t) return false;
+    // a page whose code loads on first opening (js/pk-lazy.js): its code first, then the whole navigation, unless
+    // another navigation came meanwhile
+    const lz = window.PKLazy, n = lz ? lz.nav() : 0;
+    if (lz && t.page && lz.missing(t.page)) { lz.load(t.page).then(() => { if (lz.still(n)) go(route, push); }); return true; }
     silent = true;
     try {
       if (t.dash) {
@@ -505,6 +509,8 @@
   // the page of the address is painted as soon as its HTML is parsed, before the scripts below it
   if (earlyPage && earlyPage !== 'prices') { hide.textContent = '#page-prices.active{display:none!important} #page-' + earlyPage + '{display:block!important}'; document.head.appendChild(hide); }
   document.addEventListener('DOMContentLoaded', () => {
+    // the page of the address loads its code now if it waits for it (js/pk-lazy.js), not after the window's load
+    if (earlyPage && window.PKLazy && PKLazy.missing(earlyPage)) PKLazy.load(earlyPage);
     if (earlyPage && earlyPage !== 'prices') {
       document.querySelectorAll('.page.active').forEach(p => p.classList.remove('active'));
       const pg = document.getElementById('page-' + earlyPage); if (pg) pg.classList.add('active');

@@ -289,7 +289,7 @@
   ig.innerHTML = '<div class="pr-tabs-sticky"><div class="pr-tabs-bar"></div></div><section class="bl-blk pkb-ig" id="pkb-ig-spiral"></section>';
   main.appendChild(ig);
   let igDone = false;
-  const igMount = () => { if (igDone || !ig.classList.contains('active') || !window.PKSpiral) return; igDone = true; PKSpiral.mount(document.getElementById('pkb-ig-spiral'), {}); };
+  const igMount = () => { if (igDone || !ig.classList.contains('active')) return; if (!window.PKSpiral) { if (window.PKLazy) PKLazy.load('spiral').then(() => { if (window.PKSpiral) igMount(); }); return; } igDone = true; PKSpiral.mount(document.getElementById('pkb-ig-spiral'), {}); };
   new MutationObserver(igMount).observe(ig, { attributes: true, attributeFilter: ['class'] });
 
   // ── top bar: the search field ──

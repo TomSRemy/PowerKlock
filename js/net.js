@@ -17,7 +17,8 @@
   }
   // the same data file asked for by several modules (Today asked for commodities_series.json 4 times) is
   // downloaded once: requests for one file within a minute share the answer, each caller reading its own copy.
-  // Cache-busting parameters (?t=, ?v=) are ignored for this; a request with cache 'no-store' or 'reload' goes out.
+  // Cache-busting parameters (?t=, ?v=) and the way the address is written (data/, ./data/) are ignored for this; a
+  // request with cache 'no-store' or 'reload' goes out.
   // A delivery day that cannot be published yet is not asked for (it answered 404 on every page, several times a day):
   // data/history/daily/<D>.json is written after the day-ahead auction of D-1 (results from 12:45 in Paris), and
   // history/monthly/<YYYY-MM>.json and history/fr_hourly/<YYYY>.json with their first day. Before that the answer is
@@ -37,7 +38,9 @@
     const method = (init && init.method) || (input && input.method) || 'GET';
     if (url && (method === 'GET' || method === 'HEAD') && notYet(url)) return Promise.resolve(new Response('', { status: 404, statusText: 'Not published yet' }));
     if (!url || method !== 'GET' || (init && (init.cache === 'no-store' || init.cache === 'reload' || init.body)) || !(/(^|\/)data\/[^?]+\.(json|csv)(\?|$)/.test(url) || /opendatasoft\.com\/api\//.test(url))) return timed(input, init);
-    const key = /opendatasoft/.test(url) ? url : url.replace(/[?&](t|v|_)=[^&]*/g, '').replace(/\?$/, '');
+    // 'data/x.json' and './data/x.json' are one file (Today downloaded commodities_series.json twice, 0.8 MB)
+    let abs = url; try { abs = new URL(url, location.href).href; } catch (_) { /* keep the address as written */ }
+    const key = /opendatasoft/.test(url) ? url : abs.replace(/[?&](t|v|_)=[^&]*/g, '').replace(/\?$/, '');
     const hit = SHARE.get(key);
     if (hit && Date.now() - hit.at < TTL) return hit.p.then(r => r.clone());
     const p = timed(input, init).then(r => { if (r.status >= 500 || r.status === 401 || r.status === 403) SHARE.delete(key); return r; }, e => { SHARE.delete(key); throw e; });   // a 404 (file not published yet) is an answer too
