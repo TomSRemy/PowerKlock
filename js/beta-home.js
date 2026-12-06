@@ -94,8 +94,9 @@
     let ppaD = null; if (ppa && ppa.days) { const ks = Object.keys(ppa.days).sort(); ppaD = { d: ks[ks.length - 1], v: ppa.days[ks[ks.length - 1]] }; }
     const m0m = m0 && m0.months ? (m0.months.filter(x => x.complete).slice(-1)[0] || m0.months.slice(-1)[0]) : null;
     const goRows = goCsv.trim().split('\n').map(l => l.split(',')); const goH = goRows.shift() || [];
-    const gi = n => goH.indexOf(n); const lastD = goRows.length ? goRows[goRows.length - 1][gi('parsed_date')] : '';
-    const goMid = yr => { const r = goRows.find(x => x[gi('parsed_date')] === lastD && x[gi('product')] === 'GO AIB Renewable' && x[gi('year')] === yr); return r ? (+r[gi('bid')] + +r[gi('ask')]) / 2 : null; };
+    const gi = n => goH.indexOf(n); // the latest quote is the latest mail (its week), never parsed_date, which back-filled weeks share
+    const lastD = goRows.reduce((m, x) => (x[gi('mail_date')] > m ? x[gi('mail_date')] : m), '');
+    const goMid = yr => { const r = goRows.find(x => x[gi('mail_date')] === lastD && x[gi('product')] === 'GO AIB Renewable' && x[gi('year')] === yr); return r ? (+r[gi('bid')] + +r[gi('ask')]) / 2 : null; };
     const auc = goA && goA.auctions ? goA.auctions[goA.auctions.length - 1] : null;
     const aucP = t => { const x = auc && auc.by_technology.find(b => b.technology === t); return x ? x.price_eur_mwh : null; };
     const b2 = bess && bess.summary_ltm && bess.summary_ltm['2h'], b4 = bess && bess.summary_ltm && bess.summary_ltm['4h'];

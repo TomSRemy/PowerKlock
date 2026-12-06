@@ -44,7 +44,7 @@ window.pkLandingStart = function () {
     note0: ['Données publiques recoupées, méthode publiée · accès gratuit sur validation', 'Public data, cross-checked, method published · free access on approval'], 'b-ppa': ['PPA benchmark · France', 'PPA benchmark · France'], 'u-ppas': ['€/MWh solaire', '€/MWh solar'], 'u-ppaw': ['€/MWh éolien', '€/MWh wind'],
     'k-news': ['Veille', 'Intelligence'], 'l-news': ['Presse, réglementation, articles de recherche, consultations et leurs dates limites, triés par sujet et par impact. Choisissez vos sujets : l\'essentiel arrive chaque matin dans votre boîte mail.', 'Press, regulation, research papers, consultations and their deadlines, sorted by topic and impact. Pick your subjects: what matters lands in your inbox every morning.'],
     nl: ['Votre veille de marché, chaque jour ouvré', 'Your market brief, every working day'], 'open-news': ['Ouvrir la veille', 'Open the news'], d30: ['30 j', '30 d'], signin: ['Se connecter', 'Sign in'],
-    h1: ['Tout le marché de l\'électricité, <em>au même endroit</em>.', 'The whole power market, <em>in one place</em>.'],
+    h1: ['Tout le marché de l\'électricité, <em>réuni ici</em>.', 'The whole power market, <em>in one place</em>.'],
     lead0: ['Les prix day-ahead et forward en Europe, ce qui les fait bouger et ce que valent vos actifs renouvelables. Chaque matin, en un coup d\'œil.', 'Day-ahead and forward prices across Europe, what drives them and what your renewable assets are worth. Every morning, at a glance.'],
     lo: ['Plus bas', 'Low'], hi: ['Plus haut', 'High'], pb: ['Pointe − base', 'Peak − base'], free: ['Gratuit, sur validation', 'Free, on approval'],
     k1: ['Prix · Europe', 'Prices · Europe'], g1u: ['zones de prix', 'bidding zones'], g1u2: ['au quart d\'heure', 'by quarter-hour'],
@@ -105,6 +105,10 @@ window.pkLandingStart = function () {
   // ── the site's palette and Chart.js defaults (js/pk-chart-system.js) ──
   const PAL = { grid: 'rgba(26,45,63,.5)', text2: '#B8C9D9', text3: '#7A93AB', ref: '#B8C9D9', base: '#E8EEF4', up: '#ED6965', down: '#14D3A9', now: '#FFFD82', neg: '#8B93FF',
     fuel: { nuclear: '#9B6BC4', hydro: '#5CB2F5', wind: '#14D3A9', solar: '#FBBF24', biomass: '#4E8A2C', fossil: '#ED6965', gas: '#F79A3E' }, zone: { FR: '#14D3A9' } };
+  // the beta's yellow, the default since 6 Dec. 2026 (landing.html?vert shows the former mint): the hero curve, France's line and the logo take the accent
+  const YEL = document.documentElement.classList.contains('y');
+  if (YEL) { PAL.now = '#B8C9D9'; PAL.zone.FR = '#FFFD82'; PAL.fuel.solar = '#F5A524'; const lg = document.getElementById('ld-logo'); if (lg) lg.src = 'assets/logo-header-beta.png'; }
+  const HC = YEL ? '255,253,130' : '20,211,169', HDOT = YEL ? '#fffee0' : '#d6fff4', HPEAK = YEL ? 'rgba(255,254,214,.95)' : 'rgba(190,255,238,.95)';
   const alpha = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
   const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
   const HAS = !!window.Chart;
@@ -378,14 +382,14 @@ function buildTiles() {
     const ch0 = charts['c-curve']; if (ch0 && ch0.$qf !== hqf && prog >= .6) { ch0.$qf = hqf; ch0.draw(); }
     const path = () => { hx.beginPath(); for (let q = 0; q <= n; q++) q ? hx.lineTo(X(q), yq(q)) : hx.moveTo(X(q), yq(q)); };
     path(); hx.lineTo(X(n), Hh); hx.lineTo(0, Hh); hx.closePath();
-    const f = hx.createLinearGradient(0, Hh * top, 0, Hh); f.addColorStop(0, 'rgba(20,211,169,.13)'); f.addColorStop(1, 'rgba(20,211,169,0)'); hx.fillStyle = f; hx.fill();
+    const f = hx.createLinearGradient(0, Hh * top, 0, Hh); f.addColorStop(0, `rgba(${HC},.13)`); f.addColorStop(1, `rgba(${HC},0)`); hx.fillStyle = f; hx.fill();
     const sx = hqf / 95, g = hx.createLinearGradient(0, 0, W, 0);
-    g.addColorStop(0, 'rgba(20,211,169,.22)'); g.addColorStop(clamp(sx - .1), 'rgba(20,211,169,.3)'); g.addColorStop(clamp(sx), 'rgba(190,255,238,.95)'); g.addColorStop(clamp(sx + .1), 'rgba(20,211,169,.3)'); g.addColorStop(1, 'rgba(20,211,169,.22)');
-    path(); hx.strokeStyle = g; hx.lineWidth = 2.5 * dpr; hx.lineJoin = 'round'; hx.shadowColor = 'rgba(20,211,169,.8)'; hx.shadowBlur = 22 * dpr; hx.stroke(); hx.shadowBlur = 0;
+    g.addColorStop(0, `rgba(${HC},.22)`); g.addColorStop(clamp(sx - .1), `rgba(${HC},.3)`); g.addColorStop(clamp(sx), HPEAK); g.addColorStop(clamp(sx + .1), `rgba(${HC},.3)`); g.addColorStop(1, `rgba(${HC},.22)`);
+    path(); hx.strokeStyle = g; hx.lineWidth = 2.5 * dpr; hx.lineJoin = 'round'; hx.shadowColor = `rgba(${HC},.8)`; hx.shadowBlur = 22 * dpr; hx.stroke(); hx.shadowBlur = 0;
     if (prog >= 1) { const x = X(hqf), y = Y(hAt(hqf)) + (reduce ? 0 : Math.sin(now / 1800 + hqf / 9) * 2.5 * dpr);
       hx.strokeStyle = 'rgba(255,255,255,.12)'; hx.lineWidth = 1 * dpr; hx.beginPath(); hx.moveTo(x, 0); hx.lineTo(x, Hh); hx.stroke();
-      hx.fillStyle = 'rgba(20,211,169,.18)'; hx.beginPath(); hx.arc(x, y, (12 + 6 * Math.sin(now / 260)) * dpr, 0, 7); hx.fill();
-      hx.fillStyle = '#d6fff4'; hx.beginPath(); hx.arc(x, y, 4 * dpr, 0, 7); hx.fill(); }
+      hx.fillStyle = `rgba(${HC},.18)`; hx.beginPath(); hx.arc(x, y, (12 + 6 * Math.sin(now / 260)) * dpr, 0, 7); hx.fill();
+      hx.fillStyle = HDOT; hx.beginPath(); hx.arc(x, y, 4 * dpr, 0, 7); hx.fill(); }
     if (!reduce) requestAnimationFrame(heroDraw);
   }
 
