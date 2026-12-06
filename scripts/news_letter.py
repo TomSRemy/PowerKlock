@@ -27,7 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from morning_mail import load as dload, spot   # noqa: E402
-from news_digest import PARIS, PROXY, energy, focus, same_story, sid, similar, top_posts   # noqa: E402
+from news_digest import COMMON, PARIS, PROXY, energy, focus, same_story, sid, similar, top_posts   # noqa: E402
 import news_charts   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,10 +46,20 @@ FARAWAY = re.compile(r"(?i)alg[ée]ri|p[ée]rou|\bperu\b|\bchil[ei]|br[ée]sil|b
                      r"arabie|saudi|texas|californi|congr[èe]s am[ée]ricain|\bcanad|mexi|cor[ée]e|korea|vietnam|indon[ée]si|philippin|[ée]gypt|kenya|nigeria")
 # a headline that teases instead of telling (« Ce chantier titanesque va… », « Cette future raffinerie… »)
 TEASER = re.compile(r"(?i)^(ce|cette|ces)\s+\w+(\s+\w+)?\s+(va|vont|pourrait|veut|sera)\b|^(ce|cette)\s+(future?|nouvel(le)?)\b|\bvoici\b|ce que l.on sait|vous ne devinerez")
+# a job advert (« Ingénieur Études … F/H ORANO », « Chef de projet nucléaire H/F … CDI », 26 Nov. 2026 edition): never a story,
+# whatever its score, in the profiles' stories and in « En bref »
+JOB_AD = re.compile(r"(?i)\b[HF]\s?/\s?[HF]\b|\((?:h/f|f/h|m/f|m/w/d|f/m/d)\)|\bCDI\b|\bCDD\b|offre d.emploi|\bnous recrutons\b|\bwe.re hiring\b|\bstage de fin d.[ée]tudes\b")
 MIN_SCORE = 3.0     # a story below this is off the reader's subjects (e.g. an offshore-wind contract for a lawyer)
 # « À retenir » must be a fact from the article: a generic line (« Impact sur les prix », « Intérêt pour les PPA ») is dropped
 GENERIC = re.compile(r"(?i)^\s*(l.|un |une |des |les |le |la )?(impacts?|int[ée]r[êe]ts?|enjeux?|opportunit[ée]s?|cons[ée]quences?|effets?|nouvel(le)?s?|"
                      r"analyser|[ée]tudier|pr[ée]voir|surveiller|suivre|[àa] suivre|anticiper|v[ée]rifier|attention|implications?|potentiel)\b")
+# « À retenir » is a fact, never an instruction to the reader (19 Nov. 2026 edition: « Suggérez à vos clients d’opter pour
+# des contrats à long terme », « Adaptez vos positions », « Surveillez les disponibilités nucléaires »): the owner wants
+# an analysis the reader draws their own conclusions from
+ADVICE = re.compile(r"(?i)^\s*(surveillez|suivez|adaptez|ajustez|sugg[ée]rez|informez|encouragez|orientez|explorez|[ée]valuez|v[ée]rifiez|anticipez|pr[ée]voyez|"
+                    r"privil[ée]giez|pensez|profitez|monitor|track|watch|adjust|consider|explore|encourage|advise)\b|\bvos (clients|positions|strat[ée]gies|contrats|n[ée]gociations)\b|"
+                    r"\byour (clients|positions|strateg(y|ies)|contracts)\b")
+HOLLOW_HEAD = re.compile(r"(?i)^\s*(nouvelles? (du jour|de l|des? |en )|actualit[ée]s?|l.actualit[ée]|le point|point sur|march[ée]s? de l.[ée]nergie\s*:|prix (de l.[ée]nergie|[ée]nerg[ée]tiques)\b)")
 EMPTY = re.compile(r"(?i)(aucune information|pas d.information|non (précisé|indiqué|disponible)|sans (détail|précision)s? supplémentaire)")
 
 SYSTEM = """Tu écris la newsletter du matin de PowerKlock pour ce lecteur : {reader}.
@@ -62,11 +72,18 @@ Réponds en JSON seulement :
 
 Un élément par sujet reçu, dans l'ordre reçu. N'invente rien : seulement ce que disent les titres et extraits, et ce qui en
 découle directement. Aucun chiffre absent des extraits. Ne cite pas de média.
+N'explique jamais un sigle ou une abréviation que l'extrait n'explique pas (« FC » dans un titre de financement n'est pas une
+pile à combustible) : reprends-le tel quel. Ne dis jamais qu'un prix monte ou baisse si le titre ou l'extrait ne le dit pas.
+Si l'extrait est vide, "what" reste vide : ne paraphrase pas le titre, ne devine pas la suite.
+"headline" nomme le fait le plus important des sujets reçus (qui fait quoi), jamais une formule (« Nouvelles du jour »,
+« Actualité de l'énergie », « Prix de l'énergie en hausse ») ni une liste de mots.
 "what" résume l'article : ce qui se passe, qui, où, combien, quand. Ne répète pas le titre, apporte ce qu'il ne dit pas.
+Tout en français dans les champs français (traduis l'extrait s'il est en anglais).
 "for_you" (« À retenir ») est LE fait concret qu'un professionnel retient de l'article : un chiffre, une décision, une date,
 un montant, un volume, qui fait quoi (« 56 MW pour Vattenfall en Allemagne, mise en service fin 2027 »). Jamais une
 formule générale (« impact sur les prix », « intérêt pour les PPA », « nouvelle opportunité », « à suivre », « analyser… »),
-jamais un conseil. S'il n'y a pas de fait concret dans l'extrait, laisse "for_you" vide."""
+jamais un conseil ni une consigne au lecteur (« surveillez », « adaptez vos positions », « suggérez à vos clients ») : le
+lecteur tire lui-même ses conclusions. S'il n'y a pas de fait concret dans l'extrait, laisse "for_you" vide."""
 
 
 def load(path, default=None):
@@ -82,6 +99,25 @@ def age_h(i, now):
         return (now - datetime.fromisoformat(i["date"])).total_seconds() / 3600
     except (KeyError, TypeError, ValueError):
         return None
+
+
+def already_told(title, past_title):
+    """a title that tells again a story of an earlier edition: close wording (character 4-5-grams, as « similar »), or three
+    distinctive words in common that are half of the shorter title. « similar » alone (two words in common, made to pair
+    two titles of the same morning) threw out a third of the fresh articles against ten days of titles: « Statkraft
+    acquires 225MW Clash Gour wind farm » for « Nala inaugurates 99MW Romanian wind farm », the S06-S10 amendment for
+    « 109 000 coupures de gaz » (« plus », « 000 »); 27 Nov. 2026: 44 of 124 articles left out, 4 with this rule"""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+    a, b = (title or "").lower(), (past_title or "").lower()
+    if not a.strip() or not b.strip():
+        return False
+    if a == b or cosine_similarity(TfidfVectorizer(analyzer="char_wb", ngram_range=(4, 5)).fit_transform([a, b]))[0, 1] >= 0.3:
+        return True
+    w = lambda t: {x for x in re.findall(r"[a-z0-9à-ÿ]+", t) if len(x) > 3 and not x.isdigit() and x not in COMMON}  # noqa: E731
+    wa, wb = w(a), w(b)
+    k = len(wa & wb)
+    return k >= 3 and k >= 0.5 * min(len(wa), len(wb))
 
 
 def kw_hits(i, prof):
@@ -118,7 +154,8 @@ def score(i, prof, now):
 
 
 def pick(items, prof, now, hours, n=3):
-    cands = [i for i in items if (age_h(i, now) or 1e9) <= hours and not {"official", "research"} & set(i.get("tags") or []) and energy(i)]   # texts and papers have their own sections
+    cands = [i for i in items if (age_h(i, now) or 1e9) <= hours and not {"official", "research"} & set(i.get("tags") or []) and energy(i)   # texts and papers have their own sections
+             and not JOB_AD.search(i.get("title", ""))]
     cands.sort(key=lambda i: -score(i, prof, now))
     out, seen_src = [], set()
     for i in cands:
@@ -257,7 +294,7 @@ def ask_context(items, model=None):
 def takeaway(t, title, what):
     """« À retenir »: a concrete fact of the article, or nothing (not a generic line, not the title or summary again)"""
     t = clip(t, 260)
-    if not t or EMPTY.search(t) or GENERIC.search(t) or len(t.split()) < 4 or adds_nothing(t, title + " " + (what or "")):
+    if not t or EMPTY.search(t) or GENERIC.search(t) or ADVICE.search(t) or len(t.split()) < 4 or adds_nothing(t, title + " " + (what or "")):
         return None
     return t
 
@@ -1473,7 +1510,8 @@ def main():
         digest["items"] = [x for x in digest["items"] if fresh(x)]   # an essential already given yesterday is not given again
     # the main articles: the highest impact of the last 24 hours (72 on Monday), one per outlet, one per event
     top, srcs = [], set()
-    for i in sorted([i for i in items if (age_h(i, now) or 1e9) <= (7 * 24 if weekly else 72 if monday else 24) and "official" not in (i.get("tags") or []) and energy(i)],
+    for i in sorted([i for i in items if (age_h(i, now) or 1e9) <= (7 * 24 if weekly else 72 if monday else 24) and "official" not in (i.get("tags") or []) and energy(i)
+                     and not JOB_AD.search(i.get("title", ""))],
                     key=lambda i: -((i.get("impact") or 0) + focus(i))):
         if i["source"] in srcs or any(similar(i["title"], o["title"]) for o in top):
             continue
@@ -1582,7 +1620,13 @@ def main():
             # and a neutral impact under each (the owner, 25 Nov. 2026); every profile gets them, each reader's order follows
             # their subjects (scripts/morning_mail.py › tailor)
             out = cl
-        edition["profiles"][pid] = {"hero_chart": hero, "name": prof["name"], "short": prof["short"], "order": prof["order"], "headline": clip(gen.get("headline"), 300) or None, "headline_en": clip(gen.get("headline_en"), 300) or None,
+            # the model's headline was written from the stories they replace (27 Nov. 2026: « Baisse des prix de l'énergie »
+            # above articles that said nothing of the kind, the spot at 299 €/MWh): no headline rather than another edition's
+            gen = dict(gen, headline=None, headline_en=None)
+        hl = clip(gen.get("headline"), 300) or None
+        if hl and (len(hl.split()) < 4 or HOLLOW_HEAD.search(hl)):
+            hl = None           # « Nouvelles du jour en énergie », « Actualité des contrats et du stockage »: says nothing
+        edition["profiles"][pid] = {"hero_chart": hero, "name": prof["name"], "short": prof["short"], "order": prof["order"], "headline": hl, "headline_en": (clip(gen.get("headline_en"), 300) or None) if hl else None,
                                     "stories": out, "ai": bool(by)}
         print(f"{pid}: {len(out)} stories, AI text for {len(by)}")
     edition["brief"] = edition["brief_en"] = None
