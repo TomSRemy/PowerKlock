@@ -373,7 +373,7 @@ if (window.PKW) PKW.register({
   params: [{ key: 'zone', label: 'Zone', inTitle: true, options: Object.keys(LOAD_NAMES).map(k => [k, LOAD_NAMES[k]]) }], defaults: { zone: 'FR' },
   async draw(cid, p) {
     const D = p.D || await _loadLatest(p.zone);
-    if (!D.actual) { noDataMsg(cid, `No load data stored for ${LOAD_NAMES[p.zone] || p.zone} on ${_renFmtDay(D.day)}`, 'Load history is kept from the daily fetch onwards (actual + day-ahead forecast).'); return null; }
+    if (!D.actual) { noDataMsg(cid, `No load data stored for ${LOAD_NAMES[p.zone] || p.zone} on ${_renFmtDay(D.day)}`, PK.fr() ? 'L’historique de consommation est conservé depuis la première collecte quotidienne (réalisé + prévision day-ahead).' : 'Load history is kept from the daily fetch onwards (actual + day-ahead forecast).'); return null; }
     _fuelRestoreCanvas(cid);
     const n = D.actual.length;
     const GW = a => a ? a.map(v => v == null ? null : v / 1000) : null;
@@ -415,7 +415,7 @@ async function loadLoad() {
   const fmtDay = _renFmtDay;
   const el_title = document.getElementById('load-chart-title');
   if (el_title) el_title.textContent = `${cname} — load (GW) · ${fmtDay(dayISO)}`;
-  document.getElementById('load-updated').textContent = actual ? src : 'No data for this day';
+  document.getElementById('load-updated').textContent = actual ? (PK.fr() ? src.replace('real-time', 'temps réel').replace('consolidated', 'consolidé').replace('live snapshot', 'relevé en direct').replace('daily history', 'historique quotidien') : src) : 'No data for this day';
 
   // First visit before today's data exists: show the latest available day
   // instead of an empty "Today".
@@ -461,13 +461,13 @@ async function loadLoad() {
   setKPI('load-kpi-peak-fc', iF >= 0 ? `${F[iF].toFixed(1)}<span class="kpi-unit">GW</span>` : '–');
   setKPI('load-kpi-peak-fc-sub', iF >= 0 ? `${vsLy(iL >= 0 ? pct(F[iF], L[iL]) : null)}<span>at ${labels[iF]}</span>` : '<span style="color:var(--tx3)">forecast not available</span>');
   setKPI('load-kpi-avg', `${avgA.toFixed(1)}<span class="kpi-unit">GW</span>`);
-  setKPI('load-kpi-avg-sub', vsLy(pct(avgA, lyAvg)) + '<span>' + (valid(A).length < n ? 'average so far' : 'daily average') + '</span>');
+  setKPI('load-kpi-avg-sub', vsLy(pct(avgA, lyAvg)) + '<span>' + (PK.fr() ? (valid(A).length < n ? 'moyenne à date' : 'moyenne du jour') : (valid(A).length < n ? 'average so far' : 'daily average')) + '</span>');
   setKPI('load-chart-src', src.split(' · ')[0]);
   // the figure stays white (kpi-tone); the change line carries the sign and the colour
   setKPI('load-kpi-dev', bias == null ? '–' : `${bias >= 0 ? '+' : ''}${bias.toFixed(1)}<span class="kpi-unit">%</span>`);
-  setKPI('load-kpi-dev-sub', bias == null ? '' : `<span>${sg(bias)} % vs forecast · </span>MAPE ${mape.toFixed(1)}%`);
+  setKPI('load-kpi-dev-sub', bias == null ? '' : `${sg(bias)} % ${PK.fr() ? 'vs prévision' : 'vs forecast'} · MAPE ${mape.toFixed(1)}%`);
   setKPI('load-kpi-yoy', yoy == null ? '–' : `${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}<span class="kpi-unit">%</span>`);
-  setKPI('load-kpi-yoy-sub', yoy == null ? `no data for ${fmtDay(lyISO)}` : `${sg(yoy)} % vs ${fmtDay(lyISO)} (same weekday)`);
+  setKPI('load-kpi-yoy-sub', yoy == null ? (PK.fr() ? `pas de données pour le ${fmtDay(lyISO)}` : `no data for ${fmtDay(lyISO)}`) : (PK.fr() ? `${sg(yoy)} % vs ${fmtDay(lyISO)} (même jour de la semaine)` : `${sg(yoy)} % vs ${fmtDay(lyISO)} (same weekday)`));
 
   // Hourly table (mean of the hour's slots), Paris time
   const hourAvg = (a, h) => { if (!a) return null; const v = a.slice(h * per, (h + 1) * per).filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };

@@ -15091,6 +15091,8 @@ function pkCloneCanvasChart(srcCanvas, dstCanvas) {
     Object.keys(cfg.options.scales).forEach(k => {
       const sc = cfg.options.scales[k];
       sc.ticks = Object.assign({}, sc.ticks, { font: Object.assign({}, sc.ticks?.font, { size: 13 }) });
+      // the bigger labels need room between them: with Chart.js' 3 px a date axis read « 17 Sep 2629 Sep 26 » (note 101)
+      if (k === 'x' || sc.axis === 'x') sc.ticks.autoSkipPadding = Math.max(sc.ticks.autoSkipPadding || 0, 14);
     });
     // an axis fixed only to line up with neighbouring charts (the three spot days) fits its own data when enlarged
     (src.$pkFitAlone || []).forEach(k => { if (cfg.options.scales[k]) { delete cfg.options.scales[k].min; delete cfg.options.scales[k].max; } });

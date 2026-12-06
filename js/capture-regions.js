@@ -78,6 +78,6 @@
   const page = () => draw('cn-reg', {}).then(() => draw('cn-reg-w', {}));
   if (window.PKW) PKW.register({ id: 'ren-capture-regions', title: 'France · capture rate by region', category: 'renewables', page: 'renewables', pageCanvas: 'cn-reg', source: 'RTE éCO2mix · ENTSO-E', size: { w: 6, h: 5 },
     desc: 'Solar or wind capture rate of each French region over a year or several (its output on the French day-ahead price ÷ baseload), ranked, with France.', draw });
-  document.addEventListener('pk-view', e => { if (e.detail && e.detail.key === 'renewables' && /annibalisation/i.test(e.detail.label)) setTimeout(page, 100); });
+  document.addEventListener('pk-view', e => { if (e.detail && e.detail.key === 'renewables' && /annibalisation|^Capture rates$/i.test(e.detail.label)) setTimeout(page, 100); });   // the beta names the view « Capture rates » (note 49)
   document.addEventListener('change', e => { if (e.target && e.target.id === 'cn-conv' && document.getElementById('cn-reg') && document.getElementById('cn-reg').offsetParent) page(); });
 })();

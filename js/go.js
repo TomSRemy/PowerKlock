@@ -597,13 +597,40 @@ function drawGoAuctionExtra() {
     _fuelKpi(T('Prix de réserve', 'Reserve price'), en(GO_AUCTIONS.reserve_eur_mwh, 2), '€/MWh', T('fixé par l’État', 'set by the State')) +
     _fuelKpi(T('Prochains résultats', 'Next results'), next ? fmtD(next) : '–', '', T('estimation : 3e mercredi du mois', 'estimate: third Wednesday of the month'));
   // regions of the latest auction
+  // EEX's labels: older files carry mis-encoded accents (UTF-8 read twice), and « Haut-de-France » for Hauts-de-France
+  const rName = s => { let t = String(s || ''); for (let k = 0; k < 3 && /Ã|Â/.test(t); k++) { try { t = decodeURIComponent(escape(t)); } catch (e) { break; } } return t === 'Haut-de-France' ? 'Hauts-de-France' : t; };
   const rg = (a.by_region || []).filter(r => r.allocated_mwh).sort((x, y) => y.allocated_mwh - x.allocated_mwh);
   if (document.getElementById('go-auct-reg') && rg.length) {
-    _fuelChart('go-auct-reg', { type: 'bar', data: { labels: rg.map(r => r.region), datasets: [
+    _fuelChart('go-auct-reg', { type: 'bar', data: { labels: rg.map(r => rName(r.region)), datasets: [
       { label: T('Volume attribué (GWh)', 'Volume allocated (GWh)'), data: rg.map(r => Math.round(r.allocated_mwh / 100) / 10), backgroundColor: 'rgba(127,200,248,.8)', borderRadius: 3 },
     ] }, options: _fuelOpts({ indexAxis: 'y', plugins: { legend: { display: false }, tooltip: { callbacks: { afterLabel: c => nf(rg[c.dataIndex].price_eur_mwh, 3) + ' €/MWh' } } },
       scales: { x: _fuelAxis('GWh', { beginAtZero: true }), y: { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false }, grid: { display: false } } } }) }, 'go-auction-regions');
-    const sub = document.getElementById('go-auct-reg-sub'); if (sub) sub.textContent = T('Production de ', 'Production of ') + fmtM(a.auction_month) + T(' · prix au survol', ' · price on hover');
+    const regp = document.getElementById('go-auct-regp');   // the beta's price chart next to it (js/beta-regions.js, note 187)
+    const sub = document.getElementById('go-auct-reg-sub'); if (sub) sub.textContent = T('Production de ', 'Production of ') + fmtM(a.auction_month) + (regp ? T(' · GWh attribués', ' · GWh allocated') : T(' · prix au survol', ' · price on hover'));
+    if (regp) {
+      // the same regions in the same order; the previous auction's price, the latest one, the move between them
+      // (green = fall, red = rise, the site's rule for a change in time) and the weighted average as a dotted line
+      const prev = new Map(((p && p.by_region) || []).map(r => [rName(r.region), r.price_eur_mwh]));
+      const now = rg.map(r => r.price_eur_mwh), before = rg.map(r => prev.has(rName(r.region)) ? prev.get(rName(r.region)) : null);
+      const fr3 = v => v == null ? '–' : (fr ? v.toFixed(3).replace('.', ',') : v.toFixed(3));
+      const vals = now.concat(before).filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max(.02, (hi - lo) * .12);
+      const GREY = C_TX3, WHITE = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#E8F1F8';
+      const pm = p ? fmtM(p.auction_month) : '', am = fmtM(a.auction_month);
+      _fuelChart('go-auct-regp', { type: 'bar', data: { labels: rg.map(r => rName(r.region)), datasets: [
+        { label: T('Variation', 'Change'), data: rg.map((r, i) => before[i] == null ? null : [before[i], now[i]]), backgroundColor: rg.map((r, i) => before[i] == null ? 'transparent' : now[i] < before[i] ? '#14D3A9' : now[i] > before[i] ? '#ED6965' : GREY), barThickness: 3, borderSkipped: false },
+        { type: 'line', label: pm, data: before, showLine: false, pointRadius: 4, pointHoverRadius: 5, pointBackgroundColor: GREY, pointBorderColor: GREY, borderColor: GREY, backgroundColor: GREY },
+        { type: 'line', label: am, data: now, showLine: false, pointRadius: 5, pointHoverRadius: 6, pointBackgroundColor: WHITE, pointBorderColor: 'rgba(10,14,19,.9)', pointBorderWidth: 1.2, borderColor: WHITE, backgroundColor: WHITE }] },
+        options: _fuelOpts({ indexAxis: 'y', plugins: { legend: _fuelOpts().plugins.legend,
+          annotation: pa != null ? { annotations: { avg: { type: 'line', scaleID: 'x', value: pa, borderColor: C_TX2, borderWidth: 1, borderDash: [4, 3] } } } : undefined,
+          tooltip: { callbacks: { label: c => {
+            const i = c.dataIndex;
+            if (c.datasetIndex === 0) return before[i] == null ? null : ' ' + (now[i] < before[i] ? '▼ ' : now[i] > before[i] ? '▲ ' : '= ') + (now[i] - before[i] >= 0 ? '+' : '−') + fr3(Math.abs(now[i] - before[i])) + T(' € vs ', ' € vs ') + pm;
+            return ' ' + c.dataset.label + ' : ' + fr3(c.raw) + ' €/MWh'; } } } },
+          scales: { x: _fuelAxis('€/MWh', { min: Math.floor((lo - pad) * 100) / 100, max: Math.ceil((hi + pad) * 100) / 100, ticks: { color: C_TX3, font: { size: 10 }, callback: v => fr ? (+v).toFixed(2).replace('.', ',') : (+v).toFixed(2) } }),
+            y: { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false }, grid: { display: false } } } }) }, 'go-auction-regions-price');
+      const ps = document.getElementById('go-auct-regp-sub');
+      if (ps) ps.textContent = '€/MWh · ' + (pm ? pm + ' → ' : '') + am + T(' · vert = baisse, rouge = hausse · pointillé : moyenne pondérée ', ' · green = fall, red = rise · dotted: weighted average ') + fr3(pa);
+    }
   }
   // calendar: results dates, newest first, with the expected next one
   const cal = document.getElementById('go-auct-cal');

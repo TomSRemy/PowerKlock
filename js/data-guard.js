@@ -28,8 +28,8 @@
       else if (i.dataset === 'activation') re = 'activation|mFRR|balancing';
       else if (i.dataset === 'gencheck') re = '(France|French|\\bFR\\b).*?(production|generation|output|nuclear|nucl[ée]aire|wind|[ée]olien|solar|solaire|hydro|\\bload\\b|consumption|consommation|gas)|(production|generation|output|nuclear|nucl[ée]aire|wind|[ée]olien|solar|solaire|hydro|\\bload\\b|consumption|consommation).*?(France|French|\\bFR\\b)';
       else if (i.dataset === 'mktcheck') re = /eurusd/.test(i.id) ? 'EUR/USD|EURUSD' : 'Brent|oil';
-      else if (i.dataset === 'pricecheck') { const z = (i.id.split(':')[1] || ''); re = ZN[z] || null; if (re) return { day, re: new RegExp(re), what: i.what.replace(/^\d{4}-\d{2}-\d{2}: /, '') + ' (prices being checked)', ds: i.dataset }; }
-      return re ? { day, re: new RegExp(re, i.dataset === 'prices' ? '' : 'i'), what: i.what, ds: i.dataset } : null;
+      else if (i.dataset === 'pricecheck') { const z = (i.id.split(':')[1] || ''); re = ZN[z] || null; if (re) return { day, re: new RegExp(re), what: i.what.replace(/^\d{4}-\d{2}-\d{2}: /, '') + ' (prices being checked)', whatFr: i.what_fr && i.what_fr.replace(/^[^:]*\d{4} : /, '') + ' (prix en cours de vérification)', ds: i.dataset }; }
+      return re ? { day, re: new RegExp(re, i.dataset === 'prices' ? '' : 'i'), what: i.what, whatFr: i.what_fr, ds: i.dataset } : null;
     }).filter(Boolean);
   }
   // the dates a chart covers, from its labels (2026-10-24, 2026-10, 24 Oct)
@@ -61,8 +61,9 @@
       if (title) title.insertAdjacentElement('afterend', b);
       else { if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.appendChild(b); } }
     const fr = !window.PKI18n || PKI18n.lang !== 'en', T = (f, e) => fr ? f : e;
-    const what = h => fr ? h.what.replace(/RTE éCO2mix incomplete/, 'RTE éCO2mix incomplet').replace(/\bnuclear\b/, 'nucléaire').replace(/\bwind\b/, 'éolien').replace(/\bsolar\b/, 'solaire').replace(/\bload\b/, 'consommation') : h.what;
-    b.textContent = T('⚠ données incomplètes · ', '⚠ incomplete data · ') + (list.length === 1 ? what(list[0]).replace(/^\d{4}-\d{2}-\d{2}: /, list[0].day ? list[0].day.slice(5) + ' · ' : '') : list.length + T(' trous sur la période', ' gaps in this period'));
+    // French: the job's own French line (data/data_gaps.json › what_fr), else the English one with its usual words translated
+    const what = h => fr && h.whatFr ? h.whatFr : fr ? h.what.replace(/: no day-ahead price for /, ' : pas de prix day-ahead pour ').replace(/: no day-ahead file$/, ' : pas de fichier day-ahead').replace(/RTE éCO2mix incomplete/, 'RTE éCO2mix incomplet').replace(/\bnuclear\b/, 'nucléaire').replace(/\bwind\b/, 'éolien').replace(/\bsolar\b/, 'solaire').replace(/\bload\b/, 'consommation') : h.what;
+    b.textContent = T('⚠ données incomplètes · ', '⚠ incomplete data · ') + (list.length === 1 ? what(list[0]).replace(/^\d{4}-\d{2}-\d{2} ?: /, list[0].day ? list[0].day.slice(5) + ' · ' : '').replace(/^(\d{1,2} \S+) \d{4} : /, '$1 · ') : list.length + T(' trous sur la période', ' gaps in this period'));
     b.title = T('Ce graphique couvre des données manquantes :\n', 'This chart covers data that is missing:\n') + list.slice(0, 12).map(h => '· ' + what(h)).join('\n') + (list.length > 12 ? '\n…' : '') + T('\nMoyennes et totaux sur la période biaisés tant que ce n’est pas comblé (vérifié toutes les 2 heures). Clic : état des données.', '\nAverages and totals over this period are biased until it is filled (checked every 2 hours). Click for Data status.');
   }
   function check(ch) {

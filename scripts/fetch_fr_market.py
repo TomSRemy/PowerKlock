@@ -32,6 +32,7 @@ COCKPIT_GUID = "169b4b92-d10a-41b1-b018-898c8b78ee06"
 OUT_SNAPSHOT = Path("data/fr_market.json")
 OUT_HIST_DIR = Path("data/history/fr_market")
 OUT_SERIES = Path("data/history/fr_market_series.json")
+OUT_CALCHAIN = Path("data/history/fr_market_calchain.json")
 FORWARD_TENORS = ["M+1", "M+2", "M+3", "Q+1", "Q+2", "Q+3", "S+1", "S+2", "Y+1", "Y+2", "Y+3"]
 
 
@@ -542,8 +543,21 @@ def daily_run():
 def rebuild_series_summary():
     """Collapse every data/history/fr_market/<date>.json into one array-oriented
     file the UI can fetch in a single request, instead of hundreds of per-day files."""
-    files = sorted(OUT_HIST_DIR.glob("*.json"))
-    dates = [f.stem for f in files]
+    files = {f.stem: f for f in OUT_HIST_DIR.glob("*.json")}
+    # Y+1/Y+2/Y+3 come from the Cal chain written just before in the same run (fr_market_calchain.json, "rolling"):
+    # its /Chart/Chart history has the day's close from the evening runs on, while the snapshot table ("D-1"
+    # column, the history files) only gets it the next morning. One source for Forwards › Comparaison and the Today
+    # page, at the earliest update (note 185, 5 Dec. 2026). Dates the chain does not cover keep the history files.
+    chain = json.loads(OUT_CALCHAIN.read_text()) if OUT_CALCHAIN.exists() else {}
+    cal_over = {}   # (country, "Y+k") -> {date: value}
+    for cc in COUNTRIES:
+        rolling = (chain.get(cc) or {}).get("rolling") or {}
+        for k in (1, 2, 3):
+            r = rolling.get(f"Cal+{k}") or {}
+            pts = {d: v for d, v in zip(r.get("dates") or [], r.get("values") or []) if v is not None}
+            if pts:
+                cal_over[(cc, f"Y+{k}")] = pts
+    dates = sorted(set(files) | {d for pts in cal_over.values() for d in pts})
 
     countries_series = {}
     for cc, cfg in COUNTRIES.items():
@@ -554,8 +568,8 @@ def rebuild_series_summary():
             "generationMix": {fuel: [] for fuel in cfg["genmix"]},
         }
 
-    for f in files:
-        day = json.loads(f.read_text())
+    for d in dates:
+        day = json.loads(files[d].read_text()) if d in files else {}
         day_countries = day.get("countries") or {}
         for cc, cfg in COUNTRIES.items():
             cdata = day_countries.get(cc) or {}
@@ -563,7 +577,8 @@ def rebuild_series_summary():
             cs["spot"].append(cdata.get("spot"))
             fwd = cdata.get("forwardCurve") or {}
             for t in FORWARD_TENORS:
-                cs["forwardCurve"][t].append(fwd.get(t))
+                over = cal_over.get((cc, t)) or {}
+                cs["forwardCurve"][t].append(over[d] if d in over else fwd.get(t))
             if cs["nuclearCapacity"] is not None:
                 nuc = cdata.get("nuclearCapacity") or {}
                 cs["nuclearCapacity"]["actual"].append(nuc.get("actualMW"))
@@ -585,7 +600,6 @@ def rebuild_series_summary():
     print(f"Wrote {OUT_SERIES} ({len(dates)} days)")
 
 
-OUT_CALCHAIN = Path("data/history/fr_market_calchain.json")
 CAL_YEAR_RE = re.compile(r"Cal\s*(\d{4})", re.IGNORECASE)
 
 
@@ -940,8 +954,10 @@ if __name__ == "__main__":
         backfill()
     else:
         daily_run()
-    rebuild_series_summary()
-    write_cal_chain()
+    try:
+        write_cal_chain()           # first: the series' Y+1…Y+3 are taken from it (note 185)
+    finally:
+        rebuild_series_summary()
     try:
         write_contracts()
     except Exception as e:   # never block the daily run

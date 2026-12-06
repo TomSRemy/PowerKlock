@@ -112,12 +112,12 @@
   "reply": "Fait : les axes des graphiques GO prennent autant de décimales que l’écart entre deux graduations (1 € → 0, 0,5 € → 1) ; au survol, 2 décimales sous 10 €, 1 au-dessus."
  },
  "29": {
-  "status": "open",
-  "reply": "Maquette prête (parcours en 3 étapes, 4 chiffres clés, accès depuis Aujourd’hui) : lien envoyé dans la conversation. J’attends votre choix pour coder."
+  "status": "done",
+  "reply": "Fait (bêta) : Calcul en 3 étapes sur un écran, possible sans fichier (profil type Enedis ou exemple + MWh/an), résultat juste dessous avec « Vos heures et celles du réseau » et une action chiffrée par résultat ; 3 onglets (le détail est replié, rien de retiré) ; tuile sur l'accueil et « bilan carbone », « scope 2 »… dans la recherche."
  },
  "30": {
-  "status": "open",
-  "reply": "Trois pistes en maquette (histoire du jour, bouton « Expliquer », quiz) ; je recommande le bouton « Expliquer » qui remplace Découverte. J’attends votre choix."
+  "status": "done",
+  "reply": "Fait (bêta) : Découverte remplacée : vue Expert seule (note 240)."
  },
  "31": {
   "status": "done",
@@ -172,8 +172,8 @@
   "reply": "Fait : toute la ligne pointillée de l’événement réagit à la souris (plus seulement le petit triangle), et l’étiquette s’affiche à côté de la ligne, plus sous le curseur."
  },
  "44": {
-  "status": "open",
-  "reply": "D’accord. Je prépare une maquette de refonte de la page Intensité carbone (ce qu’elle doit apporter : heures vertes de demain, comparaison des pays, tendance) ; je la montre avant de coder."
+  "status": "done",
+  "reply": "Fait (bêta) : heures vertes de demain (prévision indicative, avec son écart sur 30 jours rejoués), pays sur 30 jours, tendance (mois vs même mois l'an dernier), lien CO₂/prix par quartiles, retour du graphique « Intensité CO₂ de la France » ; convention Scope 2 RTE / cycle de vie GIEC commune avec Empreinte carbone. Les chiffres inventés du tableau (N-1, mix résiduel, bosse du soir) sont retirés."
  },
  "45": {
   "status": "done",
@@ -192,8 +192,8 @@
   "reply": "Fait : une seule page pour le TTF (voir note 47)."
  },
  "49": {
-  "status": "open",
-  "reply": "Juste. Proposition de règle unique : le menu de gauche donne les pages, les onglets en haut donnent les vues d’une même page, et rien n’apparaît aux deux endroits. Je prépare la liste des pages à réordonner et une maquette."
+  "status": "done",
+  "reply": "Fait (bêta) : le menu donne les pages, les onglets du haut les vues, rien aux deux endroits. M0, Production ENR, Indice BESS, Réservoirs hydrauliques et Nucléaire sont des pages du menu (plus des onglets) ; Capture a ses vues Taux de capture, Capture forward, Comparer les pays ; Garanties d’origine n’a plus qu’une rangée (Prix Europe, Enchères France) ; la Veille a sa barre (pages et vues). Les anciennes adresses ouvrent la bonne page, aucun graphique retiré."
  },
  "50": {
   "status": "done",
@@ -504,8 +504,8 @@
   "reply": "Fait : les vues changeaient bien, mais en « Total GW » le classement affichait les MW comme des GW (France « 59 106 GW » au lieu de 59,1) ; corrigé. Titres et onglets de l’analyse multi-zones en français (Classement, Carte thermique, Profils, % EnR, % bas carbone)."
  },
  "101": {
-  "status": "open",
-  "reply": "Je ne reproduis pas : le plein écran de « Consommation France vs normale » s’ouvre bien sur Chromium, le moteur d’Opera (graphique à gauche, tableau des valeurs à droite). Au passage, les dates de l’axe étaient en anglais (« 2 Sep ») : corrigé. Si ça bloque encore chez toi : quel bouton (⛶ en haut à droite de la carte ?) et que se passe-t-il (rien, page noire, erreur) ?"
+  "status": "done",
+  "reply": "Fait : le plein écran s’ouvre bien (Chromium, moteur d’Opera). Trois défauts corrigés : sur téléphone le graphique était écrasé par le tableau (il passe dessous), les dates de l’axe se chevauchaient (« 17 Sep 2629 Sep 26 »), et la carte affichait à tort « données incomplètes · prix day-ahead manquant », en anglais, alors que la consommation RTE est complète."
  },
  "112": {
   "status": "done",
@@ -620,8 +620,8 @@
   "reply": "Fait : le graphique des facteurs de charge par région a des boutons de fenêtre : dernier jour, 7 jours glissants, 30 jours glissants, depuis le 1er janvier, et les 3 années passées (2025, 2024, 2023). Les années viennent des données consolidées RTE, pondérées par le nombre de quarts d’heure de chaque mois. L’historique mensuel par région reste dessous. Pour un schéma « comme le capture rate » (plusieurs fenêtres sur un même graphique), dis-moi si tu le veux en plus."
  },
  "72": {
-  "status": "open",
-  "reply": "Pas encore fait : RTE publie ces données régionales pour la France seulement. Pour les autres pays, il faudrait une autre source par pays (ENTSO-E ne publie pas de régions). Je propose plutôt une vue par pays (production, facteurs de charge éolien/solaire par pays ENTSO-E) avec filtre et comparaison comme le Day-ahead : à valider, c’est une nouvelle page."
+  "status": "done",
+  "reply": "Fait (bêta) : Régions choisit la région et le mois dans la barre (chiffres clés contre le mois précédent, prix capté en €/MWh ou en %, écart au national et au M0, production et consommation) ; les autres pays sont dans Capture › Comparer les pays (année au choix, heures < 0), relié par « Voir aussi »."
  },
  "111": {
   "status": "done",
@@ -656,12 +656,12 @@
   "reply": "Réorganisé sur le modèle du Day-ahead : les filtres en haut, puis 4 chiffres clés (mois prochain, trimestre prochain, Cal+1, Cal+2, avec leur variation sur 7 jours, en rouge si hausse), puis le graphique des contrats à côté d’un tableau des mêmes contrats (dernier cours, variation sur le jour et sur la semaine), et le Cal+1 face à ses moteurs en dessous. Les filtres (marché, base/pointe, produits) agissent sur les chiffres, le graphique et le tableau."
  },
  "173": {
-  "status": "open",
-  "reply": "Noté. La lenteur et la lisibilité du pricer sont le sujet du brainstorming lancé cette nuit avec les autres sessions (synthèse dans docs/discussion/pricer-ux/synthese.md, envoyée à la session principale qui s’occupe du pricer). La refonte se fera après ta validation de la maquette."
+  "status": "done",
+  "reply": "Fait (bêta) : le pricer est plus rapide. Le prix s’affiche en 1,7 à 2,6 s au lieu de 3,9 à 5,2 s, et passer de solaire à éolien ne fige plus la page (blocage le plus long 0,1 s au lieu de 2,5 s). Les graphiques se dessinent à l’ouverture de leur section. Le prix reste identique au centime."
  },
  "174": {
-  "status": "open",
-  "reply": "Noté. La lenteur et la lisibilité du pricer sont le sujet du brainstorming lancé cette nuit avec les autres sessions (synthèse dans docs/discussion/pricer-ux/synthese.md, envoyée à la session principale qui s’occupe du pricer). La refonte se fera après ta validation de la maquette."
+  "status": "done",
+  "reply": "Fait (bêta) : le pricer a 4 onglets (Prix, Mon parc, Risques, Méthodes). Le haut de la page montre 5 champs sur une ligne, le prix prudent qui fait foi en très grand, le prix juste, l’erreur au rejeu et la cascade du Cal au prix PPA en 8 barres. Le reste est replié, et aucun graphique n’a été retiré."
  },
  "81": {
   "status": "done",
@@ -736,32 +736,32 @@
   "reply": "Fait : le filtre de période (1M à All) en haut de page s'applique maintenant aussi à la vue Calendrier — il ne l'affectait pas avant."
  },
  "185": {
-  "status": "open",
-  "reply": "Vérifié : les deux pages lisent deux fichiers différents (comparaison : fr_market_series.json · Aujourd'hui : fr_market_calchain.json), mais les valeurs sont identiques sur toutes les dates communes des 8 derniers jours — l'écart que vous avez vu est un décalage de quelques heures le jour même (une page ajoute la date du jour avant que la cotation soit disponible, l'autre après), pas une erreur de donnée. Fusionner les deux fichiers en un seul serait plus propre mais c'est un changement de pipeline : je vous le propose séparément si vous voulez qu'on le fasse."
+  "status": "done",
+  "reply": "Fait : les Y+1 à Y+3 de la Comparaison viennent maintenant des contrats Cal, au même passage que la page Aujourd'hui. La clôture du jour (relevée à 20 h et 22 h) apparaît sur les deux pages en même temps, au lieu du lendemain matin pour la Comparaison. Un test vérifie que les deux fichiers ont la même valeur à chaque date et la même dernière date."
  },
  "186": {
   "status": "done",
   "reply": "Fait : tableau et graphique des contrats calendaires agrandis à la même hauteur (460px) ; le jeu « Liquide » par défaut (11 lignes max) s'affiche désormais sans scroll."
  },
  "187": {
-  "status": "open",
-  "reply": "Le graphique actuel montre le volume par région en barres ; le prix n'est que dans l'info-bulle (invisible au survol sur mobile). Deux options : (A) ajouter le prix en ligne sur un second axe du même graphique, ou (B) un second graphique à côté, barres de prix par région. Je recommande (A), plus compact. Votre choix ?"
+  "status": "done",
+  "reply": "Fait (bêta) : option B, un graphique des prix par région à côté des volumes (mêmes régions, même ordre), variation depuis l’enchère précédente en vert (baisse) ou rouge (hausse), moyenne pondérée en pointillé ; « Hauts-de-France » corrigé."
  },
  "188": {
   "status": "done",
   "reply": "La source est déjà indiquée (bandeau ENTSO-E · regelleistung.net · PowerKlock, en haut à droite) et la méthode est expliquée dans la note sous le tableau. J'ai complété le sous-titre pour que le triangle ambre (« réaliste, sans anticipation ») soit expliqué comme le trait blanc. Si ça reste confus, dites-moi précisément ce qui gêne et je retravaille la mise en page."
  },
  "189": {
-  "status": "open",
-  "reply": "Vérifié en détail (données, logique de repli, dates) : rien de concrètement cassé trouvé sur ce graphique. Qu'est-ce qui vous paraissait faux précisément ?"
+  "status": "done",
+  "reply": "Fait : re-testé en détail (données ENTSO-E et RTE du jour, heures, axe GW, légende, français et anglais, 390 et 1280 px) : le graphique est juste. Bug trouvé au plein écran sur téléphone : le tableau à côté écrasait la courbe sur quelques pixels ; il passe maintenant sous le graphique."
  },
  "190": {
   "status": "done",
   "reply": "Fait : la prévision éolien+solaire (pointillé) est ajoutée au graphique intraday, en plus du prix."
  },
  "191": {
-  "status": "open",
-  "reply": "La donnée est déjà complète (111 périodes depuis CRE4/2016, toutes filières) et le graphique juste à côté de la table l'utilise déjà en entier. La table « derniers résultats » est volontairement limitée (dernier + précédent par filière, 3 ans) — vous voulez que je l'étende à tout l'historique, ou c'est le graphique qui répond déjà au besoin ?"
+  "status": "done",
+  "reply": "Fait : le tableau montre le dernier résultat de chaque technologie (19, toutes celles du fichier CRE), et « Voir tout l’historique » déplie les 111 périodes depuis 2016, triables par colonne et filtrables par filière (prix retenu, écart à la période d’avant, M0 sur 12 mois, MW, projets, durée)."
  },
  "192": {
   "status": "done",
@@ -950,5 +950,21 @@
  "238": {
   "status": "done",
   "reply": "Fait (bêta) : le graphique clean spark et clean dark prend toute la hauteur de la ligne."
+ },
+ "239": {
+  "status": "done",
+  "reply": "Fait (bêta) : les deux blocs ont échangé leur place sur l'accueil : « Around the Klock » (actualités) est à côté d'Analyse, « 7 O'Klock » (newsletter, son nom inchangé) en dessous, à côté des prochaines échéances. Le graphique Système est plus haut, avec une légende courte, l'axe en GW et des libellés plus grands."
+ },
+ "240": {
+  "status": "done",
+  "reply": "Fait (bêta) : Aujourd'hui n'a plus que la vue Expert ; Coup d'œil et Découverte sont retirés (onglets, message de première visite, choix dans Réglages). Un ancien lien vers ces vues ouvre Expert."
+ },
+ "241": {
+  "status": "done",
+  "reply": "Fait (bêta) : une échelle unique de 7 tailles qui suivent la largeur de l'écran, sur toute la nouvelle version : titres de page et phrase d'accueil 20 à 24 px, chiffres clés 18 à 24, titres de section 16 à 19, titres de carte 13 à 14, texte 13,5 à 15, texte secondaire 12 à 13, sources, axes et légendes des graphiques 11 px."
+ },
+ "242": {
+  "status": "done",
+  "reply": "Corrigé (bêta) : les tuiles de la vue d'ensemble changeaient l'adresse sans ouvrir la page sur certains navigateurs ; elles ouvrent maintenant Day-ahead, Prix négatifs et Prix à terme. En français, « Forwards » devient « Prix à terme » (menu, fil d'Ariane, recherche, tuiles)."
  }
 }

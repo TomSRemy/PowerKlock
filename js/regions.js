@@ -113,7 +113,7 @@
       regions.sort((x, y) => tot(y) - tot(x));
       const val = (rg, fil) => { const r = rows.find(x => x.region === rg && x.filiere === fil); return r && r.kw ? +(r.kw / 1e6).toFixed(2) : 0; };
       _fuelChart(cid, { type: 'bar', data: { labels: regions.map(r => SHORT[r] || r), datasets: FIL.map(([fr, en, col]) => ({
-        label: en, data: regions.map(rg => val(rg, fr)), backgroundColor: rgba(col, .8), borderWidth: 0, stack: 'c' })) },
+        label: PK.fr() ? fr.replace(/^Eolien$/, 'Éolien') : en, data: regions.map(rg => val(rg, fr)), backgroundColor: rgba(col, .8), borderWidth: 0, stack: 'c' })) },
         options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { stacked: true }), y: _fuelAxis('GW', { stacked: true, beginAtZero: true }) } }) }, 'regional-capacity');
       return { sub: 'registry of installations · ' + regions.length + ' regions' };
     },
