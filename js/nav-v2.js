@@ -101,8 +101,12 @@
   if (beta) R.sitemap = { page: 'sitemap' };   // the page is added by js/beta-shell.js
   if (beta) R.infographics = { page: 'infographics' };   // the page is added by js/beta-shell.js
   if (beta) R.home = { page: 'pkhome' };   // the beta home, added by js/beta-home.js
+  // (owner, note 49) the beta's menu gives pages, never a tab: a view that had its own menu entry is a page of its own
+  // (the same HTML, its view only; js/beta-shell.js SPLIT), and Capture opens on its capture rates
+  if (beta) Object.assign(R, { 'renewables/production': { page: 'renewables', tab: 0, split: 1 }, 'renewables/capture': { page: 'renewables', tab: 1 },
+    'system/weather/hydro': { page: 'wxcities', tab: 2, split: 1 } });
   // the entry page of each section (js/beta-entry.js)
-  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' } });
+  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'renewables/ppa-ref': { page: 'pkb-ppaRef' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' } });
   // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
   const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 
@@ -316,6 +320,8 @@
   function detect() {
     if (document.getElementById('page-mydash') && document.getElementById('page-mydash').classList.contains('active')) return 'dashboards';
     const id = curPage(); if (!id) return null;
+    // the beta: a page of the menu that is a part of one HTML page (note 49) is the one owning the view on screen
+    const own = beta && window.PKBeta && PKBeta.routeOf && PKBeta.routeOf(id, current); if (own) return own;
     if (id === 'prices') { const s = curSub() || 'da'; return { da: 'markets/spot', overview: 'markets/spot/overview', negative: 'markets/spot/negative', 'negative-legacy': 'markets/spot/negative', spread: 'markets/spot/spread', forward: 'markets/forwards' }[s] || 'markets/spot'; }
     if (id === 'goprices') return curGo() === 'auctions' ? 'markets/go/auctions' : 'markets/go';
     if (id === 'renewables') return current === 'renewables/m0' ? 'renewables/m0' : 'renewables/capture';
@@ -371,7 +377,7 @@
     return bar ? [...bar.querySelectorAll('.tab-btn')] : [];
   }
   // pages reached by several addresses that are themselves tabs (GO › Auctions, Fuels › TTF, Renewables › M0) keep those
-  const TAB_PAGES = new Set(Object.values(R).filter(t => t.page && !t.sub && !t.dash).map(t => t.page).filter((p, i, a) => a.indexOf(p) !== i).concat(['goprices', 'euafwd']));
+  const TAB_PAGES = new Set(Object.values(R).filter(t => t.page && !t.sub && !t.dash && !t.split).map(t => t.page).filter((p, i, a) => a.indexOf(p) !== i).concat(['goprices', 'euafwd']));
   const viewOf = route => { if (!route || OWN_PARAMS.has(route) || !R[route] || R[route].tab != null || R[route].go || TAB_PAGES.has(R[route].page) || /^renewables\//.test(route)) return 0;
     const t = viewTabs(); const i = t.findIndex(b => b.classList.contains('active')); return i > 0 ? i : 0; };
   function write(route, push) {
@@ -405,6 +411,8 @@
   // addresses of the beta's former pages: France system became a dashboard (owner, 1 Dec. 2026), its address opens the
   // Power system overview and the address bar says so
   const MOVED = beta ? { 'system/france': 'system/overview' } : {};
+  // a view that became a page of its own (note 49): its former address with ?v= opens that page
+  const VMOVED = beta ? { 'system/weather': { 2: 'system/weather/hydro' } } : {};
   function go(route, push) {
     if (MOVED[route]) route = MOVED[route];   // write() puts the new address in place of the old (or after the page left, on a click)
     const t = R[route]; if (!t) return false;
@@ -437,7 +445,9 @@
 
   // an address may carry settings after the page (#tools/compare?s=…): kept for the page, which reads them once
   // a moved page's old address reads as its new one (the first paint, Back and Forward open the right page)
-  const routeOfHash = () => { const m = location.hash.match(/^#([a-z0-9/-]+)(?:\?([^#]*))?$/), k = m && (MOVED[m[1]] || m[1]); if (!m || !R[k]) return null; if (m[2]) { window.pkHashRoute = k; window.pkHashParams = Object.fromEntries(new URLSearchParams(m[2])); } else if (window.pkHashParams) delete window.pkHashParams.v; return k; };
+  const routeOfHash = () => { const m = location.hash.match(/^#([a-z0-9/-]+)(?:\?([^#]*))?$/); let k = m && (MOVED[m[1]] || m[1]); if (!m || !R[k]) return null;
+    const vm = m[2] && VMOVED[k] && VMOVED[k][new URLSearchParams(m[2]).get('v')]; if (vm) { k = vm; m[2] = ''; if (window.pkHashParams) delete window.pkHashParams.v; }
+    if (m[2]) { window.pkHashRoute = k; window.pkHashParams = Object.fromEntries(new URLSearchParams(m[2])); } else if (window.pkHashParams) delete window.pkHashParams.v; return k; };
   const foreignHash = () => /^#(board|solo)=|^#app(\/|$)|access_token=|error_description=/.test(location.hash);   // #app: the phone app (js/app.js) draws itself
 
   // a click on any menu or bar link
@@ -470,6 +480,16 @@
     }
     // an address typed by hand that is not a page (shared-dashboard and sign-in addresses left alone)
     if (/^#[a-z]/i.test(location.hash) && !foreignHash()) { notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.'); current = null; go('today', false); }
+  });
+
+  // a script that sets location.hash (a tile, the rail of the beta) relies on popstate, which not every browser fires on a
+  // change of the hash alone (note 242: Day-ahead, Negative prices and Forwards stayed on the overview): hashchange opens
+  // the page then, unless popstate already did
+  window.addEventListener('hashchange', () => {
+    if (foreignHash()) return;
+    const r = routeOfHash(); if (!r) return;
+    if ((current || '').split('?')[0] === r || detect() === r) return;
+    current = null; go(r, false);
   });
 
   // the page of the address is shown as soon as the page structure is there (DOMContentLoaded), not once
@@ -619,7 +639,9 @@
       return out;
     },
     go: r => go(r, true),
-    pageLabel: id => pageLabel[id] || null,   // menu name of a page (quick search)
+    // menu name of a page (quick search); a page of the beta's own menu (Référence PPA, the entry pages) by its entry there
+    pageLabel: id => pageLabel[id] || (() => { const r = Object.keys(R).find(k => R[k].page === id), N = window.PKNav;
+      const e = r && N && typeof N.entries === 'function' ? N.entries().find(x => x.route === r) : null; return e ? e.label : null; })(),
   };
 })();
 

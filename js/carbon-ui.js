@@ -5,7 +5,7 @@
 //   • board + drill row = structure EXACTE de renderPricesTableBody / togglePriceRow
 //   • graphe = Chart.js avec annotation{} + ZOOM_CFG (libs.js) + double-clic reset
 //             + bouton ↺, et nowLineAnnotation (palette.js) pour la ligne NOW
-//   • lignes "bon moment" = 2 annotations horizontales (moy période pondérée + N-1)
+//   • lignes "bon moment" = moyenne de la période pondérée + même jour un an avant (fichier réel, data/history/daily)
 //   • zones = filtre global _userZones ; période = carb-date-from/to (miroir gmh)
 // Réutilise carbon.js (productionIntensity / coverage / consumptionIntensity)
 // et carbon-ghg.js (résiduel).
@@ -34,15 +34,21 @@
   // flux transfrontaliers d'une zone : [{partner,imports,exports,net}]
   function flowsOf(zoneCode, crossborder) { return (crossborder && crossborder[zoneCode]) || []; }
 
-  // Résiduel illustratif (en attendant le branchement flux GO -> residualMixEndogenous).
-  // off=officiel AIB, est=estimation, mae=erreur back-test. À remplacer par les vraies valeurs.
-  const RESID = {
-    FR:{off:58,est:52,mae:4}, DE_LU:{off:380,est:468,mae:88}, ES:{off:300,est:265,mae:35},
-    BE:{off:300,est:280,mae:30}, GB:{off:380,est:355,mae:40}, IT_NORD:{off:420,est:395,mae:45},
-    CH:{off:null,est:null,mae:null}, NL:{off:null,est:null,mae:null}, AT:{off:null,est:null,mae:null},
-  };
-  // N-1 même période : à remplacer par la vraie moyenne période année précédente.
-  function prevYearAvg(periodAvg) { return periodAvg * 1.12; }
+  // Residual mix (GHG Protocol Scope 2 market-based): France only, the yearly figure EEX publishes each June as keeper of
+  // the French guarantee-of-origin registry (data/residual_mix.json, scripts/fetch_eex_residual_mix.py). Other zones have
+  // no automatic source here: « n/a ». (5 Dec. 2026: the figures written in the code, and an « estimation » with its error,
+  // were removed: nothing traced them.)
+  let _resid = null;
+  function residualFR() {
+    if (_resid) return _resid;
+    _resid = (typeof fetchJSON === 'function' ? fetchJSON('residual_mix.json') : fetch('data/residual_mix.json').then(r => r.ok ? r.json() : null))
+      .then(j => { const ys = Object.keys((j && j.years) || {}).filter(y => j.years[y].residual && j.years[y].residual.co2_g_kwh != null).sort(); const y = ys[ys.length - 1];
+        return y ? { year: y, g: j.years[y].residual.co2_g_kwh } : null; }).catch(() => null);
+    return _resid;
+  }
+  // the same calendar day one year earlier (ENTSO-E generation of data/history/daily), for the drill's « a year ago » line
+  function _yearAgo(iso) { const d = new Date(iso + 'T12:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() - 1); return d.toISOString().slice(0, 10); }
+  function _parisToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
 
   // ── état drill (miroir de _rowCharts / _openRow de prices) ───────
   const _carbCharts = {};
@@ -63,11 +69,6 @@
 
   function _slotAt(hours, h){ const m={}; for (const f in hours) m[f]=(hours[f]||[])[h]||0; return m; }
   function _slotTotal(hours, h, r){ if(!hours) return 1; let s=0; for(const f in hours) s+=(hours[f]||[])[h]||0; return s||1; }
-  function _importUplift(r, h){ // effet import simple (illustratif) ; remplacer par flow-tracing
-    const net = (r.flows||[]).reduce((s,f)=>s+(f.net||0),0); // net>0 = importateur
-    const evening = Math.exp(-Math.pow((h-19)/4,2));
-    return net>0 ? 6*evening : 4*evening;
-  }
   function _flowsMap(zonesData){ const m={}; zonesData.forEach(z=>m[z.code]=z.flows||[]); return m; }
 
   // ════════════════════════════════════════════════════════════════
@@ -140,17 +141,17 @@
     const inner = document.getElementById(`carb-detail-inner-${idx}`); if (!inner) return;
     const hours = r.hourlyMix || null;
     const N = hours ? ((Object.values(hours)[0] || []).length || 24) : 24;
-    const ciArr = [], piArr = [];
+    // hour by hour: the intensity of the zone's own generation (the flows are a daily snapshot: no hourly consumption
+    // intensity is drawn; the day's consumption intensity is the card above)
+    const piArr = [];
     for (let h=0; h<N; h++) {
       const slot = hours ? _slotAt(hours, h) : r.mixByCode;
-      const pi = productionIntensity(slot, true);
-      piArr.push(pi); ciArr.push(pi + _importUplift(r, h));
+      piArr.push(productionIntensity(slot, true));
     }
     let wn=0, wd=0;
-    for (let h=0; h<N; h++) { const w=_slotTotal(hours,h,r); wn+=ciArr[h]*w; wd+=w; }
-    const periodAvg = wd ? wn/wd : ciArr.reduce((a,b)=>a+b,0)/N;
-    const n1 = prevYearAvg(periodAvg);
-    const res = RESID[r.code] || { off:null, est:null, mae:null };
+    for (let h=0; h<N; h++) { const w=_slotTotal(hours,h,r); wn+=piArr[h]*w; wd+=w; }
+    const periodAvg = wd ? wn/wd : piArr.reduce((a,b)=>a+b,0)/N;
+    const res = { off:null };
     const flag = (window.FLAG_MAP && FLAG_MAP[r.code]) || '';
 
     inner.innerHTML = `
@@ -163,8 +164,7 @@
         ${_kpi('Prod. intensity', r.pi.toFixed(0)+' g', cColor(r.pi))}
         ${_kpi('Low-carbon', r.cov.lowCPct.toFixed(0)+' %', 'var(--up)')}
         ${_kpi('Renewables', r.cov.renPct.toFixed(0)+' %', 'var(--up)')}
-        ${_kpi('Residual est.', res.est!=null?res.est+' g':'n/a', 'var(--warn)')}
-        ${_kpi('Residual AIB', res.off!=null?res.off+' g':'n/a', 'var(--up)')}
+        <span id="carb-resid-kpi-${idx}">${_kpi('Residual mix', 'n/a', 'var(--tx2)')}</span>
       </div>
       <div style="position:relative;height:230px;margin-bottom:14px"><canvas id="carb-chart-${idx}"></canvas></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
@@ -177,29 +177,25 @@
     const labels = Array.from({length:N}, (_,h) => N>24
       ? String(Math.floor(h*24/N)).padStart(2,'0')+'h'
       : String(h).padStart(2,'0')+'h');
-    // annotations : moy période (seuil bon moment) + N-1 + NOW
+    // annotations : moy période (seuil bon moment) + NOW ; the same day a year earlier is added once its file is read
     const annotations = {
       moy:{ type:'line', yMin:periodAvg, yMax:periodAvg, borderColor:'#FFFD82', borderWidth:1.1, borderDash:[4,3],
         label:{ display:true, content:'moy '+periodAvg.toFixed(0), position:'end', color:'#0A1218',
           backgroundColor:'#FFFD82', font:{size:9,weight:'700',family:"'JetBrains Mono',monospace"}, padding:{top:1,bottom:1,left:4,right:4} } },
-      n1:{ type:'line', yMin:n1, yMax:n1, borderColor:'#7A93AB', borderWidth:1, borderDash:[2,3],
-        label:{ display:true, content:'N-1 '+n1.toFixed(0), position:'end', color:'#7A93AB',
-          font:{size:9,family:"'JetBrains Mono',monospace"} } },
     };
     if (typeof nowLineAnnotation === 'function') {
       const nl = nowLineAnnotation({ slots:N, labels, label:'NOW', mode:'single' });
       if (nl) annotations.now = nl;
     }
-    // the axis frames the day's own range (with the N-1 line), not 0: France sits between 40 and 60 g and read flat
+    // the axis frames the day's own range, not 0: France sits between 40 and 60 g and read flat
     // from 0 (note 73)
-    const _cv = ciArr.concat(piArr, [n1]).filter(v => v != null && isFinite(v));
+    const _cv = piArr.filter(v => v != null && isFinite(v));
     const _lo = _cv.length ? Math.min.apply(null, _cv) : 0, _hi = _cv.length ? Math.max.apply(null, _cv) : 100;
     const _pad = Math.max((_hi - _lo) * 0.25, 5);
     _carbCharts[idx] = new Chart(ctx, {
       type:'line',
       data:{ labels, datasets:[
-        { label:((!window.PKI18n || PKI18n.lang !== 'en') ? 'Intensité de la consommation' : 'Consumption intensity'), data:ciArr, borderColor:'#5FA8D3', backgroundColor:'rgba(95,168,211,.08)', borderWidth:2, pointRadius:0, fill:true, tension: 0 },
-        { label:((!window.PKI18n || PKI18n.lang !== 'en') ? 'Intensité de la production' : 'Production intensity'), data:piArr, borderColor:'#7A93AB', borderWidth:1.3, borderDash:[4,3], pointRadius:0, tension: 0 },
+        { label:((!window.PKI18n || PKI18n.lang !== 'en') ? 'Intensité de la production' : 'Production intensity'), data:piArr, borderColor:'#5FA8D3', backgroundColor:'rgba(95,168,211,.08)', borderWidth:2, pointRadius:0, fill:true, tension: 0 },
       ]},
       options:{
         responsive:true, maintainAspectRatio:false, animation:{duration:100},
@@ -219,6 +215,19 @@
       },
     });
     if (typeof addFullscreen === 'function') addFullscreen(`carb-chart-${idx}`);
+    // real figures read after drawing: the French residual mix (EEX) and the same day a year earlier (ENTSO-E)
+    if (r.code === 'FR') residualFR().then(x => { const el = document.getElementById(`carb-resid-kpi-${idx}`); if (el && x) el.innerHTML = _kpi((!window.PKI18n || PKI18n.lang !== 'en') ? 'Mix résiduel EEX ' + x.year : 'Residual mix EEX ' + x.year, Math.round(x.g) + ' g', 'var(--tx2)'); const rb = document.getElementById(`carb-resid-off-${idx}`); if (rb && x) rb.textContent = Math.round(x.g) + ' g (' + x.year + ')'; });
+    const day = (document.getElementById('carb-date-to') || {}).value || _parisToday();
+    if (typeof fetchHistoricalDaily === 'function') fetchHistoricalDaily(_yearAgo(day)).then(dj => {
+      const z = dj && dj.zones && dj.zones[r.code], mix = z && zoneCodeMix(z); const ch = _carbCharts[idx];
+      if (!ch || !mix || !Object.keys(mix).length) return;
+      const v = productionIntensity(mix, true); if (!(v > 0)) return;
+      const fr = !window.PKI18n || PKI18n.lang !== 'en';
+      ch.options.plugins.annotation.annotations.n1 = { type:'line', yMin:v, yMax:v, borderColor:'#7A93AB', borderWidth:1, borderDash:[2,3],
+        label:{ display:true, content:(fr ? 'il y a un an ' : 'a year ago ')+v.toFixed(0), position:'end', color:'#7A93AB', font:{size:9,family:"'JetBrains Mono',monospace"} } };
+      const sc = ch.options.scales.y; sc.min = Math.min(sc.min, Math.max(0, Math.floor((v - 5) / 5) * 5)); sc.max = Math.max(sc.max, Math.ceil((v + 5) / 5) * 5);
+      ch.update('none');
+    }).catch(() => {});
   }
 
   // ── petits builders (table norm respectée) ───────────────────────
@@ -261,12 +270,12 @@
       </tr></thead><tbody>${rows}</tbody></table>`;
   }
   function _residualBlock(r, res){
-    const delta = (res.off!=null && res.est!=null) ? (res.est-res.off) : null;
+    const fr = !window.PKI18n || PKI18n.lang !== 'en';
+    const idx = _carbRows.indexOf(r);
     return `<div style="background:var(--bg3);border:1px solid var(--bd2);border-radius:7px;padding:10px">
       <div style="font-size:10px;color:var(--cat-carbon,#5FA8D3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">Residual mix · GHG Scope 2 market-based</div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:var(--tx3)">Officiel AIB</span><span style="font-family:'JetBrains Mono',monospace;color:var(--tx2)">${res.off!=null?res.off+' g':'n/a'}</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:var(--tx3)">Estimation live</span><span style="font-family:'JetBrains Mono',monospace;color:var(--warn)">${res.est!=null?res.est+' g':'n/a'}</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:var(--tx3)">Gap (±MAE)</span><span style="font-family:'JetBrains Mono',monospace;color:var(--tx2)">${delta!=null?(delta>=0?'+':'')+delta+' g (±'+res.mae+')':'–'}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span style="color:var(--tx3)">${fr ? 'Publié (EEX, registre français des GO)' : 'Published (EEX, French GO registry)'}</span><span id="carb-resid-off-${idx}" style="font-family:'JetBrains Mono',monospace;color:var(--tx2)">n/a</span></div>
+      <div style="font-size:10px;color:var(--tx3);padding-top:4px">${r.code === 'FR' ? (fr ? 'Chiffre annuel publié chaque juin (data/residual_mix.json).' : 'Yearly figure published every June (data/residual_mix.json).') : (fr ? 'Pas de source automatique pour cette zone.' : 'No automatic source for this zone.')}</div>
     </div>`;
   }
 

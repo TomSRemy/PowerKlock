@@ -288,6 +288,18 @@
       .pk-fs-resizer:hover .pk-fs-resizer-grip,
       .pk-fs-resizer.pk-fs-dragging .pk-fs-resizer-grip { background: #14D3A9; }
 
+      /* phone: the table goes under the chart instead of beside it (side by side, the chart was squeezed to a
+         few pixels wide at 390 px, notes 101 and 189), and the header buttons wrap instead of running off screen */
+      @media (max-width: 700px) {
+        .pk-fs-header { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+        .pk-fs-actions { flex-wrap: wrap; }
+        .pk-fs-body { padding: 8px 10px 10px; }
+        .pk-fs-main { flex-direction: column; }
+        .pk-fs-left-col { flex: 1 1 60%; min-height: 240px; }
+        .pk-fs-resizer-v { display: none; }
+        .pk-fs-table-zone { width: auto !important; flex: 0 1 40%; margin-top: 8px; }
+      }
+
       /* Screenshot mode */
       .pk-fs-screenshot {
         position: absolute; inset: 0;
@@ -392,6 +404,8 @@
         const f = s.ticks.font || {};
         s.ticks.font = Object.assign({}, f, { size: Math.max((f.size || 11), 13) });
       });
+      // the bigger labels need room between them (same as pkCloneCanvasChart, js/libs.js)
+      if (scales.x && scales.x.ticks) scales.x.ticks.autoSkipPadding = Math.max(scales.x.ticks.autoSkipPadding || 0, 14);
       if (opts.plugins && opts.plugins.legend && opts.plugins.legend.labels) {
         const f = opts.plugins.legend.labels.font || {};
         opts.plugins.legend.labels.font = Object.assign({}, f, { size: Math.max((f.size || 11), 13) });
@@ -1067,6 +1081,7 @@ window.pkBuildChartSource = function(opts) {
           const sc = cfg.options.scales[k];
           sc.ticks = sc.ticks || {};
           sc.ticks.font = Object.assign({}, sc.ticks.font || {}, { size: 13 });
+          if (k === 'x') sc.ticks.autoSkipPadding = Math.max(sc.ticks.autoSkipPadding || 0, 14);
           if (sc.title) sc.title.font = Object.assign({}, sc.title.font || {}, { size: 13 });
         });
         cfg.options.plugins = cfg.options.plugins || {};

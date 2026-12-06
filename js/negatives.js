@@ -124,8 +124,8 @@
       var lf = lastNeg('FR').replace(/^none today · last /, '').replace(/^none today$/, '');
       if (!sec) { sec = document.createElement('div'); sec.id = 'neg-board-none'; sec.className = 'fuel-note'; sec.style.cssText = 'padding:12px 14px;margin:10px 0;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text2)'; el.after(sec); }
       sec.setAttribute('translate', 'no');
-      sec.innerHTML = (fr2 ? 'Aucun prix négatif aujourd’hui dans les ' + z.length + ' zones.' + (lf ? ' Dernier en France : ' + lf + '.' : '') + ' Ouvrez une zone dans le tableau pour ses graphiques ; l’historique multi-zones est plus bas.'
-        : 'No negative price today in the ' + z.length + ' zones.' + (lf ? ' Last in France: ' + lf + '.' : '') + ' Open a zone in the table for its charts; the cross-zone history is below.') +
+      sec.innerHTML = (fr2 ? 'Aucun prix négatif aujourd’hui dans les ' + z.length + ' zones.' + (lf ? ' Dernier en France : ' + lf + '.' : '')
+        : 'No negative price today in the ' + z.length + ' zones.' + (lf ? ' Last in France: ' + lf + '.' : '')) +
         ' <button type="button" class="pk-btn-ghost" id="neg-board-hist">' + (fr2 ? 'Voir l’historique ↓' : 'See the history ↓') + '</button>';
       sec.querySelector('#neg-board-hist').onclick = function () { var h = document.getElementById('hs-hist-neg') || document.getElementById('neg-s-cc'); if (h) { if (h.classList.contains('collapsed') && window.toggleStrongSection) toggleStrongSection(h.id); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
     } else if (sec) sec.remove();

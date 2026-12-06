@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-05T22:38Z",
+ "year": 2025,
+ "source": "Enedis, Coefficients des profils (open data, Licence Ouverte 2.0)",
+ "page": "https://opendata.enedis.fr/datasets/coefficients-des-profils",
+ "profiles": {
+  "RES1": {
+   "label_fr": "Logement (résidentiel, option base)",
+   "label_en": "Home (residential, base option)",
+   "coefficient": "coefficient_dynamique",
+   "n": 35040
+  },
+  "PRO1": {
+   "label_fr": "Commerce ou bureau ≤ 36 kVA (professionnel, base)",
+   "label_en": "Shop or office ≤ 36 kVA (professional, base)",
+   "coefficient": "coefficient_dynamique",
+   "n": 35040
+  }
+ }
+}

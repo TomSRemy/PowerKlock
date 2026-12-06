@@ -38,7 +38,10 @@
 
   let BASE = null;
   // historical days: capacity factors, hourly shapes, consumption, nuclear, prices
-  async function base(capGW) {
+  // one build for every caller (two pricings in a row share it)
+  let BASEP = null;
+  const base = capGW => BASE ? Promise.resolve(BASE) : BASEP || (BASEP = base0(capGW).then(b => { if (!b) BASEP = null; return b; }));
+  async function base0(capGW) {
     if (BASE) return BASE;
     const model = await getJ('history/fr_prod_model.json');
     if (!model) return null;
@@ -47,11 +50,11 @@
     const capAt = (tech, iso) => { const y = +iso.slice(0, 4), c = capGW[tech], a = c[y - 1] != null ? c[y - 1] : c[y], b = c[y] != null ? c[y] : c[y - 1]; if (a == null || b == null) return null;
       const doy = (Date.parse(iso) - Date.UTC(y, 0, 1)) / 864e5; return a + (b - a) * (doy + 0.5) / (y % 4 ? 365 : 366); };
     const days = [];
-    files.forEach((f, k) => { if (!f) return; Object.entries(f.days).forEach(([iso, v]) => {
+    for (let k = 0; k < files.length; k++) { const f = files[k]; if (!f) continue; await yieldNow(); Object.entries(f.days).forEach(([iso, v]) => {
       if (!['s', 'w', 'l', 'n', 'p'].every(x => Array.isArray(v[x]) && v[x].every(z => z != null))) return;
       const gs = capAt('solar', iso), gw = capAt('wind', iso); if (!gs || !gw) return;
       const ds = mean(v.s) / (gs * 1000), dw = mean(v.w) / (gw * 1000); if (!(ds > 0) || !(dw > 0)) return;
-      days.push({ iso, y: ys[k], m: +iso.slice(5, 7), t: dtype(iso), cfS: ds, cfW: dw, sAbs: v.s, wAbs: v.w, shS: v.s.map(x => x / (ds * gs * 1000)), shW: v.w.map(x => x / (dw * gw * 1000)), L: v.l, N: v.n, nav: Math.max(...v.n), P: v.p }); }); });
+      days.push({ iso, y: ys[k], m: +iso.slice(5, 7), t: dtype(iso), cfS: ds, cfW: dw, sAbs: v.s, wAbs: v.w, shS: v.s.map(x => x / (ds * gs * 1000)), shW: v.w.map(x => x / (dw * gw * 1000)), L: v.l, N: v.n, nav: Math.max(...v.n), P: v.p }); }); }
     // analog search: per month, days sorted by solar and by wind capacity factor
     const byM = {}; for (let m = 1; m <= 12; m++) { const md = days.filter(d => d.m === m); byM[m] = { s: md.slice().sort((a, b) => a.cfS - b.cfS), w: md.slice().sort((a, b) => a.cfW - b.cfW) }; }
     BASE = { model, days, byM, ys };
@@ -73,7 +76,16 @@
     pts.forEach(([g, b, r]) => { const f = lookup(T, g, b); if (f > 0.05) (res[g] = res[g] || []).push(r / f); });
     return { T, res };
   }
-  function lookup(T, g, b) { let k = 0; while (T[g + '|' + b] == null && k < 120) { b += b > 0 ? -1 : 1; k++; } return T[g + '|' + b] != null ? T[g + '|' + b] : 1; }
+  // the walk towards 0 is the same for every (group, bucket): remembered per table (it was 1/3 of the method's time)
+  const LK = new WeakMap();
+  function lookup(T, g, b) {
+    let memo = LK.get(T); if (!memo) LK.set(T, memo = new Map());
+    const key = g * 100000 + b, hit = memo.get(key); if (hit !== undefined) return hit;
+    const b0 = b; let k = 0; while (T[g + '|' + b] == null && k < 120) { b += b > 0 ? -1 : 1; k++; }
+    const v = T[g + '|' + b] != null ? T[g + '|' + b] : 1; memo.set(g * 100000 + b0, v); return v;
+  }
+  // hands the main thread back between slices of the simulation, so the page never freezes (the draws keep their order)
+  const yieldNow = () => new Promise(r => { if (typeof MessageChannel === 'undefined') { setTimeout(r, 0); return; } const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 
   // the asset as national + local deviation, from its own curve (days it shares with the national files):
   // asset day factor = 1 + β × (national day factor − 1) + ε, ε with its own spread and persistence
@@ -101,7 +113,8 @@
     const N = nSim || 120, R = rng(20261021);
     const complete = B.ys.filter(y => y !== 2022 && B.days.filter(d => d.y === y).length > 330);
     const recent = complete.slice(-2);
-    const PC = priceCurve(B, recent);
+    await yieldNow();
+    const pcKey = recent.join(','), PC = (B.pc || (B.pc = {}))[pcKey] || (B.pc[pcKey] = priceCurve(B, recent));   // depends on the years only
     const tech = st.tech === 'solar' ? 'S' : 'W', pos = st.conv !== 'all', baseAll = st.conv === 'curt';
     const demYears = tech === 'S' ? recent.slice(-1) : recent;   // demand days: the last complete year for solar, two for wind
     const recentDays = {}; B.days.filter(d => demYears.includes(d.y)).forEach(d => { const k = d.m + '|' + d.t; (recentDays[k] = recentDays[k] || []).push(d); });
@@ -116,18 +129,22 @@
     let week = null;
     // the forward level of a delivery year: its Cal, or the day-weighted mean of its months' levels when only some are delivered
     const calOf = (Y, Mo) => { if (!Mo || Mo.length === 12) return monthLevel(Y, 0); let a = 0, n = 0; Mo.forEach(m => { const d = new Date(Date.UTC(Y, m, 0)).getUTCDate(); a += monthLevel(Y, m) * d; n += d; }); return n ? a / n : monthLevel(Y, 0); };
-    o.tenor.forEach((Y, yi) => {
+    for (let yi = 0; yi < o.tenor.length; yi++) {
+      const Y = o.tenor[yi];
       const Mo = o.monthsOf ? o.monthsOf(Y) : null;   // a year delivered in part: its months only
       // the fleet day by day, from the previous year-end to the year-end (before: the year-end on every day, about half a
       // year's growth too much; solar 2027 42.3 GW against 39.4 on average)
       const capS1 = capPathFor('solar')(Y), capW1 = capPathFor('wind')(Y), capS0 = capPathFor('solar')(Y - 1), capW0 = capPathFor('wind')(Y - 1);
       const nDays = daysOf(Y).length, days = daysOf(Y).filter(d => !Mo || Mo.includes(+d.slice(5, 7)));
+      // the calendar of each day, worked out once per year instead of once per draw (same expressions)
+      const dM = days.map(iso => +iso.slice(5, 7)), dT = days.map(dtype), dFy = days.map(iso => ((Date.parse(iso) - Date.UTC(Y, 0, 1)) / 864e5 + 0.5) / nDays);
       const simsY = [];
       for (let n = 0; n < N; n++) {
+        if (n && !(n & 7)) await yieldNow();
         const P = new Float64Array(days.length * 24), V = new Float64Array(days.length * 24);
         days.forEach((iso, di) => {
-          const m = +iso.slice(5, 7), t = dtype(iso);
-          const fy = ((Date.parse(iso) - Date.UTC(Y, 0, 1)) / 864e5 + 0.5) / nDays, capS = capS0 + (capS1 - capS0) * fy, capW = capW0 + (capW1 - capW0) * fy;
+          const m = dM[di], t = dT[di];
+          const fy = dFy[di], capS = capS0 + (capS1 - capS0) * fy, capW = capW0 + (capW1 - capW0) * fy;
           const e1 = gauss(), e2 = gauss();
           zs = phiS * zs + Math.sqrt(1 - phiS * phiS) * e1;
           zw = phiW * zw + Math.sqrt(1 - phiW * phiW) * (rho * e1 + Math.sqrt(1 - rho * rho) * e2);
@@ -155,7 +172,7 @@
       const capRate = (V, P) => { let num = 0, den = 0, ps = 0, pn = 0; for (let k = 0; k < P.length; k++) { const paid = !pos || P[k] > 0; if (paid || baseAll) { ps += P[k]; pn++; } if (!paid) continue; num += V[k] * P[k]; den += V[k]; } return den && pn ? (num / den) / (ps / pn) : null; };
       simsY.forEach((s, n) => { out[yi].rate[n] = capRate(s.V, s.P); out[yi].rateD[n] = capRate(s.V, simsY[(n + 1) % N].P); let v = 0; for (let k = 0; k < s.V.length; k++) v += s.V[k]; out[yi].vol[n] = v; });
       sims.push(simsY);
-    });
+    }
     // model risk: one persistent deviation per trajectory, the size of the method's past errors (historical replay)
     const sm = sigModel || 0;
     if (sm > 0) for (let n = 0; n < N; n++) { const z = gauss() * sm; out.forEach(r => { r.rate[n] += z; }); }

@@ -294,7 +294,7 @@ _wxReg({
 async function renderHDD() {
   const cc = (document.getElementById('hdd-country') || {}).value || 'FR';
   const kp = document.getElementById('hdd-kpis');
-  if (!kp.innerHTML.trim()) kp.innerHTML = '<div class="fuel-note" style="grid-column:1/-1"><span class="spinner"></span> Loading weather history and 2016–2025 normals…</div>';
+  if (!kp.innerHTML.trim()) kp.innerHTML = '<div class="fuel-note" style="grid-column:1/-1"><span class="spinner"></span> ' + (PK.fr() ? 'Chargement de l’historique météo et des normales 2016–2025…' : 'Loading weather history and 2016–2025 normals…') + '</div>';
   const S = await _wxSeries(cc);
   if (!S) {
     const why = S === false ? 'Open-Meteo sent no data for these cities. Change country or reload to retry.' : 'Open-Meteo did not respond (rate limit or network). Change country or reload to retry.';

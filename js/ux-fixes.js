@@ -64,8 +64,57 @@
   // a view tab clicked: its tab list says which one is selected
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab-btn, [role="tablist"] > button')) setTimeout(() => { tabs(document); scrollers(document); }, 50); });
 
+  // ── long notes under charts (CLAUDE.md: one line, the rest folded): a note longer than two phone lines keeps its
+  //    first sentence(s) in sight, up to 60 characters, and the rest goes into a folded « Method and sources » block
+  //    (the site's details.pk-howto). Done after js/i18n.js has translated the note, so the French is matched whole;
+  //    a note drawn again by its module is folded again.
+  const NOTE = '.fuel-note, .pkf-note, .nh-note, .status-note, .sp-note, .boa-note, .cmp-note';
+  // the PPA pricer, the carbon page and the section overviews keep their own notes; messages and notes holding
+  // controls or blocks are left whole
+  const NOFOLD = '#page-ppapricer, #page-carbonintensity, [id^="page-pkb-"], #page-pkhome, .pp-clamp, .kpi-card, details, [data-pk-nofold], #neg-board-none';
+  const LEAD = /^[\s\S]{2,60}?[.!?](?=\s+[A-ZÀ-ÖØ-Þ«“"(])/;
+  function fold(n) {
+    if (!n.isConnected || n.querySelector(':scope > details.pk-meth') || n.closest(NOFOLD) || n.querySelector('button, input, select, textarea, canvas, table, ul, ol, div, p, .spinner')) return;
+    const fr = !!(window.PKI18n && PKI18n.lang !== 'en');
+    if (fr) { if (!PKI18n.ready) return; PKI18n.walk(n); }
+    const txt = n.textContent;
+    if (txt.replace(/\s+/g, ' ').trim().length <= 90) return;
+    // the lead: as many first sentences as fit in 60 characters, cut in a text node of the note itself
+    let cut = 0, m;
+    while ((m = LEAD.exec(txt.slice(cut))) && cut + m[0].length <= 60) cut += m[0].length;
+    let at = null;
+    if (cut) { let o = 0; for (const c of n.childNodes) { const l = c.textContent.length; if (o + l > cut) { if (c.nodeType === 3) at = c.splitText(cut - o); break; } o += l; if (o === cut) { at = c.nextSibling; break; } } }
+    if (cut && !at) return;   // the lead ends inside a link or a bold word: the note stays whole
+    const d = document.createElement('details'); d.className = 'pk-howto pk-meth';
+    const s = document.createElement('summary'); s.textContent = fr ? 'Méthode et sources' : 'Method and sources'; d.appendChild(s);
+    const b = document.createElement('div'); b.className = 'pk-meth-b'; d.appendChild(b);
+    for (let c = cut ? at : n.firstChild; c;) { const nx = c.nextSibling; b.appendChild(c); c = nx; }
+    if (b.firstChild && b.firstChild.nodeType === 3) b.firstChild.nodeValue = b.firstChild.nodeValue.replace(/^\s+/, '');
+    n.appendChild(d);
+  }
+  const todo = new Set(); let tm = 0;
+  const flushNotes = () => { tm = 0; const l = [...todo]; todo.clear(); l.forEach(n => { try { fold(n); } catch (_) {} }); };
+  const queue = n => { todo.add(n); if (!tm) tm = setTimeout(flushNotes, 120); };   // after js/i18n.js (next frame) has translated it
+  function watchNotes() {
+    document.querySelectorAll(NOTE).forEach(queue);
+    new MutationObserver(ms => { for (const mu of ms) {
+      const t = mu.target.nodeType === 1 ? mu.target : mu.target.parentElement, host = t && t.closest && t.closest(NOTE);
+      if (host) queue(host);
+      mu.addedNodes.forEach(a => { if (a.nodeType !== 1) return; if (a.matches(NOTE)) queue(a); else if (a.firstElementChild) a.querySelectorAll(NOTE).forEach(queue); });
+    } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchNotes); else watchNotes();
+  // French: the notes already on the page are folded once the dictionary has come
+  window.addEventListener('load', () => setTimeout(() => document.querySelectorAll(NOTE).forEach(queue), 1500));
+
   const css = document.createElement('style');
   css.textContent = `
+  /* a folded note: its lead and « Method and sources » on one line; open, the site's how-to box */
+  details.pk-meth:not([open]) { display: inline; border: 0; padding: 0; margin: 0 0 0 4px; background: none; }
+  details.pk-meth:not([open]) > summary { display: inline; font-weight: 500; color: var(--accent); }
+  details.pk-meth[open] { margin-top: 6px; }
+  details.pk-meth > summary::-webkit-details-marker { display: none; }
+  .pk-meth-b { white-space: normal; }
   /* one rule for a price change: up = red (dearer for the buyer), down = green; the arrow and the sign stay */
   .ticker .ticker-val.up, .ticker .ticker-chg.up { color: var(--down); }
   .ticker .ticker-val.down, .ticker .ticker-chg.down { color: var(--up); }
