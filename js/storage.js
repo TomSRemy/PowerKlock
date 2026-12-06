@@ -17,10 +17,10 @@ async function drawNuclear() {
   const chg = prev ? last[1] - prev[1] : null;
   document.getElementById('nuc-upd').textContent = 'Operator data · ' + _fuelDate(last[0]);
   document.getElementById('nuc-kpis').innerHTML =
-    _fuelKpi('Available', GW(last[1]), 'GW', chg == null ? '' : `<span style="color:${chg >= 0 ? 'var(--up)' : 'var(--down)'}">${chg >= 0 ? '▲' : '▼'} ${(Math.abs(chg) / 1000).toFixed(2)} GW</span> d/d`) +
+    _fuelKpi('Available', GW(last[1]), 'GW', chg == null ? '' : `<span style="color:${chg > 0 ? 'var(--down)' : 'var(--up)'}">${chg >= 0 ? '▲' : '▼'} ${(Math.abs(chg) / 1000).toFixed(2)} GW</span> d/d`) +
     _fuelKpi('Unavailable', GW(FR_NUC_INSTALLED_MW - last[1]), 'GW', `of ${GW(FR_NUC_INSTALLED_MW)} GW installed`, 'down') +
     _fuelKpi('Availability factor', (last[1] / FR_NUC_INSTALLED_MW * 100).toFixed(1), '%', _fuelDate(last[0])) +
-    _fuelKpi('vs last year', ly == null ? '–' : _fuelSigned((last[1] - ly) / 1000, 1), 'GW', ly == null ? '' : `same weekday ${_fuelDate(lyISO)}: ${GW(ly)} GW`, ly == null ? null : (last[1] >= ly ? 'up' : 'down')) +
+    _fuelKpi('vs last year', ly == null ? '–' : _fuelSigned((last[1] - ly) / 1000, 1), 'GW', ly == null ? '' : `same weekday ${_fuelDate(lyISO)}: ${GW(ly)} GW`, ly == null ? null : (last[1] > ly ? 'down' : 'up')) +
     _fuelKpi('YTD average', GW(ytdAvg), 'GW', (ytdAvg / FR_NUC_INSTALLED_MW * 100).toFixed(1) + '% availability') +
     _fuelKpi('Operator forecast', GW(fcLast && fcLast[1]), 'GW', fcLast ? 'as published ' + _fuelDate(fcLast[0]) : '');
 
@@ -141,23 +141,30 @@ _nucReg({
 });
 
 // ── IMBALANCE PRICES ──────────────────────────────────────────────────
-// Belgium: Elia open data (Opendatasoft, CORS-enabled, no key) —
-// ods162 = today near real time, ods134 = validated history; 15-min
-// single imbalance price and system imbalance (MW, negative = short).
-// Day-ahead reference: BE daily history files (ENTSO-E).
+// France: RTE settles a BRP's imbalance at two prices (owner, note 244: « il y en a deux, PRE+ et PRE- »):
+// PRE+ for a positive imbalance (more injected than taken: surplus, long) and PRE− for a negative one (deficit,
+// short). ENTSO-E publishes both for each quarter-hour (A85, categories A04 excess and A05 insufficient); the job
+// scripts/fetch_fr_imbalance_cost.py keeps them in data/history/fr_imbalance_price/YYYY-MM.json as long / short.
+// Belgium: Elia open data (Opendatasoft, CORS-enabled, no key) — ods162 = today near real time, ods134 = validated
+// history; Belgium has a single imbalance price (the same for a surplus and a deficit: the marginal activation price
+// in the direction the system is in, MIP when short and MDP when long, plus the alpha component), the system
+// imbalance (MW, negative = short) and the two marginal prices it is taken from.
+// Day-ahead reference: the zone's daily history files (ENTSO-E).
 const ELIA = 'https://opendata.elia.be/api/explore/v2.1/catalog/datasets/';
 const IMB = { day: null, cache: new Map() };
+const _imbT = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
+const _imbZone = () => { const s = document.getElementById('imb-zone'); return s && s.value === 'BE' ? 'BE' : 'FR'; };
 function imbShiftDay(n) {
   const t = pkTodayISO();
-  IMB.day = n === 0 ? t : _renAdd(IMB.day || t, n);
-  if (IMB.day > t) IMB.day = t;
+  IMB.day = n === 0 ? null : _renAdd(IMB.shown || IMB.day || t, n);
+  if (IMB.day && IMB.day > t) IMB.day = t;
   drawImbalance();
 }
 function _eliaRange(ds, fromUTC, toUTC) {
   const k = ds + fromUTC + toUTC;
   if (!IMB.cache.has(k)) {
     const where = `datetime>="${fromUTC}" and datetime<"${toUTC}"`;
-    const url = ELIA + ds + '/exports/json?select=datetime,imbalanceprice,systemimbalance&where=' + encodeURIComponent(where) + '&order_by=datetime';
+    const url = ELIA + ds + '/exports/json?select=datetime,imbalanceprice,systemimbalance,marginalincrementalprice,marginaldecrementalprice&where=' + encodeURIComponent(where) + '&order_by=datetime';
     IMB.cache.set(k, fetch(url).then(r => r.ok ? r.json() : null).catch(() => null));
   }
   return IMB.cache.get(k);
@@ -167,9 +174,19 @@ async function _imbDay(dateISO) {
   let rows = await _eliaRange('ods134', a, b);
   if (!rows || !rows.length) rows = await _eliaRange('ods162', a, b);
   if (!rows || !rows.length) return null;
-  const t0 = Date.parse(a + 'Z'), price = new Array(96).fill(null), sys = new Array(96).fill(null);
-  rows.forEach(r => { const i = Math.round((Date.parse(r.datetime) - t0) / 900e3); if (i >= 0 && i < 96) { price[i] = r.imbalanceprice; sys[i] = r.systemimbalance; } });
-  return { price, sys };
+  const t0 = Date.parse(a + 'Z'), nul = () => new Array(96).fill(null), price = nul(), sys = nul(), mip = nul(), mdp = nul();
+  rows.forEach(r => { const i = Math.round((Date.parse(r.datetime) - t0) / 900e3); if (i >= 0 && i < 96) { price[i] = r.imbalanceprice; sys[i] = r.systemimbalance; mip[i] = r.marginalincrementalprice ?? null; mdp[i] = r.marginaldecrementalprice ?? null; } });
+  return { price, sys, mip, mdp };
+}
+// France: the two prices of a Paris delivery day (96 quarter-hours each), or null
+const _imbFrFiles = new Map();
+function _imbFrMonth(m) {
+  if (!_imbFrFiles.has(m)) _imbFrFiles.set(m, fetchJSON('history/fr_imbalance_price/' + m + '.json').catch(() => null));
+  return _imbFrFiles.get(m);
+}
+async function _imbFrDay(dateISO) {
+  const j = await _imbFrMonth(dateISO.slice(0, 7)), v = j && j.days && j.days[dateISO];
+  return v && Array.isArray(v.long) && Array.isArray(v.short) ? { long: v.long, short: v.short } : null;
 }
 // Latest day Elia serves: today from its first published quarter-hour
 // (near-real-time set, today only), else the last validated day (the
@@ -180,6 +197,11 @@ async function _imbLatestDay() {
     if (im && im.price.some(v => v != null)) return d;
   }
   return pkTodayISO();
+}
+// France: ENTSO-E publishes the day once it is settled, so the latest day is usually yesterday
+async function _imbFrLatestDay() {
+  for (let k = 0; k < 10; k++) { const d = _renAdd(pkTodayISO(), -k); if (await _imbFrDay(d)) return d; }
+  return _renAdd(pkTodayISO(), -1);
 }
 async function _daDay(zone, dateISO) {
   const j = await _renDaily(dateISO);
@@ -210,10 +232,33 @@ function _imbHistory(day, n) {
   })());
   return _imbHist.get(key);
 }
+// France: the n days up to `day` included, both prices and the day-ahead of each day
+function _imbFrHistory(day, n) {
+  n = +n || 30;
+  const key = 'FR|' + day + '|' + n;
+  if (!_imbHist.has(key)) _imbHist.set(key, (async () => {
+    const all = []; for (let k = n - 1; k >= 0; k--) all.push(_renAdd(day, -k));
+    const got = await Promise.all(all.map(_imbFrDay));
+    const days = all.filter((d, k) => got[k]), byDay = {};
+    all.forEach((d, k) => { if (got[k]) byDay[d] = got[k]; });
+    const das = await Promise.all(days.map(d => _daDay('FR', d)));
+    return { days, byDay, das };
+  })());
+  return _imbHist.get(key);
+}
+const _imbMean = a => { const v = (a || []).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+// series names (French by default, English with the EN button)
+const IMB_L = {
+  short: () => _imbT('Prix des écarts négatifs (PRE−, déficit)', 'Short imbalance price (PRE−, deficit)'),
+  long: () => _imbT('Prix des écarts positifs (PRE+, surplus)', 'Long imbalance price (PRE+, surplus)'),
+  single: () => _imbT('Prix unique des déséquilibres (Elia)', 'Single imbalance price (Elia)'),
+  mip: () => _imbT('Prix marginal d’activation à la hausse (MIP)', 'Marginal upward activation price (MIP)'),
+  mdp: () => _imbT('Prix marginal d’activation à la baisse (MDP)', 'Marginal downward activation price (MDP)'),
+};
 
 _imbReg({
   id: 'imb-intraday', title: 'Belgium · imbalance price vs day-ahead', pageCanvas: 'imb-intraday', size: { w: 12, h: 5 },
-  desc: 'Quarter-hour imbalance price, day-ahead price and system imbalance (MW, negative = short).',
+  desc: 'Quarter-hour single imbalance price (the same for a surplus and a deficit), the marginal up and down activation prices it is taken from, day-ahead price and system imbalance (MW, negative = short).',
   async draw(cid, p) {
     const day = p.day || await _imbLatestDay();
     const [im, da] = p.im ? [p.im, p.da] : await Promise.all([_imbDay(day), _daDay('BE', day)]);
@@ -221,13 +266,33 @@ _imbReg({
     const lbl = makeTimeLabels(96);
     const a = nowLineAnnotation({ slots: 96, labels: lbl, chartDate: day });
     _fuelChart(cid, { type: 'bar', data: { labels: lbl, datasets: [
-      { type: 'line', label: 'Imbalance price', data: im.price, borderColor: '#ED6965', borderWidth: 1.6, pointRadius: 0, tension: 0, yAxisID: 'y', order: -2 },
+      { type: 'line', label: IMB_L.single(), data: im.price, borderColor: '#ED6965', borderWidth: 1.8, pointRadius: 0, tension: 0, yAxisID: 'y', order: -3 },
+      { type: 'line', label: IMB_L.mip(), data: im.mip || [], borderColor: 'rgba(237,105,101,.45)', borderWidth: 1, borderDash: [2, 3], pointRadius: 0, tension: 0, yAxisID: 'y', order: -2 },
+      { type: 'line', label: IMB_L.mdp(), data: im.mdp || [], borderColor: 'rgba(20,211,169,.55)', borderWidth: 1, borderDash: [2, 3], pointRadius: 0, tension: 0, yAxisID: 'y', order: -2 },
       { type: 'line', label: 'Day-ahead', data: da || [], borderColor: '#FFFFFF', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0, yAxisID: 'y', order: -1 },
-      { label: PK.fr() ? 'Déséquilibre du système (MW)' : 'System imbalance (MW)', data: im.sys, backgroundColor: im.sys.map(v => v == null ? 'transparent' : v < 0 ? 'rgba(237,105,101,.28)' : 'rgba(20,211,169,.28)'), yAxisID: 'y1', barPercentage: 1, categoryPercentage: 1 },
+      { label: 'System imbalance (MW)', data: im.sys, backgroundColor: im.sys.map(v => v == null ? 'transparent' : v < 0 ? 'rgba(237,105,101,.28)' : 'rgba(20,211,169,.28)'), yAxisID: 'y1', barPercentage: 1, categoryPercentage: 1 },
     ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 13, maxRotation: 0 } }),
       y: _fuelAxis('€/MWh', { position: 'left' }), y1: _fuelAxis('MW', { position: 'right', grid: { display: false } }) },
       plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10 } }, zoom: ZOOM_CFG,
         annotation: { annotations: a ? { nowLine: a } : {} } } }) }, 'be-imbalance-' + day);
+    return { sub: _renFmtDay(day) };
+  },
+});
+
+_imbReg({
+  id: 'imb-fr-intraday', title: 'France · imbalance prices (PRE+ and PRE−) vs day-ahead', pageCanvas: 'imb-fr-intraday', size: { w: 12, h: 5 }, source: 'ENTSO-E',
+  desc: 'The two prices RTE settles imbalances at, per quarter-hour: PRE+ for a surplus (long) and PRE− for a deficit (short), against the day-ahead price.',
+  async draw(cid, p) {
+    const day = p.day || await _imbFrLatestDay();
+    const [im, da] = p.im ? [p.im, p.da] : await Promise.all([_imbFrDay(day), _daDay('FR', day)]);
+    if (!im) { noDataMsg(cid, _imbT('Pas de prix des écarts pour le ', 'No imbalance prices for ') + _renFmtDay(day), ''); return null; }
+    const lbl = makeTimeLabels(96);
+    _fuelChart(cid, { type: 'line', data: { labels: lbl, datasets: [
+      { label: IMB_L.short(), data: im.short, borderColor: '#ED6965', borderWidth: 1.8, pointRadius: 0, tension: 0 },
+      { label: IMB_L.long(), data: im.long, borderColor: '#14D3A9', borderWidth: 1.8, pointRadius: 0, tension: 0 },
+      { label: 'Day-ahead', data: da || [], borderColor: '#FFFFFF', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0 },
+    ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 13, maxRotation: 0 } }), y: _fuelAxis('€/MWh') },
+      plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10 } }, zoom: ZOOM_CFG } }) }, 'fr-imbalance-' + day);
     return { sub: _renFmtDay(day) };
   },
 });
@@ -242,11 +307,28 @@ _imbReg({
     const avgs = H.days.map(d => { const v = H.byDay[d].map(r => r.imbalanceprice).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
     const sds = H.days.map((d, k) => { const v = H.byDay[d].map(r => r.imbalanceprice).filter(x => x != null); const m = avgs[k]; return v.length ? Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length) : null; });
     _fuelChart(cid, { type: 'line', data: { labels: H.days, datasets: [
-      _fuelLineDs(PK.fr() ? 'Prix des écarts, moyenne' : 'Imbalance avg', avgs.map(_r2), '#ED6965', { borderWidth: 2, pointRadius: 2 }),
+      _fuelLineDs('Imbalance avg', avgs.map(_r2), '#ED6965', { borderWidth: 2, pointRadius: 2 }),
       _fuelLineDs('Day-ahead avg', H.das.map(a => _r2(a ? _renMean(a) : null)), '#FFFFFF', { borderDash: [4, 3], pointRadius: 2 }),
-      _fuelLineDs(PK.fr() ? 'Prix des écarts, écart-type' : 'Imbalance std dev', sds.map(_r2), '#FBBF24', { borderWidth: 1.2, pointRadius: 0 }),
+      _fuelLineDs('Imbalance std dev', sds.map(_r2), '#FBBF24', { borderWidth: 1.2, pointRadius: 0 }),
     ] }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh') } }) }, 'be-imbalance-' + p.n + 'd');
     return { sub: H.days.length + ' days' };
+  },
+});
+
+_imbReg({
+  id: 'imb-fr-days', title: 'France · imbalance prices, daily', pageCanvas: 'imb-fr-days', source: 'ENTSO-E',
+  desc: 'Daily average of the two French imbalance prices (PRE− deficit, PRE+ surplus) against the day-ahead average.',
+  params: [IMB_N_PARAM], defaults: { n: '30' },
+  async draw(cid, p) {
+    const H = await _imbFrHistory(p.day || await _imbFrLatestDay(), p.n);
+    if (!H.days.length) { noDataMsg(cid, _imbT('Pas de prix des écarts sur la période', 'No imbalance prices over the window'), ''); return null; }
+    const avg = side => H.days.map(d => _r2(_imbMean(H.byDay[d][side])));
+    _fuelChart(cid, { type: 'line', data: { labels: H.days, datasets: [
+      _fuelLineDs(IMB_L.short(), avg('short'), '#ED6965', { borderWidth: 2, pointRadius: 2 }),
+      _fuelLineDs(IMB_L.long(), avg('long'), '#14D3A9', { borderWidth: 2, pointRadius: 2 }),
+      _fuelLineDs('Day-ahead avg', H.das.map(a => _r2(a ? _renMean(a) : null)), '#FFFFFF', { borderDash: [4, 3], pointRadius: 2 }),
+    ] }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh') } }) }, 'fr-imbalance-' + p.n + 'd');
+    return { sub: H.days.length + _imbT(' jours', ' days') };
   },
 });
 
@@ -275,14 +357,63 @@ _imbReg({
   },
 });
 
+_imbReg({
+  id: 'imb-fr-dist', title: 'France · imbalance prices − day-ahead, distribution', pageCanvas: 'imb-fr-dist', source: 'ENTSO-E',
+  desc: 'How far each French imbalance price sat from the day-ahead price, quarter-hour by quarter-hour, over the window: PRE− (deficit) and PRE+ (surplus).',
+  params: [IMB_N_PARAM], defaults: { n: '30' },
+  async draw(cid, p) {
+    const H = await _imbFrHistory(p.day || await _imbFrLatestDay(), p.n);
+    if (!H.days.length) { noDataMsg(cid, _imbT('Pas de prix des écarts sur la période', 'No imbalance prices over the window'), ''); return null; }
+    const edges = [-300, -150, -100, -50, -25, 0, 25, 50, 100, 150, 300];
+    const sp = { short: [], long: [] };
+    H.days.forEach((d, k) => { const da = H.das[k]; if (!da) return;
+      ['short', 'long'].forEach(s => H.byDay[d][s].forEach((v, i) => { if (v != null && da[i] != null) sp[s].push(v - da[i]); })); });
+    const bin = a => { const b = new Array(edges.length + 1).fill(0); a.forEach(v => { let k = 0; while (k < edges.length && v >= edges[k]) k++; b[k]++; }); return b; };
+    const blabels = ['< -300'].concat(edges.slice(0, -1).map((e, k) => `${e} … ${edges[k + 1]}`)).concat(['> 300']);
+    _fuelChart(cid, { type: 'bar', data: { labels: blabels, datasets: [
+      { label: IMB_L.short(), data: bin(sp.short), backgroundColor: rgba('#ED6965', .65), borderRadius: 2 },
+      { label: IMB_L.long(), data: bin(sp.long), backgroundColor: rgba('#14D3A9', .65), borderRadius: 2 },
+    ] }, options: _fuelOpts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10 } }, zoom: ZOOM_CFG },
+      scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 9 }, autoSkip: false, maxRotation: 45 } }), y: _fuelAxis('quarter-hours', { beginAtZero: true }) } }) }, 'fr-imbalance-spread-dist');
+    const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+    const f = v => v == null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(1);
+    return { sub: _imbT(`${sp.short.length} quarts d’heure sur ${H.days.length} jours · médiane PRE− ${f(med(sp.short))}, PRE+ ${f(med(sp.long))} €/MWh par rapport au day-ahead`,
+      `${sp.short.length} quarter-hours over ${H.days.length} days · median PRE− ${f(med(sp.short))}, PRE+ ${f(med(sp.long))} €/MWh against the day-ahead`) };
+  },
+});
+
+// the page: one zone at a time (France by default), its own charts shown, the other's hidden
+function _imbShowZone(zone) {
+  document.querySelectorAll('#page-imbalance [data-imb-z]').forEach(e => { e.hidden = e.getAttribute('data-imb-z') !== zone; });
+  const meta = document.getElementById('imb-meta');
+  if (meta) meta.textContent = zone === 'FR' ? _imbT('Deux prix par quart d’heure, PRE+ et PRE−, vs day-ahead · règlement au quart d’heure', 'Two prices per quarter-hour, PRE+ and PRE−, vs day-ahead · 15-min settlement')
+    : _imbT('Prix unique des déséquilibres vs day-ahead · déséquilibre du système · règlement au quart d’heure', 'Single imbalance price vs day-ahead · system imbalance · 15-min settlement');
+  const note = document.getElementById('imb-note');
+  if (note) note.innerHTML = zone === 'FR'
+    ? _imbT('Source : ENTSO-E (prix des écarts publiés par RTE). Deux prix par quart d’heure : PRE+ règle un écart positif (surplus), PRE− un écart négatif (déficit).',
+      'Source: ENTSO-E (imbalance prices published by RTE). Two prices per quarter-hour: PRE+ settles a positive imbalance (surplus), PRE− a negative one (deficit).') +
+      '<details class="pk-meth"><summary>' + _imbT('Méthode et sources', 'Method and sources') + '</summary><div class="pk-meth-b">' +
+      _imbT('ENTSO-E Transparency, prix des déséquilibres France (document A85) : catégorie « excédent » = PRE+, « déficit » = PRE−, au pas de 15 minutes, en heure de Paris ; relevés chaque jour par le site (scripts/fetch_fr_imbalance_cost.py). Le jour publié est en général la veille. Day-ahead = prix France ENTSO-E du même quart d’heure. Les prix d’activation mFRR sont dans la section suivante.',
+        'ENTSO-E Transparency, imbalance prices France (document A85): category “excess” = PRE+, “insufficient” = PRE−, 15-minute steps, Paris time; collected every day by the site (scripts/fetch_fr_imbalance_cost.py). The latest day is usually yesterday. Day-ahead = ENTSO-E France price for the same quarter-hour. The mFRR activation prices are in the next section.') + '</div></details>'
+    : _imbT('Source : Elia open data. La Belgique a un seul prix des déséquilibres par quart d’heure, le même pour un surplus et un déficit.',
+      'Source: Elia open data. Belgium has a single imbalance price per quarter-hour, the same for a surplus and a deficit.') +
+      '<details class="pk-meth"><summary>' + _imbT('Méthode et sources', 'Method and sources') + '</summary><div class="pk-meth-b">' +
+      _imbT('Le prix unique est le prix marginal d’activation dans le sens du système : MIP (hausse) quand le système est court, MDP (baisse) quand il est long, plus la composante alpha en cas de grand déséquilibre. Aujourd’hui : jeu de données en quasi temps réel (non validé) ; les jours passés : historique validé. Day-ahead = prix Belgique ENTSO-E du même quart d’heure. Allemagne (reBAP) et Pays-Bas (TenneT) : pas encore relevés.',
+        'The single price is the marginal activation price in the system’s direction: MIP (upward) when the system is short, MDP (downward) when it is long, plus the alpha component when the imbalance is large. Today: near-real-time dataset (not validated); earlier days: validated history. Day-ahead = ENTSO-E Belgium price for the same quarter-hour. Germany (reBAP) and the Netherlands (TenneT): not collected yet.') + '</div></details>';
+}
+
 async function drawImbalance() {
-  const zone = 'BE';
+  const zone = _imbZone();
+  _imbShowZone(zone);
+  if (zone === 'FR') return _drawImbalanceFR();
   const day = IMB.day || await _imbLatestDay();
-  document.getElementById('imb-day').textContent = _renFmtDay(day);
+  document.getElementById('imb-day').textContent = _renFmtDay(day); IMB.shown = day;
   const [im, da] = await Promise.all([_imbDay(day), _daDay(zone, day)]);
+  document.getElementById('imb-thead').innerHTML = '<tr><th style="text-align:left">Quarter-hour</th><th>Imbalance</th><th>Day-ahead</th><th>Spread</th><th>System imbalance</th><th style="text-align:left">Position</th></tr>';
   if (!im) {
     document.getElementById('imb-kpis').innerHTML = `<div class="fuel-note" style="grid-column:1/-1">No Elia imbalance data for ${_renFmtDay(day)}.</div>`;
     noDataMsg('imb-intraday', 'No data for this day', '');
+    document.getElementById('imb-tbody').innerHTML = '';
   } else {
     const lbl = makeTimeLabels(96), ip = im.price, vI = ip.filter(v => v != null);
     const lastI = ip.map((v, i) => v != null ? i : -1).filter(i => i >= 0).pop();
@@ -294,9 +425,9 @@ async function drawImbalance() {
     const sd = Math.sqrt(vI.reduce((s, v) => s + (v - avgI) ** 2, 0) / vI.length);
     document.getElementById('imb-kpis').innerHTML =
       _fuelKpi('Latest imbalance price', _fuelFmt(ip[lastI]), '€/MWh', `${lbl[lastI]} · system ${im.sys[lastI] < 0 ? 'short' : 'long'} ${Math.abs(im.sys[lastI]).toFixed(0)} MW`) +
-      _fuelKpi('Average', _fuelFmt(avgI), '€/MWh', `${vI.length}/96 quarter-hours`) +
+      _fuelKpi('Average', _fuelFmt(avgI), '€/MWh', avgDA != null ? `<span>${_fuelSigned(avgI - avgDA)} € vs day-ahead · </span>${vI.length}/96 quarter-hours` : `${vI.length}/96 quarter-hours`) +
       _fuelKpi('Day-ahead (same slots)', _fuelFmt(avgDA), '€/MWh', 'BE, ENTSO-E') +
-      _fuelKpi('Imbalance − DA', vp.length ? _fuelSigned(vp.reduce((a, b) => a + b, 0) / vp.length) : '–', '€/MWh', vp.length ? `max |spread| ${Math.max(...vp.map(Math.abs)).toFixed(0)} €/MWh` : '', vp.length ? (vp.reduce((a, b) => a + b, 0) > 0 ? 'down' : 'up') : null) +
+      _fuelKpi('Imbalance − DA', vp.length ? _fuelSigned(vp.reduce((a, b) => a + b, 0) / vp.length) : '–', '€/MWh', vp.length ? `max |spread| ${Math.max(...vp.map(Math.abs)).toFixed(0)} €/MWh` : '') +
       _fuelKpi('Volatility', sd.toFixed(1), '€/MWh', 'std dev of quarter-hour prices') +
       _fuelKpi('System short', nS ? (short / nS * 100).toFixed(0) : '–', '%', `${short} of ${nS} quarter-hours`);
     PKW.draw('imb-intraday', 'imb-intraday', { day, im, da });
@@ -316,8 +447,49 @@ async function drawImbalance() {
   const imbN = IMB.n || '30', imbOpts = [['30', '30D'], ['90', '90D'], ['180', '180D'], ['365', '1Y']];
   imbHist(imbN);
   ['imb-days', 'imb-dist'].forEach(id => PKW.periodButtons(id, imbOpts, imbN, v => { IMB.n = v; drawImbalance(); }));
-  document.getElementById('imb-note').textContent = 'Elia single imbalance price (incl. alpha component) per quarter-hour; today from the near-real-time dataset (not validated), earlier days from the validated history. ' +
-    'Day-ahead = BE ENTSO-E price for the same quarter-hour. France (RTE), Germany (reBAP) and the Netherlands (TenneT) require API access that is not wired up yet.';
+}
+
+// France: both prices, the day-ahead, the gap between them; each card compared with the day-ahead or the day before
+async function _drawImbalanceFR() {
+  const latest = await _imbFrLatestDay();
+  let day = IMB.day || latest;
+  if (day > latest) day = latest;
+  document.getElementById('imb-day').textContent = _renFmtDay(day); IMB.shown = day;
+  const prev = _renAdd(day, -1);
+  const [im, da, imP, daP] = await Promise.all([_imbFrDay(day), _daDay('FR', day), _imbFrDay(prev), _daDay('FR', prev)]);
+  const T = _imbT, f1 = v => v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
+  document.getElementById('imb-thead').innerHTML = `<tr><th style="text-align:left">${T('Quart d’heure', 'Quarter-hour')}</th><th>PRE−</th><th>PRE+</th><th>Day-ahead</th><th>PRE− − DA</th><th>PRE+ − DA</th></tr>`;
+  document.getElementById('imb-fr-intraday-title').textContent = T('Prix des écarts PRE+ et PRE− vs day-ahead · France · ', 'Imbalance prices PRE+ and PRE− vs day-ahead · France · ') + _renFmtDay(day);
+  if (!im) {
+    document.getElementById('imb-kpis').innerHTML = `<div class="fuel-note" style="grid-column:1/-1">${T('Pas de prix des écarts pour le ', 'No imbalance prices for ')}${_renFmtDay(day)}.</div>`;
+    noDataMsg('imb-fr-intraday', T('Pas de données pour ce jour', 'No data for this day'), '');
+    document.getElementById('imb-tbody').innerHTML = '';
+  } else {
+    const lbl = makeTimeLabels(96), M = _imbMean;
+    const sS = M(im.short), sL = M(im.long), dA = M(da), gap = M(im.short.map((v, i) => v != null && im.long[i] != null ? v - im.long[i] : null));
+    const pS = imP ? M(imP.short) : null, pL = imP ? M(imP.long) : null, pD = M(daP);
+    const pGap = imP ? M(imP.short.map((v, i) => v != null && imP.long[i] != null ? v - imP.long[i] : null)) : null;
+    const vsDA = (a, b) => a != null && b != null ? `${f1(a - b)} € vs day-ahead` : '';
+    const vsPrev = (a, b) => a != null && b != null ? `${f1(a - b)} € vs ${T('veille', 'day before')}` : '';
+    const n = im.short.filter(v => v != null).length;
+    document.getElementById('imb-kpis').innerHTML =
+      _fuelKpi(T('PRE− (déficit), moyenne', 'PRE− (deficit), average'), _fuelFmt(sS, 1), '€/MWh', vsDA(sS, dA)) +
+      _fuelKpi(T('PRE+ (surplus), moyenne', 'PRE+ (surplus), average'), _fuelFmt(sL, 1), '€/MWh', vsDA(sL, dA)) +
+      _fuelKpi(T('Écart PRE− − PRE+', 'Gap PRE− − PRE+'), _fuelFmt(gap, 1), '€/MWh', vsPrev(gap, pGap)) +
+      _fuelKpi(T('Day-ahead France', 'Day-ahead France'), _fuelFmt(dA, 1), '€/MWh', vsPrev(dA, pD)) +
+      _fuelKpi(T('PRE− la veille', 'PRE− the day before'), _fuelFmt(pS, 1), '€/MWh', vsPrev(sS, pS) ? T('ce jour ', 'this day ') + vsPrev(sS, pS) : '') +
+      _fuelKpi(T('PRE+ la veille', 'PRE+ the day before'), _fuelFmt(pL, 1), '€/MWh', vsPrev(sL, pL) ? T('ce jour ', 'this day ') + vsPrev(sL, pL) : '');
+    if (n < 96) document.getElementById('imb-kpis').insertAdjacentHTML('beforeend', `<div class="fuel-note" style="grid-column:1/-1">${n}/96 ${T('quarts d’heure publiés', 'quarter-hours published')}</div>`);
+    PKW.draw('imb-fr-intraday', 'imb-fr-intraday', { day, im, da });
+    const rows = lbl.map((l, i) => ({ l, s: im.short[i], g: im.long[i], d: da && da[i] })).filter(x => x.s != null && x.d != null)
+      .sort((a, b) => Math.max(Math.abs(b.s - b.d), Math.abs(b.g - b.d)) - Math.max(Math.abs(a.s - a.d), Math.abs(a.g - a.d))).slice(0, 10);
+    const c = v => `<td style="color:${v > 0 ? 'var(--down)' : 'var(--up)'};font-weight:600">${_fuelSigned(v)}</td>`;
+    document.getElementById('imb-tbody').innerHTML = rows.map(x => `<tr><td>${x.l}</td><td>${_fuelFmt(x.s)}</td><td>${_fuelFmt(x.g)}</td><td>${_fuelFmt(x.d)}</td>${c(x.s - x.d)}${x.g != null ? c(x.g - x.d) : '<td>–</td>'}</tr>`).join('');
+  }
+  const imbN = IMB.n || '30', imbOpts = [['30', '30D'], ['90', '90D'], ['180', '180D'], ['365', '1Y']];
+  PKW.draw('imb-fr-days', 'imb-fr-days', { day, n: imbN });
+  PKW.draw('imb-fr-dist', 'imb-fr-dist', { day, n: imbN }).then(r => { const e = document.getElementById('imb-fr-dist-sub'); if (e && r && r.sub) e.textContent = r.sub; });
+  ['imb-fr-days', 'imb-fr-dist'].forEach(id => PKW.periodButtons(id, imbOpts, imbN, v => { IMB.n = v; drawImbalance(); }));
 }
 
 // ── OUTAGES & REMIT ───────────────────────────────────────────────────
@@ -330,14 +502,14 @@ async function renderRemit() {
   // Same calendar day, previous 5 years
   const prevYears = [1, 2, 3, 4, 5].map(k => PKC.valueOn('fr_nuc_avail', (+last[0].slice(0, 4) - k) + last[0].slice(4), true)).filter(v => v != null);
   const avg5 = prevYears.length ? prevYears.reduce((a, b) => a + b, 0) / prevYears.length : null;
-  const fcLast = fc[fc.length - 1];
+  const fcLast = fc[fc.length - 1], prevD = av.length > 1 ? av[av.length - 2] : null;
   const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
   const upd = document.getElementById('remit-upd'); if (upd) upd.textContent = T('Données exploitant · ', 'Operator data · ') + _fuelDate(last[0]);
   const kp = document.getElementById('remit-kpis'); if (!kp) return;
   kp.innerHTML =
-    _fuelKpi(T('Nucléaire FR indisponible', 'FR nuclear unavailable'), un(last[1]).toFixed(1), 'GW', _fuelDate(last[0]), 'down') +
+    _fuelKpi(T('Nucléaire FR indisponible', 'FR nuclear unavailable'), un(last[1]).toFixed(1), 'GW', prevD ? `${_fuelSigned(un(last[1]) - un(prevD[1]), 1)} GW vs ${_fuelDate(prevD[0])} · ${_fuelDate(last[0])}` : _fuelDate(last[0])) +
     _fuelKpi(T('Part du parc', 'Share of fleet'), ((I - last[1]) / I * 100).toFixed(1), '%', T('sur 63,0 GW installés', 'of 63.0 GW installed')) +
-    _fuelKpi(T('vs même date sur 5 ans', 'vs 5-year same date'), avg5 == null ? '–' : _fuelSigned(un(last[1]) - un(avg5), 1), 'GW', avg5 == null ? '' : T(`moyenne 5 ans : ${un(avg5).toFixed(1)} GW indisponibles`, `5y avg ${un(avg5).toFixed(1)} GW unavailable`), avg5 == null ? null : (last[1] >= avg5 ? 'up' : 'down')) +
+    _fuelKpi(T('vs même date sur 5 ans', 'vs 5-year same date'), avg5 == null ? '–' : _fuelSigned(un(last[1]) - un(avg5), 1), 'GW', avg5 == null ? '' : T(`${_fuelSigned(un(last[1]) - un(avg5), 1)} GW vs moyenne 5 ans (${un(avg5).toFixed(1)} GW indisponibles)`, `${_fuelSigned(un(last[1]) - un(avg5), 1)} GW vs 5y avg (${un(avg5).toFixed(1)} GW unavailable)`)) +
     _fuelKpi(T('Prévision de l’exploitant', 'Operator forecast'), fcLast ? un(fcLast[1]).toFixed(1) : '–', 'GW', fcLast ? T('indisponibles, au ', 'unavailable, as of ') + _fuelDate(fcLast[0]) : '') +
     _fuelKpi(T('Max sur 180 jours', '180-day max'), Math.max(...av.slice(-180).map(p => un(p[1]))).toFixed(1), 'GW', T('indisponibles', 'unavailable')) +
     _fuelKpi(T('Min sur 180 jours', '180-day min'), Math.min(...av.slice(-180).map(p => un(p[1]))).toFixed(1), 'GW', T('indisponibles', 'unavailable'));

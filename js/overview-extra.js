@@ -219,13 +219,17 @@ async function renderBess() {
   if (!rows.length) { document.getElementById('bess-kpis').innerHTML = ''; return; }
   const avg = k => rows.reduce((s, r) => s + r[k], 0) / rows.length;
   const annual = avg('rev2') * 365 / 1000;   // k€ per MW per year
+  // each average: the second half of the window against the first (same zone, same days), the change first for js/kpi-tone.js
+  const hf = Math.floor(rows.length / 2), A = rows.slice(0, hf), B = rows.slice(hf);
+  const half = (k, u, d) => { if (A.length < 2 || B.length < 2) return ''; const m = a => a.reduce((s, r) => s + r[k], 0) / a.length, x = m(B) - m(A);
+    return `<span>${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(d)} ${u} second half vs first half · </span>`; };
   document.getElementById('bess-kpis').innerHTML =
-    _fuelKpi('TB1 average', avg('tb1').toFixed(1), '€/MWh', 'best hour − worst hour') +
-    _fuelKpi('TB2 average', avg('tb2').toFixed(1), '€/MWh', '2-hour battery reference') +
-    _fuelKpi('TB3 average', avg('tb3').toFixed(1), '€/MWh', '3-hour battery reference') +
-    _fuelKpi('TB4 average', avg('tb4').toFixed(1), '€/MWh', '4-hour battery reference') +
+    _fuelKpi('TB1 average', avg('tb1').toFixed(1), '€/MWh', half('tb1', '€', 1) + 'best hour − worst hour') +
+    _fuelKpi('TB2 average', avg('tb2').toFixed(1), '€/MWh', half('tb2', '€', 1) + '2-hour battery reference') +
+    _fuelKpi('TB3 average', avg('tb3').toFixed(1), '€/MWh', half('tb3', '€', 1) + '3-hour battery reference') +
+    _fuelKpi('TB4 average', avg('tb4').toFixed(1), '€/MWh', half('tb4', '€', 1) + '4-hour battery reference') +
     _fuelKpi('Max TB2', Math.max(...rows.map(r => r.tb2)).toFixed(1), '€/MWh', rows.reduce((a, b) => b.tb2 > a.tb2 ? b : a).d) +
     _fuelKpi('2h BESS DA margin', avg('rev2').toFixed(0), '€/MW/day', '1 MW / 2 MWh, 1 cycle, 85% RTE') +
-    _fuelKpi('Annualised', annual.toFixed(0), 'k€/MW/yr', 'window average × 365 · DA only', annual > 0 ? 'up' : null);
+    _fuelKpi('Annualised', annual.toFixed(0), 'k€/MW/yr', 'window average × 365 · DA only');
   document.getElementById('bess-note').textContent = 'Day-ahead only (no intraday, balancing or ancillary revenues, no degradation or fees). Hours are clock hours of the delivery day; TB spreads ignore the order of the hours, so they are an upper bound for one cycle.';
 }
