@@ -45,7 +45,7 @@ function _wxNoData(cid, res) {
 // PowerKlock's hourly copy of these Open-Meteo answers (scripts/fetch_weather.py → data/weather/), read first so
 // readers' browsers do not each call Open-Meteo (about 100 views got HTTP 429, Dec. 2026); the live call below
 // stays as the fallback when a file is missing, more than 3 hours old or does not fit the cities of this file
-const WX_FILE_MAX_AGE = 3 * 3600e3, WX_HV = ['temperature_2m', 'wind_speed_100m', 'shortwave_radiation', 'precipitation'],
+const WX_FILE_MAX_AGE = 4 * 3600e3, WX_HV = ['temperature_2m', 'wind_speed_100m', 'shortwave_radiation', 'precipitation'],
   WX_DV = ['temperature_2m_max', 'temperature_2m_min', 'temperature_2m_mean', 'precipitation_sum', 'shortwave_radiation_sum'];
 function _wxFile(name) {
   WX.files = WX.files || new Map();

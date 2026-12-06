@@ -196,7 +196,7 @@
   async function _weatherFromFile(zone, startISO, endISO) {
     _wxZonesP = _wxZonesP || fetch('data/weather/zones.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null).catch(() => null);
     const f = await _wxZonesP, p = f && f.points && f.points[zone], T = f && f.time;
-    if (!p || !Array.isArray(T) || !T.length || !(Date.now() - Date.parse(f.updated) < 3 * 3600e3) ||
+    if (!p || !Array.isArray(T) || !T.length || !(Date.now() - Date.parse(f.updated) < 4 * 3600e3) ||
       T[0].slice(0, 10) > startISO || T[T.length - 1].slice(0, 10) < endISO) return null;
     const byDay = {};
     T.forEach((t, i) => {
