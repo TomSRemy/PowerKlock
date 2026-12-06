@@ -596,7 +596,8 @@
       const prev = step(-1, 'pkb-load-prev', PREV), next = step(1, 'pkb-load-next', NEXT), box = dateBox('pkb-load-day', T('Jour', 'Day'));
       const latest = document.createElement('button'); latest.type = 'button'; latest.className = 'pkb-day-latest'; latest.textContent = T('Dernier', 'Latest'); latest.title = T('Dernières données', 'Latest data');
       const upd = $('load-updated');
-      [prev, box, next, latest].forEach(e => fl.insertBefore(e, upd || null));
+      // the day drives the daily section only: the history keeps its 3M–All zoom (js/pk-autotools.js, audit E7 6 Dec. 2026)
+      [prev, box, next, latest].forEach(e => { e.dataset.pkDrives = 'hs-load-0'; fl.insertBefore(e, upd || null); });
       const input = box.querySelector('input');
       const sync = () => { const d = day(); input.max = today(); input.value = d; next.disabled = d >= today(); };
       const go = d => {
