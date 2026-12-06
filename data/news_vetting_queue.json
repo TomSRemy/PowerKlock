@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-06T11:41:00+00:00",
+ "updated": "2026-12-06T20:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "Securities.io",
+   "site": "securities.io",
+   "n": 2,
+   "first_seen": "2026-12-06"
+  },
   {
    "outlet": "24 Heures",
    "site": "24heures.ch",
@@ -14,8 +20,50 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "KarloBag.eu",
-   "site": "karlobag.eu",
+   "outlet": "Arab News",
+   "site": "arabnews.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Armees.com",
+   "site": "armees.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Bota Sot",
+   "site": "botasot.info",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Brief IA",
+   "site": "briefia.fr",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "FOREX.com",
+   "site": "forex.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Fox News",
+   "site": "foxnews.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Hassan KOHEN",
+   "site": "kohenavocats.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -44,12 +92,6 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Securities.io",
-   "site": "securities.io",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
    "outlet": "Solarbytes",
    "site": "solarbytes.info",
    "n": 1,
@@ -62,8 +104,8 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "The Indian Express",
-   "site": "indianexpress.com",
+   "outlet": "Tabnak",
+   "site": "tabnak.ir",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -74,8 +116,14 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Webmanagercenter",
+   "outlet": "webmanagercenter",
    "site": "webmanagercenter.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "شبكة يافا الإخبارية",
+   "site": "yaffaps.com",
    "n": 1,
    "first_seen": "2026-12-06"
   }

@@ -38,7 +38,7 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         if: steps.secret.outputs.ok == 'true'
-        run: pip install -q 'psycopg[binary]==3.3.2' 'pywebpush==2.0.3'
+        run: pip install -q 'psycopg[binary]==3.3.2' 'pywebpush==2.0.3' 'matplotlib==3.9.2'   # matplotlib: the context chart of each alert e-mail (scripts/alert_mail.py)
       - name: Evaluate and send
         if: steps.secret.outputs.ok == 'true'
         env:

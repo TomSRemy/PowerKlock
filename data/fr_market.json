@@ -1,9 +1,9 @@
 {
- "lastUpdate": "2026-12-06T10:01:17.575853+00:00",
+ "lastUpdate": "2026-12-06T21:01:32.511228+00:00",
  "spot": {
-  "value": 246.39,
+  "value": 317.44,
   "unit": "EUR/MWh",
-  "date": "2026-12-05"
+  "date": "2026-12-06"
  },
  "forwardCurve": [
   {
@@ -142,9 +142,9 @@
    "label": "France",
    "currency": "EUR",
    "spot": {
-    "value": 246.39,
+    "value": 317.44,
     "unit": "EUR/MWh",
-    "date": "2026-12-05"
+    "date": "2026-12-06"
    },
    "forwardCurve": [
     {
@@ -278,9 +278,9 @@
    "label": "United Kingdom",
    "currency": "GBP",
    "spot": {
-    "value": 212.72,
+    "value": 266.74,
     "unit": "GBP/MWh",
-    "date": "2026-12-05"
+    "date": "2026-12-06"
    },
    "forwardCurve": [
     {
@@ -412,9 +412,9 @@
    "label": "Germany",
    "currency": "EUR",
    "spot": {
-    "value": 259.25,
+    "value": 352.6,
     "unit": "EUR/MWh",
-    "date": "2026-12-05"
+    "date": "2026-12-06"
    },
    "forwardCurve": [
     {
@@ -546,9 +546,9 @@
    "label": "Netherlands",
    "currency": "EUR",
    "spot": {
-    "value": 254.5,
+    "value": 333.67,
     "unit": "EUR/MWh",
-    "date": "2026-12-05"
+    "date": "2026-12-06"
    },
    "forwardCurve": [
     {
