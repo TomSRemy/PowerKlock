@@ -1,27 +1,51 @@
 {
- "updated": "2026-12-06T05:55:48+00:00",
+ "updated": "2026-12-06T08:40:57+00:00",
  "outlets": [
   {
-   "outlet": "FOREX.com",
-   "site": "forex.com",
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
+   "n": 2,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Armees.com",
+   "site": "armees.com",
    "n": 1,
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Jordan News",
-   "site": "jordannews.jo",
+   "outlet": "La Presse de Tunisie",
+   "site": "lapresse.tn",
    "n": 1,
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "SteelRadar",
-   "site": "steelradar.com",
+   "outlet": "Le Journal de Mayotte",
+   "site": "lejournaldemayotte.yt",
    "n": 1,
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Yakın Doğu Haber",
-   "site": "ydh.com.tr",
+   "outlet": "Le360",
+   "site": "fr.le360.ma",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Open Magazine",
+   "site": "openthemagazine.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Securities.io",
+   "site": "securities.io",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "جريدة القدس",
+   "site": "alquds.com",
    "n": 1,
    "first_seen": "2026-12-06"
   }
