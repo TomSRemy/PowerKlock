@@ -148,20 +148,39 @@
   });
 
   // open a page on one of its views, by the view's English name (a link between two pages' views, both ways)
-  window.pkGoView = function (route, view) {
-    if (window.pkGo) window.pkGo(route); else location.hash = '#' + route;
-    const want = String(view).toLowerCase(), en = t => String(window.pkEN ? pkEN(t.trim()) : t.trim()).toLowerCase();
-    const pick = () => { const pg = document.querySelector('.page.active'); if (!pg) return false;
-      const b = [...pg.querySelectorAll('.pk-views .tab-btn')].find(x => en(x.textContent) === want || x.textContent.trim().toLowerCase() === want);
-      if (!b) return false; if (!b.classList.contains('active')) b.click(); return true; };
-    [150, 450, 1000].forEach(t => setTimeout(pick, t));
-    setTimeout(() => { const pg = document.querySelector('.page.active'); if (pg) pg.scrollIntoView({ block: 'start' }); window.scrollTo(0, 0); }, 1050);
+  // a link opens the target view (named in English or on screen); `sec`: a section to bring into sight (6 Dec. 2026)
+  window.pkGoView = function (route, view, sec) {
+    route = String(route || '');
+    if (route.includes('?')) location.hash = '#' + route; else if (window.pkGo) window.pkGo(route); else location.hash = '#' + route;
+    const want = String(view || '').trim().toLowerCase(), en = t => String(window.pkEN ? pkEN(t.trim()) : t.trim()).toLowerCase();
+    const root = () => { const pg = document.querySelector('main .page.active'); if (!pg) return null;
+      return pg.id === 'page-prices' ? (pg.querySelector('.subdomain-panel.active') || pg) : pg; };
+    let hit = null;
+    const pick = () => { if (!want || hit) return; const r = root(); if (!r) return;
+      const b = [...r.querySelectorAll('.pr-tabs-bar .tabs-nav .tab-btn, .pk-views .tab-btn, #go-tabs-nav .tab-btn')]
+        .find(x => en(x.textContent) === want || x.textContent.trim().toLowerCase() === want);
+      if (!b) return; hit = b; if (!b.classList.contains('active') || b.dataset.go) b.click(); };
+    [150, 450, 1000, 1700].forEach(t => setTimeout(pick, t));
+    const scroller = () => { const m = document.querySelector('main.main'); return m && m.scrollHeight > m.clientHeight + 4 ? m : null; };
+    setTimeout(() => {
+      const s = document.getElementById(sec || (hit && hit.dataset.go) || '');
+      const m = scroller();
+      if (s && s.offsetParent !== null) {
+        if (s.classList.contains('collapsed') && typeof window.toggleStrongSection === 'function') toggleStrongSection(s.id);
+        const bar = document.querySelector('main .page.active .pr-tabs-sticky'), off = (bar ? bar.offsetHeight : 0) + 12;
+        if (m) m.scrollTop += s.getBoundingClientRect().top - m.getBoundingClientRect().top - off;
+        else window.scrollTo(0, Math.max(0, s.getBoundingClientRect().top + window.scrollY - off - 58));
+        return;
+      }
+      if (m) m.scrollTop = 0;
+      window.scrollTo(0, 0);
+    }, 1800);
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-pk-go][data-pk-view]');
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); e.stopPropagation();
-    window.pkGoView(a.dataset.pkGo, a.dataset.pkView);
+    window.pkGoView(a.dataset.pkGo, a.dataset.pkView, a.dataset.pkSec);
   });
 
   window.PKReserves = { render, refresh, load };

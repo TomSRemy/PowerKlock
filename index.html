@@ -3353,10 +3353,8 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
         </div>
         <div class="hist-section-body open" id="hs-body-bess-da">
 <div class="kpi-strip fuel-kpis" id="bess-da-kpis"></div>
-<div class="chart-container fuel-card" style="margin-bottom:14px">
-  <div class="fuel-card-head"><div><div class="table-title">Battery spreads TB1 to TB4 · France, 90 days</div><div class="fuel-card-sub" id="bess-tb-sub">Mean of the n most expensive hours minus the n cheapest, each delivery day</div></div><span class="source-badge">ENTSO-E</span></div>
-  <div style="position:relative;height:280px"><canvas id="bess-tb-canvas" style="width:100%;height:280px"></canvas></div>
-</div>
+<!-- (owner, 6 Dec. 2026, move 6) the TB1–TB4 spreads were drawn twice: they stay on Spreads batterie, a link here -->
+<div class="pk-xlink pk-xlinks"><a href="#markets/spot/spread" data-pk-go="markets/spot/spread" data-pk-view="">Battery spreads TB1 to TB4, the price gaps this value comes from (Battery spreads)</a><a href="#markets/spot" data-pk-go="markets/spot" data-pk-view="Daily">The day’s quarter-hour prices (Day-ahead › Daily)</a></div>
 <div class="chart-container fuel-card" style="margin-bottom:14px">
   <div class="fuel-card-head"><div><div class="table-title">A typical day, quarter-hour by quarter-hour</div><div class="fuel-card-sub" id="bess-day-sub"></div></div><span class="source-badge">ENTSO-E · PowerKlock</span></div>
   <div style="position:relative;height:280px"><canvas id="bess-day-canvas" style="width:100%;height:280px"></canvas></div>
@@ -3392,16 +3390,16 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
   <div class="fuel-card-head"><div><div class="table-title">The streams</div><div class="fuel-card-sub">A battery cannot sell the same MW twice: the energy markets and the reserves compete for the same power and the same state of charge</div></div><span class="source-badge">RTE · CRE · Modo Energy</span></div>
   <div class="table-wrap" style="overflow-x:auto"><table class="data-table bess-streams">
 <thead><tr><th>Stream</th><th>Market</th><th>What the battery sells</th><th>Stacks with</th><th>In PowerKlock</th></tr></thead><tbody>
-<tr><td>Day-ahead</td><td>SDAC, auction at 12:00 the day before, 15-minute steps since 1 October 2025</td><td>Energy: charges low, discharges high</td><td>Intraday (same energy, adjusts the schedule). Excludes reserves on the same MW</td><td>Yes, this page</td></tr>
+<tr><td>Day-ahead</td><td>SDAC, auction at 12:00 the day before, 15-minute steps since 1 October 2025</td><td>Energy: charges low, discharges high</td><td>Intraday (same energy, adjusts the schedule). Excludes reserves on the same MW</td><td><a href="#markets/bess" data-pk-go="markets/bess" data-pk-view="Day-ahead value">Yes, Day-ahead value view</a></td></tr>
 <tr><td>Intraday</td><td>Continuous trading and auctions, up to 5 minutes before delivery</td><td>Energy and state-of-charge management</td><td>Day-ahead</td><td>Not yet: no open price feed</td></tr>
-<tr><td>Imbalance</td><td>RTE settlement</td><td>Not a revenue stream for a controllable asset: a cost to avoid</td><td>-</td><td>Imbalance page</td></tr>
-<tr><td>FCR</td><td>European daily auction, symmetric product</td><td>Power headroom up and down, paid per MW per hour</td><td>aFRR on another share of the power. Not with energy trading on the same MW</td><td>Yes, Reserves view</td></tr>
-<tr><td>aFRR</td><td>RTE capacity auction and PICASSO energy; 15-minute nomination windows since 27 January 2026</td><td>Power headroom, then activation energy</td><td>FCR on another share of the power</td><td>Not yet</td></tr>
-<tr><td>mFRR and RR</td><td>RTE adjustment mechanism</td><td>Energy over a long duration (120 and 90 minutes required)</td><td>-</td><td>Weak case for batteries up to 2 hours</td></tr>
-<tr><td>Capacity mechanism</td><td>RTE, new centralised mechanism from 1 November 2026</td><td>Certified capacity during the winter peak days</td><td>Everything: the only stream that adds to the others</td><td>Calculator (Capacity mechanism view)</td></tr>
+<tr><td>Imbalance</td><td>RTE settlement</td><td>Not a revenue stream for a controllable asset: a cost to avoid</td><td>-</td><td><a href="#markets/spot/imbalance" data-pk-go="markets/spot/imbalance" data-pk-view="Imbalance prices">Imbalance prices (Balancing)</a></td></tr>
+<tr><td>FCR</td><td>European daily auction, symmetric product</td><td>Power headroom up and down, paid per MW per hour</td><td>aFRR on another share of the power. Not with energy trading on the same MW</td><td><a href="#markets/bess" data-pk-go="markets/bess" data-pk-view="Reserves">Yes, Reserves view</a></td></tr>
+<tr><td>aFRR</td><td>RTE capacity auction and PICASSO energy; 15-minute nomination windows since 27 January 2026</td><td>Power headroom, then activation energy</td><td>FCR on another share of the power</td><td><a href="#markets/spot/imbalance" data-pk-go="markets/spot/imbalance" data-pk-view="Reserves">Prices: Balancing › Reserves</a></td></tr>
+<tr><td>mFRR and RR</td><td>RTE adjustment mechanism</td><td>Energy over a long duration (120 and 90 minutes required)</td><td>-</td><td><a href="#markets/spot/imbalance" data-pk-go="markets/spot/imbalance" data-pk-view="Activations">Weak case for batteries up to 2 hours (activations: Balancing)</a></td></tr>
+<tr><td>Capacity mechanism</td><td>RTE, new centralised mechanism from 1 November 2026</td><td>Certified capacity during the winter peak days</td><td>Everything: the only stream that adds to the others</td><td><a href="#markets/bess" data-pk-go="markets/bess" data-pk-view="Capacity mechanism">Calculator (Capacity mechanism view)</a> · <a href="#markets/capacity" data-pk-go="markets/capacity" data-pk-view="" data-pkb-only>Prices (Capacity)</a></td></tr>
 <tr><td>AOFD</td><td>RTE tender for decarbonised flexibility, storage of 4 hours and more</td><td>Capacity paid in €/kW, energy kept for the markets</td><td>Day-ahead and intraday. No reserves during the contract window</td><td>Not yet</td></tr>
 </tbody></table></div>
-</div><div class="fuel-note">FCR prices come from the daily results of the common European auction (Reserves view). Intraday and aFRR capacity prices are not shown yet: PowerKlock only uses sources that refresh by themselves, and no open feed of them is wired yet. Meanwhile the BOA pricer lets you set them as scenarios.</div>
+</div><div class="fuel-note">FCR prices come from the daily results of the common European auction (Reserves view). aFRR capacity prices (Germany, and France as its collection fills) are on Balancing › Reserves; what an aFRR MW earns a battery is not computed yet. Intraday prices are not shown: PowerKlock only uses sources that refresh by themselves, and no open feed of them is wired yet. Meanwhile the BOA pricer lets you set them as scenarios.</div>
         </div>
       </div>
       <div class="hist-section hist-section-strong" id="hs-bess-res">

@@ -36,7 +36,7 @@
   // these addresses, the views (English labels) it shows; the page's other views belong to the other addresses.
   const SPLIT = {
     'renewables/production': ['Daily'],
-    'renewables/capture': ['Capture rates', 'Forward capture', 'Compare countries'],
+    'renewables/capture': ['Capture rates', 'Forward capture', 'Compare countries', 'By region'],
     'renewables/m0': ['M0 & tenders'],
     'markets/bess': ['Europe', 'Day-ahead value', 'Reserves', 'Revenue streams', 'Capacity mechanism', 'Method'],
     'tools/bess-index': ['Index'],
@@ -51,12 +51,14 @@
         P('dashboards', 'Mes tableaux de bord', 'My dashboards', 'dash', 'Vos tableaux composés avec les graphiques et les chiffres de tout le site, à partager par lien.', 'Your own boards built from any chart or figure of the site, shared by link.'),
       ] },
     { id: 'elec', fr: 'Électricité', en: 'Power', icon: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>'),
-      dfr: 'Le prix de l’électricité, au comptant et à terme, et l’équilibrage, en France et en Europe.', den: 'The price of power, spot and forward, and balancing, in France and Europe.', items: [
+      dfr: 'Le prix de l’électricité, au comptant et à terme, l’équilibrage et la capacité, en France et en Europe.', den: 'The price of power, spot and forward, balancing and capacity, in France and Europe.', items: [
         P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
         P('markets/spot', 'Day-ahead', 'Day-ahead', 'ana', 'Les prix day-ahead de toutes les zones pour un jour de livraison, puis l’historique et la comparaison de zones.', 'Day-ahead prices of every zone for a delivery day, then history and zone comparison.'),
         P('markets/spot/imbalance', 'Équilibrage', 'Balancing', 'ana', 'Le prix des écarts face au day-ahead, le prix des réserves (FCR, aFRR) et les activations mFRR.', 'Imbalance prices against day-ahead, reserve prices (FCR, aFRR) and mFRR activations.'),
         P('markets/spot/negative', 'Prix négatifs', 'Negative prices', 'ana', 'Heures à prix négatif par zone : le jour, la période, les profils et la prévision.', 'Negative-price hours by zone: the day, the period, the profiles and the forecast.'),
         P('markets/forwards', 'Prix à terme', 'Forwards', 'ana', 'La courbe à terme de la France et de ses voisins : tableau des échéances, comparaison, contrats calendaires.', 'The forward curve of France and its neighbours: board of maturities, comparison, calendar contracts.'),
+        // (owner, 6 Dec. 2026, plan « données de marché / valorisation », move 5) the price of capacity is market data: a page of its own
+        P('markets/capacity', 'Capacité', 'Capacity', 'ana', 'Le prix des garanties de capacité françaises échangées de gré à gré, par année de livraison, et les volumes échangés (registre RTE).', 'The price of French capacity guarantees traded over the counter, by delivery year, and the traded volumes (RTE registry).'),
       ] },
     { id: 'fuels', fr: 'Gaz & CO₂', en: 'Gas & CO₂', lfr: 'Gaz, carbone, pétrole', len: 'Gas, carbon & oil', icon: svg('<path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 8 8.5 9 6c1 2 2 3 3 3.5C12 7 12 5 12 3z"/>'),
       dfr: 'Gaz, quotas de CO₂, charbon et pétrole, au comptant et à terme, et la marge des centrales.', den: 'Gas, CO₂ allowances, coal and oil, spot and forward, and power plants’ margins.', items: [
@@ -68,8 +70,8 @@
     { id: 'ren', fr: 'ENR & PPA', en: 'RES & PPA', lfr: 'Renouvelables & PPA', len: 'Renewables & PPA', icon: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
       dfr: 'Ce que vaut la production renouvelable : capture, M0, garanties d’origine, parc installé.', den: 'What renewable output is worth: capture, M0, guarantees of origin, installed fleet.', items: [
         P('renewables/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
-        P('renewables/ppa-ref', 'Référence PPA', 'PPA benchmark', 'ana', 'Le prix d’un PPA France pay-as-produced, solaire et éolien, recalculé chaque jour par le pricer du site : son niveau, ce qui le fait bouger et ce qui le rend incertain.', 'The price of a French pay-as-produced PPA, solar and wind, recomputed every day by the site’s pricer: its level, what moves it and what makes it uncertain.'),
-        P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison des pays.', 'Solar and wind capture rates, cannibalisation, forward capture, country comparison.'),
+        P('renewables/ppa-ref', 'Référence PPA', 'PPA benchmark', 'ana', 'Le prix d’un PPA France pay-as-produced, solaire et éolien, recalculé chaque jour par le pricer du site : son niveau, ce qui le fait bouger, ce qui le rend incertain et le coût des écarts qu’il porte.', 'The price of a French pay-as-produced PPA, solar and wind, recomputed every day by the site’s pricer: its level, what moves it, what makes it uncertain and the imbalance cost it carries.'),
+        P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison des pays et des régions françaises.', 'Solar and wind capture rates, cannibalisation, forward capture, comparison of countries and of French regions.'),
         P('renewables/m0', 'M0 & appels d’offres CRE', 'M0 & CRE tenders', 'ana', 'Le prix de marché de référence M0, estimé avant la publication de la CRE, et les résultats des appels d’offres.', 'The M0 reference market price, estimated before the CRE publishes it, and tender results.'),
         // (note 49) one page, two views in the bar: Prix Europe, Enchères France (#markets/go/auctions opens the second)
         P('markets/go', 'Garanties d’origine', 'Guarantees of origin', 'ana', 'Prix européens des garanties d’origine par millésime et par technologie, et résultats mensuels des enchères françaises (EEX).', 'European guarantee of origin prices by vintage and technology, and monthly results of the French auctions (EEX).'),
@@ -78,12 +80,12 @@
         P('renewables/production', 'Production ENR et prévision vs réalisé', 'RES output and forecast vs actual', 'ana', 'Production éolienne et solaire du jour face au prix, et la prévision de la veille face au réalisé.', 'Today’s wind and solar output against the price, and the day-ahead forecast against the actual.'),
       ] },
     { id: 'flex', fr: 'Flexibilité', en: 'Flexibility', lfr: 'Flexibilité & BESS', len: 'Flexibility & BESS', icon: svg('<rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M11.5 9.2 9 12.3h3.6L10 15"/>'),
-      dfr: 'Ce que vaut la flexibilité : spreads batterie, indice BESS, revenus des batteries et réserves.', den: 'What flexibility is worth: battery spreads, BESS index, battery revenues and reserves.', items: [
+      dfr: 'Ce que vaut la flexibilité : spreads batterie, indice BESS et revenus d’une batterie (day-ahead, réserves, capacité). Les prix des réserves et de la capacité sont dans Électricité.', den: 'What flexibility is worth: battery spreads, BESS index and a battery’s revenues (day-ahead, reserves, capacity). Reserve and capacity prices are under Power.', items: [
         P('flex/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
         P('markets/spot/spread', 'Spreads batterie (TB1–TB4)', 'Battery spreads (TB1–TB4)', 'ana', 'Écarts de prix dans la journée : spreads batterie TB1 à TB4 et spread intrajournalier.', 'Price spreads within the day: battery spreads TB1 to TB4 and the intraday spread.'),
         // (note 49) a page of its own: the Index view of the battery page, no longer a tab of Batteries
         P('tools/bess-index', 'Indice BESS', 'BESS index', 'ana', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
-        P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus, mécanisme de capacité, indice BESS.', 'Battery revenues: Europe, day-ahead value, reserves, revenue streams, capacity mechanism, BESS index.'),
+        P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus et mécanisme de capacité. Les spreads TB1–TB4 et l’indice BESS ont leur page.', 'A battery’s revenues: Europe, day-ahead value, reserves, revenue streams and capacity mechanism. The TB1–TB4 spreads and the BESS index have their own pages.'),
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, carbone : les fondamentaux physiques.', den: 'Generation, demand, flows, carbon: the physical fundamentals.', items: [
@@ -96,7 +98,7 @@
         P('system/carbon', 'Intensité carbone', 'Carbon intensity', 'ana', 'Le contenu carbone de l’électricité produite, par zone.', 'The carbon content of the power generated, by zone.'),
         P('system/demand', 'Consommation', 'Demand', 'ana', 'La consommation par zone : le jour, la prévision des gestionnaires de réseau, l’historique.', 'Demand by zone: the day, the grid operators’ forecast, the history.'),
         P('system/demand/flows', 'Échanges transfrontaliers', 'Cross-border flows', 'ana', 'Les échanges entre zones et le détail de chaque frontière.', 'Flows between zones and the detail of each border.'),
-        P('system/france/regions', 'Régions', 'Regions', 'ana', 'Production, capacités et consommation des régions françaises.', 'Generation, capacity and demand of the French regions.'),
+        P('system/france/regions', 'Régions', 'Regions', 'ana', 'Production, consommation, capacités et facteurs de charge des régions françaises ; leur prix capté est dans ENR › Capture.', 'Generation, demand, capacity and load factors of the French regions; their capture price is under RES › Capture.'),
         P('system/bilan', 'Bilan électrique', 'Yearly review', 'ana', 'L’année électrique du pays choisi en haut : production par filière, prix, heures négatives ; pour la France, le bilan complet avec les chiffres de RTE.', 'The power year of the country chosen at the top: production by source, prices, negative hours; for France, the full review with RTE’s figures.'),
       ] },
     { id: 'weather', fr: 'Météo', en: 'Weather', icon: svg('<path d="M7 17.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.8 3.8 0 0 0 1 7.5z"/><path d="M9 21l1-2M13 21l1-2"/>'),
@@ -151,25 +153,26 @@
     'markets/drivers': ['markets/forwards', 'markets/fuels', 'system/replay'],
     'markets/spot/overview': ['markets/fuels', 'markets/drivers'],   // the pages of the section are its tiles
     'markets/spot': ['markets/spot/negative', 'markets/spot/spread', 'system/generation'],
-    'markets/forwards': ['markets/fuels/forwards', 'markets/fuels/spreads', 'tools/ppa'],
-    'markets/fuels': ['markets/forwards', 'system/generation'],
+    'markets/forwards': ['markets/fuels/forwards', 'markets/fuels/spreads', 'tools/ppa', 'markets/capacity'],
+    'markets/capacity': ['markets/bess', 'markets/forwards', 'intel/regulation'],
+    'markets/fuels': ['markets/forwards', 'markets/fuels/spreads', 'system/generation'],
     'markets/fuels/forwards': ['markets/forwards'],
-    'markets/fuels/spreads': ['markets/forwards', 'system/generation'],
+    'markets/fuels/spreads': ['markets/fuels', 'markets/forwards', 'system/generation'],
     'intel/analysis': ['system/replay', 'tools/compare'],
     'tools/ppa': ['renewables/ppa-ref', 'renewables/capture', 'renewables/m0', 'markets/forwards', 'markets/go', 'tools/forecast'],
-    'renewables/ppa-ref': ['tools/ppa', 'markets/forwards', 'renewables/capture', 'markets/go'],
+    'renewables/ppa-ref': ['tools/ppa', 'markets/forwards', 'renewables/capture', 'markets/go', 'markets/spot/imbalance'],
     'renewables/production': ['renewables/capture', 'tools/forecast', 'markets/spot/negative'],
-    'renewables/capture': ['tools/ppa', 'markets/spot/negative', 'renewables/capacity'],
-    'renewables/m0': ['tools/ppa', 'markets/go'],
+    'renewables/capture': ['tools/ppa', 'markets/spot', 'markets/spot/negative', 'renewables/capacity', 'system/france/regions'],
+    'renewables/m0': ['tools/ppa', 'markets/go', 'markets/spot', 'markets/forwards'],
     'tools/forecast': ['tools/ppa', 'renewables/production', 'system/weather', 'markets/spot/imbalance'],
-    'markets/go': ['tools/ppa', 'renewables/m0'],
+    'markets/go': ['tools/ppa', 'renewables/ppa-ref', 'renewables/m0'],
     'renewables/capacity': ['renewables/capture', 'system/generation'],
-    'markets/bess': ['tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance'],
+    'markets/bess': ['tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance', 'markets/capacity'],
     'tools/bess-index': ['markets/bess', 'tools/boa'],
     'tools/boa': ['markets/bess', 'markets/spot/spread'],
     'markets/spot/negative': ['renewables/capture', 'markets/bess', 'markets/spot'],
     'markets/spot/spread': ['markets/bess', 'tools/boa', 'markets/spot'],
-    'markets/spot/imbalance': ['markets/bess', 'tools/boa', 'tools/forecast'],
+    'markets/spot/imbalance': ['markets/bess', 'tools/boa', 'tools/forecast', 'renewables/ppa-ref'],
     'system/map': ['system/demand/flows', 'system/replay'],
     'system/generation': ['system/generation/nuclear', 'markets/spot', 'renewables/capacity'],
     'system/generation/nuclear': ['system/generation', 'system/generation/outages', 'markets/forwards'],
@@ -177,7 +180,7 @@
     'system/carbon': ['tools/carbon'],
     'system/demand': ['system/weather'],
     'system/demand/flows': ['system/map'],
-    'system/france/regions': ['renewables/capture'],
+    'system/france/regions': ['renewables/capture', 'markets/go'],
     'system/bilan': ['renewables/capacity', 'markets/spot'],
     'system/weather': ['tools/forecast', 'system/demand'],
     'system/weather/hdd': ['system/demand', 'markets/fuels'],
@@ -191,7 +194,7 @@
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
   const ROOT = { 'home': 'pkhome', 'fuels/overview': 'pkb-fuels', 'renewables/overview': 'pkb-ren', 'renewables/ppa-ref': 'pkb-ppaRef', 'flex/overview': 'pkb-flex', 'system/overview': 'pkb-sys', 'analysis/overview': 'pkb-ana', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
-    'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward',
+    'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward', 'markets/capacity': 'capgc',
     'markets/fuels': 'eua', 'markets/fuels/forwards': 'euafwd', 'markets/fuels/spreads': 'spark', 'markets/go': 'goprices', 'markets/bess': 'bess',
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
     'system/generation/outages': 'remit', 'system/demand': 'load', 'system/demand/flows': 'crossborder', 'system/france': 'frsystem', 'system/france/regions': 'regions',

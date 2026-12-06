@@ -1,6 +1,10 @@
-// Beta · Système › Régions enriched, ENR & PPA › Capture › « Compare countries » linked to it, and GO › France auctions
+// Beta · Système › Régions enriched, ENR & PPA › Capture › « Par région », and GO › France auctions
 // with a price chart by region (owner, 5 Dec. 2026, mockups « Régions enrichie » v3 and « GO par région » option B,
 // notes 72 and 187). Loaded only when the beta is on (js/beta.js); the current site is untouched.
+// (owner, 6 Dec. 2026, plan « données de marché / valorisation », move 2) what a region's output is WORTH (captured
+// price, capture rate, gap to the M0) left Régions for ENR & PPA › Capture › « Par région », merged there with the capture
+// rate by region that sat under Cannibalisation; Régions keeps what is physical (generation, consumption, capacity, load
+// factors). Both pages share the region and the month chosen, and link to each other.
 //   · Regions: one region and one month chosen in the bar. Data: data/history/regions/<YYYY-MM>.json (monthly job
 //     scripts/fetch_fr_regions_monthly.py, from Sept. 2026), data/history/fr_regional_capture.json (yearly, consolidated)
 //     and data/cre_m0.json (national M0, yearly baseload). Every key figure carries its change vs the month before
@@ -31,23 +35,8 @@
   const sec = (id, icon, title, meta, body) => `<div class="hist-section hist-section-strong" id="${id}"><div class="hist-section-header open" onclick="toggleStrongSection('${id}')"><div class="hist-section-title">${ICON(icon)}<span class="pkr-t" id="${id}-t">${title}</span><span class="pk-hs-meta" id="${id}-m">${meta}</span></div>${CHEV}</div><div class="hist-section-body open" id="hs-body-${id.slice(3)}">${body}</div></div>`;
   const card = (id, title, sub, src, h) => `<div class="chart-container fuel-card" style="min-width:0"><div class="fuel-card-head"><div><div class="table-title" id="${id}-title">${title}</div><div class="fuel-card-sub" id="${id}-sub">${sub}</div></div><span class="source-badge">${src}</span></div><div style="position:relative;height:${h}px"><canvas id="${id}" style="width:100%;height:${h}px"></canvas></div></div>`;
   const meth = (id, html) => `<details class="pk-meth" id="${id}"><summary>${T('Méthode et sources', 'Method and sources')}</summary><div class="pk-meth-b">${html}</div></details>`;
-  // a « See also » link to one view of another page: open the page, then click its tab (compared in English, pkEN)
-  function seeAlso(route, tab) {
-    location.hash = '#' + route;
-    if (!tab) return;
-    let n = 16;
-    const pick = () => {
-      const b = [...document.querySelectorAll('main .page.active .pk-views .tab-btn, main .page.active .tabs-nav .tab-btn')]
-        .find(x => x.offsetParent !== null && (window.pkEN ? pkEN(x.textContent.trim()) : x.textContent.trim()) === tab);
-      if (b) { b.click(); const s = tab === 'Compare countries' ? $('hs-renewables-eu') : null; if (s) s.scrollIntoView({ block: 'start' }); return; }
-      if (n-- > 0) setTimeout(pick, 250);
-    };
-    setTimeout(pick, 300);
-  }
-  document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[data-pkr-see]'); if (!a) return;
-    e.preventDefault(); seeAlso(a.dataset.pkrSee, a.dataset.pkrTab || '');
-  });
+  // a link to one view of another page (js/reserves.js › pkGoView): the view named in the language on screen
+  const xl = (route, view, label, s) => `<a href="#${route}" data-pk-go="${route}" data-pk-view="${esc(view || '')}"${s ? ` data-pk-sec="${s}"` : ''}>${label} ›</a>`;
 
   // ════════════════ Système › Régions ════════════════
   const pg = $('page-regions');
@@ -59,10 +48,17 @@
     const src1 = T('RTE éCO2mix régional · ENTSO-E', 'RTE éCO2mix regional · ENTSO-E');
     const month = sec('hs-reg-month', I_MAP, T('Région · mois', 'Region · month'), T('région et mois choisis dans la barre', 'region and month chosen in the bar'),
       `<div class="kpi-strip fuel-kpis" id="reg-b-kpis"></div>
-       <div class="fuel-grid-2" style="margin-bottom:6px">${card('reg-capgap-w', T('Éolien · prix capté région − national', 'Wind · regional − national capture price'), '', src1, 330)}${card('reg-capgap-s', T('Solaire · prix capté région − national', 'Solar · regional − national capture price'), '', src1, 330)}</div>
        <div class="fuel-note" id="reg-b-note1"></div>
-       <div class="fuel-note pkr-see">${T('Voir aussi', 'See also')} : <a href="#renewables/capture" data-pkr-see="renewables/capture" data-pkr-tab="Compare countries">${T('le taux de capture par pays (Capture › Comparer les pays)', 'capture rates by country (Capture › Compare countries)')}</a></div>
+       <div class="pk-xlink pk-xlinks">${xl('renewables/capture', T('Par région', 'By region'), T('Ce que vaut la production de chaque région : prix capté et écart au M0 (Capture › Par région)', 'What each region’s output is worth: capture price and gap to the M0 (Capture › By region)'))}${xl('markets/go/auctions', T('Enchères France', 'France auctions'), T('Les garanties d’origine vendues aux enchères, région par région (GO › Enchères France)', 'Guarantees of origin sold at auction, region by region (GO › France auctions)'))}</div>
        ${meth('reg-b-meth1', '')}`);
+    // ── ENR & PPA › Capture › Par région: the region's capture price, its gap to national and to the M0, its capture rate ──
+    const capMonth = sec('hs-cap-reg', I_MAP, T('Prix capté par région', 'Capture price by region'), T('région et mois choisis ci-dessous', 'region and month chosen below'),
+      `<div class="pk-sec-controls"><span class="fuel-toolbar-lbl">${T('Région', 'Region')}</span><select class="country-select" id="reg-c-region" aria-label="${T('Région', 'Region')}"></select><span class="fuel-toolbar-lbl">${T('Mois', 'Month')}</span><select class="country-select" id="reg-c-month" aria-label="${T('Mois', 'Month')}"></select></div>
+       <div class="kpi-strip fuel-kpis" id="reg-c-kpis"></div>
+       <div class="fuel-grid-2" style="margin-bottom:6px">${card('reg-capgap-w', T('Éolien · prix capté région − national', 'Wind · regional − national capture price'), '', src1, 330)}${card('reg-capgap-s', T('Solaire · prix capté région − national', 'Solar · regional − national capture price'), '', src1, 330)}</div>
+       <div class="fuel-note" id="reg-c-note1"></div>
+       <div class="pk-xlink pk-xlinks">${xl('system/france/regions', T("Vue d'ensemble", 'Overview'), T('Production, consommation et facteurs de charge de la région (Système › Régions)', 'The region’s generation, consumption and load factors (System › Regions)'))}${xl('renewables/capture', T('Comparer les pays', 'Compare countries'), T('Le taux de capture par pays (Capture › Comparer les pays)', 'Capture rates by country (Capture › Compare countries)'))}</div>
+       ${meth('reg-c-meth1', '')}`);
     const m0 = sec('hs-reg-m0', I_LINE, T('Écart au M0 et taux de capture', 'Gap to the M0 and capture rate'), T('par région, calcul PowerKlock', 'by region, a PowerKlock calculation'),
       `<div class="fuel-grid-2" style="margin-bottom:6px">${card('reg-m0gap', T('Écart au M0 par région', 'Gap to the M0 by region'), '', T('RTE · ENTSO-E · CRE', 'RTE · ENTSO-E · CRE'), 360)}${card('reg-caphist', T('Taux de capture · région et France', 'Capture rate · region and France'), '', src1, 360)}</div>
        <div class="fuel-note" id="reg-b-note2"></div>
@@ -70,7 +66,16 @@
     const pc = sec('hs-reg-pc', I_BAR, T('Production et consommation par région', 'Generation and consumption by region'), T('moyenne du mois, GW', 'monthly average, GW'),
       `<div class="chart-container fuel-card" style="margin-bottom:6px"><div class="fuel-card-head"><div><div class="table-title" id="reg-pc-title">${T('Production et consommation par région', 'Generation and consumption by region')}</div><div class="fuel-card-sub" id="reg-pc-sub"></div></div><span class="source-badge">${T('RTE éCO2mix régional', 'RTE éCO2mix regional')}</span></div><div style="position:relative;height:${innerWidth < 700 ? 440 : 290}px"><canvas id="reg-pc" style="width:100%;height:${innerWidth < 700 ? 440 : 290}px"></canvas></div></div>
        <div class="fuel-note" id="reg-b-note3"></div>`);
-    $('hs-regions-0').insertAdjacentHTML('beforebegin', month + m0 + pc);
+    $('hs-regions-0').insertAdjacentHTML('beforebegin', month + pc);
+    // the capture rate by region over one or several years (js/capture-regions.js) leaves Cannibalisation for this view
+    const capPg = $('page-renewables'), yrSel = $('cn-reg-year');
+    if (capPg) {
+      capPg.insertAdjacentHTML('beforeend', capMonth + m0 + sec('hs-cap-reg-yr', I_BAR, T('Taux de capture par région · sur une ou plusieurs années', 'Capture rate by region · over one or several years'),
+        T('années complètes, régions classées, avec la France', 'full years, regions ranked, with France'), ''));
+      const yb = $('hs-body-cap-reg-yr'), ctl = yrSel && yrSel.closest('.pk-sec-controls'), grid = $('cn-reg') && $('cn-reg').closest('.fuel-grid-2'), note = $('cn-reg-note');
+      if (yb) [ctl, grid, note].forEach(e => { if (e) yb.appendChild(e); });
+      if (ctl) ctl.style.margin = '0';
+    }
     // region and month in the bar, before the « updated » badge
     const fl = pg.querySelector('.pr-tabs-bar-filters');
     if (fl) fl.insertAdjacentHTML('afterbegin', `<select class="country-select" id="reg-b-region" aria-label="${T('Région', 'Region')}"></select><select class="country-select" id="reg-b-month" aria-label="${T('Mois', 'Month')}"></select>`);
@@ -107,25 +112,34 @@
       return ys[ys.length - 1] || null;
     }
 
-    async function draw() {
-      const D = await load();
-      if (!D.months.length) { const k = $('reg-b-kpis'); if (k) k.innerHTML = '<div class="fuel-note">' + T('Données régionales mensuelles indisponibles.', 'Monthly regional data not available.') + '</div>'; return; }
-      const rs = $('reg-b-region'), ms = $('reg-b-month');
-      const f0 = D.M[D.months[D.months.length - 1]];
+    // the region and month chosen: one pair of lists in Régions' bar, one in Capture › Par région, both on the same state
+    function lists(D, rid, mid, redraw) {
+      const rs = $(rid), ms = $(mid), f0 = D.M[D.months[D.months.length - 1]];
       if (rs && !rs.options.length) {
         rs.innerHTML = Object.entries(f0.regions).sort((a, b) => a[1].name.localeCompare(b[1].name, 'fr')).map(([c, r]) => `<option value="${c}">${esc(r.name)}</option>`).join('');
-        rs.addEventListener('change', () => { S.region = rs.value; save(); draw(); syncLf(); });
+        rs.addEventListener('change', () => { S.region = rs.value; save(); redraw(); syncLf(); });
       }
       if (ms && !ms.options.length) {
         ms.innerHTML = D.months.slice().reverse().map(m => `<option value="${m}">${esc(mLabel(D.M[m]))}</option>`).join('');
-        ms.addEventListener('change', () => { S.month = ms.value; save(); draw(); });
+        ms.addEventListener('change', () => { S.month = ms.value; save(); redraw(); });
       }
       if (!S.month || !D.M[S.month]) { const full = D.months.filter(m => D.M[m].complete); S.month = full[full.length - 1] || D.months[D.months.length - 1]; }
       if (!f0.regions[S.region]) S.region = '76';
       if (rs) rs.value = S.region; if (ms) ms.value = S.month;
       const F = D.M[S.month], P = D.M[addMonth(S.month, -1)], R = F.regions[S.region], RP = P && P.regions[S.region];
-      const name = R.name, mL = mLabel(F), vs = P ? monthShort(P.month) : '';
-      const t1 = $('hs-reg-month-t'); if (t1) t1.textContent = name + ' · ' + mL;
+      return { F, P, R, RP, mL: mLabel(F), vs: P ? monthShort(P.month) : '' };
+    }
+    const srcLine = (F, P) => T('Source : RTE éCO2mix régional (ODRÉ) × prix day-ahead France (ENTSO-E), ', 'Source: RTE éCO2mix regional (ODRÉ) × France day-ahead price (ENTSO-E), ') +
+      F.priceDays + T(' jours avec prix. Variations : contre ', ' days with prices. Changes: against ') + (P ? monthName(P.month) : T('la moyenne des 12 régions', 'the mean of the 12 regions')) + '.';
+    const srcPara = F => T(`<p>Source : RTE éCO2mix régional sur ODRÉ (licence Etalab), ${F.source.nature === 'real-time' ? 'données temps réel' : 'données consolidées'} ; prix ENTSO-E ; fichier data/history/regions/${F.month}.json (job mensuel scripts/fetch_fr_regions_monthly.py).</p>`,
+      `<p>Source: RTE éCO2mix regional on ODRÉ (Etalab licence), ${F.source.nature === 'real-time' ? 'real-time data' : 'consolidated data'}; ENTSO-E prices; file data/history/regions/${F.month}.json (monthly job scripts/fetch_fr_regions_monthly.py).</p>`);
+
+    // ── Système › Régions: what is physical (generation, consumption, load factors), the chosen region and month ──
+    async function draw() {
+      const D = await load();
+      if (!D.months.length) { const k = $('reg-b-kpis'); if (k) k.innerHTML = '<div class="fuel-note">' + T('Données régionales mensuelles indisponibles.', 'Monthly regional data not available.') + '</div>'; return; }
+      const { F, P, R, RP, mL, vs } = lists(D, 'reg-b-region', 'reg-b-month', draw);
+      const t1 = $('hs-reg-month-t'); if (t1) t1.textContent = R.name + ' · ' + mL;
       // ── key figures: change vs the month before (or vs the 12 regions when there is none), national figure in the meta ──
       const all = Object.values(F.regions), avg = k => all.reduce((a, r) => a + (k(r) || 0), 0) / all.length;
       const rank = k => all.slice().sort((a, b) => k(b) - k(a)).indexOf(R) + 1;
@@ -136,31 +150,46 @@
       const c2 = RP ? chgPct(prod, prodGW(RP, P), 2, 'GW', vs) : chgPct(prod, avg(r => prodGW(r, F)), 2, 'GW', vsAvg);
       const c3 = RP ? chgPts(R.lf.wind, RP.lf.wind, vs) : chgPts(R.lf.wind, avg(r => r.lf.wind), vsAvg);
       const c4 = RP ? chgPts(R.lf.solar, RP.lf.solar, vs) : chgPts(R.lf.solar, avg(r => r.lf.solar), vsAvg);
-      const capChg = k => RP && RP.cap[k] != null ? chgPct(R.cap[k], RP.cap[k], 1, '€', vs) : chgPct(R.cap[k], F.national[k].cap, 1, '€', T('national', 'national'));
-      const capMeta = k => sg(R.gapNat[k], 1) + T(' € par rapport au national (', ' € against national (') + nf(F.national[k].cap, 1) + ') · M0 ' + sg(R.gapM0[k], 1) + ' €';
       $('reg-b-kpis').innerHTML =
         kpi(T('Consommation moyenne', 'Average consumption'), nf(cons, 2), 'GW', c1, nf(cons / consFR * 100, 1) + T(' % de la France', ' % of France')) +
         kpi(T('Production moyenne', 'Average generation'), nf(prod, 2), 'GW', c2, T('couvre ', 'covers ') + nf(prod / cons * 100, 0) + T(' % de la consommation', ' % of consumption')) +
         kpi(T('Facteur de charge éolien', 'Wind load factor'), nf(R.lf.wind, 1), '%', c3, rk(rank(r => r.lf.wind)) + T(' des 12 régions', ' of the 12 regions')) +
-        kpi(T('Facteur de charge solaire', 'Solar load factor'), nf(R.lf.solar, 1), '%', c4, rk(rank(r => r.lf.solar)) + T(' des 12 régions', ' of the 12 regions')) +
+        kpi(T('Facteur de charge solaire', 'Solar load factor'), nf(R.lf.solar, 1), '%', c4, rk(rank(r => r.lf.solar)) + T(' des 12 régions', ' of the 12 regions'));
+      if (window.PKTone) setTimeout(() => PKTone.run(), 50);
+      $('reg-b-note1').textContent = T('Source : RTE éCO2mix régional (ODRÉ). Variations : contre ', 'Source: RTE éCO2mix regional (ODRÉ). Changes: against ') + (P ? monthName(P.month) : T('la moyenne des 12 régions', 'the mean of the 12 regions')) + '.';
+      $('reg-b-meth1').querySelector('.pk-meth-b').innerHTML = T(
+        `<p>Production et consommation : énergie des quarts d’heure RTE éCO2mix régional (MWh = puissance × pas) ÷ heures couvertes, en GW moyens ; production = nucléaire, thermique, hydraulique, éolien, solaire, bioénergies. Facteur de charge : moyenne du taux de charge (TCH) publié par RTE.</p>
+         <p>Le prix capté, le taux de capture et l’écart au M0 de chaque région sont dans ENR &amp; PPA › Capture › Par région.</p>`,
+        `<p>Generation and consumption: energy of RTE éCO2mix regional quarter-hours (MWh = power × step) ÷ hours covered, as mean GW; generation = nuclear, thermal, hydro, wind, solar, bioenergy. Load factor: mean of RTE’s published load factor (TCH).</p>
+         <p>Each region’s capture price, capture rate and gap to the M0 are under RES &amp; PPA › Capture › By region.</p>`) + srcPara(F);
+      drawPc(F, mL);
+    }
+
+    // ── ENR & PPA › Capture › Par région: what the region's output is worth, the chosen region and month ──
+    async function drawCap() {
+      const D = await load();
+      if (!D.months.length) { const k = $('reg-c-kpis'); if (k) k.innerHTML = '<div class="fuel-note">' + T('Données régionales mensuelles indisponibles.', 'Monthly regional data not available.') + '</div>'; return; }
+      const { F, P, R, RP, mL, vs } = lists(D, 'reg-c-region', 'reg-c-month', drawCap);
+      const t1 = $('hs-cap-reg-t'); if (t1) t1.textContent = T('Prix capté · ', 'Capture price · ') + R.name + ' · ' + mL;
+      const capChg = k => RP && RP.cap[k] != null ? chgPct(R.cap[k], RP.cap[k], 1, '€', vs) : chgPct(R.cap[k], F.national[k].cap, 1, '€', T('national', 'national'));
+      const capMeta = k => sg(R.gapNat[k], 1) + T(' € par rapport au national (', ' € against national (') + nf(F.national[k].cap, 1) + ') · M0 ' + sg(R.gapM0[k], 1) + ' €';
+      $('reg-c-kpis').innerHTML =
         kpi(T('Prix capté éolien', 'Wind capture price'), nf(R.cap.wind, 1), '€/MWh', capChg('wind'), capMeta('wind'), rateLine(R, F, 'wind')) +
         kpi(T('Prix capté solaire', 'Solar capture price'), nf(R.cap.solar, 1), '€/MWh', capChg('solar'), capMeta('solar'), rateLine(R, F, 'solar'));
       if (window.PKTone) setTimeout(() => PKTone.run(), 50);
       drawGaps(F, mL);
-      $('reg-b-note1').textContent = T('Source : RTE éCO2mix régional (ODRÉ) × prix day-ahead France (ENTSO-E), ', 'Source: RTE éCO2mix regional (ODRÉ) × France day-ahead price (ENTSO-E), ') +
-        F.priceDays + T(' jours avec prix. Variations : contre ', ' days with prices. Changes: against ') + (P ? monthName(P.month) : T('la moyenne des 12 régions', 'the mean of the 12 regions')) + '.';
+      // one short source line under the charts (a longer one would be folded into a second « Méthode et sources »)
+      $('reg-c-note1').textContent = T('Source : RTE éCO2mix régional (ODRÉ) × day-ahead France (ENTSO-E).', 'Source: RTE éCO2mix regional (ODRÉ) × France day-ahead (ENTSO-E).');
       const miss = F.days.length - F.priceDays;
-      $('reg-b-meth1').querySelector('.pk-meth-b').innerHTML = T(
-        `<p>Production et consommation : énergie des quarts d’heure RTE éCO2mix régional (MWh = puissance × pas) ÷ heures couvertes, en GW moyens ; production = nucléaire, thermique, hydraulique, éolien, solaire, bioénergies. Facteur de charge : moyenne du taux de charge (TCH) publié par RTE.</p>
-         <p>Prix capté = Σ(production régionale × prix day-ahead France du quart d’heure de livraison, heure de Paris) ÷ Σ production ; national = même calcul sur la somme des 12 régions. La France est une seule zone de prix : l’écart régional vient seulement du profil de production. Taux de capture = prix capté ÷ prix base du mois (moyenne des prix moyens journaliers publiés), la base du reste du site ; en %, l’écart au national est en points de taux.${miss > 0 ? ' ' + miss + ' jour(s) du mois sans prix publié : non comptés.' : ''}</p>
-         <p>Écart au M0 = même prix capté sur les seuls pas à prix ≥ 0 (convention CRE) − M0 national de la CRE (${F.m0Ref.windSrc === 'cre' ? 'officiel' : 'estimation PowerKlock'} pour l’éolien, ${F.m0Ref.solarSrc === 'cre' ? 'officiel' : 'estimation PowerKlock'} pour le solaire) : calcul PowerKlock, la CRE ne publie qu’un M0 national.</p>
-         <p>Source : RTE éCO2mix régional sur ODRÉ (licence Etalab), ${F.source.nature === 'real-time' ? 'données temps réel' : 'données consolidées'} ; prix ENTSO-E ; fichier data/history/regions/${F.month}.json (job mensuel scripts/fetch_fr_regions_monthly.py).</p>`,
-        `<p>Generation and consumption: energy of RTE éCO2mix regional quarter-hours (MWh = power × step) ÷ hours covered, as mean GW; generation = nuclear, thermal, hydro, wind, solar, bioenergy. Load factor: mean of RTE’s published load factor (TCH).</p>
-         <p>Capture price = Σ(regional output × France day-ahead price of the delivery quarter-hour, Paris time) ÷ Σ output; national = the same on the sum of the 12 regions. France is one price zone: a regional gap comes only from the output profile. Capture rate = capture price ÷ the month’s baseload (mean of the published daily averages), the baseload used across the site; in %, the gap to national is in rate points.${miss > 0 ? ' ' + miss + ' day(s) of the month without a published price: left out.' : ''}</p>
-         <p>Gap to the M0 = the same capture price on the steps priced ≥ 0 only (CRE convention) − the CRE’s national M0 (${F.m0Ref.windSrc === 'cre' ? 'official' : 'PowerKlock estimate'} for wind, ${F.m0Ref.solarSrc === 'cre' ? 'official' : 'PowerKlock estimate'} for solar): a PowerKlock calculation, the CRE publishes a national M0 only.</p>
-         <p>Source: RTE éCO2mix regional on ODRÉ (Etalab licence), ${F.source.nature === 'real-time' ? 'real-time data' : 'consolidated data'}; ENTSO-E prices; file data/history/regions/${F.month}.json (monthly job scripts/fetch_fr_regions_monthly.py).</p>`);
-      drawM0(D, F); drawHist(D, R.name); drawPc(F, mL);
+      $('reg-c-meth1').querySelector('.pk-meth-b').innerHTML = '<p>' + esc(srcLine(F, P)) + '</p>' + T(
+        `<p>Prix capté = Σ(production régionale × prix day-ahead France du quart d’heure de livraison, heure de Paris) ÷ Σ production ; national = même calcul sur la somme des 12 régions. La France est une seule zone de prix : l’écart régional vient seulement du profil de production. Taux de capture = prix capté ÷ prix base du mois (moyenne des prix moyens journaliers publiés), la base du reste du site ; en %, l’écart au national est en points de taux.${miss > 0 ? ' ' + miss + ' jour(s) du mois sans prix publié : non comptés.' : ''}</p>
+         <p>Écart au M0 = même prix capté sur les seuls pas à prix ≥ 0 (convention CRE) − M0 national de la CRE (${F.m0Ref.windSrc === 'cre' ? 'officiel' : 'estimation PowerKlock'} pour l’éolien, ${F.m0Ref.solarSrc === 'cre' ? 'officiel' : 'estimation PowerKlock'} pour le solaire) : calcul PowerKlock, la CRE ne publie qu’un M0 national.</p>`,
+        `<p>Capture price = Σ(regional output × France day-ahead price of the delivery quarter-hour, Paris time) ÷ Σ output; national = the same on the sum of the 12 regions. France is one price zone: a regional gap comes only from the output profile. Capture rate = capture price ÷ the month’s baseload (mean of the published daily averages), the baseload used across the site; in %, the gap to national is in rate points.${miss > 0 ? ' ' + miss + ' day(s) of the month without a published price: left out.' : ''}</p>
+         <p>Gap to the M0 = the same capture price on the steps priced ≥ 0 only (CRE convention) − the CRE’s national M0 (${F.m0Ref.windSrc === 'cre' ? 'official' : 'PowerKlock estimate'} for wind, ${F.m0Ref.solarSrc === 'cre' ? 'official' : 'PowerKlock estimate'} for solar): a PowerKlock calculation, the CRE publishes a national M0 only.</p>`) + srcPara(F);
+      drawM0(D, F); drawHist(D, R.name);
     }
+    // drawn when its view is shown (js/views.js says which), and again when its region or month changes
+    document.addEventListener('pk-view', e => { if (e.detail && e.detail.key === 'renewables' && e.detail.label === 'By region') setTimeout(drawCap, 60); });
 
     // ── regional − national capture price, wind and solar: diverging bars, regions ranked, zero = national; in €/MWh or
     // in points of capture rate (capture price ÷ the month's baseload, the same baseload as the rest of the site) ──
@@ -210,8 +239,8 @@
       if (s) s.textContent = S.m0p === 'month'
         ? mLabel(F) + T(' · €/MWh · M0 local (pas à prix ≥ 0) − M0 national ', ' · €/MWh · local M0 (steps priced ≥ 0) − national M0 ') + nf(F.m0Ref.wind, 1) + ' / ' + nf(F.m0Ref.solar, 1)
         : Y + T(' · €/MWh · écart de taux de capture (prix > 0) × base ', ' · €/MWh · gap in capture rate (prices > 0) × baseload ') + nf(b, 2) + ' €/MWh';
-      $('reg-b-note2').textContent = T('Sources : RTE éCO2mix régional (ODRÉ), prix day-ahead ENTSO-E, M0 de la CRE (cre_m0.json). L’écart au M0 par région est un calcul PowerKlock.', 'Sources: RTE éCO2mix regional (ODRÉ), ENTSO-E day-ahead prices, CRE M0 (cre_m0.json). The gap to the M0 by region is a PowerKlock calculation.');
-      $('reg-b-meth2').querySelector('.pk-meth-b').innerHTML = T(
+      $('reg-b-note2').textContent = T('Sources : RTE éCO2mix régional (ODRÉ), day-ahead ENTSO-E, M0 de la CRE.', 'Sources: RTE éCO2mix regional (ODRÉ), ENTSO-E day-ahead, CRE M0.');
+      $('reg-b-meth2').querySelector('.pk-meth-b').innerHTML = T('<p>L’écart au M0 par région est un calcul PowerKlock (M0 de la CRE : cre_m0.json).</p>', '<p>The gap to the M0 by region is a PowerKlock calculation (CRE M0: cre_m0.json).</p>') + T(
         `<p>Mois : M0 local = prix capté de la région sur les seuls pas à prix ≥ 0, comme le M0 de la CRE ; on lui retire le M0 national du mois (CRE, ou estimation PowerKlock tant que la CRE n’a pas publié). Données data/history/regions/&lt;mois&gt;.json.</p>
          <p>Année ${Y || ''} : RTE éCO2mix régional consolidé (data/history/fr_regional_capture.json) ; écart = (taux de capture de la région − taux national, production aux pas à prix &gt; 0) × prix base de l’année${b ? ' (' + nf(b, 2) + ' €/MWh, moyenne des bases mensuelles de cre_m0.json pondérée par les jours)' : ''}.</p>
          <p>Taux de capture : prix capté ÷ prix base, toutes heures, années complètes ; la ligne pointillée est la France (somme des 12 régions).</p>`,
@@ -257,9 +286,9 @@
     window.renderRegions = function () { draw().then(() => setTimeout(syncLf, 1500)); return orig ? orig.apply(this, arguments) : undefined; };
   }
 
-  // ════════════════ ENR & PPA › Capture › Compare countries: link back to the regions ════════════════
+  // ════════════════ ENR & PPA › Capture › Compare countries: link to the French regions (Par région) ════════════════
   const eu = $('hs-body-renewables-eu');
-  if (eu) eu.insertAdjacentHTML('beforeend', `<div class="fuel-note pkr-see">${T('Voir aussi', 'See also')} : <a href="#system/france/regions" data-pkr-see="system/france/regions">${T('les régions françaises, prix capté et écart au M0 (Système › Régions)', 'the French regions, capture price and gap to the M0 (System › Regions)')}</a></div>`);
+  if (eu) eu.insertAdjacentHTML('beforeend', `<div class="pk-xlink pk-xlinks">${xl('renewables/capture', T('Par région', 'By region'), T('Les régions françaises : prix capté et écart au M0 (Capture › Par région)', 'The French regions: capture price and gap to the M0 (Capture › By region)'))}</div>`);
 
   // ════════════════ GO › France auctions: a price chart by region next to the volume chart (note 187, option B) ════════════════
   const vol = $('go-auct-reg');

@@ -106,7 +106,9 @@
   if (beta) Object.assign(R, { 'renewables/production': { page: 'renewables', tab: 0, split: 1 }, 'renewables/capture': { page: 'renewables', tab: 1 },
     'system/weather/hydro': { page: 'wxcities', tab: 2, split: 1 } });
   // the entry page of each section (js/beta-entry.js)
-  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'renewables/ppa-ref': { page: 'pkb-ppaRef' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' } });
+  if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'renewables/ppa-ref': { page: 'pkb-ppaRef' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' },
+    // Électricité › Capacité (js/beta-capacity.js, owner, 6 Dec. 2026)
+    'markets/capacity': { page: 'capgc' } });
   // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
   const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 
@@ -369,8 +371,9 @@
 
   // the tab or view open on the page (Quotidien / Historique, Coup d’œil / Découverte / Expert…) goes in the address as
   // ?v=<n>, so a link reopens it and Back returns to the previous tab. Pages that write their own settings in the
-  // address (comparator, replay) and routes that are themselves tabs (Renewables › M0) keep their addresses.
-  const OWN_PARAMS = new Set(['tools/compare', 'system/replay']);
+  // address (comparator, replay, a milestone of Évolutions: #intel/regulation?m=capa-new) and routes that are themselves
+  // tabs (Renewables › M0) keep their addresses.
+  const OWN_PARAMS = new Set(['tools/compare', 'system/replay', 'intel/regulation']);
   function viewTabs() {
     const pg = document.querySelector('.page.active'); if (!pg) return [];
     const bar = [...pg.querySelectorAll('.pr-tabs-bar .pk-views, .pr-tabs-bar .tabs-nav')].find(b => b.offsetParent !== null);

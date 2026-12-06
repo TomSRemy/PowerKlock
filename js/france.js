@@ -1101,14 +1101,18 @@
       html += chartBox('fr-chart-nuc', 260);
       html += sectionClose();
 
-      html += sectionOpen('Capacity guarantees · bilateral trades',
-        'Volume-weighted monthly price per delivery year (€/MW/year, log scale) · RTE capacity registry', '');
-      html += chartBox('fr-chart-gc', 280);
-      html += '<div id="fr-gc-table" style="margin-top:12px"></div>';
-      html += sectionClose();
+      // in the beta, the capacity guarantees have their own page, Électricité › Capacité (js/beta-capacity.js, 6 Dec. 2026)
+      var gcHere = !(window.PKBeta && PKBeta.on);
+      if (gcHere) {
+        html += sectionOpen('Capacity guarantees · bilateral trades',
+          'Volume-weighted monthly price per delivery year (€/MW/year, log scale) · RTE capacity registry', '');
+        html += chartBox('fr-chart-gc', 280);
+        html += '<div id="fr-gc-table" style="margin-top:12px"></div>';
+        html += sectionClose();
+      }
 
       host.innerHTML = html;
-      if (window.PKW && typeof renderCapacityGcTable === 'function') {
+      if (gcHere && window.PKW && typeof renderCapacityGcTable === 'function') {
         PKW.draw('fr-capacity-gc', 'fr-chart-gc', {});
         renderCapacityGcTable('fr-gc-table');
       }
