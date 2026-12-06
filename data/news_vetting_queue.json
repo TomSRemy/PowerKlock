@@ -1,65 +1,11 @@
 {
- "updated": "2026-12-06T04:51:53+00:00",
+ "updated": "2026-12-06T05:40:58+00:00",
  "outlets": [
-  {
-   "outlet": "business-times.fr",
-   "site": "business-times.fr",
-   "n": 2,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "2424.mg",
-   "site": "2424.mg",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "AD HOC NEWS",
-   "site": "ad-hoc-news.de",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Ahraminfo",
-   "site": "french.ahram.org.eg",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "AOL.com",
-   "site": "aol.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Atlantico",
-   "site": "atlantico.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Devdiscourse",
-   "site": "devdiscourse.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
   {
    "outlet": "FOREX.com",
    "site": "forex.com",
    "n": 1,
    "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Gulf Times",
-   "site": "gulf-times.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Génération NT",
-   "site": "generation-nt.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
   },
   {
    "outlet": "Jordan News",
@@ -68,76 +14,22 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Le Bien Public",
-   "site": "bienpublic.com",
+   "outlet": "Le Journal de Mayotte",
+   "site": "lejournaldemayotte.yt",
    "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Le Populaire du Centre",
-   "site": "lepopulaire.fr",
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
    "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Le Revenu",
-   "site": "lerevenu.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "NeozOne",
-   "site": "neozone.org",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Parole de mamans",
-   "site": "paroledemamans.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Petite République.com",
-   "site": "petiterepublique.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Reda KOHEN",
-   "site": "kohenavocats.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
    "outlet": "SteelRadar",
    "site": "steelradar.com",
    "n": 1,
    "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "The Times of Israel",
-   "site": "timesofisrael.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "TotalEnergies.com",
-   "site": "totalenergies.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "TSA - Tout Sur l'Algérie",
-   "site": "tsa-algerie.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "TVA Nouvelles",
-   "site": "tvanouvelles.ca",
-   "n": 1,
-   "first_seen": "2026-12-05"
   },
   {
    "outlet": "Yakın Doğu Haber",
