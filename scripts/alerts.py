@@ -30,6 +30,8 @@ Environment
   Notifications: each new alert also goes to the member's devices that turned notifications on
   (public.push_subscription, Web Push signed with the site's key in vault.secrets, scripts/push_keys.py; migration 040).
   ALERTS_DAYS=2026-10-17,2026-10-18   evaluate these days instead (tests).
+  The e-mail and the notification are laid out by scripts/alert_mail.py: the alert first (rule, what happened, the figure,
+  the gap to the threshold, in text), then its recent history as a chart attached to the mail (cid:) and four figures.
 """
 import json
 import os
@@ -38,9 +40,13 @@ import sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
+from email.utils import formataddr
 from zoneinfo import ZoneInfo
 
 import psycopg
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import alert_mail  # noqa: E402  the mail and notification layout
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # every alert kind this script sends; the same list as the two forms (js/alerts.js, js/onboarding.js) and the database
@@ -205,13 +211,27 @@ def smtp_ready():
     return all(os.environ.get(k) for k in ('SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'))
 
 
-def send(to, items):
+def card(r, d, z, today):
+    """the alert laid out for the mail and the notification (scripts/alert_mail.py); None: the plain sentence is used"""
+    try:
+        return alert_mail.describe(r, d, z, today)
+    except Exception as e:
+        print(f'  ! {r["kind"]} not laid out: {str(e)[:120]}')
+        return None
+
+
+def send(to, items, today):
+    """items: [(card or None, plain sentence)] → one e-mail: each alert first, its context below, charts attached (cid:)"""
+    subject, text, html, imgs = alert_mail.build(items, today)
     msg = EmailMessage()
-    msg['Subject'] = 'Power.Klock alert: ' + (items[0] if len(items) == 1 else f'{len(items)} alerts')[:120]
-    msg['From'] = os.environ.get('ALERT_FROM') or os.environ['SMTP_USER']
+    msg['Subject'] = subject
+    msg['From'] = formataddr(('Power.Klock', os.environ.get('ALERT_FROM') or os.environ['SMTP_USER']))
     msg['To'] = to
-    body = '\n'.join('• ' + x for x in items)
-    msg.set_content(f'{body}\n\nPower.Klock · {SITE}\nManage your alerts on the site (bell icon in the top bar).\n')
+    msg.set_content(text)
+    msg.add_alternative(html, subtype='html')
+    part = msg.get_payload()[-1]
+    for cid, png in [('pk-logo.png', alert_mail.logo_png())] + imgs:
+        part.add_related(png, 'image', 'png', cid=f'<{cid}>')
     with smtplib.SMTP(os.environ['SMTP_HOST'], int(os.environ.get('SMTP_PORT') or 587), timeout=60) as s:
         s.starttls()
         s.login(os.environ['SMTP_USER'], os.environ['SMTP_PASS'])
@@ -235,18 +255,18 @@ def push(conn, new):
             print('no push key yet (Actions › Push keys): no notifications')
             return
         key = row[0]
-        users = sorted({r['user_id'] for _, r, _ in new})
+        users = sorted({r['user_id'] for _, r, _, _ in new})
         cur.execute('select endpoint, user_id, p256dh, auth from public.push_subscription where user_id = any(%s)', (users,))
         subs = defaultdict(list)
         for ep, uid, p, a in cur.fetchall():
             subs[uid].append((ep, p, a))
     sent, gone = 0, []
     for uid in users:
-        items = [d for _, r, d in new if r['user_id'] == uid]
+        items = [it for _, r, _, it in new if r['user_id'] == uid]
         if not subs.get(uid):
             continue
-        body = items[0] if len(items) == 1 else f'{len(items)} alertes : ' + ' · '.join(x[:60] for x in items[:3])
-        data = json.dumps({'title': 'Power.Klock · ' + ('alerte' if len(items) == 1 else f'{len(items)} alertes'), 'body': body[:220],
+        title, body = alert_mail.push_payload(items)   # the figure in the title (scripts/alert_mail.py)
+        data = json.dumps({'title': title[:120], 'body': body[:220],
                            'tag': 'pk-alert', 'url': '/?app=1#app/alerts', 'count': len(items)}, ensure_ascii=False)
         for ep, p, a in subs[uid]:
             try:
@@ -306,7 +326,7 @@ def main():
                                on conflict (rule_id, day, zone) do nothing returning id""", (r['id'], r['user_id'], d, z, detail))
                 row = cur.fetchone()
                 if row:
-                    new.append((row[0], r, detail))
+                    new.append((row[0], r, detail, (card(r, d, z, today), detail)))
         conn.commit()
         print(f'{len(new)} new alerts')
         if not new:
@@ -316,12 +336,12 @@ def main():
             print('SMTP not configured: alerts recorded, not e-mailed.')
             return 0
         by_user = defaultdict(list)
-        for eid, r, detail in new:
+        for eid, r, detail, it in new:
             if r['want_email'] and r['address']:
-                by_user[r['address']].append((eid, detail))
+                by_user[r['address']].append((eid, it))
         for addr, items in by_user.items():
             try:
-                send(addr, [x for _, x in items])
+                send(addr, [x for _, x in items], today)
                 with conn.cursor() as cur:
                     cur.execute('update public.alert_event set sent_at = now() where id = any(%s)', ([e for e, _ in items],))
                 conn.commit()
