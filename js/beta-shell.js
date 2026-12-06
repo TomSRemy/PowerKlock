@@ -847,7 +847,9 @@
       if (type === 'doughnut' || type === 'pie' || type === 'radar' || type === 'polarArea') return;   // round charts keep their square
       // the level is worked out again for each new chart drawn on the canvas (other zone, other period, other data)
       const same = c.dataset.pkbChart === String(ch.id) && c.dataset.pkbSized;
-      todo.push({ c, ch, box, r, want: same ? +c.dataset.pkbSized : chartLevel(ch, r.width) });
+      // a block may set the level of its charts (data-pkb-level="M": the key charts of an overview)
+      const fixed = c.closest('[data-pkb-level]'), lvl = fixed && HEIGHTS[fixed.dataset.pkbLevel];
+      todo.push({ c, ch, box, r, want: lvl || (same ? +c.dataset.pkbSized : chartLevel(ch, r.width)) });
     });
     // charts side by side: one height for the row (a long ranked list beside a chart lifts it to XL at most)
     todo.forEach(a => todo.forEach(b => {

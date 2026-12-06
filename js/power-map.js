@@ -35,7 +35,9 @@
     { k: 'wind', label: 'Wind', color: '#14D3A9', codes: ['B18', 'B19'] },
     { k: 'solar', label: 'Solar', color: '#FBBF24', codes: ['B16'] },
     { k: 'hydro', label: 'Hydro', color: '#3FA6B4', codes: ['B11', 'B12', 'B13'] },
-    { k: 'storage', label: 'Hydro storage & batteries', color: '#60A5FA', codes: ['B10', 'B25'] },
+    // mostly pumped hydro: the hydro family's deep blue (PK_PAL.fuel.pumped), kept against the palette plugin, which
+    // would read « batteries » in the label and paint it magenta
+    { k: 'storage', label: 'Hydro storage & batteries', color: '#2F6FC0', codes: ['B10', 'B25'] },
     { k: 'bio', label: 'Biomass & other RES', color: '#94D2BD', codes: ['B01', 'B09', 'B15'] },
     { k: 'gas', label: 'Gas', color: '#F97316', codes: ['B04', 'B03'] },
     { k: 'coal', label: 'Coal & lignite', color: '#78716C', codes: ['B02', 'B05', 'B08'] },
@@ -515,7 +517,7 @@
     const labels = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, '0') + 'h');
     const sets = GROUPS.map(g => {
       const data = labels.map((_, i) => { let v = 0, any = false; g.codes.forEach(k => { const a = d.gen && d.gen[k]; if (a && a[i] != null) { v += a[i]; any = true; } }); return any ? Math.round(v) / 1000 : null; });
-      return data.some(v => v) ? { type: 'line', label: g.label, data, backgroundColor: g.color + 'CC', borderColor: g.color, borderWidth: 0.5, fill: true, stack: 'g', pointRadius: 0, tension: 0, yAxisID: 'y' } : null;
+      return data.some(v => v) ? { type: 'line', label: g.label, data, backgroundColor: g.color + 'CC', borderColor: g.color, borderWidth: 0.5, fill: true, stack: 'g', pointRadius: 0, tension: 0, yAxisID: 'y', pkKeepColor: g.k === 'storage' } : null;
     }).filter(Boolean);
     if (Array.isArray(d.price)) sets.push({ type: 'line', label: 'Day-ahead', data: d.price.map(v => v == null ? null : Math.round(v * 10) / 10), borderColor: '#F8FAFC', borderWidth: 1.6, pointRadius: 0, fill: false, yAxisID: 'y2', tension: 0 });
     const sel = S.avg ? null : S.hour;
