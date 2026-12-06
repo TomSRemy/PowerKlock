@@ -1536,8 +1536,9 @@
   function inSummary(o) {
     const sum = $('pp-in-sum');
     if (sum && o) { const t = sum.closest('.hist-section').classList.contains('collapsed');
-      sum.textContent = t ? [(S.tech === 'solar' ? 'Solar' : 'Wind') + ' ' + o.tenor[0] + (o.tenor.length > 1 ? '–' + o.tenor[o.tenor.length - 1] : ''), f0(o.volume) + ' MWh/yr',
-        'Cal ' + o.fwds.map(f2).join(' / '), 'years ' + o.sel.map(y => String(y).slice(2)).join(','), 'imb. ' + f2(o.imb), 'GO ' + f2(o.goW), 'margin ' + f2(o.margin), 'click to edit'].join(' · ')
+      const F = FRDOC();
+      sum.textContent = t ? [(S.tech === 'solar' ? (F ? 'Solaire' : 'Solar') : (F ? 'Éolien' : 'Wind')) + ' ' + o.tenor[0] + (o.tenor.length > 1 ? '–' + o.tenor[o.tenor.length - 1] : ''), f0(o.volume) + (F ? ' MWh/an' : ' MWh/yr'),
+        'Cal ' + o.fwds.map(f2).join(' / '), (F ? 'années ' : 'years ') + o.sel.map(y => String(y).slice(2)).join(', '), (F ? 'écarts ' : 'imb. ') + f2(o.imb), 'GO ' + f2(o.goW), (F ? 'marge ' : 'margin ') + f2(o.margin), F ? 'cliquer pour modifier' : 'click to edit'].join(' · ')
         : 'Click to fold the inputs into one line'; }
   }
   function renderRest(o) {

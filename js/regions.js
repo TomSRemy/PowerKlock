@@ -190,7 +190,7 @@
     if (sel && !sel.options.length) { sel.innerHTML = REGIONS.map(r => `<option value="${r}">${r}</option>`).join(''); sel.value = 'Occitanie'; }
     const drawHist = () => PKW.draw('fr-reg-lf-history', 'reg-lf-hist', { region: sel ? sel.value : 'Occitanie' }).then(r => {
       addFullscreen('reg-lf-hist'); addDownload('reg-lf-hist', 'regional-load-factor');
-      const t = document.getElementById('reg-lf-hist-sub'); if (t && r) t.textContent = 'Monthly average (%) · ' + r.sub;
+      const t = document.getElementById('reg-lf-hist-sub'); if (t && r) t.textContent = (window.PKI18n && PKI18n.lang !== 'en' ? 'Moyenne mensuelle (%) · ' : 'Monthly average (%) · ') + r.sub;
     });
     if (sel && !sel._wired) { sel._wired = true; sel.addEventListener('change', drawHist); }
     drawHist();
@@ -214,8 +214,8 @@
       return `<span>${d >= 0 ? '+' : ''}${f1(d)} pts vs regions' average · </span>`; };
     document.getElementById('reg-kpis').innerHTML =
       _fuelKpi('Consumption', f1(sum('cons') / 1000), 'GW', 'sum of regions, day average') +
-      _fuelKpi('Wind', f1(sum('wind') / 1000), 'GW', 'top region ' + (SHORT[rows.slice().sort((a, b) => b.wind - a.wind)[0].libelle_region] || '')) +
-      _fuelKpi('Solar', f1(sum('solar') / 1000), 'GW', 'top region ' + (SHORT[rows.slice().sort((a, b) => b.solar - a.solar)[0].libelle_region] || '')) +
+      _fuelKpi('Wind', f1(sum('wind') / 1000), 'GW', (window.PKI18n && PKI18n.lang !== 'en' ? 'région en tête : ' : 'top region ') + (SHORT[rows.slice().sort((a, b) => b.wind - a.wind)[0].libelle_region] || '')) +
+      _fuelKpi('Solar', f1(sum('solar') / 1000), 'GW', (window.PKI18n && PKI18n.lang !== 'en' ? 'région en tête : ' : 'top region ') + (SHORT[rows.slice().sort((a, b) => b.solar - a.solar)[0].libelle_region] || '')) +
       _fuelKpi('Best wind load factor', f1(Math.max(...rows.map(r => +r.lf_wind || 0))), '%', vsReg('lf_wind') + (SHORT[rows.slice().sort((a, b) => b.lf_wind - a.lf_wind)[0].libelle_region] || '')) +
       _fuelKpi('Best solar load factor', f1(Math.max(...rows.map(r => +r.lf_solar || 0))), '%', vsReg('lf_solar') + (SHORT[rows.slice().sort((a, b) => b.lf_solar - a.lf_solar)[0].libelle_region] || ''));
     const g = v => v == null ? '–' : (v / 1000).toFixed(2);

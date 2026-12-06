@@ -517,7 +517,7 @@
     const card = (cid, title, sub, h, ctl) => '<div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">' + title + '</div><div class="fuel-card-sub" id="' + cid + '-sub">' + sub + '</div></div>' + (ctl || '') + '<span class="source-badge">RTE éCO2mix</span></div><div style="position:relative;height:' + h + 'px"><canvas id="' + cid + '" style="width:100%;height:' + h + 'px"></canvas></div></div>';
     // the series of the former page's selector (frs-env-series), French or English
     const ENV = [['nuclear', 'Production nucléaire', 'Nuclear output'], ['load', 'Consommation', 'Consumption'], ['wind', 'Production éolienne', 'Wind output'], ['solar', 'Production solaire', 'Solar output'],
-      ['hydro', 'Production hydraulique', 'Hydro output'], ['exch', 'Import net', 'Net import'], ['co2', 'Intensité CO₂', 'CO₂ intensity']];
+      ['hydro', 'Production hydraulique', 'Hydro output'], ['exch', 'Importations nettes', 'Net import'], ['co2', 'Intensité CO₂', 'CO₂ intensity']];
     const envSel = '<select class="country-select" id="gm-fr-env-series" aria-label="' + T('Série', 'Series') + '">' + ENV.map(([k, f, e]) => '<option value="' + k + '">' + T(f, e) + '</option>').join('') + '</select>';
     sec.innerHTML = '<div class="hist-section-header open" onclick="toggleStrongSection(\'hs-gm-frdetail\')"><div class="hist-section-title">' + T('France en détail', 'France in detail') +
       '<span class="pkb-sec-note">' + T('RTE · tous les quarts d’heure · le jour choisi dans la barre', 'RTE · every quarter-hour · the day chosen in the bar') + '</span></div><svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>' +
