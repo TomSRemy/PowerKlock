@@ -20,9 +20,7 @@
   const get = p => C[p] || (C[p] = fetch(BASE() + p + (p.includes('?') ? '' : '?t=' + Math.floor(Date.now() / 3e5))).then(r => r.ok ? r.json() : null).catch(() => null));
   const fresh = () => Object.keys(C).forEach(k => delete C[k]);
   const signed = () => !!(window.PKAccount && PKAccount.user);
-  // an approved member; on the local test server the site's gate is off (index.html › pkGateOn, as for tests/smoke.py), so the
-  // members' tabs open there too
-  const approved = () => window.pkGateOn === false || (signed() && !H.classList.contains('pk-public'));
+  const approved = () => signed() && !H.classList.contains('pk-public');
 
   // ── the app's frame ──
   const TABS = [
