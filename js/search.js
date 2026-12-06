@@ -33,6 +33,26 @@
     'system/weather': 'meteo weather temperature temperatures villes cities previsions meteo prevision a 5 semaines outlook',
     'markets/spot/spread': 'ecarts horaires hourly spreads tb1 tb2 tb3 tb4 spread intrajournalier intraday spread batterie battery',
   };
+  // what people type to NAME a page, comma-separated (the whole query, or its start from 4 letters, ranks the page first):
+  // « spot » is power before gas, « GO » and « TTF » are pages before charts, « système France » is the Power system
+  // overview, « agenda » the dated events (audit E8, 6 Dec. 2026)
+  const NAMES = {
+    'markets/spot': 'spot, power spot, electricity spot, spot electricite, prix spot electricite, spot power',
+    'markets/fuels': 'ttf, eua, gas spot, gaz spot, fuel spot, spot gaz, spot gas, combustibles',
+    'markets/go': 'go, gos, garanties, garanties d origine, guarantees, guarantees of origin, auctions, encheres, enchere, auction, go auctions, encheres go',
+    'system/overview': 'systeme france, systeme electrique france, power system, france system, french power system, power system france, systeme',
+    'analysis/overview': 'tools, outils, analyses et outils, analysis and tools',
+    'intel/news': 'news, actualites, veille, intel',
+    'intel/regulation': 'agenda, calendrier, calendar, evenements, events',
+  };
+  const T2 = (f, e) => (window.PKI18n && PKI18n.lang === 'en' ? e : f);
+  // pages and views that the menu does not list but the search should find (the games stay off the menu, owner 5 Dec. 2026)
+  const extras = () => [
+    { kind: 'Page', label: T2('Jeux', 'Games'), sub: T2('Hors menu', 'Outside the menu'), names: 'jeux, jeu, games, game, klock wars, volley, moutons, sheep', go: () => window.PKNav ? PKNav.go('games') : (location.hash = '#games') },
+    { kind: 'Page', label: T2('Archives des actualités', 'News archives'), sub: T2('Veille › Actualités', 'Intel › News'), names: 'archives, archive, news archives, archives actualites', go: () => { location.hash = '#intel/news?v=5'; } },
+    { kind: 'Page', label: 'Newsletter', sub: T2('Veille › s’abonner à 7 O’Klock et PowerBrunch', 'Intel › subscribe to 7 O’Klock and PowerBrunch'), names: 'newsletter, lettre d information, abonnement newsletter, subscribe newsletter, 7 oklock',
+      go: () => { const A = window.PKAccount; if (window.PKSetup && A && A.user) PKSetup.settings('newsletter'); else location.hash = '#intel/news'; } },   // signed out: News, whose masthead offers it
+  ];
   const routeOfA = a => (a.dataset.route || (a.getAttribute('href') || '').replace(/^#/, '')).split('?')[0];
   function build() {
     const out = [];
@@ -45,10 +65,11 @@
         // the page's names in French and English, and the names the current site's menu gave it (Power forwards,
         // Weather…, with their French): the beta's labels follow the language shown, the reader may type either
         const r = routeOfA(a), names = (PKBeta.pageNames ? PKBeta.pageNames(r) : []).concat([...document.querySelectorAll('.pkb-legacy [data-route="' + r + '"][data-en]')].map(x => x.dataset.en));
-        out.push({ kind: 'Page', label: a.textContent.trim(), sub: secName, alt: names.concat(names.map(fr)).join(' '), syn: SYN[r] || '', go: () => a.click() });
+        out.push({ kind: 'Page', label: a.textContent.trim(), sub: secName, alt: names.concat(names.map(fr)).join(' '), syn: SYN[r] || '', names: NAMES[r] || '', go: () => a.click() });
       });
     });
-    if (window.PKNav && !menu.length) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, syn: SYN[e.route] || '', go: () => PKNav.go(e.route) }));
+    if (menu.length) extras().forEach(x => out.push(x));
+    if (window.PKNav && !menu.length) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, syn: SYN[e.route] || '', names: NAMES[e.route] || '', go: () => PKNav.go(e.route) }));
     // a page's menu name (beta: a page outside its menu is left out)
     const pageName = (page, el) => (window.PKNav && PKNav.pageLabel(page, el)) || (isBeta() ? null : page);
     if (!menu.length) document.querySelectorAll('#sidebar .sidebar-item[onclick*="showPage"], #sidebar .sidebar-subitem[data-page]').forEach(el => {
@@ -80,7 +101,7 @@
       const name = pageName(page, card), sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || ''; if (!name) return;
       out.push({ kind: 'Chart', label, sub: fr(name) + (sub ? ' · ' + sub.trim() : ''), go: () => openCard(page, card) });
     });
-    out.forEach(o => { o.labelFr = fr(o.label); o.subFr = o.subFr || fr(o.sub); o.key = norm(o.label + ' ' + o.labelFr + ' ' + (o.alt || '') + ' ' + o.sub + ' ' + o.subFr + ' ' + (o.syn || '')); o.lk = norm(o.label + ' ' + o.labelFr + ' ' + (o.alt || '')); });
+    out.forEach(o => { o.labelFr = fr(o.label); o.subFr = o.subFr || fr(o.sub); o.key = norm(o.label + ' ' + o.labelFr + ' ' + (o.alt || '') + ' ' + o.sub + ' ' + o.subFr + ' ' + (o.syn || '') + ' ' + (o.names || '')); o.lk = norm(o.label + ' ' + o.labelFr + ' ' + (o.alt || '')); o.nm = (o.names || '').split(',').map(p => words(p).join(' ')).filter(Boolean); });
     // one result per title (a chart of the catalogue and its card on the page read the same); the beta's pages of the same
     // name in two sections (« Vue d’ensemble ») are told apart by their section
     const once = new Set();
@@ -142,10 +163,13 @@
   const near = (w, key) => { if (w.length < 5) return false; for (const t of key.split(/[^a-z0-9]+/)) { if (Math.abs(t.length - w.length) > 1) continue;
     let i = 0, j = 0, e = 0; while (i < w.length && j < t.length) { if (w[i] === t[j]) { i++; j++; continue; } if (++e > 1) break; if (w.length > t.length) i++; else if (t.length > w.length) j++; else { i++; j++; } }
     if (e + (w.length - i) + (t.length - j) <= 1) return true; } return false; };
+  const words = q => norm(q).replace(/[’'-]/g, ' ').split(/\s+/).filter(w => w && !['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'et', 'en', 'a', 'the', 'of', 'and'].includes(w));
   function score(o, q) {
     if (!q) return 0;
-    const raw = norm(q).split(/\s+/).filter(w => w && !['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'et', 'en', 'a', 'the', 'of', 'and'].includes(w));
+    const raw = words(q);
     if (!raw.length) return 0;
+    const qn = raw.join(' ');   // a name of the page: first
+    if (o.nm && o.nm.some(p => p === qn || (qn.length >= 4 && !p.includes(' ') && p.startsWith(qn)))) return 50 + (o.kind === 'Page' ? 1 : 0);
     let s = 0, hit = 0;
     for (const w0 of raw) { const ws = [w0, FR[w0]].filter(Boolean); let best = 0;
       for (const w of ws) { const i = o.key.indexOf(w); if (i >= 0) best = Math.max(best, o.lk.includes(w) ? (o.lk.startsWith(w) ? 4 : 3) : 1); else if (near(w, o.key)) best = Math.max(best, 0.8); }
@@ -207,7 +231,7 @@
   .pk-s-list{max-height:52vh;overflow-y:auto;padding:6px}
   .pk-s-row{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;padding:8px 10px;border-radius:6px;cursor:pointer}
   .pk-s-row.on,.pk-s-row:hover{background:var(--accent-dim)}
-  .pk-s-k{grid-row:1/3;align-self:center;font:600 9.5px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);border:1px solid var(--border2);border-radius:4px;text-align:center;padding:2px 0}
+  .pk-s-k{grid-row:1/3;align-self:center;font:600 10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);border:1px solid var(--border2);border-radius:4px;text-align:center;padding:2px 0}
   .pk-s-k.page{display:block;padding:2px 0;color:var(--accent);border-color:rgba(20,211,169,.4)}
   .pk-s-k.section{color:#7FC8F8;border-color:rgba(127,200,248,.4)}
   .pk-s-l{font-size:13px;color:var(--text);overflow-wrap:anywhere}

@@ -145,6 +145,23 @@ def main():
                         ('meteo', 'Prévisions'), ('capture', 'Capture et cannibalisation'), ('weather', 'Prévisions')]:
             r = first_page(q)
             check(f'beta search « {q} » finds the page « {want} »', any(want in x for x in r[:4]), r[:6])
+        # pages people name in their own words (audit E8, 6 Dec. 2026): the first page found
+        for q, want in [('spot', 'Day-ahead'), ('jeux', 'Jeux'), ('agenda', 'Évolutions et événements'), ('archives', 'Archives'), ('GO', 'Garanties d’origine'),
+                        ('TTF', 'Prix spot'), ('système france', 'Vue d’ensemble'), ('newsletter', 'Newsletter'), ('enchères', 'Garanties d’origine')]:
+            r = first_page(q)
+            check(f'beta search « {q} » gives the page « {want} » first', bool(r) and want in r[0], r[:4])
+        # French results show French chart titles (the catalogue's titles are in assets/i18n_fr.json)
+        beta.evaluate("PKSearch.open()"); beta.wait_for_timeout(200)
+        beta.fill('#pk-search input', 'GO'); beta.wait_for_timeout(250)
+        en_titles = beta.evaluate("[...document.querySelectorAll('#pk-search .pk-s-row')].map(r => r.querySelector('.pk-s-l').textContent).filter(t => /\\b(by|price|auctions|spread|change)\\b/.test(t))")
+        beta.keyboard.press('Escape')
+        check('beta search in French: chart titles in French', not en_titles, en_titles)
+        en = page(True, 'en')
+        en.evaluate("PKSearch.open()"); en.wait_for_timeout(200)
+        en.fill('#pk-search input', 'spot'); en.wait_for_timeout(250)
+        r = en.evaluate("[...document.querySelectorAll('#pk-search .pk-s-row')].filter(r => r.querySelector('.pk-s-k.page')).map(r => r.querySelector('.pk-s-l').textContent)")
+        en.close()
+        check('beta search in English: « spot » gives power Day-ahead first', bool(r) and r[0] == 'Day-ahead', r[:4])
         # ── 4 · Régions › load factors by month keep their 3M–All zoom (the bar's month selector drives other blocks) ──
         open_hash(beta, 'system/france/regions?view=production-consumption', 2500)
         beta.evaluate("document.getElementById('reg-lf-hist').scrollIntoView()")
