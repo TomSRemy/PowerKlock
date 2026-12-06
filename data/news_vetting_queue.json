@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-06T12:16:30+00:00",
+ "updated": "2026-12-06T13:03:28+00:00",
  "outlets": [
+  {
+   "outlet": "FOREX.com",
+   "site": "forex.com",
+   "n": 2,
+   "first_seen": "2026-12-06"
+  },
   {
    "outlet": "24 Heures",
    "site": "24heures.ch",
@@ -14,26 +20,14 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Agribourgogne",
-   "site": "agribourgogne.fr",
+   "outlet": "Armees.com",
+   "site": "armees.com",
    "n": 1,
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "KarloBag.eu",
-   "site": "karlobag.eu",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "KarloBag.eu",
-   "site": "karlobag.eu",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "KarloBag.eu",
-   "site": "karlobag.eu",
+   "outlet": "Brief IA",
+   "site": "briefia.fr",
    "n": 1,
    "first_seen": "2026-12-06"
   },
