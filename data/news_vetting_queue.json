@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T11:41:00+00:00",
+ "updated": "2026-12-06T12:16:30+00:00",
  "outlets": [
   {
    "outlet": "24 Heures",
@@ -10,6 +10,18 @@
   {
    "outlet": "Agribourgogne",
    "site": "agribourgogne.fr",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Agribourgogne",
+   "site": "agribourgogne.fr",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "KarloBag.eu",
+   "site": "karlobag.eu",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -38,12 +50,6 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
    "outlet": "Securities.io",
    "site": "securities.io",
    "n": 1,
@@ -58,12 +64,6 @@
   {
    "outlet": "SteelRadar",
    "site": "steelradar.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "The Indian Express",
-   "site": "indianexpress.com",
    "n": 1,
    "first_seen": "2026-12-06"
   },
