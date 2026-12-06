@@ -6,9 +6,12 @@
 //   ① Reference price: 4 key figures, the solar and wind PPA against the weighted forward, from forward to PPA
 //   ② What moved the price: the bridge over 7 days, 30 days, since 2 Nov. or a year (widget ppa-bridge, js/dash-widgets.js)
 //   ③ Contract length: 1 to 5 years, the years after the last quoted Cal hollow (« not quoted »)
-//   ④ What if…: the table, then ⑤ the six charts, one input changed at a time (folded)
-// Data: data/history/ppa_benchmark.json (the published price, scripts/ppa_daily.py) and
-// data/history/ppa_sensitivity.json (the same pricer run again with one input changed, scripts/ppa_daily.py --sens).
+//   ④ Imbalance cost (owner, 6 Dec. 2026, plan « données de marché / valorisation », move 1): what forecast errors cost
+//     a wind or solar park per MWh produced, month by month; it was the Électricité overview's « Équilibrage » card
+//   ⑤ What if…: the table, then ⑥ the six charts, one input changed at a time (folded)
+// Data: data/history/ppa_benchmark.json (the published price, scripts/ppa_daily.py),
+// data/history/ppa_sensitivity.json (the same pricer run again with one input changed, scripts/ppa_daily.py --sens) and
+// data/history/fr_imbalance_cost.json (scripts/fetch_fr_imbalance_cost.py, the cost the pricer takes off the price).
 // No figure is typed in this file: every one is read from those two files.
 // ════════════════════════════════════════════════════════════════════
 (function () {
@@ -37,7 +40,7 @@
 
   // ── pieces (the site's classes) ──
   const ICO = { lvl: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', bridge: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
-    dur: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', tab: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>', ifs: '<path d="M4 6h16M7 12h10M10 18h4"/>' };
+    dur: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', imb: '<path d="M12 3v18M5 8h14M7 8l-3 6h6zM17 8l-3 6h6z"/>', tab: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>', ifs: '<path d="M4 6h16M7 12h10M10 18h4"/>' };
   const chev = '<svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>';
   const ico = k => '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + '</svg>';
   const sec = (id, k, title, meta, body, closed) => '<div class="hist-section hist-section-strong' + (closed ? ' collapsed' : '') + '" id="' + id + '"><div class="hist-section-header open" onclick="toggleStrongSection(\'' + id + '\')">' +
@@ -57,7 +60,8 @@
     '<div class="pr-breadcrumb"><span class="pr-breadcrumb-parent pk-bc-static">' + T('Renouvelables &amp; PPA', 'Renewables &amp; PPA') + '</span><span class="pr-breadcrumb-sep">›</span><span class="pr-breadcrumb-current">' + T('Référence PPA', 'PPA benchmark') + '</span></div>' +
     '<div class="pr-tabs-separator"></div>' +
     '<div class="tabs-nav pk-views" role="tablist" id="ppr-tabs"><button type="button" class="tab-btn active" data-go="ppr-s-ref">' + T('Prix de référence', 'Reference price') + '</button>' +
-      '<button type="button" class="tab-btn" data-go="ppr-s-bridge">' + T('Pont', 'Bridge') + '</button><button type="button" class="tab-btn" data-go="ppr-s-dur">' + T('Sensibilité', 'Sensitivity') + '</button></div>' +
+      '<button type="button" class="tab-btn" data-go="ppr-s-bridge">' + T('Pont', 'Bridge') + '</button><button type="button" class="tab-btn" data-go="ppr-s-dur">' + T('Sensibilité', 'Sensitivity') + '</button>' +
+      '<button type="button" class="tab-btn" data-go="ppr-s-imb">' + T('Coût des écarts', 'Imbalance cost') + '</button></div>' +
     '<div class="pr-tabs-bar-filters"><div class="pk-gf-group" id="ppr-tech"><button type="button" class="pk-gf-btn active" data-t="both">' + T('Solaire et éolien', 'Solar and wind') + '</button>' +
       '<button type="button" class="pk-gf-btn" data-t="solar">' + T('Solaire', 'Solar') + '</button><button type="button" class="pk-gf-btn" data-t="wind">' + T('Éolien', 'Wind') + '</button></div>' +
       '<span class="updated-badge" id="ppr-badge"></span></div></div></div>' +
@@ -82,6 +86,14 @@
       '<div class="kpi-strip ppr-k4" id="ppr-k2"></div>' +
       card('ppr-c-dur', T('Prix PPA selon la durée du contrat', 'PPA price by contract length'), 300, '<span id="ppr-dur-n"></span>') +
       '<div id="ppr-m-dur"></div>') +
+    sec('ppr-s-imb', 'imb', T('Coût des écarts', 'Imbalance cost'), T('Ce que les erreurs de prévision coûtent à un parc, par MWh produit', 'What forecast errors cost a park, per MWh produced'),
+      '<div class="kpi-strip ppr-k4" id="ppr-k3"></div>' +
+      card('ppr-c-imb', T('Coût des écarts éolien et solaire · par mois', 'Wind and solar imbalance cost · by month'), 300,
+        T('Source : ENTSO-E (prévision J-1, prix des écarts RTE), RTE éCO2mix · calcul PowerKlock.',
+          'Source: ENTSO-E (day-ahead forecast, RTE imbalance prices), RTE éCO2mix · PowerKlock calculation.')) +
+      '<div class="pk-xlink pk-xlinks" id="ppr-imb-links"><a href="#markets/spot/imbalance" data-pk-go="markets/spot/imbalance" data-pk-view="' + T('Prix des écarts', 'Imbalance prices') + '">' +
+        T('Les prix des écarts PRE+ et PRE− du jour (Électricité › Équilibrage)', 'Today’s PRE+ and PRE− imbalance prices (Power › Balancing)') + ' ›</a></div>' +
+      '<div id="ppr-m-imb"></div>') +
     sec('ppr-s-tab', 'tab', T('Si un élément change : le tableau', 'If one input changes: the table'), T('Un élément à la fois, le reste inchangé', 'One input at a time, the rest unchanged'),
       '<div class="table-wrap" style="overflow-x:auto;margin-bottom:10px"><table class="data-table" id="ppr-tab"></table></div><div class="fuel-note" id="ppr-tab-n"></div>') +
     sec('ppr-s-if', 'ifs', T('Si un élément change : les graphiques', 'If one input changes: the charts'), T('Six éléments de la méthode, même échelle', 'Six inputs of the method, same scale'),
@@ -342,6 +354,37 @@
       '<b>Not in the method:</b> capacity value, counterparty risk (off by default), regional or nodal spread, indexation, connection costs.')));
   }
 
+  // ── ④ the imbalance cost: national day-ahead forecast error settled at the imbalance price, per MWh produced ──
+  let IMB = null;
+  async function drawImb() {
+    if (!IMB) IMB = await get('history/fr_imbalance_cost.json');
+    const j = IMB; if (!j || !j.months) { set('ppr-k3', '<div class="fuel-note" style="grid-column:1/-1">' + T('Coût des écarts pas encore calculé.', 'Imbalance cost not computed yet.') + '</div>'); return; }
+    // the forecast the pricer uses: the site's own where it erred less over 12 months (j.use), else the TSO's
+    const own = k => !j.use || j.use[k] === 'ours';
+    const val = (m, k) => { const c0 = j.months[m] && j.months[m][k], c = c0 && (own(k) && c0.ours || c0); return c && c.eurMWh != null ? c.eurMWh : null; };
+    const ms = Object.keys(j.months).sort(), mk = k => ms.filter(m => val(m, k) != null);
+    const MN = m => new Date(m + '-15T12:00:00Z').toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const MS = m => new Date(m + '-15T12:00:00Z').toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { month: 'short', timeZone: 'UTC' });
+    const mean = a => { const v = a.filter(x => x != null); return v.length ? v.reduce((p, x) => p + x, 0) / v.length : null; };
+    const k3 = [];
+    TECHS.forEach(t => { const a = mk(t), l = a[a.length - 1], p = a[a.length - 2];
+      k3.push(kpi(T('Écarts ' + TN(t), TNc(t) + ' imbalance') + ' · ' + (l ? MN(l) : ''), nf(val(l, t)), '€/MWh', p ? ch(val(l, t) - val(p, t), 2, ' €/MWh vs ' + MS(p)) : '',
+        T('prévision ', 'forecast: ') + (own(t) ? T('PowerKlock', 'PowerKlock') : 'RTE') + (j.months[l][t].ours && own(t) ? T(' · erreur ', ' · error ') + nf(j.months[l][t].ours.errPct, 1) + ' %' : ''))); });
+    TECHS.forEach(t => { const a = mk(t), y1 = a.slice(-12), y0 = a.slice(-24, -12), m1 = mean(y1.map(m => val(m, t))), m0 = y0.length >= 6 ? mean(y0.map(m => val(m, t))) : null;
+      k3.push(kpi(TNc(t) + T(' · moyenne 12 mois', ' · 12-month average'), nf(m1), '€/MWh', m0 != null ? ch(m1 - m0, 2, T(' €/MWh vs 12 mois avant', ' €/MWh vs prior 12 months')) : '',
+        T('le coût que le pricer retire du prix', 'the cost the pricer takes off the price'))); });
+    set('ppr-k3', k3.join(''));
+    const ks = ms.slice(-24);
+    _fuelChart('ppr-c-imb', { type: 'line', data: { labels: ks.map(m => MS(m) + ' ' + m.slice(2, 4)), datasets: TECHS.filter(shown).map(t => _fuelLineDs(TNc(t), ks.map(m => val(m, t)), COL[t], { borderWidth: 2, pointRadius: 2 })) },
+      options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('€/MWh', { beginAtZero: true }) } }) }, 'ppa-imbalance-cost');
+    set('ppr-c-imb-sub', T('€ par MWh produit, ', '€ per MWh produced, ') + ks.length + T(' mois · dernier : ', ' months · latest: ') + MN(ks[ks.length - 1]));
+    set('ppr-m-imb', fold(T(
+      '<b>Calcul.</b> Coût = −Σ (production réalisée − prévision J-1) × (prix des écarts − prix spot) × 0,25 h, divisé par la production du mois : l’erreur de la prévision nationale de la veille, réglée au prix des écarts du quart d’heure (PRE+ pour un surplus, PRE− pour un déficit) plutôt qu’au day-ahead. Prévision : celle de PowerKlock quand elle s’est moins trompée que celle de RTE sur 12 mois, sinon celle de RTE ; c’est le coût que le pricer PPA retire du prix. Un parc réel fait mieux ou moins bien selon sa propre prévision. ' +
+      '<b>Sources.</b> ENTSO-E Transparency (prévision J-1 éolien et solaire A69, prix des écarts A85), RTE éCO2mix (production réalisée), day-ahead ENTSO-E ; job scripts/fetch_fr_imbalance_cost.py, fichier data/history/fr_imbalance_cost.json.',
+      '<b>Calculation.</b> Cost = −Σ (actual output − day-ahead forecast) × (imbalance price − spot price) × 0.25 h, divided by the month’s output: the error of the national forecast made the day before, settled at the quarter-hour’s imbalance price (PRE+ for a surplus, PRE− for a deficit) instead of the day-ahead. Forecast: PowerKlock’s where it erred less than the TSO’s over 12 months, else the TSO’s; it is the cost the PPA pricer takes off the price. A real park does better or worse with its own forecast. ' +
+      '<b>Sources.</b> ENTSO-E Transparency (day-ahead wind and solar forecast A69, imbalance prices A85), RTE éCO2mix (actual output), ENTSO-E day-ahead; job scripts/fetch_fr_imbalance_cost.py, file data/history/fr_imbalance_cost.json.')));
+  }
+
   // ── wiring ──
   function techCards() { pg.querySelectorAll('[data-tech]').forEach(c => { c.hidden = !shown(c.dataset.tech); }); }
   async function drawAll() {
@@ -352,6 +395,7 @@
     try { await drawBridge(); } catch (e) { console.warn('[ppa-ref] bridge', e); }
     try { drawDur(); } catch (e) { console.warn('[ppa-ref] length', e); }
     try { drawTable(); } catch (e) { console.warn('[ppa-ref] table', e); }
+    try { await drawImb(); } catch (e) { console.warn('[ppa-ref] imbalance', e); }
     const ifs = document.getElementById('ppr-s-if');
     if (ifs && !ifs.classList.contains('collapsed')) try { drawIfs(); } catch (e) { console.warn('[ppa-ref] if', e); }
     else ifDone = false;
@@ -366,8 +410,10 @@
     pg.querySelectorAll('#ppr-tabs .tab-btn').forEach(x => x.classList.toggle('active', x === b));
     const s = document.getElementById(b.dataset.go); if (!s) return;
     if (s.classList.contains('collapsed')) toggleStrongSection(s.id);
-    const bar = pg.querySelector('.pr-tabs-sticky'), top = s.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 70;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); });
+    const bar = pg.querySelector('.pr-tabs-sticky'), m = document.querySelector('main.main');
+    // the page scrolls inside main.main on a computer, the window on a phone
+    if (m && m.scrollHeight > m.clientHeight + 4) m.scrollTo({ top: Math.max(0, m.scrollTop + s.getBoundingClientRect().top - m.getBoundingClientRect().top - (bar ? bar.offsetHeight : 0) - 12), behavior: 'smooth' });
+    else window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 70), behavior: 'smooth' }); });
   // the « What if » charts are drawn when their section is opened
   new MutationObserver(() => { const s = document.getElementById('ppr-s-if'); if (s && !s.classList.contains('collapsed') && !ifDone && J) setTimeout(() => { try { drawIfs(); } catch (e) { console.warn('[ppa-ref] if', e); } }, 60); })
     .observe(document.getElementById('ppr-s-if'), { attributes: true, attributeFilter: ['class'] });

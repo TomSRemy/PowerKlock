@@ -36,7 +36,7 @@
   // these addresses, the views (English labels) it shows; the page's other views belong to the other addresses.
   const SPLIT = {
     'renewables/production': ['Daily'],
-    'renewables/capture': ['Capture rates', 'Forward capture', 'Compare countries'],
+    'renewables/capture': ['Capture rates', 'Forward capture', 'Compare countries', 'By region'],
     'renewables/m0': ['M0 & tenders'],
     'markets/bess': ['Europe', 'Day-ahead value', 'Reserves', 'Revenue streams', 'Capacity mechanism', 'Method'],
     'tools/bess-index': ['Index'],
@@ -51,11 +51,14 @@
         P('dashboards', 'Mes tableaux de bord', 'My dashboards', 'dash', 'Vos tableaux composés avec les graphiques et les chiffres de tout le site, à partager par lien.', 'Your own boards built from any chart or figure of the site, shared by link.'),
       ] },
     { id: 'elec', fr: 'Électricité', en: 'Power', icon: svg('<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>'),
-      dfr: 'Le prix de l’électricité, au comptant et à terme, en France et en Europe.', den: 'The price of power, spot and forward, in France and Europe.', items: [
+      dfr: 'Le prix de l’électricité, au comptant et à terme, l’équilibrage et la capacité, en France et en Europe.', den: 'The price of power, spot and forward, balancing and capacity, in France and Europe.', items: [
         P('markets/spot/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
         P('markets/spot', 'Day-ahead', 'Day-ahead', 'ana', 'Les prix day-ahead de toutes les zones pour un jour de livraison, puis l’historique et la comparaison de zones.', 'Day-ahead prices of every zone for a delivery day, then history and zone comparison.'),
+        P('markets/spot/imbalance', 'Équilibrage', 'Balancing', 'ana', 'Le prix des écarts face au day-ahead, le prix des réserves (FCR, aFRR) et les activations mFRR.', 'Imbalance prices against day-ahead, reserve prices (FCR, aFRR) and mFRR activations.'),
         P('markets/spot/negative', 'Prix négatifs', 'Negative prices', 'ana', 'Heures à prix négatif par zone : le jour, la période, les profils et la prévision.', 'Negative-price hours by zone: the day, the period, the profiles and the forecast.'),
         P('markets/forwards', 'Prix à terme', 'Forwards', 'ana', 'La courbe à terme de la France et de ses voisins : tableau des échéances, comparaison, contrats calendaires.', 'The forward curve of France and its neighbours: board of maturities, comparison, calendar contracts.'),
+        // (owner, 6 Dec. 2026, plan « données de marché / valorisation », move 5) the price of capacity is market data: a page of its own
+        P('markets/capacity', 'Capacité', 'Capacity', 'ana', 'Le prix des garanties de capacité françaises échangées de gré à gré, par année de livraison, et les volumes échangés (registre RTE).', 'The price of French capacity guarantees traded over the counter, by delivery year, and the traded volumes (RTE registry).'),
       ] },
     { id: 'fuels', fr: 'Gaz & CO₂', en: 'Gas & CO₂', lfr: 'Gaz, carbone, pétrole', len: 'Gas, carbon & oil', icon: svg('<path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 8 8.5 9 6c1 2 2 3 3 3.5C12 7 12 5 12 3z"/>'),
       dfr: 'Gaz, quotas de CO₂, charbon et pétrole, au comptant et à terme, et la marge des centrales.', den: 'Gas, CO₂ allowances, coal and oil, spot and forward, and power plants’ margins.', items: [
@@ -67,8 +70,8 @@
     { id: 'ren', fr: 'ENR & PPA', en: 'RES & PPA', lfr: 'Renouvelables & PPA', len: 'Renewables & PPA', icon: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
       dfr: 'Ce que vaut la production renouvelable : capture, M0, garanties d’origine, parc installé.', den: 'What renewable output is worth: capture, M0, guarantees of origin, installed fleet.', items: [
         P('renewables/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
-        P('renewables/ppa-ref', 'Référence PPA', 'PPA benchmark', 'ana', 'Le prix d’un PPA France pay-as-produced, solaire et éolien, recalculé chaque jour par le pricer du site : son niveau, ce qui le fait bouger et ce qui le rend incertain.', 'The price of a French pay-as-produced PPA, solar and wind, recomputed every day by the site’s pricer: its level, what moves it and what makes it uncertain.'),
-        P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison des pays.', 'Solar and wind capture rates, cannibalisation, forward capture, country comparison.'),
+        P('renewables/ppa-ref', 'Référence PPA', 'PPA benchmark', 'ana', 'Le prix d’un PPA France pay-as-produced, solaire et éolien, recalculé chaque jour par le pricer du site : son niveau, ce qui le fait bouger, ce qui le rend incertain et le coût des écarts qu’il porte.', 'The price of a French pay-as-produced PPA, solar and wind, recomputed every day by the site’s pricer: its level, what moves it, what makes it uncertain and the imbalance cost it carries.'),
+        P('renewables/capture', 'Capture & cannibalisation', 'Capture & cannibalisation', 'ana', 'Taux de capture du solaire et de l’éolien, cannibalisation, capture forward, comparaison des pays et des régions françaises.', 'Solar and wind capture rates, cannibalisation, forward capture, comparison of countries and of French regions.'),
         P('renewables/m0', 'M0 & appels d’offres CRE', 'M0 & CRE tenders', 'ana', 'Le prix de marché de référence M0, estimé avant la publication de la CRE, et les résultats des appels d’offres.', 'The M0 reference market price, estimated before the CRE publishes it, and tender results.'),
         // (note 49) one page, two views in the bar: Prix Europe, Enchères France (#markets/go/auctions opens the second)
         P('markets/go', 'Garanties d’origine', 'Guarantees of origin', 'ana', 'Prix européens des garanties d’origine par millésime et par technologie, et résultats mensuels des enchères françaises (EEX).', 'European guarantee of origin prices by vintage and technology, and monthly results of the French auctions (EEX).'),
@@ -77,13 +80,12 @@
         P('renewables/production', 'Production ENR et prévision vs réalisé', 'RES output and forecast vs actual', 'ana', 'Production éolienne et solaire du jour face au prix, et la prévision de la veille face au réalisé.', 'Today’s wind and solar output against the price, and the day-ahead forecast against the actual.'),
       ] },
     { id: 'flex', fr: 'Flexibilité', en: 'Flexibility', lfr: 'Flexibilité & BESS', len: 'Flexibility & BESS', icon: svg('<rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M11.5 9.2 9 12.3h3.6L10 15"/>'),
-      dfr: 'Ce que vaut la flexibilité : batteries, réserves, prix négatifs, spreads, écarts.', den: 'What flexibility is worth: batteries, reserves, negative prices, spreads, imbalance.', items: [
+      dfr: 'Ce que vaut la flexibilité : spreads batterie, indice BESS et revenus d’une batterie (day-ahead, réserves, capacité). Les prix des réserves et de la capacité sont dans Électricité.', den: 'What flexibility is worth: battery spreads, BESS index and a battery’s revenues (day-ahead, reserves, capacity). Reserve and capacity prices are under Power.', items: [
         P('flex/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
-        P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus, mécanisme de capacité, indice BESS.', 'Battery revenues: Europe, day-ahead value, reserves, revenue streams, capacity mechanism, BESS index.'),
+        P('markets/spot/spread', 'Spreads batterie (TB1–TB4)', 'Battery spreads (TB1–TB4)', 'ana', 'Écarts de prix dans la journée : spreads batterie TB1 à TB4 et spread intrajournalier.', 'Price spreads within the day: battery spreads TB1 to TB4 and the intraday spread.'),
         // (note 49) a page of its own: the Index view of the battery page, no longer a tab of Batteries
         P('tools/bess-index', 'Indice BESS', 'BESS index', 'ana', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
-        P('markets/spot/spread', 'Écarts horaires', 'Hourly spreads', 'ana', 'Écarts de prix dans la journée : spreads batterie TB1 à TB4 et spread intrajournalier.', 'Price spreads within the day: battery spreads TB1 to TB4 and the intraday spread.'),
-        P('markets/spot/imbalance', 'Déséquilibre', 'Imbalance', 'ana', 'Le prix de règlement des écarts face au day-ahead, et les activations mFRR.', 'The imbalance settlement price against day-ahead, and mFRR activations.'),
+        P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus et mécanisme de capacité. Les spreads TB1–TB4 et l’indice BESS ont leur page.', 'A battery’s revenues: Europe, day-ahead value, reserves, revenue streams and capacity mechanism. The TB1–TB4 spreads and the BESS index have their own pages.'),
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, carbone : les fondamentaux physiques.', den: 'Generation, demand, flows, carbon: the physical fundamentals.', items: [
@@ -96,7 +98,7 @@
         P('system/carbon', 'Intensité carbone', 'Carbon intensity', 'ana', 'Le contenu carbone de l’électricité produite, par zone.', 'The carbon content of the power generated, by zone.'),
         P('system/demand', 'Consommation', 'Demand', 'ana', 'La consommation par zone : le jour, la prévision des gestionnaires de réseau, l’historique.', 'Demand by zone: the day, the grid operators’ forecast, the history.'),
         P('system/demand/flows', 'Échanges transfrontaliers', 'Cross-border flows', 'ana', 'Les échanges entre zones et le détail de chaque frontière.', 'Flows between zones and the detail of each border.'),
-        P('system/france/regions', 'Régions', 'Regions', 'ana', 'Production, capacités et consommation des régions françaises.', 'Generation, capacity and demand of the French regions.'),
+        P('system/france/regions', 'Régions', 'Regions', 'ana', 'Production, consommation, capacités et facteurs de charge des régions françaises ; leur prix capté est dans ENR › Capture.', 'Generation, demand, capacity and load factors of the French regions; their capture price is under RES › Capture.'),
         P('system/bilan', 'Bilan électrique', 'Yearly review', 'ana', 'L’année électrique du pays choisi en haut : production par filière, prix, heures négatives ; pour la France, le bilan complet avec les chiffres de RTE.', 'The power year of the country chosen at the top: production by source, prices, negative hours; for France, the full review with RTE’s figures.'),
       ] },
     { id: 'weather', fr: 'Météo', en: 'Weather', icon: svg('<path d="M7 17.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.8 3.8 0 0 0 1 7.5z"/><path d="M9 21l1-2M13 21l1-2"/>'),
@@ -106,22 +108,27 @@
         // (note 49) a page of its own: the reservoirs are not a forecast; no longer a tab of Forecasts
         P('system/weather/hydro', 'Réservoirs hydrauliques', 'Hydro reservoirs', 'ana', 'L’énergie stockée dans les barrages, cette année face aux précédentes, en France et en Europe.', 'Energy stored in hydro reservoirs, this year against earlier years, in France and Europe.'),
       ] },
-    { id: 'analysis', fr: 'Analyse', en: 'Analysis', icon: svg('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
-      dfr: 'Comprendre ce qui s’est passé : moteurs du prix, lecture croisée, journée rejouée, séries comparées.', den: 'Understand what happened: price drivers, cross reading, replayed day, compared series.', items: [
-        P('analysis/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
-        P('markets/drivers', 'Ce qui fait le prix', 'What drives the price', 'ana', 'Des fondamentaux aux échéances : ce qui a fait bouger le prix sur la période choisie.', 'From fundamentals to maturities: what moved the price over the chosen period.'),
-        P('intel/analysis', 'Analyse de marché', 'Market analysis', 'ana', 'Prix, production, échanges et météo sur un même axe de temps, avec les moments clés de la période.', 'Prices, generation, flows and weather on one time axis, with the key moments of the period.'),
-        P('system/replay', 'Rejouer une journée', 'Replay a day', 'tool', 'Revoir une journée heure par heure sur la carte : prix, production, échanges.', 'Watch a day again hour by hour on the map: prices, generation, flows.'),
-        P('tools/compare', 'Comparateur', 'Comparator', 'tool', 'Superposer n’importe quelles séries du site sur une même période.', 'Overlay any series of the site over the same period.'),
-        P('infographics', 'Spirale des prix', 'Price spiral', 'dash', 'Tous les prix horaires français depuis 2019 sur une horloge de 24 heures : le creux solaire, la crise de 2021-2022, les prix négatifs.', 'Every French hourly price since 2019 on a 24-hour clock: the solar hollow, the 2021-22 crisis, negative prices.'),
-      ] },
-    { id: 'tools', fr: 'Outils', en: 'Tools', icon: svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),
-      dfr: 'Calculer pour son propre actif : PPA, batterie, prévision d’un site, empreinte carbone, conversions.', den: 'Compute for your own asset: PPA, battery, a site’s forecast, carbon footprint, conversions.', items: [
-        P('tools/ppa', 'Pricer PPA', 'PPA pricer', 'tool', 'Le prix d’un PPA solaire ou éolien français, avec ses méthodes comparées et leur erreur mesurée.', 'The price of a French solar or wind PPA, with its methods compared and their measured error.'),
-        P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
-        P('tools/forecast', 'Prévision de production', 'Production forecast', 'tool', 'La prévision solaire ou éolienne d’un site, ce qu’elle vaut et sa fiabilité mesurée.', 'The solar or wind forecast of a site, what it is worth and its measured reliability.'),
-        P('tools/carbon', 'Empreinte carbone', 'Carbon footprint', 'tool', 'L’empreinte carbone, le coût et la couverture solaire d’une courbe de consommation.', 'The carbon footprint, cost and solar coverage of a consumption curve.'),
-        P('tools/converter', 'Convertisseur', 'Converter', 'tool', 'Convertir les unités d’énergie, de puissance et de prix.', 'Convert energy, power and price units.'),
+    // (owner, 6 Dec. 2026, mockup A « Fusion + galerie ») Analysis and Tools are one section in three groups; its entry
+    // page is a gallery of the same groups (js/beta-ana-gallery.js). The tools keep their addresses (tools/…).
+    { id: 'analysis', fr: 'Analyses', en: 'Analysis', lfr: 'Analyses & outils', len: 'Analysis & tools', icon: svg('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
+      dfr: 'Comprendre ce qui s’est passé, comparer les séries, calculer pour son propre actif.', den: 'Understand what happened, compare series, compute for your own asset.', items: [
+        P('analysis/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Les analyses et les outils du site, rangés par usage : chaque tuile dit la question à laquelle sa page répond.', 'The site’s analyses and tools, arranged by use: each tile says the question its page answers.'),
+        G('Comprendre', 'Understand', [
+          P('markets/drivers', 'Ce qui fait le prix', 'What drives the price', 'ana', 'Des fondamentaux aux échéances : ce qui a fait bouger le prix sur la période choisie.', 'From fundamentals to maturities: what moved the price over the chosen period.'),
+          P('intel/analysis', 'Analyse de marché', 'Market analysis', 'ana', 'Prix, production, échanges et météo sur un même axe de temps, avec les moments clés de la période.', 'Prices, generation, flows and weather on one time axis, with the key moments of the period.'),
+          P('system/replay', 'Rejouer une journée', 'Replay a day', 'tool', 'Revoir une journée heure par heure sur la carte : prix, production, échanges.', 'Watch a day again hour by hour on the map: prices, generation, flows.'),
+        ]),
+        G('Comparer et explorer', 'Compare & explore', [
+          P('tools/compare', 'Comparateur', 'Comparator', 'tool', 'Superposer n’importe quelles séries du site sur une même période.', 'Overlay any series of the site over the same period.'),
+          P('infographics', 'Spirale des prix', 'Price spiral', 'dash', 'Tous les prix horaires français depuis 2019 sur une horloge de 24 heures : le creux solaire, la crise de 2021-2022, les prix négatifs.', 'Every French hourly price since 2019 on a 24-hour clock: the solar hollow, the 2021-22 crisis, negative prices.'),
+        ]),
+        G('Calculer', 'Calculate', [
+          P('tools/ppa', 'Pricer PPA', 'PPA pricer', 'tool', 'Le prix d’un PPA solaire ou éolien français, avec ses méthodes comparées et leur erreur mesurée.', 'The price of a French solar or wind PPA, with its methods compared and their measured error.'),
+          P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
+          P('tools/forecast', 'Prévision de production', 'Production forecast', 'tool', 'La prévision solaire ou éolienne d’un site, ce qu’elle vaut et sa fiabilité mesurée.', 'The solar or wind forecast of a site, what it is worth and its measured reliability.'),
+          P('tools/carbon', 'Empreinte carbone', 'Carbon footprint', 'tool', 'L’empreinte carbone, le coût et la couverture solaire d’une courbe de consommation.', 'The carbon footprint, cost and solar coverage of a consumption curve.'),
+          P('tools/converter', 'Convertisseur', 'Converter', 'tool', 'Convertir les unités d’énergie, de puissance et de prix.', 'Convert energy, power and price units.'),
+        ]),
       ] },
     { id: 'intel', fr: 'Veille', en: 'Intel', lfr: 'Veille', len: 'Intelligence', icon: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12h10M7 15.5h10"/>'),
       dfr: 'Ce qui se passe et ce qui change : actualités, régulation, événements datés.', den: 'What happens and what changes: news, regulation, dated events.', items: [
@@ -146,25 +153,26 @@
     'markets/drivers': ['markets/forwards', 'markets/fuels', 'system/replay'],
     'markets/spot/overview': ['markets/fuels', 'markets/drivers'],   // the pages of the section are its tiles
     'markets/spot': ['markets/spot/negative', 'markets/spot/spread', 'system/generation'],
-    'markets/forwards': ['markets/fuels/forwards', 'markets/fuels/spreads', 'tools/ppa'],
-    'markets/fuels': ['markets/forwards', 'system/generation'],
+    'markets/forwards': ['markets/fuels/forwards', 'markets/fuels/spreads', 'tools/ppa', 'markets/capacity'],
+    'markets/capacity': ['markets/bess', 'markets/forwards', 'intel/regulation'],
+    'markets/fuels': ['markets/forwards', 'markets/fuels/spreads', 'system/generation'],
     'markets/fuels/forwards': ['markets/forwards'],
-    'markets/fuels/spreads': ['markets/forwards', 'system/generation'],
+    'markets/fuels/spreads': ['markets/fuels', 'markets/forwards', 'system/generation'],
     'intel/analysis': ['system/replay', 'tools/compare'],
     'tools/ppa': ['renewables/ppa-ref', 'renewables/capture', 'renewables/m0', 'markets/forwards', 'markets/go', 'tools/forecast'],
-    'renewables/ppa-ref': ['tools/ppa', 'markets/forwards', 'renewables/capture', 'markets/go'],
+    'renewables/ppa-ref': ['tools/ppa', 'markets/forwards', 'renewables/capture', 'markets/go', 'markets/spot/imbalance'],
     'renewables/production': ['renewables/capture', 'tools/forecast', 'markets/spot/negative'],
-    'renewables/capture': ['tools/ppa', 'markets/spot/negative', 'renewables/capacity'],
-    'renewables/m0': ['tools/ppa', 'markets/go'],
+    'renewables/capture': ['tools/ppa', 'markets/spot', 'markets/spot/negative', 'renewables/capacity', 'system/france/regions'],
+    'renewables/m0': ['tools/ppa', 'markets/go', 'markets/spot', 'markets/forwards'],
     'tools/forecast': ['tools/ppa', 'renewables/production', 'system/weather', 'markets/spot/imbalance'],
-    'markets/go': ['tools/ppa', 'renewables/m0'],
+    'markets/go': ['tools/ppa', 'renewables/ppa-ref', 'renewables/m0'],
     'renewables/capacity': ['renewables/capture', 'system/generation'],
-    'markets/bess': ['tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance'],
+    'markets/bess': ['tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance', 'markets/capacity'],
     'tools/bess-index': ['markets/bess', 'tools/boa'],
     'tools/boa': ['markets/bess', 'markets/spot/spread'],
     'markets/spot/negative': ['renewables/capture', 'markets/bess', 'markets/spot'],
     'markets/spot/spread': ['markets/bess', 'tools/boa', 'markets/spot'],
-    'markets/spot/imbalance': ['markets/bess', 'tools/boa', 'tools/forecast'],
+    'markets/spot/imbalance': ['markets/bess', 'tools/boa', 'tools/forecast', 'renewables/ppa-ref'],
     'system/map': ['system/demand/flows', 'system/replay'],
     'system/generation': ['system/generation/nuclear', 'markets/spot', 'renewables/capacity'],
     'system/generation/nuclear': ['system/generation', 'system/generation/outages', 'markets/forwards'],
@@ -172,7 +180,7 @@
     'system/carbon': ['tools/carbon'],
     'system/demand': ['system/weather'],
     'system/demand/flows': ['system/map'],
-    'system/france/regions': ['renewables/capture'],
+    'system/france/regions': ['renewables/capture', 'markets/go'],
     'system/bilan': ['renewables/capacity', 'markets/spot'],
     'system/weather': ['tools/forecast', 'system/demand'],
     'system/weather/hdd': ['system/demand', 'markets/fuels'],
@@ -186,7 +194,7 @@
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
   const ROOT = { 'home': 'pkhome', 'fuels/overview': 'pkb-fuels', 'renewables/overview': 'pkb-ren', 'renewables/ppa-ref': 'pkb-ppaRef', 'flex/overview': 'pkb-flex', 'system/overview': 'pkb-sys', 'analysis/overview': 'pkb-ana', 'today': 'morning', 'dashboards': 'mydash', 'markets/drivers': 'drivers', 'markets/spot': 'prices:da', 'markets/spot/overview': 'prices:overview',
-    'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward',
+    'markets/spot/negative': 'prices:negative', 'markets/spot/spread': 'prices:spread', 'markets/spot/imbalance': 'imbalance', 'markets/forwards': 'prices:forward', 'markets/capacity': 'capgc',
     'markets/fuels': 'eua', 'markets/fuels/forwards': 'euafwd', 'markets/fuels/spreads': 'spark', 'markets/go': 'goprices', 'markets/bess': 'bess',
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
     'system/generation/outages': 'remit', 'system/demand': 'load', 'system/demand/flows': 'crossborder', 'system/france': 'frsystem', 'system/france/regions': 'regions',
@@ -777,18 +785,62 @@
     });
   })();
 
-  // ── one chart grid: a few heights by width of the card, nothing tiny, nothing giant ──
+  // ── one chart grid: four standard heights chosen by what the chart holds (owner, 6 Dec. 2026: « certains graphs
+  // demandent plus d'espace, d'autres moins pour être lisibles ») ──
+  // S 220 px: a few bars or one short series; M 300 px: the usual chart; L 400 px: many series, a long key, stacks
+  // of many sources, two value axes with several series; XL 480 px: dense charts (heatmaps, a dozen series or more).
+  // A horizontal bar chart grows with its number of rows (one row = 22 px), beyond XL if it must. Charts side by side
+  // share the tallest height of their row. A chart may ask for its level with options.pkHeight ('S', 'M', 'L', 'XL').
   // Only charts drawn by Chart.js with a free height (maintainAspectRatio: false) whose box holds that one canvas are
   // touched; a chart that needs its own height (timeline of outages: one row per unit, maps, the spiral) keeps it.
   // ?pkbsize=0 turns this off.
-  // Heights are those of STYLEGUIDE.md § 3: 280 px for charts side by side, 320 px for a full-width chart, 360 px
-  // for the tall ones (hourly profiles), 240 px in a narrow column; charts of one row share the tallest.
   const SIZE_ON = !/[?&]pkbsize=0/.test(location.search);
   const KEEP = new Set(['ro-tl', 'rp-canvas']);   // timelines and maps: their height carries information
-  const snap = (w, h) => (w >= 900 ? (h > 340 ? 360 : 320) : w >= 480 ? (h > 300 ? 320 : 280) : (h > 260 ? 280 : 240));
+  const HEIGHTS = { S: 220, M: 300, L: 400, XL: 480 };
+  PKBeta.chartHeights = HEIGHTS;
+  function chartLevel(ch, width) {
+    const cfg = ch.config, o = ch.options || {}, type = cfg.type;
+    const ask = o.pkHeight || (cfg.options && cfg.options.pkHeight);
+    if (ask && HEIGHTS[ask]) return HEIGHTS[ask];
+    const ds = (ch.data.datasets || []).filter((d, i) => d && !(typeof d.label === 'string' && d.label.charAt(0) === '_') && ch.isDatasetVisible(i));
+    const npts = ds.reduce((m, d) => Math.max(m, Array.isArray(d.data) ? d.data.length : 0), 0);
+    const ncat = Math.max((ch.data.labels || []).length, npts);
+    const lg = o.plugins && o.plugins.legend, keyOn = !!(lg && lg.display !== false);
+    const nkey = keyOn && ch.legend && ch.legend.legendItems ? ch.legend.legendItems.length : 0;
+    // series the reader tells apart: the key's entries when there is a key (bands and Monte Carlo paths have none)
+    const series = keyOn && nkey ? Math.min(nkey, ds.length) : ds.length;
+    // rows of the key as Chart.js laid it out (an estimate of ~120 px per entry before the first layout)
+    const lw = keyOn && ch.legend && Array.isArray(ch.legend.lineWidths) ? ch.legend.lineWidths.length : 0;
+    const keyRows = lw || (nkey ? Math.ceil(nkey * 120 / Math.max(width, 200)) : 0);
+    const axes = Object.keys(ch.scales || {}).filter(k => ch.scales[k].axis === 'y' && ch.scales[k].options.display !== false).length;
+    const stacked = Object.values(o.scales || {}).some(sc => sc && sc.stacked);
+    const LV = ['S', 'M', 'L', 'XL'];
+    const atLeast = (lv, m) => LV[Math.max(LV.indexOf(lv), LV.indexOf(m))];
+    if (type === 'matrix') return HEIGHTS.XL;   // heatmaps
+    // horizontal bars: one 22 px row per category, beyond XL when the list is long
+    if (o.indexAxis === 'y') return Math.max(HEIGHTS.S, Math.min(Math.max(ncat, 1) * 22 + 60 + keyRows * 18, 1400));
+    let lv;
+    if (type === 'bar') {
+      const barDs = ds.filter(d => (d.type || type) === 'bar').length || 1;
+      const bars = stacked ? ncat : ncat * barDs;
+      lv = bars <= 12 ? 'S' : 'M';
+      if (stacked && series >= 5) lv = atLeast(lv, 'M');   // thin segments need height
+      if (series >= 10 && ncat > 24) lv = atLeast(lv, 'L');
+    } else {
+      lv = series <= 1 && ncat <= 14 ? 'S' : 'M';
+      if (series >= 6) lv = 'L';
+      if (series >= 10) lv = 'XL';
+    }
+    if (axes >= 2 && series >= 4) lv = atLeast(lv, 'L');
+    if (keyRows >= 3) lv = atLeast(lv, 'L');   // a key on three rows or more eats the plot
+    if (keyRows >= 5) lv = atLeast(lv, 'XL');
+    if (lv === 'S' && keyRows >= 1 && width < 480) lv = 'M';   // a narrow card loses its plot to the key
+    return HEIGHTS[lv];
+  }
   function sizeCharts() {
     if (!SIZE_ON || !window.Chart) return;
-    const root = activeRoot(); if (!root || root.id === 'page-mydash') return;   // a dashboard tile is sized by its owner
+    // a dashboard tile is sized by its owner; the home's cards are previews laid out by their own grid
+    const root = activeRoot(); if (!root || root.id === 'page-mydash' || root.id === 'page-pkhome') return;
     const todo = [];
     root.querySelectorAll('canvas').forEach(c => {
       if (c.offsetParent === null || c.closest('.pkd-item, .grid-stack-item')) return;
@@ -800,27 +852,38 @@
       if (box.querySelectorAll('canvas').length !== 1) return;
       if (Math.abs(box.getBoundingClientRect().height - r.height) > 24) return;   // the box is not the chart's own
       const type = ch.config.type;
-      if (ch.options.indexAxis === 'y' && r.height > 380) return;   // ranked bars: one row per zone
       if (type === 'doughnut' || type === 'pie' || type === 'radar' || type === 'polarArea') return;   // round charts keep their square
-      todo.push({ c, ch, box, r, want: c.dataset.pkbSized ? +c.dataset.pkbSized : snap(r.width, r.height) });
+      // the level is worked out again for each new chart drawn on the canvas (other zone, other period, other data)
+      const same = c.dataset.pkbChart === String(ch.id) && c.dataset.pkbSized;
+      // a block may set the level of its charts (data-pkb-level="M": the key charts of an overview)
+      const fixed = c.closest('[data-pkb-level]'), lvl = fixed && HEIGHTS[fixed.dataset.pkbLevel];
+      todo.push({ c, ch, box, r, want: lvl || (same ? +c.dataset.pkbSized : chartLevel(ch, r.width)) });
     });
-    // charts side by side: one height for the row
+    // charts side by side: one height for the row (a long ranked list beside a chart lifts it to XL at most)
     todo.forEach(a => todo.forEach(b => {
       if (a === b || !(a.r.right <= b.r.left + 4 || b.r.right <= a.r.left + 4)) return;   // not beside each other
       const top = Math.max(a.r.top, b.r.top), bot = Math.min(a.r.bottom, b.r.bottom);
-      if (bot - top > 0.5 * Math.min(a.r.height, b.r.height)) { const m = Math.max(a.want, b.want); a.want = m; b.want = m; }
+      if (bot - top > 0.5 * Math.min(a.r.height, b.r.height)) {
+        const hi = Math.max(a.want, b.want), m = hi > HEIGHTS.XL ? Math.max(Math.min(a.want, b.want), HEIGHTS.XL) : hi;
+        a.want = Math.max(a.want, m); b.want = Math.max(b.want, m);
+      }
     }));
-    todo.forEach(({ c, ch, box, r, want }) => {
-      c.dataset.pkbSized = String(want);
-      if (Math.abs(r.height - want) < 6) return;
+    // first every height, then the measures: a chart shrunk before its neighbour would read the neighbour's old height
+    const set = todo.filter(({ c, ch, box, r, want }) => {
+      c.dataset.pkbSized = String(want); c.dataset.pkbChart = String(ch.id);
+      if (Math.abs(r.height - want) < 6) return false;
       box.classList.add('pkb-sized');
       box.style.height = want + 'px'; box.style.minHeight = '0'; box.style.maxHeight = 'none';
       if (c.style.height) c.style.height = want + 'px';
-      // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to 480 px it keeps
-      // filling its card; beyond, it takes the tall height of the grid and stops growing
+      return true;
+    });
+    set.forEach(({ c, ch, box, want }) => {
+      // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to XL it keeps
+      // filling its card; beyond, it takes the L height and stops growing
       const h = box.getBoundingClientRect().height;
       if (h > want + 24) {
-        if (h > 480) { box.style.flex = '0 0 auto'; box.style.height = '360px'; c.dataset.pkbSized = '360'; if (c.style.height) c.style.height = '360px'; }
+        const L = HEIGHTS.L + 'px';
+        if (h > HEIGHTS.XL) { box.style.flex = '0 0 auto'; box.style.height = L; c.dataset.pkbSized = String(HEIGHTS.L); if (c.style.height) c.style.height = L; }
         else c.dataset.pkbSized = String(Math.round(h));
       }
       try { ch.resize(); } catch (e) { /* the chart resizes by itself on the next frame */ }
@@ -837,5 +900,6 @@
   new MutationObserver(ms => { if (ms.some(m => m.target.classList && m.target.classList.contains('hist-section'))) sizeLater(); })
     .observe(main, { attributes: true, attributeFilter: ['class'], subtree: true });
   PKBeta.sizeCharts = sizeCharts;
+  PKBeta.chartLevel = chartLevel;
   PKBeta.afterNav = () => { sizeLater(); setTimeout(sizeCharts, 2500); };
 })();

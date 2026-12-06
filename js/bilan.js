@@ -14,7 +14,10 @@
   // a difference as a change in % of the earlier figure (from 0 to anything: ±100 %), for the steady band of rule C
   const rd = (a, b) => a == null || b == null || !isFinite(a) || !isFinite(b) ? null : b ? (a - b) / Math.abs(b) * 100 : a === b ? 0 : a > b ? 100 : -100;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const SRC = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], '#FBBF24'],
+  // the palette's solar (js/pk-chart-system.js, loaded after this file): a deeper gold on the beta. Per-month colours
+  // (projected months paler) are not recoloured by the palette plugin, so the value is taken here
+  const SOLAR = (() => { try { const q = /[?&]beta=([01])/.exec(location.search); return (q ? q[1] === '1' : localStorage.getItem('pk-beta') === '1') ? '#F5A524' : '#FBBF24'; } catch (_) { return '#FBBF24'; } })();
+  const SRC = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], SOLAR],
     ['bio', ['Bioénergies', 'Bioenergy'], '#4E8A2C'], ['gas', ['Gaz', 'Gas'], '#F79A3E'], ['coal', ['Charbon', 'Coal'], '#83563A'], ['oil', ['Fioul', 'Oil'], '#E0525A']];   // = PK_PAL.fuel
   const BORDER = { GB: ['Grande-Bretagne', 'Great Britain'], CH: ['Suisse', 'Switzerland'], IT: ['Italie', 'Italy'], DE: ['Allemagne', 'Germany'], BE: ['Belgique', 'Belgium'], ES: ['Espagne', 'Spain'] };
   const L = a => T(a[0], a[1]);
@@ -31,7 +34,7 @@
     if (!v || v === 'all') return null; const u = v.toUpperCase(); return u === 'DE' || u === 'LU' ? 'DE_LU' : u;
   };
   let seq = 0, drawn;   // the latest render wins (a slow first download must not draw over a later zone); the zone drawn
-  const ZF = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], '#FBBF24'],
+  const ZF = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], SOLAR],
     ['biomass', ['Biomasse', 'Biomass'], '#4E8A2C'], ['fossil', ['Fossiles', 'Fossil'], '#F79A3E'], ['other', ['Autres', 'Other'], '#8D99AE']];
   const MON = () => T(['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
 
@@ -212,7 +215,7 @@
     const C = (RC && RC.years) || {}, cy = Object.keys(C).sort();
     mk('bl-rte-curt', { type: 'bar', data: { labels: cy, datasets: [
       { label: T('Éolien', 'Wind'), data: cy.map(y => C[y].wind), backgroundColor: '#14D3A9', stack: 'c', borderRadius: 3 },
-      { label: T('Solaire', 'Solar'), data: cy.map(y => C[y].solar), backgroundColor: '#FBBF24', stack: 'c', borderRadius: 3 },
+      { label: T('Solaire', 'Solar'), data: cy.map(y => C[y].solar), backgroundColor: SOLAR, stack: 'c', borderRadius: 3 },
       { label: T('Total (sans détail)', 'Total (no split)'), data: cy.map(y => C[y].wind == null ? C[y].total : null), backgroundColor: '#9FB4C7', stack: 'c', borderRadius: 3 }] },
       options: opts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', boxWidth: 10 } }, title: { display: true, text: T('Renouvelables arrêtés aux prix négatifs, TWh', 'Renewables stopped at negative prices, TWh'), color: '#B8C9D9' } }, scales: { x: { stacked: true, ticks: { color: '#7A93AB' }, grid: { display: false } }, y: Object.assign(ax('TWh'), { stacked: true }) } }) });
     mk('bl-rte-exp', { type: 'bar', data: { labels: yr, datasets: [bar(T('Valeur nette des exportations', 'Net value of exports'), 'exportBn', '#7FC8F8')] },
@@ -221,8 +224,10 @@
       const cys = Object.keys(CS.years).sort();
       const isFc = y => !(CS.years[y].observed);
       const part = (y, ks) => { const r = CS.years[y]; const o = r && (r.observed || r.forecast); return o ? ks.reduce((a, k2) => a + (o[k2] || 0), 0) / 1000 : null; };
-      const TECH = [[['onshore'], T('Éolien terrestre', 'Onshore wind'), '#22D3A6'], [['offshore'], T('Éolien en mer', 'Offshore wind'), '#0EA5E9'], [['solar'], T('Solaire', 'Solar'), '#FBBF24'],
-        [['bio', 'other'], T('Bioénergies et autres', 'Bioenergy and other'), '#A3E635']];
+      // the site's fuel colours (js/pk-chart-system.js): per-bar colours are not recoloured by the palette plugin
+      const FU = (window.PK_PAL && PK_PAL.fuel) || { wind: '#14D3A9', windOff: '#0B8F7E', solar: '#FBBF24', biomass: '#4E8A2C' };
+      const TECH = [[['onshore'], T('Éolien terrestre', 'Onshore wind'), FU.wind], [['offshore'], T('Éolien en mer', 'Offshore wind'), FU.windOff], [['solar'], T('Solaire', 'Solar'), FU.solar],
+        [['bio', 'other'], T('Bioénergies et autres', 'Bioenergy and other'), FU.biomass]];
       mk('bl-cspe', { type: 'bar', data: { labels: cys.map(y => isFc(y) ? y + T(' (prévu)', ' (forecast)') : y), datasets: TECH.map(([ks, l, c]) => (
         { label: l, data: cys.map(y => part(y, ks)), backgroundColor: cys.map(y => isFc(y) ? c + '59' : c), borderColor: cys.map(y => isFc(y) ? c : 'transparent'), borderWidth: cys.map(y => isFc(y) ? 1 : 0), stack: 's', maxBarThickness: 46 })) },
         options: opts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', boxWidth: 10 } }, title: { display: true, text: T('Soutien par filière, Md€ (plein : connu · pâle : prévu)', 'Support by source, bn € (solid: known · pale: forecast)'), color: '#B8C9D9' } },
@@ -278,7 +283,7 @@
       const hrs = m => { const y = +m.slice(0, 4), mo = +m.slice(5, 7), full = new Date(Date.UTC(y, mo, 0)).getUTCDate(); const to = D.to || ''; return 24 * (to.slice(0, 7) === m ? +to.slice(8, 10) : full); };
       const lf = (src, m, yy, k) => { const r = src && src[m], gw = capAt(yy, m, k); if (!r) return null; return gw && r[k] != null ? Math.round(r[k] * 1e6 / (gw * hrs(m))) / 10 : null; };   // TWh·10⁶ ÷ (GW·10³ × h) × 100, one decimal
       const pm = m => (+m.slice(0, 4) - 1) + m.slice(4);
-      const LFS = [['nuclear', T('Nucléaire', 'Nuclear'), '#9B6BC4'], ['wind', T('Éolien', 'Wind'), '#14D3A9'], ['solar', T('Solaire', 'Solar'), '#FBBF24']];   // = PK_PAL.fuel
+      const LFS = [['nuclear', T('Nucléaire', 'Nuclear'), '#9B6BC4'], ['wind', T('Éolien', 'Wind'), '#14D3A9'], ['solar', T('Solaire', 'Solar'), SOLAR]];   // = PK_PAL.fuel
       mk('bl-lf', { type: 'line', data: { labels: lab, datasets: LFS.flatMap(([k, n, c]) => [
         { label: n + ' ' + year, data: mons.map(m => PJ(m) ? null : lf(M, m, year, k)), borderColor: c, borderWidth: 2.2, pointRadius: 2, tension: 0 },
         { label: n + ' ' + (+year - 1), data: mons.map(m => lf(P, pm(m), String(+year - 1), k)), borderColor: c, borderDash: [4, 3], borderWidth: 1.3, pointRadius: 0, tension: 0 }]) },

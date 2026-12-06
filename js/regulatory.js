@@ -80,8 +80,17 @@
     // an event of the calendar opens in the list
     host.querySelectorAll('[data-reg]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const id = a.dataset.reg; view = 'list'; render().then(() => { const el = document.getElementById('reg-' + id); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('reg-flash'); } }); }));
     news(); jo();
-    const h = location.hash.match(/[?&]m=([\w-]+)/); if (h) { const el = document.getElementById('reg-' + h[1]); if (el) { el.classList.add('reg-hl'); el.scrollIntoView({ block: 'center' }); } }
+    markLinked();
   }
+  // a milestone named in the address (#intel/regulation?m=capa-new, from Capacité or the review): highlighted and brought into
+  // sight, also when the page was already drawn before the link was followed
+  function markLinked() {
+    const h = location.hash.match(/^#intel\/regulation[?&](?:.*&)?m=([\w-]+)/); if (!h) return;
+    const el = document.getElementById('reg-' + h[1]); if (!el) return;
+    document.querySelectorAll('.reg-hl').forEach(x => { if (x !== el) x.classList.remove('reg-hl'); });
+    el.classList.add('reg-hl'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 60);
+  }
+  window.addEventListener('hashchange', () => setTimeout(markLinked, 120));
   // the Journal officiel watch (scripts/watch_jorf_flex.py, every week, DILA open data): new texts on stopping at negative
   // prices and on the support schemes, each either taken into the obligations used by Prices › Negative prices or to review
   async function jo() {

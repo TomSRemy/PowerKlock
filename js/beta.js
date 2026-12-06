@@ -50,6 +50,9 @@
     // the cards of every section's entry page (owner, 6 Dec. 2026: model « Cards » chosen among three mockups)
     if (document.readyState === 'loading') document.write('<script src="js/beta-cards.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-cards.js'; document.body.appendChild(sc); }
+    // Analyses & outils › Vue d'ensemble: a gallery of the section's tools and infographics (owner, 6 Dec. 2026, mockup A)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ana-gallery.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ana-gallery.js'; document.body.appendChild(sc); }
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
@@ -62,6 +65,9 @@
     // Renouvelables & PPA › Référence PPA (owner, 5 Dec. 2026, mockup « Référence PPA v2 »)
     if (document.readyState === 'loading') document.write('<script src="js/beta-ppa-ref.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa-ref.js'; document.body.appendChild(sc); }
+    // Électricité › Capacité, and the links between pages used together (6 Dec. 2026)
+    ['capacity', 'links'].forEach(n => { const u = 'js/beta-' + n + '.js'; if (document.readyState === 'loading') document.write('<script src="' + u + '"><\/script>');
+      else { const sc = document.createElement('script'); sc.src = u; sc.async = false; document.body.appendChild(sc); } });
   }
   // Système › Régions enriched (region and month in the bar), Compare countries linked to it, GO prices by region
   // (owner, 5 Dec. 2026, notes 72 and 187)
@@ -154,7 +160,7 @@
     [intra, fwdCard].filter(Boolean).forEach(n => key.appendChild(n));
     src(intra, T('Source : ENTSO-E · prix day-ahead du jour au quart d’heure, zone par zone', 'Source: ENTSO-E · today’s day-ahead prices by quarter-hour, zone by zone'));
     if (fwdCard) src(fwdCard, T('Source : données de marché · contrats base France, Allemagne, Pays-Bas, Royaume-Uni', 'Source: market data · baseload contracts France, Germany, Netherlands, UK'));
-    const ic = $('pr-home-intraday-canvas'); if (ic && ic.parentElement) { ic.parentElement.dataset.pkbOwnHeight = '1'; ic.parentElement.style.height = '280px'; }
+    key.dataset.pkbLevel = 'M';   // two key charts of an overview: the standard 300 px (js/beta-shell.js, chartLevel)
     // the heatmap and the anomalies: two sections at the end of Day-ahead › Historique
     const hsec = (id, title, meta, nodes) => {
       const s = document.createElement('div'); s.className = 'hist-section hist-section-strong'; s.id = id;
@@ -429,12 +435,13 @@
   // (note 49) the views are pages of the menu: Daily is « Production ENR », M0 is « M0 & appels d'offres », the other
   // three are the views of « Capture & cannibalisation » (js/beta-shell.js SPLIT); the order keeps the addresses' tabs. ──
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture rates', ['hs-renewables-1', 'hs-renewables-cannib']],
-    ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
+    ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']],
+    // the regions' capture price, gap to the M0 and capture rate (6 Dec. 2026, js/beta-regions.js)
+    ['By region', ['hs-cap-reg', 'hs-reg-m0', 'hs-cap-reg-yr']]] });
 
-  // ── Régions (owner, 5 Dec. 2026, mockup « Régions enrichie »): the chosen region and month first (key figures, capture
-  // price against national, gap to the M0, capture rate, generation and consumption), then the daily board and the capacity,
-  // each under its own tab (js/beta-regions.js builds the new sections) ──
-  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { regions: [['Overview', ['hs-reg-month', 'hs-reg-m0', 'hs-reg-pc']], ['Captured price & M0', ['hs-reg-month', 'hs-reg-m0']],
+  // ── Régions (5 Dec. 2026): the region and month first, then the daily board and the capacity (js/beta-regions.js);
+  // the captured price and the gap to the M0 are in Capture › Par région since 6 Dec. 2026 ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { regions: [['Overview', ['hs-reg-month', 'hs-reg-pc']],
     ['Production & consumption', ['hs-reg-pc', 'hs-regions-0']], ['Capacity & consumption', ['hs-regions-1']]] });
 
   // ── Consommation (owner, note 232): the forecast tab held one chart; it joins the day, next to the actual load ──

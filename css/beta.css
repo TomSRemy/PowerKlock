@@ -714,8 +714,8 @@ html.pk-beta .kpi-strip.pkb-da-kpi { margin-bottom: 14px; }
 .pkb-wait-card .kpi-value { font-size: 15px !important; line-height: 1.3; color: var(--text2); }
 .pkb-da-row { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: stretch; margin-bottom: 8px; }
 .pkb-da-chart, .pkb-da-zt { min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px 10px; background: var(--bg2); }
-.pkb-da-chart #cc-chart-wrap { height: 360px !important; }
-.pkb-da-chart #price-compare-canvas { height: 360px !important; }
+.pkb-da-chart #cc-chart-wrap { height: 400px !important; }   /* L: seven zones over two days (js/beta-shell.js, chartLevel) */
+.pkb-da-chart #price-compare-canvas { height: 400px !important; }
 .pkb-da-cap { font: 400 10px "JetBrains Mono", monospace; color: var(--text3); margin-top: 4px; line-height: 1.45; }
 .pkb-zt { width: 100%; border-collapse: collapse; font: 400 12px/1.2 "JetBrains Mono", monospace; table-layout: auto; margin-top: 8px; }
 .pkb-zt th { font: 600 10px/1.2 "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--text3); text-align: right; padding: 6px; border-bottom: 1px solid var(--border); }
@@ -900,7 +900,7 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
 
 /* ── The cards of each section's entry page (js/beta-cards.js, model « Cards », owner 6 Dec. 2026).
    Alignment: each card spans 9 rows of the grid and shares them (subgrid), so in a row the titles, figures,
-   mini charts and source lines start at the same y and the cards end together. Spans per section fill every row. ── */
+   mini charts and source lines start at the same y and the cards end together. All cards of a section share one width. ── */
 .pkb-ovc-box { display: flex; flex-direction: column; gap: 14px; min-width: 0; margin-bottom: 18px; }
 .pkb-ovc-box > .pr-home-section-label { margin: 8px 0 -4px; }
 .pkb-ov3-moved { border: 1px solid var(--border); border-left: 3px solid #FFD166; border-radius: 10px; background: var(--bg3); padding: 12px 16px; }
@@ -936,13 +936,64 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
 .pkb-ovc-rng .bar s { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1px; border-radius: 2px; background: var(--text); }
 .pkb-ovc-rng .lb { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 10.5px; color: var(--text3); }
 .pkb-ovc-rng .lb span:nth-child(2) { color: var(--text); font-weight: 600; }
+/* two or three values side by side (js/beta-cards.js › cmpBar): name, bar from zero (or from a centre line), value */
+.pkb-ovc-cmp { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 3px 8px; margin-top: 4px; font-size: 10.5px; line-height: 1.3; color: var(--text3); }
+.pkb-ovc-cmp .t { position: relative; height: 6px; border-radius: 3px; background: var(--bg3, rgba(141,153,174,.14)); overflow: hidden; }
+.pkb-ovc-cmp .t.z::after { content: ''; position: absolute; left: 50%; top: -1px; bottom: -1px; width: 1px; background: var(--text3); }
+.pkb-ovc-cmp .t s { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.pkb-ovc-cmp .v { font-family: 'JetBrains Mono', monospace; color: var(--text2); text-align: right; white-space: nowrap; }
+/* several values as ticks on one scale (cmpBar's sibling for prices that sit close together) */
+.pkb-ovc-tk { margin-top: 4px; }
+.pkb-ovc-tk .bar { position: relative; height: 6px; border-radius: 3px; background: var(--bg3, rgba(141,153,174,.14)); }
+.pkb-ovc-tk .bar s { position: absolute; top: -4px; width: 4px; height: 14px; margin-left: -2px; border-radius: 2px; }
+/* every card of a section has the same width (owner, 6 Dec. 2026): no span; the column count follows the number of
+   cards (class nN on the grid); a last row may hold fewer cards, never a stretched one */
 @media (min-width: 700px) {
-  .pkb-ovc-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pkb-ovc.s2-2 { grid-column: span 2; }
+  .pkb-ovc-g.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 3 and 6 cards: three per row while a card keeps 260 px, else two */
+  .pkb-ovc-g.n3, .pkb-ovc-g.n6 { grid-template-columns: repeat(auto-fill, minmax(max(260px, calc((100% - 28px) / 3)), 1fr)); }
 }
 @media (min-width: 1200px) {
-  .pkb-ovc-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pkb-ovc.s2-2 { grid-column: auto; }
-  .pkb-ovc.s4-2 { grid-column: span 2; }
-  .pkb-ovc.s4-4 { grid-column: span 4; }
+  .pkb-ovc-g.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pkb-ovc-g.n3, .pkb-ovc-g.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ── Analyses & outils › Vue d'ensemble (js/beta-ana-gallery.js, owner 6 Dec. 2026, mockup A): a gallery of tools and infographics.
+   Each tile spans four rows of its group's grid and shares them (subgrid): in a row, the previews, names, questions and
+   « Open » start at the same y. Every group has the same columns, so the tiles have one width on the whole page. ── */
+.pkg { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pkg-grp > .pr-home-section-label { margin: 10px 0 8px; }
+.pkg-grp-d { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--text3); }
+.pkg-grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 14px; row-gap: 0; }
+.pkg-tile { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 6px; align-content: start; min-width: 0; margin-bottom: 14px;
+  padding: 12px 14px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); color: var(--text); text-decoration: none; transition: border-color .15s; }
+.pkg-tile:hover, .pkg-tile:focus-visible { border-color: var(--accent); outline: none; }
+.pkg-tile > * { min-width: 0; }
+.pkg-pv { position: relative; display: flex; flex-direction: column; height: 104px; border-radius: 7px; background: var(--bg3); overflow: hidden; }
+.pkg-pv:empty { background: linear-gradient(90deg, var(--bg3), var(--bg4), var(--bg3)); background-size: 200% 100%; animation: pkg-sk 1.4s ease-in-out infinite; }
+.pkg-pv.pkg-pv-empty { animation: none; background: var(--bg3); }
+@keyframes pkg-sk { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.pkg-pv > svg { display: block; flex: 1 1 auto; width: 100%; min-height: 0; }
+.pkg-pv > svg.pkg-sq { flex: 1 1 auto; min-height: 0; width: 100%; padding: 0 0 3px; }
+.pkg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; }
+.pkg-play { position: absolute; top: 6px; left: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg); }
+.pkg-leg { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 2px 10px; padding: 5px 8px 0; font-size: 10px; line-height: 1.1; color: var(--text3); }
+.pkg-leg i { display: inline-block; width: 10px; height: 3px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+.pkg-pv-col { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.pkg-pv-col > svg { flex: 1 1 auto; width: 100%; min-height: 0; }
+.pkg-mix { display: flex; flex: 0 0 8px; margin: 0 6px 6px; border-radius: 3px; overflow: hidden; }
+.pkg-mix s { display: block; }
+.pkg-conv { display: flex; flex-direction: column; justify-content: center; gap: 5px; height: 100%; padding: 0 14px; font: 500 12.5px/1.2 'JetBrains Mono', monospace; color: var(--text2); }
+.pkg-conv div { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; }
+.pkg-conv b { color: var(--text); font-weight: 600; }
+.pkg-conv i { font-style: normal; color: var(--text3); }
+.pkg-t { display: flex; align-items: center; gap: 7px; margin-top: 4px; font: 600 14px/1.3 Inter, sans-serif; color: var(--text); }
+.pkg-t svg { flex: 0 0 auto; }
+.pkg-q { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text2); text-wrap: pretty; }
+.pkg-go { align-self: end; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.pkg-meth-p { margin: 8px 0 0; line-height: 1.5; }
+@media (min-width: 620px) { .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pkg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Électricité › Capacité (js/beta-capacity.js): the registry table's long headers wrap, so its six columns fit at 1280 px */
+#fr-gc-table th { white-space: normal; vertical-align: bottom; }

@@ -218,6 +218,89 @@
     chart._pkSteps = n;
   }
 
+  // ── One look for every chart of the new version (owner, 6 Dec. 2026: « une unité de style ») ──
+  // Each chart was built with its own grid colour, tick colour, legend box, line width and bar radius. Before each
+  // update the beta brings the purely cosmetic ones back to the shared values below; colours that carry meaning are
+  // left alone (an axis tinted like its series, a highlighted zero line given as a function, a red/green tick).
+  // Opt out per chart with options.plugins.pkUnify = false.
+  var UNIFY = {
+    tick: PK_PAL.ink.text3,          // value ticks
+    tickCat: PK_PAL.ink.text2,       // category names of horizontal bars (zones, fuels, units)
+    axisTitle: PK_PAL.ink.text3,     // unit labels
+    legend: PK_PAL.ink.text2,
+    legendBox: 10,
+    tickGap: 14,                     // px between two labels of a horizontal axis
+    title: PK_PAL.ink.text2,         // a title drawn on the canvas (most charts have it in the card head)
+    line: { thin: 1, normal: 1.5, main: 2, strong: 2.5 },
+    barRadius: 3,                    // single bars; stacked segments 0 (a rounded segment reads as a gap)
+    barMax: 44,                      // widest vertical bar: a few bars over a wide card stay bars, not slabs
+    barMaxH: 26,                     // thickest horizontal bar
+  };
+  function sat(c) {   // 0 grey … 1 pure colour; -1 when unreadable
+    if (typeof c !== 'string') return -1;
+    var rgb;
+    if (/^#[0-9a-f]{6}/i.test(c)) rgb = hexToRgb(c.slice(0, 7));
+    else if (/^#[0-9a-f]{3}$/i.test(c)) rgb = hexToRgb(c);
+    else { var m = c.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i); if (!m) return -1; rgb = [+m[1], +m[2], +m[3]]; }
+    var mx = Math.max.apply(null, rgb), mn = Math.min.apply(null, rgb);
+    return mx === 0 ? 0 : (mx - mn) / mx;
+  }
+  var textLike = function (c) { var s = sat(c); return s >= 0 && s < 0.4; };               // greys and blue-greys
+  var lineLike = function (c) { if (typeof c !== 'string' || c === 'transparent') return false; var s = sat(c); return s >= 0 && (s < 0.62 || alphaOf(c) <= 0.2); };
+  function unify(chart) {
+    if (!_pkBeta) return;
+    var cfg = chart.config || chart, o = cfg.options;
+    if (!o || (o.plugins && o.plugins.pkUnify === false)) return;
+    var round = /^(doughnut|pie|polarArea|radar)$/.test(cfg.type);
+    var horiz = o.indexAxis === 'y';
+    Object.keys(o.scales || {}).forEach(function (k) {
+      var s = o.scales[k];
+      if (!s || typeof s !== 'object') return;
+      var catAxis = horiz ? (k === 'y' || s.axis === 'y') : false;
+      if (s.grid && typeof s.grid === 'object' && s.grid.display !== false && lineLike(s.grid.color)) s.grid.color = PK_PAL.grid;
+      if (s.ticks && typeof s.ticks === 'object' && textLike(s.ticks.color)) s.ticks.color = catAxis ? UNIFY.tickCat : UNIFY.tick;
+      // labels of a horizontal axis keep a clear gap between them (Chart.js's auto-skip lets them touch on a half-width card)
+      if ((k === 'x' || s.axis === 'x') && !horiz && !round && s.display !== false) {
+        if (!s.ticks) s.ticks = {};
+        if (typeof s.ticks === 'object' && s.ticks.autoSkip !== false && s.ticks.autoSkipPadding == null) s.ticks.autoSkipPadding = UNIFY.tickGap;
+      }
+      if (s.title && typeof s.title === 'object' && textLike(s.title.color)) s.title.color = UNIFY.axisTitle;
+      if (s.pointLabels && typeof s.pointLabels === 'object' && textLike(s.pointLabels.color)) s.pointLabels.color = UNIFY.tickCat;
+    });
+    var pl = o.plugins = o.plugins || {};
+    var lg = pl.legend;
+    if (lg && typeof lg === 'object' && lg.display !== false) {
+      lg.labels = lg.labels || {};
+      if (typeof lg.labels.boxWidth === 'number') lg.labels.boxWidth = UNIFY.legendBox;
+      if (typeof lg.labels.boxHeight === 'number') lg.labels.boxHeight = UNIFY.legendBox;
+      if (lg.labels.color == null || textLike(lg.labels.color)) lg.labels.color = UNIFY.legend;
+      // one place for the key: under the plot (a legend on top pushed the plot down by a different amount on each chart);
+      // round charts keep a key at their side when they asked for one
+      if (!round && lg.position && lg.position !== 'bottom' && typeof lg.position === 'string') lg.position = 'bottom';
+      if (!round && typeof lg.align === 'string') lg.align = 'center';
+    }
+    var ti = pl.title;
+    if (ti && typeof ti === 'object' && ti.display) {
+      ti.align = 'start';
+      if (ti.color == null || textLike(ti.color)) ti.color = UNIFY.title;
+      if (typeof ti.font !== 'function') ti.font = Object.assign({}, ti.font || {}, { size: 12, weight: '600' });
+      if (ti.padding == null) ti.padding = { top: 0, bottom: 8 };
+    }
+    var stackedX = !!(o.scales && o.scales.x && o.scales.x.stacked), stackedY = !!(o.scales && o.scales.y && o.scales.y.stacked);
+    ((cfg.data && cfg.data.datasets) || []).forEach(function (d) {
+      if (!d || d.pkKeepStyle) return;
+      var t = d.type || cfg.type;
+      if (t === 'line' && typeof d.borderWidth === 'number' && d.borderWidth > 0) {
+        var w = d.borderWidth, L = UNIFY.line;
+        d.borderWidth = w < 1.2 ? Math.max(w, L.thin) : w < 1.8 ? L.normal : w < 2.6 ? L.main : L.strong;
+      } else if (t === 'bar') {
+        var stacked = d.stack != null || (horiz ? stackedX : stackedY);
+        if (typeof d.borderRadius === 'number' || d.borderRadius == null) d.borderRadius = stacked ? 0 : UNIFY.barRadius;
+        if (d.barThickness == null && d.maxBarThickness == null) d.maxBarThickness = horiz ? UNIFY.barMaxH : UNIFY.barMax;
+      }
+    });
+  }
+
   // ── Chart.js defaults (STYLEGUIDE § 3): Chart.defaults now reach every chart
   // (the duplicate bundle that used to override them is gone, see libs.js).
   if (window.Chart && Chart.defaults) {
@@ -235,11 +318,20 @@
     D.plugins.legend.labels.boxHeight = 10;
     D.plugins.legend.labels.color = PK_PAL.ink.text2;
     try { D.scale.grid.color = PK_PAL.grid; D.scale.grid.drawTicks = false; D.scale.ticks.color = PK_PAL.ink.text3; } catch (_) {}
+    // the floating tooltip that round charts and horizontal bars keep: dressed like the hover readout (js/libs.js)
+    if (_pkBeta) try {
+      var TT = D.plugins.tooltip, mono = "'JetBrains Mono', monospace";
+      TT.backgroundColor = 'rgba(10,14,22,.96)'; TT.borderColor = 'rgba(184,201,217,.18)'; TT.borderWidth = 1;
+      TT.cornerRadius = 4; TT.padding = 9; TT.caretSize = 0; TT.boxWidth = 8; TT.boxHeight = 8; TT.boxPadding = 7;
+      TT.titleFont = { family: mono, size: 11, weight: '600' }; TT.titleColor = PK_PAL.ink.text2; TT.titleMarginBottom = 6;
+      TT.bodyFont = { family: mono, size: 11 }; TT.bodyColor = '#FFFFFF';
+    } catch (_) {}
     Chart.register({
       id: 'pkPalette',
       beforeUpdate: function (chart) {
         applyPalette(chart);
         applyPriceSteps(chart);
+        unify(chart);
         // guard for the "no smoothing" rule, whatever a chart asked for
         ((chart.config.data && chart.config.data.datasets) || []).forEach(function (d) { if (d && d.tension) d.tension = 0; if (d && d.cubicInterpolationMode === 'monotone') d.cubicInterpolationMode = 'default'; });
         // 10 px floor for text drawn on the canvas (STYLEGUIDE § 5: nothing under 10 px)
@@ -265,6 +357,8 @@
   window.pkAlpha = pkAlpha;
   window.pkApplyPalette = applyPalette;
   window.pkApplyPriceSteps = applyPriceSteps;
+  window.pkUnifyChart = unify;
+  window.PK_CHART_STYLE = UNIFY;
   window.pkFuelKey = fuelKey;
   window.pkZoneKey = zoneKey;
 })();
