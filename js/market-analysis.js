@@ -189,11 +189,30 @@
     ES: [40.3, -3.7], PT: [39.6, -8.0], IT_NORD: [45.5, 9.6], AT: [47.6, 14.1],
   };
   const _wxCache = new Map();
+  // PowerKlock's hourly copy (scripts/fetch_weather.py → data/weather/zones.json, 31 days back, 2 ahead), read first
+  // so readers do not each call Open-Meteo (HTTP 429 seen Dec. 2026); null when missing, over 3 h old or too short
+  let _wxZonesP = null;
+  async function _weatherFromFile(zone, startISO, endISO) {
+    _wxZonesP = _wxZonesP || fetch('data/weather/zones.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const f = await _wxZonesP, p = f && f.points && f.points[zone], T = f && f.time;
+    if (!p || !Array.isArray(T) || !T.length || !(Date.now() - Date.parse(f.updated) < 3 * 3600e3) ||
+      T[0].slice(0, 10) > startISO || T[T.length - 1].slice(0, 10) < endISO) return null;
+    const byDay = {};
+    T.forEach((t, i) => {
+      const d = t.slice(0, 10), h = +t.slice(11, 13);
+      if (d < startISO || d > endISO) return;
+      (byDay[d] = byDay[d] || { temp: new Array(24).fill(null), wind: new Array(24).fill(null) });
+      byDay[d].temp[h] = p.temp[i]; byDay[d].wind[h] = p.wind[i];
+    });
+    return byDay;
+  }
   // Hourly temperature (°C) and 100 m wind speed (m/s), Europe/Paris clock.
   async function _fetchWeather(zone, startISO, endISO) {
     const pt = WX_POINTS[zone]; if (!pt) return null;
     const key = zone + startISO + endISO;
     if (!_wxCache.has(key)) {
+      const own = await _weatherFromFile(zone, startISO, endISO);
+      if (own) { _wxCache.set(key, Promise.resolve(own)); return own; }
       const today = pkTodayISO();
       const old = (Date.parse(today) - Date.parse(startISO)) / 864e5 > 85;
       const host = old ? 'https://archive-api.open-meteo.com/v1/archive' : 'https://api.open-meteo.com/v1/forecast';

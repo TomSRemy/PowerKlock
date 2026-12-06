@@ -42,7 +42,39 @@ function _wxNoData(cid, res) {
   if (res === false) noDataMsg(cid, 'Open-Meteo sent no data', 'Empty answer; retry later.');
   else noDataMsg(cid, 'Open-Meteo did not respond', 'Rate limit or network; retry later.');
 }
-function _wxForecast(cc, pastDays) {
+// PowerKlock's hourly copy of these Open-Meteo answers (scripts/fetch_weather.py → data/weather/), read first so
+// readers' browsers do not each call Open-Meteo (about 100 views got HTTP 429, Dec. 2026); the live call below
+// stays as the fallback when a file is missing, more than 3 hours old or does not fit the cities of this file
+const WX_FILE_MAX_AGE = 3 * 3600e3, WX_HV = ['temperature_2m', 'wind_speed_100m', 'shortwave_radiation', 'precipitation'],
+  WX_DV = ['temperature_2m_max', 'temperature_2m_min', 'temperature_2m_mean', 'precipitation_sum', 'shortwave_radiation_sum'];
+function _wxFile(name) {
+  WX.files = WX.files || new Map();
+  if (!WX.files.has(name)) WX.files.set(name, fetch('data/weather/' + name, { cache: 'no-cache', signal: AbortSignal.timeout(10000) })
+    .then(r => r.ok ? r.json() : null).catch(() => null));
+  return WX.files.get(name);
+}
+// the file rebuilt as Open-Meteo's answer from `pastDays` back (same objects, one per city); for more than 7 days
+// back (degree days) the hourly series still starts 7 days back and the daily values other than the mean are
+// null before then: those callers only read the daily mean
+function _wxFromFile(f, cc, pastDays) {
+  const n = WX_CITIES[cc].length;
+  if (!f || !f.updated || !(Date.now() - Date.parse(f.updated) < WX_FILE_MAX_AGE) || !f.hourly || !f.daily || !f.daily92 ||
+    !Array.isArray(f.cities) || f.cities.length !== n) return null;
+  const from = _renAdd(pkTodayISO(), -pastDays), long = pastDays > 7, D = long ? f.daily92 : f.daily;
+  const h0 = f.hourly.time.findIndex(t => t.slice(0, 10) === (long ? _renAdd(pkTodayISO(), -7) : from)), d0 = D.time.indexOf(from);
+  if (h0 < 0 || d0 < 0) return null;
+  const dTime = D.time.slice(d0), di = new Map(f.daily.time.map((d, i) => [d, i]));
+  return WX_CITIES[cc].map((_, k) => {
+    const hourly = { time: f.hourly.time.slice(h0) }, daily = { time: dTime };
+    WX_HV.forEach(v => { hourly[v] = f.hourly[v][k].slice(h0); });
+    WX_DV.forEach(v => { daily[v] = !long ? f.daily[v][k].slice(d0) : v === 'temperature_2m_mean' ? f.daily92[v][k].slice(d0)
+      : dTime.map(d => di.has(d) ? f.daily[v][k][di.get(d)] : null); });
+    return { hourly, daily };
+  });
+}
+async function _wxForecast(cc, pastDays) {
+  const own = _wxFromFile(await _wxFile('forecast_' + cc + '.json'), cc, pastDays);
+  if (own) return own;
   return _wxChecked('https://api.open-meteo.com/v1/forecast?' + _wxCoords(cc) +
     '&hourly=temperature_2m,wind_speed_100m,shortwave_radiation,precipitation' +
     '&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,shortwave_radiation_sum' +
@@ -56,6 +88,12 @@ async function _wxArchive(cc) {
     const c = JSON.parse(localStorage.getItem(key) || 'null');
     if (c && c.end === end && Array.isArray(c.data)) return c.data;
   } catch (_) {}
+  // PowerKlock's copy (data/weather/archive_<cc>.json, refreshed daily): used when it ends at most 3 days short
+  const f = await _wxFile('archive_' + cc + '.json'), n = WX_CITIES[cc].length;
+  if (f && f.start && f.end >= _renAdd(end, -3) && Array.isArray(f.temperature_2m_mean) && f.temperature_2m_mean.length === n) {
+    const time = []; for (let d = f.start; d <= f.end; d = _renAdd(d, 1)) time.push(d);
+    if (f.temperature_2m_mean.every(a => a.length === time.length)) return f.temperature_2m_mean.map(a => ({ daily: { time, temperature_2m_mean: a } }));
+  }
   const data = await _wxChecked('https://archive-api.open-meteo.com/v1/archive?' + _wxCoords(cc) +
     '&start_date=2016-01-01&end_date=' + end + '&daily=temperature_2m_mean&timezone=Europe%2FParis', ['daily']);
   if (data) {
