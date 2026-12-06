@@ -4363,6 +4363,7 @@ span.nl-src { margin: 0; }
 .pk-beta-btn.on { color: var(--accent); border-color: var(--accent); background: rgba(20, 211, 169, .1); }
 .pk-beta-note { margin: 0 0 14px; padding: 8px 14px; border: 1px solid rgba(20, 211, 169, .35); border-left: 3px solid var(--accent); border-radius: 8px; background: rgba(20, 211, 169, .06); color: var(--text2); font-size: 12px; }
 .pk-beta-note b { color: var(--accent); }
+body.pk-solo .pk-beta-note, html.pk-bare .pk-beta-note, html.pk-public .pk-beta-note { display: none !important; }   /* shared boards and bare pages: no beta notice */
 .pk-beta .pk-beta-read { margin: 0 0 14px; }
 .pr-breadcrumb-parent-beta { color: var(--text2); font-family: 'JetBrains Mono', monospace; }
 .pk-beta tr.zone-row.pk-beta-hl > td { background: rgba(20, 211, 169, .07); }

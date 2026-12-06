@@ -698,6 +698,12 @@ html.pk-beta #btn-tomorrow-hdr { display: none !important; }
 .pkb-j1-pill.on::before { background: #7DD3FC; }
 .pkb-j1-pill[hidden] { display: none; }
 .pkb-day-step, .pkb-j1-pill { flex-shrink: 0; }
+/* Système › Consommation and Échanges: a day in the bar, the same look as Mix de production's date picker (js/beta.js systemDays) */
+.pkb-day-date { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; box-sizing: border-box; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text3); flex-shrink: 0; }
+.pkb-day-date input { background: transparent; border: 0; color: var(--text); font: 11px "JetBrains Mono", monospace; padding: 0 2px; cursor: pointer; color-scheme: dark; }
+[data-theme="light"] .pkb-day-date input { color-scheme: light; }
+.pkb-day-latest { height: 26px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text3); font: 700 10px Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; flex-shrink: 0; }
+.pkb-day-latest:hover, .pkb-day-step:not(:disabled):hover { color: var(--text); border-color: var(--accent); }
 @media (max-width: 640px) { .pkb-day-step, .pkb-j1-pill .pkb-pl-x { display: none; } .pkb-j1-pill { padding: 0 8px; } }
 html.pk-beta .kpi-strip.pkb-da-kpi { margin-bottom: 14px; }
 .pkb-da-kpi .kpi-card { background: #1c242e; padding: 12px 12px 10px; min-width: 0; overflow: hidden; }
