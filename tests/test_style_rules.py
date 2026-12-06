@@ -55,6 +55,17 @@ for n, line in enumerate(read('css/beta.css').splitlines(), 1):
     for m in re.finditer(r'(?<![-\w])font-size:\s*(\d+(?:\.\d+)?)px', line):
         if float(m.group(1)) < 10:
             errors.append(f'css/beta.css:{n}: font-size {m.group(1)} px is under the 10 px floor')
+# ... and in the site.css rules the new version shows on arrival: the carbon tool (.cf-*), whose matrices (.cf-hm, .cf-ex)
+# open on its first view in the new version (audit E3, 6 Dec. 2026)
+_site = read('css/site.css')
+for m in re.finditer(r'([^{}]+)\{([^{}]*)\}', _site):
+    sel, body = m.group(1), m.group(2)
+    if not re.search(r'\.cf-', sel.split('*/')[-1]):
+        continue
+    n = _site.count('\n', 0, m.start(2)) + 1
+    for f in re.finditer(r'(?<![-\w])font(?:-size)?:\s*(?:[a-z-]+\s+)*?(\d+(?:\.\d+)?)px', body):
+        if float(f.group(1)) < 10:
+            errors.append(f'css/site.css:{n}: font-size {f.group(1)} px under the 10 px floor in « {sel.strip()[:60]} »')
 
 # 3. Every view label of the new version exists in French (STYLEGUIDE § 8)
 fr = json.loads(read('assets/i18n_fr.json'))
