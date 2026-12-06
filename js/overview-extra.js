@@ -59,7 +59,7 @@
           borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 3, tension: 0, fill: false, spanGaps: true };
       });
       _fuelChart(cid, { type: 'line', data: { labels, datasets: series }, options: _fuelOpts({
-        scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0 } }), y: _fuelAxis('€/MWh') } }) }, 'power-forward-curves');
+        scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 50 } }), y: _fuelAxis('€/MWh') } }) }, 'power-forward-curves');   // every contract named: tilted when they do not fit flat
       const sub = `Baseload settlements ${F.forwardCurveDate || ''}${gbpEur ? ` · GB at ${gbpEur.toFixed(4)} EUR/GBP` : ''}`;
       return { sub, pageSub: sub };
     },

@@ -142,7 +142,7 @@
       mkChart('gsto-c-' + c, { type: 'line', plugins: [marks(a, null, false)], data: { labels: lbl, datasets: storageDatasets(a, true) },
         options: { responsive: true, maintainAspectRatio: false, animation: false, elements: { line: { tension: 0 } },
           interaction: { mode: 'index', intersect: false },
-          scales: { x: xAxis(lbl, 3), y: _fuelAxis('', { min: 0, max: 100, ticks: { color: C_TX3, font: { size: 9 }, stepSize: 50 } }) },
+          scales: { x: xAxis(lbl, 3), y: _fuelAxis('', { min: 0, max: 100, ticks: { color: C_TX3, font: { size: 10 }, stepSize: 50, callback: v => v + ' %' } }) },   // the unit on the ticks: % full
           plugins: { legend: { display: false }, tooltip: { filter: it => !/^_|Min-max|min-max/.test(it.dataset.label) } } } });
     });
   }

@@ -562,7 +562,7 @@ function _hmzTableHeader(view) {
   };
   const c = cols[view] || cols.lines;
   return '<tr>' + c.map(col => `
-    <th style="width:${col.w};text-align:${col.align||'left'};padding:8px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" ${col.tip?`title="${col.tip}"`:''}>
+    <th style="width:${col.w};text-align:${col.align||'left'};padding:8px 6px;white-space:normal;overflow-wrap:break-word;vertical-align:bottom" ${col.tip?`title="${col.tip}"`:''}>
       ${col.label}${col.sub?`<br><span style="color:var(--tx3);font-weight:400;font-size:9px">${col.sub}</span>`:''}
     </th>`).join('') + '</tr>';
 }
