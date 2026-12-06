@@ -60,17 +60,17 @@
     }
     return cache[iso];
   }
-  let S = { J: null, J1: null, jd: null, j1d: null };
+  let S = { J: null, J1: null, jd: null, j1d: null, jmd: null };
   const j1Zones = () => (S.J && S.J === window._currentPriceDate && S.j1d ? S.j1d.zones : null);
   let pollT = null, busy = null;
 
   async function refresh() {
     const J = window._currentPriceDate; if (!J) return;
     const J1 = addDay(J, 1);
-    const [jd, j1d] = await Promise.all([getDay(J), getDay(J1)]);
+    const [jd, j1d, jmd] = await Promise.all([getDay(J), getDay(J1), getDay(addDay(J, -1))]);
     if (window._currentPriceDate !== J) return;
     const changed = S.J !== J || !!S.j1d !== !!j1d;
-    S = { J, J1, jd, j1d };
+    S = { J, J1, jd, j1d, jmd };
     if (!j1d) delete cache[J1];            // not out yet: asked again at the next check
     renderKpis(); renderZT(); renderPill(); renderMeta(); renderNote();
     if (changed) {
@@ -129,17 +129,20 @@
     const t = tone(a, b);
     const chg = !t ? '' : t.arrow === '=' && Math.abs(t.diff) < 1e-9 ? T('= stable vs J', '= steady vs J')
       : t.arrow + ' ' + sg(t.diff, dec) + ' ' + unit + (t.pct != null ? ' · ' + sg(t.pct, 1) + ' %' : '') + ' vs J';
-    return `<div class="kpi-card kpi-flat pkb-dual"><div class="kpi-label">${esc(label)} <span class="pkb-u">${esc(unit)}</span></div>
+    return `<div class="kpi-card pkb-dual"><div class="kpi-label">${esc(label)} <span class="pkb-u">${esc(unit)}</span></div>
       <div class="pkb-dual-row"><div class="pkb-dual-c"><div class="pkb-dual-k">J</div><div class="kpi-value">${nf(a, dec)}</div>${subA ? `<div class="pkb-dual-s">${esc(subA)}</div>` : ''}</div>
       <div class="pkb-dual-c pkb-j1"><div class="pkb-dual-k">J+1</div><div class="kpi-value">${nf(b, dec)}</div>${subB ? `<div class="pkb-dual-s">${esc(subB)}</div>` : ''}</div></div>
       <div class="kpi-chg">${esc(chg)}</div></div>`;
   }
-  function single(label, unit, v, dec, meta) {
-    return `<div class="kpi-card kpi-flat pkb-single"><div class="kpi-label">${esc(label)} · J</div><div class="kpi-value">${nf(v, dec)}<span class="kpi-unit">${esc(unit)}</span></div><div class="kpi-meta">${esc(meta)}</div></div>`;
+  // J alone (J+1 not out yet): the change against J-1 first, so kpi-tone colours the card (rise red, fall green)
+  function single(label, unit, v, dec, meta, prev) {
+    const t = tone(prev, v);
+    const chg = !t ? '' : t.arrow === '=' ? T('= stable vs J-1', '= steady vs J-1') : t.arrow + ' ' + sg(t.diff, dec) + ' ' + unit + (t.pct != null ? ' · ' + sg(t.pct, 1) + ' %' : '') + ' vs J-1';
+    return `<div class="kpi-card pkb-single"><div class="kpi-label">${esc(label)} · J</div><div class="kpi-value">${nf(v, dec)}<span class="kpi-unit">${esc(unit)}</span></div>${chg ? `<div class="kpi-chg">${esc(chg)}</div>` : ''}<div class="kpi-meta">${esc(meta)}</div></div>`;
   }
   function renderKpis() {
     if (!S.J) return;
-    const code = kpiZone(), a = dayFigures(S.jd, code), b = j1Zones() ? dayFigures(S.j1d, code) : null;
+    const code = kpiZone(), a = dayFigures(S.jd, code), b = j1Zones() ? dayFigures(S.j1d, code) : null, p = dayFigures(S.jmd, code) || {};
     if (!a) { kpiBox.innerHTML = ''; return; }
     if (b) {
       kpiBox.classList.remove('pkb-wait');
@@ -154,11 +157,11 @@
       kpiBox.classList.add('pkb-wait');
       const when = S.J1 > addDay(today(), 1) || S.J > today() ? T('attendu le ', 'expected on ') + dLbl(S.J) + T(' vers 13h', ' about 1 pm') : T('attendu vers 13h', 'expected about 1 pm');
       kpiBox.innerHTML =
-        single(T('Prix base', 'Baseload'), '€/MWh', a.avg, 2, T('pointe ', 'peak ') + nf(a.peak)) +
-        single(T('Min ¼ h', 'Min ¼ h'), '€/MWh', a.min, 2, at(a.iMin, a.n)) +
-        single(T('Max ¼ h', 'Max ¼ h'), '€/MWh', a.max, 2, at(a.iMax, a.n)) +
-        single(T('Heures nég.', 'Negative h'), 'h', a.negH, hDec(a.negH), T('écart ', 'spread ') + nf(a.spread) + ' €/MWh') +
-        `<div class="kpi-card kpi-flat pkb-wait-card"><div class="kpi-label">J+1 · ${esc(dLbl(S.J1))}</div><div class="kpi-value">${esc(when)}</div><div class="kpi-meta">${T('prix du lendemain pas encore publiés', 'next day’s prices not published yet')}</div></div>`;
+        single(T('Prix base', 'Baseload'), '€/MWh', a.avg, 2, T('pointe ', 'peak ') + nf(a.peak), p.avg) +
+        single(T('Min ¼ h', 'Min ¼ h'), '€/MWh', a.min, 2, at(a.iMin, a.n), p.min) +
+        single(T('Max ¼ h', 'Max ¼ h'), '€/MWh', a.max, 2, at(a.iMax, a.n), p.max) +
+        single(T('Heures nég.', 'Negative h'), 'h', a.negH, hDec(a.negH, p.negH), T('écart ', 'spread ') + nf(a.spread) + ' €/MWh', p.negH) +
+        `<div class="kpi-card pkb-wait-card"><div class="kpi-label">J+1 · ${esc(dLbl(S.J1))}</div><div class="kpi-value">${esc(when)}</div><div class="kpi-meta">${T('prix du lendemain pas encore publiés', 'next day’s prices not published yet')}</div></div>`;
     }
   }
 

@@ -1,0 +1,54 @@
+name: Fetch weather (Open-Meteo copy for the pages, hourly)
+
+# The Open-Meteo answers the site's weather charts use (forecast per country and city, zone points, ERA5 archive
+# for the normals) → data/weather/ (scripts/fetch_weather.py). The pages read these files and call Open-Meteo
+# themselves only when a file is missing or more than 3 hours old: readers no longer hit its rate limit (HTTP 429).
+
+on:
+  # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
+  workflow_dispatch:
+    inputs:
+      cron:
+        description: 'Slot that started it (set by the PowerKlock scheduler; empty when started by hand)'
+        type: string
+        default: ''
+
+concurrency:
+  group: fetch-weather
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python scripts/fetch_weather.py
+      - name: Commit and push
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add data/weather
+          if git diff --staged --quiet; then echo "No change"; exit 0; fi
+          git commit -q -m "data: weather $(date -u '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true
+            sleep 8
+          done
+          exit 1
+      - name: E-mail on failure
+        if: failure() || cancelled()
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/notify_failure.py || true

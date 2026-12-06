@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # path, "updated" field to read (dot path), max age in hours
 WATCHED = [
     ('data/weather_outlook.json', 'updated', 30),
+    ('data/weather/forecast_FR.json', 'updated', 6),
     ('data/news.json', 'updated', 8),
     ('data/prices.json', 'updated', 14),
     ('data/genmix.json', 'updated', 14),

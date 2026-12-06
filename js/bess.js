@@ -40,13 +40,19 @@
     const mv = M.map(m => +(ann(by[m].reduce((a, b) => a + b, 0) / by[m].length)).toFixed(1));
     const days = Object.keys(R.fcr).sort(), d1 = days[days.length - 1];
     const need = R.fcr_mw && R.fcr_mw[d1], rt = lastRate(R);
+    // each card against its previous value in the same file (kpi-tone colours the change: rise red, fall green)
+    const sg = (v, d) => (v >= 0 ? '+' : '−') + num(Math.abs(v), d);
+    const d0 = days[days.length - 2], nk = Object.keys(R.fcr_mw || {}).sort(), rk = Object.keys(R.rate10y || {}).sort();
+    const needPrev = nk.length > 1 ? R.fcr_mw[nk[nk.length - 2]] : null, rtPrev = rk.length > 1 ? R.rate10y[rk[rk.length - 2]] : null;
+    const vs = (a, b, d, what) => a != null && b != null ? sg(a - b, d) + ' vs ' + what + ' · ' : '';
+    const L0 = (() => { const k = Object.keys(R.fcr).sort().slice(-730, -365); return k.length >= 180 ? ann(k.reduce((a, x) => a + R.fcr[x], 0) / k.length) : null; })();
     const fd = d => new Date(d + 'T12:00:00Z').toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
     $('bess-res-kpis').innerHTML =
-      _fuelKpi(T('FCR, annualisé', 'FCR, annualised'), num(ann(L.avg), 0), T('k€/MW/an', 'k€/MW/yr'), T(`${L.n} jours depuis le ${fd(L.from)}`, `${L.n} days since ${fd(L.from)}`)) +
-      _fuelKpi(T('FCR, dernier mois', 'FCR, last month'), num(mv[mv.length - 1], 0), T('k€/MW/an', 'k€/MW/yr'), M[M.length - 1]) +
-      _fuelKpi(T('FCR, dernier jour', 'FCR, last day'), num(R.fcr[d1], 0), T('€/MW/jour', '€/MW/day'), fd(d1)) +
-      _fuelKpi(T('Besoin FCR de la France', 'French FCR need'), num(need, 0), 'MW', T('tout le marché, pour un parc qui grandit', 'the whole market, for a growing fleet')) +
-      _fuelKpi(T('Taux 10 ans zone euro', 'Euro area 10-year rate'), rt ? num(rt.v, 2) : '–', '%', T('AAA, BCE · base du taux de la dette', 'AAA, ECB · base of the debt rate'));
+      _fuelKpi(T('FCR, annualisé', 'FCR, annualised'), num(ann(L.avg), 0), T('k€/MW/an', 'k€/MW/yr'), vs(ann(L.avg), L0, 0, T('l’année d’avant', 'the year before')) + T(`${L.n} jours depuis le ${fd(L.from)}`, `${L.n} days since ${fd(L.from)}`)) +
+      _fuelKpi(T('FCR, dernier mois', 'FCR, last month'), num(mv[mv.length - 1], 0), T('k€/MW/an', 'k€/MW/yr'), vs(mv[mv.length - 1], mv[mv.length - 2], 0, M[M.length - 2]) + M[M.length - 1]) +
+      _fuelKpi(T('FCR, dernier jour', 'FCR, last day'), num(R.fcr[d1], 0), T('€/MW/jour', '€/MW/day'), vs(R.fcr[d1], d0 ? R.fcr[d0] : null, 0, T('la veille', 'the day before')) + fd(d1)) +
+      _fuelKpi(T('Besoin FCR de la France', 'French FCR need'), num(need, 0), 'MW', vs(need, needPrev, 0, T('la veille', 'the day before')) + T('tout le marché, pour un parc qui grandit', 'the whole market, for a growing fleet')) +
+      _fuelKpi(T('Taux 10 ans zone euro', 'Euro area 10-year rate'), rt ? num(rt.v, 2) : '–', '%', (rt ? vs(rt.v * 100, rtPrev != null ? rtPrev * 100 : null, 0, T('la veille', 'the day before')).replace(' vs', ' pb vs').replace(' pb vs', T(' pb vs', ' bp vs')) : '') + T('AAA, BCE · base du taux de la dette', 'AAA, ECB · base of the debt rate'));
     _fuelChart('bess-res-canvas', { type: 'bar', data: { labels: M, datasets: [
       { label: T('FCR France, annualisé', 'FCR France, annualised'), data: mv, backgroundColor: 'rgba(141,153,174,.75)', borderWidth: 0 },
     ] }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis(T('k€/MW/an', 'k€/MW/yr'), { beginAtZero: true }) } }) }, 'bess-res');
@@ -73,11 +79,15 @@
     const withCo = Z.filter(x => x.co30 != null), fr0 = E.zones.FR || {};
     const top = withCo[0], topDa = Z.slice().sort((a, b) => b.da30 - a.da30)[0];
     const shares = withCo.map(x => x.co_fcr30 / x.co30 * 100), rank = withCo.findIndex(x => x.z === 'FR') + 1;
+    // the highest zones against France, France against the zones' average (same file): kpi-tone colours the change
+    const sg = v => (v >= 0 ? '+' : '−') + num(Math.abs(v), 0) + T(' k€/MW/an', ' k€/MW/yr');
+    const coAvg = withCo.length ? withCo.reduce((a, x) => a + x.co30, 0) / withCo.length : null;
+    const vsFr = (a, b) => a != null && b != null ? sg(a - b) + T(' vs France · ', ' vs France · ') : '';
     $('bess-eu-kpis').innerHTML =
-      _fuelKpi(T('Co-optimisé, le plus haut', 'Co-optimised, highest'), top ? num(top.co30, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), top ? nm(top.z) + T(' · 30 jours', ' · 30 days') : '') +
-      _fuelKpi(T('France, co-optimisé', 'France, co-optimised'), num(fr0.co30, 0), T('k€/MW/an', 'k€/MW/yr'), rank ? T(`${rank}ᵉ sur ${withCo.length} zones avec réserves`, `#${rank} of ${withCo.length} zones with reserves`) : '') +
+      _fuelKpi(T('Co-optimisé, le plus haut', 'Co-optimised, highest'), top ? num(top.co30, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), top ? vsFr(top.co30, fr0.co30) + nm(top.z) + T(' · 30 jours', ' · 30 days') : '') +
+      _fuelKpi(T('France, co-optimisé', 'France, co-optimised'), num(fr0.co30, 0), T('k€/MW/an', 'k€/MW/yr'), (fr0.co30 != null && coAvg != null ? sg(fr0.co30 - coAvg) + T(' vs moyenne des zones · ', ' vs zones’ average · ') : '') + (rank ? T(`${rank}ᵉ sur ${withCo.length} zones avec réserves`, `#${rank} of ${withCo.length} zones with reserves`) : '')) +
       _fuelKpi(T('Part de la FCR', 'FCR share'), shares.length ? num(Math.min(...shares), 0) + '–' + num(Math.max(...shares), 0) : '–', '%', T('du revenu co-optimisé', 'of the co-optimised revenue')) +
-      _fuelKpi(T('Day-ahead seul, le plus haut', 'Day-ahead alone, highest'), num(topDa.da30, 0), T('k€/MW/an', 'k€/MW/yr'), nm(topDa.z) + T(' · 30 jours', ' · 30 days'));
+      _fuelKpi(T('Day-ahead seul, le plus haut', 'Day-ahead alone, highest'), num(topDa.da30, 0), T('k€/MW/an', 'k€/MW/yr'), vsFr(topDa.da30, fr0.da30) + nm(topDa.z) + T(' · 30 jours', ' · 30 days'));
     const lab = Z.map(x => nm(x.z)), v = f => Z.map(x => x[f] != null ? x[f] : null);
     _fuelChart('bess-eu-c', { type: 'bar', data: { labels: lab, datasets: [
       { label: T('Co-optimisé : day-ahead', 'Co-optimised: day-ahead'), data: v('co_da30'), backgroundColor: 'rgba(127,200,248,.8)', borderWidth: 0, stack: 'co', order: 3 },
@@ -105,8 +115,8 @@
   const loadIdx = () => idxP || (idxP = fetch('data/history/bess_index.json').then(r => r.ok ? r.json() : null).catch(() => null));
   const C_BEST = '#5FA8D3', C_FCR = '#8D99AE', C_AF = '#ED6965';
   // mean of the last n delivery days that have a value for field f, annualised; and the count
-  function lastN(J, f, n) {
-    const ks = Object.keys(J.realised).sort().filter(d => J.realised[d][f] != null).slice(-n);
+  function lastN(J, f, n, skip) {
+    const all = Object.keys(J.realised).sort().filter(d => J.realised[d][f] != null), ks = skip ? all.slice(-n - skip, -skip) : all.slice(-n);
     return ks.length ? { v: ann(ks.reduce((a, d) => a + J.realised[d][f], 0) / ks.length), n: ks.length, from: ks[0] } : null;
   }
   function index(J) {
@@ -125,14 +135,16 @@
     const MK = { da: 'day-ahead', fcr: 'FCR', afrr: 'aFRR' };
     const top = Object.keys(share).sort((a, b) => share[b] - share[a]).map(m => MK[m] + ' ' + Math.round(share[m] / R.length * 100) + (fr() ? ' %' : '%')).join(' · ');
     const w7 = back(7), m30 = back(30);
+    // the 30 days against the 30 before (same file), the change first: kpi-tone colours it (rise red, fall green)
+    const vs30 = (cur, f) => { const p = lastN(J, f, 30, 30); return cur && p && p.n >= 20 ? sg(cur.v - p.v) + T(' k€ vs les 30 jours d’avant · ', ' k€ vs the 30 days before · ') : ''; };
     $('bess-idx-kpis').innerHTML =
-      _fuelKpi(T('Indice forward', 'Forward index'), num(cur.v, 1), T('k€/MW/an', 'k€/MW/yr'), T(`day-ahead, Cal ${J.strip.split('-').filter((x, i, a) => i === 0 || i === a.length - 1).join('–')} · ${fd(fl)}`, `day-ahead, Cal ${J.strip.split('-').filter((x, i, a) => i === 0 || i === a.length - 1).join('–')} · ${fd(fl)}`)) +
+      _fuelKpi(T('Indice forward', 'Forward index'), num(cur.v, 1), T('k€/MW/an', 'k€/MW/yr'), (w7 == null ? '' : sg(cur.v - w7) + T(' k€ vs 7 jours avant · ', ' k€ vs 7 days before · ')) + T(`day-ahead, Cal ${J.strip.split('-').filter((x, i, a) => i === 0 || i === a.length - 1).join('–')} · ${fd(fl)}`, `day-ahead, Cal ${J.strip.split('-').filter((x, i, a) => i === 0 || i === a.length - 1).join('–')} · ${fd(fl)}`)) +
       _fuelKpi(T('Sur 7 jours', 'Over 7 days'), w7 == null ? '–' : sg(cur.v - w7), T('k€/MW/an', 'k€/MW/yr'), T('30 jours : ', '30 days: ') + (m30 == null ? '–' : sg(cur.v - m30))) +
-      _fuelKpi(T('Réalisé co-optimisé, 30 jours', 'Co-optimised, last 30 days'), c30 ? num(c30.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), f30 ? T(`${num(f30.v / 365 * 1000 * 100, 0)} % du MW en FCR en moyenne`, `${num(f30.v / 365 * 1000 * 100, 0)}% of the MW in FCR on average`) : '') +
-      (r30 ? _fuelKpi(T('Réaliste, sans anticipation, 30 jours', 'Realistic, no foresight, 30 days'), num(r30.v, 0), T('k€/MW/an', 'k€/MW/yr'), rTxt) : '') +
-      _fuelKpi(T('Meilleur marché seul, 30 jours', 'Best single market, 30 days'), b30 ? num(b30.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), top || '') +
+      _fuelKpi(T('Réalisé co-optimisé, 30 jours', 'Co-optimised, last 30 days'), c30 ? num(c30.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), vs30(c30, 'co') + (f30 ? T(`${num(f30.v / 365 * 1000 * 100, 0)} % du MW en FCR en moyenne`, `${num(f30.v / 365 * 1000 * 100, 0)}% of the MW in FCR on average`) : '')) +
+      (r30 ? _fuelKpi(T('Réaliste, sans anticipation, 30 jours', 'Realistic, no foresight, 30 days'), num(r30.v, 0), T('k€/MW/an', 'k€/MW/yr'), vs30(r30, 'co_rl') + rTxt) : '') +
+      _fuelKpi(T('Meilleur marché seul, 30 jours', 'Best single market, 30 days'), b30 ? num(b30.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), vs30(b30, 'best') + (top || '')) +
       _fuelKpi(T('Co-optimisé, sur l’historique', 'Co-optimised, over the history'), c365 ? num(c365.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), c365 ? T(`${c365.n} jours depuis le ${fd(c365.from)}`, `${c365.n} days since ${fd(c365.from)}`) : '') +
-      _fuelKpi(T('Day-ahead seul, 30 jours', 'Day-ahead alone, 30 days'), d30 ? num(d30.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), T('net d’usure', 'net of wear'));
+      _fuelKpi(T('Day-ahead seul, 30 jours', 'Day-ahead alone, 30 days'), d30 ? num(d30.v, 0) : '–', T('k€/MW/an', 'k€/MW/yr'), vs30(d30, 'da') + T('net d’usure', 'net of wear'));
     const xs = F.filter(d => d >= '2024-01-01');
     _fuelChart('bess-idx-f', { type: 'line', data: { labels: xs, datasets: [
       _fuelLineDs(T('Indice forward', 'Forward index'), xs.map(d => J.forward[d].v), C_BEST, { borderWidth: 2.2 }),
@@ -159,13 +171,19 @@
   function kpis(doc) {
     const L = doc.summary_ltm[S.h];
     const cyc = L.cycles_day, perHour = L.pf * 1000 / 8760;
+    // the 12 months before (monthly figures, days-weighted): months 24 to 13 before the current one
+    const ms = doc.months, li = ms.length - 1, P = ms.slice(Math.max(0, li - 24), Math.max(0, li - 12)).filter(m => m[S.h]);
+    const pd = P.reduce((a, m) => a + m.days, 0), wavg = f => { const q = P.filter(m => m[S.h][f] != null), d = q.reduce((a, m) => a + m.days, 0); return d >= 300 ? q.reduce((a, m) => a + m[S.h][f] * m.days, 0) / d : null; };
+    const pPf = pd >= 300 ? ann(wavg('pf')) : null, pPw = ann(wavg('pw')), pNv = ann(wavg('nv')), pCy = wavg('pf_cyc');
+    const sg = (v, d) => (v >= 0 ? '+' : '−') + num(Math.abs(v), d);
+    const vsY = (a, b, d, u) => a != null && b != null ? '<span>' + sg(a - b, d) + u + ' vs the 12 months before · </span>' : '';
     $('bess-da-kpis').innerHTML =
-      _fuelKpi('Perfect schedule, gross', num(L.pf, 0), 'k€/MW/yr', 'ceiling · no wear cost') +
-      _fuelKpi('Perfect schedule, net of wear', num(L.pw, 0), 'k€/MW/yr', 'wear cost inside the schedule') +
-      _fuelKpi('Without foresight', num(L.nv, 0), 'k€/MW/yr', 'fixed schedule · floor') +
-      _fuelKpi('Gross, per hour', num(perHour, 1), '€/MW/h', 'over 8,760 hours') +
-      _fuelKpi('Cycles', num(cyc, 2), 'per day', 'perfect schedule, gross') +
-      _fuelKpi('Floor over ceiling', num(L.pf ? L.nv / L.pf * 100 : null, 0), '%', 'what a fixed schedule keeps');
+      _fuelKpi('Perfect schedule, gross', num(L.pf, 0), 'k€/MW/yr', vsY(L.pf, pPf, 0, ' k€') + 'ceiling · no wear cost') +
+      _fuelKpi('Perfect schedule, net of wear', num(L.pw, 0), 'k€/MW/yr', vsY(L.pw, pPw, 0, ' k€') + 'wear cost inside the schedule') +
+      _fuelKpi('Without foresight', num(L.nv, 0), 'k€/MW/yr', vsY(L.nv, pNv, 0, ' k€') + 'fixed schedule · floor') +
+      _fuelKpi('Gross, per hour', num(perHour, 1), '€/MW/h', vsY(perHour, pPf != null ? pPf * 1000 / 8760 : null, 1, ' €') + 'over 8,760 hours') +
+      _fuelKpi('Cycles', num(cyc, 2), 'per day', vsY(cyc, pCy, 2, '') + 'perfect schedule, gross') +
+      _fuelKpi('Floor over ceiling', num(L.pf ? L.nv / L.pf * 100 : null, 0), '%', vsY(L.pf ? L.nv / L.pf * 100 : null, pPf && pNv != null ? pNv / pPf * 100 : null, 0, ' pts') + 'what a fixed schedule keeps');
     const upd = $('bess-upd'); if (upd) upd.textContent = 'Day-ahead, France';
   }
 

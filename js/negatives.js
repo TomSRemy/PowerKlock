@@ -100,7 +100,7 @@
     var most = inNeg.slice().sort(function (a, b) { return (b.negHours || 0) - (a.negHours || 0); })[0];
     // other: figures about zones other than France (hidden in the France view, js/scope.js)
     function card(lbl, val, unit, sub, dn, zoneMeta, other) {
-      return '<div class="kpi-card ' + (dn ? 'kpi-down' : 'kpi-flat') + (other ? ' neg-kpi-other' : '') + '"><div class="kpi-label">' + lbl + '</div>' +
+      return '<div class="kpi-card' + (other ? ' neg-kpi-other' : '') + '"><div class="kpi-label">' + lbl + '</div>' +
         '<div class="kpi-value"' + (dn ? ' style="color:' + C_NEG + '"' : '') + '>' + val + (unit ? '<span class="kpi-unit">' + unit + '</span>' : '') + '</div>' +
         (zoneMeta ? '<div class="kpi-meta kpi-meta-zone">' + (sub || '') + '</div>' : '<div class="kpi-chg">' + (sub || '') + '</div>') + '</div>';
     }
@@ -110,9 +110,16 @@
       for (var i = ser.length - 1; i >= 0; i--) if ((ser[i].negH || 0) > 0) return 'none today · last ' + ser[i].d + ' (' + n2(ser[i].negH, 1) + ' h)';
       return 'none today';
     }
+    // each zone's negative hours against the day before (history summary)
+    function vsPrev(code, x) {
+      var ser = NEG.summary && NEG.summary.zones && NEG.summary.zones[code], day = window._currentPriceDate || (typeof pkTodayISO === 'function' ? pkTodayISO() : '');
+      if (!ser || !x || x.negHours == null) return '';
+      for (var i = ser.length - 1; i >= 0; i--) if (ser[i].d < day) { var d = x.negHours - (ser[i].negH || 0); return '<span>' + (d >= 0 ? '+' : '') + n2(d, 2) + ' h vs ' + ser[i].d + ' · </span>'; }
+      return '';
+    }
     el.innerHTML =
-      card('FR neg hours', fr ? n2(fr.negHours, 2) : '–', 'h', fr && fr.min != null && fr.negHours > 0 ? 'min ' + n2(fr.min, 2) + ' · ' + (fr.minHour || '') : lastNeg('FR'), fr && fr.negHours > 0) +
-      card('DE neg hours', de ? n2(de.negHours, 2) : '–', 'h', de && de.min != null && de.negHours > 0 ? 'min ' + n2(de.min, 2) + ' · ' + (de.minHour || '') : lastNeg('DE_LU'), de && de.negHours > 0, false, true) +
+      card('FR neg hours', fr ? n2(fr.negHours, 2) : '–', 'h', vsPrev('FR', fr) + (fr && fr.min != null && fr.negHours > 0 ? 'min ' + n2(fr.min, 2) + ' · ' + (fr.minHour || '') : lastNeg('FR')), fr && fr.negHours > 0) +
+      card('DE neg hours', de ? n2(de.negHours, 2) : '–', 'h', vsPrev('DE_LU', de) + (de && de.min != null && de.negHours > 0 ? 'min ' + n2(de.min, 2) + ' · ' + (de.minHour || '') : lastNeg('DE_LU')), de && de.negHours > 0, false, true) +
       card('Zones in negative', inNeg.length, '/' + z.length, 'loaded today', false, false, true) +
       card('Total neg hours', n2(total, 2), 'h', 'across all zones', total > 0, false, true) +
       card('Deepest print', dp.z ? n2(dp.v, 2) : '–', '€/MWh', dp.z ? flag(dp.z) + ' ' + dp.z + (dp.hr ? ' · ' + dp.hr : '') : 'none', dp.z, true, true) +
@@ -274,7 +281,7 @@
     var maxDay = series ? series.reduce(function (m, d) { return Math.max(m, d.negH || 0); }, 0) : 0;
     var MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var view = NEG.drillView[code] || 'month';
-    function kc(lbl, val, unit, sub, dn, zm) { return '<div class="kpi-card ' + (dn ? 'kpi-down' : 'kpi-flat') + '"><div class="kpi-label">' + lbl + '</div><div class="kpi-value"' + (dn ? ' style="color:' + C_NEG + '"' : '') + '>' + val + (unit ? '<span class="kpi-unit">' + unit + '</span>' : '') + '</div>' + (zm ? '<div class="kpi-meta kpi-meta-zone">' + (sub || '') + '</div>' : '<div class="kpi-chg">' + (sub || '') + '</div>') + '</div>'; }
+    function kc(lbl, val, unit, sub, dn, zm) { return '<div class="kpi-card"><div class="kpi-label">' + lbl + '</div><div class="kpi-value"' + (dn ? ' style="color:' + C_NEG + '"' : '') + '>' + val + (unit ? '<span class="kpi-unit">' + unit + '</span>' : '') + '</div>' + (zm ? '<div class="kpi-meta kpi-meta-zone">' + (sub || '') + '</div>' : '<div class="kpi-chg">' + (sub || '') + '</div>') + '</div>'; }
     var TABS = [
       { k: 'month', i: ICONS.bars, l: 'By month' }, { k: 'year', i: ICONS.bars, l: 'Per year' },
       { k: 'cumul', i: ICONS.trend, l: 'Pace' }, { k: 'cal', i: ICONS.cal, l: 'Calendar' },
@@ -342,14 +349,14 @@
   function renderCCKpis() {
     var el = document.getElementById('neg-cc-kpis'); if (!el) return;
     var s = NEG.summary, zk = (s && s.zones) ? Object.keys(s.zones) : [], cy = curYear();
-    var most = { h: 0, z: '', y: '' }, deep = { v: 0, z: '' }, euTot = 0, euN = 0;
-    CC_ZONES.forEach(function (c) { var ser = s && s.zones && s.zones[c]; if (!ser) return; var ys = yearSum(ser); Object.keys(ys).forEach(function (y) { if (yearComplete(ser, y) && ys[y] > most.h) most = { h: ys[y], z: c, y: y }; }); if (yearComplete(ser, String(+cy - 1))) { euTot += ys[String(+cy - 1)] || 0; euN++; } var dp = deepest(ser); if (dp.v < deep.v) deep = { v: dp.v, z: c }; });
-    function kc(lbl, val, unit, sub, dn, zm) { return '<div class="kpi-card ' + (dn ? 'kpi-down' : 'kpi-flat') + '"><div class="kpi-label">' + lbl + '</div><div class="kpi-value"' + (dn ? ' style="color:' + C_NEG + '"' : '') + '>' + val + (unit ? '<span class="kpi-unit">' + unit + '</span>' : '') + '</div>' + (zm ? '<div class="kpi-meta kpi-meta-zone">' + (sub || '') + '</div>' : '<div class="kpi-meta">' + (sub || '') + '</div>') + '</div>'; }
+    var most = { h: 0, z: '', y: '' }, deep = { v: 0, z: '' }, euTot = 0, euN = 0, euPrev = 0, euPrevN = 0;
+    CC_ZONES.forEach(function (c) { var ser = s && s.zones && s.zones[c]; if (!ser) return; var ys = yearSum(ser); Object.keys(ys).forEach(function (y) { if (yearComplete(ser, y) && ys[y] > most.h) most = { h: ys[y], z: c, y: y }; }); if (yearComplete(ser, String(+cy - 1))) { euTot += ys[String(+cy - 1)] || 0; euN++; if (yearComplete(ser, String(+cy - 2))) { euPrev += ys[String(+cy - 2)] || 0; euPrevN++; } } var dp = deepest(ser); if (dp.v < deep.v) deep = { v: dp.v, z: c }; });
+    function kc(lbl, val, unit, sub, dn, zm) { return '<div class="kpi-card"><div class="kpi-label">' + lbl + '</div><div class="kpi-value"' + (dn ? ' style="color:' + C_NEG + '"' : '') + '>' + val + (unit ? '<span class="kpi-unit">' + unit + '</span>' : '') + '</div>' + (zm ? '<div class="kpi-meta kpi-meta-zone">' + (sub || '') + '</div>' : '<div class="kpi-meta">' + (sub || '') + '</div>') + '</div>'; }
     el.innerHTML =
       kc('Zones with history', zk.length || '–', '', CC_ZONES.length + ' featured below', false) +
       kc('Most neg h', n2(most.h, 0), 'h', most.z ? flag(most.z) + ' ' + most.z + ' · ' + most.y : '', most.z, true) +
       kc('Deepest print', deep.z ? n2(deep.v, 0) : '–', '€/MWh', deep.z ? flag(deep.z) + ' ' + deep.z : '', deep.z, true) +
-      kc('EU total ' + (+cy - 1), n2(euTot, 0), 'h', euN + ' zone' + (euN > 1 ? 's' : '') + ' with full history', euTot > 0) +
+      kc('EU total ' + (+cy - 1), n2(euTot, 0), 'h', (euPrevN === euN && euPrev > 0 ? '<span>' + (euTot >= euPrev ? '+' : '') + n2((euTot - euPrev) / euPrev * 100, 0) + ' % vs ' + (+cy - 2) + ' · </span>' : '') + euN + ' zone' + (euN > 1 ? 's' : '') + ' with full history', euTot > 0) +
       kc('Reference', cy, '', 'current year', false);
   }
   function renderCCTabs() {

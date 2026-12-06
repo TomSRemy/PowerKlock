@@ -266,8 +266,13 @@ function _gmStatsFromDayArrays(zd) {
 async function _gmBoardJ1Deltas(frNow, euNow, zones, baseDs) {
   if (typeof _gmFetchDaily !== 'function' || typeof _gmFmtDate !== 'function') return;
   const base = baseDs ? new Date(baseDs + 'T00:00:00') : new Date();
-  const d = new Date(base.getTime()); d.setDate(d.getDate() - 1);
-  const j = await _gmFetchDaily(_gmFmtDate(d));
+  // the day before; when its file is missing, the same weekday a week before (still a dated comparison)
+  let j = null, ref = 'J-1';
+  for (const back of [1, 7]) {
+    const d = new Date(base.getTime()); d.setDate(d.getDate() - back);
+    j = await _gmFetchDaily(_gmFmtDate(d));
+    if (j && j.zones && _gmStatsFromDayArrays(j.zones['FR'])) { ref = back === 1 ? 'J-1' : 'J-7'; break; }
+  }
   if (!j || !j.zones) return;
   const frY = _gmStatsFromDayArrays(j.zones['FR']);
   let euT = 0, euCo2W = 0, euR = 0, nz = 0;
@@ -280,10 +285,9 @@ async function _gmBoardJ1Deltas(frNow, euNow, zones, baseDs) {
     if (now == null || yes == null || !isFinite(yes) || yes === 0) { if (meta) meta.innerHTML = '<span style="color:var(--tx4)">— no J-1 reference</span>'; return; }
     const dPct = (now - yes) / yes * 100;
     const up = dPct >= 0;
-    const good = (kind === 'co2') ? !up : up; // ren/total: hausse = vert ; co2: baisse = vert
-    const col = good ? '#14D3A9' : '#ED6965';
-    if (meta) meta.innerHTML = `<span style="color:${col};font-weight:600">${up ? '▲' : '▼'} ${up ? '+' : ''}${dPct.toFixed(1)}% vs J-1</span>`;
-    if (card) card.style.boxShadow = `inset 3px 0 0 ${col}`;
+    // the site's rule (js/kpi-tone.js colours the card and this line): a rise in red, a fall in green, whatever the measure
+    if (meta) meta.innerHTML = `<span style="font-weight:600">${up ? '▲' : '▼'} ${up ? '+' : ''}${dPct.toFixed(1)}% vs ${ref}</span>`;
+    if (card) card.style.boxShadow = '';
   };
 
   setDelta('gm-kpi-fr-total-meta', 'gm-kpi-fr-total', frNow.total, frY ? frY.total : null, 'total');
@@ -568,7 +572,7 @@ function _gmOpenRow(zone) {
         <!-- KPI strip 6 cards · zone-specific · BESS / origination POV
              (Total · %REN · Wind · Solar · Fossil · CO₂) -->
         <div class="kpi-strip" id="gm-drill-kpi-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:14px;margin-top:14px">
-          <div class="kpi-card kpi-flat">
+          <div class="kpi-card">
             <div class="kpi-label">Total gen</div>
             <div class="kpi-value">${(st.total/1000).toFixed(2)}<span class="kpi-unit">GW</span></div>
             <div class="kpi-meta">${(st.total).toFixed(0)} MW · average of published slots</div>
@@ -1538,6 +1542,7 @@ function renderGmSingle() {
     try { window._GM_SINGLE_CHART.destroy(); } catch (_) {}
     window._GM_SINGLE_CHART = null;
   }
+  canvas.style.display = ''; const nd = canvas.parentNode.querySelector('.no-data-msg'); if (nd) nd.remove();   // a zone without capacity data left a message
 
   const tab = GM.singleTab;
   if (tab === 'donut') {
@@ -1550,8 +1555,7 @@ function renderGmSingle() {
     _gmSingleStacked(canvas, mix, st);
     if (legend) legend.textContent = 'Stacked horizontal bar — 100% share';
   } else if (tab === 'capacity') {
-    _gmSingleCapacityFactor(canvas, mix, st, zone);
-    if (legend) legend.textContent = 'Capacity factor proxy: actual / estimated installed (rough)';
+    _gmSingleCapacityFactor(canvas, mix, st, zone);   // writes its own legend once the capacity file is read
   }
 }
 window.renderGmSingle = renderGmSingle;
@@ -1634,27 +1638,46 @@ function _gmSingleStacked(canvas, mix, st) {
   });
 }
 
-function _gmSingleCapacityFactor(canvas, mix, st, zone) {
-  // Rough installed-capacity assumptions per zone (in MW) — used as a proxy
-  // for capacity factor (= actual generation / installed capacity)
-  // Source: ENTSO-E TYNDP / approximate end-2024 values
-  const installedMW = {
-    FR:      { wind: 23000,  solar: 22000,  nuclear: 61400, hydro: 25700, fossil: 19000 },
-    DE_LU:   { wind: 70000,  solar: 90000,  nuclear: 0,     hydro: 11000, fossil: 70000 },
-    ES:      { wind: 31000,  solar: 27000,  nuclear: 7100,  hydro: 17000, fossil: 25000 },
-    BE:      { wind: 6000,   solar: 8000,   nuclear: 3900,  hydro: 1400,  fossil: 8000  },
-    NL:      { wind: 11000,  solar: 23000,  nuclear: 500,   hydro: 0,     fossil: 27000 },
-    GB:      { wind: 30000,  solar: 16000,  nuclear: 5900,  hydro: 4700,  fossil: 36000 },
-    PT:      { wind: 6000,   solar: 4500,   nuclear: 0,     hydro: 8000,  fossil: 5000  },
-    IT_NORD: { wind: 12000,  solar: 35000,  nuclear: 0,     hydro: 22000, fossil: 50000 },
-  };
-  const inst = installedMW[zone] || installedMW.FR;
+// Installed capacity: data/history/capacity.json (Energy-Charts, Fraunhofer ISE; France solar and wind from RTE/ODRÉ),
+// the file the Installed capacity page reads, last reported year. The load factor = live output / installed capacity.
+// A zone the file does not cover (GB, Italian or Nordic bidding zones…) gets no estimate: the chart says so.
+let _gmCapP = null;
+const _GM_CAP_FAM = {
+  wind: t => /^Wind (onshore|offshore)$/.test(t), solar: t => /^Solar( AC)?$/.test(t), nuclear: t => t === 'Nuclear',
+  hydro: t => /^Hydro/.test(t), fossil: t => /^Fossil/.test(t),
+};
+function _gmInstalledMW(zone) {
+  _gmCapP = _gmCapP || fetch((typeof DATA_BASE === 'string' ? DATA_BASE : './data/') + 'history/capacity.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  return _gmCapP.then(j => {
+    const c = j && j.countries && j.countries[zone === 'DE_LU' ? 'DE' : zone];
+    if (!c) return null;
+    const cy = new Date().getFullYear(); let i = c.years.length - 1;
+    while (i > 0 && (c.years[i] > cy || !Object.values(c.types).some(v => v[i] > 0))) i--;
+    const out = { year: c.years[i] };
+    Object.entries(_GM_CAP_FAM).forEach(([k, f]) => {
+      out[k] = Object.entries(c.types).filter(([t]) => f(t) && !/planned|\(capacity\)/i.test(t)).reduce((a, [, v]) => a + (v[i] || 0), 0) * 1000;
+    });
+    return out;
+  });
+}
+
+async function _gmSingleCapacityFactor(canvas, mix, st, zone) {
+  const inst = await _gmInstalledMW(zone);
+  const legend = document.getElementById('gm-single-legend');
+  if (GM.singleTab !== 'capacity' || window._GM_SINGLE_CHART) return;   // another tab was chosen meanwhile
+  if (!inst) {
+    if (typeof noDataMsg === 'function') { const fr = window.PK && PK.fr && PK.fr();
+      noDataMsg(canvas.id, (fr ? 'Pas de puissance installée publiée pour ' : 'No installed-capacity data for ') + zone,
+        (fr ? 'Energy-Charts publie les totaux nationaux de ' : 'Energy-Charts covers the national totals of ') + 'FR, DE, BE, NL, ES, IT, CH, AT, PL, CZ, DK, PT'); }
+    if (legend) legend.textContent = '';
+    return;
+  }
+  if (legend) legend.textContent = 'Load factor: live output / installed capacity ' + inst.year + ' · Energy-Charts (Fraunhofer ISE), RTE';
   const fuels = ['wind','solar','nuclear','hydro','fossil'];
   const labels = fuels.map(k => `${GM_FUEL_META[k].emoji} ${GM_FUEL_META[k].label}`);
   const dataCF = fuels.map(k => {
-    const a = mix[k] || 0;
-    const cap = inst[k] || 1;
-    return Math.min(100, (a / cap) * 100);
+    const cap = inst[k];
+    return cap > 0 ? Math.min(100, ((mix[k] || 0) / cap) * 100) : null;   // no installed capacity: no bar
   });
   const colors = fuels.map(k => GM_FUEL_META[k].color);
   window._GM_SINGLE_CHART = new Chart(canvas, {
@@ -1664,10 +1687,10 @@ function _gmSingleCapacityFactor(canvas, mix, st, zone) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
-        tooltip: { backgroundColor: '#0f1419', padding: 10, callbacks: { label: (ctx) => `${ctx.parsed.x.toFixed(1)}% capacity factor` } },
+        tooltip: { backgroundColor: '#0f1419', padding: 10, callbacks: { label: (ctx) => `${ctx.parsed.x.toFixed(1)}% load factor` } },
       },
       scales: {
-        x: { max: 100, ticks: { color: 'rgba(184,201,217,.6)', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,.04)' }, title: { display: true, text: 'Capacity factor proxy (%)', color: 'rgba(184,201,217,.4)' } },
+        x: { max: 100, ticks: { color: 'rgba(184,201,217,.6)', callback: v => v + '%' }, grid: { color: 'rgba(255,255,255,.04)' }, title: { display: true, text: 'Load factor (%)', color: 'rgba(184,201,217,.4)' } },
         y: { ticks: { color: 'rgba(184,201,217,.9)', font: { size: 12 } }, grid: { display: false } },
       },
     },
