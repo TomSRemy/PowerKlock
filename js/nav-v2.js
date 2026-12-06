@@ -115,7 +115,7 @@
     [null, [['today', 'Today', 'today'], ['dashboards', 'My dashboards', 'dashboards']]],
     ['Markets', [
       ['markets/drivers', 'What drives the price', 'drivers'],   // first: the why before the prices
-      ['markets/spot', 'Power spot', 'prices', [['markets/spot/overview', 'Overview'], ['markets/spot', 'Day-ahead'], ['markets/spot/negative', 'Negative prices'], ['markets/spot/spread', 'Spreads'], ['markets/spot/imbalance', 'Imbalance']]],
+      ['markets/spot', 'Power spot', 'prices', [['markets/spot/overview', 'Overview'], ['markets/spot', 'Day-ahead'], ['markets/spot/negative', 'Negative prices'], ['markets/spot/spread', 'Spreads'], ['markets/spot/imbalance', 'Balancing']]],
       ['markets/forwards', 'Power forwards', 'forward'],
       ['markets/fuels', 'Gas, carbon & oil', 'eua', [['markets/fuels', 'Spot prices'], ['markets/fuels/forwards', 'Forward curves'], ['markets/fuels/spreads', 'Spark & dark spreads']]],   // TTF forwards: same page, now one entry (notes 47, 48, 93); its address stays
       ['markets/go', 'Guarantees of origin', 'goprices', [['markets/go', 'EU prices'], ['markets/go/auctions', 'France auctions']]],

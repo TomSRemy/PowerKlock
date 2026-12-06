@@ -5,6 +5,7 @@
     settlement capacity price of each 4-hour block, EUR per MW per block; a day's value = the sum of its 6 blocks.
   * aFRR: price of reserved balancing capacity in France on the ENTSO-E Transparency Platform (A15, processType
     A51, procured balancing capacity), when RTE publishes it (needs ENTSOE_TOKEN; the answer is kept in diag either way).
+    The platform answers at most 100 instances per call: each day is asked in windows of an hour or so (afrr_days).
   * Euro area 10-year AAA spot rate (ECB data API), the base of a battery's debt rate.
 
 Error messages never carry the token (scrub): diag is committed to a public repository.
@@ -22,7 +23,9 @@ import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -129,39 +132,168 @@ def fcr_day(d):
     return None
 
 
-def afrr(days):
-    """French aFRR procured capacity prices (ENTSO-E, procured balancing capacity GL EB 12.3.F: A15, processType A51),
-    EUR/MW/h averaged per delivery day and direction. One request per day (the platform caps the documents per answer)."""
-    if not os.environ.get('ENTSOE_TOKEN'):
-        DIAG.append('aFRR: no ENTSOE_TOKEN here')
-        return {}
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from fetch_fr_imbalance_cost import fetch, scrub, series, text_in, FR, PARIS
+FR_AREA = '10YFR-RTE------C'
+AFRR_FROM = date(2026, 1, 20)   # the first day of the FCR history: aFRR is filled back to it
+TOO_MANY = re.compile(r'number of instances \((\d+)\) exceeds the allowed maximum \((\d+)\)')
+QH = timedelta(minutes=15)
+CALL_BUDGET = 480          # ENTSO-E calls per run for aFRR (the platform allows 400 a minute; we pace well below)
+MARKET_TYPES = ('A01', 'A13', 'A02', 'A03', 'A04', 'A06')   # Type_MarketAgreement.Type: daily, hourly, weekly, monthly, yearly, long term
 
-    def key(ts):
-        dr = text_in(ts, 'flowDirection.direction')
-        return 'up' if dr == 'A01' else 'down' if dr == 'A02' else 'sym'
-    out, fails = {}, 0
+
+class BudgetSpent(Exception):
+    pass
+
+
+def _local(tag):
+    return tag.split('}')[-1]
+
+
+def a15_points(xml_text):
+    """Points of an A15 answer (procured balancing capacity): [(key, side, utc start, utc end, EUR/MW/h, MW or None)].
+    key = (TimeSeries mRID, side, period start, position): a point returned by two overlapping windows counts once."""
+    out = []
+    if not xml_text:
+        return out
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return out
+    for ts in (e for e in root.iter() if _local(e.tag) == 'TimeSeries'):
+        mrid = dr = ''
+        for c in ts:
+            t = _local(c.tag)
+            if t == 'mRID':
+                mrid = (c.text or '').strip()
+            elif t == 'flowDirection.direction':
+                dr = (c.text or '').strip()
+        side = 'up' if dr == 'A01' else 'down' if dr == 'A02' else 'sym'
+        for per in (e for e in ts.iter() if _local(e.tag) == 'Period'):
+            start = res = None
+            for e in per.iter():
+                t = _local(e.tag)
+                if t == 'start' and start is None:
+                    try:
+                        start = datetime.strptime(e.text.strip(), '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
+                    except (AttributeError, ValueError):
+                        pass
+                elif t == 'resolution':
+                    res = (e.text or '').strip()
+            if start is None:
+                continue
+            m = re.match(r'PT(\d+)M$', res or '')
+            step = int(m.group(1)) if m else 60 if res == 'PT1H' else 1440 if res == 'P1D' else 15
+            for pt in (e for e in per if _local(e.tag) == 'Point'):
+                pos = price = qty = None
+                for c in pt:
+                    t = _local(c.tag)
+                    try:
+                        if t == 'position':
+                            pos = int(c.text)
+                        elif t == 'procurement_Price.amount':
+                            price = float(c.text)
+                        elif t == 'quantity':
+                            qty = float(c.text)
+                    except (TypeError, ValueError):
+                        pass
+                if pos is None or price is None:
+                    continue
+                a = start + timedelta(minutes=step * (pos - 1))
+                out.append(((mrid, side, start.isoformat(), pos), side, a, a + timedelta(minutes=step), price, qty))
+    return out
+
+
+def day_average(points, t0, t1):
+    """{'up', 'down'(, 'sym')}: EUR/MW/h over the delivery day [t0, t1), weighted by the procured MW when every point
+    carries one (a plain mean otherwise); a point counts once even if two windows returned it."""
+    seen, by = set(), {}
+    for key, side, a, b, price, qty in points:
+        if key in seen or not (a < t1 and b > t0):
+            continue
+        seen.add(key)
+        by.setdefault(side, []).append((price, qty))
+    out = {}
+    for side, v in sorted(by.items()):
+        if all(q is not None and q > 0 for _, q in v):
+            out[side] = round(sum(p * q for p, q in v) / sum(q for _, q in v), 2)
+        else:
+            out[side] = round(sum(p for p, _ in v) / len(v), 2)
+    return out
+
+
+def split_window(t0, t1, n):
+    """[t0, t1) cut into n parts on quarter-hour boundaries (at least one quarter-hour each)."""
+    q = max(1, int((t1 - t0) / QH))
+    n = max(1, min(n, q))
+    cuts = [t0 + QH * round(q * i / n) for i in range(n + 1)]
+    return [(a, b) for a, b in zip(cuts, cuts[1:]) if b > a]
+
+
+def a15_window(fetch, t0, t1, state, extra=None):
+    """Every point of [t0, t1). ENTSO-E answers at most 100 instances per call (« The number of instances (1339) exceeds
+    the allowed maximum (100) », every day since 8 Oct. 2026): such a window is cut into smaller ones sized from the
+    count it gave; a single quarter-hour still too big is asked once per market agreement type.
+    state: {'calls': calls made this run, 'hours': the window size that worked}."""
+    if state['calls'] >= CALL_BUDGET:
+        raise BudgetSpent()
+    params = {'documentType': 'A15', 'processType': 'A51', 'area_Domain': FR_AREA,
+              'periodStart': t0.strftime('%Y%m%d%H%M'), 'periodEnd': t1.strftime('%Y%m%d%H%M')}
+    if extra:
+        params.update(extra)
+    state['calls'] += 1
+    try:
+        return a15_points(fetch(params))
+    except RuntimeError as e:
+        m = TOO_MANY.search(str(e))
+        if not m:
+            raise
+        n, cap = int(m.group(1)), max(1, int(m.group(2)))
+    if t1 - t0 > QH:
+        parts = split_window(t0, t1, -(-n * 5 // (cap * 4)))    # aim at 80 % of the cap: the count varies within a day
+        state['hours'] = min(state['hours'], max(0.25, (parts[0][1] - parts[0][0]) / timedelta(hours=1)))
+        return [p for a, b in parts for p in a15_window(fetch, a, b, state, extra)]
+    if extra:
+        raise RuntimeError(f'{n} instances in one quarter-hour for one market agreement type')
+    return [p for mt in MARKET_TYPES for p in a15_window(fetch, t0, t1, state, {'type_MarketAgreement.Type': mt})]
+
+
+def afrr_days(days, fetch, scrub=str, tz=None, pause=0.15):
+    """{day: {'up', 'down'}} EUR/MW/h, asking each day in windows below the platform's cap; the window size learnt on
+    one day is used from the start on the next, so a run spends about 24 calls a day (CALL_BUDGET per run)."""
+    tz = tz or ZoneInfo('Europe/Paris')
+    out, fails, state = {}, 0, {'calls': 0, 'hours': 24.0}
     for d in days:
-        t0 = datetime(d.year, d.month, d.day, tzinfo=PARIS).astimezone(timezone.utc)
-        t1 = (datetime(d.year, d.month, d.day, tzinfo=PARIS) + timedelta(days=1)).astimezone(timezone.utc)
+        t0 = datetime(d.year, d.month, d.day, tzinfo=tz).astimezone(timezone.utc)
+        t1 = (datetime(d.year, d.month, d.day, tzinfo=tz) + timedelta(days=1)).astimezone(timezone.utc)
+        n = max(1, round((t1 - t0) / timedelta(hours=state['hours'])))
         try:
-            xml = fetch({'documentType': 'A15', 'processType': 'A51', 'area_Domain': FR,
-                         'periodStart': t0.strftime('%Y%m%d%H%M'), 'periodEnd': t1.strftime('%Y%m%d%H%M')})
+            pts = [p for a, b in split_window(t0, t1, n) for p in a15_window(fetch, a, b, state)]
+        except BudgetSpent:
+            DIAG.append(f'aFRR A15: {CALL_BUDGET} calls spent at {d}, the older days next run')
+            break
         except Exception as e:
             DIAG.append(f'aFRR A15 {d}: {scrub(e)[:200]}')
             fails += 1
             if fails >= 3:
                 break
             continue
-        if not xml:
-            continue
-        for k, pts in series(xml, 'procurement_Price.amount', key).items():
-            vs = [v for v in pts.values() if v is not None]
-            if vs:
-                out.setdefault(d.isoformat(), {})[k] = round(sum(vs) / len(vs), 2)
-    DIAG.append(f'aFRR A15: {len(out)} days with prices out of {len(days)} asked')
+        v = day_average(pts, t0, t1)
+        if v:
+            out[d.isoformat()] = v
+        if pause:
+            time.sleep(pause)
+    DIAG.append(f'aFRR A15: {len(out)} days with prices out of {len(days)} asked, {state["calls"]} calls, windows of {state["hours"]:g} h')
     return out
+
+
+def afrr(days):
+    """French aFRR procured capacity prices (ENTSO-E, procured balancing capacity GL EB 12.3.F: A15, processType A51),
+    EUR/MW/h per delivery day and direction, weighted by the procured MW."""
+    if not os.environ.get('ENTSOE_TOKEN'):
+        DIAG.append('aFRR: no ENTSOE_TOKEN here')
+        return {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from fetch_fr_imbalance_cost import fetch, scrub, PARIS
+    return afrr_days(days, fetch, scrub, PARIS)
 
 
 def rate10y(start):
@@ -206,15 +338,16 @@ def main():
         if e:
             eu[d.isoformat()] = e
         d += timedelta(days=1)
-    # aFRR: the last 7 days again, plus up to 60 older missing days per run (the history fills in over a few days)
-    want = [today - timedelta(days=i) for i in range(-1, 300)]
-    miss = [x for x in want if x.isoformat() not in af and x >= date(2026, 1, 1)]
-    ask = sorted(set(want[:8]) | set(miss[:60]))
+    # aFRR: the last 7 days again, plus up to 60 older missing days per run (the history fills in over a few runs)
+    # (6 Dec. 2026) back to AFRR_FROM, newest first: the recent days are never left out when the call budget runs out
+    want = [today - timedelta(days=i) for i in range(-1, (today - AFRR_FROM).days + 1)]
+    miss = [x for x in want[8:] if x.isoformat() not in af]
+    ask = want[:8] + miss[:60]
     for k, v in afrr(ask).items():
         af[k] = v
     rt.update(rate10y((d0 - timedelta(days=7)).isoformat()))
     out = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-           'source': 'regelleistung.net (FCR common auction, French settlement price) · ENTSO-E Transparency (aFRR A89, France) · ECB data API (euro area AAA 10-year spot rate)',
+           'source': 'regelleistung.net (FCR common auction, French settlement price) · ENTSO-E Transparency (aFRR procured capacity A15/A51, France) · ECB data API (euro area AAA 10-year spot rate)',
            'unit': 'fcr: EUR per MW per delivery day · fcr_mw: French FCR need, MW · fcr_blocks: the 6 block prices of the day in order, EUR/MW per 4-hour block · eu: per day, fcr {zone: 6 blocks EUR/MW} and afrr_de {up, down: 6 blocks EUR/MW/h} · afrr: EUR per MW per hour · rate10y: percent',
            'diag': DIAG[-30:], 'fcr': dict(sorted(fcr.items())), 'fcr_mw': dict(sorted(dem.items())), 'fcr_blocks': dict(sorted(blk.items())), 'eu': dict(sorted(eu.items())), 'afrr': dict(sorted(af.items())), 'rate10y': dict(sorted(rt.items()))}
     out['diag'] = [re.sub(r'securityToken=[^&\s]+', 'securityToken=***', x) for x in out['diag']]

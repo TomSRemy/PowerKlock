@@ -83,7 +83,7 @@
         // (note 49) a page of its own: the Index view of the battery page, no longer a tab of Batteries
         P('tools/bess-index', 'Indice BESS', 'BESS index', 'ana', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
         P('markets/spot/spread', 'Écarts horaires', 'Hourly spreads', 'ana', 'Écarts de prix dans la journée : spreads batterie TB1 à TB4 et spread intrajournalier.', 'Price spreads within the day: battery spreads TB1 to TB4 and the intraday spread.'),
-        P('markets/spot/imbalance', 'Déséquilibre', 'Imbalance', 'ana', 'Le prix de règlement des écarts face au day-ahead, et les activations mFRR.', 'The imbalance settlement price against day-ahead, and mFRR activations.'),
+        P('markets/spot/imbalance', 'Équilibrage', 'Balancing', 'ana', 'Le prix des écarts face au day-ahead, le prix des réserves (FCR, aFRR) et les activations mFRR.', 'Imbalance prices against day-ahead, reserve prices (FCR, aFRR) and mFRR activations.'),
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, carbone : les fondamentaux physiques.', den: 'Generation, demand, flows, carbon: the physical fundamentals.', items: [

@@ -3410,6 +3410,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="hist-section-body open" id="hs-body-bess-res">
+<div class="pk-xlink"><a href="#markets/spot/imbalance" data-pk-go="markets/spot/imbalance" data-pk-view="Reserves">Raw reserve prices ›</a></div>
 <div class="kpi-strip fuel-kpis" id="bess-res-kpis"></div>
 <div class="chart-container fuel-card" style="margin-bottom:14px">
   <div class="fuel-card-head"><div><div class="table-title">FCR price in France, annualised by month</div><div class="fuel-card-sub">k€ per MW held in FCR for a whole year · French settlement price of the common European auction, 6 blocks of 4 hours a day</div></div><span class="source-badge">regelleistung.net</span></div>
@@ -3800,8 +3801,9 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
     <div class="page" id="page-imbalance">
       <div class="pr-tabs-sticky">
         <div class="pr-tabs-bar">
-          <div class="pr-breadcrumb"><span class="pr-breadcrumb-parent pk-bc-static">Power</span><span class="pr-breadcrumb-sep">›</span><span class="pr-breadcrumb-current">Imbalance Prices</span></div>
+          <div class="pr-breadcrumb"><span class="pr-breadcrumb-parent pk-bc-static">Power</span><span class="pr-breadcrumb-sep">›</span><span class="pr-breadcrumb-current">Balancing</span></div>
           <div class="pr-tabs-bar-filters">
+          <div class="imb-ctl" id="imb-ctl" style="display:contents">
           <select class="country-select" id="imb-zone" onchange="drawImbalance()">
             <option value="FR">France (RTE)</option>
             <option value="BE">Belgium (Elia)</option>
@@ -3812,6 +3814,8 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <span class="updated-badge" id="imb-day" style="min-width:120px;text-align:center">–</span>
           <button class="pk-btn-ghost" onclick="imbShiftDay(1)" title="Next day">›</button>
           <button class="pk-btn-ghost" onclick="imbShiftDay(0)">Today</button>
+          </div>
+          <div class="pk-gf-group" id="res-per" style="display:none" role="group" aria-label="Period"></div>
         </div>
         </div>
       </div>
@@ -3855,6 +3859,36 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
       </div>
 </div>
 <div class="fuel-note" id="imb-note"></div>
+        </div>
+      </div>
+      <!-- Reserves: the market prices of balancing capacity (js/reserves.js, data/history/reserves_fr.json) -->
+      <div class="hist-section hist-section-strong" id="hs-imbalance-res">
+        <div class="hist-section-header open" onclick="toggleStrongSection('hs-imbalance-res')">
+          <div class="hist-section-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M3 14l2-6 2 6a2 2 0 0 1-4 0z"/><path d="M17 14l2-6 2 6a2 2 0 0 1-4 0z"/></svg>Reserve prices<span class="pk-hs-meta">FCR and aFRR capacity · €/MW/h</span></div>
+          <svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="hist-section-body open" id="hs-body-imbalance-res">
+<div class="pk-xlink"><a href="#markets/bess" data-pk-go="markets/bess" data-pk-view="Reserves">What these prices earn a battery ›</a></div>
+<div class="kpi-strip fuel-kpis" id="res-kpis"></div>
+<div class="chart-container fuel-card" style="margin-bottom:14px">
+  <div class="fuel-card-head"><div><div class="table-title">FCR France, per 4-hour block</div><div class="fuel-card-sub" id="res-fcr-sub">€/MW/h · French settlement price of the common auction, one price per block</div></div><span class="source-badge">regelleistung.net</span></div>
+  <div style="position:relative;height:300px"><canvas id="res-fcr" style="width:100%;height:300px"></canvas></div>
+</div>
+<div class="fuel-grid-2">
+  <div class="chart-container fuel-card">
+    <div class="fuel-card-head"><div><div class="table-title">FCR by zone</div><div class="fuel-card-sub" id="res-zones-sub">€/MW/h · average of the period against the period before</div></div><span class="source-badge">regelleistung.net</span></div>
+    <div style="position:relative;height:290px"><canvas id="res-zones" style="width:100%;height:290px"></canvas></div>
+  </div>
+  <div class="chart-container fuel-card">
+    <div class="fuel-card-head"><div><div class="table-title">aFRR Germany, up and down</div><div class="fuel-card-sub" id="res-afrr-de-sub">€/MW/h · average of the accepted bids, per 4-hour block</div></div><span class="source-badge">regelleistung.net</span></div>
+    <div style="position:relative;height:290px"><canvas id="res-afrr-de" style="width:100%;height:290px"></canvas></div>
+  </div>
+</div>
+<div class="chart-container fuel-card" style="margin-top:14px">
+  <div class="fuel-card-head"><div><div class="table-title">aFRR France, up and down</div><div class="fuel-card-sub" id="res-afrr-fr-sub">€/MW/h · procured capacity, daily average weighted by MW</div></div><span class="source-badge">ENTSO-E</span></div>
+  <div style="position:relative;height:260px"><canvas id="res-afrr-fr" style="width:100%;height:260px"></canvas><div class="res-empty" id="res-afrr-fr-empty" hidden></div></div>
+</div>
+<details class="pk-howto" id="res-meth"><summary>Method and sources</summary><div class="fuel-note" id="res-meth-body"></div></details>
         </div>
       </div>
       <div class="hist-section hist-section-strong" id="hs-imbalance-fr">
@@ -5335,6 +5369,7 @@ price    = gas cost × 1 / (1 + exp(−(a − b × (coverage − 100)))) × (1 �
             <h2 class="meth-h2">Cross-border flows, imbalance &amp; outages</h2>
             <p class="meth-p"><strong>France:</strong> commercial exchanges per border from RTE éCO2mix (15-min; RTE sign convention, negative = export). <strong>Other zones:</strong> ENTSO-E A11 physical flows, daily average per partner.</p>
             <p class="meth-p"><strong>Imbalance:</strong> Belgian single imbalance price and system imbalance from Elia open data (today near real time, earlier days validated). Other TSOs are not ingested yet.</p>
+            <p class="meth-p"><strong>Balancing › Reserves</strong> (6 Dec. 2026): the market prices of balancing capacity, as published, in €/MW/h (what a battery earns from them is in Batteries › Reserves). <strong>FCR</strong>: the common European auction held the day before delivery (regelleistung.net, results export of each delivery day, since 20 Jan. 2026), 6 blocks of 4 hours; each zone's settlement price in € per MW per block ÷ 4 h, one price per block drawn flat over its block. FCR by zone: average of the blocks over the chosen period against the same length just before. <strong>aFRR Germany</strong>: average price of the accepted capacity bids, up and down apart, per 4-hour block (regelleistung.net). <strong>aFRR France</strong>: balancing capacity procured by RTE, ENTSO-E Transparency Platform (procured balancing capacity, GL EB 12.3.F: document A15, process A51), day average per direction weighted by the procured MW. ENTSO-E answers at most 100 instances per call, and a French day holds well over 1,000: from 8 Oct. 2026 every request was refused; since 6 Dec. 2026 each day is asked in windows of about an hour (smaller if still refused), a point repeated by two windows counts once, and the history is filled back to 20 Jan. 2026 over the following runs (<code>scripts/fetch_reserves.py</code>, <code>tests/test_reserves_afrr.py</code>). These are capacity prices, paid to hold the MW ready, not prices of activated energy (Balancing › Activations: mFRR activation prices, ENTSO-E).</p>
             <p class="meth-p"><strong>Nuclear availability &amp; outages:</strong> French available nuclear capacity (actual and operator forecast) as published daily by the operator; unavailability = 63.0 GW installed (57 reactors incl. Flamanville 3) − available. Unit-level UMMs are linked to the official inside-information platforms. When the feed stops publishing the actual availability (from 27 Nov. 2026 it no longer does), the following days are estimated as on Markets › What drives the price: the fleet capacity seen over the last 7 published days (published availability + ENTSO-E REMIT unavailability) minus the REMIT unavailability of each day; the series marks the estimated days (<code>estimated_from</code>) and the feed's value replaces them as soon as it is published again.</p>
             <h3 class="meth-h3">Weather &amp; degree days</h3>
             <p class="meth-p">Open-Meteo forecast and ERA5 archive, population-weighted over each country's main load centres. HDD = max(0, 18 °C − daily mean), CDD = max(0, daily mean − 21 °C); normal = mean of the same calendar day 2016–2025.</p>
@@ -5572,6 +5607,7 @@ prix     = coût gaz × 1 / (1 + exp(−(a − b × (couverture − 100)))) × (
             <h2 class="meth-h2">Échanges, écarts et indisponibilités</h2>
             <p class="meth-p"><strong>France :</strong> échanges commerciaux par frontière issus de RTE éCO2mix (15 minutes ; convention RTE, négatif = export). <strong>Autres zones :</strong> flux physiques ENTSO-E A11, moyenne du jour par voisin.</p>
             <p class="meth-p"><strong>Écarts :</strong> prix d’écart unique et déséquilibre du système belges, données ouvertes Elia (aujourd’hui en quasi temps réel, jours précédents validés) ; prix d’écart et d’activation mFRR français ENTSO-E.</p>
+            <p class="meth-p"><strong>Équilibrage › Réserves</strong> (6 déc. 2026) : les prix de marché de la capacité d’équilibrage, tels que publiés, en €/MW/h (ce qu’une batterie en tire est dans Batteries › Réserves). <strong>FCR</strong> : enchère commune européenne tenue la veille de la livraison (regelleistung.net, export des résultats de chaque jour de livraison, depuis le 20 janv. 2026), 6 blocs de 4 heures ; prix de règlement de chaque zone en € par MW et par bloc ÷ 4 h, un prix par bloc tracé à plat sur son bloc. FCR par zone : moyenne des blocs de la période choisie face à la même durée juste avant. <strong>aFRR Allemagne</strong> : prix moyen des offres de capacité retenues, hausse et baisse séparées, par bloc de 4 heures (regelleistung.net). <strong>aFRR France</strong> : capacité d’équilibrage achetée par RTE, plateforme de transparence ENTSO-E (capacité d’équilibrage achetée, GL EB 12.3.F : document A15, processus A51), moyenne du jour par sens pondérée par les MW achetés. ENTSO-E répond au plus 100 instances par appel, et un jour français en compte bien plus de 1 000 : à partir du 8 oct. 2026 toutes les demandes étaient refusées ; depuis le 6 déc. 2026 chaque jour est demandé par fenêtres d’environ une heure (plus petites si encore refusées), un point renvoyé par deux fenêtres compte une fois, et l’historique est rempli jusqu’au 20 janv. 2026 au fil des exécutions suivantes (<code>scripts/fetch_reserves.py</code>, <code>tests/test_reserves_afrr.py</code>). Ce sont des prix de capacité, payés pour tenir le MW prêt, pas des prix d’énergie activée (Équilibrage › Activations : prix d’activation mFRR, ENTSO-E).</p>
             <p class="meth-p"><strong>Disponibilité nucléaire et indisponibilités :</strong> capacité nucléaire française disponible (réelle et prévue par l’exploitant) publiée chaque jour ; indisponibilité = 63,0 GW installés (57 réacteurs dont Flamanville 3) − disponible. Les messages d’indisponibilité par réacteur renvoient aux plateformes officielles d’informations privilégiées. Quand la source cesse de publier la disponibilité réelle (c’est le cas depuis le 27 novembre 2026), les jours suivants sont estimés comme dans Marchés › Ce qui fait le prix : capacité du parc observée sur les 7 derniers jours publiés (disponibilité publiée + indisponibilités REMIT d’ENTSO-E), moins les indisponibilités REMIT de chaque jour ; la série signale les jours estimés (<code>estimated_from</code>) et la valeur publiée les remplace dès son retour.</p>
             <h3 class="meth-h3">Météo et degrés-jours</h3>
             <p class="meth-p">Prévisions Open-Meteo et archive ERA5, pondérées par la population des principaux centres de consommation de chaque pays. DJU chauffage = max(0, 18 °C − moyenne du jour), DJU climatisation = max(0, moyenne du jour − 21 °C) ; normale = moyenne du même jour calendaire 2016–2025.</p>
@@ -5860,6 +5896,7 @@ prix     = coût gaz × 1 / (1 + exp(−(a − b × (couverture − 100)))) × (
 <script src="js/gas-storage.js"></script>
 <script src="js/overview-extra.js"></script>
 <script src="js/bess.js"></script>
+<script src="js/reserves.js"></script>
 <script src="js/bess-boa.js"></script>
 <script src="js/go.js"></script>
 <!-- js/weather.js and js/globals.js (stale, never-loaded copies of prices.js) were deleted; weather lives in js/meteo.js. -->
