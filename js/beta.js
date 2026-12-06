@@ -41,12 +41,6 @@
   // the shell: its style sheet is asked for by js/nav-v2.js before the first paint (never on the public page or a
   // shared dashboard); its script comes here, in order
   if (window.pkBetaShell) {
-    // mockups of the Analysis section (?ana=a: Analysis and Tools merged, gallery; ?ana=b: galleries, sections kept):
-    // loaded before the shell, whose menu it reshapes; without the parameter nothing changes
-    if (/[?&]ana=[ab](&|$)/.test(location.search)) {
-      if (document.readyState === 'loading') document.write('<script src="js/beta-ana-gallery.js"><\/script>');
-      else { const sc = document.createElement('script'); sc.src = 'js/beta-ana-gallery.js'; document.body.appendChild(sc); }
-    }
     if (document.readyState === 'loading') document.write('<script src="js/beta-shell.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-shell.js'; document.body.appendChild(sc); }
     if (document.readyState === 'loading') document.write('<script src="js/beta-home.js"><\/script>');
@@ -56,6 +50,9 @@
     // the cards of every section's entry page (owner, 6 Dec. 2026: model « Cards » chosen among three mockups)
     if (document.readyState === 'loading') document.write('<script src="js/beta-cards.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-cards.js'; document.body.appendChild(sc); }
+    // Analyses & outils › Vue d'ensemble: a gallery of the section's tools and infographics (owner, 6 Dec. 2026, mockup A)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ana-gallery.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ana-gallery.js'; document.body.appendChild(sc); }
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }

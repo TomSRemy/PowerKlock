@@ -1,20 +1,14 @@
 // ════════════════════════════════════════════════════════════════════
-// BETA · MOCKUPS of the Analysis section (owner, 6 Dec. 2026: « Analyse est un ensemble d'outils et d'infographies,
-// les cartes à chiffres ne lui vont pas »). Loaded by js/beta.js only with ?ana=a or ?ana=b, before js/beta-shell.js,
-// whose menu it reshapes (PKBeta.iaHook). Without the parameter nothing changes.
-//   ?ana=a « Fusion + galerie »: Analysis and Tools are one section, « Analyses & outils », in three groups
-//          (Understand, Compare & explore, Calculate); its entry page is a gallery of the same groups.
-//   ?ana=b « Galerie sans fusion »: the sections stay apart; the Analysis entry page and a new Tools entry page
-//          are galleries.
+// BETA · Analyses & outils › Vue d'ensemble: a gallery of the section's tools and infographics, loaded by js/beta.js
+// when the beta is on. (owner, 6 Dec. 2026: « Analyse est un ensemble d'outils et d'infographies, les cartes à chiffres
+// ne lui vont pas »; mockup A « Fusion + galerie » chosen.) The section's menu is in js/beta-shell.js: three groups,
+// Understand, Compare & explore, Calculate; the gallery follows the same groups.
 // A tile: a light preview drawn from small data files the pages already read (no page is loaded), the page's name,
 // the question it answers and « Open ». No figure, no change. Every address opens the same page as before.
 // ════════════════════════════════════════════════════════════════════
 (function () {
   'use strict';
   if (!window.PKBeta || !PKBeta.on) return;
-  const m = /[?&]ana=([ab])(?:&|$)/.exec(location.search); if (!m) return;
-  const MODE = m[1];
-  PKBeta.ana = MODE;
   const EN = !!(window.PKI18n && PKI18n.lang === 'en');
   const T = (fr, en) => (EN ? en : fr);
   const LOC = EN ? 'en-GB' : 'fr-FR';
@@ -38,28 +32,6 @@
     understand: { fr: 'Comprendre', en: 'Understand', dfr: 'Ce qui s’est passé et pourquoi', den: 'What happened and why', r: ['markets/drivers', 'intel/analysis', 'system/replay'] },
     explore: { fr: 'Comparer et explorer', en: 'Compare & explore', dfr: 'Les séries du site, côte à côte ou dans le temps long', den: 'The site’s series, side by side or over the long run', r: ['tools/compare', 'infographics'] },
     calc: { fr: 'Calculer', en: 'Calculate', dfr: 'Pour son propre actif ou sa propre consommation', den: 'For your own asset or consumption', r: ['tools/ppa', 'tools/boa', 'tools/forecast', 'tools/carbon', 'tools/converter'] },
-  };
-
-  // ── the menu (js/beta-shell.js calls this before it draws the rail) ──
-  PKBeta.iaHook = (IA, h) => {
-    const ai = IA.findIndex(s => s.id === 'analysis'), ti = IA.findIndex(s => s.id === 'tools');
-    if (ai < 0 || ti < 0) return;
-    const A = IA[ai], O = IA[ti], all = A.items.concat(O.items), pg = r => all.find(p => p.r === r);
-    const ov = pg('analysis/overview');
-    if (MODE === 'a') {
-      Object.assign(A, { fr: 'Analyses & outils', en: 'Analysis & tools', lfr: 'Analyses & outils', len: 'Analysis & tools',
-        dfr: 'Comprendre ce qui s’est passé, comparer les séries, calculer pour son propre actif.', den: 'Understand what happened, compare series, compute for your own asset.' });
-      if (ov) Object.assign(ov, { dfr: 'Les analyses et les outils du site, rangés par usage : chaque tuile dit la question à laquelle sa page répond.',
-        den: 'The site’s analyses and tools, arranged by use: each tile says the question its page answers.' });
-      A.items = [ov].concat(Object.values(GRP).map(g => h.G(g.fr, g.en, g.r.map(pg).filter(Boolean)))).filter(Boolean);
-      IA.splice(ti, 1);
-    } else {
-      if (ov) Object.assign(ov, { dfr: 'Les pages d’analyse, rangées par usage : chaque tuile dit la question à laquelle sa page répond.',
-        den: 'The analysis pages, arranged by use: each tile says the question its page answers.' });
-      O.items.unshift(h.P('tools/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Les outils de calcul du site : chaque tuile dit la question à laquelle l’outil répond.',
-        'The site’s calculation tools: each tile says the question the tool answers.'));
-      h.ROOT['tools/overview'] = 'pkb-tools';
-    }
   };
 
   // ── data: small files the pages already read, fetched once, only when a gallery is opened ──
@@ -95,16 +67,20 @@
     async drivers() {
       const fr = await get('data/drivers/frames.json'), w = fr && fr.spot && fr.spot.w, wl = w && w[w.length - 1];
       if (!wl || !ok(wl.p) || !ok(wl.r) || !wl.c) return '';
-      const parts = ['ttf', 'eua', 'coal', 'wind', 'sol', 'load', 'nuc', 'de'].filter(k => ok(wl.c[k])).map(k => wl.c[k]);
-      const rest = wl.p - wl.r - parts.reduce((s, x) => s + x, 0); if (Math.abs(rest) > 0.5) parts.push(rest);
+      const parts = ['ttf', 'eua', 'coal', 'wind', 'sol', 'load', 'nuc', 'de'].filter(k => ok(wl.c[k])).map(k => [wl.c[k], c => (c > 0 ? 'up' : 'dn')]);
+      // what the fundamentals leave unexplained: a muted bar of its own, just before this week's price, so it never
+      // reads as a fundamental
+      const rest = wl.p - wl.r - parts.reduce((s, x) => s + x[0], 0); if (Math.abs(rest) > 0.5) parts.push([rest, () => 'nx']);
       let run = wl.r; const bars = [[0, wl.r, 'tot']];
-      parts.forEach(c => { bars.push([run, run + c, c > 0 ? 'up' : 'dn']); run += c; });
+      parts.forEach(([c, k]) => { bars.push([run, run + c, k(c)]); run += c; });
       bars.push([0, wl.p, 'tot']);
       const tops = bars.map(b => Math.max(b[0], b[1])), lows = bars.filter(b => b[2] !== 'tot').map(b => Math.min(b[0], b[1])).concat([wl.r, wl.p]);
       const lo = Math.min(...lows) - (Math.max(...tops) - Math.min(...lows)) * 0.35, sy = scale(tops, lo, Math.max(...tops));
       const n = bars.length, bw = (W - 2 * PAD) / n;
-      return box(base + bars.map((b, i) => { const y0 = sy(Math.max(b[0] || lo, b[1])), y1 = sy(b[2] === 'tot' ? lo : Math.min(b[0], b[1]));
-        return '<rect x="' + (PAD + i * bw + bw * 0.18).toFixed(1) + '" width="' + (bw * 0.64).toFixed(1) + '" y="' + y0.toFixed(1) + '" height="' + Math.max(1.5, y1 - y0).toFixed(1) + '" rx="1.5" style="fill:' + (b[2] === 'tot' ? MUTE : b[2] === 'up' ? UP : DN) + '"/>'; }).join(''));
+      const fill = { tot: 'fill:' + MUTE, up: 'fill:' + UP, dn: 'fill:' + DN, nx: 'fill:' + MUTE + ';fill-opacity:.18;stroke:' + MUTE + ';stroke-width:1px;stroke-dasharray:3 2' };
+      return legend([[UP, T('hausse', 'up')], [DN, T('baisse', 'down')]].concat(parts.some(x => x[1]() === 'nx') ? [[MUTE, T('non expliqué', 'unexplained'), 1]] : [])) +
+        box(base + bars.map((b, i) => { const y0 = sy(Math.max(b[0] || lo, b[1])), y1 = sy(b[2] === 'tot' ? lo : Math.min(b[0], b[1]));
+          return '<rect x="' + (PAD + i * bw + bw * 0.18).toFixed(1) + '" width="' + (bw * 0.64).toFixed(1) + '" y="' + y0.toFixed(1) + '" height="' + Math.max(1.5, y1 - y0).toFixed(1) + '" rx="1.5" vector-effect="non-scaling-stroke" style="' + fill[b[2]] + '"/>'; }).join(''));
     },
     // the last 30 days of the French spot, the dearest and cheapest days marked: the moments the page explains
     async analysis() {
@@ -128,20 +104,20 @@
       return legend([[ACC, T('spot France', 'France spot')], ['var(--cat-gas, #C4A57B)', T('gaz TTF', 'TTF gas')]]) +
         box(base + '<path d="' + lineD(b, scale(b)) + '" ' + st('var(--cat-gas, #C4A57B)', 1.6) + '/><path d="' + lineD(a, scale(a)) + '" ' + st(ACC, 1.8) + '/>');
     },
-    // every month since 2019 on a 12-month clock: the further from the centre, the dearer
+    // every month since 2019 on one coil, a turn a year from the centre outwards, each month coloured by its price
+    // (pale blue cheap, red dear): the 2022 crisis is the red turn
     async spiral() {
       const b = await get('data/history/bilan.json'), M = b && b.months; if (!M) return '';
       const pts = [];
       Object.keys(M).filter(y => +y >= 2019).sort().forEach(y => Object.keys(M[y]).sort().forEach(mm => { const v = M[y][mm] && M[y][mm].spot; if (ok(v)) pts.push([+y, +String(mm).slice(-2), v]); }));
       if (pts.length < 12) return '';
-      const S = 88, c = S / 2, mx = Math.max(...pts.map(p => p[2])), y0 = pts[0][0], ny = pts[pts.length - 1][0] - y0 + 1;
-      const xy = p => { const a = (p[1] - 1) / 12 * 2 * Math.PI - Math.PI / 2, r = 5 + Math.max(0, p[2]) / mx * (c - 8); return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
+      const S = 100, c = S / 2, y0 = pts[0][0], ny = pts[pts.length - 1][0] - y0 + 1, vs = pts.map(p => p[2]), mn = Math.min(...vs), mx = Math.max(...vs);
+      const xy = p => { const t = (p[0] - y0) + (p[1] - 1) / 12, a = t * 2 * Math.PI - Math.PI / 2, r = 6 + t / ny * (c - 7); return [c + r * Math.cos(a), c + r * Math.sin(a)]; };
       let segs = '';
-      for (let i = 1; i < pts.length; i++) { const [x0, y0p] = xy(pts[i - 1]), [x1, y1] = xy(pts[i]), age = (pts[i][0] - y0 + 1) / ny;
-        segs += '<line x1="' + x0.toFixed(1) + '" y1="' + y0p.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" style="stroke:' + ACC + ';stroke-width:1.4px;opacity:' + (0.2 + 0.8 * age).toFixed(2) + '"/>'; }
-      const [lx, ly] = xy(pts[pts.length - 1]);
-      const ring = [0.33, 0.66, 1].map(f => '<circle cx="' + c + '" cy="' + c + '" r="' + (5 + f * (c - 8)).toFixed(1) + '" fill="none" style="stroke:' + GRID + ';stroke-width:1px"/>').join('');
-      return '<svg class="pkg-sq" viewBox="0 0 ' + S + ' ' + S + '" aria-hidden="true">' + ring + segs + '<circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="2.8" style="fill:' + UP + '"/></svg>';
+      for (let i = 1; i < pts.length; i++) { const [x0, ya] = xy(pts[i - 1]), [x1, yb] = xy(pts[i]), f = Math.round((pts[i][2] - mn) / (mx - mn || 1) * 100);
+        segs += '<line x1="' + x0.toFixed(1) + '" y1="' + ya.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + yb.toFixed(1) + '" stroke-linecap="round" style="stroke:color-mix(in srgb, ' + UP + ' ' + f + '%, var(--cat-carbon, #5FA8D3));stroke-width:2.4px"/>'; }
+      return legend([['var(--cat-carbon, #5FA8D3)', T('bon marché', 'cheap')], [UP, T('cher', 'dear')]]) +
+        '<svg class="pkg-sq" viewBox="0 0 ' + S + ' ' + S + '" aria-hidden="true">' + segs + '</svg>';
     },
     // yesterday's price in steps and the French solar output under it: what a solar PPA is paid
     async ppa() {
@@ -185,11 +161,11 @@
     },
   };
   const SRC = [
-    [['markets/drivers'], T('Ce qui fait le prix', 'What drives the price'), T('variation du spot France de la semaine, fondamental par fondamental (calcul PowerKlock, data/drivers/frames.json) : barre grise = semaine précédente puis semaine en cours, rouge = ce qui a fait monter, vert = ce qui a fait baisser.', 'the week’s France spot move, fundamental by fundamental (PowerKlock calculation, data/drivers/frames.json): grey = previous week then this week, red = what pushed it up, green = what pulled it down.')],
+    [['markets/drivers'], T('Ce qui fait le prix', 'What drives the price'), T('variation du spot France de la semaine, fondamental par fondamental (calcul PowerKlock, data/drivers/frames.json) : barre grise = semaine précédente puis semaine en cours, rouge = ce qui a fait monter, vert = ce qui a fait baisser, en tirets = la part que les fondamentaux n’expliquent pas.', 'the week’s France spot move, fundamental by fundamental (PowerKlock calculation, data/drivers/frames.json): grey = previous week then this week, red = what pushed it up, green = what pulled it down, dashed = the part the fundamentals leave unexplained.')],
     [['intel/analysis'], T('Analyse de marché', 'Market analysis'), T('spot France, moyenne publiée de chaque jour de livraison, 30 jours (ENTSO-E) ; jour le plus cher en rouge, le moins cher en vert.', 'France spot, published average of each delivery day, 30 days (ENTSO-E); dearest day in red, cheapest in green.')],
     [['system/replay', 'tools/ppa', 'tools/boa'], null, T('prix day-ahead France d’hier au pas de quart d’heure (ENTSO-E), production solaire française (ENTSO-E) ; pour la BOA, les deux heures les moins chères (charge) et les plus chères (décharge).', 'yesterday’s France day-ahead price by quarter-hour (ENTSO-E), French solar output (ENTSO-E); for the BOA, the cheapest two hours (charge) and the dearest two (discharge).')],
     [['tools/compare'], T('Comparateur', 'Comparator'), T('spot France et gaz TTF, moyenne par semaine, 26 semaines, chacun sur sa propre échelle (data/drivers/frames.json).', 'France spot and TTF gas, weekly average, 26 weeks, each on its own scale (data/drivers/frames.json).')],
-    [['infographics'], T('Spirale des prix', 'Price spiral'), T('spot France moyen de chaque mois depuis 2019 sur une horloge de 12 mois, plus loin du centre = plus cher ; point rouge = dernier mois (bilan PowerKlock, data/history/bilan.json).', 'average France spot of each month since 2019 on a 12-month clock, further from the centre = dearer; red dot = latest month (PowerKlock review, data/history/bilan.json).')],
+    [['infographics'], T('Spirale des prix', 'Price spiral'), T('spot France moyen de chaque mois depuis 2019, un tour par an du centre vers l’extérieur, du bleu (bon marché) au rouge (cher) (bilan PowerKlock, data/history/bilan.json).', 'average France spot of each month since 2019, one turn a year from the centre outwards, from blue (cheap) to red (dear) (PowerKlock review, data/history/bilan.json).')],
     [['tools/forecast'], T('Prévision de production', 'Production forecast'), T('solaire France d’hier : prévision day-ahead du gestionnaire de réseau (ENTSO-E via Energy-Charts) en tirets, réalisé en trait plein.', 'yesterday’s French solar: the grid operator’s day-ahead forecast (ENTSO-E via Energy-Charts) dashed, actual solid.')],
     [['tools/carbon'], T('Empreinte carbone', 'Carbon footprint'), T('consommation française d’hier (ENTSO-E) et le mix de production du jour (couleurs de la page Mix de production).', 'yesterday’s French demand (ENTSO-E) and the day’s generation mix (colours of the Generation mix page).')],
   ];
@@ -233,6 +209,5 @@
     window.addEventListener('load', () => setTimeout(run, 50));
     setTimeout(run, 300);
   }
-  if (MODE === 'a') page('pkb-ana', ['understand', 'explore', 'calc']);
-  else { page('pkb-ana', ['understand', 'explore']); page('pkb-tools', ['calc']); }
+  page('pkb-ana', ['understand', 'explore', 'calc']);
 })();

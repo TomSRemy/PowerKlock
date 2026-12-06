@@ -106,22 +106,27 @@
         // (note 49) a page of its own: the reservoirs are not a forecast; no longer a tab of Forecasts
         P('system/weather/hydro', 'Réservoirs hydrauliques', 'Hydro reservoirs', 'ana', 'L’énergie stockée dans les barrages, cette année face aux précédentes, en France et en Europe.', 'Energy stored in hydro reservoirs, this year against earlier years, in France and Europe.'),
       ] },
-    { id: 'analysis', fr: 'Analyse', en: 'Analysis', icon: svg('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
-      dfr: 'Comprendre ce qui s’est passé : moteurs du prix, lecture croisée, journée rejouée, séries comparées.', den: 'Understand what happened: price drivers, cross reading, replayed day, compared series.', items: [
-        P('analysis/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Ce qui a bougé, puis une carte par page : le chiffre clé, sa variation, une courbe et sa source ; les graphiques clés en dessous.', 'What moved, then one card per page: the key figure, its change, a curve and its source; the key charts below.'),
-        P('markets/drivers', 'Ce qui fait le prix', 'What drives the price', 'ana', 'Des fondamentaux aux échéances : ce qui a fait bouger le prix sur la période choisie.', 'From fundamentals to maturities: what moved the price over the chosen period.'),
-        P('intel/analysis', 'Analyse de marché', 'Market analysis', 'ana', 'Prix, production, échanges et météo sur un même axe de temps, avec les moments clés de la période.', 'Prices, generation, flows and weather on one time axis, with the key moments of the period.'),
-        P('system/replay', 'Rejouer une journée', 'Replay a day', 'tool', 'Revoir une journée heure par heure sur la carte : prix, production, échanges.', 'Watch a day again hour by hour on the map: prices, generation, flows.'),
-        P('tools/compare', 'Comparateur', 'Comparator', 'tool', 'Superposer n’importe quelles séries du site sur une même période.', 'Overlay any series of the site over the same period.'),
-        P('infographics', 'Spirale des prix', 'Price spiral', 'dash', 'Tous les prix horaires français depuis 2019 sur une horloge de 24 heures : le creux solaire, la crise de 2021-2022, les prix négatifs.', 'Every French hourly price since 2019 on a 24-hour clock: the solar hollow, the 2021-22 crisis, negative prices.'),
-      ] },
-    { id: 'tools', fr: 'Outils', en: 'Tools', icon: svg('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'),
-      dfr: 'Calculer pour son propre actif : PPA, batterie, prévision d’un site, empreinte carbone, conversions.', den: 'Compute for your own asset: PPA, battery, a site’s forecast, carbon footprint, conversions.', items: [
-        P('tools/ppa', 'Pricer PPA', 'PPA pricer', 'tool', 'Le prix d’un PPA solaire ou éolien français, avec ses méthodes comparées et leur erreur mesurée.', 'The price of a French solar or wind PPA, with its methods compared and their measured error.'),
-        P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
-        P('tools/forecast', 'Prévision de production', 'Production forecast', 'tool', 'La prévision solaire ou éolienne d’un site, ce qu’elle vaut et sa fiabilité mesurée.', 'The solar or wind forecast of a site, what it is worth and its measured reliability.'),
-        P('tools/carbon', 'Empreinte carbone', 'Carbon footprint', 'tool', 'L’empreinte carbone, le coût et la couverture solaire d’une courbe de consommation.', 'The carbon footprint, cost and solar coverage of a consumption curve.'),
-        P('tools/converter', 'Convertisseur', 'Converter', 'tool', 'Convertir les unités d’énergie, de puissance et de prix.', 'Convert energy, power and price units.'),
+    // (owner, 6 Dec. 2026, mockup A « Fusion + galerie ») Analysis and Tools are one section in three groups; its entry
+    // page is a gallery of the same groups (js/beta-ana-gallery.js). The tools keep their addresses (tools/…).
+    { id: 'analysis', fr: 'Analyses', en: 'Analysis', lfr: 'Analyses & outils', len: 'Analysis & tools', icon: svg('<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'),
+      dfr: 'Comprendre ce qui s’est passé, comparer les séries, calculer pour son propre actif.', den: 'Understand what happened, compare series, compute for your own asset.', items: [
+        P('analysis/overview', 'Vue d’ensemble', 'Overview', 'dash', 'Les analyses et les outils du site, rangés par usage : chaque tuile dit la question à laquelle sa page répond.', 'The site’s analyses and tools, arranged by use: each tile says the question its page answers.'),
+        G('Comprendre', 'Understand', [
+          P('markets/drivers', 'Ce qui fait le prix', 'What drives the price', 'ana', 'Des fondamentaux aux échéances : ce qui a fait bouger le prix sur la période choisie.', 'From fundamentals to maturities: what moved the price over the chosen period.'),
+          P('intel/analysis', 'Analyse de marché', 'Market analysis', 'ana', 'Prix, production, échanges et météo sur un même axe de temps, avec les moments clés de la période.', 'Prices, generation, flows and weather on one time axis, with the key moments of the period.'),
+          P('system/replay', 'Rejouer une journée', 'Replay a day', 'tool', 'Revoir une journée heure par heure sur la carte : prix, production, échanges.', 'Watch a day again hour by hour on the map: prices, generation, flows.'),
+        ]),
+        G('Comparer et explorer', 'Compare & explore', [
+          P('tools/compare', 'Comparateur', 'Comparator', 'tool', 'Superposer n’importe quelles séries du site sur une même période.', 'Overlay any series of the site over the same period.'),
+          P('infographics', 'Spirale des prix', 'Price spiral', 'dash', 'Tous les prix horaires français depuis 2019 sur une horloge de 24 heures : le creux solaire, la crise de 2021-2022, les prix négatifs.', 'Every French hourly price since 2019 on a 24-hour clock: the solar hollow, the 2021-22 crisis, negative prices.'),
+        ]),
+        G('Calculer', 'Calculate', [
+          P('tools/ppa', 'Pricer PPA', 'PPA pricer', 'tool', 'Le prix d’un PPA solaire ou éolien français, avec ses méthodes comparées et leur erreur mesurée.', 'The price of a French solar or wind PPA, with its methods compared and their measured error.'),
+          P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
+          P('tools/forecast', 'Prévision de production', 'Production forecast', 'tool', 'La prévision solaire ou éolienne d’un site, ce qu’elle vaut et sa fiabilité mesurée.', 'The solar or wind forecast of a site, what it is worth and its measured reliability.'),
+          P('tools/carbon', 'Empreinte carbone', 'Carbon footprint', 'tool', 'L’empreinte carbone, le coût et la couverture solaire d’une courbe de consommation.', 'The carbon footprint, cost and solar coverage of a consumption curve.'),
+          P('tools/converter', 'Convertisseur', 'Converter', 'tool', 'Convertir les unités d’énergie, de puissance et de prix.', 'Convert energy, power and price units.'),
+        ]),
       ] },
     { id: 'intel', fr: 'Veille', en: 'Intel', lfr: 'Veille', len: 'Intelligence', icon: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8.5h6M7 12h10M7 15.5h10"/>'),
       dfr: 'Ce qui se passe et ce qui change : actualités, régulation, événements datés.', den: 'What happens and what changes: news, regulation, dated events.', items: [
@@ -194,8 +199,6 @@
     'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
     'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about',
     'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities' };
-  // mockups of the Analysis section (?ana=a or ?ana=b, js/beta-ana-gallery.js, loaded first): they may reshape the menu
-  if (typeof PKBeta.iaHook === 'function') { try { PKBeta.iaHook(IA, { P, G, ROOT }); } catch (e) { console.warn('beta ia hook', e); } }
   // five page types (owner, 23 Nov. 2026; docs/ETAT_DES_LIEUX_STRUCTURES.md § 3): S1 dashboard, S2 analysis, S3 list,
   // S4 tool, S5 reference
   const TPL = { dash: ['S1 · Tableau de bord', 'S1 · Dashboard'], ana: ['S2 · Analyse', 'S2 · Analysis'], list: ['S3 · Liste', 'S3 · List'], tool: ['S4 · Outil', 'S4 · Tool'], ref: ['S5 · Référence', 'S5 · Reference'] };

@@ -947,7 +947,7 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
   .pkb-ovc.s4-4 { grid-column: span 4; }
 }
 
-/* ── MOCKUPS of the Analysis section (?ana=a / ?ana=b, js/beta-ana-gallery.js): a gallery of tools and infographics.
+/* ── Analyses & outils › Vue d'ensemble (js/beta-ana-gallery.js, owner 6 Dec. 2026, mockup A): a gallery of tools and infographics.
    Each tile spans four rows of its group's grid and shares them (subgrid): in a row, the previews, names, questions and
    « Open » start at the same y. Every group has the same columns, so the tiles have one width on the whole page. ── */
 .pkg { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -958,12 +958,12 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
   padding: 12px 14px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); color: var(--text); text-decoration: none; transition: border-color .15s; }
 .pkg-tile:hover, .pkg-tile:focus-visible { border-color: var(--accent); outline: none; }
 .pkg-tile > * { min-width: 0; }
-.pkg-pv { position: relative; display: flex; flex-direction: column; height: 92px; border-radius: 7px; background: var(--bg3); overflow: hidden; }
+.pkg-pv { position: relative; display: flex; flex-direction: column; height: 104px; border-radius: 7px; background: var(--bg3); overflow: hidden; }
 .pkg-pv:empty { background: linear-gradient(90deg, var(--bg3), var(--bg4), var(--bg3)); background-size: 200% 100%; animation: pkg-sk 1.4s ease-in-out infinite; }
 .pkg-pv.pkg-pv-empty { animation: none; background: var(--bg3); }
 @keyframes pkg-sk { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 .pkg-pv > svg { display: block; flex: 1 1 auto; width: 100%; min-height: 0; }
-.pkg-pv > svg.pkg-sq { width: auto; height: 100%; margin: 0 auto; flex: 0 0 auto; }
+.pkg-pv > svg.pkg-sq { flex: 1 1 auto; min-height: 0; width: 100%; padding: 0 0 3px; }
 .pkg-dot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; }
 .pkg-play { position: absolute; top: 6px; left: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--bg); }
 .pkg-leg { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 2px 10px; padding: 5px 8px 0; font-size: 10px; line-height: 1.1; color: var(--text3); }

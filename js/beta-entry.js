@@ -88,11 +88,5 @@
       line: T('Source : RTE éCO2mix · production française par filière et consommation, au quart d’heure', 'Source: RTE éCO2mix · French generation by source and demand, by quarter-hour') }]
   });
 
-  // ═══ Analyse ═══
-  // (?ana=a or ?ana=b) the mockups draw this page as a gallery themselves: js/beta-ana-gallery.js
-  if (!PKBeta.ana) page({ page: 'pkb-ana', boxes: { sk: async b => { b.classList.add('pkb-sk'); if (window.PKDrivers && PKDrivers.mini) await PKDrivers.mini(b); } },
-    // the week's moves the pages explain: spot, Cal+1, gas, carbon, each against a week earlier
-    charts: [{ title: T('Fondamentaux → échéances · dernière semaine', 'Fundamentals → maturities · latest week'), src: 'PowerKlock', box: 'sk',
-      line: T('Calcul PowerKlock (RTE, ENTSO-E, données de marché) · part de chaque fondamental dans le mouvement de la semaine', 'PowerKlock calculation (RTE, ENTSO-E, market data) · each fundamental’s share in the week’s move') }]
-  });
+  // Analyses & outils: its entry page is a gallery of its pages, drawn by js/beta-ana-gallery.js (owner, 6 Dec. 2026)
 })();
