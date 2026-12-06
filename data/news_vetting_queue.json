@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T05:40:58+00:00",
+ "updated": "2026-12-06T05:55:48+00:00",
  "outlets": [
   {
    "outlet": "FOREX.com",
@@ -10,18 +10,6 @@
   {
    "outlet": "Jordan News",
    "site": "jordannews.jo",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Le Journal de Mayotte",
-   "site": "lejournaldemayotte.yt",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-06"
   },
