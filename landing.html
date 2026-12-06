@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e13">
-<title>PowerKlock · le marché de l'électricité au même endroit</title>
+<title>PowerKlock · tout le marché de l'électricité, réuni ici</title>
 <meta name="description" content="Prix day-ahead et forward en Europe, ce qui les fait bouger et ce que valent vos actifs renouvelables : PPA, M0 estimée, BESS, veille de marché. Données publiques recoupées, accès gratuit sur validation.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PowerKlock">
-<meta property="og:title" content="PowerKlock · le marché de l'électricité au même endroit">
+<meta property="og:title" content="PowerKlock · tout le marché de l'électricité, réuni ici">
 <meta property="og:description" content="Prix day-ahead et forward en Europe, fondamentaux, PPA, M0 estimée, BESS et veille de marché. Accès gratuit sur validation.">
 <meta property="og:image" content="https://powerklock.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,6 +20,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script>try { if (!/[?&]vert\b/.test(location.search)) document.documentElement.classList.add('y'); } catch (e) {}</script>
+<style>
+/* The beta's yellow (owner 6 Dec. 2026: "I like it"; landing.html?vert shows the former mint): the logo's yellow is the accent as in the
+   beta (css/beta.css); mint keeps its meaning of a falling price; the "now" marker turns light grey. */
+html.y { --accent: #fffd82; --accent-dim: rgba(255,253,130,.12); --now: #b8c9d9; --solar: #f5a524; }
+html.y .glow { background: radial-gradient(60% 50% at 78% 8%, rgba(255,253,130,.08), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(139,147,255,.07), transparent 70%); }
+html.y .btn:hover { box-shadow: 0 0 0 6px rgba(255,253,130,.14), 0 10px 30px -8px rgba(255,253,130,.45); }
+html.y .dot { box-shadow: 0 0 0 0 rgba(255,253,130,.6); animation-name: pingy; }
+@keyframes pingy { 70% { box-shadow: 0 0 0 10px rgba(255,253,130,0); } 100% { box-shadow: 0 0 0 0 rgba(255,253,130,0); } }
+html.y .cell::before { background: radial-gradient(320px circle at var(--px) var(--py), rgba(255,253,130,.10), transparent 65%); }
+</style>
 <style>
 /* Layout: one pinned stage. The 96 quarter-hours of the French day-ahead curve stay on screen and change shape as the page
    scrolls (curve, Europe map, negative-hours calendar, M0, dashboard tiles): caption left, living chart right; on phones the
@@ -433,7 +444,7 @@ html.pk-nodata .scrolly, html.pk-nodata .ticker { display: none; }
 <div class="grain" aria-hidden="true"></div>
 
 <header class="top" id="top"><div class="wrap">
-  <a class="logo" href="#story" aria-label="PowerKlock"><img src="assets/logo-header.png" alt="PowerKlock" translate="no"></a>
+  <a class="logo" href="#story" aria-label="PowerKlock"><img src="assets/logo-header.png" alt="PowerKlock" translate="no" id="ld-logo"></a>
   <span class="beta" data-i="beta">bêta</span>
   <span class="sp"></span>
   <div class="lang" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>

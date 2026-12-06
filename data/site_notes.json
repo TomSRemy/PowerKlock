@@ -1,5 +1,5 @@
 {
- "open": 5,
+ "open": 1,
  "notes": [
   {
    "id": 243,
@@ -18,86 +18,6 @@
     "pk-zone": "Europe"
    },
    "body": "pas utile.Peut ête suivre un sujet e particulier ? voir si on peut faire un truc en plus des mots clés qui aurait du sens",
-   "reply": null,
-   "done_at": null
-  },
-  {
-   "id": 244,
-   "status": "open",
-   "created_at": "2026-12-05T23:17+00:00",
-   "author": "Tom",
-   "route": "markets/spot/imbalance",
-   "page": "Marchés › Électricité spot › Déséquilibre",
-   "tab": "Quotidien",
-   "target_id": "imb-intraday",
-   "target_label": "Imbalance price vs day-ahead · Belgium · sam. 05 déc. 2026 (graphique)",
-   "settings": {
-    "beta": "on",
-    "_page": "imbalance",
-    "_path": "#hs-body-imbalance-0 > div:nth-of-type(2)",
-    "pk-zone": "Europe",
-    "imb-zone": "Belgique (Elia)"
-   },
-   "body": "leprix des écarts est pas un prux.Il y en a deux PRE+ et PRE-",
-   "reply": null,
-   "done_at": null
-  },
-  {
-   "id": 245,
-   "status": "open",
-   "created_at": "2026-12-05T23:18+00:00",
-   "author": "Tom",
-   "route": "intel/analysis",
-   "page": "Outils › Analyse de marché",
-   "tab": null,
-   "target_id": null,
-   "target_label": null,
-   "settings": {
-    "beta": "on",
-    "_page": "analysis",
-    "ma-zone": "France",
-    "pk-zone": "Europe"
-   },
-   "body": "je peux pas revenir en arrière et choisir un date ?",
-   "reply": null,
-   "done_at": null
-  },
-  {
-   "id": 246,
-   "status": "open",
-   "created_at": "2026-12-05T23:33+00:00",
-   "author": "Tom",
-   "route": "status",
-   "page": "status",
-   "tab": "Sources",
-   "target_id": "status-sources",
-   "target_label": "Jeu de données (tableau)",
-   "settings": {
-    "beta": "on",
-    "_page": "status",
-    "_path": "#hs-body-status-0 > div:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(1)",
-    "pk-zone": "Europe"
-   },
-   "body": "dernière colonne partiellement caché",
-   "reply": null,
-   "done_at": null
-  },
-  {
-   "id": 247,
-   "status": "open",
-   "created_at": "2026-12-05T23:34+00:00",
-   "author": "Tom",
-   "route": "status",
-   "page": "status",
-   "tab": "Sources",
-   "target_id": null,
-   "target_label": null,
-   "settings": {
-    "beta": "on",
-    "_page": "status",
-    "pk-zone": "Europe"
-   },
-   "body": "logo powerklock à passer en jaune ?",
    "reply": null,
    "done_at": null
   },
@@ -1290,25 +1210,6 @@
    "done_at": "2026-10-31T22:34+00:00"
   },
   {
-   "id": 115,
-   "status": "wontfix",
-   "created_at": "2026-10-28T22:24+00:00",
-   "author": "Tom",
-   "route": "markets/spot/negative",
-   "page": "Marchés › Électricité spot › Prix négatifs",
-   "tab": null,
-   "target_id": "neg-drill-canvas",
-   "target_label": "Heures négatives par mois (graphique)",
-   "settings": {
-    "_page": "prices",
-    "_path": "#neg-drill-chart-FR > div:nth-of-type(1)",
-    "pk-zone": "France"
-   },
-   "body": "pasimpacter par le filtre en ahut.Pas normal",
-   "reply": "Doublon de la note 57 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 57.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 57,
    "status": "done",
    "created_at": "2026-10-28T22:24+00:00",
@@ -1328,23 +1229,22 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 58,
-   "status": "done",
-   "created_at": "2026-10-28T22:26+00:00",
+   "id": 115,
+   "status": "wontfix",
+   "created_at": "2026-10-28T22:24+00:00",
    "author": "Tom",
-   "route": "markets/spot",
-   "page": "Marchés › Électricité spot › Day-ahead",
-   "tab": "Quotidien",
-   "target_id": "prices-table",
-   "target_label": "CODE ↕ (tableau)",
+   "route": "markets/spot/negative",
+   "page": "Marchés › Électricité spot › Prix négatifs",
+   "tab": null,
+   "target_id": "neg-drill-canvas",
+   "target_label": "Heures négatives par mois (graphique)",
    "settings": {
     "_page": "prices",
-    "_path": "#prices-table",
-    "pk-zone": "France",
-    "spt-zone": "France"
+    "_path": "#neg-drill-chart-FR > div:nth-of-type(1)",
+    "pk-zone": "France"
    },
-   "body": "plus de graphs...régler vite",
-   "reply": "Vérifié le 31 octobre : les graphiques sont revenus (ouvrir une zone du tableau affiche son profil quart d’heure par quart d’heure ; courbes multi-zones et tendance spot en dessous). Corrigé entre-temps par une autre mise à jour.",
+   "body": "pasimpacter par le filtre en ahut.Pas normal",
+   "reply": "Doublon de la note 57 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 57.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -1365,6 +1265,26 @@
    },
    "body": "plus de graphs...régler vite",
    "reply": "Doublon de la note 58 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 58.",
+   "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 58,
+   "status": "done",
+   "created_at": "2026-10-28T22:26+00:00",
+   "author": "Tom",
+   "route": "markets/spot",
+   "page": "Marchés › Électricité spot › Day-ahead",
+   "tab": "Quotidien",
+   "target_id": "prices-table",
+   "target_label": "CODE ↕ (tableau)",
+   "settings": {
+    "_page": "prices",
+    "_path": "#prices-table",
+    "pk-zone": "France",
+    "spt-zone": "France"
+   },
+   "body": "plus de graphs...régler vite",
+   "reply": "Vérifié le 31 octobre : les graphiques sont revenus (ouvrir une zone du tableau affiche son profil quart d’heure par quart d’heure ; courbes multi-zones et tendance spot en dessous). Corrigé entre-temps par une autre mise à jour.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -1408,25 +1328,6 @@
    "done_at": "2026-11-01T08:36+00:00"
   },
   {
-   "id": 118,
-   "status": "wontfix",
-   "created_at": "2026-10-28T22:27+00:00",
-   "author": "Tom",
-   "route": "markets/spot/overview",
-   "page": "Marchés › Électricité spot › Vue d'ensemble",
-   "tab": "FR · DE_LU · ES",
-   "target_id": "pr-home-heatmap",
-   "target_label": "Carte thermique heure × jour (bloc)",
-   "settings": {
-    "_page": "prices",
-    "_path": "#page-prices > div:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(2) > div:nth-of-type(2)",
-    "pk-zone": "France"
-   },
-   "body": "on la retrouve pas dans historique celle la si ? ou alors elle ets juste plus belle ici",
-   "reply": "Doublon de la note 60 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 60.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 60,
    "status": "done",
    "created_at": "2026-10-28T22:27+00:00",
@@ -1446,23 +1347,22 @@
    "done_at": "2026-11-01T08:36+00:00"
   },
   {
-   "id": 119,
+   "id": 118,
    "status": "wontfix",
-   "created_at": "2026-10-28T22:29+00:00",
+   "created_at": "2026-10-28T22:27+00:00",
    "author": "Tom",
-   "route": "markets/spot/imbalance",
-   "page": "Marchés › Électricité spot › Déséquilibre",
-   "tab": "Quotidien",
-   "target_id": "imb-fr-act",
-   "target_label": "France · prix d'activation mFRR vs day-ahead (graphique)",
+   "route": "markets/spot/overview",
+   "page": "Marchés › Électricité spot › Vue d'ensemble",
+   "tab": "FR · DE_LU · ES",
+   "target_id": "pr-home-heatmap",
+   "target_label": "Carte thermique heure × jour (bloc)",
    "settings": {
-    "_page": "imbalance",
-    "_path": "#hs-body-imbalance-fr > div:nth-of-type(1)",
-    "pk-zone": "France",
-    "imb-zone": "France (RTE) — pas encore intégré"
+    "_page": "prices",
+    "_path": "#page-prices > div:nth-of-type(1) > div:nth-of-type(11) > div:nth-of-type(2) > div:nth-of-type(2)",
+    "pk-zone": "France"
    },
-   "body": "pas besoin de le mettredes fois. Il est déjà dans écarts qui devrait s'appeler MFRRje pense",
-   "reply": "Doublon de la note 61 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 61.",
+   "body": "on la retrouve pas dans historique celle la si ? ou alors elle ets juste plus belle ici",
+   "reply": "Doublon de la note 60 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 60.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -1484,6 +1384,26 @@
    "body": "pas besoin de le mettredes fois. Il est déjà dans écarts qui devrait s'appeler MFRRje pense",
    "reply": "Fait : le graphique mFRR n’était rangé dans aucun onglet, il s’affichait donc partout ; il est maintenant dans le second onglet, renommé « mFRR » (avec le tableau des plus grands écarts).",
    "done_at": "2026-11-01T07:53+00:00"
+  },
+  {
+   "id": 119,
+   "status": "wontfix",
+   "created_at": "2026-10-28T22:29+00:00",
+   "author": "Tom",
+   "route": "markets/spot/imbalance",
+   "page": "Marchés › Électricité spot › Déséquilibre",
+   "tab": "Quotidien",
+   "target_id": "imb-fr-act",
+   "target_label": "France · prix d'activation mFRR vs day-ahead (graphique)",
+   "settings": {
+    "_page": "imbalance",
+    "_path": "#hs-body-imbalance-fr > div:nth-of-type(1)",
+    "pk-zone": "France",
+    "imb-zone": "France (RTE) — pas encore intégré"
+   },
+   "body": "pas besoin de le mettredes fois. Il est déjà dans écarts qui devrait s'appeler MFRRje pense",
+   "reply": "Doublon de la note 61 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 61.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 62,
@@ -1528,25 +1448,6 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 63,
-   "status": "done",
-   "created_at": "2026-10-28T22:29+00:00",
-   "author": "Tom",
-   "route": "markets/forwards",
-   "page": "Marchés › Électricité forwards",
-   "tab": "Comparaison",
-   "target_id": "hs-prfwd-compare",
-   "target_label": "Comparaison par pays Un produit, les 4 zones sur le même graphique (graphique)",
-   "settings": {
-    "_page": "prices",
-    "_path": "#hs-prfwd-compare",
-    "pk-zone": "France"
-   },
-   "body": "vide ?",
-   "reply": "Vérifié le 31 octobre : l’onglet Comparaison affiche bien les 4 zones (France, UK, Allemagne, Pays-Bas) sur le produit choisi. Il était vide le 28, corrigé depuis.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 121,
    "status": "wontfix",
    "created_at": "2026-10-28T22:29+00:00",
@@ -1566,22 +1467,22 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 122,
-   "status": "wontfix",
-   "created_at": "2026-10-28T22:30+00:00",
+   "id": 63,
+   "status": "done",
+   "created_at": "2026-10-28T22:29+00:00",
    "author": "Tom",
-   "route": "markets/fuels/forwards",
-   "page": "Marchés › Gaz, carbone, pétrole › Courbes forward",
-   "tab": "Cotations",
-   "target_id": "hs-euafwd-1",
-   "target_label": "TTF & EUA — cotation J-1 (tableau)",
+   "route": "markets/forwards",
+   "page": "Marchés › Électricité forwards",
+   "tab": "Comparaison",
+   "target_id": "hs-prfwd-compare",
+   "target_label": "Comparaison par pays Un produit, les 4 zones sur le même graphique (graphique)",
    "settings": {
-    "_page": "euafwd",
-    "_path": "#hs-euafwd-1",
+    "_page": "prices",
+    "_path": "#hs-prfwd-compare",
     "pk-zone": "France"
    },
-   "body": "pas de gaph ? Différence avec forward TTF ?",
-   "reply": "Doublon de la note 64 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 64.",
+   "body": "vide ?",
+   "reply": "Vérifié le 31 octobre : l’onglet Comparaison affiche bien les 4 zones (France, UK, Allemagne, Pays-Bas) sur le produit choisi. Il était vide le 28, corrigé depuis.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -1604,23 +1505,23 @@
    "done_at": "2026-11-01T07:28+00:00"
   },
   {
-   "id": 65,
-   "status": "done",
-   "created_at": "2026-10-28T22:31+00:00",
+   "id": 122,
+   "status": "wontfix",
+   "created_at": "2026-10-28T22:30+00:00",
    "author": "Tom",
-   "route": "markets/fuels/spreads",
-   "page": "Marchés › Gaz, carbone, pétrole › Spark & dark spreads",
-   "tab": "Quotidien",
-   "target_id": "hs-spark-0",
-   "target_label": "Spreads par zone · livraison 27 oct. 2026 (tableau)",
+   "route": "markets/fuels/forwards",
+   "page": "Marchés › Gaz, carbone, pétrole › Courbes forward",
+   "tab": "Cotations",
+   "target_id": "hs-euafwd-1",
+   "target_label": "TTF & EUA — cotation J-1 (tableau)",
    "settings": {
-    "_page": "spark",
-    "_path": "#hs-spark-0",
+    "_page": "euafwd",
+    "_path": "#hs-euafwd-1",
     "pk-zone": "France"
    },
-   "body": "pas de graphs ?",
-   "reply": "Fait : l’onglet Quotidien a maintenant un graphique, le clean spark spread et le clean dark spread base de chaque zone pour le jour de livraison, au-dessus du tableau.",
-   "done_at": "2026-11-01T07:53+00:00"
+   "body": "pas de gaph ? Différence avec forward TTF ?",
+   "reply": "Doublon de la note 64 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 64.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 123,
@@ -1640,6 +1541,25 @@
    "body": "pas de graphs ?",
    "reply": "Doublon de la note 65 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 65.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 65,
+   "status": "done",
+   "created_at": "2026-10-28T22:31+00:00",
+   "author": "Tom",
+   "route": "markets/fuels/spreads",
+   "page": "Marchés › Gaz, carbone, pétrole › Spark & dark spreads",
+   "tab": "Quotidien",
+   "target_id": "hs-spark-0",
+   "target_label": "Spreads par zone · livraison 27 oct. 2026 (tableau)",
+   "settings": {
+    "_page": "spark",
+    "_path": "#hs-spark-0",
+    "pk-zone": "France"
+   },
+   "body": "pas de graphs ?",
+   "reply": "Fait : l’onglet Quotidien a maintenant un graphique, le clean spark spread et le clean dark spread base de chaque zone pour le jour de livraison, au-dessus du tableau.",
+   "done_at": "2026-11-01T07:53+00:00"
   },
   {
    "id": 66,
@@ -1800,25 +1720,6 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 70,
-   "status": "done",
-   "created_at": "2026-10-28T22:34+00:00",
-   "author": "Tom",
-   "route": "system/generation/outages",
-   "page": "Système électrique › Production › Indisponibilités & REMIT",
-   "tab": "Indisponibilités",
-   "target_id": "hs-remit-u",
-   "target_label": "Planning des arrêts · réacteurs nucléaires (graphique)",
-   "settings": {
-    "_page": "remit",
-    "_path": "#hs-remit-u",
-    "pk-zone": "France"
-   },
-   "body": "vide ?",
-   "reply": "Vérifié le 31 octobre : le planning des arrêts est rempli (46 réacteurs, planifiés et fortuits, d’il y a 14 jours à 4 mois).",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 128,
    "status": "wontfix",
    "created_at": "2026-10-28T22:34+00:00",
@@ -1838,24 +1739,22 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 129,
-   "status": "wontfix",
-   "created_at": "2026-10-28T22:35+00:00",
+   "id": 70,
+   "status": "done",
+   "created_at": "2026-10-28T22:34+00:00",
    "author": "Tom",
-   "route": "system/generation/nuclear",
-   "page": "Système électrique › Production › Nucléaire",
+   "route": "system/generation/outages",
+   "page": "Système électrique › Production › Indisponibilités & REMIT",
    "tab": "Indisponibilités",
-   "target_id": "hs-nuclear-1",
-   "target_label": "Indisponibilités par unité (bloc)",
+   "target_id": "hs-remit-u",
+   "target_label": "Planning des arrêts · réacteurs nucléaires (graphique)",
    "settings": {
-    "_page": "nuclear",
-    "_path": "#hs-nuclear-1",
-    "nuc-to": "",
-    "pk-zone": "France",
-    "nuc-from": ""
+    "_page": "remit",
+    "_path": "#hs-remit-u",
+    "pk-zone": "France"
    },
-   "body": "pk mettre ça si on met l'info ailleurs",
-   "reply": "Doublon de la note 71 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 71.",
+   "body": "vide ?",
+   "reply": "Vérifié le 31 octobre : le planning des arrêts est rempli (46 réacteurs, planifiés et fortuits, d’il y a 14 jours à 4 mois).",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -1878,6 +1777,27 @@
    "body": "pk mettre ça si on met l'info ailleurs",
    "reply": "Fait : la liste réacteur par réacteur n’est plus sur la page Nucléaire ; tout est sur Indisponibilités & REMIT (la page Nucléaire garde la disponibilité et la production, avec un lien).",
    "done_at": "2026-11-01T07:28+00:00"
+  },
+  {
+   "id": 129,
+   "status": "wontfix",
+   "created_at": "2026-10-28T22:35+00:00",
+   "author": "Tom",
+   "route": "system/generation/nuclear",
+   "page": "Système électrique › Production › Nucléaire",
+   "tab": "Indisponibilités",
+   "target_id": "hs-nuclear-1",
+   "target_label": "Indisponibilités par unité (bloc)",
+   "settings": {
+    "_page": "nuclear",
+    "_path": "#hs-nuclear-1",
+    "nuc-to": "",
+    "pk-zone": "France",
+    "nuc-from": ""
+   },
+   "body": "pk mettre ça si on met l'info ailleurs",
+   "reply": "Doublon de la note 71 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 71.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 72,
@@ -1918,27 +1838,6 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 131,
-   "status": "wontfix",
-   "created_at": "2026-10-28T22:37+00:00",
-   "author": "Tom",
-   "route": "system/carbon",
-   "page": "Système électrique › Intensité carbone",
-   "tab": null,
-   "target_id": "carb-chart-0",
-   "target_label": "Zone (graphique)",
-   "settings": {
-    "_page": "carbonintensity",
-    "_path": "#carb-board-section > div:nth-of-type(2) > table:nth-of-type(1)",
-    "pk-zone": "France",
-    "carb-date-to": "",
-    "carb-date-from": ""
-   },
-   "body": "graph plat et illisible",
-   "reply": "Doublon de la note 73 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 73.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 73,
    "status": "done",
    "created_at": "2026-10-28T22:37+00:00",
@@ -1960,21 +1859,24 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 74,
-   "status": "done",
-   "created_at": "2026-10-31T21:26+00:00",
+   "id": 131,
+   "status": "wontfix",
+   "created_at": "2026-10-28T22:37+00:00",
    "author": "Tom",
-   "route": "status",
-   "page": "status",
-   "tab": "Sources",
-   "target_id": null,
-   "target_label": null,
+   "route": "system/carbon",
+   "page": "Système électrique › Intensité carbone",
+   "tab": null,
+   "target_id": "carb-chart-0",
+   "target_label": "Zone (graphique)",
    "settings": {
-    "_page": "status",
-    "pk-zone": "France"
+    "_page": "carbonintensity",
+    "_path": "#carb-board-section > div:nth-of-type(2) > table:nth-of-type(1)",
+    "pk-zone": "France",
+    "carb-date-to": "",
+    "carb-date-from": ""
    },
-   "body": "logo PowerKlock quand j'appuies dessus j'arrive sur lapage de garde.",
-   "reply": "Fait : un clic sur le logo PowerKlock ramène à Aujourd’hui.",
+   "body": "graph plat et illisible",
+   "reply": "Doublon de la note 73 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 73.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -1996,9 +1898,9 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 133,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:27+00:00",
+   "id": 74,
+   "status": "done",
+   "created_at": "2026-10-31T21:26+00:00",
    "author": "Tom",
    "route": "status",
    "page": "status",
@@ -2009,8 +1911,8 @@
     "_page": "status",
     "pk-zone": "France"
    },
-   "body": "quand on lance le site, la vue est un peu bizarre. Tous les menus sont ovuert. C'est pas terrible. Signe ça",
-   "reply": "Doublon de la note 75 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 75.",
+   "body": "logo PowerKlock quand j'appuies dessus j'arrive sur lapage de garde.",
+   "reply": "Fait : un clic sur le logo PowerKlock ramène à Aujourd’hui.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -2032,23 +1934,21 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 76,
-   "status": "done",
-   "created_at": "2026-10-31T21:30+00:00",
+   "id": 133,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:27+00:00",
    "author": "Tom",
-   "route": "today",
-   "page": "Aujourd'hui",
-   "tab": "Expert · ⓘ Expliquer · Tout",
-   "target_id": "mrn-fload",
-   "target_label": "Consommation France vs normale (graphique)",
+   "route": "status",
+   "page": "status",
+   "tab": "Sources",
+   "target_id": null,
+   "target_label": null,
    "settings": {
-    "_page": "morning",
-    "_path": "#hs-body-morning-fund > div:nth-of-type(2) > div:nth-of-type(2)",
-    "pk-zone": "France",
-    "mrn-creg-per": "Année 2026 (à fin août)"
+    "_page": "status",
+    "pk-zone": "France"
    },
-   "body": "il y a de l'anglais",
-   "reply": "Fait : légendes en français (« Consommation journalière », « Consommation, moyenne 7 jours », « Observé »). L’alerte « données incomplètes » venait d’une fausse alerte du contrôle du solaire, corrigée le 31 octobre.",
+   "body": "quand on lance le site, la vue est un peu bizarre. Tous les menus sont ovuert. C'est pas terrible. Signe ça",
+   "reply": "Doublon de la note 75 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 75.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -2069,6 +1969,26 @@
    },
    "body": "il y a de l'anglais",
    "reply": "Doublon de la note 76 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 76.",
+   "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 76,
+   "status": "done",
+   "created_at": "2026-10-31T21:30+00:00",
+   "author": "Tom",
+   "route": "today",
+   "page": "Aujourd'hui",
+   "tab": "Expert · ⓘ Expliquer · Tout",
+   "target_id": "mrn-fload",
+   "target_label": "Consommation France vs normale (graphique)",
+   "settings": {
+    "_page": "morning",
+    "_path": "#hs-body-morning-fund > div:nth-of-type(2) > div:nth-of-type(2)",
+    "pk-zone": "France",
+    "mrn-creg-per": "Année 2026 (à fin août)"
+   },
+   "body": "il y a de l'anglais",
+   "reply": "Fait : légendes en français (« Consommation journalière », « Consommation, moyenne 7 jours », « Observé »). L’alerte « données incomplètes » venait d’une fausse alerte du contrôle du solaire, corrigée le 31 octobre.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -2112,26 +2032,6 @@
    "done_at": "2026-11-01T07:28+00:00"
   },
   {
-   "id": 136,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:31+00:00",
-   "author": "Tom",
-   "route": "today",
-   "page": "Aujourd'hui",
-   "tab": "Expert · ⓘ Expliquer · Tout",
-   "target_id": "hs-morning-fund",
-   "target_label": "Température prévue vs normale (graphique)",
-   "settings": {
-    "_page": "morning",
-    "_path": "#hs-morning-fund",
-    "pk-zone": "France",
-    "mrn-creg-per": "Année 2026 (à fin août)"
-   },
-   "body": "pas d'explication dans cette section sur ce que montre les graphs quand on appuie sur expiquer. Je mettrait bien expliquer en visible tout le temps (juste à gauche de refresh)",
-   "reply": "Doublon de la note 78 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 78.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 78,
    "status": "done",
    "created_at": "2026-10-31T21:31+00:00",
@@ -2150,6 +2050,26 @@
    "body": "pas d'explication dans cette section sur ce que montre les graphs quand on appuie sur expiquer. Je mettrait bien expliquer en visible tout le temps (juste à gauche de refresh)",
    "reply": "Fait : le bouton « Expliquer » est maintenant toujours visible dans la barre du haut, juste à gauche de Refresh. Activé, il affiche aussi sous chaque graphique de la vue Expert (Fondamentaux compris) une ligne qui dit ce que montre le graphique et comment le lire, en plus des lignes sous les tuiles.",
    "done_at": "2026-11-01T07:53+00:00"
+  },
+  {
+   "id": 136,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:31+00:00",
+   "author": "Tom",
+   "route": "today",
+   "page": "Aujourd'hui",
+   "tab": "Expert · ⓘ Expliquer · Tout",
+   "target_id": "hs-morning-fund",
+   "target_label": "Température prévue vs normale (graphique)",
+   "settings": {
+    "_page": "morning",
+    "_path": "#hs-morning-fund",
+    "pk-zone": "France",
+    "mrn-creg-per": "Année 2026 (à fin août)"
+   },
+   "body": "pas d'explication dans cette section sur ce que montre les graphs quand on appuie sur expiquer. Je mettrait bien expliquer en visible tout le temps (juste à gauche de refresh)",
+   "reply": "Doublon de la note 78 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 78.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 137,
@@ -2192,26 +2112,6 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 80,
-   "status": "done",
-   "created_at": "2026-10-31T21:33+00:00",
-   "author": "Tom",
-   "route": "today",
-   "page": "Aujourd'hui",
-   "tab": "Expert · ⓘ Expliquer · Tout",
-   "target_id": null,
-   "target_label": "Année de production (tableau)",
-   "settings": {
-    "_page": "morning",
-    "_path": "#mrn-got > table:nth-of-type(1)",
-    "pk-zone": "France",
-    "mrn-creg-per": "Année 2026 (à fin août)"
-   },
-   "body": "le titre sur 2 ligne not ok",
-   "reply": "Fait : les en-têtes du tableau tiennent sur une ligne (« vs enchère préc. (2026-06) » raccourci en « vs préc. », la date au survol) ; sur téléphone ils reviennent à la ligne pour rester lisibles.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 138,
    "status": "wontfix",
    "created_at": "2026-10-31T21:33+00:00",
@@ -2232,23 +2132,23 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 139,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:34+00:00",
+   "id": 80,
+   "status": "done",
+   "created_at": "2026-10-31T21:33+00:00",
    "author": "Tom",
    "route": "today",
    "page": "Aujourd'hui",
    "tab": "Expert · ⓘ Expliquer · Tout",
-   "target_id": "hs-morning-4",
-   "target_label": "Production France en ce moment (graphique)",
+   "target_id": null,
+   "target_label": "Année de production (tableau)",
    "settings": {
     "_page": "morning",
-    "_path": "#hs-morning-4",
+    "_path": "#mrn-got > table:nth-of-type(1)",
     "pk-zone": "France",
     "mrn-creg-per": "Année 2026 (à fin août)"
    },
-   "body": "toutes les tuiles je veux un petit encart en haut a droite qui donne l'évolution. ET le titre qui s'aligne a la couleur de cette hausse. JE VEUX CA DANS TOUTE LES TUILES AVEC N GRAPH COMME CA.Un seul desgin",
-   "reply": "Doublon de la note 81 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 81.",
+   "body": "le titre sur 2 ligne not ok",
+   "reply": "Fait : les en-têtes du tableau tiennent sur une ligne (« vs enchère préc. (2026-06) » raccourci en « vs préc. », la date au survol) ; sur téléphone ils reviennent à la ligne pour rester lisibles.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -2272,24 +2172,24 @@
    "done_at": "2026-11-02T21:24+00:00"
   },
   {
-   "id": 82,
-   "status": "done",
-   "created_at": "2026-10-31T21:35+00:00",
+   "id": 139,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:34+00:00",
    "author": "Tom",
    "route": "today",
    "page": "Aujourd'hui",
    "tab": "Expert · ⓘ Expliquer · Tout",
-   "target_id": "mrn-sysm",
-   "target_label": "Production France par mois (graphique)",
+   "target_id": "hs-morning-4",
+   "target_label": "Production France en ce moment (graphique)",
    "settings": {
     "_page": "morning",
-    "_path": "#hs-body-morning-4 > div:nth-of-type(2) > div:nth-of-type(2)",
+    "_path": "#hs-morning-4",
     "pk-zone": "France",
     "mrn-creg-per": "Année 2026 (à fin août)"
    },
-   "body": "pas de filtre sur le temps ici ? pas top ça",
-   "reply": "Fait : « Production France par mois » montre maintenant tout l’historique depuis 2015, avec les boutons de période (3M à 5Y, Tout) en haut à droite ; il s’ouvre sur 3 ans.",
-   "done_at": "2026-11-01T07:53+00:00"
+   "body": "toutes les tuiles je veux un petit encart en haut a droite qui donne l'évolution. ET le titre qui s'aligne a la couleur de cette hausse. JE VEUX CA DANS TOUTE LES TUILES AVEC N GRAPH COMME CA.Un seul desgin",
+   "reply": "Doublon de la note 81 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 81.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 140,
@@ -2310,6 +2210,26 @@
    "body": "pas de filtre sur le temps ici ? pas top ça",
    "reply": "Doublon de la note 82 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 82.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 82,
+   "status": "done",
+   "created_at": "2026-10-31T21:35+00:00",
+   "author": "Tom",
+   "route": "today",
+   "page": "Aujourd'hui",
+   "tab": "Expert · ⓘ Expliquer · Tout",
+   "target_id": "mrn-sysm",
+   "target_label": "Production France par mois (graphique)",
+   "settings": {
+    "_page": "morning",
+    "_path": "#hs-body-morning-4 > div:nth-of-type(2) > div:nth-of-type(2)",
+    "pk-zone": "France",
+    "mrn-creg-per": "Année 2026 (à fin août)"
+   },
+   "body": "pas de filtre sur le temps ici ? pas top ça",
+   "reply": "Fait : « Production France par mois » montre maintenant tout l’historique depuis 2015, avec les boutons de période (3M à 5Y, Tout) en haut à droite ; il s’ouvre sur 3 ans.",
+   "done_at": "2026-11-01T07:53+00:00"
   },
   {
    "id": 83,
@@ -2392,26 +2312,6 @@
    "done_at": "2026-11-01T07:53+00:00"
   },
   {
-   "id": 143,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:37+00:00",
-   "author": "Tom",
-   "route": "today",
-   "page": "Aujourd'hui",
-   "tab": "Expert · ⓘ Expliquer · Tout",
-   "target_id": "mu-day-b0m1jx",
-   "target_label": "élément sans titre (graphique)",
-   "settings": {
-    "_page": "morning",
-    "_path": "#mrn2 > div:nth-of-type(2) > section:nth-of-type(3)",
-    "pk-zone": "France",
-    "mrn-creg-per": "Année 2026 (à fin août)"
-   },
-   "body": "Quand on est en mode pévision, même design que France · éolien, solaire et consommation",
-   "reply": "Doublon de la note 85 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 85.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 85,
    "status": "done",
    "created_at": "2026-10-31T21:37+00:00",
@@ -2430,6 +2330,26 @@
    "body": "Quand on est en mode pévision, même design que France · éolien, solaire et consommation",
    "reply": "Fait : quand le prix de demain n’est pas encore publié et que la carte montre la prévision PowerKlock, elle prend le même habillage que « France · éolien, solaire et consommation » : fond hachuré avec l’étiquette PRÉVISION · PowerKlock, courbe en pointillés bleus. Les plages moins cher / plus cher restent indiquées.",
    "done_at": "2026-11-01T08:36+00:00"
+  },
+  {
+   "id": 143,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:37+00:00",
+   "author": "Tom",
+   "route": "today",
+   "page": "Aujourd'hui",
+   "tab": "Expert · ⓘ Expliquer · Tout",
+   "target_id": "mu-day-b0m1jx",
+   "target_label": "élément sans titre (graphique)",
+   "settings": {
+    "_page": "morning",
+    "_path": "#mrn2 > div:nth-of-type(2) > section:nth-of-type(3)",
+    "pk-zone": "France",
+    "mrn-creg-per": "Année 2026 (à fin août)"
+   },
+   "body": "Quand on est en mode pévision, même design que France · éolien, solaire et consommation",
+   "reply": "Doublon de la note 85 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 85.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 144,
@@ -2470,6 +2390,24 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
+   "id": 145,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:41+00:00",
+   "author": "Tom",
+   "route": "markets/bess",
+   "page": "Marchés › Batteries (BESS)",
+   "tab": "Indice · Tout",
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "_page": "bess",
+    "pk-zone": "France"
+   },
+   "body": "je mettrais cette section dans TOOL",
+   "reply": "Doublon de la note 87 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 87.",
+   "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
    "id": 87,
    "status": "done",
    "created_at": "2026-10-31T21:41+00:00",
@@ -2488,21 +2426,22 @@
    "done_at": "2026-11-01T07:28+00:00"
   },
   {
-   "id": 145,
+   "id": 146,
    "status": "wontfix",
-   "created_at": "2026-10-31T21:41+00:00",
+   "created_at": "2026-10-31T21:42+00:00",
    "author": "Tom",
-   "route": "markets/bess",
-   "page": "Marchés › Batteries (BESS)",
-   "tab": "Indice · Tout",
+   "route": "markets/spot/spread",
+   "page": "Marchés › Électricité spot › Spreads",
+   "tab": "Intraday spread",
    "target_id": null,
    "target_label": null,
    "settings": {
-    "_page": "bess",
-    "pk-zone": "France"
+    "_page": "prices",
+    "pk-zone": "France",
+    "hz-spread": "France"
    },
-   "body": "je mettrais cette section dans TOOL",
-   "reply": "Doublon de la note 87 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 87.",
+   "body": "ici je mettrais TB1, TB2, TB3, TB4. ET réorégnaise pour respecter le schéma du site. (la base étant DAy-Ahead)",
+   "reply": "Doublon de la note 88 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 88.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -2525,22 +2464,24 @@
    "done_at": "2026-11-01T07:53+00:00"
   },
   {
-   "id": 146,
+   "id": 147,
    "status": "wontfix",
-   "created_at": "2026-10-31T21:42+00:00",
+   "created_at": "2026-10-31T21:43+00:00",
    "author": "Tom",
-   "route": "markets/spot/spread",
-   "page": "Marchés › Électricité spot › Spreads",
-   "tab": "Intraday spread",
+   "route": "markets/forwards",
+   "page": "Marchés › Électricité forwards",
+   "tab": "Contrats calendaires",
    "target_id": null,
    "target_label": null,
    "settings": {
     "_page": "prices",
+    "cal-set": "Liquides (produits de bourse)",
     "pk-zone": "France",
-    "hz-spread": "France"
+    "cal-load": "Baseload",
+    "cal-country": "France"
    },
-   "body": "ici je mettrais TB1, TB2, TB3, TB4. ET réorégnaise pour respecter le schéma du site. (la base étant DAy-Ahead)",
-   "reply": "Doublon de la note 88 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 88.",
+   "body": "il faut réorganiser tout la section en se basant surle style DAy Ahead",
+   "reply": "Doublon de la note 89 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 89.",
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
@@ -2563,27 +2504,6 @@
    "body": "il faut réorganiser tout la section en se basant surle style DAy Ahead",
    "reply": "Réorganisé sur le modèle du Day-ahead : les filtres en haut, puis 4 chiffres clés (mois prochain, trimestre prochain, Cal+1, Cal+2, avec leur variation sur 7 jours, en rouge si hausse), puis le graphique des contrats à côté d’un tableau des mêmes contrats (dernier cours, variation sur le jour et sur la semaine), et le Cal+1 face à ses moteurs en dessous. Les filtres (marché, base/pointe, produits) agissent sur les chiffres, le graphique et le tableau.",
    "done_at": "2026-11-01T08:36+00:00"
-  },
-  {
-   "id": 147,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:43+00:00",
-   "author": "Tom",
-   "route": "markets/forwards",
-   "page": "Marchés › Électricité forwards",
-   "tab": "Contrats calendaires",
-   "target_id": null,
-   "target_label": null,
-   "settings": {
-    "_page": "prices",
-    "cal-set": "Liquides (produits de bourse)",
-    "pk-zone": "France",
-    "cal-load": "Baseload",
-    "cal-country": "France"
-   },
-   "body": "il faut réorganiser tout la section en se basant surle style DAy Ahead",
-   "reply": "Doublon de la note 89 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 89.",
-   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 148,
@@ -2746,27 +2666,6 @@
    "done_at": "2026-11-01T07:28+00:00"
   },
   {
-   "id": 94,
-   "status": "done",
-   "created_at": "2026-10-31T21:46+00:00",
-   "author": "Tom",
-   "route": "markets/go",
-   "page": "Marchés › Garanties d'origine › Prix Europe",
-   "tab": "EU · Tout · Hydro/Éolien/Solaire",
-   "target_id": "go-hist-canvas",
-   "target_label": "Indications de prix hebdomadaires — prix mid (€/MWh) (graphique)",
-   "settings": {
-    "_page": "goprices",
-    "_path": "#hs-body-go-eu > div:nth-of-type(10)",
-    "pk-zone": "France",
-    "go-date-to": "",
-    "go-date-from": ""
-   },
-   "body": "quelle différence avec le premier graph ?",
-   "reply": "Réponse : le premier graphique suit un seul produit (celui choisi, ici AIB renouvelable), une courbe par année de production (Cal-24, Cal-25…). Celui-ci compare les produits entre eux (hydro, éolien, solaire…) sur l’année de production la plus proche. Rien changé.",
-   "done_at": "2026-11-01T07:53+00:00"
-  },
-  {
    "id": 152,
    "status": "wontfix",
    "created_at": "2026-10-31T21:46+00:00",
@@ -2786,6 +2685,27 @@
    "body": "quelle différence avec le premier graph ?",
    "reply": "Doublon de la note 94 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 94.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 94,
+   "status": "done",
+   "created_at": "2026-10-31T21:46+00:00",
+   "author": "Tom",
+   "route": "markets/go",
+   "page": "Marchés › Garanties d'origine › Prix Europe",
+   "tab": "EU · Tout · Hydro/Éolien/Solaire",
+   "target_id": "go-hist-canvas",
+   "target_label": "Indications de prix hebdomadaires — prix mid (€/MWh) (graphique)",
+   "settings": {
+    "_page": "goprices",
+    "_path": "#hs-body-go-eu > div:nth-of-type(10)",
+    "pk-zone": "France",
+    "go-date-to": "",
+    "go-date-from": ""
+   },
+   "body": "quelle différence avec le premier graph ?",
+   "reply": "Réponse : le premier graphique suit un seul produit (celui choisi, ici AIB renouvelable), une courbe par année de production (Cal-24, Cal-25…). Celui-ci compare les produits entre eux (hydro, éolien, solaire…) sur l’année de production la plus proche. Rien changé.",
+   "done_at": "2026-11-01T07:53+00:00"
   },
   {
    "id": 153,
@@ -2902,27 +2822,6 @@
    "done_at": "2026-11-01T07:28+00:00"
   },
   {
-   "id": 98,
-   "status": "done",
-   "created_at": "2026-10-31T21:49+00:00",
-   "author": "Tom",
-   "route": "system/generation/nuclear",
-   "page": "Système électrique › Production › Nucléaire",
-   "tab": "Disponibilité",
-   "target_id": "hs-nuclear-u",
-   "target_label": "Indisponibilités nucléaires françaises (graphique)",
-   "settings": {
-    "_page": "nuclear",
-    "_path": "#hs-nuclear-u",
-    "nuc-to": "",
-    "pk-zone": "France",
-    "nuc-from": ""
-   },
-   "body": "pas au bon endroit si ?",
-   "reply": "Fait : le graphique « Indisponibilités nucléaires françaises » et ses chiffres clés sont passés en tête de la page Indisponibilités & REMIT.",
-   "done_at": "2026-11-01T07:28+00:00"
-  },
-  {
    "id": 156,
    "status": "wontfix",
    "created_at": "2026-10-31T21:49+00:00",
@@ -2944,21 +2843,24 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 99,
+   "id": 98,
    "status": "done",
    "created_at": "2026-10-31T21:49+00:00",
    "author": "Tom",
-   "route": "system/generation/outages",
-   "page": "Système électrique › Production › Indisponibilités & REMIT",
-   "tab": "Indisponibilités",
-   "target_id": null,
-   "target_label": null,
+   "route": "system/generation/nuclear",
+   "page": "Système électrique › Production › Nucléaire",
+   "tab": "Disponibilité",
+   "target_id": "hs-nuclear-u",
+   "target_label": "Indisponibilités nucléaires françaises (graphique)",
    "settings": {
-    "_page": "remit",
-    "pk-zone": "France"
+    "_page": "nuclear",
+    "_path": "#hs-nuclear-u",
+    "nuc-to": "",
+    "pk-zone": "France",
+    "nuc-from": ""
    },
-   "body": "on a de l'indispo partout. Rationnaliser.",
-   "reply": "Fait : une seule page pour les indisponibilités (Indisponibilités & REMIT) : total indisponible avec la prévision de l’exploitant, nouvelle projection des 4 prochains mois, planning et liste réacteur par réacteur. Aujourd’hui garde son graphique (note 83).",
+   "body": "pas au bon endroit si ?",
+   "reply": "Fait : le graphique « Indisponibilités nucléaires françaises » et ses chiffres clés sont passés en tête de la page Indisponibilités & REMIT.",
    "done_at": "2026-11-01T07:28+00:00"
   },
   {
@@ -2978,6 +2880,24 @@
    "body": "on a de l'indispo partout. Rationnaliser.",
    "reply": "Doublon de la note 99 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 99.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 99,
+   "status": "done",
+   "created_at": "2026-10-31T21:49+00:00",
+   "author": "Tom",
+   "route": "system/generation/outages",
+   "page": "Système électrique › Production › Indisponibilités & REMIT",
+   "tab": "Indisponibilités",
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "_page": "remit",
+    "pk-zone": "France"
+   },
+   "body": "on a de l'indispo partout. Rationnaliser.",
+   "reply": "Fait : une seule page pour les indisponibilités (Indisponibilités & REMIT) : total indisponible avec la prévision de l’exploitant, nouvelle projection des 4 prochains mois, planning et liste réacteur par réacteur. Aujourd’hui garde son graphique (note 83).",
+   "done_at": "2026-11-01T07:28+00:00"
   },
   {
    "id": 158,
@@ -3018,26 +2938,6 @@
    "done_at": "2026-11-01T08:36+00:00"
   },
   {
-   "id": 159,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:50+00:00",
-   "author": "Tom",
-   "route": "system/demand",
-   "page": "Système électrique › Conso. & échanges › Consommation",
-   "tab": "Hier",
-   "target_id": "load-normal",
-   "target_label": "Consommation France vs normale (graphique)",
-   "settings": {
-    "_page": "load",
-    "_path": "#hs-body-load-0 > div:nth-of-type(5)",
-    "pk-zone": "France",
-    "load-country": "France (FR)"
-   },
-   "body": "full scenn ne marche pas.Je suis sur Opera?",
-   "reply": "Doublon de la note 101 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 101.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 101,
    "status": "done",
    "created_at": "2026-10-31T21:50+00:00",
@@ -3058,23 +2958,24 @@
    "done_at": "2026-12-05T23:31+00:00"
   },
   {
-   "id": 102,
-   "status": "done",
-   "created_at": "2026-10-31T21:51+00:00",
+   "id": 159,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:50+00:00",
    "author": "Tom",
-   "route": "system/demand/flows",
-   "page": "Système électrique › Conso. & échanges › Échanges transfrontaliers",
-   "tab": "Quotidien",
-   "target_id": null,
-   "target_label": null,
+   "route": "system/demand",
+   "page": "Système électrique › Conso. & échanges › Consommation",
+   "tab": "Hier",
+   "target_id": "load-normal",
+   "target_label": "Consommation France vs normale (graphique)",
    "settings": {
-    "_page": "crossborder",
+    "_page": "load",
+    "_path": "#hs-body-load-0 > div:nth-of-type(5)",
     "pk-zone": "France",
-    "cb-country": "France (FR)"
+    "load-country": "France (FR)"
    },
-   "body": "On pourrait mettre une petite analyse sur lemerit order ? (cf le cours que tu m'as fait. Expliquer un peu ce qui se passe par joute. Petit encart d'analyse)",
-   "reply": "Fait : un encart « Lecture du jour » sous les chiffres clés de la page Échanges (France). Il dit si la France était exportatrice ou importatrice nette, rappelle le principe (le courant va du moins cher au plus cher tant que le réseau le permet ; quand une limite est atteinte, un écart de prix apparaît), puis, frontière par frontière et quart d’heure par quart d’heure : combien d’heures au même prix, combien d’heures France moins chère ou plus chère, l’écart moyen, et les heures d’échange à contre-sens. Suisse et Grande-Bretagne sont hors calcul car hors couplage européen.",
-   "done_at": "2026-11-01T08:36+00:00"
+   "body": "full scenn ne marche pas.Je suis sur Opera?",
+   "reply": "Doublon de la note 101 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 101.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 160,
@@ -3094,6 +2995,25 @@
    "body": "On pourrait mettre une petite analyse sur lemerit order ? (cf le cours que tu m'as fait. Expliquer un peu ce qui se passe par joute. Petit encart d'analyse)",
    "reply": "Doublon de la note 102 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 102.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 102,
+   "status": "done",
+   "created_at": "2026-10-31T21:51+00:00",
+   "author": "Tom",
+   "route": "system/demand/flows",
+   "page": "Système électrique › Conso. & échanges › Échanges transfrontaliers",
+   "tab": "Quotidien",
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "_page": "crossborder",
+    "pk-zone": "France",
+    "cb-country": "France (FR)"
+   },
+   "body": "On pourrait mettre une petite analyse sur lemerit order ? (cf le cours que tu m'as fait. Expliquer un peu ce qui se passe par joute. Petit encart d'analyse)",
+   "reply": "Fait : un encart « Lecture du jour » sous les chiffres clés de la page Échanges (France). Il dit si la France était exportatrice ou importatrice nette, rappelle le principe (le courant va du moins cher au plus cher tant que le réseau le permet ; quand une limite est atteinte, un écart de prix apparaît), puis, frontière par frontière et quart d’heure par quart d’heure : combien d’heures au même prix, combien d’heures France moins chère ou plus chère, l’écart moyen, et les heures d’échange à contre-sens. Suisse et Grande-Bretagne sont hors calcul car hors couplage européen.",
+   "done_at": "2026-11-01T08:36+00:00"
   },
   {
    "id": 103,
@@ -3216,25 +3136,6 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 106,
-   "status": "done",
-   "created_at": "2026-10-31T21:54+00:00",
-   "author": "Tom",
-   "route": "system/weather/hdd",
-   "page": "Système électrique › Météo › DJU chauffage / climatisation",
-   "tab": "Hebdomadaire",
-   "target_id": null,
-   "target_label": null,
-   "settings": {
-    "_page": "wxhdd",
-    "pk-zone": "France",
-    "hdd-country": "France"
-   },
-   "body": "pas de graphs ? un peu vide",
-   "reply": "Fait : l’onglet Hebdomadaire a maintenant un graphique, les degrés-jours de chauffage de chaque semaine contre la normale 2016–2025, sur les 10 dernières semaines et les 2 semaines de prévision (barres plus pâles), au-dessus du tableau.",
-   "done_at": "2026-11-01T07:53+00:00"
-  },
-  {
    "id": 164,
    "status": "wontfix",
    "created_at": "2026-10-31T21:54+00:00",
@@ -3252,6 +3153,25 @@
    "body": "pas de graphs ? un peu vide",
    "reply": "Doublon de la note 106 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 106.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 106,
+   "status": "done",
+   "created_at": "2026-10-31T21:54+00:00",
+   "author": "Tom",
+   "route": "system/weather/hdd",
+   "page": "Système électrique › Météo › DJU chauffage / climatisation",
+   "tab": "Hebdomadaire",
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "_page": "wxhdd",
+    "pk-zone": "France",
+    "hdd-country": "France"
+   },
+   "body": "pas de graphs ? un peu vide",
+   "reply": "Fait : l’onglet Hebdomadaire a maintenant un graphique, les degrés-jours de chauffage de chaque semaine contre la normale 2016–2025, sur les 10 dernières semaines et les 2 semaines de prévision (barres plus pâles), au-dessus du tableau.",
+   "done_at": "2026-11-01T07:53+00:00"
   },
   {
    "id": 165,
@@ -3290,25 +3210,6 @@
    "done_at": "2026-11-02T21:24+00:00"
   },
   {
-   "id": 166,
-   "status": "wontfix",
-   "created_at": "2026-10-31T21:55+00:00",
-   "author": "Tom",
-   "route": "system/bilan",
-   "page": "Système électrique › Bilan électrique",
-   "tab": "2026 à date",
-   "target_id": "bl-spot",
-   "target_label": "Prix (graphique)",
-   "settings": {
-    "_page": "bilan",
-    "_path": "#bilan-host > section:nth-of-type(2)",
-    "pk-zone": "France"
-   },
-   "body": "mieux organsier",
-   "reply": "Doublon de la note 108 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 108.",
-   "done_at": "2026-10-31T22:50+00:00"
-  },
-  {
    "id": 108,
    "status": "done",
    "created_at": "2026-10-31T21:55+00:00",
@@ -3326,6 +3227,25 @@
    "body": "mieux organsier",
    "reply": "Réorganisé : le graphique Prix mélangeait deux axes (prix et heures négatives). Il y a maintenant deux graphiques côte à côte, alignés : le spot moyen de chaque mois contre l’année précédente, et les heures à prix négatif de chaque mois contre l’année précédente ; les 4 chiffres (spot moyen, heures négatives, heures au-dessus de 100 €, journée la plus chère) passent en ligne dessous.",
    "done_at": "2026-11-01T08:36+00:00"
+  },
+  {
+   "id": 166,
+   "status": "wontfix",
+   "created_at": "2026-10-31T21:55+00:00",
+   "author": "Tom",
+   "route": "system/bilan",
+   "page": "Système électrique › Bilan électrique",
+   "tab": "2026 à date",
+   "target_id": "bl-spot",
+   "target_label": "Prix (graphique)",
+   "settings": {
+    "_page": "bilan",
+    "_path": "#bilan-host > section:nth-of-type(2)",
+    "pk-zone": "France"
+   },
+   "body": "mieux organsier",
+   "reply": "Doublon de la note 108 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 108.",
+   "done_at": "2026-10-31T22:50+00:00"
   },
   {
    "id": 109,
@@ -3460,30 +3380,6 @@
    "done_at": "2026-11-01T09:31+00:00"
   },
   {
-   "id": 112,
-   "status": "done",
-   "created_at": "2026-10-31T21:57+00:00",
-   "author": "Tom",
-   "route": "system/replay",
-   "page": "Système électrique › Rejouer une journée",
-   "tab": "Jour · Prix · Normal",
-   "target_id": null,
-   "target_label": null,
-   "settings": {
-    "_page": "replay",
-    "rp-to": "24:00",
-    "rp-cmp": "",
-    "pk-zone": "France",
-    "rp-date": "2026-10-30",
-    "rp-from": "00:00",
-    "rp-music": false,
-    "rp-scrub": "95"
-   },
-   "body": "ça prend toujours pas tout l'espace latéral ces schémas",
-   "reply": "Fait : en 16:9, le schéma prend toute la largeur de la page (il était limité par la hauteur de l’écran et laissait du vide sur les côtés d’un grand écran) ; le plein écran et les formats carré et vertical restent calés sur la hauteur.",
-   "done_at": "2026-11-01T07:28+00:00"
-  },
-  {
    "id": 170,
    "status": "wontfix",
    "created_at": "2026-10-31T21:57+00:00",
@@ -3508,23 +3404,28 @@
    "done_at": "2026-10-31T22:50+00:00"
   },
   {
-   "id": 113,
+   "id": 112,
    "status": "done",
    "created_at": "2026-10-31T21:57+00:00",
    "author": "Tom",
-   "route": "today",
-   "page": "Aujourd'hui",
-   "tab": "Expert · ⓘ Expliquer · Tout",
+   "route": "system/replay",
+   "page": "Système électrique › Rejouer une journée",
+   "tab": "Jour · Prix · Normal",
    "target_id": null,
    "target_label": null,
    "settings": {
-    "_page": "morning",
+    "_page": "replay",
+    "rp-to": "24:00",
+    "rp-cmp": "",
     "pk-zone": "France",
-    "mrn-creg-per": "Année 2026 (à fin août)"
+    "rp-date": "2026-10-30",
+    "rp-from": "00:00",
+    "rp-music": false,
+    "rp-scrub": "95"
    },
-   "body": "ils sont ou mes reels ? Ils devraient être la (les faire apparaitre comme sur instagram)",
-   "reply": "Fait : les réels sont devenus des stories comme sur Instagram, tout en haut d’Aujourd’hui dans les trois vues : une rangée de ronds avec une icône (Prix, Nucléaire, Vent & soleil, Gaz & CO₂, Échanges, Forwards), anneau coloré tant que la story n’est pas vue dans la journée, gris ensuite. Le bloc « réel du matin » de Coup d’œil est retiré.",
-   "done_at": "2026-11-03T06:13+00:00"
+   "body": "ça prend toujours pas tout l'espace latéral ces schémas",
+   "reply": "Fait : en 16:9, le schéma prend toute la largeur de la page (il était limité par la hauteur de l’écran et laissait du vide sur les côtés d’un grand écran) ; le plein écran et les formats carré et vertical restent calés sur la hauteur.",
+   "done_at": "2026-11-01T07:28+00:00"
   },
   {
    "id": 171,
@@ -3544,6 +3445,25 @@
    "body": "ils sont ou mes reels ? Ils devraient être la (les faire apparaitre comme sur instagram)",
    "reply": "Doublon de la note 113 (envoyée deux fois à la connexion, défaut corrigé) : la réponse est sur la note 113.",
    "done_at": "2026-10-31T22:50+00:00"
+  },
+  {
+   "id": 113,
+   "status": "done",
+   "created_at": "2026-10-31T21:57+00:00",
+   "author": "Tom",
+   "route": "today",
+   "page": "Aujourd'hui",
+   "tab": "Expert · ⓘ Expliquer · Tout",
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "_page": "morning",
+    "pk-zone": "France",
+    "mrn-creg-per": "Année 2026 (à fin août)"
+   },
+   "body": "ils sont ou mes reels ? Ils devraient être la (les faire apparaitre comme sur instagram)",
+   "reply": "Fait : les réels sont devenus des stories comme sur Instagram, tout en haut d’Aujourd’hui dans les trois vues : une rangée de ronds avec une icône (Prix, Nucléaire, Vent & soleil, Gaz & CO₂, Échanges, Forwards), anneau coloré tant que la story n’est pas vue dans la journée, gris ensuite. Le bloc « réel du matin » de Coup d’œil est retiré.",
+   "done_at": "2026-11-03T06:13+00:00"
   },
   {
    "id": 114,
@@ -5011,6 +4931,86 @@
    "body": "Im y a unbug : Day ahead et Prix négtaif et forards (qui devraient etre prix à terme en français) renvoient tousvers vue d'ensemble",
    "reply": "Corrigé (bêta) : les tuiles de la vue d'ensemble changeaient l'adresse sans ouvrir la page sur certains navigateurs ; elles ouvrent maintenant Day-ahead, Prix négatifs et Prix à terme. En français, « Forwards » devient « Prix à terme » (menu, fil d'Ariane, recherche, tuiles).",
    "done_at": "2026-12-05T23:31+00:00"
+  },
+  {
+   "id": 244,
+   "status": "done",
+   "created_at": "2026-12-05T23:17+00:00",
+   "author": "Tom",
+   "route": "markets/spot/imbalance",
+   "page": "Marchés › Électricité spot › Déséquilibre",
+   "tab": "Quotidien",
+   "target_id": "imb-intraday",
+   "target_label": "Imbalance price vs day-ahead · Belgium · sam. 05 déc. 2026 (graphique)",
+   "settings": {
+    "beta": "on",
+    "_page": "imbalance",
+    "_path": "#hs-body-imbalance-0 > div:nth-of-type(2)",
+    "pk-zone": "Europe",
+    "imb-zone": "Belgique (Elia)"
+   },
+   "body": "leprix des écarts est pas un prux.Il y en a deux PRE+ et PRE-",
+   "reply": "Fait (bêta) : la page s'ouvre sur la France avec ses deux prix, PRE+ (écart positif, surplus) et PRE− (écart négatif, déficit), au quart d'heure face au day-ahead, jour par jour et en distribution (ENTSO-E, prix publiés par RTE, déjà relevés chaque jour). La Belgique a vraiment un seul prix, le même pour un surplus et un déficit : la note sous le graphique le dit, et les deux prix marginaux d'activation dont il est tiré (MIP à la hausse, MDP à la baisse) sont ajoutés. Le tableau des plus grands écarts revient dans l'onglet Quotidien.",
+   "done_at": "2026-12-06T07:42+00:00"
+  },
+  {
+   "id": 245,
+   "status": "done",
+   "created_at": "2026-12-05T23:18+00:00",
+   "author": "Tom",
+   "route": "intel/analysis",
+   "page": "Outils › Analyse de marché",
+   "tab": null,
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "beta": "on",
+    "_page": "analysis",
+    "ma-zone": "France",
+    "pk-zone": "Europe"
+   },
+   "body": "je peux pas revenir en arrière et choisir un date ?",
+   "reply": "Fait (bêta) : un sélecteur de date, avec jour précédent, jour suivant et « Dernier jour », choisit le dernier jour de la fenêtre ; toute la page (graphiques, moments clés, lecture du marché) se refait pour ce jour. Dates possibles : depuis 2016 pour la France, fin 2019 pour les autres zones ; un jour sans données est refusé avec un message.",
+   "done_at": "2026-12-06T07:42+00:00"
+  },
+  {
+   "id": 246,
+   "status": "done",
+   "created_at": "2026-12-05T23:33+00:00",
+   "author": "Tom",
+   "route": "status",
+   "page": "status",
+   "tab": "Sources",
+   "target_id": "status-sources",
+   "target_label": "Jeu de données (tableau)",
+   "settings": {
+    "beta": "on",
+    "_page": "status",
+    "_path": "#hs-body-status-0 > div:nth-of-type(1) > div:nth-of-type(2) > table:nth-of-type(1)",
+    "pk-zone": "Europe"
+   },
+   "body": "dernière colonne partiellement caché",
+   "reply": "Corrigé : les cellules longues du tableau des sources (jeu de données, fournisseur, fréquence, détail de l'état) passent à la ligne, la dernière colonne reste visible à 1024 et 1280 px ; sur téléphone le tableau défile dans son cadre, sans faire défiler la page.",
+   "done_at": "2026-12-06T07:42+00:00"
+  },
+  {
+   "id": 247,
+   "status": "done",
+   "created_at": "2026-12-05T23:34+00:00",
+   "author": "Tom",
+   "route": "status",
+   "page": "status",
+   "tab": "Sources",
+   "target_id": null,
+   "target_label": null,
+   "settings": {
+    "beta": "on",
+    "_page": "status",
+    "pk-zone": "Europe"
+   },
+   "body": "logo powerklock à passer en jaune ?",
+   "reply": "Fait (bêta) : le logo passe au jaune de la bêta (l'éclair, le point et « Klock ») dans l'en-tête, l'icône jaune sur petit écran, et le nom PowerKlock dans les textes suit déjà la couleur d'accent. La version actuelle garde le logo vert.",
+   "done_at": "2026-12-06T07:42+00:00"
   }
  ]
 }
