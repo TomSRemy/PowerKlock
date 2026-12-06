@@ -1,0 +1,53 @@
+name: Fetch ETS auction calendar (EEX)
+
+# EU ETS1 and ETS2 primary auction dates (scripts/fetch_ets_auction_calendar.py): the newest EEX
+# …Auction_Calendar….xlsx files of https://www.eex.com/en/trading-resources/trading-information/calendar
+# → data/auction_calendar.json (types ets1, ets2). Once a month: EEX republishes a calendar when a volume changes
+# or an auction is cancelled. The slot is logged only (inputs.cron).
+
+on:
+  # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
+  workflow_dispatch:
+    inputs:
+      cron:
+        description: 'Slot that started it (set by the PowerKlock scheduler; empty when started by hand)'
+        type: string
+        default: ''
+
+concurrency:
+  group: fetch-ets-auction-calendar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Read the EEX calendars
+        env:
+          SLOT: ${{ inputs.cron }}
+        run: |
+          echo "slot ${SLOT:-by hand}"
+          python scripts/fetch_ets_auction_calendar.py
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/auction_calendar.json
+          git diff --cached --quiet || git commit -m "data: ETS auction calendar $(date +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 8; done; exit 1
+      - name: E-mail on failure
+        if: failure()
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/notify_failure.py || true

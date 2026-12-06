@@ -235,6 +235,8 @@
     return r && byRoute[r] ? L(byRoute[r]) : pageLabel0(id);
   };
   PKBeta.routes = entries;
+  // a page by its names in both languages (the quick search finds « forward » or « replay » in the French beta)
+  PKBeta.pageNames = r => { const p = byRoute[r]; return p ? [p.fr, p.en].concat(groupOf[r] ? [groupOf[r].fr, groupOf[r].en] : []) : []; };
   PKBeta.tree = () => IA.map(s => ({ id: s.id, name: LL(s), pages: pagesOf(s).map(p => ({ route: p.r, name: L(p), group: groupOf[p.r] ? L(groupOf[p.r]) : '', tpl: p.tpl })) }));
 
   // ── menu: the rail and the pages of a section ──
@@ -258,6 +260,27 @@
   nav.appendChild(rail); nav.appendChild(pane); nav.appendChild(legacy);
   if (zoneM) pane.insertBefore(zoneM, pane.firstChild);   // phones: the zone choice stays in the drawer
   nav.classList.add('pkb-nav');
+
+  // ── per-account limits (js/gate.js, migration 026): an account sees only some sections of the CURRENT menu (markets,
+  // renewables, power-system, tools, intelligence, games). Each page of this menu counts in the section of the current
+  // menu that holds it: the pages only the beta has are placed here, the others are found in the current menu (kept,
+  // unseen, in .pkb-legacy). '' = open to every account (home, site map). ──
+  const LEGACY_SEC = { 'home': '', 'sitemap': '', 'infographics': 'tools', 'analysis/overview': 'tools',
+    'fuels/overview': 'markets', 'flex/overview': 'markets', 'markets/capacity': 'markets',
+    'renewables/overview': 'renewables', 'renewables/ppa-ref': 'renewables', 'renewables/production': 'renewables',
+    'system/overview': 'power-system', 'system/weather/hydro': 'power-system' };
+  PKBeta.legacySection = r => (Object.prototype.hasOwnProperty.call(LEGACY_SEC, r) ? LEGACY_SEC[r] : null);
+  let routeAllowed = () => true;
+  PKBeta.limitMenu = ok => {
+    routeAllowed = ok || (() => true);
+    pane.querySelectorAll('a.pkb-item').forEach(a => { a.hidden = !routeAllowed(a.dataset.route); });
+    pane.querySelectorAll('.pkb-group').forEach(g => { g.hidden = ![...g.querySelectorAll('a.pkb-item')].some(a => !a.hidden); });
+    rail.querySelectorAll('.pkb-rail-b').forEach(b => {
+      const sec = pane.querySelector('.pkb-sec[data-sec="' + b.dataset.sec + '"]');
+      b.hidden = !!sec && ![...sec.querySelectorAll('a.pkb-item')].some(a => !a.hidden);
+    });
+    if (typeof sync === 'function') try { sync(); } catch (_) { /* the page is not open yet */ }
+  };
 
   let shownSec = null;
   function showSec(id, fly) {
@@ -289,7 +312,7 @@
   ig.innerHTML = '<div class="pr-tabs-sticky"><div class="pr-tabs-bar"></div></div><section class="bl-blk pkb-ig" id="pkb-ig-spiral"></section>';
   main.appendChild(ig);
   let igDone = false;
-  const igMount = () => { if (igDone || !ig.classList.contains('active') || !window.PKSpiral) return; igDone = true; PKSpiral.mount(document.getElementById('pkb-ig-spiral'), {}); };
+  const igMount = () => { if (igDone || !ig.classList.contains('active')) return; if (!window.PKSpiral) { if (window.PKLazy) PKLazy.load('spiral').then(() => { if (window.PKSpiral) igMount(); }); return; } igDone = true; PKSpiral.mount(document.getElementById('pkb-ig-spiral'), {}); };
   new MutationObserver(igMount).observe(ig, { attributes: true, attributeFilter: ['class'] });
 
   // ── top bar: the search field ──
@@ -326,10 +349,12 @@
   const viewsOf = r => { const root = rootOf(r); if (!root) return [];
     const bar = root.querySelector('.pr-tabs-bar .pk-views:not(.pk-subviews), .pr-tabs-bar .tabs-nav:not(.pk-subviews)');
     return bar ? [...bar.querySelectorAll('.tab-btn')].filter(b => !SPLIT[r] || isView(b, SPLIT[r])).map(b => b.textContent.trim()).filter(Boolean) : []; };
+  // a view by its English name in the address (js/nav-v2.js: ?v= is kept for the current site's old addresses)
+  const vslug = t => String(t || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function drawSitemap() {
     const row = p => { const v = viewsOf(p.r);
       return '<div class="pkb-sm-row" data-k="' + esc((L(p) + ' ' + D(p) + ' ' + v.join(' ')).toLowerCase()) + '">' + link(p, '') + '<span class="pkb-tpl">' + T(...TPL[p.tpl]) + '</span><p>' + esc(D(p)) + '</p>' +
-        (v.length > 1 ? '<div class="pkb-sm-views">' + v.map((t, i) => '<a href="#' + p.r + (i && !SPLIT[p.r] ? '?v=' + i : '') + '"' + (SPLIT[p.r] ? ' data-pkb-view="' + esc(t) + '"' : '') + '>' + esc(t) + '</a>').join('') + '</div>' : '') + '</div>'; };
+        (v.length > 1 ? '<div class="pkb-sm-views">' + v.map((t, i) => '<a href="#' + p.r + (i && !SPLIT[p.r] ? '?view=' + vslug(window.pkEN ? pkEN(t) : t) : '') + '"' + (SPLIT[p.r] ? ' data-pkb-view="' + esc(t) + '"' : '') + '>' + esc(t) + '</a>').join('') + '</div>' : '') + '</div>'; };
     document.getElementById('pkb-sm-grid').innerHTML = IA.map(s => '<div class="pkb-sm-card"><div class="pkb-sm-h"><span class="pkb-sm-ic">' + s.icon + '</span><span class="pkb-sm-name">' + esc(LL(s)) +
       '</span><span class="pkb-sm-n">' + pagesOf(s).length + ' ' + T('pages', 'pages') + '</span></div><p class="pkb-sm-d">' + esc(D(s)) + '</p>' +
       s.items.map(it => it.group ? '<div class="pkb-sm-g">' + esc(L(it)) + '</div>' + it.pages.map(row).join('') : row(it)).join('') +
@@ -347,7 +372,7 @@
       c.hidden = !any;
     });
   });
-  // a view link of the site map (#route?v=2) opens that view
+  // a view link of the site map (#route?view=gas-carbon) opens that view
   sm.addEventListener('click', e => { const a = e.target.closest('.pkb-sm-views a'); if (!a || e.button !== 0 || e.metaKey || e.ctrlKey) return; e.preventDefault(); wantView = a.dataset.pkbView ? { v: a.dataset.pkbView, until: Date.now() + 1500 } : null; if (wantView) [400, 900, 1400].forEach(t => setTimeout(later, t)); location.hash = a.getAttribute('href'); window.dispatchEvent(new PopStateEvent('popstate')); });
 
   // ── every page: path, header, sister pages, see also ──
@@ -429,7 +454,7 @@
     // phone, where the menu is hidden), so the pages are never listed twice on screen
     let tabs = bar.querySelector(':scope > .pkb-ptabs');
     if (!tabs) { tabs = document.createElement('nav'); tabs.className = 'pkb-ptabs'; tabs.setAttribute('aria-label', T('Pages de la rubrique', 'Pages of the section')); crumb.after(tabs); }
-    const th = '<span class="pkb-ptabs-s">' + esc(LL(s)) + '</span>' + pagesOf(s).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="' + (x.r === p.r ? 'on' : '') + '">' + esc(L(x)) + '</a>').join('');
+    const th = '<span class="pkb-ptabs-s">' + esc(LL(s)) + '</span>' + pagesOf(s).filter(x => routeAllowed(x.r)).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="' + (x.r === p.r ? 'on' : '') + '">' + esc(L(x)) + '</a>').join('');
     if (tabs.dataset.k !== th) { tabs.innerHTML = th; tabs.dataset.k = th; }
     phoneBar(bar, s, p);
     // header under the bar
@@ -546,9 +571,9 @@
     bar.querySelectorAll(':scope > .tabs-nav').forEach(n => park(n, ph.r2));
     const btns = [...ph.r2.querySelectorAll('.tabs-nav .tab-btn')].filter(b => shown(b, ph.r2));
     // a page without views shows the pages of its section there, so the bar keeps one height on every page
-    const pk = btns.length ? '' : pagesOf(s).map(x => x.r + (x.r === p.r ? '*' : '')).join(' ');
+    const pk = btns.length ? '' : pagesOf(s).filter(x => routeAllowed(x.r)).map(x => x.r + (x.r === p.r ? '*' : '')).join(' ');
     if (ph.pages.dataset.k !== pk) {
-      ph.pages.innerHTML = btns.length ? '' : pagesOf(s).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="pkm-chip' + (x.r === p.r ? ' active" aria-current="page' : '') + '">' + esc(L(x)) + '</a>').join('');
+      ph.pages.innerHTML = btns.length ? '' : pagesOf(s).filter(x => routeAllowed(x.r)).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="pkm-chip' + (x.r === p.r ? ' active" aria-current="page' : '') + '">' + esc(L(x)) + '</a>').join('');
       ph.pages.dataset.k = pk;
     }
     const act = btns.length ? btns.filter(b => b.classList.contains('active')) : [];

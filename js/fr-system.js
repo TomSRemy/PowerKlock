@@ -228,8 +228,8 @@ async function _frsAnnualTable(hostId, o) {
   host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">${t('Year')}</th>${['Consumption', 'Production', 'Nuclear', 'Hydro', 'Wind', 'Solar', 'Fossil', 'Net export', 'Renewable', 'CO₂ g/kWh', 'Peak GW'].map(h => '<th>' + t(h) + '</th>').join('')}</tr></thead><tbody>${lines}</tbody></table></div>`;
 }
 
-async function _frsKpis(day, R) {
-  const host = document.getElementById('frs-kpis'); if (!host) return;
+async function _frsKpis(day, R, hostId) {   // hostId: the beta's Generation › France in detail (js/beta.js) has its own strip
+  const host = document.getElementById(hostId || 'frs-kpis'); if (!host) return;
   if (!R || !R.nuclear) { host.innerHTML = ''; return; }
   const pub = R.nuclear.map(v => v != null), n = pub.filter(Boolean).length;
   const avg = a => { if (!Array.isArray(a)) return null; let s = 0, k = 0; a.forEach((v, i) => { if (pub[i] && v != null) { s += v; k++; } }); return k ? s / k : null; };
@@ -251,7 +251,7 @@ async function _frsKpis(day, R) {
   const tone = (d, upBad, eps) => d == null || !isFinite(d) || Math.abs(d) < eps ? null : (d > 0) === upBad ? 'down' : 'up';   // _fuelKpi: 'up' green, 'down' red
   const FRL = window.PKI18n && PKI18n.lang !== 'en';
   const chg = (d, upBad, eps, txt, shown) => { const t = tone(d, upBad, eps), a = shown == null ? d : shown; return d == null || !isFinite(d) ? '' : `<div style="color:${t === 'down' ? 'var(--down)' : t === 'up' ? 'var(--up)' : 'var(--text3)'}" translate="no">${a > 0 ? '▲' : a < 0 ? '▼' : '='} ${txt} ${FRL ? 'vs J-1' : 'vs D-1'}</div>`; };
-  const pc = (a, b) => a != null && b ? (a - b) / Math.abs(b) * 100 : null, sg = (v, dp) => (v > 0 ? '+' : '') + v.toFixed(dp);
+  const pc = (a, b) => a != null && b ? (a - b) / Math.abs(b) * 100 : null, sg = (v, dp) => { const s = (v > 0 ? '+' : '') + v.toFixed(dp); return FRL ? s.replace('.', ',') : s; };   // the change is not translated (translate=no): French decimals here
   const dL = pc(la, avgY('load')), dP = pc(prod, prodY), dN = pc(avg(R.nuclear), avgY('nuclear'));
   const dR = prod && prodY ? (ren / prod - renY / prodY) * 100 : null, dC = pc(co2, avgY('co2')), exY = avgY('exchanges'), dX = ex != null && exY != null ? (ex - exY) / 1000 : null;
   host.innerHTML =

@@ -138,7 +138,9 @@
     el.classList.toggle('pk-status-err', err);
     el.querySelector('.pk-status-txt').textContent = issues.length ? issues.length + (issues.length > 1 ? ' sources need attention' : ' source needs attention') : 'Data up to date';
     el.dataset.short = issues.length ? issues.length + ' ⚠' : 'OK';   // phones (index.html CSS)
-    el.title = issues.length ? issues.map(r => r.source.label + ': ' + r.state).join('\n') + '\nClick for details' : 'All sources up to date · click for details';
+    // set on an element already on the page, which the translation (js/i18n.js) does not read again: both languages here
+    const fr = !window.PKI18n || PKI18n.lang !== 'en';
+    el.title = issues.length ? issues.map(r => r.source.label + ': ' + (fr ? { late: 'en retard', error: 'en erreur' }[r.state] || r.state : r.state)).join('\n') + (fr ? '\nCliquer pour le détail' : '\nClick for details') : fr ? 'Toutes les sources sont à jour · cliquer pour le détail' : 'All sources up to date · click for details';
   }
 
   async function renderStatusPage() {

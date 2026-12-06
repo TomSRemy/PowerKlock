@@ -14,7 +14,7 @@ async function loadCrossBorder() {
   const country = document.getElementById('cb-country').value;
   // Just after midnight nothing is published for the new day yet: show the latest day with data.
   const day = window._cbDay || (country === 'FR' ? await _cbLatestDay() : null);
-  if (day) document.getElementById('cb-day').textContent = _renFmtDay(day);
+  if (day) { const l = document.getElementById('cb-day'); l.textContent = _renFmtDay(day); l.dataset.day = day; }
   ['cb-intraday', 'cb-days'].forEach(_renRestore);
   if (country === 'FR') {
     ['cb-intraday-badge', 'cb-days-badge'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = 'RTE éCO2mix'; });
@@ -262,7 +262,7 @@ async function _cbEcDays(cid, country, n, day) {
 async function _cbOther(country) {
   { const h = document.getElementById('cb-read'); if (h) h.style.display = 'none'; }
   const day = window._cbDay || await _cbEcLatest(country);
-  document.getElementById('cb-day').textContent = _renFmtDay(day);
+  { const l = document.getElementById('cb-day'); l.textContent = _renFmtDay(day); l.dataset.day = day; }
   document.getElementById('cb-updated').textContent = 'Energy-Charts · physical flows';
   ['cb-intraday-badge', 'cb-days-badge'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = 'Energy-Charts'; });
   const r = await PKW.draw('cb-intraday', 'cb-intraday', { country, day });

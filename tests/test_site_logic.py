@@ -76,6 +76,22 @@ def main():
         p.evaluate("history.pushState(null, '', '#nowhere/old'); dispatchEvent(new PopStateEvent('popstate'))"); p.wait_for_timeout(1200)
         check('unknown address: Today and a message', p.evaluate("[location.hash, !!document.querySelector('.pk-nv-notice')]") == ['#today', True])
 
+        # ── pages whose code loads on first opening (js/pk-lazy.js): not loaded with Today, loaded and drawn when opened ──
+        html = open(os.path.join(ROOT, 'index.html')).read()
+        bundles = p.evaluate("PKLazy.BUNDLES")
+        srcs = sorted({s for v in bundles.values() for s in v})
+        check('lazy scripts: each exists and is not also loaded by index.html', all(os.path.exists(os.path.join(ROOT, s)) and f'src="{s}"' not in html for s in srcs), srcs)
+        check('lazy scripts: each page id is a page', all(k in ('spiral', 'infographics') or f'id="page-{k}"' in html for k in bundles), list(bundles))
+        check('lazy scripts: not loaded with the site', not p.evaluate("!!(window.PKReplay || window.PKMap || window.L || window.PKSpiral)"))
+        p.evaluate("PKNav.go('system/replay')"); p.wait_for_timeout(2500)
+        check('lazy page: its code loads and the page opens', p.evaluate("[!!window.PKReplay, document.querySelector('.page.active').id, location.hash]") == [True, 'page-replay', '#system/replay'],
+              p.evaluate("[!!window.PKReplay, document.querySelector('.page.active').id, location.hash]"))
+        p.evaluate("window.showPage('map')"); p.wait_for_timeout(3500)
+        check('lazy page through showPage (search, links): Leaflet and the map drawn', p.evaluate("[!!window.L, !!window.PKMap, document.querySelector('.page.active').id, !!document.querySelector('#page-map .leaflet-container')]") == [True, True, 'page-map', True],
+              p.evaluate("[!!window.L, !!window.PKMap, document.querySelector('.page.active').id, !!document.querySelector('#page-map .leaflet-container')]"))
+        sp = p.evaluate("(async () => { const h = document.createElement('div'); document.body.appendChild(h); await PKW.get('fr-spiral').html(h); const n = h.querySelectorAll('canvas').length; h.remove(); return n; })()")
+        check('dashboard widget drawn with a page\'s code (fr-spiral loads js/spiral.js)', sp > 0, sp)
+
         # ── menu: a group's name folds and unfolds its pages without leaving the page ──
         p.evaluate("PKNav.go('markets/spot/negative')"); p.wait_for_timeout(1200)
         isopen = lambda: p.evaluate("document.querySelector('.pk-nav-wrap[data-entry=\"markets/spot\"]').classList.contains('open')")

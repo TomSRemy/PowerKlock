@@ -368,6 +368,7 @@
 
   // ── Main entry point ──
   function prRenderHome() {
+    _homeDrawn = true;
     const data = window._pricesSorted;
     // Update subtitle date
     const subtitle = document.getElementById('pr-home-subtitle');
@@ -455,14 +456,20 @@
     _renderIntradayChart(window._pricesSorted || []);
   };
 
-  // Auto-render when the overview panel is initially active (page load)
+  // Auto-render when the overview panel is initially active (page load), but only once the Prices page is on screen:
+  // the site opens on Today, and drawing the hidden overview read 28 daily files (2.7 MB) nobody saw. Prices shown
+  // through prSelectSubdomain() draws it there; shown any other way with the overview open, it draws here.
+  let _homeDrawn = false;
+  const _overviewOpen = () => { const panel = document.querySelector('.subdomain-panel[data-subdomain-panel="overview"]'); return !!(panel && panel.classList.contains('active')); };
   function _maybeAutoRender() {
-    const panel = document.querySelector('.subdomain-panel[data-subdomain-panel="overview"]');
-    if (panel && panel.classList.contains('active')) {
+    const page = document.getElementById('page-prices');
+    if (_overviewOpen() && page && page.classList.contains('active')) {
       // Wait a bit so _pricesSorted is populated by loadPrices()
+      _homeDrawn = true;
       setTimeout(prRenderHome, 800);
     }
   }
+  if (window.PK && PK.onPage) PK.onPage('prices', () => { if (!_homeDrawn && _overviewOpen()) { _homeDrawn = true; setTimeout(prRenderHome, 30); } });
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', _maybeAutoRender);
   } else {

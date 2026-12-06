@@ -6,6 +6,50 @@
 // The data files stay public (they are the site's API): the gate keeps the site simple for visitors, it is not a lock.
 (function () {
   'use strict';
+  // the menu sections the admin chose for this account (public.user_access.sections, migration 026; null = all):
+  // the others leave the menu, and their addresses lead back to Today. The sections are those of the current menu
+  // (js/nav-v2.js: markets, renewables, power-system, tools, intelligence, games, and dashboards); the beta's menu
+  // (js/beta-shell.js) is hidden page by page, each of its pages counted in the section of the current menu that holds
+  // it (PKBeta.legacySection for the pages only the beta has). Set up before the public page's switch below: the limits
+  // apply to an approved account whether that switch is on or not.
+  const LIMIT_HOME = '#today?v=2';
+  let allowed = null;
+  const secOfRoute = r => {
+    if (window.PKBeta && PKBeta.on && PKBeta.legacySection) { const s = PKBeta.legacySection(r); if (s !== null && s !== undefined) return s; }
+    const a = document.querySelector('#sidebar .sidebar-section[id^="sec-"] [data-route="' + r.replace(/"/g, '') + '"]'), sec = a && a.closest('.sidebar-section[id^="sec-"]');
+    return sec ? sec.id.slice(4) : '';
+  };
+  const routeOk = route => {
+    if (!allowed) return true;
+    const r = (route != null ? String(route) : location.hash.replace(/^#/, '')).split('?')[0];
+    if (!r || /^(today|solo=|board=)/.test(r)) return true;
+    if (/^dashboards/.test(r)) return allowed.includes('dashboards');
+    const s = secOfRoute(r);
+    return !s || allowed.includes(s);
+  };
+  const back = () => location.replace(location.pathname + location.search + LIMIT_HOME);
+  function limit(sections) {
+    allowed = Array.isArray(sections) ? sections : null;
+    document.querySelectorAll('#sidebar .sidebar-section[id^="sec-"]').forEach(sec => {
+      const off = allowed && !allowed.includes(sec.id.slice(4));
+      sec.style.display = off ? 'none' : '';
+      const d = sec.previousElementSibling; if (d && d.classList.contains('sidebar-divider')) d.style.display = off ? 'none' : '';
+    });
+    document.querySelectorAll('#sidebar [data-route="dashboards"], .pkb-mydash').forEach(a => { a.style.display = allowed && !allowed.includes('dashboards') ? 'none' : ''; });
+    if (window.PKBeta && PKBeta.on && PKBeta.limitMenu) PKBeta.limitMenu(allowed ? r => routeOk(r) : null);
+    if (!routeOk()) back();
+  }
+  // the beta opens pages without a change of hash (history.pushState): Back, Forward and links inside pages are checked too
+  window.addEventListener('hashchange', () => { if (!routeOk()) back(); });
+  window.addEventListener('popstate', () => { if (!routeOk()) back(); });
+  document.addEventListener('click', e => {
+    if (!allowed || !e.target.closest) return;
+    const a = e.target.closest('a[data-route], a[href^="#"]'); if (!a) return;
+    const r = a.dataset.route || a.getAttribute('href').slice(1);
+    if (/^[a-z]/.test(r) && !routeOk(r)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  window.PKGate = { limit, routeOk };
+
   if (!window.pkGateOn) return;
   const H = document.documentElement, HOME = '#today?v=2';
   const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
@@ -59,29 +103,6 @@
     const el = document.getElementById('pk-gate'); if (el) el.remove();
     if (was) { try { if (localStorage.getItem('pk-theme') === 'light') H.setAttribute('data-theme', 'light'); } catch (_) {} }
   }
-
-  // the menu sections the admin chose for this account (public.user_access.sections, migration 026; null = all):
-  // the others leave the menu, and their addresses lead back to Today
-  let allowed = null;
-  const routeOk = () => {
-    if (!allowed) return true;
-    const r = location.hash.replace(/^#/, '').split('?')[0];
-    if (!r || /^(today|solo=)/.test(r)) return true;
-    if (/^dashboards/.test(r)) return allowed.includes('dashboards');
-    const a = document.querySelector('#sidebar [data-route="' + r.replace(/"/g, '') + '"]'), sec = a && a.closest('.sidebar-section[id^="sec-"]');
-    return !sec || allowed.includes(sec.id.slice(4));
-  };
-  function limit(sections) {
-    allowed = Array.isArray(sections) ? sections : null;
-    document.querySelectorAll('#sidebar .sidebar-section[id^="sec-"]').forEach(sec => {
-      const off = allowed && !allowed.includes(sec.id.slice(4));
-      sec.style.display = off ? 'none' : '';
-      const d = sec.previousElementSibling; if (d && d.classList.contains('sidebar-divider')) d.style.display = off ? 'none' : '';
-    });
-    document.querySelectorAll('#sidebar [data-route="dashboards"]').forEach(a => { a.style.display = allowed && !allowed.includes('dashboards') ? 'none' : ''; });
-    if (!routeOk()) location.replace(location.pathname + location.search + HOME);
-  }
-  window.addEventListener('hashchange', () => { if (state === 'open' && !routeOk()) location.replace(location.pathname + location.search + HOME); });
 
   async function check() {
     const A = window.PKAccount;

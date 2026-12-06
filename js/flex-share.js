@@ -50,7 +50,7 @@
     _fuelChart(id, { type: 'bar', data: { labels: ys, datasets: [
       ds(T('Purchase obligation, not reached by stop orders', 'Obligation d\'achat, hors ordres d\'arrêt'), r => +(r.oa - r.oaStop).toFixed(2), C.oa),
       ds(T('Purchase obligation, reached by stop orders (law)', 'Obligation d\'achat, touchée par les ordres d\'arrêt (en vigueur)'), r => +r.oaStop.toFixed(2), C.oaStop),
-      ds(T('Feed-in premium (complément de rémunération) / tender', 'Complément de rémunération / appel d\'offres'), r => +r.cr.toFixed(2), C.cr),
+      ds(T('Feed-in premium / tender', 'Complément de rémunération / appel d\'offres'), r => +r.cr.toFixed(2), C.cr),
       ds(T('Out of support (market)', 'Sorti du soutien (marché)'), r => +r.merchant.toFixed(2), C.merchant),
     ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { stacked: true, grid: { display: false } }), y: Object.assign(_fuelAxis('GW'), { stacked: true }) } }) }, 'flex-fleet-' + tech);
   }
