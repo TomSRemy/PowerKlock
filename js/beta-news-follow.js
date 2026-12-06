@@ -1,7 +1,9 @@
 // Veille › À la une › « Suivre un dossier ou une entreprise » (owner, note 243, 5 Dec. 2026: « Suivre un sujet » was not
-// useful; « dossier ou entreprise c'est pas mal »). MOCKUP, beta only: replaces the keyword block of js/news_home.js.
-// The reader picks a dossier or a company from the curated list (config/news_follow.json: names, acronyms, synonyms,
-// reference numbers, linked events, consultations and tenders), or types their own, and gets one dated timeline of
+// useful; « dossier ou entreprise c'est pas mal »; approved for the beta 6 Dec. 2026, « sans limite »). Beta only:
+// replaces the keyword block of js/news_home.js. The 16 dossiers and companies of data/news_follow.json (names,
+// acronyms, synonyms, reference numbers, linked events, consultations and tenders) are only first suggestions: each
+// can be removed (and the removed ones put back), and anything the reader types (a subject, a company) becomes a chip
+// of its own, kept like the suggestions, as many as wanted. Each chip gives one dated timeline of
 // everything that matches: articles (public.news_search for approved accounts, else the recent feed data/news.json),
 // official texts, CRE tender results (data/cre_tenders.json), consultations (data/consultations.json) and dated
 // events (data/events.json); the coming deadlines; the count per week. « Suivre » keeps the entry in this browser and
@@ -17,34 +19,41 @@
   const st = { list: null, ev: null, cons: null, tend: null, cur: null, custom: '', cache: {}, busy: false };
   const prevSeen = (() => { try { return (JSON.parse(localStorage.getItem('pk-news-follow') || 'null') || {}).seen || {}; } catch (_) { return {}; } })();   // the visit before this page
 
-  // ── follow state: ids followed and the last visit of each (this browser; see the report for the account) ──
-  const fLoad = () => { try { const p = JSON.parse(localStorage.getItem(LS) || 'null'); return Object.assign({ ids: [], seen: {}, last: null }, p || {}); } catch (_) { return { ids: [], seen: {}, last: null }; } };
+  // ── the reader's choices, in this browser: chips typed (custom), suggestions removed (hidden), entries followed
+  //    (ids) and the last visit of each (seen) ──
+  const FRESH = () => ({ ids: [], seen: {}, custom: [], hidden: [] });
+  const fLoad = () => { try { const p = JSON.parse(localStorage.getItem(LS) || 'null'), o = Object.assign(FRESH(), p || {});
+    ['ids', 'custom', 'hidden'].forEach(k => { if (!Array.isArray(o[k])) o[k] = []; }); if (!o.seen || typeof o.seen !== 'object') o.seen = {}; return o; } catch (_) { return FRESH(); } };
   const fSave = p => { try { localStorage.setItem(LS, JSON.stringify(p)); } catch (_) { /* private window: for this page only */ } };
 
   const getJ = async (u) => { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now()); return r.ok ? await r.json() : null; } catch (_) { return null; } };
   const base = () => (typeof DATA_BASE !== 'undefined' && DATA_BASE) || './data/';
   async function loadAll() {
     if (!st.list) {
-      // the list is edited in config/ (not published); the news job would copy it to data/ when this ships
-      const j = (await getJ(base() + 'news_follow.json')) || (await getJ('config/news_follow.json'));
+      const j = await getJ(base() + 'news_follow.json');   // a static list, committed with the site
       st.list = (j && j.items) || [];
     }
     if (!st.ev) { const j = await getJ(base() + 'events.json'); st.ev = (j && j.items) || []; }
     if (!st.cons) { const j = await getJ(base() + 'consultations.json'); st.cons = (j && j.items) || []; }
     if (!st.tend) { const j = await getJ(base() + 'cre_tenders.json'); st.tend = (j && j.rows) || []; }
   }
-  const entry = id => {
-    if (id && id.startsWith('custom:')) {
-      const q = id.slice(7);
-      return { id, kind: 'custom', name: [q, q], any: [], phrases: [q], match: q.split(/\s+/).filter(w => w.length > 1).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.{0,40}'), refs: [], events: [] };
-    }
-    return (st.list || []).find(e => e.id === id);
+  // a typed chip searches like the suggestions: its terms (split on commas) go to the archives, a single word or acronym
+  // with any of the others (p_any), a phrase as a whole; each result is then checked word start by word start
+  const rxEsc = w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const WS = '(?<![\\p{L}\\p{N}])';   // a word starts here
+  const customEntry = q => {
+    const terms = q.split(',').map(t => t.trim().replace(/\s+/g, ' ')).filter(t => t.length > 1);
+    const any = terms.filter(t => !t.includes(' ')), phrases = terms.filter(t => t.includes(' '));
+    const match = terms.map(t => t.split(' ').map(w => WS + rxEsc(w)).join('[^\\p{L}\\p{N}]+(?:[\\p{L}\\p{N}]+[^\\p{L}\\p{N}]+){0,2}')).join('|');
+    return { id: 'custom:' + q, kind: 'custom', name: [q, q], any, phrases, match: match || '(?!)', cons: match || '', refs: [], events: [] };
   };
+  const cleanQ = v => v.trim().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').replace(/^,+|,+$/g, '').slice(0, 120);
+  const entry = id => (id && id.startsWith('custom:')) ? customEntry(id.slice(7)) : (st.list || []).find(e => e.id === id);
   const nameOf = e => e ? (EN() ? e.name[1] : e.name[0]) : '';
 
   // ── articles: the archives (approved accounts) or the recent feed; every result checked against the entry ──
   async function articles(e) {
-    const re = new RegExp(e.match || '(?!)', 'i'), refRe = (e.refs || []).length ? new RegExp(e.refs.map(r => r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i') : null;
+    const re = new RegExp(e.match || '(?!)', 'iu'), refRe = (e.refs || []).length ? new RegExp(e.refs.map(r => r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i') : null;
     const feed = (typeof newsData !== 'undefined' && newsData) || [];
     const byLink = new Map(feed.map(i => [i.link, i]));
     // the archive has no trust level yet (news.article): an outlet keeps the level the feed gives it
@@ -84,10 +93,12 @@
   // ── everything else that is dated: events, consultations, tender results ──
   function others(e) {
     const out = [], up = [], t = today(), en = EN();
-    (e.events || []).forEach(id => { const v = (st.ev || []).find(x => x.id === id); if (!v) return;
+    // a typed subject is tied to the agenda by its own words: key dates and consultations whose titles carry them
+    const evIds = e.kind === 'custom' ? (st.ev || []).filter(v => new RegExp(e.match, 'iu').test(v.title.join(' ') + ' ' + (v.text || []).join(' '))).map(v => v.id) : (e.events || []);
+    evIds.forEach(id => { const v = (st.ev || []).find(x => x.id === id); if (!v) return;
       const r = { day: v.date, kind: 'event', title: en ? v.title[1] : v.title[0], link: v.source && v.source[1], source: v.source && v.source[0], n: 1 };
       (v.date > t ? up : out).push(r); });
-    if (e.cons) { const re = new RegExp(e.cons, 'i');
+    if (e.cons) { const re = new RegExp(e.cons, 'iu');
       (st.cons || []).filter(c => re.test(c.title + ' ' + c.source)).forEach(c => {
         if (c.opened) out.push({ day: c.opened, kind: 'cons', title: c.title, link: c.link, source: c.source, n: 1 });
         if (c.deadline && c.deadline >= t) up.push({ day: c.deadline, kind: 'cons-end', title: c.title, link: c.link, source: c.source, n: 1 }); }); }
@@ -111,20 +122,23 @@
   const sec = (id, title, meta, body) => `<div class="hist-section hist-section-strong" id="${id}"><div class="hist-section-header open" onclick="toggleStrongSection('${id}')"><div class="hist-section-title">${ICO}${title}<span class="pk-hs-meta">${meta}</span></div>${CHEV}</div><div class="hist-section-body open" id="${id}-body">${body}</div></div>`;
 
   // ── the block on the home page ──
+  // a chip: open it; its × removes it (a suggestion is only hidden, a typed chip is deleted)
+  const chip = (id, label, f) => { const on = f.ids.includes(id), nw = on && st.cache[id] ? st.cache[id].newN : 0;
+    return `<span class="nfo-chip${st.cur === id ? ' cur' : ''}${on ? ' on' : ''}"><button type="button" class="nfo-chip-b" data-nfo="${esc(id)}">${on ? '★ ' : ''}${esc(label)}${nw ? ` <b class="nfo-new-n">${nw}</b>` : ''}</button><button type="button" class="nfo-chip-x" data-nfo-rm="${esc(id)}" aria-label="${esc(T('Retirer', 'Remove') + ' ' + label)}" title="${esc(T('Retirer', 'Remove'))}">×</button></span>`; };
   function chips(kind, f) {
-    return (st.list || []).filter(e => e.kind === kind).map(e => {
-      const on = f.ids.includes(e.id), nw = on && st.cache[e.id] ? st.cache[e.id].newN : 0;
-      return `<button type="button" class="nfo-chip${st.cur === e.id ? ' cur' : ''}${on ? ' on' : ''}" data-nfo="${esc(e.id)}">${on ? '★ ' : ''}${esc(nameOf(e))}${nw ? ` <b class="nfo-new-n">${nw}</b>` : ''}</button>`; }).join('');
+    return (st.list || []).filter(e => e.kind === kind && !f.hidden.includes(e.id)).map(e => chip(e.id, nameOf(e), f)).join('');
   }
   function shell() {
     const f = fLoad();
-    const customs = f.ids.filter(id => id.startsWith('custom:'));
+    const customs = f.custom.map(q => 'custom:' + q), nHid = f.hidden.filter(id => (st.list || []).some(e => e.id === id)).length;
+    const dos = chips('dossier', f), ent = chips('entreprise', f);
     return `<section class="nfo" id="nfo"><div class="nfo-head"><h3>${T('Suivre un dossier ou une entreprise', 'Follow a dossier or a company')}</h3>
       <p class="nh-it-s">${T('Tout ce qui le concerne sur une seule frise : articles (même story regroupée entre médias), textes officiels, délibérations et consultations CRE, résultats d’appels d’offres, dates clés. Chaque dossier connaît ses sigles et synonymes.', 'Everything about it on one timeline: articles (one story grouped across outlets), official texts, CRE decisions and consultations, tender results, key dates. Each dossier knows its acronyms and synonyms.')}</p></div>
-      <div class="nfo-pick"><span class="nfo-lab">${T('Dossiers', 'Dossiers')}</span>${chips('dossier', f)}</div>
-      <div class="nfo-pick"><span class="nfo-lab">${T('Entreprises', 'Companies')}</span>${chips('entreprise', f)}</div>
-      ${customs.length ? `<div class="nfo-pick"><span class="nfo-lab">${T('Les vôtres', 'Your own')}</span>${customs.map(id => `<button type="button" class="nfo-chip on${st.cur === id ? ' cur' : ''}" data-nfo="${esc(id)}">★ ${esc(id.slice(7))}</button>`).join('')}</div>` : ''}
-      <form class="nh-follow-f nfo-own"><input type="text" id="nfo-in" placeholder="${T('ou tapez le vôtre : un projet, une société, un texte…', 'or type your own: a project, a company, a text…')}" aria-label="${T('Dossier ou entreprise', 'Dossier or company')}"><button type="submit">${T('Voir', 'Show')}</button></form>
+      ${customs.length ? `<div class="nfo-pick"><span class="nfo-lab">${T('Vos sujets', 'Your subjects')}</span>${customs.map(id => chip(id, id.slice(7), f)).join('')}</div>` : ''}
+      ${dos ? `<div class="nfo-pick"><span class="nfo-lab">${T('Dossiers', 'Dossiers')}</span>${dos}</div>` : ''}
+      ${ent ? `<div class="nfo-pick"><span class="nfo-lab">${T('Entreprises', 'Companies')}</span>${ent}</div>` : ''}
+      <form class="nh-follow-f nfo-own"><input type="text" id="nfo-in" maxlength="120" placeholder="${T('Ajouter un sujet ou une entreprise : Flamanville, hydrogène, Voltalia…', 'Add a subject or a company: Flamanville, hydrogen, Voltalia…')}" aria-label="${T('Sujet ou entreprise', 'Subject or company')}"><button type="submit">${T('Ajouter', 'Add')}</button></form>
+      ${nHid ? `<button type="button" class="nfo-restore" id="nfo-restore">${T(`Rétablir les suggestions retirées (${nHid})`, `Restore the removed suggestions (${nHid})`)}</button>` : ''}
       <div id="nfo-detail"></div></section>`;
   }
 
@@ -150,7 +164,7 @@
     // ── coming deadlines ──
     const n2 = d => Math.round((new Date(d + 'T12:00:00Z') - new Date(today() + 'T12:00:00Z')) / 864e5);
     const dl = o.up.length ? o.up.map(r => { const n = n2(r.day); return `<div class="nh-due nfo-due"><b class="${n <= 14 ? 'soon' : ''}">${n === 0 ? T('auj.', 'today') : n <= 60 ? 'J-' + n : esc(dayL(r.day) + ' ' + r.day.slice(0, 4))}</b><span>${kindB(r.kind)} ${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>` : esc(r.title)}</span></div>`; }).join('')
-      : `<div class="news-src-help">${e.kind === 'entreprise' ? T('Pas d’échéance publique liée à cette entreprise dans l’agenda.', 'No public deadline linked to this company in the agenda.') : T('Aucune échéance à venir dans l’agenda pour ce dossier.', 'No coming deadline in the agenda for this dossier.')}</div>`;
+      : `<div class="news-src-help">${e.kind === 'entreprise' ? T('Pas d’échéance publique liée à cette entreprise dans l’agenda.', 'No public deadline linked to this company in the agenda.') : e.kind === 'custom' ? T('Aucune échéance de l’agenda ne cite ce sujet.', 'No deadline in the agenda mentions this subject.') : T('Aucune échéance à venir dans l’agenda pour ce dossier.', 'No coming deadline in the agenda for this dossier.')}</div>`;
     // ── count per week (Monday), 26 weeks ──
     const mon = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
     const weeks = []; { let w = mon(today()); for (let k = 0; k < 26; k++) { weeks.unshift(w); const x = new Date(w + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - 7); w = x.toISOString().slice(0, 10); } }
@@ -162,7 +176,7 @@
         <span class="nh-src">${T(`${all.length} éléments`, `${all.length} items`)}${newN ? ` · <b class="nfo-new-n">${newN}</b> ${T('nouveaux depuis votre dernière visite', 'new since your last visit')}` : ''}</span></div>
         <button type="button" class="nfo-follow${on ? ' on' : ''}" id="nfo-follow" aria-pressed="${on}">${on ? '★ ' + T('Suivi', 'Following') : '☆ ' + T('Suivre', 'Follow')}</button></div>
       ${from === 'feed' ? `<div class="nfo-q">${T('Fil des quatre dernières semaines seulement : connectez-vous avec un compte validé pour chercher dans toutes les archives.', 'Last four weeks of the feed only: sign in with an approved account to search all the archives.')}</div>` : ''}
-      ${e.kind !== 'custom' ? `<div class="nfo-q">${T('Cherché comme : ', 'Searched as: ')}${(e.any || []).concat(e.phrases || []).concat((e.refs || []).map(r => T('réf. ', 'ref. ') + r)).map(x => `<code>${esc(x)}</code>`).join(' ')}${(e.events || []).length || e.cons || e.tenders ? ' · ' + T('relié à', 'linked to') + ' ' + [(e.events || []).length ? T('l’agenda', 'the agenda') : '', e.cons ? T('les consultations', 'the consultations') : '', e.tenders ? T('les résultats d’AO CRE', 'CRE tender results') : ''].filter(Boolean).join(', ') : ''}</div>` : ''}
+      ${(e.any || []).length + (e.phrases || []).length ? `<div class="nfo-q">${T('Cherché comme : ', 'Searched as: ')}${(e.any || []).concat(e.phrases || []).concat((e.refs || []).map(r => T('réf. ', 'ref. ') + r)).map(x => `<code>${esc(x)}</code>`).join(' ')}${(e.events || []).length || e.cons || e.tenders ? ' · ' + T('relié à', 'linked to') + ' ' + [(e.events || []).length ? T('l’agenda', 'the agenda') : '', e.cons ? T('les consultations', 'the consultations') : '', e.tenders ? T('les résultats d’AO CRE', 'CRE tender results') : ''].filter(Boolean).join(', ') : ''}</div>` : ''}
       <div class="nfo-grid"><div class="nfo-main">${sec('hs-nfo-tl', T('Frise du dossier', 'Dossier timeline'), T('plus récent d’abord', 'newest first'), tl)}</div>
       <div class="nfo-side">${sec('hs-nfo-due', T('Prochaines échéances', 'Coming deadlines'), '', dl)}
         ${sec('hs-nfo-wk', T('Rythme par semaine', 'Count per week'), T(`4 sem. : ${last4} (avant : ${prev4})`, `4 wks: ${last4} (before: ${prev4})`),
@@ -187,7 +201,7 @@
     });
     // this visit is now the last one: the next one marks what came after
     if (on) { const p = fLoad(); p.seen[id] = new Date().toISOString(); fSave(p); }
-    document.querySelectorAll('#nfo [data-nfo]').forEach(b => b.classList.toggle('cur', b.dataset.nfo === id));
+    document.querySelectorAll('#nfo [data-nfo]').forEach(b => b.parentNode.classList.toggle('cur', b.dataset.nfo === id));
   }
   function refreshChips() {
     const old = document.getElementById('nfo'); if (!old) return;
@@ -198,7 +212,21 @@
   }
   function wire(root) {
     root.querySelectorAll('[data-nfo]').forEach(b => b.addEventListener('click', () => detail(b.dataset.nfo)));
-    root.querySelector('.nfo-own').addEventListener('submit', ev => { ev.preventDefault(); const v = root.querySelector('#nfo-in').value.trim(); if (v.length > 1) detail('custom:' + v); });
+    root.querySelectorAll('[data-nfo-rm]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.nfoRm, p = fLoad();
+      if (id.startsWith('custom:')) p.custom = p.custom.filter(q => 'custom:' + q !== id);
+      else if (!p.hidden.includes(id)) p.hidden.push(id);
+      p.ids = p.ids.filter(x => x !== id); delete p.seen[id]; fSave(p);
+      if (st.cur === id) { st.cur = null; st.tok = (st.tok || 0) + 1; const d = document.getElementById('nfo-detail'); if (d) d.innerHTML = ''; }
+      refreshChips(); }));
+    const rs = root.querySelector('#nfo-restore');
+    if (rs) rs.addEventListener('click', () => { const p = fLoad(); p.hidden = []; fSave(p); refreshChips(); });
+    // a typed subject becomes a chip, kept in this browser like the suggestions, no limit on their number
+    root.querySelector('.nfo-own').addEventListener('submit', ev => { ev.preventDefault();
+      const q = cleanQ(root.querySelector('#nfo-in').value); if (q.replace(/[^\p{L}\p{N}]/gu, '').length < 2) return;
+      const p = fLoad(), have = p.custom.find(x => x.toLowerCase() === q.toLowerCase());
+      if (!have) { p.custom.unshift(q); fSave(p); }
+      st.cur = 'custom:' + (have || q); refreshChips(); detail(st.cur); });
   }
   // the new-item counts on the followed chips, read once per page
   async function countNew() {
@@ -219,7 +247,7 @@
     const secs = host.querySelector('.nh-secs'); if (!secs || host.querySelector('#nfo')) return;
     const tmp = document.createElement('div'); tmp.innerHTML = shell();
     const el = tmp.firstElementChild; secs.after(el); wire(el);
-    const f = fLoad(), first = st.cur || f.ids[0] || (/[?&]nfo=([\w:%-]+)/.exec(location.search) || [])[1];
+    const f = fLoad(), first = st.cur || f.ids[0];
     if (first) detail(decodeURIComponent(first));
     countNew();
   }
