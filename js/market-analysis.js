@@ -83,6 +83,7 @@
     windowDays: 4,
     granularity: '1h',
     endDate: null,
+    latest: null,   // the latest delivery day with data (the end of the window when the page opens)
     data: null,
     charts: {},
     hoverIndex: -1,
@@ -232,7 +233,7 @@
     const fcOn = STATE.showFc && window.PKF;
     const dates = [];
     for (let d = STATE.windowDays - 1; d >= 0; d--) dates.push(_renAdd(endISO, -d));
-    if (fcOn) {
+    if (fcOn && (!STATE.latest || endISO >= STATE.latest)) {   // a past day chosen in the date picker: no forecast tail
       const t = pkTodayISO();
       for (const x of [t, _renAdd(t, 1)]) if (x > endISO && await PKF.day(zone, x)) dates.push(x);
     }
@@ -1151,6 +1152,7 @@
     STATE.cursors = _detectKeyMoments(STATE.data);
     if (host) host.style.opacity = '1';
     _paintControls();
+    _paintDate();
     _renderDriversStrip();
     _renderPanels();
     _renderEpisodes();
@@ -1159,9 +1161,40 @@
     _clearHover();   // side panel starts on the latest slot
   }
 
+  // ── the day the window ends on (note 245): any delivery day with a daily file for the zone ──
+  // first daily file holding each zone's prices (data/history/daily, the same as Data status › history per zone)
+  const ZONE_FIRST = { FR: '2016-01-01', DE_LU: '2019-12-31', ES: '2019-12-31', BE: '2019-12-31', NL: '2019-12-31' };
+  const _first = () => ZONE_FIRST[STATE.zone] || '2019-12-31';
+  function _paintDate(msg) {
+    const inp = document.getElementById('ma-date'), end = STATE.endDate, last = STATE.latest || end;
+    if (inp) { inp.min = _first(); if (last) inp.max = last; if (end) inp.value = end; }
+    const prev = document.getElementById('ma-prev'), next = document.getElementById('ma-next'), lat = document.getElementById('ma-latest');
+    if (prev) prev.disabled = !end || end <= _first();
+    if (next) next.disabled = !end || end >= last;
+    if (lat) lat.disabled = !end || end >= last;
+    const n = document.getElementById('ma-date-msg');
+    if (n) { n.textContent = msg || ''; n.hidden = !msg; }
+  }
+  window.maSetEndDate = async function (day) {
+    if (!STATE.latest) return;
+    if (day === 'latest' || !day) day = STATE.latest;
+    day = String(day).slice(0, 10);
+    if (day > STATE.latest) day = STATE.latest;
+    if (day < _first()) day = _first();
+    const d = await _fetchDaily(day);
+    if (!(d && d.zones && d.zones[STATE.zone])) {   // no prices for that day and zone: stay on the day shown
+      _paintDate((_fr() ? 'Pas de données pour le ' : 'No data for ') + new Date(day + 'T12:00:00Z').toLocaleDateString(_loc(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+      return;
+    }
+    STATE.endDate = day;
+    _paintDate('');
+    _reload();
+  };
+  window.maShiftDay = function (n) { if (STATE.endDate) maSetEndDate(_renAdd(STATE.endDate, n)); };
+
   window.maSetWindow = function (days) { STATE.windowDays = days; _reload(); };
   window.maSetGranularity = function (g) { STATE.granularity = g; _reload(); };
-  window.maSetZone = function (zone) { STATE.zone = zone; _reload(); _renderOutlook(); };
+  window.maSetZone = function (zone) { STATE.zone = zone; if (STATE.endDate && STATE.endDate < _first()) STATE.endDate = _first(); _reload(); _renderOutlook(); };
   window.maSetForecast = function (on) { STATE.showFc = !!on; _reload(); };
 
   // Forecast section under the panels: tomorrow in figures, the next 48 h, and the 5-week weather outlook.
@@ -1216,6 +1249,7 @@
       }
       if (!STATE.endDate) STATE.endDate = today;
     }
+    STATE.latest = STATE.endDate;
 
     const wrap = document.getElementById('ma-panels-wrap');
     if (wrap) wrap.addEventListener('mouseleave', _clearHover);

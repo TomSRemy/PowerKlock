@@ -150,7 +150,7 @@
     host.innerHTML = rs.map(r => `<tr>
         <td class="l">${r.source.label}</td><td class="l">${r.source.provider}</td>
         <td class="l">${r.source.kind === 'live' ? 'browser, live' : 'repository'}</td>
-        <td>${fmt(r.at)}</td><td class="l">${r.source.cadence}</td>
+        <td>${String(fmt(r.at)).split(' ').map(x => '<span style="white-space:nowrap">' + x + '</span>').join(' ')}</td><td class="l">${r.source.cadence}</td>
         <td class="l">${pill(r.state)}${r.detail ? ' <span style="color:var(--text3)">' + r.detail + '</span>' : ''}</td></tr>`).join('');
     document.getElementById('status-checked').textContent = 'Checked ' + fmt(new Date()) + ' (Paris)';
 
