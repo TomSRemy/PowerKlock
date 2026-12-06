@@ -589,13 +589,17 @@ function drawGoAuctionExtra() {
   const last = pubOf(a);
   let next = null;
   if (last) { const y = +last.slice(0, 4), mo = +last.slice(5, 7); const d1 = new Date(Date.UTC(mo === 12 ? y + 1 : y, mo % 12, 1)); const off = (3 - d1.getUTCDay() + 7) % 7; d1.setUTCDate(1 + off + 14); next = d1.toISOString().slice(0, 10); }
+  // the official calendar when it is loaded (EEX « Calendar <year> », data/auction_calendar.json, js/beta-auctions.js):
+  // the next auction's closure of the order book, in place of the estimate
+  const off = window.PKAuctions && PKAuctions.nextGo ? PKAuctions.nextGo() : null;
   const kp = document.getElementById('go-auct-kpis'), en = (v, d) => v == null || !isFinite(v) ? '–' : v.toFixed(d);   // key figures: the site's translation formats the numbers
   if (kp) kp.innerHTML =
     _fuelKpi(T('Dernière enchère', 'Latest auction'), fmtM(a.auction_month), '', T('production · résultats le ', 'production · results on ') + fmtD(last)) +
     _fuelKpi(T('Prix moyen pondéré', 'Weighted average price'), en(pa, 3), '€/MWh', pp != null ? (pa >= pp ? '▲ +' : '▼ ') + en(pa - pp, 3) + T(' € vs le mois précédent', ' € vs the month before') : '', pp != null ? (pa > pp ? 'down' : 'up') : null) +
     _fuelKpi(T('Volume attribué', 'Volume allocated'), en(va / 1000, 0), 'GWh', oa ? en(va / oa * 100, 0) + T(' % du volume offert', ' % of the volume offered') : '') +
     _fuelKpi(T('Prix de réserve', 'Reserve price'), en(GO_AUCTIONS.reserve_eur_mwh, 2), '€/MWh', T('fixé par l’État', 'set by the State')) +
-    _fuelKpi(T('Prochains résultats', 'Next results'), next ? fmtD(next) : '–', '', T('estimation : 3e mercredi du mois', 'estimate: third Wednesday of the month'));
+    (off ? _fuelKpi(T('Prochaine enchère', 'Next auction'), fmtD(off.date), '', T('clôture du carnet à ', 'order book closes at ') + off.time + T(' · ouvert le ', ' · opens on ') + fmtD(off.open) + ' · EEX')
+      : _fuelKpi(T('Prochains résultats', 'Next results'), next ? fmtD(next) : '–', '', T('estimation : 3e mercredi du mois', 'estimate: third Wednesday of the month')));
   // regions of the latest auction
   // EEX's labels: older files carry mis-encoded accents (UTF-8 read twice), and « Haut-de-France » for Hauts-de-France
   const rName = s => { let t = String(s || ''); for (let k = 0; k < 3 && /Ã|Â/.test(t); k++) { try { t = decodeURIComponent(escape(t)); } catch (e) { break; } } return t === 'Haut-de-France' ? 'Hauts-de-France' : t; };
@@ -635,7 +639,8 @@ function drawGoAuctionExtra() {
   // calendar: results dates, newest first, with the expected next one
   const cal = document.getElementById('go-auct-cal');
   if (cal) cal.innerHTML = '<table class="fuel-table"><thead><tr><th style="text-align:left">' + T('Résultats publiés', 'Results published') + '</th><th style="text-align:left">' + T('Mois de production', 'Production month') + '</th><th>€/MWh</th></tr></thead><tbody>' +
-    (next ? '<tr style="color:var(--text3)"><td class="l" style="text-align:left">' + fmtD(next) + ' (' + T('estimé', 'estimate') + ')</td><td class="l" style="text-align:left">' + fmtM(new Date(Date.UTC(+a.auction_month.slice(0, 4), +a.auction_month.slice(5, 7), 15)).toISOString().slice(0, 7)) + '</td><td>–</td></tr>' : '') +
+    (off && off.production_month ? '<tr style="color:var(--text3)"><td class="l" style="text-align:left">' + fmtD(off.matching) + ' (' + T('appariement, calendrier EEX', 'matching, EEX calendar') + ')</td><td class="l" style="text-align:left">' + fmtM(off.production_month) + '</td><td>–</td></tr>' :
+     next ? '<tr style="color:var(--text3)"><td class="l" style="text-align:left">' + fmtD(next) + ' (' + T('estimé', 'estimate') + ')</td><td class="l" style="text-align:left">' + fmtM(new Date(Date.UTC(+a.auction_month.slice(0, 4), +a.auction_month.slice(5, 7), 15)).toISOString().slice(0, 7)) + '</td><td>–</td></tr>' : '') +
     A.slice().reverse().slice(0, 18).map(x => '<tr><td class="l" style="text-align:left">' + fmtD(pubOf(x)) + '</td><td class="l" style="text-align:left">' + fmtM(x.auction_month) + '</td><td>' + nf(wavg(x), 3) + '</td></tr>').join('') + '</tbody></table>';
 }
 

@@ -11,8 +11,12 @@ history (built once from the annual GLOBAL Results ZIPs) is preserved; each run
 adds/refreshes the months found in the freshly downloaded file(s). Same parser
 is used for backfill and monthly runs => identical schema.
 
+The same page's « Calendar <year> » table (dates of the coming auctions) goes to data/auction_calendar.json
+(scripts/go_auction_calendar.py, scripts/auction_calendar.py), read before the results so that a page without new
+results still refreshes the calendar.
+
 Source : https://www.eex.com/en/markets/energy-certificates/french-auctions-power
-CI deps : pip install requests pandas lxml openpyxl
+CI deps : pip install requests pandas lxml openpyxl pypdf
 """
 
 import io
@@ -26,6 +30,10 @@ from pathlib import Path
 
 import requests
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auction_calendar as acal  # noqa: E402
+import go_auction_calendar as gocal  # noqa: E402
 
 BASE = "https://www.eex.com"
 URL = BASE + "/en/markets/energy-certificates/french-auctions-power"
@@ -221,6 +229,26 @@ def extract_reserve(html):
     return price(m.group(1)) if m else None
 
 
+# ── calendar of the coming auctions → data/auction_calendar.json ────────────
+def update_calendar(html, sess):
+    def get(u):
+        r = sess.get(u, timeout=60)
+        return r.content if r.ok else None
+    try:
+        got = gocal.read(html, get, dt.date.today())
+    except Exception as e:  # noqa: BLE001 — the results are read even when the calendar is not
+        print(f"WARN: calendar not read: {type(e).__name__} {e}")
+        return 0
+    if not got:
+        print("WARN: no auction calendar on the page; data/auction_calendar.json left as it was.")
+        return 0
+    data = acal.load()
+    acal.replace_types(data, ["go_fr"], got, {"name": "EEX — French Auctions for Guarantees of Origin, calendar", "url": URL})
+    acal.save(data)
+    print(f"calendar: {len(got)} GO auction(s), {got[0]['auction_month']} to {got[-1]['auction_month']}")
+    return len(got)
+
+
 # ── store ────────────────────────────────────────────────────────────────────
 def load_existing():
     if OUT.exists():
@@ -251,6 +279,7 @@ def main():
     reserve = extract_reserve(html)
     links = rank_links(find_download_links(html))
     print(f"HTTP {status} · HTML {len(html)} · {len(links)} result link(s)")
+    update_calendar(html, sess)
     for u in links[:6]:
         print("   link:", u)
     if not links:
