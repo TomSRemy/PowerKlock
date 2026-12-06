@@ -2320,6 +2320,13 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
             <option value="BE">Belgium</option>
             <option value="NL">Netherlands</option>
           </select>
+          <span class="ma-date-pick">
+            <button class="pk-btn-ghost" type="button" id="ma-prev" onclick="maShiftDay(-1)" title="Previous day" aria-label="Previous day">‹</button>
+            <input type="date" id="ma-date" aria-label="Last day of the window" title="Last day of the window" onchange="this.value && maSetEndDate(this.value)">
+            <button class="pk-btn-ghost" type="button" id="ma-next" onclick="maShiftDay(1)" title="Next day" aria-label="Next day">›</button>
+            <button class="pk-btn-ghost" type="button" id="ma-latest" onclick="maSetEndDate('latest')">Latest day</button>
+          </span>
+          <span class="fuel-note" id="ma-date-msg" hidden></span>
           <span class="updated-badge">ENTSO-E · market data · Open-Meteo</span>
         </div>
         </div>
@@ -3794,8 +3801,8 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <div class="pr-breadcrumb"><span class="pr-breadcrumb-parent pk-bc-static">Power</span><span class="pr-breadcrumb-sep">›</span><span class="pr-breadcrumb-current">Imbalance Prices</span></div>
           <div class="pr-tabs-bar-filters">
           <select class="country-select" id="imb-zone" onchange="drawImbalance()">
+            <option value="FR">France (RTE)</option>
             <option value="BE">Belgium (Elia)</option>
-            <option value="FR" disabled>France (RTE) — not ingested yet</option>
             <option value="DE" disabled>Germany (reBAP) — not ingested yet</option>
             <option value="NL" disabled>Netherlands (TenneT) — not ingested yet</option>
           </select>
@@ -3808,11 +3815,28 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
       </div>
       <div class="hist-section hist-section-strong" id="hs-imbalance-0">
         <div class="hist-section-header open" onclick="toggleStrongSection('hs-imbalance-0')">
-          <div class="hist-section-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Imbalance board<span class="pk-hs-meta">Single imbalance price vs day-ahead · system imbalance · 15-min settlement</span></div>
+          <div class="hist-section-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Imbalance board<span class="pk-hs-meta" id="imb-meta">Two prices per quarter-hour, PRE+ and PRE−, vs day-ahead · 15-min settlement</span></div>
           <svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="hist-section-body open" id="hs-body-imbalance-0">
 <div class="kpi-strip fuel-kpis" id="imb-kpis"></div>
+<div data-imb-z="FR">
+<div class="chart-container fuel-card" style="margin-bottom:14px">
+        <div class="fuel-card-head"><div><div class="table-title" id="imb-fr-intraday-title">Imbalance prices PRE+ and PRE− vs day-ahead</div><div class="fuel-card-sub">€/MWh per quarter-hour · PRE− settles a deficit (short), PRE+ a surplus (long)</div></div><span class="source-badge">ENTSO-E · RTE</span></div>
+        <div style="position:relative;height:320px"><canvas id="imb-fr-intraday" style="width:100%;height:320px"></canvas></div>
+      </div>
+<div class="fuel-grid-2">
+        <div class="chart-container fuel-card">
+          <div class="fuel-card-head"><div><div class="table-title">Daily imbalance prices</div><div class="fuel-card-sub">Daily average of PRE− and PRE+ vs the day-ahead (€/MWh)</div></div><span class="source-badge">ENTSO-E</span></div>
+          <div style="position:relative;height:290px"><canvas id="imb-fr-days" style="width:100%;height:290px"></canvas></div>
+        </div>
+        <div class="chart-container fuel-card">
+          <div class="fuel-card-head"><div><div class="table-title">Imbalance prices − day-ahead</div><div class="fuel-card-sub" id="imb-fr-dist-sub">Distribution of the quarter-hour gap to the day-ahead (€/MWh)</div></div><span class="source-badge">ENTSO-E</span></div>
+          <div style="position:relative;height:290px"><canvas id="imb-fr-dist" style="width:100%;height:290px"></canvas></div>
+        </div>
+      </div>
+</div>
+<div data-imb-z="BE" hidden>
 <div class="chart-container fuel-card" style="margin-bottom:14px">
         <div class="fuel-card-head"><div><div class="table-title" id="imb-intraday-title">Imbalance price vs day-ahead</div><div class="fuel-card-sub">€/MWh (left) · system imbalance MW (bars, right; negative = system short)</div></div><span class="source-badge">Elia · ENTSO-E</span></div>
         <div style="position:relative;height:320px"><canvas id="imb-intraday" style="width:100%;height:320px"></canvas></div>
@@ -3827,6 +3851,8 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <div style="position:relative;height:290px"><canvas id="imb-dist" style="width:100%;height:290px"></canvas></div>
         </div>
       </div>
+</div>
+<div class="fuel-note" id="imb-note"></div>
         </div>
       </div>
       <div class="hist-section hist-section-strong" id="hs-imbalance-fr">
@@ -3849,9 +3875,8 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
         <div class="hist-section-body open" id="hs-body-imbalance-1">
 <div class="table-wrap">
         <div class="table-header"><span class="table-title" id="imb-table-title">Largest deviations</span><span class="source-badge">top 10 quarter-hours by |imbalance − DA|</span></div>
-        <table class="fuel-table"><thead><tr><th style="text-align:left">Quarter-hour</th><th>Imbalance</th><th>Day-ahead</th><th>Spread</th><th>System imbalance</th><th style="text-align:left">Position</th></tr></thead><tbody id="imb-tbody"></tbody></table>
+        <div style="overflow-x:auto"><table class="fuel-table"><thead id="imb-thead"><tr><th style="text-align:left">Quarter-hour</th><th>Imbalance</th><th>Day-ahead</th><th>Spread</th><th>System imbalance</th><th style="text-align:left">Position</th></tr></thead><tbody id="imb-tbody"></tbody></table></div>
       </div>
-<div class="fuel-note" id="imb-note"></div>
         </div>
       </div>
     </div>

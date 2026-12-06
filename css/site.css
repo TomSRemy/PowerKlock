@@ -1688,6 +1688,13 @@
   .status-table { width: 100%; font-size: 12px; }
   .status-table td, .status-table th { white-space: nowrap; }
   .status-table td.l, .status-table th.l { text-align: left; }
+  /* long cells (dataset, provider, cadence, the status detail) wrap: the last column stays in view (note 246) */
+  .status-table td.l { white-space: normal; overflow-wrap: break-word; min-width: 8ch; }
+  .status-table td.l:last-child { min-width: 18ch; overflow-wrap: anywhere; }
+  #status-sources td { padding-left: 8px; padding-right: 8px; }
+  #status-sources td { white-space: normal; }
+  .status-table td.l .pk-st { white-space: nowrap; }
+  .status-table th { white-space: normal; vertical-align: bottom; }
   .pk-st { display: inline-block; font: 600 10.5px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 4px; border: 1px solid; }
   .pk-st-ok { color: var(--up); border-color: rgba(20,211,169,.4); background: var(--up-dim); }
   .pk-st-late { color: var(--warn); border-color: rgba(238,155,0,.4); background: var(--warn-dim); }
@@ -5224,3 +5231,9 @@ html.pk-app .ob-toast { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
 .news-card-a:hover .news-title { color: var(--accent); }
 .news-card-g .nf-grp-l { margin: 10px 0 8px; font-size: 12px; }
 @media (max-width: 700px) { .nf-grp-l a { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } }
+/* Market analysis: the day the window ends on (note 245) */
+.ma-date-pick { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.ma-date-pick input[type="date"] { background: var(--bg3); border: 1px solid var(--border); color: var(--text); border-radius: 5px; height: 28px; padding: 0 6px; font: 12px 'JetBrains Mono', monospace; color-scheme: dark; min-width: 0; }
+html[data-theme="light"] .ma-date-pick input[type="date"] { color-scheme: light; }
+.ma-date-pick .pk-btn-ghost:disabled { opacity: .35; cursor: default; }
+#ma-date-msg { margin: 0; padding: 0; font-size: 11.5px; color: var(--warn); }

@@ -841,3 +841,8 @@ html.pk-beta .pkh-news { flex: 1; }
 @media (max-width: 760px) { #page-pkb-ppaRef .kpi-strip.ppr-k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #page-pkb-ppaRef .fuel-grid-2 > [hidden] { display: none !important; }
 #page-pkb-ppaRef #ppr-tab td, #page-pkb-ppaRef #ppr-tab th { white-space: nowrap; }
+/* the logo in the beta's yellow (note 247, 6 Dec. 2026): the mint of the mark, its dot and « Klock » become the accent;
+   the current site keeps assets/logo-header.png. Light theme: a deeper gold, the pale yellow is unreadable on white */
+html.pk-beta .logo-img { content: url(../assets/logo-header-beta.png); }
+html.pk-beta[data-theme="light"] .logo-img { content: url(../assets/logo-header-beta-light.png); }
+html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
