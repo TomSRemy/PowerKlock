@@ -1,161 +1,29 @@
 {
- "updated": "2026-12-05T20:40:55+00:00",
+ "updated": "2026-12-06T05:55:48+00:00",
  "outlets": [
-  {
-   "outlet": "business-times.fr",
-   "site": "business-times.fr",
-   "n": 2,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "وكالة سبأ",
-   "site": "saba.ye",
-   "n": 2,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "2424.mg",
-   "site": "2424.mg",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Ahraminfo",
-   "site": "french.ahram.org.eg",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "AOL.com",
-   "site": "aol.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Atlantico",
-   "site": "atlantico.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Devdiscourse",
-   "site": "devdiscourse.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "ET EnergyWorld",
-   "site": "energy.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Expats.cz",
-   "site": "expats.cz",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
   {
    "outlet": "FOREX.com",
    "site": "forex.com",
    "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Gulf Times",
-   "site": "gulf-times.com",
+   "outlet": "Jordan News",
+   "site": "jordannews.jo",
    "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Génération NT",
-   "site": "generation-nt.com",
+   "outlet": "SteelRadar",
+   "site": "steelradar.com",
    "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   },
   {
-   "outlet": "i24NEWS",
-   "site": "i24news.tv",
+   "outlet": "Yakın Doğu Haber",
+   "site": "ydh.com.tr",
    "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Le Bien Public",
-   "site": "bienpublic.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Le Populaire du Centre",
-   "site": "lepopulaire.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Le Revenu",
-   "site": "lerevenu.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "NeozOne",
-   "site": "neozone.org",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Parole de mamans",
-   "site": "paroledemamans.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Petite République.com",
-   "site": "petiterepublique.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Reda KOHEN",
-   "site": "kohenavocats.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "The New Region",
-   "site": "thenewregion.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "TotalEnergies.com",
-   "site": "totalenergies.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "TSA - Tout Sur l'Algérie",
-   "site": "tsa-algerie.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
+   "first_seen": "2026-12-06"
   }
  ]
 }

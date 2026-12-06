@@ -966,5 +966,21 @@
  "242": {
   "status": "done",
   "reply": "Corrigé (bêta) : les tuiles de la vue d'ensemble changeaient l'adresse sans ouvrir la page sur certains navigateurs ; elles ouvrent maintenant Day-ahead, Prix négatifs et Prix à terme. En français, « Forwards » devient « Prix à terme » (menu, fil d'Ariane, recherche, tuiles)."
+ },
+ "244": {
+  "status": "done",
+  "reply": "Fait (bêta) : la page s'ouvre sur la France avec ses deux prix, PRE+ (écart positif, surplus) et PRE− (écart négatif, déficit), au quart d'heure face au day-ahead, jour par jour et en distribution (ENTSO-E, prix publiés par RTE, déjà relevés chaque jour). La Belgique a vraiment un seul prix, le même pour un surplus et un déficit : la note sous le graphique le dit, et les deux prix marginaux d'activation dont il est tiré (MIP à la hausse, MDP à la baisse) sont ajoutés. Le tableau des plus grands écarts revient dans l'onglet Quotidien."
+ },
+ "245": {
+  "status": "done",
+  "reply": "Fait (bêta) : un sélecteur de date, avec jour précédent, jour suivant et « Dernier jour », choisit le dernier jour de la fenêtre ; toute la page (graphiques, moments clés, lecture du marché) se refait pour ce jour. Dates possibles : depuis 2016 pour la France, fin 2019 pour les autres zones ; un jour sans données est refusé avec un message."
+ },
+ "246": {
+  "status": "done",
+  "reply": "Corrigé : les cellules longues du tableau des sources (jeu de données, fournisseur, fréquence, détail de l'état) passent à la ligne, la dernière colonne reste visible à 1024 et 1280 px ; sur téléphone le tableau défile dans son cadre, sans faire défiler la page."
+ },
+ "247": {
+  "status": "done",
+  "reply": "Fait (bêta) : le logo passe au jaune de la bêta (l'éclair, le point et « Klock ») dans l'en-tête, l'icône jaune sur petit écran, et le nom PowerKlock dans les textes suit déjà la couleur d'accent. La version actuelle garde le logo vert."
  }
 }

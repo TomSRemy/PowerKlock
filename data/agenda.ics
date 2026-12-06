@@ -8,26 +8,8 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cons-9f9d427373c71589@powerklock.com
-DTSTAMP:20261205T205019Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
- d’arrêté portant modification des bonifications associées aux fiches 
- d’opérations standardisées portant les référ
-DESCRIPTION:Projet d’arrêté portant modification des bonifications asso
- ciées aux fiches d’opérations standardisées portant les références 
- BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’
- énergie\nDate limite de réponse. Source : Ministère · Énergies et cli
- mat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/pro
- jet-d-arrete-portant-modification-des-a3490.html
-URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
- t-d-arrete-portant-modification-des-a3490.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cons-ce93090a3ce63c75@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -44,7 +26,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-8c4645aca67c99c8@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -61,7 +43,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-a9e4d5d790d94ff8@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -78,7 +60,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-b5c6f429254d0d04@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -97,7 +79,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-c02d4e325d95022a@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -114,7 +96,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-f02e0dd97d92d0e1@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -131,7 +113,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-3cdc1ebef92fab48@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Fin de consultation · RTE · La concertation préalable sur le pro
@@ -148,7 +130,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-951f62c43f7f5ad7@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Méthod
@@ -164,7 +146,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-2114f462657fdf8a@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -183,7 +165,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-675108acfa7563e9@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Arrêt
@@ -200,7 +182,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-0c44af30ac7228e5@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -218,7 +200,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-f8d72c0940c2d364@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Fin de consultation · RTE · Création d'une ligne électrique ent
@@ -233,7 +215,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-37af0577ea96bd23@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -251,7 +233,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-7557c4e0e82fe9e1@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -267,8 +249,26 @@ URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cons-9f9d427373c71589@powerklock.com
+DTSTAMP:20261206T055039Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant modification des bonifications associées aux fiches 
+ d’opérations standardisées portant les référ
+DESCRIPTION:Projet d’arrêté portant modification des bonifications asso
+ ciées aux fiches d’opérations standardisées portant les références 
+ BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’
+ énergie\nDate limite de réponse. Source : Ministère · Énergies et cli
+ mat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/pro
+ jet-d-arrete-portant-modification-des-a3490.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-modification-des-a3490.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ev-neg-5mw@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Arrêt aux prix négatifs dès 5 MW
@@ -284,7 +284,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-cbam-cert@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Vente des certificats CBAM
@@ -296,7 +296,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-neg-1mw-apply@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Arrêt aux prix négatifs dès 1 MW
@@ -312,7 +312,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-cfd-2way@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:Contrats pour différence bidirectionnels obligatoires
@@ -325,7 +325,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-ets2@powerklock.com
-DTSTAMP:20261205T205019Z
+DTSTAMP:20261206T055039Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
 SUMMARY:Démarrage de l’ETS2 (bâtiments\, transport)

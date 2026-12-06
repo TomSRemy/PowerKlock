@@ -415,7 +415,7 @@
       html += '<div class="kpi-strip fr-kpi-strip">';
       html += kpiCard('Base FR', num(base, 2), '\u20AC/MWh',
         delta !== null ? (delta >= 0 ? '\u25B2' : '\u25BC') + num(Math.abs(delta), 2) + ' vs J-1' : 'vs J-1 unavailable',
-        delta === null ? 'flat' : (delta >= 0 ? 'up' : 'down'));
+        delta === null ? 'flat' : (delta > 0 ? 'down' : 'up'));   // rise red (kpi-down), fall green
       html += kpiCard('Peak', num(po.peak, 2), '\u20AC/MWh', '08h-20h');
       html += kpiCard('Off-peak', num(po.off, 2), '\u20AC/MWh', '00h-08h / 20h-24h');
       html += kpiCard('Ratio peak/base', ratio !== null ? num(ratio, 2) : '--', 'x',
@@ -964,7 +964,7 @@
         var m = mean(sp.data);
         html += kpiCard('Spread FR-' + sp.nb.label, num(m, 2), '\u20AC/MWh',
           m !== null ? (m >= 0 ? 'FR above' : 'FR below') : '',
-          m === null ? 'flat' : (m >= 0 ? 'up' : 'down'));
+          m === null ? 'flat' : (m > 0 ? 'down' : 'up'));
       });
       html += '</div>';
 

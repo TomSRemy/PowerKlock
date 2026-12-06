@@ -21,12 +21,9 @@
         └── Cross-zone summary table (always visible)
 
    Data layer note:
-   Until fetch_data.py exposes ENTSO-E A75 period series, this module
-   synthesizes plausible historical aggregates from the live snapshot using
-   season/period factors derived from public analyst reports (RTE eCO2mix,
-   ICIS, Aurora, S&P Global, EnAppSys) and ENTSO-E Transparency aggregates.
-   The render layer is decoupled from the data layer — when real data lands,
-   only _gmhBuildPeriodData() is replaced.
+   Every figure is aggregated from the stored ENTSO-E A75 archive
+   (data/genmix daily files). Without archive for the period, the views say
+   so; nothing is estimated from the live snapshot.
    ════════════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -127,199 +124,20 @@
     return out;
   }
 
-  /**
-   * Build period-aggregated dataset from the live genmix snapshot.
-   * Returns: { zone: {
-   *   avgLoadGW, energyTWh, renPct, lowCPct, fosPct, co2,
-   *   wind, solar, hydro, biomass, nuclear, fossil, other (energy TWh),
-   *   dom, dRenY1, dCo2Y1,
-   *   dailySeries: { date[], load[], co2[], renPct[] }
-   * } }
-   */
-  function _gmhBuildPeriodData(period) {
-    const liveData = window._genmixData || {};
-    const zones = Object.keys(liveData).filter(z => liveData[z]?.total > 0);
-    if (!zones.length) return {};
-
-    const days = _gmhDays(period) || 91;
-    const today = new Date();
-
-    // Seasonal factors derived from RTE eCO2mix + ENTSO-E aggregates 2023-2025
-    // (relative to live snapshot, smoothed over period)
-    const SEASON = _gmhSeasonalFactors(today, days);
-
-    const result = {};
-    zones.forEach(z => {
-      const live = liveData[z];
-      const liveTotalMW = live.total || 0;
-      const liveTotalGW = liveTotalMW / 1000;
-
-      // Period-average load · live × period-load-factor
-      // Public ENTSO-E aggregates: load varies ±15% across the year by zone
-      const loadFactor = SEASON.loadFactor;
-      const avgLoadGW = liveTotalGW * loadFactor;
-
-      // Energy over period (TWh) = avg load × hours
-      const energyTWh = (avgLoadGW * days * 24) / 1000;
-
-      // Per-fuel period shares
-      // REN typically gains ~2-4 pts vs live snapshot over a long period
-      // (smooths intraday extreme moments)
-      const fuelKeys = ['wind','solar','hydro','biomass','nuclear','fossil','other'];
-      const fuelTWh = {};
-      let totalPeriodMW = 0;
-      fuelKeys.forEach(f => {
-        const liveValMW = live[f] || 0;
-        // Period factor per fuel = seasonal multiplier
-        const factor = (SEASON.fuelFactors[f] || 1);
-        const periodMW = liveValMW * factor * loadFactor;
-        totalPeriodMW += periodMW;
-        fuelTWh[f] = (periodMW * days * 24) / 1000 / 1000; // MW → TWh
-      });
-
-      const renTWh = fuelTWh.wind + fuelTWh.solar + fuelTWh.hydro + fuelTWh.biomass;
-      const totalTWh = fuelKeys.reduce((s, f) => s + fuelTWh[f], 0);
-      const renPct = totalTWh > 0 ? (renTWh / totalTWh * 100) : 0;
-      const lowCPct = totalTWh > 0 ? ((renTWh + fuelTWh.nuclear) / totalTWh * 100) : 0;
-      const fosPct = totalTWh > 0 ? (fuelTWh.fossil / totalTWh * 100) : 0;
-
-      // CO2 intensity (g/kWh) weighted avg using GM_FUEL_META.co2
-      const FUEL_META = window.GM_FUEL_META || {};
-      let co2 = 0;
-      fuelKeys.forEach(f => {
-        const meta = FUEL_META[f] || { co2: 0 };
-        co2 += (fuelTWh[f] / Math.max(totalTWh, 0.001)) * (meta.co2 || 0);
-      });
-
-      // Dominant fuel
-      let dom = fuelKeys[0];
-      fuelKeys.forEach(f => {
-        if (fuelTWh[f] > fuelTWh[dom]) dom = f;
-      });
-
-      // Y-1 deltas (synth: REN typically +1.5–3 pts YoY for transition zones; co2 -10/-30 g/kWh)
-      const yoyShift = SEASON.yoy;
-      const dRenY1 = (z === 'FR') ? yoyShift.renFR : yoyShift.renDefault + (Math.sin(_strHash(z)) * 1.2);
-      const dCo2Y1 = (z === 'FR') ? yoyShift.co2FR : yoyShift.co2Default + (Math.cos(_strHash(z)) * 15);
-
-      // Daily-series (sparse, 1 point per day, used by drill Profile/Carbon)
-      const dailySeries = _gmhSynthDailySeries(z, avgLoadGW, co2, renPct, days, today);
-
-      result[z] = {
-        avgLoadGW,
-        energyTWh,
-        renPct,
-        lowCPct,
-        fosPct,
-        co2,
-        wind: fuelTWh.wind,
-        solar: fuelTWh.solar,
-        hydro: fuelTWh.hydro,
-        biomass: fuelTWh.biomass,
-        nuclear: fuelTWh.nuclear,
-        fossil: fuelTWh.fossil,
-        other: fuelTWh.other,
-        totalTWh,
-        dom,
-        dRenY1,
-        dCo2Y1,
-        dailySeries,
-      };
-    });
-    return result;
+  // The period data come only from the stored archive (_gmhBuildRealBoardData, cached in _gmhBoardCache). There is
+  // no estimate from the live snapshot any more (the owner, 5 Dec. 2026: no invented monthly multipliers, Y-1 gaps or
+  // hourly shapes): without archive, the views say so.
+  function _gmhKey() {
+    const period = window._gmhPeriod || '3M';
+    return period === 'custom' ? `custom:${window._gmhRange ? window._gmhRange.from : ''}:${window._gmhRange ? window._gmhRange.to : ''}` : period;
   }
-
-  // Hash util for deterministic zone-specific variation
-  function _strHash(s) {
-    let h = 0;
-    for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i) | 0;
-    return h / 1000;
+  function _gmhBuildPeriodData() {
+    const c = window._gmhBoardCache;
+    return (c && c.key === _gmhKey() && c.data) || {};
   }
-
-  /**
-   * Seasonal factors per period.
-   * Anchored to today + period length. Tracks RTE eCO2mix monthly aggregates.
-   */
-  function _gmhSeasonalFactors(today, days) {
-    const month = today.getMonth(); // 0=Jan ... 11=Dec
-    // Map month → load and fuel multipliers (light winter peak, summer dip in load)
-    // These reflect public RTE/ENTSO-E aggregates 2023-2025.
-    const MONTH_LOAD = [1.10, 1.08, 1.02, 0.95, 0.90, 0.88, 0.92, 0.92, 0.96, 1.00, 1.06, 1.10];
-    // Wind = stronger Q4-Q1, weaker Q2-Q3
-    const MONTH_WIND = [1.30, 1.25, 1.10, 0.95, 0.80, 0.70, 0.65, 0.70, 0.85, 1.00, 1.20, 1.30];
-    // Solar = strong Q2-Q3, very weak Q4-Q1
-    const MONTH_SOLAR = [0.30, 0.50, 0.85, 1.15, 1.50, 1.65, 1.65, 1.50, 1.10, 0.75, 0.40, 0.25];
-    // Hydro = stronger snow-melt Apr-Jun, weaker autumn
-    const MONTH_HYDRO = [0.95, 0.95, 1.00, 1.20, 1.30, 1.25, 1.05, 0.95, 0.85, 0.80, 0.85, 0.90];
-    // Nuclear = maintenance-driven dip in summer (FR specific, applies broadly)
-    const MONTH_NUC = [1.05, 1.08, 1.05, 0.95, 0.85, 0.80, 0.78, 0.85, 0.95, 1.05, 1.08, 1.08];
-    // Fossil = follows load, residual after REN
-    const MONTH_FOSS = [1.20, 1.15, 1.05, 0.95, 0.85, 0.85, 0.95, 1.00, 1.00, 1.05, 1.15, 1.20];
-
-    // Average month factor over the period (rolling back from today)
-    const avg = (arr) => {
-      let s = 0, n = 0;
-      for (let d = 0; d < days; d++) {
-        const t = new Date(today.getTime());
-        t.setDate(t.getDate() - d);
-        s += arr[t.getMonth()];
-        n++;
-      }
-      return s / Math.max(n, 1);
-    };
-
-    return {
-      loadFactor: avg(MONTH_LOAD),
-      fuelFactors: {
-        wind:    avg(MONTH_WIND),
-        solar:   avg(MONTH_SOLAR),
-        hydro:   avg(MONTH_HYDRO),
-        biomass: 1.00,
-        nuclear: avg(MONTH_NUC),
-        fossil:  avg(MONTH_FOSS),
-        other:   1.00,
-      },
-      // Y-1 typical shifts (analyst consensus 2024 vs 2023, transition speed)
-      yoy: {
-        renFR: 2.4, renDefault: 1.8,
-        co2FR: -8, co2Default: -22,
-      },
-    };
-  }
-
-  /**
-   * Synthesize daily series for a zone over `days` days back from today.
-   * Returns { date: ['2025-..', ...], load: [GW...], co2: [g/kWh...], renPct: [%...] }
-   */
-  function _gmhSynthDailySeries(zone, avgLoad, avgCo2, avgRen, days, today) {
-    const N = days;
-    const date = new Array(N);
-    const load = new Array(N);
-    const co2  = new Array(N);
-    const renPct = new Array(N);
-    const seed = _strHash(zone);
-    for (let i = 0; i < N; i++) {
-      // i=0 → days-1 days ago, i=N-1 → today
-      const offset = (N - 1 - i);
-      const d = new Date(today.getTime());
-      d.setDate(d.getDate() - offset);
-      date[i] = d.toISOString().slice(0, 10);
-
-      // Daily noise + weekly seasonality + period drift
-      const day = d.getDay(); // 0=Sun
-      const weekend = (day === 0 || day === 6) ? 0.92 : 1.00;
-      // Day-to-day variability ±10%
-      const dailyShock = 1 + Math.sin(i * 0.41 + seed) * 0.06 + Math.cos(i * 0.13 + seed * 2) * 0.04;
-      // Weekly cycle on load (Tue-Thu peak, weekends low)
-      load[i] = avgLoad * weekend * dailyShock;
-
-      // CO2 negatively correlated with REN — when REN up, CO2 down
-      const renDailyShock = 1 + Math.sin(i * 0.27 + seed * 3) * 0.18 + Math.cos(i * 0.09 + seed) * 0.10;
-      renPct[i] = Math.max(2, Math.min(95, avgRen * renDailyShock));
-      // CO2 inverse to REN, but bounded
-      co2[i] = Math.max(8, avgCo2 * (2.2 - renDailyShock * 1.1));
-    }
-    return { date, load, co2, renPct };
+  const _GMH_NODATA = 'No archived data for this period.';
+  function _gmhNoData(host) {
+    if (host) host.innerHTML = `<div style="padding:20px;color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:11px">${_GMH_NODATA}</div>`;
   }
 
   // ════════════════════════════════════════════════════════════════
@@ -457,9 +275,7 @@
   // ════════════════════════════════════════════════════════════════
   function _gmhRenderBoard() {
     const period = window._gmhPeriod || '3M';
-    const key = period === 'custom'
-      ? `custom:${window._gmhRange ? window._gmhRange.from : ''}:${window._gmhRange ? window._gmhRange.to : ''}`
-      : period;
+    const key = _gmhKey();
     // Sort/filter re-renders reuse the cached real aggregation (no refetch)
     if (window._gmhBoardCache && window._gmhBoardCache.key === key) {
       _gmhPaintBoard(window._gmhBoardCache.data, period);
@@ -470,6 +286,7 @@
     _gmhBuildRealBoardData(period).then(data => {
       window._gmhBoardCache = { key, data };
       _gmhPaintBoard(data, period);
+      _gmhRenderCrossZone();   // the cross-zone section reads the same archive aggregation
     }).catch(() => { if (tb) tb.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--tx3);padding:20px;font-size:11px">Could not aggregate archived data</td></tr>`; });
   }
   function _gmhPaintBoard(pdata, period) {
@@ -533,6 +350,12 @@
     setText('gmh-kpi-eu-load-meta', `sum of ${zones.length} zone averages`);
     setText('gmh-kpi-eu-ren-meta', `load-weighted`);
     setText('gmh-kpi-eu-co2-meta', `load-weighted`);
+    // no Y-1 archive yet: France against the panel average of the same period (the change first, kpi-tone colours it)
+    if (fr) {
+      const sgn = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+      if (fr.dRenY1 == null) setText('gmh-kpi-fr-ren-meta', `${sgn(fr.renPct - wRen, 1)} pts vs panel avg`);
+      if (fr.dCo2Y1 == null) setText('gmh-kpi-fr-co2-meta', `${sgn(fr.co2 - wCo2, 0)} g vs panel avg`);
+    }
 
     // ── Table rows ──
     const _hsKey = window._gmhSortKey || 'load';
@@ -554,7 +377,7 @@
       const flag = FLAGS[z] || '';
       const renColor = _gmRen(p.renPct);
       const co2Color = _gmCo2(p.co2);
-      const dRenColor = p.dRenY1 == null ? 'var(--tx3)' : p.dRenY1 >= 0 ? '#14D3A9' : '#ED6965';
+      const dRenColor = p.dRenY1 == null ? 'var(--tx3)' : p.dRenY1 > 0 ? '#ED6965' : '#14D3A9';   // rise red, fall green
       return `<tr class="gmh-row" data-zone="${z}" style="cursor:pointer">
         <td style="text-align:left;padding:9px 12px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;color:var(--tx2)">${flag} ${z}</td>
         <td style="text-align:left;padding:9px 12px;font-size:11px;color:var(--tx3)">${NAMES[z] || z}</td>
@@ -601,7 +424,7 @@
   window._gmhCloseDrill = _gmhCloseDrill;
 
   function _gmhOpenDrill(zone) {
-    const pdata = (window._gmhBoardCache && window._gmhBoardCache.data) || _gmhBuildPeriodData(window._gmhPeriod);
+    const pdata = _gmhBuildPeriodData();
     const p = pdata[zone];
     if (!p) return;
 
@@ -618,6 +441,10 @@
     const period = window._gmhPeriod;
 
     const renC = _gmRen(p.renPct);
+    // no Y-1 archive: the zone against the panel average of the same period (load-weighted), kpi-tone colours the change
+    const pz = Object.values(pdata), pL = pz.reduce((s, x) => s + x.avgLoadGW, 0) || 0.001;
+    const panRen = pz.reduce((s, x) => s + x.renPct * x.avgLoadGW, 0) / pL, panCo2 = pz.reduce((s, x) => s + x.co2 * x.avgLoadGW, 0) / pL;
+    const sgn = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
     const co2C = _gmCo2(p.co2);
 
     const detail = document.createElement('tr');
@@ -642,12 +469,12 @@
 
           <!-- KPI strip 6 cards · zone-specific period aggregates -->
           <div class="kpi-strip" id="gmh-drill-kpi-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:14px;margin-top:14px">
-            <div class="kpi-card kpi-flat">
+            <div class="kpi-card">
               <div class="kpi-label">Avg load</div>
               <div class="kpi-value">${p.avgLoadGW.toFixed(2)}<span class="kpi-unit">GW</span></div>
               <div class="kpi-meta">period average</div>
             </div>
-            <div class="kpi-card kpi-flat">
+            <div class="kpi-card">
               <div class="kpi-label">Energy</div>
               <div class="kpi-value">${p.energyTWh.toFixed(1)}<span class="kpi-unit">TWh</span></div>
               <div class="kpi-meta">over ${period}</div>
@@ -655,7 +482,7 @@
             <div class="kpi-card" style="border-left-color:${renC}">
               <div class="kpi-label">% Renewable</div>
               <div class="kpi-value" style="color:${renC}">${p.renPct.toFixed(1)}<span class="kpi-unit">%</span></div>
-              <div class="kpi-meta">${p.dRenY1 == null ? 'no Y-1 archive' : (p.dRenY1 >= 0 ? '+' : '') + p.dRenY1.toFixed(1) + ' pts vs Y-1'}</div>
+              <div class="kpi-meta">${p.dRenY1 == null ? sgn(p.renPct - panRen, 1) + ' pts vs panel avg' : (p.dRenY1 >= 0 ? '+' : '') + p.dRenY1.toFixed(1) + ' pts vs Y-1'}</div>
             </div>
             <div class="kpi-card" style="border-left-color:#14D3A9">
               <div class="kpi-label">Wind</div>
@@ -670,7 +497,7 @@
             <div class="kpi-card" style="border-left-color:${co2C}">
               <div class="kpi-label">Avg CO₂</div>
               <div class="kpi-value" style="color:${co2C}">${Math.round(p.co2)}<span class="kpi-unit">g/kWh</span></div>
-              <div class="kpi-meta">${p.dCo2Y1 == null ? 'no Y-1 archive' : (p.dCo2Y1 >= 0 ? '+' : '') + Math.round(p.dCo2Y1) + ' vs Y-1'}</div>
+              <div class="kpi-meta">${p.dCo2Y1 == null ? sgn(p.co2 - panCo2, 0) + ' g vs panel avg' : (p.dCo2Y1 >= 0 ? '+' : '') + Math.round(p.dCo2Y1) + ' g vs Y-1'}</div>
             </div>
           </div>
 
@@ -789,21 +616,21 @@
     window._gmhDrillTab = tab;
     _gmhDrillRenderTabs();
     _gmhDrillUpdateTabContext(tab);
-    const pdata = (window._gmhBoardCache && window._gmhBoardCache.data) || _gmhBuildPeriodData(window._gmhPeriod);
+    const pdata = _gmhBuildPeriodData();
     const p = pdata[window._gmhOpenZone];
     if (p) _gmhDrillDispatchRender(window._gmhOpenZone, p);
   };
   window.setGmhDrillMixMode = function (m) {
     window._gmhDrillMixMode = m;
     _gmhDrillUpdateTabContext('mix');
-    const pdata = (window._gmhBoardCache && window._gmhBoardCache.data) || _gmhBuildPeriodData(window._gmhPeriod);
+    const pdata = _gmhBuildPeriodData();
     const p = pdata[window._gmhOpenZone];
     if (p) _gmhDrillDispatchRender(window._gmhOpenZone, p);
   };
   window.setGmhDrillCarbonCmp = function (c) {
     window._gmhDrillCarbonCmp = c;
     _gmhDrillUpdateTabContext('carbon');
-    const pdata = (window._gmhBoardCache && window._gmhBoardCache.data) || _gmhBuildPeriodData(window._gmhPeriod);
+    const pdata = _gmhBuildPeriodData();
     const p = pdata[window._gmhOpenZone];
     if (p) _gmhDrillDispatchRender(window._gmhOpenZone, p);
   };
@@ -824,28 +651,18 @@
     if (tab === 'mix' || tab === 'carbon' || tab === 'seasonal') {
       const host = document.getElementById('gmh-drill-content');
       if (host) host.innerHTML = '<div style="color:var(--tx3);font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:14px">Aggregating real data for the period…</div>';
-      _gmhBuildRealAgg(zone, period).then(rp => {
-        const real = (rp && rp._samples > 0) ? rp : p;
+      const banner = document.getElementById('gmh-drill-banner-anchor');
+      const none = () => { _gmhNoData(host); const bh = document.getElementById('gmh-drill-breakdown'); if (bh) bh.innerHTML = ''; if (banner) banner.innerHTML = ''; };
+      _gmhBuildRealAgg(zone, period).then(real => {
+        if (!real || !(real._samples > 0)) { none(); return; }   // no archive: say so, never an estimate
         if (tab === 'mix') _gmhDrillRenderMix(zone, real);
         else if (tab === 'carbon') _gmhDrillRenderCarbon(zone, real);
         else _gmhDrillRenderSeasonal(zone, real);
-        const banner = document.getElementById('gmh-drill-banner-anchor');
         if (banner) banner.innerHTML = _gmhDrillBuildBanner(tab, zone, real);
-      }).catch(() => {
-        if (tab === 'mix') _gmhDrillRenderMix(zone, p);
-        else if (tab === 'carbon') _gmhDrillRenderCarbon(zone, p);
-        else _gmhDrillRenderSeasonal(zone, p);
-      });
+      }).catch(none);
       return;
     }
-    switch (tab) {
-      case 'profile':  _gmhDrillRenderProfile(zone, p);  break;
-      case 'mix':      _gmhDrillRenderMix(zone, p);      break;
-      case 'carbon':   _gmhDrillRenderCarbon(zone, p);   break;
-      case 'seasonal': _gmhDrillRenderSeasonal(zone, p); break;
-    }
-    const banner = document.getElementById('gmh-drill-banner-anchor');
-    if (banner) banner.innerHTML = _gmhDrillBuildBanner(tab, zone, p);
+    _gmhDrillRenderProfile(zone, p);   // its banner is written once the archive series is read
   }
 
   // Real period aggregation from the stored archive (bounded ≤60 sampled days).
@@ -947,7 +764,7 @@
   window.gmhSetProfileStep = function (step) {
     window._gmhProfileStep = step;
     const z = window._gmhOpenZone; if (!z) return;
-    const p = _gmhBuildPeriodData(window._gmhPeriod)[z];
+    const p = _gmhBuildPeriodData()[z];
     _gmhDrillRenderProfile(z, p);
   };
 
@@ -972,10 +789,13 @@
     const loadEl = document.getElementById('gmh-prof-loading'); if (loadEl) loadEl.remove();
     const labels = series.labels;
     const data = series.load;
+    const bannerEl = document.getElementById('gmh-drill-banner-anchor');
     if (!data.length) {
-      host.querySelector('div[style*="height:300px"]').innerHTML = `<div style="padding:20px;color:var(--tx3);font-family:'JetBrains Mono',monospace;font-size:11px">No stored data for ${zone} over this period.</div>`;
+      _gmhNoData(host.querySelector('div[style*="height:300px"]'));
+      if (breakHost) breakHost.innerHTML = ''; if (bannerEl) bannerEl.innerHTML = '';
       return;
     }
+    if (bannerEl) bannerEl.innerHTML = _gmhDrillBuildBanner('profile', zone, { dailySeries: { load: data }, avgLoadGW: data.reduce((a, b) => a + b, 0) / data.length });
 
     const canvas = document.getElementById('gmh-drill-profile-canvas');
     if (window._gmhDrillProfileChart) { try { window._gmhDrillProfileChart.destroy(); } catch (_) {} }
@@ -1170,11 +990,7 @@
 
     let overlayData = null;
     let overlayLabel = '';
-    if (cmp === 'y-1' && p.dCo2Y1 != null) {
-      // Y-1 synthesis: today + dCo2Y1 reversed (i.e. last year was higher by -dCo2)
-      overlayData = data.map(v => v - p.dCo2Y1);
-      overlayLabel = 'Y-1';
-    } else if (cmp === 'lin' || (cmp === 'y-1' && p.dCo2Y1 == null)) {
+    if (cmp === 'lin' || cmp === 'y-1') {   // no Y-1 archive: the trend of the period, never a shifted copy of it
       // Linear regression
       const n = data.length;
       const xs = Array.from({ length: n }, (_, i) => i);
@@ -1250,7 +1066,7 @@
             ${row('Period avg', Math.round(avg), 'g/kWh', '24h weighted average')}
             ${row('Period min', Math.round(min), 'g/kWh', 'cleanest day', '#14D3A9')}
             ${row('Period max', Math.round(max), 'g/kWh', 'dirtiest day', '#ED6965')}
-            ${row('vs Y-1', p.dCo2Y1 == null ? '–' : `${p.dCo2Y1 >= 0 ? '+' : ''}${Math.round(p.dCo2Y1)}`, 'g/kWh', p.dCo2Y1 < 0 ? 'cleaner YoY' : 'dirtier YoY', p.dCo2Y1 < 0 ? '#14D3A9' : '#ED6965')}
+            ${row('vs Y-1', p.dCo2Y1 == null ? '–' : `${p.dCo2Y1 >= 0 ? '+' : ''}${Math.round(p.dCo2Y1)}`, 'g/kWh', p.dCo2Y1 == null ? 'no Y-1 archive' : p.dCo2Y1 < 0 ? 'cleaner YoY' : 'dirtier YoY', p.dCo2Y1 == null ? null : p.dCo2Y1 > 0 ? '#ED6965' : '#14D3A9')}
             ${row('Clean days', cleanDays, 'days', '<50 g/kWh in period')}
             ${row('Dirty days', dirtyDays, 'days', '>300 g/kWh in period')}
           </tbody>
@@ -1287,19 +1103,13 @@
     const breakHost = document.getElementById('gmh-drill-breakdown');
     if (!host) return;
 
-    // Synthesize a day-of-week × hour-of-day heatmap of typical load
-    // Anchored to p.avgLoadGW with weekday-hour modulation
+    // Day-of-week × hour-of-day heatmap of the average generation read in the archive (no archive: no heatmap)
     const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const HOURS = Array.from({ length: 24 }, (_, h) => h);
-    const HOUR_FACTOR = [
-      0.85, 0.82, 0.80, 0.79, 0.80, 0.83, 0.92, 1.02,
-      1.10, 1.14, 1.13, 1.11, 1.08, 1.06, 1.05, 1.06,
-      1.10, 1.14, 1.17, 1.18, 1.14, 1.08, 1.00, 0.92,
-    ];
-    const DAY_FACTOR = [1.04, 1.06, 1.06, 1.06, 1.02, 0.92, 0.88];
-    const cells = (p.seasonalCells && p.seasonalCells.length === 7 && p.seasonalCells.some(r => r.some(v => v > 0)))
-      ? p.seasonalCells
-      : DAYS.map((_, d) => HOUR_FACTOR.map((hf, h) => p.avgLoadGW * hf * DAY_FACTOR[d]));
+    if (!(p.seasonalCells && p.seasonalCells.length === 7 && p.seasonalCells.some(r => r.some(v => v > 0)))) {
+      _gmhNoData(host); if (breakHost) breakHost.innerHTML = ''; return;
+    }
+    const cells = p.seasonalCells;
     const vMin = Math.min(...cells.flat()); const vMax = Math.max(...cells.flat());
 
     const colorAt = (v) => {
@@ -1322,7 +1132,7 @@
       html += `</tr>`;
     });
     html += `</tbody></table></div>`;
-    html += `<div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);line-height:1.5">Cell colour ∝ avg load (GW). Cooler = lower, warmer = higher. Pattern derived from period seasonality + weekday cycle (RTE eCO2mix typology).</div>`;
+    html += `<div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);line-height:1.5">Cell colour ∝ avg generation (GW). Cooler = lower, warmer = higher. Source: ENTSO-E A75, stored every day.</div>`;
     host.innerHTML = html;
 
     if (breakHost) {
@@ -1377,15 +1187,20 @@
     if (tab === 'carbon') {
       const line1 = `${country} carbon · period avg <strong style="color:#fff">${Math.round(p.co2)} g/kWh</strong>. ${p.dCo2Y1 == null ? 'No Y-1 archive for comparison.' : `Y-1 delta <strong style="color:#fff">${p.dCo2Y1 >= 0 ? '+' : ''}${Math.round(p.dCo2Y1)} g/kWh</strong>.`}`;
       let verdict = '';
-      if (p.dCo2Y1 < -20) verdict = `Decarbonisation trajectory on track — clear improvement vs Y-1, attractive zone for low-carbon offtake.`;
+      if (p.dCo2Y1 == null) verdict = '';
+      else if (p.dCo2Y1 < -20) verdict = `Decarbonisation trajectory on track — clear improvement vs Y-1, attractive zone for low-carbon offtake.`;
       else if (p.dCo2Y1 > 20) verdict = `Backsliding vs Y-1 — likely fossil ramp-up (gas-dispatch arbitrage, nuclear maintenance).`;
       else verdict = `Stable carbon intensity YoY — incremental progress.`;
       return builder({ line1, verdict });
     }
     if (tab === 'seasonal') {
-      const line1 = `${country} typical load shape over ${period} · weekday peaks Tue–Thu, weekends ~10% below.`;
-      const verdict = `Use this pattern to anchor BESS dispatch schedules and PPA shape adjustments. Peak hours 17–20h dominate the daily envelope.`;
-      return builder({ line1, verdict });
+      const c = p.seasonalCells || []; if (c.length !== 7) return '';
+      const mean = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+      const wk = mean(c.slice(0, 5).flat()), we = mean(c.slice(5).flat());
+      const byH = Array.from({ length: 24 }, (_, h) => mean(c.map(r => r[h])));
+      const pk = byH.indexOf(Math.max(...byH));
+      const line1 = `${country} typical generation shape over ${period} · weekends ${wk > 0 ? Math.round((we / wk - 1) * 100) : 0}% vs weekdays, highest hour ${String(pk).padStart(2, '0')}:00.`;
+      return builder({ line1, verdict: 'Average of the archived days, by weekday and hour.' });
     }
     return '';
   }
@@ -1401,9 +1216,14 @@
   ];
 
   function _gmhRenderCrossZone() {
-    const pdata = (window._gmhBoardCache && window._gmhBoardCache.data) || _gmhBuildPeriodData(window._gmhPeriod);
+    const pdata = _gmhBuildPeriodData();
     const zones = Object.keys(pdata);
-    if (!zones.length) return;
+    if (!zones.length) {   // archive still being read, or none for the period: no figure rather than an estimate
+      const k = document.getElementById('gmhcz-kpi-strip'); if (k) k.innerHTML = '';
+      _gmhNoData(document.getElementById('gmhcz-content'));
+      const tb = document.getElementById('gmhcz-summary-tbody'); if (tb) tb.innerHTML = '';
+      return;
+    }
 
     // KPI strip
     const kpiHost = document.getElementById('gmhcz-kpi-strip');
@@ -1417,13 +1237,16 @@
       const avgRen = zones.reduce((s, z) => s + pdata[z].renPct * pdata[z].avgLoadGW, 0) / Math.max(totalLoad, 0.001);
       const fr = pdata['FR'];
       const frVsEu = fr ? fr.renPct - avgRen : null;
+      // zone cards against the panel average (load-weighted, same archive): the change first, kpi-tone colours it
+      const avgCo2 = zones.reduce((s, z) => s + pdata[z].co2 * pdata[z].avgLoadGW, 0) / Math.max(totalLoad, 0.001);
+      const sg = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
 
       kpiHost.innerHTML = `
-        <div class="kpi-card kpi-flat"><div class="kpi-label">Zones in scope</div><div class="kpi-value">${zones.length}<span class="kpi-unit">zones</span></div><div class="kpi-meta">period ${window._gmhPeriod}</div></div>
-        <div class="kpi-card kpi-up"><div class="kpi-label">Top REN avg</div><div class="kpi-value">${rankRen[0]}</div><div class="kpi-meta">${topRen.renPct.toFixed(0)}% over period</div></div>
-        <div class="kpi-card kpi-flat"><div class="kpi-label">Cleanest grid avg</div><div class="kpi-value">${rankCo2[0]}</div><div class="kpi-meta">${Math.round(cleanCo2.co2)} g/kWh avg</div></div>
-        <div class="kpi-card kpi-flat"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value" style="color:${frVsEu != null && frVsEu >= 0 ? '#14D3A9' : '#ED6965'}">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">FR ${fr ? fr.renPct.toFixed(0) : '--'}% vs ${avgRen.toFixed(0)}%</div></div>
-        <div class="kpi-card kpi-flat"><div class="kpi-label">Panel load</div><div class="kpi-value">${zones.reduce((s, z) => s + (pdata[z] ? pdata[z].avgLoadGW : 0), 0).toFixed(0)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">sum of zone averages</div></div>`;
+        <div class="kpi-card"><div class="kpi-label">Zones in scope</div><div class="kpi-value">${zones.length}<span class="kpi-unit">zones</span></div><div class="kpi-meta">period ${window._gmhPeriod}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Top REN avg</div><div class="kpi-value">${rankRen[0]}</div><div class="kpi-meta"><span>${sg(topRen.renPct - avgRen, 1)} pts vs panel avg · </span>${topRen.renPct.toFixed(0)}% over period</div></div>
+        <div class="kpi-card"><div class="kpi-label">Cleanest grid avg</div><div class="kpi-value">${rankCo2[0]}</div><div class="kpi-meta"><span>${sg(cleanCo2.co2 - avgCo2, 0)} g vs panel avg · </span>${Math.round(cleanCo2.co2)} g/kWh</div></div>
+        <div class="kpi-card"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">${frVsEu != null ? sg(frVsEu, 1) + ' pts vs panel avg · ' : ''}FR ${fr ? fr.renPct.toFixed(0) : '--'}% vs ${avgRen.toFixed(0)}%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Panel load</div><div class="kpi-value">${zones.reduce((s, z) => s + (pdata[z] ? pdata[z].avgLoadGW : 0), 0).toFixed(0)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">sum of zone averages</div></div>`;
     }
 
     // Tabs
@@ -1509,16 +1332,16 @@
   window.setGmhczView = function (v) {
     window._gmhcz.view = v;
     _gmhczRenderTabs(); _gmhczUpdateTabContext(v); _gmhczSetTitle();
-    _gmhczDispatchRender(_gmhBuildPeriodData(window._gmhPeriod));
+    _gmhczDispatchRender(_gmhBuildPeriodData());
   };
   window.setGmhczMetric = function (m) {
     window._gmhcz.metric = m;
     _gmhczUpdateTabContext(window._gmhcz.view); _gmhczSetTitle();
-    _gmhczDispatchRender(_gmhBuildPeriodData(window._gmhPeriod));
+    _gmhczDispatchRender(_gmhBuildPeriodData());
   };
   window.setGmhczRef = function (r) {
     window._gmhcz.ref = r;
-    _gmhczDispatchRender(_gmhBuildPeriodData(window._gmhPeriod));
+    _gmhczDispatchRender(_gmhBuildPeriodData());
   };
 
   function _gmhczDispatchRender(pdata) {
@@ -1794,7 +1617,7 @@
       const isFr = z === 'FR';
       const dRen = (frRen != null) ? p.renPct - frRen : null;
       const dCo2 = (frCo2 != null) ? p.co2 - frCo2   : null;
-      const dRenColor = (dRen == null || isFr) ? 'var(--tx3)' : (dRen >= 0 ? '#14D3A9' : '#ED6965');
+      const dRenColor = (dRen == null || isFr) ? 'var(--tx3)' : (dRen > 0 ? '#ED6965' : '#14D3A9');   // above FR red, below green (site rule)
       const dCo2Color = (dCo2 == null || isFr) ? 'var(--tx3)' : (dCo2 <= 0 ? '#14D3A9' : '#ED6965');
       const dRenStr = (dRen == null) ? '--' : (isFr ? '— ref —' : (dRen >= 0 ? '+' : '') + dRen.toFixed(1) + ' pts');
       const dCo2Str = (dCo2 == null) ? '--' : (isFr ? '— ref —' : (dCo2 >= 0 ? '+' : '') + Math.round(dCo2));

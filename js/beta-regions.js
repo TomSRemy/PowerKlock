@@ -91,7 +91,7 @@
     // a change written for js/kpi-tone.js: the % first (its threshold reads the first figure), then the level
     const chgPct = (a, b, d, unit, vs) => b ? (a >= b ? '▲ ' : '▼ ') + sg((a - b) / Math.abs(b) * 100, 1) + ' % · ' + sg(a - b, d) + ' ' + unit + ' vs ' + vs : '';
     const chgPts = (a, b, vs) => (a >= b ? '▲ ' : '▼ ') + sg(a - b, 1) + T(' pt', ' pt') + (Math.abs(a - b) >= 2 ? 's' : '') + ' vs ' + vs;
-    const kpi = (label, v, unit, chg, meta, extra) => `<div class="kpi-card kpi-flat"><div class="kpi-label">${label}</div><div class="kpi-value">${v}<span class="kpi-unit">${unit}</span></div>${extra || ''}<div class="kpi-chg">${chg}</div><div class="kpi-meta">${meta}</div></div>`;
+    const kpi = (label, v, unit, chg, meta, extra) => `<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${v}<span class="kpi-unit">${unit}</span></div>${extra || ''}<div class="kpi-chg">${chg}</div><div class="kpi-meta">${meta}</div></div>`;
     // the capture rate under a capture price: capture price ÷ the month's baseload (mean of the published daily averages)
     const rateLine = (R, F, k) => `<div class="pkr-rate">${T('taux ', 'rate ')}${nf(R.cap[k] / F.base * 100, 1)} % <span>· France ${nf(F.national[k].cap / F.base * 100, 1)} %</span></div>`;
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -1929,6 +1929,190 @@
     "en": "Iraqi agency little known here: cross-check."
    },
    "date": "2026-12-05"
+  },
+  "business-times.fr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site économique peu connu.",
+    "en": "Little-known business site."
+   },
+   "date": "2026-12-06"
+  },
+  "Gulf Times": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien qatari de langue anglaise, proche des autorités : à recouper.",
+    "en": "Qatari English-language daily close to the authorities: cross-check."
+   },
+   "date": "2026-12-06"
+  },
+  "Le1.ma": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information marocain peu connu.",
+    "en": "Little-known Moroccan news site."
+   },
+   "date": "2026-12-06"
+  },
+  "2424.mg": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information malgache peu connu.",
+    "en": "Little-known Malagasy news site."
+   },
+   "date": "2026-12-06"
+  },
+  "AD HOC NEWS": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agrégateur de dépêches financières.",
+    "en": "Financial newswire aggregator."
+   },
+   "date": "2026-12-06"
+  },
+  "Ahraminfo": {
+   "level": "state",
+   "why": {
+    "fr": "Édition française d'Al-Ahram, groupe de presse public égyptien.",
+    "en": "French edition of Al-Ahram, Egypt's state-owned press group."
+   },
+   "date": "2026-12-06"
+  },
+  "AOL.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail qui republie des contenus d'autres médias.",
+    "en": "Portal that republishes other outlets' content."
+   },
+   "date": "2026-12-06"
+  },
+  "Atlantico": {
+   "level": "activist",
+   "why": {
+    "fr": "Site d'opinion à la ligne politique marquée.",
+    "en": "Opinion site with a marked political line."
+   },
+   "date": "2026-12-06"
+  },
+  "Devdiscourse": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'agrégation de dépêches.",
+    "en": "Newswire aggregation site."
+   },
+   "date": "2026-12-06"
+  },
+  "Génération NT": {
+   "level": "press",
+   "why": {
+    "fr": "Site d'actualité technologique français.",
+    "en": "French technology news site."
+   },
+   "date": "2026-12-06"
+  },
+  "i24NEWS": {
+   "level": "press",
+   "why": {
+    "fr": "Chaîne d'information israélienne internationale.",
+    "en": "International Israeli news channel."
+   },
+   "date": "2026-12-06"
+  },
+  "Le Bien Public": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français (Côte-d'Or).",
+    "en": "French regional daily (Côte-d'Or)."
+   },
+   "date": "2026-12-06"
+  },
+  "Le Populaire du Centre": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional français (Limousin).",
+    "en": "French regional daily (Limousin)."
+   },
+   "date": "2026-12-06"
+  },
+  "Le Revenu": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine français de finances personnelles.",
+    "en": "French personal finance magazine."
+   },
+   "date": "2026-12-06"
+  },
+  "NeozOne": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site de vulgarisation technologique.",
+    "en": "Popular technology site."
+   },
+   "date": "2026-12-06"
+  },
+  "Parole de mamans": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site grand public hors sujet.",
+    "en": "General-audience site, off topic."
+   },
+   "date": "2026-12-06"
+  },
+  "Petite République.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-06"
+  },
+  "Reda KOHEN": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog d'un cabinet d'avocats.",
+    "en": "Law firm blog."
+   },
+   "date": "2026-12-06"
+  },
+  "The Times of Israel": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien israélien en ligne.",
+    "en": "Israeli online daily."
+   },
+   "date": "2026-12-06"
+  },
+  "TotalEnergies.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de l'entreprise TotalEnergies : communication d'entreprise.",
+    "en": "TotalEnergies' own site: corporate communication."
+   },
+   "date": "2026-12-06"
+  },
+  "TSA - Tout Sur l'Algérie": {
+   "level": "press",
+   "why": {
+    "fr": "Site d'information algérien.",
+    "en": "Algerian news site."
+   },
+   "date": "2026-12-06"
+  },
+  "TVA Nouvelles": {
+   "level": "press",
+   "why": {
+    "fr": "Chaîne d'information québécoise.",
+    "en": "Quebec news channel."
+   },
+   "date": "2026-12-06"
+  },
+  "وكالة سبأ": {
+   "level": "state",
+   "why": {
+    "fr": "Agence de presse d'État yéménite.",
+    "en": "Yemeni state news agency."
+   },
+   "date": "2026-12-06"
   }
  }
 }

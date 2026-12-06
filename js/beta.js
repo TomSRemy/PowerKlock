@@ -109,8 +109,7 @@
   };
 
   // ── Électricité › Vue d'ensemble = the entry of the section (owner, 29 Nov. 2026, mockup « Électricité · modèle ») ──
-  // ① the market read · ② one tile per page of the section, its key figure, leading to that page · ③ one chart,
-  // as it is · ④ the rest folded, nothing removed. The same model will be applied to every section.
+  // the same model on every section's entry (js/beta-entry.js): key figures, one tile per page, one or two key charts
   // the zone chosen at the top of the site (France when « Europe »), as bidding zone and as forward-curve country
   const ZONE_BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W' };
   const ZONE_FWD = { FR: 'FR', DE: 'DE', NL: 'NL', GB: 'UK', UK: 'UK' };
@@ -121,6 +120,10 @@
     return { zc, bz: ZONE_BZ[zc] || zc, fwd: ZONE_FWD[zc] || null, name };
   }
   const ELEC_ICO = { da: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', neg: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>', fwd: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' };
+  // (owner, 5 Dec. 2026) « La vue d'ensemble est comme une page d'accueil qui donne quelques graphs, chiffres et tuiles
+  // qui amènent aux sections complètes » : a few key figures, one tile per page, two key charts; nothing of the full
+  // pages is repeated here. The market read opens the Day-ahead page (it was at the top of both); the 14-day heatmap
+  // and the anomalies, which lived only here, join Day-ahead › Historique.
   (function spotOverview() {
     const p = document.querySelector('[data-subdomain-panel="overview"]');
     if (!p) return;
@@ -130,95 +133,63 @@
     const intra = p.querySelector(':scope > .pr-home-chart-card');
     const grid = p.querySelector(':scope > .fuel-grid-2');
     const anom = p.querySelector(':scope > .pr-home-anomalies-card');
-    const kpi = $('pr-home-kpi-strip'), read = $('pr-home-market-read'), fuels = $('pr-home-fuels');
-    if (labels.length !== 5 || !head || !sub || !intra || !grid || !anom || !kpi || !read || !fuels) return;   // layout changed: leave it as is
+    const kpi = $('pr-home-kpi-strip'), read = $('pr-home-market-read'), fuels = $('pr-home-fuels'), hist = $('prtab-historical');
+    if (labels.length !== 5 || !head || !sub || !intra || !grid || !anom || !kpi || !read || !fuels || !hist) return;   // layout changed: leave it as is
     const [subL, snapL, fuelsL, intraL, anomL] = labels;
-    head.style.display = 'none'; sub.style.display = 'none';
+    [head, sub, read, kpi, snapL, fuels, fuelsL, anomL].forEach(e => { e.style.display = 'none'; });
     subL.textContent = T('Les pages de la rubrique', 'Pages in this section');
-    snapL.textContent = T('L’Europe aujourd’hui', 'Europe today');
-    intraL.textContent = T('Prix day-ahead du jour, au quart d’heure', 'Today’s day-ahead prices, by quarter-hour');
     const bar = crumbBar([T('Électricité', 'Power'), T('Vue d’ensemble', 'Overview')]);
-    read.style.marginTop = '0';
-    // France today is in the Day-ahead tile: the strip keeps the European picture (owner, 29 Nov.: everything open,
-    // the snapshot strip is the glance at Europe)
-    const fr = $('pr-home-kpi-fr-v'); if (fr && fr.closest('.pr-home-kpi')) fr.closest('.pr-home-kpi').style.display = 'none';
+    const kp = document.createElement('div'); kp.className = 'kpi-strip pkb-ek'; kp.id = 'pkb-elec-kpis';
     const tiles = document.createElement('div'); tiles.className = 'pkb-et'; tiles.id = 'pkb-elec-tiles';
     tiles.innerHTML = '<div class="fuel-note">' + T('Chargement…', 'Loading…') + '</div>';
-    // the page is a table of contents (owner, 29 Nov.): one section per tile, same title, same icon, same order; a tile
-    // takes you down to its section, its link opens the full page; the context of the other sections comes last
-    const sec = (id, ico, title, route, more, nodes) => {
-      const el = document.createElement('section'); el.className = 'pkb-os'; el.id = id;
-      el.innerHTML = '<div class="pkb-os-h">' + (ico ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cat-power)" stroke-width="2">' + ELEC_ICO[ico] + '</svg>' : '') +
-        '<h2>' + title + '</h2>' + (route ? '<a href="#' + route + '" data-route="' + route + '">' + more + ' →</a>' : '') + '</div>';
-      nodes.forEach(n => el.appendChild(n)); return el;
-    };
     const [fwdCol, heatCol] = [...grid.children];
     const fwdL = fwdCol && fwdCol.querySelector('.pr-home-section-label'); if (fwdL) fwdL.style.display = 'none';
-    const heatL = heatCol && heatCol.querySelector('.pr-home-section-label'); if (heatL) { heatL.textContent = T('France · prix heure par heure, 14 derniers jours', 'France · hour-by-hour prices, last 14 days'); heatL.classList.add('pkb-sub'); }
-    // Negative prices: a chart of the Negative prices page, where they fall in Europe
-    const negBox = document.createElement('div'); negBox.className = 'chart-container fuel-card';
-    negBox.innerHTML = '<div class="fuel-card-head"><div><div class="table-title">' + T('Heures à prix négatif par zone · 12 derniers mois', 'Negative-price hours by zone · last 12 months') +
-      '</div><div class="fuel-card-sub">' + T('Classement des zones européennes', 'European zones, ranked') + '</div></div><span class="source-badge">ENTSO-E</span></div><div style="position:relative;height:300px"><canvas id="pkb-neg-rank"></canvas></div>';
-    // the fuel-to-price diagram belongs to Gas & CO₂ (owner, 30 Nov.): here, one sentence that leads there
-    const ctxBox = document.createElement('div'); ctxBox.className = 'pkb-cor'; ctxBox.id = 'pkb-cor';
-    fuels.style.display = 'none';   // its six figures are in the diagram
- fuelsL.style.display = 'none'; [snapL, intraL, anomL].forEach(l => l.classList.add('pkb-sub'));
-    [bar, read, subL, tiles,
-      sec('pkb-os-da', 'da', 'Day-ahead', 'markets/spot', T('Toute la page Day-ahead', 'The whole Day-ahead page'), [snapL, kpi, intraL, intra, heatCol, anomL, anom].filter(Boolean)),
-      sec('pkb-os-neg', 'neg', T('Prix négatifs', 'Negative prices'), 'markets/spot/negative', T('Toute la page Prix négatifs', 'The whole Negative prices page'), [negBox]),
-      sec('pkb-os-fwd', 'fwd', T('Prix à terme', 'Forwards'), 'markets/forwards', T('Toute la page Prix à terme', 'The whole Forwards page'), [fwdCol].filter(Boolean)),
-      sec('pkb-os-cor', null, T('Ce qui bouge avec le prix à terme', 'What moves with the forward price'), 'tools/compare', T('Comparateur', 'Comparator'), [ctxBox]), fuels,
-    ].forEach(n => p.appendChild(n));
-    grid.style.display = 'none';
-    // (owner, note 204) on a wide screen the charts go in pairs, at the same height, with no empty space: the profile of
-    // 7 zones next to the heatmap, Negative prices next to Forwards. The taller one sets the height, the other's chart grows.
-    p.classList.add('pkb-pairs');
-    const wrapOf = id => { const c = document.getElementById(id); return c && c.parentElement; };
-    const equal = () => {
-      const wide = window.matchMedia('(min-width: 1500px)').matches;
-      const pairs = [[intra, wrapOf('pr-home-intraday-canvas'), heatCol && heatCol.querySelector('.chart-container'), 260],
-        [negBox, wrapOf('pkb-neg-rank'), fwdCol, 300]];
-      pairs.forEach(([a, wa, b, base]) => {
-        if (!a || !wa || !b) return;
-        wa.dataset.pkbOwnHeight = '1'; wa.style.height = base + 'px';
-        if (!wide) return;
-        // tops are aligned: the chart of the first one grows or shrinks until both end on the same line
-        const d = b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom;
-        wa.style.height = Math.max(200, base + d) + 'px';
-      });
-      [['pr-home-intraday-canvas'], ['pkb-neg-rank']].forEach(([id]) => { const c = document.getElementById(id), ch = c && window.Chart && Chart.getChart(c); if (c) c.style.height = '100%'; if (ch) ch.resize(); });
+    const heatL = heatCol && heatCol.querySelector('.pr-home-section-label'); if (heatL) heatL.style.display = 'none';
+    // the two key charts: today's quarter-hour prices and the forward curves, each with its source line under it
+    const src = (box, txt) => { const s = document.createElement('div'); s.className = 'pkb-src'; s.textContent = txt; box.appendChild(s); };
+    intraL.textContent = T('Les graphiques clés', 'Key charts');
+    const key = document.createElement('div'); key.className = 'pkb-os-g two pkb-key';
+    const fwdCard = fwdCol && fwdCol.querySelector('.chart-container');
+    [intra, fwdCard].filter(Boolean).forEach(n => key.appendChild(n));
+    src(intra, T('Source : ENTSO-E · prix day-ahead du jour au quart d’heure, zone par zone', 'Source: ENTSO-E · today’s day-ahead prices by quarter-hour, zone by zone'));
+    if (fwdCard) src(fwdCard, T('Source : données de marché · contrats base France, Allemagne, Pays-Bas, Royaume-Uni', 'Source: market data · baseload contracts France, Germany, Netherlands, UK'));
+    const ic = $('pr-home-intraday-canvas'); if (ic && ic.parentElement) { ic.parentElement.dataset.pkbOwnHeight = '1'; ic.parentElement.style.height = '280px'; }
+    // the heatmap and the anomalies: two sections at the end of Day-ahead › Historique
+    const hsec = (id, title, meta, nodes) => {
+      const s = document.createElement('div'); s.className = 'hist-section hist-section-strong'; s.id = id;
+      s.innerHTML = '<div class="hist-section-header open" onclick="toggleStrongSection(\'' + id + '\')"><div class="hist-section-title">' + title + '<span class="pk-hs-meta">' + meta + '</span></div>' +
+        '<svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div><div class="hist-section-body open"></div>';
+      nodes.forEach(n => s.lastChild.appendChild(n)); return s;
     };
-    let eqT = 0; const eqLater = () => { clearTimeout(eqT); eqT = setTimeout(equal, 120); };
-    window.addEventListener('resize', eqLater);
-    const hm = document.getElementById('pr-home-heatmap'); if (hm) new MutationObserver(eqLater).observe(hm, { childList: true, subtree: true });
-    new MutationObserver(eqLater).observe(p, { attributes: true, attributeFilter: ['class'] });
+    const heatCard = heatCol && heatCol.querySelector('.chart-container');
+    if (heatCard) hist.appendChild(hsec('hs-spot-heat', T('France · prix heure par heure, 14 derniers jours', 'France · hour-by-hour prices, last 14 days'), T('Day-ahead €/MWh · ENTSO-E', 'Day-ahead €/MWh · ENTSO-E'), [heatCard]));
+    const anomSec = hsec('hs-spot-anom', T('Anomalies récentes · 7 derniers jours', 'Recent anomalies · last 7 days'), T('Zones dont la moyenne du jour s’écarte de leur base de 30 jours · ENTSO-E', 'Zones whose daily average departs from their 30-day baseline · ENTSO-E'), [anom]);
+    hist.appendChild(anomSec);
+    // they are drawn by the overview's renderer: run it when Historique opens first
+    const histDraw = () => { if (!hist.classList.contains('active') || hist.dataset.pkbHome || typeof window.prRenderHome !== 'function') return; hist.dataset.pkbHome = '1'; window.prRenderHome(); };
+    new MutationObserver(histDraw).observe(hist, { attributes: true, attributeFilter: ['class'] });
+    [bar, kp, subL, tiles, intraL, key].forEach(n => p.appendChild(n));
+    grid.style.display = 'none';
     // the anomalies show only when there are some
     const tb = $('pr-home-anomalies-tbody');
-    const anomSync = () => { const none = !tb || !tb.querySelector('tr td:nth-child(3)') || /aucune anomalie|no anomal/i.test(tb.textContent); anom.style.display = anomL.style.display = none ? 'none' : ''; };
+    const anomSync = () => { const none = !tb || !tb.querySelector('tr td:nth-child(3)') || /aucune anomalie|no anomal/i.test(tb.textContent); anomSec.style.display = none ? 'none' : ''; };
     if (tb) new MutationObserver(anomSync).observe(tb, { childList: true, subtree: true });
     anomSync();
-    // a tile takes you down to its section; its own link opens the page
-    // (owner, note 216) a tile opens its page; its section further down is reached by scrolling
-    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('[data-sec]'); if (!t) return;
+    // (owner, note 216) a tile opens its page
+    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('.pkb-oc'); if (!t) return;
       if (e.type === 'keydown' && e.key !== 'Enter') return; const a = t.querySelector('a[data-route]'); if (a) { if (window.pkGo) pkGo(a.dataset.route); else location.hash = '#' + a.dataset.route; } };
-    // the zone chosen at the top: the tiles and the diagram follow it, the charts underline it
-    const spr = document.createElement('div'); spr.className = 'pkb-spr'; if (fwdCol) fwdCol.appendChild(spr);
-    new MutationObserver(eqLater).observe(spr, { childList: true, subtree: true });
-    const zoneSync = () => { fillTiles(tiles); corrBlock(ctxBox); markZone(); spreadLine(spr); };
+    // the zone chosen at the top: the figures and the tiles follow it, the charts underline it
+    const spr = document.createElement('div'); spr.className = 'pkb-spr'; if (fwdCard) fwdCard.appendChild(spr);
+    const zoneSync = () => { fillTiles(tiles, false, kp); markZone(); spreadLine(spr); };
     document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(zoneSync, 50); });
-    corrBlock(ctxBox); spreadLine(spr); setTimeout(markZone, 2500);
+    spreadLine(spr); setTimeout(markZone, 2500);
     tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
-    let negDone = false;
-    const drawNeg = () => { if (negDone || !p.classList.contains('active') || !p.closest('.page.active') || !window.PKW || !PKW.get('neg-crosszone')) return; negDone = true;
-      PKW.draw('neg-crosszone', 'pkb-neg-rank', { view: 'rank', win: '1Y' }).then(() => { markZone(); eqLater(); }); };
-    new MutationObserver(drawNeg).observe(p, { attributes: true, attributeFilter: ['class'] });
-    window.addEventListener('load', () => setTimeout(drawNeg, 300));
-    fillTiles(tiles);
+    fillTiles(tiles, false, kp);
     // live: tomorrow's day-ahead is published around 1 pm; the tile fills itself, without reloading the page
     let busy = false;
     setInterval(async () => {
       if (busy || document.hidden || !p.closest('.page.active') || !p.classList.contains('active')) return;
-      busy = true; try { await fillTiles(tiles, true); } finally { busy = false; }
+      busy = true; try { await fillTiles(tiles, true, kp); } finally { busy = false; }
     }, 5 * 60 * 1000);
   })();
 
@@ -369,9 +340,25 @@
   }
 
   // shared with the other sections' entry pages (js/beta-entry.js)
-  window.PKBeta.ui = { chart2: (...a) => chart2(...a), bars2: (...a) => bars2(...a), fuelDiagram: h => fuelDiagram(h), zone: () => elecZone() };
+  window.PKBeta.ui = { chart2: (...a) => chart2(...a), bars2: (...a) => bars2(...a), fuelDiagram: h => fuelDiagram(h), zone: () => elecZone(), kpiCards, kpiChg, kpiPct };
 
-  async function fillTiles(host, live) {
+  // a key-figure card (.kpi-card) and its comparison: js/kpi-tone.js colours it (rise red, fall green, steady grey)
+  function kpiCards(list) {
+    return list.filter(k => k && k.v != null && k.v !== '–' && k.v !== '').map(k => '<div class="kpi-card"><div class="kpi-label">' + k.l + '</div><div class="kpi-value">' + k.v +
+      (k.u ? '<span class="kpi-unit">' + k.u + '</span>' : '') + '</div><div class="kpi-chg">' + (k.c || '') + '</div>' + (k.s ? '<div class="kpi-meta">' + k.s + '</div>' : '') + '</div>').join('');
+  }
+  // the change written on those cards: « ▲ +1,2 % vs veille » (pct) or « ▼ −12 h vs 2025 à date » (absolute, unit u)
+  function kpiChg(cur, prev, vs, o) {
+    o = o || {}; if (cur == null || prev == null || isNaN(cur) || isNaN(prev) || (o.pct && !prev)) return '';
+    return kpiPct(o.pct ? (cur / prev - 1) * 100 : cur - prev, vs, o.pct ? null : o);
+  }
+  function kpiPct(x, vs, o) {
+    if (x == null || isNaN(x)) return ''; const d = o && o.dec != null ? o.dec : 1;
+    const n = Math.abs(x).toLocaleString(T('fr-FR', 'en-GB'), { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (x > 0 ? '▲ +' : x < 0 ? '▼ −' : '= ') + n + (o ? (o.u ? ' ' + o.u : '') : ' %') + ' ' + vs;
+  }
+
+  async function fillTiles(host, live, kp) {
     const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
     const day = off => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + off * 864e5));
     const d0 = day(0), Y = d0.slice(0, 4), m = +d0.slice(5, 7);
@@ -402,10 +389,11 @@
     // ?pkbt=a (a line of figures that places today) or ?pkbt=b (a small chart with its scale); B by default
     const mode = /[?&]pkbt=a/.test(location.search) ? 'a' : 'b';   // the owner chose the chart (B), 29 Nov.
     const ICO = ELEC_ICO, SEC = { 'pkb-et-da': 'pkb-os-da', 'pkb-et-neg': 'pkb-os-neg', 'pkb-et-fwd': 'pkb-os-fwd' };
-    const tile = (id, route, ico, title, desc, pairs, ref, chart, sub, more) => '<div class="pr-overview-card pkb-oc" id="' + id + '" data-sec="' + SEC[id] + '" role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '">' +
+    const tile = (id, route, ico, title, desc, pairs, ref, chart, sub, more) => '<div class="pr-overview-card pkb-oc pkb-oc-s" id="' + id + '" data-sec="' + SEC[id] + '" role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '">' +
       '<div class="pr-overview-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cat-power)" stroke-width="2">' + ICO[ico] + '</svg>' + title + '</div>' +
-      '<div class="pr-overview-card-desc">' + desc + '</div><div class="pkb-oc-p">' + pairs.map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '') + '</span>').join('') + '</div>' +
-      (mode === 'a' ? '<div class="pkb-oc-ref">' + ref + '</div>' : chart) + '<div class="pr-overview-card-kpi-label"><span>' + sub + '</span></div><a class="pr-overview-card-link" href="#' + route + '" data-route="' + route + '">' + more + ' →</a></div>';
+      // (owner, 5 Dec.) a tile says what the page holds and gives one live figure; the charts are the page's own
+      '<div class="pr-overview-card-desc">' + desc + '</div><div class="pkb-oc-p">' + pairs.slice(0, 1).map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '') + '</span>').join('') + '</div>' +
+      '<a class="pr-overview-card-link" href="#' + route + '" data-route="' + route + '">' + more + ' →</a></div>';
     // the figures that place today
     const s30 = [].concat((monP && monP.zones && monP.zones[Z.bz]) || [], (mon && mon.zones && mon.zones[Z.bz]) || []).filter(x => x.d <= d0);
     if (t && t.avg != null && (!s30.length || s30[s30.length - 1].d < d0)) s30.push({ d: d0, avg: t.avg });   // today, before the month file has it
@@ -419,7 +407,7 @@
     const rank = t && sv.length ? [...sv].sort((a, b) => b - a).indexOf(t.avg) + 1 : 0;
     host.innerHTML =
       tile('pkb-et-da', 'markets/spot', 'da', 'Day-ahead', T('Prix spot ', 'Spot price · ') + Z.name + T(', livraison du jour et du lendemain', ', delivery today and tomorrow'),
-        [[T('aujourd’hui', 'today') + ' ' + dm(d0), nf(t && t.avg), '€/MWh'], [T('demain', 'tomorrow'), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm'), tm ? '€/MWh' : '']],
+        [[T('demain', 'tomorrow') + ' ' + dm(day(1)), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm'), tm ? '€/MWh' : ''], [T('aujourd’hui', 'today') + ' ' + dm(d0), nf(t && t.avg), '€/MWh']],
         sv.length ? T('Sur 30 jours : de ', 'Over 30 days: from ') + '<b>' + nf(sMin) + '</b> (' + dm(sLo.d) + T(') à ', ') to ') + '<b>' + nf(sMax) + '</b> (' + dm(sHi.d) + '), ' + T('moyenne ', 'average ') + '<b>' + nf(sAvg) + '</b>' +
           (rank ? '<br>' + T('Aujourd’hui : ', 'Today: ') + (rank === 1 ? T('le plus haut des 30 jours', 'the highest of the 30 days') : (EN ? 'number ' + rank + ' of the 30 days, from the top' : rank + 'e plus haut des 30 jours')) + ', ' + (t.avg >= sAvg ? T('au-dessus', 'above') : T('en dessous', 'below')) + T(' de la moyenne', ' the average') : '') : '',
         chart2(sv, s30.map(x => x.d), dm, nf, sAvg),
@@ -433,6 +421,18 @@
         [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
         cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
         chart2(cal30, cd, dm, nf, null, 2), 'Market data · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Prix à terme', 'Open Forwards'));
+    // the key figures of the section, each with its comparison
+    if (kp) {
+      const both = dT && dY && dT.zones && dY.zones ? Object.keys(dT.zones).filter(k => dT.zones[k] && dT.zones[k].avg != null && dY.zones[k] && dY.zones[k].avg != null) : [];
+      const mean = (d, ks) => ks.length ? ks.reduce((a, k) => a + d.zones[k].avg, 0) / ks.length : null;
+      const eu = mean(dT || {}, both), euY = mean(dY || {}, both), y1 = fc['Y+1'];
+      kp.innerHTML = kpiCards([
+        { l: 'Spot ' + Z.name + ' · ' + dm(d0), v: nf(t && t.avg), u: '€/MWh', c: kpiChg(t && t.avg, y && y.avg, T('vs veille', 'vs day before'), { pct: true }) },
+        { l: T('Europe · moyenne des zones', 'Europe · average of the zones'), v: nf(eu), u: '€/MWh', c: kpiChg(eu, euY, T('vs veille', 'vs day before'), { pct: true }), s: both.length + ' zones · ' + dm(d0) },
+        { l: (lab(y1) || 'Cal+1') + ' · ' + fwdName, v: nf(y1 && y1.value, 2), u: fwdU, c: kpiPct(y1 && y1.varD1Pct, T('vs séance précédente', 'vs previous session')) },
+        { l: T('Heures négatives depuis janvier · ', 'Negative hours since January · ') + Z.name, v: nf(nY, 0), u: 'h', c: kpiChg(nY, nP, T('vs ', 'vs ') + (+Y - 1) + T(' à date', ' to date'), { dec: 0, u: 'h' }) },
+      ]);
+    }
     // tomorrow's price has just come in: the tile says so for a moment
     if (live && tm && !had) { const t = document.getElementById('pkb-et-da'); if (t) t.classList.add('pkb-flash'); }
   }

@@ -1574,15 +1574,16 @@ function renderCompareKpiStrip(data, selected) {
   const setHTML = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
   const setText = (id, txt)  => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   setHTML('cc-kpi-cheapest-v', cheap.avg.toFixed(2) + '<span class="kpi-unit">€/MWh</span>');
-  setText('cc-kpi-cheapest-meta', cheap.z);
+  // each extreme against the average of the loaded zones
+  const mean = validStats.reduce((s, x) => s + x.avg, 0) / validStats.length;
+  const vsMean = x => `<span>${x.avg - mean >= 0 ? '+' : ''}${(x.avg - mean).toFixed(2)} € vs zones' average · </span>${x.z}`;
+  setHTML('cc-kpi-cheapest-meta', vsMean(cheap));
   setHTML('cc-kpi-priciest-v', pricey.avg.toFixed(2) + '<span class="kpi-unit">€/MWh</span>');
-  setText('cc-kpi-priciest-meta', pricey.z);
+  setHTML('cc-kpi-priciest-meta', vsMean(pricey));
   setHTML('cc-kpi-spread-v', (pricey.avg - cheap.avg).toFixed(2) + '<span class="kpi-unit">€/MWh</span>');
 
   // KPI 5 · FR vs cheapest
-  // Convention couleur: monter = rouge (FR plus cher que cheapest = défavorable),
-  //                    vert si FR est le moins cher (rare/win),
-  //                    flat si FR pas chargée.
+  // colour: js/kpi-tone.js, from the sign of the gap (higher = red)
   const frEntry = validStats.find(x => x.z === 'FR');
   const frgapCard = document.getElementById('cc-kpi-frgap');
   if (frgapCard) frgapCard.classList.remove('kpi-up', 'kpi-down', 'kpi-flat');
@@ -1592,16 +1593,10 @@ function renderCompareKpiStrip(data, selected) {
     setHTML('cc-kpi-frgap-v',
       (gap >= 0 ? '+' : '') + gap.toFixed(2) + '<span class="kpi-unit">€/MWh</span>');
     setText('cc-kpi-frgap-meta',
-      (pct >= 0 ? '+' : '') + pct.toFixed(1) + '% · ' + cheap.z + ' cheapest');
-    if (frgapCard) {
-      if (frEntry.z === cheap.z) frgapCard.classList.add('kpi-up');
-      else if (gap > 0)         frgapCard.classList.add('kpi-down');
-      else                       frgapCard.classList.add('kpi-up');
-    }
+      (pct >= 0 ? '+' : '') + pct.toFixed(1) + '% vs ' + cheap.z + (PK.fr() ? ' (la moins chère)' : ' (cheapest)'));
   } else {
     setHTML('cc-kpi-frgap-v', '--<span class="kpi-unit">€/MWh</span>');
     setText('cc-kpi-frgap-meta', 'FR not loaded');
-    if (frgapCard) frgapCard.classList.add('kpi-flat');
   }
 }
 
