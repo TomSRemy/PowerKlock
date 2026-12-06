@@ -122,8 +122,8 @@
         <div class="bl-cols"><div class="bl-c" style="height:280px"><canvas id="bl-rte-load"></canvas></div><div class="bl-c" style="height:280px"><canvas id="bl-rte-co2"></canvas></div></div>
         <div class="bl-cols" style="margin-top:10px"><div class="bl-c" style="height:280px"><canvas id="bl-rte-curt"></canvas></div><div class="bl-c" style="height:280px"><canvas id="bl-rte-exp"></canvas></div></div></section>` : ''}
       ${CS && CS.years ? `<section class="bl-blk"><div class="bl-t"><h2>${T('Financement du soutien aux renouvelables', 'Funding renewable support')}</h2><span class="bl-src">CRE, délibération annuelle · M€</span></div>
-        <div class="bl-c" style="height:280px"><canvas id="bl-cspe"></canvas></div>
-        <p class="bl-foot" style="margin:6px 0 0">${T('Charges de service public de l’énergie dues aux renouvelables électriques (éolien, solaire, biomasse, biométhane…) : ce que les fournisseurs reversent aux producteurs au-delà du prix de marché. Négatif une année où les prix de marché ont dépassé le tarif garanti (2022) : les producteurs ont alors reversé l’écart.', 'Public-service charges for electricity renewables (wind, solar, biomass, biomethane…): what suppliers pay producers above the market price. Negative in a year when market prices exceeded the guaranteed tariff (2022): producers then paid back the gap.')}</p></section>` : ''}
+        <div class="bl-cols"><div class="bl-c" style="height:280px"><canvas id="bl-cspe"></canvas></div>${cspeMini()}</div>
+        <p class="bl-foot" style="margin:6px 0 0">${T('Charges de service public de l’énergie dues aux renouvelables électriques (éolien, solaire, bioénergies ; hors biométhane, compté côté gaz) : ce que les fournisseurs reversent aux producteurs au-delà du prix de marché. Négatif une année où les prix de marché ont dépassé le tarif garanti (2022) : les producteurs ont alors reversé l’écart.', 'Public-service charges for electricity renewables (wind, solar, bioenergy; biomethane excluded, counted on the gas side): what suppliers pay producers above the market price. Negative in a year when market prices exceeded the guaranteed tariff (2022): producers then paid back the gap.')}</p></section>` : ''}
       <section class="bl-blk"><div class="bl-t"><h2>${T('Production par filière', 'Production by source')}</h2><span class="bl-src">RTE éCO2mix · TWh</span></div>
         <div class="bl-cols"><div class="bl-c" style="height:340px"><canvas id="bl-src"></canvas></div><div class="bl-c" style="height:340px"><canvas id="bl-mon"></canvas></div></div></section>
       <section class="bl-blk"><div class="bl-t"><h2>${T('Prix', 'Prices')}</h2><span class="bl-src">ENTSO-E day-ahead · €/MWh</span></div>
@@ -150,6 +150,22 @@
     rteCharts();
     residual();
     annualFill();
+  }
+
+  // the renewable support next to its chart (owner 6 Dec. 2026: one full-width chart of four bars looked huge next to
+  // the rest): the last known year, the latest forecast, solar's share of it and the support per MWh consumed (CRE
+  // total ÷ RTE gross consumption of the same year, data/history/rte_bilan_figures.json)
+  function cspeMini() {
+    const ys = Object.keys(CS.years).sort(), tot = y => { const r = CS.years[y]; const o = r.observed || r.forecast; return o ? o.total_power : null; };
+    const known = ys.filter(y => CS.years[y].observed), k = known[known.length - 1], f = ys[ys.length - 1];
+    const fo = CS.years[f].observed || CS.years[f].forecast;
+    const ld = RF && RF.years && k && RF.years[k] && RF.years[k].loadGrossTWh;
+    const cells = [];
+    if (k) cells.push([N(tot(k) / 1000, 1) + T(' Md€', ' bn €'), T(`en ${k} (connu)`, `in ${k} (known)`)]);
+    if (f && f !== k) cells.push([N(tot(f) / 1000, 1) + T(' Md€', ' bn €'), T(`prévu en ${f}`, `forecast for ${f}`)]);
+    if (fo && fo.solar != null) cells.push([N(100 * fo.solar / fo.total_power, 0) + ' %', T(`pour le solaire en ${f}`, `for solar in ${f}`)]);
+    if (ld) cells.push([N(tot(k) / ld, 1) + ' €/MWh', T(`par MWh consommé en ${k}`, `per MWh consumed in ${k}`)]);
+    return `<div class="bl-mini">${cells.map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('')}</div>`;
   }
 
   // the annual balance since 2015, moved from the former France system page (beta only, owner 4 Dec. 2026): the same
@@ -203,11 +219,14 @@
       options: opts({ plugins: { legend: { display: false }, title: { display: true, text: T('Valeur nette des exportations, Md€', 'Net value of exports, bn €'), color: '#B8C9D9' } }, scales: { x: { ticks: { color: '#7A93AB' }, grid: { display: false } }, y: ax(T('Md€', 'bn €')) } }) });
     if (CS && CS.years) {
       const cys = Object.keys(CS.years).sort();
-      const val = y => { const r = CS.years[y]; return r && (r.observed || r.forecast) ? (r.observed || r.forecast).total_power / 1000 : null; };
       const isFc = y => !(CS.years[y].observed);
-      mk('bl-cspe', { type: 'bar', data: { labels: cys.map(y => isFc(y) ? y + T(' (prévu)', ' (forecast)') : y), datasets: [
-        { label: T('Soutien aux renouvelables, Md€', 'Renewable support, bn €'), data: cys.map(val), backgroundColor: cys.map(y => isFc(y) ? 'rgba(251,191,36,.35)' : '#FBBF24'), borderColor: cys.map(y => isFc(y) ? '#FBBF24' : 'transparent'), borderWidth: cys.map(y => isFc(y) ? 1 : 0), borderDash: [5, 4], borderRadius: 3 }] },
-        options: opts({ plugins: { legend: { display: false }, title: { display: true, text: T('Soutien aux renouvelables, Md€ (plein : connu · pointillé : prévu)', 'Renewable support, bn € (solid: known · dashed: forecast)'), color: '#B8C9D9' } }, scales: { x: { ticks: { color: '#7A93AB' }, grid: { display: false } }, y: ax(T('Md€', 'bn €')) } }) });
+      const part = (y, ks) => { const r = CS.years[y]; const o = r && (r.observed || r.forecast); return o ? ks.reduce((a, k2) => a + (o[k2] || 0), 0) / 1000 : null; };
+      const TECH = [[['onshore'], T('Éolien terrestre', 'Onshore wind'), '#22D3A6'], [['offshore'], T('Éolien en mer', 'Offshore wind'), '#0EA5E9'], [['solar'], T('Solaire', 'Solar'), '#FBBF24'],
+        [['bio', 'other'], T('Bioénergies et autres', 'Bioenergy and other'), '#A3E635']];
+      mk('bl-cspe', { type: 'bar', data: { labels: cys.map(y => isFc(y) ? y + T(' (prévu)', ' (forecast)') : y), datasets: TECH.map(([ks, l, c]) => (
+        { label: l, data: cys.map(y => part(y, ks)), backgroundColor: cys.map(y => isFc(y) ? c + '59' : c), borderColor: cys.map(y => isFc(y) ? c : 'transparent'), borderWidth: cys.map(y => isFc(y) ? 1 : 0), stack: 's', maxBarThickness: 46 })) },
+        options: opts({ plugins: { legend: { display: true, position: 'bottom', labels: { color: '#B8C9D9', boxWidth: 10 } }, title: { display: true, text: T('Soutien par filière, Md€ (plein : connu · pâle : prévu)', 'Support by source, bn € (solid: known · pale: forecast)'), color: '#B8C9D9' } },
+          scales: { x: { stacked: true, ticks: { color: '#7A93AB' }, grid: { display: false } }, y: Object.assign(ax(T('Md€', 'bn €')), { stacked: true }) } }) });
     }
   }
 
