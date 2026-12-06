@@ -105,7 +105,7 @@ window.pkLandingStart = function () {
   // ── the site's palette and Chart.js defaults (js/pk-chart-system.js) ──
   const PAL = { grid: 'rgba(26,45,63,.5)', text2: '#B8C9D9', text3: '#7A93AB', ref: '#B8C9D9', base: '#E8EEF4', up: '#ED6965', down: '#14D3A9', now: '#FFFD82', neg: '#8B93FF',
     fuel: { nuclear: '#9B6BC4', hydro: '#5CB2F5', wind: '#14D3A9', solar: '#FBBF24', biomass: '#4E8A2C', fossil: '#ED6965', gas: '#F79A3E' }, zone: { FR: '#14D3A9' } };
-  // trial in the beta's yellow (landing.html?jaune): the hero curve, France's line and the logo take the accent
+  // the beta's yellow, the default since 6 Dec. 2026 (landing.html?vert shows the former mint): the hero curve, France's line and the logo take the accent
   const YEL = document.documentElement.classList.contains('y');
   if (YEL) { PAL.now = '#B8C9D9'; PAL.zone.FR = '#FFFD82'; PAL.fuel.solar = '#F5A524'; const lg = document.getElementById('ld-logo'); if (lg) lg.src = 'assets/logo-header-beta.png'; }
   const HC = YEL ? '255,253,130' : '20,211,169', HDOT = YEL ? '#fffee0' : '#d6fff4', HPEAK = YEL ? 'rgba(255,254,214,.95)' : 'rgba(190,255,238,.95)';

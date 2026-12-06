@@ -20,9 +20,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<script>try { if (/[?&]jaune\b/.test(location.search)) document.documentElement.classList.add('y'); } catch (e) {}</script>
+<script>try { if (!/[?&]vert\b/.test(location.search)) document.documentElement.classList.add('y'); } catch (e) {}</script>
 <style>
-/* Trial in the beta's yellow (owner 6 Dec. 2026, landing.html?jaune): the logo's yellow becomes the accent as in the
+/* The beta's yellow (owner 6 Dec. 2026: "I like it"; landing.html?vert shows the former mint): the logo's yellow is the accent as in the
    beta (css/beta.css); mint keeps its meaning of a falling price; the "now" marker turns light grey. */
 html.y { --accent: #fffd82; --accent-dim: rgba(255,253,130,.12); --now: #b8c9d9; --solar: #f5a524; }
 html.y .glow { background: radial-gradient(60% 50% at 78% 8%, rgba(255,253,130,.08), transparent 70%), radial-gradient(50% 40% at 0% 100%, rgba(139,147,255,.07), transparent 70%); }
