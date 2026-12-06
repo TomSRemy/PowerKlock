@@ -334,40 +334,6 @@
         T('Écart entre zones : moyenne du jour la plus haute moins la plus basse (ENTSO-E). Intensité carbone, consommation, échanges et bilan : RTE éCO2mix ; régions : RTE régional (ODRÉ) × day-ahead ENTSO-E.', 'Gap between zones: highest minus lowest daily average (ENTSO-E). Carbon intensity, demand, exchanges and review: RTE éCO2mix; regions: RTE regional (ODRÉ) × ENTSO-E day-ahead.')] };
   }
 
-  // ═══ Analyse ═══
-  async function anaCards() {
-    const d0 = day(0), C = await pkc();
-    const [fr, dg, cw, bil, ...mon] = await Promise.all([get('data/drivers/frames.json'), get('data/market_digest.json'), get('data/corr_watch.json'), get('data/history/bilan.json')].concat(monthsBack(d0, 2).map(k => monthly(k, 'FR'))));
-    const wk = (fr && fr.spot && fr.spot.w) || [], wl = last(wk);
-    const DRV = { ttf: T('le gaz', 'gas'), wind: T('l’éolien', 'wind'), sol: T('le solaire', 'solar'), load: T('la consommation', 'demand'), nuc: T('le nucléaire', 'nuclear'), eua: T('le CO₂', 'CO₂'), coal: T('le charbon', 'coal') };
-    const top = wl && wl.c ? Object.entries(wl.c).filter(x => ok(x[1])).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0] : null;
-    const days = [].concat(...mon).filter(x => x.d <= d0 && ok(x.avg)), d30 = days.map(x => [x.d, x.avg]).slice(-30), w7 = avg(days.slice(-7).map(x => x.avg)), w0 = avg(days.slice(-14, -7).map(x => x.avg));
-    const yd = days.filter(x => x.d < d0), yl = last(yd), yp = prev(yd);
-    const p0 = cw && cw.pairs && cw.pairs[0];
-    const NM = id => { const m = /^cal:(\w+):(\d{4})$/.exec(id); if (m) return 'Cal ' + m[2].slice(2) + ' ' + ({ FR: 'France', DE: T('Allemagne', 'Germany'), NL: T('Pays-Bas', 'Netherlands'), UK: T('Royaume-Uni', 'UK') }[m[1]] || m[1]);
-      return ({ 'c:ttf': T('gaz TTF', 'TTF gas'), 'c:eua': 'CO₂ EUA', 'c:coal': T('charbon API2', 'API2 coal'), 'c:brent': 'Brent', 'c:fr_nuc_avail': T('nucléaire disponible', 'nuclear available') }[id] || id); };
-    const ttf = C ? (C.pts('ttf') || []).filter(x => ok(x[1])).slice(-60) : [];
-    const cur = bil && bil.current && bil.current.now, prv = bil && bil.current && bil.current.prev_same_period;
-    const sp = bil && bil.months ? [].concat(...Object.keys(bil.months).sort().map(yy => Object.keys(bil.months[yy]).sort().map(mm => [mm + '-15', bil.months[yy][mm].spot]))).filter(x => ok(x[1])).slice(-24) : [];
-    const cards = [
-      { ico: 'drivers', title: T('Ce qui fait le prix', 'What drives the price'), route: 'markets/drivers', lab: T('Spot France · semaine du ', 'France spot · week of ') + dm(wl && wl.d), big: nf(wl && wl.p), u: '€/MWh', c: chgP(pct(wl && wl.p, wl && wl.r)), vs: T('vs semaine préc.', 'vs prev. week'),
-        x: pct(wl && wl.p, wl && wl.r), mv: T('le spot France moyen de la semaine', 'the week’s average France spot'), per: T('sur la semaine précédente', 'on the previous week'),
-        sub: top ? T('Le fondamental qui a le plus pesé : ', 'The fundamental that weighed most: ') + (DRV[top[0]] || top[0]) : '', chart: ch2(wk.slice(-26).map(x => [x.d, x.p]), null, 0), src: T('Calcul PowerKlock (RTE, ENTSO-E, données de marché) · 26 semaines', 'PowerKlock calculation (RTE, ENTSO-E, market data) · 26 weeks') },
-      { ico: 'note', title: T('Analyse de marché', 'Market analysis'), route: 'intel/analysis', lab: T('Spot France · moyenne 7 jours', 'France spot · 7-day average'), big: nf(w7), u: '€/MWh', c: chgP(pct(w7, w0)), vs: T('vs 7 jours préc.', 'vs prev. 7 days'),
-        sub: dg ? T('Notes du ', 'Notes of ') + dm(dg.asof) + ' : ' + (dg.notes || 0) + ' notes' : '', chart: ch2(d30, avg(d30.map(x => x[1]))), src: T('ENTSO-E · 30 jours, moyenne en tirets', 'ENTSO-E · 30 days, average dashed') },
-      { ico: 'replay', title: T('Rejouer une journée', 'Replay a day'), route: 'system/replay', lab: T('Hier, ', 'Yesterday, ') + dm(yl && yl.d) + T(' · spot France', ' · France spot'), big: nf(yl && yl.avg), u: '€/MWh', c: chgP(pct(yl && yl.avg, yp && yp.avg)), vs: T('vs veille', 'vs day before'),
-        sub: yl ? T('Heure la plus chère ', 'Dearest hour ') + nf(yl.max) + T(', la moins chère ', ', cheapest ') + nf(yl.min) : '', chart: ch2(yd.slice(-30).map(x => [x.d, x.max]), null, 0), src: T('ENTSO-E · prix horaire le plus haut du jour, 30 jours', 'ENTSO-E · highest hourly price of the day, 30 days') },
-      { ico: 'cmp', title: T('Comparateur', 'Comparator'), route: 'tools/compare', lab: p0 ? NM(p0.a) + ' ↔ ' + NM(p0.b) : '', big: nf(p0 && p0.c60, 2), u: T('corr. 60 j', '60-d corr.'), c: chgA(p0 ? p0.c60 - p0.c365 : null, '', 2), vs: T('vs 1 an', 'vs 1 year'),
-        sub: cw && cw.pairs ? cw.pairs.length + T(' paires suivies, ', ' pairs watched, ') + cw.pairs.filter(x => x.break).length + T(' rupture(s)', ' break(s)') : '', chart: ch2(ttf, null, 2), src: T('Calcul PowerKlock · courbe : gaz TTF, 60 séances', 'PowerKlock calculation · curve: TTF gas, 60 sessions') },
-      { ico: 'spiral', title: T('Spirale des prix', 'Price spiral'), route: 'infographics', lab: T('Spot France moyen ', 'Average France spot ') + (bil && bil.current ? bil.current.year + T(' à date', ' to date') : ''), big: nf(cur && cur.spot && cur.spot.avg), u: '€/MWh',
-        c: chgP(pct(cur && cur.spot && cur.spot.avg, prv && prv.spot && prv.spot.avg)), vs: T('vs ', 'vs ') + (bil && bil.current ? bil.current.year - 1 : '') + T(' à date', ' to date'),
-        sub: cur && cur.spot ? nf(cur.spot.neg_h, 0) + T(' h négatives, jour le plus cher le ', ' negative hours, dearest day on ') + dm(cur.spot.max_day) : '', chart: ch2(sp, null, 0, mfmt), src: T('ENTSO-E · moyenne par mois, 24 mois', 'ENTSO-E · monthly average, 24 months') },
-    ];
-    return { date: d0, cards, s4: [4, 1, 1, 1, 1], s2: [2, 1, 1, 1, 1],
-      meth: [T('Ce qui fait le prix : part de chaque fondamental dans la variation du spot de la semaine (calcul PowerKlock, page du même nom). Comparateur : corrélation des variations d’un jour à l’autre sur 60 et 250 jours cotés (data/corr_watch.json).', 'What drives the price: each fundamental’s share in the week’s spot move (PowerKlock calculation, page of the same name). Comparator: correlation of day-to-day changes over 60 and 250 quoted days (data/corr_watch.json).'),
-        T('Spot : ENTSO-E, moyenne publiée de chaque jour de livraison ; moyenne de l’année à date : bilan PowerKlock (data/history/bilan.json).', 'Spot: ENTSO-E, published average of each delivery day; year-to-date average: PowerKlock review (data/history/bilan.json).')] };
-  }
-
   // ═══ the cards ═══
   const goto = r => { if (window.pkGo) pkGo(r); else location.hash = '#' + r; };
   // nine rows per card, always all nine, so that the subgrid lines up every card of a row
@@ -410,7 +376,7 @@
   const elec = document.getElementById('pkb-elec-cards'), elecP = elec && elec.closest('[data-subdomain-panel]');
   mount(elec, () => !!elecP && elecP.classList.contains('active') && !!elecP.closest('.page.active'), elecCards, true);
   // the other entry pages are built by js/beta-entry.js: wait for them when this script came first
-  const SEC = { 'pkb-fuels': fuelsCards, 'pkb-ren': renCards, 'pkb-flex': flexCards, 'pkb-sys': sysCards, 'pkb-ana': anaCards };
+  const SEC = { 'pkb-fuels': fuelsCards, 'pkb-ren': renCards, 'pkb-flex': flexCards, 'pkb-sys': sysCards };
   Object.entries(SEC).forEach(([id, build]) => (function wait(n) { const h = document.getElementById(id + '-cards'); if (!h) { if (n < 50) setTimeout(() => wait(n + 1), 200); return; }
     const pg = h.closest('.page'); mount(h, () => pg.classList.contains('active'), build, false); })(0));
 })();
