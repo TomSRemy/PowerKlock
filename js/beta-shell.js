@@ -194,6 +194,8 @@
     'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
     'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about',
     'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities' };
+  // mockups of the Analysis section (?ana=a or ?ana=b, js/beta-ana-gallery.js, loaded first): they may reshape the menu
+  if (typeof PKBeta.iaHook === 'function') { try { PKBeta.iaHook(IA, { P, G, ROOT }); } catch (e) { console.warn('beta ia hook', e); } }
   // five page types (owner, 23 Nov. 2026; docs/ETAT_DES_LIEUX_STRUCTURES.md § 3): S1 dashboard, S2 analysis, S3 list,
   // S4 tool, S5 reference
   const TPL = { dash: ['S1 · Tableau de bord', 'S1 · Dashboard'], ana: ['S2 · Analyse', 'S2 · Analysis'], list: ['S3 · Liste', 'S3 · List'], tool: ['S4 · Outil', 'S4 · Tool'], ref: ['S5 · Référence', 'S5 · Reference'] };

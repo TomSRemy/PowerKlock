@@ -41,6 +41,12 @@
   // the shell: its style sheet is asked for by js/nav-v2.js before the first paint (never on the public page or a
   // shared dashboard); its script comes here, in order
   if (window.pkBetaShell) {
+    // mockups of the Analysis section (?ana=a: Analysis and Tools merged, gallery; ?ana=b: galleries, sections kept):
+    // loaded before the shell, whose menu it reshapes; without the parameter nothing changes
+    if (/[?&]ana=[ab](&|$)/.test(location.search)) {
+      if (document.readyState === 'loading') document.write('<script src="js/beta-ana-gallery.js"><\/script>');
+      else { const sc = document.createElement('script'); sc.src = 'js/beta-ana-gallery.js'; document.body.appendChild(sc); }
+    }
     if (document.readyState === 'loading') document.write('<script src="js/beta-shell.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-shell.js'; document.body.appendChild(sc); }
     if (document.readyState === 'loading') document.write('<script src="js/beta-home.js"><\/script>');

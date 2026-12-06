@@ -89,7 +89,8 @@
   });
 
   // ═══ Analyse ═══
-  page({ page: 'pkb-ana', boxes: { sk: async b => { b.classList.add('pkb-sk'); if (window.PKDrivers && PKDrivers.mini) await PKDrivers.mini(b); } },
+  // (?ana=a or ?ana=b) the mockups draw this page as a gallery themselves: js/beta-ana-gallery.js
+  if (!PKBeta.ana) page({ page: 'pkb-ana', boxes: { sk: async b => { b.classList.add('pkb-sk'); if (window.PKDrivers && PKDrivers.mini) await PKDrivers.mini(b); } },
     // the week's moves the pages explain: spot, Cal+1, gas, carbon, each against a week earlier
     charts: [{ title: T('Fondamentaux → échéances · dernière semaine', 'Fundamentals → maturities · latest week'), src: 'PowerKlock', box: 'sk',
       line: T('Calcul PowerKlock (RTE, ENTSO-E, données de marché) · part de chaque fondamental dans le mouvement de la semaine', 'PowerKlock calculation (RTE, ENTSO-E, market data) · each fundamental’s share in the week’s move') }]
