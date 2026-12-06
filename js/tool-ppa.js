@@ -2274,7 +2274,7 @@
   function renderDoc(o) {
     const el = $('pp-doc'); if (!el) return;
     el.innerHTML = `
-<h4>Capacity-trend method (default)</h4>
+<h4>${FRDOC() ? 'Méthode de la tendance de capacité (par défaut)' : 'Capacity-trend method (default)'}</h4>
 <ol>
 <li><b>Forward.</b> France baseload Cal contracts of each delivery year (latest settlements), editable. Weighted by the expected production of each year (degradation ${(o.degr * 100).toFixed(2)} %/yr) and a discount factor at ${(o.disc * 100).toFixed(1)} %/yr.</li>
 ${FRDOC() ? `<li><b>Cannibalisation.</b> Décote de profil = 1 − prix capté ÷ prix base, par année civile : nationale (production RTE éCO2mix × day-ahead ENTSO-E) ou celle du parc (sa courbe × prix quart-horaires France). Convention : ${S.conv === 'pos' ? 'heures à prix < 0 retirées du prix capté et du prix base (décote passée)' : 'toutes les heures (comme le M0 de la CRE)'}.
@@ -2297,7 +2297,7 @@ ${FRDOC() ? `<p>Mode projeté (par défaut) : <code>décote(a) = tendance des N 
 <li><b>Forward price curve (FPC).</b> Hourly prices for each delivery year: the usual shape of prices (month in the year, weekday / Saturday / Sunday in the month, hour in the day), averaged on the years used, then calibrated on today’s quotes without arbitrage — months, then quarters and seasons, then each year exactly on its Cal.</li>
 <li><b>(2) Forward profile cost.</b> The expected production (average by month and hour) valued on the FPC, compared with a flat delivery. It contains the usual shape, not the weather link: the FPC is smooth.</li>
 <li><b>(1) Historical and (3) decorrelated profile costs</b>, year by year: the real production on the real prices (1), and on the FPC shape recalibrated on that year’s monthly prices (3). <b>Cannibalisation = (1) − (3)</b>: what the weather link cost that year.</li>
-<li><b>Projection</b> of the cannibalisation with installed capacity (or flat), then <code>capture = Cal × (1 + profile cost + cannibalisation)</code>; the risk premium comes from the spread of the yearly cannibalisation.</li>
+<li><b>Projection</b> of the cannibalisation with installed capacity (or flat), then <code>${FRDOC() ? 'capture = Cal × (1 + coût de profil + cannibalisation)' : 'capture = Cal × (1 + profile cost + cannibalisation)'}</code>; the risk premium comes from the spread of the yearly cannibalisation.</li>
 </ol>
 <h4>Weather simulation method</h4>
 <ol>
@@ -2325,7 +2325,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
 <li><b>Hourly price forward curve.</b> Build hourly prices from the Cal forwards and a shape (month × day type × hour, with a solar-hour discount growing with capacity) and price the asset's profile on it, instead of one shape discount per year. Most rigorous; needs the shape calibration.</li>
 <li><b>Negative prices as a clause.</b> Model the contract options explicitly: no payment when the price is negative (common in French PPAs) or curtailment from a threshold, with a projected number of negative hours (Negative prices page) — today only the "hours > 0" convention approximates it.</li>
 <li><b>Imbalance, asset level.</b> The default imbalance cost is now a basic national estimate (day-ahead forecast error of national solar / wind × (imbalance price − spot), last 12 months). An asset's own forecast error is usually larger: an uplift per technology, or the asset's forecasts, would refine it.</li>
-<li><b>Volume risk in two parts.</b> P50 / P90 production from the asset's yield study, plus weather-year noise; today one σ per year.</li>
+<li>${FRDOC() ? '<b>Risque volume en deux parties.</b> Production P50 / P90 de l’étude de productible du parc, plus le bruit des années météo ; aujourd’hui un σ par an.' : '<b>Volume risk in two parts.</b> P50 / P90 production from the asset\'s yield study, plus weather-year noise; today one σ per year.'}</li>
 <li><b>Correlation price ↔ cannibalisation.</b> Calibrate the link between the price level and the shape discount on history (2022 shows high prices with a low discount); today zero by assumption.</li>
 <li>${FRDOC() ? '<b>Effet des batteries et de la flexibilité.</b> Un scénario où le stockage (Bilan prévisionnel de RTE) réduit la décote solaire après 2028.' : '<b>Battery and flexibility effect.</b> A scenario where storage capacity (RTE Bilan prévisionnel) narrows the solar discount after 2028.'}</li>
 <li><b>Credit and indexation.</b> Counterparty risk premium and contracts indexed on a reference (M0, Cal) rather than fixed.</li>

@@ -366,8 +366,8 @@ async function renderHistMulti() {
   const zonesMetaEl = document.getElementById('hmz-kpi-zones-meta');
   if (zonesMetaEl) {
     zonesMetaEl.innerHTML = loadedAvg != null
-      ? `avg <strong style="color:var(--tx)">${loadedAvg.toFixed(2)} €/MWh</strong> · ${baseline} baseline`
-      : `${baseline} baseline`;
+      ? `${(!window.PKI18n || PKI18n.lang !== 'en') ? 'moy.' : 'avg'} <strong style="color:var(--tx)">${loadedAvg.toFixed(2)} €/MWh</strong> · ${(!window.PKI18n || PKI18n.lang !== 'en') ? 'référence ' + baseline : baseline + ' baseline'}`
+      : ((!window.PKI18n || PKI18n.lang !== 'en') ? 'référence ' + baseline : `${baseline} baseline`);
   }
 
   // KPI 2-3-4 · Cheapest / Most expensive / Spread
@@ -396,7 +396,7 @@ async function renderHistMulti() {
     document.getElementById('hmz-kpi-frgap-v').innerHTML =
       (gap >= 0 ? '+' : '') + gap.toFixed(2) + '<span class="kpi-unit">€/MWh</span>';
     document.getElementById('hmz-kpi-frgap-meta').innerHTML =
-      (pct >= 0 ? '+' : '') + pct.toFixed(1) + '% · ' + cheap.z + ' cheapest';
+      (pct >= 0 ? '+' : '') + pct.toFixed(1) + '% · ' + ((!window.PKI18n || PKI18n.lang !== 'en') ? 'zone la moins chère : ' + cheap.z : cheap.z + ' cheapest');
     // Color class: monter = rouge (FR plus cher = signal défavorable)
     if (frgapCard) {
       if (frEntry.z === cheap.z) frgapCard.classList.add('kpi-up');   // FR is the cheapest itself
@@ -406,7 +406,7 @@ async function renderHistMulti() {
   } else {
     // FR not loaded
     document.getElementById('hmz-kpi-frgap-v').innerHTML = '--<span class="kpi-unit">€/MWh</span>';
-    document.getElementById('hmz-kpi-frgap-meta').textContent = 'FR not loaded';
+    document.getElementById('hmz-kpi-frgap-meta').textContent = (!window.PKI18n || PKI18n.lang !== 'en') ? 'FR non chargée' : 'FR not loaded';
     if (frgapCard) frgapCard.classList.add('kpi-flat');
   }
 
