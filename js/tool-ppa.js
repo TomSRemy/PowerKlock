@@ -2591,7 +2591,9 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     if (!e.detail || e.detail.key !== 'ppapricer') return;
     const m = VIEW_METHOD[e.detail.label];
     const was = S.view;
-    S.view = ['Inputs & price', 'The park', 'Compare & price'].includes(e.detail.label) ? 'compare' : 'method';
+    // the views that show the summary of every method (the beta's Price, My park and Risks too: its summary priced the
+    // weather simulation only once Methods › Weather simulation was opened, zero-loss audit 6 Dec. 2026)
+    S.view = ['Inputs & price', 'The park', 'Compare & price', 'Price', 'My park', 'Risks'].includes(e.detail.label) ? 'compare' : 'method';
     if (S.view === 'compare' && was !== 'compare' && S.last && !S.last.m4 && $('page-ppapricer').dataset.wired) { if (S.last.m4 === undefined && S.last.refsRun) refsFill(S.last); else run(); return; }
     if (m && m !== S.method) { S.method = m; if ($('page-ppapricer') && $('page-ppapricer').dataset.wired) run(); }
     else if (S.last) { renderAuto(S.last); renderResBar(S.last); renderBand(S.last); renderSumWf(S.last); }

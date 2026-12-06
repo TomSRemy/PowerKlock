@@ -29,6 +29,8 @@
     'system/carbon': 'intensite carbone co2 gco2 g/kwh heures vertes contenu carbone emissions du reseau carbon intensity green hours grid emissions',
     // (owner, 6 Dec. 2026) renamed pages keep their old names in the search
     'markets/spot/imbalance': 'equilibrage balancing prix des ecarts imbalance prices desequilibre ecarts imbalance reserves prix de reglement des ecarts settlement price mfrr activations balancing ajustement',
+    // the beta named the weather page « Prévisions » (Forecasts): « météo » still finds it
+    'system/weather': 'meteo weather temperature temperatures villes cities previsions meteo prevision a 5 semaines outlook',
     'markets/spot/spread': 'ecarts horaires hourly spreads tb1 tb2 tb3 tb4 spread intrajournalier intraday spread batterie battery',
   };
   const routeOfA = a => (a.dataset.route || (a.getAttribute('href') || '').replace(/^#/, '')).split('?')[0];
@@ -38,7 +40,13 @@
     const menu = isBeta() ? document.querySelectorAll('.pkb-pane .pkb-sec') : [];
     menu.forEach(sec => {
       const secName = ((sec.querySelector('.pkb-sec-t') || {}).textContent || '').trim();
-      sec.querySelectorAll('a.pkb-item').forEach(a => out.push({ kind: 'Page', label: a.textContent.trim(), sub: secName, syn: SYN[routeOfA(a)] || '', go: () => a.click() }));
+      sec.querySelectorAll('a.pkb-item').forEach(a => {
+        if (a.hidden) return;   // a page this account does not see (js/gate.js limits)
+        // the page's names in French and English, and the names the current site's menu gave it (Power forwards,
+        // Weather…, with their French): the beta's labels follow the language shown, the reader may type either
+        const r = routeOfA(a), names = (PKBeta.pageNames ? PKBeta.pageNames(r) : []).concat([...document.querySelectorAll('.pkb-legacy [data-route="' + r + '"][data-en]')].map(x => x.dataset.en));
+        out.push({ kind: 'Page', label: a.textContent.trim(), sub: secName, alt: names.concat(names.map(fr)).join(' '), syn: SYN[r] || '', go: () => a.click() });
+      });
     });
     if (window.PKNav && !menu.length) PKNav.entries().forEach(e => out.push({ kind: 'Page', label: e.label, sub: e.sub, syn: SYN[e.route] || '', go: () => PKNav.go(e.route) }));
     // a page's menu name (beta: a page outside its menu is left out)
@@ -72,7 +80,7 @@
       const name = pageName(page, card), sub = ((card && card.querySelector('.fuel-card-sub')) || {}).textContent || ''; if (!name) return;
       out.push({ kind: 'Chart', label, sub: fr(name) + (sub ? ' · ' + sub.trim() : ''), go: () => openCard(page, card) });
     });
-    out.forEach(o => { o.labelFr = fr(o.label); o.subFr = o.subFr || fr(o.sub); o.key = norm(o.label + ' ' + o.labelFr + ' ' + o.sub + ' ' + o.subFr + ' ' + (o.syn || '')); o.lk = norm(o.label + ' ' + o.labelFr); });
+    out.forEach(o => { o.labelFr = fr(o.label); o.subFr = o.subFr || fr(o.sub); o.key = norm(o.label + ' ' + o.labelFr + ' ' + (o.alt || '') + ' ' + o.sub + ' ' + o.subFr + ' ' + (o.syn || '')); o.lk = norm(o.label + ' ' + o.labelFr + ' ' + (o.alt || '')); });
     // one result per title (a chart of the catalogue and its card on the page read the same); the beta's pages of the same
     // name in two sections (« Vue d’ensemble ») are told apart by their section
     const once = new Set();

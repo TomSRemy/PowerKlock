@@ -76,9 +76,10 @@
       if (yb) [ctl, grid, note].forEach(e => { if (e) yb.appendChild(e); });
       if (ctl) ctl.style.margin = '0';
     }
-    // region and month in the bar, before the « updated » badge
+    // region and month in the bar, before the « updated » badge; they drive the first two blocks only (data-pk-drives:
+    // js/pk-autotools.js then leaves the load factors by month their own 3M–All zoom)
     const fl = pg.querySelector('.pr-tabs-bar-filters');
-    if (fl) fl.insertAdjacentHTML('afterbegin', `<select class="country-select" id="reg-b-region" aria-label="${T('Région', 'Region')}"></select><select class="country-select" id="reg-b-month" aria-label="${T('Mois', 'Month')}"></select>`);
+    if (fl) fl.insertAdjacentHTML('afterbegin', `<select class="country-select" id="reg-b-region" data-pk-drives="hs-reg-month hs-reg-pc" aria-label="${T('Région', 'Region')}"></select><select class="country-select" id="reg-b-month" data-pk-drives="hs-reg-month hs-reg-pc" aria-label="${T('Mois', 'Month')}"></select>`);
 
     let dataP = null;
     const load = () => dataP || (dataP = (async () => {

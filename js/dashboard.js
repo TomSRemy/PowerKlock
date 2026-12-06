@@ -786,7 +786,9 @@
     el.textContent = txt; el.hidden = !txt;                       // nothing to say: no empty line
     if (shared) { el.contentEditable = 'false'; el.removeAttribute('title'); return; }
     el.contentEditable = 'plaintext-only'; el.spellcheck = true;
-    el.title = own ? 'What this dashboard shows: click to edit' : 'Proposed from the charts: click to rewrite it (kept with the dashboard and in its share links)';
+    const fr = !window.PKI18n || PKI18n.lang !== 'en';   // a title set on a line already on the page: js/i18n.js does not read it again
+    el.title = own ? (fr ? 'Ce que montre ce tableau de bord : cliquer pour le modifier' : 'What this dashboard shows: click to edit')
+      : fr ? 'Proposé d\'après les graphiques : cliquer pour le réécrire (gardé avec le tableau de bord et dans ses liens de partage)' : 'Proposed from the charts: click to rewrite it (kept with the dashboard and in its share links)';
     el.onfocus = () => { if (!b.desc) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } };
     el.onblur = () => { const v = el.textContent.trim().slice(0, 400); if (v && v !== auto && v !== (b.desc || '')) { b.desc = v; save(); } else if (!v && b.desc) { b.desc = ''; save(); } renderDesc(); };
     el.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); el.blur(); } };

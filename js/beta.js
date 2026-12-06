@@ -494,37 +494,128 @@
 
   // ── Mix de production › France en détail · RTE (owner, 1 Dec. 2026): the former France system page became a dashboard; its
   // two charts found nowhere else (production every 15 minutes with consumption and its D-1 forecast, pumped storage and
-  // batteries) live here, shown when France (or Europe) is chosen at the top: only RTE publishes this detail ──
+  // batteries) live here, shown when France (or Europe) is chosen at the top: only RTE publishes this detail.
+  // (zero-loss audit, 6 Dec. 2026) what the former page also gave is back here: its six figures with the change from the
+  // day before (Consumption, Production, Nuclear, Renewables, CO₂, net exchange: js/fr-system.js _frsKpis), any past
+  // day (the page's own date picker in the bar, with ‹ › steps: js/beta.js systemDays), and the series of « this year
+  // against previous years » ──
   (function frDetail() {
     const after = $('hs-gmdcz'); if (!after || !window.PKW || !PKW.get('fr-sys-prod')) return;
     const sec = document.createElement('div'); sec.className = 'hist-section hist-section-strong'; sec.id = 'hs-gm-frdetail';
-    const card = (cid, title, sub, h) => '<div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">' + title + '</div><div class="fuel-card-sub" id="' + cid + '-sub">' + sub + '</div></div><span class="source-badge">RTE éCO2mix</span></div><div style="position:relative;height:' + h + 'px"><canvas id="' + cid + '" style="width:100%;height:' + h + 'px"></canvas></div></div>';
+    const card = (cid, title, sub, h, ctl) => '<div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">' + title + '</div><div class="fuel-card-sub" id="' + cid + '-sub">' + sub + '</div></div>' + (ctl || '') + '<span class="source-badge">RTE éCO2mix</span></div><div style="position:relative;height:' + h + 'px"><canvas id="' + cid + '" style="width:100%;height:' + h + 'px"></canvas></div></div>';
+    // the series of the former page's selector (frs-env-series), French or English
+    const ENV = [['nuclear', 'Production nucléaire', 'Nuclear output'], ['load', 'Consommation', 'Consumption'], ['wind', 'Production éolienne', 'Wind output'], ['solar', 'Production solaire', 'Solar output'],
+      ['hydro', 'Production hydraulique', 'Hydro output'], ['exch', 'Import net', 'Net import'], ['co2', 'Intensité CO₂', 'CO₂ intensity']];
+    const envSel = '<select class="country-select" id="gm-fr-env-series" aria-label="' + T('Série', 'Series') + '">' + ENV.map(([k, f, e]) => '<option value="' + k + '">' + T(f, e) + '</option>').join('') + '</select>';
     sec.innerHTML = '<div class="hist-section-header open" onclick="toggleStrongSection(\'hs-gm-frdetail\')"><div class="hist-section-title">' + T('France en détail', 'France in detail') +
-      '<span class="pkb-sec-note">' + T('RTE · tous les quarts d’heure', 'RTE · every quarter-hour') + '</span></div><svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>' +
-      '<div class="hist-section-body open" id="hs-body-gm-frdetail">' + card('gm-fr-prod', T('Production par source et consommation · aujourd’hui', 'Production by source and consumption · today'), T('GW, pas de 15 minutes, consommation prévue la veille en pointillé', 'GW, 15-minute steps, consumption forecast the day before dashed'), 360) +
+      '<span class="pkb-sec-note">' + T('RTE · tous les quarts d’heure · le jour choisi dans la barre', 'RTE · every quarter-hour · the day chosen in the bar') + '</span></div><svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></div>' +
+      '<div class="hist-section-body open" id="hs-body-gm-frdetail"><div class="kpi-strip fuel-kpis" id="gm-fr-kpis"></div>' + card('gm-fr-prod', T('Production par source et consommation · aujourd’hui', 'Production by source and consumption · today'), T('GW, pas de 15 minutes, consommation prévue la veille en pointillé', 'GW, 15-minute steps, consumption forecast the day before dashed'), 360) +
       '<div class="fuel-grid-2" style="margin-top:14px">' + card('gm-fr-flex', T('STEP et batteries', 'Pumped storage and batteries'), T('GW, pompage et charge sous zéro', 'GW, pumping and charging below zero'), 300) +
-      card('gm-fr-env', T('Cette année face aux précédentes', 'This year against previous years'), T('Moyennes hebdomadaires', 'Weekly averages'), 300) + '</div></div>';
+      card('gm-fr-env', T('Cette année face aux précédentes', 'This year against previous years'), T('Moyennes hebdomadaires', 'Weekly averages'), 300, envSel) + '</div></div>';
     after.after(sec);
-    let done = false;
+    let drawn = null;   // the day drawn ('latest' or a date)
     const sub = id => r => { const e = $(id + '-sub'); if (e && r && r.sub) e.textContent = r.sub; };
-    // the chart falls back to an earlier day while today has no RTE data yet: the title then names that day
+    const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
+    // the title names the day shown: today, or the day chosen (or the earlier day the chart fell back to)
     const dayTitle = r => {
       const e = $('gm-fr-prod-sub'), t = e && e.previousElementSibling; if (!t || !r || !r.day) return;
-      if (r.day === new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })) return;
-      t.textContent = T('Production par source et consommation · ', 'Production by source and consumption · ') + new Date(r.day + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', timeZone: 'UTC' });
+      t.textContent = T('Production par source et consommation · ', 'Production by source and consumption · ') + (r.day === today() ? T('aujourd’hui', 'today')
+        : new Date(r.day + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', year: r.day.slice(0, 4) === today().slice(0, 4) ? undefined : 'numeric', timeZone: 'UTC' }));
     };
+    // the day of the page's date picker (js/genmix.js gmSetHistDate: empty = the latest data)
+    const want = () => window._gmHistDate || 'latest';
+    const drawDay = () => {
+      const day = want(); drawn = day;
+      PKW.draw('fr-sys-prod', 'gm-fr-prod', { day }).then(r => { if (drawn !== day) return; sub('gm-fr-prod')(r); dayTitle(r); if (typeof _frsKpis === 'function') _frsKpis(r && r.day, r && r.R, 'gm-fr-kpis'); });
+      PKW.draw('fr-sys-flex', 'gm-fr-flex', { day }).then(sub('gm-fr-flex'));
+    };
+    // the line under the title in the language shown (the widget writes it in English)
+    const envSub = r => { const e = $('gm-fr-env-sub'), y = r && r.sub && /(\d{4}–\d{4})/.exec(r.sub), o = ENV.find(x => x[0] === (($('gm-fr-env-series') || {}).value || 'nuclear'));
+      if (e && y && o) e.textContent = T(o[1] + ' · moyennes hebdomadaires · plage et moyenne ', o[2] + ' · weekly averages · range and mean ') + y[1]; };
+    const drawEnv = () => PKW.draw('fr-sys-envelope', 'gm-fr-env', { series: ($('gm-fr-env-series') || {}).value || 'nuclear' }).then(envSub);
+    $('gm-fr-env-series').addEventListener('change', drawEnv);
     const show = () => {
       // the zone kept by js/scope.js (the hidden select is synced to it only after load, without a change event)
       const v = window.PKScope && PKScope.get ? PKScope.get() : ($('pk-zone') || {}).value, fr = !v || v === 'all' || v.toUpperCase() === 'FR';
       sec.hidden = !fr;
-      if (fr && !done && sec.offsetParent) { done = true;
-        PKW.draw('fr-sys-prod', 'gm-fr-prod', {}).then(r => { sub('gm-fr-prod')(r); dayTitle(r); });
-        PKW.draw('fr-sys-flex', 'gm-fr-flex', {}).then(sub('gm-fr-flex'));
-        PKW.draw('fr-sys-envelope', 'gm-fr-env', { series: 'nuclear' }).then(sub('gm-fr-env')); }
+      if (!fr || !sec.offsetParent) return;
+      if (drawn === null) drawEnv();
+      if (drawn !== want()) drawDay();
     };
+    // a day chosen in the bar redraws the section (once the page's own board has been asked for it)
+    window.addEventListener('load', () => { const f = window.gmSetHistDate; if (typeof f !== 'function' || f.pkbFr) return;
+      window.gmSetHistDate = function () { const r = f.apply(this, arguments); setTimeout(show, 0); return r; }; window.gmSetHistDate.pkbFr = true; });
     document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(show, 50); });
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) show(); }, { rootMargin: '300px' }).observe(sec);
     window.addEventListener('hashchange', () => setTimeout(show, 300)); setTimeout(show, 800);
+  })();
+
+  // ── Système: any past day from the page bar, in the Day-ahead page's style (‹ the day ›, Latest) (zero-loss audit,
+  // 6 Dec. 2026: the former France system page browsed any day; owner: on the Système pages, not in the dashboard).
+  //   · Mix de production: its date picker (js/genmix.js) gets the ‹ › steps; it drives the board and France in detail;
+  //   · Consommation: the day (js/market.js loadLoad reads _loadDayOffset) chosen by ‹ › a date and Latest;
+  //   · Échanges: its ‹ day › Today (js/market.js cbShiftDay) gets a date to pick any day. ──
+  (function systemDays() {
+    const today = () => (typeof pkTodayISO === 'function' ? pkTodayISO() : new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }));
+    const add = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+    const step = (dir, id, title) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'pkb-day-step'; b.textContent = dir < 0 ? '‹' : '›'; b.title = title; return b; };
+    const dateBox = (id, label) => { const w = document.createElement('span'); w.className = 'pkb-day-date';
+      w.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><input type="date" id="' + id + '" aria-label="' + label + '">';
+      return w; };
+    const PREV = T('Jour précédent', 'Previous day'), NEXT = T('Jour suivant', 'Next day');
+    // Mix de production
+    (function genmix() {
+      const wrap = $('gm-date-picker-wrap'); if (!wrap || $('pkb-gm-prev')) return;
+      const cur = () => window._gmHistDate || today();
+      const prev = step(-1, 'pkb-gm-prev', PREV), next = step(1, 'pkb-gm-next', NEXT);
+      wrap.parentNode.insertBefore(prev, wrap); wrap.parentNode.insertBefore(next, wrap.nextSibling);
+      const sync = () => { next.disabled = !window._gmHistDate || window._gmHistDate >= today(); const i = $('gm-date-picker-input'); if (i) { i.max = today(); if (i.value !== (window._gmHistDate || '')) i.value = window._gmHistDate || ''; } };
+      const go = d => { if (typeof window.gmSetHistDate !== 'function') return; window.gmSetHistDate(d >= today() ? '' : d); sync(); };
+      prev.addEventListener('click', () => go(add(cur(), -1)));
+      next.addEventListener('click', () => { if (!next.disabled) go(add(cur(), 1)); });
+      const i = $('gm-date-picker-input'); if (i) i.addEventListener('change', () => setTimeout(sync, 0));
+      const l = $('gm-date-latest-btn'); if (l) l.addEventListener('click', () => setTimeout(sync, 0));
+      sync();
+    })();
+    // Consommation
+    (function load() {
+      const pg = $('page-load'), fl = pg && pg.querySelector('.pr-tabs-bar-filters'); if (!fl || $('pkb-load-day')) return;
+      const day = () => add(today(), window._loadDayOffset || 0);
+      const prev = step(-1, 'pkb-load-prev', PREV), next = step(1, 'pkb-load-next', NEXT), box = dateBox('pkb-load-day', T('Jour', 'Day'));
+      const latest = document.createElement('button'); latest.type = 'button'; latest.className = 'pkb-day-latest'; latest.textContent = T('Dernier', 'Latest'); latest.title = T('Dernières données', 'Latest data');
+      const upd = $('load-updated');
+      [prev, box, next, latest].forEach(e => fl.insertBefore(e, upd || null));
+      const input = box.querySelector('input');
+      const sync = () => { const d = day(); input.max = today(); input.value = d; next.disabled = d >= today(); };
+      const go = d => {
+        if (typeof window.loadLoad !== 'function') return;
+        if (d > today()) d = today();
+        window._loadDayOffset = Math.round((Date.parse(d + 'T12:00:00Z') - Date.parse(today() + 'T12:00:00Z')) / 864e5);
+        window._loadUserPicked = true;
+        // the page's own day buttons follow (Today, Yesterday, -2, -7, -14 days)
+        document.querySelectorAll('#load-day-btns .day-tab').forEach(b => b.classList.toggle('active', (b.getAttribute('onclick') || '').includes('(' + window._loadDayOffset + ',')));
+        window.loadLoad(); sync();
+      };
+      prev.addEventListener('click', () => go(add(day(), -1)));
+      next.addEventListener('click', () => { if (!next.disabled) go(add(day(), 1)); });
+      input.addEventListener('change', () => { if (/^\d{4}-\d{2}-\d{2}$/.test(input.value)) go(input.value); });
+      latest.addEventListener('click', () => { window._loadUserPicked = false; go(today()); });
+      // the page may move to the latest day with data by itself, and its own day buttons change the day: the bar follows
+      document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#load-day-btns .day-tab')) setTimeout(sync, 0); });
+      const kpi = $('load-updated'); if (kpi) new MutationObserver(sync).observe(kpi, { childList: true, characterData: true, subtree: true });
+      sync();
+    })();
+    // Échanges
+    (function flows() {
+      const lab = $('cb-day'); if (!lab || $('pkb-cb-day')) return;
+      const box = dateBox('pkb-cb-day', T('Jour', 'Day')), input = box.querySelector('input');
+      lab.after(box); lab.hidden = true;   // the field shows the day the page drew (js/market.js writes it on the label)
+      const sync = () => { input.max = today(); const d = lab.dataset.day || window._cbDay || ''; if (d && input.value !== d) input.value = d; };
+      input.addEventListener('change', () => { if (!/^\d{4}-\d{2}-\d{2}$/.test(input.value) || typeof window.loadCrossBorder !== 'function') return;
+        window._cbDay = input.value > today() ? today() : input.value; window.loadCrossBorder(); });
+      new MutationObserver(sync).observe(lab, { childList: true, characterData: true, subtree: true, attributes: true });
+      sync();
+    })();
   })();
 
   // ── The zone chosen at the top reaches the pages' own country selectors (owner, notes 212 and 1 Dec. 2026: the filter at the
@@ -631,7 +722,9 @@
     document.addEventListener('click', () => setTimeout(mark, 400));
   })();
 
-  // ── Beta notice ──
+  // ── Beta notice ── (not on a shared dashboard or a bare page: no button there to switch, and no site chrome; css/site.css
+  // hides it too when the shared board is recognised later)
+  if (/^#solo=/.test(location.hash) || document.documentElement.classList.contains('pk-bare') || document.body.classList.contains('pk-solo')) return;
   const main = document.querySelector('main') || document.body;
   const note = document.createElement('div');
   note.className = 'pk-beta-note';
