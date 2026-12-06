@@ -487,7 +487,7 @@
       <div class="pm-d-chart"><canvas id="pm-chart-mix"></canvas></div>
       <div class="pm-d-sec">24 h carbon intensity</div>
       <div class="pm-d-chart small"><canvas id="pm-chart-co2"></canvas></div>
-      <div class="pm-d-src">Generation: ${s.src === 'RTE éCO2mix' ? 'RTE éCO2mix (ODRÉ)' : 'Energy-Charts.info (Fraunhofer ISE, CC BY 4.0) from ENTSO-E and national sources'} · flows: Energy-Charts physical flows · prices: ENTSO-E day-ahead · emission factors: IPCC life-cycle medians.</div>`;
+      <div class="pm-d-src">${PK.fr() ? 'Production : ' : 'Generation: '}${s.src === 'RTE éCO2mix' ? 'RTE éCO2mix (ODRÉ)' : PK.fr() ? 'Energy-Charts.info (Fraunhofer ISE, CC BY 4.0) d’après ENTSO-E et les sources nationales' : 'Energy-Charts.info (Fraunhofer ISE, CC BY 4.0) from ENTSO-E and national sources'}${PK.fr() ? ' · échanges : flux physiques Energy-Charts · prix : day-ahead ENTSO-E · facteurs d’émission : médianes cycle de vie du GIEC.' : ' · flows: Energy-Charts physical flows · prices: ENTSO-E day-ahead · emission factors: IPCC life-cycle medians.'}</div>`;
     drawDetailCharts(c);
   }
   function drawDetailCharts(c) {

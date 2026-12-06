@@ -113,15 +113,15 @@
 
       ${window.PKBeta && PKBeta.on ? `<label class="ob-f">${T('Page d’ouverture', 'Start page')}</label>${seg('start', S.start, [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['intel/news', T('Veille', 'News')], ['dashboards', T('Mes tableaux de bord', 'My dashboards')]])}
       <div class="ob-hint">${T('La page qui s’ouvre quand vous arrivez sur PowerKlock. Le logo mène toujours à l’accueil.', 'The page that opens when you arrive on PowerKlock. The logo always leads home.')}</div>` : ''}
-      <label class="ob-f">${T('Page Aujourd’hui', 'Today page')}</label>${seg('view', S.view, [['0', T('Coup d’œil', 'Quick look')], ['1', T('Découverte', 'Discovery')], ['2', 'Expert']])}
-      <div class="ob-hint">${T('Coup d’œil : l’essentiel en un écran. Découverte : chaque chiffre expliqué. Expert : tous les chiffres et les lectures d’analyste.', 'Quick look: the essentials on one screen. Discovery: each figure explained. Expert: every figure and the analyst reads.')}</div>`,
+      ${window.PKBeta && PKBeta.on ? '' : `<label class="ob-f">${T('Page Aujourd’hui', 'Today page')}</label>${seg('view', S.view, [['0', T('Coup d’œil', 'Quick look')], ['1', T('Découverte', 'Discovery')], ['2', 'Expert']])}
+      <div class="ob-hint">${T('Coup d’œil : l’essentiel en un écran. Découverte : chaque chiffre expliqué. Expert : tous les chiffres et les lectures d’analyste.', 'Quick look: the essentials on one screen. Discovery: each figure explained. Expert: every figure and the analyst reads.')}</div>`}`,
     summary: () => { const on = S.alerts.filter(a => a.on);
       return `<div class="ob-k">${T('C’est prêt', 'All set')}</div><h1>${T('Votre PowerKlock', 'Your PowerKlock')}</h1><p class="ob-lead">${T('Voici vos réglages. Tout se modifie dans Réglages, depuis le menu de votre compte.', 'Here are your settings. Everything can be changed in Settings, from your account menu.')}</p>
       <div class="ob-sum">
         <div class="ob-row"><span>${T('Sujets', 'Subjects')}</span><b>${S.interests.size ? S.interests.size + ' ' + T('sujets', 'subjects') : T('édition générale', 'general edition')} · ${S.france ? T('France d’abord', 'France first') : T('France et Europe', 'France and Europe')}</b></div>
         <div class="ob-row"><span>Newsletter</span><b>${[S.daily && '7 O’Klock', S.weekly && 'PowerBrunch'].filter(Boolean).join(', ') || T('aucune', 'none')}</b></div>
         <div class="ob-row"><span>${T('Alertes', 'Alerts')}</span><b>${on.length ? on.map(a => AL[a.kind][0]).filter((x, i, l) => l.indexOf(x) === i).join(', ') : T('aucune', 'none')}</b></div>
-        <div class="ob-row"><span>${T('Affichage', 'Display')}</span><b>${S.lang === 'en' ? 'English' : 'Français'} · ${[T('Coup d’œil', 'Quick look'), T('Découverte', 'Discovery'), 'Expert'][+S.view]}</b></div>
+        <div class="ob-row"><span>${T('Affichage', 'Display')}</span><b>${S.lang === 'en' ? 'English' : 'Français'}${window.PKBeta && PKBeta.on ? '' : ' · ' + [T('Coup d’œil', 'Quick look'), T('Découverte', 'Discovery'), 'Expert'][+S.view]}</b></div>
       </div>${window.PKTour ? `<p class="ob-hint">${T('Une visite guidée d’une minute vous montre ensuite où trouver chaque chose.', 'A one-minute guided tour then shows you where everything is.')}</p>` : ''}`; },
   };
   const ORDER = ['welcome', 'subjects', 'newsletter', 'alerts', 'display', 'summary'];

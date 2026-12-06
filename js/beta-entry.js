@@ -40,7 +40,9 @@
     prod: '<path d="M12 3v9l7 4"/><circle cx="12" cy="12" r="9"/>', nuc: '<circle cx="12" cy="12" r="2"/><path d="M12 10a7 7 0 0 1 6 3.5M12 14a7 7 0 0 1-6-3.5M10.3 12.9 6.5 19M13.7 12.9l3.8 6.1M13.7 11.1 17.5 5M10.3 11.1 6.5 5"/>',
     load: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>', flows: '<path d="M4 12h16M14 6l6 6-6 6"/>', drivers: '<path d="M3 6h5c4 0 4 12 8 12h5"/><path d="M3 18h5c4 0 4-12 8-12h5"/>',
     note: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>', bilan: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
-    cmp: '<path d="M3 17 9 11l4 4 8-8"/><path d="M3 7h6M15 17h6"/>', replay: '<polygon points="6 4 20 12 6 20 6 4"/>', spiral: '<path d="M12 12a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1-6 6"/>',
+    cmp: '<path d="M3 17 9 11l4 4 8-8"/><path d="M3 7h6M15 17h6"/>', out: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
+    map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>', co2: '<path d="M7 17.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.8 3.8 0 0 0 1 7.5z"/>',
+    reg: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>', replay: '<polygon points="6 4 20 12 6 20 6 4"/>', spiral: '<path d="M12 12a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1-6 6"/>',
   };
   const svg = (k, size = 16) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="var(--cat-power)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[k] || '') + '</svg>';
 
@@ -145,7 +147,7 @@
         return { pairs: [['TTF ' + dm(t && t.d), nf(t && t.v, 2), chP(t && t.pct)], ['EUA ' + C.contractLabel('eua'), nf(e && e.v, 2), chP(e && e.pct)]],
           chart: line(s.map(x => x[1]), s.map(x => x[0]), s.reduce((a, x) => a + x[1], 0) / (s.length || 1), 1),
           sub: 'TTF · 90 ' + T('jours', 'days') + (p ? ' · PEG ' + nf(p.v, 2) : '') + (a ? ' · ' + T('stockage UE ', 'EU storage ') + nf(a.v) + ' %' : '') }; } },
-    { id: 'pkb-fu-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: 'Forwards', more: T('Ouvrir Forwards', 'Open Forwards'),
+    { id: 'pkb-fu-fwd', route: 'markets/fuels/forwards', ico: 'fwd', title: T('Prix à terme', 'Forwards'), more: T('Ouvrir Prix à terme', 'Open Forwards'),
       desc: T('Gaz TTF et CO₂ à terme, contrats calendaires', 'TTF gas and CO₂ forward, calendar contracts'),
       get: async () => { const c = await load('com', () => get('data/commodities.json')), y = c && c.calYears && c.calYears.ttf && c.calYears.ttf[String(Y + 1)];
         const e = c && c.curves && (c.curves.eua || []).find(x => x.tenor === 'Dec-' + String(Y + 1).slice(2));
@@ -181,18 +183,22 @@
     { title: T('Taux de capture éolien et solaire · 12 mois', 'Wind and solar capture rates · 12 months'), src: 'RTE · ENTSO-E', wid: 'ren-cr', cid: 'pkb-re-c3', p: { zone: 'FR', window: '1Y', style: 'bar' },
       line: T('Source : RTE, ENTSO-E · prix capté face au prix moyen, mois par mois', 'Source: RTE, ENTSO-E · captured price against the average price, month by month') }],
     tiles: [
-    { id: 'pkb-re-ppa', route: 'tools/ppa', ico: 'ppa', title: T('Pricer PPA', 'PPA pricer'), more: T('Ouvrir le Pricer PPA', 'Open the PPA pricer'),
+    { id: 'pkb-re-ppa', route: 'renewables/ppa-ref', ico: 'ppa', title: T('Référence PPA', 'PPA benchmark'), more: T('Ouvrir Référence PPA', 'Open PPA benchmark'),
       desc: T('Le prix d’un PPA France pay-as-produced, recalculé chaque jour', 'The price of a French pay-as-produced PPA, recomputed every day'),
       get: async () => { const b = await load('ppa', () => get('data/history/ppa_benchmark.json')), ks = Object.keys((b && b.days) || {}).sort(), k = ks[ks.length - 1], v = k && b.days[k];
         const last60 = ks.slice(-60);
         return { pairs: [[T('solaire', 'solar'), nf(v && v.solar && v.solar.ppa, 2), '€/MWh'], [T('éolien', 'wind'), nf(v && v.wind && v.wind.ppa, 2), '€/MWh']],
           chart: line(last60.map(d => b.days[d].solar && b.days[d].solar.ppa), last60, null, 2), sub: T('PPA solaire · 60 séances · ', 'Solar PPA · 60 sessions · ') + esc(String((v && v.tenor) || '').replace(/-/g, '–')) + ' · ' + dm(k) }; } },
-    { id: 'pkb-re-cap', route: 'renewables/capture', ico: 'capture', title: T('Capture & M0', 'Capture & M0'), more: T('Ouvrir Capture & M0', 'Open Capture & M0'),
+    { id: 'pkb-re-cap', route: 'renewables/capture', ico: 'capture', title: T('Capture & cannibalisation', 'Capture & cannibalisation'), more: T('Ouvrir Capture & cannibalisation', 'Open Capture & cannibalisation'),
       desc: T('Ce que vaut le MWh solaire et éolien face au prix moyen', 'What a solar and wind MWh is worth against the average price'),
       get: async () => { const m = await load('m0', () => get('data/m0.json')), ms = ((m && m.months) || []).filter(x => x.complete), l = ms[ms.length - 1], last12 = ms.slice(-12);
         return { pairs: [[T('capture solaire', 'solar capture'), nf(l && l.solarRatio * 100, 0), '%'], [T('capture éolien', 'wind capture'), nf(l && l.windRatio * 100, 0), '%']],
           chart: bars(last12.map(x => Math.round(x.solarRatio * 100)), last12.map(x => MS[+x.month.slice(5, 7) - 1].slice(0, 1).toUpperCase())),
           sub: T('Capture solaire, 12 mois · M0 ', 'Solar capture, 12 months · M0 ') + (l ? MON[+l.month.slice(5, 7) - 1] + T(' : solaire ', ': solar ') + nf(l.solarM0) + T(', éolien ', ', wind ') + nf(l.windM0) + ' €/MWh' : '') }; } },
+    { id: 'pkb-re-m0', route: 'renewables/m0', ico: 'note', title: T('M0 & appels d’offres CRE', 'M0 & CRE tenders'), more: T('Ouvrir M0 & appels d’offres', 'Open M0 & tenders'),
+      desc: T('Le prix de marché de référence, estimé avant la CRE, et les appels d’offres', 'The reference market price, estimated before the CRE, and the tenders'),
+      get: async () => { const m = await load('m0', () => get('data/m0.json')), ms = ((m && m.months) || []).filter(x => x.complete), l = ms[ms.length - 1];
+        return { pairs: [[T('M0 éolien ', 'wind M0 ') + (l ? MON[+l.month.slice(5, 7) - 1] : ''), nf(l && l.windM0), '€/MWh']] }; } },
     { id: 'pkb-re-go', route: 'markets/go', ico: 'go', title: T('Garanties d’origine', 'Guarantees of origin'), more: T('Ouvrir Garanties d’origine', 'Open Guarantees of origin'),
       desc: T('Prix européens des GO renouvelables et enchères françaises', 'European renewable GO prices and French auctions'),
       get: async () => { const csv = await load('go', () => getText('data/go_prices.csv')), rows = csv.trim().split('\n').map(l => l.split(',')), H = rows.shift() || [], ix = n => H.indexOf(n);
@@ -207,6 +213,8 @@
         const ty = f.types, s = ty['Solar AC'] || ty['Solar'] || [], w = (ty['Wind onshore'] || []).map((v, i) => (v || 0) + ((ty['Wind offshore'] || [])[i] || 0)), n = f.years.length;
         return { pairs: [[T('solaire ', 'solar ') + f.years[n - 1], nf(s[n - 1]), 'GW'], [T('éolien ', 'wind ') + f.years[n - 1], nf(w[n - 1]), 'GW']],
           chart: bars(s.slice(-8).map(v => +(v || 0).toFixed(1)), f.years.slice(-8).map(y => String(y).slice(2))), sub: T('Solaire installé, 8 ans · ', 'Solar installed, 8 years · ') + (s[n - 2] ? sg(s[n - 1] - s[n - 2]) + T(' GW en un an', ' GW in a year') : '') + ' · Energy-Charts' }; } },
+    { id: 'pkb-re-prod', route: 'renewables/production', ico: 'prod', title: T('Production ENR et prévision', 'RES output and forecast'), more: T('Ouvrir Production ENR', 'Open RES output'),
+      desc: T('L’éolien et le solaire du jour face au prix, et la prévision de la veille face au réalisé', 'Today’s wind and solar against the price, and the day-ahead forecast against the actual') },
   ] });
 
   // ═══ Flexibilité ═══
@@ -243,9 +251,8 @@
         return { pairs: [[T('solaire', 'solar'), nf(v && v.solar && v.solar.eurMWh, 2), '€/MWh'], [T('éolien', 'wind'), nf(v && v.wind && v.wind.eurMWh, 2), '€/MWh']],
           chart: bars(l12.map(m => +((c.months[m].wind && c.months[m].wind.eurMWh) || 0).toFixed(2)), l12.map(m => MS[+m.slice(5, 7) - 1].slice(0, 1).toUpperCase())),
           sub: T('Coût d’écart éolien, mois par mois · ', 'Wind imbalance cost, month by month · ') + (k ? MON[+k.slice(5, 7) - 1] + T(' en cours', ' so far') : '') + ' · ENTSO-E · RTE' }; } },
-    { id: 'pkb-fl-boa', route: 'tools/boa', ico: 'tool', title: T('Pricer BOA', 'BOA pricer'), more: T('Ouvrir le Pricer BOA', 'Open the BOA pricer'),
-      desc: T('Outil : le prix d’un contrat d’optimisation de batterie, à partir de vos hypothèses', 'Tool: the price of a battery optimisation contract, from your own assumptions'),
-      text: T('Un outil plutôt qu’un chiffre du jour : vous saisissez la batterie et le contrat, il calcule la valeur et le partage.', 'A tool rather than a figure of the day: you enter the battery and the contract, it computes the value and the split.') },
+    { id: 'pkb-fl-idx', route: 'tools/bess-index', ico: 'bess', title: T('Indice BESS', 'BESS index'), more: T('Ouvrir Indice BESS', 'Open BESS index'),
+      desc: T('L’indice PowerKlock de la valeur d’une batterie, mois par mois, réalisé et à terme', 'The PowerKlock index of a battery’s value, month by month, realised and forward') },
   ] });
 
   // ═══ Système ═══
@@ -271,6 +278,12 @@
       get: async () => { const C = await pkc(), l = C.last('fr_nuc_avail'), s = await ptsOf('fr_nuc_avail', 90);
         return { pairs: [[T('disponible ', 'available ') + dm(l && l.d), nf(l && l.v / 1000), 'GW'], [T('sur 90 jours', 'over 90 days'), nf(Math.min(...s.map(x => x[1])) / 1000) + '–' + nf(Math.max(...s.map(x => x[1])) / 1000), 'GW']],
           chart: line(s.map(x => x[1] / 1000), s.map(x => x[0]), null, 1), sub: T('Disponibilité nucléaire, 90 jours · PowerKlock (RTE, EDF)', 'Nuclear availability, 90 days · PowerKlock (RTE, EDF)') }; } },
+    { id: 'pkb-sy-out', route: 'system/generation/outages', ico: 'out', title: T('Indisponibilités & REMIT', 'Outages & REMIT'), more: T('Ouvrir Indisponibilités', 'Open Outages'),
+      desc: T('Les arrêts déclarés des centrales, unité par unité', 'Declared plant outages, unit by unit') },
+    { id: 'pkb-sy-map', route: 'system/map', ico: 'map', title: T('Carte d’Europe', 'Europe map'), more: T('Ouvrir la Carte', 'Open the Map'),
+      desc: T('Prix, production et échanges de chaque zone, heure par heure', 'Price, generation and flows of every zone, hour by hour') },
+    { id: 'pkb-sy-co2', route: 'system/carbon', ico: 'co2', title: T('Intensité carbone', 'Carbon intensity'), more: T('Ouvrir Intensité carbone', 'Open Carbon intensity'),
+      desc: T('Le contenu carbone de l’électricité produite, zone par zone', 'The carbon content of the power generated, zone by zone') },
     { id: 'pkb-sy-load', route: 'system/demand', ico: 'load', title: T('Consommation', 'Demand'), more: T('Ouvrir Consommation', 'Open Demand'),
       desc: T('Consommation française, réalisée et prévue', 'French demand, actual and forecast'),
       get: async () => { const l = await load('load', () => get('data/load.json')), f = l && l.countries && l.countries.FR; if (!f) return null;
@@ -285,6 +298,8 @@
         return { pairs: [[net >= 0 ? T('solde exportateur', 'net exports') : T('solde importateur', 'net imports'), nf(Math.abs(net) / 1000, 2), 'GW'], [T('frontières', 'borders'), String(fr.length), '']],
           text: top.map(x => '<span class="pkb-oc-row"><span>' + esc(String(x.partner).split(' · ')[1] || x.partner) + '</span><b>' + (x.net > 0 ? T('import ', 'import ') : T('export ', 'export ')) + nf(Math.abs(x.net) / 1000, 2) + ' GW</b></span>').join(''),
           sub: T('Dernière heure publiée · ENTSO-E', 'Latest hour published · ENTSO-E') }; } },
+    { id: 'pkb-sy-reg', route: 'system/france/regions', ico: 'reg', title: T('Régions', 'Regions'), more: T('Ouvrir Régions', 'Open Regions'),
+      desc: T('Production, capacités et consommation des régions françaises', 'Generation, capacity and demand of the French regions') },
     { id: 'pkb-sy-bil', route: 'system/bilan', ico: 'bilan', title: T('Bilan électrique', 'Power review'), more: T('Ouvrir Bilan électrique', 'Open Power review'),
       desc: T('L’année en cours face aux années précédentes', 'The current year against previous years'),
       text: T('Production, consommation, prix et émissions de l’année, comparés aux années passées, mois par mois.', 'Generation, demand, prices and emissions of the year, against past years, month by month.') },

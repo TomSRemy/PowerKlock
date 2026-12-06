@@ -50,9 +50,46 @@
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
+    // Outils › Pricer PPA: 4 tabs, the five fields, the price that counts, the cascade in 8 bars (notes 173 and 174)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ppa.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa.js'; document.body.appendChild(sc); }
+    // the two carbon pages, linked: Outils › Empreinte carbone and Système › Intensité carbone (owner, notes 29 and 44, 5 Dec. 2026)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-carbon.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-carbon.js'; document.body.appendChild(sc); }
+    // Renouvelables & PPA › Référence PPA (owner, 5 Dec. 2026, mockup « Référence PPA v2 »)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-ppa-ref.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa-ref.js'; document.body.appendChild(sc); }
   }
+  // Système › Régions enriched (region and month in the bar), Compare countries linked to it, GO prices by region
+  // (owner, 5 Dec. 2026, notes 72 and 187)
+  if (document.readyState === 'loading') document.write('<script src="js/beta-regions.js"><\/script>');
+  else { const sc = document.createElement('script'); sc.src = 'js/beta-regions.js'; document.body.appendChild(sc); }
 
   const $ = id => document.getElementById(id);
+
+  // ── Charts follow the type scale (owner, note 241): axes, axis titles and legends at the caption size of
+  // css/beta.css (--pk-fs-caption, 11 px), whatever size each chart asked for. The config is set before the chart is
+  // built, so every chart of the site gets it; a font given as a function is left to the chart ──
+  PKBeta.fsCaption = () => { try { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pk-fs-caption')) || 11; } catch (_) { return 11; } };
+  (function chartType() {
+    const Base = window.Chart; if (!Base || Base._pkBetaType) return;
+    const fix = f => (typeof f === 'function' ? f : Object.assign({}, f || {}, { size: PKBeta.fsCaption() }));
+    const prep = cfg => {
+      const o = cfg && cfg.options; if (!o || typeof o !== 'object') return;
+      Object.values(o.scales || {}).forEach(s => {
+        if (!s || typeof s !== 'object') return;
+        s.ticks = s.ticks || {}; s.ticks.font = fix(s.ticks.font);
+        if (s.title) s.title.font = fix(s.title.font);
+        if (s.pointLabels) s.pointLabels.font = fix(s.pointLabels.font);
+      });
+      const lg = o.plugins && o.plugins.legend;
+      if (lg && typeof lg === 'object') { lg.labels = lg.labels || {}; lg.labels.font = fix(lg.labels.font); }
+    };
+    const Typed = class extends Base { constructor(item, cfg) { try { prep(cfg); } catch (e) { console.warn('beta chart type', e); } super(item, cfg); } };
+    Typed._pkBetaType = true;
+    window.Chart = Typed;
+    try { Base.defaults.font.size = PKBeta.fsCaption(); } catch (_) {}
+  })();
   const crumbBar = parts => {
     const bar = document.createElement('div');
     bar.className = 'pr-tabs-sticky pk-beta-bar';
@@ -377,10 +414,10 @@
         (nP != null ? T('Janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + '<b>' + nf(nP, 0) + ' h</b>, ' + T('soit ', 'so ') + (nP ? (nY >= nP ? '+' : '−') + nf(Math.abs((nY / nP - 1) * 100)) + ' %' : '') + T(' cette année', ' this year') : '') +
           (negRec >= 0 ? '<br>' + T('Record du mois en ', 'Monthly record in ') + Y + T(' : ', ': ') + MON[negRec] + ', <b>' + nf(negM[negRec], 0) + ' h</b>' : ''),
         bars2(negM, MON, nf), (mode === 'b' && nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ' : '') + 'ENTSO-E', T('Ouvrir Prix négatifs', 'Open Negative prices')) +
-      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
+      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Prix à terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
         [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
         cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
-        chart2(cal30, cd, dm, nf, null, 2), 'Market data · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Forwards', 'Open Forwards'));
+        chart2(cal30, cd, dm, nf, null, 2), 'Market data · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Prix à terme', 'Open Forwards'));
     // the key figures of the section, each with its comparison
     if (kp) {
       const both = dT && dY && dT.zones && dY.zones ? Object.keys(dT.zones).filter(k => dT.zones[k] && dT.zones[k].avg != null && dY.zones[k] && dY.zones[k].avg != null) : [];
@@ -474,9 +511,16 @@
 
   // ── Capture & cannibalisation (owner, notes 220 and 221): the captured price and the cannibalisation in one view (the
   // rolling capture rate is a captured price, it sat under Cannibalisation); the comparison of countries keeps its tab.
-  // M0 stays third: its menu entry opens that tab. ──
-  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture & cannibalisation', ['hs-renewables-1', 'hs-renewables-cannib']],
+  // (note 49) the views are pages of the menu: Daily is « Production ENR », M0 is « M0 & appels d'offres », the other
+  // three are the views of « Capture & cannibalisation » (js/beta-shell.js SPLIT); the order keeps the addresses' tabs. ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { renewables: [['Daily', ['hs-renewables-0']], ['Capture rates', ['hs-renewables-1', 'hs-renewables-cannib']],
     ['M0 & tenders', ['hs-renewables-2']], ['Forward capture', ['hs-renewables-capfwd']], ['Compare countries', ['hs-renewables-eu']]] });
+
+  // ── Régions (owner, 5 Dec. 2026, mockup « Régions enrichie »): the chosen region and month first (key figures, capture
+  // price against national, gap to the M0, capture rate, generation and consumption), then the daily board and the capacity,
+  // each under its own tab (js/beta-regions.js builds the new sections) ──
+  window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { regions: [['Overview', ['hs-reg-month', 'hs-reg-m0', 'hs-reg-pc']], ['Captured price & M0', ['hs-reg-month', 'hs-reg-m0']],
+    ['Production & consumption', ['hs-reg-pc', 'hs-regions-0']], ['Capacity & consumption', ['hs-regions-1']]] });
 
   // ── Consommation (owner, note 232): the forecast tab held one chart; it joins the day, next to the actual load ──
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { load: [['Daily', ['hs-load-0', 'hs-load-fc']], ['History', ['hs-load-hist']]] });
@@ -488,6 +532,8 @@
     let done = false;
     const open = () => {
       if (done || !pg.classList.contains('active') || typeof window.toggleCarbonRow !== 'function') return;
+      // folded under the new sections (js/beta-carbon.js, note 44): France opens when the reader unfolds the board
+      if (pg.querySelector('#carb-board-section.collapsed')) return;
       const sel = document.getElementById('pk-zone'), v = sel && sel.value && sel.value !== 'all' ? sel.value.toUpperCase() : 'FR';
       const BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD' }, code = BZ[v] || v;
       const tr = pg.querySelector('tr.zone-row[data-zone="' + code + '"]') || pg.querySelector('tr.zone-row[data-zone="FR"]'); if (!tr) return;
@@ -593,6 +639,18 @@
       if (v === 'g') window.dispatchEvent(new Event('resize')); };
     bar.addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) show(b.dataset.v); });
     show('p');
+  })();
+
+  // ── Today = the Expert view only (owner, note 240, 5 Dec. 2026: « enlever Coup d’œil et Découverte ») ──
+  // One view, so js/views.js draws no tabs; Quick look and Discovery stay in the document, hidden (their blocks are
+  // still the dashboard widgets « Today · Quick look » and « Today · Discovery »). An old link to one of them
+  // (#today?v=0 or ?v=1) opens Expert: with no tabs, js/nav-v2.js drops the ?v= from the address.
+  (function todayExpert() {
+    if (/[?&]pkbhome=1/.test(location.search)) return;   // the older trial below sets its own Today
+    const ids = ['mrn2', 'hs-morning-2', 'hs-morning-fund', 'hs-morning-3', 'hs-morning-4', 'hs-morning-fc', 'hs-morning-idx'];
+    window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { morning: [['Expert', ids]] });
+    // the first-visit line pointed to Discovery
+    ['mrn-quick', 'mrn-learn', 'mrn-first'].forEach(id => { const x = $(id); if (x) { x.style.display = 'none'; x.dataset.pkbOff = '1'; } });
   })();
 
   // ── Today (structure S1): one view (owner, 23 Nov. 2026: keep the expert view only). Its first screen already holds

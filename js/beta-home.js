@@ -62,11 +62,11 @@
   async function build() {
     if (building) return; building = true;
     const today = parisDay(0), tomorrow = parisDay(1), yesterday = parisDay(-1), ym = today.slice(0, 7), Y = today.slice(0, 4);
-    const [dT, dTm, dY, mon, nl, fm, com, ppa, m0, bess, goCsv, goA, load, hist, negP] = await Promise.all([
+    const [dT, dTm, dY, mon, nl, fm, com, ppa, m0, bess, goCsv, goA, load, hist, negP, ci] = await Promise.all([
       get('data/history/daily/' + today + '.json'), get('data/history/daily/' + tomorrow + '.json'), get('data/history/daily/' + yesterday + '.json'),
       get('data/history/monthly/' + ym + '.json'), get('data/newsletter.json'), get('data/fr_market.json'), get('data/commodities.json'),
       get('data/history/ppa_benchmark.json'), get('data/m0.json'), get('data/history/bess_da.json'), getText('data/go_prices.csv'),
-      get('data/go_auctions.json'), get('data/load.json'), get('data/newsletter_history.json'), get('data/history/neg_profile.json')]);
+      get('data/go_auctions.json'), get('data/load.json'), get('data/newsletter_history.json'), get('data/history/neg_profile.json'), get('data/carbon_insights.json')]);
     const zc = zoneSel(), bz = BZ[zc] || zc;
     const zDay = d => d && d.zones && (d.zones[bz] || null);
     const zt = zDay(dT), zy = zDay(dY), ztm = zDay(dTm);
@@ -100,6 +100,14 @@
     const aucP = t => { const x = auc && auc.by_technology.find(b => b.technology === t); return x ? x.price_eur_mwh : null; };
     const b2 = bess && bess.summary_ltm && bess.summary_ltm['2h'], b4 = bess && bess.summary_ltm && bess.summary_ltm['4h'];
     const yNext = String(+Y + 1), yNext2 = String(+Y + 2);
+    // carbon footprint (owner, note 29): the reader's own last result from Outils › Empreinte carbone (this browser),
+    // else tomorrow's French grid from data/carbon_insights.json (same convention as the two carbon pages)
+    let cfL = null; try { cfL = JSON.parse(lsG('pk-cf-last') || 'null'); } catch (_) { cfL = null; }
+    const ciConv = lsG('pk-co2-conv') === 'lca' ? 'lca' : 'rte', ciT = ci && ci.conv && ci.conv[ciConv] && ci.conv[ciConv].tomorrow;
+    const hh = h => String(h).padStart(2, '0') + 'h';
+    const ciGreen = ciT && ciT.green && ciT.green.length ? hh(ciT.green[0]) + '–' + hh(ciT.green[ciT.green.length - 1] + 1) : null;
+    const cfTile = cfL && cfL.emL != null && cfL.mwh ? pair('tools/carbon', T('Empreinte carbone · votre site', 'Carbon footprint · your site'), T('t CO₂/an', 't CO₂/yr'), num(cfL.ciH * cfL.mwh / 1000, 1), 'g/kWh · ' + (cfL.conv === 'lca' ? T('GIEC', 'IPCC') : 'RTE'), num(cfL.ciH, 1), T('Calculer la vôtre', 'Work out yours'))
+      : ciT ? pair('tools/carbon', T('Empreinte carbone · réseau ', 'Carbon footprint · grid ') + dm(ciT.day), T('g/kWh estimés · ', 'g/kWh est. · ') + (ciConv === 'lca' ? T('GIEC', 'IPCC') : 'RTE'), num(ciT.mean, 1), T('heures vertes', 'green hours'), ciGreen, T('Calculer la vôtre', 'Work out yours')) : '';
 
     // ── sections ──
     const monDays = (mon && mon.zones && mon.zones[bz] || []).filter(x => x.d <= today);
@@ -137,6 +145,7 @@
   ${goMid(yNext) != null ? pair('markets/go', T('GO renouvelables · €/MWh', 'Renewable GOs · €/MWh'), 'Cal ' + yNext, num(goMid(yNext), 2), 'Cal ' + yNext2, num(goMid(yNext2), 2), T('GO prix Europe', 'GO EU prices')) : ''}
   ${auc ? pair('markets/go/auctions', T('Enchère GO France · ', 'French GO auction · ') + monthName(auc.auction_month), T('solaire', 'solar'), num(aucP('Solar'), 2), T('éolien', 'wind'), num(aucP('Wind'), 2), T('Enchères France', 'French auctions')) : ''}
   ${b2 ? pair('markets/bess', T('Batterie · k€/MW/an', 'Battery · k€/MW/yr'), '2 h', num(b2.pf), '4 h', num(b4 && b4.pf), T('Batteries', 'Batteries')) : ''}
+  ${cfTile}
  </div></div>
 </div></div>
 <div class="pkh-bento">
@@ -154,20 +163,21 @@
    'bess-spreads', { zone: isFR ? 'FR' : bz, n: '30' }, T('Spreads batterie TB1 à TB4 · 30 derniers jours', 'Battery spreads TB1 to TB4 · last 30 days'))}</div>
  <div class="pkh-s4">${card('sys', 'system/overview', T('Système', 'Power system'), T('Production, consommation, échanges', 'Generation, demand, flows'),
    pkLoad ? num(pkLoad) : null, 'GW', T('pointe de consommation prévue aujourd’hui · RTE', 'peak demand forecast today · RTE') + (gm ? '<br>' + T('production ', 'generation ') + dm(fm.generationMixDate) + T(' : ', ': ') + num(gmTot) + ' GW, ' + T('dont nucléaire ', 'of which nuclear ') + num(gm.nuclear) : '') + frOnly,
-   'fr-sys-prod', { day: 'latest' }, T('Production par source et consommation, aujourd’hui · RTE', 'Generation by source and demand, today · RTE'))}</div>
+   'fr-sys-prod', { day: 'latest' }, T('Production par source et consommation, aujourd’hui · GW · RTE', 'Generation by source and demand, today · GW · RTE'), 'pkh-sys')}</div>
  <div class="pkh-s7">${card('ana', 'markets/drivers', T('Analyse', 'Analysis'), T('Ce qui fait le prix, bilan, comparateur', 'What drives the price, review, comparator'),
    null, '', T('Ce qui a fait bouger le spot et les échéances cette semaine, facteur par facteur', 'What moved the spot and the maturities this week, factor by factor'),
    'drivers-sankey', {}, T('Fondamentaux → échéances', 'Fundamentals → maturities'), 'pkh-ana')}</div>
- <div class="pkh-s5"><div class="pkh-rub pkh-nl" style="--c:var(--accent)"><div class="rn" style="font-size:20px">7 O’Klock</div>
+ <div class="pkh-s5"><div class="pkh-box pkh-news">${link('intel/news', '<span translate="no">Around the <span style="color:var(--accent)">Klock</span></span>', 'pkh-atk-n')}
+  <div class="rd" style="margin:2px 0 10px">${T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe')}</div>
+  ${top.map(t => `<a class="pkh-hl" href="${esc(t.link)}" target="_blank" rel="noopener"><span class="hs">${esc(t.source)}</span>${esc(t.title)}</a>`).join('')}</div></div>
+</div>
+<!-- (owner, note 239) the news « Around the Klock » sits next to Analysis, the newsletter « 7 O’Klock » below -->
+<div class="pkh-atk">
+ <div class="pkh-rub pkh-nl" style="--c:var(--accent)"><div class="rn pkh-nl-n" translate="no">7 O’Klock</div>
   <div class="rd" style="font-size:13px;margin-top:4px">${T('Le point du matin par e-mail, du lundi au vendredi à 7 h. PowerBrunch, l’analyse de la semaine, le lundi.', 'The morning point by e-mail, Monday to Friday at 7. PowerBrunch, the week’s analysis, on Monday.')}</div>
   <div class="kl" style="margin-top:14px">${T('Les dernières éditions', 'The latest editions')}</div>
-  ${eds.map(d => `<div class="pkh-ed"><b>${esc(wd(d))}</b><span>${esc(((hist.days[d].brief || '').split(/(?<=\.)\s/)[0] || '').slice(0, 130))}</span></div>`).join('')}
-  <button type="button" class="pkh-sub" data-pkh-sub>${T('S’abonner', 'Subscribe')}</button></div></div>
-</div>
-<div class="pkh-atk">
- <div class="pkh-box">${link('intel/news', '<span translate="no">Around the <span style="color:var(--accent)">Klock</span></span>', 'pkh-atk-n')}
-  <div class="rd" style="margin:2px 0 10px">${T('Actualités, textes officiels et agenda de l’énergie · France et Europe', 'Energy news, official texts and agenda · France and Europe')}</div>
-  ${top.map(t => `<a class="pkh-hl" href="${esc(t.link)}" target="_blank" rel="noopener"><span class="hs">${esc(t.source)}</span>${esc(t.title)}</a>`).join('')}</div>
+  ${eds.map(d => `<div class="pkh-ed"><b>${esc(wd(d))}</b><span>${T(esc(((hist.days[d].brief || '').split(/(?<=\.)\s/)[0] || '').slice(0, 130)), 'The morning point, written in French')}</span></div>`).join('')}
+  <button type="button" class="pkh-sub" data-pkh-sub>${T('S’abonner', 'Subscribe')}</button></div>
  <div class="pkh-box"><div class="kl">${T('Prochaines échéances', 'Coming dates')}</div>
   ${ag.map(a => `<div class="pkh-dl"><b>${dm(a.date)}</b><span>${esc((a.title || [])[EN ? 1 : 0])}<i>${T('agenda', 'agenda')} · ${esc(((a.text || [])[EN ? 1 : 0] || '').slice(0, 110))}</i></span></div>`).join('')}
   ${cons.map(x => `<a class="pkh-dl" href="${esc(x.link)}" target="_blank" rel="noopener"><b>${dm(x.deadline)}</b><span>${esc(x.title.slice(0, 100))}${x.title.length > 100 ? '…' : ''}<i>${T('consultation', 'consultation')} · ${esc(x.source)}</i></span></a>`).join('')}
@@ -179,6 +189,7 @@
   }
 
   // the site's own charts, by the dashboard widgets (js/widgets.js), compact: small legend, few ticks
+  const CAP = () => (window.PKBeta && PKBeta.fsCaption && PKBeta.fsCaption()) || 11;   // axes and legends: the type scale's caption size
   async function drawWidgets() {
     if (!window.PKW) return;
     for (const cv of document.querySelectorAll('#pkh canvas[data-wid]')) {
@@ -194,10 +205,25 @@
         const ch = window.Chart && Chart.getChart(cv);
         if (ch) {
           const o = ch.options;
-          if (o.plugins && o.plugins.legend) o.plugins.legend.labels = Object.assign({}, o.plugins.legend.labels, { font: { size: 10 }, boxWidth: 10, boxHeight: 2, padding: 8 });
+          if (o.plugins && o.plugins.legend) o.plugins.legend.labels = Object.assign({}, o.plugins.legend.labels, { font: { size: CAP() }, boxWidth: 10, boxHeight: 2, padding: 8 });
           Object.values(o.scales || {}).forEach(s => { s.ticks = Object.assign({}, s.ticks, { maxTicksLimit: 5, autoSkip: true, maxRotation: 0 }); if (s.title) s.title.display = false; });
           // a long legend would crush the chart: the caption under it names the series, the page shows them all
           if (o.plugins && o.plugins.legend && ch.data.datasets.length > 7) o.plugins.legend.display = false;
+          // Power system (owner, note 239: « pas très lisible »): the main sources keep a legend, the axis says GW,
+          // the small ones (oil, coal, pumping…) stay drawn and are named on the page
+          if (wid === 'fr-sys-prod' && o.plugins && o.plugins.legend) {
+            // the legend reads the names as shown (French or English): both are listed
+            const MAIN = new Set(['Nuclear', 'Hydro', 'Wind', 'Wind onshore', 'Solar', 'Gas', 'Consumption',
+              'Nucléaire', 'Hydraulique', 'Éolien', 'Éolien terrestre', 'Solaire', 'Gaz', 'Consommation']);
+            const en = t => String(t == null ? '' : t).trim();
+            o.plugins.legend.display = true;
+            // set one by one: copying Chart.js option objects wholesale breaks its resolver on wide screens
+            const lb = o.plugins.legend.labels;
+            lb.font = { size: CAP() }; lb.boxWidth = 10; lb.boxHeight = 8; lb.padding = 7; lb.filter = it => MAIN.has(en(it && it.text));
+            const y = o.scales && o.scales.y;
+            if (y) { y.ticks.font = { size: CAP() }; y.ticks.callback = v => v + ' GW'; }
+            if (o.scales && o.scales.x) o.scales.x.ticks.font = { size: CAP() };
+          }
           ch.data.datasets.forEach(d => { if ((d.type || ch.config.type) === 'line') { d.pointRadius = 0; d.pointHoverRadius = 3; } });
           // dates on the x axis as dd/mm, so five of them fit in a card
           const xs = o.scales && o.scales.x, lab = ch.data.labels || [];

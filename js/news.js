@@ -209,7 +209,7 @@ async function _arcLoad() {
   if (!_arc.offset) list.innerHTML = `<div class="fuel-note"><span class="spinner"></span> ${_newsT('Recherche…', 'Searching…')}</div>`;
   const since = +_arc.per ? new Date(Date.now() - _arc.per * 864e5).toISOString().slice(0, 10) : null;
   const { data, error } = await cl.rpc('news_search', { p_query: _arc.q || null, p_kind: _arc.kind || null, p_topic: _arc.topic || null, p_since: since, p_order: _arc.q ? _arc.order : 'date', p_limit: 50, p_offset: _arc.offset });
-  if (error || !data || data.error) { list.innerHTML = `<div class="news-src-help">${error || (data && data.error === 'not approved') ? _newsT('Les archives s’ouvrent une fois votre compte validé.', 'The archives open once your account is approved.') : ''}</div>`; n.textContent = ''; more.innerHTML = ''; return; }
+  if (error || !data || data.error) { list.innerHTML = `<div class="news-src-help">${(data && data.error === 'not approved') ? _newsT('Votre compte n’a pas encore accès aux archives : l’accès est ouvert par PowerKlock après votre inscription.', 'Your account does not have access to the archives yet: PowerKlock opens access after you sign up.') : _newsT('La recherche dans les archives a échoué. Réessayez dans un instant.', 'The archive search failed. Try again in a moment.')}</div>`; n.textContent = ''; more.innerHTML = ''; return; }
   _arc.items = _arc.offset ? _arc.items.concat(data.items) : data.items; _arc.total = data.total;
   const kindL = { article: _newsT('article', 'article'), official: _newsT('texte officiel', 'official text'), report: _newsT('rapport', 'report'), research: _newsT('recherche', 'research') };
   n.textContent = _newsT(`${data.total} résultat${data.total > 1 ? 's' : ''}`, `${data.total} result${data.total === 1 ? '' : 's'}`) + (_arc.q ? '' : ' · ' + _newsT('les plus récents d’abord', 'most recent first'));
@@ -849,6 +849,40 @@ const _newsAuthorOf = url => {   // /posts/<member>_<title>… (a company's post
   let u = url; try { u = decodeURIComponent(url); } catch (_) { /* as it is */ }
   const m = u.match(/linkedin\.com\/posts\/([^_/?#]+)_/i) || u.match(/linkedin\.com\/in\/([^/?#]+)/i);
   return m ? m[1].split('-').filter(w => w && !/\d/.test(w)).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ').slice(0, 80) : ''; };
+// the day a post was published, read from its address: a LinkedIn post id (activity, ugcPost, share) carries its creation time (the id's first
+// 41 bits are milliseconds since 1970); kept only when it falls between 2010 and today
+const _newsPostDate = url => {
+  const m = String(url || '').match(/(?:activity|ugcPost|share)(?:-|:|%3A)(\d{18,20})/i); if (!m || typeof BigInt !== 'function') return null;
+  const d = new Date(Number(BigInt(m[1]) >> 22n));
+  return d.getFullYear() >= 2010 && d <= new Date(Date.now() + 864e5) ? d : null;
+};
+// a post's topics, from its own words (title in the address, note, public description), with the same words the press
+// search uses (scripts/fetch_news.py › TAGS, shortened): no AI reads the post
+const _NEWS_POST_TOPICS = [
+  ['renewables', /(renouvelable|renewable|solaire|solar|photovolta|éolien|eolien|wind|agrivolta|hydrogène vert|green hydrogen|\bppas?\b|garanties? d.origine|guarantees? of origin|complément de rémunération|autoconsommation|self-consumption|capture (price|rate)|prix de capture|cannibali)/i],
+  ['markets', /(prix de gros|marché de gros|wholesale|trading|futures|forward|\bspot\b|day-ahead|intraday|prix négatifs?|negative prices?|power prices?|\beex\b|\bepex\b|baseload|\bcal(endar)? ?2\d)/i],
+  ['regulation', /(régulat|regulat|réglement|directive|\bcre\b|\bacer\b|code de réseau|network code|\btrve\b|tarifs? réglementés?|\bloi\b|décret|decree|arrêté|consultation publique|public consultation|appel d.offres|tender|\bppe\d?\b|\barenh\b|\bvnu\b)/i],
+  ['gas', /(\bgaz\b|\bgas\b|\blng\b|\bgnl\b|\bttf\b|gazoduc|pipeline|biométhane|biomethane)/i],
+  ['carbon', /(carbone|carbon|\bco2\b|\bets\b|\beua\b|émissions?|emissions?|décarbon|decarboni|net[- ]zero|climat)/i],
+  ['power', /(électricité|electricity|nucléaire|nuclear|réseau électrique|power grid|batterie|batter(y|ies)|\bbess\b|stockage|storage|\brte\b|enedis|\bedf\b)/i]];
+const _newsPostTopics = p => { const t = [_newsPostTitle(p.url), p.note, p.description].filter(Boolean).join(' '); return _NEWS_POST_TOPICS.filter(x => x[1].test(t)).map(x => x[0]).slice(0, 3); };
+// a long description folds after four lines, « Lire la suite » opens it (the owner, 5 Dec. 2026: more of each post)
+const _newsPostLong = d => !!d && (d.length > 280 || d.split('\n').length > 4);
+const _newsPostMore = d => _newsPostLong(d) ? `<button type="button" class="news-post-more" aria-expanded="false">${_newsT('Lire la suite', 'Read more')}</button>` : '';
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.news-post-more'); if (!b) return;
+  const d = b.previousElementSibling; if (!d) return;
+  const open = d.classList.toggle('open'); b.setAttribute('aria-expanded', open); b.textContent = open ? _newsT('Réduire', 'Show less') : _newsT('Lire la suite', 'Read more');
+});
+// why a post shared from the phone has no text (warehouse migration 050, workers/ask › POST /share), shown to whoever shared it
+const _NEWS_POST_WHY = { link_only: ['Sans texte : lien seul, partagé depuis l’app LinkedIn. Partagez-le depuis Safari pour avoir son aperçu.', 'No text: link only, shared from the LinkedIn app. Share it from Safari to get its preview.'],
+  login: ['Sans texte : LinkedIn demandait de se connecter sur la page ouverte.', 'No text: LinkedIn asked to sign in on the open page.'],
+  no_desc: ['Sans texte : la page ne donne pas d’aperçu public.', 'No text: the page gives no public preview.'],
+  no_meta: ['Sans texte : la page reçue n’avait pas de balises d’aperçu.', 'No text: the page received had no preview tags.'] };
+const _newsPostWhy = k => _NEWS_POST_WHY[k] ? _newsT(..._NEWS_POST_WHY[k]) : '';
+// the post's dates: published (from its address, when it says) and shared to PowerKlock
+const _newsPostWhen = p => { const d = _newsPostDate(p.url);
+  return (d ? _newsT('Publié le ', 'Published ') + _newsDay(d) + ' · ' : '') + _newsT('partagé ', 'shared ') + formatTimeAgo(new Date(p.created_at)); };
 async function renderNewsPosts() {
   const sec = document.getElementById('hs-news-posts'), host = document.getElementById('news-posts'); if (!sec || !host) return;
   const A = window.PKAccount;
@@ -857,10 +891,11 @@ async function renderNewsPosts() {
   await A.ready();
   if (!A.user) { off(_newsT('Connectez-vous pour lire et partager les posts LinkedIn de l’équipe.', 'Sign in to read and share the team’s LinkedIn posts.')); return; }
   const cl = A.client();
-  const { data, error } = await cl.from('news_post').select('id, url, author, note, description, image, added_by, created_at').order('created_at', { ascending: false }).limit(40);
+  const cols = 'id, url, author, note, description, image, added_by, created_at';
+  let { data, error } = await cl.from('news_post').select(cols + ', desc_reason').order('created_at', { ascending: false }).limit(40);
+  if (error) ({ data, error } = await cl.from('news_post').select(cols).order('created_at', { ascending: false }).limit(40));   // before migration 050
   if (error) { sec.hidden = true; return; }
   sec.hidden = false; _newsPosts = data || [];
-  const ago = d => formatTimeAgo(new Date(d));
   host.innerHTML = `<div class="news-post-add">
       <input type="url" id="news-post-url" class="fuel-select" maxlength="600" placeholder="${_newsT('Lien du post LinkedIn (Partager › Copier le lien)', 'LinkedIn post link (Share › Copy link)')}">
       <input type="text" id="news-post-author" class="fuel-select" maxlength="80" placeholder="${_newsT('Auteur', 'Author')}">
@@ -872,10 +907,13 @@ async function renderNewsPosts() {
       <p><b>iPhone</b> · ${_newsT('un raccourci « Envoyer à PowerKlock » dans l’app Raccourcis (Partager › Envoyer à PowerKlock) : il ouvre powerklock.com/?share= suivi du lien du post.', 'a “Send to PowerKlock” shortcut in the Shortcuts app (Share › Send to PowerKlock): it opens powerklock.com/?share= followed by the post link.')}</p>
       <p><b>${_newsT('Ordinateur', 'Computer')}</b> · ${_newsT('glissez ce bouton dans la barre de favoris, puis cliquez dessus sur un post LinkedIn ouvert :', 'drag this button to the bookmarks bar, then click it on an open LinkedIn post:')} <a class="pk-btn-ghost news-post-bm" href="javascript:location.href='https://powerklock.com/?share='+encodeURIComponent(location.href)">→ PowerKlock</a></p>
     </details>
-    <div class="news-posts">${_newsPosts.length ? _newsPosts.map(p => `<div class="news-post">
+    <div class="news-posts">${_newsPosts.length ? _newsPosts.map(p => { const tp = _newsPostTopics(p); return `<div class="news-post">
       <a href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer"><b>${_newsEsc(p.author || _newsAuthorOf(p.url) || 'LinkedIn')}</b>${_newsPostTitle(p.url) ? `<span class="news-post-t">${_newsEsc(_newsPostTitle(p.url))}</span>` : ''}${p.note ? `<span>${_newsEsc(p.note)}</span>` : ''}</a>
-      ${p.image ? `<a class="news-post-img" href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${_newsEsc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}      ${p.description ? `<p class="news-post-d" title="${_newsEsc(p.description)}">${_newsEsc(p.description)}</p>` : ''}
-      <div class="news-post-f"><span class="news-time">${ago(p.created_at)}</span><div class="news-vote" data-link="${_newsEsc(p.url)}">${_newsVoteBtns(p.url)}</div>${p.added_by === A.user.id ? `<button type="button" class="pk-btn-ghost" data-pdel="${p.id}">✕</button>` : ''}</div></div>`).join('')
+      ${p.image ? `<a class="news-post-img" href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="${_newsEsc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ''}
+      ${p.description ? `<p class="news-post-d">${_newsEsc(p.description)}</p>${_newsPostMore(p.description)}` : p.desc_reason && p.added_by === A.user.id ? `<p class="news-post-why">${_newsEsc(_newsPostWhy(p.desc_reason))}</p>` : ''}
+      ${tp.length ? `<div class="news-post-tags">${tp.map(t => `<span class="news-tag">${_newsIc(t)}${_newsEsc(_newsTagL(t))}</span>`).join(' ')}</div>` : ''}
+      <div class="news-post-when">${_newsEsc(_newsPostWhen(p))}</div>
+      <div class="news-post-f"><a class="news-post-go" href="${_newsEsc(p.url)}" target="_blank" rel="noopener noreferrer">${_newsT('Ouvrir sur LinkedIn ↗', 'Open on LinkedIn ↗')}</a><div class="news-vote" data-link="${_newsEsc(p.url)}">${_newsVoteBtns(p.url)}</div>${p.added_by === A.user.id ? `<button type="button" class="pk-btn-ghost" data-pdel="${p.id}">✕</button>` : ''}</div></div>`; }).join('')
       : `<div class="news-src-help">${_newsT('Aucun post pour l’instant : collez le lien d’un post LinkedIn qui vaut la lecture.', 'No post yet: paste the link of a LinkedIn post worth reading.')}</div>`}</div>`;
   const url = document.getElementById('news-post-url'), au = document.getElementById('news-post-author'), msg = document.getElementById('news-post-msg');
   url.addEventListener('change', () => { if (!au.value) au.value = _newsAuthorOf(url.value.trim()); });
