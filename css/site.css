@@ -876,6 +876,11 @@
     vertical-align: middle;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
+  /* a page's code loading on first opening (js/pk-lazy.js): the spinner in a pill at the top of the screen */
+  .pk-lazy-wait { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 9000; display: flex; align-items: center; gap: 2px;
+    max-width: calc(100vw - 32px); padding: 8px 14px; border-radius: 999px; background: var(--bg2, #111820); border: 1px solid var(--border2, #243447);
+    color: var(--text2, #B8C9D9); font-size: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.35); pointer-events: none; }
+  .pk-lazy-err { border-color: var(--warn, #FBBF24); }
 
   /* ── GENERATION MIX ── */
   .gen-mix-grid {
@@ -4363,6 +4368,7 @@ span.nl-src { margin: 0; }
 .pk-beta-btn.on { color: var(--accent); border-color: var(--accent); background: rgba(20, 211, 169, .1); }
 .pk-beta-note { margin: 0 0 14px; padding: 8px 14px; border: 1px solid rgba(20, 211, 169, .35); border-left: 3px solid var(--accent); border-radius: 8px; background: rgba(20, 211, 169, .06); color: var(--text2); font-size: 12px; }
 .pk-beta-note b { color: var(--accent); }
+body.pk-solo .pk-beta-note, html.pk-bare .pk-beta-note, html.pk-public .pk-beta-note { display: none !important; }   /* shared boards and bare pages: no beta notice */
 .pk-beta .pk-beta-read { margin: 0 0 14px; }
 .pr-breadcrumb-parent-beta { color: var(--text2); font-family: 'JetBrains Mono', monospace; }
 .pk-beta tr.zone-row.pk-beta-hl > td { background: rgba(20, 211, 169, .07); }

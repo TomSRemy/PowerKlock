@@ -36,13 +36,13 @@
   const today = () => (window.pkTodayISO ? pkTodayISO() : new Date().toISOString().slice(0, 10));
   const fmt = it => { const d = new Date(it.date + 'T12:00:00Z');
     return it.precision === 'month' ? d.toLocaleDateString(T('fr-FR', 'en-GB'), { month: 'long', year: 'numeric', timeZone: 'UTC' }) : d.toLocaleDateString(T('fr-FR', 'en-GB'), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
-  const KC = { reg: '#7FC8F8', marche: '#FBBF24', gaz: '#F59E0B', geo: '#ED6965', nucleaire: '#A98BD4', reseau: '#14D3A9', meteo: '#F97316' };   // one colour per kind of event
+  const KC = { reg: '#7FC8F8', marche: '#FBBF24', gaz: '#F59E0B', geo: '#ED6965', nucleaire: '#A98BD4', reseau: '#14D3A9', meteo: '#F97316', enchere: '#E879F9' };   // one colour per kind of event
   const TAG_NAME = { spot: ['Spot', 'Spot'], fwd: ['Forwards', 'Forwards'], neg: ['Prix négatifs', 'Negative prices'], m0: ['M0 et soutien', 'M0 and support'], balancing: ['Équilibrage', 'Balancing'],
     nuclear: ['Nucléaire', 'Nuclear'], capacity: ['Capacité', 'Capacity'], co2: ['Carbone', 'Carbon'], go: ['GO', 'GO'], enr: ['Renouvelables', 'Renewables'] };
   const TAG_ROUTE = { spot: 'markets/spot', fwd: 'markets/forwards', neg: 'markets/spot/negative', m0: 'renewables/m0', balancing: 'markets/spot/imbalance', nuclear: 'system/generation/nuclear', capacity: 'renewables/capacity', co2: 'markets/fuels', go: 'markets/go', enr: 'renewables/capture' };
 
   // ── the page ──
-  let theme = '', view = 'list';
+  let theme = '', view = 'list', KINDS = null;
   // (owner, note 227) the coming dates as a calendar too: one month per block, each event in its day, in the colour of its kind
   function calendar(up) {
     if (!up.length) return '';
@@ -54,14 +54,19 @@
         const d = new Date(it.date + 'T12:00:00Z');
         const day = it.precision === 'month' ? T('mois', 'month') : d.toLocaleDateString(T('fr-FR', 'en-GB'), { weekday: 'short', timeZone: 'UTC' }) + ' ' + d.getUTCDate();
         return '<a class="reg-cal-e" href="#reg-' + esc(it.id) + '" data-reg="' + esc(it.id) + '" style="--k:' + (KC[it.kind] || '#7A93AB') + '"><b>' + esc(day) + '</b><span>' + esc(L(it.title)) +
-          '<i>' + (it.scope === 'EU' ? 'UE' : 'France') + ' · ' + esc(L((DATA && DATA.kinds || {})[it.kind] || '')) + '</i></span></a>';
+          '<i>' + (it.scope === 'EU' ? T('UE', 'EU') : 'France') + ' · ' + esc(L((KINDS || (DATA && DATA.kinds) || {})[it.kind] || '')) + '</i></span></a>';
       }).join('') + '</div>';
     }).join('') + '</div>';
   }
   async function render() {
     const host = document.getElementById('reg-host'); if (!host) return;
-    const j = await load();
-    if (!j) { host.innerHTML = '<div class="fuel-note">' + T('Veille indisponible.', 'Watch not available.') + '</div>'; return; }
+    const j0 = await load();
+    if (!j0) { host.innerHTML = '<div class="fuel-note">' + T('Veille indisponible.', 'Watch not available.') + '</div>'; return; }
+    // (owner, 6 Dec. 2026) the coming auction dates (data/auction_calendar.json, js/beta-auctions.js, loaded only here and on
+    // the pages that show them) join the upcoming events under their own kind « Enchère »; never drawn on the charts
+    const AU = window.pkAuctions ? await window.pkAuctions() : null, au = AU && AU.agenda ? AU.agenda(today()) : [];
+    const j = au.length ? Object.assign({}, j0, { kinds: Object.assign({}, j0.kinds, { enchere: ['Enchère', 'Auction'] }), items: j0.items.concat(au) }) : j0;
+    KINDS = j.kinds;
     const t = today(), items = j.items.filter(it => !theme || it.kind === theme);
     const up = items.filter(it => it.date >= t).sort((a, b) => a.date.localeCompare(b.date)), past = items.filter(it => it.date <= t).sort((a, b) => b.date.localeCompare(a.date));
     const card = it => `<li class="reg-it${it.date > t ? ' reg-up' : ''}" id="reg-${esc(it.id)}"><div class="reg-d">${esc(fmt(it))}<span class="reg-sc">${it.scope === 'EU' ? '🇪🇺 UE' : '🇫🇷 France'}</span></div>
@@ -74,7 +79,7 @@
       <h3 class="reg-h">${T('À venir', 'Upcoming')} <span>${up.length}</span><span class="reg-vw"><button type="button" data-vw="list" class="${view === 'list' ? 'on' : ''}">${T('Liste', 'List')}</button><button type="button" data-vw="cal" class="${view === 'cal' ? 'on' : ''}">${T('Calendrier', 'Calendar')}</button></span></h3>${view === 'cal' ? calendar(up) : ''}<ol class="reg-list"${view === 'cal' ? ' hidden' : ''}>${up.map(card).join('') || '<li class="fuel-note">' + T('Rien d’annoncé pour ce thème.', 'Nothing announced for this theme.') + '</li>'}</ol>
       <h3 class="reg-h">${T('Historique', 'History')} <span>${past.length}</span></h3><ol class="reg-list">${past.map(card).join('')}</ol>
       <div class="reg-news" id="reg-jo"></div>
-      <p class="fuel-note">${T('Chaque date est vérifiée sur sa source. Les événements apparaissent aussi sur les graphiques qu’ils concernent : en encadré pour les plus importants quand la place le permet, en pointillés sinon. Liste mise à jour au ', 'Each date is checked against its source. Events also show on the charts they concern: as a framed block for the most important ones when there is room, as dashed lines otherwise. List updated on ')}${esc(j.updated)}.</p>`;
+      <p class="fuel-note">${T('Chaque date est vérifiée sur sa source. Les événements apparaissent aussi sur les graphiques qu’ils concernent : en encadré pour les plus importants quand la place le permet, en pointillés sinon. Liste mise à jour au ', 'Each date is checked against its source. Events also show on the charts they concern: as a framed block for the most important ones when there is room, as dashed lines otherwise. List updated on ')}${esc(j.updated)}.${au.length ? ' ' + AU.note() : ''}</p>`;
     host.querySelectorAll('.reg-chip').forEach(b => b.addEventListener('click', () => { theme = b.dataset.th; render(); }));
     host.querySelectorAll('[data-vw]').forEach(b => b.addEventListener('click', () => { view = b.dataset.vw; render(); }));
     // an event of the calendar opens in the list

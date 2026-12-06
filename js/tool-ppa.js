@@ -2527,6 +2527,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   async function loadAsset(f, name) {
     $('pp-status').textContent = 'Reading ' + name + '…';
     try {
+      if (!window.PKLoadCurve && window.PKLazy) await PKLazy.load('carbonfoot');   // the curve reader of Tools › Carbon footprint (js/pk-lazy.js)
       const rows = await window.PKLoadCurve.readFile(f), a = window.PKLoadCurve.build(rows, { unit: $('pp-unit').value, stamp: 'auto' });
       // a production curve in negative values (consumption sign convention): read as production
       let neg = 0, pos = 0; a.slots.forEach(x => x.forEach(v => { if (v < 0) neg++; else if (v > 0) pos++; }));
@@ -2591,7 +2592,9 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     if (!e.detail || e.detail.key !== 'ppapricer') return;
     const m = VIEW_METHOD[e.detail.label];
     const was = S.view;
-    S.view = ['Inputs & price', 'The park', 'Compare & price'].includes(e.detail.label) ? 'compare' : 'method';
+    // the views that show the summary of every method (the beta's Price, My park and Risks too: its summary priced the
+    // weather simulation only once Methods › Weather simulation was opened, zero-loss audit 6 Dec. 2026)
+    S.view = ['Inputs & price', 'The park', 'Compare & price', 'Price', 'My park', 'Risks'].includes(e.detail.label) ? 'compare' : 'method';
     if (S.view === 'compare' && was !== 'compare' && S.last && !S.last.m4 && $('page-ppapricer').dataset.wired) { if (S.last.m4 === undefined && S.last.refsRun) refsFill(S.last); else run(); return; }
     if (m && m !== S.method) { S.method = m; if ($('page-ppapricer') && $('page-ppapricer').dataset.wired) run(); }
     else if (S.last) { renderAuto(S.last); renderResBar(S.last); renderBand(S.last); renderSumWf(S.last); }

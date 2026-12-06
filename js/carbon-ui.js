@@ -248,7 +248,7 @@
     return `<table style="width:100%;font-size:11px;border-collapse:collapse">
       <thead><tr>
         <th style="text-align:left;padding:10px 12px;color:var(--tx3);font-weight:600;border-bottom:1px solid var(--bd)">Technology</th>
-        <th style="text-align:right;padding:10px 12px;color:var(--tx3);font-weight:600;border-bottom:1px solid var(--bd)">Part</th>
+        <th style="text-align:right;padding:10px 12px;color:var(--tx3);font-weight:600;border-bottom:1px solid var(--bd)">Share</th>
         <th style="text-align:right;padding:10px 12px;color:var(--tx3);font-weight:600;border-bottom:1px solid var(--bd)">gCO2/kWh</th>
       </tr></thead><tbody>${rows}</tbody></table>`;
   }

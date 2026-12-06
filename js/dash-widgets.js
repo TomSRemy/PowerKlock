@@ -235,7 +235,7 @@
   // ── La Spirale (js/spiral.js), also on Power system › Yearly review ──
   R({ id: 'fr-spiral', kind: 'html', title: 'The Spiral · every hourly price since 2019', category: 'prices', page: 'bilan', source: 'ENTSO-E day-ahead · PowerKlock', size: { w: 6, h: 8 },
     desc: 'Every hourly French day-ahead price since 2019 on a 24-hour dial (1 day = 1 turn), or laid flat, in 2D or in relief: the noon hollow of solar, the 2021-22 crisis, filters for negative hours.',
-    async html(host) { if (!window.PKSpiral) { host.innerHTML = '<div class="fuel-note">' + _mT('Spirale indisponible.', 'Spiral not available.') + '</div>'; return; } PKSpiral.mount(host, { widget: true }); } });
+    async html(host) { if (!window.PKSpiral && window.PKLazy) await PKLazy.load('spiral'); if (!window.PKSpiral) { host.innerHTML = '<div class="fuel-note">' + _mT('Spirale indisponible.', 'Spiral not available.') + '</div>'; return; } PKSpiral.mount(host, { widget: true }); } });
 
   // ── the month in a few lines ──
   R({ id: 'month-review', kind: 'html', title: 'The month in review · France', category: 'intel', page: 'morning', size: { w: 12, h: 5 },

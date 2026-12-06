@@ -381,13 +381,41 @@
   }
   // pages reached by several addresses that are themselves tabs (GO › Auctions, Fuels › TTF, Renewables › M0) keep those
   const TAB_PAGES = new Set(Object.values(R).filter(t => t.page && !t.sub && !t.dash && !t.split).map(t => t.page).filter((p, i, a) => a.indexOf(p) !== i).concat(['goprices', 'euafwd']));
-  const viewOf = route => { if (!route || OWN_PARAMS.has(route) || !R[route] || R[route].tab != null || R[route].go || TAB_PAGES.has(R[route].page) || /^renewables\//.test(route)) return 0;
+  const keepsView = route => !(!route || OWN_PARAMS.has(route) || !R[route] || R[route].tab != null || R[route].go || TAB_PAGES.has(R[route].page) || /^renewables\//.test(route));
+  const viewOf = route => { if (!keepsView(route)) return 0;
     const t = viewTabs(); const i = t.findIndex(b => b.classList.contains('active')); return i > 0 ? i : 0; };
+  // the beta orders and names its views otherwise than the current site, whose ?v=<n> addresses are shared: the beta
+  // writes the view by its English name (?view=gas-carbon) and reads an old ?v=<n> as the current site's view n
+  // (js/views.js PKViews.legacyTarget), so a link of either site opens the same content
+  const vslug = t => String(t || '').toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const viewBar = () => { const t = viewTabs()[0], b = t && t.closest('.pk-views'); return b && b.pkViews ? b : null; };
+  const viewParam = route => {
+    const v = viewOf(route), b = beta && viewBar();
+    if (!b) return v ? '?v=' + v : '';
+    if (!keepsView(route)) return '';
+    const i = b.pkViews.cur(); return i > 0 ? '?view=' + vslug(b.pkViews.labels[i]) : '';
+  };
+  // the view an address asks for: a button of the bar to click, or (beta) a view of js/views.js to show
+  function openAddressView(route, params) {
+    const tabs = viewTabs(), b = beta && viewBar();
+    if (b && (params.view || params.v)) {
+      const pv = b.pkViews, byName = n => { const k = pv.labels.findIndex(l => vslug(l) === n); return k >= 0 ? k : pv.groups.findIndex(g => g && vslug(g) === n); };
+      const i = params.view ? byName(params.view)
+        : window.PKViews ? PKViews.legacyTarget(b.dataset.pkViewKey, +params.v, pv.labels, pv.ids) : +params.v;
+      if (i >= 0 && i !== pv.cur()) pv.show(i);
+      // a view gathering several of the current site's views: the one asked is scrolled into sight
+      const lv = params.v && window.PKViews && PKViews.legacyView(b.dataset.pkViewKey, +params.v), first = lv && document.getElementById(lv[1][0]);
+      if (i >= 0 && first && pv.ids[i][0] !== lv[1][0] && pv.labels[i] !== lv[0]) setTimeout(() => first.scrollIntoView({ block: 'start' }), 120);
+      return;
+    }
+    const n = +params.v; if (!(n > 0)) return;
+    const t = tabs[n]; if (t && !t.classList.contains('active')) t.click();
+  }
   function write(route, push) {
     if (document.body.classList.contains('pk-solo')) return;   // shared dashboard: its #solo= address stays
     if (!route) return;
-    const v = viewOf(route), full = route + (v ? '?v=' + v : '');
-    if (full === current || (route === current && !v && !/[?]v=/.test(location.hash))) { mark(route); return; }
+    const vp = viewParam(route), v = vp ? 1 : 0, full = route + vp;
+    if (full === current || (route === current && !v && !/[?](v|view)=/.test(location.hash))) { mark(route); return; }
     if (OWN_PARAMS.has(route) && route === (current || '').split('?')[0]) { mark(route); return; }
     current = full; mark(route);
     const url = location.pathname + location.search + '#' + (OWN_PARAMS.has(route) && location.hash.startsWith('#' + route + '?') ? location.hash.slice(1) : full);
@@ -419,6 +447,10 @@
   function go(route, push) {
     if (MOVED[route]) route = MOVED[route];   // write() puts the new address in place of the old (or after the page left, on a click)
     const t = R[route]; if (!t) return false;
+    // a page whose code loads on first opening (js/pk-lazy.js): its code first, then the whole navigation, unless
+    // another navigation came meanwhile
+    const lz = window.PKLazy, n = lz ? lz.nav() : 0;
+    if (lz && t.page && lz.missing(t.page)) { lz.load(t.page).then(() => { if (lz.still(n)) go(route, push); }); return true; }
     silent = true;
     try {
       if (t.dash) {
@@ -435,10 +467,10 @@
       }
     } finally { silent = false; }
     current = null;
-    const pv = window.pkHashRoute === route && window.pkHashParams && +window.pkHashParams.v;
-    if (pv) delete window.pkHashParams.v;   // read once: a later click on the menu opens the page's first view
-    if (pv > 0 && !OWN_PARAMS.has(route)) {   // the view named in the address
-      setTimeout(() => { silent = true; try { const b = viewTabs()[pv]; if (b && !b.classList.contains('active')) b.click(); } finally { silent = false; } current = null; write(route, false); }, 80);
+    const hp = window.pkHashRoute === route && window.pkHashParams, pv = hp && +hp.v, pview = hp && hp.view;
+    if (hp) { delete hp.v; delete hp.view; }   // read once: a later click on the menu opens the page's first view
+    if ((pv > 0 || pview) && !OWN_PARAMS.has(route)) {   // the view named in the address
+      setTimeout(() => { silent = true; try { openAddressView(route, { v: pv, view: pview }); } finally { silent = false; } current = null; write(route, false); }, 80);
       return true;
     }
     write(route, push);
@@ -475,7 +507,7 @@
   window.addEventListener('popstate', () => {
     const r = routeOfHash();
     if (r) {
-      const want = window.pkHashRoute === r && window.pkHashParams && +window.pkHashParams.v || 0;
+      const want = window.pkHashRoute === r && window.pkHashParams && (+window.pkHashParams.v || window.pkHashParams.view) || 0;
       current = null; go(r, false);
       // Back to an address without a view: the page's first tab again (go() handles an address with one)
       if (!want && !OWN_PARAMS.has(r) && R[r].tab == null) setTimeout(() => { const b = viewTabs()[0]; if (b && !b.classList.contains('active')) { silent = true; try { b.click(); } finally { silent = false; } } current = null; write(r, false); }, 80);
@@ -505,6 +537,8 @@
   // the page of the address is painted as soon as its HTML is parsed, before the scripts below it
   if (earlyPage && earlyPage !== 'prices') { hide.textContent = '#page-prices.active{display:none!important} #page-' + earlyPage + '{display:block!important}'; document.head.appendChild(hide); }
   document.addEventListener('DOMContentLoaded', () => {
+    // the page of the address loads its code now if it waits for it (js/pk-lazy.js), not after the window's load
+    if (earlyPage && window.PKLazy && PKLazy.missing(earlyPage)) PKLazy.load(earlyPage);
     if (earlyPage && earlyPage !== 'prices') {
       document.querySelectorAll('.page.active').forEach(p => p.classList.remove('active'));
       const pg = document.getElementById('page-' + earlyPage); if (pg) pg.classList.add('active');
@@ -518,7 +552,7 @@
     // any navigation from elsewhere (search, links inside pages, tabs) writes the address too
     const wrap = name => { const f = window[name]; if (typeof f !== 'function') return; window[name] = function () { const r = f.apply(this, arguments); if (!silent) setTimeout(() => write(detect(), true), 0); return r; }; };
     wrap('showPage'); wrap('prSelectSubdomain'); wrap('switchDashboard');
-    document.addEventListener('click', e => { if (e.target.closest('#go-tabs-nav .tab-btn') || (e.target.closest('.page.active .pr-tabs-bar .tab-btn') && !silent)) setTimeout(() => write(detect(), true), 0); });
+    document.addEventListener('click', e => { if (e.target.closest('#go-tabs-nav .tab-btn') || ((e.target.closest('.page.active .pr-tabs-bar .tab-btn') || e.target.closest('.page.active .pk-subviews .tab-btn')) && !silent)) setTimeout(() => write(detect(), true), 0); });
     if (document.body.classList.contains('pk-solo') || foreignHash()) { mark(detect()); return; }
     const r = routeOfHash();
     if (!r && /^#[a-z]/i.test(location.hash)) notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.');

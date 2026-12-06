@@ -77,7 +77,12 @@
     crumb.after(sep); sep.after(nav);
     if (subnav.children.length) { bar.after(subnav); subnav.hidden = true; }
     const subs = [...subnav.children];
+    // js/nav-v2.js reads the views of the bar from here (an address naming a view: ?view=, or an old ?v= of the current site)
+    nav.dataset.pkViewKey = key;
+    nav.pkViews = { labels: present.map(x => x[0]), ids: present.map(x => x[1]), groups: present.map(x => x[2] || ''), show: i => show(i), cur: () => cur };
+    let cur = 0;
     function show(i) {
+      cur = i;
       const on = new Set(present[i][1]);
       present.forEach(([, ids]) => ids.forEach(id => { const el = document.getElementById(id); if (el) el.style.display = on.has(id) ? '' : 'none'; }));
       // a page can follow the view (the PPA pricer prices with the method of the tab)
@@ -107,6 +112,26 @@
   const EARLY = ['morning'];
   // the beta (js/beta.js) may give a page another set of views (Today: one view)
   const def = k => (window.PKBeta && PKBeta.on && PKBeta.views && PKBeta.views[k]) || VIEWS[k];
+  // An old address of the current site (#tools/ppa?v=2) counts the TOP tabs of VIEWS (a group of tabs is one, it opens
+  // its first tab). The beta orders and names its views otherwise: the index gives the current site's view, its English
+  // label finds the beta's view of that name, else the beta view holding all its sections (the fewest such sections, so
+  // the closest view), else the one holding its first section. Returns the index in the beta's views, or -1.
+  const present = d => d.filter(([, ids]) => ids.some(id => document.getElementById(id)));
+  function legacyView(key, n) {
+    if (!VIEWS[key]) return null;
+    const top = [], seen = new Set();
+    present(VIEWS[key]).forEach(v => { if (!v[2]) top.push(v); else if (!seen.has(v[2])) { seen.add(v[2]); top.push(v); } });
+    return top[n] || null;
+  }
+  function legacyTarget(key, n, labels, ids) {
+    const v = legacyView(key, n); if (!v) return -1;
+    const exact = labels.indexOf(v[0]); if (exact >= 0) return exact;
+    const have = v[1].filter(id => document.getElementById(id));
+    const pick = test => { let best = -1; ids.forEach((s, i) => { if (test(s) && (best < 0 || s.length < ids[best].length)) best = i; }); return best; };
+    const all = pick(s => have.every(id => s.includes(id)));
+    return all >= 0 ? all : pick(s => s.includes(have[0]));
+  }
+  window.PKViews = { legacy: VIEWS, legacyView, legacyTarget };
   const early = () => EARLY.forEach(k => { if (VIEWS[k]) setup(k, def(k)); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', early); else early();
   window.addEventListener('load', () => setTimeout(() => Object.keys(VIEWS).forEach(k => setup(k, def(k))), 0));

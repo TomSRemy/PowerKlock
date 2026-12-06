@@ -1,7 +1,7 @@
 """Figures that must agree across pages, and the weight of the home page.
   1. France's daily average for today and yesterday: same value on Today (spot cards), Day-ahead (table) and the
      data file (the published average, which counts the repeated hour of a 25-hour day)
-  2. the home page (Today, Expert view) downloads less than 20 MB on first load
+  2. the home page (Today, Expert view) downloads less than 18 MB on first load
   3. the same lists everywhere: alert kinds in both forms (js/alerts.js, js/onboarding.js), the sender
      (scripts/alerts.py) and the database check (latest migration); news subjects in the site (js/news.js) and the
      database check. A kind or subject added in one place only fails here, before it reaches members.
@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(os.environ.get('SMOKE_PORT', '8799')) + 2
-BUDGET_MB = 20   # Expert view, every section loaded: 16.6 MB on 26 Oct 2026 (39.8 before the light files)
+BUDGET_MB = 18   # Expert view, every section loaded: 14.6 MB on 6 Dec. 2026 (20.0 before js/pk-lazy.js and the hidden Prices overview; 16.6 on 26 Oct 2026, 39.8 before the light files)
 fails = []
 
 

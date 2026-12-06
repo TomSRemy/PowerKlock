@@ -25,13 +25,19 @@
     if (m && MON[m[1].toLowerCase()] != null) return new Date(Date.UTC(m[2].length === 2 ? 2000 + +m[2] : +m[2], MON[m[1].toLowerCase()], 1));
     return null;
   }
-  const ctlText = el => el ? [...el.querySelectorAll('button, select, input')].filter(x => !x.classList.contains('pk-tool') && !x.classList.contains('pkw-star') && !x.closest('.pk-auto-period')).map(x => x.tagName === 'SELECT' ? [...x.options].map(o => o.text).join(' ') : (x.type === 'date' || x.type === 'month' ? 'from' : x.textContent || '')).join(' ') : '';
+  const ctlText = (el, keep) => el ? [...el.querySelectorAll('button, select, input')].filter(x => (!keep || keep(x)) && !x.classList.contains('pk-tool') && !x.classList.contains('pkw-star') && !x.closest('.pk-auto-period')).map(x => x.tagName === 'SELECT' ? [...x.options].map(o => o.text).join(' ') : (x.type === 'date' || x.type === 'month' ? 'from' : x.textContent || '')).join(' ') : '';
 
   function hasPeriodControl(card, canvas) {
     const sec = canvas.closest('.hist-section'), panel = canvas.closest('.subdomain-panel, .page');
     const bits = [card.querySelector('.fuel-card-head, .chart-header, .chart-controls'), sec && sec.querySelector('.pk-sec-controls, .hist-section-header'),
-      canvas.closest('.tab-panel') && canvas.closest('.tab-panel').querySelector('.pk-sec-controls, .pr-tabs-bar-filters'), panel && panel.querySelector('.pr-tabs-bar-filters')];
-    return bits.some(b => TIME_CTL.test(ctlText(b)));
+      canvas.closest('.tab-panel') && canvas.closest('.tab-panel').querySelector('.pk-sec-controls, .pr-tabs-bar-filters')];
+    // the page bar's controls drive the whole page, unless a control names the blocks it drives (data-pk-drives="hs-…"):
+    // then it counts only for a chart inside one of them (the beta's region and month of Régions drive its first views,
+    // not the load factors by month, which kept their 3M–All pills on the current site; zero-loss audit 6 Dec. 2026)
+    const fl = panel && panel.querySelector('.pr-tabs-bar-filters');
+    const mine = x => { const d = x.closest('[data-pk-drives]'); return !d || d.dataset.pkDrives.split(/\s+/).some(id => { const b = document.getElementById(id); return b && b.contains(canvas); }); };
+    const barText = fl ? ctlText(fl, mine) : '';
+    return bits.some(b => TIME_CTL.test(ctlText(b))) || TIME_CTL.test(barText);
   }
 
   function applyWindow(ch, cid) {
