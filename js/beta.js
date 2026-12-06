@@ -47,6 +47,9 @@
     else { const sc = document.createElement('script'); sc.src = 'js/beta-home.js'; document.body.appendChild(sc); }
     if (document.readyState === 'loading') document.write('<script src="js/beta-entry.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-entry.js'; document.body.appendChild(sc); }
+    // the cards of every section's entry page (owner, 6 Dec. 2026: model « Cards » chosen among three mockups)
+    if (document.readyState === 'loading') document.write('<script src="js/beta-cards.js"><\/script>');
+    else { const sc = document.createElement('script'); sc.src = 'js/beta-cards.js'; document.body.appendChild(sc); }
     // Day-ahead › Quotidien « J et J+1 »: the 48 h chart, J | J+1 cards and columns (owner, 4 Dec. 2026)
     if (document.readyState === 'loading') document.write('<script src="js/beta-da48.js"><\/script>');
     else { const sc = document.createElement('script'); sc.src = 'js/beta-da48.js'; document.body.appendChild(sc); }
@@ -116,7 +119,6 @@
     const name = zc === 'FR' ? 'France' : ((o && o.textContent.trim()) || (() => { try { return new Intl.DisplayNames([T('fr', 'en')], { type: 'region' }).of(zc); } catch (_) { return zc; } })());
     return { zc, bz: ZONE_BZ[zc] || zc, fwd: ZONE_FWD[zc] || null, name };
   }
-  const ELEC_ICO = { da: '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>', neg: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>', fwd: '<polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/>' };
   // (owner, 5 Dec. 2026) « La vue d'ensemble est comme une page d'accueil qui donne quelques graphs, chiffres et tuiles
   // qui amènent aux sections complètes » : a few key figures, one tile per page, two key charts; nothing of the full
   // pages is repeated here. The market read opens the Day-ahead page (it was at the top of both); the 14-day heatmap
@@ -136,9 +138,8 @@
     [head, sub, read, kpi, snapL, fuels, fuelsL, anomL].forEach(e => { e.style.display = 'none'; });
     subL.textContent = T('Les pages de la rubrique', 'Pages in this section');
     const bar = crumbBar([T('Électricité', 'Power'), T('Vue d’ensemble', 'Overview')]);
-    const kp = document.createElement('div'); kp.className = 'kpi-strip pkb-ek'; kp.id = 'pkb-elec-kpis';
-    const tiles = document.createElement('div'); tiles.className = 'pkb-et'; tiles.id = 'pkb-elec-tiles';
-    tiles.innerHTML = '<div class="fuel-note">' + T('Chargement…', 'Loading…') + '</div>';
+    // the cards of the section (owner, 6 Dec. 2026, model « Cards »): drawn by js/beta-cards.js
+    const cards = document.createElement('div'); cards.className = 'pkb-ovc-host'; cards.id = 'pkb-elec-cards';
     const [fwdCol, heatCol] = [...grid.children];
     const fwdL = fwdCol && fwdCol.querySelector('.pr-home-section-label'); if (fwdL) fwdL.style.display = 'none';
     const heatL = heatCol && heatCol.querySelector('.pr-home-section-label'); if (heatL) heatL.style.display = 'none';
@@ -165,29 +166,19 @@
     // they are drawn by the overview's renderer: run it when Historique opens first
     const histDraw = () => { if (!hist.classList.contains('active') || hist.dataset.pkbHome || typeof window.prRenderHome !== 'function') return; hist.dataset.pkbHome = '1'; window.prRenderHome(); };
     new MutationObserver(histDraw).observe(hist, { attributes: true, attributeFilter: ['class'] });
-    [bar, kp, subL, tiles, intraL, key].forEach(n => p.appendChild(n));
+    subL.style.display = 'none';
+    [bar, cards, intraL, key].forEach(n => p.appendChild(n));
     grid.style.display = 'none';
     // the anomalies show only when there are some
     const tb = $('pr-home-anomalies-tbody');
     const anomSync = () => { const none = !tb || !tb.querySelector('tr td:nth-child(3)') || /aucune anomalie|no anomal/i.test(tb.textContent); anomSec.style.display = none ? 'none' : ''; };
     if (tb) new MutationObserver(anomSync).observe(tb, { childList: true, subtree: true });
     anomSync();
-    // (owner, note 216) a tile opens its page
-    const goSec = e => { if (e.target.closest('a')) return; const t = e.target.closest('.pkb-oc'); if (!t) return;
-      if (e.type === 'keydown' && e.key !== 'Enter') return; const a = t.querySelector('a[data-route]'); if (a) { if (window.pkGo) pkGo(a.dataset.route); else location.hash = '#' + a.dataset.route; } };
-    // the zone chosen at the top: the figures and the tiles follow it, the charts underline it
+    // the zone chosen at the top: the cards follow it (js/beta-cards.js), the charts underline it
     const spr = document.createElement('div'); spr.className = 'pkb-spr'; if (fwdCard) fwdCard.appendChild(spr);
-    const zoneSync = () => { fillTiles(tiles, false, kp); markZone(); spreadLine(spr); };
+    const zoneSync = () => { markZone(); spreadLine(spr); };
     document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) setTimeout(zoneSync, 50); });
     spreadLine(spr); setTimeout(markZone, 2500);
-    tiles.addEventListener('click', goSec); tiles.addEventListener('keydown', goSec);
-    fillTiles(tiles, false, kp);
-    // live: tomorrow's day-ahead is published around 1 pm; the tile fills itself, without reloading the page
-    let busy = false;
-    setInterval(async () => {
-      if (busy || document.hidden || !p.closest('.page.active') || !p.classList.contains('active')) return;
-      busy = true; try { await fillTiles(tiles, true, kp); } finally { busy = false; }
-    }, 5 * 60 * 1000);
   })();
 
   // B: a small chart that can be read: its scale (high and low, labelled), its dates, the average dashed
@@ -353,85 +344,6 @@
     if (x == null || isNaN(x)) return ''; const d = o && o.dec != null ? o.dec : 1;
     const n = Math.abs(x).toLocaleString(T('fr-FR', 'en-GB'), { minimumFractionDigits: d, maximumFractionDigits: d });
     return (x > 0 ? '▲ +' : x < 0 ? '▼ −' : '= ') + n + (o ? (o.u ? ' ' + o.u : '') : ' %') + ' ' + vs;
-  }
-
-  async function fillTiles(host, live, kp) {
-    const get = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-    const day = off => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() + off * 864e5));
-    const d0 = day(0), Y = d0.slice(0, 4), m = +d0.slice(5, 7);
-    const pm = new Date(Date.UTC(+d0.slice(0, 4), +d0.slice(5, 7) - 2, 15)).toISOString().slice(0, 7);
-    const [dT, dTm, dY, mon, monP, neg, fm, chain] = await Promise.all([get('data/history/daily/' + d0 + '.json'), get('data/history/daily/' + day(1) + '.json'),
-      get('data/history/daily/' + day(-1) + '.json'), get('data/history/monthly/' + d0.slice(0, 7) + '.json'), get('data/history/monthly/' + pm + '.json'),
-      get('data/history/neg_profile.json'), get('data/fr_market.json'), get('data/history/fr_market_calchain.json')]);
-    const Z = elecZone(), had = host.dataset.tm === '1' && host.dataset.z === Z.bz; host.dataset.z = Z.bz;
-    const EN = !T(1, 0);
-    const nf = (v, d = 1) => (v == null || isNaN(v)) ? '–' : Number(v).toLocaleString(EN ? 'en-GB' : 'fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const ch = (x, u) => (x == null || isNaN(x) || Math.abs(x) < 0.005) ? '' : (x > 0 ? '<span class="pkb-up">▲ +' + nf(x, 2) + u + '</span>' : '<span class="pkb-dn">▼ −' + nf(-x, 2) + u + '</span>');
-    const dm = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
-    const MON = EN ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-      : ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-    const z = d => d && d.zones && d.zones[Z.bz];
-    const t = z(dT), tm = z(dTm), y = z(dY);
-    const avgs = dT && dT.zones ? Object.values(dT.zones).map(x => x && x.avg).filter(v => v != null) : [];
-    const monNeg = ((mon && mon.zones && mon.zones[Z.bz]) || []).filter(x => x.d <= d0).reduce((s, x) => s + (x.negH || 0), 0);
-    const nz = neg && neg.zones && neg.zones[Z.bz], ytd = yr => nz && nz[yr] && nz[yr].mh ? nz[yr].mh.slice(0, m).flat().reduce((s, v) => s + (+v || 0), 0) : null;
-    const nY = ytd(Y), nP = ytd(String(+Y - 1));
-    const fwdC = Z.fwd || 'FR', fwdName = Z.fwd ? Z.name : 'France', fwdU = fwdC === 'UK' ? '£/MWh' : '€/MWh';   // a zone without forwards on the site: France, said so
-    const fc = {}; ((fm && ((fm.countries && fm.countries[fwdC] && fm.countries[fwdC].forwardCurve) || (fwdC === 'FR' && fm.forwardCurve))) || []).forEach(c => { fc[c.tenor] = c; });
-    const lab = c => c && c.contract ? c.contract.replace(/^\S+\s+/, '').replace(/\s+base$/, '').replace(/^Cal(\d)/, 'Cal $1') : '';
-    // the trends: 30 days of the French daily average, this year's negative hours month by month, 30 sessions of Cal+1
-    const negM = nz && nz[Y] && nz[Y].mh ? nz[Y].mh.slice(0, m).map(r => r.reduce((a, v) => a + (+v || 0), 0)) : [];
-    const cy = chain && chain[fwdC] && chain[fwdC].years && chain[fwdC].years[String(+Y + 1)], cal30 = cy ? cy.values.slice(-30) : [];
-    // the tiles in the site's first style (owner, 29 Nov.: the green cards with their icons). Two layouts to choose from,
-    // ?pkbt=a (a line of figures that places today) or ?pkbt=b (a small chart with its scale); B by default
-    const mode = /[?&]pkbt=a/.test(location.search) ? 'a' : 'b';   // the owner chose the chart (B), 29 Nov.
-    const ICO = ELEC_ICO, SEC = { 'pkb-et-da': 'pkb-os-da', 'pkb-et-neg': 'pkb-os-neg', 'pkb-et-fwd': 'pkb-os-fwd' };
-    const tile = (id, route, ico, title, desc, pairs, ref, chart, sub, more) => '<div class="pr-overview-card pkb-oc pkb-oc-s" id="' + id + '" data-sec="' + SEC[id] + '" role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '">' +
-      '<div class="pr-overview-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cat-power)" stroke-width="2">' + ICO[ico] + '</svg>' + title + '</div>' +
-      // (owner, 5 Dec.) a tile says what the page holds and gives one live figure; the charts are the page's own
-      '<div class="pr-overview-card-desc">' + desc + '</div><div class="pkb-oc-p">' + pairs.slice(0, 1).map(([i, v, u]) => '<span><i>' + i + '</i><b>' + v + '</b>' + (u ? '<u>' + u + '</u>' : '') + '</span>').join('') + '</div>' +
-      '<a class="pr-overview-card-link" href="#' + route + '" data-route="' + route + '">' + more + ' →</a></div>';
-    // the figures that place today
-    const s30 = [].concat((monP && monP.zones && monP.zones[Z.bz]) || [], (mon && mon.zones && mon.zones[Z.bz]) || []).filter(x => x.d <= d0);
-    if (t && t.avg != null && (!s30.length || s30[s30.length - 1].d < d0)) s30.push({ d: d0, avg: t.avg });   // today, before the month file has it
-    s30.splice(0, Math.max(0, s30.length - 30));
-    const sv = s30.map(x => x.avg), sMin = Math.min(...sv), sMax = Math.max(...sv), sAvg = sv.reduce((a, v) => a + v, 0) / (sv.length || 1);
-    const sLo = s30[sv.indexOf(sMin)], sHi = s30[sv.indexOf(sMax)];
-    const negRec = negM.length ? negM.indexOf(Math.max(...negM)) : -1;
-    const cd = cy ? cy.dates.slice(-30) : [], cMin = cal30.length ? Math.min(...cal30) : null, cMax = cal30.length ? Math.max(...cal30) : null;
-    const c1m = cy && cy.values.length > 21 ? (cy.values[cy.values.length - 1] / cy.values[cy.values.length - 22] - 1) * 100 : null;
-    const chP = x => x == null ? '' : ch(x, ' %');
-    const rank = t && sv.length ? [...sv].sort((a, b) => b - a).indexOf(t.avg) + 1 : 0;
-    host.innerHTML =
-      tile('pkb-et-da', 'markets/spot', 'da', 'Day-ahead', T('Prix spot ', 'Spot price · ') + Z.name + T(', livraison du jour et du lendemain', ', delivery today and tomorrow'),
-        [[T('demain', 'tomorrow') + ' ' + dm(day(1)), tm ? nf(tm.avg) : T('vers 13 h', 'about 1 pm'), tm ? '€/MWh' : ''], [T('aujourd’hui', 'today') + ' ' + dm(d0), nf(t && t.avg), '€/MWh']],
-        sv.length ? T('Sur 30 jours : de ', 'Over 30 days: from ') + '<b>' + nf(sMin) + '</b> (' + dm(sLo.d) + T(') à ', ') to ') + '<b>' + nf(sMax) + '</b> (' + dm(sHi.d) + '), ' + T('moyenne ', 'average ') + '<b>' + nf(sAvg) + '</b>' +
-          (rank ? '<br>' + T('Aujourd’hui : ', 'Today: ') + (rank === 1 ? T('le plus haut des 30 jours', 'the highest of the 30 days') : (EN ? 'number ' + rank + ' of the 30 days, from the top' : rank + 'e plus haut des 30 jours')) + ', ' + (t.avg >= sAvg ? T('au-dessus', 'above') : T('en dessous', 'below')) + T(' de la moyenne', ' the average') : '') : '',
-        chart2(sv, s30.map(x => x.d), dm, nf, sAvg),
-        (t && y ? ch(t.avg - y.avg, '') + ' ' + T('vs veille', 'vs day before') + ' · ' : '') + (avgs.length ? T('Europe ', 'Europe ') + nf(Math.min(...avgs)) + T(' à ', ' to ') + nf(Math.max(...avgs)) : '') + ' · ENTSO-E', T('Ouvrir Day-ahead', 'Open Day-ahead')) +
-      tile('pkb-et-neg', 'markets/spot/negative', 'neg', T('Prix négatifs', 'Negative prices'), T('Heures à prix nul ou négatif · ', 'Hours at zero or negative prices · ') + Z.name + T(', indicateur de cannibalisation', ', a cannibalisation gauge'),
-        [[MON[m - 1], nf(monNeg, 2).replace(/[,.]00$/, ''), 'h'], [T('depuis janvier', 'since January'), nf(nY, 0), 'h']],
-        (nP != null ? T('Janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + '<b>' + nf(nP, 0) + ' h</b>, ' + T('soit ', 'so ') + (nP ? (nY >= nP ? '+' : '−') + nf(Math.abs((nY / nP - 1) * 100)) + ' %' : '') + T(' cette année', ' this year') : '') +
-          (negRec >= 0 ? '<br>' + T('Record du mois en ', 'Monthly record in ') + Y + T(' : ', ': ') + MON[negRec] + ', <b>' + nf(negM[negRec], 0) + ' h</b>' : ''),
-        bars2(negM, MON, nf), (mode === 'b' && nP != null ? T('janvier à ', 'January to ') + MON[m - 1] + ' ' + (+Y - 1) + T(' : ', ': ') + nf(nP, 0) + ' h · ' : '') + 'ENTSO-E', T('Ouvrir Prix négatifs', 'Open Negative prices')) +
-      tile('pkb-et-fwd', 'markets/forwards', 'fwd', T('Prix à terme', 'Forwards'), T('Courbe à terme ', 'Forward curve · ') + fwdName + ' · base' + (Z.fwd ? '' : T(' (pas de cotation pour ', ' (no quotes for ') + Z.name + T(' sur le site)', ' on the site)')) + (fwdU !== '€/MWh' ? ' · ' + fwdU : ''),
-        [[lab(fc['M+1']) || 'M+1', nf(fc['M+1'] && fc['M+1'].value, 2), chP(fc['M+1'] && fc['M+1'].varD1Pct)], [lab(fc['Y+1']) || 'Cal+1', nf(fc['Y+1'] && fc['Y+1'].value, 2), chP(fc['Y+1'] && fc['Y+1'].varD1Pct)]],
-        cal30.length ? 'Cal ' + (+Y + 1) + T(' sur un mois : ', ' over a month: ') + chP(c1m) + '<br>' + T('30 séances : plus bas ', '30 sessions: low ') + '<b>' + nf(cMin, 2) + '</b>, ' + T('plus haut ', 'high ') + '<b>' + nf(cMax, 2) + '</b>' : '',
-        chart2(cal30, cd, dm, nf, null, 2), 'Market data · ' + dm(fc['Y+1'] && fc['Y+1'].date), T('Ouvrir Prix à terme', 'Open Forwards'));
-    // the key figures of the section, each with its comparison
-    if (kp) {
-      const both = dT && dY && dT.zones && dY.zones ? Object.keys(dT.zones).filter(k => dT.zones[k] && dT.zones[k].avg != null && dY.zones[k] && dY.zones[k].avg != null) : [];
-      const mean = (d, ks) => ks.length ? ks.reduce((a, k) => a + d.zones[k].avg, 0) / ks.length : null;
-      const eu = mean(dT || {}, both), euY = mean(dY || {}, both), y1 = fc['Y+1'];
-      kp.innerHTML = kpiCards([
-        { l: 'Spot ' + Z.name + ' · ' + dm(d0), v: nf(t && t.avg), u: '€/MWh', c: kpiChg(t && t.avg, y && y.avg, T('vs veille', 'vs day before'), { pct: true }) },
-        { l: T('Europe · moyenne des zones', 'Europe · average of the zones'), v: nf(eu), u: '€/MWh', c: kpiChg(eu, euY, T('vs veille', 'vs day before'), { pct: true }), s: both.length + ' zones · ' + dm(d0) },
-        { l: (lab(y1) || 'Cal+1') + ' · ' + fwdName, v: nf(y1 && y1.value, 2), u: fwdU, c: kpiPct(y1 && y1.varD1Pct, T('vs séance précédente', 'vs previous session')) },
-        { l: T('Heures négatives depuis janvier · ', 'Negative hours since January · ') + Z.name, v: nf(nY, 0), u: 'h', c: kpiChg(nY, nP, T('vs ', 'vs ') + (+Y - 1) + T(' à date', ' to date'), { dec: 0, u: 'h' }) },
-      ]);
-    }
-    // tomorrow's price has just come in: the tile says so for a moment
-    if (live && tm && !had) { const t = document.getElementById('pkb-et-da'); if (t) t.classList.add('pkb-flash'); }
   }
 
   // ── Électricité spot › Day-ahead › Quotidien (structure S2 Analyse) ──

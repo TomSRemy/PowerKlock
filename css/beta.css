@@ -846,3 +846,52 @@ html.pk-beta .pkh-news { flex: 1; }
 html.pk-beta .logo-img { content: url(../assets/logo-header-beta.png); }
 html.pk-beta[data-theme="light"] .logo-img { content: url(../assets/logo-header-beta-light.png); }
 html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
+
+/* ── The cards of each section's entry page (js/beta-cards.js, model « Cards », owner 6 Dec. 2026).
+   Alignment: each card spans 9 rows of the grid and shares them (subgrid), so in a row the titles, figures,
+   mini charts and source lines start at the same y and the cards end together. Spans per section fill every row. ── */
+.pkb-ovc-box { display: flex; flex-direction: column; gap: 14px; min-width: 0; margin-bottom: 18px; }
+.pkb-ovc-box > .pr-home-section-label { margin: 8px 0 -4px; }
+.pkb-ov3-moved { border: 1px solid var(--border); border-left: 3px solid #FFD166; border-radius: 10px; background: var(--bg3); padding: 12px 16px; }
+.pkb-ov3-moved .k { display: block; margin-bottom: 4px; font: 600 10.5px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--text3); }
+.pkb-ov3-moved p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.pkb-ov3-meth { border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); padding: 8px 14px; font-size: 12px; color: var(--text3); }
+.pkb-ov3-meth summary { cursor: pointer; font-weight: 600; color: var(--text2); }
+.pkb-ov3-meth ul { margin: 8px 0 4px; padding-left: 18px; line-height: 1.5; }
+.pkb-ovc-g { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 14px; row-gap: 0; }
+.pkb-ovc { grid-row: span 9; display: grid; grid-template-rows: subgrid; row-gap: 4px; align-content: start; min-width: 0; margin-bottom: 14px;
+  padding: 14px 16px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); cursor: pointer; transition: border-color .15s; }
+.pkb-ovc:hover, .pkb-ovc:focus-visible { border-color: #FFD166; outline: none; }
+.pkb-ovc > * { min-width: 0; }
+.pkb-ovc .hd { display: flex; align-items: center; gap: 7px; font: 600 13.5px/1.3 Inter, sans-serif; color: var(--text); }
+.pkb-ovc .hd svg { flex: 0 0 auto; }
+.pkb-ovc .lab { align-self: end; margin-top: 4px; font-size: 11.5px; line-height: 1.35; color: var(--text3); }
+.pkb-ovc .big { align-self: end; font: 700 28px/1.15 'JetBrains Mono', monospace; color: var(--text); overflow-wrap: anywhere; }
+.pkb-ovc .big u { text-decoration: none; margin-left: 4px; font-size: 11px; font-weight: 400; color: var(--text3); }
+.pkb-ovc .ch { font-size: 12.5px; line-height: 1.4; }
+.pkb-ovc-c { font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+.pkb-ovc-vs { margin-left: 6px; font-size: 11px; color: var(--text3); }
+.pkb-ovc .sub { font-size: 12px; line-height: 1.45; color: var(--text2); text-wrap: pretty; }
+.pkb-ovc .cv { align-self: start; }
+.pkb-ovc .cv .pkb-c2 { margin: 2px 0 0; }
+.pkb-ovc .src { align-self: start; padding-top: 6px; border-top: 1px solid var(--border); font-size: 10.5px; line-height: 1.4; color: var(--text3); }
+.pkb-ovc .lk { font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.pkb-ovc-mix { display: flex; height: 10px; margin-top: 4px; border-radius: 3px; overflow: hidden; }
+.pkb-ovc-mix s { display: block; }
+.pkb-ovc-mixl { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 4px; font-size: 10.5px; color: var(--text3); }
+.pkb-ovc-mixl i { display: inline-block; width: 8px; height: 8px; margin-right: 4px; border-radius: 2px; }
+.pkb-ovc-rng { margin-top: 4px; }
+.pkb-ovc-rng .bar { position: relative; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--up), var(--warn), var(--down)); opacity: .85; }
+.pkb-ovc-rng .bar s { position: absolute; top: -4px; width: 3px; height: 14px; margin-left: -1px; border-radius: 2px; background: var(--text); }
+.pkb-ovc-rng .lb { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; font-size: 10.5px; color: var(--text3); }
+.pkb-ovc-rng .lb span:nth-child(2) { color: var(--text); font-weight: 600; }
+@media (min-width: 700px) {
+  .pkb-ovc-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pkb-ovc.s2-2 { grid-column: span 2; }
+}
+@media (min-width: 1200px) {
+  .pkb-ovc-g { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pkb-ovc.s2-2 { grid-column: auto; }
+  .pkb-ovc.s4-2 { grid-column: span 2; }
+  .pkb-ovc.s4-4 { grid-column: span 4; }
+}
