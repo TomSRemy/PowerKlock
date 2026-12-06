@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T16:59:11+00:00",
+ "updated": "2026-12-06T17:40:58+00:00",
  "outlets": [
   {
    "outlet": "24 Heures",
@@ -26,6 +26,24 @@
    "first_seen": "2026-12-06"
   },
   {
+   "outlet": "Hassan KOHEN",
+   "site": "kohenavocats.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "KarloBag.eu",
+   "site": "karlobag.eu",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
    "outlet": "La Presse de Tunisie",
    "site": "lapresse.tn",
    "n": 1,
@@ -34,6 +52,12 @@
   {
    "outlet": "Le360",
    "site": "fr.le360.ma",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -56,8 +80,8 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "TodayPress.tv",
-   "site": "todaypress.tv",
+   "outlet": "Tabnak",
+   "site": "tabnak.ir",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -68,7 +92,7 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Webmanagercenter",
+   "outlet": "webmanagercenter",
    "site": "webmanagercenter.com",
    "n": 1,
    "first_seen": "2026-12-06"
