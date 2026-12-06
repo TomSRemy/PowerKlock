@@ -714,8 +714,8 @@ html.pk-beta .kpi-strip.pkb-da-kpi { margin-bottom: 14px; }
 .pkb-wait-card .kpi-value { font-size: 15px !important; line-height: 1.3; color: var(--text2); }
 .pkb-da-row { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: stretch; margin-bottom: 8px; }
 .pkb-da-chart, .pkb-da-zt { min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px 10px; background: var(--bg2); }
-.pkb-da-chart #cc-chart-wrap { height: 360px !important; }
-.pkb-da-chart #price-compare-canvas { height: 360px !important; }
+.pkb-da-chart #cc-chart-wrap { height: 400px !important; }   /* L: seven zones over two days (js/beta-shell.js, chartLevel) */
+.pkb-da-chart #price-compare-canvas { height: 400px !important; }
 .pkb-da-cap { font: 400 10px "JetBrains Mono", monospace; color: var(--text3); margin-top: 4px; line-height: 1.45; }
 .pkb-zt { width: 100%; border-collapse: collapse; font: 400 12px/1.2 "JetBrains Mono", monospace; table-layout: auto; margin-top: 8px; }
 .pkb-zt th { font: 600 10px/1.2 "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--text3); text-align: right; padding: 6px; border-bottom: 1px solid var(--border); }

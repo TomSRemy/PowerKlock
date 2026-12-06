@@ -779,18 +779,62 @@
     });
   })();
 
-  // ── one chart grid: a few heights by width of the card, nothing tiny, nothing giant ──
+  // ── one chart grid: four standard heights chosen by what the chart holds (owner, 6 Dec. 2026: « certains graphs
+  // demandent plus d'espace, d'autres moins pour être lisibles ») ──
+  // S 220 px: a few bars or one short series; M 300 px: the usual chart; L 400 px: many series, a long key, stacks
+  // of many sources, two value axes with several series; XL 480 px: dense charts (heatmaps, a dozen series or more).
+  // A horizontal bar chart grows with its number of rows (one row = 22 px), beyond XL if it must. Charts side by side
+  // share the tallest height of their row. A chart may ask for its level with options.pkHeight ('S', 'M', 'L', 'XL').
   // Only charts drawn by Chart.js with a free height (maintainAspectRatio: false) whose box holds that one canvas are
   // touched; a chart that needs its own height (timeline of outages: one row per unit, maps, the spiral) keeps it.
   // ?pkbsize=0 turns this off.
-  // Heights are those of STYLEGUIDE.md § 3: 280 px for charts side by side, 320 px for a full-width chart, 360 px
-  // for the tall ones (hourly profiles), 240 px in a narrow column; charts of one row share the tallest.
   const SIZE_ON = !/[?&]pkbsize=0/.test(location.search);
   const KEEP = new Set(['ro-tl', 'rp-canvas']);   // timelines and maps: their height carries information
-  const snap = (w, h) => (w >= 900 ? (h > 340 ? 360 : 320) : w >= 480 ? (h > 300 ? 320 : 280) : (h > 260 ? 280 : 240));
+  const HEIGHTS = { S: 220, M: 300, L: 400, XL: 480 };
+  PKBeta.chartHeights = HEIGHTS;
+  function chartLevel(ch, width) {
+    const cfg = ch.config, o = ch.options || {}, type = cfg.type;
+    const ask = o.pkHeight || (cfg.options && cfg.options.pkHeight);
+    if (ask && HEIGHTS[ask]) return HEIGHTS[ask];
+    const ds = (ch.data.datasets || []).filter((d, i) => d && !(typeof d.label === 'string' && d.label.charAt(0) === '_') && ch.isDatasetVisible(i));
+    const npts = ds.reduce((m, d) => Math.max(m, Array.isArray(d.data) ? d.data.length : 0), 0);
+    const ncat = Math.max((ch.data.labels || []).length, npts);
+    const lg = o.plugins && o.plugins.legend, keyOn = !!(lg && lg.display !== false);
+    const nkey = keyOn && ch.legend && ch.legend.legendItems ? ch.legend.legendItems.length : 0;
+    // series the reader tells apart: the key's entries when there is a key (bands and Monte Carlo paths have none)
+    const series = keyOn && nkey ? Math.min(nkey, ds.length) : ds.length;
+    // rows of the key as Chart.js laid it out (an estimate of ~120 px per entry before the first layout)
+    const lw = keyOn && ch.legend && Array.isArray(ch.legend.lineWidths) ? ch.legend.lineWidths.length : 0;
+    const keyRows = lw || (nkey ? Math.ceil(nkey * 120 / Math.max(width, 200)) : 0);
+    const axes = Object.keys(ch.scales || {}).filter(k => ch.scales[k].axis === 'y' && ch.scales[k].options.display !== false).length;
+    const stacked = Object.values(o.scales || {}).some(sc => sc && sc.stacked);
+    const LV = ['S', 'M', 'L', 'XL'];
+    const atLeast = (lv, m) => LV[Math.max(LV.indexOf(lv), LV.indexOf(m))];
+    if (type === 'matrix') return HEIGHTS.XL;   // heatmaps
+    // horizontal bars: one 22 px row per category, beyond XL when the list is long
+    if (o.indexAxis === 'y') return Math.max(HEIGHTS.S, Math.min(Math.max(ncat, 1) * 22 + 60 + keyRows * 18, 1400));
+    let lv;
+    if (type === 'bar') {
+      const barDs = ds.filter(d => (d.type || type) === 'bar').length || 1;
+      const bars = stacked ? ncat : ncat * barDs;
+      lv = bars <= 12 ? 'S' : 'M';
+      if (stacked && series >= 5) lv = atLeast(lv, 'M');   // thin segments need height
+      if (series >= 10 && ncat > 24) lv = atLeast(lv, 'L');
+    } else {
+      lv = series <= 1 && ncat <= 14 ? 'S' : 'M';
+      if (series >= 6) lv = 'L';
+      if (series >= 10) lv = 'XL';
+    }
+    if (axes >= 2 && series >= 4) lv = atLeast(lv, 'L');
+    if (keyRows >= 3) lv = atLeast(lv, 'L');   // a key on three rows or more eats the plot
+    if (keyRows >= 5) lv = atLeast(lv, 'XL');
+    if (lv === 'S' && keyRows >= 1 && width < 480) lv = 'M';   // a narrow card loses its plot to the key
+    return HEIGHTS[lv];
+  }
   function sizeCharts() {
     if (!SIZE_ON || !window.Chart) return;
-    const root = activeRoot(); if (!root || root.id === 'page-mydash') return;   // a dashboard tile is sized by its owner
+    // a dashboard tile is sized by its owner; the home's cards are previews laid out by their own grid
+    const root = activeRoot(); if (!root || root.id === 'page-mydash' || root.id === 'page-pkhome') return;
     const todo = [];
     root.querySelectorAll('canvas').forEach(c => {
       if (c.offsetParent === null || c.closest('.pkd-item, .grid-stack-item')) return;
@@ -802,27 +846,38 @@
       if (box.querySelectorAll('canvas').length !== 1) return;
       if (Math.abs(box.getBoundingClientRect().height - r.height) > 24) return;   // the box is not the chart's own
       const type = ch.config.type;
-      if (ch.options.indexAxis === 'y' && r.height > 380) return;   // ranked bars: one row per zone
       if (type === 'doughnut' || type === 'pie' || type === 'radar' || type === 'polarArea') return;   // round charts keep their square
-      todo.push({ c, ch, box, r, want: c.dataset.pkbSized ? +c.dataset.pkbSized : snap(r.width, r.height) });
+      // the level is worked out again for each new chart drawn on the canvas (other zone, other period, other data)
+      const same = c.dataset.pkbChart === String(ch.id) && c.dataset.pkbSized;
+      // a block may set the level of its charts (data-pkb-level="M": the key charts of an overview)
+      const fixed = c.closest('[data-pkb-level]'), lvl = fixed && HEIGHTS[fixed.dataset.pkbLevel];
+      todo.push({ c, ch, box, r, want: lvl || (same ? +c.dataset.pkbSized : chartLevel(ch, r.width)) });
     });
-    // charts side by side: one height for the row
+    // charts side by side: one height for the row (a long ranked list beside a chart lifts it to XL at most)
     todo.forEach(a => todo.forEach(b => {
       if (a === b || !(a.r.right <= b.r.left + 4 || b.r.right <= a.r.left + 4)) return;   // not beside each other
       const top = Math.max(a.r.top, b.r.top), bot = Math.min(a.r.bottom, b.r.bottom);
-      if (bot - top > 0.5 * Math.min(a.r.height, b.r.height)) { const m = Math.max(a.want, b.want); a.want = m; b.want = m; }
+      if (bot - top > 0.5 * Math.min(a.r.height, b.r.height)) {
+        const hi = Math.max(a.want, b.want), m = hi > HEIGHTS.XL ? Math.max(Math.min(a.want, b.want), HEIGHTS.XL) : hi;
+        a.want = Math.max(a.want, m); b.want = Math.max(b.want, m);
+      }
     }));
-    todo.forEach(({ c, ch, box, r, want }) => {
-      c.dataset.pkbSized = String(want);
-      if (Math.abs(r.height - want) < 6) return;
+    // first every height, then the measures: a chart shrunk before its neighbour would read the neighbour's old height
+    const set = todo.filter(({ c, ch, box, r, want }) => {
+      c.dataset.pkbSized = String(want); c.dataset.pkbChart = String(ch.id);
+      if (Math.abs(r.height - want) < 6) return false;
       box.classList.add('pkb-sized');
       box.style.height = want + 'px'; box.style.minHeight = '0'; box.style.maxHeight = 'none';
       if (c.style.height) c.style.height = want + 'px';
-      // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to 480 px it keeps
-      // filling its card; beyond, it takes the tall height of the grid and stops growing
+      return true;
+    });
+    set.forEach(({ c, ch, box, want }) => {
+      // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to XL it keeps
+      // filling its card; beyond, it takes the L height and stops growing
       const h = box.getBoundingClientRect().height;
       if (h > want + 24) {
-        if (h > 480) { box.style.flex = '0 0 auto'; box.style.height = '360px'; c.dataset.pkbSized = '360'; if (c.style.height) c.style.height = '360px'; }
+        const L = HEIGHTS.L + 'px';
+        if (h > HEIGHTS.XL) { box.style.flex = '0 0 auto'; box.style.height = L; c.dataset.pkbSized = String(HEIGHTS.L); if (c.style.height) c.style.height = L; }
         else c.dataset.pkbSized = String(Math.round(h));
       }
       try { ch.resize(); } catch (e) { /* the chart resizes by itself on the next frame */ }
@@ -839,5 +894,6 @@
   new MutationObserver(ms => { if (ms.some(m => m.target.classList && m.target.classList.contains('hist-section'))) sizeLater(); })
     .observe(main, { attributes: true, attributeFilter: ['class'], subtree: true });
   PKBeta.sizeCharts = sizeCharts;
+  PKBeta.chartLevel = chartLevel;
   PKBeta.afterNav = () => { sizeLater(); setTimeout(sizeCharts, 2500); };
 })();

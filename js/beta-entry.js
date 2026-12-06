@@ -16,7 +16,7 @@
   // a chart of the site, drawn by its dashboard widget
   const card = c => '<div class="chart-container fuel-card pkb-ec' + (c.wide ? ' pkb-wide' : '') + '"><div class="fuel-card-head"><div><div class="table-title">' + c.title + '</div>' + (c.sub ? '<div class="fuel-card-sub">' + c.sub + '</div>' : '') + '</div>' +
     (c.src ? '<span class="source-badge">' + c.src + '</span>' : '') + '</div>' + (c.box ? '<div class="pkb-ec-box" data-box="' + c.box + '"></div>'
-      : '<div class="pkb-ec-c" data-pkb-own-height="1" style="min-height:' + (c.h || 280) + 'px"><canvas id="' + c.cid + '" data-wid="' + c.wid + '" data-p=\'' + JSON.stringify(c.p || {}) + '\'></canvas></div>') +
+      : '<div class="pkb-ec-c" data-pkb-own-height="1" style="min-height:' + (c.h || 300) + 'px"><canvas id="' + c.cid + '" data-wid="' + c.wid + '" data-p=\'' + JSON.stringify(c.p || {}) + '\'></canvas></div>') +
     (c.line ? '<div class="pkb-src">' + c.line + '</div>' : '') + '</div>';
 
   function page(def) {
