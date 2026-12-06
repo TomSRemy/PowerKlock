@@ -67,6 +67,9 @@
   // (owner, 5 Dec. 2026, notes 72 and 187)
   if (document.readyState === 'loading') document.write('<script src="js/beta-regions.js"><\/script>');
   else { const sc = document.createElement('script'); sc.src = 'js/beta-regions.js'; document.body.appendChild(sc); }
+  // Veille › « Suivre un dossier ou une entreprise » in place of « Suivre un sujet » (owner, note 243, 5 Dec. 2026; mockup)
+  if (document.readyState === 'loading') document.write('<script src="js/beta-news-follow.js"><\/script>');
+  else { const sc = document.createElement('script'); sc.src = 'js/beta-news-follow.js'; document.body.appendChild(sc); }
 
   const $ = id => document.getElementById(id);
 
