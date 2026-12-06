@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-06T08:40:57+00:00",
+ "updated": "2026-12-06T11:34:08+00:00",
  "outlets": [
   {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
-   "n": 2,
+   "outlet": "24 Heures",
+   "site": "24heures.ch",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Agribourgogne",
+   "site": "agribourgogne.fr",
+   "n": 1,
    "first_seen": "2026-12-06"
   },
   {
@@ -14,14 +20,14 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "La Presse de Tunisie",
-   "site": "lapresse.tn",
+   "outlet": "KarloBag.eu",
+   "site": "karlobag.eu",
    "n": 1,
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Le Journal de Mayotte",
-   "site": "lejournaldemayotte.yt",
+   "outlet": "La Presse de Tunisie",
+   "site": "lapresse.tn",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -44,8 +50,32 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "جريدة القدس",
-   "site": "alquds.com",
+   "outlet": "Solarbytes",
+   "site": "solarbytes.info",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "SteelRadar",
+   "site": "steelradar.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "The Indian Express",
+   "site": "indianexpress.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Watt-Logic",
+   "site": "watt-logic.com",
+   "n": 1,
+   "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Webmanagercenter",
+   "site": "webmanagercenter.com",
    "n": 1,
    "first_seen": "2026-12-06"
   }
