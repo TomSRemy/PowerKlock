@@ -1,9 +1,21 @@
 {
- "updated": "2026-12-05T23:40:54+00:00",
+ "updated": "2026-12-06T02:41:00+00:00",
  "outlets": [
   {
    "outlet": "business-times.fr",
    "site": "business-times.fr",
+   "n": 2,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Gulf Times",
+   "site": "gulf-times.com",
+   "n": 2,
+   "first_seen": "2026-12-05"
+  },
+  {
+   "outlet": "Le1.ma",
+   "site": "le1.ma",
    "n": 2,
    "first_seen": "2026-12-05"
   },
@@ -26,12 +38,6 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "ANI News",
-   "site": "aninews.in",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
    "outlet": "AOL.com",
    "site": "aol.com",
    "n": 1,
@@ -44,32 +50,8 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Brief IA",
-   "site": "briefia.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
    "outlet": "Devdiscourse",
    "site": "devdiscourse.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Expats.cz",
-   "site": "expats.cz",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "FOREX.com",
-   "site": "forex.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Gulf Times",
-   "site": "gulf-times.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -92,12 +74,6 @@
    "first_seen": "2026-12-05"
   },
   {
-   "outlet": "Le Journal de Mayotte",
-   "site": "lejournaldemayotte.yt",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
    "outlet": "Le Populaire du Centre",
    "site": "lepopulaire.fr",
    "n": 1,
@@ -106,18 +82,6 @@
   {
    "outlet": "Le Revenu",
    "site": "lerevenu.com",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "Le1.ma",
-   "site": "le1.ma",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "LesEco.ma",
-   "site": "leseco.ma",
    "n": 1,
    "first_seen": "2026-12-05"
   },
@@ -142,12 +106,6 @@
   {
    "outlet": "Reda KOHEN",
    "site": "kohenavocats.fr",
-   "n": 1,
-   "first_seen": "2026-12-05"
-  },
-  {
-   "outlet": "The New Region",
-   "site": "thenewregion.com",
    "n": 1,
    "first_seen": "2026-12-05"
   },
