@@ -384,7 +384,9 @@ details.pkb-meth { margin-top: 8px; }
 
     // first visit: the result straight away, from the profile chosen last (the office example by default)
     let started = false;
-    const start = () => { if (started || !pg.classList.contains('active')) return; started = true; paintConv(); const S = window.PKCarbonTool && PKCarbonTool.state; if (!S || !S.cons) loadProfile(); };
+    const start = () => { if (started || !pg.classList.contains('active')) return;
+      if (!window.PKCarbonTool && window.PKLazy) { PKLazy.load('carbonfoot').then(() => { if (window.PKCarbonTool) start(); }); return; }   // the tool's code loads with the page (js/pk-lazy.js)
+      started = true; paintConv(); const S = window.PKCarbonTool && PKCarbonTool.state; if (!S || !S.cons) loadProfile(); };
     if (window.PK && PK.onPage) PK.onPage('carbonfoot', () => setTimeout(start, 80));
     new MutationObserver(() => start()).observe(pg, { attributes: true, attributeFilter: ['class'] });
   })();

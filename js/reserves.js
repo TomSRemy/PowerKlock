@@ -160,9 +160,11 @@
       const b = [...r.querySelectorAll('.pr-tabs-bar .tabs-nav .tab-btn, .pk-views .tab-btn, #go-tabs-nav .tab-btn')]
         .find(x => en(x.textContent) === want || x.textContent.trim().toLowerCase() === want);
       if (!b) return; hit = b; if (!b.classList.contains('active') || b.dataset.go) b.click(); };
-    [150, 450, 1000, 1700].forEach(t => setTimeout(pick, t));
+    // after the page's code if it loads on first opening (js/pk-lazy.js)
+    const after = (t, f) => (window.PKLazy ? PKLazy.idle() : Promise.resolve()).then(() => setTimeout(f, t));
+    [150, 450, 1000, 1700].forEach(t => after(t, pick));
     const scroller = () => { const m = document.querySelector('main.main'); return m && m.scrollHeight > m.clientHeight + 4 ? m : null; };
-    setTimeout(() => {
+    after(1800, () => {
       const s = document.getElementById(sec || (hit && hit.dataset.go) || '');
       const m = scroller();
       if (s && s.offsetParent !== null) {
@@ -174,7 +176,7 @@
       }
       if (m) m.scrollTop = 0;
       window.scrollTo(0, 0);
-    }, 1800);
+    });
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-pk-go][data-pk-view]');

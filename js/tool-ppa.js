@@ -2527,6 +2527,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   async function loadAsset(f, name) {
     $('pp-status').textContent = 'Reading ' + name + '…';
     try {
+      if (!window.PKLoadCurve && window.PKLazy) await PKLazy.load('carbonfoot');   // the curve reader of Tools › Carbon footprint (js/pk-lazy.js)
       const rows = await window.PKLoadCurve.readFile(f), a = window.PKLoadCurve.build(rows, { unit: $('pp-unit').value, stamp: 'auto' });
       // a production curve in negative values (consumption sign convention): read as production
       let neg = 0, pos = 0; a.slots.forEach(x => x.forEach(v => { if (v < 0) neg++; else if (v > 0) pos++; }));

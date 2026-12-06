@@ -87,9 +87,11 @@
     return out.filter(o => { const k = o.kind[0] + norm(o.labelFr) + (menu.length && o.kind === 'Page' ? '|' + norm(o.sub) : ''); if (once.has(k)) return false; once.add(k); return true; });
   }
 
+  // a page whose code loads on first opening (js/pk-lazy.js): its tabs and sections are reached once it has run
+  const later = (f, t) => (window.PKLazy ? PKLazy.idle() : Promise.resolve()).then(() => setTimeout(f, t));
   function openCard(page, card) {
     window.showPage(page);
-    setTimeout(() => {
+    later(() => {
       const sec = card && card.closest('.hist-section-strong');
       if (sec && sec.style.display === 'none') { for (const t of sec.closest('.page').querySelectorAll('.pk-views .tab-btn')) { t.click(); if (sec.style.display !== 'none') break; } }
       if (sec && sec.classList.contains('collapsed') && typeof toggleStrongSection === 'function') toggleStrongSection(sec.id);
@@ -98,7 +100,7 @@
   }
   function openSection(page, sec) {
     window.showPage(page);
-    setTimeout(() => {
+    later(() => {
       if (sec.style.display === 'none') { for (const t of sec.closest('.page').querySelectorAll('.pk-views .tab-btn')) { t.click(); if (sec.style.display !== 'none') break; } }
       setTimeout(() => { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); sec.classList.add('pk-found'); setTimeout(() => sec.classList.remove('pk-found'), 2200); }, 250);
     }, 450);
@@ -115,7 +117,7 @@
     if (!w.page) return;
     if (retired(w.page) && window.PKNav) { PKNav.go(RETIRED[w.page]); return; }
     if (w.page === 'prices') window.showPage('prices'); else window.showPage(w.page);
-    setTimeout(() => {
+    later(() => {
       const c = w.pageCanvas && document.getElementById(w.pageCanvas);
       if (!c) return;
       // open the sub-page / view tab holding the chart

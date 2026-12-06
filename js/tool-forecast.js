@@ -410,6 +410,7 @@
   async function calibrate(file) {
     const el = $('fc-calinfo'); if (el) el.textContent = 'Reading the file…';
     try {
+      if (!window.PKLoadCurve && window.PKLazy) await PKLazy.load('carbonfoot');   // the reader of Tools › Carbon footprint (js/pk-lazy.js)
       if (!window.PKLoadCurve) throw new Error('reader not loaded');
       const cv = window.PKLoadCurve.build(await window.PKLoadCurve.readFile(file));
       const act = new Map();   // file label 'YYYY-MM-DDTHH:00' → MW (hourly average)
