@@ -924,14 +924,14 @@ function buildHourlyDetail(idx, z) {
     <!-- ═══ KPI strip · 6 cards aligned with HO drill ═══ -->
     <div class="kpi-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:14px" id="row-kpis-${idx}">
       <!-- 1. Avg -->
-      <div class="kpi-card kpi-flat" id="row-kpi-${idx}-avg">
+      <div class="kpi-card" id="row-kpi-${idx}-avg">
         <div class="kpi-label">Avg</div>
         <div class="kpi-value">${avg.toFixed(2)}<span class="kpi-unit">€/MWh</span></div>
         <div class="kpi-chg row-kpi-chg" data-kpi="avg">--</div>
         <div class="kpi-meta">24h average</div>
       </div>
       <!-- 2. Peak / Off-peak (merged) -->
-      <div class="kpi-card kpi-flat" id="row-kpi-${idx}-peakoff">
+      <div class="kpi-card" id="row-kpi-${idx}-peakoff">
         <div class="kpi-label">Peak / Off-peak</div>
         <div style="font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.15">
           ▲ ${peakAvg!=null?peakAvg.toFixed(2):'--'}<span style="font-size:9px;color:var(--tx3);margin-left:3px;font-weight:400">€/MWh</span>
@@ -943,7 +943,7 @@ function buildHourlyDetail(idx, z) {
         <div style="font-size:9px;color:var(--tx3)">off-peak${peakRatio!=null?' · ratio '+peakRatio.toFixed(2)+'x':''}</div>
       </div>
       <!-- 3. Extremes (max + min + neg meta) -->
-      <div class="kpi-card kpi-flat" id="row-kpi-${idx}-extremes">
+      <div class="kpi-card" id="row-kpi-${idx}-extremes">
         <div class="kpi-label">Extremes</div>
         <div style="font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;color:#14D3A9;line-height:1.15">
           ▲ ${maxV.toFixed(2)}<span style="font-size:9px;color:var(--tx3);margin-left:3px;font-weight:400">€/MWh</span>
@@ -955,21 +955,21 @@ function buildHourlyDetail(idx, z) {
         <div style="font-size:9px;color:var(--tx3)">@ ${minSlotLabel} · ${negHours}h neg</div>
       </div>
       <!-- 4. Volatility σ -->
-      <div class="kpi-card kpi-flat" id="row-kpi-${idx}-sigma" title="Volatility = standard deviation of all intraday slots. Higher σ means prices swing more across the day.">
+      <div class="kpi-card" id="row-kpi-${idx}-sigma" title="Volatility = standard deviation of all intraday slots. Higher σ means prices swing more across the day.">
         <div class="kpi-label">Volatility σ</div>
         <div class="kpi-value">${sigma!=null?sigma.toFixed(2):'--'}<span class="kpi-unit">€/MWh</span></div>
         <div class="kpi-chg row-kpi-chg" data-kpi="sigma">--</div>
         <div class="kpi-meta">intraday stdev</div>
       </div>
       <!-- 5. Spread -->
-      <div class="kpi-card kpi-flat" id="row-kpi-${idx}-spread" title="Daily spread = max - min slot. Proxy for BESS arbitrage potential.">
+      <div class="kpi-card" id="row-kpi-${idx}-spread" title="Daily spread = max - min slot. Proxy for BESS arbitrage potential.">
         <div class="kpi-label">Spread</div>
         <div class="kpi-value">${spreadDay!=null?spreadDay.toFixed(2):'--'}<span class="kpi-unit">€/MWh</span></div>
         <div class="kpi-chg row-kpi-chg" data-kpi="spread">--</div>
         <div class="kpi-meta">max − min</div>
       </div>
       <!-- 6. Mix (renewable + dominant fuel) -->
-      <div class="kpi-card kpi-flat" id="row-kpi-${idx}-mix">
+      <div class="kpi-card" id="row-kpi-${idx}-mix">
         <div class="kpi-label">Mix</div>
         <div style="font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.15">
           ${mixRenPct!=null?mixRenPct.toFixed(1):'--'}<span class="kpi-unit">%</span><span style="font-size:9px;color:var(--tx3);margin-left:5px;font-weight:400">renewable</span>

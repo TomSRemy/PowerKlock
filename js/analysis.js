@@ -333,16 +333,19 @@ async function loadRenewables() {
   const vrePct = total > 0 ? ((st.windAvg || 0) + (st.solarAvg || 0)) / total * 100 : null;
   const peakOf = a => { let mi = -1; (a || []).forEach((v, i) => { if (v != null && (mi < 0 || v > a[mi])) mi = i; }); return mi; };
   const sp = peakOf(st.solar), wp = peakOf(st.wind);
-  const crTone = v => v == null ? null : v >= 100 ? 'up' : 'down';
+  // wind against its day-ahead forecast on the same published slots
+  const wPair = fc && fc.windForecast && st.wind ? st.wind.map((v, i) => v != null && fc.windForecast[i] != null ? [v, fc.windForecast[i]] : null).filter(Boolean) : [];
+  const wfc = wPair.length ? _renMean(wPair.map(x => x[1])) - _renMean(wPair.map(x => x[0])) + st.windAvg : null;
+  const vsBase = (cap, cr) => cap == null || cr == null ? '' : `<span>${_fuelSigned(cap - st.base)} € vs ${st.partial ? 'base on published slots' : 'baseload'} ${st.base.toFixed(2)}</span> (${cr.toFixed(0)}%)`;
   const g = v => v == null ? '–' : (v / 1000).toFixed(2);
   const pub = (st.solar || st.wind).filter(v => v != null).length;
   const partial = pub < n ? ` · partial day ${pub}/${n} slots` : '';
   kpis.innerHTML =
-    _fuelKpi('Wind avg', g(st.windAvg), 'GW', wp >= 0 ? (_fr ? `pointe ${g(st.wind[wp]).replace('.', ',')} GW à ${lbls[wp]}` : `peak ${g(st.wind[wp])} GW at ${lbls[wp]}`) : '') +
+    _fuelKpi('Wind avg', g(st.windAvg), 'GW', (wfc != null && st.windAvg != null ? `${_fuelSigned((st.windAvg - wfc) / 1000)} GW ${_fr ? 'vs prévision J-1' : 'vs day-ahead forecast'} · ` : '') + (wp >= 0 ? (_fr ? `pointe ${g(st.wind[wp]).replace('.', ',')} GW à ${lbls[wp]}` : `peak ${g(st.wind[wp])} GW at ${lbls[wp]}`) : '')) +
     _fuelKpi('Solar avg', g(st.solarAvg), 'GW', sp >= 0 ? (_fr ? `pointe ${g(st.solar[sp]).replace('.', ',')} GW à ${lbls[sp]}` : `peak ${g(st.solar[sp])} GW at ${lbls[sp]}`) : '') +
     _fuelKpi('Wind + solar share', vrePct == null ? '–' : vrePct.toFixed(1), '%', 'of published generation' + partial) +
-    _fuelKpi('Wind capture', st.wCap == null ? '–' : st.wCap.toFixed(2), '€/MWh', st.wCR == null ? '' : `${st.wCR.toFixed(0)}% of ${st.partial ? 'base on published slots' : 'baseload'} ${st.base.toFixed(2)}`, crTone(st.wCR)) +
-    _fuelKpi('Solar capture', st.sCap == null ? '–' : st.sCap.toFixed(2), '€/MWh', st.sCR == null ? '' : `${st.sCR.toFixed(0)}% of ${st.partial ? 'base on published slots' : 'baseload'} ${st.base.toFixed(2)}`, crTone(st.sCR)) +
+    _fuelKpi('Wind capture', st.wCap == null ? '–' : st.wCap.toFixed(2), '€/MWh', vsBase(st.wCap, st.wCR)) +
+    _fuelKpi('Solar capture', st.sCap == null ? '–' : st.sCap.toFixed(2), '€/MWh', vsBase(st.sCap, st.sCR)) +
     _fuelKpi('DA forecast error', wErr == null && sErr == null ? '–' : `${wErr == null ? '–' : wErr.toFixed(1)} / ${sErr == null ? '–' : sErr.toFixed(1)}`, '%',
       fc ? 'wind / solar · WAPE on published slots' : 'forecast kept for the latest day only');
 }

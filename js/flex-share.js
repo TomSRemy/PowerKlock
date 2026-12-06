@@ -28,12 +28,17 @@
   function kpis() {
     const y = new Date().getFullYear(), w = D.fleet.wind.years, b = D.behaviour, ly = Object.keys(b).filter(k => b[k].days > 300).pop();
     const last = b[ly] || {}, lost = last.wind ? last.wind.lostTWh + last.solarLarge.lostTWh + last.solarSmall.lostTWh : null;
-    const card = (l, v, u, m) => `<div class="kpi-card kpi-flat"><div class="kpi-label">${l}</div><div class="kpi-value">${v}<span class="kpi-unit">${u}</span></div><div class="kpi-meta">${m}</div></div>`;
+    const card = (l, v, u, m) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}<span class="kpi-unit">${u}</span></div><div class="kpi-meta">${m}</div></div>`;
+    // the change against the year before comes first in the line (js/kpi-tone.js colours it: rise red, fall green);
+    // the TWh not produced has none: the current year is not complete, a year-on-year gap in TWh would mislead
+    const sg = v => (v >= 0 ? '+' : '−') + n1(Math.abs(v)), prev = b[String(+ly - 1)] || {};
+    const gw = (a, c) => a != null && c != null ? `${sg(a - c)} GW vs ${y - 1} · ` : '';
+    const pts = (a, c) => a != null && c != null ? `${sg((a - c) * 100)} pts vs ${+ly - 1} · ` : '';
     $('flex-kpis').innerHTML = [
-      card(T('Wind still on purchase obligation', 'Éolien encore en obligation d\'achat'), n1(w[y].oa), 'GW', T(`of ${n1(w[y].tot)} GW, ${y}`, `sur ${n1(w[y].tot)} GW, ${y}`)),
+      card(T('Wind still on purchase obligation', 'Éolien encore en obligation d\'achat'), n1(w[y].oa), 'GW', gw(w[y].oa, w[y - 1] && w[y - 1].oa) + T(`of ${n1(w[y].tot)} GW, ${y}`, `sur ${n1(w[y].tot)} GW, ${y}`)),
       card(T('Wind leaving it by 2030', 'Éolien qui en sort d\'ici 2030'), n1([y + 1, y + 2, y + 3, y + 4].reduce((a, k) => a + (w[k] ? w[k].exits : 0), 0)), 'GW', T(`${y + 1}–${y + 4}, register`, `${y + 1}–${y + 4}, registre`)),
-      card(T('Wind output kept below 0 €', 'Production éolienne gardée sous 0 €'), pc(last.wind && last.wind.kept), '', T(`${ly}, measured`, `${ly}, mesuré`)),
-      card(T('Large solar kept below 0 €', 'Grand solaire gardé sous 0 €'), pc(last.solarLarge && last.solarLarge.kept), '', T(`${ly} · small solar ${pc(last.solarSmall && last.solarSmall.kept)}`, `${ly} · petit solaire ${pc(last.solarSmall && last.solarSmall.kept)}`)),
+      card(T('Wind output kept below 0 €', 'Production éolienne gardée sous 0 €'), pc(last.wind && last.wind.kept), '', pts(last.wind && last.wind.kept, prev.wind && prev.wind.kept) + T(`${ly}, measured`, `${ly}, mesuré`)),
+      card(T('Large solar kept below 0 €', 'Grand solaire gardé sous 0 €'), pc(last.solarLarge && last.solarLarge.kept), '', pts(last.solarLarge && last.solarLarge.kept, prev.solarLarge && prev.solarLarge.kept) + T(`${ly} · small solar ${pc(last.solarSmall && last.solarSmall.kept)}`, `${ly} · petit solaire ${pc(last.solarSmall && last.solarSmall.kept)}`)),
       card(T('Not produced below 0 €', 'Non produit sous 0 €'), n1(lost), 'TWh', T(`${ly}, wind + solar`, `${ly}, éolien + solaire`)),
     ].join('');
   }

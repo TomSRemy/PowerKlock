@@ -83,6 +83,7 @@
     windowDays: 4,
     granularity: '1h',
     endDate: null,
+    latest: null,   // the latest delivery day with data (the end of the window when the page opens)
     data: null,
     charts: {},
     hoverIndex: -1,
@@ -189,11 +190,30 @@
     ES: [40.3, -3.7], PT: [39.6, -8.0], IT_NORD: [45.5, 9.6], AT: [47.6, 14.1],
   };
   const _wxCache = new Map();
+  // PowerKlock's hourly copy (scripts/fetch_weather.py → data/weather/zones.json, 31 days back, 2 ahead), read first
+  // so readers do not each call Open-Meteo (HTTP 429 seen Dec. 2026); null when missing, over 3 h old or too short
+  let _wxZonesP = null;
+  async function _weatherFromFile(zone, startISO, endISO) {
+    _wxZonesP = _wxZonesP || fetch('data/weather/zones.json', { cache: 'no-cache', signal: AbortSignal.timeout(10000) }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const f = await _wxZonesP, p = f && f.points && f.points[zone], T = f && f.time;
+    if (!p || !Array.isArray(T) || !T.length || !(Date.now() - Date.parse(f.updated) < 4 * 3600e3) ||
+      T[0].slice(0, 10) > startISO || T[T.length - 1].slice(0, 10) < endISO) return null;
+    const byDay = {};
+    T.forEach((t, i) => {
+      const d = t.slice(0, 10), h = +t.slice(11, 13);
+      if (d < startISO || d > endISO) return;
+      (byDay[d] = byDay[d] || { temp: new Array(24).fill(null), wind: new Array(24).fill(null) });
+      byDay[d].temp[h] = p.temp[i]; byDay[d].wind[h] = p.wind[i];
+    });
+    return byDay;
+  }
   // Hourly temperature (°C) and 100 m wind speed (m/s), Europe/Paris clock.
   async function _fetchWeather(zone, startISO, endISO) {
     const pt = WX_POINTS[zone]; if (!pt) return null;
     const key = zone + startISO + endISO;
     if (!_wxCache.has(key)) {
+      const own = await _weatherFromFile(zone, startISO, endISO);
+      if (own) { _wxCache.set(key, Promise.resolve(own)); return own; }
       const today = pkTodayISO();
       const old = (Date.parse(today) - Date.parse(startISO)) / 864e5 > 85;
       const host = old ? 'https://archive-api.open-meteo.com/v1/archive' : 'https://api.open-meteo.com/v1/forecast';
@@ -232,7 +252,7 @@
     const fcOn = STATE.showFc && window.PKF;
     const dates = [];
     for (let d = STATE.windowDays - 1; d >= 0; d--) dates.push(_renAdd(endISO, -d));
-    if (fcOn) {
+    if (fcOn && (!STATE.latest || endISO >= STATE.latest)) {   // a past day chosen in the date picker: no forecast tail
       const t = pkTodayISO();
       for (const x of [t, _renAdd(t, 1)]) if (x > endISO && await PKF.day(zone, x)) dates.push(x);
     }
@@ -1151,6 +1171,7 @@
     STATE.cursors = _detectKeyMoments(STATE.data);
     if (host) host.style.opacity = '1';
     _paintControls();
+    _paintDate();
     _renderDriversStrip();
     _renderPanels();
     _renderEpisodes();
@@ -1159,9 +1180,40 @@
     _clearHover();   // side panel starts on the latest slot
   }
 
+  // ── the day the window ends on (note 245): any delivery day with a daily file for the zone ──
+  // first daily file holding each zone's prices (data/history/daily, the same as Data status › history per zone)
+  const ZONE_FIRST = { FR: '2016-01-01', DE_LU: '2019-12-31', ES: '2019-12-31', BE: '2019-12-31', NL: '2019-12-31' };
+  const _first = () => ZONE_FIRST[STATE.zone] || '2019-12-31';
+  function _paintDate(msg) {
+    const inp = document.getElementById('ma-date'), end = STATE.endDate, last = STATE.latest || end;
+    if (inp) { inp.min = _first(); if (last) inp.max = last; if (end) inp.value = end; }
+    const prev = document.getElementById('ma-prev'), next = document.getElementById('ma-next'), lat = document.getElementById('ma-latest');
+    if (prev) prev.disabled = !end || end <= _first();
+    if (next) next.disabled = !end || end >= last;
+    if (lat) lat.disabled = !end || end >= last;
+    const n = document.getElementById('ma-date-msg');
+    if (n) { n.textContent = msg || ''; n.hidden = !msg; }
+  }
+  window.maSetEndDate = async function (day) {
+    if (!STATE.latest) return;
+    if (day === 'latest' || !day) day = STATE.latest;
+    day = String(day).slice(0, 10);
+    if (day > STATE.latest) day = STATE.latest;
+    if (day < _first()) day = _first();
+    const d = await _fetchDaily(day);
+    if (!(d && d.zones && d.zones[STATE.zone])) {   // no prices for that day and zone: stay on the day shown
+      _paintDate((_fr() ? 'Pas de données pour le ' : 'No data for ') + new Date(day + 'T12:00:00Z').toLocaleDateString(_loc(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }));
+      return;
+    }
+    STATE.endDate = day;
+    _paintDate('');
+    _reload();
+  };
+  window.maShiftDay = function (n) { if (STATE.endDate) maSetEndDate(_renAdd(STATE.endDate, n)); };
+
   window.maSetWindow = function (days) { STATE.windowDays = days; _reload(); };
   window.maSetGranularity = function (g) { STATE.granularity = g; _reload(); };
-  window.maSetZone = function (zone) { STATE.zone = zone; _reload(); _renderOutlook(); };
+  window.maSetZone = function (zone) { STATE.zone = zone; if (STATE.endDate && STATE.endDate < _first()) STATE.endDate = _first(); _reload(); _renderOutlook(); };
   window.maSetForecast = function (on) { STATE.showFc = !!on; _reload(); };
 
   // Forecast section under the panels: tomorrow in figures, the next 48 h, and the 5-week weather outlook.
@@ -1216,6 +1268,7 @@
       }
       if (!STATE.endDate) STATE.endDate = today;
     }
+    STATE.latest = STATE.endDate;
 
     const wrap = document.getElementById('ma-panels-wrap');
     if (wrap) wrap.addEventListener('mouseleave', _clearHover);

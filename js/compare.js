@@ -307,7 +307,7 @@
     if (R) {
       const w = 60, pts = []; for (let i = w; i <= da.length; i += 5) pts.push([A.ds[i], corr(da.slice(i - w, i), db.slice(i - w, i))]);
       if (pts.length < 2) { R.innerHTML = '<p class="cmp-note">' + T('Période trop courte pour une corrélation glissante sur 60 jours.', 'Window too short for a 60-day rolling correlation.') + '</p>'; return; }
-      R.innerHTML = '<div style="position:relative;height:150px"><canvas id="cmp-roll-c"></canvas></div>';
+      R.innerHTML = '<div style="position:relative;height:150px"><canvas id="cmp-roll-c"></canvas></div><p class="cmp-note">' + T('Source : séries ci-dessus, variations quotidiennes, fenêtre de 60 jours', 'Source: the series above, daily changes, 60-day window') + '</p>';
       _fuelChart('cmp-roll-c', { type: 'line', data: { labels: pts.map(p => p[0]), datasets: [_fuelLineDs(T('Corrélation sur 60 jours', '60-day correlation'), pts.map(p => p[1] == null ? null : Math.round(p[1] * 100) / 100), '#14D3A9', { fill: true })] },
         options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: _fuelXAxis(), y: _fuelAxis('', { min: -1, max: 1 }) } }) }, 'rolling-correlation');
       const f = pts.find(p => p[1] != null), l = [...pts].reverse().find(p => p[1] != null);

@@ -467,7 +467,7 @@ function renderMapKPIs() {
   const valid = data.filter(z => z.today != null);
   const hi = sorted[0], lo = sorted[sorted.length - 1];
   const day = window._currentPriceDate ? new Date(window._currentPriceDate + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' }) : '';
-  const card = (l, v, u, m, tone) => `<div class="kpi-card ${tone ? 'kpi-' + tone : 'kpi-flat'}"><div class="kpi-label">${l}</div><div class="kpi-value">${v}<span class="kpi-unit">${u}</span></div><div class="kpi-meta">${m}</div></div>`;
+  const card = (l, v, u, m, tone) => `<div class="kpi-card"><div class="kpi-label">${l}</div><div class="kpi-value">${v}<span class="kpi-unit">${u}</span></div><div class="kpi-meta">${m}</div></div>`;
   el.innerHTML =
     card('Panel average', avg.toFixed(2), '€/MWh', `${valid.length} zones · ${day}`) +
     card('Highest', hi ? hi.today.toFixed(2) : '--', '€/MWh', hi ? hi.code : '', 'down') +
@@ -501,7 +501,7 @@ function showMapDetail(zone) {
     {l:'Min', v:(zone.min||0).toFixed(2)+' €', cls:'up', sub:'@'+(zone.minHr||zone.minH||0)+'h'},
     {l:'Max', v:(zone.max||0).toFixed(2)+' €', cls:'down', sub:'@'+(zone.maxHr||zone.maxH||0)+'h'},
     {l:'Neg Hours', v:(zone.negHrs||zone.neg||0)+'h', cls:(zone.negHrs||zone.neg||0)>0?'warn':''},
-  ].map(k=>`<div class="kpi-card ${k.cls === 'down' ? 'kpi-down' : k.cls === 'up' ? 'kpi-up' : 'kpi-flat'}" style="padding:10px 12px">
+  ].map(k=>`<div class="kpi-card" style="padding:10px 12px">
     <div class="kpi-label">${k.l}</div>
     <div class="kpi-value" style="font-size:16px">${k.v}</div>
     ${k.sub?`<div class="kpi-meta">${k.sub}</div>`:''}

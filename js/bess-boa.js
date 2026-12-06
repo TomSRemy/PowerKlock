@@ -85,12 +85,14 @@
       '<div class="boa-sec">' + T('DSCR year by year over the contract', 'DSCR année par année sur la durée du contrat') + '</div>' +
       '<div class="boa-legend"><span><i style="background:' + OK + '"></i>' + T('≥ 1.20× bankable', '≥ 1,20× finançable') + '</span><span><i style="background:' + WARN + '"></i>' + T('1.10–1.20× cash sweep', '1,10–1,20× cash sweep') + '</span><span><i style="background:' + BAD + '"></i>' + T('< 1.10× restricted or default', '< 1,10× bloqué ou défaut') + '</span></div>' +
       '<div style="position:relative;height:220px"><canvas id="boa-dscr" style="width:100%;height:220px"></canvas></div>' +
+      '<p class="boa-note boa-src">' + T('Source: PowerKlock calculation from your inputs and the scenario shown', 'Source : calcul PowerKlock à partir de vos hypothèses et du scénario affiché') + '</p>' +
       '<div class="boa-tiles">' + tile('boa-t-ds', T('Debt service', 'Service de la dette'), T('k€/MW/yr · annuity', 'k€/MW/an · annuité')) + tile('boa-t-min', T('Minimum DSCR', 'DSCR minimum'), T('worst year · binding', 'pire année · contraignante')) +
       tile('boa-t-avg', T('Average DSCR', 'DSCR moyen'), T('for reference', 'pour mémoire')) + tile('boa-t-br', T('First year < 1.20×', 'Première année < 1,20×'), T('low scenario', 'scénario bas')) + tile('boa-t-m', T('Offtaker margin', 'Marge de l’acheteur'), T('average k€/MW/yr', 'moyenne k€/MW/an')) + '</div>' +
       '<div class="boa-sec" style="margin-top:12px">' + T('What the market allows · mid scenario, this financing', 'Ce que le marché permet · scénario central, ce financement') + '</div>' +
       '<div class="boa-tiles boa-tiles3">' + tile('boa-t-fmin', T('Lowest bankable floor', 'Floor minimum finançable'), T('k€/MW/yr · DSCR ≥ 1.20× every year', 'k€/MW/an · DSCR ≥ 1,20× chaque année')) +
       tile('boa-t-tmin', T('Lowest toll for the bank', 'Toll minimum pour la banque'), T('k€/MW/yr · DSCR ≥ 1.20×', 'k€/MW/an · DSCR ≥ 1,20×')) + tile('boa-t-tmax', T('Highest toll for the offtaker', 'Toll maximum pour l’acheteur'), T('k€/MW/yr · margin ≥ 0 on average', 'k€/MW/an · marge ≥ 0 en moyenne')) + '</div>' +
-      '<div style="position:relative;height:170px"><canvas id="boa-rev" style="width:100%;height:170px"></canvas></div></div>';
+      '<div style="position:relative;height:170px"><canvas id="boa-rev" style="width:100%;height:170px"></canvas></div>' +
+      '<p class="boa-note boa-src">' + T('Source: PowerKlock calculation · market revenue from the scenarios (Clean Horizon aFRR trajectory, 2025)', 'Source : calcul PowerKlock · revenu de marché selon les scénarios (trajectoire aFRR Clean Horizon, 2025)') + '</p></div>';
     $('boa-in-root').innerHTML = '<div id="boa-best" class="boa-best"></div><div class="boa-grid2">' + left + right + '</div>' + formulas;
     // the battery and its market: live figures, the three scenarios, the revenue stack
     $('boa-batt-root').innerHTML = '<div class="kpi-strip fuel-kpis" id="boa-anchor"></div><div class="boa-scen-grid">' + scen + '</div>' +

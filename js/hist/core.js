@@ -507,13 +507,13 @@ function baseOptions(yLabel) {
   };
 }
 
-// Emits the same .kpi-card.kpi-flat markup as the Daily reference's KPI
-// strip, so every section's summary stats look identical site-wide — the
-// old .hist-stat/-label/-val/-unit classes were this helper's own thing.
+// Emits the same .kpi-card markup as the Daily reference's KPI strip, so every section's summary stats look identical
+// site-wide. s.m: the comparison line (« +3.1 % vs … », the change first), which js/kpi-tone.js colours.
 function statsHtml(stats) {
   return stats.map(s =>
-    '<div class="kpi-card kpi-flat"><div class="kpi-label">' + s.l + '</div>' +
-    '<div class="kpi-value">' + s.v + (s.u ? '<span class="kpi-unit">' + s.u + '</span>' : '') + '</div></div>'
+    '<div class="kpi-card"><div class="kpi-label">' + s.l + '</div>' +
+    '<div class="kpi-value">' + s.v + (s.u ? '<span class="kpi-unit">' + s.u + '</span>' : '') + '</div>' +
+    (s.m ? '<div class="kpi-meta">' + s.m + '</div>' : '') + '</div>'
   ).join('');
 }
 
@@ -694,12 +694,17 @@ async function renderHistSpread() {
 
   if (typeof renderBess === 'function') renderBess();
   const valid = spreads.filter(v => v != null);
+  // each figure: the second half of the shown period against the first (same series): the change first, kpi-tone colours it
+  const half = Math.floor(spreads.length / 2), h1 = spreads.slice(0, half).filter(v => v != null), h2 = spreads.slice(half).filter(v => v != null);
+  const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const cmp = (a, b, unit, d) => (a == null || b == null || h1.length < 2 || h2.length < 2) ? '' : `${a - b >= 0 ? '+' : '−'}${Math.abs(a - b).toFixed(d)}${unit} second half vs first half`;
+  const cnt = (a, t) => a.filter(v => v > t).length;
   setStats('hist-spread-stats', [
-    { l: 'Avg spread',  v: round2(valid.reduce((a,b)=>a+b,0)/valid.length)?.toFixed(1), u: '€/MWh' },
-    { l: 'Max spread',  v: Math.max(...valid)?.toFixed(1), u: '€/MWh' },
-    { l: 'Min spread',  v: Math.min(...valid)?.toFixed(1), u: '€/MWh' },
-    { l: 'Days > 100€', v: valid.filter(v=>v>100).length },
-    { l: 'Days > 200€', v: valid.filter(v=>v>200).length },
+    { l: 'Avg spread',  v: round2(valid.reduce((a,b)=>a+b,0)/valid.length)?.toFixed(1), u: '€/MWh', m: cmp(mean(h2), mean(h1), ' €', 1) },
+    { l: 'Max spread',  v: Math.max(...valid)?.toFixed(1), u: '€/MWh', m: h1.length && h2.length ? cmp(Math.max(...h2), Math.max(...h1), ' €', 1) : '' },
+    { l: 'Min spread',  v: Math.min(...valid)?.toFixed(1), u: '€/MWh', m: h1.length && h2.length ? cmp(Math.min(...h2), Math.min(...h1), ' €', 1) : '' },
+    { l: 'Days > 100€', v: valid.filter(v=>v>100).length, m: cmp(cnt(h2, 100), cnt(h1, 100), ' d', 0) },
+    { l: 'Days > 200€', v: valid.filter(v=>v>200).length, m: cmp(cnt(h2, 200), cnt(h1, 200), ' d', 0) },
   ]);
 }
 

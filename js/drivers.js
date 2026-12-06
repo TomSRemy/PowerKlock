@@ -118,7 +118,8 @@
       const why = t.length ? `${tr('Mainly:')} ` + t.map(([k, v]) => `<span class="cqp-dn">${tr(DN[k].n)}</span> <b class="${tone(v)}">${sg(v, 0)}</b>`).join(', ') : tr('Quiet period');
       return `<${tag} class="kpi-card cqp-kpi${kpiTone(a.dy)}${o.focus === h ? ' cqp-on' : ''}"${attr} data-h="${h}" title="${esc(tr('Open What drives the price'))}">${lab}` +
         `<div class="kpi-value">${nf(a.p)}<span class="kpi-unit">€/MWh</span></div>` +
-        `<div class="kpi-chg ${tone(a.dy)}">${sg(a.dy)} (${sg(a.dy / a.r * 100)} %)</div>` +
+        // « vs <start of the window> »: js/kpi-tone.js reads a dated comparison and colours the card (rise red, fall green)
+        `<div class="kpi-chg ${tone(a.dy)}">${sg(a.dy)} € (${sg(a.dy / a.r * 100)} %) vs ${new Date(a.d0 + 'T12:00:00Z').toLocaleDateString(window.PKI18n && PKI18n.lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</div>` +
         `<div class="kpi-meta cqp-why">${why}</div>` +
         (o.compact ? '' : `<div class="cqp-expl" aria-hidden="true"><i style="width:${Math.round(S.r2 * 100)}%"></i></div><div class="kpi-meta">${tr(fill('{r} % explained · gas pass-through × {b}', { r: Math.round(S.r2 * 100), b: S.b.toFixed(2) }))}</div>`) +
         `</${tag}>`;
