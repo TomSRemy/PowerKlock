@@ -27,6 +27,9 @@
     'markets/spot/imbalance': 'equilibrage reserves reserve fcr afrr mfrr ecarts prix des ecarts desequilibre activations capacite d equilibrage regelleistung balancing reserves imbalance activation',
     'markets/bess': 'batteries bess stockage reserves fcr afrr revenus batterie battery revenue',
     'system/carbon': 'intensite carbone co2 gco2 g/kwh heures vertes contenu carbone emissions du reseau carbon intensity green hours grid emissions',
+    // (owner, 6 Dec. 2026) renamed pages keep their old names in the search
+    'markets/spot/imbalance': 'equilibrage balancing prix des ecarts imbalance prices desequilibre ecarts imbalance reserves prix de reglement des ecarts settlement price mfrr activations balancing ajustement',
+    'markets/spot/spread': 'ecarts horaires hourly spreads tb1 tb2 tb3 tb4 spread intrajournalier intraday spread batterie battery',
   };
   const routeOfA = a => (a.dataset.route || (a.getAttribute('href') || '').replace(/^#/, '')).split('?')[0];
   function build() {

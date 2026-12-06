@@ -94,9 +94,9 @@
     const Z = UI().zone ? UI().zone() : { zc: 'FR', bz: 'FR', fwd: 'FR', name: 'France' };
     const bz = Z.bz, fwdC = Z.fwd || 'FR', fwdName = Z.fwd ? Z.name : 'France', fwdU = fwdC === 'UK' ? '£/MWh' : '€/MWh';
     const d0 = day(0), Y = +d0.slice(0, 4), m = +d0.slice(5, 7), ms = monthsBack(d0, 3), lyM = (Y - 1) + d0.slice(4, 7);
-    const [dT, dTm, dY, neg, fm, chain, mixD, lyF, ...mon] = await Promise.all([fresh('data/history/daily/' + d0 + '.json'), fresh('data/history/daily/' + day(1) + '.json'),
+    const [dT, dTm, dY, neg, fm, chain, lyF, imb, ...mon] = await Promise.all([fresh('data/history/daily/' + d0 + '.json'), fresh('data/history/daily/' + day(1) + '.json'),
       get('data/history/daily/' + day(-1) + '.json'), get('data/history/neg_profile.json'), get('data/fr_market.json'), get('data/history/fr_market_calchain.json'),
-      frMix(bz), monthly(lyM)].concat(ms.map(k => monthly(k))));
+      monthly(lyM), get('data/history/fr_imbalance_cost.json')].concat(ms.map(k => monthly(k))));
     const ser = {};
     mon.forEach(f => f && f.zones && Object.entries(f.zones).forEach(([k, a]) => { (ser[k] = ser[k] || []).push(...(a || []).filter(x => x.d <= d0)); }));
     Object.values(ser).forEach(a => a.sort((x, y) => x.d < y.d ? -1 : 1));
@@ -124,15 +124,17 @@
     const y1 = fc['Y+1'], m1 = fc['M+1'], y2 = fc['Y+2'];
     const zs = both.map(k => [k, zt(dT, k)]).sort((a, b) => a[1] - b[1]), zLo = zs[0], zHi = last(zs);
     const rng = zLo && zHi && ok(t) ? '<div class="pkb-ovc-rng"><div class="bar"><s style="left:' + ((t - zLo[1]) / ((zHi[1] - zLo[1]) || 1) * 100).toFixed(1) + '%"></s></div><div class="lb"><span>' + zn(zLo[0]) + ' ' + nf(zLo[1]) + '</span><span>' + Z.name + ' ' + nf(t) + '</span><span>' + zn(zHi[0]) + ' ' + nf(zHi[1]) + '</span></div></div>' : '';
+    // imbalance (France): the cost of forecast errors per MWh produced, month by month (ENTSO-E, RTE)
+    const ik = Object.keys((imb && imb.months) || {}).sort(), iK = last(ik), iK0 = prev(ik), iw = (mm, f) => mm && imb.months[mm][f] && imb.months[mm][f].eurMWh;
     const R = 'markets/spot', RN = 'markets/spot/negative', RF = 'markets/forwards';
     const cards = [
       { ico: 'spot', title: 'Day-ahead · ' + Z.name, route: R, lab: T('Prix moyen du ', 'Average price for ') + dm(d0), big: nf(t), u: '€/MWh', c: chgP(pct(t, y)), vs: T('vs veille', 'vs day before'),
         sub: ok(tm) ? T('Demain ', 'Tomorrow ') + nf(tm) + ' €/MWh (' + sg(pct(tm, t)) + ' %)' : T('Demain : publication vers 13 h', 'Tomorrow: published about 1 pm'),
-        extra: mixBar(mixD.mix, T('Production du ', 'Generation on ') + dm(mixD.d)), chart: ch2(main30, avg(main30.map(p => p[1]))),
-        src: T('ENTSO-E · 30 jours, moyenne en tirets', 'ENTSO-E · 30 days, average dashed') + (mixD.mix.length ? T(' · mix du ', ' · mix of ') + dm(mixD.d) + ' Energy-Charts' : '') },
-      { ico: 'eu', title: T('Day-ahead · Europe', 'Day-ahead · Europe'), route: R, lab: T('Moyenne de ', 'Average of ') + both.length + ' zones · ' + dm(d0), big: nf(eu), u: '€/MWh', c: chgP(pct(eu, euY)), vs: T('vs veille', 'vs day before'),
-        sub: T('Où se place ', 'Where ') + Z.name + T(', de la zone la moins chère à la plus chère', ' sits, from the cheapest zone to the dearest'), extra: rng, chart: ch2(euPts, null),
-        src: T('ENTSO-E · moyenne simple des zones, 30 jours', 'ENTSO-E · simple average of the zones, 30 days') },
+        extra: rng, chart: ch2(main30, avg(main30.map(p => p[1]))),
+        src: T('ENTSO-E · 30 jours, moyenne en tirets · barre : ', 'ENTSO-E · 30 days, average dashed · bar: ') + both.length + T(' zones du jour', ' zones of the day') },
+      { ico: 'imb', title: T('Équilibrage', 'Balancing'), route: 'markets/spot/imbalance', lab: T('Coût d’écart éolien France · ', 'France wind imbalance cost · ') + (iK ? monName(iK) : ''), big: nf(iw(iK, 'wind'), 2), u: '€/MWh',
+        c: chgP(pct(iw(iK, 'wind'), iw(iK0, 'wind'))), vs: iK0 ? T('vs ', 'vs ') + MS[+iK0.slice(5, 7) - 1] : '',
+        sub: T('Solaire ', 'Solar ') + nf(iw(iK, 'solar'), 2) + ' €/MWh', chart: ch2(ik.slice(-12).map(mm => [mm + '-15', iw(mm, 'wind')]), null, 1, mfmt), src: T('ENTSO-E · RTE · par MWh produit, 12 mois', 'ENTSO-E · RTE · per MWh produced, 12 months') },
       { ico: 'neg', title: T('Prix négatifs', 'Negative prices'), route: RN, lab: T('Heures négatives ', 'Negative hours ') + Z.name + T(' depuis janvier', ' since January'), big: nf(nY, 0), u: 'h',
         c: chgA(ok(nY) && ok(nP) ? nY - nP : null, 'h', 0), vs: T('vs ', 'vs ') + (Y - 1) + T(' à date', ' to date'),
         sub: cap1(MON[m - 1]) + T(' à date : ', ' to date: ') + nf(mtd, 0) + ' h (' + (Y - 1) + T(' : ', ': ') + nf(mtdLY, 0) + ' h)', chart: ch2(neg12, null, 0, mfmt),
@@ -150,9 +152,9 @@
     if (m1 && ok(m1.varW1Pct)) more.push([m1.varW1Pct, T('Le mois prochain (', 'Next month (') + lab(m1) + ') ' + verbP(m1.varW1Pct, true) + T(' en une semaine.', ' in a week.')]);
     const e = pct(eu, euY); if (ok(e)) more.push([e, T('La moyenne européenne ', 'The European average ') + verbP(e) + T(' sur la veille (', ' from the day before (') + nf(eu) + ' €/MWh).']);
     more.sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]));
-    return { date: d0, cards, s4: [1, 1, 1, 1], s2: [1, 1, 1, 1], moved: lead + ' ' + more.slice(0, 2).map(x => x[1]).join(' '),
+    return { date: d0, cards, moved: lead + ' ' + more.slice(0, 2).map(x => x[1]).join(' '),
       meth: [T('Prix day-ahead : ENTSO-E, moyenne publiée de chaque jour de livraison (heure de Paris). Europe : moyenne simple des zones publiées le jour même et la veille.', 'Day-ahead prices: ENTSO-E, the published average of each delivery day (Paris time). Europe: simple average of the zones published on the day and the day before.'),
-        T('Heures négatives : ENTSO-E, comme la page Prix négatifs. Prix à terme : données de marché, contrats base. Mix : Energy-Charts (Fraunhofer ISE), moyenne de la veille.', 'Negative hours: ENTSO-E, as on the Negative prices page. Forwards: market data, baseload contracts. Mix: Energy-Charts (Fraunhofer ISE), the day before’s average.')] };
+        T('La barre place la zone choisie entre la zone la moins chère et la plus chère du jour (ENTSO-E). Équilibrage : coût des écarts de prévision éoliens et solaires par MWh produit, France (ENTSO-E, RTE), mois en cours compris. Heures négatives : ENTSO-E, comme la page Prix négatifs. Prix à terme : données de marché, contrats base.', 'The bar places the chosen zone between the cheapest and the dearest zone of the day (ENTSO-E). Balancing: cost of wind and solar forecast errors per MWh produced, France (ENTSO-E, RTE), current month included. Negative hours: ENTSO-E, as on the Negative prices page. Forwards: market data, baseload contracts.')] };
   }
 
   // ═══ Gaz & CO₂ ═══
@@ -179,7 +181,7 @@
         c: chgA(sL && sP && ok(sL[1]) && ok(sP[1]) ? sL[1] - sP[1] : null, '€/MWh'), vs: T('vs veille', 'vs day before'),
         sub: T('Clean dark Allemagne ', 'Germany clean dark ') + sg(cd) + ' €/MWh', chart: ch2(ss, null, 1), src: T('Calcul PowerKlock · spot ENTSO-E, TTF, EUA · 30 jours', 'PowerKlock calculation · ENTSO-E spot, TTF, EUA · 30 days') },
     ];
-    return { date: d0, cards, s4: [2, 1, 1], s2: [2, 1, 1],
+    return { date: d0, cards,
       meth: [T('TTF et EUA : données de marché, dernière clôture et variation sur la clôture précédente différente. Stockage : GIE AGSI.', 'TTF and EUA: market data, last close and change on the previous different close. Storage: GIE AGSI.'),
         T('Clean spark : spot day-ahead France (ENTSO-E) moins le coût du gaz (rendement 49 %) et du CO₂ (0,202 t/MWh thermique), comme la page Spark & dark spreads.', 'Clean spark: French day-ahead spot (ENTSO-E) minus the cost of gas (49 % efficiency) and CO₂ (0.202 t/MWh thermal), as on the Spark & dark spreads page.')] };
   }
@@ -209,12 +211,12 @@
         chart: ch2(mPts('solarRatio', 100), null, 0, mfmt), src: T('RTE, ENTSO-E · prix capté / prix moyen, 12 mois', 'RTE, ENTSO-E · captured / average price, 12 months') },
       { ico: 'note', title: T('M0 & appels d’offres', 'M0 & tenders'), route: 'renewables/m0', lab: T('M0 solaire · ', 'Solar M0 · ') + (l ? monName(l.month) : ''), big: nf(l && l.solarM0), u: '€/MWh', c: ly ? chgP(pct(l.solarM0, ly.solarM0)) : '', vs: vsLY,
         sub: T('M0 éolien ', 'Wind M0 ') + nf(l && l.windM0) + ' €/MWh', chart: ch2(mPts('solarM0'), null, 0, mfmt), src: T('Estimation PowerKlock avant la CRE · 12 mois', 'PowerKlock estimate before the CRE · 12 months') },
-      { ico: 'go', title: T('Garanties d’origine', 'Guarantees of origin'), route: 'markets/go', lab: T('GO renouvelables Cal ', 'Renewable GOs Cal ') + yr, big: nf(gL && gL[1], 2), u: '€/MWh', c: chgP(pct(gL && gL[1], gP && gP[1])), vs: T('vs semaine préc.', 'vs prev. week'),
-        sub: T('Enchère FR solaire ', 'FR solar auction ') + nf(aL && aL[1], 2) + ' €/MWh' + (aL ? ' (' + MS[+aL[0].slice(5, 7) - 1] + ')' : ''), chart: ch2(go.slice(-26), null, 2), src: T('Commerg · EEX · 26 semaines', 'Commerg · EEX · 26 weeks') },
-      { ico: 'cap', title: T('Capacité installée', 'Installed capacity'), route: 'renewables/capacity', lab: T('Solaire installé France · ', 'Solar installed France · ') + (cS ? cS[0].slice(0, 4) : ''), big: nf(cS && cS[1]), u: 'GW',
-        c: chgA(cS && cS0 ? cS[1] - cS0[1] : null, 'GW'), vs: T('vs an préc.', 'vs prev. year'), sub: T('Éolien ', 'Wind ') + nf(cW && cW[1]) + ' GW', chart: ch2(capS.slice(-8), null, 1, yfmt), src: T('Energy-Charts · 8 ans', 'Energy-Charts · 8 years') },
       { ico: 'prod', title: T('Production ENR', 'RES output'), route: 'renewables/production', lab: T('Éolien France · moyenne du ', 'Wind France · average of ') + dm(wy && wy[0]), big: nf(wy && wy[1]), u: 'GW', c: chgP(pct(wy && wy[1], wy0 && wy0[1])), vs: T('vs veille', 'vs day before'),
         sub: T('Solaire ', 'Solar ') + nf(sy && sy[1]) + ' GW', chart: ch2(ws.slice(-30), null, 1), src: T('Energy-Charts · 30 jours', 'Energy-Charts · 30 days') },
+      { ico: 'cap', title: T('Capacité installée', 'Installed capacity'), route: 'renewables/capacity', lab: T('Solaire installé France · ', 'Solar installed France · ') + (cS ? cS[0].slice(0, 4) : ''), big: nf(cS && cS[1]), u: 'GW',
+        c: chgA(cS && cS0 ? cS[1] - cS0[1] : null, 'GW'), vs: T('vs an préc.', 'vs prev. year'), sub: T('Éolien ', 'Wind ') + nf(cW && cW[1]) + ' GW', chart: ch2(capS.slice(-8), null, 1, yfmt), src: T('Energy-Charts · 8 ans', 'Energy-Charts · 8 years') },
+      { ico: 'go', title: T('Garanties d’origine', 'Guarantees of origin'), route: 'markets/go', lab: T('GO renouvelables Cal ', 'Renewable GOs Cal ') + yr, big: nf(gL && gL[1], 2), u: '€/MWh', c: chgP(pct(gL && gL[1], gP && gP[1])), vs: T('vs semaine préc.', 'vs prev. week'),
+        sub: T('Enchère FR solaire ', 'FR solar auction ') + nf(aL && aL[1], 2) + ' €/MWh' + (aL ? ' (' + MS[+aL[0].slice(5, 7) - 1] + ')' : ''), chart: ch2(go.slice(-26), null, 2), src: T('Commerg · EEX · 26 semaines', 'Commerg · EEX · 26 weeks') },
     ];
     const lead = wL ? T('Le PPA éolien de référence (séance du ', 'The wind PPA benchmark (session of ') + dm(wL[0]) + ') ' + verbP(pct(wL[1], wP && wP[1])) + T(' sur la séance précédente, à ', ' on the previous session, to ') + '<b>' + nf(wL[1], 2) + ' €/MWh</b>' +
       (sL ? T(' ; le solaire ', '; solar ') + verbP(pct(sL[1], sP && sP[1])) + T(', à ', ', to ') + '<b>' + nf(sL[1], 2) + ' €/MWh</b>' : '') + '.' : '';
@@ -224,7 +226,7 @@
     if (gL && gP) more.push([pct(gL[1], gP[1]), T('Le prix des GO renouvelables Cal ', 'The price of renewable GOs Cal ') + yr + ' ' + verbP(pct(gL[1], gP[1])) + T(' en une semaine (', ' in a week (') + nf(gL[1], 2) + ' €/MWh).']);
     if (wy && wy0) more.push([pct(wy[1], wy0[1]), T('Le ', 'On ') + dm(wy[0]) + T(', l’éolien a produit en moyenne ', ', wind generated on average ') + '<b>' + nf(wy[1]) + ' GW</b>' + T(' en France, ', ' in France, ') + inl(pct(wy[1], wy0[1]), sg(pct(wy[1], wy0[1]), 0) + ' %') + T(' sur la veille.', ' on the day before.')]);
     more.sort((a, c) => Math.abs(c[0]) - Math.abs(a[0]));
-    return { date: d0, cards, s4: [2, 2, 1, 1, 1, 1], s2: [1, 1, 1, 1, 1, 1], moved: lead + ' ' + more.slice(0, 2).map(x => x[1]).join(' '),
+    return { date: d0, cards, moved: lead + ' ' + more.slice(0, 2).map(x => x[1]).join(' '),
       meth: [T('PPA de référence : calcul PowerKlock, PPA France pay-as-produced (', 'Benchmark PPA: PowerKlock calculation, French pay-as-produced PPA (') + tenor + T('), recalculé à chaque séance (page Référence PPA). Capture et M0 : RTE, ENTSO-E, mois complets.', '), recomputed every session (PPA benchmark page). Capture and M0: RTE, ENTSO-E, complete months.'),
         T('GO : milieu achat-vente des GO renouvelables AIB, millésime ', 'GOs: bid-ask mid of AIB renewable GOs, vintage ') + (Y + 1) + T(', une cotation par semaine datée de son envoi (Commerg) ; enchères françaises (EEX). Capacité et production : Energy-Charts.', ', one quote a week dated by its mail (Commerg); French auctions (EEX). Capacity and output: Energy-Charts.')] };
   }
@@ -239,36 +241,32 @@
   // ═══ Flexibilité ═══
   async function flexCards() {
     const d0 = day(0);
-    const [b, idx, imb, ...mon] = await Promise.all([get('data/history/bess_da.json'), get('data/history/bess_index.json'), get('data/history/fr_imbalance_cost.json')].concat(monthsBack(d0, 2).map(k => monthly(k, 'FR'))));
+    const [b, idx, ...mon] = await Promise.all([get('data/history/bess_da.json'), get('data/history/bess_index.json')].concat(monthsBack(d0, 2).map(k => monthly(k, 'FR'))));
     const bm = ((b && b.months) || []).filter(x => String(x.m) < d0.slice(0, 7)), bl = last(bm), bp = prev(bm), pf = (x, h) => x && x[h] && x[h].pf;
     const days = [].concat(...mon).filter(x => x.d <= d0 && ok(x.max) && ok(x.min)), sp = days.map(x => [x.d, x.max - x.min]).slice(-30), spL = last(sp), spP = prev(sp);
-    const ik = Object.keys((imb && imb.months) || {}).sort(), k = last(ik), k0 = prev(ik), w = (mm, f) => mm && imb.months[mm][f] && imb.months[mm][f].eurMWh;
     const fw = idx && idx.forward ? Object.keys(idx.forward).sort().map(d => [d, idx.forward[d].v]).filter(x => ok(x[1])) : [], fL = last(fw), f7 = before(fw, 7);
     const cards = [
+      { ico: 'spread', title: T('Spreads batterie', 'Battery spreads'), route: 'markets/spot/spread', lab: T('Max − min France · ', 'France max − min · ') + dm(spL && spL[0]), big: nf(spL && spL[1]), u: '€/MWh',
+        c: chgP(pct(spL && spL[1], spP && spP[1])), vs: T('vs veille', 'vs day before'), x: pct(spL && spL[1], spP && spP[1]), mv: T('l’écart entre heures chères et bon marché', 'the gap between dear and cheap hours'), per: T('sur la veille', 'from the day before'),
+        sub: T('Moyenne 30 jours ', '30-day average ') + nf(avg(sp.map(x => x[1]))) + ' €/MWh', chart: ch2(sp, avg(sp.map(x => x[1]))), src: T('ENTSO-E · écart du jour, 30 jours', 'ENTSO-E · daily gap, 30 days') },
+      { ico: 'bess', title: T('Indice BESS', 'BESS index'), route: 'tools/bess-index', lab: T('Batterie 2 h à terme · ', 'Forward 2 h battery · ') + dm(fL && fL[0]), big: nf(fL && fL[1]), u: T('k€/MW/an', 'k€/MW/yr'),
+        c: chgP(pct(fL && fL[1], f7 && f7[1])), vs: T('vs 7 jours avant', 'vs 7 days earlier'), x: pct(fL && fL[1], f7 && f7[1]), mv: T('l’indice BESS à terme', 'the forward BESS index'), per: T('en une semaine', 'in a week'),
+        sub: T('Bande ', 'Strip ') + esc(String((idx && idx.strip) || '').replace(/-/g, '–')) + T(' · 12 mois réalisés ', ' · last 12 months ') + nf(fL && idx.forward[fL[0]].ltm), chart: ch2(fw.slice(-30), null, 1), src: T('Calcul PowerKlock · batterie 1 MW, 2 h · 30 points', 'PowerKlock calculation · 1 MW, 2 h battery · 30 points') },
       { ico: 'bess', title: T('Batteries', 'Batteries'), route: 'markets/bess', lab: T('Batterie 2 h · ', '2 h battery · ') + (bl ? monName(String(bl.m)) : ''), big: nf(pf(bl, '2h')), u: T('k€/MW/an', 'k€/MW/yr'),
         c: chgP(pct(pf(bl, '2h'), pf(bp, '2h'))), vs: bp ? T('vs ', 'vs ') + MS[+String(bp.m).slice(5, 7) - 1] : '', x: pct(pf(bl, '2h'), pf(bp, '2h')), mv: T('la valeur d’une batterie 2 h', 'the value of a 2 h battery'), per: T('sur un mois', 'over a month'),
         sub: T('Batterie 4 h ', '4 h battery ') + nf(pf(bl, '4h')) + T(' k€/MW/an', ' k€/MW/yr'), chart: ch2(bm.slice(-12).map(x => [x.m + '-15', pf(x, '2h')]), null, 0, mfmt),
         src: T('Calcul PowerKlock · day-ahead ENTSO-E · 12 mois', 'PowerKlock calculation · ENTSO-E day-ahead · 12 months') },
-      { ico: 'spread', title: T('Écarts horaires', 'Hourly spreads'), route: 'markets/spot/spread', lab: T('Max − min France · ', 'France max − min · ') + dm(spL && spL[0]), big: nf(spL && spL[1]), u: '€/MWh',
-        c: chgP(pct(spL && spL[1], spP && spP[1])), vs: T('vs veille', 'vs day before'), x: pct(spL && spL[1], spP && spP[1]), mv: T('l’écart entre heures chères et bon marché', 'the gap between dear and cheap hours'), per: T('sur la veille', 'from the day before'),
-        sub: T('Moyenne 30 jours ', '30-day average ') + nf(avg(sp.map(x => x[1]))) + ' €/MWh', chart: ch2(sp, avg(sp.map(x => x[1]))), src: T('ENTSO-E · écart du jour, 30 jours', 'ENTSO-E · daily gap, 30 days') },
-      { ico: 'imb', title: T('Équilibrage', 'Balancing'), route: 'markets/spot/imbalance', lab: T('Coût d’écart éolien · ', 'Wind imbalance cost · ') + (k ? monName(k) : ''), big: nf(w(k, 'wind'), 2), u: '€/MWh',
-        c: chgP(pct(w(k, 'wind'), w(k0, 'wind'))), vs: k0 ? T('vs ', 'vs ') + MS[+k0.slice(5, 7) - 1] : '', x: pct(w(k, 'wind'), w(k0, 'wind')), mv: T('le coût d’écart éolien', 'the wind imbalance cost'), per: T('sur un mois', 'over a month'),
-        sub: T('Solaire ', 'Solar ') + nf(w(k, 'solar'), 2) + ' €/MWh', chart: ch2(ik.slice(-12).map(mm => [mm + '-15', w(mm, 'wind')]), null, 1, mfmt), src: T('ENTSO-E · RTE · par MWh produit, 12 mois', 'ENTSO-E · RTE · per MWh produced, 12 months') },
-      { ico: 'bess', title: T('Indice BESS', 'BESS index'), route: 'tools/bess-index', lab: T('Batterie 2 h à terme · ', 'Forward 2 h battery · ') + dm(fL && fL[0]), big: nf(fL && fL[1]), u: T('k€/MW/an', 'k€/MW/yr'),
-        c: chgP(pct(fL && fL[1], f7 && f7[1])), vs: T('vs 7 jours avant', 'vs 7 days earlier'), x: pct(fL && fL[1], f7 && f7[1]), mv: T('l’indice BESS à terme', 'the forward BESS index'), per: T('en une semaine', 'in a week'),
-        sub: T('Bande ', 'Strip ') + esc(String((idx && idx.strip) || '').replace(/-/g, '–')) + T(' · 12 mois réalisés ', ' · last 12 months ') + nf(fL && idx.forward[fL[0]].ltm), chart: ch2(fw.slice(-30), null, 1), src: T('Calcul PowerKlock · batterie 1 MW, 2 h · 30 points', 'PowerKlock calculation · 1 MW, 2 h battery · 30 points') },
     ];
-    return { date: d0, cards, s4: [1, 1, 1, 1], s2: [1, 1, 1, 1],
+    return { date: d0, cards,
       meth: [T('Batteries et indice BESS : batterie optimisée chaque jour sur le day-ahead France (ENTSO-E), en k€ par MW et par an ; l’indice à terme rejoue la bande calendaire des forwards.', 'Batteries and BESS index: a battery optimised every day on the French day-ahead (ENTSO-E), in k€ per MW per year; the forward index replays the calendar strip of forwards.'),
-        T('Écart horaire : prix le plus haut moins le plus bas du jour (ENTSO-E). Déséquilibre : coût des écarts de prévision par MWh produit (ENTSO-E, RTE), mois en cours compris.', 'Hourly spread: highest minus lowest price of the day (ENTSO-E). Imbalance: cost of forecast errors per MWh produced (ENTSO-E, RTE), current month included.')] };
+        T('Spreads batterie : prix le plus haut moins le plus bas du jour, France (ENTSO-E) ; la page détaille TB1 à TB4.', 'Battery spreads: highest minus lowest price of the day, France (ENTSO-E); the page details TB1 to TB4.')] };
   }
 
   // ═══ Système ═══
   async function sysCards() {
     const d0 = day(0), C = await pkc();
-    const [mixD, out, ci, ld, dY, cb, bil, rc, ...mon] = await Promise.all([frMix('FR'), get('data/history/fr_outages.json'), get('data/carbon_insights.json'), get('data/load.json'), get('data/history/daily/' + day(-1) + '.json'),
-      get('data/crossborder.json'), get('data/history/bilan.json'), get('data/history/fr_regional_capture.json')].concat(monthsBack(d0, 2).map(k => monthly(k))));
+    const [mixD, out, ci, ld, dY, cb, bil] = await Promise.all([frMix('FR'), get('data/history/fr_outages.json'), get('data/carbon_insights.json'), get('data/load.json'), get('data/history/daily/' + day(-1) + '.json'),
+      get('data/crossborder.json'), get('data/history/bilan.json')]);
     // generation (Energy-Charts)
     const tot = mixD.tot.slice(-30), pL = last(tot), pP = prev(tot), mt = mixD.mix.reduce((s, x) => s + x[1], 0), sh = f => { const x = mixD.mix.find(q => q[0] === f); return x && mt ? x[1] / mt * 100 : null; };
     // nuclear available
@@ -277,12 +275,7 @@
     const evs = {}; ((out && out.events) || []).forEach(e => { if (!evs[e.id] || e.rev > evs[e.id].rev) evs[e.id] = e; });
     const evl = Object.values(evs), unav = iso => { const t = iso + 'T11:00Z'; let s = 0; evl.forEach(e => { if (e.start <= t && e.end > t && ok(e.unavail)) s += e.unavail; }); return s / 1000; };
     const nucNow = evl.filter(e => e.fuel === 'nuclear' && e.start <= d0 + 'T11:00Z' && e.end > d0 + 'T11:00Z').reduce((s, e) => s + (e.unavail || 0), 0) / 1000;
-    const units = new Set(evl.filter(e => e.start <= d0 + 'T11:00Z' && e.end > d0 + 'T11:00Z').map(e => e.unit)).size;
-    const oser = [...Array(30)].map((_, i) => shift(d0, i - 29)).map(d => [d, unav(d)]), oL = last(oser), o7 = before(oser, 7);
-    // Europe: the gap between the cheapest and the dearest zone, day by day
-    const byDay = {}; mon.forEach(f => f && f.zones && Object.values(f.zones).forEach(a => (a || []).forEach(x => { if (x.d <= d0 && ok(x.avg)) (byDay[x.d] = byDay[x.d] || []).push(x.avg); })));
-    const eu = Object.keys(byDay).sort().filter(d => byDay[d].length >= 10).map(d => [d, Math.max(...byDay[d]) - Math.min(...byDay[d])]).slice(-30), eL = last(eu), eP = prev(eu);
-    const dTz = await get('data/history/daily/' + d0 + '.json'), zs = dTz && dTz.zones ? Object.entries(dTz.zones).filter(([, z]) => z && ok(z.avg)).map(([k2, z]) => [k2, z.avg]).sort((a, b) => a[1] - b[1]) : [];
+    const units = new Set(evl.filter(e => e.fuel === 'nuclear' && e.start <= d0 + 'T11:00Z' && e.end > d0 + 'T11:00Z').map(e => e.unit)).size, oNow = unav(d0);
     // carbon intensity (data/carbon_insights.json, RTE and the IPCC factors)
     const rows = (ci && ci.countries && ci.countries.rows) || [], cf = rows.find(r => r.z === 'FR'), cde = rows.find(r => r.z === 'DE_LU');
     const yrs = bil && bil.years ? Object.keys(bil.years).sort() : [], co2y = yrs.map(yy => [yy + '-07-01', bil.years[yy].co2_g_kwh]).concat(bil && bil.current ? [[bil.current.year + '-07-01', bil.current.now.co2_g_kwh]] : []);
@@ -296,48 +289,37 @@
     const net = frx.reduce((s, x) => s + (x.exports || 0) - (x.imports || 0), 0) / 1000;
     const nx = yrs.map(yy => [yy + '-07-01', bil.years[yy].net_export]);
     const bm = bil && bil.months ? [].concat(...Object.keys(bil.months).sort().map(yy => Object.keys(bil.months[yy]).sort().map(mm => [mm + '-15', bil.months[yy][mm].load]))).filter(x => ok(x[1]) && x[0] < d0.slice(0, 7)).slice(-12) : [];
-    // regions: the national solar capture rate year by year and the regions around it (RTE regional data × ENTSO-E)
-    const ny = rc && rc.national ? Object.keys(rc.national).sort() : [], ry = last(ny), ry0 = prev(ny), cap = yy => rc.national[yy] && rc.national[yy].solar && rc.national[yy].solar.all;
-    const regs = rc && rc.regions && ry ? Object.values(rc.regions).map(r => [r.name, r.years && r.years[ry] && r.years[ry].solar && r.years[ry].solar.all]).filter(x => ok(x[1])).sort((a, b) => b[1] - a[1]) : [];
     const cards = [
       { ico: 'prod', title: T('Production', 'Generation'), route: 'system/generation', lab: T('Production France · moyenne du ', 'French generation · average of ') + dm(pL && pL[0]), big: nf(pL && pL[1]), u: 'GW', c: chgP(pct(pL && pL[1], pP && pP[1])), vs: T('vs veille', 'vs day before'),
         x: pct(pL && pL[1], pP && pP[1]), mv: T('la production française', 'French generation'), per: T('sur la veille', 'from the day before'),
         sub: T('Nucléaire ', 'Nuclear ') + nf(sh('nuclear'), 0) + ' % · ' + T('éolien et solaire ', 'wind and solar ') + nf((sh('wind') || 0) + (sh('solar') || 0), 0) + ' %', extra: mixBar(mixD.mix, T('Production du ', 'Generation on ') + dm(mixD.d)),
         chart: ch2(tot, null, 1), src: T('Energy-Charts (Fraunhofer ISE) · 30 jours', 'Energy-Charts (Fraunhofer ISE) · 30 days') },
-      { ico: 'nuc', title: T('Nucléaire', 'Nuclear'), route: 'system/generation/nuclear', lab: T('Puissance disponible · ', 'Power available · ') + dm(nL && nL[0]), big: nf(nL && nL[1]), u: 'GW', c: chgP(pct(nL && nL[1], n7 && n7[1])), vs: T('vs 7 jours avant', 'vs 7 days earlier'),
-        x: pct(nL && nL[1], n7 && n7[1]), mv: T('le nucléaire disponible', 'available nuclear'), per: T('en une semaine', 'in a week'),
-        sub: nuc.length ? T('30 jours : de ', '30 days: from ') + nf(Math.min(...nuc.slice(-30).map(x => x[1]))) + T(' à ', ' to ') + nf(Math.max(...nuc.slice(-30).map(x => x[1]))) + ' GW' : '', chart: ch2(nuc.slice(-30), null, 1), src: T('PowerKlock (RTE, EDF) · 30 jours', 'PowerKlock (RTE, EDF) · 30 days') },
-      { ico: 'out', title: T('Indisponibilités & REMIT', 'Outages & REMIT'), route: 'system/generation/outages', lab: T('Puissance indisponible · ', 'Power unavailable · ') + dm(d0), big: nf(oL && oL[1]), u: 'GW', c: chgP(pct(oL && oL[1], o7 && o7[1])), vs: T('vs 7 jours avant', 'vs 7 days earlier'),
-        x: pct(oL && oL[1], o7 && o7[1]), mv: T('la puissance indisponible', 'unavailable capacity'), per: T('en une semaine', 'in a week'),
-        sub: T('Dont nucléaire ', 'Of which nuclear ') + nf(nucNow) + ' GW · ' + units + T(' unités', ' units'), chart: ch2(oser, null, 1), src: T('ENTSO-E · arrêts déclarés, à midi, 30 jours', 'ENTSO-E · declared outages, at noon, 30 days') },
-      { ico: 'map', title: T('Carte d’Europe', 'Europe map'), route: 'system/map', lab: T('Écart entre zones · ', 'Gap between zones · ') + dm(eL && eL[0]), big: nf(eL && eL[1]), u: '€/MWh', c: chgP(pct(eL && eL[1], eP && eP[1])), vs: T('vs veille', 'vs day before'),
-        x: pct(eL && eL[1], eP && eP[1]), mv: T('l’écart entre la zone la moins chère et la plus chère', 'the gap between the cheapest and the dearest zone'), per: T('sur la veille', 'from the day before'),
-        sub: zs.length ? zn(zs[0][0]) + ' ' + nf(zs[0][1]) + ' → ' + zn(last(zs)[0]) + ' ' + nf(last(zs)[1]) : '', chart: ch2(eu, null, 0), src: T('ENTSO-E · plus chère moins moins chère, 30 jours', 'ENTSO-E · dearest minus cheapest, 30 days') },
-      { ico: 'co2', title: T('Intensité carbone', 'Carbon intensity'), route: 'system/carbon', lab: T('France · ', 'France · ') + dm(ci && ci.countries && ci.countries.day), big: nf(cf && cf.day, 0), u: 'g/kWh',
-        c: chgA(cf ? cf.day - cf.m30 : null, 'g', 0), vs: T('vs moyenne 30 j', 'vs 30-day average'), sub: cde ? T('Allemagne ', 'Germany ') + nf(cde.day, 0) + ' g/kWh' : '',
-        chart: ch2(co2y.slice(-10), null, 0, yfmt), src: T('RTE éCO2mix · facteurs GIEC · par an depuis ', 'RTE éCO2mix · IPCC factors · yearly since ') + (co2y.slice(-10)[0] || [''])[0].slice(0, 4) },
       { ico: 'load', title: T('Consommation', 'Demand'), route: 'system/demand', lab: T('France · ', 'France · ') + (li != null && li >= 0 ? hh(li) : ''), big: nf(cur / 1000), u: 'GW', c: chgP(pct(cur, ycur)), vs: T('vs veille même heure', 'vs same hour yesterday'),
         x: pct(cur, ycur), mv: T('la consommation française', 'French demand'), per: T('sur la veille à la même heure', 'from the same hour yesterday'),
         sub: T('Pointe prévue ', 'Forecast peak ') + nf(fr && fr.peak / 1000) + ' GW', chart: ch2(fcs, null, 1, i => hh(+i)), src: T('RTE · prévision du jour, heure par heure', 'RTE · today’s forecast, hour by hour') },
       { ico: 'flows', title: T('Échanges', 'Exchanges'), route: 'system/demand/flows', lab: T('Solde exportateur ', 'Net exports ') + (now ? bil.current.year + T(' à date', ' to date') : ''), big: nf(now && now.net_export), u: 'TWh',
         c: chgP(pct(now && now.net_export, pr && pr.net_export)), vs: T('vs ', 'vs ') + (bil && bil.current ? bil.current.year - 1 : '') + T(' à date', ' to date'),
         sub: (net >= 0 ? T('En ce moment : export ', 'Right now: exporting ') : T('En ce moment : import ', 'Right now: importing ')) + nf(Math.abs(net), 1) + ' GW', chart: ch2(nx.slice(-10), null, 0, yfmt), src: T('RTE éCO2mix · ENTSO-E · par an', 'RTE éCO2mix · ENTSO-E · yearly') },
-      { ico: 'reg', title: T('Régions', 'Regions'), route: 'system/france/regions', lab: T('Capture solaire France · ', 'Solar capture France · ') + (ry || ''), big: nf(ry && cap(ry) * 100, 0), u: '%', c: chgA(ry && ry0 ? (cap(ry) - cap(ry0)) * 100 : null, 'pts', 0), vs: T('vs ', 'vs ') + (ry0 || ''),
-        sub: regs.length ? T('De ', 'From ') + esc(last(regs)[0]) + ' ' + nf(last(regs)[1] * 100, 0) + T(' % à ', ' % to ') + esc(regs[0][0]) + ' ' + nf(regs[0][1] * 100, 0) + ' %' : '',
-        chart: ch2(ny.slice(-10).map(yy => [yy + '-07-01', cap(yy) * 100]), null, 0, yfmt), src: T('RTE régional (ODRÉ) × ENTSO-E · par an', 'RTE regional (ODRÉ) × ENTSO-E · yearly') },
+      { ico: 'nuc', title: T('Nucléaire', 'Nuclear'), route: 'system/generation/nuclear', lab: T('Puissance disponible · ', 'Power available · ') + dm(nL && nL[0]), big: nf(nL && nL[1]), u: 'GW', c: chgP(pct(nL && nL[1], n7 && n7[1])), vs: T('vs 7 jours avant', 'vs 7 days earlier'),
+        x: pct(nL && nL[1], n7 && n7[1]), mv: T('le nucléaire disponible', 'available nuclear'), per: T('en une semaine', 'in a week'),
+        sub: T('Arrêts en cours : ', 'Outages in progress: ') + nf(nucNow) + T(' GW nucléaire (', ' GW nuclear (') + units + T(' réacteurs), ', ' reactors), ') + nf(oNow) + T(' GW toutes filières', ' GW all sources'),
+        chart: ch2(nuc.slice(-30), null, 1), src: T('PowerKlock (RTE, EDF) · arrêts ENTSO-E (REMIT) · 30 jours', 'PowerKlock (RTE, EDF) · ENTSO-E outages (REMIT) · 30 days') },
+      { ico: 'co2', title: T('Intensité carbone', 'Carbon intensity'), route: 'system/carbon', lab: T('France · ', 'France · ') + dm(ci && ci.countries && ci.countries.day), big: nf(cf && cf.day, 0), u: 'g/kWh',
+        c: chgA(cf ? cf.day - cf.m30 : null, 'g', 0), vs: T('vs moyenne 30 j', 'vs 30-day average'), sub: cde ? T('Allemagne ', 'Germany ') + nf(cde.day, 0) + ' g/kWh' : '',
+        chart: ch2(co2y.slice(-10), null, 0, yfmt), src: T('RTE éCO2mix · facteurs GIEC · par an depuis ', 'RTE éCO2mix · IPCC factors · yearly since ') + (co2y.slice(-10)[0] || [''])[0].slice(0, 4) },
       { ico: 'bilan', title: T('Bilan électrique', 'Power review'), route: 'system/bilan', lab: T('Consommation ', 'Demand ') + (now ? bil.current.year + T(' à date', ' to date') : ''), big: nf(now && now.load), u: 'TWh',
         c: chgP(pct(now && now.load, pr && pr.load)), vs: T('vs ', 'vs ') + (bil && bil.current ? bil.current.year - 1 : '') + T(' à date', ' to date'),
         sub: T('Production ', 'Generation ') + nf(now && now.production) + T(' TWh, bas carbone ', ' TWh, low-carbon ') + nf(now && now.low_carbon_pct) + ' %', chart: ch2(bm, null, 1, mfmt), src: T('RTE éCO2mix · consommation par mois, 12 mois', 'RTE éCO2mix · demand per month, 12 months') },
     ];
-    return { date: d0, cards, s4: [2, 1, 1, 1, 1, 1, 1, 2, 2], s2: [2, 1, 1, 1, 1, 1, 1, 1, 1],
-      meth: [T('Production et mix : Energy-Charts (Fraunhofer ISE), moyenne de la veille. Nucléaire disponible : PowerKlock d’après RTE et EDF. Indisponibilités : dernière révision de chaque arrêt déclaré (ENTSO-E), puissance indisponible à midi.', 'Generation and mix: Energy-Charts (Fraunhofer ISE), the day before’s average. Nuclear available: PowerKlock from RTE and EDF. Outages: latest revision of each declared outage (ENTSO-E), power unavailable at noon.'),
-        T('Écart entre zones : moyenne du jour la plus haute moins la plus basse (ENTSO-E). Intensité carbone, consommation, échanges et bilan : RTE éCO2mix ; régions : RTE régional (ODRÉ) × day-ahead ENTSO-E.', 'Gap between zones: highest minus lowest daily average (ENTSO-E). Carbon intensity, demand, exchanges and review: RTE éCO2mix; regions: RTE regional (ODRÉ) × ENTSO-E day-ahead.')] };
+    return { date: d0, cards,
+      meth: [T('Production et mix : Energy-Charts (Fraunhofer ISE), moyenne de la veille. Consommation : RTE, dernier quart d’heure publié face au même quart d’heure la veille. Échanges et bilan : RTE éCO2mix, année à date face à la même période l’an passé.', 'Generation and mix: Energy-Charts (Fraunhofer ISE), the day before’s average. Demand: RTE, the last quarter-hour published against the same quarter-hour the day before. Exchanges and review: RTE éCO2mix, year to date against the same period last year.'),
+        T('Nucléaire : puissance disponible du parc (PowerKlock d’après RTE et EDF) ; arrêts en cours : dernière révision de chaque arrêt déclaré (ENTSO-E, REMIT), puissance indisponible à midi. Intensité carbone : RTE éCO2mix et facteurs GIEC. La carte d’Europe et les régions restent dans le menu.', 'Nuclear: available fleet capacity (PowerKlock from RTE and EDF); outages in progress: latest revision of each declared outage (ENTSO-E, REMIT), power unavailable at noon. Carbon intensity: RTE éCO2mix and IPCC factors. The Europe map and the regions stay in the menu.')] };
   }
 
   // ═══ the cards ═══
   const goto = r => { if (window.pkGo) pkGo(r); else location.hash = '#' + r; };
   // nine rows per card, always all nine, so that the subgrid lines up every card of a row
-  const cardHTML = (c, s4, s2) => '<div class="pkb-ovc s4-' + (s4 || 1) + ' s2-' + (s2 || 1) + '" data-route="' + c.route + '" role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '">' +
+  const cardHTML = c => '<div class="pkb-ovc" data-route="' + c.route + '" role="button" tabindex="0" title="' + T('Ouvrir la page', 'Open the page') + '">' +
     '<div class="hd">' + svg(c.ico) + '<span>' + esc(c.title) + '</span></div><div class="lab">' + c.lab + '</div><div class="big">' + c.big + (c.u ? '<u>' + c.u + '</u>' : '') + '</div>' +
     '<div class="ch">' + (c.c ? '<span class="pkb-ovc-c">' + c.c + '</span>' + (c.vs ? '<span class="pkb-ovc-vs">' + c.vs + '</span>' : '') : '<span class="pkb-ovc-vs">–</span>') + '</div>' +
     '<div class="sub">' + (c.sub || '') + '</div><div class="ex">' + (c.extra || '') + '</div><div class="cv">' + (c.chart || '') + '</div><div class="src">' + c.src + '</div>' +
@@ -349,7 +331,7 @@
     const moved = M.moved || movedOf(M);
     box.innerHTML = (moved ? '<div class="pkb-ov3-moved"><span class="k">' + T('Ce qui a bougé', 'What moved') + ' · ' + dm(M.date) + '</span><p>' + moved + '</p></div>' : '') +
       '<div class="pr-home-section-label">' + T('Les pages de la rubrique', 'Pages in this section') + '</div>' +
-      '<div class="pkb-ovc-g">' + M.cards.map((c, i) => cardHTML(c, M.s4[i], M.s2[i])).join('') + '</div>' +
+      '<div class="pkb-ovc-g n' + M.cards.length + '">' + M.cards.map(cardHTML).join('') + '</div>' +
       '<details class="pkb-ov3-meth"><summary>' + T('Méthode et sources', 'Method and sources') + '</summary><ul>' + M.meth.map(x => '<li>' + x + '</li>').join('') + '</ul></details>';
     if (window.PKTone) setTimeout(() => PKTone.run(), 50);
   }
