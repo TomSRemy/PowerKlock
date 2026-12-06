@@ -50,12 +50,16 @@
     });
   }
 
-  let timer = null;
+  // 150 ms after the last change, never more than a second late: a page that rewrites text several times a second
+  // kept pushing the colouring back, and its cards stayed grey (audit, 5 Dec. 2026)
+  let timer = null, since = 0;
+  const later = () => { clearTimeout(timer); const now = Date.now(); if (!since) since = now;
+    timer = setTimeout(() => { since = 0; run(); }, now - since > 1000 ? 0 : 150); };
   const run = () => { document.querySelectorAll('.kpi-card').forEach(card); const pg = document.querySelector('.page.active') || document.body; arrows(pg); };
   new MutationObserver(muts => {
     const el = m => m.target.nodeType === 3 ? m.target.parentElement : m.target;
     if (muts.every(m => { const e = el(m); return e && e.closest && e.closest('#pk-search, .ticker, .topbar, #pkd-toast'); })) return;
-    clearTimeout(timer); timer = setTimeout(run, 150);
+    later();
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   window.addEventListener('load', () => setTimeout(run, 500));
   window.PKTone = { direction, run };

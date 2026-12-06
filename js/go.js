@@ -279,15 +279,17 @@ function renderGOKPIs() {
   const asOfTxt = GO_REAL.asOf ? fmtGoDate(GO_REAL.asOf) : '';
   const d = real.d;
   const fmt = v => (v == null ? '–' : v.toFixed(2) + ' €');
+  const prev = real.weekly.length > 1 ? real.weekly[real.weekly.length - 2] : null;
+  const vsPrev = k => prev && last[k] != null && prev[k] != null ? `<span>${(last[k] - prev[k] >= 0 ? '+' : '') + (last[k] - prev[k]).toFixed(2)} € vs ${fmtGoDate(prev.t)} · </span>${sub}` : sub;
   strip.innerHTML = [
-    {l:'Last Bid', v:fmt(last.bid), sub, cls:'up'},
-    {l:'Last Ask', v:fmt(last.ask), sub, cls:'down'},
-    {l:'Mid Price',   v:fmt(last.mid), sub, cls:''},
-    {l:'Delta WoW',   v:(d==null?'–':(d>=0?'+':'')+d.toFixed(2)+' €'), sub: asOfTxt ? ('as-of '+asOfTxt) : 'vs prev. week', cls:(d==null?'':(d>=0?'up':'down'))},
+    {l:'Last Bid', v:fmt(last.bid), sub: vsPrev('bid')},
+    {l:'Last Ask', v:fmt(last.ask), sub: vsPrev('ask')},
+    {l:'Mid Price',   v:fmt(last.mid), sub: vsPrev('mid')},
+    {l:'Delta WoW',   v:(d==null?'–':(d>=0?'+':'')+d.toFixed(2)+' €'), sub: d == null ? 'vs prev. week' : `<span>${(d>=0?'+':'')+d.toFixed(2)} € vs prev. week</span>` + (asOfTxt ? ' · as-of ' + asOfTxt : '')},
   ].map(k => `<div class="kpi-card">
     <div class="kpi-label">${k.l}</div>
-    <div class="kpi-value ${k.cls}">${k.v}</div>
-    <div class="kpi-chg" style="color:var(--text3)">${k.sub}</div>
+    <div class="kpi-value">${k.v}</div>
+    <div class="kpi-chg">${k.sub}</div>
   </div>`).join('');
 }
 

@@ -51,8 +51,8 @@ async function _cbFrance(day) {
   const top = stats[0];
   const GW = v => v == null ? '–' : (v / 1000).toFixed(2);
   document.getElementById('cb-kpis').innerHTML =
-    _fuelKpi('Net position', GW(Math.abs(avgNet)), 'GW', avgNet < 0 ? 'net exporter · day average' : 'net importer · day average', avgNet < 0 ? 'up' : 'down') +
-    _fuelKpi('Latest', GW(Math.abs(net[lastI])), 'GW', `${net[lastI] < 0 ? 'export' : 'import'} at ${lbls[lastI]}`) +
+    _fuelKpi('Net position', GW(Math.abs(avgNet)), 'GW', avgNet < 0 ? 'net exporter · day average' : 'net importer · day average') +
+    _fuelKpi('Latest', GW(Math.abs(net[lastI])), 'GW', `<span>${_fuelSigned((net[lastI] - avgNet) / 1000)} GW net import vs day average · </span>${net[lastI] < 0 ? 'export' : 'import'} at ${lbls[lastI]}`) +
     _fuelKpi('Exported', exportGWh.toFixed(1), 'GWh', `gross, ${valid.length}/96 slots`) +
     _fuelKpi('Imported', importGWh.toFixed(1), 'GWh', 'gross, all borders') +
     _fuelKpi('Main outlet', top.avg < 0 ? top.b.label : '–', '', top.avg < 0 ? `${GW(-top.avg)} GW average export` : 'no net export border') +
@@ -284,7 +284,7 @@ async function _cbOther(country) {
   const stats = nbs.map(n => { const v = f[n].filter(x => x != null), avg = _renMean(v); return { n, avg, maxExp: Math.min(0, ...v), maxImp: Math.max(0, ...v), hExp: v.filter(x => x < 0).length, gwh: v.reduce((a, x) => a + x, 0) / 1000 }; }).sort((a, b) => a.avg - b.avg);
   const GW = v => v == null ? '–' : (v / 1000).toFixed(2), top = stats[0];
   document.getElementById('cb-kpis').innerHTML =
-    _fuelKpi('Net position', GW(Math.abs(avgNet)), 'GW', avgNet < 0 ? 'net exporter · day average' : 'net importer · day average', avgNet < 0 ? 'up' : 'down') +
+    _fuelKpi('Net position', GW(Math.abs(avgNet)), 'GW', avgNet < 0 ? 'net exporter · day average' : 'net importer · day average') +
     _fuelKpi('Exported', expGWh.toFixed(1), 'GWh', `gross, ${valid.length}/24 hours`) +
     _fuelKpi('Imported', impGWh.toFixed(1), 'GWh', 'gross, all borders') +
     _fuelKpi('Main outlet', top && top.avg < 0 ? (CB_NB_NAME[top.n] || top.n) : '–', '', top && top.avg < 0 ? `${GW(-top.avg)} GW average export` : 'no net export border') +
@@ -450,17 +450,24 @@ async function loadLoad() {
   const lyPairs = L ? A.map((v, i) => (v != null && L[i] != null) ? [v, L[i]] : null).filter(Boolean) : [];
   const yoy = lyPairs.length ? (lyPairs.reduce((s, [a]) => s + a, 0) / lyPairs.reduce((s, [, l]) => s + l, 0) - 1) * 100 : null;
 
+  // each card compares with the same weekday a year earlier (RTE, same file): kpi-tone colours the change (rise red, fall green)
+  const iL = argmax(L), pct = (a, b) => (a != null && b) ? (a / b - 1) * 100 : null;
+  const sg = v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`;
+  const vsLy = v => v == null ? '' : `<span>${sg(v)} % vs ${fmtDay(lyISO)} · </span>`;   // the change first: kpi-tone reads the first number
+  // the average so far compares with last year's same slots (not its whole day)
+  const lyAvg = (() => { const v = L ? L.filter((x, i) => x != null && A[i] != null) : []; return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; })();
   setKPI('load-kpi-peak-actual', `${A[iA].toFixed(1)}<span class="kpi-unit">GW</span>`);
-  setKPI('load-kpi-peak-actual-sub', `<span style="color:var(--tx3)">at ${labels[iA]} · ${valid(A).length}/${n} slots published</span>`);
+  setKPI('load-kpi-peak-actual-sub', `${vsLy(iL >= 0 ? pct(A[iA], L[iL]) : null)}<span>at ${labels[iA]}</span>`);
   setKPI('load-kpi-peak-fc', iF >= 0 ? `${F[iF].toFixed(1)}<span class="kpi-unit">GW</span>` : '–');
-  setKPI('load-kpi-peak-fc-sub', iF >= 0 ? `<span style="color:var(--tx3)">at ${labels[iF]}</span>` : '<span style="color:var(--tx3)">forecast not available</span>');
+  setKPI('load-kpi-peak-fc-sub', iF >= 0 ? `${vsLy(iL >= 0 ? pct(F[iF], L[iL]) : null)}<span>at ${labels[iF]}</span>` : '<span style="color:var(--tx3)">forecast not available</span>');
   setKPI('load-kpi-avg', `${avgA.toFixed(1)}<span class="kpi-unit">GW</span>`);
-  setKPI('load-kpi-avg-sub', PK.fr() ? (valid(A).length < n ? 'moyenne à date' : 'moyenne du jour') : (valid(A).length < n ? 'average so far' : 'daily average'));
+  setKPI('load-kpi-avg-sub', vsLy(pct(avgA, lyAvg)) + '<span>' + (PK.fr() ? (valid(A).length < n ? 'moyenne à date' : 'moyenne du jour') : (valid(A).length < n ? 'average so far' : 'daily average')) + '</span>');
   setKPI('load-chart-src', src.split(' · ')[0]);
-  setKPI('load-kpi-dev', bias == null ? '–' : `<span class="${bias >= 0 ? 'up' : 'down'}">${bias >= 0 ? '+' : ''}${bias.toFixed(1)}<span class="kpi-unit">%</span></span>`);
-  setKPI('load-kpi-dev-sub', bias == null ? '' : PK.fr() ? `${bias >= 0 ? 'au-dessus de' : 'sous'} la prévision · MAPE ${mape.toFixed(1)}%` : `${bias >= 0 ? 'above' : 'below'} forecast · MAPE ${mape.toFixed(1)}%`);
-  setKPI('load-kpi-yoy', yoy == null ? '–' : `<span class="${yoy >= 0 ? 'up' : 'down'}">${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}<span class="kpi-unit">%</span></span>`);
-  setKPI('load-kpi-yoy-sub', yoy == null ? (PK.fr() ? `pas de données pour le ${fmtDay(lyISO)}` : `no data for ${fmtDay(lyISO)}`) : (PK.fr() ? `vs ${fmtDay(lyISO)} (même jour de la semaine)` : `vs ${fmtDay(lyISO)} (same weekday)`));
+  // the figure stays white (kpi-tone); the change line carries the sign and the colour
+  setKPI('load-kpi-dev', bias == null ? '–' : `${bias >= 0 ? '+' : ''}${bias.toFixed(1)}<span class="kpi-unit">%</span>`);
+  setKPI('load-kpi-dev-sub', bias == null ? '' : `${sg(bias)} % ${PK.fr() ? 'vs prévision' : 'vs forecast'} · MAPE ${mape.toFixed(1)}%`);
+  setKPI('load-kpi-yoy', yoy == null ? '–' : `${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}<span class="kpi-unit">%</span>`);
+  setKPI('load-kpi-yoy-sub', yoy == null ? (PK.fr() ? `pas de données pour le ${fmtDay(lyISO)}` : `no data for ${fmtDay(lyISO)}`) : (PK.fr() ? `${sg(yoy)} % vs ${fmtDay(lyISO)} (même jour de la semaine)` : `${sg(yoy)} % vs ${fmtDay(lyISO)} (same weekday)`));
 
   // Hourly table (mean of the hour's slots), Paris time
   const hourAvg = (a, h) => { if (!a) return null; const v = a.slice(h * per, (h + 1) * per).filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
@@ -473,7 +480,7 @@ async function loadLoad() {
         <td style="font-family:'JetBrains Mono',monospace">${String(h).padStart(2, '0')}:00</td>
         <td style="font-family:'JetBrains Mono',monospace">${act != null ? Math.round(act * 1000).toLocaleString('en-GB') : '–'}</td>
         <td style="font-family:'JetBrains Mono',monospace;color:var(--tx3)">${fc != null ? Math.round(fc * 1000).toLocaleString('en-GB') : '–'}</td>
-        <td style="font-family:'JetBrains Mono',monospace;color:${dev2 == null ? 'var(--tx3)' : dev2 >= 0 ? 'var(--up)' : 'var(--down)'}">${dev2 != null ? (dev2 >= 0 ? '+' : '') + dev2.toFixed(1) + '%' : '–'}</td>
+        <td style="font-family:'JetBrains Mono',monospace;color:${dev2 == null ? 'var(--tx3)' : dev2 > 0 ? 'var(--down)' : 'var(--up)'}">${dev2 != null ? (dev2 >= 0 ? '+' : '') + dev2.toFixed(1) + '%' : '–'}</td>
       </tr>`;
     }).join('');
   }

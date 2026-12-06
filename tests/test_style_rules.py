@@ -82,6 +82,31 @@ for need in ['## 6 bis', 'Rouge = hausse, vert = baisse, gris = stable', '## 9. 
     if need not in guide:
         errors.append(f'STYLEGUIDE.md: « {need} » is missing')
 
+# 7. Every stylesheet closes its braces: one missing « } » after a @media block swallowed every rule below it
+# (a KPI unit drawn at 4.8 px on Day-ahead, audit 5 Dec. 2026)
+for css in sorted((ROOT / 'css').glob('*.css')):
+    body = re.sub(r'/\*.*?\*/', '', read(css.relative_to(ROOT)), flags=re.S)
+    body = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', '""', body)
+    depth = 0
+    for ch in body:
+        depth += ch == '{'
+        depth -= ch == '}'
+        if depth < 0:
+            break
+    if depth != 0:
+        errors.append(f'{css.name}: unbalanced braces ({depth:+d}), a block is not closed')
+
+# 8. A KPI card never writes its colour by hand: js/kpi-tone.js colours it from its comparison (rise red, fall
+# green, grey only when steady). A literal class="kpi-card … kpi-flat/up/down" froze 43 rows in grey (audit, 5 Dec. 2026)
+for js in sorted(list((ROOT / 'js').glob('*.js')) + list((ROOT / 'js').glob('*/*.js'))):
+    if js.name == 'kpi-tone.js':
+        continue
+    for n, line in enumerate(read(js.relative_to(ROOT)).splitlines(), 1):
+        if line.lstrip().startswith('//'):
+            continue
+        if re.search(r'class="kpi-card\b[^"]*\bkpi-(?:flat|up|down)\b', line):
+            errors.append(f'{js.relative_to(ROOT)}:{n}: a KPI card with its tone written by hand (let js/kpi-tone.js colour it)')
+
 # 6. The newsletter's dark band and price tiles keep their colours in the mail clients that recolour a mail in dark
 # mode (the owner, 4 Dec. 2026) and their layout in a client that drops the <style> (Gmail for other addresses)
 sys.path.insert(0, str(ROOT / 'scripts'))

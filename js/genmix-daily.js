@@ -330,12 +330,15 @@ function _gmdczRenderKpis() {
     return s + (t || 0) * 1000;   // MW, shown in GW below
   }, 0);
 
+  // each zone card against the panel average (same snapshot), the change first: kpi-tone colours it (above red, below green)
+  const sg = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+  const co2s = ranksCo2.map(r => r.value), euAvgCo2 = co2s.length ? co2s.reduce((a, b) => a + b, 0) / co2s.length : null;
   host.innerHTML = `
-    <div class="kpi-card kpi-flat"><div class="kpi-label">Zones loaded</div><div class="kpi-value">${zones.length}<span class="kpi-unit">zones</span></div><div class="kpi-meta">cross-zone today</div></div>
-    <div class="kpi-card kpi-up"><div class="kpi-label">Top REN today</div><div class="kpi-value">${topRen.zone}</div><div class="kpi-meta">${topRen.value.toFixed(0)}% · ${_GMD_ZONE_NAMES[topRen.zone] || topRen.zone}</div></div>
-    <div class="kpi-card kpi-flat"><div class="kpi-label">Cleanest grid</div><div class="kpi-value">${cleanCo2.zone}</div><div class="kpi-meta">${cleanCo2.value.toFixed(0)} g/kWh · lowest today</div></div>
-    <div class="kpi-card kpi-flat"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value" style="color:${(frVsEu != null && frVsEu >= 0) ? '#14D3A9' : '#ED6965'}">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">FR ${frRen != null ? frRen.toFixed(0) : '--'}% vs panel ${euAvgRen.toFixed(0)}%</div></div>
-    <div class="kpi-card kpi-flat"><div class="kpi-label">Panel generation</div><div class="kpi-value">${(totalEU / 1000).toFixed(1)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">${zones.length} zones · avg</div></div>`;
+    <div class="kpi-card"><div class="kpi-label">Zones loaded</div><div class="kpi-value">${zones.length}<span class="kpi-unit">zones</span></div><div class="kpi-meta">cross-zone today</div></div>
+    <div class="kpi-card"><div class="kpi-label">Top REN today</div><div class="kpi-value">${topRen.zone}</div><div class="kpi-meta">${ranks.length ? '<span>' + sg(topRen.value - euAvgRen, 1) + ' pts vs panel avg · </span>' : ''}${topRen.value.toFixed(0)}% · ${_GMD_ZONE_NAMES[topRen.zone] || topRen.zone}</div></div>
+    <div class="kpi-card"><div class="kpi-label">Cleanest grid</div><div class="kpi-value">${cleanCo2.zone}</div><div class="kpi-meta">${euAvgCo2 != null ? '<span>' + sg(cleanCo2.value - euAvgCo2, 0) + ' g vs panel avg · </span>' : ''}${cleanCo2.value.toFixed(0)} g/kWh</div></div>
+    <div class="kpi-card"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">${frVsEu != null ? sg(frVsEu, 1) + ' pts vs panel avg · ' : ''}FR ${frRen != null ? frRen.toFixed(0) : '--'}% vs ${euAvgRen.toFixed(0)}%</div></div>
+    <div class="kpi-card"><div class="kpi-label">Panel generation</div><div class="kpi-value">${(totalEU / 1000).toFixed(1)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">${zones.length} zones · avg</div></div>`;
 }
 
 // ─────────────────────────────────────────────────────────────────

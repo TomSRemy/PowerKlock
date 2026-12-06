@@ -674,13 +674,13 @@ async function _mrnWeeks(k, el) {
       weeks.push({ from: days[ix[0]], dT: tm != null && tn != null ? tm - tn : null, wind: pct(avg('wind', 'mean'), avg('wind', 'normal')), sun: pct(avg('solar', 'mean'), avg('solar', 'normal')) });
     }
   }
-  // colder or calmer than normal = firmer prices (red); milder or windier = softer (green)
-  const cell = (v, eps, unit, d, inv) => v == null ? '–' : Math.abs(v) < eps ? `<b>≈ ${_mT('normal', 'normal')}</b>` : `<b class="${(inv ? v > 0 : v < 0) ? 'mrn-up' : 'mrn-dn'}">${_mS(v, d)} ${unit}</b>`;
+  // the site's rule (kpi-tone): above normal in red, below in green, whatever its effect on prices
+  const cell = (v, eps, unit, d) => v == null ? '–' : Math.abs(v) < eps ? `<b>≈ ${_mT('normal', 'normal')}</b>` : `<b class="${v > 0 ? 'mrn-up' : 'mrn-dn'}">${_mS(v, d)} ${unit}</b>`;
   if (weeks.length) {
     const wn = iso => { const t = new Date(iso + 'T12:00:00Z'), j = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); };
     const AW = k.idx && k.idx.ahead ? k.idx.ahead.weeks : [];   // the PowerKlock index, week by week (same weeks: from tomorrow, 7 days)
     // one table: the weeks in columns, each measure once on the left; a row opens its chart (forecast against normal)
-    const wl = w => _mT('Sem. ', 'Wk ') + wn(w.from) + ' · ' + new Date(w.from + 'T12:00:00Z').toLocaleDateString(_mrnFr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const wl = w => _mT('Sem. ', 'Wk ') + wn(w.from) + '<br>' + new Date(w.from + 'T12:00:00Z').toLocaleDateString(_mrnFr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
     const row = (id, label, f) => `<tr class="mrn-wrow" data-tile="${id}" tabindex="0" title="${_mT('Ouvrir le graphique', 'Open the chart')}"><th>${label} <span class="mrn-wgo">⤢</span></th>${weeks.map((w, wi) => `<td>${f(w, wi)}</td>`).join('')}</tr>`;
     MRN.wx = F;
     html += `<table class="mrn-wtab"><thead><tr><th>${_mT('vs normale hist.', 'vs hist. normal')}</th>${weeks.map(w => `<th>${wl(w)}</th>`).join('')}</tr></thead><tbody>` +

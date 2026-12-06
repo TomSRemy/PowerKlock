@@ -488,12 +488,18 @@ async function renderSpark() {
   const fr = by('FR'), de = by('DE_LU');
   const pos = data.filter(r => r.cssB != null && r.cssB > 0).length;
   const sw = PKC.switchPrice(refs.ttf, refs.coal, refs.eurusd);
+  // each spread against the delivery day before: its prices (archive) with that day's TTF, EUA and API2
+  const prevISO = _prevDateISO(dateISO), rP = PKC.refsFor(prevISO);
+  let dP = null; try { dP = typeof fetchHistoricalDaily === 'function' ? await fetchHistoricalDaily(prevISO) : null; } catch (e) { dP = null; }
+  const avgP = c => dP && dP.zones && dP.zones[c] && dP.zones[c].avg != null ? dP.zones[c].avg : null;
+  const vsD1 = (v, p) => v == null || p == null ? '' : `<span>${_fuelSigned(v - p)} € vs ${_fuelDate(prevISO)} · </span>`;
+  const gasP = rP.ttf != null && rP.eua != null ? PKC.gasCost(rP.ttf) + rP.eua * PKC.FUEL.gasCO2 : null;
   document.getElementById('spark-kpis').innerHTML =
-    _fuelKpi('FR CSS base', _fuelSigned(fr && fr.cssB), '€/MWh', 'peak ' + _fuelSigned(fr && fr.cssP), fr && fr.cssB != null ? (fr.cssB >= 0 ? 'up' : 'down') : null) +
-    _fuelKpi('DE CSS base', _fuelSigned(de && de.cssB), '€/MWh', 'peak ' + _fuelSigned(de && de.cssP), de && de.cssB != null ? (de.cssB >= 0 ? 'up' : 'down') : null) +
-    _fuelKpi('DE CDS base', _fuelSigned(de && de.cdsB), '€/MWh', 'coal 36% · API2 ' + PKC.contractLabel('coal'), de && de.cdsB != null ? (de.cdsB >= 0 ? 'up' : 'down') : null) +
+    _fuelKpi('FR CSS base', _fuelSigned(fr && fr.cssB), '€/MWh', vsD1(fr && fr.cssB, PKC.cleanSpark(avgP('FR'), rP.ttf, rP.eua)) + 'peak ' + _fuelSigned(fr && fr.cssP)) +
+    _fuelKpi('DE CSS base', _fuelSigned(de && de.cssB), '€/MWh', vsD1(de && de.cssB, PKC.cleanSpark(avgP('DE_LU'), rP.ttf, rP.eua)) + 'peak ' + _fuelSigned(de && de.cssP)) +
+    _fuelKpi('DE CDS base', _fuelSigned(de && de.cdsB), '€/MWh', vsD1(de && de.cdsB, PKC.cleanDark(avgP('DE_LU'), rP.coal, rP.eurusd, rP.eua)) + 'coal 36% · API2 ' + PKC.contractLabel('coal')) +
     _fuelKpi('Zones CSS > 0', pos + '<span class="kpi-unit">/' + data.length + '</span>', '', 'baseload, this delivery day') +
-    _fuelKpi('Gas + CO₂ cost', _fuelFmt(gasC != null && co2G != null ? gasC + co2G : null), '€/MWh', `TTF ${_fuelFmt(refs.ttf)} · EUA ${_fuelFmt(refs.eua)}`) +
+    _fuelKpi('Gas + CO₂ cost', _fuelFmt(gasC != null && co2G != null ? gasC + co2G : null), '€/MWh', (gasC != null && co2G != null ? vsD1(gasC + co2G, gasP) : '') + `TTF ${_fuelFmt(refs.ttf)} · EUA ${_fuelFmt(refs.eua)}`) +
     _fuelKpi('Coal→gas switch', _fuelFmt(sw, 1), '€/t', refs.eua != null && sw != null ? (refs.eua > sw ? 'EUA above → gas in merit' : 'EUA below → coal in merit') : '');
 
   // Zone selector for the history section
