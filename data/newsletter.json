@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "updated": "2026-12-06T23:06:29+00:00",
+ "updated": "2026-12-07T06:01:00+00:00",
  "engine": "proxy",
  "monday": true,
  "weekly": false,
@@ -149,20 +149,6 @@
     "regulation",
     "official"
    ]
-  },
-  {
-   "title": "Zonages de raccordement dans le cadre de l’insertion des gaz renouvelables ou bas-carbone dans les réseaux de gaz",
-   "link": "https://www.cre.fr/documents/deliberations/zonages-de-raccordement-dans-le-cadre-de-linsertion-des-gaz-renouvelables-ou-bas-carbone-dans-les-reseaux-de-gaz-10.html",
-   "source": "CRE — Délibérations",
-   "date": "2026-12-02T13:06:26+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "build",
-    "gas",
-    "renewables"
-   ]
   }
  ],
  "pubs": [
@@ -190,17 +176,6 @@
    ]
   },
   {
-   "title": "Actualisation des Futurs énergétiques 2050 : de nouvelles perspectives pour le système électrique français",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPWHI0Y19CMnhRcHcxWkRkeUdkNFNhUGp6c1NDLTJDRDJ1b3JlZ1FrX3YxNmZFekpiZWVFNlVJOWNIOElSenhEc2JTVV9qcTBCYkJSa3JjVmNFTVFTQlBOT1V2b0JWUS10RmoxSDZQekFlWWpUZTMzbi1sY0JmUWxsUDlTWVM2eDZPdFE?oc=5",
-   "source": "RTE France",
-   "date": "2026-12-04T12:00:00+00:00",
-   "tags": [
-    "fr",
-    "power",
-    "watch"
-   ]
-  },
-  {
    "title": "EEX Customer Information - EEX Final Settlement Prices for Financial Power Futures November 2026",
    "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15774&cHash=f28213d21c3f738dacd4b89c711c7e32",
    "source": "EEX",
@@ -216,6 +191,21 @@
    "date": "2026-12-04T12:00:00+00:00",
    "tags": [
     "markets"
+   ]
+  },
+  {
+   "title": "Les énergies renouvelables en France : des « observatoires de la biodiversité »",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZDVPOFRIa05sZ29aVUZfbUR5cU5RQ25wZUswSm53S0FmamdoM0t0eHhaR19XRkJ4QWttSnY1WWJ6N2ZSY1otRmdQRVh5cWNSaVNaaHlkT01uWGlnSk5zbXJZVlI5bG03QWx0SlpZNWZCRUhKcVQ5bmNScGNzeEZwOU5VQzdJRWNBaFJ0aFBlQmUwZzNDb2RMVXgzOHpvQWV1UTZWa2VGajhCZjQ1NG5DMGllWC1OMG1kM2VQM0ZwZ2wtQ1pQ?oc=5",
+   "source": "Actu-Environnement",
+   "date": "2026-12-04T11:20:30+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "power",
+    "assoc",
+    "watch",
+    "report",
+    "renewables"
    ]
   }
  ],
@@ -313,15 +303,13 @@
    "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
    "source": "Watts Else",
    "date": "2026-12-05T07:33:54+00:00",
-   "n": 2,
+   "n": 1,
    "tags": [
     "fr",
     "power",
     "regulation",
     "deal",
-    "renewables",
-    "watch",
-    "follow"
+    "renewables"
    ]
   },
   {
@@ -370,6 +358,19 @@
    ]
   },
   {
+   "title": "INFO OUEST-FRANCE. Chauffage au gaz : 1 000 € de plus sur un an en 2027, en raison de la nouvelle hausse du prix repère en janvier",
+   "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQeDdLeGRIUW13UjI5WU5VbHpsVTB4NWZ3Y3UyeXgxcEhaVUFKLU03bWlFZzJ5a0xCMXctalVFcXhfRDl6TWNSX0NBWUQ1bHVyZWg5UjlpVUplb082MERsVmVJLXl5X2ZsOVE1a01sNUlldmdzOGtubklYSEdPbmRPaDlsWDh3cVRKWk1NOWV3ajNkRHJUenVoZHhRRnZMX2ZmXzB3ejR3RDg0TXZnWTZWUXVrQmpjaVhIelNfS3JVRFR3VnRYNkM1RGx5SDlxLUFYNkdJbVk4UWpIMXYtaU1LWFYxa3hORlRtdXlpNDJrZXp6cms3WTRoSVFlOHR4T3dOYXA3ald2TTROME51YXZ6bXBmZ1ppTVc1WTg4NUpUTWstbnIzUWRId0lnQV9HajR4dHRaT09CNnBqNklqWXRrZXJybEVIRUU?oc=5",
+   "source": "Ouest-France",
+   "date": "2026-12-07T05:31:03+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "watch",
+    "gas"
+   ]
+  },
+  {
    "title": "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
    "link": "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
    "source": "pv magazine",
@@ -379,19 +380,6 @@
     "power",
     "support",
     "renewables"
-   ]
-  },
-  {
-   "title": "France, EC near agreement on new nuclear support, sources say",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
-   "source": "montelnews",
-   "date": "2026-12-04T07:06:00+00:00",
-   "n": 1,
-   "tags": [
-    "markets",
-    "power",
-    "gas",
-    "watch"
    ]
   }
  ],
@@ -417,8 +405,8 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10",
-   "headline_en": "The Senate refuses to cancel S06 and S10 purchase contracts",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
      "id": "ncasdeprixnegatifsprojet",
@@ -433,6 +421,7 @@
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
       "Gossement Avocats",
       "Cabinet Gossement AVOCATS"
@@ -440,8 +429,132 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a rejeté la résiliation des contrats d'achat S06 et S10. Les sénatrices et sénateurs ont également écarté la révision à la baisse des tarifs de certains contrats S21.",
-     "what_en": "The Senate rejected the cancellation of S06 and S10 purchase contracts. The senators also rejected the downward revision of tariffs for certain S21 contracts.",
+     "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
+     "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vdu012ckpxudqxzlz1tgcoc5",
+     "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+     "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Ouest-France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
+     "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kd2s0ddmxvssw55q3jkmaoc5",
+     "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
+     "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ndohzjsm1wshjqzzrqmleoc5",
+     "title": "Les stocks de gaz de l’UE baissent à un rythme sans précédent depuis 10 ans",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business AM"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
+     "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ywxfrsxdomudkythjby1hoc5",
+     "title": "France, EC near agreement on new nuclear support, sources say",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "Taipei Times",
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE84YTZBTk5KQ3FWNDExd2w1QzN5NEw1WnVGX1BrWlNuUWFkMmhrSE5wSS1QNllmclpHak04aEZjT3JwQ2dDclVzaTBSM1ZZbnhqVEIxa0lXcnNEMXphM3Y4ZlpYa0MyU2dDVGFFX1AxeHJTYnlFeWFtc3J3?oc=5"
+      },
+      {
+       "source": "POWER Magazine",
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnhBaEhyUDFIVVlpYmJHNUllOWRzR2xZamNuVllScXQ4QWdtb0pGNXgxUk8wNWxNcDFNWHlFUzA1d0s5eVhzYU01SVVzZ2F5SGZ1d2hvS2ROazZZSFY0X05qeE5yeGNSUWlPWTNlZjVUU3RrZ190OUpNOWFOd3BLR3NpMmpRNThwcWpoWGhQNmVTamhOZ1JzSUU3bzVpTTBiUnJLcFItdUk4dE5QbWRNbWs4aWJKSGlHUWRINUx4VlBYQnhTQ1ZBSjVVYWc?oc=5"
+      },
+      {
+       "source": "Jewish Insider",
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPckVWdElCZk1wYlZ5d1g3RzZRNUpuNDM4cWdZMHd5Zm40azlMcUYxZjgydGFISW1KOFVYWklNWHk4emgtcllsMUhhdFlKeUZ5NXgxTGc4d3RRS3VfTVQ4eVVma2twVUEwOVlQR1dBTXViVFpaLU8xRElUVDJEYVdjNUg5WVgtc2NySHl5U005S3dPMG1GNk9vamRzVEdoTERITUpGcG5NMHZRT0NyTXhoSk00dEZXNWJGWG9IenZfYWx1ZTA5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+     "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oidepermispropositionded",
+     "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
+     "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+     "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables.",
      "for_you": null,
      "for_you_en": null
     },
@@ -456,123 +569,101 @@
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un projet d'arrêté met fin au complément de rémunération H16 pour la petite hydroélectricité. La séance du CSE aura lieu le 17 décembre.",
-     "what_en": "A draft decree ends the H16 compensation for small hydroelectricity. The CSE meeting will take place on December 17.",
+     "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+     "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "releurscomptesalacredici",
-     "title": "Photovoltaïque : quels producteurs doivent transmettre leurs comptes à la CRE d’ici le 11 janvier ?",
-     "link": "https://wattselse.com/veille/article/4810/photovoltaique-quels-producteurs-doivent-transmettre-leurs-comptes-a-la-cre-dici",
+     "id": "rbgermanpowerpricespikes",
+     "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+     "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
      "tags": [
-      "fr",
       "power",
-      "regulation",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "Watts Else",
-      "L'Energeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE lance une collecte de données économiques auprès de producteurs solaires. Les producteurs concernés doivent transmettre leurs comptes d'ici le 11 janvier.",
-     "what_en": "The CRE launches an economic data collection from solar producers. The concerned producers must transmit their accounts by January 11.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom578650",
-     "title": "FSC opens consultation on draft forest carbon credit rules",
-     "link": "https://carbon-pulse.com/578650/",
-     "tags": [
-      "carbon",
-      "regulation"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le FSC ouvre une consultation sur les règles de crédits carbone forestiers.",
-     "what_en": "The FSC opens a consultation on forest carbon credit rules.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2k2djfpa0hoowflnnfzawoc5",
-     "title": "Éolien en mer : la France lance un appel d'offres géant pour démultiplier ses capacités",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOekIwcUlhZDVZY0NDNkxOU1RUdzB4NDczTWVnWUlURDhRcU8tSkswRG5zTVk3anltTHJlNXhPYnBJak9SeXBzWGVHTjVhZzFISEh1bWt5V3pNblp3T2RIU1oyYm5hOHgwOGc5VUROYjlYcGY5VXQ3WUUxMXhJNWlKNlNBQnlwNFpsd0U4ZUtlS3FsU003ekV0NS1OTElVbi1ENUNPWE1oQ1VtaUdHSTZpZ2k2djFPa0hOOWFlNnFZaw?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
+      "markets",
       "renewables"
      ],
-     "sources": [
-      "L'Info Durable"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'appel d'offres vise à augmenter la production d'énergie éolienne en mer.",
-     "what_en": "The call for tenders aims to increase offshore wind energy production.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "fcontractsfor37gwofsolar",
-     "title": "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
-     "link": "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
-     "tags": [
-      "power",
-      "support",
-      "renewables",
-      "fr"
-     ],
+     "section": "markets",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gouvernement français prévoit de résilier les contrats de tarif d'achat pour 3,7 GW de solaire. Cette mesure pourrait affecter 225 000 installations photovoltaïques.",
-     "what_en": "The French government plans to terminate the purchase contracts for 3.7 GW of solar power. This measure could affect 225,000 photovoltaic installations.",
+     "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
+     "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "omg1km2vqm0zwz2wtq1pqoc5",
-     "title": "Les énergies renouvelables en France : des « observatoires de la biodiversité »",
-     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZDVPOFRIa05sZ29aVUZfbUR5cU5RQ25wZUswSm53S0FmamdoM0t0eHhaR19XRkJ4QWttSnY1WWJ6N2ZSY1otRmdQRVh5cWNSaVNaaHlkT01uWGlnSk5zbXJZVlI5bG03QWx0SlpZNWZCRUhKcVQ5bmNScGNzeEZwOU5VQzdJRWNBaFJ0aFBlQmUwZzNDb2RMVXgzOHpvQWV1UTZWa2VGajhCZjQ1NG5DMGllWC1OMG1kM2VQM0ZwZ2wtQ1pQ?oc=5",
+     "id": "nverterstationgoesonline",
+     "title": "French-Irish interconnector reaches milestone as converter station goes online",
+     "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
      "tags": [
-      "fr",
-      "regulation",
       "power",
-      "assoc",
-      "watch",
-      "report",
-      "renewables"
+      "fr"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Actu-Environnement"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
+     "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "lesdansunseulfinancement",
+     "title": "Solaire : pourquoi Amarenco réunit 147 centrales dans un seul financement",
+     "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
+     "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ctclutykvirmvsuvdmawcoc5",
+     "title": "Germans Face Biggest Increase in Energy Bills Since 2022",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Bloomberg.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+     "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract.",
      "for_you": null,
      "for_you_en": null
     }
@@ -600,8 +691,8 @@
     "markets",
     "post"
    ],
-   "headline": "Sénat refuse résiliation contrats S06 et S10",
-   "headline_en": "Senate refuses cancellation of S06 and S10 contracts",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
      "id": "ncasdeprixnegatifsprojet",
@@ -616,6 +707,7 @@
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
       "Gossement Avocats",
       "Cabinet Gossement AVOCATS"
@@ -623,51 +715,241 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a rejeté la résiliation des contrats d'achat d'électricité photovoltaïque S06 et S10. Les sénateurs ont également écarté la révision à la baisse des tarifs de certains contrats S21.",
-     "what_en": "The Senate rejected the cancellation of S06 and S10 photovoltaic power purchase contracts. The senators also rejected the downward revision of tariffs for certain S21 contracts.",
+     "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
+     "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "redffaitdesenvieux440647",
-     "title": "Eolien en mer : la révision des tarifs souhaitée par EDF fait des envieux",
-     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-la-revision-des-tarifs-souhaitee-par-edf-fait-des-envieux-440647/",
+     "id": "vdu012ckpxudqxzlz1tgcoc5",
+     "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+     "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Ouest-France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
+     "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kd2s0ddmxvssw55q3jkmaoc5",
+     "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
+     "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ndohzjsm1wshjqzzrqmleoc5",
+     "title": "Les stocks de gaz de l’UE baissent à un rythme sans précédent depuis 10 ans",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business AM"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
+     "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ywxfrsxdomudkythjby1hoc5",
+     "title": "France, EC near agreement on new nuclear support, sources say",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "Taipei Times",
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE84YTZBTk5KQ3FWNDExd2w1QzN5NEw1WnVGX1BrWlNuUWFkMmhrSE5wSS1QNllmclpHak04aEZjT3JwQ2dDclVzaTBSM1ZZbnhqVEIxa0lXcnNEMXphM3Y4ZlpYa0MyU2dDVGFFX1AxeHJTYnlFeWFtc3J3?oc=5"
+      },
+      {
+       "source": "POWER Magazine",
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnhBaEhyUDFIVVlpYmJHNUllOWRzR2xZamNuVllScXQ4QWdtb0pGNXgxUk8wNWxNcDFNWHlFUzA1d0s5eVhzYU01SVVzZ2F5SGZ1d2hvS2ROazZZSFY0X05qeE5yeGNSUWlPWTNlZjVUU3RrZ190OUpNOWFOd3BLR3NpMmpRNThwcWpoWGhQNmVTamhOZ1JzSUU3bzVpTTBiUnJLcFItdUk4dE5QbWRNbWs4aWJKSGlHUWRINUx4VlBYQnhTQ1ZBSjVVYWc?oc=5"
+      },
+      {
+       "source": "Jewish Insider",
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPckVWdElCZk1wYlZ5d1g3RzZRNUpuNDM4cWdZMHd5Zm40azlMcUYxZjgydGFISW1KOFVYWklNWHk4emgtcllsMUhhdFlKeUZ5NXgxTGc4d3RRS3VfTVQ4eVVma2twVUEwOVlQR1dBTXViVFpaLU8xRElUVDJEYVdjNUg5WVgtc2NySHl5U005S3dPMG1GNk9vamRzVEdoTERITUpGcG5NMHZRT0NyTXhoSk00dEZXNWJGWG9IenZfYWx1ZTA5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+     "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oidepermispropositionded",
+     "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
+     "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+     "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "esauprogrammeducse440606",
+     "title": "Tarif d’achat hydro « H16 » et chaudières industrielles « hybrides » au programme du CSE",
+     "link": "https://www.greenunivers.com/2026/12/tarif-dachat-hydro-h16-et-chaudieres-industrielles-hybrides-au-programme-du-cse-440606/",
      "tags": [
       "fr",
       "power",
-      "regulation"
+      "support",
+      "regulation",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "EDF souhaite réviser les tarifs de l'éolien en mer. Un amendement a été déposé pour ouvrir la voie à la renégociation.",
-     "what_en": "EDF wants to revise offshore wind tariffs. An amendment has been filed to pave the way for renegotiation.",
+     "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+     "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "releurscomptesalacredici",
-     "title": "Photovoltaïque : quels producteurs doivent transmettre leurs comptes à la CRE d’ici le 11 janvier ?",
-     "link": "https://wattselse.com/veille/article/4810/photovoltaique-quels-producteurs-doivent-transmettre-leurs-comptes-a-la-cre-dici",
+     "id": "rbgermanpowerpricespikes",
+     "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+     "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
      "tags": [
-      "fr",
       "power",
-      "regulation",
-      "renewables",
-      "watch"
+      "markets",
+      "renewables"
      ],
+     "section": "markets",
      "sources": [
-      "Watts Else",
-      "L'Energeek"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE lance une collecte de données économiques auprès de producteurs solaires. Les producteurs doivent transmettre leurs comptes d'ici le 11 janvier.",
-     "what_en": "The CRE is launching an economic data collection from solar producers. Producers must submit their accounts by January 11.",
+     "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
+     "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nverterstationgoesonline",
+     "title": "French-Irish interconnector reaches milestone as converter station goes online",
+     "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
+     "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "lesdansunseulfinancement",
+     "title": "Solaire : pourquoi Amarenco réunit 147 centrales dans un seul financement",
+     "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
+     "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ctclutykvirmvsuvdmawcoc5",
+     "title": "Germans Face Biggest Increase in Energy Bills Since 2022",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Bloomberg.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+     "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract.",
      "for_you": null,
      "for_you_en": null
     }
@@ -695,8 +977,8 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10",
-   "headline_en": "The Senate refuses to terminate S06 and S10 purchase contracts",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
      "id": "ncasdeprixnegatifsprojet",
@@ -711,6 +993,7 @@
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
       "Gossement Avocats",
       "Cabinet Gossement AVOCATS"
@@ -718,8 +1001,132 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a rejeté la résiliation des contrats d'achat S06 et S10. Les sénateurs ont également écarté la révision à la baisse des tarifs de certains contrats S21.",
-     "what_en": "The Senate rejected the termination of S06 and S10 purchase contracts. The senators also discarded the downward revision of tariffs for certain S21 contracts.",
+     "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
+     "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vdu012ckpxudqxzlz1tgcoc5",
+     "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+     "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Ouest-France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
+     "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kd2s0ddmxvssw55q3jkmaoc5",
+     "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
+     "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ndohzjsm1wshjqzzrqmleoc5",
+     "title": "Les stocks de gaz de l’UE baissent à un rythme sans précédent depuis 10 ans",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business AM"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
+     "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ywxfrsxdomudkythjby1hoc5",
+     "title": "France, EC near agreement on new nuclear support, sources say",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "Taipei Times",
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE84YTZBTk5KQ3FWNDExd2w1QzN5NEw1WnVGX1BrWlNuUWFkMmhrSE5wSS1QNllmclpHak04aEZjT3JwQ2dDclVzaTBSM1ZZbnhqVEIxa0lXcnNEMXphM3Y4ZlpYa0MyU2dDVGFFX1AxeHJTYnlFeWFtc3J3?oc=5"
+      },
+      {
+       "source": "POWER Magazine",
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnhBaEhyUDFIVVlpYmJHNUllOWRzR2xZamNuVllScXQ4QWdtb0pGNXgxUk8wNWxNcDFNWHlFUzA1d0s5eVhzYU01SVVzZ2F5SGZ1d2hvS2ROazZZSFY0X05qeE5yeGNSUWlPWTNlZjVUU3RrZ190OUpNOWFOd3BLR3NpMmpRNThwcWpoWGhQNmVTamhOZ1JzSUU3bzVpTTBiUnJLcFItdUk4dE5QbWRNbWs4aWJKSGlHUWRINUx4VlBYQnhTQ1ZBSjVVYWc?oc=5"
+      },
+      {
+       "source": "Jewish Insider",
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPckVWdElCZk1wYlZ5d1g3RzZRNUpuNDM4cWdZMHd5Zm40azlMcUYxZjgydGFISW1KOFVYWklNWHk4emgtcllsMUhhdFlKeUZ5NXgxTGc4d3RRS3VfTVQ4eVVma2twVUEwOVlQR1dBTXViVFpaLU8xRElUVDJEYVdjNUg5WVgtc2NySHl5U005S3dPMG1GNk9vamRzVEdoTERITUpGcG5NMHZRT0NyTXhoSk00dEZXNWJGWG9IenZfYWx1ZTA5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+     "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oidepermispropositionded",
+     "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
+     "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+     "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables.",
      "for_you": null,
      "for_you_en": null
     },
@@ -734,144 +1141,101 @@
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Conseil supérieur de l'énergie examine un projet d'arrêté mettant fin au complément de rémunération H16 pour la petite hydroélectricité.",
-     "what_en": "The Higher Council of Energy is examining a draft decree ending the H16 remuneration supplement for small hydroelectricity.",
+     "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+     "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "releurscomptesalacredici",
-     "title": "Photovoltaïque : quels producteurs doivent transmettre leurs comptes à la CRE d’ici le 11 janvier ?",
-     "link": "https://wattselse.com/veille/article/4810/photovoltaique-quels-producteurs-doivent-transmettre-leurs-comptes-a-la-cre-dici",
+     "id": "rbgermanpowerpricespikes",
+     "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+     "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
      "tags": [
-      "fr",
       "power",
-      "regulation",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "Watts Else",
-      "L'Energeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE lance une collecte de données économiques auprès de producteurs solaires. Les producteurs doivent transmettre leurs comptes d'ici le 11 janvier 2027.",
-     "what_en": "The CRE is launching an economic data collection from solar producers. Producers must submit their accounts by January 11, 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2k2djfpa0hoowflnnfzawoc5",
-     "title": "Éolien en mer : la France lance un appel d'offres géant pour démultiplier ses capacités",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOekIwcUlhZDVZY0NDNkxOU1RUdzB4NDczTWVnWUlURDhRcU8tSkswRG5zTVk3anltTHJlNXhPYnBJak9SeXBzWGVHTjVhZzFISEh1bWt5V3pNblp3T2RIU1oyYm5hOHgwOGc5VUROYjlYcGY5VXQ3WUUxMXhJNWlKNlNBQnlwNFpsd0U4ZUtlS3FsU003ekV0NS1OTElVbi1ENUNPWE1oQ1VtaUdHSTZpZ2k2djFPa0hOOWFlNnFZaw?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
+      "markets",
       "renewables"
      ],
-     "sources": [
-      "L'Info Durable"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'appel d'offres vise à augmenter la production d'énergie éolienne en mer.",
-     "what_en": "The call for tenders aims to increase offshore wind energy production.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "fcontractsfor37gwofsolar",
-     "title": "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
-     "link": "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
-     "tags": [
-      "power",
-      "support",
-      "renewables",
-      "fr"
-     ],
+     "section": "markets",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gouvernement français prévoit de résilier des contrats d'achat d'électricité solaire. Ces contrats concernent 225 000 installations photovoltaïques.",
-     "what_en": "The French government plans to terminate solar power purchase contracts. These contracts affect 225,000 photovoltaic installations.",
+     "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
+     "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "omg1km2vqm0zwz2wtq1pqoc5",
-     "title": "Les énergies renouvelables en France : des « observatoires de la biodiversité »",
-     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZDVPOFRIa05sZ29aVUZfbUR5cU5RQ25wZUswSm53S0FmamdoM0t0eHhaR19XRkJ4QWttSnY1WWJ6N2ZSY1otRmdQRVh5cWNSaVNaaHlkT01uWGlnSk5zbXJZVlI5bG03QWx0SlpZNWZCRUhKcVQ5bmNScGNzeEZwOU5VQzdJRWNBaFJ0aFBlQmUwZzNDb2RMVXgzOHpvQWV1UTZWa2VGajhCZjQ1NG5DMGllWC1OMG1kM2VQM0ZwZ2wtQ1pQ?oc=5",
+     "id": "nverterstationgoesonline",
+     "title": "French-Irish interconnector reaches milestone as converter station goes online",
+     "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
+     "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "lesdansunseulfinancement",
+     "title": "Solaire : pourquoi Amarenco réunit 147 centrales dans un seul financement",
+     "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
      "tags": [
       "fr",
+      "power",
       "regulation",
-      "power",
-      "assoc",
-      "watch",
-      "report",
+      "deal",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "Actu-Environnement"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
+     "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "elableselectrifierusages",
-     "title": "Sur LCI, François Hollande défend le nucléaire, les renouvelables et l’électrification des usages",
-     "link": "https://lenergeek.com/2026/12/04/francois-hollande-lci-nucleaire-renouvelables-electrifier-usages/",
+     "id": "ctclutykvirmvsuvdmawcoc5",
+     "title": "Germans Face Biggest Increase in Energy Bills Since 2022",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "renewables"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "François Hollande défend le nucléaire et les renouvelables. Il souhaite électrifier davantage les usages.",
-     "what_en": "François Hollande defends nuclear and renewable energy. He wants to electrify more uses.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ectricite68182403234html",
-     "title": "La Suède confrontée à une nouvelle envolée des prix de l’électricité",
-     "link": "https://www.lemonde.fr/economie/article/2026/12/04/la-suede-confrontee-a-une-nouvelle-envolee-des-prix-de-l-electricite_6818240_3234.html",
-     "tags": [
-      "fr",
       "markets",
-      "power"
+      "power",
+      "gas",
+      "watch"
      ],
+     "section": "supply",
      "sources": [
-      "Le Monde · Énergies"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Suède connaît une nouvelle hausse des prix de l'électricité. Les factures atteignent de nouveaux records.",
-     "what_en": "Sweden is experiencing a new surge in electricity prices. Bills are reaching new records.",
+     "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+     "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract.",
      "for_you": null,
      "for_you_en": null
     }
@@ -899,8 +1263,8 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10",
-   "headline_en": "The Senate refuses to terminate S06 and S10 purchase contracts",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
      "id": "ncasdeprixnegatifsprojet",
@@ -915,6 +1279,7 @@
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
       "Gossement Avocats",
       "Cabinet Gossement AVOCATS"
@@ -922,30 +1287,132 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a examiné, le dimanche 6 décembre 2026, l’article 82 du projet de loi de finances pour 2027. Les sénatrices et sénateurs ont rejeté, à l’unanimité, la résiliation des contrats d’achat d’électricité photovoltaïque dits « S06 » et «…",
-     "what_en": null,
+     "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
+     "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "sprettymuchdeadingermany",
-     "title": "‘Standalone PV is pretty much dead in Germany’",
-     "link": "https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/",
+     "id": "vdu012ckpxudqxzlz1tgcoc5",
+     "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+     "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
      "tags": [
-      "power",
-      "deal",
-      "regulation",
       "markets",
-      "renewables"
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "pv magazine"
+      "Ouest-France"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les experts prévoient la fin de l'énergie solaire en Allemagne",
-     "what_en": "Experts predict the end of solar energy in Germany",
+     "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
+     "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kd2s0ddmxvssw55q3jkmaoc5",
+     "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
+     "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ndohzjsm1wshjqzzrqmleoc5",
+     "title": "Les stocks de gaz de l’UE baissent à un rythme sans précédent depuis 10 ans",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business AM"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
+     "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ywxfrsxdomudkythjby1hoc5",
+     "title": "France, EC near agreement on new nuclear support, sources say",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "Taipei Times",
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE84YTZBTk5KQ3FWNDExd2w1QzN5NEw1WnVGX1BrWlNuUWFkMmhrSE5wSS1QNllmclpHak04aEZjT3JwQ2dDclVzaTBSM1ZZbnhqVEIxa0lXcnNEMXphM3Y4ZlpYa0MyU2dDVGFFX1AxeHJTYnlFeWFtc3J3?oc=5"
+      },
+      {
+       "source": "POWER Magazine",
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnhBaEhyUDFIVVlpYmJHNUllOWRzR2xZamNuVllScXQ4QWdtb0pGNXgxUk8wNWxNcDFNWHlFUzA1d0s5eVhzYU01SVVzZ2F5SGZ1d2hvS2ROazZZSFY0X05qeE5yeGNSUWlPWTNlZjVUU3RrZ190OUpNOWFOd3BLR3NpMmpRNThwcWpoWGhQNmVTamhOZ1JzSUU3bzVpTTBiUnJLcFItdUk4dE5QbWRNbWs4aWJKSGlHUWRINUx4VlBYQnhTQ1ZBSjVVYWc?oc=5"
+      },
+      {
+       "source": "Jewish Insider",
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPckVWdElCZk1wYlZ5d1g3RzZRNUpuNDM4cWdZMHd5Zm40azlMcUYxZjgydGFISW1KOFVYWklNWHk4emgtcllsMUhhdFlKeUZ5NXgxTGc4d3RRS3VfTVQ4eVVma2twVUEwOVlQR1dBTXViVFpaLU8xRElUVDJEYVdjNUg5WVgtc2NySHl5U005S3dPMG1GNk9vamRzVEdoTERITUpGcG5NMHZRT0NyTXhoSk00dEZXNWJGWG9IenZfYWx1ZTA5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+     "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oidepermispropositionded",
+     "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
+     "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+     "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables.",
      "for_you": null,
      "for_you_en": null
     },
@@ -960,38 +1427,58 @@
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Cinq textes figurent pour le moment au programme de la séance du Conseil supérieur de l’énergie (CSE) le 17 décembre. Un projet d’arrêté met fin au complément de rémunération dit H16 pour la petite hydroélectricité institué en 2016.…",
-     "what_en": null,
+     "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+     "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "9sn1ngdji0r0jgswpsaveoc5",
-     "title": "Le stockage par batterie n’est pas un marché, c’en sont quatre",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR1NXd2V4cm9VYjR6ZmpGZ3B4aWxQX1l5SlMzTmhHaXZsd3FKZHZmaFBHRTItaWxxdWxqanMydnJFOFprX1R5OGRMUkJsM1JLazhhNTFDbjM0Zi1oLU40OUNTNWtSbzVuVjZ0NFRhaWdYNGZxVXo0TnhaOFFEUGhCQmpiVmVmUzZPRWlPUVIxNm9sN1NGdjI0R0JGSWpsaVE?oc=5",
+     "id": "rbgermanpowerpricespikes",
+     "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+     "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
      "tags": [
-      "fr",
       "power",
-      "renewables",
-      "watch"
+      "markets",
+      "renewables"
      ],
+     "section": "markets",
      "sources": [
-      "pv magazine France"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le stockage par batterie présente différentes facettes",
-     "what_en": "Battery storage has multiple aspects",
+     "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
+     "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "nverterstationgoesonline",
+     "title": "French-Irish interconnector reaches milestone as converter station goes online",
+     "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
+     "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
      "id": "lesdansunseulfinancement",
@@ -1002,82 +1489,41 @@
       "power",
       "regulation",
       "deal",
-      "renewables",
-      "watch",
-      "follow"
-     ],
-     "sources": [
-      "Watts Else",
-      "Dosya Haber"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Amarenco sécurise 72 millions d'euros pour 147 centrales solaires",
-     "what_en": "Amarenco secures 72 million euros for 147 solar plants",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sus340millionacquisition",
-     "title": "US ROUNDUP: Enphase & FranklinWh VPPs, EVO’s domestic content ‘midsize’ BESS and Ormat’s US$340 million acquisition",
-     "link": "https://www.energy-storage.news/us-roundup-enphase-franklinwh-vpps-evos-domestic-content-midsize-bess-and-ormats-us340-million-acquisition/",
-     "tags": [
-      "power",
-      "deal"
-     ],
-     "sources": [
-      "Energy-Storage.news"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Ormat acquiert une entreprise pour 340 millions de dollars",
-     "what_en": "Ormat acquires a company for $340 million",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "chesfusionenergystrategy",
-     "title": "EU launches fusion energy strategy",
-     "link": "https://www.world-nuclear-news.org/articles/eu-launches-fusion-energy-strategy",
-     "tags": [
-      "power",
-      "deal",
-      "regulation"
-     ],
-     "sources": [
-      "World Nuclear News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'UE lance une stratégie pour l'énergie de fusion",
-     "what_en": "The EU launches a fusion energy strategy",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2k2djfpa0hoowflnnfzawoc5",
-     "title": "Éolien en mer : la France lance un appel d'offres géant pour démultiplier ses capacités",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOekIwcUlhZDVZY0NDNkxOU1RUdzB4NDczTWVnWUlURDhRcU8tSkswRG5zTVk3anltTHJlNXhPYnBJak9SeXBzWGVHTjVhZzFISEh1bWt5V3pNblp3T2RIU1oyYm5hOHgwOGc5VUROYjlYcGY5VXQ3WUUxMXhJNWlKNlNBQnlwNFpsd0U4ZUtlS3FsU003ekV0NS1OTElVbi1ENUNPWE1oQ1VtaUdHSTZpZ2k2djFPa0hOOWFlNnFZaw?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "watch",
       "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "L'Info Durable"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'appel d'offres vise à augmenter la production d'énergie éolienne en mer.",
-     "what_en": "The call for tenders aims to increase offshore wind energy production.",
+     "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
+     "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "ctclutykvirmvsuvdmawcoc5",
+     "title": "Germans Face Biggest Increase in Energy Bills Since 2022",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Bloomberg.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+     "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1103,8 +1549,8 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10",
-   "headline_en": "The Senate refuses the cancellation of S06 and S10 purchase contracts",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
      "id": "ncasdeprixnegatifsprojet",
@@ -1119,6 +1565,7 @@
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
       "Gossement Avocats",
       "Cabinet Gossement AVOCATS"
@@ -1126,113 +1573,132 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a examiné, le dimanche 6 décembre 2026, l’article 82 du projet de loi de finances pour 2027. Les sénatrices et sénateurs ont rejeté, à l’unanimité, la résiliation des contrats d’achat d’électricité photovoltaïque dits « S06 » et «…",
-     "what_en": null,
+     "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
+     "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ewsthescarcitydecaycurve",
-     "title": "The scarcity decay curve",
-     "link": "https://www.energyflux.news/the-scarcity-decay-curve/",
+     "id": "vdu012ckpxudqxzlz1tgcoc5",
+     "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+     "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
      "tags": [
-      "gas",
-      "markets"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "Energy Flux"
+      "Ouest-France"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'Europe endure une pénurie de gaz.",
-     "what_en": "Europe is enduring gas scarcity.",
+     "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
+     "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rgetiques2050derteentren",
-     "title": "Réaction du Shift aux nouveaux scénarios “Futurs Énergétiques 2050” de RTE : entre nucléaire et renouvelables, la France ne doit pas choisir",
-     "link": "https://wattselse.com/veille/article/4801/reaction-du-shift-aux-nouveaux-scenarios-futurs-energetiques-2050-de-rte-entre-n",
+     "id": "kd2s0ddmxvssw55q3jkmaoc5",
+     "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
+     "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ndohzjsm1wshjqzzrqmleoc5",
+     "title": "Les stocks de gaz de l’UE baissent à un rythme sans précédent depuis 10 ans",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business AM"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
+     "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ywxfrsxdomudkythjby1hoc5",
+     "title": "France, EC near agreement on new nuclear support, sources say",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "Taipei Times",
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE84YTZBTk5KQ3FWNDExd2w1QzN5NEw1WnVGX1BrWlNuUWFkMmhrSE5wSS1QNllmclpHak04aEZjT3JwQ2dDclVzaTBSM1ZZbnhqVEIxa0lXcnNEMXphM3Y4ZlpYa0MyU2dDVGFFX1AxeHJTYnlFeWFtc3J3?oc=5"
+      },
+      {
+       "source": "POWER Magazine",
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnhBaEhyUDFIVVlpYmJHNUllOWRzR2xZamNuVllScXQ4QWdtb0pGNXgxUk8wNWxNcDFNWHlFUzA1d0s5eVhzYU01SVVzZ2F5SGZ1d2hvS2ROazZZSFY0X05qeE5yeGNSUWlPWTNlZjVUU3RrZ190OUpNOWFOd3BLR3NpMmpRNThwcWpoWGhQNmVTamhOZ1JzSUU3bzVpTTBiUnJLcFItdUk4dE5QbWRNbWs4aWJKSGlHUWRINUx4VlBYQnhTQ1ZBSjVVYWc?oc=5"
+      },
+      {
+       "source": "Jewish Insider",
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPckVWdElCZk1wYlZ5d1g3RzZRNUpuNDM4cWdZMHd5Zm40azlMcUYxZjgydGFISW1KOFVYWklNWHk4emgtcllsMUhhdFlKeUZ5NXgxTGc4d3RRS3VfTVQ4eVVma2twVUEwOVlQR1dBTXViVFpaLU8xRElUVDJEYVdjNUg5WVgtc2NySHl5U005S3dPMG1GNk9vamRzVEdoTERITUpGcG5NMHZRT0NyTXhoSk00dEZXNWJGWG9IenZfYWx1ZTA5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+     "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oidepermispropositionded",
+     "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
+     "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
      "tags": [
       "fr",
-      "power",
       "regulation",
+      "power",
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Watts Else",
-      "The Shift Project"
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le débat ne porte pas seulement sur la part du nucléaire ou des renouvelables, mais sur la robustesse d’un système électrique à horizon 2050 face aux aléas de déploiement; la maîtrise de la consommation change le niveau de risque. Source :…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom578631",
-     "title": "CFTC: Producers reduce CCA, RGA net shorts",
-     "link": "https://carbon-pulse.com/578631/",
-     "tags": [
-      "carbon",
-      "regulation",
-      "markets",
-      "report"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les producteurs réduisent leurs positions nettes courtes.",
-     "what_en": "Producers reduce their net short positions.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sprettymuchdeadingermany",
-     "title": "‘Standalone PV is pretty much dead in Germany’",
-     "link": "https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/",
-     "tags": [
-      "power",
-      "deal",
-      "regulation",
-      "markets",
-      "renewables"
-     ],
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'industrie solaire en Allemagne est en déclin.",
-     "what_en": "The solar industry in Germany is in decline.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ectricite68182403234html",
-     "title": "La Suède confrontée à une nouvelle envolée des prix de l’électricité",
-     "link": "https://www.lemonde.fr/economie/article/2026/12/04/la-suede-confrontee-a-une-nouvelle-envolee-des-prix-de-l-electricite_6818240_3234.html",
-     "tags": [
-      "fr",
-      "markets",
-      "power"
-     ],
-     "sources": [
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dans le sud du royaume, les factures atteignent de nouveaux records, alors que le pays peine à résoudre une faille qui crée des goulots d’étranglement dans la distribution entre ses régions et qu’il doit faire face à une baisse de la…",
-     "what_en": null,
+     "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+     "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1247,37 +1713,103 @@
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Cinq textes figurent pour le moment au programme de la séance du Conseil supérieur de l’énergie (CSE) le 17 décembre. Un projet d’arrêté met fin au complément de rémunération dit H16 pour la petite hydroélectricité institué en 2016.…",
-     "what_en": null,
+     "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+     "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nms2s2ctjlq3jowlzkawcoc5",
-     "title": "Publiscopie : Des solutions électriques à la hauteur des exigences du nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPNlZDRGlaZWsyZ1dSUUxIS3ZRUHRfS2NtSm0wNExrYTlYNUNhS0ViYWI0bkg0NEI0OEh6TzRKVnJoaV8tVE1KNUR4SHIteXFxVlZPd1FkZDNacWdkd2IyVEtrLVVrWVRLMG9PYVF4bVlzUWJyX1V0dVJCLXN1QzlSM0hjOG54bVNVZGY0V21yZzg5NERsb2JxMVI5T21rZ0oxT2RyRE10dmhpYnN5c3hTZElSbHBlRENvTEswbFk0N0ZCQmNLY3pPT1gzOXlYOHloNm9kb3FzZm1TSWVLSmRuQzEtNTlGZTZaRkdTUUZMdzNmS2s2cTJlQ3JoWlZkaWc?oc=5",
+     "id": "rbgermanpowerpricespikes",
+     "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+     "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
      "tags": [
-      "fr",
       "power",
-      "watch"
+      "markets",
+      "renewables"
      ],
+     "section": "markets",
      "sources": [
-      "L'Usine Nouvelle"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'article présente des solutions électriques répondant aux normes du secteur nucléaire, ce qui compte pour la sécurité et la fiabilité des installations. Cela implique des équipements spécifiques pour répondre aux exigences de ce secteur.",
-     "what_en": "The article presents electrical solutions meeting nuclear industry standards, which matters for the safety and reliability of facilities. This implies specific equipment to meet the requirements of this sector.",
+     "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
+     "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "nverterstationgoesonline",
+     "title": "French-Irish interconnector reaches milestone as converter station goes online",
+     "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
+     "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "lesdansunseulfinancement",
+     "title": "Solaire : pourquoi Amarenco réunit 147 centrales dans un seul financement",
+     "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "deal",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
+     "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ctclutykvirmvsuvdmawcoc5",
+     "title": "Germans Face Biggest Increase in Energy Bills Since 2022",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Bloomberg.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+     "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1303,8 +1835,8 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10",
-   "headline_en": "The Senate refuses the cancellation of S06 and S10 purchase contracts",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
      "id": "ncasdeprixnegatifsprojet",
@@ -1319,6 +1851,7 @@
       "renewables",
       "watch"
      ],
+     "section": "regulation",
      "sources": [
       "Gossement Avocats",
       "Cabinet Gossement AVOCATS"
@@ -1326,8 +1859,132 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a examiné, le dimanche 6 décembre 2026, l’article 82 du projet de loi de finances pour 2027. Les sénatrices et sénateurs ont rejeté, à l’unanimité, la résiliation des contrats d’achat d’électricité photovoltaïque dits « S06 » et «…",
-     "what_en": null,
+     "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
+     "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vdu012ckpxudqxzlz1tgcoc5",
+     "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+     "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Ouest-France"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
+     "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "kd2s0ddmxvssw55q3jkmaoc5",
+     "title": "Hormuz Disruption To Delay Qatar’s North Field Expansion",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "gCaptain"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
+     "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ndohzjsm1wshjqzzrqmleoc5",
+     "title": "Les stocks de gaz de l’UE baissent à un rythme sans précédent depuis 10 ans",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business AM"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
+     "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ywxfrsxdomudkythjby1hoc5",
+     "title": "France, EC near agreement on new nuclear support, sources say",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "montelnews"
+     ],
+     "free": [
+      {
+       "source": "Taipei Times",
+       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE84YTZBTk5KQ3FWNDExd2w1QzN5NEw1WnVGX1BrWlNuUWFkMmhrSE5wSS1QNllmclpHak04aEZjT3JwQ2dDclVzaTBSM1ZZbnhqVEIxa0lXcnNEMXphM3Y4ZlpYa0MyU2dDVGFFX1AxeHJTYnlFeWFtc3J3?oc=5"
+      },
+      {
+       "source": "POWER Magazine",
+       "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnhBaEhyUDFIVVlpYmJHNUllOWRzR2xZamNuVllScXQ4QWdtb0pGNXgxUk8wNWxNcDFNWHlFUzA1d0s5eVhzYU01SVVzZ2F5SGZ1d2hvS2ROazZZSFY0X05qeE5yeGNSUWlPWTNlZjVUU3RrZ190OUpNOWFOd3BLR3NpMmpRNThwcWpoWGhQNmVTamhOZ1JzSUU3bzVpTTBiUnJLcFItdUk4dE5QbWRNbWs4aWJKSGlHUWRINUx4VlBYQnhTQ1ZBSjVVYWc?oc=5"
+      },
+      {
+       "source": "Jewish Insider",
+       "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPckVWdElCZk1wYlZ5d1g3RzZRNUpuNDM4cWdZMHd5Zm40azlMcUYxZjgydGFISW1KOFVYWklNWHk4emgtcllsMUhhdFlKeUZ5NXgxTGc4d3RRS3VfTVQ4eVVma2twVUEwOVlQR1dBTXViVFpaLU8xRElUVDJEYVdjNUg5WVgtc2NySHl5U005S3dPMG1GNk9vamRzVEdoTERITUpGcG5NMHZRT0NyTXhoSk00dEZXNWJGWG9IenZfYWx1ZTA5?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
+     "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oidepermispropositionded",
+     "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
+     "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Cabinet Gossement AVOCATS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
+     "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1342,144 +1999,101 @@
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un projet d'arrêté met fin au complément de rémunération H16.",
-     "what_en": "A draft decree ends the H16 compensation supplement.",
+     "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
+     "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "releurscomptesalacredici",
-     "title": "Photovoltaïque : quels producteurs doivent transmettre leurs comptes à la CRE d’ici le 11 janvier ?",
-     "link": "https://wattselse.com/veille/article/4810/photovoltaique-quels-producteurs-doivent-transmettre-leurs-comptes-a-la-cre-dici",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "Watts Else",
-      "L'Energeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE lance une collecte de données économiques auprès de producteurs solaires.",
-     "what_en": "CRE launches an economic data collection from solar producers.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sprettymuchdeadingermany",
-     "title": "‘Standalone PV is pretty much dead in Germany’",
-     "link": "https://www.pv-magazine.com/2026/12/05/standalone-pv-is-pretty-much-dead-in-germany/",
+     "id": "rbgermanpowerpricespikes",
+     "title": "Fraunhofer ISE says 2 GW of batteries could curb German power price spikes",
+     "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
      "tags": [
       "power",
-      "deal",
-      "regulation",
       "markets",
       "renewables"
      ],
+     "section": "markets",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'industrie solaire européenne subit une transformation structurelle.",
-     "what_en": "The European solar industry is undergoing a structural transformation.",
+     "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
+     "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ectricite68182403234html",
-     "title": "La Suède confrontée à une nouvelle envolée des prix de l’électricité",
-     "link": "https://www.lemonde.fr/economie/article/2026/12/04/la-suede-confrontee-a-une-nouvelle-envolee-des-prix-de-l-electricite_6818240_3234.html",
+     "id": "nverterstationgoesonline",
+     "title": "French-Irish interconnector reaches milestone as converter station goes online",
+     "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
      "tags": [
-      "fr",
-      "markets",
-      "power"
+      "power",
+      "fr"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Le Monde · Énergies"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Dans le sud du royaume, les factures atteignent de nouveaux records, alors que le pays peine à résoudre une faille qui crée des goulots d’étranglement dans la distribution entre ses régions et qu’il doit faire face à une baisse de la…",
-     "what_en": null,
+     "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
+     "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "munramulfdxrjnfcwmvzroc5",
-     "title": "TotalEnergies pousse ses pions dans l'électricité verte et le gaz",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQY1hLdkRNNndwWVZrVEhHek5VVkpaMEViM2duS1Q0a1ZucjBQNVRnY1VTZ2xOeGsyNmlzYmEtLVNpY2hJUGoxanhpVnVfallwMWttUGRxWjZJRG1CTnBpVl8yUm41R0hTaUJPdlBhZkJKd29Rdk5MVUxmQThhTWxxa3JFektwbUpMWnJEaFNZNUJUampOQm11UnhVN2l1cEN2SU43cHJtVE5va2pNTnB3SXMwLVBIMWJ5M1VuSm1LV2VyTzdMUnRaMUlFdXRjNFcwMVZr?oc=5",
+     "id": "lesdansunseulfinancement",
+     "title": "Solaire : pourquoi Amarenco réunit 147 centrales dans un seul financement",
+     "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
      "tags": [
       "fr",
       "power",
-      "watch",
-      "gas"
-     ],
-     "sources": [
-      "Les Echos"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "TotalEnergies se développe dans les énergies renouvelables et le gaz.",
-     "what_en": "TotalEnergies expands into renewable energy and gas.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "kjam2tqu0rdn1npc3aznwoc5",
-     "title": "RWE lance à Weisweiler la construction d'une centrale à gaz compatible hydrogène",
-     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQS2JTbXVTTmIxdXBGZWJKZXMzdEUxSHF3QlZIQ3d2QVlwTEdXaFRLaWZua1JJRzlESGJYLUE5ZVNWR083QmpWWnRLX3M5M3lZT1BRR2h3eHdxa2VRV1V3TTJHLWc5cFZJbk90Vy1KOXlhV3hDeWp1bExwNVp5aUFEaGNoT2MzZ1hvenBwcHBwV1FRZTVfVkJaM2tqU0RDN1Npc3AzNw?oc=5",
-     "tags": [
-      "fr",
       "regulation",
-      "markets",
-      "watch",
-      "gas",
-      "power"
+      "deal",
+      "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "energynews.pro"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "RWE construit une centrale à gaz pouvant utiliser de l'hydrogène.",
-     "what_en": "RWE builds a gas-fired power plant compatible with hydrogen.",
+     "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
+     "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "nemoinschere201686202612",
-     "title": "Des pales en caoutchouc changeant de forme pourraient rendre l’énergie hydrolienne moins chère",
-     "link": "https://www.enerzine.com/des-pales-en-caoutchouc-changeant-de-forme-pourraient-rendre-lenergie-hydrolienne-moins-chere/201686-2026-12",
+     "id": "ctclutykvirmvsuvdmawcoc5",
+     "title": "Germans Face Biggest Increase in Energy Bills Since 2022",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
      "tags": [
-      "fr",
-      "power"
+      "markets",
+      "power",
+      "gas",
+      "watch"
      ],
+     "section": "supply",
      "sources": [
-      "Enerzine"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Équiper les hydroliennes de pales en caoutchouc flexibles pourrait permettre à ces machines de produire une électricité moins chère en les rendant plus simples et plus robustes, selon une étude. Des pales en caoutchouc qui changent de…",
-     "what_en": null,
+     "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
+     "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1508,8 +2122,19 @@
  },
  "week_ahead": [],
  "pinned": null,
- "brief": "Spot France à 317 €/MWh pour aujourd’hui (+29 % sur la veille). Sur le Cal 2027 (121 €/MWh), le gaz seul pèserait ≈ +2,4 € sur la semaine : la France monte plus que le gaz seul (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot monte sur la semaine (+15 %), en forte baisse depuis trois jours. Plus froid et moins de vent que la normale sur 1 semaine : plus de gaz brûlé, des prix en hausse. Nucléaire disponible 51,8 GW (+2,9 GW sur la semaine, −0,2 GW sur un an). 2,7 GW sous la prévision de l’exploitant (54,5 GW) : plus de gaz appelé, un soutien aux prix. Gaz TTF à 81 €/MWh (−4,4 % sur 7 jours), près du plus bas sur 60 jours. Stocks UE −11,2 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −0,2 € sur le coût d’une centrale gaz sur la semaine (EUA à 84,0 €/t).",
- "brief_en": "France spot at 317 €/MWh for today (+29 % on the day before). On Cal 2027 (121 €/MWh), gas alone would weigh ≈ +2.4 € on the week: France rises more than gas alone (nuclear, demand). 2028 and 2029 follow. Spot rises over the week (+15 %), sharply down over the last three days. Colder and calmer than normal in 1 week: more gas burnt, higher prices. Nuclear available 51.8 GW (+2.9 GW on the week, −0.2 GW on a year). 2.7 GW below the operator's forecast (54.5 GW): more gas called, a support for prices. TTF gas at 81 €/MWh (−4.4 % on 7 days), near its 60-day low. EU storage −11.2 pts on a year: less margin for winter, a support for prices. Carbon: −0.2 € on a gas plant's cost over the week (EUA at 84.0 €/t).",
- "brief_links": [],
- "brief_auto": true
+ "brief": "Le froid fait remonter le spot français à 317 €/MWh pour ce lundi (+29 %), avec un quart d'heure à 628 €/MWh à 9 h, le troisième plus cher de l'année. Les températures sont près de 3 °C sous les normales et le vent souffle à moins d'un cinquième de son niveau habituel. La France reste moins chère que l'Allemagne, à 353 €/MWh. Cette tension devrait être brève : le vent repasserait au-dessus de la normale de mercredi à vendredi, et les températures dépasseraient les normales de 2 à 3 °C les 10 et 11 décembre. Un nouveau rafraîchissement est prévu du 13 au 15, avec un vent proche de la normale. Le gaz a fini la semaine à 81 €/MWh, proche de son plus bas depuis deux mois, avant les attaques de pétroliers du week-end près d'Ormuz et de Fujairah. La séance de ce lundi dira si le marché intègre ce risque, qui passe par le GNL du Golfe et pèserait sur l'électricité les jours où les centrales au gaz fixent le prix. Côté régulation, le Sénat a rejeté dimanche, à l'unanimité, la résiliation des anciens contrats solaires S06-S10 prévue par le budget 2027.",
+ "brief_en": "The cold lifts the French spot to 317 €/MWh for this Monday (+29%), with one quarter-hour at 628 €/MWh at 9:00, the third dearest of the year. Temperatures are nearly 3°C below normal and wind blows at less than a fifth of its usual level. France stays cheaper than Germany, at 353 €/MWh. This tension should be short: wind would rise above normal from Wednesday to Friday, and temperatures would be 2 to 3°C above normal on 10 and 11 December. A new cool spell is expected from 13 to 15, with wind close to normal. Gas ended the week at 81 €/MWh, close to its lowest in two months, before the weekend's tanker attacks near Hormuz and Fujairah. Today's session will show whether the market prices in this risk, which runs through Gulf LNG and would weigh on power on the days gas plants set the price. On regulation, the Senate rejected on Sunday, unanimously, the termination of the old S06-S10 solar contracts planned in the 2027 budget.",
+ "brief_links": [
+  {
+   "title": "Guerre au Moyen-Orient : cinq pétroliers touchés près d’Ormuz, les Houthis menacent Riyad… Les dernières infos",
+   "source": "Ouest-France",
+   "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5"
+  },
+  {
+   "title": "Solaire : le Sénat a refusé, à l’unanimité, la résiliation des contrats d’achat S06 et S10 et a supprimé la révision des contrats S21 et la baisse des primes versées en cas de prix négatifs (projet de loi de finances…",
+   "source": "Gossement Avocats",
+   "link": "https://www.gossement-avocats.com/blog/solaire-le-senat-a-refuse-a-lunanimite-la-resiliation-des-contrats-dachat-s06-et-s10-et-a-supprime-la-revision-des-contrats-s21-et-la-baisse-des-primes-versees-en-cas-de-prix-negatifs-projet/"
+  }
+ ],
+ "brief_auto": "claude"
 }
