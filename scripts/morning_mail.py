@@ -569,19 +569,49 @@ def spot_weeks(today):
     return sum(a) / len(a), sum(b) / len(b), end
 
 
+def brunch_fig(v, unit):
+    """a PowerBrunch figure rounded for reading (the owner, 7 Dec. 2026: « pas trop de décimales »): prices of 100 or more
+    without decimals, below that one decimal; percentages one decimal; hours whole"""
+    if v is None:
+        return '–'
+    if unit == 'h':
+        return n(v, 0)
+    if unit == '%':
+        return n(v, 1)
+    return n(v, 0 if abs(v) >= 100 else 1)
+
+
+def brunch_tone(r):
+    """the colour of a week's change, as js/kpi-tone.js on the site: rise red, fall green, grey when steady (under 0.5 %,
+    or under 0.1 point for a level in %) or without a comparison; (text, pill background, ▲/▼ text)"""
+    pct, c = r.get('pct'), r.get('chg')
+    if pct is None and c is None:
+        return '#6B6B6B', '#EEEEEC', ''
+    steady = abs(pct) < 0.5 if pct is not None else abs(c) < 0.1
+    up = (c if c is not None else pct) > 0
+    t = (n(abs(pct), 1) + ' %') if pct is not None else (n(abs(c), 1) + ' pt')
+    if steady:
+        return '#6B6B6B', '#EEEEEC', '● stable'
+    return ('#B8322D', '#FBEDEC', '▲ +' + t) if up else ('#0B7A62', '#E5F3EE', '▼ −' + t)
+
+
 def brunch_v2(today, E, img, imgs):
     """PowerBrunch v2 (the owner's mockup, 27 Nov. 2026): the week's market analysis like the desks' notes, written by the
     morning task (newsletter_week.json › brunch), its charts from the catalogue, the week's figures computed by
-    scripts/news_letter.py › week_figures. Natural professional French; prices in €/MWh."""
+    scripts/news_letter.py › week_figures. Natural professional French; prices in €/MWh.
+    One sans-serif face for the text and the figures, the figures in tabular digits (the owner, 7 Dec. 2026: « harmonisation
+    des typos »: Georgia titles and monospace figures beside Inter); the serif is kept for the PowerBrunch wordmark only,
+    as 7 O'Klock's title"""
     B = E['brunch']
     f = 'font-family:Inter,Arial,Helvetica,sans-serif'
+    num_f = f + ';font-variant-numeric:tabular-nums'
     serif = "font-family:Georgia,'Times New Roman',serif"
-    mono = 'font-family:Menlo,Consolas,monospace'
     green = '#0B7A62'
     kick = lambda t: f'<p style="{f};font-size:11px;font-weight:700;letter-spacing:1px;color:#383838;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #D9D9D9;text-transform:uppercase">{esc(t)}</p>'  # noqa: E731
-    row = lambda inner, bg='#FFFFFF': f'<tr><td style="padding:20px 22px;border-bottom:1px solid #EBEBEB;background:{bg}">{inner}</td></tr>'  # noqa: E731
-    par = lambda t, size=15.5: f'<p style="{f};margin:0 0 10px;font-size:{size}px;line-height:1.62;color:#2A2A2A">{esc(t)}</p>'  # noqa: E731
-    h3 = lambda t: f'<p style="{serif};margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:700;color:#121212">{esc(t)}</p>' if t else ''  # noqa: E731
+    row = lambda inner, bg='#FFFFFF', pad='22px 22px', bd='border-bottom:1px solid #EBEBEB;': f'<tr><td style="padding:{pad};{bd}background:{bg}">{inner}</td></tr>'  # noqa: E731
+    par = lambda t: f'<p style="{f};margin:0 0 12px;font-size:15px;line-height:1.55;color:#2A2A2A">{esc(t)}</p>'  # noqa: E731
+    # section titles smaller than before (the owner, 7 Dec. 2026: « titre plus petit »), in the text's face
+    h3 = lambda t: f'<p style="{f};margin:0 0 10px;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-0.2px;color:#121212">{esc(t)}</p>' if t else ''  # noqa: E731
     FG = B.get('figures') or {}
     R = {r['key']: r for r in FG.get('rows') or []}
     try:
@@ -590,34 +620,38 @@ def brunch_v2(today, E, img, imgs):
         e1 = today - timedelta(days=today.weekday() + 1)
         s1 = e1 - timedelta(days=6)
     span = f'du {s1.day}{"" if s1.month == e1.month else " " + MONTHS[s1.month - 1]} au {e1.day} {MONTHS[e1.month - 1]}'
+    fig = brunch_fig
 
-    def num(v, d=2):
-        return n(v, d)
-
-    def chg(r, unit_pct=True):
-        if r.get('pct') is None and r.get('chg') is None:
-            return ''
-        up = (r.get('chg') or 0) > 0
-        col = '#B8322D' if up else green if (r.get('chg') or 0) < 0 else '#6B6B6B'
-        t = (('+' if up else '−') + n(abs(r['pct']), 1) + ' %') if r.get('pct') is not None else (('+' if up else '−') + n(abs(r['chg']), 1) + ' pt')
-        return f' <span style="color:{col}">{t}</span>'
+    def chg(r):
+        col, _, t = brunch_tone(r)
+        return f'<span style="color:{col};white-space:nowrap">{t.replace("▲ ", "").replace("▼ ", "").replace("● ", "")}</span>' if t else ''
     # the key figures under each section, computed (never the model's)
     KF = {'power': ['spot_fr', 'peak_fr', 'neg_fr', 'spot_de'], 'forwards_gas': ['cal1', 'cal2', 'ttf', 'agsi'], 'co2_oil': ['eua', 'brent']}
 
     def keyfigs(key):
-        """the section's key figures as small tiles, two per row (on every screen)"""
+        """the section's key figures as light cards, two per row, one under the other on a phone (the owner, 7 Dec. 2026:
+        the label, figure and change in three grey bands read as broken): as 7 O'Klock's cards, a bar on the left in the
+        colour of the change, the figure in bold with its unit beside it, the change in a pill with what it compares"""
         cells = []
         for k in KF.get(key) or []:
             r = R.get(k)
             if not r:
                 continue
-            v = (n(r['value'], 2).rstrip('0').rstrip(',') + ' h') if r['unit'] == 'h' else (n(r['value'], 1) + ' %') if r['unit'] == '%' else f'{num(r["value"])} {r["unit"]}'
-            cells.append(f'<td width="50%" style="padding:4px;vertical-align:top"><div style="background:#F6F8F7;border-radius:8px;padding:8px 10px;{f};font-size:11.5px;line-height:1.35;color:#6B6B6B">{esc(r["label"])}'
-                         f'<div style="{mono};font-size:15px;font-weight:700;color:#121212;margin-top:2px">{v}</div><div style="{mono};font-size:12px">{chg(r) or "&nbsp;"}</div></div></td>')
+            col, pbg, t = brunch_tone(r)
+            bar = col if t and t != '● stable' else '#BDBDBD'
+            vs = 'vs semaine préc.' if t else 'moyenne de la semaine' if r['unit'] != 'h' else 'sur la semaine'
+            pill_ = (f'<span style="background:{pbg};color:{col};font-weight:600;padding:2px 7px;border-radius:9px;white-space:nowrap"><!--[if mso]>&nbsp;<![endif]-->{t}<!--[if mso]>&nbsp;<![endif]--></span> ' if t else '')
+            cells.append(f'<td class="stk" width="50%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
+                         f'<td height="74" bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid {bar};border-radius:4px;padding:10px 12px;vertical-align:top">'
+                         f'<div style="{f};font-size:12px;line-height:16px;color:#6B6B6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["label"])}</div>'
+                         f'<div style="{num_f};font-size:20px;line-height:26px;font-weight:700;color:#121212;margin:3px 0 4px;white-space:nowrap">{fig(r["value"], r["unit"])}'
+                         f' <span style="{f};font-size:12px;font-weight:400;color:#6B6B6B">{esc(r["unit"])}</span></div>'
+                         f'<div style="{num_f};font-size:11.5px;line-height:18px">{pill_}<span style="color:#8A8A8A;white-space:nowrap">{vs}</span></div>'
+                         '</td></tr></table></td>')
         if not cells:
             return ''
-        trs = ''.join('<tr>' + ''.join(cells[i:i + 2]) + ('<td></td>' if len(cells[i:i + 2]) == 1 else '') + '</tr>' for i in range(0, len(cells), 2))
-        return f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed;margin:10px 0 0">{trs}</table>'
+        trs = ''.join('<tr>' + ''.join(cells[i:i + 2]) + ('<td class="stk" width="50%"></td>' if len(cells[i:i + 2]) == 1 else '') + '</tr>' for i in range(0, len(cells), 2))
+        return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:6px 0 0">{trs}</table>'
     # the market weather of the week, as in 7 O'Klock's header (the owner, 7 Dec. 2026: « météo perdue » in PowerBrunch)
     w = E.get('weather') or {}
     wx = (f'<td class="stk" style="text-align:right;vertical-align:bottom;white-space:nowrap;padding-top:8px">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
@@ -632,30 +666,35 @@ def brunch_v2(today, E, img, imgs):
         m = re.match(r'^\s*À retenir\s*[:.]\s*(.+)$', x, re.S)
         if not m:
             return par(x)
-        return (f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:4px 0 0"><tr><td bgcolor="#F2F8F6" style="background:#F2F8F6;border-left:3px solid {green};border-radius:0 8px 8px 0;padding:10px 14px">'
-                f'<p style="{f};margin:0;font-size:15px;line-height:1.6;color:#2A2A2A"><b style="color:#121212">À retenir.</b> {esc(m[1][0].upper() + m[1][1:])}</p></td></tr></table>')
-    body = [row(f'<p style="{f};font-size:11px;font-weight:700;letter-spacing:1px;color:{green};margin:0 0 6px;text-transform:uppercase">Notre lecture de la semaine</p>'
-                f'<p style="{serif};margin:0 0 12px;font-size:25px;line-height:1.22;font-weight:700;color:#121212">{esc(B["title"])}</p>' + ''.join(lead_p(x) for x in B['lead']))]
+        return (f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:4px 0 0"><tr><td bgcolor="#F2F8F6" style="background:#F2F8F6;border-left:3px solid {green};border-radius:0 8px 8px 0;padding:12px 14px">'
+                f'<p style="{f};margin:0;font-size:15px;line-height:1.55;color:#2A2A2A"><b style="color:#121212">À retenir.</b> {esc(m[1][0].upper() + m[1][1:])}</p></td></tr></table>')
+    body = [row(f'<p style="{f};font-size:11px;font-weight:700;letter-spacing:1px;color:{green};margin:0 0 8px;text-transform:uppercase">Notre lecture de la semaine</p>'
+                f'<p style="{f};margin:0 0 14px;font-size:22px;line-height:1.28;font-weight:700;letter-spacing:-0.3px;color:#121212">{esc(B["title"])}</p>' + ''.join(lead_p(x) for x in B['lead']))]
     # ── the figure of the week (the owner, 27 Nov. 2026: « le chiffre de la semaine a disparu »): the week's largest move
-    #    among the spot, the Cal, gas, carbon and oil, computed by the site, on the dark tile ──
-    WHAT = {'spot_fr': ('du spot France en moyenne sur la semaine', '€/MWh'), 'cal1': ('du Cal de l’année prochaine sur la semaine', '€/MWh'),
-            'ttf': ('du gaz TTF sur la semaine', '€/MWh'), 'eua': ('du quota de CO₂ sur la semaine', '€/t'), 'brent': ('du Brent sur la semaine', '$/b')}
-    cand = [R[k] for k in WHAT if R.get(k) and R[k].get('pct') is not None]
+    #    among the spot, the Cal, gas, carbon and oil, computed by the site, on the dark tile; said as one would say it
+    #    (the owner, 7 Dec. 2026: « texte un peu étonnant »), the figures rounded ──
+    SAY = {'spot_fr': lambda v, p, r: f'Le spot français a fait {v} €/MWh en moyenne cette semaine, contre {p} €/MWh la semaine précédente.',
+           'cal1': lambda v, p, r: f'Le {r["label"]} a fini la semaine à {v} €/MWh, contre {p} €/MWh une semaine plus tôt.',
+           'ttf': lambda v, p, r: f'Le gaz TTF a fini la semaine à {v} €/MWh, contre {p} €/MWh une semaine plus tôt.',
+           'eua': lambda v, p, r: f'Le quota de CO₂ a fini la semaine à {v} €/t, contre {p} €/t une semaine plus tôt.',
+           'brent': lambda v, p, r: f'Le Brent a fini la semaine à {v} $/b, contre {p} $/b une semaine plus tôt.'}
+    cand = [R[k] for k in SAY if R.get(k) and R[k].get('pct') is not None and R[k].get('prev') is not None]
     if cand:
         r = max(cand, key=lambda x: abs(x['pct']))
         up = r['pct'] > 0
         col = '#ED6965' if up else '#14D3A9'
-        lab, u = WHAT[r['key']]
-        body.append(row(keep_dark(f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td bgcolor="#0a0e13" style="background:#0a0e13;border-radius:10px;padding:16px 18px">'
-                        f'<table role="presentation" style="border-collapse:collapse"><tr><td style="{mono};font-size:42px;font-weight:700;color:{col};padding-right:18px;white-space:nowrap;vertical-align:middle">{"+" if up else "−"}{abs(r["pct"]):.0f} %</td>'
-                        f'<td style="{f};font-size:14.5px;line-height:1.5;color:#E8EEF4;vertical-align:middle"><b>Le chiffre de la semaine.</b> La {"hausse" if up else "baisse"} {lab}, '
-                        f'de {num(r["prev"])} à {num(r["value"])} {u}.</td></tr></table></td></tr></table>')))
+        say = SAY[r['key']](fig(r['value'], r['unit']), fig(r['prev'], r['unit']), r)
+        # no rule under the tile: the tile ends the block (the owner, 7 Dec. 2026: a stray line under it)
+        body.append(row(keep_dark(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td bgcolor="#0a0e13" style="background:#0a0e13;border-radius:10px;padding:16px 18px">'
+                        f'<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="{num_f};font-size:38px;line-height:44px;font-weight:700;color:{col};padding-right:16px;white-space:nowrap;vertical-align:middle">{"+" if up else "−"}{abs(r["pct"]):.0f} %</td>'
+                        f'<td style="{f};font-size:15px;line-height:1.5;color:#E8EEF4;vertical-align:middle"><b style="color:#FFFFFF">Le chiffre de la semaine.</b> {esc(say)}</td></tr></table></td></tr></table>'),
+                        pad='4px 22px 22px'))
     for sec in B.get('sections') or []:
         inner = kick(sec.get('kicker') or '') + h3(sec.get('title'))
         ch = sec.get('chart')
         if ch:
             inner += (f'<a href="{SITE}#{esc(ch["page"])}" style="text-decoration:none">{img(ch["img"], ch["title"])}</a>'
-                      f'<p style="{f};margin:4px 0 12px;font-size:11px;color:#8A8A8A">{esc(ch["title"])} · {esc(ch["src"])} · <a href="{SITE}#{esc(ch["page"])}" style="color:{green}">voir sur le site</a></p>')
+                      f'<p style="{f};margin:6px 0 14px;font-size:11.5px;line-height:1.4;color:#8A8A8A">{esc(ch["title"])} · {esc(ch["src"])} · <a href="{SITE}#{esc(ch["page"])}" style="color:{green}">voir sur le site</a></p>')
         inner += ''.join(par(x) for x in sec['text']) + keyfigs(sec.get('key'))
         body.append(row(inner))
     # ── decision marks: where the contracts stand in their three-month range (computed), what would move prices (written) ──
@@ -663,62 +702,70 @@ def brunch_v2(today, E, img, imgs):
     if mk or RG:
         bars = ''
         for g in RG:
-            pos = max(2, min(98, g['pos']))
+            pos = int(round(max(1, min(98, g['pos']))))
             # the owner, 29 Nov. 2026: « je comprends pas ce que représente la barre noire »: the track is the three-month
             # range from its low (left, green) to its high (right, red); the black mark is the last close (not the average),
-            # and the line above says where it stands in words
-            bars += (f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:6px 0 2px"><tr><td style="{f};font-size:13.5px;color:#121212">{esc(g["label"])}</td>'
-                     f'<td style="{mono};font-size:13.5px;font-weight:700;text-align:right;white-space:nowrap">{num(g["last"])} €/MWh</td></tr></table>'
-                     f'<p style="{f};margin:0 0 4px;font-size:12px;color:#6B6B6B">Trait noir : le dernier cours, à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
-                     f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed"><tr>'
-                     f'<td width="{pos}%" height="8" bgcolor="#DDEFE9" style="background:#DDEFE9;border-radius:4px 0 0 4px;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td width="4" height="16" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td height="8" bgcolor="#F6D9D7" style="background:#F6D9D7;border-radius:0 4px 4px 0;font-size:0;line-height:0">&nbsp;</td></tr></table>'
-                     f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:3px 0 12px"><tr><td style="{f};font-size:11px;color:#8A8A8A">plus bas 3 mois : {num(g["min"])}</td>'
-                     f'<td style="{f};font-size:11px;color:#8A8A8A;text-align:center">moyenne : {num(g["avg"])}</td><td style="{f};font-size:11px;color:#8A8A8A;text-align:right">plus haut : {num(g["max"])}</td></tr></table>')
-        ago = ' · '.join(f'{esc(g["label"])} il y a un an : {num(g["year_ago"])} €/MWh' for g in RG if g.get('year_ago') is not None)
+            # and the line above says where it stands in words. Every width in % of the same 100 % table as the labels
+            # under it (the owner, 7 Dec. 2026: a fixed 4 px mark pushed the TTF bar past the column in his mail client)
+            bars += (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 2px"><tr><td style="{f};font-size:14px;font-weight:600;color:#121212">{esc(g["label"])}</td>'
+                     f'<td style="{num_f};font-size:14px;font-weight:700;color:#121212;text-align:right;white-space:nowrap">{fig(g["last"], "€/MWh")} <span style="font-weight:400;font-size:12px;color:#6B6B6B">€/MWh</span></td></tr></table>'
+                     f'<p style="{f};margin:0 0 6px;font-size:12px;color:#6B6B6B">Dernier cours : à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
+                     f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed"><tr>'
+                     f'<td width="{pos}%" height="10" bgcolor="#DDEFE9" style="background:#DDEFE9;font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="1%" height="10" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="{99 - pos}%" height="10" bgcolor="#F6D9D7" style="background:#F6D9D7;font-size:0;line-height:0">&nbsp;</td></tr></table>'
+                     f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:4px 0 14px"><tr>'
+                     f'<td width="33%" style="{num_f};font-size:11.5px;color:#8A8A8A">plus bas : {fig(g["min"], "€/MWh")}</td>'
+                     f'<td width="34%" style="{num_f};font-size:11.5px;color:#8A8A8A;text-align:center">moyenne : {fig(g["avg"], "€/MWh")}</td>'
+                     f'<td width="33%" style="{num_f};font-size:11.5px;color:#8A8A8A;text-align:right">plus haut : {fig(g["max"], "€/MWh")}</td></tr></table>')
+        ago = ' · '.join(f'{esc(g["label"])} il y a un an : {fig(g["year_ago"], "€/MWh")} €/MWh' for g in RG if g.get('year_ago') is not None)
         sc = ''
         if mk and (mk.get('up') or mk.get('down')):
             # the owner, 29 Nov. 2026: « aligne la hauteur des blocs »: the background sits on the cells of one row (a table
             # row gives its cells the same height in every mail client), with a spacer cell between them
-            cell = lambda t, x, bg, bd: f'<td class="stk" width="49%" valign="top" bgcolor="{bg}" style="vertical-align:top;background:{bg};border-top:3px solid {bd};border-radius:8px;padding:10px 12px;{f};font-size:14px;line-height:1.5;color:#383838"><b style="display:block;color:#121212;margin-bottom:3px">{t}</b>{esc(x)}</td>'  # noqa: E731
+            cell = lambda t, x, bg, bd: f'<td class="stk" width="49%" valign="top" bgcolor="{bg}" style="vertical-align:top;background:{bg};border-top:3px solid {bd};border-radius:8px;padding:12px 14px;{f};font-size:14.5px;line-height:1.55;color:#383838"><b style="display:block;color:#121212;margin-bottom:4px">{t}</b>{esc(x)}</td>'  # noqa: E731
             both = [c for c in ((cell('À la hausse', mk['up'], '#FBEFEE', '#B8322D') if mk.get('up') else ''), (cell('À la baisse', mk['down'], '#EEF7F4', green) if mk.get('down') else '')) if c]
-            sc = (f'<p style="{f};margin:10px 0 6px;font-size:14px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:separate;border-spacing:0;table-layout:fixed"><tr>'
+            sc = (f'<p style="{f};margin:14px 0 8px;font-size:15px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:separate;border-spacing:0;table-layout:fixed"><tr>'
                   + '<td class="stkgap" width="2%" style="font-size:0;line-height:0">&nbsp;</td>'.join(both) + '</tr></table>')
         body.append(row(kick('Repères pour décider') + h3((mk or {}).get('title')) + bars + ''.join(par(x) for x in (mk or {}).get('text') or []) + sc
-                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours, pas la moyenne' + (f' · {ago}' if ago else '') + '.</p>'))
+                        + f'<p style="{f};font-size:11.5px;line-height:1.45;color:#8A8A8A;margin:10px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours, pas la moyenne' + (f' · {ago}' if ago else '') + '.</p>'))
     dk = B.get('desks')
     if dk:
         lean = {'up': '#B8322D', 'down': green, 'flat': '#BDBDBD'}
-        th = ''.join(f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:0 0 10px"><tr><td style="border-left:3px solid {lean.get(x.get("lean"), "#D9D9D9")};padding:2px 0 2px 12px">'
-                     f'<p style="{f};margin:0;font-size:14.5px;line-height:1.5;color:#383838">'
+        th = ''.join(f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:0 0 12px"><tr><td style="border-left:3px solid {lean.get(x.get("lean"), "#D9D9D9")};padding:2px 0 2px 12px">'
+                     f'<p style="{f};margin:0;font-size:15px;line-height:1.55;color:#383838">'
                      + (f'<a href="{esc(x["link"])}" style="color:#121212;font-weight:700;text-decoration:none">{esc(x["desk"])}</a>' if x.get('link') else f'<b style="color:#121212">{esc(x["desk"])}</b>')
                      + (f' <span style="font-size:12px;color:#8A8A8A">· {int(x["date"][8:10])} {MOIS_C[int(x["date"][5:7]) - 1]}</span>' if x.get('date') else '')
                      + f'<br>{esc(x["text"])}</p></td></tr></table>' for x in dk['theses'])
         body.append(row(kick('Ce que disent les desks') + h3(dk.get('title')) + th
-                        + (f'<p style="{f};margin:6px 0 0;font-size:15px;line-height:1.6;color:#2A2A2A"><b>Notre lecture :</b> {esc(dk["reading"])}</p>' if dk.get('reading') else '')
-                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:8px 0 0">Source : analyses publiques des desks · synthèse PowerKlock. Trait rouge : hausse attendue ; vert : baisse.</p>'))
+                        + (f'<p style="{f};margin:8px 0 0;font-size:15px;line-height:1.55;color:#2A2A2A"><b style="color:#121212">Notre lecture :</b> {esc(dk["reading"])}</p>' if dk.get('reading') else '')
+                        + f'<p style="{f};font-size:11.5px;color:#8A8A8A;margin:10px 0 0">Source : analyses publiques des desks · synthèse PowerKlock. Trait rouge : hausse attendue ; vert : baisse.</p>'))
     you = B.get('you')
     if you:
-        cell = lambda t, x: f'<td width="50%" style="vertical-align:top;padding:4px"><div style="background:#F6F8F7;border-radius:8px;padding:12px 14px;{f};font-size:14.5px;line-height:1.55;color:#383838"><b style="display:block;color:#121212;margin-bottom:4px">{t}</b>{esc(x)}</div></td>'  # noqa: E731
+        cell = lambda t, x: f'<td width="50%" style="vertical-align:top;padding:4px"><div style="background:#F7F7F5;border-radius:8px;padding:12px 14px;{f};font-size:15px;line-height:1.55;color:#383838"><b style="display:block;color:#121212;margin-bottom:4px">{t}</b>{esc(x)}</div></td>'  # noqa: E731
         body.append(row(kick('Ce que ça veut dire pour vous') + '<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed"><tr>'
                         + (cell('Acheteurs', you['buyers']) if you.get('buyers') else '') + (cell('Producteurs', you['producers']) if you.get('producers') else '') + '</tr></table>'))
-    li = lambda xs: '<ul style="margin:0;padding-left:18px">' + ''.join(f'<li style="{f};font-size:15px;line-height:1.55;color:#383838;margin:0 0 6px">' + (f'<b style="color:#121212">{esc(x["label"])} :</b> ' if x.get('label') else '') + f'{esc(x["text"])}</li>' for x in xs) + '</ul>'  # noqa: E731
+    # the lists aired out (the owner, 7 Dec. 2026: « un peu dense entre bullet points »)
+    li = lambda xs: '<ul style="margin:0;padding-left:20px">' + ''.join(f'<li style="{f};font-size:15px;line-height:1.55;color:#383838;margin:0 0 10px;padding-left:2px">' + (f'<b style="color:#121212">{esc(x["label"])} :</b> ' if x.get('label') else '') + f'{esc(x["text"])}</li>' for x in xs) + '</ul>'  # noqa: E731
     if B.get('watch'):
         body.append(row(kick('À surveiller cette semaine') + li(B['watch'])))
     rows = [r for r in FG.get('rows') or [] if r.get('prev') is not None]
     if rows:
-        trs = ''.join(f'<tr><td style="{f};padding:6px 8px 6px 0;border-bottom:1px solid #F2F2F2;font-size:13.5px;color:#121212">{esc(r["label"])}{"" if r["unit"] == "€/MWh" else " (" + esc(r["unit"]) + ")"}</td>'
-                      f'<td style="{mono};padding:6px 8px;border-bottom:1px solid #F2F2F2;font-size:13px;text-align:right;white-space:nowrap">{num(r["value"])}</td>'
-                      f'<td style="{mono};padding:6px 8px;border-bottom:1px solid #F2F2F2;font-size:13px;text-align:right;white-space:nowrap;color:#6B6B6B">{num(r["prev"])}</td>'
-                      f'<td style="{mono};padding:6px 0 6px 8px;border-bottom:1px solid #F2F2F2;font-size:13px;text-align:right;white-space:nowrap">{chg(r)}</td></tr>' for r in rows)
-        th_ = lambda t, a='right': f'<td style="{f};font-size:11px;color:#8A8A8A;text-align:{a};padding-bottom:4px">{t}</td>'  # noqa: E731
-        body.append(row(kick('Les chiffres de la semaine') + f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr>{th_("Marché", "left")}{th_("Semaine")}{th_("Préc.")}{th_("Var.")}</tr>{trs}</table>'
-                        + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:6px 0 0">€/MWh sauf mention · ENTSO-E, EEX, ICE, GIE · spot : moyenne des 7 jours ; terme et combustibles : dernière clôture de chaque semaine.</p>'))
+        # one face with tabular digits, every figure column right-aligned and of the same width, the unit beside each
+        # market's name (the owner, 7 Dec. 2026: monospace figures and a misaligned Var. column)
+        td = f'{num_f};padding:8px 0 8px 8px;border-bottom:1px solid #F0F0EE;font-size:14px;text-align:right;white-space:nowrap'
+        trs = ''.join(f'<tr><td style="{f};padding:8px 8px 8px 0;border-bottom:1px solid #F0F0EE;font-size:14px;line-height:1.35;color:#121212">{esc(r["label"])} <span style="font-size:11.5px;color:#8A8A8A;white-space:nowrap">{esc(r["unit"])}</span></td>'
+                      f'<td style="{td};color:#121212;font-weight:600">{fig(r["value"], r["unit"])}</td>'
+                      f'<td style="{td};color:#6B6B6B">{fig(r["prev"], r["unit"])}</td>'
+                      f'<td style="{td}">{chg(r)}</td></tr>' for r in rows)
+        th_ = lambda t, a='right', wd='': f'<td{wd} style="{f};font-size:11px;font-weight:600;letter-spacing:0.3px;color:#8A8A8A;text-align:{a};padding:0 0 6px {"0" if a == "left" else "8px"};border-bottom:1px solid #D9D9D9">{t}</td>'  # noqa: E731
+        body.append(row(kick('Les chiffres de la semaine') + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed"><tr>{th_("Marché", "left", "")}'
+                        f'{th_("Semaine", "right", " width=\"20%\"")}{th_("Préc.", "right", " width=\"18%\"")}{th_("Var.", "right", " width=\"20%\"")}</tr>{trs}</table>'
+                        + f'<p style="{f};font-size:11.5px;line-height:1.45;color:#8A8A8A;margin:8px 0 0">ENTSO-E, EEX, ICE, GIE · spot : moyenne des 7 jours ; terme et combustibles : dernière clôture de chaque semaine.</p>'))
     if B.get('facts'):
-        body.append(row(kick('Les faits de la semaine') + li(B['facts']) + f'<p style="{f};margin:8px 0 0;font-size:13.5px;color:#383838">Les articles de la semaine sont dans <b>7 O’Klock</b>, ce matin à 7 h.</p>'))
+        body.append(row(kick('Les faits de la semaine') + li(B['facts']) + f'<p style="{f};margin:6px 0 0;font-size:14px;line-height:1.5;color:#383838">Les articles de la semaine sont dans <b>7 O’Klock</b>, ce matin à 7 h.</p>'))
     desks = ', '.join(x['desk'] for x in (dk or {}).get('theses') or [])
-    foot = (f'<tr><td style="padding:16px 22px 22px;background:#FFFFFF"><p style="{f};font-size:12px;color:#6B6B6B;line-height:1.6;margin:0;text-align:center">'
+    foot = (f'<tr><td style="padding:18px 22px 22px;background:#FFFFFF"><p style="{f};font-size:12px;color:#6B6B6B;line-height:1.6;margin:0;text-align:center">'
             f'Analyse PowerKlock à partir de ses données (ENTSO-E, EEX, ICE, RTE, GIE)' + (f' et des notes de marché de {esc(desks)}' if desks else '') + '.<br>'
             f'<a href="{SITE}#intel/news" style="color:{green}">Voir en ligne</a> · <a href="{SITE}#intel/news" style="color:{green}">Mes préférences</a> · <a href="{SITE}#intel/news" style="color:{green}">Se désabonner</a></p></td></tr>')
     html = outlook('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F1EF;border-collapse:collapse"><tr><td align="center" style="padding:16px 6px">'
@@ -952,7 +999,9 @@ def send(mails):
                     continue
                 try:
                     with open(os.path.join(D, rel), 'rb') as fh:
-                        part.add_related(fh.read(), 'image', 'png', cid='<' + os.path.basename(rel) + '>')
+                        # PowerBrunch's charts are JPG since 7 Dec. 2026 (the owner: « du JPG pour un meilleur rendu »)
+                        sub = 'jpeg' if rel.lower().endswith(('.jpg', '.jpeg')) else 'png'
+                        part.add_related(fh.read(), 'image', sub, cid='<' + os.path.basename(rel) + '>')
                 except OSError:
                     pass
             srv.send_message(msg)
