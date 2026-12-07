@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:49:43+00:00",
+ "updated": "2026-12-07T18:40:53+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -8,14 +8,20 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Arab News PK",
-   "site": "arabnews.pk",
+   "outlet": "Al Arabiya English",
+   "site": "english.alarabiya.net",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
    "outlet": "Basta Media",
    "site": "basta.media",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Business Insider",
+   "site": "businessinsider.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
