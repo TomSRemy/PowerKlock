@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-07T07:08:11.365528+00:00",
+ "lastUpdate": "2026-12-07T08:44:22.335595+00:00",
  "spot": {
   "value": 317.44,
   "unit": "EUR/MWh",
@@ -396,15 +396,15 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": null,
-    "wind": null,
-    "solar": null,
-    "nuclear": null,
-    "hydro": null,
-    "biomass": null,
-    "other": null
+    "gas": 21.59,
+    "wind": 4.33,
+    "solar": 0.35,
+    "nuclear": 4.53,
+    "hydro": 0.37,
+    "biomass": 3.26,
+    "other": 1.06
    },
-   "generationMixDate": null
+   "generationMixDate": "2026-12-06"
   },
   "DE": {
    "label": "Germany",
