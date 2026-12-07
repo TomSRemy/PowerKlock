@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T16:41:07+00:00",
+ "updated": "2026-12-07T17:40:58+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -32,12 +32,6 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "economie.gouv.fr",
-   "site": "tresor.economie.gouv.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "El Watan",
    "site": "elwatan.dz",
    "n": 1,
@@ -52,6 +46,12 @@
   {
    "outlet": "Energy News Beat",
    "site": "energynewsbeat.co",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Fortuneo",
+   "site": "bourse.fortuneo.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -128,12 +128,6 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Pleine Vie",
-   "site": "pleinevie.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Presse Agence",
    "site": "presseagence.fr",
    "n": 1,
@@ -142,12 +136,6 @@
   {
    "outlet": "Radio Intensité",
    "site": "intensite.net",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Think Business",
-   "site": "thinkbusiness.ie",
    "n": 1,
    "first_seen": "2026-12-07"
   },
