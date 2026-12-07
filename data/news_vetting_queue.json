@@ -1,113 +1,23 @@
 {
- "updated": "2026-12-07T04:43:20+00:00",
+ "updated": "2026-12-07T05:40:57+00:00",
  "outlets": [
   {
-   "outlet": "KarloBag.eu",
-   "site": "karlobag.eu",
-   "n": 2,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Securities.io",
-   "site": "securities.io",
-   "n": 2,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "24 Heures",
-   "site": "24heures.ch",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Arab News",
-   "site": "arabnews.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Armees.com",
-   "site": "armees.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Bota Sot",
-   "site": "botasot.info",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "BusinessLine",
-   "site": "thehindubusinessline.com",
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "FOREX.com",
-   "site": "forex.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Fox News",
-   "site": "foxnews.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Global Banking & Finance Review",
-   "site": "globalbankingandfinance.com",
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Hassan KOHEN",
-   "site": "kohenavocats.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Iran International",
-   "site": "iranintl.com",
+   "outlet": "The Times of India",
+   "site": "timesofindia.indiatimes.com",
    "n": 1,
    "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "La Presse de Tunisie",
-   "site": "lapresse.tn",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Solarbytes",
-   "site": "solarbytes.info",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Tabnak",
-   "site": "tabnak.ir",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Trends-Tendances",
-   "site": "trends.levif.be",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Watt-Logic",
-   "site": "watt-logic.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Webmanagercenter",
-   "site": "webmanagercenter.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
   }
  ]
 }
