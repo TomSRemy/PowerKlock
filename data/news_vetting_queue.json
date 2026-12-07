@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T12:41:02+00:00",
+ "updated": "2026-12-07T12:50:06+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -26,32 +26,14 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "euro petrole",
-   "site": "euro-petrole.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "GMK Center",
-   "site": "gmk.center",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Imaz Press",
-   "site": "imazpress.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Kotak Neo",
    "site": "kotakneo.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
+   "outlet": "Planet Sans Fil",
+   "site": "planet-sansfil.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -74,6 +56,12 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "The Diplomatic Insight",
+   "site": "thediplomaticinsight.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "TradeWinds News",
    "site": "tradewindsnews.com",
    "n": 1,
@@ -88,6 +76,12 @@
   {
    "outlet": "Xpert.Digital - Konrad Wolfenstein",
    "site": "xpert.digital",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
    "n": 1,
    "first_seen": "2026-12-07"
   }
