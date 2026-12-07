@@ -1362,8 +1362,8 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   let paused = false;
   // page 7: the explainer film of the 3 Dec. Dunkelflaute, shown on one day only, at every turn. It lasts as long as the film;
   // the ticker fades to the film's briefs and back (never cut); a film that does not load or play moves on to the next page.
-  const FILM = { day: '2026-12-07', src: 'decryptage_dunkelflaute.mp4', ms: 217300 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
-  const filmDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }) === FILM.day;
+  const FILM = { from: '2026-12-07', to: '2026-12-13', src: 'decryptage_dunkelflaute.mp4', ms: 217300 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
+  const filmDay = () => { const d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }); return d >= FILM.from && d <= FILM.to; };   // shown every turn during the week of 7 December, Paris dates
   const PD = () => pg === 6 ? FILM.ms + 1500 : DUR;
   const VTK = [['RECORD', 'Record du day-ahead français : 2 987,78 €/MWh, livraison le 4 avril 2022 de 8h à 9h.'], ['MÊME JOUR', 'Au plus bas du jeudi 3, à 3h45, le prix français était à 230 €/MWh : presque 4 fois moins qu’à 18h45.'],
     ['MOYENNE', 'Sur toute la journée du jeudi 3, le day-ahead français a fait 368 €/MWh en moyenne.'], ['QUART D’HEURE', 'Depuis octobre 2025, le day-ahead fixe un prix par quart d’heure : 96 prix par jour au lieu de 24.'],
