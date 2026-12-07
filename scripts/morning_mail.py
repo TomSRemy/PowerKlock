@@ -941,6 +941,10 @@ def send(mails):
             msg.add_alternative(light_only(html), subtype='html')
             part = msg.get_payload()[-1]
             for rel in re.findall(r'<!--img:([^>]+)-->', html):   # images shown in the mail (cid:), attached to it
+                # only an image the mail shows: one left unused is listed as an attachment under the mail (the owner's
+                # phone, 7 Dec. 2026: the weather icon under PowerBrunch, which has no weather in its header)
+                if f'cid:{esc(os.path.basename(rel))}"' not in html:
+                    continue
                 try:
                     with open(os.path.join(D, rel), 'rb') as fh:
                         part.add_related(fh.read(), 'image', 'png', cid='<' + os.path.basename(rel) + '>')
