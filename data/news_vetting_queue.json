@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T15:41:04+00:00",
+ "updated": "2026-12-07T16:41:07+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -62,6 +62,12 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Frandroid",
+   "site": "frandroid.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "Imaz Press",
    "site": "imazpress.com",
    "n": 1,
@@ -88,6 +94,12 @@
   {
    "outlet": "Maritime Journal",
    "site": "maritimejournal.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Medialot",
+   "site": "medialot.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -122,20 +134,14 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Presse Agence",
+   "site": "presseagence.fr",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "Radio Intensité",
    "site": "intensite.net",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Sea News",
-   "site": "seanews.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "The Diplomatic Insight",
-   "site": "thediplomaticinsight.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
