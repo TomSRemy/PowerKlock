@@ -35,7 +35,7 @@
   function frame() {
     if (root) return root;
     root = document.createElement('div'); root.id = 'pk-app'; root.setAttribute('translate', 'no');
-    root.innerHTML = `<header class="pa-top"><img src="assets/logo-header.png" alt="PowerKlock" class="pa-logo"><span class="pa-sp"></span><span class="pa-up" id="pa-up"></span>
+    root.innerHTML = `<header class="pa-top"><img src="assets/logo-header-beta.png" alt="PowerKlock" class="pa-logo"><span class="pa-sp"></span><span class="pa-up" id="pa-up"></span>
         <button type="button" class="pa-av" id="pa-av" aria-label="${T('Compte', 'Account')}"></button></header>
       <main class="pa-main" id="pa-main"></main>
       <nav class="pa-tabs" role="tablist">${TABS.map(([k, l, ic]) => `<button type="button" role="tab" data-t="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span>${l}</span>${k === 'alerts' ? '<b class="pa-badge" id="pa-badge" hidden></b>' : ''}</button>`).join('')}</nav>`;
@@ -394,7 +394,7 @@
     const bg = css.getPropertyValue('--bg').trim() || '#0a0e13', tx = css.getPropertyValue('--text').trim() || '#E8EEF4', t2 = css.getPropertyValue('--text2').trim() || '#9FB0C0';
     g.fillStyle = bg; g.fillRect(0, 0, W, H);
     // the logo, as everywhere the brand stands alone (the light one on a light theme)
-    const logo = new Image(); logo.src = document.documentElement.getAttribute('data-theme') === 'light' ? 'assets/logo-header-light.png' : 'assets/logo-header.png';
+    const logo = new Image(); logo.src = document.documentElement.getAttribute('data-theme') === 'light' ? 'assets/logo-header-beta-light.png' : 'assets/logo-header-beta.png';
     await new Promise(r => { logo.onload = r; logo.onerror = r; });
     if (logo.naturalWidth) { const lh = 56, lw = logo.naturalWidth * lh / logo.naturalHeight; g.drawImage(logo, 60, 52, lw, lh); }
     const h3 = (sec.querySelector('.pa-k') || {}).textContent || '', ch = sec.querySelector('.pa-ch');
