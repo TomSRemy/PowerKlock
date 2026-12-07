@@ -383,6 +383,15 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
 .l3 .dc{justify-content:flex-start;gap:58px;padding-top:72px}
 .wait{display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;font-size:24px;color:#7C91A8}
 .late{color:#F2B544}
+/* page 7, one day only: the explainer film fills the screen; one row at the bottom, in the band the film keeps free,
+   holds the ticker, the weather and the clock (the film shows its own titles at the top) */
+#p7 video{width:100%;height:100%;display:block;background:#0f1419}
+.tk{transition:opacity .6s ease}.tk.fade{opacity:0}
+#stage.filmon #p7{position:absolute;inset:0;z-index:1;display:block;animation:none}
+#stage.filmon .hd{position:absolute;right:30px;bottom:6px;height:56px;z-index:3}
+#stage.filmon .brand,#stage.filmon .hw3,#stage.filmon .foot{display:none}
+#stage.filmon .hw{height:56px;padding:4px 16px 4px 10px}#stage.filmon .hw1 svg{width:36px;height:36px}#stage.filmon .time{font-size:44px}
+#stage.filmon .tick{position:absolute;left:30px;right:var(--clkw,760px);bottom:8px;height:50px;margin:0;z-index:3}
 </style>
 </head>
 <body>
@@ -390,7 +399,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   <header class="hd">
     <div class="brand">
       <div class="logo" aria-hidden="true"><svg width="26" height="32" viewBox="0 0 26 32"><path d="M15 0 L2 18 H11 L8 32 L24 12 H14 Z" fill="#0a0e13"/></svg></div>
-      <div><div class="ttl" id="ttl">Combien coûte l’électricité aujourd’hui ?</div><div class="sub"><span translate="no">PowerKlock</span> · <span id="date">–</span><span class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><span id="pgname">Prix</span></span></div></div>
+      <div><div class="ttl" id="ttl">Combien coûte l’électricité aujourd’hui ?</div><div class="sub"><span translate="no">PowerKlock</span> · <span id="date">–</span><span class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i id="dot7"></i><span id="pgname">Prix</span></span></div></div>
     </div>
     <div class="clk">
       <div class="hw" id="wx"></div>
@@ -437,6 +446,9 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     <section class="mid eu">
 <div class="card"><div class="ch-hd"><div><div class="mt" id="eu-m"><span class="on">Prix</span><span>Carbone</span></div><div class="ct" id="eu-t">Prix spot de l’électricité</div><div class="cs" id="c-eu-sub"></div></div><div class="now" id="eu-h"></div></div><div class="eug"><div class="eul" id="eu-l"></div><div class="fig"><svg id="c-eu" role="img" aria-label="Carte de l’Europe : prix spot puis intensité carbone, heure par heure"></svg></div></div><div class="lg" id="lg-eu"></div></div>
     </section>
+  </div>
+  <div class="pg" id="p7">
+    <video id="vfr" muted playsinline preload="none" aria-label="Le décryptage : pourquoi 865 € le 3 décembre à 18h45"></video>
   </div>
   <div class="tick" aria-label="Brèves et prix"><div class="tk" id="tk"></div></div>
   <footer class="foot"><span>Sources : ENTSO-E, RTE, Energy-Charts, cotations à terme France, ICE/EEX, Commerg (GO), CRE, Open-Meteo (Météo-France), via <span translate="no">PowerKlock</span></span><span><span id="upd">Chargement…</span> · hausse en rouge, baisse en vert</span></footer>
@@ -750,7 +762,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     const dec = m[3] ? m[3].length : 0, target = parseFloat(m[2].replace(/[\s ]/g, '') + (m[3] ? '.' + m[3] : '')) * (m[1] === '−' || m[1] === '-' ? -1 : 1), t0 = performance.now();
     const step = now => { const k = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3); t.textContent = nf(target * e, dec); if (k < 1) requestAnimationFrame(step); else t.textContent = raw; };
     requestAnimationFrame(step); }
-  function animatePage(i) { const pgEl = $(['p1', 'p2', 'p3', 'p4', 'p5', 'p6'][i]); if (!pgEl) return;
+  function animatePage(i) { const pgEl = $(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'][i]); if (!pgEl) return;
     pgEl.querySelectorAll('svg').forEach(sv => {
       sv.querySelectorAll('path').forEach(pa => { if (pa.getAttribute('fill') && pa.getAttribute('fill') !== 'none') { pa.classList.add('fi'); return; }
         if (pa.getAttribute('stroke-dasharray')) { pa.classList.add('fi'); return; }
@@ -825,6 +837,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
         + `<div class="mx">${mix.slice().sort((a2, b) => b[2] - a2[2]).slice(0, 4).map(([n, c, v]) => `<i style="background:${c}"></i><span>${n}</span><b>${nf(v, 1)} GW</b>`).join('')}</div>`; }
     const el = $('eu-l'); if (modeChange) { el.classList.add('fade'); setTimeout(() => { el.innerHTML = ring + body; el.classList.remove('fade'); }, 450); } else el.innerHTML = ring + body; }
 
+  let TKN = null;   // the screen's own briefs, kept aside while the film shows its own
   function ticker(D) { const S = D.spot, E = D.extra || {}, Y = D.system || {}, Rn = (E.renew || []).filter(r => r.m < D.today.slice(0, 7)), lr = last(Rn), it = [];
     const add = (l, v, c, tag) => it.push(`<span><em class="tg">${tag || 'POWER'}</em>${esc(l)} <b>${v}</b>${c != null ? ` <i class="${cls(c)}" style="font-style:normal">${c > 0 ? '▲' : c < 0 ? '▼' : ''}${nf(Math.abs(c), 1)} %</i>` : ''}</span>`);
     if (S.today) add('Spot FR aujourd’hui', nf(S.today.avg, 1) + ' €', pc(S.today.avg, S.yday && S.yday.avg));
@@ -841,7 +854,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     // BFM style: a headline, then two prices, then a headline…
     const isNews = x => x.indexOf('class="tg nw"') > 0, P = it.filter(x => !isNews(x)), Nw = it.filter(isNews), mix = [];
     while (P.length || Nw.length) { if (Nw.length) mix.push(Nw.shift()); P.splice(0, 2).forEach(x => mix.push(x)); }
-    const h = mix.join(''); $('tk').innerHTML = h + h; $('tk').style.animationDuration = Math.max(90, mix.length * 9) + 's'; }
+    const h = mix.join(''); TKN = [h + h, Math.max(90, mix.length * 9)]; if (pg !== 6) { $('tk').innerHTML = TKN[0]; $('tk').style.animationDuration = TKN[1] + 's'; } }
 
   // ---------- PowerBrunch-style page ----------
   function strips(o, rows, x0, x1, n, y, h, label, vals, colorFn, fmt) { // one row of small anomaly bars
@@ -1335,14 +1348,32 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
         + `<div class="crv"><span class="v" style="color:${c}">${nf(b.p, 1)}</span><span class="un">€/MWh</span>${pill}${a ? `<span class="crp">avant ${nf(a.p, 1)} €</span>` : ''}</div>`
         + `<div class="crpic">${row}<span class="crs"><b>${nf(share, 0)} %</b> retenus</span></div><div class="crl">${nf(b.kept, 0)} MW lauréats sur ${nf(b.off, 0)} MW déposés</div></div></div>`; }).join(''); }
   let D = null, built = null, D0 = false;
-  const draw = () => { if (!D) return; if (pg > 0) { safe(PN[pg], () => [0, page2u, page3u, page4u, page5u, page6u][pg](D)); return; } if (pg === 0) { safe('Prix au quart d’heure', () => qh(D), 'qh'); safe('Spot moyen par mois', () => monthChart(D, 'c-mo1'), 'c-mo1'); safe('météo', wxDraw); } else if (pg === 1) { sysPage(D); pvc2(D); ldn(D); } else if (pg === 2) { brunchPage(D); geo(D); } else if (pg === 3) { page2(D); calGas(D); } else { renewPage(D); capChart(D); goChart(D); } };
-  let pg = 0, t0 = Date.now(); const PN = ['Combien coûte l\u2019électricité ?', 'Comment tient le réseau ?', 'Pourquoi ce prix ?', 'Que prévoit le marché ?', 'Combien valent l\u2019éolien et le solaire ?', 'Comment se situe la France en Europe ?'], PS = ['Prix', 'Système', 'Pourquoi ça bouge', 'Marché à terme', 'Renouvelables', 'Europe'], DUR = 30000, HS = ['prix', 'systeme', 'pourquoi', 'terme', 'renouvelables', 'europe'];
-  const go = n => { pg = (n + PN.length) % PN.length; t0 = Date.now(); ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'].forEach((id, i) => $(id).classList.toggle('on', i === pg)); if (pg === 5) euReset();
+  const draw = () => { if (!D || pg === 6) return; if (pg > 0) { safe(PN[pg], () => [0, page2u, page3u, page4u, page5u, page6u][pg](D)); return; } if (pg === 0) { safe('Prix au quart d’heure', () => qh(D), 'qh'); safe('Spot moyen par mois', () => monthChart(D, 'c-mo1'), 'c-mo1'); safe('météo', wxDraw); } else if (pg === 1) { sysPage(D); pvc2(D); ldn(D); } else if (pg === 2) { brunchPage(D); geo(D); } else if (pg === 3) { page2(D); calGas(D); } else { renewPage(D); capChart(D); goChart(D); } };
+  let pg = 0, t0 = Date.now(); const PN = ['Combien coûte l\u2019électricité ?', 'Comment tient le réseau ?', 'Pourquoi ce prix ?', 'Que prévoit le marché ?', 'Combien valent l\u2019éolien et le solaire ?', 'Comment se situe la France en Europe ?', 'Pourquoi 865 € le 3 décembre à 18h45 ?'], PS = ['Prix', 'Système', 'Pourquoi ça bouge', 'Marché à terme', 'Renouvelables', 'Europe', 'Décryptage'], DUR = 30000, HS = ['prix', 'systeme', 'pourquoi', 'terme', 'renouvelables', 'europe', 'decryptage'];
+  const go = n => { const was = pg; pg = (n + PN.length) % PN.length; if (pg === 6 && !filmDay()) pg = n < was ? 5 : 0; t0 = Date.now(); if ((was === 6) !== (pg === 6)) film(pg === 6); ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].forEach((id, i) => $(id).classList.toggle('on', i === pg)); if (pg === 5) euReset();
     [...$('dots').querySelectorAll('i')].forEach((d, i) => d.classList.toggle('on', i === pg)); $('pgname').textContent = PS[pg]; $('ttl').textContent = PN[pg]; draw(); animatePage(pg); };
   let paused = false;
+  // page 7: the explainer film of the 3 Dec. Dunkelflaute, shown on one day only, at every turn. It lasts as long as the film;
+  // the ticker fades to the film's briefs and back (never cut); a film that does not load or play moves on to the next page.
+  const FILM = { day: '2026-12-07', src: 'decryptage_dunkelflaute.mp4', ms: 217300 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
+  const filmDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }) === FILM.day;
+  const PD = () => pg === 6 ? FILM.ms + 1500 : DUR;
+  const VTK = [['RECORD', 'Record du day-ahead français : 2 987,78 €/MWh, livraison le 4 avril 2022 de 8h à 9h.'], ['MÊME JOUR', 'Au plus bas du jeudi 3, à 3h45, le prix français était à 230 €/MWh : presque 4 fois moins qu’à 18h45.'],
+    ['MOYENNE', 'Sur toute la journée du jeudi 3, le day-ahead français a fait 368 €/MWh en moyenne.'], ['QUART D’HEURE', 'Depuis octobre 2025, le day-ahead fixe un prix par quart d’heure : 96 prix par jour au lieu de 24.'],
+    ['BARRAGES', 'L’hydraulique a produit 15,9 GW à 18h45, plus du double du samedi 28 (6,9 GW).'], ['GAZ', 'Le 3 décembre, le prix du gaz a baissé (81,6 €/MWh) : le pic ne vient pas du gaz, mais du manque de vent.'],
+    ['PLAFOND', 'Le plafond du day-ahead européen est de 4 000 €/MWh : 865 € en représente 22 %.']];
+  const tkSet = (html, dur) => { const el = $('tk'); el.classList.add('fade'); setTimeout(() => { el.innerHTML = html; el.style.animationDuration = dur + 's'; el.classList.remove('fade'); }, 600); };
+  const vid = $('vfr'); vid.addEventListener('ended', () => { if (pg === 6) go(pg + 1); }); vid.addEventListener('error', () => { if (pg === 6) go(pg + 1); });
+  function film(on) { $('stage').classList.toggle('filmon', on);
+    if (on) { requestAnimationFrame(() => $('stage').style.setProperty('--clkw', (document.querySelector('.clk').offsetWidth + 60) + 'px'));
+      if (!vid.getAttribute('src')) vid.src = FILM.src; vid.currentTime = 0; const pl = vid.play(); if (pl) pl.catch(() => { if (pg === 6) go(pg + 1); });
+      const h = VTK.map(([g, x]) => `<span class="nwi"><em class="tg nw" style="color:#FFFD82;border-color:rgba(255,253,130,.5);background:rgba(255,253,130,.06)">${esc(g)}</em>${esc(x)}</span>`).join(''); tkSet(h + h, 110);
+      document.querySelector('.foot > span').textContent = 'Sources du film : RTE éCO2mix ; ENTSO-E ; ACER ; Energy-Charts ; Open-Meteo. Courbe d’offre : schéma, seuls les deux prix sont réels.'; }
+    else { vid.pause(); if (TKN) tkSet(TKN[0], TKN[1]); document.querySelector('.foot > span').innerHTML = FOOT0; } }
+  if (!filmDay()) $('dot7').style.display = 'none';
   // the progress bar moves every frame (smooth), the page turns when it is full
-  const prog = $('prog'); (function frame() { if (!paused) prog.style.transform = `scaleX(${Math.min((Date.now() - t0) / DUR, 1).toFixed(4)})`; requestAnimationFrame(frame); })();
-  setInterval(() => { if (!paused && Date.now() - t0 >= DUR) go(pg + 1); }, 250);
+  const prog = $('prog'); (function frame() { if (!paused) prog.style.transform = `scaleX(${Math.min((Date.now() - t0) / PD(), 1).toFixed(4)})`; requestAnimationFrame(frame); })();
+  setInterval(() => { if (!paused && Date.now() - t0 >= PD()) go(pg + 1); }, 250);
   addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(pg + 1); else if (e.key === 'ArrowLeft') go(pg - 1); else if (e.key === ' ') { paused = !paused; t0 = Date.now(); } });
   $('stage').addEventListener('click', () => go(pg + 1));
   const h0 = HS.indexOf(location.hash.slice(1)); if (h0 > 0) go(h0);
