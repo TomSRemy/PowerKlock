@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:40:53+00:00",
+ "updated": "2026-12-07T18:41:06+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -16,6 +16,12 @@
   {
    "outlet": "Basta Media",
    "site": "basta.media",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Bon Pote",
+   "site": "bonpote.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -68,6 +74,12 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "Kotak Neo",
    "site": "kotakneo.com",
    "n": 1,
@@ -76,6 +88,12 @@
   {
    "outlet": "La Nouvelle Tribune",
    "site": "lanouvelletribune.info",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -104,6 +122,12 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Petites Affiches",
+   "site": "petitesaffiches.fr",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "Planet Sans Fil",
    "site": "planet-sansfil.com",
    "n": 1,
@@ -112,6 +136,12 @@
   {
    "outlet": "Presse Agence",
    "site": "presseagence.fr",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Radio Intensité",
+   "site": "intensite.net",
    "n": 1,
    "first_seen": "2026-12-07"
   },
