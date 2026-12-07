@@ -1279,7 +1279,7 @@ def build_brunch(today, wb):
         if cid in news_charts.CATALOGUE and cid not in out["charts_used"]:
             spec = news_charts.CATALOGUE[cid][1](today)
             if spec:
-                path = os.path.join(news_charts.IMG, f"{t}_brunch_{cid}.png")
+                path = os.path.join(news_charts.IMG, f"{t}_brunch_{cid}.jpg")
                 news_charts.draw2(spec, path)
                 item["chart"] = {"id": cid, "img": os.path.relpath(path, os.path.join(ROOT, "data")), "title": spec["title"], "src": spec["src"], "page": spec["page"]}
                 out["charts_used"].append(cid)

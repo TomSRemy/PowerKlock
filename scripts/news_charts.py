@@ -7,7 +7,8 @@ The newsletter's charts, drawn as PNG images (mail clients do not show charts dr
     (data/events.json). No event, no marker.
 
 Every chart reads the repository's data files, the same as the site's pages, and names its source.
-Out data/newsletter_img/<name>.png (light background for the mail; the site shows the same file).
+Out data/newsletter_img/<name>.png, PowerBrunch's catalogue charts <date>_brunch_<id>.jpg (light background for the mail;
+the site shows the same file).
 """
 import json
 import os
@@ -241,8 +242,8 @@ def _two_weeks(today):
 def c_spot_driver(field, name):
     def f(today):
         days = _two_weeks(today)
-        spot = [(f"{d.day}", day_avg(d)) for d in days]
-        drv = [(f"{d.day}", _gen_gw(d, field)) for d in days]
+        spot = [(_lab(d.isoformat()), day_avg(d)) for d in days]
+        drv = [(_lab(d.isoformat()), _gen_gw(d, field)) for d in days]
         if sum(v is not None for _, v in spot) < 10 or sum(v is not None for _, v in drv) < 10:
             return None
         return {"title": f"Spot France et {name.lower()}, 14 derniers jours", "unit": "€/MWh", "src": "ENTSO-E, RTE", "page": "markets/spot",
@@ -253,7 +254,7 @@ def c_spot_driver(field, name):
 def c_spot_zones(today):
     days = _two_weeks(today)
     zs = [("France", "FR"), ("Allemagne", "DE_LU"), ("Espagne", "ES"), ("Italie Nord", "IT_NORD")]
-    lines = [(n, [(f"{d.day}", _zone_avg(d, z)) for d in days]) for n, z in zs]
+    lines = [(n, [(_lab(d.isoformat()), _zone_avg(d, z)) for d in days]) for n, z in zs]
     if sum(v is not None for _, v in lines[0][1]) < 10:
         return None
     return {"title": "Spot base en Europe, 14 derniers jours", "unit": "€/MWh", "src": "ENTSO-E", "page": "markets/spot/europe", "lines": lines}
@@ -339,62 +340,106 @@ def catalogue_file(path=None):
         json.dump(out, fh, ensure_ascii=False, indent=1)
 
 
-def draw2(spec, path, w=6.4, h=3.1):
+# PowerBrunch's charts (the owner, 7 Dec. 2026: « les graphs on peut mieux faire », « du JPG des fois pour un meilleur
+# rendu »): drawn at twice the size they are shown in the mail (636 px wide), in the mail's sans-serif face (Inter where
+# it is installed, DejaVu Sans otherwise), a light grid, no heavy black line, the site's colours, French dates, the unit
+# above the axis, the last value labelled, no title (the mail writes it); saved as a high-quality JPG (4:4:4, no colour
+# fringe around the text), which every mail client shows the same way
+BRUNCH_COLOURS = ["#1F5C99", "#E08A2E", "#0B7A62", "#8C6BB1"]
+BRUNCH_BARS = "#B9DCD2"
+BRUNCH_DRIVER = "#1F5C99"
+
+
+def _font():
+    from matplotlib import font_manager
+    return "Inter" if any(f.name == "Inter" for f in font_manager.fontManager.ttflist) else "DejaVu Sans"
+
+
+def _fr(v, d=0):
+    return f"{v:,.{d}f}".replace(",", " ").replace(".", ",")
+
+
+def draw2(spec, path, w=6.36, h=3.0, dpi=200):
     """a catalogue chart: optional bars (the spot), lines on the left axis, an optional driver on a right-hand axis"""
-    fig, ax = plt.subplots(figsize=(w, h), dpi=150)
-    fig.patch.set_facecolor("white")
-    colours = [INK, "#E08A2E", "#1F5C99", "#9A5B12"]
-    labels = None
-    handles = []
-    if spec.get("bars") is True:          # the older specs: their one series drawn as bars
-        spec = dict(spec, bars=spec["lines"][0], lines=spec["lines"][1:])
-    if spec.get("bars"):
-        name, pts = spec["bars"]
-        labels = [p[0] for p in pts]
-        xs = [k for k, (_, v) in enumerate(pts) if v is not None]
-        handles.append(ax.bar(xs, [v for _, v in pts if v is not None], color="#9FC9BD", width=0.65, label=name))
-    ends = []
-    for k, (name, pts) in enumerate(spec.get("lines") or []):
-        labels = labels or [p[0] for p in pts]
-        xs = [i for i, (_, v) in enumerate(pts) if v is not None]
-        ys = [v for _, v in pts if v is not None]
-        if not ys:
-            continue
-        handles += ax.plot(xs, ys, color=colours[k % len(colours)], linewidth=2.1, label=name)
-        ends.append([xs[-1], ys[-1], colours[k % len(colours)]])
-    # the last values, labelled at the line's end; two labels too close are pushed apart (in points)
-    ends.sort(key=lambda e: e[1])
-    lo, hi = ax.get_ylim()
-    off, prev = [0] * len(ends), None
-    for i, e in enumerate(ends):
-        if prev is not None and (e[1] - ends[i - 1][1]) / ((hi - lo) or 1) < 0.07:
-            off[i] = off[i - 1] + 11
-        prev = e
-    for (x, y, col), o in zip(ends, off):
-        ax.annotate(f"{y:,.1f}".replace(",", " ").replace(".", ","), (x, y), xytext=(4, o), textcoords="offset points",
-                    va="center", fontsize=9.5, fontweight="bold", color=col)
-    ax.set_ylabel(spec["unit"], color=MUTED, fontsize=10)
-    _style(ax)
-    if spec.get("right"):
-        name, pts, unit = spec["right"]
-        ax2 = ax.twinx()
-        xs = [i for i, (_, v) in enumerate(pts) if v is not None]
-        handles += ax2.plot(xs, [v for _, v in pts if v is not None], color="#1F7FB8", linewidth=2.3, marker="o", markersize=3, label=name)
-        ax2.set_ylabel(unit, color="#1F7FB8", fontsize=10)
-        ax2.tick_params(colors="#1F7FB8", labelsize=10, length=0)
-        for s in ax2.spines.values():
-            s.set_visible(False)
-        ax2.set_ylim(bottom=0)
-    if spec.get("bars"):
-        ax.set_ylim(bottom=min(0, ax.get_ylim()[0]))
-    step = max(1, len(labels) // 7)
-    ax.set_xticks(range(0, len(labels), step))
-    ax.set_xticklabels([labels[i] for i in range(0, len(labels), step)])
-    if len(handles) > 1:
-        ax.legend(handles=handles, frameon=False, fontsize=9.5, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=len(handles),
-                  borderaxespad=0.2, handlelength=1.6)      # above the plot, never over the data
-    fig.tight_layout()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, facecolor="white")
-    plt.close(fig)
+    from matplotlib.ticker import FuncFormatter, MaxNLocator
+    with plt.rc_context({"font.family": _font(), "font.size": 10, "axes.unicode_minus": False}):
+        fig, ax = plt.subplots(figsize=(w, h), dpi=dpi)
+        fig.patch.set_facecolor("white")
+        labels = None
+        handles = []
+        if spec.get("bars") is True:          # the older specs: their one series drawn as bars
+            spec = dict(spec, bars=spec["lines"][0], lines=spec["lines"][1:])
+        if spec.get("bars"):
+            name, pts = spec["bars"]
+            labels = [p[0] for p in pts]
+            xs = [k for k, (_, v) in enumerate(pts) if v is not None]
+            ys = [v for _, v in pts if v is not None]
+            handles.append(ax.bar(xs, ys, color=BRUNCH_BARS, width=0.68, label=name, zorder=2))
+            if ys:   # the last day's value written on its bar
+                ax.annotate(_fr(ys[-1]), (xs[-1], ys[-1]), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom",
+                            fontsize=9, fontweight="bold", color="#2E6B5C")
+        ends = []
+        for k, (name, pts) in enumerate(spec.get("lines") or []):
+            labels = labels or [p[0] for p in pts]
+            xs = [i for i, (_, v) in enumerate(pts) if v is not None]
+            ys = [v for _, v in pts if v is not None]
+            if not ys:
+                continue
+            col = BRUNCH_COLOURS[k % len(BRUNCH_COLOURS)]
+            handles += ax.plot(xs, ys, color=col, linewidth=1.9, label=name, zorder=3, solid_joinstyle="round")
+            ax.plot([xs[-1]], [ys[-1]], "o", color=col, markersize=4, zorder=4)
+            ends.append([xs[-1], ys[-1], col])
+        span = max(len(labels or []) - 1, 1)
+        ax.set_xlim(-0.6 if spec.get("bars") else -span * 0.01, span + (span * 0.1 if ends else 0.6))   # room for the last values
+        # the last values, labelled at the line's end; two labels too close are pushed apart (in points)
+        ends.sort(key=lambda e: e[1])
+        lo, hi = ax.get_ylim()
+        off = [0] * len(ends)
+        for i in range(1, len(ends)):
+            if (ends[i][1] - ends[i - 1][1]) / ((hi - lo) or 1) < 0.08:
+                off[i] = off[i - 1] + 12
+        dec = 1 if max((abs(e[1]) for e in ends), default=0) < 100 else 0
+        for (x, y, col), o in zip(ends, off):
+            ax.annotate(_fr(y, dec), (x, y), xytext=(6, o), textcoords="offset points", va="center", fontsize=9.5, fontweight="bold", color=col)
+        # a light frame: a horizontal grid, the bottom axis only
+        for k in ("top", "right", "left"):
+            ax.spines[k].set_visible(False)
+        ax.spines["bottom"].set_color("#D0D0D0")
+        ax.grid(axis="y", color="#ECECEC", linewidth=0.8, zorder=0)
+        ax.set_axisbelow(True)
+        ax.tick_params(colors=MUTED, labelsize=9, length=0, pad=5)
+        ax.yaxis.set_major_locator(MaxNLocator(5, steps=[1, 2, 5, 10]))
+        if spec.get("bars"):
+            ax.set_ylim(bottom=min(0, ax.get_ylim()[0]), top=ax.get_ylim()[1] * 1.06)
+        lo, hi = ax.get_ylim()
+        ydec = 1 if (hi - lo) < 8 else 0
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v, ydec)))
+        # the unit above the axis, read horizontally
+        ax.annotate(spec["unit"], (0, 1), xycoords="axes fraction", xytext=(0, 8), textcoords="offset points", ha="left", va="bottom", fontsize=9, color=MUTED)
+        if spec.get("right"):
+            name, pts, unit = spec["right"]
+            ax2 = ax.twinx()
+            xs = [i for i, (_, v) in enumerate(pts) if v is not None]
+            ys = [v for _, v in pts if v is not None]
+            handles += ax2.plot(xs, ys, color=BRUNCH_DRIVER, linewidth=2, marker="o", markersize=3.2, label=name, zorder=3)
+            if ys:
+                ax2.annotate(_fr(ys[-1], 1), (xs[-1], ys[-1]), xytext=(0, 7), textcoords="offset points", ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=BRUNCH_DRIVER)
+                ax2.set_ylim(0, max(ys) * 1.15)
+            ax2.tick_params(colors=BRUNCH_DRIVER, labelsize=9, length=0, pad=5)
+            ax2.yaxis.set_major_locator(MaxNLocator(5, steps=[1, 2, 5, 10]))
+            ax2.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v)))
+            for sp in ax2.spines.values():
+                sp.set_visible(False)
+            ax2.annotate(unit, (1, 1), xycoords="axes fraction", xytext=(0, 8), textcoords="offset points", ha="right", va="bottom", fontsize=9, color=BRUNCH_DRIVER)
+        step = max(1, -(-len(labels) // 7))
+        ax.set_xticks(range(0, len(labels), step))
+        ax.set_xticklabels([labels[i] for i in range(0, len(labels), step)])
+        if len(handles) > 1:     # above the plot, between the two units, never over the data
+            ax.legend(handles=handles, frameon=False, fontsize=9.5, loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=len(handles),
+                      borderaxespad=0.2, handlelength=1.4, columnspacing=1.6, labelcolor="#383838")
+        fig.tight_layout(pad=0.6)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        jpg = path.lower().endswith((".jpg", ".jpeg"))
+        fig.savefig(path, facecolor="white", **({"pil_kwargs": {"quality": 90, "subsampling": 0, "optimize": True}} if jpg else {}))
+        plt.close(fig)
     return path
