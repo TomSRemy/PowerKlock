@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-07T05:40:57+00:00",
+ "updated": "2026-12-07T05:56:06+00:00",
  "outlets": [
   {
-   "outlet": "Imaz Press",
-   "site": "imazpress.com",
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
+   "outlet": "Pleine Vie",
+   "site": "pleinevie.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
