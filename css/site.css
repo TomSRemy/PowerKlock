@@ -5116,6 +5116,87 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
 .pa-shr-t { display: inline-flex; align-items: center; gap: 6px; margin: 10px 0 0; padding: 7px 12px; border: 1px solid var(--border2); border-radius: 8px; color: var(--accent); font: 600 13px 'Inter', sans-serif; line-height: 1; }
 .pa-feed > div, .pa-ol > li, .pa-lead { position: relative; padding-right: 30px; }
 .pa-shr-i { position: absolute; right: 0; top: 8px; margin: 0; }
+/* the app v2 (the owner, 6 Dec. 2026: « plus graphique, moins de texte »): a picture per block, one line of figures,
+   the method behind « i »; the spot hero, sparkline tiles, bullet bars, the 30-day strip, the flows map */
+.pa-k > span { flex: 1; min-width: 0; }
+.pa-kd { font-style: normal; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text3); padding-left: 8px; }
+.pa-i { flex: none; width: 20px; height: 20px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--border2); background: none; color: var(--text3); font: italic 700 11px Georgia, serif; cursor: pointer; padding: 0; line-height: 18px; }
+.pa-i.on { color: var(--accent); border-color: var(--accent); }
+.pa-info { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--bg3); color: var(--text2); font-size: 13px; line-height: 1.5; }
+.pa-src { font-size: 11.5px; }
+.pa-hv { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.pa-hv b { font: 700 34px 'JetBrains Mono', Menlo, monospace; letter-spacing: -.03em; }
+.pa-hv2 b { font-size: 26px; }
+.pa-hv span { color: var(--text2); font-size: 13px; }
+.pa-hv i { font: normal 600 14px 'JetBrains Mono', Menlo, monospace; }
+.pa-main .fl { color: var(--text3); }
+.pa-chip { margin-left: auto; font: 600 12px 'JetBrains Mono', Menlo, monospace !important; background: var(--bg3); border-radius: 99px; padding: 3px 9px; color: var(--text2) !important; }
+.pa-chip + .pa-chip { margin-left: 0; }
+.pa-chip.up { color: #ED6965 !important; } .pa-chip.dn { color: #14D3A9 !important; }
+.pa-hk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.pa-hk > div { background: var(--bg3); border-radius: 6px; padding: 7px 9px; min-width: 0; }
+.pa-hk small { display: block; font-size: 10.5px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-hk b { display: block; font: 700 16px 'JetBrains Mono', Menlo, monospace; }
+.pa-hk b.up { color: #ED6965; } .pa-hk b.dn { color: #14D3A9; }
+.pa-fold { margin-top: 18px; }
+.pa-fold p { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; line-height: 1.55; }
+.pa-fold.open p { display: block; }
+.pa-more { background: none; border: 0; padding: 6px 0 0; color: var(--accent); font: 600 13px 'Inter', sans-serif; cursor: pointer; }
+.pa-fts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pa-ft { display: block; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 11px 6px; color: var(--text); text-decoration: none; min-width: 0; }
+.pa-ft span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-ft span s { text-decoration: none; color: var(--text3); font-weight: 500; }
+.pa-ft b { display: inline-block; font: 700 20px 'JetBrains Mono', Menlo, monospace; letter-spacing: -.02em; margin-top: 2px; }
+.pa-ft b em { font: 500 11px 'Inter', sans-serif; font-style: normal; color: var(--text3); margin-left: 3px; }
+.pa-ft i { float: right; margin-top: 8px; font: normal 600 12px 'JetBrains Mono', Menlo, monospace; }
+.pa-spk { display: block; width: 100%; height: 30px; margin-top: 4px; }
+.pa-bul > div:not(.pa-bl) { display: grid; grid-template-columns: 96px 1fr 58px 30px; align-items: center; gap: 8px; padding: 8px 0; }
+.pa-bul span { font-size: 12.5px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-bt { position: relative; height: 12px; border-radius: 6px; background: var(--bg3); }
+.pa-bt i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: #8D99AE; }
+.pa-bt i.up { background: #ED6965; } .pa-bt i.dn { background: #14D3A9; }
+.pa-bt u { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--text); border-radius: 1px; }
+.pa-bul b { text-align: right; font: 700 15px 'JetBrains Mono', Menlo, monospace; white-space: nowrap; }
+.pa-bul b em { font: 500 10px 'Inter', sans-serif; font-style: normal; color: var(--text3); margin-left: 2px; }
+.pa-bul small { font: 11px 'JetBrains Mono', Menlo, monospace; color: var(--text3); text-align: right; }
+.pa-bl { display: flex; gap: 14px; font-size: 11.5px; color: var(--text3); padding-top: 4px; }
+.pa-bl i { display: inline-block; vertical-align: middle; margin-right: 5px; }
+.pa-bl-b { width: 14px; height: 7px; border-radius: 4px; background: #8D99AE; }
+.pa-bl-t { width: 2px; height: 12px; background: var(--text); }
+.pa-cols { display: flex; align-items: flex-end; gap: 8px; height: 130px; }
+.pa-cols > div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; min-width: 0; }
+.pa-cols b { font: 700 12.5px 'JetBrains Mono', Menlo, monospace; margin-bottom: 3px; }
+.pa-cols i { width: 70%; max-width: 34px; border-radius: 4px 4px 0 0; background: transparent; border: 1.5px dashed #6CB4F5; border-bottom: 0; }
+.pa-cols i.real { background: #6CB4F5; border-style: solid; }
+.pa-cols u { position: absolute; bottom: 24px; width: 8px; height: 8px; border-radius: 50%; background: #6CB4F5; box-shadow: 0 0 0 2px var(--bg2); }
+.pa-cols small { font-size: 10.5px; color: var(--text3); margin-top: 4px; white-space: nowrap; }
+.pa-tl { padding: 10px 12px; }
+.pa-ln { display: grid; grid-template-columns: 54px 1fr; align-items: center; height: 22px; }
+.pa-ln > span { font-size: 11px; font-weight: 600; color: var(--text3); }
+.pa-ln > div { position: relative; height: 100%; border-bottom: 1px dashed var(--border); }
+.pa-ln button { position: absolute; top: 50%; width: 11px; height: 11px; margin: -5px 0 0 -5px; border-radius: 50%; border: 2px solid var(--bg2); padding: 0; cursor: pointer; }
+.pa-lax { height: 18px; }
+.pa-lax > div { border: 0; }
+.pa-lax em { position: absolute; top: 3px; transform: translateX(-50%); font-style: normal; font-size: 10px; color: var(--text3); white-space: nowrap; }
+.pa-lax em:first-child { transform: none; }
+.pa-tip { margin: 8px 0 0; font-size: 13px; color: var(--text); line-height: 1.45; }
+.pa-tip span { color: var(--text3); font-size: 12px; }
+.pa-dash { display: inline-block; width: 14px; height: 0 !important; border-top: 2px dashed #8D99AE; background: none !important; vertical-align: middle; margin-right: 5px; }
+.pa-hbh { margin: 14px 0 6px; font-size: 13px; color: var(--text2); }
+.pa-hbh b { font: 700 14px 'JetBrains Mono', Menlo, monospace; color: var(--text); }
+.pa-hbs > div { display: grid; grid-template-columns: 100px 1fr 48px; gap: 8px; align-items: center; padding: 4px 0; }
+.pa-hbs span { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-hbs > div > div { height: 10px; border-radius: 5px; background: var(--bg3); }
+.pa-hbs i { display: block; height: 100%; border-radius: 5px; background: #8D99AE; }
+.pa-hbs i.f { background: #E7B25C; }
+.pa-hbs small { font-size: 11px; color: var(--text3); text-align: right; white-space: nowrap; }
+.pa-xmap svg { display: block; width: 100%; height: auto; }
+.pa-xn { font: 700 12px 'Inter', sans-serif; fill: var(--text); }
+.pa-xv { font: 600 11px 'JetBrains Mono', Menlo, monospace; fill: var(--text2); }
+.pa-xg { font: 700 11px 'JetBrains Mono', Menlo, monospace; }
+.pa-area { height: 90px; margin-top: 8px; }
+.pa-hf { font-size: 18px; vertical-align: 2px; }
+.pa-dl { color: #E7B25C; font-weight: 600; }
 /* the brand in running text (js/brand.js): Power.Klock, the dot and Klock in the accent green, as the logo */
 .pk-wm { font-weight: 700; white-space: nowrap; }
 .pk-wm b { color: var(--accent); font-weight: 700; }
