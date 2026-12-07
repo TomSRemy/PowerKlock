@@ -155,3 +155,35 @@ champs dans la police de la page (pas l'Arial du navigateur).
 - **Filtre de zone** : la zone choisie en haut s'applique à tous les graphiques qui ont un paramètre de pays et
   aux sélecteurs de pays propres à la page ; la ligne de cette zone s'ouvre dans les tableaux par pays.
 - **Contrôle automatique** : `tests/test_style_rules.py` vérifie ces règles à chaque test du site.
+
+## 10. Lettres e-mail : PowerBrunch et « Le dossier du mois » (DA, 7 décembre 2026)
+
+Les e-mails ne suivent pas les polices du site (Outfit et JetBrains Mono n'existent pas dans les messageries) :
+`scripts/morning_mail.py` › `brunch_v2` et `brunch_dossier` en sont la référence ; l'aperçu
+`python3 scripts/morning_mail.py --dossier data/dossiers/<date>.json --out <fichier.html>` montre le dossier exactement
+comme il partira.
+
+- **Typographie** : une seule famille, Inter (repli Arial), pour le texte et les chiffres, chiffres tabulaires
+  (`font-variant-numeric:tabular-nums`) ; pas de monospace. Le serif (Georgia) seulement pour le mot-symbole
+  PowerBrunch. Corps 15 px, interligne 1,55 à 1,6 ; titre de la lettre 22 px ; titres de section 19 px ; surtitres
+  11 px capitales espacées ; notes et sources 11,5 px gris `#8A8A8A`. Listes : 10 px entre les puces.
+- **Couleurs** : texte `#2A2A2A`, titres `#121212`, secondaire `#6B6B6B` ; hausse `#B8322D`, baisse `#0B7A62`, stable
+  gris (sous 0,5 %) ; accent du dossier bleu `#1F5C99` sur fond `#F8FAFC`.
+- **Cartes chiffrées** : fond `#F7F7F5`, barre de 3 px à gauche dans la couleur de la variation, libellé 12 px gris,
+  valeur 20 px grasse et unité à côté, variation dans une pastille avec ce qu'elle compare. Deux par ligne (trois pour
+  le coût, le spot et la prime), l'une sous l'autre sur téléphone. Arrondis : 0 décimale pour un prix de 100 €/MWh et
+  plus, 1 sinon ; les écarts arrondis comme les chiffres qu'ils comparent.
+- **Le dossier du mois** : une carte claire à barre bleue de 4 px, après « Ce qui a fait le prix ». Dans l'ordre :
+  surtitre « Le dossier du mois », titre factuel (22 px), chapeau de 2 ou 3 phrases (la question et la réponse, 16 px),
+  3 à 5 cartes chiffrées (chaque chiffre avec sa comparaison : « le plus cher depuis … »), 4 à 7 paragraphes (600 à
+  900 mots) avec 1 à 3 graphiques pleine largeur placés après le paragraphe qu'ils illustrent, « À lire » (4 liens au
+  plus), une ligne « Sources : » qui nomme les données et documents. Ton « naturel pro », aucun conseil.
+- **Graphiques** (`scripts/news_charts.py` › `draw2`, `day_prices`, `day_balance`) : dessinés au double de leur taille
+  d'affichage (636 px de large dans la lettre), JPG qualité 90 ; Inter (DejaVu Sans en repli), grille horizontale
+  légère, axe du bas seul, couleurs du site (bleu `#1F5C99`, orange `#E08A2E`, vert `#0B7A62`), dates en français
+  (« 3 déc. », « 18 h »), unité au-dessus de l'axe, dernière valeur écrite au bout de chaque série, pas de titre dans
+  l'image (la légende sous l'image le donne, avec la source et le lien vers la page). Prix en marches (un prix par
+  quart d'heure ou par heure), grandeurs physiques en lignes droites ; les quarts d'heure où la France a le prix de
+  son voisin sont grisés de rose (`#FBE3E1`).
+- **E-mail** : tout en tableaux et styles en ligne, `bgcolor` repris pour Outlook, largeurs en %, rien de fixe en px
+  qui puisse déborder ; vérifier à 700 et 390 px sans défilement horizontal.

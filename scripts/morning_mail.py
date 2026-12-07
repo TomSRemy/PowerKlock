@@ -595,6 +595,60 @@ def brunch_tone(r):
     return ('#B8322D', '#FBEDEC', '▲ +' + t) if up else ('#0B7A62', '#E5F3EE', '▼ −' + t)
 
 
+BF = 'font-family:Inter,Arial,Helvetica,sans-serif'
+BNUM = BF + ';font-variant-numeric:tabular-nums'
+
+
+def brunch_card(label, val, unit, col, pbg, t, vs, bar, per=2):
+    """one light card of PowerBrunch (the key figures, the price build, the dossier's figures): the label, the figure in
+    bold with its unit beside it, the change in a pill and what it compares, a bar on the left in the colour of the change"""
+    pill_ = (f'<span style="background:{pbg};color:{col};font-weight:600;padding:2px 7px;border-radius:9px;white-space:nowrap"><!--[if mso]>&nbsp;<![endif]-->{t}<!--[if mso]>&nbsp;<![endif]--></span> ' if t else '')
+    return (f'<td class="stk" width="{100 // per}%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
+            f'<td height="74" bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid {bar};border-radius:4px;padding:10px 12px;vertical-align:top">'
+            f'<div style="{BF};font-size:12px;line-height:16px;color:#6B6B6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(label)}</div>'
+            f'<div style="{BNUM};font-size:20px;line-height:26px;font-weight:700;color:#121212;margin:3px 0 4px;white-space:nowrap">{esc(val)}'
+            + (f' <span style="{BF};font-size:12px;font-weight:400;color:#6B6B6B">{esc(unit)}</span>' if unit else '') + '</div>'
+            + (f'<div style="{BNUM};font-size:11.5px;line-height:18px">{pill_}<span style="color:#8A8A8A">{esc(vs)}</span></div>' if pill_ or vs else '')
+            + '</td></tr></table></td>')
+
+
+def brunch_grid(cells, per=2):
+    if not cells:
+        return ''
+    trs = ''.join('<tr>' + ''.join(cells[i:i + per]) + f'<td class="stk" width="{100 // per}%"></td>' * (per - len(cells[i:i + per])) + '</tr>' for i in range(0, len(cells), per))
+    return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:6px 0 0">{trs}</table>'
+
+
+def brunch_chart(ch, img, width=636):
+    """a chart at full width with its one-line caption: what it shows, the source, the link to its page"""
+    page = ch.get('page') or 'today'
+    return (f'<a href="{SITE}#{esc(page)}" style="text-decoration:none">{img(ch["img"], ch["title"], width)}</a>'
+            f'<p style="{BF};margin:6px 0 14px;font-size:11.5px;line-height:1.4;color:#8A8A8A">{esc(ch["title"])} · {esc(ch["src"])} · <a href="{SITE}#{esc(page)}" style="color:#0B7A62">voir sur le site</a></p>')
+
+
+def brunch_dossier(ds, img):
+    """« Le dossier du mois » (the owner, 7 Dec. 2026: « une analyse avancée sur un sujet du mois »), as PowerBrunch shows
+    it and as its preview (--dossier) shows it, the same function: a light card with a blue bar, the question and the
+    answer in a lead, the key figures as cards, the analysis with its charts at full width, what to read, the sources.
+    ds: data/dossiers/<date>.json with its charts drawn and its links found (scripts/news_charts.py › dossier_assets)"""
+    par = lambda t: f'<p style="{BF};margin:0 0 12px;font-size:15px;line-height:1.6;color:#2A2A2A">{esc(t)}</p>'  # noqa: E731
+    figs = brunch_grid([brunch_card(x.get('label') or '', x.get('value') or '', '', '#6B6B6B', '#EEEEEC', '', x.get('note') or '', '#1F5C99') for x in ds.get('figures') or []])
+    links = ''.join(f'<li style="{BF};font-size:13.5px;line-height:1.5;color:#383838;margin:0 0 6px"><a href="{esc(x["link"])}" style="color:#121212;text-decoration:none;font-weight:600">{esc(x["title"])}</a>'
+                    f' <span style="color:#8A8A8A;font-size:12px">· {esc(x.get("source") or "")}</span></li>' for x in ds.get('links') or [] if isinstance(x, dict))
+    paras_, charts = ds.get('text') or [], [c for c in ds.get('charts') or [] if isinstance(c, dict) and c.get('img')]
+    # the charts among the paragraphs: the first after the second paragraph, the next after the fourth, the rest at the end
+    txt = ''.join(par(x) + (brunch_chart(charts[k // 2 - 1], img, 596) if k % 2 == 0 and 0 < k // 2 <= len(charts) else '') for k, x in enumerate(paras_, 1))
+    txt += ''.join(brunch_chart(c, img, 596) for c in charts[len(paras_) // 2:])
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td bgcolor="#F8FAFC" style="background:#F8FAFC;border-left:4px solid #1F5C99;border-radius:0 10px 10px 0;padding:18px 18px 14px">'
+            f'<p style="{BF};font-size:11px;font-weight:700;letter-spacing:1px;color:#1F5C99;margin:0 0 8px;text-transform:uppercase">{esc(ds.get("kicker") or "Le dossier du mois")}</p>'
+            f'<p style="{BF};margin:0 0 10px;font-size:22px;line-height:1.28;font-weight:700;letter-spacing:-0.3px;color:#121212">{esc(ds["title"])}</p>'
+            + (f'<p style="{BF};margin:0 0 12px;font-size:16px;line-height:1.55;font-weight:500;color:#121212">{esc(ds["lead"])}</p>' if ds.get('lead') else '')
+            + (figs + '<div style="height:14px;line-height:14px;font-size:0">&nbsp;</div>' if figs else '') + txt
+            + (f'<p style="{BF};margin:6px 0 6px;font-size:13px;font-weight:700;color:#121212">À lire</p><ul style="margin:0 0 8px;padding-left:18px">{links}</ul>' if links else '')
+            + (f'<p style="{BF};font-size:11.5px;line-height:1.45;color:#8A8A8A;margin:6px 0 0">Sources : {esc(ds["sources"])}</p>' if ds.get('sources') else '')
+            + '</td></tr></table>')
+
+
 def brunch_v2(today, E, img, imgs):
     """PowerBrunch v2 (the owner's mockup, 27 Nov. 2026): the week's market analysis like the desks' notes, written by the
     morning task (newsletter_week.json › brunch), its charts from the catalogue, the week's figures computed by
@@ -640,18 +694,76 @@ def brunch_v2(today, E, img, imgs):
             col, pbg, t = brunch_tone(r)
             bar = col if t and t != '● stable' else '#BDBDBD'
             vs = 'vs semaine préc.' if t else 'moyenne de la semaine' if r['unit'] != 'h' else 'sur la semaine'
-            pill_ = (f'<span style="background:{pbg};color:{col};font-weight:600;padding:2px 7px;border-radius:9px;white-space:nowrap"><!--[if mso]>&nbsp;<![endif]-->{t}<!--[if mso]>&nbsp;<![endif]--></span> ' if t else '')
-            cells.append(f'<td class="stk" width="50%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
-                         f'<td height="74" bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid {bar};border-radius:4px;padding:10px 12px;vertical-align:top">'
-                         f'<div style="{f};font-size:12px;line-height:16px;color:#6B6B6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(r["label"])}</div>'
-                         f'<div style="{num_f};font-size:20px;line-height:26px;font-weight:700;color:#121212;margin:3px 0 4px;white-space:nowrap">{fig(r["value"], r["unit"])}'
-                         f' <span style="{f};font-size:12px;font-weight:400;color:#6B6B6B">{esc(r["unit"])}</span></div>'
-                         f'<div style="{num_f};font-size:11.5px;line-height:18px">{pill_}<span style="color:#8A8A8A;white-space:nowrap">{vs}</span></div>'
-                         '</td></tr></table></td>')
-        if not cells:
+            cells.append(card(r['label'], fig(r['value'], r['unit']), r['unit'], col, pbg, t, vs, bar))
+        return grid(cells)
+
+    card, grid = brunch_card, brunch_grid
+
+    def tone_abs(c, unit, d=0, steady=0.5):
+        """the colour and pill of a change given in its own unit (a premium, a spread): rise red, fall green"""
+        if c is None:
+            return '#6B6B6B', '#EEEEEC', ''
+        if abs(c) < steady:
+            return '#6B6B6B', '#EEEEEC', '● stable'
+        return ('#B8322D', '#FBEDEC', f'▲ +{n(abs(c), d)} {unit}') if c > 0 else ('#0B7A62', '#E5F3EE', f'▼ −{n(abs(c), d)} {unit}')
+    sg = lambda v, d=1: '–' if v is None else ('+' if v > 0 else '−' if v < 0 else '') + n(abs(v), d)  # noqa: E731
+    sgr = lambda v: sg(v, 0 if v is not None and abs(v) >= 10 else 1)  # noqa: E731   a gap rounded as the figures
+    FD = B.get('fundamentals') or {}
+    small = lambda t, m='8px 0 0': f'<p style="{f};font-size:11.5px;line-height:1.45;color:#8A8A8A;margin:{m}">{t}</p>'  # noqa: E731
+
+    def price_build(sec):
+        """« Ce qui a fait le prix » (the owner, 7 Dec. 2026: « trop superficiel »): the French balance in GW against the
+        week before, the gas plant's cost against the spot and the premium between them, the FR–DE spread, then the
+        task's text; every figure computed by scripts/news_letter.py › week_fundamentals"""
+        bal, gp, sp, pr, fd = FD.get('balance') or [], FD.get('gas_plant') or {}, FD.get('spot') or {}, FD.get('premium') or {}, FD.get('fr_de') or {}
+        if not bal and not sec:
             return ''
-        trs = ''.join('<tr>' + ''.join(cells[i:i + 2]) + ('<td class="stk" width="50%"></td>' if len(cells[i:i + 2]) == 1 else '') + '</tr>' for i in range(0, len(cells), 2))
-        return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:6px 0 0">{trs}</table>'
+        inner = kick((sec or {}).get('kicker') or 'Ce qui a fait le prix') + h3((sec or {}).get('title'))
+        if gp.get('cost') is not None and sp.get('value') is not None:
+            cells = []
+            c, c0 = gp['cost'], gp.get('cost_prev')
+            cells.append(card('Coût d’une centrale gaz', fig(c, '€/MWh'), '€/MWh', *tone_abs(None if c0 is None else c - c0, '€/MWh'), f'préc. : {fig(c0, "€/MWh")}' if c0 is not None else '', tone_abs(None if c0 is None else c - c0, '')[0], per=3))
+            s0 = sp.get('prev')
+            cells.append(card('Spot France, moyenne', fig(sp['value'], '€/MWh'), '€/MWh', *tone_abs(None if s0 is None else sp['value'] - s0, '€/MWh'), f'préc. : {fig(s0, "€/MWh")}' if s0 is not None else '', tone_abs(None if s0 is None else sp['value'] - s0, '')[0], per=3))
+            if pr.get('value') is not None:
+                p0 = pr.get('prev')
+                cells.append(card('Prime de rareté', sg(pr['value'], 0), '€/MWh', *tone_abs(None if p0 is None else pr['value'] - p0, '€/MWh'), f'préc. : {sg(p0, 0)}' if p0 is not None else '', tone_abs(None if p0 is None else pr['value'] - p0, '')[0], per=3))
+            inner += grid(cells, 3)
+            inner += small(f'Centrale gaz de 50 % de rendement émettant 0,37 tCO₂/MWh : TTF ÷ 0,5 + 0,37 × EUA, aux clôtures du {int(FD["to"][8:10])} {MOIS_C[int(FD["to"][5:7]) - 1]} '
+                           f'(TTF {fig(gp.get("ttf"), "€/MWh")} €/MWh, EUA {fig(gp.get("eua"), "€/t")} €/t). Prime : spot moyen de la semaine moins ce coût.', '6px 0 14px')
+        if bal:
+            def tbl(xs):
+                return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">'
+                        + ''.join(f'<tr><td style="{f};padding:6px 0;border-bottom:1px solid #F0F0EE;font-size:13.5px;line-height:1.3;color:#383838">{esc(x["label"])}</td>'
+                                  f'<td width="22%" style="{num_f};padding:6px 0 6px 6px;border-bottom:1px solid #F0F0EE;font-size:13.5px;font-weight:600;color:#121212;text-align:right;white-space:nowrap">{sg(x["value"]) if x["key"] == "exchanges" else n(x["value"], 1)}</td>'
+                                  f'<td width="22%" style="{num_f};padding:6px 0 6px 6px;border-bottom:1px solid #F0F0EE;font-size:12.5px;color:#6B6B6B;text-align:right;white-space:nowrap">{sg(x.get("chg"))}</td></tr>' for x in xs)
+                        + '</table>')
+            h = (len(bal) + 1) // 2
+            inner += (f'<p style="{f};margin:0 0 4px;font-size:13px;font-weight:700;color:#121212">Bilan France <span style="font-weight:400;color:#6B6B6B">· GW, moyenne de la semaine · écart avec la semaine précédente</span></p>'
+                      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed"><tr>'
+                      f'<td class="stk" width="48%" style="vertical-align:top">{tbl(bal[:h])}</td><td class="stkgap" width="4%" style="font-size:0;line-height:0">&nbsp;</td>'
+                      f'<td class="stk" width="48%" style="vertical-align:top">{tbl(bal[h:])}</td></tr></table>')
+        if fd.get('spread') is not None:
+            inner += (f'<p style="{f};margin:10px 0 14px;font-size:14px;line-height:1.5;color:#383838"><b style="color:#121212">France − Allemagne :</b> '
+                      f'{esc(sgr(fd["spread"]))} €/MWh en moyenne (semaine précédente : {esc(sgr(fd.get("prev")))} €/MWh) · mêmes prix '
+                      f'{esc(n(fd.get("coupled_h") or 0, 0))} h sur 168 ({esc(n(fd.get("coupled_h_prev") or 0, 0))} h la semaine précédente)</p>')
+        inner += ''.join(par(x) for x in (sec or {}).get('text') or [])
+        return inner + small(esc(FD.get('src') or ''), '4px 0 0')
+
+    def curve_line():
+        """the curve's reading under the forwards (computed): next month and the year ahead against the gas plant's cost
+        and the week's spot"""
+        cv = FD.get('curve') or {}
+        if cv.get('m1') is None or cv.get('m1_minus_cost') is None:
+            return ''
+        word = lambda v, a, b: f'{n(abs(v), 0)} €/MWh {a if v >= 0 else b}'  # noqa: E731
+        m = cv['m1_month']
+        t = (f'{MONTHS[int(m[5:7]) - 1].capitalize()} {m[:4]} cote {fig(cv["m1"], "€/MWh")} €/MWh, {word(cv["m1_minus_cost"], "au-dessus", "en dessous")} du coût d’une centrale gaz'
+             + (f' et {word(-cv["spot_minus_m1"], "au-dessus", "en dessous")} du spot de la semaine' if cv.get('spot_minus_m1') is not None else '') + '.')
+        if cv.get('cal1') is not None and cv.get('cal1_minus_cost') is not None:
+            t += f' Le Cal {str(cv["cal1_year"])[2:]} cote {fig(cv["cal1"], "€/MWh")} €/MWh, {word(cv["cal1_minus_cost"], "au-dessus", "en dessous")} de ce coût.'
+        return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:2px 0 8px"><tr><td bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid #1F5C99;border-radius:0 6px 6px 0;padding:10px 14px">'
+                f'<p style="{f};margin:0;font-size:14px;line-height:1.5;color:#383838"><b style="color:#121212">Lecture de la courbe.</b> {esc(t)}</p></td></tr></table>')
     # the market weather of the week, as in 7 O'Klock's header (the owner, 7 Dec. 2026: « météo perdue » in PowerBrunch)
     w = E.get('weather') or {}
     wx = (f'<td class="stk" style="text-align:right;vertical-align:bottom;white-space:nowrap;padding-top:8px">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
@@ -689,17 +801,27 @@ def brunch_v2(today, E, img, imgs):
                         f'<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td style="{num_f};font-size:38px;line-height:44px;font-weight:700;color:{col};padding-right:16px;white-space:nowrap;vertical-align:middle">{"+" if up else "−"}{abs(r["pct"]):.0f} %</td>'
                         f'<td style="{f};font-size:15px;line-height:1.5;color:#E8EEF4;vertical-align:middle"><b style="color:#FFFFFF">Le chiffre de la semaine.</b> {esc(say)}</td></tr></table></td></tr></table>'),
                         pad='4px 22px 22px'))
-    for sec in B.get('sections') or []:
+    chart = lambda ch, width=636: brunch_chart(ch, img, width)  # noqa: E731
+    secs = B.get('sections') or []
+    pb = next((x for x in secs if x.get('key') == 'price_build'), None)
+    # « Ce qui a fait le prix » first after the lead, the figure of the week under it, then the month's dossier (the
+    # owner, 7 Dec. 2026)
+    pbh = price_build(pb)
+    if pbh:
+        body.insert(1, row(pbh))
+    if (B.get('dossier') or {}).get('title'):
+        body.append(row(brunch_dossier(B['dossier'], img)))
+    for sec in secs:
+        if sec is pb:
+            continue
         inner = kick(sec.get('kicker') or '') + h3(sec.get('title'))
-        ch = sec.get('chart')
-        if ch:
-            inner += (f'<a href="{SITE}#{esc(ch["page"])}" style="text-decoration:none">{img(ch["img"], ch["title"])}</a>'
-                      f'<p style="{f};margin:6px 0 14px;font-size:11.5px;line-height:1.4;color:#8A8A8A">{esc(ch["title"])} · {esc(ch["src"])} · <a href="{SITE}#{esc(ch["page"])}" style="color:{green}">voir sur le site</a></p>')
-        inner += ''.join(par(x) for x in sec['text']) + keyfigs(sec.get('key'))
+        if sec.get('chart'):
+            inner += chart(sec['chart'])
+        inner += ''.join(par(x) for x in sec['text']) + (curve_line() if sec.get('key') == 'forwards_gas' else '') + keyfigs(sec.get('key'))
         body.append(row(inner))
     # ── decision marks: where the contracts stand in their three-month range (computed), what would move prices (written) ──
     mk, RG = B.get('marks'), FG.get('ranges') or []
-    if mk or RG:
+    if mk or RG or B.get("scenarios"):
         bars = ''
         for g in RG:
             pos = int(round(max(1, min(98, g['pos']))))
@@ -727,6 +849,14 @@ def brunch_v2(today, E, img, imgs):
             both = [c for c in ((cell('À la hausse', mk['up'], '#FBEFEE', '#B8322D') if mk.get('up') else ''), (cell('À la baisse', mk['down'], '#EEF7F4', green) if mk.get('down') else '')) if c]
             sc = (f'<p style="{f};margin:14px 0 8px;font-size:15px;font-weight:700;color:#121212">Ce qui ferait bouger les prix</p><table role="presentation" width="100%" style="border-collapse:separate;border-spacing:0;table-layout:fixed"><tr>'
                   + '<td class="stkgap" width="2%" style="font-size:0;line-height:0">&nbsp;</td>'.join(both) + '</tr></table>')
+        # « Scénarios pour la semaine » (the owner, 7 Dec. 2026): each with its order of magnitude, the arithmetic given below
+        scn = B.get('scenarios') or []
+        if scn:
+            sens = FD.get('sens') or {}
+            sc += (f'<p style="{f};margin:16px 0 8px;font-size:15px;font-weight:700;color:#121212">Scénarios pour la semaine</p>'
+                   + ''.join(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 8px"><tr><td bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid #1F5C99;border-radius:0 6px 6px 0;padding:10px 14px">'
+                             f'<p style="{f};margin:0;font-size:14.5px;line-height:1.55;color:#383838"><b style="color:#121212">{esc(x.get("label") or "")}.</b> {esc(x["text"])}</p></td></tr></table>' for x in scn)
+                   + (small(f'Ordres de grandeur : +10 €/MWh sur le TTF font +{n(sens["ttf_10"], 0)} €/MWh sur le coût d’une centrale gaz ; +10 €/t de CO₂ font +{n(sens["eua_10"], 1)} €/MWh.', '2px 0 0') if sens.get('ttf_10') else ''))
         body.append(row(kick('Repères pour décider') + h3((mk or {}).get('title')) + bars + ''.join(par(x) for x in (mk or {}).get('text') or []) + sc
                         + f'<p style="{f};font-size:11.5px;line-height:1.45;color:#8A8A8A;margin:10px 0 0">Barres : fourchette des clôtures des trois derniers mois, du plus bas à gauche au plus haut à droite (EEX, ICE) ; le trait noir marque le dernier cours, pas la moyenne' + (f' · {ago}' if ago else '') + '.</p>'))
     dk = B.get('desks')
@@ -1055,7 +1185,49 @@ def html_only(today, weekly):
     return 0
 
 
+def dossier_preview(path, out):
+    """--dossier <data/dossiers/<date>.json> --out <file.html>: the dossier alone, rendered by the same function as in
+    PowerBrunch (brunch_dossier) in the mail's frame, for the owner's review of a draft (the owner, 7 Dec. 2026: « on
+    commence deux semaines avant, on le retravaille ensemble »). Its charts are drawn next to the HTML file and put in it
+    (data: URIs), so the page opens anywhere; nothing is sent and nothing is written in data/"""
+    import base64
+    import news_charts
+    with open(path) as fh:
+        ds = json.load(fh)
+    pub = os.path.splitext(os.path.basename(path))[0]
+    img_dir = os.path.join(os.path.dirname(os.path.abspath(out)), pub + '_img')
+    ds = news_charts.dossier_assets(ds, pub, img_dir)
+
+    def img(rel, alt, width=636):
+        p = rel if os.path.isabs(rel) else os.path.join(D, rel)
+        with open(p, 'rb') as fh:
+            uri = f'data:image/{"jpeg" if p.lower().endswith((".jpg", ".jpeg")) else "png"};base64,' + base64.b64encode(fh.read()).decode()
+        return f'<img src="{uri}" alt="{esc(alt)}" width="{width}" style="display:block;width:100%;max-width:{width}px;height:auto;border:0">'
+    status = {'draft': 'brouillon', 'validated': 'validé'}.get(ds.get('status'), ds.get('status') or '')
+    try:
+        d = date.fromisoformat(pub)
+        when = f'PowerBrunch du {frday(d)} {d.year}'
+    except ValueError:
+        when = 'PowerBrunch'
+    head = (f'<tr><td bgcolor="#0a0e13" style="padding:14px 22px;background:#0a0e13;border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
+            f'<p style="{BF};margin:0;font-size:13px;color:#9FB0C0">Aperçu du dossier · {esc(when)} · <b style="color:#FFFFFF">{esc(status)}</b>'
+            + (f' · commencé le {int(ds["started"][8:10])} {MOIS_C[int(ds["started"][5:7]) - 1]} {ds["started"][:4]}' if re.match(r'\d{4}-\d\d-\d\d$', ds.get('started') or '') else '') + (f'<br>Sujet : {esc(ds["subject"])}' if ds.get('subject') else '') + '</p></td></tr>')
+    html = outlook('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F1F1EF;border-collapse:collapse"><tr><td align="center" style="padding:16px 6px">'
+                   '<table role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;border-collapse:collapse;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;background:#FFFFFF;border-radius:12px">'
+                   + keep_dark(head) + f'<tr><td style="padding:22px 22px;background:#FFFFFF">{brunch_dossier(ds, img)}</td></tr></table></td></tr></table>')
+    with open(out, 'w') as fh:
+        fh.write(light_only(html))
+    print('written', out)
+    return 0
+
+
 def main():
+    if '--dossier' in sys.argv:
+        k = sys.argv.index('--dossier')
+        if '--out' not in sys.argv:
+            print('usage: python3 scripts/morning_mail.py --dossier data/dossiers/<date>.json --out <file.html>')
+            return 2
+        return dossier_preview(sys.argv[k + 1], sys.argv[sys.argv.index('--out') + 1])
     if '--html-only' in sys.argv:
         return html_only(datetime.now(PARIS).date(), '--weekly' in sys.argv)
     today, rows, lines, heading = build()

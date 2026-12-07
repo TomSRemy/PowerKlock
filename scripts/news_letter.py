@@ -1248,6 +1248,83 @@ def week_figures(today):
     return {"from": s1.isoformat(), "to": e1.isoformat(), "rows": rows, "ranges": ranges}
 
 
+# ── PowerBrunch's fundamentals (the owner, 7 Dec. 2026: the analysis read « trop superficiel »): what set the week's price,
+# computed from the site's files only, for the morning task to write from and for the mail to show. A reading of the
+# market, never advice. The gas plant: a combined-cycle plant of 50 % efficiency emitting 0.37 tCO2 per MWh of power, its
+# short-run cost = TTF / 0.5 + 0.37 × EUA at the week's last closes (the convention of the site's clean spark spread)
+GAS_EFF, GAS_CO2 = 0.5, 0.37
+BALANCE = (("load", "Consommation", "loadAvg"), ("nuclear", "Nucléaire", "nuclearAvg"), ("wind", "Éolien", "windAvg"), ("solar", "Solaire", "solarAvg"),
+           ("hydro", "Hydraulique", "hydroAvg"), ("gas", "Gaz", "gasAvg"), ("exchanges", "Échanges (− = exports)", "exchAvg"))
+
+
+def _coupled_hours(start, end, a="FR", b="DE_LU"):
+    """hours of the week when two zones had the same price (gap under 1 €/MWh), from the day-ahead series by step"""
+    h, d = 0.0, start
+    while d <= end:
+        z = (dload("history", "daily", d.isoformat() + ".json") or {}).get("zones") or {}
+        x, y = (z.get(a) or {}).get("hourly") or [], (z.get(b) or {}).get("hourly") or []
+        if x and len(x) == len(y):
+            step = 0.25 if len(x) > 30 else 1.0
+            h += step * sum(1 for p, q in zip(x, y) if p is not None and q is not None and abs(p - q) < 1)
+        d += timedelta(days=1)
+    return h
+
+
+def week_fundamentals(today):
+    """the week's fundamentals (Monday to Sunday before the edition) against the week before: the gas plant's cost and
+    the spot's premium over it, the French balance in GW (RTE éCO2mix daily averages), the FR–DE spread and the hours
+    coupled, the curve (M+1, Cal-1) against the cost and the spot, and the arithmetic sensitivities for scenarios"""
+    s1, e1 = _week_bounds(today)
+    s0, e0 = s1 - timedelta(days=7), e1 - timedelta(days=7)
+    cs = (dload("history", "commodities_series.json") or {}).get("series") or {}
+    close = lambda key, day: (_close_on((cs.get(key) or {}).get("points") or [], day) or (None, None))[1]  # noqa: E731
+    r2 = lambda v, k=1: None if v is None else round(v, k)  # noqa: E731
+    out = {"from": s1.isoformat(), "to": e1.isoformat(), "src": "ENTSO-E, RTE éCO2mix, EEX, ICE · calcul PowerKlock"}
+
+    def cost(day):
+        ttf, eua = close("ttf", day), close("eua", day)
+        return (ttf, eua, ttf / GAS_EFF + GAS_CO2 * eua) if ttf is not None and eua is not None else (ttf, eua, None)
+    t1, u1, c1 = cost(e1)
+    t0, u0, c0 = cost(e0)
+    out["gas_plant"] = {"eff": GAS_EFF, "co2": GAS_CO2, "ttf": t1, "eua": u1, "cost": r2(c1), "ttf_prev": t0, "eua_prev": u0, "cost_prev": r2(c0)}
+    a, b = _zone_week(s1, e1, "FR"), _zone_week(s0, e0, "FR")
+    sp1 = sum(a) / len(a) if len(a) >= 5 else None
+    sp0 = sum(b) / len(b) if len(b) >= 5 else None
+    out["spot"] = {"value": r2(sp1), "prev": r2(sp0)}
+    out["premium"] = {"value": r2(sp1 - c1) if sp1 is not None and c1 is not None else None,
+                      "prev": r2(sp0 - c0) if sp0 is not None and c0 is not None else None}
+    # the balance: RTE éCO2mix daily averages (data/history/rte/fr_daily.json, built from rte/<YYYY-MM>.json), in GW
+    rows = (dload("history", "rte", "fr_daily.json") or {}).get("rows") or []
+
+    def avg(f, lo, hi):
+        v = [r[f] for r in rows if lo.isoformat() <= r.get("d", "") <= hi.isoformat() and r.get(f) is not None]
+        return sum(v) / len(v) / 1000 if len(v) >= 5 else None
+    bal = []
+    for key, label, f in BALANCE:
+        x, y = avg(f, s1, e1), avg(f, s0, e0)
+        if x is not None:
+            bal.append({"key": key, "label": label, "value": r2(x), "prev": r2(y), "chg": r2(x - y) if y is not None else None})
+    out["balance"] = bal
+    de1, de0 = _zone_week(s1, e1, "DE_LU"), _zone_week(s0, e0, "DE_LU")
+    gap = lambda fr, de: sum(fr) / len(fr) - sum(de) / len(de) if len(fr) >= 5 and len(de) >= 5 else None  # noqa: E731
+    g1, g0 = gap(a, de1), gap(b, de0)
+    out["fr_de"] = {"spread": r2(g1), "prev": r2(g0), "chg": r2(g1 - g0) if g1 is not None and g0 is not None else None,
+                    "coupled_h": r2(_coupled_hours(s1, e1), 2), "coupled_h_prev": r2(_coupled_hours(s0, e0), 2)}
+    # the curve: next month (data/history/fr_forward_monthly.json, last close) and the year ahead, against the cost and the spot
+    fm = dload("history", "fr_forward_monthly.json") or {}
+    nxt = date(today.year + today.month // 12, today.month % 12 + 1, 1).isoformat()[:7]
+    m1 = ((fm.get("months") or {}).get(nxt) or {}).get("value")
+    ch = ((dload("history", "fr_market_calchain.json") or {}).get("FR") or {}).get("years") or {}
+    cy = ch.get(str(today.year + 1))
+    cal = (_close_on(list(zip(cy["dates"], cy["values"])), e1) or (None, None))[1] if cy else None
+    dif = lambda x, y: r2(x - y) if x is not None and y is not None else None  # noqa: E731
+    out["curve"] = {"m1_month": nxt, "m1": m1, "m1_asof": fm.get("asOf"), "cal1_year": today.year + 1, "cal1": cal,
+                    "m1_minus_cost": dif(m1, c1), "spot_minus_m1": dif(sp1, m1), "cal1_minus_cost": dif(cal, c1)}
+    # the sensitivities, plain arithmetic: 10 €/MWh of gas is 20 €/MWh of power at 50 %; 10 €/t of CO2 is 3.7 €/MWh
+    out["sens"] = {"ttf_10": round(10 / GAS_EFF, 1), "eua_10": round(10 * GAS_CO2, 1)}
+    return out
+
+
 EURO_BARE = re.compile(r"(?<!\d[\u202f\u00a0 ])(?<![\d,.])(\d{1,3}(?:,\d+)?)\s?€(?![/\w])")   # a price, not an amount (« 29 000 € »)
 
 
@@ -1262,6 +1339,16 @@ def fix_units(t):
     return EURO_BARE.sub(rep, t or "")
 
 
+def dossier_for(today):
+    """« Le dossier du mois » of this Monday's PowerBrunch (the owner, 7 Dec. 2026: begun two weeks before, reworked
+    with the owner): data/dossiers/<this Monday>.json, only once its status is « validated » (the owner's, never the
+    task's); a draft is never shown. Its charts drawn and its links found; None otherwise"""
+    ds = dload("dossiers", today.isoformat() + ".json")
+    if not isinstance(ds, dict) or ds.get("status") != "validated" or not ds.get("title") or not ds.get("text"):
+        return None
+    return news_charts.dossier_assets(ds, today.isoformat())
+
+
 def build_brunch(today, wb):
     """the morning task's analysis (wb › brunch), checked and cleaned, its charts drawn; None when it is missing"""
     b = wb.get("brunch") if isinstance(wb.get("brunch"), dict) else None
@@ -1271,7 +1358,7 @@ def build_brunch(today, wb):
     paras = lambda xs: [txt(x, 1200) for x in (xs if isinstance(xs, list) else [xs]) if x][:4]  # noqa: E731
     out = {"title": txt(b["title"], 200), "lead": paras(b["lead"]), "sections": [], "charts_used": []}
     t = today.isoformat()
-    for sec in (b.get("sections") or [])[:5]:
+    for sec in (b.get("sections") or [])[:6]:     # « Ce qui a fait le prix » (price_build) and up to five others
         if not isinstance(sec, dict) or not sec.get("text"):
             continue
         item = {"key": sec.get("key") or "", "kicker": clip(sec.get("kicker") or "", 60), "title": txt(sec.get("title"), 200), "text": paras(sec["text"]), "chart": None}
@@ -1299,7 +1386,11 @@ def build_brunch(today, wb):
                     "up": txt(mk.get("up"), 400), "down": txt(mk.get("down"), 400)} if mk.get("text") or mk.get("up") or mk.get("down") else None
     out["watch"] = [{"label": clip(x.get("label") or "", 60), "text": txt(x.get("text"), 300)} for x in (b.get("watch") or [])[:5] if isinstance(x, dict) and x.get("text")]
     out["facts"] = [{"label": clip(x.get("label") or "", 60), "text": txt(x.get("text"), 300)} for x in (b.get("facts") or [])[:3] if isinstance(x, dict) and x.get("text")]
+    # « Scénarios pour la semaine » (the owner, 7 Dec. 2026): 2 or 3, each with its order of magnitude from the fundamentals
+    out["scenarios"] = [{"label": clip(x.get("label") or "", 80), "text": txt(x.get("text"), 400)} for x in (b.get("scenarios") or [])[:3] if isinstance(x, dict) and x.get("text")]
     out["figures"] = week_figures(today)
+    out["fundamentals"] = week_fundamentals(today)
+    out["dossier"] = dossier_for(today)
     # which charts each edition used: the morning task reads it to change charts from week to week
     hist_p = os.path.join(ROOT, "data", "brunch_charts_used.json")
     try:
@@ -1452,6 +1543,13 @@ def prune_images(keep_days=21):
 
 
 def main():
+    if "--fundamentals" in sys.argv:
+        # the morning task reads PowerBrunch's fundamentals before writing (config/market_context_task.md):
+        #   python3 scripts/news_letter.py --fundamentals [YYYY-MM-DD of the Monday edition, default today]
+        k = sys.argv.index("--fundamentals")
+        day = date.fromisoformat(sys.argv[k + 1]) if len(sys.argv) > k + 1 else datetime.now(PARIS).date()
+        print(json.dumps(week_fundamentals(day), ensure_ascii=False, indent=1))
+        return 0
     force, use_ai, weekly = "--force" in sys.argv, "--no-ai" not in sys.argv, "--weekly" in sys.argv
     out_path = OUT_WEEK if weekly else OUT
     now = datetime.now(timezone.utc)

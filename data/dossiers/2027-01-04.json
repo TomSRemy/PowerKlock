@@ -1,0 +1,29 @@
+{
+ "status": "draft",
+ "subject": "Le pic des 3 et 4 décembre 2026 : la France a pris le prix allemand",
+ "started": "2026-12-07",
+ "kicker": "Le dossier du mois",
+ "title": "3 et 4 décembre : comment la France a pris le prix allemand",
+ "lead": "Pourquoi le spot français a-t-il atteint 865 €/MWh le 3 décembre au soir ? Le froid et l'absence de vent ont tendu le système, mais le pic vient d'ailleurs : quand la demande française a culminé, les exportations ont reculé, les frontières ont cessé d'être saturées et la France a payé le prix allemand pendant une heure et demie.",
+ "figures": [
+  {"label": "Quart d'heure de 18 h 45, 3 déc.", "value": "865 €/MWh", "note": "le plus cher depuis le 30 août 2022"},
+  {"label": "Moyenne du 4 déc.", "value": "397 €/MWh", "note": "la plus haute depuis le 16 déc. 2022"},
+  {"label": "Exportations françaises, 3 déc.", "value": "9,0 → 5,8 GW", "note": "de 17 h 15 à 19 h"},
+  {"label": "Allemagne − France, 3 déc.", "value": "+234 €/MWh", "note": "en moyenne hors de la soirée"},
+  {"label": "Quarts d'heure au-dessus de 500 €/MWh", "value": "20", "note": "le 4 déc., autant que le 16 déc. 2022"}
+ ],
+ "text": [
+  "Le jeudi 3 et le vendredi 4 décembre, le spot français a enchaîné ses deux moyennes journalières les plus élevées depuis décembre 2022 : 368 €/MWh puis 397 €/MWh, après 251 €/MWh le mercredi. Le 3 au soir, le quart d'heure de 18 h 45 a coûté 865 €/MWh, le plus cher depuis le 30 août 2022. Le lendemain, vingt quarts d'heure ont dépassé 500 €/MWh, autant que le 16 décembre 2022, dernier jour d'une telle série.",
+  "Le décor est connu : un froid installé, une consommation qui a touché 68,7 GW le 3 et un vent presque absent, 2,0 GW en moyenne le 3 et 1,3 GW le 4, contre 5,4 GW en moyenne la semaine précédente. Les moyens pilotables ont donné ce qu'ils pouvaient : à 18 h 45, le nucléaire produisait 46,5 GW, l'hydraulique 15,9 GW, son maximum de la journée, et les centrales au gaz 7,6 GW.",
+  "L'Allemagne a connu deux journées plus tendues encore : 558 €/MWh en moyenne le 3 et 491 €/MWh le 4, avec 55 puis 52 quarts d'heure au-dessus de 500 €/MWh et un maximum de 994 €/MWh le 3. Son éolien n'a produit que 3,6 GW en moyenne le 3 et 2,2 GW le 4 : les deux pays manquaient de vent en même temps, et l'Allemagne comptait sur les exportations françaises.",
+  "Ce que les prix montrent au-delà du froid, c'est le moment où la France a pris le prix allemand. Pendant la journée, la France restait nettement moins chère : 347 €/MWh en moyenne hors de la soirée, quand l'Allemagne, privée de vent elle aussi, payait 234 €/MWh de plus. Un tel écart signifie que les frontières étaient saturées par les exportations françaises. Vers 18 h, la demande française a culminé et les exportations sont tombées de 9,0 GW à 17 h 15 à 5,8 GW à 19 h. Les frontières n'étant plus saturées, le couplage des marchés a aligné les deux prix : de 18 h 45 à 20 h 15, la France a payé le prix allemand, jusqu'à 865 €/MWh.",
+  "La presse a surtout expliqué l'épisode par le vent et le froid ; les données précisent ce qui s'est passé à la pointe. Le prix français du 3 au soir a été tiré par la rareté allemande, importée par le couplage, bien plus que par le coût des centrales françaises. Un épisode de cette taille n'a pas de précédent dans l'historique du site, qui commence en 2015 : jamais la France n'avait pris en soirée un prix allemand aussi éloigné du sien le reste de la journée. Le 4, le même mécanisme a joué à quatre reprises, de 8 h à 9 h 15 puis en fin de journée, avec un maximum de 693 €/MWh.",
+  "Ramené au coût d'une centrale au gaz, environ 193 €/MWh aux cours de fin de semaine, le spot de la semaine a porté une prime de 92 €/MWh, contre 47 €/MWh la semaine précédente. C'est la rareté, et non le combustible, qui a fait le prix : le gaz a reculé dans le même temps, de 84,7 à 81,0 €/MWh. Le terme en tient compte sans s'emballer : janvier 2027 cote 206 €/MWh, 13 €/MWh au-dessus de ce coût, et le Cal 27 121 €/MWh. Le marché paie le risque d'un mois de janvier tendu, pas la répétition de cette semaine.",
+  "Trois indicateurs diront si l'épisode peut se reproduire : le vent prévu les soirs de froid, en France comme en Allemagne ; la marge entre la consommation de pointe et ce que les moyens pilotables français peuvent produire ; l'écart de prix avec l'Allemagne en journée. Tant que la France exporte à plein, elle garde son propre prix ; quand ses exportations reculent à la pointe, elle prend celui de ses voisins. La disponibilité du parc nucléaire en janvier fixera l'ampleur de ce risque."
+ ],
+ "charts": ["day_prices:2026-12-03", "day_balance:2026-12-03"],
+ "links": [
+  "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/"
+ ],
+ "sources": "prix day-ahead par quart d'heure (ENTSO-E), bilan électrique de la France (RTE éCO2mix), clôtures EEX et ICE, historique des prix PowerKlock depuis 2015."
+}
