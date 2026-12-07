@@ -135,8 +135,14 @@ def render(today, rows, lines, heading='Dans l’actualité'):
     return subject, text, html
 
 
+# a figure and its unit stay on one line (the owner's phone, 7 Dec. 2026: « 628 » at the end of a line, « €/MWh » on the
+# next; « 3 » and « °C » split the same way): a non-breaking space between them, and before « : » as French has it
+UNIT_NB = re.compile(r'(\d) (?=€|\$|%|°C|GW|MW|TWh|GWh|h\b|pts?\b|points?\b)')
+
+
 def esc(t):
-    return str(t or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    t = UNIT_NB.sub('\\1\u00a0', str(t or ''))
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 
 # 7 O'Klock Tuesday to Friday at 7:00; PowerBrunch on Monday at 8:00 instead, on the week before
@@ -319,9 +325,10 @@ def src_line(h):
 def tile_label(t):
     """a tile's label on one line in every mail client (the owner, 25 Nov. 2026: tiles of unequal sizes): short words,
     the same meaning (« Spot France aujourd'hui » → « Spot France », « Garanties d'origine 2027 » → « GO 2027 »)"""
+    # « Cal 27 France » → « Cal 27 FR »: cut to « Cal 27 Fra… » on a phone (7 Dec. 2026)
     # « aujourd'hui » is left out: the tile's « vs veille » line says it is today's price (27 Nov.: cut on a phone)
     for a, b in ((" aujourd'hui", ""), (" aujourd’hui", ""), ("Garanties d'origine", "GO"), ("Garanties d’origine", "GO"),
-                 ("Pointe − base", "Pointe−base")):
+                 ("Pointe − base", "Pointe−base"), ("Cal 27 France", "Cal 27 FR"), ("Cal 28 France", "Cal 28 FR")):
         t = t.replace(a, b)
     return t[:22]
 
