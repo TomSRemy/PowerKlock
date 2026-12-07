@@ -391,8 +391,10 @@ def build(items, today, logo_cid='pk-logo.png'):
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG}"><tr><td align="center" style="padding:24px 12px;background:{BG}">'
             f'<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;background:{BG}">'
             f'<tr><td style="padding:0 0 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
-            f'<td style="vertical-align:middle"><img src="cid:{logo_cid}" width="30" height="30" alt="" style="display:inline-block;vertical-align:middle;border-radius:7px;border:0">'
-            f'<span translate="no" style="vertical-align:middle;color:#FFFFFF;font-family:{SANS};font-size:17px;font-weight:600;padding-left:10px">Power.Klock</span></td>'
+            # the lightning mark, then the name written as in the logo: « Power » in white, « .Klock » bold in the yellow (owner, 7 Dec. 2026)
+            f'<td style="vertical-align:middle"><img src="cid:{logo_cid}" width="32" height="32" alt="" style="display:inline-block;vertical-align:middle;border-radius:8px;border:0">'
+            f'<span translate="no" style="vertical-align:middle;padding-left:10px;font-family:{SANS};font-size:19px;letter-spacing:.2px;color:#FFFFFF;font-weight:400">Power'
+            f'<span style="color:{ACCENT};font-weight:700">.Klock</span></span></td>'
             f'<td align="right" style="vertical-align:middle;color:{MUTED};font-family:{MONO};font-size:12px;letter-spacing:.5px">{esc(tag)}</td></tr></table></td></tr>'
             + ''.join(blocks)
             + f'<tr><td style="padding-top:12px"><a href="{cta[1]}" style="display:block;background:{ACCENT};color:{BG};text-align:center;border-radius:9px;padding:13px;font-family:{SANS};font-size:15px;font-weight:600;text-decoration:none">{esc(cta[0])} →</a></td></tr>'
