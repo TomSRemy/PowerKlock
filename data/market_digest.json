@@ -1,51 +1,51 @@
 {
- "updated": "2026-12-04T16:32:08+00:00",
- "asof": "2026-12-04",
+ "updated": "2026-12-07T16:32:26+00:00",
+ "asof": "2026-12-07",
  "notes": 6,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 49457,37 MW, et les prix de l'électricité ont augmenté. La consommation d'électricité devrait atteindre 810 TWh en 2050.",
-   "text_en": "French nuclear power plant availability has improved to 49457.37 MW, and electricity prices have increased. Electricity consumption is expected to reach 810 TWh by 2050.",
+   "text": "La disponibilité du parc nucléaire français demeure limitée, avec une moyenne hebdomadaire de 285 €/MWh pour les prix spot de l’électricité. Cela réduit les marges entre l’offre et la demande et pousse les prix à la hausse.",
+   "text_en": "The availability of the French nuclear fleet remains limited, with a weekly average of 285 €/MWh for spot electricity prices. This reduces the margins between supply and demand and drives prices up.",
    "tone": "up"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les tensions au Moyen-Orient ont augmenté, avec des attaques contre des pétroliers et des installations pétrolières, ce qui pousse les prix du pétrole à la hausse.",
-   "text_en": "Tensions in the Middle East have increased, with attacks on oil tankers and oil facilities, driving up oil prices.",
-   "tone": "up"
+   "text": "La reprise des exportations du Golfe modère les cours du brut, mais la multiplication des attaques iraniennes contre les pétroliers dans le détroit d’Ormuz entretient la prime de risque géopolitique.",
+   "text_en": "The recovery of Gulf exports moderates crude prices, but the multiplication of Iranian attacks on tankers in the Strait of Hormuz maintains the geopolitical risk premium.",
+   "tone": "down"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "Les exportations de gaz norvégien ont été limitées en raison d'opérations de maintenance et d'arrêts, ce qui a soutenu les prix du gaz.",
-   "text_en": "Norwegian gas exports have been limited due to maintenance and outages, supporting gas prices.",
-   "tone": "up"
+   "text": "La reprise progressive des flux norvégiens de gaz a limité l’envolée des cours du gaz, mais la situation des réserves européennes suscite des inquiétudes avec un taux de remplissage sous les 64 %.",
+   "text_en": "The gradual recovery of Norwegian gas flows has limited the surge in gas prices, but the situation of European reserves raises concerns with a fill rate below 64%.",
+   "tone": "flat"
   }
  ],
  "outlook": {
   "oil": {
-   "tone": "up",
-   "text": "Les prix du pétrole devraient continuer à augmenter en raison des tensions au Moyen-Orient.",
-   "text_en": "Oil prices are expected to continue rising due to Middle East tensions."
+   "tone": "down",
+   "text": "La reprise des exportations du Golfe devrait modérer les cours du brut",
+   "text_en": "The recovery of Gulf exports is expected to moderate crude prices"
   },
   "gas": {
-   "tone": "up",
-   "text": "Les prix du gaz devraient rester élevés en raison de la demande accrue et des limitations d'approvisionnement.",
-   "text_en": "Gas prices are expected to remain high due to increased demand and supply limitations."
+   "tone": "flat",
+   "text": "La situation des réserves européennes devrait rester tendue",
+   "text_en": "The situation of European reserves is expected to remain tight"
   },
   "power": {
-   "tone": "flat",
-   "text": "Les prix de l'électricité devraient rester stables, avec une demande et une offre en équilibre.",
-   "text_en": "Electricity prices are expected to remain stable, with balanced demand and supply."
+   "tone": "up",
+   "text": "Les prix de l’électricité devraient rester élevés en raison de la disponibilité limitée du parc nucléaire français",
+   "text_en": "Electricity prices are expected to remain high due to the limited availability of the French nuclear fleet"
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone devraient rester stables, avec une demande et une offre en équilibre.",
-   "text_en": "Carbon prices are expected to remain stable, with balanced demand and supply."
+   "text": "Le carbone devrait rester porté par les anticipations d’un recours plus important aux moyens de production électrique fossiles",
+   "text_en": "Carbon is expected to remain supported by expectations of increased use of fossil fuel-based power generation"
   }
  }
 }

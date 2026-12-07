@@ -1,7 +1,64 @@
 {
- "updated": "2026-12-07T06:31:52+00:00",
+ "updated": "2026-12-07T16:32:10+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
+  {
+   "desk": "Axpo",
+   "date": "2026-12-07",
+   "link": "https://www.axpo.com/se/en/newsroom/magazine/energy-market/winter-tightness-lifts-electricity-spot-prices-while-futures-eas.html",
+   "title": "Winter tightness lifts electricity spot prices while futures ease",
+   "headlines": [
+    {
+     "section": "Gas",
+     "headline": "Last month, we noted that Europe was heading into winter at high post-2022 price levels."
+    },
+    {
+     "section": "Outlook",
+     "headline": "Looking ahead, we expect spot prices to be lower in December than November, as milder, windier weather should follow some low-wind days early in the month."
+    },
+    {
+     "section": "Macro",
+     "headline": "Last but not least, we continue to monitor macroeconomic developments closely."
+    }
+   ],
+   "lean": {
+    "gas": "down"
+   }
+  },
+  {
+   "desk": "Opéra Énergie",
+   "date": "2026-12-07",
+   "link": "https://opera-energie.com/media/notes-analyse-prix-electricite-gaz-07-decembre-2026/",
+   "title": "Un début d’hiver qui met les marchés à l’épreuve",
+   "headlines": [
+    {
+     "section": "Contexte",
+     "headline": "Un début d’hiver qui met les marchés à l’épreuve"
+    },
+    {
+     "section": "Marché de l’électricité",
+     "headline": "Des conditions de production moins favorables"
+    },
+    {
+     "section": "Marché du gaz",
+     "headline": "Les stocks européens fondent à l’approche de l’hiver"
+    },
+    {
+     "section": "Marché du carbone",
+     "headline": "Le carbone bénéficie d’une demande accrue des énergéticiens"
+    },
+    {
+     "section": "Marché du pétrole",
+     "headline": "La reprise des exportations du Golfe modère les cours du brut"
+    }
+   ],
+   "lean": {
+    "power": "flat",
+    "gas": "up",
+    "co2": "flat",
+    "oil": "flat"
+   }
+  },
   {
    "desk": "ENGIE",
    "date": "2026-12-03",
@@ -85,64 +142,6 @@
    ],
    "lean": {
     "power": "up"
-   }
-  },
-  {
-   "desk": "Opéra Énergie",
-   "date": "2026-11-30",
-   "link": "https://opera-energie.com/media/notes-analyse-prix-electricite-gaz-30-novembre-2026/",
-   "title": "Les marchés de l'énergie abordent l'hiver sans réelle sérénité",
-   "headlines": [
-    {
-     "section": "Contexte",
-     "headline": "Les marchés de l’énergie abordent l’hiver sans réelle sérénité"
-    },
-    {
-     "section": "Marché de l’électricité",
-     "headline": "L’équilibre électrique français se resserre"
-    },
-    {
-     "section": "Marché du gaz",
-     "headline": "Une accalmie à relativiser"
-    },
-    {
-     "section": "Marché du carbone",
-     "headline": "Le carbone renoue avec la hausse"
-    },
-    {
-     "section": "Marché du pétrole",
-     "headline": "Le pétrole recule malgré les tensions au Moyen-Orient"
-    }
-   ],
-   "lean": {
-    "power": "flat",
-    "gas": "down",
-    "co2": "up",
-    "oil": "flat"
-   }
-  },
-  {
-   "desk": "Axpo",
-   "date": "2026-11-06",
-   "link": "https://www.axpo.com/se/en/newsroom/magazine/energy-market/european-energy-prices-head-into-winter-at-post-2022-highs---axp.html",
-   "title": "European energy prices head into winter at post-2022 highs",
-   "headlines": [
-    {
-     "section": "Power",
-     "headline": "The winter pressure we flagged in October has arrived early."
-    },
-    {
-     "section": "Gas",
-     "headline": "On the gas front, European benchmark TTF spot prices averaged 87 euros per megawatt-hour (EUR/MWh) in October, up 12 EUR/MWh on the month, and breached 100 EUR/MWh at month end for the first time since December 2022."
-    },
-    {
-     "section": "Macro",
-     "headline": "On the macro front, economists and purchasing manager surveys (PMI) continue to suggest a slight acceleration of GDP growth in Europe in 2027, which could support energy consumption."
-    }
-   ],
-   "lean": {
-    "power": "flat",
-    "gas": "up"
    }
   }
  ]
