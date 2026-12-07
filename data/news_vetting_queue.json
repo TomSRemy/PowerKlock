@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T13:40:58+00:00",
+ "updated": "2026-12-07T14:41:07+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -14,8 +14,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "CEEnergynews",
-   "site": "ceenergynews.com",
+   "outlet": "economie.gouv.fr",
+   "site": "tresor.economie.gouv.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -32,8 +32,20 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Energy News Beat",
+   "site": "energynewsbeat.co",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "euro petrole",
    "site": "euro-petrole.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "fr.qz.com",
+   "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -68,6 +80,30 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Maritime Journal",
+   "site": "maritimejournal.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "NewzTodays",
+   "site": "newztodays.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Orange Actualités",
+   "site": "actu.orange.fr",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Petites Affiches",
+   "site": "petitesaffiches.fr",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "Planet Sans Fil",
    "site": "planet-sansfil.com",
    "n": 1,
@@ -80,6 +116,12 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "PricePedia",
+   "site": "pricepedia.it",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "Sea News",
    "site": "seanews.co.uk",
    "n": 1,
@@ -88,12 +130,6 @@
   {
    "outlet": "The Diplomatic Insight",
    "site": "thediplomaticinsight.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Think Business",
-   "site": "thinkbusiness.ie",
    "n": 1,
    "first_seen": "2026-12-07"
   },
