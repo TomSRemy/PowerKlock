@@ -512,6 +512,15 @@ function addFullscreen(canvasId, content) {
   btn.innerHTML = PK_ICON_FS;
   btn.onclick = (ev) => {
     if (ev) ev.stopPropagation();
+    // a chart drawn when it comes into view (a section just unfolded): bring it there, wait for it (up to 4 s), then open
+    const now = document.getElementById(canvasId) || canvas;
+    if (window.Chart && !Chart.getChart(now) && !btn._pkWait) {
+      btn._pkWait = true;
+      try { now.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+      let n = 0;
+      const t = setInterval(() => { const c = document.getElementById(canvasId) || canvas; if (Chart.getChart(c) || ++n >= 20) { clearInterval(t); btn.onclick(); btn._pkWait = false; } }, 200);
+      return;
+    }
     try {
       // The page may have re-rendered: use the canvas currently carrying this id.
       const cv = document.getElementById(canvasId) || canvas;

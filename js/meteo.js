@@ -208,7 +208,7 @@ _wxReg({
     const w = _wxWeighted(res, p.cc, r => r.hourly[V.key]);
     const pal = ['#7FC8F8', '#C4A57B', '#ED6965', '#F2A65A', '#FBBF24', '#94D2BD', '#F472B6', '#8D99AE'];
     const labels = H.map(t => t.slice(8, 10) + '/' + t.slice(5, 7) + ' ' + t.slice(11, 16));
-    const ds = [{ label: WX_NAMES[p.cc] + ' (weighted)', data: w.map(v => v == null ? null : +v.toFixed(2)), borderColor: '#FFFFFF', borderWidth: 2.2, pointRadius: 0, tension: 0, fill: false, order: -1 }]
+    const ds = [{ label: (!window.PKI18n || PKI18n.lang !== 'en') ? PKI18n.tr(WX_NAMES[p.cc]) + ' (pondérée)' : WX_NAMES[p.cc] + ' (weighted)', data: w.map(v => v == null ? null : +v.toFixed(2)), borderColor: '#FFFFFF', borderWidth: 2.2, pointRadius: 0, tension: 0, fill: false, order: -1 }]
       .concat(res.map((r, k) => ({ label: cities[k][0], data: r.hourly[V.key], borderColor: rgba(pal[k % pal.length], .7), borderWidth: 1, pointRadius: 0, tension: 0, fill: false })));
     if (p.v === 'precip') ds.forEach(d => { d.type = 'bar'; d.backgroundColor = d.borderColor; });
     _fuelChart(cid, { type: 'line', data: { labels, datasets: ds }, options: _fuelOpts({

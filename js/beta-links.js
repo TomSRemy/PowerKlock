@@ -68,7 +68,7 @@
         L('intel/regulation?m=capa-new', '', '', 'La réforme du 1er novembre 2026 (Évolutions)', 'The reform of 1 November 2026 (Events)')]],
     // Spark & dark ↔ Gaz & CO₂ › Prix spot, → Day-ahead
     ['spark', body('hs-body-spark-0'),
-      [L('markets/fuels', 'Gaz et carbone', 'Gas & carbon', 'Les prix du gaz et du CO₂ qui font le coût (Prix spot)', 'The gas and CO₂ prices behind the cost (Spot prices)'),
+      [L('markets/fuels', 'Gaz et carbone', 'Gas & carbon', 'Les prix du gaz et du CO₂ qui font le coût (Prix spot)', 'The gas and CO₂ prices behind the cost (Fuel spot prices)'),
         L('markets/spot', ...DA_DAILY, 'Le prix day-ahead face auquel la marge se calcule (Day-ahead › Quotidien)', 'The day-ahead price the margin is taken against (Day-ahead › Daily)')]],
     ['fuels', body('hs-body-eua-0'), [L('markets/fuels/spreads', ...DA_DAILY, 'La marge d’une centrale à gaz ou à charbon à ces prix (Spark & dark spreads)', 'A gas or coal plant’s margin at these prices (Spark & dark spreads)')]],
     // Équilibrage › Prix des écarts → Référence PPA › Coût des écarts ; Réserves → Pricer BOA

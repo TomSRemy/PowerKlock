@@ -216,7 +216,7 @@
     const ss = days.slice(-30).map(x => { const r = C.refsFor(x.d); return [x.d, C.cleanSpark(x.avg, r.ttf, r.eua)]; }), sL = last(ss), sP = prev(ss);
     const r0 = C.refsFor(d0), cd = C.cleanDark(de, r0.coal, r0.eurusd, r0.eua);
     const cards = [
-      { ico: 'spot', title: T('Prix spot', 'Spot prices'), route: 'markets/fuels', lab: T('Gaz TTF day-ahead · ', 'TTF day-ahead gas · ') + dm(t && t.d), big: nf(t && t.v, 2), u: '€/MWh', c: chgP(t && t.pct), vs: T('vs séance préc.', 'vs prev. session'), x: t && t.pct, mv: T('le gaz TTF', 'TTF gas'),
+      { ico: 'spot', title: T('Prix spot', 'Fuel spot prices'), route: 'markets/fuels', lab: T('Gaz TTF day-ahead · ', 'TTF day-ahead gas · ') + dm(t && t.d), big: nf(t && t.v, 2), u: '€/MWh', c: chgP(t && t.pct), vs: T('vs séance préc.', 'vs prev. session'), x: t && t.pct, mv: T('le gaz TTF', 'TTF gas'),
         sub: 'EUA ' + C.contractLabel('eua') + ' ' + nf(e && e.v, 2) + ' €/t (' + sg(e && e.pct, 2) + ' %)' + (p ? ' · PEG ' + nf(p.v, 2) : '') + (ag ? T(' · stockage UE ', ' · EU storage ') + nf(ag.v) + ' %' : ''),
         extra: rng52(C.pts('ttf'), t && t.v, 'TTF', 1),
         chart: ch2(ttf, avg(ttf.map(x => x[1])), 2), src: T('Données de marché · TTF, 30 séances, moyenne en tirets · barre : 52 semaines · GIE AGSI', 'Market data · TTF, 30 sessions, average dashed · bar: 52 weeks · GIE AGSI') },

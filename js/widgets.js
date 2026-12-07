@@ -207,7 +207,7 @@
       const s = on(b.dataset.wid);
       b.classList.toggle('on', s);
       b.textContent = s ? '★' : '☆';
-      b.title = s ? 'On My Dashboard · click to remove' : 'Add to My Dashboard';
+      const fr = (!window.PKI18n || PKI18n.lang !== 'en'); b.title = s ? (fr ? 'Dans Mes tableaux de bord · cliquer pour retirer' : 'On My Dashboard · click to remove') : (fr ? 'Ajouter à Mes tableaux de bord' : 'Add to My Dashboard');
       b.setAttribute('aria-pressed', s ? 'true' : 'false');
     });
   }

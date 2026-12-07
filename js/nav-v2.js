@@ -443,7 +443,13 @@
   // Power system overview and the address bar says so
   const MOVED = beta ? { 'system/france': 'system/overview' } : {};
   // a view that became a page of its own (note 49): its former address with ?v= opens that page
-  const VMOVED = beta ? { 'system/weather': { 2: 'system/weather/hydro' } } : {};
+  // (a target may name a view: 'page?v=<n>' in the current site's counting, read as any old address, or 'page?view=<name>')
+  // The current site's Renewables views 0 Daily, 1 History, 2 M0 & tenders, 3 Cannibalisation, 4 Forward capture,
+  // 5 Europe were shared under #renewables/capture and #renewables/m0 alike; the BESS index (view 6) is a Tools page.
+  const VMOVED = beta ? { 'system/weather': { 2: 'system/weather/hydro' },
+    'renewables/capture': { 0: 'renewables/production', 2: 'renewables/m0' },
+    'renewables/m0': { 0: 'renewables/production', 1: 'renewables/capture?v=1', 3: 'renewables/capture?v=3', 4: 'renewables/capture?v=4', 5: 'renewables/capture?v=5' },
+    'markets/bess': { 6: 'tools/bess-index' }, 'tools/bess': { 6: 'tools/bess-index' } } : {};
   function go(route, push) {
     if (MOVED[route]) route = MOVED[route];   // write() puts the new address in place of the old (or after the page left, on a click)
     const t = R[route]; if (!t) return false;
@@ -481,7 +487,9 @@
   // an address may carry settings after the page (#tools/compare?s=…): kept for the page, which reads them once
   // a moved page's old address reads as its new one (the first paint, Back and Forward open the right page)
   const routeOfHash = () => { const m = location.hash.match(/^#([a-z0-9/-]+)(?:\?([^#]*))?$/); let k = m && (MOVED[m[1]] || m[1]); if (!m || !R[k]) return null;
-    const vm = m[2] && VMOVED[k] && VMOVED[k][new URLSearchParams(m[2]).get('v')]; if (vm) { k = vm; m[2] = ''; if (window.pkHashParams) delete window.pkHashParams.v; }
+    const vm = m[2] && VMOVED[k] && VMOVED[k][new URLSearchParams(m[2]).get('v')];
+    if (vm) { [k, m[2]] = vm.split('?'); m[2] = m[2] || ''; if (window.pkHashParams) delete window.pkHashParams.v; if (!R[k]) return null;
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#' + vm); } catch (_) {} }   // the rest of the site reads the new address
     if (m[2]) { window.pkHashRoute = k; window.pkHashParams = Object.fromEntries(new URLSearchParams(m[2])); } else if (window.pkHashParams) delete window.pkHashParams.v; return k; };
   const foreignHash = () => /^#(board|solo)=|^#app(\/|$)|access_token=|error_description=/.test(location.hash);   // #app: the phone app (js/app.js) draws itself
 

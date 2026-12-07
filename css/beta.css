@@ -19,6 +19,8 @@ html.pk-beta .topbar-right .pk-theme-btn { margin-right: 0; }
 html.pk-beta #pk-search-btn { display: none; }
 @media (max-width: 1279px) { html.pk-beta .topbar .clock { display: none; } }
 @media (max-width: 1100px) { html.pk-beta .pk-status-badge .pk-status-txt { display: none; } html.pk-beta .pk-zone-l { display: none; } .pkb-search kbd { display: none; } }
+/* the right-hand buttons keep their width, the search box gives way (« Se connecter » ran 15 px past the edge at 1024 px) */
+@media (min-width: 769px) { html.pk-beta .topbar-right { flex-shrink: 0; } }
 @media (max-width: 768px) {
   .pkb-search { flex: 1 1 auto; min-width: 0; margin-left: 4px; }
   .pkb-search span { display: none; }

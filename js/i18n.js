@@ -85,7 +85,9 @@
   }
   let queued = new Set(), raf = 0;
   const flush = () => { raf = 0; const q = queued; queued = new Set(); q.forEach(walk); };
-  const obs = new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') queued.add(m.target); else m.addedNodes.forEach(n => queued.add(n)); } if (!raf) raf = requestAnimationFrame(flush); });
+  // a tooltip or label set later on an element already there (a star's title, a chart's aria-label) is translated too
+  const attr = (e, a) => { const v = e.getAttribute(a); if (!v || (e.closest && e.closest('[translate="no"]'))) return; const n = tr(v); if (n !== v) e.setAttribute(a, n); };
+  const obs = new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') attr(m.target, m.attributeName); else if (m.type === 'characterData') queued.add(m.target); else m.addedNodes.forEach(n => queued.add(n)); } if (!raf) raf = requestAnimationFrame(flush); });
   const plugin = { id: 'pkI18n', beforeUpdate(ch) {
     if (!D) return;
     (ch.config.data.datasets || []).forEach(d => { if (typeof d.label === 'string') d.label = tr(d.label); });
@@ -118,7 +120,7 @@
     }
     walk(document.body);
     show();
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder', 'aria-label'] });
     window.PKI18n = { tr, lang, num: fmtText, walk, ready: true };   // walk(el): translate a block at once, before it is painted
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

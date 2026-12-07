@@ -9,6 +9,14 @@
   const $ = id => document.getElementById(id);
   const fr = () => !window.PKI18n || PKI18n.lang !== 'en';
   const T = (f, e) => fr() ? f : e;
+  // EDF publishes most reasons in both languages, split by a line of dashes ("Essai programmé. -------- Planned test."):
+  // the page shows the part in its own language (the whole message when it has one language only)
+  const frScore = s => (s.match(/[éèêàçùâîôû]|\b(la|le|les|des|du|une|est|sont|pour|avec|sera|seront|par|sur)\b/gi) || []).length
+    - (s.match(/\b(the|will|is|are|of|to|for|with|be|by|at|on)\b/gi) || []).length;
+  // (the feed keeps 200 characters: a part cut short gives way to the complete one)
+  const reasonText = r => { r = String(r || ''); const p = r.split(/\s*-{3,}\s*/).map(x => x.trim()).filter(Boolean); if (p.length === 1) return p[0]; if (p.length !== 2) return r;
+    const frFirst = frScore(p[0]) >= frScore(p[1]), want = fr() === frFirst ? 0 : 1;
+    return want === 1 && r.length >= 199 ? p[0] : p[want]; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const num = (v, d) => v == null || !isFinite(v) ? '–' : fr() ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
   const DAY = 864e5;
@@ -107,7 +115,7 @@
     $('ro-table').innerHTML = `<thead><tr><th style="text-align:left">${T('Réacteur', 'Unit')}</th><th style="text-align:left">${T('Type', 'Type')}</th><th>${T('Début', 'Start')}</th><th>${T('Fin prévue', 'Expected end')}</th><th>${T('MW indisp.', 'MW out')}</th><th style="text-align:left">${T('Motif', 'Reason')}</th><th>${T('Publié', 'Published')}</th></tr></thead><tbody>` +
       rows.slice(0, 80).map(e => `<tr><td class="l" style="text-align:left;font-weight:600">${esc(e.unit)}${dt(e.start) <= now ? ` <span style="color:var(--text3);font-weight:400">· ${T('en cours', 'now')}</span>` : ''}</td>` +
         `<td class="l" style="text-align:left;color:${e.type === 'forced' ? C_FORCED : C_PLAN}">${e.type === 'forced' ? T('Fortuit', 'Forced') : T('Planifié', 'Planned')}</td>` +
-        `<td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td><td class="l" style="text-align:left;color:var(--text2)">${esc(e.reason)}</td><td>${e.published ? dshort(e.published.slice(0, 16) + 'Z') : ''}</td></tr>`).join('') + '</tbody>';
+        `<td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td><td class="l" style="text-align:left;color:var(--text2)">${esc(reasonText(e.reason))}</td><td>${e.published ? dshort(e.published.slice(0, 16) + 'Z') : ''}</td></tr>`).join('') + '</tbody>';
   }
   window.PKRemitUnits = { render };
 })();

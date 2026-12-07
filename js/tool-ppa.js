@@ -1536,8 +1536,9 @@
   function inSummary(o) {
     const sum = $('pp-in-sum');
     if (sum && o) { const t = sum.closest('.hist-section').classList.contains('collapsed');
-      sum.textContent = t ? [(S.tech === 'solar' ? 'Solar' : 'Wind') + ' ' + o.tenor[0] + (o.tenor.length > 1 ? '–' + o.tenor[o.tenor.length - 1] : ''), f0(o.volume) + ' MWh/yr',
-        'Cal ' + o.fwds.map(f2).join(' / '), 'years ' + o.sel.map(y => String(y).slice(2)).join(','), 'imb. ' + f2(o.imb), 'GO ' + f2(o.goW), 'margin ' + f2(o.margin), 'click to edit'].join(' · ')
+      const F = FRDOC();
+      sum.textContent = t ? [(S.tech === 'solar' ? (F ? 'Solaire' : 'Solar') : (F ? 'Éolien' : 'Wind')) + ' ' + o.tenor[0] + (o.tenor.length > 1 ? '–' + o.tenor[o.tenor.length - 1] : ''), f0(o.volume) + (F ? ' MWh/an' : ' MWh/yr'),
+        'Cal ' + o.fwds.map(f2).join(' / '), (F ? 'années ' : 'years ') + o.sel.map(y => String(y).slice(2)).join(', '), (F ? 'écarts ' : 'imb. ') + f2(o.imb), 'GO ' + f2(o.goW), (F ? 'marge ' : 'margin ') + f2(o.margin), F ? 'cliquer pour modifier' : 'click to edit'].join(' · ')
         : 'Click to fold the inputs into one line'; }
   }
   function renderRest(o) {
@@ -1584,7 +1585,7 @@
       step('1 · Weather', wm.N + ' years', 'daily sun and wind drawn from each month’s real distribution, with persistence · <a href="#hs-pp-wx" data-go="hs-pp-wx">simulation</a>'),
       step('2 · Production', f0(wm.capS[0]) + ' GW solar · ' + f0(wm.capW[0]) + ' GW wind', `installed in ${T0} on the PPE3 path, hourly shape of a real day`),
       step('3 · Prices', 'Cal ' + f2(wm.years[0].cal), `forward curve × effect of net residual load, measured on ${wm.recent.join('–')}; each year rescaled to its Cal`),
-      step('4 · Capture value', f2(wm.fair) + ' €/MWh', `capture rate ${pc(wm.years[0].rate)} in ${T0}, cannibalisation ${pc(wm.years[0].cannib)}`),
+      step('4 · Capture value', f2(wm.fair) + ' €/MWh', FRDOC() ? `taux de capture ${pc(wm.years[0].rate).replace('.', ',')} en ${T0}, cannibalisation ${pc(wm.years[0].cannib).replace('.', ',')}` : `capture rate ${pc(wm.years[0].rate)} in ${T0}, cannibalisation ${pc(wm.years[0].cannib)}`),
       step('5 · Risk premium', '−' + f2(wm.premium) + ' €/MWh', `${o.alpha} % of simulated deliveries earn less`),
       step('PPA price', f2(o.ppa) + ' €/MWh', `imbalance −${f2(o.imb)}, GO +${f2(o.goW)}, margin −${f2(o.margin)}`, 'final'),
     ].join('') : fm ? [
@@ -1801,7 +1802,9 @@
       if (has('capfit')) ppaChart(ids.capfit, { type: 'scatter', data: { datasets: ds2 }, plugins: [labelPlugin(marks2)],
         options: _fuelOpts({ interaction: { mode: 'nearest', intersect: true }, plugins: { pkHoverReadout: false, tooltip: { enabled: true, callbacks: { label: c => ` ${c.raw.yr || ''} ${c.raw.x.toFixed(1)} GW · ${c.raw.y.toFixed(1)} %` } } },
           layout: { padding: { right: 30, top: 10 } }, scales: { x: Object.assign(_fuelAxis(tech + ' installed capacity (GW)'), { type: 'linear' }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-cp-vs-capacity');
-      setT('capfitSub', `Each point = one year (${(st.conv === 'curt' ? 'curtailment at prices < 0' : st.conv === 'pos' ? 'hours > 0 €/MWh' : 'all hours')}). Log fit on ${fit.use.join(', ')}; PPE3 targets ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + g + ' GW').join(', ')}${o.model === 'capacity' ? ' · drives the projection (anchored on ' + lastY + ')' : ''}.`);
+      setT('capfitSub', FRDOC()
+        ? `Chaque point = une année (${(st.conv === 'curt' ? 'arrêt aux prix < 0' : st.conv === 'pos' ? 'heures > 0 €/MWh' : 'toutes les heures')}). Ajustement logarithmique sur ${fit.use.join(', ')} ; objectifs PPE3 ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + String(g).replace('.', ',') + ' GW').join(', ')}${o.model === 'capacity' ? ' · fait la projection (ancrée sur ' + lastY + ')' : ''}.`
+        : `Each point = one year (${(st.conv === 'curt' ? 'curtailment at prices < 0' : st.conv === 'pos' ? 'hours > 0 €/MWh' : 'all hours')}). Log fit on ${fit.use.join(', ')}; PPE3 targets ${Object.entries(PPE3[st.tech]).map(([y, g]) => y + ' ' + g + ' GW').join(', ')}${o.model === 'capacity' ? ' · drives the projection (anchored on ' + lastY + ')' : ''}.`);
     } else if (has('capfit')) noDataMsg(ids.capfit, 'Installed capacity not available', '');
     // France and its neighbours: capture rate against installed capacity, one colour per country with its trend (log fit)
     if (has('xc') && D.cc) drawXC(ids.xc, ids.xcSub, st);
@@ -2273,7 +2276,7 @@
   function renderDoc(o) {
     const el = $('pp-doc'); if (!el) return;
     el.innerHTML = `
-<h4>Capacity-trend method (default)</h4>
+<h4>${FRDOC() ? 'Méthode de la tendance de capacité (par défaut)' : 'Capacity-trend method (default)'}</h4>
 <ol>
 <li><b>Forward.</b> France baseload Cal contracts of each delivery year (latest settlements), editable. Weighted by the expected production of each year (degradation ${(o.degr * 100).toFixed(2)} %/yr) and a discount factor at ${(o.disc * 100).toFixed(1)} %/yr.</li>
 ${FRDOC() ? `<li><b>Cannibalisation.</b> Décote de profil = 1 − prix capté ÷ prix base, par année civile : nationale (production RTE éCO2mix × day-ahead ENTSO-E) ou celle du parc (sa courbe × prix quart-horaires France). Convention : ${S.conv === 'pos' ? 'heures à prix < 0 retirées du prix capté et du prix base (décote passée)' : 'toutes les heures (comme le M0 de la CRE)'}.
@@ -2296,7 +2299,7 @@ ${FRDOC() ? `<p>Mode projeté (par défaut) : <code>décote(a) = tendance des N 
 <li><b>Forward price curve (FPC).</b> Hourly prices for each delivery year: the usual shape of prices (month in the year, weekday / Saturday / Sunday in the month, hour in the day), averaged on the years used, then calibrated on today’s quotes without arbitrage — months, then quarters and seasons, then each year exactly on its Cal.</li>
 <li><b>(2) Forward profile cost.</b> The expected production (average by month and hour) valued on the FPC, compared with a flat delivery. It contains the usual shape, not the weather link: the FPC is smooth.</li>
 <li><b>(1) Historical and (3) decorrelated profile costs</b>, year by year: the real production on the real prices (1), and on the FPC shape recalibrated on that year’s monthly prices (3). <b>Cannibalisation = (1) − (3)</b>: what the weather link cost that year.</li>
-<li><b>Projection</b> of the cannibalisation with installed capacity (or flat), then <code>capture = Cal × (1 + profile cost + cannibalisation)</code>; the risk premium comes from the spread of the yearly cannibalisation.</li>
+<li><b>Projection</b> of the cannibalisation with installed capacity (or flat), then <code>${FRDOC() ? 'capture = Cal × (1 + coût de profil + cannibalisation)' : 'capture = Cal × (1 + profile cost + cannibalisation)'}</code>; the risk premium comes from the spread of the yearly cannibalisation.</li>
 </ol>
 <h4>Weather simulation method</h4>
 <ol>
@@ -2324,7 +2327,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
 <li><b>Hourly price forward curve.</b> Build hourly prices from the Cal forwards and a shape (month × day type × hour, with a solar-hour discount growing with capacity) and price the asset's profile on it, instead of one shape discount per year. Most rigorous; needs the shape calibration.</li>
 <li><b>Negative prices as a clause.</b> Model the contract options explicitly: no payment when the price is negative (common in French PPAs) or curtailment from a threshold, with a projected number of negative hours (Negative prices page) — today only the "hours > 0" convention approximates it.</li>
 <li><b>Imbalance, asset level.</b> The default imbalance cost is now a basic national estimate (day-ahead forecast error of national solar / wind × (imbalance price − spot), last 12 months). An asset's own forecast error is usually larger: an uplift per technology, or the asset's forecasts, would refine it.</li>
-<li><b>Volume risk in two parts.</b> P50 / P90 production from the asset's yield study, plus weather-year noise; today one σ per year.</li>
+<li>${FRDOC() ? '<b>Risque volume en deux parties.</b> Production P50 / P90 de l’étude de productible du parc, plus le bruit des années météo ; aujourd’hui un σ par an.' : '<b>Volume risk in two parts.</b> P50 / P90 production from the asset\'s yield study, plus weather-year noise; today one σ per year.'}</li>
 <li><b>Correlation price ↔ cannibalisation.</b> Calibrate the link between the price level and the shape discount on history (2022 shows high prices with a low discount); today zero by assumption.</li>
 <li>${FRDOC() ? '<b>Effet des batteries et de la flexibilité.</b> Un scénario où le stockage (Bilan prévisionnel de RTE) réduit la décote solaire après 2028.' : '<b>Battery and flexibility effect.</b> A scenario where storage capacity (RTE Bilan prévisionnel) narrows the solar discount after 2028.'}</li>
 <li><b>Credit and indexation.</b> Counterparty risk premium and contracts indexed on a reference (M0, Cal) rather than fixed.</li>
