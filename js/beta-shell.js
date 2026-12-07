@@ -292,18 +292,24 @@
   rail.addEventListener('click', e => {
     const b = e.target.closest('.pkb-rail-b'); if (!b) return;
     const collapsed = nav.classList.contains('collapsed') && window.innerWidth > 768;
-    // collapsed: a second click on the open section closes its panel
-    showSec(b.dataset.sec, collapsed ? !(nav.classList.contains('pkb-fly') && shownSec === b.dataset.sec) : false);
-    // (owner, 30 Nov. 2026) a section opens on its entry page, its first page; a page of that section already open stays
     const sec = IA.find(x => x.id === b.dataset.sec), cur = (location.hash.match(/^#([a-z0-9/-]+)/) || [])[1];
-    if (sec && !collapsed && !(cur && secOf[cur] === sec)) { const first = pagesOf(sec)[0]; if (first) { if (window.pkGo) pkGo(first.r); else location.hash = '#' + first.r; } }
+    const here = !!(sec && cur && secOf[cur] === sec);
+    // collapsed: another section opens on its first page (its pages are then the buttons of the page bar, owner 7 Dec. 2026);
+    // the section already open shows its full list beside the icons, and a second click closes it
+    showSec(b.dataset.sec, collapsed ? (here && !(nav.classList.contains('pkb-fly') && shownSec === b.dataset.sec)) : false);
+    // (owner, 30 Nov. 2026) a section opens on its entry page, its first page; a page of that section already open stays
+    if (sec && !here) { const first = pagesOf(sec)[0]; if (first) { if (window.pkGo) pkGo(first.r); else location.hash = '#' + first.r; } }
   });
   document.addEventListener('click', e => { if (nav.classList.contains('pkb-fly') && (!nav.contains(e.target) || e.target.closest('a[data-route]'))) nav.classList.remove('pkb-fly'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('pkb-fly'); });
-  // a narrow window keeps the rail only: the charts get the room
-  // (owner, 23 Nov. 2026: a menu that folds away at every click is a pain) the menu stays open at every width above a
-  // phone; only the owner's own fold button (the sidebar toggle) narrows it to the rail
-  nav.classList.remove('collapsed');
+  // (owner, 23 Nov. 2026: a menu that folds away at every click is a pain) the menu never folds by itself after a click.
+  // (owner, 7 Dec. 2026: on a small screen the menus take too much room) under 1280 px the menu is the icons only (80 px)
+  // and the pages of the section are the buttons of the page bar; the fold button (Ctrl+B) still opens it in full.
+  // The width is read again only when the window crosses 1280 px, so the reader's own choice stays.
+  const NARROW = window.matchMedia('(min-width: 769px) and (max-width: 1279px)');
+  const fitNav = () => nav.classList.toggle('collapsed', NARROW.matches);
+  fitNav();
+  if (NARROW.addEventListener) NARROW.addEventListener('change', fitNav);
 
 
   // ── Infographics: charts of their own (the price spiral first; the review keeps its own, filtered by year) ──

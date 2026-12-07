@@ -1005,3 +1005,9 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
 
 /* Électricité › Capacité (js/beta-capacity.js): the registry table's long headers wrap, so its six columns fit at 1280 px */
 #fr-gc-table th { white-space: normal; vertical-align: bottom; }
+/* small screens (owner, 7 Dec. 2026: the top and side menus took too much room): under 1280 px the price ticker goes
+   (its prices are on Aujourd'hui and Day-ahead) and the top bar is 44 px; the side menu keeps its icons only (js/beta-shell.js) */
+@media (max-width: 1279px) {
+  html.pk-beta { --ticker-h: 0px; --topbar-h: 44px; }
+  html.pk-beta .ticker { display: none !important; }
+}

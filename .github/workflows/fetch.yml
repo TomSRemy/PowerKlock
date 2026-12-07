@@ -18,7 +18,9 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # ENTSO-E alone takes 30 to 50 minutes (7 Dec. 2026): at 60 minutes every run of the afternoon was cut before saving,
+    # and tomorrow's prices reached the site and the alerts at 19:00 instead of about 14:00
+    timeout-minutes: 90
     permissions:
       contents: write
     steps:
@@ -41,18 +43,40 @@ jobs:
         if: steps.check.outputs.run == 'true'
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
-        run: python scripts/fetch_data.py
+        run: python -u scripts/fetch_data.py   # -u: each line logged as it comes, so the slow part shows in the log
       - name: Fill the holes of the price history (a main zone missing from a past day)
         if: steps.check.outputs.run == 'true'
         continue-on-error: true
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: python scripts/heal_price_gaps.py
+      # the prices are saved before the slower extras (news, yearly files…): a run cut later still leaves them on the site
+      - name: Save the prices at once
+        if: steps.check.outputs.run == 'true'
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add data/
+          # If no changes, exit cleanly
+          if git diff --staged --quiet; then
+            echo "No data changes — skipping commit."
+            exit 0
+          fi
+          git commit -m "data: prices $(date -u '+%Y-%m-%d %H:%M UTC')"
+          # Retry up to 5 times if main has moved (manual push during this run)
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true
+            echo "Push attempt $i failed, retrying in 5s..."
+            sleep 5
+          done
+          echo "Failed to push after 5 attempts."
+          exit 1
       # News also refreshed here: GitHub's scheduler can skip or delay the
       # dedicated 3-hourly workflow for hours, this one runs twice a day.
       - name: Fetch news feeds
         if: steps.check.outputs.run == 'true'
         continue-on-error: true
+        timeout-minutes: 10            # the news never holds the prices back (they took 10 minutes on 7 Dec. 2026)
         run: python scripts/fetch_news.py
       # France day-ahead prices by year for Tools › Carbon footprint
       - name: Build yearly France price files

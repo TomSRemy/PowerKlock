@@ -65,6 +65,10 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   (generation, load, flows, weather) and series of one point per day or month keep straight lines. The chart system
   (`js/pk-chart-system.js`, pkSteps) applies it to lines in €/MWh on an axis finer than a day; opt out with `pkSteps: false`.
 - Check small screens: 390, 1024, 1180 and 1280 px wide, no horizontal scroll.
+- **Two marks, one rule** (owner, 7 Dec. 2026): the clock with its hand (`assets/logo-header-beta.png`, the wordmark)
+  when PowerKlock presents itself (site header, newsletter, landing page, documents); the lightning « ! »
+  (`assets/icon-192.png`, `logo-icon-yellow.png`) when PowerKlock warns the reader (alert e-mails, notifications) and
+  wherever the clock is unreadable (favicon, app icon, phone header). Yellow is the brand colour.
 - Shared dashboards (`#solo=`) contain no link back to the rest of the site.
 
 ## How to work
