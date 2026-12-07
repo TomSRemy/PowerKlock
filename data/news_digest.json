@@ -1,13 +1,13 @@
 {
  "daily": {
-  "date": "2026-12-07",
-  "updated": "2026-12-06T23:06:04+00:00",
+  "date": "2026-12-08",
+  "updated": "2026-12-07T23:05:58+00:00",
   "engine": "proxy",
   "items": [
    {
     "id": "ncasdeprixnegatifsprojet",
-    "text": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10 : les producteurs d'électricité photovoltaïque conservent leurs avantages.",
-    "text_en": "The Senate refuses to terminate S06 and S10 purchase contracts: photovoltaic electricity producers retain their benefits.",
+    "text": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10 : les producteurs d'électricité renouvelable conservent leurs avantages.",
+    "text_en": "The Senate refuses to cancel S06 and S10 purchase contracts: renewable energy producers retain their benefits.",
     "title": "Solaire : le Sénat a refusé, à l’unanimité, la résiliation des contrats d’achat S06 et S10 et a supprimé la révision des contrats S21 et la baisse des primes versées en cas de prix négatifs (projet de loi de finances…",
     "link": "https://www.gossement-avocats.com/blog/solaire-le-senat-a-refuse-a-lunanimite-la-resiliation-des-contrats-dachat-s06-et-s10-et-a-supprime-la-revision-des-contrats-s21-et-la-baisse-des-primes-versees-en-cas-de-prix-negatifs-projet/",
     "sources": [
@@ -17,42 +17,44 @@
    },
    {
     "id": "ementsurlephotovoltaique",
-    "text": "Le Sénat s'oppose au gouvernement sur le photovoltaïque : les anciens contrats sont préservés.",
-    "text_en": "The Senate opposes the government on photovoltaics: old contracts are preserved.",
+    "text": "Le Sénat s'oppose au gouvernement sur le photovoltaïque : les contrats d'achat existants sont maintenus.",
+    "text_en": "The Senate opposes the government on photovoltaics: existing purchase contracts are maintained.",
     "title": "Budget 2027 : le Sénat s'oppose frontalement au gouvernement sur le photovoltaïque",
     "link": "https://www.latribune.fr/article/economie/finances-publiques/402890130995914/budget-2027-le-senat-soppose-frontalement-au-gouvernement-sur-le-photovoltaique",
     "sources": [
-     "La Tribune"
+     "La Tribune",
+     "Watts Else"
     ]
    },
    {
-    "id": "ergetique68185783244html",
-    "text": "Bora Bora mise sur l'énergie thermique des mers : une nouvelle source d'électricité pour l'île.",
-    "text_en": "Bora Bora bets on ocean thermal energy: a new source of electricity for the island.",
-    "title": "L’île de Bora Bora parie sur l’énergie thermique des mers pour atteindre sa souveraineté énergétique",
-    "link": "https://www.lemonde.fr/planete/article/2026/12/05/l-ile-de-bora-bora-parie-sur-l-energie-thermique-des-mers-pour-atteindre-sa-souverainete-energetique_6818578_3244.html",
+    "id": "rmagnetabarderie2rtehtml",
+    "text": "RTE détermine le budget cible du projet de renouvellement de la liaison aérienne 400 kV : les coûts de rénovation sont fixés.",
+    "text_en": "RTE determines the target budget for the 400 kV overhead line renewal project: renovation costs are set.",
+    "title": "Détermination du budget cible du projet de renouvellement de la liaison aérienne 400 kV Marmagne – Tabarderie 2 (RTE)",
+    "link": "https://www.cre.fr/documents/deliberations/determination-du-budget-cible-du-projet-de-renouvellement-de-la-liaison-aerienne-400-kv-marmagne-tabarderie-2-rte.html",
     "sources": [
-     "Le Monde · Énergies"
+     "CRE — Délibérations"
     ]
    },
    {
-    "id": "nemoinschere201686202612",
-    "text": "Des pales en caoutchouc pourraient rendre l'énergie hydrolienne moins chère : les coûts de production diminuent.",
-    "text_en": "Rubber blades could make hydro energy cheaper: production costs decrease.",
-    "title": "Des pales en caoutchouc changeant de forme pourraient rendre l’énergie hydrolienne moins chère",
-    "link": "https://www.enerzine.com/des-pales-en-caoutchouc-changeant-de-forme-pourraient-rendre-lenergie-hydrolienne-moins-chere/201686-2026-12",
+    "id": "stocksdegazmarches440854",
+    "text": "Les prix de l'électricité atteignent leur plus haut niveau depuis le début de l'année : les acheteurs d'électricité doivent payer plus cher.",
+    "text_en": "Electricity prices reach their highest level since the beginning of the year: electricity buyers have to pay more.",
+    "title": "L’électricité au plus haut de l’année, à l’inverse des stocks de gaz [Marchés]",
+    "link": "https://www.greenunivers.com/2026/12/lelectricite-au-plus-haut-de-lannee-a-linverse-des-stocks-de-gaz-marches-440854/",
     "sources": [
-     "Enerzine"
+     "GreenUnivers"
     ]
    },
    {
-    "id": "ttpscarbonpulsecom578760",
-    "text": "L'UE élargit les règles sur l'acier et le ciment bas-carbone : de nouveaux pays sont concernés.",
-    "text_en": "The EU expands low-carbon steel and cement rules: new countries are affected.",
-    "title": "EU draft widens low-carbon steel and cement rules to ‘partner origin’ countries, extends EV super credits",
-    "link": "https://carbon-pulse.com/578760/",
+    "id": "300mwdebatteriescouplees",
+    "text": "La Sonelgaz lance un appel d'offres pour 300 MW de batteries couplées au solaire existant : les fournisseurs de stockage d'énergie sont sollicités.",
+    "text_en": "Sonelgaz launches a tender for 300 MW of batteries coupled to existing solar power: energy storage providers are solicited.",
+    "title": "En Algérie, la Sonelgaz lance un appel d’offres pour 300 MW de batteries couplées au solaire existant",
+    "link": "https://wattselse.com/veille/article/4832/en-algerie-la-sonelgaz-lance-un-appel-doffres-pour-300-mw-de-batteries-couplees",
     "sources": [
-     "Carbon Pulse"
+     "Watts Else",
+     "Dosya Haber"
     ]
    }
   ]
