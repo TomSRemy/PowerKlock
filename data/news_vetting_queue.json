@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T19:40:56+00:00",
+ "updated": "2026-12-07T23:11:56+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -8,14 +8,14 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Al Arabiya English",
-   "site": "english.alarabiya.net",
+   "outlet": "Basta Media",
+   "site": "basta.media",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Basta Media",
-   "site": "basta.media",
+   "outlet": "Big News Network.com",
+   "site": "bignewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -28,12 +28,6 @@
   {
    "outlet": "Business Review",
    "site": "business-review.eu",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "El Watan",
-   "site": "elwatan.dz",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -56,20 +50,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "fr.qz.com",
-   "site": "fr.qz.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Frandroid",
    "site": "frandroid.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Imaz Press",
-   "site": "imazpress.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -82,12 +64,6 @@
   {
    "outlet": "La Nouvelle Tribune",
    "site": "lanouvelletribune.info",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -116,12 +92,6 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Petites Affiches",
-   "site": "petitesaffiches.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Planet Sans Fil",
    "site": "planet-sansfil.com",
    "n": 1,
@@ -134,8 +104,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Radio Intensité",
-   "site": "intensite.net",
+   "outlet": "Quartz en Français",
+   "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -146,20 +116,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Think Business",
-   "site": "thinkbusiness.ie",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "www.christophe-barraud.com",
    "site": "christophe-barraud.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "www.tokenpost.com",
-   "site": "tokenpost.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
