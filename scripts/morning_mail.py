@@ -618,11 +618,16 @@ def brunch_v2(today, E, img, imgs):
             return ''
         trs = ''.join('<tr>' + ''.join(cells[i:i + 2]) + ('<td></td>' if len(cells[i:i + 2]) == 1 else '') + '</tr>' for i in range(0, len(cells), 2))
         return f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed;margin:10px 0 0">{trs}</table>'
+    # the market weather of the week, as in 7 O'Klock's header (the owner, 7 Dec. 2026: « météo perdue » in PowerBrunch)
+    w = E.get('weather') or {}
+    wx = (f'<td class="stk" style="text-align:right;vertical-align:bottom;white-space:nowrap;padding-top:8px">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
+          f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px;color:#FFFFFF"><b>{esc(w["label"][0])}</b><br><span style="color:#9FB0C0">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else ''
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
             f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
-            f'<p style="{serif};margin:12px 0 0;font-size:34px;line-height:1.1;font-weight:700;color:#FFFFFF">Power<span style="color:#14D3A9">Brunch</span></p>'
-            f'<p style="{f};margin:4px 0 0;font-size:13.5px;color:#9FB0C0">L’analyse de marché de la semaine · {span}</p></td></tr>')
+            f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:12px 0 0"><tr><td style="vertical-align:bottom">'
+            f'<p style="{serif};margin:0;font-size:34px;line-height:1.1;font-weight:700;color:#FFFFFF;white-space:nowrap">Power<span style="color:#14D3A9">Brunch</span></p>'
+            f'<p style="{f};margin:4px 0 0;font-size:13.5px;color:#9FB0C0">L’analyse de marché de la semaine · {span}</p></td>{wx}</tr></table></td></tr>')
     def lead_p(x):
         m = re.match(r'^\s*À retenir\s*[:.]\s*(.+)$', x, re.S)
         if not m:
