@@ -1,9 +1,27 @@
 {
- "updated": "2026-12-07T14:41:07+00:00",
+ "updated": "2026-12-07T15:41:04+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
    "site": "rezonodwes.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Arab News PK",
+   "site": "arabnews.pk",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Basta Media",
+   "site": "basta.media",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Bon Pote",
+   "site": "bonpote.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -38,20 +56,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "euro petrole",
-   "site": "euro-petrole.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "fr.qz.com",
    "site": "fr.qz.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "GMK Center",
-   "site": "gmk.center",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -92,8 +98,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Orange Actualités",
-   "site": "actu.orange.fr",
+   "outlet": "Papnews",
+   "site": "papnews.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -116,8 +122,8 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "PricePedia",
-   "site": "pricepedia.it",
+   "outlet": "Radio Intensité",
+   "site": "intensite.net",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -130,6 +136,12 @@
   {
    "outlet": "The Diplomatic Insight",
    "site": "thediplomaticinsight.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Think Business",
+   "site": "thinkbusiness.ie",
    "n": 1,
    "first_seen": "2026-12-07"
   },
