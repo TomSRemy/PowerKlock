@@ -2003,7 +2003,18 @@ def main():
         chosen |= set(nb.get("links") or []) | set(nb.get("links_week") or [])
     except (OSError, ValueError, AttributeError):
         chosen = set()
-    keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or r["link"] in chosen]
+    # and every article of the editions of the last 7 days (data/newsletter_history.json): Monday's « articles of the
+    # week » are chosen among them, and the next days must know what was sent (7 Dec. 2026: half of the weekend's
+    # articles had left the file by Monday, cut by MAX_ITEMS or hidden under another article of their group)
+    try:
+        week = (now - timedelta(days=7)).date().isoformat()
+        hist = json.loads((OUT.parent / "newsletter_history.json").read_text()).get("days") or {}
+        chosen |= {l for d, v in hist.items() if d >= week for l in (v.get("links") or [])}
+    except (OSError, ValueError, AttributeError):
+        pass
+    chosen.discard(None)
+    picked = lambda r: r["link"] in chosen or any(o.get("link") in chosen for o in r.get("other_sources") or [])  # noqa: E731
+    keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or picked(r)]
     rest = [r for r in out if r not in keep][: max(0, MAX_ITEMS - len(keep))]
     items = sorted(keep + rest, key=lambda i: i["date"], reverse=True)
     OUT.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "items": items, "sources": status},

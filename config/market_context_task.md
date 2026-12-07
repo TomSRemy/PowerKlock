@@ -5,6 +5,18 @@ before the newsletter (07:00). The owner asked for it on 25 Nov. 2026: the free 
 wrong causes. It is « Le point du matin » of the newsletter: `daily` for 7 O'Klock, `weekly` for PowerBrunch on Monday
 (scripts/news_letter.py › claude_brief). The Expert view (data/market_digest.json) is not touched: the owner likes it as it is.
 
+## The order of the morning, never changed (the owner, 7 Dec. 2026: « règle ce qui n'a pas fonctionné »)
+7 Dec. 2026 the web searches ran after the brief was published, and an article chosen at 05:50 had left the feed at
+06:00. Each morning, in this order, without skipping a step:
+1. update the prices (below) and run `python3 scripts/brief_events.py`;
+2. read the files, the Expert view and the news;
+3. **run the web searches** (« A web search just before writing »): before writing a single sentence;
+4. write the brief, commit and push it;
+5. check that the newsletter finds every article chosen, on a fresh pull:
+   `git pull -q --rebase origin main && python3 -I -c "import sys,json; sys.path.insert(0,'scripts'); import news_letter as n; it=[i for i in json.load(open('data/news.json'))['items'] if not i.get('noai')]; b=json.load(open('data/newsletter_brief.json')); print(len(n.claude_articles(b['asof'],False,it)), len(b['articles']))"`
+   (on Monday also with `True` and `articles_week`); when a number is short, replace the missing article and push again;
+6. sort the new outlets, then the final message.
+
 ## First: update the site's prices (the owner, 1 Dec. 2026)
 Before reading any file, start the price collection and wait for it, so the text uses the latest closes (the CO₂ and
 Brent closes of the evening often arrive overnight):

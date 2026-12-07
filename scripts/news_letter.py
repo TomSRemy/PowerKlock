@@ -893,11 +893,17 @@ def claude_articles(day, weekly, items):
     if nb.get("asof") != day:
         return []
     by = {i.get("link"): i for i in items}
-    out = []
+    # an article chosen in the morning may since have joined a group as one of its other articles (fetch_news.py ›
+    # cluster_stories puts the best article first): the group's lead stands for it (7 Dec. 2026)
+    for i in items:
+        for o in i.get("other_sources") or []:
+            by.setdefault(o.get("link"), i)
+    out, seen = [], set()
     for a in nb.get("articles_week" if weekly else "articles") or []:
         i = by.get(a.get("link")) if isinstance(a, dict) else None
-        if not i or not a.get("what"):
-            continue        # only articles of the feed, never a link the model made up
+        if not i or not a.get("what") or i.get("link") in seen:
+            continue        # only articles of the feed, never a link the model made up, and a group once
+        seen.add(i.get("link"))
         tags = (i.get("tags") or []) + (["fr"] if "FR" in (i.get("countries") or []) and "fr" not in (i.get("tags") or []) else [])
         out.append({"id": sid(i), "title": i["title"], "link": i["link"], "tags": tags,
                     "section": a.get("section") if a.get("section") in SECTIONS else section_of(tags),
@@ -1654,6 +1660,10 @@ def main():
         # chosen by Claude (newsletter_brief.json › links); a link the feed does not have is left out
         try:
             by = {i.get("link"): i for i in items}
+            for i in items:      # a link that joined a group since the morning: its own outlet and title, kept
+                for o in i.get("other_sources") or []:
+                    if o.get("link") and o.get("title"):
+                        by.setdefault(o["link"], {"title": o["title"], "source": o.get("source") or i["source"]})
             lk = (json.load(open(os.path.join(ROOT, "data", "newsletter_brief.json"))).get("links_week" if weekly else "links") or [])
             edition["brief_links"] = [{"title": by[l]["title"], "source": by[l]["source"], "link": l} for l in dict.fromkeys(lk) if l in by][:3]
         except (OSError, ValueError, AttributeError, TypeError):
