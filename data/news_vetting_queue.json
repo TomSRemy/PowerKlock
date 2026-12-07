@@ -1,9 +1,21 @@
 {
- "updated": "2026-12-07T12:50:06+00:00",
+ "updated": "2026-12-07T13:40:58+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
    "site": "rezonodwes.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Business Review",
+   "site": "business-review.eu",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "CEEnergynews",
+   "site": "ceenergynews.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -20,8 +32,20 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Energy News Beat",
-   "site": "energynewsbeat.co",
+   "outlet": "euro petrole",
+   "site": "euro-petrole.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "GMK Center",
+   "site": "gmk.center",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -32,8 +56,14 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Planet Sans Fil",
-   "site": "planet-sansfil.com",
+   "outlet": "La Nouvelle Tribune",
+   "site": "lanouvelletribune.info",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -62,14 +92,20 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "TradeWinds News",
-   "site": "tradewindsnews.com",
+   "outlet": "Think Business",
+   "site": "thinkbusiness.ie",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
    "outlet": "www.christophe-barraud.com",
    "site": "christophe-barraud.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "www.tokenpost.com",
+   "site": "tokenpost.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
