@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-07T09:40:59+00:00",
+ "updated": "2026-12-07T10:40:59+00:00",
  "outlets": [
-  {
-   "outlet": "Agribourgogne",
-   "site": "agribourgogne.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
   {
    "outlet": "El Watan",
    "site": "elwatan.dz",
@@ -50,20 +44,26 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Mid-Day",
-   "site": "mid-day.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "NDTV Profit",
-   "site": "ndtvprofit.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Pleine Vie",
    "site": "pleinevie.fr",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "prudencia.media",
+   "site": "prudencia.media",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "www.christophe-barraud.com",
+   "site": "christophe-barraud.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Yeni Şafak English",
+   "site": "en.yenisafak.com",
    "n": 1,
    "first_seen": "2026-12-07"
   }
