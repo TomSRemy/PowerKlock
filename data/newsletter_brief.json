@@ -500,6 +500,15 @@
     ],
     "sections": [
       {
+        "key": "price_build",
+        "kicker": "Ce qui a fait le prix",
+        "title": "La rareté, pas le gaz : 92 €/MWh au-dessus du coût d'une centrale au gaz",
+        "text": [
+          "Le spot a fait 285 €/MWh en moyenne alors qu'une centrale au gaz coûtait environ 193 €/MWh à produire en fin de semaine : l'écart a doublé en une semaine, de 47 à 92 €/MWh. Le gaz a pourtant baissé, de 84,7 à 81,0 €/MWh sur le TTF : c'est le bilan qui a tiré les prix. L'éolien a perdu 2,0 GW en moyenne et la consommation en a gagné 1,0 : le nucléaire (+2,1 GW) et le gaz (+1,3 GW) ont compensé, sans marge aux heures de pointe.",
+          "La France est restée exportatrice, 3,5 GW en moyenne, et a été 42 €/MWh moins chère que l'Allemagne, alors qu'elle était 2,5 €/MWh plus chère la semaine précédente. La tension venait d'abord d'Allemagne : la France n'a eu le même prix que sa voisine que 28 heures sur 168, contre 75 heures la semaine d'avant."
+        ]
+      },
+      {
         "key": "power",
         "kicker": "Électricité France",
         "title": "Un spot porté par l'absence de vent, une détente attendue en milieu de semaine",
@@ -598,6 +607,20 @@
       {
         "label": "Espagne",
         "text": "L'Espagne est restée la zone la moins chère, à 225 €/MWh en moyenne."
+      }
+    ],
+    "scenarios": [
+      {
+        "label": "Le vent revient de mercredi à vendredi",
+        "text": "Si l'éolien repasse au-dessus de la normale comme prévu, la prime de rareté peut se réduire fortement : le spot se rapprocherait alors du coût d'une centrale au gaz, autour de 190 à 200 €/MWh."
+      },
+      {
+        "label": "Le gaz monte de 10 €/MWh",
+        "text": "Une attaque contre des méthaniers qui ferait monter le TTF de 10 €/MWh ajouterait environ 20 €/MWh au coût d'une centrale au gaz, vers 213 €/MWh, et ferait monter d'autant le spot les jours où le gaz fait le prix."
+      },
+      {
+        "label": "Une nouvelle soirée froide et sans vent",
+        "text": "Le couplage avec l'Allemagne redeviendrait possible à la pointe : la prime retrouverait le niveau de cette semaine, environ 90 €/MWh au-dessus du coût du gaz, soit un spot proche de 280 €/MWh."
       }
     ]
   },
