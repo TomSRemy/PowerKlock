@@ -3,5 +3,10 @@
   "spot_nuclear",
   "cal_gas",
   "brent"
+ ],
+ "2026-12-07": [
+  "spot_wind",
+  "gas_storage",
+  "eua"
  ]
 }
