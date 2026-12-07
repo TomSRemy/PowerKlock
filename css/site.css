@@ -4367,6 +4367,8 @@ span.nl-src { margin: 0; }
 .pkd-link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
 .pkd-form-foot .pkd-privacy { margin-right: auto; align-self: center; text-decoration: none; }
 .pkd-acc { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+/* the top bar's account button also carries .pkd-acc: it took the 14 px margin above and sat on the bar's bottom edge */
+.topbar #pk-account-btn.pkd-acc { margin-top: 0; padding-top: 0; padding-bottom: 0; min-height: 30px; justify-content: center; max-height: none; overflow: hidden; }
 .pkd-acc-t { font-size: 12px; font-weight: 600; color: var(--text2); }
 .pkd-acc-r { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; padding: 4px 0; }
 .pkd-acc-e { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
