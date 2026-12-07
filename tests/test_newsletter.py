@@ -114,4 +114,20 @@ print('ok spot tile = published average, tiles dated')
 # ── the week of PowerBrunch: Monday to Sunday before a Monday edition ──
 assert nl._week_bounds(date(2026, 11, 30)) == (date(2026, 11, 23), date(2026, 11, 29))
 assert nl._week_bounds(date(2026, 11, 27)) == (date(2026, 11, 23), date(2026, 11, 26))
+
+# ── PowerBrunch's fundamentals (7 Dec. 2026): the gas plant's cost is TTF / 0.5 + 0.37 × EUA, the premium is the week's
+#    spot minus it, the sensitivities are plain arithmetic; a dossier is shown only once the owner validated it ──
+fd = nl.week_fundamentals(date(2026, 12, 7))
+gp = fd['gas_plant']
+if gp['ttf'] is not None and gp['eua'] is not None:
+    assert abs(gp['cost'] - (gp['ttf'] / 0.5 + 0.37 * gp['eua'])) < 0.06, gp
+    if fd['spot']['value'] is not None:
+        assert abs(fd['premium']['value'] - (fd['spot']['value'] - gp['cost'])) < 0.11, fd
+assert fd['sens'] == {'ttf_10': 20.0, 'eua_10': 3.7}, fd['sens']
+assert all(set(r) >= {'key', 'label', 'value', 'prev', 'chg'} for r in fd['balance'])
+draft = mm.load('dossiers', '2027-01-04.json')
+if draft:
+    assert draft.get('status') != 'validated' or nl.dossier_for(date(2027, 1, 4)), 'a validated dossier is left out'
+    if draft.get('status') == 'draft':
+        assert nl.dossier_for(date(2027, 1, 4)) is None, 'a draft dossier would be sent'
 print('ok newsletter rules')

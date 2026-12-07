@@ -160,14 +160,17 @@ first): add yesterday's, drop the oldest.
   unit: €/MWh for power and gas (spot and forwards alike, never « 114 € »), €/t for CO₂, $/b for Brent, GW for
   capacity. Schema (French only):
   `{"title": "<the week in one headline, 8 to 16 words>", "lead": ["<what happened and why>", "<the turn of the week>",
-  "<À retenir : what it means>"], "sections": [{"key": "power", "kicker": "Électricité France", "title": "...",
+  "<À retenir : what it means>"], "sections": [{"key": "price_build", "kicker": "Ce qui a fait le prix", "title": "...",
+  "text": ["<2 paragraphs from the fundamentals, see « Fondamentaux » below>"], "chart": null}, {"key": "power", "kicker": "Électricité France", "title": "...",
   "text": ["<1 or 2 paragraphs>"], "chart": "<a catalogue id or null>"}, {"key": "forwards_gas", "kicker": "Terme et gaz", ...},
   {"key": "co2_oil", "kicker": "CO₂ et pétrole", ...}], "desks": {"title": "...", "theses": [{"desk": "Opéra Énergie",
   "date": "YYYY-MM-DD", "lean": "up|down|flat", "text": "<its thesis in one sentence, in our words>"}], "reading":
   "<our reading of the desks against the week>"}, "marks": {"title": "<where prices stand>", "text": ["<1 paragraph:
   the year-ahead contracts and gas against their three-month range and a year ago>"], "up": "<what would push prices up
   (facts and dates)>", "down": "<what would push them down>"}, "watch": [{"label":
-  "<a day or a subject>", "text": "..."}], "facts": [{"label": "...", "text": "..."}]}` (3 facts, 2 to 4 watch items).
+  "<a day or a subject>", "text": "..."}], "facts": [{"label": "...", "text": "..."}], "scenarios": [{"label": "<the
+  scenario in a few words>", "text": "<what would happen and its order of magnitude in €/MWh>"}]}` (3 facts, 2 to 4
+  watch items, 2 or 3 scenarios). The dossier of the month is not in this schema: it has its own file (see below).
   - Charts: read `data/brunch_charts.json` (the catalogue: id and what each shows) and `data/brunch_charts_used.json`
     (the ids of the last editions). Give 2 or 3 sections a chart that shows what their text talks about: a text about
     the wind gets `spot_wind`, about nuclear `spot_nuclear` or `nuc_avail`, about the forwards and gas `cal_gas`, about
@@ -212,6 +215,53 @@ first): add yesterday's, drop the oldest.
   - No advice to the reader (the owner, 27 Nov. 2026: « intrusif »): never « vous devriez », « étalez vos achats », no
     buyers' or producers' box. When the week has a practical consequence, say it once in `lead` or a section as a
     reading of the market (« le niveau du Cal-27 dépend désormais surtout de la météo »), never as a recommendation.
+  - Fondamentaux (the owner, 7 Dec. 2026: « trop superficiel »): the analysis quantifies, it does not only tell. Before
+    writing, run `python3 scripts/news_letter.py --fundamentals <the Monday, YYYY-MM-DD>` (the same figures the mail
+    shows in « Ce qui a fait le prix », scripts/news_letter.py › week_fundamentals): the gas plant's short-run cost
+    (50 % efficiency, 0.37 tCO₂/MWh: TTF ÷ 0.5 + 0.37 × EUA at the week's last closes), the week's spot and the
+    scarcity premium between them, against the week before; the French balance in GW (load, nuclear, wind, solar,
+    hydro, gas, exchanges with − = exports) and its change; the FR–DE spread and the hours at the same price; the curve
+    (M+1 and the Cal against the cost and the spot); the sensitivities (+10 €/MWh of TTF = +20 €/MWh on the cost,
+    +10 €/t of CO₂ = +3.7 €/MWh). Every figure of the analysis comes from these or from the site's files, never from
+    memory. The analysis says:
+    · what set the price: the spot against the gas plant's cost, the premium and why it moved (« le gaz a baissé, la
+      prime a doublé : c'est la rareté qui a fait le prix »);
+    · the balance in GW: which change explains the move (« l'éolien a perdu 2 GW, la consommation en a gagné 1 ; le
+      nucléaire et le gaz ont compensé, sans marge à la pointe »); `price_build`'s two paragraphs are about this and the
+      premium, without repeating the table's figures one by one;
+    · the curve's reading in the forwards section: M+1 and the Cal against the cost and the spot, and what the market
+      expects from it (« janvier cote 13 €/MWh au-dessus du coût du gaz : le marché paie un risque de pointe, pas la
+      répétition de la semaine »);
+    · the FR–DE spread when it moved: where the tension came from;
+    · the desks confronted with the figures: which desk's argument the figures support and which they do not, by name
+      (« la hausse de la consommation donne raison à … ; le gaz en baisse ne confirme pas … »);
+    · `scenarios`: 2 or 3, each a concrete trigger with its order of magnitude computed from the sensitivities or the
+      premium (« un TTF à +10 €/MWh porterait le coût d'une centrale au gaz vers 213 €/MWh »); arithmetic the reader
+      can redo, never a forecast presented as certain.
+    Still a reading of the market, never advice; « naturel pro » French.
+- Le dossier du mois (the owner, 7 Dec. 2026: « une analyse avancée sur un sujet du mois », « on commence deux semaines
+  avant la publication, tu fais une version en respectant une DA et on le retravaille ensemble »):
+  - Publication: the first Monday of each month, in PowerBrunch, about the previous month's main subject for French
+    and European power: a record or a price episode, a regulation, a change of market design, a geopolitical shock.
+  - Two weeks before (the third Monday of the month): propose the subject in « À valider » (the recommended subject
+    first, one or two others after it) and write the first draft the same morning, without waiting for the answer, in
+    `data/dossiers/<publication Monday, YYYY-MM-DD>.json`: `{"status": "draft", "subject": "...", "started":
+    "<today>", "kicker": "Le dossier du mois", "title": "...", "lead": "<2 or 3 sentences: the question and the
+    answer>", "text": ["<4 to 7 paragraphs, 600 to 900 words>"], "figures": [{"label": "...", "value": "<figure
+    and unit>", "note": "<its comparison: since when, against what>"}] (3 to 5), "charts": ["day_prices:YYYY-MM-DD",
+    "day_balance:YYYY-MM-DD", or a catalogue id] (1 to 3), "links": ["<data/news.json links used, 4 at most, never a
+    noai item>"], "sources": "<one line: the data and documents used>"}`. If the owner names another subject, the next
+    Monday's task rewrites the draft on it.
+  - The owner and Claude rework the draft together during the two weeks; preview it with `python3 scripts/morning_mail.py
+    --dossier data/dossiers/<date>.json --out <file.html>` (the same rendering as in the mail). The task never sets
+    `"status": "validated"`: only the owner does, and PowerBrunch shows a dossier only once it is validated
+    (scripts/news_letter.py › dossier_for); a draft is never sent.
+  - Structure: the facts with their figures; the mechanism (why it happened); what the data show beyond the press,
+    computed from the site's files (e.g. `python3 scripts/brief_events.py <days>` or `--year`, the RTE balance, the
+    fundamentals); the comparison with history (« le plus cher depuis … », « sans précédent depuis 2015 »); what it
+    means for prices and the curve; what to watch. Every figure checked against the files, each with its date.
+  - Sources named only as data and documents (ENTSO-E, RTE éCO2mix, EEX, a CRE deliberation…), never an article's text;
+    no advice; « naturel pro » French. Look and layout: STYLEGUIDE.md › 10.
 - Geopolitics: an event with a large effect on prices (gas or oil supply, a strait, a pipeline, sanctions, a conflict
   that moves TTF or Brent) is always in the daily the day it appears or changes, first if it is the day's main move; a
   geopolitical topic without an effect on prices is left out.

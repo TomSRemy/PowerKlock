@@ -443,3 +443,173 @@ def draw2(spec, path, w=6.36, h=3.0, dpi=200):
         fig.savefig(path, facecolor="white", **({"pil_kwargs": {"quality": 90, "subsampling": 0, "optimize": True}} if jpg else {}))
         plt.close(fig)
     return path
+
+
+# ── Le dossier du mois (the owner, 7 Dec. 2026): charts of one delivery day by quarter-hour, in PowerBrunch's style.
+# Prices are drawn flat over their quarter-hour (CLAUDE.md › « Prices in steps »), physical quantities with straight
+# lines; the quarter-hours when France had its neighbour's price (gap under 1 €/MWh) are shaded on both charts
+def _day(d):
+    return ((load("history", "daily", d + ".json") or {}).get("zones") or {})
+
+
+def _coupled_runs(d, a="FR", b="DE_LU"):
+    """the runs of quarter-hours when two zones had the same price: [(start slot, end slot exclusive)]"""
+    z = _day(d)
+    x, y = (z.get(a) or {}).get("hourly") or [], (z.get(b) or {}).get("hourly") or []
+    same = [p is not None and q is not None and abs(p - q) < 1 for p, q in zip(x, y)] if len(x) == len(y) else []
+    runs, k = [], 0
+    while k < len(same):
+        if same[k]:
+            j = k
+            while j < len(same) and same[j]:
+                j += 1
+            runs.append((k, j))
+            k = j
+        else:
+            k += 1
+    return runs, len(x)
+
+
+def _day_frame(ax, unit, n, runs, ydec=0):
+    from matplotlib.ticker import FuncFormatter, MaxNLocator
+    step = 24 / n if n else 0.25
+    for a, b in runs:   # France at its neighbour's price
+        ax.axvspan(a * step, b * step, color="#FBE3E1", lw=0, zorder=0)
+    for k in ("top", "right", "left"):
+        ax.spines[k].set_visible(False)
+    ax.spines["bottom"].set_color("#D0D0D0")
+    ax.grid(axis="y", color="#ECECEC", linewidth=0.8, zorder=0)
+    ax.set_axisbelow(True)
+    ax.tick_params(colors=MUTED, labelsize=9, length=0, pad=5)
+    ax.yaxis.set_major_locator(MaxNLocator(5, steps=[1, 2, 5, 10]))
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _fr(v, ydec)))
+    ax.set_xlim(0, 24 + 2.2)
+    ax.set_xticks(range(0, 25, 3))
+    ax.set_xticklabels([f"{h} h" for h in range(0, 25, 3)])
+    ax.annotate(unit, (0, 1), xycoords="axes fraction", xytext=(0, 8), textcoords="offset points", ha="left", va="bottom", fontsize=9, color=MUTED)
+
+
+def _end_labels(ax, ends, dec=0):
+    """each series' last value at its end, labels too close pushed apart"""
+    ends.sort(key=lambda e: e[1])
+    lo, hi = ax.get_ylim()
+    off = [0] * len(ends)
+    for i in range(1, len(ends)):
+        if (ends[i][1] - ends[i - 1][1]) / ((hi - lo) or 1) < 0.08:
+            off[i] = off[i - 1] + 11
+    for (x, y, col), o in zip(ends, off):
+        ax.annotate(_fr(y, dec), (x, y), xytext=(6, o), textcoords="offset points", va="center", fontsize=9, fontweight="bold", color=col)
+
+
+def _save(fig, ax, handles, path):
+    if len(handles) > 1:     # above the plot beside the unit; under the hours when there are many series
+        below = len(handles) > 3
+        ax.legend(handles=handles, frameon=False, fontsize=9, loc="upper center" if below else "lower right", bbox_to_anchor=(0.5, -0.11) if below else (1, 1.02),
+                  ncol=min(len(handles), 6), borderaxespad=0.2, handlelength=1.4, columnspacing=1.2, labelcolor="#383838")
+    fig.tight_layout(pad=0.6)
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    jpg = path.lower().endswith((".jpg", ".jpeg"))
+    fig.savefig(path, facecolor="white", **({"pil_kwargs": {"quality": 90, "subsampling": 0, "optimize": True}} if jpg else {}))
+    plt.close(fig)
+    return path
+
+
+ZONE_FR = {"FR": "France", "DE_LU": "Allemagne", "BE": "Belgique", "ES": "Espagne", "IT_NORD": "Italie Nord", "CH": "Suisse", "NL": "Pays-Bas"}
+
+
+def day_prices(d, path, zones=("FR", "DE_LU"), w=6.36, h=3.0, dpi=200):
+    """the day-ahead price by quarter-hour of one delivery day in two or more zones, flat over each quarter-hour; the
+    quarter-hours when France had the first neighbour's price shaded. Returns the spec (title, source) or None"""
+    z = _day(d)
+    series = [(k, (z.get(k) or {}).get("hourly") or []) for k in zones]
+    if not series[0][1]:
+        return None
+    runs, n = _coupled_runs(d, zones[0], zones[1]) if len(zones) > 1 else ([], len(series[0][1]))
+    with plt.rc_context({"font.family": _font(), "font.size": 10, "axes.unicode_minus": False}):
+        fig, ax = plt.subplots(figsize=(w, h), dpi=dpi)
+        fig.patch.set_facecolor("white")
+        handles, ends = [], []
+        cols = ["#1F5C99", "#E08A2E", "#0B7A62", "#8C6BB1"]
+        for k, (zone, s) in enumerate(series):
+            if len(s) != n:
+                continue
+            step = 24 / len(s)
+            xs = [i * step for i in range(len(s))] + [24]
+            ys = list(s) + [s[-1]]
+            handles += ax.step(xs, ys, where="post", color=cols[k], linewidth=1.7 if k else 2.0, label=ZONE_FR.get(zone, zone), zorder=3 - k * 0.1)
+            ends.append([24, s[-1], cols[k]])
+        if runs:
+            from matplotlib.patches import Patch
+            handles.append(Patch(color="#FBE3E1", label=f"Même prix en {ZONE_FR.get(zones[0])} et en {ZONE_FR.get(zones[1])}"))
+        _day_frame(ax, "€/MWh", n, runs)
+        ax.set_ylim(bottom=min(0, ax.get_ylim()[0]))
+        _end_labels(ax, ends)
+        _save(fig, ax, handles, path)
+    dd = date.fromisoformat(d)
+    return {"title": f"Prix day-ahead par quart d'heure, {dd.day} {MOIS[dd.month - 1]} {dd.year}, " + " et ".join(ZONE_FR.get(k, k) for k in zones),
+            "src": "ENTSO-E", "page": "markets/spot", "img": path}
+
+
+def day_balance(d, path, w=6.36, h=3.5, dpi=200, shade=("FR", "DE_LU")):
+    """the French balance by quarter-hour of one day (RTE éCO2mix, GW): load, nuclear, hydro, gas, wind and exports"""
+    m = ((load("history", "rte", d[:7] + ".json") or {}).get("days") or {}).get(d) or {}
+    if not m.get("load"):
+        return None
+    runs, n = _coupled_runs(d, *shade) if shade else ([], 96)
+    rows = [("Consommation", "load", 1, "#121212"), ("Nucléaire", "nuclear", 1, "#E08A2E"), ("Hydraulique", "hydro", 1, "#1F5C99"),
+            ("Gaz", "gas", 1, "#B8322D"), ("Exportations", "exchanges", -1, "#8C6BB1"), ("Éolien", "wind", 1, "#0B7A62")]
+    with plt.rc_context({"font.family": _font(), "font.size": 10, "axes.unicode_minus": False}):
+        fig, ax = plt.subplots(figsize=(w, h), dpi=dpi)
+        fig.patch.set_facecolor("white")
+        handles, ends = [], []
+        for name, key, sign, col in rows:
+            s = m.get(key) or []
+            pts = [(i * 24 / len(s), sign * v / 1000) for i, v in enumerate(s) if v is not None]
+            if not pts:
+                continue
+            handles += ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, linewidth=1.5 if key != "load" else 1.9, label=name, zorder=3)
+            ends.append([pts[-1][0], pts[-1][1], col])
+        _day_frame(ax, "GW", n if runs else 96, runs)
+        ax.set_ylim(bottom=0)
+        _end_labels(ax, ends, 0)
+        _save(fig, ax, handles, path)
+    dd = date.fromisoformat(d)
+    return {"title": f"Bilan électrique de la France par quart d'heure, {dd.day} {MOIS[dd.month - 1]} {dd.year}", "src": "RTE éCO2mix", "page": "system/generation", "img": path}
+
+
+def dossier_chart(spec, path, today=None):
+    """one chart of the month's dossier: « day_prices:YYYY-MM-DD[:FR,DE_LU] », « day_balance:YYYY-MM-DD » or a catalogue
+    id (drawn for the day of publication); returns {img, title, src, page} or None"""
+    kind, _, rest = str(spec).partition(":")
+    if kind == "day_prices":
+        d, _, zs = rest.partition(":")
+        return day_prices(d, path, tuple(zs.split(",")) if zs else ("FR", "DE_LU"))
+    if kind == "day_balance":
+        return day_balance(rest, path)
+    if spec in CATALOGUE and today:
+        s = CATALOGUE[spec][1](today)
+        if s:
+            draw2(s, path)
+            return {"title": s["title"], "src": s["src"], "page": s["page"], "img": path}
+    return None
+
+
+def dossier_assets(ds, pub, out_dir=None):
+    """a dossier file (data/dossiers/<date>.json) ready to show: its charts drawn (each spec of « charts » by
+    dossier_chart, a path to an image kept as it is) and its links found in data/news.json (title and outlet; a link the
+    feed does not have, or an item marked noai, is left out). out_dir: data/newsletter_img for the edition (paths
+    relative to data/), any folder for a preview (absolute paths)"""
+    out_dir = out_dir or IMG
+    charts = []
+    for k, c in enumerate((ds.get("charts") or [])[:4], 1):
+        if str(c).endswith((".png", ".jpg")):
+            x = {"img": c, "title": "", "src": "PowerKlock", "page": "today"}
+        else:
+            x = dossier_chart(c, os.path.join(out_dir, f"{pub}_dossier_{k}.jpg"), date.fromisoformat(pub))
+        if x:
+            if os.path.abspath(x["img"]).startswith(os.path.abspath(D) + os.sep):
+                x["img"] = os.path.relpath(x["img"], D)
+            charts.append(x)
+    feed = {i.get("link"): i for i in (load("news.json") or {}).get("items") or [] if not i.get("noai")}
+    links = [{"link": u, "title": feed[u].get("title") or "", "source": feed[u].get("source") or ""} for u in (ds.get("links") or [])[:4] if u in feed]
+    return dict(ds, charts=charts, links=links)
