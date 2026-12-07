@@ -90,6 +90,7 @@ jobs:
           python tests/test_style_rules.py
           python tests/smoke.py
       - name: Move the site branch
+        id: move
         if: steps.busy.outputs.busy == 'no'
         run: |
           # `site` is written only here and always equals a tested main: replaced, not merged.
@@ -99,7 +100,30 @@ jobs:
              && [ "$(git log -1 --format=%ct origin/site)" -gt "$(git log -1 --format=%ct HEAD)" ]; then
             echo "::notice::site already holds a newer commit"; exit 0
           fi
-          for i in 1 2 3; do git push -q --force origin HEAD:refs/heads/site && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3; do git push -q --force origin HEAD:refs/heads/site && echo "moved=yes" >> "$GITHUB_OUTPUT" && exit 0; sleep 5; done; exit 1
+      - name: Deploy to Cloudflare (code changed)
+        # Cloudflare's own builds ran on every commit, the bots' data commits included, and used up the account's
+        # free build minutes (7 Dec 2026). The Workers are deployed from here instead, only when their code changed:
+        # the data needs no deploy, since worker.js reads data/* live from main on GitHub.
+        # `cf-live` marks the last commit deployed; a worker whose files differ from it is deployed again.
+        if: steps.move.outputs.moved == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID missing in the repository secrets: nothing deployed"; exit 0
+          fi
+          git fetch -q --depth=1 origin cf-live || true
+          live=$(git rev-parse -q --verify origin/cf-live || true)
+          W="npx --yes wrangler@4.165.0 deploy"
+          site_tree() { git ls-tree "$1" | grep -v -P '\t(data|workers)$'; }
+          if [ -z "$live" ] || [ "$(site_tree HEAD)" != "$(site_tree "$live")" ]; then echo "deploying the site"; $W; fi
+          for w in ask mcp scheduler; do
+            if [ -z "$live" ] || [ "$(git rev-parse HEAD:workers/$w)" != "$(git rev-parse "$live:workers/$w" 2>/dev/null)" ]; then
+              echo "deploying powerklock-$w"; (cd "workers/$w" && $W); fi
+          done
+          git push -q --force origin HEAD:refs/heads/cf-live
       - name: Main moved during this run? Start the next one
         if: always() && steps.busy.outputs.busy == 'no'
         run: |
