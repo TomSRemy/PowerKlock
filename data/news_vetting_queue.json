@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T10:40:59+00:00",
+ "updated": "2026-12-07T11:40:53+00:00",
  "outlets": [
   {
    "outlet": "El Watan",
@@ -20,14 +20,14 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Imaz Press",
-   "site": "imazpress.com",
+   "outlet": "euro petrole",
+   "site": "euro-petrole.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Kurdistan24",
-   "site": "kurdistan24.net",
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -38,26 +38,26 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Pleine Vie",
    "site": "pleinevie.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "prudencia.media",
-   "site": "prudencia.media",
+   "outlet": "Sea News",
+   "site": "seanews.co.uk",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
    "outlet": "www.christophe-barraud.com",
    "site": "christophe-barraud.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Xpert.Digital - Konrad Wolfenstein",
+   "site": "xpert.digital",
    "n": 1,
    "first_seen": "2026-12-07"
   },
