@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-06T20:40:59+00:00",
+ "updated": "2026-12-07T04:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "KarloBag.eu",
+   "site": "karlobag.eu",
+   "n": 3,
+   "first_seen": "2026-12-06"
+  },
   {
    "outlet": "Securities.io",
    "site": "securities.io",
@@ -10,12 +16,6 @@
   {
    "outlet": "24 Heures",
    "site": "24heures.ch",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Agribourgogne",
-   "site": "agribourgogne.fr",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -38,12 +38,6 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "Brief IA",
-   "site": "briefia.fr",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
    "outlet": "FOREX.com",
    "site": "forex.com",
    "n": 1,
@@ -54,6 +48,12 @@
    "site": "foxnews.com",
    "n": 1,
    "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "Global Banking & Finance Review",
+   "site": "globalbankingandfinance.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
   },
   {
    "outlet": "Hassan KOHEN",
@@ -68,26 +68,14 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "KarloBag.eu",
-   "site": "karlobag.eu",
+   "outlet": "Iran International",
+   "site": "iranintl.com",
    "n": 1,
-   "first_seen": "2026-12-06"
+   "first_seen": "2026-12-07"
   },
   {
    "outlet": "La Presse de Tunisie",
    "site": "lapresse.tn",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Le360",
-   "site": "fr.le360.ma",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-06"
   },
@@ -98,16 +86,22 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "SteelRadar",
-   "site": "steelradar.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
    "outlet": "Tabnak",
    "site": "tabnak.ir",
    "n": 1,
    "first_seen": "2026-12-06"
+  },
+  {
+   "outlet": "TodayPress.tv",
+   "site": "todaypress.tv",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Trends-Tendances",
+   "site": "trends.levif.be",
+   "n": 1,
+   "first_seen": "2026-12-07"
   },
   {
    "outlet": "Watt-Logic",
@@ -116,14 +110,8 @@
    "first_seen": "2026-12-06"
   },
   {
-   "outlet": "webmanagercenter",
+   "outlet": "Webmanagercenter",
    "site": "webmanagercenter.com",
-   "n": 1,
-   "first_seen": "2026-12-06"
-  },
-  {
-   "outlet": "شبكة يافا الإخبارية",
-   "site": "yaffaps.com",
    "n": 1,
    "first_seen": "2026-12-06"
   }
