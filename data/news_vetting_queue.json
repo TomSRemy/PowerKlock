@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-07T11:51:15+00:00",
+ "updated": "2026-12-07T12:41:02+00:00",
  "outlets": [
   {
-   "outlet": "CEEnergynews",
-   "site": "ceenergynews.com",
+   "outlet": "- Rezo Nòdwès",
+   "site": "rezonodwes.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -26,8 +26,32 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "euro petrole",
+   "site": "euro-petrole.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
    "outlet": "GMK Center",
    "site": "gmk.center",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -46,6 +70,12 @@
   {
    "outlet": "Sea News",
    "site": "seanews.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "TradeWinds News",
+   "site": "tradewindsnews.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
