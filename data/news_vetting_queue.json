@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-07T11:40:53+00:00",
+ "updated": "2026-12-07T11:51:15+00:00",
  "outlets": [
+  {
+   "outlet": "CEEnergynews",
+   "site": "ceenergynews.com",
+   "n": 1,
+   "first_seen": "2026-12-07"
+  },
   {
    "outlet": "El Watan",
    "site": "elwatan.dz",
@@ -20,20 +26,14 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "euro petrole",
-   "site": "euro-petrole.com",
+   "outlet": "GMK Center",
+   "site": "gmk.center",
    "n": 1,
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Imaz Press",
-   "site": "imazpress.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
+   "outlet": "Planet Sans Fil",
+   "site": "planet-sansfil.com",
    "n": 1,
    "first_seen": "2026-12-07"
   },
@@ -58,12 +58,6 @@
   {
    "outlet": "Xpert.Digital - Konrad Wolfenstein",
    "site": "xpert.digital",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Yeni Şafak English",
-   "site": "en.yenisafak.com",
    "n": 1,
    "first_seen": "2026-12-07"
   }
