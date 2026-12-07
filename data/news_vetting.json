@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -2113,6 +2113,150 @@
     "en": "Yemeni state news agency."
    },
    "date": "2026-12-06"
+  },
+  "KarloBag.eu": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information croate peu connu.",
+    "en": "Little-known Croatian news site."
+   },
+   "date": "2026-12-07"
+  },
+  "Securities.io": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site d'information boursière et d'investissement.",
+    "en": "Stock-market and investment site."
+   },
+   "date": "2026-12-07"
+  },
+  "24 Heures": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien suisse romand.",
+    "en": "French-speaking Swiss daily."
+   },
+   "date": "2026-12-07"
+  },
+  "Arab News": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien saoudien proche des autorités.",
+    "en": "Saudi daily close to the authorities."
+   },
+   "date": "2026-12-07"
+  },
+  "Armees.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'actualité de défense peu connu.",
+    "en": "Little-known defence news site."
+   },
+   "date": "2026-12-07"
+  },
+  "Bota Sot": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information albanophone peu connu.",
+    "en": "Little-known Albanian-language news site."
+   },
+   "date": "2026-12-07"
+  },
+  "BusinessLine": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien économique indien du groupe The Hindu.",
+    "en": "Indian business daily of The Hindu group."
+   },
+   "date": "2026-12-07"
+  },
+  "FOREX.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-07"
+  },
+  "Fox News": {
+   "level": "activist",
+   "why": {
+    "fr": "Chaîne américaine à la ligne politique très marquée.",
+    "en": "US channel with a very marked political line."
+   },
+   "date": "2026-12-07"
+  },
+  "Global Banking & Finance Review": {
+   "level": "commercial",
+   "why": {
+    "fr": "Magazine financier proche du contenu sponsorisé.",
+    "en": "Finance magazine close to sponsored content."
+   },
+   "date": "2026-12-07"
+  },
+  "Hassan KOHEN": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog d'un cabinet d'avocats.",
+    "en": "Law firm blog."
+   },
+   "date": "2026-12-07"
+  },
+  "Iran International": {
+   "level": "activist",
+   "why": {
+    "fr": "Chaîne d'opposition iranienne basée à l'étranger.",
+    "en": "Iranian opposition channel based abroad."
+   },
+   "date": "2026-12-07"
+  },
+  "La Presse de Tunisie": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien tunisien d'État.",
+    "en": "Tunisian state daily."
+   },
+   "date": "2026-12-07"
+  },
+  "Solarbytes": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site solaire peu connu.",
+    "en": "Little-known solar site."
+   },
+   "date": "2026-12-07"
+  },
+  "Tabnak": {
+   "level": "activist",
+   "why": {
+    "fr": "Site iranien proche d'une faction politique.",
+    "en": "Iranian site close to a political faction."
+   },
+   "date": "2026-12-07"
+  },
+  "Trends-Tendances": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire économique belge.",
+    "en": "Belgian business weekly."
+   },
+   "date": "2026-12-07"
+  },
+  "Watt-Logic": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog de conseil en énergie britannique.",
+    "en": "British energy consultancy blog."
+   },
+   "date": "2026-12-07"
+  },
+  "Webmanagercenter": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site économique tunisien peu connu.",
+    "en": "Little-known Tunisian business site."
+   },
+   "date": "2026-12-07"
   }
  }
 }
