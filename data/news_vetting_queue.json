@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T12:40:57+00:00",
+ "updated": "2026-12-08T13:06:59+00:00",
  "outlets": [
   {
    "outlet": "Kotak Neo",
@@ -100,6 +100,12 @@
   {
    "outlet": "Vie publique",
    "site": "vie-publique.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Yeni Safak English",
+   "site": "en.yenisafak.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
