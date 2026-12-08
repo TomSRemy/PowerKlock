@@ -1,0 +1,53 @@
+name: Fetch regional capture rates
+
+# Solar and wind capture rate of each French region (scripts/fetch_fr_regions_capture.py --recent): last year and the
+# current one, from RTE éCO2mix regional on ODRÉ (consolidated, then real-time for the months not yet consolidated,
+# marked provisional) × the French day-ahead price → data/history/fr_regional_capture.json. Daily, so the year in
+# progress reaches yesterday (owner, 8 Dec. 2026); the PPA test bench (ppa_lab.yml) still runs it on Sunday too.
+
+on:
+  # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
+  workflow_dispatch:
+
+concurrency:
+  group: fetch-fr-regions-capture
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install requests==2.33.1
+      - name: Fetch
+        run: python scripts/fetch_fr_regions_capture.py --recent
+      - name: Commit and push
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add data/history/fr_regional_capture.json
+          if git diff --staged --quiet; then echo "No change"; exit 0; fi
+          git commit -q -m "data: regional capture rates $(date -u '+%Y-%m-%d')"
+          BR="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -X theirs origin "$BR" && git push origin "HEAD:$BR" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((5 + RANDOM % 20))
+          done
+          exit 1
+
+      - name: E-mail on failure
+        if: failure()
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/notify_failure.py || true

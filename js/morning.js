@@ -771,11 +771,16 @@ function _mrnCreg() {
     per.addEventListener('change', _mrnCreg);
     // the current year to date, first, once the regional file says which months it covers (RTE's regional data comes later than the national)
     fetch(DATA_BASE + 'history/fr_regional_capture.json').then(r => r.ok ? r.json() : null).then(j => {
-      const c = String(y + 1), sh = j && Object.values(j.regions || {}).map(r => r.years && r.years[c] && r.years[c].solar && r.years[c].solar.share).find(Boolean);
+      const c = String(y + 1), so = j && Object.values(j.regions || {}).map(r => r.years && r.years[c] && r.years[c].solar).find(x => x && x.share);
+      const sh = so && so.share;
       if (!sh || per.querySelector(`option[value="${c}"]`)) return;
       let m = 0; sh.forEach((v, i) => { if (v > 0) m = i + 1; }); if (!m) return;
-      const mon = new Date(Date.UTC(+c, m - 1, 15)).toLocaleDateString(_mrnFr() ? 'fr-FR' : 'en-GB', { month: 'long', timeZone: 'UTC' });
-      per.insertAdjacentHTML('afterbegin', `<option value="${c}">${_mT('Année ', 'Year ') + c + _mT(' (à fin ' + mon + ')', ' (to end ' + mon + ')')}</option>`);
+      const loc = _mrnFr() ? 'fr-FR' : 'en-GB', mon = new Date(Date.UTC(+c, m - 1, 15)).toLocaleDateString(loc, { month: 'long', timeZone: 'UTC' });
+      // the recent months come from RTE's real-time regional data (scripts/fetch_fr_regions_capture.py): said so
+      const dd = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+      const lbl = so.to ? _mT(' (au ' + dd(so.to) + ')', ' (to ' + dd(so.to) + ')') : _mT(' (à fin ' + mon + ')', ' (to end ' + mon + ')');
+      const prov = so.provisional_from ? _mT(' · provisoire depuis le ' + dd(so.provisional_from), ' · provisional since ' + dd(so.provisional_from)) : '';
+      per.insertAdjacentHTML('afterbegin', `<option value="${c}">${_mT('Année ', 'Year ') + c + lbl + prov}</option>`);
       per.value = c; _mrnCreg();
     }).catch(() => {});
   }

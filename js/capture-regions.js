@@ -26,17 +26,22 @@
     yrs.forEach(y => { const v = get(y) && get(y)[tech]; if (v && v[c] != null && v.twh) { s += v[c] * v.twh; w += v.twh; } });
     return w ? { v: s / w, twh: w } : null;
   }
+  // the year in progress: to which day, and since when RTE's real-time (provisional) data carry it
+  const dd = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  let NAT = {};
+  const partial = y => { const n = NAT[y] && NAT[y].solar; if (!n || !n.to) return fr() ? ' (en cours)' : ' (to date)';
+    return (fr() ? ' (au ' : ' (to ') + dd(n.to) + (n.provisional_from ? (fr() ? ', provisoire depuis le ' : ', provisional since ') + dd(n.provisional_from) : '') + ')'; };
   function periods(ys, full) {
     const last = full[full.length - 1], out = [];
     [3, 5].forEach(n => { if (full.length >= n) out.push({ key: (+last - n + 1) + '-' + last, label: (+last - n + 1) + '–' + last + ' (' + n + (fr() ? ' ans' : ' years') + ')' }); });
     if (full.length > 5) out.push({ key: full[0] + '-' + last, label: full[0] + '–' + last + (fr() ? ' (tout)' : ' (all)') });
-    return out.concat(ys.slice().reverse().map(y => ({ key: y, label: y + (full.includes(y) ? '' : fr() ? ' (en cours)' : ' (to date)') })));
+    return out.concat(ys.slice().reverse().map(y => ({ key: y, label: y + (full.includes(y) ? '' : partial(y)) })));
   }
   const span = (key, ys) => { const [a, b] = key.split('-'); return b ? ys.filter(y => y >= a && y <= b) : [a]; };
 
   async function draw(cid, p) {
     const j = await load(); if (!j) { noDataMsg(cid, 'No regional capture data', ''); return null; }
-    const { ys, full } = years(j);
+    const { ys, full } = years(j); NAT = j.national || {};
     const sel = document.getElementById('cn-reg-year');
     if (sel && !sel.options.length) {
       sel.innerHTML = periods(ys, full).map(o => `<option value="${o.key}">${o.label}</option>`).join('');
@@ -65,7 +70,7 @@
     const reg = rows.filter(x => !x.fr), hi = reg[0], lo = reg[reg.length - 1];
     const note = document.getElementById('cn-reg-note');
     const cv = { all: fr() ? 'toutes les heures' : 'all hours', curt: fr() ? 'écrêté aux prix ≤ 0' : 'curtailed at prices ≤ 0', pos: fr() ? 'heures à prix > 0' : 'hours with price > 0' }[c];
-    const per = yrs.length > 1 ? yrs[0] + '–' + yrs[yrs.length - 1] : yrs[0] + (full.includes(yrs[0]) ? '' : fr() ? ' (en cours)' : ' (to date)');
+    const per = yrs.length > 1 ? yrs[0] + '–' + yrs[yrs.length - 1] : yrs[0] + (full.includes(yrs[0]) ? '' : partial(yrs[0]));
     const tn = tech === 'solar' ? (fr() ? 'le solaire' : 'solar') : (fr() ? 'l’éolien' : 'wind');
     const txt = hi && lo && N ? (fr()
       ? `${per} : ${tn} capte de ${num(pt(lo.r.v), 1)} % (${lo.n}) à ${num(pt(hi.r.v), 1)} % (${hi.n}), France ${num(pt(N.v), 1)} % — un écart de ${num(pt(hi.r.v) - pt(lo.r.v), 1)} points que le taux national cache. Même prix français partout : l'écart vient seulement du moment où chaque région produit.${yrs.length > 1 ? ' Plusieurs années : moyenne des taux annuels pondérée par la production de chaque année.' : ''} Convention : ${cv}.`

@@ -45,6 +45,8 @@
      "paris": ["17 19 * * *", "47 20 * * *", "13 8 * * *"]},
     {"workflow": "fetch_fr_regions_monthly.yml", "pass_cron": true, "why": "French regions, one file per month (RTE éCO2mix regional on ODRÉ): once a day at a quiet hour, the previous day complete, before RTE's real-time regional data drop the months it consolidates",
      "paris": ["41 5 * * *"]},
+    {"workflow": "fetch_fr_regions_capture.yml", "why": "capture rate of each French region (consolidated RTE regional data, then real-time ones for the recent months): once a day after the regional monthly files, so the year in progress reaches yesterday",
+     "paris": ["17 6 * * *"]},
     {"workflow": "fetch_gb.yml", "why": "Great Britain, every Monday",
      "utc": ["23 6 * * 1"]},
     {"workflow": "fetch_go_auctions.yml", "why": "EEX guarantee-of-origin auctions, Monday",
