@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T23:11:56+00:00",
+ "updated": "2026-12-08T04:41:00+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -20,10 +20,22 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Bon Pote",
+   "site": "bonpote.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Business Insider",
    "site": "businessinsider.com",
    "n": 1,
    "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Business Post Nigeria",
+   "site": "businesspost.ng",
+   "n": 1,
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "Business Review",
@@ -56,16 +68,34 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "Imaz Press",
+   "site": "imazpress.com",
    "n": 1,
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "La Nouvelle Tribune",
    "site": "lanouvelletribune.info",
    "n": 1,
    "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "lenouvelliste.com",
+   "site": "lenouvelliste.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "LSi Africa",
+   "site": "lsi-africa.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "Maritime Journal",
@@ -86,10 +116,22 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "Noovo Info",
+   "site": "noovo.info",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Papnews",
    "site": "papnews.com",
    "n": 1,
    "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Petites Affiches",
+   "site": "petitesaffiches.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "Planet Sans Fil",
@@ -104,16 +146,34 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Quartz en Français",
-   "site": "fr.qz.com",
+   "outlet": "Radio Intensité",
+   "site": "intensite.net",
    "n": 1,
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "Revue Passages",
    "site": "revue-passages.fr",
    "n": 1,
    "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "The Brussels Times",
+   "site": "brusselstimes.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "The New Arab",
+   "site": "newarab.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Ticker News",
+   "site": "tickernews.co",
+   "n": 1,
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "www.christophe-barraud.com",
@@ -128,10 +188,10 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
+   "outlet": "ИА \"Ореанда-Новости\"",
+   "site": "oreanda-news.com",
    "n": 1,
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-08"
   }
  ]
 }
