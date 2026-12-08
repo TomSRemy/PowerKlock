@@ -1,8 +1,22 @@
 {
  "date": "2026-12-08",
  "marketInsightsTone": {
-  "gas": -1,
-  "power": 1,
+  "gas": 1,
+  "power": 5,
   "date": "2026-12-08"
+ },
+ "countries": {
+  "FR": {
+   "spot": 214.24
+  },
+  "UK": {
+   "spot": 167.55
+  },
+  "DE": {
+   "spot": 195.83
+  },
+  "NL": {
+   "spot": 187.28
+  }
  }
 }
