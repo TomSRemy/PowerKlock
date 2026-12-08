@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:41:05+00:00",
+ "updated": "2026-12-08T16:55:04+00:00",
  "outlets": [
   {
    "outlet": "Antigua News",
@@ -140,6 +140,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "The Taos News",
+   "site": "taosnews.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "VOI.ID",
    "site": "voi.id",
    "n": 1,
@@ -148,6 +154,12 @@
   {
    "outlet": "Windtech International",
    "site": "windtech-international.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Windward",
+   "site": "windward.ai",
    "n": 1,
    "first_seen": "2026-12-08"
   },
