@@ -163,7 +163,7 @@ def main():
         en.close()
         check('beta search in English: « spot » gives power Day-ahead first', bool(r) and r[0] == 'Day-ahead', r[:4])
         # ── 8 · Formation (owner, 8 Dec. 2026): its two pages open in both languages, the film loads nothing before its
-        # page opens, then reads its own index (duration) from the one copy in assets/formation/ ──
+        # page opens, then points at its one copy in assets/formation/ ──
         check('Formation: no film in the page before it opens', beta.evaluate("!document.querySelector('#page-learn video')"))
         for lng, bb in (('fr', beta), ('en', None)):
             q = bb or page(True, 'en')
@@ -172,8 +172,13 @@ def main():
                 st = q.evaluate(f"[(document.querySelector('main .page.active') || {{}}).id, (document.querySelector('#{pid} .pkb-crumb') || {{}}).textContent, document.querySelectorAll('#{pid} .pkl-card').length]")
                 check(f'Formation ({lng}): #{r} opens its page, path and « coming soon » cards', st[0] == pid and st[1] == crumb[lng == 'en'] and st[2] >= 1, st)
             if lng == 'fr':
-                q.wait_for_function("(() => { const v = document.querySelector('#page-learn video'); return v && v.readyState >= 1; })()", timeout=15000)
-                check('Formation: the film reads its duration from assets/formation/', q.evaluate("/^3 min \\d\\d$/.test(document.querySelector('#page-learn .pkl-dur').textContent) && document.querySelector('#page-learn video source').getAttribute('src').startsWith('assets/formation/')"))
+                # the file itself, not its playback: the test browser may lack the H.264 decoder (Chromium on CI)
+                got = q.evaluate("""async () => { const v = document.querySelector('#page-learn video'); if (!v) return null;
+                  const src = v.querySelector('source').getAttribute('src'), r = await fetch(src, { headers: { Range: 'bytes=0-15' } });
+                  const b = new Uint8Array(await r.arrayBuffer());
+                  return [src, v.getAttribute('preload'), r.ok, String.fromCharCode(...b.slice(4, 8)), /^3 min \\d\\d$/.test(document.querySelector('#page-learn .pkl-dur').textContent)]; }""")
+                check('Formation: the film is put in on opening, preload="metadata", from its one copy in assets/formation/',
+                      bool(got) and got[0].startswith('assets/formation/') and got[1] == 'metadata' and got[2] and got[3] == 'ftyp' and got[4], got)
             else:
                 check('Formation (en): the French-only film says so', 'English version is not made yet' in q.evaluate("document.getElementById('page-learn').innerText"))
                 q.close()
