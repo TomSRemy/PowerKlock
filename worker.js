@@ -12,6 +12,10 @@
 // The project address and publishable key are the public ones the pages already ship (js/account.js). A good answer is
 // remembered 5 minutes per token (Cache API, keyed by a hash of the token), so a page load asks Supabase once.
 // These files never come from the static assets (left out in .assetsignore) and are never cached for others.
+// Shared dashboards (owner, 8 Dec. 2026: « les infos CAL disparaissent » on a shared link): a page opened from a saved
+// share link (#solo=r<id>, a row of public.shared_boards that its owner can republish) sends the id as X-PK-Share
+// (js/net.js); the files open when that row exists. Only saved links count: an inline link (#solo=z…/j…) can be written
+// by anyone, a saved id is made by a PowerKlock user sharing a board. A good id is remembered 5 minutes too.
 import './js/protected-data.js';
 
 const RAW = 'https://raw.githubusercontent.com/TomSRemy/PowerKlock/main';
@@ -68,6 +72,31 @@ async function access(token, origin, ctx) {
   }
 }
 
+// → 'ok' when the shared board exists, 'no' when it does not, 'down' when Supabase does not answer
+async function shareAccess(id, origin, ctx) {
+  if (!/^[0-9a-f]{8,32}$/.test(id)) return 'no';
+  const cache = typeof caches !== 'undefined' && caches.default ? caches.default : null;
+  const key = new Request(origin + '/__pk_share/' + id);
+  let seen = null;
+  if (cache) {
+    try { const hit = await cache.match(key); if (hit) seen = (await hit.json()).at; } catch (_) { /* no cache: ask Supabase */ }
+  }
+  if (seen && Date.now() - seen < FRESH) return 'ok';
+  try {
+    const r = await fetch(SUPABASE_URL + '/rest/v1/shared_boards?select=id&id=eq.' + encodeURIComponent(id), { headers: { apikey: SUPABASE_KEY, Accept: 'application/json' } });
+    if (!r.ok) throw new Error('share ' + r.status);
+    const rows = await r.json();
+    if (!(Array.isArray(rows) && rows.length)) return 'no';
+    if (cache) {
+      const put = cache.put(key, new Response(JSON.stringify({ at: Date.now() }), { headers: { 'Cache-Control': 'max-age=' + STALE / 1000 } })).catch(() => {});
+      if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put;
+    }
+    return 'ok';
+  } catch (_) {
+    return seen && Date.now() - seen < STALE ? 'ok' : 'down';
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -77,7 +106,9 @@ export default {
       const locked = globalThis.pkProtectedData(path);
       if (locked) {
         const m = /^Bearer\s+(\S+)$/i.exec(request.headers.get('Authorization') || '');
-        const ok = m ? await access(m[1], url.origin, ctx) : 'no';
+        let ok = m ? await access(m[1], url.origin, ctx) : 'no';
+        const share = (request.headers.get('X-PK-Share') || '').trim();
+        if (ok !== 'ok' && share) { const s = await shareAccess(share, url.origin, ctx); if (s === 'ok' || ok === 'no') ok = s; }
         if (ok === 'no') return refuse(401, 'sign in required');
         if (ok === 'pending') return refuse(403, 'account awaiting approval');
         if (ok === 'down') return refuse(503, 'sign-in check unavailable, try again shortly');
