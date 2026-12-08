@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-08T14:06:50+00:00",
+ "updated": "2026-12-08T14:29:12+00:00",
  "outlets": [
   {
    "outlet": "Afrique sur 7",
    "site": "afrique-sur7.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Antigua News",
+   "site": "antigua.news",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -56,8 +62,8 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "La Lettre M",
+   "site": "lalettrem.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -92,8 +98,8 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Spherical Insights",
-   "site": "sphericalinsights.com",
+   "outlet": "TF1 Info",
+   "site": "tf1info.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -112,12 +118,6 @@
   {
    "outlet": "VOI.ID",
    "site": "voi.id",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Yeni Safak English",
-   "site": "en.yenisafak.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
