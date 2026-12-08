@@ -1578,11 +1578,32 @@
         shared = boardFromData(j, m[2]);
       } else shared = await decodeBoard(m[2]);
     } catch (e) { console.warn('[PKDash] shared link', e); toast('This dashboard link is damaged or incomplete'); return; }
-    if (m[1] === 'solo') { document.body.classList.add('pk-solo'); sealLinks(); }
+    if (m[1] === 'solo') { document.body.classList.add('pk-solo'); sealLinks(); keepFresh(); }
     if (m[1] === 'solo' && document.documentElement.classList.contains('pk-bare')) return bareView(shared);
     const tab = document.querySelector('.nav-tab[data-dash="mydash"]');
     if (typeof switchDashboard === 'function') switchDashboard('mydash', tab);
     else open();
+  }
+
+  // A shared dashboard is often left open on a screen all day: it was drawn once, at opening, and showed the morning's
+  // figures until someone reloaded it (owner, 8 Dec. 2026: « freeze depuis ce matin, données vieilles »). It now reloads
+  // itself every 15 minutes, at the start of a new day (Paris) and when the tab comes back after 15 minutes away, keeping
+  // its scroll position; never while the reader is using it (input in the last 90 s, a chart full screen or zoomed).
+  function keepFresh() {
+    if (window._pkdFresh) return; window._pkdFresh = true;
+    const EVERY = 15 * 60e3, born = Date.now(), day = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()), d0 = day();
+    let lastUse = 0;
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { lastUse = Date.now(); }, { passive: true, capture: true }));
+    try { const y = +sessionStorage.getItem('pkd-solo-y'); sessionStorage.removeItem('pkd-solo-y');
+      if (y) setTimeout(() => scrollTo(0, y), 2500); } catch (_) { /* storage blocked */ }
+    const busy = () => Date.now() - lastUse < 90e3 || document.fullscreenElement || document.querySelector('#pk-fs-overlay, .pkd-modal') ||
+      [...document.querySelectorAll('canvas')].some(c => { const ch = window.Chart && Chart.getChart(c); return ch && typeof ch.isZoomedOrPanned === 'function' && ch.isZoomedOrPanned(); });
+    const reload = () => { try { sessionStorage.setItem('pkd-solo-y', String(Math.round(scrollY))); } catch (_) {} location.reload(); };
+    setInterval(() => {
+      if (document.hidden) return;
+      if ((Date.now() - born >= EVERY || day() !== d0) && !busy()) reload();
+    }, 30e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && (Date.now() - born >= EVERY || day() !== d0)) reload(); });
   }
 
   // ── Boot ─────────────────────────────────────────────────────────
