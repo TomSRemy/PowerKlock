@@ -6,13 +6,18 @@
   * aFRR: price of reserved balancing capacity in France on the ENTSO-E Transparency Platform (A15, processType
     A51, procured balancing capacity), when RTE publishes it (needs ENTSOE_TOKEN; the answer is kept in diag either way).
     The platform answers at most 100 instances per call: each day is asked in windows of an hour or so (afrr_days).
+    Since Dec. 2026 these heavy calls mostly end in HTTP 599 (the platform's gateway times out reaching its database).
+  * aFRR energy: the price France pays for activated aFRR, i.e. the PICASSO cross-border marginal price of the RTE area
+    (columns RTE_POS / RTE_NEG of the CBMP files TransnetBW publishes for the platform, every 4 seconds, no key).
   * Euro area 10-year AAA spot rate (ECB data API), the base of a battery's debt rate.
 
 Error messages never carry the token (scrub): diag is committed to a public repository.
 
 Writes data/history/reserves_fr.json:
   {"updated", "source", "diag", "fcr": {"YYYY-MM-DD": EUR/MW/day}, "afrr": {"YYYY-MM-DD": {"up", "down"}},
+   "afrr_energy": {"YYYY-MM-DD": {"up", "down", "up_max", "down_min", "up_qh_max", "up_share", "down_share"}},
    "rate10y": {"YYYY-MM-DD": percent}}
+  and the aFRR energy quarter-hours in data/history/fr_afrr_energy/YYYY-MM.json: {"days": {D: {"up": [96], "down": [96]}}}
 
     python scripts/fetch_reserves.py                 # the last 21 days (the whole history if no file yet)
     python scripts/fetch_reserves.py --since 2022-01-01
@@ -296,6 +301,110 @@ def afrr(days):
     return afrr_days(days, fetch, scrub, PARIS)
 
 
+PICASSO_URL = 'https://api.transnetbw.de/picasso-cbmp/csv'   # public, no key; robots.txt allows every path
+AFRR_E_DIR = os.path.join(ROOT, 'data', 'history', 'fr_afrr_energy')
+CYCLE_S = 4          # PICASSO clears aFRR energy every 4 seconds: 21 600 cycles in a 24-hour day
+
+
+def cbmp_day(text, d, tz=None):
+    """French aFRR energy prices of delivery day d from one PICASSO CBMP file (TransnetBW, ';' separated, one row per
+    4-second optimisation cycle, columns RTE_POS / RTE_NEG in EUR/MWh, 'N/A' when that direction has no price).
+    → ({'up', 'down', 'up_max', 'down_min', 'up_qh_max', 'up_share', 'down_share'}, {'up': [96], 'down': [96]}) or None.
+    Daily figures are plain means over the cycles that carry a price in that direction (PICASSO publishes no volume);
+    the quarter-hours are the mean of their cycles, Paris time, 25- and 23-hour days folded on 96 like
+    fr_imbalance_price. None when the file lacks the RTE columns or a tenth of the day's cycles."""
+    tz = tz or ZoneInfo('Europe/Paris')
+    lines = (text or '').lstrip('﻿').splitlines()
+    if not lines:
+        return None
+    h = [c.strip().strip('"') for c in lines[0].split(';')]
+    if 'RTE_POS' not in h or 'RTE_NEG' not in h:
+        return None
+    ip, ineg = h.index('RTE_POS'), h.index('RTE_NEG')
+    t0 = datetime(d.year, d.month, d.day, tzinfo=tz)
+    t1 = (t0 + timedelta(days=1)).astimezone(timezone.utc)
+    t0 = t0.astimezone(timezone.utc)
+    acc = {'up': [[0.0, 0] for _ in range(96)], 'down': [[0.0, 0] for _ in range(96)]}
+    vals, n = {'up': [], 'down': []}, 0
+    for ln in lines[1:]:
+        c = ln.split(';')
+        try:
+            t = datetime.fromisoformat(c[0].strip().replace('Z', '+00:00'))
+        except (ValueError, IndexError):
+            continue
+        if not (t0 <= t < t1):
+            continue
+        n += 1
+        loc = t.astimezone(tz)
+        i = loc.hour * 4 + loc.minute // 15
+        for side, j in (('up', ip), ('down', ineg)):
+            try:
+                v = float(c[j])
+            except (ValueError, IndexError):
+                continue
+            vals[side].append(v)
+            acc[side][i][0] += v
+            acc[side][i][1] += 1
+    if n < 0.9 * (t1 - t0).total_seconds() / CYCLE_S:
+        return None
+    qh = {s: [round(a / k, 2) if k else None for a, k in acc[s]] for s in acc}
+    up, dn = vals['up'], vals['down']
+    day = {'up': round(sum(up) / len(up), 2) if up else None, 'down': round(sum(dn) / len(dn), 2) if dn else None,
+           'up_max': max(up) if up else None, 'down_min': min(dn) if dn else None,
+           'up_qh_max': max((x for x in qh['up'] if x is not None), default=None),
+           'up_share': round(100 * len(up) / n, 1), 'down_share': round(100 * len(dn) / n, 1)}
+    return day, qh
+
+
+def afrr_energy(days, get=None, pause=1.0):
+    """{day: summary} and {day: quarter-hours} of French aFRR energy prices (PICASSO cross-border marginal prices of
+    the RTE area), one file per Paris delivery day; three failures in a row stop the run (the next one resumes)."""
+    get = get or (lambda d: requests.get(PICASSO_URL, params={'date': d.isoformat()}, timeout=120))
+    out, qhs, fails = {}, {}, 0
+    for d in days:
+        try:
+            r = get(d)
+            if r.status_code != 200:
+                raise RuntimeError(f'HTTP {r.status_code}')
+            r.encoding = 'utf-8-sig'
+            v = cbmp_day(r.text, d)
+        except Exception as e:
+            DIAG.append(f'aFRR energy (PICASSO) {d}: {str(e)[:120]}')
+            fails += 1
+            if fails >= 3:
+                break
+            continue
+        fails = 0
+        if v:
+            out[d.isoformat()], qhs[d.isoformat()] = v
+        else:
+            DIAG.append(f'aFRR energy (PICASSO) {d}: incomplete day or no RTE column')
+        if pause:
+            time.sleep(pause)
+    DIAG.append(f'aFRR energy (PICASSO): {len(out)} days out of {len(days)} asked')
+    return out, qhs
+
+
+def save_afrr_energy_qh(qhs):
+    """Merge quarter-hour aFRR energy prices into data/history/fr_afrr_energy/YYYY-MM.json."""
+    by_month = {}
+    for d, v in qhs.items():
+        by_month.setdefault(d[:7], {})[d] = v
+    if by_month:
+        os.makedirs(AFRR_E_DIR, exist_ok=True)
+    for m, dd in by_month.items():
+        path = os.path.join(AFRR_E_DIR, m + '.json')
+        j = json.load(open(path)) if os.path.exists(path) else {}
+        days = j.get('days', {})
+        days.update(dd)
+        j = {'source': 'PICASSO aFRR cross-border marginal prices, RTE area (TransnetBW, api.transnetbw.de/picasso-cbmp)',
+             'unit': 'EUR/MWh, Paris time, 96 quarter-hours (DST days folded), mean of the 4-second cycles with a price; '
+                     'up = upward aFRR (RTE_POS), down = downward aFRR (RTE_NEG); null when no cycle had a price',
+             'days': dict(sorted(days.items()))}
+        with open(path, 'w') as f:
+            json.dump(j, f, separators=(',', ':'))
+
+
 def rate10y(start):
     try:
         r = requests.get(ECB_URL, params={'format': 'csvdata', 'startPeriod': start}, timeout=40)
@@ -345,11 +454,19 @@ def main():
     ask = want[:8] + miss[:60]
     for k, v in afrr(ask).items():
         af[k] = v
+    # aFRR energy (PICASSO, no key): finished Paris days only, the last 3 again, then up to 30 older missing days
+    ae = old.get('afrr_energy', {})
+    paris_today = datetime.now(ZoneInfo('Europe/Paris')).date()
+    want_e = [paris_today - timedelta(days=i) for i in range(1, (paris_today - AFRR_FROM).days + 1)]
+    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae][:30]
+    got, qhs = afrr_energy(ask_e)
+    ae.update(got)
+    save_afrr_energy_qh(qhs)
     rt.update(rate10y((d0 - timedelta(days=7)).isoformat()))
     out = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
-           'source': 'regelleistung.net (FCR common auction, French settlement price) · ENTSO-E Transparency (aFRR procured capacity A15/A51, France) · ECB data API (euro area AAA 10-year spot rate)',
-           'unit': 'fcr: EUR per MW per delivery day · fcr_mw: French FCR need, MW · fcr_blocks: the 6 block prices of the day in order, EUR/MW per 4-hour block · eu: per day, fcr {zone: 6 blocks EUR/MW} and afrr_de {up, down: 6 blocks EUR/MW/h} · afrr: EUR per MW per hour · rate10y: percent',
-           'diag': DIAG[-30:], 'fcr': dict(sorted(fcr.items())), 'fcr_mw': dict(sorted(dem.items())), 'fcr_blocks': dict(sorted(blk.items())), 'eu': dict(sorted(eu.items())), 'afrr': dict(sorted(af.items())), 'rate10y': dict(sorted(rt.items()))}
+           'source': 'regelleistung.net (FCR common auction, French settlement price) · ENTSO-E Transparency (aFRR procured capacity A15/A51, France) · PICASSO aFRR cross-border marginal prices, RTE area (TransnetBW API, aFRR energy) · ECB data API (euro area AAA 10-year spot rate)',
+           'unit': 'fcr: EUR per MW per delivery day · fcr_mw: French FCR need, MW · fcr_blocks: the 6 block prices of the day in order, EUR/MW per 4-hour block · eu: per day, fcr {zone: 6 blocks EUR/MW} and afrr_de {up, down: 6 blocks EUR/MW/h} · afrr: EUR per MW per hour · afrr_energy: French aFRR energy price per Paris day, EUR/MWh: up / down = mean over the 4-second PICASSO cycles with a price in that direction, up_max / down_min = extreme cycle, up_qh_max = highest quarter-hour mean, up_share / down_share = percent of cycles with a price (quarter-hours in data/history/fr_afrr_energy/) · rate10y: percent',
+           'diag': DIAG[-30:], 'fcr': dict(sorted(fcr.items())), 'fcr_mw': dict(sorted(dem.items())), 'fcr_blocks': dict(sorted(blk.items())), 'eu': dict(sorted(eu.items())), 'afrr': dict(sorted(af.items())), 'afrr_energy': dict(sorted(ae.items())), 'rate10y': dict(sorted(rt.items()))}
     out['diag'] = [re.sub(r'securityToken=[^&\s]+', 'securityToken=***', x) for x in out['diag']]
     with open(OUT, 'w') as f:
         json.dump(out, f, separators=(',', ':'))

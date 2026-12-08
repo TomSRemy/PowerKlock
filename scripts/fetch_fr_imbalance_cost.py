@@ -87,7 +87,7 @@ def fetch(params, tries=3):
             if params.get('documentType') == 'A85':
                 DIAG.append(f"{params.get('documentType')} {params.get('periodStart')}: {r.text[:200]!r}")
             return r.text
-        if r.status_code in (429, 503) and k < tries - 1:
+        if r.status_code in (429, 502, 503, 504, 599) and k < tries - 1:   # 599: the platform's gateway timed out (Dec. 2026)
             time.sleep(10 * (k + 1))
             continue
         # "No matching data found" comes back as an acknowledgement document

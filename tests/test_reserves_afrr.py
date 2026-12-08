@@ -112,7 +112,51 @@ check('refused: nothing', out == {}, out)
 check('refused: 3 then stop', sum('401' in x for x in fr.DIAG) == 3, fr.DIAG)
 check('refused: no token in diag', not any('abc123' in x for x in fr.DIAG), fr.DIAG)
 
+# aFRR energy: PICASSO cross-border marginal prices (TransnetBW CSV, one row per 4-second cycle, RTE_POS / RTE_NEG)
+def cbmp_csv(day_utc0, hours, up_at, n_missing=0):
+    """A synthetic CBMP file: up price up_at(t) or N/A, down 50 in the first hour only, another TSO's column around."""
+    rows = ['﻿"Zeit (ISO 8601)";50HZT_POS;50HZT_NEG;RTE_POS;RTE_NEG;TNG_POS;TNG_NEG']
+    for k in range(hours * 900 - n_missing):
+        t = day_utc0 + timedelta(seconds=4 * k)
+        u = up_at(t)
+        rows.append(f'{t:%Y-%m-%dT%H:%M:%SZ};1;N/A;{"N/A" if u is None else u};{50 if k < 900 else "N/A"};2;3')
+    rows.append(f'{day_utc0 + timedelta(hours=hours):%Y-%m-%dT%H:%M:%SZ};1;1;99999;99999;1;1')   # the next day: left out
+    return '\n'.join(rows) + '\n'
+
+
+# 7 Dec. 2026 (Paris = UTC+1): 300 €/MWh all day, 15 000 €/MWh for the quarter-hour 15:15 (the imbalance spike),
+# no up price for the quarter-hour 03:00
+P0 = datetime(2026, 12, 6, 23, tzinfo=timezone.utc)
+spike = (datetime(2026, 12, 7, 14, 15, tzinfo=timezone.utc), datetime(2026, 12, 7, 14, 30, tzinfo=timezone.utc))
+hole = (datetime(2026, 12, 7, 2, tzinfo=timezone.utc), datetime(2026, 12, 7, 2, 15, tzinfo=timezone.utc))
+v = fr.cbmp_day(cbmp_csv(P0, 24, lambda t: 15000 if spike[0] <= t < spike[1] else None if hole[0] <= t < hole[1] else 300), date(2026, 12, 7))
+check('cbmp: parsed', v is not None, v)
+if v:
+    s, q = v
+    check('cbmp: quarter-hour 15:15 in Paris time', q['up'][61] == 15000 and q['up'][60] == 300, q['up'][58:64])
+    check('cbmp: no price → null', q['up'][12] is None and q['down'][4] is None and q['down'][0] == 50, (q['up'][12], q['down'][:5]))
+    check('cbmp: day mean over priced cycles', s['up'] == round((300 * (21600 - 450) + 15000 * 225) / (21600 - 225), 2), s)
+    check('cbmp: extremes and shares', s['up_max'] == 15000 and s['up_qh_max'] == 15000 and s['down_min'] == 50
+          and s['down_share'] == round(100 * 900 / 21600, 1) and s['up_share'] == round(100 * 21375 / 21600, 1), s)
+check('cbmp: incomplete day refused', fr.cbmp_day(cbmp_csv(P0, 24, lambda t: 1, n_missing=3000), date(2026, 12, 7)) is None)
+check('cbmp: no RTE column', fr.cbmp_day('Zeit;TNG_POS;TNG_NEG\n2026-12-06T23:00:00Z;1;1\n', date(2026, 12, 7)) is None)
+v = fr.cbmp_day(cbmp_csv(datetime(2026, 10, 24, 22, tzinfo=timezone.utc), 25, lambda t: 10), date(2026, 10, 25))
+check('cbmp: 25-hour day folded on 96', v is not None and len(v[1]['up']) == 96 and v[0]['up'] == 10, v and v[0])
+
+fr.DIAG.clear()
+
+
+class Resp:
+    def __init__(self, code, text=''):
+        self.status_code, self.text, self.encoding = code, text, None
+
+
+out, qhs = fr.afrr_energy([date(2026, 12, i) for i in (7, 6, 5, 4, 3)],
+                          get=lambda d: Resp(200, cbmp_csv(P0, 24, lambda t: 300)) if d.day == 7 else Resp(503), pause=0)
+check('picasso: the good day kept', list(out) == ['2026-12-07'] and list(qhs) == ['2026-12-07'], out)
+check('picasso: 3 failures then stop', sum('HTTP 503' in x for x in fr.DIAG) == 3, fr.DIAG)
+
 if errors:
     print('\n'.join('FAIL ' + e for e in errors))
     sys.exit(1)
-print('aFRR fetch (synthetic ENTSO-E, 100-instance cap): all checks pass')
+print('aFRR fetch (synthetic ENTSO-E, 100-instance cap; synthetic PICASSO CBMP): all checks pass')

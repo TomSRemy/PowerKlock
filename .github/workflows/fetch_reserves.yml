@@ -4,6 +4,7 @@ name: Reserves (FCR, aFRR) and debt rate
 # → data/history/reserves_fr.json, read by Markets › Batteries (Reserves view) and Tools › BOA pricer.
 #   · FCR: French settlement price of the common European auction (regelleistung.net daily results export)
 #   · aFRR: ENTSO-E Transparency, procured balancing capacity prices (A15, aFRR A51), when France publishes them
+#   · aFRR energy: PICASSO cross-border marginal prices of the RTE area (TransnetBW public API, no key)
 #   · ECB data API: euro area AAA 10-year spot rate
 # The last 21 days are fetched again each time (late corrections); the FCR auction for D is held on D-1 morning.
 
@@ -42,6 +43,7 @@ jobs:
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
           git add data/history/reserves_fr.json
+          if [ -d data/history/fr_afrr_energy ]; then git add data/history/fr_afrr_energy; fi
           if git diff --staged --quiet; then
             echo "No change — skipping commit."
             exit 0
