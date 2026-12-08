@@ -13,9 +13,14 @@ const MRN = { cache: {} };
 function _mrnToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); }
 function _mrnAdd(iso, n) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); }
 function _mrnDay(iso) { return new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' }); }
+// a missing file (tomorrow before the 13:00 auction, a failed load) is asked again after 2 minutes, any copy after 10, so a
+// page left open picks up tomorrow's prices and the day's updates (owner, 8 Dec. 2026)
 function _mrnGet(key, url, parse) {
-  if (!MRN.cache[key]) MRN.cache[key] = fetch(url).then(r => r.ok ? (parse ? r.text().then(parse) : r.json()) : null).catch(() => null);
-  return MRN.cache[key];
+  const c = MRN.cache[key], now = Date.now();
+  if (c && c.then && now - (c.at || 0) < (c.miss ? 12e4 : 6e5)) return c;
+  const pr = fetch(url, { cache: 'no-cache' }).then(r => r.ok ? (parse ? r.text().then(parse) : r.json()) : null).catch(() => null);
+  pr.at = now; pr.then(v => { if (v == null) pr.miss = true; });
+  MRN.cache[key] = pr; return pr;
 }
 const _mrnDaily = iso => _mrnGet('d' + iso, DATA_BASE + 'history/daily/' + iso + '.json');
 const _mrnFwd = () => _mrnGet('fwd', DATA_BASE + 'fr_market.json');
@@ -1146,6 +1151,20 @@ function _mrnProdCtl() {
   b.innerHTML = `<input type="checkbox"${MRN.prodTmr ? ' checked' : ''}> ${_mT('+ demain (prévision)', '+ tomorrow (forecast)')}`;
   b.querySelector('input').addEventListener('change', e => { MRN.prodTmr = e.target.checked; _mrnProd(); });
 }
+// tomorrow not published when the page was drawn: looked for again every 3 minutes while the page is open, and the spot
+// blocks (the three days, the tiles, the spot chart) drawn again as soon as it is there
+function _mrnTmrWatch() {
+  if (MRN.tmrWatch || (MRN.k && MRN.k.tomorrow)) return;
+  MRN.tmrWatch = setInterval(async () => {
+    if (document.hidden) return;
+    if (MRN.k && MRN.k.tomorrow) { clearInterval(MRN.tmrWatch); MRN.tmrWatch = null; return; }
+    let k; try { k = await _mrnFacts(); } catch (_) { return; }
+    if (!k.tomorrow) return;
+    MRN.k = k; MRN.kP = Promise.resolve(k); MRN.kAt = Date.now();
+    clearInterval(MRN.tmrWatch); MRN.tmrWatch = null;
+    try { _mrnSpot(k); _mrnTiles(k); _mrnNegAlert(k); _mrn3Days(); _mrnSpotChart(k, 'mrn-q-spot', false); } catch (e) { console.warn('[morning] tomorrow', e); }
+  }, 18e4);
+}
 async function renderMorning() {
   _mrnFirstVisit();
   _mrnDate();
@@ -1154,6 +1173,7 @@ async function renderMorning() {
     MRN.k = k;
     _mrnSpot(k); _mrnTiles(k); _mrnWeeks(k); _mrnNegAlert(k); _mrnCfCard(); _mrnFund(k); _mrn3Days();
     _mrnSpotChart(k, 'mrn-q-spot', false); _mrnQuick(k); if (window.PKStories) PKStories.render(k); _mrnLearn(k); _mrnStory(k); _mrnQuiz(k); _mrnExplain();
+    _mrnTmrWatch();
     const u = document.getElementById('mrn-upd'); if (u) u.textContent = _mT('mis à jour à ', 'updated ') + new Date().toLocaleTimeString(_mrnFr() ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
   }).catch(e => console.warn('[morning]', e));
   if (window.PKBrief) { const b = document.getElementById('mrn-brief'); if (b) PKBrief.brief(b); }

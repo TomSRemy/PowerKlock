@@ -13,7 +13,15 @@
 // ════════════════════════════════════════════════════════════════════
 const MU = { cache: {} };
 const MU_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function _muGet(key, path) { if (!MU.cache[key]) MU.cache[key] = fetch(DATA_BASE + path).then(r => r.ok ? r.json() : null).catch(() => null); return MU.cache[key]; }
+// a missing file (tomorrow before the 13:00 auction, a failed load) is asked again after 2 minutes, any copy after 10: a page
+// left open picked up neither tomorrow's prices nor the day's updates (owner, 8 Dec. 2026: « pas de chiffres » after 13:00)
+function _muGet(key, path) {
+  const c = MU.cache[key], now = Date.now();
+  if (c && c.then && now - (c.at || 0) < (c.miss ? 12e4 : 6e5)) return c;
+  const pr = fetch(DATA_BASE + path, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  pr.at = now; pr.then(v => { if (v == null) pr.miss = true; });
+  MU.cache[key] = pr; return pr;
+}
 // French or English for the sentences built here
 const _muT = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
 function _muToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); }
@@ -547,6 +555,8 @@ if (window.PKW) PKW.register({
         const fc = '';
         why.innerHTML = parisH < 13 ? T('Pas encore publié : prix connu vers 13 h.', 'Not published yet: price known around 13:00.') + fc
           : T('Prix en cours de publication (attendu vers 13 h, en retard).', 'Price being published (due around 13:00, late).') + fc;
+        // asked again every 3 minutes while the card is on screen: the prices appear without reloading the page
+        if (!host._muWait) host._muWait = setTimeout(() => { host._muWait = null; if (host.isConnected) PKW.get('fr-spot-day').html(host, p).catch(() => {}); }, 18e4);
       } else {
         why.innerHTML = T('Chargement impossible.', 'Could not load.') + ` <button type="button" class="pk-btn-ghost mu-day-retry" style="margin-left:6px">${T('Réessayer', 'Retry')}</button>`;
         why.querySelector('.mu-day-retry').addEventListener('click', () => { delete MU.cache['d' + d]; PKW.get('fr-spot-day').html(host, p); });
