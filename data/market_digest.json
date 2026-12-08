@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T06:32:21+00:00",
+ "updated": "2026-12-08T13:34:49+00:00",
  "asof": "2026-12-08",
  "notes": 6,
  "engine": "proxy",
@@ -7,45 +7,45 @@
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 51905,61 MW, et les prix spot de l'électricité ont atteint leur plus haut niveau depuis le début de l'année. Cela pousse les prix à la hausse.",
-   "text_en": "French nuclear power plant availability has improved to 51905.61 MW, and spot electricity prices have reached their highest level since the beginning of the year. This pushes prices up.",
-   "tone": "up"
+   "text": "La disponibilité du parc nucléaire français est de 50,7 GW, ce qui fait baisser les prix. Le président Emmanuel Macron a annoncé huit réacteurs EPR2 supplémentaires.",
+   "text_en": "French nuclear availability is 50.7 GW, which lowers prices. President Emmanuel Macron announced eight additional EPR2 reactors.",
+   "tone": "down"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz et les actions des Houthis visant les installations énergétiques saoudiennes entretiennent la prime de risque géopolitique, mais les chargements de brut ont retrouvé plus de 80 % de leurs volumes d'avant-guerre. Cela modère les cours du brut.",
-   "text_en": "Iranian attacks on tankers in the Strait of Hormuz and Houthi actions targeting Saudi energy facilities maintain the geopolitical risk premium, but crude loadings have recovered more than 80% of their pre-war volumes. This moderates crude prices.",
-   "tone": "flat"
+   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz font monter les prix du pétrole.",
+   "text_en": "Iranian attacks on tankers in the Strait of Hormuz drive up oil prices.",
+   "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "La reprise progressive des flux norvégiens a limité l'envolée des cours du gaz. Cela pousse les prix à la baisse.",
-   "text_en": "The gradual recovery of Norwegian flows has limited the surge in gas prices. This pushes prices down.",
+   "text": "La reprise progressive des flux norvégiens de gaz a limité l'envolée des cours du gaz.",
+   "text_en": "The gradual recovery of Norwegian gas flows has limited the surge in gas prices.",
    "tone": "down"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "Les tensions géopolitiques dans le Golfe pourraient augmenter les prix.",
-   "text_en": "Geopolitical tensions in the Gulf could increase prices."
+   "text": "La prime de risque géopolitique dans le Golfe pourrait faire monter les prix du pétrole.",
+   "text_en": "Geopolitical risk premium in the Gulf could drive up oil prices."
   },
   "gas": {
-   "tone": "down",
-   "text": "La reprise des flux norvégiens et l'afflux de GNL pourraient faire baisser les prix.",
-   "text_en": "The recovery of Norwegian flows and the influx of LNG could lower prices."
+   "tone": "up",
+   "text": "Le retour du froid pourrait accentuer les tensions sur le marché du gaz.",
+   "text_en": "The return of cold weather could increase tensions in the gas market."
   },
   "power": {
-   "tone": "up",
-   "text": "Les prix spot de l'électricité pourraient rester élevés en raison de la forte demande.",
-   "text_en": "Spot electricity prices could remain high due to strong demand."
+   "tone": "flat",
+   "text": "Les prix de l'électricité pourraient rester stables malgré les incertitudes sur l'équilibre électrique.",
+   "text_en": "Electricity prices could remain stable despite uncertainties about the electrical balance."
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone pourraient rester stables en raison de la demande accrue des énergéticiens.",
-   "text_en": "Carbon prices could remain stable due to increased demand from energy companies."
+   "text": "Le quota de CO₂ pourrait rester stable en raison d'une demande accrue des énergéticiens.",
+   "text_en": "The CO₂ quota could remain stable due to increased demand from energy companies."
   }
  }
 }
