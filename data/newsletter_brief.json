@@ -366,10 +366,10 @@
       "what_en": "At 60.8% on 6 December, storage is 11.5 points lower than a year earlier."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVFluSk1UQllWYXZ4aE80Qlo5SWxvX0hlR2NndGJYNXNZRWlSaUFLdzFjSTVRUHNyUGtSYTdnUGhLU01MOURjMDhfLUdOcnBLdnhySWlpb2p3M0ZRX0hXSVhscVRnZFIwVktUdUlPVEdBU1JZdXRDS2w3NDdrZ3lGMEUwaHBNYllQX2NhbU9jdk5PamxacC1DX21oNFFMTnBueXo4SEpSZ1BiUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNNmV1dnRrb1hneEFXWGpRWElzcVNnTkhUZ0hoVnJkS2R5NjloLTI1N2pnbGVoU29jZ0pCRjRiQ3pyYmlNVHl3RHBpd19OSEF4N1hZOTBqR3lNR1I0ZDVSYzh2cFFPMXBUdXp3dURyNnh4TEs3eVZfOUQ2dXNxUFRxTWdMMDNpekxPNTFERGdtN0VPTWt0MUFrcFllTXhCMW1laVhkRXdTZVY0SXBUcklnaDdhY3RsanFBZ2c?oc=5",
       "section": "markets",
-      "what": "Bruxelles propose d'abandonner l'objectif de remplissage des stocks à 90 % avant l'hiver, dans un cadre unique pour le gaz et l'électricité.",
-      "what_en": "Brussels proposes dropping the 90% storage filling target before winter, within a single framework for gas and power."
+      "what": "Bruxelles propose d'abandonner l'objectif de remplissage des stocks à 90 % avant l'hiver. L'auteur juge que l'Europe s'expose ainsi davantage aux chocs d'offre.",
+      "what_en": "Brussels proposes dropping the 90% storage filling target before winter. The author argues Europe thus becomes more exposed to supply shocks."
     },
     {
       "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVHJrZXYyMmItWC1yUVRHcTYtbTUwRXg0akY4Rkd4bUFyQmtyOHJtWnN0OXNXSDV0UTZfWmxReGdvMDlfYjZTb1podUh4LUplRFJpeEZXbEJfVUlrUkg3VV9ja1FfWHNfbUtjMEFaTGpKUFBkQzlFZndiOGhRTmxUWjc3VFJEYzdEajlWUFhHYlpRcko3aGRxVFVtdHhxUllmMDR0YlpuXzlTdHNwMndoUVNPU3E?oc=5",
@@ -501,8 +501,7 @@
     }
   ],
   "links": [
-    "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-denergie-solaire-photovoltaique-hydroelectrique-ou-eolienne-situees-en-metropole-continentale.html#maj-2026-12-07",
-    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVFluSk1UQllWYXZ4aE80Qlo5SWxvX0hlR2NndGJYNXNZRWlSaUFLdzFjSTVRUHNyUGtSYTdnUGhLU01MOURjMDhfLUdOcnBLdnhySWlpb2p3M0ZRX0hXSVhscVRnZFIwVktUdUlPVEdBU1JZdXRDS2w3NDdrZ3lGMEUwaHBNYllQX2NhbU9jdk5PamxacC1DX21oNFFMTnBueXo4SEpSZ1BiUQ?oc=5"
+    "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-denergie-solaire-photovoltaique-hydroelectrique-ou-eolienne-situees-en-metropole-continentale.html#maj-2026-12-07"
   ],
   "week_title": "Deux records de l'année, puis le vent revient dès mercredi",
   "week_text": "Le spot a fait 285 €/MWh en moyenne et atteint 397 €/MWh vendredi, faute de vent. Le retour du vent au milieu de cette semaine devrait détendre les prix avant un nouveau rafraîchissement.",
