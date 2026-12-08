@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:34:49+00:00",
+ "updated": "2026-12-08T13:34:53+00:00",
  "asof": "2026-12-08",
  "notes": 6,
  "engine": "proxy",
@@ -7,45 +7,45 @@
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français est de 50,7 GW, ce qui fait baisser les prix. Le président Emmanuel Macron a annoncé huit réacteurs EPR2 supplémentaires.",
-   "text_en": "French nuclear availability is 50.7 GW, which lowers prices. President Emmanuel Macron announced eight additional EPR2 reactors.",
+   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 50,7 GW, ce qui pousse les prix à la baisse. Le président Emmanuel Macron a annoncé huit réacteurs EPR2 supplémentaires.",
+   "text_en": "French nuclear availability has improved to 50.7 GW, pushing prices down. President Emmanuel Macron announced eight additional EPR2 reactors.",
    "tone": "down"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz font monter les prix du pétrole.",
-   "text_en": "Iranian attacks on tankers in the Strait of Hormuz drive up oil prices.",
+   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz entretiennent la prime de risque géopolitique, ce qui fait monter les prix.",
+   "text_en": "Iranian attacks on tankers in the Strait of Hormuz are maintaining a geopolitical risk premium, pushing prices up.",
    "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "La reprise progressive des flux norvégiens de gaz a limité l'envolée des cours du gaz.",
-   "text_en": "The gradual recovery of Norwegian gas flows has limited the surge in gas prices.",
-   "tone": "down"
+   "text": "Les livraisons norvégiennes de gaz ont été limitées par des opérations de maintenance et des arrêts à Dvalin et Sleipner, ce qui fait monter les prix.",
+   "text_en": "Norwegian gas deliveries have been limited by maintenance operations and outages at Dvalin and Sleipner, pushing prices up.",
+   "tone": "up"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "La prime de risque géopolitique dans le Golfe pourrait faire monter les prix du pétrole.",
-   "text_en": "Geopolitical risk premium in the Gulf could drive up oil prices."
+   "text": "La reprise des exportations du Golfe modère les cours du brut",
+   "text_en": "Gulf export recovery moderates crude prices"
   },
   "gas": {
    "tone": "up",
-   "text": "Le retour du froid pourrait accentuer les tensions sur le marché du gaz.",
-   "text_en": "The return of cold weather could increase tensions in the gas market."
+   "text": "Les stocks européens fondent à l’approche de l’hiver",
+   "text_en": "European stocks are depleting as winter approaches"
   },
   "power": {
    "tone": "flat",
-   "text": "Les prix de l'électricité pourraient rester stables malgré les incertitudes sur l'équilibre électrique.",
-   "text_en": "Electricity prices could remain stable despite uncertainties about the electrical balance."
+   "text": "Les prix de l’électricité restent stables",
+   "text_en": "Electricity prices remain stable"
   },
   "carbon": {
    "tone": "flat",
-   "text": "Le quota de CO₂ pourrait rester stable en raison d'une demande accrue des énergéticiens.",
-   "text_en": "The CO₂ quota could remain stable due to increased demand from energy companies."
+   "text": "Le carbone bénéficie d’une demande accrue des énergéticiens",
+   "text_en": "Carbon benefits from increased demand from energy companies"
   }
  }
 }
