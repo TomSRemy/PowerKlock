@@ -48,7 +48,20 @@ def facts():
         f["cal_fr_" + y] = week_move(list(zip(ch[y]["dates"], ch[y]["values"])))
     sp = [(r["d"], r["avg"]) for r in ((load("history/summary.json") or {}).get("zones", {}).get("FR") or []) if r.get("avg") is not None]
     if sp:
-        f["spot_fr_last_days"] = [[d, round(v, 1)] for d, v in sp[-8:]]
+        f["spot_fr_last_days"] = [[d, round(v)] for d, v in sp[-8:]]
+        # the year's rank of the latest day and of the dearest of these days, so the model does not call a past record
+        # « today's » (8 Dec. 2026: « plus haut niveau depuis le début de l'année » the day the spot fell 12 %)
+        yr = [v for d, v in sp if d[:4] == sp[-1][0][:4]]
+        f["spot_fr_latest"] = {"day": sp[-1][0], "eur_mwh": round(sp[-1][1]), "rank_in_year_from_top": 1 + sum(v > sp[-1][1] for v in yr),
+                               "days_in_year": len(yr)}
+    # nuclear in GW with one decimal, and the gap to the operator's forecast: the model copied « 51905,61 MW » (8 Dec. 2026)
+    nuc, fc = cs.get("fr_nuc_avail", {}).get("points") or [], cs.get("fr_nuc_avail_fc", {}).get("points") or []
+    if nuc:
+        m = week_move(nuc)
+        f["fr_nuc_avail"] = {"date": m["date"], "gw": round(m["value"] / 1000, 1), "move_7d_gw": round((m["value"] - next((x for t, x in reversed(nuc) if t <= (datetime.fromisoformat(m["date"]) - timedelta(days=7)).date().isoformat()), m["value"])) / 1000, 1),
+                             "effect": "more nuclear available pushes French prices DOWN, less pushes them UP"}
+        if fc:
+            f["fr_nuc_avail"]["below_operator_forecast_gw"] = round((fc[-1][1] - nuc[-1][1]) / 1000, 1)
     return f
 
 
@@ -77,9 +90,13 @@ Règles :
 - Écris avec tes propres mots : ne cite aucune source, aucun média, aucun fournisseur, ne recopie aucune phrase.
 - N'invente rien : seulement ce que disent les notes, les articles et les chiffres fournis. Pas de sujet sans fait concret (jamais « aucun événement notable ») : mieux vaut 2 sujets solides que 4 creux.
 - Le sujet « France » reprend TOUT ce que les notes et les articles disent de la France : politique et budget, nucléaire (réacteurs, arrêts, retours), réglementation, consommation, météo.
-- Sois précis : qui, quoi, combien, quand. Pas de conditionnel vague (« pourrait », « pourraient ») : dis ce qui se passe et dans quel sens cela pousse les prix.
+- Sois précis : qui, quoi, combien, quand. Pas de conditionnel vague (« pourrait », « pourraient »).
 - Ne répète pas les variations de prix seules (elles sont affichées ailleurs) : explique les causes.
-- tone = "up" si le sujet pousse les prix à la hausse, "down" à la baisse, "flat" sinon.
+- Raisonne cause par cause. L'effet d'un fait sur les prix est celui de ce fait lui-même : plus de nucléaire disponible, plus de vent, plus de GNL ou des stocks qui remontent font BAISSER les prix ; le froid, une forte consommation, moins de nucléaire, moins de vent, une perturbation d'approvisionnement les font MONTER. Ne relie jamais deux faits par « et » comme si l'un expliquait l'autre : si les prix montent malgré un fait baissier, écris « malgré » et donne la vraie cause.
+- Un record ou un « plus haut » seulement pour le jour qu'il concerne, avec sa date (market_figures.spot_fr_latest donne le rang du dernier jour dans l'année).
+- Chiffres lisibles : GW avec une décimale (jamais des MW à décimales), €/MWh sans décimale, € /t pour le CO₂, $/b pour le Brent.
+- Ne termine jamais par une formule toute faite (« Cela pousse les prix à la hausse », « Cela modère… ») : l'effet se dit dans la phrase elle-même.
+- tone = l'effet net du sujet sur les prix : "up" si ses faits poussent les prix à la hausse, "down" à la baisse, "flat" s'ils se compensent ou si l'effet est faible.
 
 Ajoute aussi le SENTIMENT POUR LA SEMAINE À VENIR, marché par marché (pétrole, gaz, électricité, carbone) : ce que les notes et l'actualité laissent attendre pour les prochains jours, en une phrase courte (12 mots au plus) avec la raison principale ; tone = "up", "down" ou "flat". Pas de note sur un marché : déduis-le des chiffres et de l'actualité, sans inventer.
 
@@ -120,12 +137,27 @@ def ask(payload):
     empty = re.compile(r"(?i)(pas d.impact notable|aucun (événement|impact)|rien de notable|pas d.événement)")   # the proxy's model writes them anyway
     ctx = [c for c in out.get("context", []) if c.get("topic") and c.get("text") and not empty.search(c["text"])][:4]
     for c in ctx:
+        for k in ("text", "text_en"):
+            if c.get(k):
+                c[k] = tidy(c[k])
         c["tone"] = c.get("tone") if c.get("tone") in ("up", "down", "flat") else "flat"
         c["topic_en"] = str(c.get("topic_en") or "").strip() or None
         c["text_en"] = str(c.get("text_en") or "").strip() or None
     if not ctx:
         raise ValueError("empty context")
     return ctx, look
+
+
+# the stock endings the model adds whatever the facts (8 Dec. 2026: « Cela pousse les prix à la hausse » after a fact that
+# pushes them down), a capacity in MW with decimals, and a figure split from its unit at the end of a line
+STOCK_END = re.compile(r"\s*(Cela|Ceci|Ce qui|This|Which)\s+(pousse|modère|soutient|tire|pèse sur|pushes|moderates|supports|weighs on)[^.]*\.\s*$", re.I)
+
+
+def tidy(t):
+    t = STOCK_END.sub("", str(t).strip())
+    t = re.sub(r"(\d{4,6})[,.](\d+)\s?MW\b", lambda m: f"{float(m[1] + '.' + m[2]) / 1000:.1f} GW".replace(".", ","), t)
+    t = re.sub(r"(\d) (?=€|\$|%|°C|GW|MW|TWh|h\b)", "\\1\u00a0", t)
+    return t if t.endswith((".", "!", "?")) else t + "."
 
 
 def run(notes=None):
