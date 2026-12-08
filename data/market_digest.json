@@ -1,51 +1,51 @@
 {
- "updated": "2026-12-07T16:32:26+00:00",
- "asof": "2026-12-07",
+ "updated": "2026-12-08T06:32:21+00:00",
+ "asof": "2026-12-08",
  "notes": 6,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français demeure limitée, avec une moyenne hebdomadaire de 285 €/MWh pour les prix spot de l’électricité. Cela réduit les marges entre l’offre et la demande et pousse les prix à la hausse.",
-   "text_en": "The availability of the French nuclear fleet remains limited, with a weekly average of 285 €/MWh for spot electricity prices. This reduces the margins between supply and demand and drives prices up.",
+   "text": "La disponibilité du parc nucléaire français s'est améliorée, passant à 51905,61 MW, et les prix spot de l'électricité ont atteint leur plus haut niveau depuis le début de l'année. Cela pousse les prix à la hausse.",
+   "text_en": "French nuclear power plant availability has improved to 51905.61 MW, and spot electricity prices have reached their highest level since the beginning of the year. This pushes prices up.",
    "tone": "up"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "La reprise des exportations du Golfe modère les cours du brut, mais la multiplication des attaques iraniennes contre les pétroliers dans le détroit d’Ormuz entretient la prime de risque géopolitique.",
-   "text_en": "The recovery of Gulf exports moderates crude prices, but the multiplication of Iranian attacks on tankers in the Strait of Hormuz maintains the geopolitical risk premium.",
-   "tone": "down"
+   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz et les actions des Houthis visant les installations énergétiques saoudiennes entretiennent la prime de risque géopolitique, mais les chargements de brut ont retrouvé plus de 80 % de leurs volumes d'avant-guerre. Cela modère les cours du brut.",
+   "text_en": "Iranian attacks on tankers in the Strait of Hormuz and Houthi actions targeting Saudi energy facilities maintain the geopolitical risk premium, but crude loadings have recovered more than 80% of their pre-war volumes. This moderates crude prices.",
+   "tone": "flat"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "La reprise progressive des flux norvégiens de gaz a limité l’envolée des cours du gaz, mais la situation des réserves européennes suscite des inquiétudes avec un taux de remplissage sous les 64 %.",
-   "text_en": "The gradual recovery of Norwegian gas flows has limited the surge in gas prices, but the situation of European reserves raises concerns with a fill rate below 64%.",
-   "tone": "flat"
+   "text": "La reprise progressive des flux norvégiens a limité l'envolée des cours du gaz. Cela pousse les prix à la baisse.",
+   "text_en": "The gradual recovery of Norwegian flows has limited the surge in gas prices. This pushes prices down.",
+   "tone": "down"
   }
  ],
  "outlook": {
   "oil": {
-   "tone": "down",
-   "text": "La reprise des exportations du Golfe devrait modérer les cours du brut",
-   "text_en": "The recovery of Gulf exports is expected to moderate crude prices"
+   "tone": "up",
+   "text": "Les tensions géopolitiques dans le Golfe pourraient augmenter les prix.",
+   "text_en": "Geopolitical tensions in the Gulf could increase prices."
   },
   "gas": {
-   "tone": "flat",
-   "text": "La situation des réserves européennes devrait rester tendue",
-   "text_en": "The situation of European reserves is expected to remain tight"
+   "tone": "down",
+   "text": "La reprise des flux norvégiens et l'afflux de GNL pourraient faire baisser les prix.",
+   "text_en": "The recovery of Norwegian flows and the influx of LNG could lower prices."
   },
   "power": {
    "tone": "up",
-   "text": "Les prix de l’électricité devraient rester élevés en raison de la disponibilité limitée du parc nucléaire français",
-   "text_en": "Electricity prices are expected to remain high due to the limited availability of the French nuclear fleet"
+   "text": "Les prix spot de l'électricité pourraient rester élevés en raison de la forte demande.",
+   "text_en": "Spot electricity prices could remain high due to strong demand."
   },
   "carbon": {
    "tone": "flat",
-   "text": "Le carbone devrait rester porté par les anticipations d’un recours plus important aux moyens de production électrique fossiles",
-   "text_en": "Carbon is expected to remain supported by expectations of increased use of fossil fuel-based power generation"
+   "text": "Les prix du carbone pourraient rester stables en raison de la demande accrue des énergéticiens.",
+   "text_en": "Carbon prices could remain stable due to increased demand from energy companies."
   }
  }
 }
