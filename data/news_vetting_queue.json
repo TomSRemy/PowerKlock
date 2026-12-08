@@ -1,18 +1,6 @@
 {
- "updated": "2026-12-08T17:40:58+00:00",
+ "updated": "2026-12-08T18:41:16+00:00",
  "outlets": [
-  {
-   "outlet": "France Routes",
-   "site": "franceroutes.fr",
-   "n": 2,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Antigua News",
-   "site": "antigua.news",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
   {
    "outlet": "Báo Cần Thơ",
    "site": "baocantho.com.vn",
@@ -44,8 +32,20 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "FinanceFeeds",
+   "site": "financefeeds.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Flows",
    "site": "fr.flows.be",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "France Routes",
+   "site": "franceroutes.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -104,6 +104,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "MoneyVox",
+   "site": "moneyvox.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Pasquale Pillitteri",
    "site": "pasqualepillitteri.it",
    "n": 1,
@@ -118,6 +124,12 @@
   {
    "outlet": "Portugal.fr",
    "site": "portugal.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Quartz",
+   "site": "qz.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -148,12 +160,6 @@
   {
    "outlet": "Windtech International",
    "site": "windtech-international.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Windward",
-   "site": "windward.ai",
    "n": 1,
    "first_seen": "2026-12-08"
   },
