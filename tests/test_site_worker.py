@@ -5,6 +5,7 @@ Run with node, the Worker's own code against a fake GitHub, a fake Supabase and 
     (401 / 403, Cache-Control no-store), never answered from the static assets;
   - with an approved account: the file, Cache-Control private, no-store, and Supabase asked once for several files;
   - Supabase silent: refused (503), unless the same token was checked within the hour;
+  - a saved shared board (X-PK-Share: its id, sent by js/net.js on #solo=r<id>): the file; an unknown id: refused;
   - every other data file: as before (no token needed, no-cache, the static assets when GitHub has no such file).
 And, without node: the list covers the files the market jobs write, the static assets leave them out (.assetsignore),
 the page loads the list before js/net.js, and the MCP connector does not read them through the site."""
@@ -84,6 +85,7 @@ globalThis.fetch = async (u, init) => {
   if (u.startsWith('https://xtqeslyjtjrbjpffpixn.supabase.co/')) {
     calls.supa++;
     if (supabase === 'down') return new Response('oops', { status: 503 });
+    if (u.includes('/rest/v1/shared_boards')) { calls.share = (calls.share || 0) + 1; return Response.json(u.endsWith('id=eq.abcdef0123456789') ? [{ id: 'abcdef0123456789' }] : []); }
     const auth = new Headers(init && init.headers).get('Authorization');
     if (auth !== 'Bearer good' && auth !== 'Bearer pending') return new Response('{"msg":"bad jwt"}', { status: 403 });
     if (u.includes('/auth/v1/user')) return Response.json({ id: auth === 'Bearer good' ? 'u1' : 'u2' });
@@ -98,8 +100,9 @@ globalThis.fetch = async (u, init) => {
 };
 const env = { ASSETS: { fetch: async () => { calls.assets++; return new Response('asset', { status: 200, headers: { 'X-From': 'assets' } }); } } };
 const w = (await import(process.argv[1])).default;
-const go = async (path, token, method = 'GET') => {
-  const r = await w.fetch(new Request('https://powerklock.com' + path, { method, headers: token ? { Authorization: 'Bearer ' + token } : {} }), env, { waitUntil: p => p });
+const go = async (path, token, method = 'GET', share) => {
+  const headers = token ? { Authorization: 'Bearer ' + token } : {}; if (share) headers['X-PK-Share'] = share;
+  const r = await w.fetch(new Request('https://powerklock.com' + path, { method, headers }), env, { waitUntil: p => p });
   return { status: r.status, cc: r.headers.get('Cache-Control'), acao: r.headers.get('Access-Control-Allow-Origin'), from: r.headers.get('X-From') || r.headers.get('X-PK-Data'), body: method === 'HEAD' ? '' : await r.text() };
 };
 const out = {};
@@ -127,6 +130,12 @@ out.publicFile = await go('/data/prices.json');
 out.publicMissing = await go('/data/missing.json');
 out.publicSupa = calls.supa - before; out.publicAssets = calls.assets - a0;
 out.page = await go('/index.html');
+out.shareOk = await go('/data/history/fr_market_calchain.json', null, 'GET', 'abcdef0123456789');
+out.shareOk2 = await go('/data/history/commodities_series.json', null, 'GET', 'abcdef0123456789');
+out.shareCalls = calls.share;
+out.shareUnknown = await go('/data/fr_market.json', null, 'GET', '0000000000000000');
+out.shareBad = await go('/data/fr_market.json', null, 'GET', '../x');
+out.sharePending = await go('/data/fr_market.json', 'pending', 'GET', 'ffff00000000ffff');
 Date.now = realNow;
 console.log(JSON.stringify(out));
 """
@@ -154,6 +163,12 @@ if o:
     check(o['publicMissing']['from'] == 'assets' and o['publicAssets'] == 1, f'public file missing on GitHub: the static assets, got {o["publicMissing"]}')
     check(o['publicSupa'] == 0, 'public data files must not ask Supabase')
     check(o['page']['from'] == 'assets', 'pages come from the static assets')
+    for k in ('shareOk', 'shareOk2'):
+        check(o[k]['status'] == 200 and o[k]['cc'] == 'private, no-store' and not o[k]['acao'], f'{k}: a saved shared board opens the file (private, no-store), got {o[k]}')
+    check(o['shareCalls'] == 1, f'one Supabase check for two files of one shared board, got {o["shareCalls"]}')
+    for k in ('shareUnknown', 'shareBad'):
+        check(o[k]['status'] == 401, f'{k}: an unknown or malformed share id stays refused, got {o[k]}')
+    check(o['sharePending']['status'] == 403, f'pending account with an unknown share: still 403, got {o["sharePending"]}')
 
 print(f'site worker: {len(FAILS)} failure(s)' if FAILS else 'site worker: all checks pass')
 sys.exit(1 if FAILS else 0)

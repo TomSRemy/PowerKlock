@@ -77,10 +77,13 @@
   if (shared && typeof isLocked === 'function') window.fetch = function (input, init) {
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input && input.url;
     if (!url || !lockedPath(url)) return shared(input, init);
+    // a dashboard opened from a saved share link (#solo=r<id>) shows them to anyone holding the link (worker.js)
+    const share = (/^#solo=r([0-9a-f]+)$/.exec(location.hash) || [])[1];
     return accessToken().then(tok => {
-      if (tok) {
+      if (tok || share) {
         const h = new Headers((init && init.headers) || (input instanceof Request ? input.headers : undefined));
-        h.set('Authorization', 'Bearer ' + tok);
+        if (tok) h.set('Authorization', 'Bearer ' + tok);
+        if (share) h.set('X-PK-Share', share);
         init = Object.assign({}, init, { headers: h });
       }
       return shared(input, init);
