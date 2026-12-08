@@ -160,16 +160,20 @@ _frsReg({
     const rows = await _frsDaily();
     if (!rows) { noDataMsg(cid, 'RTE history not available', ''); return null; }
     let ms = _frsMonthly(rows);
-    if (ms.length && ms[ms.length - 1].days < 20) ms = ms.slice(0, -1);   // month in progress
+    // the month in progress stays, paler and marked « to date » (owner, 8 Dec. 2026: « c'est con de s'arrêter à novembre,
+    // c'est un truc qu'on regarde tous les jours »): its TWh are those produced so far, not a full month
+    const FRL = window.PKI18n && PKI18n.lang !== 'en';
+    const cur = ms.length && ms[ms.length - 1].m === _frsToday().slice(0, 7) ? ms[ms.length - 1] : null;
     if (p.win !== 'All') ms = ms.slice(-12 * parseInt(p.win, 10));
     const share = p.view === 'share';
-    const ds = FRS_SOURCES.map(([k, l, c]) => ({ type: 'bar', label: l, stack: 'p', borderWidth: 0, backgroundColor: FRS_COLORS[c],
+    const pale = c => ms.map(m => m === cur ? c + '70' : c);
+    const ds = FRS_SOURCES.map(([k, l, c]) => ({ type: 'bar', label: l, stack: 'p', borderWidth: 0, backgroundColor: pale(FRS_COLORS[c]),
       data: ms.map(m => { const tot = FRS_SOURCES.reduce((s, [kk]) => s + m[kk], 0); return share ? (tot ? Math.round(m[k] / tot * 1000) / 10 : null) : Math.round(m[k] * 100) / 100; }) }));
     if (!share) ds.push({ type: 'line', label: 'Consumption', data: ms.map(m => Math.round(m.load * 100) / 100), borderColor: '#F8FAFC', borderWidth: 1.6, pointRadius: 0, fill: false });
-    _fuelChart(cid, { type: 'bar', data: { labels: ms.map(m => FRS_MONTHS[+m.m.slice(5) - 1] + ' ' + m.m.slice(0, 4)), datasets: ds },
+    _fuelChart(cid, { type: 'bar', data: { labels: ms.map(m => (FRL ? ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] : FRS_MONTHS)[+m.m.slice(5) - 1] + ' ' + m.m.slice(0, 4) + (m === cur ? (FRL ? ' (en cours, ' + cur.days + ' j)' : ' (to date, ' + cur.days + ' d)') : '')), datasets: ds },
       options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { stacked: true }), y: _fuelAxis(share ? '% of production' : 'TWh', { stacked: true, max: share ? 100 : undefined }) },
         plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } }, zoom: ZOOM_CFG } }) }, 'fr-monthly-' + p.view);
-    return { sub: ms.length + ' months · ' + ms[0].m + ' → ' + ms[ms.length - 1].m };
+    return { sub: ms.length + ' months · ' + ms[0].m + ' → ' + ms[ms.length - 1].m + (cur ? (FRL ? ' · mois en cours pâle (' + cur.days + ' jours)' : ' · month in progress pale (' + cur.days + ' days)') : '') };
   },
 });
 
