@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:41:03+00:00",
+ "updated": "2026-12-08T09:41:00+00:00",
  "outlets": [
   {
    "outlet": "Apple",
@@ -8,8 +8,8 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Business Standard",
-   "site": "business-standard.com",
+   "outlet": "El Watan",
+   "site": "elwatan.dz",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -64,12 +64,6 @@
   {
    "outlet": "Portugal.fr",
    "site": "portugal.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Quartz en Français",
-   "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
