@@ -461,7 +461,7 @@
     let tabs = bar.querySelector(':scope > .pkb-ptabs');
     if (!tabs) { tabs = document.createElement('nav'); tabs.className = 'pkb-ptabs'; tabs.setAttribute('aria-label', T('Pages de la rubrique', 'Pages of the section')); crumb.after(tabs); }
     const th = '<span class="pkb-ptabs-s">' + esc(LL(s)) + '</span>' + pagesOf(s).filter(x => routeAllowed(x.r)).map(x => '<a href="#' + x.r + '" data-route="' + x.r + '" class="' + (x.r === p.r ? 'on' : '') + '">' + esc(L(x)) + '</a>').join('');
-    if (tabs.dataset.k !== th) { tabs.innerHTML = th; tabs.dataset.k = th; }
+    if (tabs.dataset.k !== th) { tabs.innerHTML = th; tabs.dataset.k = th; fitTabs(tabs); }
     phoneBar(bar, s, p);
     // header under the bar
     let head = root.querySelector(':scope > .pkb-head, :scope > * > .pkb-head');
@@ -565,6 +565,37 @@
       r2: q('.pkm-r2'), pages: q('.pkm-pages'), veil: q('.pkm-veil'), menu: q('.pkm-menu'), sheet: q('.pkm-sheet'), sub: q('.pkm-sh-t span'), body: q('.pkm-sh-body'),
       reset: q('.pkm-reset'), items: [] };
   }
+  // the page tabs stay on one line (owner, 8 Dec. 2026): those that do not fit go, in order, into a « Plus ▾ » menu at
+  // the end; the open page stays in view when it can, else the menu takes its name and its colour
+  function fitTabs(tabs) {
+    if (!tabs._pkbFit) {
+      tabs._pkbFit = true;
+      if (window.ResizeObserver) new ResizeObserver(() => fitTabs(tabs)).observe(tabs);
+      tabs.addEventListener('click', e => { const m = tabs.querySelector('.pkb-ptabs-more'); if (m && e.target.closest('.pkb-ptabs-menu a')) m.open = false; });
+      document.addEventListener('click', e => { const m = tabs.querySelector('.pkb-ptabs-more[open]'); if (m && !m.contains(e.target)) m.open = false; });
+    }
+    let more = tabs.querySelector(':scope > .pkb-ptabs-more');
+    if (!more) {
+      more = document.createElement('details'); more.className = 'pkb-ptabs-more';
+      more.innerHTML = '<summary></summary><div class="pkb-ptabs-menu" role="menu"></div>';
+      tabs.appendChild(more);
+    }
+    const menu = more.lastChild, sum = more.firstChild;
+    [...menu.children].forEach(a => tabs.insertBefore(a, more));   // all back on the line, in order
+    more.hidden = false; more.classList.remove('on'); sum.textContent = T('Plus ▾', 'More ▾');
+    if (!tabs.clientWidth) { more.hidden = true; return; }        // hidden (menu unfolded): measured when shown
+    const over = () => tabs.scrollWidth > tabs.clientWidth + 1;
+    if (!over()) { more.hidden = true; more.open = false; return; }
+    let links = [...tabs.querySelectorAll(':scope > a')];
+    while (over() && links.length) {
+      const i = links.length - 1 - [...links].reverse().findIndex(a => !a.classList.contains('on'));
+      const a = i < links.length ? links[i] : links[links.length - 1];
+      menu.insertBefore(a, menu.firstChild); links = links.filter(x => x !== a);
+    }
+    const on = menu.querySelector('a.on');
+    if (on) { more.classList.add('on'); sum.textContent = on.textContent + ' ▾'; }
+  }
+
   function phoneBar(bar, s, p) {
     if (!PH.matches) { phOff(); return; }
     const st = bar.closest('.pr-tabs-sticky'); if (!st) return;

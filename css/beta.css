@@ -532,7 +532,23 @@ html.pk-beta .reg-it { font-size: 14px; }
 /* the price spiral lives in Analyse › Spirale des prix, not in the yearly review (owner, note 231) */
 html.pk-beta #bl-spiral { display: none; }
 /* page tabs in the bar (owner, note 211): only when the menu is folded to its icons, or on a phone */
-.pkb-ptabs { display: none; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+/* one line (owner, 8 Dec. 2026): the tabs that do not fit go into « Plus ▾ » (js/beta-shell.js fitTabs) */
+.pkb-ptabs { display: none; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; flex: 1 1 100%; }
+.pkb-ptabs-more { position: relative; flex: none; }
+.pkb-ptabs-more[hidden] { display: none; }
+.pkb-ptabs-more > summary { list-style: none; cursor: pointer; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font: 500 13.5px 'Outfit', sans-serif; white-space: nowrap; }
+.pkb-ptabs-more > summary::-webkit-details-marker { display: none; }
+.pkb-ptabs-more > summary:hover, .pkb-ptabs-more[open] > summary { color: var(--text); border-color: var(--accent); }
+.pkb-ptabs-more.on > summary { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 600; }
+.pkb-ptabs-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 200px; max-height: 70vh; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding: 6px; background: var(--bg2); border: 1px solid var(--border2); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.pkb-ptabs .pkb-ptabs-menu a { border: 0; border-radius: 6px; background: none; padding: 7px 10px; }
+.pkb-ptabs .pkb-ptabs-menu a:hover { background: var(--bg3); }
+.pkb-ptabs .pkb-ptabs-menu a.on { background: var(--accent-dim); color: var(--accent); }
+@media (max-width: 1440px) {
+  .pkb-ptabs-s { font-size: 13.5px; padding-right: 10px; }
+  .pkb-ptabs a, .pkb-ptabs-more > summary { padding: 5px 11px; font-size: 12.5px; }
+  html.pk-beta .pr-tabs-bar .pk-views .tab-btn { padding: 4px 11px; font-size: 12.5px; }
+}
 .pkb-ptabs-s { font: 700 15px 'Outfit', sans-serif; color: var(--text); padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--border2); white-space: nowrap; }
 .pkb-ptabs a { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font: 500 13.5px 'Outfit', sans-serif; text-decoration: none; white-space: nowrap; transition: var(--t-ui); }
 .pkb-ptabs a:hover { color: var(--text); border-color: var(--accent); }
@@ -544,7 +560,7 @@ html.pk-beta #bl-spiral { display: none; }
 @media (max-width: 768px) {
   html.pk-beta .pkb-ptabs { display: flex; width: 100%; order: 5; padding-top: 6px; }
   html.pk-beta .pkb-ptabs-s { display: none; }
-  html.pk-beta .pkb-ptabs a { padding: 5px 10px; font-size: 12.5px; }
+  html.pk-beta .pkb-ptabs a, html.pk-beta .pkb-ptabs-more > summary { padding: 5px 10px; font-size: 12.5px; }
 }
 /* the views of a page (Quotidien, Historique…) stand out in the bar: each one a framed button (owner, note 221) */
 html.pk-beta .pr-tabs-bar .pk-views { gap: 6px; flex-wrap: wrap; }
@@ -816,15 +832,16 @@ html.pk-beta .pkr-see a { color: var(--accent); text-decoration: none; }
 html.pk-beta .pkr-see a:hover { text-decoration: underline; }
 
 /* ── Type scale of the new version (owner, note 241, validated 5 Dec. 2026): seven levels, one source ──
-   Sizes follow the screen width between a phone (390 px) and a laptop (1280 px). Only the beta reads them;
+   Sizes follow the screen width from a phone up to a large screen (1920 px): a laptop (1280 px) reads them a step smaller
+   (owner, 8 Dec. 2026: « le texte est gros pour les petits écrans »). Only the beta reads them;
    the charts take --pk-fs-caption for their axes and legends (js/beta.js). */
 html.pk-beta {
-  --pk-fs-page: clamp(20px, .5vw + 18px, 24px);      /* page title, the home's morning sentence */
-  --pk-fs-kpi: clamp(18px, .7vw + 15.5px, 24px);     /* key figures */
-  --pk-fs-section: clamp(16px, .4vw + 14.5px, 19px); /* section titles */
-  --pk-fs-card: clamp(13px, .2vw + 12.2px, 14px);    /* card and chart titles */
-  --pk-fs-body: clamp(13.5px, .25vw + 12.5px, 15px); /* running text */
-  --pk-fs-small: clamp(12px, .1vw + 11.6px, 13px);   /* secondary text, card subtitles */
+  --pk-fs-page: clamp(18px, .4vw + 16.3px, 24px);    /* page title, the home's morning sentence */
+  --pk-fs-kpi: clamp(17px, .55vw + 13.4px, 24px);    /* key figures */
+  --pk-fs-section: clamp(15px, .3vw + 13.2px, 19px); /* section titles */
+  --pk-fs-card: clamp(12.5px, .15vw + 11.1px, 14px); /* card and chart titles */
+  --pk-fs-body: clamp(13px, .2vw + 11.2px, 15px);    /* running text */
+  --pk-fs-small: clamp(11.5px, .1vw + 11.1px, 13px); /* secondary text, card subtitles */
   --pk-fs-caption: 11px;                             /* sources, axes, legends, notes */
 }
 html.pk-beta .pkb-head-t, html.pk-beta .pkh-h1, html.pk-beta #mrn-date, html.pk-beta .pkb-sm-top h1 { font-size: var(--pk-fs-page) !important; line-height: 1.25; }
