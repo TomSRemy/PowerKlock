@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-08T14:40:57+00:00",
+ "updated": "2026-12-08T15:14:57+00:00",
  "outlets": [
-  {
-   "outlet": "Afrique sur 7",
-   "site": "afrique-sur7.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
   {
    "outlet": "Antigua News",
    "site": "antigua.news",
@@ -14,14 +8,14 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Apple",
-   "site": "apple.com",
+   "outlet": "Báo Cần Thơ",
+   "site": "baocantho.com.vn",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Báo Cần Thơ",
-   "site": "baocantho.com.vn",
+   "outlet": "Egypt Oil & Gas",
+   "site": "egyptoil-gas.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -74,6 +68,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "Meteora Web",
+   "site": "meteoraweb.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Pasquale Pillitteri",
    "site": "pasqualepillitteri.it",
    "n": 1,
@@ -86,8 +86,26 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "Power Progress",
+   "site": "powerprogress.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "PrimeXBT",
    "site": "primexbt.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Réseau Sortir du nucléaire",
+   "site": "sortirdunucleaire.org",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Spherical Insights",
+   "site": "sphericalinsights.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -112,6 +130,12 @@
   {
    "outlet": "VOI.ID",
    "site": "voi.id",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Yeni Safak English",
+   "site": "en.yenisafak.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
