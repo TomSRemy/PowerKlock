@@ -135,6 +135,12 @@
         P('intel/news', 'Actualités', 'News', 'ana', 'Les titres du jour sur l’énergie, par thème, avec le lien vers la source.', 'Today’s energy headlines, by theme, with the link to the source.'),
         P('intel/regulation', 'Évolutions et événements', 'Events and changes', 'ana', 'Les changements de règles et les événements de marché, datés et sourcés.', 'Rule changes and market events, dated and sourced.'),
       ] },
+    // MOCKUP (owner's request, 8 Dec. 2026, not validated): a « Formation » section for explainer videos and material
+    // (js/beta-learn.js). Remove this entry, 'learn/videos' in LEGACY_SEC and ROOT, and the page script to take it back out.
+    { id: 'learn', fr: 'Formation', en: 'Learn', lfr: 'Formation', len: 'Learn', icon: svg('<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.3v4.4c0 1.3 2.7 2.8 6 2.8s6-1.5 6-2.8v-4.4"/><path d="M22 9.5v5"/>'),
+      dfr: 'Des vidéos et des fiches courtes pour comprendre le marché de l’électricité, à partir des données du site.', den: 'Short videos and notes to understand the power market, built from the site’s data.', items: [
+        P('learn/videos', 'Vidéos', 'Videos', 'list', 'Des films courts qui expliquent un jour de marché ou un mécanisme, avec leurs sources ; d’autres arrivent.', 'Short films explaining a market day or a mechanism, with their sources; more are coming.'),
+      ] },
     { id: 'data', fr: 'Données', en: 'Data', lfr: 'Données & méthode', len: 'Data & method', icon: svg('<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V5.5"/><path d="M4 12v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V12"/>'),
       dfr: 'D’où viennent les chiffres et comment ils sont calculés.', den: 'Where the figures come from and how they are computed.', items: [
         P('status', 'État des données', 'Data status', 'ana', 'La fraîcheur de chaque source et les problèmes de flux, suivis jusqu’à leur résolution.', 'The freshness of every source and the feed problems, tracked until solved.'),
@@ -201,7 +207,7 @@
     'system/weather': 'wxcities', 'system/weather/hdd': 'wxhdd', 'system/carbon': 'carbonintensity', 'system/replay': 'replay', 'tools/ppa': 'ppapricer', 'tools/boa': 'boa',
     'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
     'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about',
-    'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities' };
+    'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities', 'learn/videos': 'learn' };
   // five page types (owner, 23 Nov. 2026; docs/ETAT_DES_LIEUX_STRUCTURES.md § 3): S1 dashboard, S2 analysis, S3 list,
   // S4 tool, S5 reference
   const TPL = { dash: ['S1 · Tableau de bord', 'S1 · Dashboard'], ana: ['S2 · Analyse', 'S2 · Analysis'], list: ['S3 · Liste', 'S3 · List'], tool: ['S4 · Outil', 'S4 · Tool'], ref: ['S5 · Référence', 'S5 · Reference'] };
@@ -265,7 +271,7 @@
   // renewables, power-system, tools, intelligence, games). Each page of this menu counts in the section of the current
   // menu that holds it: the pages only the beta has are placed here, the others are found in the current menu (kept,
   // unseen, in .pkb-legacy). '' = open to every account (home, site map). ──
-  const LEGACY_SEC = { 'home': '', 'sitemap': '', 'infographics': 'tools', 'analysis/overview': 'tools',
+  const LEGACY_SEC = { 'home': '', 'sitemap': '', 'learn/videos': '', 'infographics': 'tools', 'analysis/overview': 'tools',
     'fuels/overview': 'markets', 'flex/overview': 'markets', 'markets/capacity': 'markets',
     'renewables/overview': 'renewables', 'renewables/ppa-ref': 'renewables', 'renewables/production': 'renewables',
     'system/overview': 'power-system', 'system/weather/hydro': 'power-system' };
