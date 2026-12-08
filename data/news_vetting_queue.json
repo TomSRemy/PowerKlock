@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T13:06:59+00:00",
+ "updated": "2026-12-08T13:41:00+00:00",
  "outlets": [
   {
    "outlet": "Kotak Neo",
@@ -16,6 +16,12 @@
   {
    "outlet": "Báo Cần Thơ",
    "site": "baocantho.com.vn",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Economies.com",
+   "site": "economies.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
