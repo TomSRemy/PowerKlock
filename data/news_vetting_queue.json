@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T04:41:00+00:00",
+ "updated": "2026-12-08T04:52:30+00:00",
  "outlets": [
   {
    "outlet": "- Rezo Nòdwès",
@@ -26,12 +26,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Business Insider",
-   "site": "businessinsider.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
    "outlet": "Business Post Nigeria",
    "site": "businesspost.ng",
    "n": 1,
@@ -56,6 +50,12 @@
    "first_seen": "2026-12-07"
   },
   {
+   "outlet": "euro petrole",
+   "site": "euro-petrole.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Fortuneo",
    "site": "bourse.fortuneo.fr",
    "n": 1,
@@ -68,16 +68,16 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Imaz Press",
-   "site": "imazpress.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "La Nouvelle Tribune",
    "site": "lanouvelletribune.info",
    "n": 1,
    "first_seen": "2026-12-07"
+  },
+  {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
+   "n": 1,
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "lenouvelliste.com",
@@ -88,12 +88,6 @@
   {
    "outlet": "LSi Africa",
    "site": "lsi-africa.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -128,12 +122,6 @@
    "first_seen": "2026-12-07"
   },
   {
-   "outlet": "Petites Affiches",
-   "site": "petitesaffiches.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "Planet Sans Fil",
    "site": "planet-sansfil.com",
    "n": 1,
@@ -144,12 +132,6 @@
    "site": "presseagence.fr",
    "n": 1,
    "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Radio Intensité",
-   "site": "intensite.net",
-   "n": 1,
-   "first_seen": "2026-12-08"
   },
   {
    "outlet": "Revue Passages",
