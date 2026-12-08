@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:40:57+00:00",
+ "updated": "2026-12-08T16:41:05+00:00",
  "outlets": [
   {
    "outlet": "Antigua News",
@@ -10,6 +10,12 @@
   {
    "outlet": "Báo Cần Thơ",
    "site": "baocantho.com.vn",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Crypto Briefing",
+   "site": "cryptobriefing.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -44,6 +50,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "GB News",
+   "site": "gbnews.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Installer Online",
    "site": "installeronline.co.uk",
    "n": 1,
@@ -56,8 +68,20 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "La Lettre M",
+   "site": "lalettrem.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Le Quotidien de La Réunion",
    "site": "lequotidien.re",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Melles750",
+   "site": "melles750.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -70,6 +94,12 @@
   {
    "outlet": "Meteora Web",
    "site": "meteoraweb.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "MoneyMagpie",
+   "site": "moneymagpie.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -98,12 +128,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Spherical Insights",
-   "site": "sphericalinsights.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "TF1 Info",
    "site": "tf1info.fr",
    "n": 1,
@@ -116,20 +140,20 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "The New Voice of Ukraine",
-   "site": "english.nv.ua",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Vie publique",
-   "site": "vie-publique.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "VOI.ID",
    "site": "voi.id",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Windtech International",
+   "site": "windtech-international.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "매일경제",
+   "site": "mk.co.kr",
    "n": 1,
    "first_seen": "2026-12-08"
   }
