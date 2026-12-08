@@ -1207,12 +1207,20 @@ def week_figures(today):
         a, b = _zone_week(s1, e1, zone), _zone_week(s0, e0, zone)
         if len(a) >= 5 and len(b) >= 5:
             add(key, label, "€/MWh", sum(a) / len(a), sum(b) / len(b))
-    pk = _zone_week(s1, e1, "FR", "peakAvg")
+    # the peak and the hours at zero or below against the week before too: every figure card carries a comparison
+    # (CLAUDE.md; the owner, 7 Dec. 2026: the two cards stayed grey without one)
+    pk, pk0 = _zone_week(s1, e1, "FR", "peakAvg"), _zone_week(s0, e0, "FR", "peakAvg")
     if len(pk) >= 5:
-        rows.append({"key": "peak_fr", "label": "Spot France pointe", "unit": "€/MWh", "value": round(sum(pk) / len(pk), 2)})
-    ng = _zone_week(s1, e1, "FR", "negH")
+        if len(pk0) >= 5:
+            add("peak_fr", "Spot France pointe", "€/MWh", sum(pk) / len(pk), sum(pk0) / len(pk0))
+        else:
+            rows.append({"key": "peak_fr", "label": "Spot France pointe", "unit": "€/MWh", "value": round(sum(pk) / len(pk), 2)})
+    ng, ng0 = _zone_week(s1, e1, "FR", "negH"), _zone_week(s0, e0, "FR", "negH")
     if ng:
-        rows.append({"key": "neg_fr", "label": "Heures à 0 € ou moins en France", "unit": "h", "value": round(sum(ng), 2)})
+        if ng0:
+            add("neg_fr", "Heures à 0 € ou moins en France", "h", sum(ng), sum(ng0), kind="abs")
+        else:
+            rows.append({"key": "neg_fr", "label": "Heures à 0 € ou moins en France", "unit": "h", "value": round(sum(ng), 2)})
     ch = ((dload("history", "fr_market_calchain.json") or {}).get("FR") or {}).get("years") or {}
     for k, y in ((1, str(today.year + 1)), (2, str(today.year + 2))):
         cy = ch.get(y)
