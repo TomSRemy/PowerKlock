@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-08T18:41:16+00:00",
+ "updated": "2026-12-08T19:40:59+00:00",
  "outlets": [
+  {
+   "outlet": "Apple",
+   "site": "apple.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
   {
    "outlet": "Báo Cần Thơ",
    "site": "baocantho.com.vn",
@@ -98,12 +104,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "MoneyMagpie",
-   "site": "moneymagpie.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "MoneyVox",
    "site": "moneyvox.fr",
    "n": 1,
@@ -160,6 +160,12 @@
   {
    "outlet": "Windtech International",
    "site": "windtech-international.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Windward",
+   "site": "windward.ai",
    "n": 1,
    "first_seen": "2026-12-08"
   },
