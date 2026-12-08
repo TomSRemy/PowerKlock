@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-08T13:41:00+00:00",
+ "updated": "2026-12-08T14:06:50+00:00",
  "outlets": [
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
-   "n": 2,
+   "outlet": "Afrique sur 7",
+   "site": "afrique-sur7.fr",
+   "n": 1,
    "first_seen": "2026-12-08"
   },
   {
@@ -56,6 +56,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Le Quotidien de La Réunion",
    "site": "lequotidien.re",
    "n": 1,
@@ -92,12 +98,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "State Council Information Office",
-   "site": "english.scio.gov.cn",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "The New Voice of Ukraine",
    "site": "english.nv.ua",
    "n": 1,
@@ -106,6 +106,12 @@
   {
    "outlet": "Vie publique",
    "site": "vie-publique.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "VOI.ID",
+   "site": "voi.id",
    "n": 1,
    "first_seen": "2026-12-08"
   },
