@@ -1,54 +1,6 @@
 {
- "updated": "2026-12-08T04:52:30+00:00",
+ "updated": "2026-12-08T05:41:06+00:00",
  "outlets": [
-  {
-   "outlet": "- Rezo Nòdwès",
-   "site": "rezonodwes.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Basta Media",
-   "site": "basta.media",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Big News Network.com",
-   "site": "bignewsnetwork.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Bon Pote",
-   "site": "bonpote.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Business Post Nigeria",
-   "site": "businesspost.ng",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Business Review",
-   "site": "business-review.eu",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Emploi-Environnement",
-   "site": "emploi-environnement.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Energy News Beat",
-   "site": "energynewsbeat.co",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
   {
    "outlet": "euro petrole",
    "site": "euro-petrole.com",
@@ -56,22 +8,10 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Fortuneo",
-   "site": "bourse.fortuneo.fr",
+   "outlet": "irish-presidency.consilium.europa.eu",
+   "site": "irish-presidency.consilium.europa.eu",
    "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Frandroid",
-   "site": "frandroid.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "La Nouvelle Tribune",
-   "site": "lanouvelletribune.info",
-   "n": 1,
-   "first_seen": "2026-12-07"
+   "first_seen": "2026-12-08"
   },
   {
    "outlet": "Le Quotidien de La Réunion",
@@ -80,98 +20,8 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "lenouvelliste.com",
-   "site": "lenouvelliste.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "LSi Africa",
-   "site": "lsi-africa.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Maritime Journal",
-   "site": "maritimejournal.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Medialot",
-   "site": "medialot.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "NewzTodays",
-   "site": "newztodays.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Noovo Info",
-   "site": "noovo.info",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Papnews",
-   "site": "papnews.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Planet Sans Fil",
-   "site": "planet-sansfil.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Presse Agence",
-   "site": "presseagence.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Revue Passages",
-   "site": "revue-passages.fr",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "The Brussels Times",
-   "site": "brusselstimes.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "The New Arab",
-   "site": "newarab.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Ticker News",
-   "site": "tickernews.co",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "www.christophe-barraud.com",
-   "site": "christophe-barraud.com",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "Xpert.Digital - Konrad Wolfenstein",
-   "site": "xpert.digital",
-   "n": 1,
-   "first_seen": "2026-12-07"
-  },
-  {
-   "outlet": "ИА \"Ореанда-Новости\"",
-   "site": "oreanda-news.com",
+   "outlet": "Quartz en Français",
+   "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-08"
   }
