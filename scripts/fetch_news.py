@@ -2014,7 +2014,10 @@ def main():
         pass
     chosen.discard(None)
     picked = lambda r: r["link"] in chosen or any(o.get("link") in chosen for o in r.get("other_sources") or [])  # noqa: E731
-    keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or picked(r)]
+    # and the last 36 hours whatever their rank: the morning task reads the feed at 05:50 and pushes its brief a few
+    # minutes later, and a run in between cut an article it had just chosen (8 Dec. 2026)
+    fresh = (now - timedelta(hours=36)).isoformat(timespec="seconds")
+    keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or picked(r) or r["date"] >= fresh]
     rest = [r for r in out if r not in keep][: max(0, MAX_ITEMS - len(keep))]
     items = sorted(keep + rest, key=lambda i: i["date"], reverse=True)
     OUT.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "items": items, "sources": status},

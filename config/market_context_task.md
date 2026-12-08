@@ -80,12 +80,24 @@ Read it before writing and tell the events it shows, with the mechanism the figu
   « les liaisons étaient saturées » only when the flows or the exports show it;
 - the opposite, France decoupled and far cheaper or dearer than all its neighbours, is an event too;
 - quarter-hours above 500 €/MWh or at zero and below: give their number and hours when they are unusual.
+- imbalance prices (the line « imbalance prices » of the script, ENTSO-E A85): a peak above 1 000 €/MWh or a low under
+  −500 €/MWh is an event (7 Dec. 2026: 8 186 €/MWh at 15:15, 27 quarter-hours above 1 000 €/MWh, the highest of the
+  series and twice April's record, missed by the brief). Say what it means: the price RTE paid for the last balancing
+  offers activated (aFRR at the top of its offer curve), with the conditions of that hour (load, wind, exchanges).
 - explain every event with articles, or say none does (the owner, 4 Dec. 2026: « il faut trouver des articles qui
   expliquent ou au moins le dire »): look in `data/news.json` and on the web for articles on that event; put the ones
   that explain it in `links` (« À lire ») and add their outlet or search to the watch when it was missing. When no
   article explains the mechanism the figures show, write it in the text: « Aucun article n'explique encore ce mécanisme »,
   with what the press says instead (4 Dec. 2026: Montel and Bloomberg gave wind and cold, not France taking the German
   price). The explanation also goes on the site's copy (`daily`), as its own topic right after the record.
+
+## Every thing noticed is backed by articles, or said to have none (the owner, 8 Dec. 2026: « quand tu remarques un truc, essaie de trouver des articles qui le justifient »)
+Whatever the brief notices in the figures (a price or imbalance record, a decoupling, a demand peak, an outage, a gas
+or curve move, a nuclear change), search `data/news.json` then the web for articles that explain or confirm it, before
+writing it. Write the cause they give when two reputable outlets agree; put the best one in `links` (« À lire »); add the
+missing outlet or search to the watch (« The watch learns every morning »). When none is found, the figure stays, with
+« aucun article ne l'explique encore » and the mechanism the data show. List in the final message what was noticed and
+which articles back it.
 
 ## When the site has no news on a subject: search the web (the owner, 27 Nov. 2026)
 The site's news (`data/news.json`) misses subjects, geopolitics above all (27 Nov. 2026: the Strait of Hormuz attacks

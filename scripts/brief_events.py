@@ -230,6 +230,40 @@ def main(days):
         before = scan(FIRST_DAY, (date.fromisoformat(day) - timedelta(days=1)).isoformat())
         for line in references(me, before):
             print('  ' + line)
+        line = imbalance(day)
+        if line:
+            print('  ' + line)
+
+
+
+def imbalance(day):
+    """the French imbalance prices of the day (data/history/fr_imbalance_price/<YYYY-MM>.json, ENTSO-E A85, 15 min):
+    their peak, the quarter-hours above 1 000 €/MWh and the last day with a higher peak since the series starts (Oct.
+    2024). 7 Dec. 2026: 8 186 €/MWh at 15:15, 27 quarter-hours above 1 000 €/MWh, twice the former high, and the
+    brief missed it (the owner: « on a eu des prix incroyablement hauts, non ? »)"""
+    import glob
+    peaks = {}
+    for f in sorted(glob.glob(os.path.join(DATA, 'fr_imbalance_price', '*.json'))):
+        try:
+            for d, v in (json.load(open(f)).get('days') or {}).items():
+                a = [x for side in ('short', 'long') for x in (v.get(side) or []) if x is not None]
+                if a:
+                    peaks[d] = (max(a), min(a), v)
+        except (OSError, ValueError):
+            pass
+    if day not in peaks:
+        return None
+    hi, lo, v = peaks[day]
+    s = [x for x in (v.get('short') or []) if x is not None] or [hi]
+    n = len(v.get('short') or []) or 96
+    i = max(range(len(v.get('short') or [])), key=lambda k: v['short'][k] if v['short'][k] is not None else -1e9) if v.get('short') else 0
+    over = sum(1 for x in s if x > 1000)
+    higher = [d for d, p in peaks.items() if d < day and p[0] > hi]
+    rank = 1 + sum(1 for d, p in peaks.items() if p[0] > hi)
+    since = f'highest since {max(higher)}' if higher else f'HIGHEST OF THE SERIES (since {min(peaks)})'
+    tag = ' ← UNUSUAL: look for an article that explains it' if hi > 1000 or lo < -500 else ''
+    return (f'imbalance prices: peak {hi:.0f} €/MWh at {hhmm(i, n)}, low {lo:.0f} €/MWh, {over} quarter-hours above 1 000 €/MWh · '
+            f'rank {rank} of {len(peaks)} days · {since}{tag}')
 
 
 if __name__ == '__main__':
