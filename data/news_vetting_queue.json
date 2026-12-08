@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-08T06:40:57+00:00",
+ "updated": "2026-12-08T07:40:57+00:00",
  "outlets": [
+  {
+   "outlet": "Apple",
+   "site": "apple.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Business Standard",
+   "site": "business-standard.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "euro petrole",
+   "site": "euro-petrole.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
   {
    "outlet": "irish-presidency.consilium.europa.eu",
    "site": "irish-presidency.consilium.europa.eu",
@@ -20,14 +38,32 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "Oil & Gas Middle East",
+   "site": "oilandgasmiddleeast.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Quartz en Français",
    "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "The Hindu",
    "site": "thehindu.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-08"
   }
