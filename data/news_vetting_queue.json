@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-08T16:55:04+00:00",
+ "updated": "2026-12-08T17:40:58+00:00",
  "outlets": [
+  {
+   "outlet": "France Routes",
+   "site": "franceroutes.fr",
+   "n": 2,
+   "first_seen": "2026-12-08"
+  },
   {
    "outlet": "Antigua News",
    "site": "antigua.news",
@@ -10,6 +16,12 @@
   {
    "outlet": "Báo Cần Thơ",
    "site": "baocantho.com.vn",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Construction Briefing",
+   "site": "constructionbriefing.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -32,20 +44,8 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "ESG News",
-   "site": "esgnews.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "fr.flows.be",
+   "outlet": "Flows",
    "site": "fr.flows.be",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "France Routes",
-   "site": "franceroutes.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -110,14 +110,14 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Portugal.fr",
-   "site": "portugal.fr",
+   "outlet": "Ports et corridors",
+   "site": "portsetcorridors.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "PrimeXBT",
-   "site": "primexbt.com",
+   "outlet": "Portugal.fr",
+   "site": "portugal.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -130,12 +130,6 @@
   {
    "outlet": "TF1 Info",
    "site": "tf1info.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
