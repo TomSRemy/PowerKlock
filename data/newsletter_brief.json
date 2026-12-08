@@ -1,30 +1,30 @@
 {
-  "asof": "2026-12-07",
-  "written": "2026-12-07T04:54:56+00:00",
+  "asof": "2026-12-08",
+  "written": "2026-12-08T04:52:03+00:00",
   "daily": [
+    {
+      "topic": "Gaz et courbe",
+      "topic_en": "Gas and curve",
+      "text": "Le gaz a fini lundi à 77 €/MWh, en baisse de 6 % et au plus bas depuis deux mois, malgré les attaques de pétroliers du week-end autour d'Ormuz : l'afflux de GNL américain vers l'Europe l'a emporté sur le risque. La courbe a suivi : le contrat janvier perd 7 %, à 191 €/MWh, et le Cal 27 recule de 3 %, à 117 €/MWh.",
+      "text_en": "Gas ended Monday at 77 €/MWh, down 6% and at a two-month low, despite the weekend's tanker attacks around Hormuz: the inflow of US LNG to Europe outweighed the risk. The curve followed: January lost 7% to 191 €/MWh, and Cal 27 eased 3% to 117 €/MWh."
+    },
     {
       "topic": "Spot",
       "topic_en": "Spot",
-      "text": "Le froid fait remonter le spot français à 317 €/MWh pour ce lundi (+29 %), avec un quart d'heure à 628 €/MWh à 9 h, le troisième plus cher de l'année. Les températures sont près de 3 °C sous les normales et le vent souffle à moins d'un cinquième de son niveau habituel. La France reste moins chère que l'Allemagne, à 353 €/MWh.",
-      "text_en": "The cold lifts the French spot to 317 €/MWh for this Monday (+29%), with one quarter-hour at 628 €/MWh at 9:00, the third dearest of the year. Temperatures are nearly 3°C below normal and wind blows at less than a fifth of its usual level. France stays cheaper than Germany, at 353 €/MWh."
+      "text": "Ce recul intervient malgré une pointe de consommation de 81 GW lundi, la plus haute depuis début janvier, et un quart d'heure à 628 €/MWh. Le spot redescend à 280 €/MWh pour ce mardi (−12 %), un peu au-dessus de l'Allemagne, à 263 €/MWh.",
+      "text_en": "This drop comes despite an 81 GW demand peak on Monday, the highest since early January, and one quarter-hour at 628 €/MWh. The spot falls back to 280 €/MWh for this Tuesday (−12%), slightly above Germany, at 263 €/MWh."
     },
     {
       "topic": "Météo",
       "topic_en": "Weather",
-      "text": "Cette tension devrait être brève : le vent repasserait au-dessus de la normale de mercredi à vendredi, et les températures dépasseraient les normales de 2 à 3 °C les 10 et 11 décembre. Un nouveau rafraîchissement est prévu du 13 au 15, avec un vent proche de la normale.",
-      "text_en": "This tension should be short: wind would rise above normal from Wednesday to Friday, and temperatures would be 2 to 3°C above normal on 10 and 11 December. A new cool spell is expected from 13 to 15, with wind close to normal."
-    },
-    {
-      "topic": "Gaz et Ormuz",
-      "topic_en": "Gas and Hormuz",
-      "text": "Le gaz a fini la semaine à 81 €/MWh, proche de son plus bas depuis deux mois, avant les attaques de pétroliers du week-end près d'Ormuz et de Fujairah. La séance de ce lundi dira si le marché intègre ce risque, qui passe par le GNL du Golfe et pèserait sur l'électricité les jours où les centrales au gaz fixent le prix.",
-      "text_en": "Gas ended the week at 81 €/MWh, close to its lowest in two months, before the weekend's tanker attacks near Hormuz and Fujairah. Today's session will show whether the market prices in this risk, which runs through Gulf LNG and would weigh on power on the days gas plants set the price."
+      "text": "Le vent revient dès mercredi et resterait au-dessus de la normale jusqu'à vendredi, avec deux jours doux les 10 et 11. Le froid reviendrait ensuite à partir du 13, jusqu'à 3 °C sous les normales les 15 et 16, avec un vent proche de la normale.",
+      "text_en": "Wind returns from Wednesday and would stay above normal until Friday, with two mild days on the 10th and 11th. The cold would then return from the 13th, up to 3°C below normal on the 15th and 16th, with wind close to normal."
     },
     {
       "topic": "Régulation",
       "topic_en": "Regulation",
-      "text": "Côté régulation, le Sénat a rejeté dimanche, à l'unanimité, la résiliation des anciens contrats solaires S06-S10 prévue par le budget 2027.",
-      "text_en": "On regulation, the Senate rejected on Sunday, unanimously, the termination of the old S06-S10 solar contracts planned in the 2027 budget."
+      "text": "Côté régulation, la CRE a lancé lundi la première période de l'appel d'offres PPE3 neutre, ouvert au solaire, à l'éolien terrestre et à l'hydroélectricité.",
+      "text_en": "On regulation, the CRE launched on Monday the first period of the PPE3 technology-neutral tender, open to solar, onshore wind and hydro."
     }
   ],
   "weekly": [
@@ -66,6 +66,35 @@
     }
   ],
   "history": [
+    {
+      "asof": "2026-12-07",
+      "daily": [
+        {
+          "topic": "Spot",
+          "topic_en": "Spot",
+          "text": "Le froid fait remonter le spot français à 317 €/MWh pour ce lundi (+29 %), avec un quart d'heure à 628 €/MWh à 9 h, le troisième plus cher de l'année. Les températures sont près de 3 °C sous les normales et le vent souffle à moins d'un cinquième de son niveau habituel. La France reste moins chère que l'Allemagne, à 353 €/MWh.",
+          "text_en": "The cold lifts the French spot to 317 €/MWh for this Monday (+29%), with one quarter-hour at 628 €/MWh at 9:00, the third dearest of the year. Temperatures are nearly 3°C below normal and wind blows at less than a fifth of its usual level. France stays cheaper than Germany, at 353 €/MWh."
+        },
+        {
+          "topic": "Météo",
+          "topic_en": "Weather",
+          "text": "Cette tension devrait être brève : le vent repasserait au-dessus de la normale de mercredi à vendredi, et les températures dépasseraient les normales de 2 à 3 °C les 10 et 11 décembre. Un nouveau rafraîchissement est prévu du 13 au 15, avec un vent proche de la normale.",
+          "text_en": "This tension should be short: wind would rise above normal from Wednesday to Friday, and temperatures would be 2 to 3°C above normal on 10 and 11 December. A new cool spell is expected from 13 to 15, with wind close to normal."
+        },
+        {
+          "topic": "Gaz et Ormuz",
+          "topic_en": "Gas and Hormuz",
+          "text": "Le gaz a fini la semaine à 81 €/MWh, proche de son plus bas depuis deux mois, avant les attaques de pétroliers du week-end près d'Ormuz et de Fujairah. La séance de ce lundi dira si le marché intègre ce risque, qui passe par le GNL du Golfe et pèserait sur l'électricité les jours où les centrales au gaz fixent le prix.",
+          "text_en": "Gas ended the week at 81 €/MWh, close to its lowest in two months, before the weekend's tanker attacks near Hormuz and Fujairah. Today's session will show whether the market prices in this risk, which runs through Gulf LNG and would weigh on power on the days gas plants set the price."
+        },
+        {
+          "topic": "Régulation",
+          "topic_en": "Regulation",
+          "text": "Côté régulation, le Sénat a rejeté dimanche, à l'unanimité, la résiliation des anciens contrats solaires S06-S10 prévue par le budget 2027.",
+          "text_en": "On regulation, the Senate rejected on Sunday, unanimously, the termination of the old S06-S10 solar contracts planned in the 2027 budget."
+        }
+      ]
+    },
     {
       "asof": "2026-12-06",
       "daily": [
@@ -313,70 +342,70 @@
   ],
   "articles": [
     {
-      "link": "https://www.gossement-avocats.com/blog/solaire-le-senat-a-refuse-a-lunanimite-la-resiliation-des-contrats-dachat-s06-et-s10-et-a-supprime-la-revision-des-contrats-s21-et-la-baisse-des-primes-versees-en-cas-de-prix-negatifs-projet/",
+      "link": "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-denergie-solaire-photovoltaique-hydroelectrique-ou-eolienne-situees-en-metropole-continentale.html#maj-2026-12-07",
       "section": "regulation",
-      "what": "Les sénateurs ont examiné dimanche l'article 82 du projet de loi de finances 2027 et l'ont supprimé : les contrats restent en vigueur à ce stade du budget.",
-      "what_en": "Senators examined article 82 of the 2027 finance bill on Sunday and struck it out: the contracts stay in force at this stage of the budget."
+      "what": "Le volume a été porté à 1,5 GW par le gouvernement, avec un prix de référence commun calculé sur la moyenne mensuelle du spot. Le cahier des charges de la première période est publié.",
+      "what_en": "The government raised the volume to 1.5 GW, with a common reference price based on the monthly spot average. The specifications for the first period are published."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
-      "section": "markets",
-      "what": "Les Houthis menacent aussi Riyad, ce qui étend le risque aux installations saoudiennes.",
-      "what_en": "The Houthis also threaten Riyadh, which extends the risk to Saudi facilities."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOLXR1OEJWUV9USlFfaG16OUNPcjFyaFhXY0xIMVFLbDlibnBGY1otOWZrbER1RW55Wmdwek5qNU4xTkFqTTZZUkd1cWdfRlkzNUtnM0JvcjY1enplUWdFOUZFU0x1NDlzOUlHbWNWMWxvTkduZkd2S0dDMXVsSW55Q3JKMA?oc=5",
-      "section": "markets",
-      "what": "Le ministre qatari de l'Énergie chiffre déjà le coût des perturbations à « des milliards de dollars » pour son pays.",
-      "what_en": "Qatar's energy minister already puts the cost of the disruptions at « billions of dollars » for his country."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUVZMQVE2Zmlxell2U2lPcUc4ZnR4LUIxbVptQV9qVUFodUozalZaMlVjaW9BU3l3UFNPU24tcHZyTS13ZHZhVGtOaXFRbzlGaUZTaGRjRlRTVlJ0ZlJnS0xQNFR0eEtuVHc2eU8zeTVxSV92WjVwdUtOVHplamk4MEhkN3I1OHhxS3NJNWlid3l3Q2NDOHZjSm1wSHJqZzRQMlE?oc=5",
-      "section": "markets",
-      "what": "Les stocks européens sont tombés à 61,3 % le 5 décembre, près de 4 points de moins qu'une semaine plus tôt.",
-      "what_en": "European storage fell to 61.3% on 5 December, nearly 4 points less than a week earlier."
-    },
-    {
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNFN1a1NlUWNnbFJyNW9CYUc0a1JSa3hpWmstcHZyZk1iV0JNOGFWQjdrb1dZQVhFVUZBcEVwdkM3XzFscVp4VHRiVERBdFZMd1JSakFVRklsTDNWbFFwLWxIblg3eTljRG9veW54YXZFUjk1MFlKQzRwX05aTktNTkVLNkx3UnJnVXo5SktidjgyWXFRSXdOMUdkYThjby1H?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbXZ0bEs2Vmh1OGJQVWpUZHc0NjNXMkxhNGpOVk8yLVl4ZlpfMU90R25rMm5wVm9DSEQ3VENTVU1ycXl4S2J6czktcEZBUWVLNVYwcVBkY1RuUjlKT3h0a0o3NUVqRUJZYnFKMmpnSENRY0dkSk05dWZOdEItamdWWDJibU9qdHdZdl9jVjB2NnZBVFdQek5DeGszT0ZuWXdQZTBOU1Z5Zw?oc=5",
       "section": "regulation",
-      "what": "Bruxelles enquête depuis mai sur le soutien aux six EPR2 (9,99 GW) : un prêt bonifié couvrant au moins la moitié des coûts de construction et un contrat pour différence sur 40 ans.",
-      "what_en": "Brussels has been investigating since May the support for the six EPR2 reactors (9.99 GW): a subsidised loan covering at least half the construction costs and a 40-year contract for difference."
+      "what": "Le Sénat a supprimé dimanche l'article 82 du budget 2027, qui résiliait les contrats solaires S06-S10 de plus de 250 kWc.",
+      "what_en": "On Sunday the Senate struck out article 82 of the 2027 budget, which terminated the S06-S10 solar contracts above 250 kWp."
     },
     {
-      "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
+      "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-la-revision-des-contrats-est-un-enjeu-pour-rte-440821/",
       "section": "regulation",
-      "what": "L'accord, trouvé le 18 novembre, porte sur la directive qui accélère l'octroi des permis pour les réseaux, le stockage et les renouvelables.",
-      "what_en": "The deal, reached on 18 November, covers the directive that speeds up permits for grids, storage and renewables."
+      "what": "La révision réduirait la contribution nette de ces appels d'offres au budget de l'État pour tenir compte de la hausse des coûts.",
+      "what_en": "The revision would cut these tenders' net contribution to the State budget to reflect higher costs."
     },
     {
-      "link": "https://www.greenunivers.com/2026/12/tarif-dachat-hydro-h16-et-chaudieres-industrielles-hybrides-au-programme-du-cse-440606/",
-      "section": "regulation",
-      "what": "Le Conseil supérieur de l'énergie examinera le 17 décembre un projet d'arrêté qui met fin au complément de rémunération H16 de la petite hydroélectricité, créé en 2016.",
-      "what_en": "The Higher Energy Council will examine on 17 December a draft order ending the H16 premium for small hydro, created in 2016."
-    },
-    {
-      "link": "https://www.pv-magazine.com/2026/12/05/fraunhofer-ise-says-2-gw-of-batteries-could-curb-german-power-price-spikes/",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRE9VdzgzUVlGOXlaODNfcVF4QVdtQ0hJazhPd1dHUmNtTjJFNWJfaVpjNTV1QkVjM25qNmlPcG9iOGxyaG8tLWRhTkt2Z3Y0OXNwWHJzUDdwbTFUUVhnSEYtV1NwZWJqNGRqbllBSEF5NTlYV2VrZWs1RUdoaDBJLXJuVllidDRDSmNTeWpYQk43S0dpSEQzOXJOMEFvMEI1Q2FCLXUwU0VQTkJlSFZtbk5PclIxMUVrTEdKNnFTTjE2VzJrVDRtbXptN0c?oc=5",
       "section": "markets",
-      "what": "Avec 2 GW de batteries de quatre heures, le record allemand du day-ahead serait retombé à 660 €/MWh pendant l'épisode sans vent.",
-      "what_en": "With 2 GW of four-hour batteries, Germany's day-ahead record would have fallen back to 660 €/MWh during the windless spell."
+      "what": "À 60,8 % le 6 décembre, les stocks comptent 11,5 points de moins qu'un an plus tôt.",
+      "what_en": "At 60.8% on 6 December, storage is 11.5 points lower than a year earlier."
     },
     {
-      "link": "https://www.pv-magazine.com/2026/12/05/french-irish-interconnector-reaches-milestone-as-converter-station-goes-online/",
-      "section": "nuclear_grid",
-      "what": "La liaison Celtic, de 700 MW, vise une exploitation commerciale complète au quatrième trimestre 2028.",
-      "what_en": "The 700 MW Celtic link targets full commercial operation in the fourth quarter of 2028."
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVFluSk1UQllWYXZ4aE80Qlo5SWxvX0hlR2NndGJYNXNZRWlSaUFLdzFjSTVRUHNyUGtSYTdnUGhLU01MOURjMDhfLUdOcnBLdnhySWlpb2p3M0ZRX0hXSVhscVRnZFIwVktUdUlPVEdBU1JZdXRDS2w3NDdrZ3lGMEUwaHBNYllQX2NhbU9jdk5PamxacC1DX21oNFFMTnBueXo4SEpSZ1BiUQ?oc=5",
+      "section": "markets",
+      "what": "Bruxelles propose d'abandonner l'objectif de remplissage des stocks à 90 % avant l'hiver, dans un cadre unique pour le gaz et l'électricité.",
+      "what_en": "Brussels proposes dropping the 90% storage filling target before winter, within a single framework for gas and power."
     },
     {
-      "link": "https://wattselse.com/veille/article/4819/solaire-pourquoi-amarenco-reunit-147-centrales-dans-un-seul-financement",
-      "section": "deals",
-      "what": "Toitures, ombrières et abris d'élevage sont trop petits pour être financés seuls : seul un portefeuille commun leur ouvre l'accès à la dette bancaire.",
-      "what_en": "Rooftops, carports and livestock shelters are too small to be financed alone: only a common portfolio gives them access to bank debt."
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVHJrZXYyMmItWC1yUVRHcTYtbTUwRXg0akY4Rkd4bUFyQmtyOHJtWnN0OXNXSDV0UTZfWmxReGdvMDlfYjZTb1podUh4LUplRFJpeEZXbEJfVUlrUkg3VV9ja1FfWHNfbUtjMEFaTGpKUFBkQzlFZndiOGhRTmxUWjc3VFJEYzdEajlWUFhHYlpRcko3aGRxVFVtdHhxUllmMDR0YlpuXzlTdHNwMndoUVNPU3E?oc=5",
+      "section": "markets",
+      "what": "Les attaques s'étendent jusqu'au golfe d'Oman, près de Fujairah, le port émirati qui permet d'exporter du brut sans passer par le détroit.",
+      "what_en": "The attacks reach the Gulf of Oman, near Fujairah, the Emirati port that allows crude exports without crossing the strait."
     },
     {
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2lEV1lUV0RyT2NrSzNWM19Bcllsd0l2WkpzZFpLcGNxd0s4d0VoWnJfNm5KeThZX3c1QmJraElob3pteVp0TjRhN085XzhpQ0Qtam43VE1DZEE2UFd5R2diZWthVUdQT0tITWhXNU1WOVk2NDc2Rndaa3Y0LXpycDR3UnNyemVVRTZUaHJ3MHdpOFlXbnVqamxrbnctclUtYkViRmVSUVdmaWc?oc=5",
+      "link": "https://lenergeek.com/2026/12/07/gaz-janvier-2027-hausse-prix-recul-marches-cre/",
       "section": "supply",
-      "what": "58 fournisseurs relèvent l'électricité de 8 % en moyenne au 1er janvier, et le gaz augmenterait de 10 à 20 % selon les contrats.",
-      "what_en": "58 suppliers raise electricity by 8% on average on 1 January, and gas would rise by 10 to 20% depending on the contract."
+      "what": "Le prix du gaz des ménages augmenterait de 3,9 % en janvier, car les contrats suivent avec retard les achats des fournisseurs, faits au plus haut de novembre.",
+      "what_en": "Household gas prices would rise 3.9% in January, as contracts follow suppliers' purchases with a lag, made at November's peak."
+    },
+    {
+      "link": "https://www.renews.biz/solar/totalenergies-completes-shell-uk-renewables-buy/",
+      "section": "deals",
+      "what": "L'opération comprend un portefeuille de 725 MW de projets solaires et de stockage par batteries.",
+      "what_en": "The deal includes a 725 MW pipeline of solar and battery storage projects."
+    },
+    {
+      "link": "https://www.greenunivers.com/2026/12/alpiq-conclut-plusieurs-ppa-avec-de-plus-petits-acheteurs-440888/",
+      "section": "deals",
+      "what": "Alpiq s'approvisionne auprès de centrales éoliennes et solaires et revend l'électricité à des acheteurs de taille moyenne.",
+      "what_en": "Alpiq sources from wind and solar plants and resells the power to mid-sized buyers."
+    },
+    {
+      "link": "https://wattselse.com/veille/article/4832/en-algerie-la-sonelgaz-lance-un-appel-doffres-pour-300-mw-de-batteries-couplees",
+      "section": "projects",
+      "what": "Les batteries seraient installées sur des centrales solaires déjà construites.",
+      "what_en": "The batteries would be installed at solar plants already built."
+    },
+    {
+      "link": "https://wattselse.com/veille/article/4830/la-bei-et-enercal-sassocient-autour-dun-nouveau-projet-de-stockage-en-nouvelle-c",
+      "section": "projects",
+      "what": "Le projet porte sur une station de pompage d'environ 100 MW, qui permettrait d'intégrer davantage de solaire au réseau de l'île.",
+      "what_en": "The project is a pumped-storage plant of about 100 MW, which would allow more solar on the island's grid."
     }
   ],
   "articles_week": [
@@ -472,8 +501,8 @@
     }
   ],
   "links": [
-    "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeW1jMVZRcVFCWi1hblgxZXFvaFZNbFNMRG01TWxtcThQMk85NzNpWXdFUExRWWdtWkU0MHNLbGF3UFktd2xmVzFUS0RjcTd0al9qTGtUR2E2N3ppclZ2SjNnYnE4MUhGc0l1ZmxsbmVZRGctOV9QdWFUSmZaUnhhaGRRaGRDekRqdmc0LVNhUm9NOGtjcnBOUVdyd1REUWRDb0pJal95LVRyOVVLTktWREVKRG1hRmRpdl8tNnRWYTRVMzRMdjRNUEdDcEdWanNlU21CUHJKMzFyTE1abFg1MThQSm5MYkNhOGE1emVWdmdkVnVWT2RzR2xxVWJVd2VDU012ckpxUDQxZlZ1TGc?oc=5",
-    "https://www.gossement-avocats.com/blog/solaire-le-senat-a-refuse-a-lunanimite-la-resiliation-des-contrats-dachat-s06-et-s10-et-a-supprime-la-revision-des-contrats-s21-et-la-baisse-des-primes-versees-en-cas-de-prix-negatifs-projet/"
+    "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-denergie-solaire-photovoltaique-hydroelectrique-ou-eolienne-situees-en-metropole-continentale.html#maj-2026-12-07",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVFluSk1UQllWYXZ4aE80Qlo5SWxvX0hlR2NndGJYNXNZRWlSaUFLdzFjSTVRUHNyUGtSYTdnUGhLU01MOURjMDhfLUdOcnBLdnhySWlpb2p3M0ZRX0hXSVhscVRnZFIwVktUdUlPVEdBU1JZdXRDS2w3NDdrZ3lGMEUwaHBNYllQX2NhbU9jdk5PamxacC1DX21oNFFMTnBueXo4SEpSZ1BiUQ?oc=5"
   ],
   "week_title": "Deux records de l'année, puis le vent revient dès mercredi",
   "week_text": "Le spot a fait 285 €/MWh en moyenne et atteint 397 €/MWh vendredi, faute de vent. Le retour du vent au milieu de cette semaine devrait détendre les prix avant un nouveau rafraîchissement.",
