@@ -14,6 +14,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET' || u.origin !== location.origin) return;     // the database, the Workers, other sites: untouched
   const nav = r.mode === 'navigate';
   if (!nav && !KEEP.test(u.pathname)) return;
+  if (/\.(mp4|webm|mov|m4v)$/i.test(u.pathname)) return;   // films (assets/formation/): never kept, read straight from the network in ranges
   e.respondWith(fetch(r).then(res => {
     if (res.ok && res.type === 'basic' && !/no-store/.test(res.headers.get('Cache-Control') || '')) {   // licensed market prices (no-store) are never kept
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(nav ? '/' : r, copy)); }

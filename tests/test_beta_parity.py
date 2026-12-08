@@ -162,6 +162,22 @@ def main():
         r = en.evaluate("[...document.querySelectorAll('#pk-search .pk-s-row')].filter(r => r.querySelector('.pk-s-k.page')).map(r => r.querySelector('.pk-s-l').textContent)")
         en.close()
         check('beta search in English: « spot » gives power Day-ahead first', bool(r) and r[0] == 'Day-ahead', r[:4])
+        # ── 8 · Formation (owner, 8 Dec. 2026): its two pages open in both languages, the film loads nothing before its
+        # page opens, then reads its own index (duration) from the one copy in assets/formation/ ──
+        check('Formation: no film in the page before it opens', beta.evaluate("!document.querySelector('#page-learn video')"))
+        for lng, bb in (('fr', beta), ('en', None)):
+            q = bb or page(True, 'en')
+            for r, pid, crumb in (('learn/videos', 'page-learn', ('Formation›Vidéos', 'Learn›Videos')), ('learn/guides', 'page-learnguides', ('Formation›Fiches', 'Learn›Guides'))):
+                open_hash(q, r, 1500)
+                st = q.evaluate(f"[(document.querySelector('main .page.active') || {{}}).id, (document.querySelector('#{pid} .pkb-crumb') || {{}}).textContent, document.querySelectorAll('#{pid} .pkl-card').length]")
+                check(f'Formation ({lng}): #{r} opens its page, path and « coming soon » cards', st[0] == pid and st[1] == crumb[lng == 'en'] and st[2] >= 1, st)
+            if lng == 'fr':
+                q.wait_for_function("(() => { const v = document.querySelector('#page-learn video'); return v && v.readyState >= 1; })()", timeout=15000)
+                check('Formation: the film reads its duration from assets/formation/', q.evaluate("/^3 min \\d\\d$/.test(document.querySelector('#page-learn .pkl-dur').textContent) && document.querySelector('#page-learn video source').getAttribute('src').startsWith('assets/formation/')"))
+            else:
+                check('Formation (en): the French-only film says so', 'English version is not made yet' in q.evaluate("document.getElementById('page-learn').innerText"))
+                q.close()
+
         # ── 4 · Régions › load factors by month keep their 3M–All zoom (the bar's month selector drives other blocks) ──
         open_hash(beta, 'system/france/regions?view=production-consumption', 2500)
         beta.evaluate("document.getElementById('reg-lf-hist').scrollIntoView()")

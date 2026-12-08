@@ -109,6 +109,8 @@
   if (beta) Object.assign(R, { 'fuels/overview': { page: 'pkb-fuels' }, 'renewables/overview': { page: 'pkb-ren' }, 'renewables/ppa-ref': { page: 'pkb-ppaRef' }, 'flex/overview': { page: 'pkb-flex' }, 'system/overview': { page: 'pkb-sys' }, 'analysis/overview': { page: 'pkb-ana' },
     // Électricité › Capacité (js/beta-capacity.js, owner, 6 Dec. 2026)
     'markets/capacity': { page: 'capgc' } });
+  // Formation › Vidéos and Fiches (js/beta-learn.js, owner, 8 Dec. 2026)
+  if (beta) Object.assign(R, { 'learn/videos': { page: 'learn' }, 'learn/guides': { page: 'learnguides' } });
   // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
   const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 
