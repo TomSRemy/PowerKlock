@@ -1,4 +1,113 @@
 {
- "updated": "2026-12-08T10:41:03+00:00",
- "outlets": []
+ "updated": "2026-12-08T11:40:59+00:00",
+ "outlets": [
+  {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 2,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Apple",
+   "site": "apple.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "El Watan",
+   "site": "elwatan.dz",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "fr.flows.be",
+   "site": "fr.flows.be",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "France Routes",
+   "site": "franceroutes.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Installer Online",
+   "site": "installeronline.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "irishsun.com",
+   "site": "irishsun.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "mesinfos",
+   "site": "mesinfos.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Oil & Gas Middle East",
+   "site": "oilandgasmiddleeast.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Pasquale Pillitteri",
+   "site": "pasqualepillitteri.it",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Portugal.fr",
+   "site": "portugal.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Spherical Insights",
+   "site": "sphericalinsights.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "State Council Information Office",
+   "site": "english.scio.gov.cn",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "The New Voice of Ukraine",
+   "site": "english.nv.ua",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Vie publique",
+   "site": "vie-publique.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "매일경제",
+   "site": "mk.co.kr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  }
+ ]
 }
