@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-08T05:41:06+00:00",
+ "updated": "2026-12-08T06:40:57+00:00",
  "outlets": [
   {
-   "outlet": "euro petrole",
-   "site": "euro-petrole.com",
+   "outlet": "irish-presidency.consilium.europa.eu",
+   "site": "irish-presidency.consilium.europa.eu",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "irish-presidency.consilium.europa.eu",
-   "site": "irish-presidency.consilium.europa.eu",
+   "outlet": "irishsun.com",
+   "site": "irishsun.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -22,6 +22,12 @@
   {
    "outlet": "Quartz en Français",
    "site": "fr.qz.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "The Hindu",
+   "site": "thehindu.com",
    "n": 1,
    "first_seen": "2026-12-08"
   }
