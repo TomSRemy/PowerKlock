@@ -5,13 +5,13 @@
 "day": "2026-11-21",
 "zone": "FR",
 "result": "empty",
-"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>a951475202554161"
+"answer": "error: 599 Server Error: status code 599 for url: https://web-api.tp.entsoe.eu/api?securityToken=bc863e7e-3495-43f0-916b-e838173afb01&documentType=A44&in_Domain=10YFR-RTE------C&out_Domain=10YFR-RTE------C&p"
 },
 {
 "day": "2026-11-21",
 "zone": "NL",
 "result": "empty",
-"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>dc9b577abf9748c6"
+"answer": "error: 599 Server Error: status code 599 for url: https://web-api.tp.entsoe.eu/api?securityToken=bc863e7e-3495-43f0-916b-e838173afb01&documentType=A44&in_Domain=10YNL----------L&out_Domain=10YNL----------L&p"
 }
 ]
 }
