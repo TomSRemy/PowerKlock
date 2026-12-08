@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -2257,6 +2257,262 @@
     "en": "Little-known Tunisian business site."
    },
    "date": "2026-12-07"
+  },
+  "- Rezo Nòdwès": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information haïtien peu connu.",
+    "en": "Little-known Haitian news site."
+   },
+   "date": "2026-12-08"
+  },
+  "Basta Media": {
+   "level": "activist",
+   "why": {
+    "fr": "Média engagé à la ligne politique marquée.",
+    "en": "Outlet with a marked political line."
+   },
+   "date": "2026-12-08"
+  },
+  "Big News Network.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agrégateur de dépêches.",
+    "en": "Newswire aggregator."
+   },
+   "date": "2026-12-08"
+  },
+  "Bon Pote": {
+   "level": "activist",
+   "why": {
+    "fr": "Site militant sur le climat.",
+    "en": "Climate campaigning site."
+   },
+   "date": "2026-12-08"
+  },
+  "Business Insider": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique international.",
+    "en": "International business outlet."
+   },
+   "date": "2026-12-08"
+  },
+  "Business Post Nigeria": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique nigérian.",
+    "en": "Nigerian business outlet."
+   },
+   "date": "2026-12-08"
+  },
+  "Business Review": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique roumain.",
+    "en": "Romanian business outlet."
+   },
+   "date": "2026-12-08"
+  },
+  "Emploi-Environnement": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'emploi et d'actualité environnementale.",
+    "en": "Environmental jobs and news site."
+   },
+   "date": "2026-12-08"
+  },
+  "Energy News Beat": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'actualité énergie peu connu.",
+    "en": "Little-known energy news site."
+   },
+   "date": "2026-12-08"
+  },
+  "Fortuneo": {
+   "level": "commercial",
+   "why": {
+    "fr": "Banque en ligne, rubrique bourse.",
+    "en": "Online bank, stock-market section."
+   },
+   "date": "2026-12-08"
+  },
+  "Frandroid": {
+   "level": "press",
+   "why": {
+    "fr": "Média technologique français.",
+    "en": "French technology outlet."
+   },
+   "date": "2026-12-08"
+  },
+  "Imaz Press": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse réunionnaise.",
+    "en": "Réunion Island news agency."
+   },
+   "date": "2026-12-08"
+  },
+  "La Nouvelle Tribune": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information béninois peu connu.",
+    "en": "Little-known Beninese news site."
+   },
+   "date": "2026-12-08"
+  },
+  "lenouvelliste.com": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien haïtien.",
+    "en": "Haitian daily."
+   },
+   "date": "2026-12-08"
+  },
+  "LSi Africa": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information africain peu connu.",
+    "en": "Little-known African news site."
+   },
+   "date": "2026-12-08"
+  },
+  "Marie France, magazine féminin": {
+   "level": "unverified",
+   "why": {
+    "fr": "Magazine grand public hors sujet.",
+    "en": "General-audience magazine, off topic."
+   },
+   "date": "2026-12-08"
+  },
+  "Maritime Journal": {
+   "level": "press",
+   "why": {
+    "fr": "Revue professionnelle maritime britannique.",
+    "en": "British maritime trade journal."
+   },
+   "date": "2026-12-08"
+  },
+  "Medialot": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-08"
+  },
+  "NewzTodays": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information inconnu.",
+    "en": "Unknown news site."
+   },
+   "date": "2026-12-08"
+  },
+  "Noovo Info": {
+   "level": "press",
+   "why": {
+    "fr": "Service d'information d'une chaîne québécoise.",
+    "en": "News service of a Quebec channel."
+   },
+   "date": "2026-12-08"
+  },
+  "Papnews": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-08"
+  },
+  "Petites Affiches": {
+   "level": "press",
+   "why": {
+    "fr": "Journal d'annonces légales et d'information juridique.",
+    "en": "Legal notices and legal news journal."
+   },
+   "date": "2026-12-08"
+  },
+  "Planet Sans Fil": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site technologique peu connu.",
+    "en": "Little-known technology site."
+   },
+   "date": "2026-12-08"
+  },
+  "Presse Agence": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site de communiqués.",
+    "en": "Press release site."
+   },
+   "date": "2026-12-08"
+  },
+  "Radio Intensité": {
+   "level": "unverified",
+   "why": {
+    "fr": "Radio locale peu connue.",
+    "en": "Little-known local radio."
+   },
+   "date": "2026-12-08"
+  },
+  "Revue Passages": {
+   "level": "unverified",
+   "why": {
+    "fr": "Revue peu connue.",
+    "en": "Little-known review."
+   },
+   "date": "2026-12-08"
+  },
+  "The Brussels Times": {
+   "level": "press",
+   "why": {
+    "fr": "Média belge de langue anglaise.",
+    "en": "Belgian English-language outlet."
+   },
+   "date": "2026-12-08"
+  },
+  "The New Arab": {
+   "level": "unverified",
+   "why": {
+    "fr": "Média qatari à la ligne discutée : à recouper.",
+    "en": "Qatari-owned outlet with a debated line: cross-check."
+   },
+   "date": "2026-12-08"
+  },
+  "Ticker News": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'actualité financière peu connu.",
+    "en": "Little-known financial news site."
+   },
+   "date": "2026-12-08"
+  },
+  "www.christophe-barraud.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog d'un économiste de marché.",
+    "en": "Market economist's blog."
+   },
+   "date": "2026-12-08"
+  },
+  "Xpert.Digital - Konrad Wolfenstein": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog de contenu marketing.",
+    "en": "Marketing content blog."
+   },
+   "date": "2026-12-08"
+  },
+  "ИА \"Ореанда-Новости\"": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agence russe peu connue.",
+    "en": "Little-known Russian agency."
+   },
+   "date": "2026-12-08"
   }
  }
 }
