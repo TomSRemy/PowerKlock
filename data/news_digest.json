@@ -1,60 +1,59 @@
 {
  "daily": {
-  "date": "2026-12-08",
-  "updated": "2026-12-07T23:05:58+00:00",
+  "date": "2026-12-09",
+  "updated": "2026-12-08T23:06:02+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "ncasdeprixnegatifsprojet",
-    "text": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10 : les producteurs d'électricité renouvelable conservent leurs avantages.",
-    "text_en": "The Senate refuses to cancel S06 and S10 purchase contracts: renewable energy producers retain their benefits.",
-    "title": "Solaire : le Sénat a refusé, à l’unanimité, la résiliation des contrats d’achat S06 et S10 et a supprimé la révision des contrats S21 et la baisse des primes versées en cas de prix négatifs (projet de loi de finances…",
-    "link": "https://www.gossement-avocats.com/blog/solaire-le-senat-a-refuse-a-lunanimite-la-resiliation-des-contrats-dachat-s06-et-s10-et-a-supprime-la-revision-des-contrats-s21-et-la-baisse-des-primes-versees-en-cas-de-prix-negatifs-projet/",
+    "id": "epr2etfaitplancheredfsur",
+    "text": "Emmanuel Macron donne le feu vert à huit nouveaux EPR2 : les coûts de construction seront partagés entre l'État et EDF",
+    "text_en": "Emmanuel Macron gives the green light to eight new EPR2: construction costs will be shared between the state and EDF",
+    "title": "Emmanuel Macron donne le feu vert à huit nouveaux EPR2, et fait plancher EDF sur six autres",
+    "link": "https://wattselse.com/veille/article/4847/emmanuel-macron-donne-le-feu-vert-a-huit-nouveaux-epr2-et-fait-plancher-edf-sur",
     "sources": [
-     "Gossement Avocats",
-     "Cabinet Gossement AVOCATS"
-    ]
-   },
-   {
-    "id": "ementsurlephotovoltaique",
-    "text": "Le Sénat s'oppose au gouvernement sur le photovoltaïque : les contrats d'achat existants sont maintenus.",
-    "text_en": "The Senate opposes the government on photovoltaics: existing purchase contracts are maintained.",
-    "title": "Budget 2027 : le Sénat s'oppose frontalement au gouvernement sur le photovoltaïque",
-    "link": "https://www.latribune.fr/article/economie/finances-publiques/402890130995914/budget-2027-le-senat-soppose-frontalement-au-gouvernement-sur-le-photovoltaique",
-    "sources": [
-     "La Tribune",
      "Watts Else"
     ]
    },
    {
-    "id": "rmagnetabarderie2rtehtml",
-    "text": "RTE détermine le budget cible du projet de renouvellement de la liaison aérienne 400 kV : les coûts de rénovation sont fixés.",
-    "text_en": "RTE determines the target budget for the 400 kV overhead line renewal project: renovation costs are set.",
-    "title": "Détermination du budget cible du projet de renouvellement de la liaison aérienne 400 kV Marmagne – Tabarderie 2 (RTE)",
-    "link": "https://www.cre.fr/documents/deliberations/determination-du-budget-cible-du-projet-de-renouvellement-de-la-liaison-aerienne-400-kv-marmagne-tabarderie-2-rte.html",
+    "id": "mbreauplushautdepuis2022",
+    "text": "Le prix spot moyen de l’électricité atteint 213 €/MWh en novembre : les fournisseurs d'électricité devront ajuster leurs prix",
+    "text_en": "The average spot price of electricity reaches 213 €/MWh in November: electricity suppliers will have to adjust their prices",
+    "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
+    "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
     "sources": [
-     "CRE — Délibérations"
+     "L'Écho du solaire"
     ]
    },
    {
-    "id": "stocksdegazmarches440854",
-    "text": "Les prix de l'électricité atteignent leur plus haut niveau depuis le début de l'année : les acheteurs d'électricité doivent payer plus cher.",
-    "text_en": "Electricity prices reach their highest level since the beginning of the year: electricity buyers have to pay more.",
-    "title": "L’électricité au plus haut de l’année, à l’inverse des stocks de gaz [Marchés]",
-    "link": "https://www.greenunivers.com/2026/12/lelectricite-au-plus-haut-de-lannee-a-linverse-des-stocks-de-gaz-marches-440854/",
+    "id": "derkjynvhrbdnst2nnzgcoc5",
+    "text": "RTE juge nécessaire de quasi tripler l'éolien et le solaire d'ici 2050 : les producteurs d'énergie renouvelable seront encouragés",
+    "text_en": "RTE deems it necessary to almost triple wind and solar power by 2050: renewable energy producers will be encouraged",
+    "title": "RTE juge nécessaire de quasi tripler l'éolien et le solaire d'ici 2050",
+    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV3RaVm9sRDc4VC05d1M2OTBvQlJ6bERMUE4tVnpiVDAzWEpfd2g0Q2lYV0h3eUVBc3Y4QnhFTGNvOEhLSkNVWk1wVllHVmJ4LUNlUTBQTEhaUHBITWFrWlB3ekVobGVBdDhfTE9HT0Uzai1maTZ1aHdRZmI5c0lBcWltX1V6V2dERkJyNVhrbDNST2NnZGc?oc=5",
     "sources": [
-     "GreenUnivers"
+     "energynews.pro"
     ]
    },
    {
-    "id": "300mwdebatteriescouplees",
-    "text": "La Sonelgaz lance un appel d'offres pour 300 MW de batteries couplées au solaire existant : les fournisseurs de stockage d'énergie sont sollicités.",
-    "text_en": "Sonelgaz launches a tender for 300 MW of batteries coupled to existing solar power: energy storage providers are solicited.",
-    "title": "En Algérie, la Sonelgaz lance un appel d’offres pour 300 MW de batteries couplées au solaire existant",
-    "link": "https://wattselse.com/veille/article/4832/en-algerie-la-sonelgaz-lance-un-appel-doffres-pour-300-mw-de-batteries-couplees",
+    "id": "opteresligneselectriques",
+    "text": "La CRE approuve deux contrats pour les interventions héliportées : RTE et Airtelis pourront concourir pour des chantiers",
+    "text_en": "The CRE approves two contracts for helicopter interventions: RTE and Airtelis will be able to compete for contracts",
+    "title": "RTE et Airtelis, la CRE approuve deux contrats pour les interventions héliportées",
+    "link": "https://lenergeek.com/2026/12/08/rte-airtelis-cre-contrats-helicopteres-lignes-electriques/",
     "sources": [
-     "Watts Else",
-     "Dosya Haber"
+     "L'EnerGeek"
+    ]
+   },
+   {
+    "id": "tinentalehtmlmaj20261207",
+    "text": "L'AO PPE3 Neutre est lancée : les producteurs d'énergie solaire, hydroélectrique ou éolienne pourront participer",
+    "text_en": "The AO PPE3 Neutre is launched: solar, hydroelectric or wind energy producers will be able to participate",
+    "title": "AO PPE3 Neutre : Appel d’offres à partir d’énergie solaire photovoltaïque, hydroélectrique ou éolienne situées en métropole… : 1ere période en cours ; Un cahier des charges applicable à la 1ère période a été publié.",
+    "link": "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-denergie-solaire-photovoltaique-hydroelectrique-ou-eolienne-situees-en-metropole-continentale.html#maj-2026-12-07",
+    "sources": [
+     "CRE — Appels d'offres",
+     "Gossement Avocats",
+     "Cabinet Gossement AVOCATS"
     ]
    }
   ]
