@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:14:57+00:00",
+ "updated": "2026-12-08T15:40:57+00:00",
  "outlets": [
   {
    "outlet": "Antigua News",
@@ -26,6 +26,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "ESG News",
+   "site": "esgnews.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "fr.flows.be",
    "site": "fr.flows.be",
    "n": 1,
@@ -46,12 +52,6 @@
   {
    "outlet": "irishsun.com",
    "site": "irishsun.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "La Lettre M",
-   "site": "lalettrem.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -86,12 +86,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "Power Progress",
-   "site": "powerprogress.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
    "outlet": "PrimeXBT",
    "site": "primexbt.com",
    "n": 1,
@@ -116,6 +110,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "The National",
+   "site": "thenationalnews.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "The New Voice of Ukraine",
    "site": "english.nv.ua",
    "n": 1,
@@ -130,18 +130,6 @@
   {
    "outlet": "VOI.ID",
    "site": "voi.id",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Yeni Safak English",
-   "site": "en.yenisafak.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "매일경제",
-   "site": "mk.co.kr",
    "n": 1,
    "first_seen": "2026-12-08"
   }
