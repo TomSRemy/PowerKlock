@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T07:40:57+00:00",
+ "updated": "2026-12-08T08:41:03+00:00",
  "outlets": [
   {
    "outlet": "Apple",
@@ -16,6 +16,18 @@
   {
    "outlet": "euro petrole",
    "site": "euro-petrole.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "France Routes",
+   "site": "franceroutes.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Installer Online",
+   "site": "installeronline.co.uk",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -38,8 +50,20 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "mesinfos",
+   "site": "mesinfos.fr",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Oil & Gas Middle East",
    "site": "oilandgasmiddleeast.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Portugal.fr",
+   "site": "portugal.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -52,12 +76,6 @@
   {
    "outlet": "Tasnim",
    "site": "tasnimnews.ir",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "The Hindu",
-   "site": "thehindu.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
