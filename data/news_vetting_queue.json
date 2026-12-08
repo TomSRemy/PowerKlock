@@ -1,15 +1,21 @@
 {
- "updated": "2026-12-08T16:55:04+00:00",
+ "updated": "2026-12-08T19:40:59+00:00",
  "outlets": [
   {
-   "outlet": "Antigua News",
-   "site": "antigua.news",
+   "outlet": "Apple",
+   "site": "apple.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
    "outlet": "Báo Cần Thơ",
    "site": "baocantho.com.vn",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
+   "outlet": "Construction Briefing",
+   "site": "constructionbriefing.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -32,13 +38,13 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "ESG News",
-   "site": "esgnews.com",
+   "outlet": "FinanceFeeds",
+   "site": "financefeeds.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "fr.flows.be",
+   "outlet": "Flows",
    "site": "fr.flows.be",
    "n": 1,
    "first_seen": "2026-12-08"
@@ -98,8 +104,8 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "MoneyMagpie",
-   "site": "moneymagpie.com",
+   "outlet": "MoneyVox",
+   "site": "moneyvox.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -110,14 +116,20 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "Ports et corridors",
+   "site": "portsetcorridors.com",
+   "n": 1,
+   "first_seen": "2026-12-08"
+  },
+  {
    "outlet": "Portugal.fr",
    "site": "portugal.fr",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "PrimeXBT",
-   "site": "primexbt.com",
+   "outlet": "Quartz",
+   "site": "qz.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -130,12 +142,6 @@
   {
    "outlet": "TF1 Info",
    "site": "tf1info.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
