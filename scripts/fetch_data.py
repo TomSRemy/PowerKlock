@@ -1028,6 +1028,24 @@ def write_json(path, data):
         json.dump(data, f, separators=(",", ":"))   # compact: summary.json indented passed the 25 MB a file Cloudflare accepts
     print(f"  Wrote {path}")
 
+def keep_missing(path, fresh, hours=6):
+    """A country the source skipped this run (ENTSO-E sometimes leaves one out for an hour) keeps its last
+    snapshot when that snapshot is under `hours` old, marked with the time it was fetched, rather than vanishing
+    from the pages and the TV screen."""
+    try:
+        with open(path) as f:
+            old = json.load(f)
+        age = datetime.utcnow() - datetime.fromisoformat(old['updated'].rstrip('Z'))
+    except (OSError, ValueError, KeyError):
+        return fresh
+    if age > timedelta(hours=hours):
+        return fresh
+    for c, v in (old.get('countries') or {}).items():
+        if c not in fresh and v:
+            fresh[c] = dict(v, kept_from=v.get('kept_from') or old['updated'])
+            print(f"  {path}: {c} missing this run, last snapshot kept")
+    return fresh
+
 if __name__ == '__main__':
     ts = datetime.utcnow().isoformat() + 'Z'
     print(f"\nPowerDesk fetch — {ts}\n")
@@ -1045,10 +1063,10 @@ if __name__ == '__main__':
         print("  genmix: no zone reported any generation, data/genmix.json left as it was")
 
     renewables = fetch_renewables()
-    write_json('data/renewables.json', {'updated': ts, 'slotTz': 'Europe/Paris', 'countries': renewables})
+    write_json('data/renewables.json', {'updated': ts, 'slotTz': 'Europe/Paris', 'countries': keep_missing('data/renewables.json', renewables)})
 
     load = fetch_load()
-    write_json('data/load.json', {'updated': ts, 'slotTz': 'Europe/Paris', 'countries': load})
+    write_json('data/load.json', {'updated': ts, 'slotTz': 'Europe/Paris', 'countries': keep_missing('data/load.json', load)})
 
     crossborder = fetch_crossborder()
     write_json('data/crossborder.json', {'updated': ts, 'countries': crossborder})

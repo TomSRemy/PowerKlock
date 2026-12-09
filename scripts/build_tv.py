@@ -146,13 +146,13 @@ nuc = {'cur': [[d, round(G26[d]['nuclear'] / 1000, 1)] for d in sorted(G26) if G
 nowz = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
 ev = [e for e in J('history/fr_outages.json')['events'] if e['fuel'] == 'nuclear' and e['start'] <= nowz < e['end']]
 nuc['units'] = len(set(e['unit'] for e in ev)); nuc['unavail'] = round(sum(e['unavail'] for e in ev) / 1000, 1)
-ld = J('load.json')['countries']['FR']
+ld = J('load.json')['countries'].get('FR') or {}   # FR skipped by the source this run: the tile shows no load rather than the job failing
 fh = {}
 for y in (int(today[:4]) - 1,):
     p = os.path.join(D, 'history/fr_hourly/%d.json' % y)
     if os.path.exists(p): fh = json.load(open(p))['days']
 lyd = (date.fromisoformat(today) - timedelta(days=364)).isoformat()   # same weekday last year
-load = {'actual': ld['actual'], 'forecast': ld['forecast'], 'ly': (fh.get(lyd) or {}).get('l'), 'lyd': lyd, 'peak': ld.get('peak')}
+load = {'actual': ld.get('actual'), 'forecast': ld.get('forecast'), 'ly': (fh.get(lyd) or {}).get('l'), 'lyd': lyd, 'peak': ld.get('peak')}
 bde = gm['countries'].get('DE_LU', {}).get('byCode', {})
 co2_de = round(sum(v * FAC.get(k, 700) for k, v in bde.items()) / sum(bde.values())) if bde else None
 def lowc(r):   # share of nuclear, hydro, wind and solar in the day's production, %, as the TV tile
