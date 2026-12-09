@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:05:21+00:00",
+ "updated": "2026-12-09T14:40:58+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
@@ -14,6 +14,12 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Boursenews.ma",
+   "site": "boursenews.ma",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Bénin Web TV",
    "site": "beninwebtv.bj",
    "n": 1,
@@ -22,12 +28,6 @@
   {
    "outlet": "CFE Énergies",
    "site": "cfe-energies.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "femina.fr",
-   "site": "femina.fr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -88,6 +88,12 @@
   {
    "outlet": "Mediaterranee",
    "site": "mediaterranee.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Planet.fr",
+   "site": "planet.fr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
