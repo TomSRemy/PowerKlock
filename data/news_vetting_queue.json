@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:41:06+00:00",
+ "updated": "2026-12-09T14:05:21+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
@@ -74,20 +74,26 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "marketscreener.com",
+   "site": "marketscreener.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Materia Rinnovabile | Renewable Matter",
    "site": "renewablematter.eu",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "PR Newswire",
-   "site": "prnewswire.com",
+   "outlet": "Mediaterranee",
+   "site": "mediaterranee.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "PrimeXBT",
-   "site": "primexbt.com",
+   "outlet": "PR Newswire",
+   "site": "prnewswire.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -110,8 +116,8 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "www.engine.online",
-   "site": "engine.online",
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-09"
   },
