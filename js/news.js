@@ -117,8 +117,8 @@ function renderNewsConsMini() {
 }
 
 // where an official text comes from: the Journal officiel, EUR-Lex or the CRE
-const _newsOffKind = i => /journal officiel/i.test(i.source) ? 'jo' : /eur-?lex|union europ|european union/i.test(i.source) ? 'eu' : /\bCRE\b/.test(i.source) || i.cls === 'cre' ? 'cre' : 'other';
-const _NEWS_OFF_K = { jo: ['Journal officiel', 'Official Journal (FR)'], eu: ['UE', 'EU'], cre: ['CRE', 'CRE'], other: ['Autre', 'Other'] };
+const _newsOffKind = i => i.parliament ? 'parl' : /journal officiel/i.test(i.source) ? 'jo' : /eur-?lex|union europ|european union/i.test(i.source) ? 'eu' : /\bCRE\b/.test(i.source) || i.cls === 'cre' ? 'cre' : 'other';
+const _NEWS_OFF_K = { jo: ['Journal officiel', 'Official Journal (FR)'], cre: ['CRE', 'CRE'], parl: ['Parlement', 'Parliament'], eu: ['UE', 'EU'], other: ['Autre', 'Other'] };
 const _newsTextType = t => { const m = (t || '').match(/^(Décret|Arrêté|Ordonnance|Loi|Délibération|Décision|Avis|Règlement|Directive|Regulation|Directive|Decision)\b/i); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() : ''; };
 // Official texts: one bar for the whole tab (search, subjects) filters consultations, texts and publications; each block keeps
 // its own bubbles (consultation theme, text type, major report)
@@ -156,6 +156,24 @@ document.addEventListener('click', e => {   // a theme bubble (consultation, tex
   e.preventDefault(); e.stopPropagation(); _newsConsTheme = b.dataset.oth === _newsConsTheme ? '' : b.dataset.oth; renderNewsOfficial(); renderNewsCons();
 }, true);
 
+// an adopted amendment (scripts/fetch_news.py › read_parliament, the owner, 9 Dec. 2026): its subject, its fate, number,
+// text and article, the commission's and government's opinions, the objet's extract as published, and its page
+const _parlLow = s => (s || '').trim().toLowerCase();
+const _parlAvisEn = s => ({ 'favorable': 'in favour', 'défavorable': 'against', 'sagesse du sénat': 'left to the Senate', 'avis du gouvernement': 'deferred to the government', 'retrait': 'withdrawal asked' })[_parlLow(s)] || _parlLow(s);
+const _parlArtEn = a => (a || '').replace(/^après l'article/i, 'after article').replace(/^avant l'article/i, 'before article').replace(/^article/i, 'article');
+function _parlRow(i) {
+  const p = i.parliament, subj = (i.title || '').replace(/^Amendement adopté [^·]+·\s*/, ''), obj = (i.snippet || '').split(' · ')[0];
+  const ok = /^adopt/i.test(p.status || '');
+  return `<tr><td class="news-off-d">${_newsDay(i.date)}</td>
+    <td><span class="off-parl-src">${_newsEsc(p.chamber)}${_newsTrust(i)}</span></td>
+    <td><span class="news-tag">${_newsT('Amendement', 'Amendment')}</span></td>
+    <td><a href="${_newsEsc(i.link)}" target="_blank" rel="noopener noreferrer">${_newsEsc(subj)}</a>
+      <div class="off-parl-meta"><span class="nl-pill${ok ? ' parl-ok' : ''}">${_newsEsc(ok ? _newsT('Adopté', 'Adopted') : p.status)}</span><b>${_newsEsc(p.num)}</b><span>· ${_newsEsc(p.text || '')}${p.article ? ' · ' + _newsEsc(_newsT(p.article, _parlArtEn(p.article))) : ''}</span></div>
+      ${p.avis_commission || p.avis_gouvernement ? `<div class="off-parl-avis">${_newsT('Avis commission', 'Committee')} : <em>${_newsEsc(_newsT(_parlLow(p.avis_commission), _parlAvisEn(p.avis_commission)) || '–')}</em> · ${_newsT('avis gouvernement', 'government')} : <em>${_newsEsc(_newsT(_parlLow(p.avis_gouvernement), _parlAvisEn(p.avis_gouvernement)) || '–')}</em></div>` : ''}
+      ${obj ? `<p class="off-parl-obj" title="${_newsT('Extrait de l’objet de l’amendement, tel que publié', 'Extract of the amendment’s statement of reasons, as published (French)')}">${_newsEsc(obj)}</p>` : ''}
+      <a class="off-parl-go" href="${_newsEsc(i.link)}" target="_blank" rel="noopener noreferrer">${_newsT('Lire l’amendement sur senat.fr', 'Read the amendment on senat.fr')} ↗</a>
+      <div class="off-pills">${_offPills(Object.assign({}, i, { topics: _newsSubj(i).filter(t => t !== 'regulation') }))}</div></td></tr>`;
+}
 function renderNewsOfficial() {
   const host = document.getElementById('news-off'), pub = document.getElementById('news-pub'); if (!host) return;
   const month = Date.now() - 30 * 864e5;
@@ -169,7 +187,7 @@ function renderNewsOfficial() {
   const keys = Object.keys(_NEWS_OFF_K).filter(k => cnt[k]);
   const chips = keys.length > 1 ? `<div class="cons-chips">${[['', _newsT('Tous', 'All'), all.length]].concat(keys.map(k => [k, _newsT(..._NEWS_OFF_K[k]), cnt[k]])).map(([k, l, c]) => `<button type="button" class="filter-btn${k === _newsOffSrc ? ' active' : ''}" data-os="${k}">${l} <small>${c}</small></button>`).join('')}</div>` : '';
   const rows = all.filter(i => !_newsOffSrc || _newsOffKind(i) === _newsOffSrc);
-  host.innerHTML = all.length ? chips + `<div class="news-off-wrap"><table class="news-off-t"><thead><tr><th>${_newsT('Date', 'Date')}</th><th>${_newsT('Source', 'Source')}</th><th>${_newsT('Type', 'Type')}</th><th>${_newsT('Texte', 'Text')}</th></tr></thead><tbody>${rows.map(i => `<tr><td class="news-off-d">${_newsDay(i.date)}</td><td>${_newsEsc(_newsT(..._NEWS_OFF_K[_newsOffKind(i)]))}</td><td>${_newsTextType(i.title) ? `<span class="news-tag">${_newsEsc(_newsTextType(i.title))}</span>` : ''}</td><td><a href="${_newsEsc(i.link)}" target="_blank" rel="noopener noreferrer">${_newsEsc(i.title)}</a><div class="off-pills">${_offThPill(_offTheme(i))}${_offPills(Object.assign({}, i, { topics: _newsSubj(i).filter(t => t !== 'regulation') }))}</div></td></tr>`).join('')}</tbody></table></div>`
+  host.innerHTML = all.length ? chips + `<div class="news-off-wrap"><table class="news-off-t"><thead><tr><th>${_newsT('Date', 'Date')}</th><th>${_newsT('Source', 'Source')}</th><th>${_newsT('Type', 'Type')}</th><th>${_newsT('Texte', 'Text')}</th></tr></thead><tbody>${rows.map(i => i.parliament ? _parlRow(i) : `<tr><td class="news-off-d">${_newsDay(i.date)}</td><td>${_newsEsc(_newsT(..._NEWS_OFF_K[_newsOffKind(i)]))}</td><td>${_newsTextType(i.title) ? `<span class="news-tag">${_newsEsc(_newsTextType(i.title))}</span>` : ''}</td><td><a href="${_newsEsc(i.link)}" target="_blank" rel="noopener noreferrer">${_newsEsc(i.title)}</a><div class="off-pills">${_offThPill(_offTheme(i))}${_offPills(Object.assign({}, i, { topics: _newsSubj(i).filter(t => t !== 'regulation') }))}</div></td></tr>`).join('')}</tbody></table></div>`
     : `<div class="news-src-help">${_newsT('Aucun texte officiel sur l’énergie dans les 30 derniers jours collectés.', 'No energy text in the last 30 days collected.')}</div>`;
   host.querySelectorAll('[data-os]').forEach(b => b.addEventListener('click', () => { _newsOffSrc = b.dataset.os; renderNewsOfficial(); }));
   if (pub) {

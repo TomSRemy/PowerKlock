@@ -4281,6 +4281,24 @@ html:not(.pk-public) #pk-gate { display: none; }
 .news-off-t td { padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text2); }
 .news-off-t td a { color: var(--text); text-decoration: none; line-height: 1.4; }
 .news-off-t td a:hover { color: var(--accent); }
+.off-parl-src { display: flex; flex-direction: column; gap: 3px; }
+.off-parl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--text3); }
+.off-parl-meta .nl-pill.parl-ok { background: rgba(20,211,169,0.14); color: #14D3A9; }
+html[data-theme="light"] .off-parl-meta .nl-pill.parl-ok { color: #0B7A62; }
+.off-parl-meta b { color: var(--text2); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; }
+.off-parl-avis { margin-top: 4px; font-size: 12px; color: var(--text3); }
+.off-parl-avis em { font-style: normal; color: var(--text2); }
+.off-parl-obj { margin: 6px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.news-off-t td a.off-parl-go, #news-v-official .news-off-t td a.off-parl-go { display: inline-block; margin-top: 5px; color: var(--accent); font: 500 12.5px/1.4 'Inter', sans-serif; }
+@media (max-width: 600px) {
+  #news-off .news-off-t { min-width: 0; }
+  #news-off .news-off-t thead { display: none; }
+  #news-off .news-off-t tr { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; border-bottom: 1px solid var(--border); padding: 8px 0; }
+  #news-off .news-off-t td { border: 0; padding: 2px 0; }
+  #news-off .news-off-t td:nth-child(3) { display: none; }
+  #news-off .news-off-t td:nth-child(4) { grid-column: 1 / -1; }
+  #news-off .off-parl-src { flex-direction: row; align-items: baseline; }
+}
 .news-off-d { font: 500 11.5px 'JetBrains Mono', monospace; color: var(--text3); white-space: nowrap; }
 .news-pub { list-style: none; margin: 0; padding: 0; }
 .news-pub li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
