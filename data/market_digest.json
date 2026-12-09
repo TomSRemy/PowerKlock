@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:32:33+00:00",
+ "updated": "2026-12-09T16:32:30+00:00",
  "asof": "2026-12-09",
  "notes": 6,
  "engine": "proxy",
@@ -7,45 +7,38 @@
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français est limitée à 52,7 GW, ce qui pousse les prix à la hausse. La météo prévoit des pluies verglaçantes qui pourraient fragiliser les lignes électriques aériennes, ce qui pourrait également faire monter les prix.",
-   "text_en": "French nuclear power availability is limited to 52.7 GW, pushing prices up. Weather forecasts predict freezing rain that could weaken overhead power lines, also potentially driving prices up.",
-   "tone": "up"
+   "text": "La disponibilité du parc nucléaire français est de 52,7 GW, soit 3,2 GW de plus qu'il y a 7 jours, ce qui fait baisser les prix. La consommation d'électricité est élevée en raison du froid.",
+   "text_en": "French nuclear availability is 52.7 GW, 3.2 GW more than 7 days ago, which lowers prices. Electricity consumption is high due to cold weather.",
+   "tone": "down"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d’Ormuz entretiennent la prime de risque géopolitique, faisant monter les prix du pétrole. Les chargements de brut, de condensats et de produits raffinés dans le Golfe ont retrouvé plus de 80 % de leurs volumes d’avant-guerre, ce qui pourrait modérer les prix.",
-   "text_en": "Iranian attacks on tankers in the Strait of Hormuz maintain the geopolitical risk premium, driving up oil prices. Loadings of crude, condensates, and refined products in the Gulf have recovered to over 80% of pre-war levels, which could moderate prices.",
+   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz et les actions des Houthis visant les installations énergétiques saoudiennes entretiennent la prime de risque géopolitique, ce qui fait monter les prix.",
+   "text_en": "Iranian attacks on tankers in the Strait of Hormuz and Houthi actions targeting Saudi energy facilities maintain the geopolitical risk premium, which raises prices.",
    "tone": "up"
-  },
-  {
-   "topic": "Norvège",
-   "topic_en": "Norway",
-   "text": "La reprise progressive des flux norvégiens de gaz naturel a limité l’envolée des cours du gaz. Les exportations norvégiennes de gaz naturel sont attendues pour rester stables, ce qui pourrait aider à maintenir les prix du gaz relativement bas.",
-   "text_en": "The gradual recovery of Norwegian natural gas flows has limited the surge in gas prices. Norwegian natural gas exports are expected to remain stable, which could help keep gas prices relatively low.",
-   "tone": "down"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "Les tensions géopolitiques dans le Golfe pourraient maintenir les prix du pétrole à la hausse.",
-   "text_en": "Geopolitical tensions in the Gulf could keep oil prices rising."
+   "text": "La reprise des exportations du Golfe devrait modérer les cours du brut",
+   "text_en": "The recovery of Gulf exports is expected to moderate crude prices"
   },
   "gas": {
-   "tone": "down",
-   "text": "La reprise des exportations norvégiennes de gaz naturel pourrait maintenir les prix du gaz bas.",
-   "text_en": "The recovery of Norwegian natural gas exports could keep gas prices low."
+   "tone": "up",
+   "text": "Les tensions sur les stocks européens devraient maintenir les prix du gaz élevés",
+   "text_en": "Tensions on European stocks are expected to keep gas prices high"
   },
   "power": {
    "tone": "flat",
-   "text": "Les prix de l’électricité pourraient rester stables en raison de l’équilibre entre l’offre et la demande.",
-   "text_en": "Electricity prices could remain stable due to the balance between supply and demand."
+   "text": "Les prix de l'électricité devraient rester stables en raison de la disponibilité nucléaire et de la consommation élevée",
+   "text_en": "Electricity prices are expected to remain stable due to nuclear availability and high consumption"
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone pourraient rester stables en raison de la demande accrue des énergéticiens.",
-   "text_en": "Carbon prices could remain stable due to increased demand from energy companies."
+   "text": "Les prix du carbone devraient rester stables en raison de la demande accrue des énergéticiens",
+   "text_en": "Carbon prices are expected to remain stable due to increased demand from energy companies"
   }
  }
 }
