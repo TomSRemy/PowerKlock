@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-08T19:40:59+00:00",
+ "updated": "2026-12-09T04:40:18+00:00",
  "outlets": [
+  {
+   "outlet": "Afrique sur 7",
+   "site": "afrique-sur7.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
   {
    "outlet": "Apple",
    "site": "apple.com",
@@ -38,22 +44,10 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "FinanceFeeds",
-   "site": "financefeeds.com",
+   "outlet": "euro petrole",
+   "site": "euro-petrole.com",
    "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Flows",
-   "site": "fr.flows.be",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "France Routes",
-   "site": "franceroutes.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-09"
   },
   {
    "outlet": "GB News",
@@ -62,26 +56,32 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "HotAir",
+   "site": "hotair.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Installer Online",
    "site": "installeronline.co.uk",
    "n": 1,
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "irishsun.com",
-   "site": "irishsun.com",
+   "outlet": "irish-presidency.consilium.europa.eu",
+   "site": "irish-presidency.consilium.europa.eu",
    "n": 1,
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "L'Avenir",
+   "site": "lavenir.net",
+   "n": 1,
+   "first_seen": "2026-12-09"
   },
   {
    "outlet": "La Lettre M",
    "site": "lalettrem.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Le Quotidien de La Réunion",
-   "site": "lequotidien.re",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -92,10 +92,10 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "mesinfos",
-   "site": "mesinfos.fr",
+   "outlet": "Mer et Marine",
+   "site": "meretmarine.com",
    "n": 1,
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-09"
   },
   {
    "outlet": "Meteora Web",
@@ -104,10 +104,10 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "MoneyVox",
-   "site": "moneyvox.fr",
+   "outlet": "Military.com",
+   "site": "military.com",
    "n": 1,
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-09"
   },
   {
    "outlet": "Pasquale Pillitteri",
@@ -118,18 +118,6 @@
   {
    "outlet": "Ports et corridors",
    "site": "portsetcorridors.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Portugal.fr",
-   "site": "portugal.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Quartz",
-   "site": "qz.com",
    "n": 1,
    "first_seen": "2026-12-08"
   },
@@ -152,6 +140,12 @@
    "first_seen": "2026-12-08"
   },
   {
+   "outlet": "The Times of India",
+   "site": "timesofindia.indiatimes.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "VOI.ID",
    "site": "voi.id",
    "n": 1,
@@ -170,10 +164,22 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "매일경제",
-   "site": "mk.co.kr",
+   "outlet": "www.tmgm.com",
+   "site": "tmgm.com",
    "n": 1,
-   "first_seen": "2026-12-08"
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "yespress.io",
+   "site": "yespress.io",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "شبكة تواصل الإخبارية",
+   "site": "twaslnews1.twaslnews.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
   }
  ]
 }
