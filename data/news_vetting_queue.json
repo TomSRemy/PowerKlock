@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T15:40:57+00:00",
+ "updated": "2026-12-09T16:41:01+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
@@ -10,12 +10,6 @@
   {
    "outlet": "Allianz Trade",
    "site": "allianz-trade.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "bloomingbit",
-   "site": "en.bloomingbit.io",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -38,18 +32,6 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Gomet",
-   "site": "gomet.net",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "investingLive",
-   "site": "investinglive.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "Juriguide",
    "site": "juriguide.com",
    "n": 1,
@@ -58,6 +40,12 @@
   {
    "outlet": "Kingofgeek",
    "site": "kingofgeek.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "LaPresse News",
+   "site": "fr.lapresse.it",
    "n": 1,
    "first_seen": "2026-12-09"
   },
