@@ -1,15 +1,27 @@
 {
- "updated": "2026-12-09T09:41:00+00:00",
+ "updated": "2026-12-09T10:40:59+00:00",
  "outlets": [
   {
-   "outlet": "8AM Media",
-   "site": "8am.media",
-   "n": 1,
+   "outlet": "وكالة سوا الإخبارية",
+   "site": "palsawa.com",
+   "n": 2,
    "first_seen": "2026-12-09"
   },
   {
    "outlet": "Bénin Web TV",
    "site": "beninwebtv.bj",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "femina.fr",
+   "site": "femina.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Gomet",
+   "site": "gomet.net",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -20,14 +32,14 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Juriguide",
-   "site": "juriguide.com",
+   "outlet": "Invezz",
+   "site": "invezz.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "Juriguide",
+   "site": "juriguide.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -44,6 +56,24 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Materia Rinnovabile | Renewable Matter",
+   "site": "renewablematter.eu",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Nasdaq",
+   "site": "nasdaq.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "PR Newswire",
    "site": "prnewswire.com",
    "n": 1,
@@ -56,20 +86,14 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "www.engine.online",
+   "site": "engine.online",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "الإذاعة الجزائرية |",
    "site": "news.radioalgerie.dz",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "وكالة سوا الإخبارية",
-   "site": "palsawa.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "富途牛牛",
-   "site": "news.futunn.com",
    "n": 1,
    "first_seen": "2026-12-09"
   }
