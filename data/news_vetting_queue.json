@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:40:57+00:00",
+ "updated": "2026-12-09T09:41:00+00:00",
  "outlets": [
   {
    "outlet": "8AM Media",
@@ -58,6 +58,12 @@
   {
    "outlet": "الإذاعة الجزائرية |",
    "site": "news.radioalgerie.dz",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "وكالة سوا الإخبارية",
+   "site": "palsawa.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
