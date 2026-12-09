@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T14:49:30+00:00",
+ "updated": "2026-12-09T15:40:57+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
@@ -38,8 +38,32 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Gomet",
+   "site": "gomet.net",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "investingLive",
    "site": "investinglive.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Juriguide",
+   "site": "juriguide.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Kingofgeek",
+   "site": "kingofgeek.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -94,6 +118,12 @@
   {
    "outlet": "Shanghai Metals Market",
    "site": "news.metal.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
