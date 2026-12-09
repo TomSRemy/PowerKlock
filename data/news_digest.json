@@ -1,59 +1,58 @@
 {
  "daily": {
-  "date": "2026-12-09",
-  "updated": "2026-12-08T23:06:02+00:00",
+  "date": "2026-12-10",
+  "updated": "2026-12-09T23:06:05+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "epr2etfaitplancheredfsur",
-    "text": "Emmanuel Macron donne le feu vert à huit nouveaux EPR2 : les coûts de construction seront partagés entre l'État et EDF",
-    "text_en": "Emmanuel Macron gives the green light to eight new EPR2: construction costs will be shared between the state and EDF",
+    "id": "jltbha3dmemzurnpsvk04oc5",
+    "text": "Macron donne le feu vert à huit nouveaux EPR2 : les coûts de construction seront réduits pour EDF",
+    "text_en": "Macron gives the green light to eight new EPR2: construction costs will be reduced for EDF",
     "title": "Emmanuel Macron donne le feu vert à huit nouveaux EPR2, et fait plancher EDF sur six autres",
-    "link": "https://wattselse.com/veille/article/4847/emmanuel-macron-donne-le-feu-vert-a-huit-nouveaux-epr2-et-fait-plancher-edf-sur",
+    "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxPc1lpUWY0RWRqWGdNTXZaU1lieG5uc0htV3JBc2hUQ2VQamkycU1obnJ2UXVncTNjSlZQcnYxVm1oRmRZdDRKRTNyZ1VXWUVCSm5QMVhtX09OQ0dzc1JYTXdqX2s3RjBfU25NR3RBUFVvcTMzTjNPUzQxNzNCSTdidUl0dktxejJINUFaVi1hcmFyVGdrSnBOUkVfejhONllrRjloVDNMa3hOMkwwNFdYRDItMnJfSFFZR1kxb1ItWVRKa2JMbkZhOUhkeTV3ZUVjRHZqNWVJMVVsNWliSXkwWkI3RVFxTkhzdVZQanRkMjQ1WHpGUVVPNHJWYmpHMWUyU1ItTnpueXV1SnY0RDNKT0VDakZxSm9GMDR5QWZXSmRBTDFDUERkOTd6X0NWdGhBSDBlck82UHItTkxCRkdfU2lncnBRbFJjWXVtWmZYVjdZd3NjLTBHa3dMemZuRnpSVk04?oc=5",
+    "sources": [
+     "Banque des Territoires",
+     "Watts Else"
+    ]
+   },
+   {
+    "id": "cenucleairesansprecedent",
+    "text": "La France engage une relance nucléaire sans précédent : les capacités de production d'électricité seront accrues",
+    "text_en": "France launches an unprecedented nuclear relaunch: electricity production capacities will be increased",
+    "title": "Vingt EPR2 en perspective : la France engage une relance nucléaire sans précédent depuis cinquante ans",
+    "link": "https://wattselse.com/veille/article/4858/vingt-epr2-en-perspective-la-france-engage-une-relance-nucleaire-sans-precedent",
     "sources": [
      "Watts Else"
     ]
    },
    {
-    "id": "mbreauplushautdepuis2022",
-    "text": "Le prix spot moyen de l’électricité atteint 213 €/MWh en novembre : les fournisseurs d'électricité devront ajuster leurs prix",
-    "text_en": "The average spot price of electricity reaches 213 €/MWh in November: electricity suppliers will have to adjust their prices",
-    "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
-    "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
+    "id": "0262027155amdtii1086html",
+    "text": "Les crédits de l’action 01 « Politique de l’énergie » sont majorés : les investissements dans les énergies renouvelables seront renforcés",
+    "text_en": "The credits of action 01 'Energy Policy' are increased: investments in renewable energies will be strengthened",
+    "title": "Amendement adopté II-1086 · Majorer les crédits de l’action 01 « Politique de l’énergie » du programme 174 « Énergie",
+    "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1086.html",
     "sources": [
-     "L'Écho du solaire"
+     "Sénat"
     ]
    },
    {
-    "id": "derkjynvhrbdnst2nnzgcoc5",
-    "text": "RTE juge nécessaire de quasi tripler l'éolien et le solaire d'ici 2050 : les producteurs d'énergie renouvelable seront encouragés",
-    "text_en": "RTE deems it necessary to almost triple wind and solar power by 2050: renewable energy producers will be encouraged",
-    "title": "RTE juge nécessaire de quasi tripler l'éolien et le solaire d'ici 2050",
-    "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV3RaVm9sRDc4VC05d1M2OTBvQlJ6bERMUE4tVnpiVDAzWEpfd2g0Q2lYV0h3eUVBc3Y4QnhFTGNvOEhLSkNVWk1wVllHVmJ4LUNlUTBQTEhaUHBITWFrWlB3ekVobGVBdDhfTE9HT0Uzai1maTZ1aHdRZmI5c0lBcWltX1V6V2dERkJyNVhrbDNST2NnZGc?oc=5",
-    "sources": [
-     "energynews.pro"
-    ]
-   },
-   {
-    "id": "opteresligneselectriques",
-    "text": "La CRE approuve deux contrats pour les interventions héliportées : RTE et Airtelis pourront concourir pour des chantiers",
-    "text_en": "The CRE approves two contracts for helicopter interventions: RTE and Airtelis will be able to compete for contracts",
-    "title": "RTE et Airtelis, la CRE approuve deux contrats pour les interventions héliportées",
-    "link": "https://lenergeek.com/2026/12/08/rte-airtelis-cre-contrats-helicopteres-lignes-electriques/",
+    "id": "stockage25mwdecembre2026",
+    "text": "La CRE soutient le raccordement des sites hybrides de moins de 25 MW : les coûts de raccordement seront réduits pour les producteurs",
+    "text_en": "CRE supports the connection of hybrid sites with less than 25 MW: connection costs will be reduced for producers",
+    "title": "Production et stockage : la CRE soutient le raccordement des sites hybrides de moins de 25 MW",
+    "link": "https://lenergeek.com/2026/12/08/cre-raccordement-hybride-production-stockage-25-mw-decembre-2026/",
     "sources": [
      "L'EnerGeek"
     ]
    },
    {
-    "id": "tinentalehtmlmaj20261207",
-    "text": "L'AO PPE3 Neutre est lancée : les producteurs d'énergie solaire, hydroélectrique ou éolienne pourront participer",
-    "text_en": "The AO PPE3 Neutre is launched: solar, hydroelectric or wind energy producers will be able to participate",
-    "title": "AO PPE3 Neutre : Appel d’offres à partir d’énergie solaire photovoltaïque, hydroélectrique ou éolienne situées en métropole… : 1ere période en cours ; Un cahier des charges applicable à la 1ère période a été publié.",
-    "link": "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-denergie-solaire-photovoltaique-hydroelectrique-ou-eolienne-situees-en-metropole-continentale.html#maj-2026-12-07",
+    "id": "ctricite2040decembre2026",
+    "text": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité : les règles de marché seront révisées",
+    "text_en": "CRE will study the effect of heat and cold networks on gas and electricity: market rules will be revised",
+    "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
+    "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
     "sources": [
-     "CRE — Appels d'offres",
-     "Gossement Avocats",
-     "Cabinet Gossement AVOCATS"
+     "L'EnerGeek"
     ]
    }
   ]
