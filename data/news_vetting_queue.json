@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T06:40:57+00:00",
+ "updated": "2026-12-09T07:40:59+00:00",
  "outlets": [
   {
    "outlet": "8AM Media",
@@ -14,14 +14,26 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Juriguide",
-   "site": "juriguide.com",
+   "outlet": "Bénin Web TV",
+   "site": "beninwebtv.bj",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "femina.fr",
+   "site": "femina.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "investingLive",
+   "site": "investinglive.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Juriguide",
+   "site": "juriguide.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -34,6 +46,18 @@
   {
    "outlet": "Lequotidien",
    "site": "lequotidien.lu",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "الإذاعة الجزائرية |",
+   "site": "news.radioalgerie.dz",
    "n": 1,
    "first_seen": "2026-12-09"
   }
