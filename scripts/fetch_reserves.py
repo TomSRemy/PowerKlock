@@ -447,21 +447,23 @@ def main():
         if e:
             eu[d.isoformat()] = e
         d += timedelta(days=1)
+    # aFRR energy first (PICASSO, the source that answers), then the ENTSO-E capacity attempt
+    # aFRR energy (PICASSO, no key): finished Paris days only, the last 3 again, then up to 10 older missing days (9 Dec. 2026: 30 days of 6 MB files and the ENTSO-E retries ran past the job's 30 minutes)
+    ae = old.get('afrr_energy', {})
+    paris_today = datetime.now(ZoneInfo('Europe/Paris')).date()
+    want_e = [paris_today - timedelta(days=i) for i in range(1, (paris_today - AFRR_FROM).days + 1)]
+    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae][:10]
+    got, qhs = afrr_energy(ask_e)
+    ae.update(got)
+    save_afrr_energy_qh(qhs)
     # aFRR: the last 7 days again, plus up to 60 older missing days per run (the history fills in over a few runs)
     # (6 Dec. 2026) back to AFRR_FROM, newest first: the recent days are never left out when the call budget runs out
     want = [today - timedelta(days=i) for i in range(-1, (today - AFRR_FROM).days + 1)]
     miss = [x for x in want[8:] if x.isoformat() not in af]
-    ask = want[:8] + miss[:60]
+    # no backfill while ENTSO-E has never answered (af empty): its 599s ate the job's 30 minutes (9 Dec. 2026)
+    ask = want[:8] + (miss[:60] if af else [])
     for k, v in afrr(ask).items():
         af[k] = v
-    # aFRR energy (PICASSO, no key): finished Paris days only, the last 3 again, then up to 30 older missing days
-    ae = old.get('afrr_energy', {})
-    paris_today = datetime.now(ZoneInfo('Europe/Paris')).date()
-    want_e = [paris_today - timedelta(days=i) for i in range(1, (paris_today - AFRR_FROM).days + 1)]
-    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae][:30]
-    got, qhs = afrr_energy(ask_e)
-    ae.update(got)
-    save_afrr_energy_qh(qhs)
     rt.update(rate10y((d0 - timedelta(days=7)).isoformat()))
     out = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
            'source': 'regelleistung.net (FCR common auction, French settlement price) · ENTSO-E Transparency (aFRR procured capacity A15/A51, France) · PICASSO aFRR cross-border marginal prices, RTE area (TransnetBW API, aFRR energy) · ECB data API (euro area AAA 10-year spot rate)',
