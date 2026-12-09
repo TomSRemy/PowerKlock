@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-09T06:31:08.462209+00:00",
+ "lastUpdate": "2026-12-09T07:08:11.258784+00:00",
  "spot": {
   "value": 214.24,
   "unit": "EUR/MWh",
@@ -316,10 +316,10 @@
      "contract": "UK Q1 27 base",
      "marketId": 189670,
      "unit": "GBP/MWh",
-     "value": 165.69,
+     "value": 165.7,
      "date": "2026-12-08",
      "varD1Pct": 4.21,
-     "varW1Pct": -4.71
+     "varW1Pct": -4.7
     },
     {
      "tenor": "Q+2",
@@ -339,7 +339,7 @@
      "value": 116.58,
      "date": "2026-12-08",
      "varD1Pct": 1.33,
-     "varW1Pct": 0.99
+     "varW1Pct": 1
     },
     {
      "tenor": "S+1",
@@ -348,8 +348,8 @@
      "unit": "GBP/MWh",
      "value": 121.62,
      "date": "2026-12-08",
-     "varD1Pct": 2.32,
-     "varW1Pct": 0.97
+     "varD1Pct": 2.31,
+     "varW1Pct": 0.96
     },
     {
      "tenor": "S+2",
@@ -368,7 +368,7 @@
      "unit": "GBP/MWh",
      "value": 131.31,
      "date": "2026-12-08",
-     "varD1Pct": 2.48,
+     "varD1Pct": 2.47,
      "varW1Pct": -0.59
     },
     {
@@ -376,10 +376,10 @@
      "contract": "UK Cal 2028 base",
      "marketId": 189467,
      "unit": "GBP/MWh",
-     "value": 85.92,
+     "value": 85.91,
      "date": "2026-12-08",
      "varD1Pct": 1.01,
-     "varW1Pct": 0.98
+     "varW1Pct": 0.97
     },
     {
      "tenor": "Y+3",
@@ -624,7 +624,7 @@
      "contract": "NL Win2027 base",
      "marketId": 73872,
      "unit": "EUR/MWh",
-     "value": 134.67,
+     "value": 134.68,
      "date": "2026-12-08",
      "varD1Pct": 0.71,
      "varW1Pct": -0.81
