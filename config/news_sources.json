@@ -570,6 +570,26 @@
         "official",
         "power"
       ]
+    },
+    {
+      "name": "Parlement",
+      "cls": "official",
+      "reader": "parliament",
+      "url": "https://www.senat.fr/dossiers-legislatifs/textes-recents.html",
+      "_about": "Adopted amendments on energy of the texts below (scripts/fetch_news.py › read_parliament): each « jeu complet » page read at most once a Paris day, kept amendments remembered in data/news_parliament_seen.json. Add a text when it reaches the floor (its Senate dossier gives /amendements/<session>/<n>/); a text the Senate has finished can stay until its law is published. url: where the followed texts are found.",
+      "limit": 80,
+      "texts": [
+        {"chamber": "Sénat", "label": "PLF 2027", "url": "https://www.senat.fr/amendements/2026-2027/155/jeu_complet.html"},
+        {"chamber": "Sénat", "label": "PLFSS 2027", "url": "https://www.senat.fr/amendements/2026-2027/138/jeu_complet.html"},
+        {"chamber": "Sénat", "label": "PLFG 2026", "url": "https://www.senat.fr/amendements/2026-2027/172/jeu_complet.html"},
+        {"chamber": "Sénat", "label": "Projet de loi nucléaire", "url": "https://www.senat.fr/amendements/2026-2027/224/jeu_complet.html"}
+      ],
+      "tags": [
+        "fr",
+        "regulation",
+        "official",
+        "parliament"
+      ]
     }
   ],
   "searches": [

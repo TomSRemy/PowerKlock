@@ -476,6 +476,16 @@ def journal(today, E, ed, wk, mine):
         if sec_of(h) not in order:
             order.append(sec_of(h))
     rest = [h for k in order for h in st[1:] if sec_of(h) == k]
+    # « Au Parlement » (the owner, 9 Dec. 2026): the adopted amendments on energy the morning task chose
+    # (newsletter_brief.json › parliament, scripts/news_letter.py › claude_parliament), after the regulation articles, or
+    # after the other stories when there is none; no block without them
+    parl = [p_ for p_ in E.get('parliament') or [] if p_.get('link') and p_.get('what')][:3]
+    parl_tag = lambda p_: ' · '.join(x for x in (p_.get('chamber'), (p_.get('status') or '').lower(), p_.get('num')) if x)  # noqa: E731
+    parl_row = row(kick('Au Parlement') + ''.join(
+        f'<p style="{f};margin:0;padding:8px 0;border-bottom:1px solid #F2F2F2;font-size:15px;line-height:1.45">'
+        f'<span style="font-size:12px;font-weight:700;letter-spacing:.3px;color:#0B7A62;white-space:nowrap">{esc(parl_tag(p_))}</span><br>'
+        f'{esc(p_["what"])} <a href="{esc(p_["link"])}" style="{green};font-size:13px;white-space:nowrap">L’amendement →</a></p>' for p_ in parl)) if parl else ''
+    last_reg = max((j for j, h in enumerate(rest) if sec_of(h) == 'regulation'), default=None)
     for j, h in enumerate(rest):
         # the section's name once, as the site's headings (small capitals, a thin rule), and one subject pill by the outlet
         # instead of a second coloured label above the title (the owner, 25 Nov. 2026: two labels read badly)
@@ -485,6 +495,10 @@ def journal(today, E, ed, wk, mine):
                         f'<p style="{serif};margin:0 0 6px;font-size:19px;line-height:1.28;font-weight:700">{a(h["link"], h["title"])}</p>' +
                         (f'<p style="{f};margin:0 0 8px;font-size:15px;line-height:1.5;color:#383838"><b style="{green}">À retenir.</b> {esc(keep(h))}</p>' if keep(h) else '') +
                         f'<p style="{f};margin:0;font-size:12.5px;color:#6B6B6B">{theme_pill(h.get("tags"))}{" " if theme_pill(h.get("tags")) else ""}{src_line(h)}</p>' + report(h) + free(h)))
+        if j == last_reg and parl_row:
+            body.append(parl_row)
+    if parl_row and last_reg is None:
+        body.append(parl_row)
     # ── your keywords ──
     if mine:
         body.append(row(kick('Vos mots-clés') + ''.join(f'<p style="{f};margin:0;padding:7px 0;border-bottom:1px solid #F2F2F2;font-size:14.5px;line-height:1.4">{a(o["link"], o["title"])} <span style="color:#6B6B6B;font-size:12px">· {esc(o["source"])}</span></p>' for o in mine)))
@@ -524,7 +538,8 @@ def journal(today, E, ed, wk, mine):
                    '<table role="presentation" width="100%" align="center" cellpadding="0" cellspacing="0" style="max-width:680px;margin:0 auto;border-collapse:collapse;table-layout:fixed;word-wrap:break-word;overflow-wrap:anywhere;background:#FFFFFF;border-radius:12px">'
                    + keep_dark(dark(head)) + ''.join(body) + foot + '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table>')
     text = f'{TITLE[wk]} · {frday(today)}\n\n' + '\n'.join(f'{r["label"][0]} : {n(r["value"])} {r["unit"]}' for r in E.get('markets') or []) + '\n\n' + \
-        '\n'.join(f'• {h["title"]}\n  {h.get("what") or ""}\n  {h["link"]}' for h in st) + f'\n\n{SITE}#intel/news\n'
+        '\n'.join(f'• {h["title"]}\n  {h.get("what") or ""}\n  {h["link"]}' for h in st) + \
+        ''.join(f'\n\nAu Parlement · {parl_tag(p_)}\n  {p_["what"]}\n  {p_["link"]}' for p_ in parl) + f'\n\n{SITE}#intel/news\n'
     subject = f'{TITLE[wk]} · {frday(today)}' if not wk else f'PowerBrunch · la semaine du {frday(today - timedelta(days=7))}'
     return subject, text, html + ''.join(f'<!--img:{x}-->' for x in dict.fromkeys(imgs))
 

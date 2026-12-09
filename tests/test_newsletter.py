@@ -130,4 +130,34 @@ if draft:
     assert draft.get('status') != 'validated' or nl.dossier_for(date(2027, 1, 4)), 'a validated dossier is left out'
     if draft.get('status') == 'draft':
         assert nl.dossier_for(date(2027, 1, 4)) is None, 'a draft dossier would be sent'
+
+# ── « Au Parlement » (9 Dec. 2026): shown only when the morning brief chose adopted amendments, after the regulation
+#    articles; the chamber, the fate and the number from the news item, the morning task's summary, the amendment's link ──
+_st = lambda t, sec: {'title': t, 'link': 'https://ex.fr/' + t, 'tags': ['fr'], 'section': sec, 'what': 'x', 'sources': ['AFP']}  # noqa: E731
+_ed = {'stories': [_st('Lead', 'markets'), _st('CRE délibération', 'regulation'), _st('Contrat PPA', 'deals')]}
+_parl = [{'link': 'https://www.senat.fr/amendements/2026-2027/155/Amdt_I-2631.html', 'chamber': 'Sénat', 'status': 'Adopté', 'num': 'I-2631',
+          'text': 'PLF 2027', 'what': 'L’exonération d’accise de l’autoconsommation collective est réservée à l’électricité qui ne passe pas par le réseau public.'}]
+_E = {'date': '2026-12-10', 'markets': [], 'profiles': {}}
+_, _txt0, _html0 = mm.journal(date(2026, 12, 10), _E, _ed, False, [])
+assert 'Au Parlement' not in _html0 and 'Au Parlement' not in _txt0, 'no amendment chosen: no block'
+_, _txt, _html = mm.journal(date(2026, 12, 10), dict(_E, parliament=_parl), _ed, False, [])
+assert 'Au Parlement' in _html and 'Sénat · adopté · I-2631' in _html and 'Amdt_I-2631.html' in _html and 'autoconsommation collective' in _html
+assert _html.index('CRE délibération') < _html.index('Au Parlement') < _html.index('Contrat PPA'), 'after the regulation articles'
+assert 'Au Parlement · Sénat · adopté · I-2631' in _txt, 'and in the plain-text part'
+assert 'Au Parlement' in mm.journal(date(2026, 12, 10), dict(_E, parliament=_parl), {'stories': [_st('Lead', 'markets')]}, False, [])[2], 'no regulation article: the block still shows'
+# the brief's list keeps only amendments of the feed, with their fields (scripts/news_letter.py › claude_parliament)
+import json as _json  # noqa: E402
+import tempfile  # noqa: E402
+_root, nl.ROOT = nl.ROOT, tempfile.mkdtemp()
+os.makedirs(os.path.join(nl.ROOT, 'data'))
+_feed = [{'link': _parl[0]['link'], 'title': 'Amendement adopté I-2631 · x', 'source': 'Sénat',
+          'parliament': {'chamber': 'Sénat', 'status': 'Adopté', 'num': 'I-2631', 'text': 'PLF 2027'}}]
+with open(os.path.join(nl.ROOT, 'data', 'newsletter_brief.json'), 'w') as _fh:
+    _json.dump({'asof': '2026-12-10', 'parliament': [{'link': _parl[0]['link'], 'what': 'Résumé.', 'what_en': 'Summary.'},
+                                                     {'link': 'https://www.senat.fr/made-up.html', 'what': 'Inventé.'}]}, _fh)
+_got = nl.claude_parliament('2026-12-10', _feed)
+assert [(p['num'], p['chamber'], p['status'], p['what']) for p in _got] == [('I-2631', 'Sénat', 'Adopté', 'Résumé.')], _got
+assert nl.claude_parliament('2026-12-11', _feed) == [], 'a brief of another day: no block'
+nl.ROOT = _root
+print('ok « Au Parlement » only with the brief\'s amendments, after the regulation articles')
 print('ok newsletter rules')

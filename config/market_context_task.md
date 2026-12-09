@@ -132,7 +132,7 @@ rather than contradict it, and say why in your final message so the owner can fi
 7-day averages, and a three-day rise inside it is not a contradiction once the horizon is written.
 
 ## What to write
-`{"asof": "<today, Paris>", "written": "<ISO time>", "daily": [...], "weekly": [...], "history": [...], "articles": [...], "articles_week": [...], "links": [...], "links_week": [...]}`, each item
+`{"asof": "<today, Paris>", "written": "<ISO time>", "daily": [...], "weekly": [...], "history": [...], "articles": [...], "articles_week": [...], "links": [...], "links_week": [...], "parliament": [...]}` (`parliament` optional: see « Au Parlement » below), each item
 `{"topic", "topic_en", "text", "text_en"}`; `history` keeps the `daily` of the last 10 days (`{"asof", "daily"}`, newest
 first): add yesterday's, drop the oldest.
 
@@ -350,6 +350,31 @@ Also write `articles` (every day) and, on Monday, `articles_week`: the newslette
   site, amount, lenders, court and date, what the parties ask). Take it from the public summary, else from a web search
   on the same news (public pages, press releases, trade press); check that the figure is about the same deal and date.
   When nothing more can be found, choose another article rather than repeat the title.
+
+## « Au Parlement »: the adopted amendments on energy (the owner, 9 Dec. 2026)
+`parliament` (optional, 7 O'Klock only): 0 to 3 amendments adopted by the Senate or the Assemblée nationale that change
+something for the French power or gas business, shown in the mail after the regulation articles as « Sénat · adopté ·
+I-2631 », your summary and a link to the amendment. No `parliament` key, or an empty list, on a day without one worth it:
+then the mail has no block.
+- Where: the items of `data/news.json` with a `parliament` field (outlet « Sénat » or « Assemblée nationale », title
+  « Amendement adopté I-2631 · … »), read by the news job from the official amendment pages
+  (`scripts/fetch_news.py` › `read_parliament`, the followed texts in `config/news_sources.json` › pages › « Parlement »).
+  Choose among those dated since the last edition sent; an item marked `"backlog": true` (found at the first read of a
+  text, adopted earlier) only when nothing newer matters and it was never sent (`data/newsletter_history.json`).
+- Which: an adopted amendment that changes a tax, a support contract, a tariff, a network or market rule, a royalty or a
+  budget line of energy (accise on electricity or gas, IFER, S06/S10/S21 contracts, CSPE, hydro royalty, C3IV, ARENH/VNU,
+  capacity). Not a request for a report, not a drafting amendment, not one the brief already told. One line per change:
+  several identical amendments (same objet, different groups) are one line, the lowest number shown.
+- Each: `{"link" (exactly as in news.json, the amendment's own page), "what", "what_en"}`. `what`: 1 to 2 sentences,
+  what changes, for whom, how much, from when (« Les installations photovoltaïques de plus de 100 kW mises en service
+  avant 2021 ne paient plus la majoration d'IFER votée en 2025, à partir de 2027. »), and that the vote is not final
+  when the text still goes to the other chamber or a CMP (« vote du Sénat, à confirmer en CMP »).
+- Written by you, from the amendment itself: open its link (senat.fr / assemblee-nationale.fr, official pages that allow
+  reading) and read its dispositif and its objet; check each figure and date there. Never from the press alone, never a
+  text asked to the site's AI proxy (the Ask Worker, Workers AI); never invent an amount the amendment does not state
+  (say « montant non chiffré dans l'amendement »).
+- An amendment told in `parliament` is not also in `articles`; a press article about the same vote may be, when it adds
+  what the amendment does not (the government's reaction, the CMP's date).
 
 ## The watch learns every morning (the owner, 27 Nov. 2026)
 Every outlet used on the web for the brief joins the watch the same morning (the owner, 27 Nov. 2026: « si utilisé,

@@ -915,6 +915,30 @@ def claude_articles(day, weekly, items):
     return out
 
 
+def claude_parliament(day, items):
+    """« Au Parlement » (the owner, 9 Dec. 2026): the adopted amendments on energy the morning task chose
+    (data/newsletter_brief.json › parliament: [{link, what, what_en}], 1 to 3), each with its chamber, fate and number
+    from the news item (data/news.json › parliament, scripts/fetch_news.py › read_parliament). Only amendments of the
+    feed: a link it does not have is left out; none, or a brief of another day: no block (an empty list)."""
+    try:
+        nb = json.load(open(os.path.join(ROOT, "data", "newsletter_brief.json")))
+    except (OSError, ValueError):
+        return []
+    if nb.get("asof") != day or not isinstance(nb.get("parliament"), list):
+        return []
+    by = {i.get("link"): i for i in items if i.get("parliament")}
+    out = []
+    for p_ in nb["parliament"]:
+        i = by.get(p_.get("link")) if isinstance(p_, dict) else None
+        if not i or not p_.get("what") or any(o["link"] == i["link"] for o in out):
+            continue
+        pa = i["parliament"]
+        out.append({"link": i["link"], "chamber": pa.get("chamber") or i.get("source"), "status": pa.get("status") or "",
+                    "num": pa.get("num") or "", "text": pa.get("text") or "",
+                    "what": clip(p_["what"], 420), "what_en": clip(p_.get("what_en"), 420) or None})
+    return out[:3]
+
+
 def claude_brief(day, weekly=False):
     """the newsletter brief Claude wrote this morning (data/newsletter_brief.json: {asof, daily, weekly}, each a list of
     {topic, topic_en, text, text_en}), « Prix : … Couverture : … » as one paragraph, when it is of the edition's day"""
@@ -1743,6 +1767,8 @@ def main():
         print(f"{pid}: {len(out)} stories, AI text for {len(by)}")
     edition["brief"] = edition["brief_en"] = None
     edition["brief_links"] = []
+    # « Au Parlement »: 7 O'Klock only, when the morning task chose adopted amendments (scripts/morning_mail.py › journal)
+    edition["parliament"] = [] if weekly else claude_parliament(edition["date"], items)
     # the brief Claude wrote this morning (config/market_context_task.md, data/newsletter_brief.json) when it is today's:
     # short and analytical for 7 O'Klock, complete for PowerBrunch (the owner, 25 Nov. 2026); the models below only when
     # it is missing. The Expert view's context (data/market_digest.json) is not touched.
@@ -1810,7 +1836,7 @@ def main():
     with open(out_path, "w") as f:
         json.dump(edition, f, ensure_ascii=False, indent=1)
     if not weekly:
-        carried = [s_ for p_ in edition["profiles"].values() for s_ in p_.get("stories") or []] + (edition.get("top") or []) + ((edition.get("digest") or {}).get("items") or [])
+        carried = [s_ for p_ in edition["profiles"].values() for s_ in p_.get("stories") or []] + (edition.get("top") or []) + ((edition.get("digest") or {}).get("items") or []) + (edition.get("parliament") or [])
         days = {d: v for d, v in (hist.get("days") or {}).items() if d >= (today - timedelta(days=10)).isoformat()}
         days[today.isoformat()] = {"links": sorted({x.get("link") for x in carried if x.get("link")}), "titles": sorted({x.get("title") for x in carried if x.get("title")}), "brief": edition.get("brief") or ""}
         with open(HIST, "w") as f:

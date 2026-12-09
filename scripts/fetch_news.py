@@ -719,6 +719,239 @@ def read_cre_tenders(content, fetch=None, now=None):
 READERS = {"cre": read_cre, "cre_consultations": read_cre_consultations, "cre_tenders": read_cre_tenders}
 
 
+# ---- French Parliament: the adopted amendments on energy (the owner, 9 Dec. 2026) --------------------------------------
+# The Senate publishes the whole set of amendments of a text on one page (« jeu complet », 46 MB for the PLF 2027:
+# both parts, about 6,000 amendments, each with its fate, authors, article, the commission's and the government's
+# opinions, the « dispositif » and the « objet »), with no ETag nor Last-Modified. The news job runs every hour, so each
+# followed text (config/news_sources.json › pages › « Parlement », « texts ») is read at most once a Paris day, at the
+# first run of the day (05:40, before the morning brief: the evening's votes are in). robots.txt allows /amendements/.
+# The amendments kept (adopted, and about energy) are remembered in data/news_parliament_seen.json with the day the
+# reader first saw them adopted: that is their date, never earlier, and the hourly runs in between give them again from
+# that file. The first read of a text finds its whole backlog (the PLF 2027 first part was voted on 9 Dec. 2026): those
+# are dated at that run too, but marked « backlog »; only the PARL_BACKLOG highest numbers (the last examined) of each
+# text go to the feed, the rest stay in the state file, so a new text never floods the latest news.
+# The Assemblée nationale: see PARLIAMENT_AN below.
+PARLIAMENT_STATE = Path("data/news_parliament_seen.json")
+PARLIAMENT_BACKLOG = 10
+PARLIAMENT_KEEP_DAYS = 120          # an amendment leaves the state file four months after it was seen (the text is law by then)
+# energy, strictly: on the dispositif (its tables of credits left out: they list every programme, « Sûreté nucléaire »
+# included) and the first 1,500 characters of the objet. Words alone that are too broad are not in it: « énergie »
+# (rénovation énergétique, éco-PTZ), « solaire » (« protections solaires » of the summer-comfort works), « centrale »
+# (administrations centrales), « capacité », « IFER » (also telecoms) or « électrique » (vehicles)
+PARL_ENERGY = re.compile(
+    r"électricité|photovolta|(?:énergie|panneaux?|installations?|centrales?|parcs?|production) solaires?|éolien|"
+    r"nucléaire|(?-i:\bEDF\b)|Électricité de France|(?-i:\bCRE\b)|Commission de régulation de l.énergie|gaz naturels?|"
+    r"biométhane|biogaz|(?<!sulfure d.)hydrogène(?! sulfuré)|autoconsommation|(?-i:\bCSPE\b)|charges? de service public de l.énergie|(?-i:\bARENH\b)|"
+    r"(?-i:\bVNU\b)|versement nucléaire universel|réseaux? publics? de (?:transport|distribution)|obligation d.achat|"
+    r"tarifs? d.achat|complément de rémunération|(?-i:\bS ?(?:06|10|21)\b)|stockage d.(?:électricité|énergie)|"
+    r"hydroélectri|redevance hydraulique|concessions? hydrauliques?|mécanisme de capacité|garanties? de capacité|"
+    r"imposition forfaitaire sur les entreprises de réseaux.{0,120}(?:centrale|installation|production)|"
+    r"(?-i:\bIFER\b).{0,120}(?:centrale|installation|production)", re.I | re.S)
+# an energy word in passing: the objet's subject is elsewhere (each one met in the PLF 2027 set: the ONF and the
+# forest communes, nitrous oxide, Île-de-France Mobilités, the chambers of commerce, the overseas investment credits,
+# the zero-rate loans and the mortgage-free loans for housing works, the airports' security tax)
+PARL_NOISE = re.compile(
+    r"office national des forêts|\bONF\b|protoxyde d.azote|île-de-france mobilités|\bIDFM\b|chambres? de commerce|"
+    r"\bCCI\b|investissements? (?:productifs? )?(?:dans les|en) outre-mer|prêt à taux zéro|\bPTZ\b|éco-PTZ|"
+    r"sûreté aéroportuaire|taxe d.aéroport", re.I)
+_PARL_FIELD = {k: re.compile(r"<!-- debut_%s -->(.*?)<!-- fin_%s -->" % (k, k), re.S) for k in
+               ("sort", "avis_commission", "avis_gouvernement", "signataires", "aunomde", "subdivision", "sous_subdivision", "dispositif", "objet")}
+
+
+def _parl_text(s):
+    """the text of an HTML fragment, paragraphs kept apart by a space"""
+    import unicodedata
+    # NFC: some objets are typed with decomposed accents (« hydroélectriques » as e + U+0301), which no regex finds
+    return unicodedata.normalize("NFC", clean(re.sub(r"</p>|<br\s*/?>", " ", s or "")))
+
+
+def senate_amendments(page, base):
+    """the amendments of a Senate « jeu complet » page: [{num, status, authors, article, avis_commission,
+    avis_gouvernement, objet, dispositif, link}] (base: the page's folder, for each amendment's own page)"""
+    s = page.decode("utf-8", "ignore") if isinstance(page, bytes) else page
+    out = []
+    for blk in s.split('<div id="contenu"')[1:]:
+        num = re.search(r"<!-- numero_amdt_sans_rect=(\S+) -->", blk)
+        if not num:
+            continue
+        f = {k: (rx.search(blk).group(1) if rx.search(blk) else "") for k, rx in _PARL_FIELD.items()}
+        disp = re.sub(r"<table\b.*?</table>", " ", f["dispositif"], flags=re.S)     # the credits' tables
+        out.append({"num": num.group(1), "status": _parl_text(f["sort"]), "authors": _parl_text(f["signataires"]),
+                    "on_behalf": _parl_text(f["aunomde"]),
+                    "article": " ".join(x for x in (_parl_text(f["subdivision"]), _parl_text(f["sous_subdivision"])) if x),
+                    "avis_commission": _parl_text(f["avis_commission"]), "avis_gouvernement": _parl_text(f["avis_gouvernement"]),
+                    "objet": _parl_text(f["objet"]), "dispositif": _parl_text(disp),
+                    "link": urljoin(base, "Amdt_" + num.group(1) + ".html")})
+    return out
+
+
+# the names of budget programmes and of the nuclear safety authority, a power bill as a proof of address: a credits
+# amendment takes its money from « l'action 15 « Charges nucléaires de long terme… » » to pay teachers (II-2469), funds the
+# ASNR's lease (II-996); the PLFSS's health cover after a stay abroad asks for « des factures d'un fournisseur d'électricité »
+PARL_NAMES = re.compile(r"(?:programmes?|actions?)\s+(?:n°\s*)?\d+\s*«[^»]{0,160}»|autorité de sûreté (?:du )?nucléaire(?: et de radioprotection)?|"
+                        r"factures? d.(?:un |son )?fournisseur d.électricité|"
+                        r"sûreté nucléaire et (?:de )?radioprotection", re.I)
+
+
+def parl_energy(a):
+    """an amendment about energy: an energy word in its dispositif or at the head of its objet, and not only in passing"""
+    head = a["objet"][:1500]
+    if not PARL_ENERGY.search(PARL_NAMES.sub(" ", a["dispositif"] + " " + head)):
+        return False
+    return not PARL_NOISE.search(a["objet"][:400])
+
+
+def parl_article(article):
+    """« ARTICLE ADDITIONNEL APRÈS ARTICLE 19 » → « après l'article 19 », « ARTICLE 9 » → « article 9 »"""
+    t = article.lower() if article.isupper() else article     # « Article 58 (crédits de la mission) État B » stays as written
+    m = re.match(r"article additionnel (avant|après) (?:l.)?article (.+)", t, re.I)
+    if m:
+        return f"{m.group(1).lower()} l'article {m.group(2)}"
+    return t[:1].lower() + t[1:]
+
+
+_PARL_ADV = r"(?:(?:donc|ainsi|notamment|également|aussi|simplement|en conséquence)\s+)?"
+# « Le présent amendement vise (donc) à supprimer… » → « Supprimer… »; « Cet amendement supprime… » → « Supprime… »
+_PARL_VERB = re.compile(r"(?:(?:le présent|cet|ce|l.)\s*(?:sous-)?amendement\b[^.]{0,90}?\s(?:"
+                        r"(?:vise|tend|vient)\s+" + _PARL_ADV + r"(?:à|a)\s+|(?:a pour (?:objet|objectif|but)|propose|permet|se propose)\s+" + _PARL_ADV + r"(?:de|d’|d')\s*|"
+                        r"(?=(?:prévoit|supprime|crée|instaure|ouvre|étend|précise|rétablit|modifie|complète|porte|abaisse|relève|réduit|augmente|minore|majore|corrige|exclut|ajoute)\b))|"
+                        r"l.objet (?:de cet|du présent|de ce) (?:sous-)?amendement est (?:de|d’|d'))\s*", re.I)
+_ABBREV = re.compile(r"(?:\b[A-Z]|\bart|\bn°|\bp|\bM|\bMM|\bal|\bcf)\.$")
+
+
+def _sentences(t, n):
+    parts = re.split(r"(?<=[.!?…])\s+(?=[A-ZÀÂÉÈÊÎÔÙÇ«])", t.strip())
+    return " ".join(parts[:n]).strip()
+
+
+def parl_subject(a, limit=110):
+    """the amendment's subject in a few words, without AI: what its objet says it does (« Le présent amendement vise à
+    supprimer la majoration de l'IFER… » → « Supprimer la majoration de l'IFER… »), cut at its first clause; else the
+    objet's first sentence; else the article"""
+    obj = a["objet"]
+    m = _PARL_VERB.search(obj)
+    t = obj[m.end():] if m else _sentences(obj, 1)
+    for m in re.finditer(r"[.;:](?=\s)", t):         # the first sentence end that is not « L. 312-17 » nor « art. 5 »
+        if not _ABBREV.search(t[:m.end()]):
+            t = t[:m.start()]
+            break
+    t = t.rstrip(".;: ")
+    if len(t) > limit:
+        cut = min([i for i in (t.find(x, 70) for x in (" afin ", ", ", " en vue ", " dans le cadre ")) if 0 < i <= limit] or [0])
+        t = t[:cut] if cut else clean(t, limit).rstrip("…") + "…"
+    t = t.strip() or parl_article(a["article"])
+    # « Supprimer cette majoration », « Le supprimer »: what « cette », « le » is, from the objet's head
+    if m and len(t) < 50 and re.search(r"^(?:le|la|les|l’|l')\s*\w+$|\b(?:cette|ces|cet|ce)\b", t, re.I):
+        head = re.split(r"(?<=[.;:])\s", obj, 1)[0].rstrip(".;: ")
+        if head and not head.lower().startswith(t.lower()[:20]):
+            t = clean(head, max(40, limit - len(t) - 3)) + " → " + t[:1].lower() + t[1:]
+    return t[:1].upper() + t[1:]
+
+
+def parl_item(a, chamber, label):
+    """an adopted amendment as a news item: its number and subject in the title; the objet's first two sentences, its
+    fate, the commission's and the government's opinions and the article it targets in the extract"""
+    opin = lambda x: x.lower().strip() or "—"  # noqa: E731
+    snippet = " · ".join(x for x in (
+        clean(_sentences(a["objet"], 2), 420), a["status"],
+        "avis commission : " + opin(a["avis_commission"]), "avis gouvernement : " + opin(a["avis_gouvernement"]),
+        parl_article(a["article"]), label) if x)
+    return {"title": clean(f"Amendement {a['status'].lower()} {a['num']} · {parl_subject(a)}", 220), "link": a["link"],
+            "snippet": snippet, "chamber": chamber, "text": label, "num": a["num"], "status": a["status"],
+            "article": parl_article(a["article"]), "authors": a["authors"], "avis_commission": a["avis_commission"],
+            "avis_gouvernement": a["avis_gouvernement"]}
+
+
+def _num_key(num):
+    """I-2631 → (1, 2631): the order of examination within a text, roughly"""
+    m = re.match(r"([A-Z]*)-?(\d+)", num)
+    return ({"I": 1, "II": 2}.get(m.group(1), 0), int(m.group(2))) if m else (0, 0)
+
+
+def read_parliament(src, now=None, fetch=None, state_path=None):
+    """the adopted amendments on energy of the followed texts (config: « texts »: [{chamber, url, label}]); each page
+    read at most once a Paris day, the amendments kept remembered with the day they were first seen adopted"""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.now(timezone.utc)
+    state_path = Path(state_path or PARLIAMENT_STATE)
+    def get(u):
+        if not robots_ok(u):
+            return b""
+        r = requests.get(u, headers=UA, timeout=120)
+        r.raise_for_status()
+        return r.content
+    fetch = fetch or get
+    today = now.astimezone(ZoneInfo("Europe/Paris")).date().isoformat()
+    try:
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {}
+    texts, seen = state.setdefault("texts", {}), state.setdefault("amendments", {})
+    changed = False
+    for t in src.get("texts") or []:
+        url, chamber, label = t["url"], t.get("chamber", "Sénat"), t.get("label", "")
+        st = texts.get(url) or {}
+        if st.get("read") == today:
+            continue
+        first = not st.get("read")
+        try:
+            page = fetch(url)
+        except requests.RequestException as e:
+            st["error"] = str(e)[:120]
+            texts[url] = st
+            changed = True
+            continue
+        amdts = senate_amendments(page, url.rsplit("/", 1)[0] + "/") if page else []
+        kept = [a for a in amdts if a["status"].lower().startswith("adopt") and parl_energy(a)]
+        for a in kept:
+            rec = parl_item(a, chamber, label)
+            old = seen.get(a["link"])
+            rec["seen"] = old["seen"] if old else now.isoformat(timespec="seconds")
+            rec["backlog"] = old.get("backlog", False) if old else first
+            seen[a["link"]] = rec
+        texts[url] = {"read": today, "label": label, "amendments": len(amdts),
+                      "adopted": sum(a["status"].lower().startswith("adopt") for a in amdts), "energy": len(kept)}
+        changed = True
+    # forget what was seen long ago, and texts no longer followed
+    old = (now - timedelta(days=PARLIAMENT_KEEP_DAYS)).isoformat(timespec="seconds")
+    for k in [k for k, v in seen.items() if v.get("seen", "") < old]:
+        del seen[k]
+        changed = True
+    if changed:
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    items, backlog = [], {}
+    for rec in seen.values():
+        if rec.get("backlog"):
+            backlog.setdefault(rec.get("text"), []).append(rec)
+        else:
+            items.append(rec)
+    for recs in backlog.values():
+        items += sorted(recs, key=lambda r: _num_key(r["num"]), reverse=True)[:PARLIAMENT_BACKLOG]
+    out = []
+    for rec in items:
+        extra = {"parliament": {k: rec[k] for k in ("chamber", "text", "num", "status", "article", "authors", "avis_commission", "avis_gouvernement")},
+                 "official": True, "countries_strict": ["FR"]}
+        if rec.get("backlog"):
+            extra["backlog"] = True
+        out.append({"title": rec["title"], "link": rec["link"], "snippet": rec["snippet"], "date": datetime.fromisoformat(rec["seen"]),
+                    "domain": rec["chamber"], "extra": extra})
+    return out
+
+
+# The Assemblée nationale (17th legislature): its open data (data.assemblee-nationale.fr › Travaux parlementaires ›
+# Amendements, Licence Ouverte) is one zip of every amendment of the legislature (Amendements.json.zip, 384 MB on 9 Dec.
+# 2026, rebuilt each night, with an ETag and a Last-Modified; no robots.txt), one JSON file per amendment with its fate
+# (« sort »), authors, article, dispositif and « exposé sommaire ». A conditional read once a night would fit these rules,
+# but not the news job (hourly, 30 minutes at most, 7 GB runner disk): it needs its own nightly job that streams the zip,
+# keeps the followed texts' adopted amendments (by « texteLegislatifRef ») and writes them into the same state file with
+# chamber « Assemblée nationale » (parl_item and the filter above apply as they are). Not needed for the PLF and PLFSS
+# 2027 now: the Assemblée's reading ended before the Senate's, its amendments are in the text the Senate examines; the
+# Assemblée comes back at the CMP and the new reading.
+PARLIAMENT_AN = "https://data.assemblee-nationale.fr/travaux-parlementaires/amendements/tous-les-amendements"
+READERS["parliament"] = read_parliament       # its own pages (« texts »): main() calls it with the source, not a page
+
+
 def gnews(q, lang="fr"):
     """Press search over the last 7 days (Google News RSS: titles and links only, no article text is kept)."""
     loc = {"fr": dict(hl="fr", gl="FR", ceid="FR:fr"), "en": dict(hl="en-GB", gl="GB", ceid="GB:en")}[lang]
@@ -1358,6 +1591,8 @@ def add_items(out, items, src, now, limit, extra=None):
             rec["site"] = it["site"]       # the outlet's web address (press searches), for the sorting of new outlets
         if extra:
             rec.update(extra)
+        if it.get("extra"):
+            rec.update(it["extra"])     # an item's own fields (the Parliament reader: the amendment's number, fate, opinions)
         out.append(rec)
         seen.add(it["link"]); seen.add(it["title"].lower())
         kept += 1
@@ -1940,10 +2175,13 @@ def main():
     out, status = [], []
     for src in cfg.get("feeds", []) + cfg.get("pages", []):
         try:
-            r = requests.get(src["url"], headers=UA, timeout=25)
-            r.raise_for_status()
-            items = READERS[src["reader"]](r.content) if src.get("reader") else read_feed(src["url"], r)
-            n = add_items(out, items, src, now, PER_SOURCE)
+            if src.get("reader") == "parliament":     # several pages, each read at most once a day (read_parliament)
+                items = read_parliament(src, now)
+            else:
+                r = requests.get(src["url"], headers=UA, timeout=25)
+                r.raise_for_status()
+                items = READERS[src["reader"]](r.content) if src.get("reader") else read_feed(src["url"], r)
+            n = add_items(out, items, src, now, src.get("limit", PER_SOURCE))
             status.append({"name": src["name"], "kind": "page" if src.get("reader") else "feed", "url": src["url"], "ok": True, "n": n, "added": bool(src.get("added"))})
         except Exception as e:
             status.append({"name": src["name"], "kind": "page" if src.get("reader") else "feed", "url": src["url"], "ok": False, "error": str(e)[:120], "added": bool(src.get("added"))})

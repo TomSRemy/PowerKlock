@@ -149,7 +149,120 @@ f.add_items(_out, [_it("Eviter un Tchernobyl solaire", "https://www.pv-magazine.
 check(len(_out) == 1 and _out[0]["source"] == "pv magazine France" and _out[0]["other_sources"][0]["source"] == "Watts Else",
       'the original outlet replaces an aggregator copy of the same title')
 
+
+# French Parliament: the Senate's « jeu complet » of a text (9 Dec. 2026), three amendments in its own markup: one
+# adopted on energy, one adopted on something else (zero-rate loans, whose objet says « protections solaires »), one
+# rejected on energy
+def amdt(num, sort, cg, subdiv, dispositif, objet):
+    return (f'''<div id="contenu" class="contenu" ><table><tr><td><p><strong>N° {num}</strong></p><p>20 novembre 2026</p></td></tr></table>
+<table><tr><td><strong>C</strong></td><td><!-- debut_avis_commission -->
+ {cg[0]}
+ <!-- fin_avis_commission --></td></tr><tr><td><strong>G</strong></td><td><!-- debut_avis_gouvernement -->
+ {cg[1]} <!-- fin_avis_gouvernement --></td></tr><tr><td><!-- debut_sort -->
+ {sort}
+ <!-- fin_sort --></td></tr></table>
+<p align="center"><!-- debut_signataires -->MM. SAUTAREL, BELIN et Jean-Baptiste BLANC<!-- fin_signataires --></p>
+<p align="center"><!-- debut_aunomde --><!-- fin_aunomde --></p>
+<p align="center"><strong><u><!-- debut_subdivision -->{subdiv}<!-- fin_subdivision --></u></strong></p>
+<!-- debut_dispositif --><div><p>{dispositif}</p></div><!-- fin_dispositif -->
+<p align="center"><u><strong>Objet</strong></u></p>
+<!-- debut_objet --><div><p>{objet}</p></div><!-- fin_objet --></div>
+<!-- numero_amdt={num} -->
+<!-- numero_amdt_sans_rect={num.split()[0]} -->
+''')
+
+
+JEU = ('<html><body>'
+       + amdt('I-2631 rect.', 'Adopté', ('Favorable', 'Favorable'), 'ARTICLE ADDITIONNEL APRÈS ARTICLE 19',
+              'Après l’article 19 Insérer un article additionnel ainsi rédigé : L’article L. 312-17 est complété par les mots : '
+              '« et l’électricité correspondante n’a pas transité par un réseau public de distribution d’électricité ».',
+              'La loi de finances pour 2025 a instauré une exonération totale d&#8217;accise pour les consommations d’électricité '
+              'réalisées dans le cadre d’une opération d’autoconsommation collective. Une telle opération correspond à la fourniture '
+              'd’électricité entre un producteur et un consommateur. Ainsi, cet amendement vise à encadrer l’exonération totale '
+              'd’accise accordée aux opérations d’autoconsommation collective, afin de la réserver à l’électricité qui ne transite pas par le réseau.')
+       + amdt('I-2031', 'Adopté', ('Favorable', 'Sagesse'), 'ARTICLE ADDITIONNEL APRÈS ARTICLE 7',
+              'Le 1 du I de l’article 244 quater U du code général des impôts est complété par les mots : « ou de protections solaires ».',
+              'Le présent amendement vise à permettre le financement, par l’éco-prêt à taux zéro, des travaux d’amélioration du '
+              'confort d’été des logements, en particulier les protections solaires.')
+       + amdt('I-1516', 'Rejeté', ('Défavorable', 'Défavorable'), 'ARTICLE 9',
+              'Supprimer la majoration de l’imposition forfaitaire sur les entreprises de réseaux des installations photovoltaïques.',
+              'Cet amendement vise à supprimer la majoration de l’IFER pour les installations photovoltaïques mises en service avant 2021.')
+       + '</body></html>')
+BASE = 'https://www.senat.fr/amendements/2026-2027/155/'
+am = f.senate_amendments(JEU.encode(), BASE)
+check([a['num'] for a in am] == ['I-2631', 'I-2031', 'I-1516'], f'Senate amendments: every amendment of the page, numbered without « rect. »: {[a["num"] for a in am]}')
+if len(am) == 3:
+    a = am[0]
+    check(a['status'] == 'Adopté' and a['avis_commission'] == 'Favorable' and a['avis_gouvernement'] == 'Favorable', f'fate and opinions: {a}')
+    check(a['link'] == BASE + 'Amdt_I-2631.html', f'the amendment\'s own page: {a["link"]}')
+    check(a['article'] == 'ARTICLE ADDITIONNEL APRÈS ARTICLE 19' and f.parl_article(a['article']) == "après l'article 19", 'the article it targets')
+    check('SAUTAREL' in a['authors'] and 'réseau public de distribution' in a['dispositif'], 'authors and dispositif')
+    check([x['num'] for x in am if x['status'].startswith('Adopt') and f.parl_energy(x)] == ['I-2631'],
+          'only the adopted amendments on energy are kept (not the zero-rate loan for « protections solaires », not a rejected one)')
+    check(f.parl_energy(am[2]), 'the rejected IFER amendment is about energy (left out for its fate only)')
+    it = f.parl_item(a, 'Sénat', 'PLF 2027')
+    check(it['title'] == 'Amendement adopté I-2631 · Encadrer l’exonération totale d’accise accordée aux opérations d’autoconsommation collective',
+          f'title: the number and what the objet says the amendment does, without AI: {it["title"]}')
+    check(it['snippet'].startswith('La loi de finances pour 2025 a instauré une exonération totale d’accise')
+          and 'Une telle opération correspond' in it['snippet'] and 'Ainsi, cet amendement' not in it['snippet'],
+          f'extract: the objet\'s first two sentences, verbatim: {it["snippet"]}')
+    check(it['snippet'].endswith("· Adopté · avis commission : favorable · avis gouvernement : favorable · après l'article 19 · PLF 2027"),
+          f'extract: fate, opinions, article and text: {it["snippet"]}')
+check(f.parl_subject({'objet': 'Le présent amendement vise donc à supprimer la majoration de l’IFER. Elle pèse.', 'article': ''})
+      == 'Supprimer la majoration de l’IFER', 'subject: « vise donc à » taken off')
+check(f.parl_subject({'objet': 'En application de l’article L. 542-12-2 du code de l’environnement, un fonds est créé. Suite.', 'article': ''}).startswith(
+      'En application de l’article L. 542-12-2 du code'), 'subject: « L. 542-12-2 » is not the end of a sentence')
+
+# the reader: each page read at most once a Paris day; dated the day first seen adopted; a text's first read is backlog
+import json as _json  # noqa: E402
+import tempfile  # noqa: E402
+_dir = tempfile.mkdtemp()
+_state = os.path.join(_dir, 'seen.json')
+_reads = []
+_pages = {'jeu': JEU}
+
+
+def _fetch(u):
+    _reads.append(u)
+    return _pages['jeu'].encode()
+
+
+_src = {'name': 'Parlement', 'cls': 'official', 'reader': 'parliament', 'tags': ['fr', 'regulation', 'official', 'parliament'],
+        'texts': [{'chamber': 'Sénat', 'label': 'PLF 2027', 'url': BASE + 'jeu_complet.html'}]}
+d1 = datetime(2026, 12, 9, 4, 40, tzinfo=timezone.utc)          # 05:40 Paris: the day's first run
+r1 = f.read_parliament(_src, d1, _fetch, _state)
+check(len(_reads) == 1 and [i['link'] for i in r1] == [BASE + 'Amdt_I-2631.html'], f'first run: the page is read, the adopted energy amendment found: {r1}')
+check(r1 and r1[0]['date'] == d1 and r1[0]['extra'].get('backlog') is True, 'a text\'s first read: dated at that run, marked backlog')
+r2 = f.read_parliament(_src, datetime(2026, 12, 9, 15, 40, tzinfo=timezone.utc), _fetch, _state)
+check(len(_reads) == 1 and [i['date'] for i in r2] == [d1], 'later the same day: the page is not read again, the item keeps its date')
+# the next day the Senate has adopted the IFER amendment too: dated that day, not backlog
+_pages['jeu'] = JEU.replace('<!-- debut_sort -->\n Rejeté', '<!-- debut_sort -->\n Adopté')
+d3 = datetime(2026, 12, 10, 4, 40, tzinfo=timezone.utc)
+r3 = {i['link'].rsplit('_', 1)[-1]: i for i in f.read_parliament(_src, d3, _fetch, _state)}
+check(len(_reads) == 2, 'the next day: read again, once')
+check(r3.get('I-1516.html') and r3['I-1516.html']['date'] == d3 and not r3['I-1516.html']['extra'].get('backlog'),
+      'an amendment adopted after the first read: dated the day it was first seen adopted, not backlog')
+check(r3.get('I-2631.html') and r3['I-2631.html']['date'] == d1, 'an amendment seen before keeps its first day, never moved')
+_out = []
+f.add_items(_out, list(r3.values()), _src, d3, 80)
+_rec = next((r for r in _out if r['link'].endswith('I-1516.html')), {})
+check(_rec.get('source') == 'Sénat' and _rec.get('cls') == 'official' and _rec.get('countries_strict') == ['FR']
+      and {'official', 'parliament', 'regulation'} <= set(_rec.get('tags') or []) and _rec.get('parliament', {}).get('num') == 'I-1516',
+      f'a news item: outlet « Sénat », official, France, the amendment\'s fields: {_rec}')
+check(_json.loads(open(_state, encoding='utf-8').read())['texts'][BASE + 'jeu_complet.html']['read'] == '2026-12-10', 'the state file keeps the day of the read')
+# a big backlog: only the highest numbers reach the feed
+_many = {f'{BASE}Amdt_I-{n}.html': {'title': f'Amendement adopté I-{n} · x', 'link': f'{BASE}Amdt_I-{n}.html', 'snippet': '', 'chamber': 'Sénat',
+                                     'text': 'PLF 2027', 'num': f'I-{n}', 'status': 'Adopté', 'article': '', 'authors': '', 'avis_commission': '',
+                                     'avis_gouvernement': '', 'seen': d1.isoformat(), 'backlog': True} for n in range(1, 31)}
+open(_state, 'w', encoding='utf-8').write(_json.dumps({'texts': {BASE + 'jeu_complet.html': {'read': '2026-12-10'}}, 'amendments': _many}))
+r4 = f.read_parliament(_src, d3, _fetch, _state)
+check(sorted(int(i['link'].rsplit('-', 1)[-1][:-5]) for i in r4) == list(range(21, 31)), 'a backlog: only its ten highest numbers go to the feed')
+src = [p for p in f.load_config()['pages'] if p.get('reader') == 'parliament']
+check(len(src) == 1 and src[0].get('cls') == 'official' and {'fr', 'regulation', 'official', 'parliament'} <= set(src[0]['tags'])
+      and all(t.get('url', '').endswith('jeu_complet.html') and t.get('chamber') and t.get('label') for t in src[0].get('texts') or [None]),
+      'the Parliament source: official, its followed texts with chamber, label and the Senate\'s full amendment page')
+
 if errors:
     print('\n'.join('✗ ' + e for e in errors))
     sys.exit(1)
-print('✓ news sources: CRE tenders, CRE dates, TED and Journal officiel filters')
+print('✓ news sources: CRE tenders, CRE dates, TED and Journal officiel filters, adopted amendments on energy')
