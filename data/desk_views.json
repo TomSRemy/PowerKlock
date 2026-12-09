@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T16:31:47+00:00",
+ "updated": "2026-12-09T06:32:16+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
   {
@@ -104,6 +104,44 @@
    "lean": {
     "oil": "up",
     "gas": "up"
+   }
+  },
+  {
+   "desk": "TotalEnergies",
+   "date": "2026-12-01",
+   "link": "https://www.totalenergies.fr/fileadmin/Digital/Entreprises/Flash_info_hebdo/261201-flash-info-hebdo.pdf",
+   "title": "Point Marché Hebdo du 1 déc. 2026",
+   "headlines": [
+    {
+     "section": "Contexte",
+     "headline": "Les prix ont augmenté dans un contexte de baisse des températures, entraînant une hausse de la demande."
+    },
+    {
+     "section": "Pétrole",
+     "headline": "Le cours du pétrole Brent a progressé d’environ 7% sur la semaine glissante, passant de 89,37 $/b le 23 novembre à 95,66 $/b le 30 novembre, soutenue par les tensions La recrudescence des attaques contre des pétroliers p"
+    },
+    {
+     "section": "Carbone",
+     "headline": "Dans l’ensemble, le contrat de référence décembre 2026 a progressé de 4,1 % par rapport à la semaine Le secteur de l’énergie semble pour l’instant largement dissocié du marché du carbone."
+    },
+    {
+     "section": "Gaz",
+     "headline": "Le TTF Day-Ahead est passé de 85,63 €/MWh le 23 novembre à 85,85 €/MWh le 30 novembre, soit une légère hausse d’environ 0,26 % sur la semaine glissante."
+    },
+    {
+     "section": "Électricité",
+     "headline": "Le marché spot a connu une forte progression en milieu de semaine, avec un pic à près de 300 €/MWh vendredi 27 novembre, avant de se replier nettement durant le week-end."
+    },
+    {
+     "section": "Point focus",
+     "headline": "Le gestionnaire de réseau de transport français RTE a confirmé mercredi avoir relevé son estimation centrale de la consommation d'électricité du pays en 2050 à 810 TWh, soit une hausse de 26 % par rapport à sa projection"
+    }
+   ],
+   "lean": {
+    "oil": "up",
+    "co2": "up",
+    "gas": "up",
+    "power": "up"
    }
   }
  ]
