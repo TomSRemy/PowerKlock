@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-09T16:41:01+00:00",
+ "updated": "2026-12-09T17:26:55+00:00",
  "outlets": [
   {
-   "outlet": "وكالة سوا الإخبارية",
-   "site": "palsawa.com",
+   "outlet": "Mediaterranee",
+   "site": "mediaterranee.com",
    "n": 2,
    "first_seen": "2026-12-09"
   },
@@ -20,26 +20,14 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Bénin Web TV",
-   "site": "beninwebtv.bj",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "CFE Énergies",
    "site": "cfe-energies.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Juriguide",
-   "site": "juriguide.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Kingofgeek",
-   "site": "kingofgeek.com",
+   "outlet": "Dataconomy",
+   "site": "fr.dataconomy.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -50,14 +38,14 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Le Quotidien de La Réunion",
-   "site": "lequotidien.re",
+   "outlet": "Lequotidien",
+   "site": "lequotidien.lu",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Lequotidien",
-   "site": "lequotidien.lu",
+   "outlet": "lexpress.mu",
+   "site": "lexpress.mu",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -80,8 +68,8 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Mediaterranee",
-   "site": "mediaterranee.com",
+   "outlet": "Mehr News Agency",
+   "site": "en.mehrnews.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -110,18 +98,6 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "Афинские Новости",
    "site": "fr.rua.gr",
    "n": 1,
@@ -130,6 +106,12 @@
   {
    "outlet": "الإذاعة الجزائرية |",
    "site": "news.radioalgerie.dz",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "وكالة سوا الإخبارية",
+   "site": "palsawa.com",
    "n": 1,
    "first_seen": "2026-12-09"
   }
