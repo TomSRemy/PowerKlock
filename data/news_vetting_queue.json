@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T17:40:59+00:00",
+ "updated": "2026-12-09T18:40:59+00:00",
  "outlets": [
   {
    "outlet": "Mediaterranee",
@@ -14,20 +14,8 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Arabian Business",
-   "site": "arabianbusiness.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "Boursenews.ma",
    "site": "boursenews.ma",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Bénin Web TV",
-   "site": "beninwebtv.bj",
    "n": 1,
    "first_seen": "2026-12-09"
   },
