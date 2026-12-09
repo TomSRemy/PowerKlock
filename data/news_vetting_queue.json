@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T07:40:59+00:00",
+ "updated": "2026-12-09T08:40:57+00:00",
  "outlets": [
   {
    "outlet": "8AM Media",
@@ -8,20 +8,8 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "AAstocks",
-   "site": "aastocks.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "Bénin Web TV",
    "site": "beninwebtv.bj",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "femina.fr",
-   "site": "femina.fr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -38,6 +26,12 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Le Quotidien de La Réunion",
    "site": "lequotidien.re",
    "n": 1,
@@ -50,6 +44,12 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "PR Newswire",
+   "site": "prnewswire.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Sud Radio",
    "site": "sudradio.fr",
    "n": 1,
@@ -58,6 +58,12 @@
   {
    "outlet": "الإذاعة الجزائرية |",
    "site": "news.radioalgerie.dz",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "富途牛牛",
+   "site": "news.futunn.com",
    "n": 1,
    "first_seen": "2026-12-09"
   }
