@@ -1,69 +1,15 @@
 {
- "updated": "2026-12-09T04:41:00+00:00",
+ "updated": "2026-12-09T05:41:02+00:00",
  "outlets": [
   {
-   "outlet": "Afrique sur 7",
-   "site": "afrique-sur7.fr",
+   "outlet": "AAstocks",
+   "site": "aastocks.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Apple",
-   "site": "apple.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Báo Cần Thơ",
-   "site": "baocantho.com.vn",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Construction Briefing",
-   "site": "constructionbriefing.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Crypto Briefing",
-   "site": "cryptobriefing.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Egypt Oil & Gas",
-   "site": "egyptoil-gas.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "El Watan",
-   "site": "elwatan.dz",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "GB News",
-   "site": "gbnews.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "HotAir",
-   "site": "hotair.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Installer Online",
-   "site": "installeronline.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "irish-presidency.consilium.europa.eu",
-   "site": "irish-presidency.consilium.europa.eu",
+   "outlet": "femina.fr",
+   "site": "femina.fr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -74,110 +20,8 @@
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "L'Avenir",
-   "site": "lavenir.net",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "La Lettre M",
-   "site": "lalettrem.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Melles750",
-   "site": "melles750.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Mer et Marine",
-   "site": "meretmarine.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Meteora Web",
-   "site": "meteoraweb.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Military.com",
-   "site": "military.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Pasquale Pillitteri",
-   "site": "pasqualepillitteri.it",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Ports et corridors",
-   "site": "portsetcorridors.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Réseau Sortir du nucléaire",
-   "site": "sortirdunucleaire.org",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "TF1 Info",
-   "site": "tf1info.fr",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "The Taos News",
-   "site": "taosnews.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "The Times of India",
-   "site": "timesofindia.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "VOI.ID",
-   "site": "voi.id",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Windtech International",
-   "site": "windtech-international.com",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "Windward",
-   "site": "windward.ai",
-   "n": 1,
-   "first_seen": "2026-12-08"
-  },
-  {
-   "outlet": "www.tmgm.com",
-   "site": "tmgm.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "yespress.io",
-   "site": "yespress.io",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "شبكة تواصل الإخبارية",
-   "site": "twaslnews1.twaslnews.com",
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
    "n": 1,
    "first_seen": "2026-12-09"
   }
