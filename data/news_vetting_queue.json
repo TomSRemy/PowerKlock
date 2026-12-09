@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:09:29+00:00",
+ "updated": "2026-12-09T12:41:03+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
@@ -20,8 +20,20 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "CFE Énergies",
+   "site": "cfe-energies.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "femina.fr",
    "site": "femina.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Gomet",
+   "site": "gomet.net",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -34,6 +46,24 @@
   {
    "outlet": "Invezz",
    "site": "invezz.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Juriguide",
+   "site": "juriguide.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Kingofgeek",
+   "site": "kingofgeek.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -74,8 +104,20 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "www.engine.online",
    "site": "engine.online",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Афинские Новости",
+   "site": "fr.rua.gr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
