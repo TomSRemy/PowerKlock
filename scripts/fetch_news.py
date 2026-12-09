@@ -1301,6 +1301,10 @@ def _prev_date(link):
     return datetime.fromisoformat(d) if d else None
 
 
+# feeds that republish other outlets' articles under the same title: the original wins a tie (add_items)
+AGGREGATORS = {"wattselse"}
+
+
 def add_items(out, items, src, now, limit, extra=None):
     kept = 0
     seen = {i["link"] for i in out} | {i["title"].lower() for i in out}
@@ -1308,7 +1312,21 @@ def add_items(out, items, src, now, limit, extra=None):
                      key=lambda i: i["date"], reverse=True):
         if kept >= limit:
             break
-        if it["link"] in seen or it["title"].lower() in seen:
+        if it["link"] in seen:
+            continue
+        if it["title"].lower() in seen:
+            # the same title already kept from an aggregator that republishes other outlets' articles under their own
+            # title (Watts Else): the original outlet takes its place, the aggregator stays among the other sources
+            # (the owner, 9 Dec. 2026: pv magazine France's « Eviter un Tchernobyl solaire » was only in the feed as
+            # Watts Else's copy, read first)
+            old = None if src.get("cls") in AGGREGATORS else next(
+                (r for r in out if r["title"].lower() == it["title"].lower() and r.get("cls") in AGGREGATORS), None)
+            if old:
+                old.setdefault("other_sources", []).append({"source": old["source"], "link": old["link"], "title": old["title"], "date": old["date"]})
+                old.update(source=it.get("domain") or src["name"], link=it["link"], cls=src.get("cls", "search"))
+                if it.get("site"):
+                    old["site"] = it["site"]
+                seen.add(it["link"])
             continue
         if src.get("exclude") and re.search(src["exclude"], it["title"], re.I):
             continue                    # a site's layout pages that its feed lists as articles (config: « exclude »)

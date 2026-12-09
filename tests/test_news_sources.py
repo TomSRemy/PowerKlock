@@ -139,6 +139,16 @@ src = [p for p in f.load_config()['pages'] if p.get('reader') == 'cre_tenders']
 check(len(src) == 1 and {'regulation', 'official'} <= set(src[0]['tags']), 'the CRE tenders page is read with its own reader, as official regulation')
 check(all(p.get('reader') in f.READERS for p in f.load_config()['pages'] if p.get('reader')), 'every page reader in the config exists')
 
+# an aggregator's copy (Watts Else) gives way to the original outlet with the same title (9 Dec. 2026)
+from datetime import datetime as _dt, timezone as _tz
+_now = _dt.now(_tz.utc)
+_out = []
+_it = lambda t, l, dom=None: {"title": t, "link": l, "date": _now, "snippet": "", "domain": dom}  # noqa: E731
+f.add_items(_out, [_it("Eviter un Tchernobyl solaire", "https://wattselse.com/a")], {"name": "Watts Else", "cls": "wattselse", "tags": ["fr"]}, _now, 10)
+f.add_items(_out, [_it("Eviter un Tchernobyl solaire", "https://www.pv-magazine.fr/a", "pv magazine France")], {"name": "s", "cls": "search", "tags": []}, _now, 10)
+check(len(_out) == 1 and _out[0]["source"] == "pv magazine France" and _out[0]["other_sources"][0]["source"] == "Watts Else",
+      'the original outlet replaces an aggregator copy of the same title')
+
 if errors:
     print('\n'.join('✗ ' + e for e in errors))
     sys.exit(1)
