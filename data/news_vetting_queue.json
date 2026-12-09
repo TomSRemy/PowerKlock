@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T12:41:03+00:00",
+ "updated": "2026-12-09T13:41:06+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
@@ -40,12 +40,6 @@
   {
    "outlet": "investingLive",
    "site": "investinglive.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Invezz",
-   "site": "invezz.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -100,6 +94,12 @@
   {
    "outlet": "Ré à la Hune",
    "site": "realahune.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Shanghai Metals Market",
+   "site": "news.metal.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
