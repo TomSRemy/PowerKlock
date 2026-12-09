@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T18:40:59+00:00",
+ "updated": "2026-12-09T19:41:00+00:00",
  "outlets": [
   {
    "outlet": "Mediaterranee",
@@ -92,6 +92,18 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "NewsCord",
+   "site": "newscord.org",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "parlons-politique.fr",
+   "site": "parlons-politique.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Planet.fr",
    "site": "planet.fr",
    "n": 1,
@@ -118,6 +130,12 @@
   {
    "outlet": "Sud Radio",
    "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "УкрАгроКонсалт",
+   "site": "ukragroconsult.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
