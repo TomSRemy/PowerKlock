@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-09T10:40:59+00:00",
+ "updated": "2026-12-09T11:41:08+00:00",
  "outlets": [
   {
    "outlet": "وكالة سوا الإخبارية",
    "site": "palsawa.com",
    "n": 2,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "bloomingbit",
+   "site": "en.bloomingbit.io",
+   "n": 1,
    "first_seen": "2026-12-09"
   },
   {
@@ -44,6 +50,12 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Kingofgeek",
+   "site": "kingofgeek.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Le Quotidien de La Réunion",
    "site": "lequotidien.re",
    "n": 1,
@@ -56,26 +68,32 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Maghreb Émergent",
+   "site": "maghrebemergent.news",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Materia Rinnovabile | Renewable Matter",
    "site": "renewablematter.eu",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "Mehr News Agency",
-   "site": "en.mehrnews.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
-   "outlet": "Nasdaq",
-   "site": "nasdaq.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "PR Newswire",
    "site": "prnewswire.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "PrimeXBT",
+   "site": "primexbt.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Ré à la Hune",
+   "site": "realahune.fr",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -88,6 +106,12 @@
   {
    "outlet": "www.engine.online",
    "site": "engine.online",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Zambia Monitor",
+   "site": "zambiamonitor.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
