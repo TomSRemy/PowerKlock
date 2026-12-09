@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "updated": "2026-12-08T23:06:19+00:00",
+ "updated": "2026-12-09T06:01:06+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -163,17 +163,6 @@
    ]
   },
   {
-   "title": "Projet Feuillane-Jonquières : l’enquête publique se poursuit jusqu’au 23 décembre",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUVdxb2lSeEFwbTBaaUpjTjVZWVd4Rl9ra0M5dS1uRzd6Zm1TNmtCVUluNjVpVkdFX2Y2azJlUEVYVlZnWWZJMnNIMmt5ZV82U2hKTUNnVjdwMVJSc2tyYVBzTV9kOHAyMG9GS3plZkNhcV9FTURvUEtiV0kzR2k5Zk5XTmhXczZydFN5UXdnMW9uUnExbElYeXVkUQ?oc=5",
-   "source": "RTE France",
-   "date": "2026-12-08T12:00:00+00:00",
-   "tags": [
-    "fr",
-    "power",
-    "watch"
-   ]
-  },
-  {
    "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
    "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
    "source": "L'Écho du solaire",
@@ -198,6 +187,16 @@
     "renewables",
     "report",
     "major"
+   ]
+  },
+  {
+   "title": "EEX/ECC Press Release - EEX and ECC extend trading and clearing hours for natural gas derivatives",
+   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15775&cHash=b0e3dae63f4f84b5c082ed744ac86a20",
+   "source": "EEX",
+   "date": "2026-12-07T12:00:00+00:00",
+   "tags": [
+    "markets",
+    "gas"
    ]
   }
  ],
@@ -241,6 +240,14 @@
    "deadline": "2026-12-29",
    "opened": "2026-12-08",
    "theme": "cee"
+  },
+  {
+   "title": "Projet d’arrêté portant évolutions des fiches d’opérations standardisées relatives à l’isolation du dispositif des certificats d’économie d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-evolutions-des-fiches-d-a3518.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-30",
+   "opened": "2026-12-09",
+   "theme": "cee"
   }
  ],
  "agenda": [],
@@ -280,16 +287,15 @@
  },
  "top": [
   {
-   "title": "RTE juge nécessaire de quasi tripler l'éolien et le solaire d'ici 2050",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV3RaVm9sRDc4VC05d1M2OTBvQlJ6bERMUE4tVnpiVDAzWEpfd2g0Q2lYV0h3eUVBc3Y4QnhFTGNvOEhLSkNVWk1wVllHVmJ4LUNlUTBQTEhaUHBITWFrWlB3ekVobGVBdDhfTE9HT0Uzai1maTZ1aHdRZmI5c0lBcWltX1V6V2dERkJyNVhrbDNST2NnZGc?oc=5",
-   "source": "energynews.pro",
-   "date": "2026-12-08T14:02:09+00:00",
+   "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+   "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
+   "source": "Watts Else",
+   "date": "2026-12-08T08:55:37+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "regulation",
-    "watch",
     "power",
+    "regulation",
     "renewables"
    ]
   },
@@ -297,13 +303,26 @@
    "title": "France’s Macron announces major nuclear energy expansion",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNaWtCRjA0OHhCampuTUpTX2JpMi1qX2NyWFdLZWN4STFNTlJjdThQV2ZsTkp4UmF2XzQzRUM1bkhKWjBieWE2V1BjdC1pRmM1VXRUbXVqeE1DdThzd1JHYnIzSklpclNQYkZEZ1h6VTJRQVkwVDFwM2FhZE4wcmNYOHAtdGY5M05qVHRieTlsYzVSejVIUGFPZ0c1WDjSAaIBQVVfeXFMUHhHWG1DdjhycWRibkhRdC1tTldEWmVjeFVEdURIeVV0RFRpa1dpdnI3eU43LTRrQXMyVjYtQmNoTVNHcEJYeXpWb2dkMWs4ZVJ6SVJvdVgyLXlxMTlkT20wQk45NnFsQ1NYR3RJWWF6X0ZMNkV6YUJhQ0pfUkYxNEVPR0t2RDB2ZnlKdUI1QWlZUlFCOUdxWExjbXp1QV9OblRR?oc=5",
    "source": "Al Jazeera",
-   "date": "2026-12-08T16:17:51+00:00",
+   "date": "2026-12-09T04:36:56+00:00",
    "n": 1,
    "tags": [
     "markets",
     "geopolitics",
     "watch",
     "power"
+   ]
+  },
+  {
+   "title": "RTE et Airtelis, la CRE approuve deux contrats pour les interventions héliportées",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNEVZUm9LTE10VmZPRzVQVXN2a0VrRE41TDJiUkYyWkZsVnlPZVo0aWVkdldoOElBc19wMFJhOEp5OHZ2VFN3UG1Vd045SlRXYS1lRm9UQnlsbjNfZGNIcWtYYVZmRDc5U20xT2lCQVQwNVBoV3p2Q3FxZC0zalNmZWtETEhRYUg4OE1TSDAxMmdUbnRNOFE?oc=5",
+   "source": "L'Energeek",
+   "date": "2026-12-08T09:45:18+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "watch",
+    "regulation"
    ]
   },
   {
@@ -335,28 +354,16 @@
    ]
   },
   {
-   "title": "REPORTAGE. \"C'est inédit d'être en mesure de fabriquer autant de composants pour le nouveau nucléaire\" : comment la France relève le défi de fabriquer des EPR2 à la chaîne",
-   "link": "https://wattselse.com/veille/article/4834/reportage-cest-inedit-detre-en-mesure-de-fabriquer-autant-de-composants-pour-le",
-   "source": "Watts Else",
-   "date": "2026-12-08T05:40:54+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "power",
-    "regulation"
-   ]
-  },
-  {
-   "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
-   "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
+   "title": "Production et stockage : la CRE soutient le raccordement des sites hybrides de moins de 25 MW",
+   "link": "https://lenergeek.com/2026/12/08/cre-raccordement-hybride-production-stockage-25-mw-decembre-2026/",
    "source": "L'EnerGeek",
-   "date": "2026-12-08T14:12:07+00:00",
+   "date": "2026-12-08T22:43:57+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
-    "geopolitics",
-    "gas"
+    "build",
+    "regulation"
    ]
   }
  ],
@@ -382,133 +389,125 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE approuve des contrats pour RTE",
-   "headline_en": "CRE approves contracts for RTE",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "opteresligneselectriques",
-     "title": "RTE et Airtelis, la CRE approuve deux contrats pour les interventions héliportées",
-     "link": "https://lenergeek.com/2026/12/08/rte-airtelis-cre-contrats-helicopteres-lignes-electriques/",
+     "id": "lllnnlftfdka3pqnvezdwoc5",
+     "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
-      "regulation"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'EnerGeek"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le régulateur a validé les accords qui permettent à la filiale de RTE et à ses partenaires de concourir pour des chantiers et des inspections après avarie. RTE devra justifier chaque attribution au groupement. L’article RTE et Airtelis, la…",
-     "what_en": null,
+     "what": "C'est le deuxième méthanier touché ce mois-ci en traversant le détroit, et le Qatar accuse l'Iran d'avoir visé ce navire de sa compagnie Nakilat.",
+     "what_en": "It is the second LNG carrier hit this month crossing the strait, and Qatar accuses Iran of targeting this vessel of its Nakilat fleet.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rpreparerlafindescontrat",
-     "title": "POwR Group et Symphonics lancent une plateforme pour préparer la fin des contrats d’obligation d’achat",
-     "link": "https://wattselse.com/veille/article/4839/powr-group-et-symphonics-lancent-une-plateforme-pour-preparer-la-fin-des-contrat",
+     "id": "retenus6819474823448html",
+     "title": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+     "link": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "regulation",
+      "support",
+      "markets",
+      "gas"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Le Monde · Énergies",
+      "Les Echos",
+      "La Tribune",
+      "Watts Else",
+      "Gaz d'aujourd'hui",
+      "100 transitions"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les réacteurs seront construits à Chinon, Nogent-sur-Seine, au Blayais et à Creys-Mépieu.",
+     "what_en": "The reactors will be built at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Mépieu.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "unpremierfeuverteuropeen",
+     "title": "Face à la crise énergétique, Emmanuel Macron obtient un premier feu vert européen pour relancer le nucléaire",
+     "link": "https://wattselse.com/veille/article/4849/face-a-la-crise-energetique-emmanuel-macron-obtient-un-premier-feu-vert-europeen",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "support",
-      "renewables"
+      "build"
      ],
+     "section": "regulation",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gisement de contrats arrivant à échéance devient un marché de services et d’optimisation pour les installateurs et agrégateurs, tandis qu’une modification réglementaire pourrait accélérer la bascule de nombreux producteurs vers…",
-     "what_en": null,
+     "what": "Tant que Bruxelles n'a pas statué sur les aides à EDF, le calendrier des six premiers EPR2 reste conditionné, et les huit suivants n'ont pas de date de mise en service.",
+     "what_en": "Until Brussels rules on the aid to EDF, the schedule of the first six EPR2 remains conditional, and the next eight have no start date.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom579511",
-     "title": "Isometric launches advanced refrigeration systems protocol",
-     "link": "https://carbon-pulse.com/579511/",
-     "tags": [
-      "carbon",
-      "regulation"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Isometric lance un protocole pour les systèmes de réfrigération avancés.",
-     "what_en": "Isometric launches advanced refrigeration systems protocol.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "kv1y2v6wgthwmr2lwn4uqoc5",
-     "title": "PPE3 Neutre ouvre les candidatures aux projets renouvelables le 26 janvier",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcVZUc3I5bFctM0prd0cxN1ZsaW04Zks0UXdRaGt1WHJfUmY0aDBxUXJIQUxKTXcxcExNWjVVaTNsc2dmS1VOQ0hxOUNZWEFiS0JLbk03cUtKMFFVcUxnRmpnM2cxaHA1QVdPdlVET295bEtIdlNhU24wN0FyNGt1ekV1Y2V6WGtHWmR2LWN4UQ?oc=5",
+     "id": "esolairequelerythmede202",
+     "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+     "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
      "tags": [
       "fr",
+      "power",
       "regulation",
-      "watch",
       "renewables"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'Energeek"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'ouverture des candidatures pour les projets renouvelables dans le cadre de PPE3 Neutre est prévue, ce qui concerne les producteurs d'énergie renouvelable.",
-     "what_en": "The opening of applications for renewable projects under PPE3 Neutre is scheduled, which affects renewable energy producers.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ceunetroisiemephasedepr2",
-     "title": "Nucléaire : Emmanuel Macron lance une « troisième phase » d'EPR2",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/1405658290022314/nucleaire-emmanuel-macron-lance-une-troisieme-phase-depr2",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "La Tribune",
-      "Les Echos",
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le président de la République a dévoilé les quatre sites où seront construits huit réacteurs EPR2 supplémentaires (Chinon, Nogent-sur-Seine, Le Blayais et Creys-Mépieu). A l'occasion du Conseil de politique nucléaire du 8 décembre à…",
-     "what_en": null,
+     "what": "Selon le mix nucléaire et la consommation, le besoin de solaire après 2030 varie d'environ 1 à 15 GW par an.",
+     "what_en": "Depending on the nuclear mix and demand, the solar need after 2030 ranges from about 1 to 15 GW a year.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "mbreauplushautdepuis2022",
-     "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
-     "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
+     "id": "argaisonyamalembargo2027",
+     "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
+     "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
      "tags": [
       "fr",
-      "renewables",
       "power",
-      "markets",
-      "report"
+      "geopolitics",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "L'Écho du solaire"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix spot moyen de l’électricité sur le marché français a atteint 213 €/MWh en novembre, contre 166 €/MWh en octobre, son plus haut niveau depuis la crise de 2022, selon l’observatoire mensuel de Storio Energy. L’écart moyen entre…",
-     "what_en": null,
+     "what": "L'interdiction européenne des dernières importations de GNL russe sous contrat de long terme s'applique dans 24 jours, au 1er janvier.",
+     "what_en": "The EU ban on the last Russian LNG imports under long-term contracts applies in 24 days, on 1 January.",
      "for_you": null,
      "for_you_en": null
     },
@@ -522,6 +521,7 @@
       "regulation",
       "watch"
      ],
+     "section": "projects",
      "sources": [
       "reNEWS",
       "Recharge News"
@@ -529,28 +529,30 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Belgique lance un appel d'offres pour l'énergie éolienne offshore.",
-     "what_en": "Belgium launches an offshore wind tender.",
+     "what": "Les règles révisées de l'appel d'offres de la zone Princess Elisabeth restreignent les turbines chinoises.",
+     "what_en": "The revised rules of the Princess Elisabeth Zone tender restrict Chinese turbines.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "or20central20europe3ca3e",
-     "title": "ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for Central Europe",
-     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-consult-amendments-electricity-day-ahead-capacity-calculation-methodology-central-europe%22%20hreflang%3D%22en%22%3EACER%20to%20consult%20on%20amendments%20to%20the%20electricity%20day-ahead%20capacity%20calculation%20methodology%20for%20Central%20Europe%3C/a%3E",
+     "id": "imcoardianagreeinvestewe",
+     "title": "AIMCo and Ardian agree to invest in German energy utility EWE",
+     "link": "https://www.energymonitor.ai/news/aimco-ardian-agree-invest-ewe/",
      "tags": [
-      "regulation",
-      "markets",
-      "power"
+      "power",
+      "deal",
+      "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "ACER"
+      "Energy Monitor",
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ACER consulte sur des amendements à la méthodologie de calcul de capacité pour l'Europe centrale.",
-     "what_en": "ACER consults on amendments to the electricity day-ahead capacity calculation methodology for Central Europe.",
+     "what": "Le fonds de pension canadien et le fonds français prennent ensemble une participation dans ce fournisseur intégré du nord de l'Allemagne.",
+     "what_en": "The Canadian pension fund and the French fund jointly take a stake in this integrated utility of northern Germany.",
      "for_you": null,
      "for_you_en": null
     }
@@ -578,26 +580,170 @@
     "markets",
     "post"
    ],
-   "headline": "La CRE approuve deux contrats pour les interventions héliportées",
-   "headline_en": "The CRE approves two contracts for helicopter interventions",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "opteresligneselectriques",
-     "title": "RTE et Airtelis, la CRE approuve deux contrats pour les interventions héliportées",
-     "link": "https://lenergeek.com/2026/12/08/rte-airtelis-cre-contrats-helicopteres-lignes-electriques/",
+     "id": "lllnnlftfdka3pqnvezdwoc5",
+     "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "C'est le deuxième méthanier touché ce mois-ci en traversant le détroit, et le Qatar accuse l'Iran d'avoir visé ce navire de sa compagnie Nakilat.",
+     "what_en": "It is the second LNG carrier hit this month crossing the strait, and Qatar accuses Iran of targeting this vessel of its Nakilat fleet.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "retenus6819474823448html",
+     "title": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+     "link": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
      "tags": [
       "fr",
       "power",
-      "regulation"
+      "watch",
+      "regulation",
+      "support",
+      "markets",
+      "gas"
      ],
+     "section": "regulation",
+     "sources": [
+      "Le Monde · Énergies",
+      "Les Echos",
+      "La Tribune",
+      "Watts Else",
+      "Gaz d'aujourd'hui",
+      "100 transitions"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les réacteurs seront construits à Chinon, Nogent-sur-Seine, au Blayais et à Creys-Mépieu.",
+     "what_en": "The reactors will be built at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Mépieu.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "unpremierfeuverteuropeen",
+     "title": "Face à la crise énergétique, Emmanuel Macron obtient un premier feu vert européen pour relancer le nucléaire",
+     "link": "https://wattselse.com/veille/article/4849/face-a-la-crise-energetique-emmanuel-macron-obtient-un-premier-feu-vert-europeen",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Tant que Bruxelles n'a pas statué sur les aides à EDF, le calendrier des six premiers EPR2 reste conditionné, et les huit suivants n'ont pas de date de mise en service.",
+     "what_en": "Until Brussels rules on the aid to EDF, the schedule of the first six EPR2 remains conditional, and the next eight have no start date.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "esolairequelerythmede202",
+     "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+     "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon le mix nucléaire et la consommation, le besoin de solaire après 2030 varie d'environ 1 à 15 GW par an.",
+     "what_en": "Depending on the nuclear mix and demand, the solar need after 2030 ranges from about 1 to 15 GW a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "argaisonyamalembargo2027",
+     "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
+     "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a validé les accords pour les interventions héliportées. RTE devra justifier chaque attribution.",
-     "what_en": "The CRE has validated the agreements for helicopter interventions. RTE will have to justify each attribution.",
+     "what": "L'interdiction européenne des dernières importations de GNL russe sous contrat de long terme s'applique dans 24 jours, au 1er janvier.",
+     "what_en": "The EU ban on the last Russian LNG imports under long-term contracts applies in 24 days, on 1 January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mberoffshoretenderlaunch",
+     "title": "Belgium sets offshore wind tender launch date",
+     "link": "https://www.renews.biz/offshore-wind/belgium-sets-21-december-offshore-tender-launch/",
+     "tags": [
+      "power",
+      "renewables",
+      "regulation",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les règles révisées de l'appel d'offres de la zone Princess Elisabeth restreignent les turbines chinoises.",
+     "what_en": "The revised rules of the Princess Elisabeth Zone tender restrict Chinese turbines.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "imcoardianagreeinvestewe",
+     "title": "AIMCo and Ardian agree to invest in German energy utility EWE",
+     "link": "https://www.energymonitor.ai/news/aimco-ardian-agree-invest-ewe/",
+     "tags": [
+      "power",
+      "deal",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "Energy Monitor",
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fonds de pension canadien et le fonds français prennent ensemble une participation dans ce fournisseur intégré du nord de l'Allemagne.",
+     "what_en": "The Canadian pension fund and the French fund jointly take a stake in this integrated utility of northern Germany.",
      "for_you": null,
      "for_you_en": null
     }
@@ -625,180 +771,172 @@
     "agenda",
     "post"
    ],
-   "headline": "RTE et Airtelis signent des contrats pour les interventions héliportées",
-   "headline_en": "RTE and Airtelis sign contracts for helicopter interventions",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "opteresligneselectriques",
-     "title": "RTE et Airtelis, la CRE approuve deux contrats pour les interventions héliportées",
-     "link": "https://lenergeek.com/2026/12/08/rte-airtelis-cre-contrats-helicopteres-lignes-electriques/",
+     "id": "lllnnlftfdka3pqnvezdwoc5",
+     "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
-      "regulation"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'EnerGeek"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a validé les accords entre RTE et Airtelis pour les interventions héliportées. Les contrats couvrent le transport de matériel et de personnel.",
-     "what_en": "The CRE has validated the agreements between RTE and Airtelis for helicopter interventions. The contracts cover the transport of equipment and personnel.",
+     "what": "C'est le deuxième méthanier touché ce mois-ci en traversant le détroit, et le Qatar accuse l'Iran d'avoir visé ce navire de sa compagnie Nakilat.",
+     "what_en": "It is the second LNG carrier hit this month crossing the strait, and Qatar accuses Iran of targeting this vessel of its Nakilat fleet.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "derkjynvhrbdnst2nnzgcoc5",
-     "title": "RTE juge nécessaire de quasi tripler l'éolien et le solaire d'ici 2050",
-     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQV3RaVm9sRDc4VC05d1M2OTBvQlJ6bERMUE4tVnpiVDAzWEpfd2g0Q2lYV0h3eUVBc3Y4QnhFTGNvOEhLSkNVWk1wVllHVmJ4LUNlUTBQTEhaUHBITWFrWlB3ekVobGVBdDhfTE9HT0Uzai1maTZ1aHdRZmI5c0lBcWltX1V6V2dERkJyNVhrbDNST2NnZGc?oc=5",
+     "id": "retenus6819474823448html",
+     "title": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+     "link": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
      "tags": [
       "fr",
-      "regulation",
-      "watch",
       "power",
-      "renewables"
+      "watch",
+      "regulation",
+      "support",
+      "markets",
+      "gas"
      ],
+     "section": "regulation",
      "sources": [
-      "energynews.pro"
+      "Le Monde · Énergies",
+      "Les Echos",
+      "La Tribune",
+      "Watts Else",
+      "Gaz d'aujourd'hui",
+      "100 transitions"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "RTE prévoit d'augmenter les capacités éolienne et solaire pour atteindre les objectifs climatiques.",
-     "what_en": "RTE plans to increase wind and solar capacities to meet climate targets.",
+     "what": "Les réacteurs seront construits à Chinon, Nogent-sur-Seine, au Blayais et à Creys-Mépieu.",
+     "what_en": "The reactors will be built at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Mépieu.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "rpreparerlafindescontrat",
-     "title": "POwR Group et Symphonics lancent une plateforme pour préparer la fin des contrats d’obligation d’achat",
-     "link": "https://wattselse.com/veille/article/4839/powr-group-et-symphonics-lancent-une-plateforme-pour-preparer-la-fin-des-contrat",
+     "id": "unpremierfeuverteuropeen",
+     "title": "Face à la crise énergétique, Emmanuel Macron obtient un premier feu vert européen pour relancer le nucléaire",
+     "link": "https://wattselse.com/veille/article/4849/face-a-la-crise-energetique-emmanuel-macron-obtient-un-premier-feu-vert-europeen",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "support",
-      "renewables"
+      "build"
      ],
+     "section": "regulation",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gisement de contrats arrivant à échéance devient un marché de services et d’optimisation pour les installateurs et agrégateurs, tandis qu’une modification réglementaire pourrait accélérer la bascule de nombreux producteurs vers…",
-     "what_en": null,
+     "what": "Tant que Bruxelles n'a pas statué sur les aides à EDF, le calendrier des six premiers EPR2 reste conditionné, et les huit suivants n'ont pas de date de mise en service.",
+     "what_en": "Until Brussels rules on the aid to EDF, the schedule of the first six EPR2 remains conditional, and the next eight have no start date.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "artesenmainpouryparvenir",
-     "title": "Hyper-électrification : la France a toutes les cartes en main pour y parvenir",
-     "link": "https://www.revolution-energetique.com/actus/hyper-electrification-la-france-a-toutes-les-cartes-en-main-pour-y-parvenir/",
+     "id": "esolairequelerythmede202",
+     "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+     "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
      "tags": [
       "fr",
       "power",
-      "renewables"
-     ],
-     "sources": [
-      "Révolution Énergétique"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "RTE se montre optimiste concernant la possibilité d’atteindre la neutralité carbone d’ici 2050. Les besoins en électricité de la France en 2050 sont revus à la hausse.",
-     "what_en": "RTE is optimistic about the possibility of achieving carbon neutrality by 2050. France's electricity needs in 2050 are revised upwards.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sproceduredinsolvabilite",
-     "title": "TotalEnergies reprend en Allemagne 2 GW de centrales solaires d’Enerparc, sous procédure d’insolvabilité",
-     "link": "https://www.lechodusolaire.fr/totalenergies-reprend-en-allemagne-2-gw-de-centrales-solaires-denerparc-sous-procedure-dinsolvabilite/?utm_source=rss&utm_medium=rss&utm_campaign=totalenergies-reprend-en-allemagne-2-gw-de-centrales-solaires-denerparc-sous-procedure-dinsolvabilite",
-     "tags": [
-      "fr",
-      "renewables",
-      "power",
-      "deal"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "TotalEnergies reprend 2 GW de centrales solaires d’Enerparc en Allemagne. Les centrales bénéficient du mécanisme de soutien allemand aux énergies renouvelables.",
-     "what_en": "TotalEnergies takes over 2 GW of Enerparc's solar power plants in Germany. The plants benefit from the German renewable energy support mechanism.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "kv1y2v6wgthwmr2lwn4uqoc5",
-     "title": "PPE3 Neutre ouvre les candidatures aux projets renouvelables le 26 janvier",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcVZUc3I5bFctM0prd0cxN1ZsaW04Zks0UXdRaGt1WHJfUmY0aDBxUXJIQUxKTXcxcExNWjVVaTNsc2dmS1VOQ0hxOUNZWEFiS0JLbk03cUtKMFFVcUxnRmpnM2cxaHA1QVdPdlVET295bEtIdlNhU24wN0FyNGt1ekV1Y2V6WGtHWmR2LWN4UQ?oc=5",
-     "tags": [
-      "fr",
       "regulation",
-      "watch",
       "renewables"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'Energeek"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'ouverture des candidatures pour les projets renouvelables dans le cadre de PPE3 Neutre est prévue, ce qui concerne les producteurs d'énergie renouvelable.",
-     "what_en": "The opening of applications for renewable projects under PPE3 Neutre is scheduled, which affects renewable energy producers.",
+     "what": "Selon le mix nucléaire et la consommation, le besoin de solaire après 2030 varie d'environ 1 à 15 GW par an.",
+     "what_en": "Depending on the nuclear mix and demand, the solar need after 2030 ranges from about 1 to 15 GW a year.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "tyjdtczhadmhzm3nyugtroc5",
-     "title": "EDF, Bank of Ireland reach financial close on 80MW solar plant",
-     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNTZ3b1A5ZDBsbEdEZW0xR2ZrQWZyU2tNbWk4T0VZT0tGMXhJc0FXOXJBTklUdUhjY0FoblhpSmQ4c0hfX0xzZDJkRUk1aWJGLXRwbjV3Z1dOTXhSUExOQmFfUTRxbC1mY2hYVW9BOVB3WklhY3RuVHBZTVlKWVR6T1QyU2dGMzRKYk5VUlZ0ZnlfWTVyOElQYVRiUlhab0RtYjdTczhadmhZM3NYUGtr?oc=5",
-     "tags": [
-      "renewables",
-      "watch",
-      "power",
-      "fr"
-     ],
-     "sources": [
-      "Solar Power Portal"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un financement est obtenu pour une centrale solaire de 80 MW.",
-     "what_en": "Financing is secured for an 80 MW solar plant.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "tk1tgsxwtaxb1pzt0dkqqoc5",
-     "title": "OneHo dévoile des batteries résidentielles de 24 kWh de capacité, avec 12 kW de puissance photovoltaïque",
-     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNFRpc2F1X2xCaklqNVZhZ0JqNFl2UjlwS09Vak02c2tGZEltdkdnWm44amlFZ1ZpM3pyOU9qcF94LWJWa0RsNnk4ekRFNWRta3EzOU0wMEhaRG9BYTFtdkdnc2x0UFRXQkNOTW42RE04SzdiRXRwanE4dnlTNlhVUVhfZ2tTal9ZejFqaTY4bkEzZUQ5ekRBNFBteXFZMmlndVFBSTlreW1tQUMyZWFrc3pDT1hSSmUxWmZESlBuQlFrdjZBMmlpMG0yWTk1TGsxWTAxb1pZT0dKQQ?oc=5",
+     "id": "argaisonyamalembargo2027",
+     "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
+     "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
      "tags": [
       "fr",
       "power",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'interdiction européenne des dernières importations de GNL russe sous contrat de long terme s'applique dans 24 jours, au 1er janvier.",
+     "what_en": "The EU ban on the last Russian LNG imports under long-term contracts applies in 24 days, on 1 January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mberoffshoretenderlaunch",
+     "title": "Belgium sets offshore wind tender launch date",
+     "link": "https://www.renews.biz/offshore-wind/belgium-sets-21-december-offshore-tender-launch/",
+     "tags": [
+      "power",
       "renewables",
+      "regulation",
       "watch"
      ],
+     "section": "projects",
      "sources": [
-      "pv magazine France"
+      "reNEWS",
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des batteries résidentielles avec une capacité de stockage et une puissance photovoltaïque sont présentées.",
-     "what_en": "Residential batteries with storage capacity and photovoltaic power are introduced.",
+     "what": "Les règles révisées de l'appel d'offres de la zone Princess Elisabeth restreignent les turbines chinoises.",
+     "what_en": "The revised rules of the Princess Elisabeth Zone tender restrict Chinese turbines.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "imcoardianagreeinvestewe",
+     "title": "AIMCo and Ardian agree to invest in German energy utility EWE",
+     "link": "https://www.energymonitor.ai/news/aimco-ardian-agree-invest-ewe/",
+     "tags": [
+      "power",
+      "deal",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "Energy Monitor",
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fonds de pension canadien et le fonds français prennent ensemble une participation dans ce fournisseur intégré du nord de l'Allemagne.",
+     "what_en": "The Canadian pension fund and the French fund jointly take a stake in this integrated utility of northern Germany.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -824,184 +962,172 @@
     "agenda",
     "post"
    ],
-   "headline": "TotalEnergies reprend 2 GW de centrales solaires",
-   "headline_en": "TotalEnergies takes over 2 GW of solar power plants",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ontratsbatteriesmegapack",
-     "title": "Fusion Tesla-SpaceX abandonnée : que vont devenir les contrats de batteries ?",
-     "link": "https://lenergeek.com/2026/12/08/tesla-spacex-fusion-abandon-contrats-batteries-megapack/",
+     "id": "lllnnlftfdka3pqnvezdwoc5",
+     "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
-      "deal",
-      "watch"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'EnerGeek",
-      "L'Energeek"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Tesla et SpaceX ont renoncé à fusionner. Elles restent liées par des contrats de stockage électrique.",
-     "what_en": "Tesla and SpaceX have abandoned their merger plans. They remain linked by electrical storage contracts.",
+     "what": "C'est le deuxième méthanier touché ce mois-ci en traversant le détroit, et le Qatar accuse l'Iran d'avoir visé ce navire de sa compagnie Nakilat.",
+     "what_en": "It is the second LNG carrier hit this month crossing the strait, and Qatar accuses Iran of targeting this vessel of its Nakilat fleet.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "7projetssolairesamaurice",
-     "title": "MCB et GreenYellow financent 17 projets solaires à Maurice",
-     "link": "https://wattselse.com/veille/article/4837/mcb-et-greenyellow-financent-17-projets-solaires-a-maurice",
+     "id": "retenus6819474823448html",
+     "title": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+     "link": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "regulation",
+      "support",
+      "markets",
+      "gas"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Le Monde · Énergies",
+      "Les Echos",
+      "La Tribune",
+      "Watts Else",
+      "Gaz d'aujourd'hui",
+      "100 transitions"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les réacteurs seront construits à Chinon, Nogent-sur-Seine, au Blayais et à Creys-Mépieu.",
+     "what_en": "The reactors will be built at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Mépieu.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "unpremierfeuverteuropeen",
+     "title": "Face à la crise énergétique, Emmanuel Macron obtient un premier feu vert européen pour relancer le nucléaire",
+     "link": "https://wattselse.com/veille/article/4849/face-a-la-crise-energetique-emmanuel-macron-obtient-un-premier-feu-vert-europeen",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "deal",
-      "build",
-      "renewables"
+      "build"
      ],
+     "section": "regulation",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "MCB et GreenYellow financent 17 projets solaires à Maurice. La capacité opérationnelle n’est pas établie.",
-     "what_en": "MCB and GreenYellow are financing 17 solar projects in Mauritius. The operational capacity has not been established.",
+     "what": "Tant que Bruxelles n'a pas statué sur les aides à EDF, le calendrier des six premiers EPR2 reste conditionné, et les huit suivants n'ont pas de date de mise en service.",
+     "what_en": "Until Brussels rules on the aid to EDF, the schedule of the first six EPR2 remains conditional, and the next eight have no start date.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "sproceduredinsolvabilite",
-     "title": "TotalEnergies reprend en Allemagne 2 GW de centrales solaires d’Enerparc, sous procédure d’insolvabilité",
-     "link": "https://www.lechodusolaire.fr/totalenergies-reprend-en-allemagne-2-gw-de-centrales-solaires-denerparc-sous-procedure-dinsolvabilite/?utm_source=rss&utm_medium=rss&utm_campaign=totalenergies-reprend-en-allemagne-2-gw-de-centrales-solaires-denerparc-sous-procedure-dinsolvabilite",
+     "id": "esolairequelerythmede202",
+     "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+     "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
      "tags": [
       "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon le mix nucléaire et la consommation, le besoin de solaire après 2030 varie d'environ 1 à 15 GW par an.",
+     "what_en": "Depending on the nuclear mix and demand, the solar need after 2030 ranges from about 1 to 15 GW a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "argaisonyamalembargo2027",
+     "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
+     "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'interdiction européenne des dernières importations de GNL russe sous contrat de long terme s'applique dans 24 jours, au 1er janvier.",
+     "what_en": "The EU ban on the last Russian LNG imports under long-term contracts applies in 24 days, on 1 January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mberoffshoretenderlaunch",
+     "title": "Belgium sets offshore wind tender launch date",
+     "link": "https://www.renews.biz/offshore-wind/belgium-sets-21-december-offshore-tender-launch/",
+     "tags": [
+      "power",
       "renewables",
-      "power",
-      "deal"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "TotalEnergies reprend les actifs d'Enerparc, en procédure d’insolvabilité. Le groupe acquiert 2 GW de centrales solaires.",
-     "what_en": "TotalEnergies is taking over Enerparc's assets, which are in insolvency proceedings. The group is acquiring 2 GW of solar power plants.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ceunetroisiemephasedepr2",
-     "title": "Nucléaire : Emmanuel Macron lance une « troisième phase » d'EPR2",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/1405658290022314/nucleaire-emmanuel-macron-lance-une-troisieme-phase-depr2",
-     "tags": [
-      "fr",
-      "power",
+      "regulation",
       "watch"
      ],
+     "section": "projects",
      "sources": [
-      "La Tribune",
-      "Les Echos",
-      "Le Monde · Énergies"
+      "reNEWS",
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Emmanuel Macron lance une troisième phase d'EPR2. Huit réacteurs seront construits sur quatre sites.",
-     "what_en": "Emmanuel Macron is launching a third phase of EPR2. Eight reactors will be built on four sites.",
+     "what": "Les règles révisées de l'appel d'offres de la zone Princess Elisabeth restreignent les turbines chinoises.",
+     "what_en": "The revised rules of the Princess Elisabeth Zone tender restrict Chinese turbines.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "alaysiansolarpvportfolio",
-     "title": "Founder Group plans US$100 million investment in 100MW Malaysian solar PV portfolio",
-     "link": "https://www.pv-tech.org/founder-group-us100-million-100mw-malaysian-solar-pv-portfolio/",
+     "id": "imcoardianagreeinvestewe",
+     "title": "AIMCo and Ardian agree to invest in German energy utility EWE",
+     "link": "https://www.energymonitor.ai/news/aimco-ardian-agree-invest-ewe/",
      "tags": [
       "power",
-      "renewables",
-      "deal"
-     ],
-     "sources": [
-      "PV Tech",
-      "Energy-Storage.news"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Founder Group investit 100 millions de dollars dans des actifs solaires malaisiens. La capacité ciblée est de 100 MW.",
-     "what_en": "Founder Group is investing $100 million in Malaysian solar assets. The targeted capacity is 100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "drcamlnqk9jejb3uhdlqqoc5",
-     "title": "Qair obtient un accord pour une batterie de 100 MW au Royaume-Uni",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxObHVzZnByZFotbS1ZR1oyS0Jhckl3NGthRGxWaV9sR2pUdUJEUkNmZkdFQ1VibzZLWlg4VGQ2aEc0b3JmTWFLOE8tU3JoMktSWXJZWERRYVJZT255MFBmSGktc1NjN2ZkNkpNRngydDNKbVlOLWZpa0oyOE1qME9TYWZZbDRCamlnQk9JejB3UHdlQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord pour une batterie de grande capacité est conclu.",
-     "what_en": "An agreement for a high-capacity battery is reached.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "01wskpvoxr0ctfeefviagoc5",
-     "title": "Ruelle-sur-Touvre : stockage de batteries électriques et rénovation énergétique au menu du conseil",
-     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQMENWRHhqOEw3em5qdFVsaWR2cVRGcjc2T3h3b1pvT3hqTlFGUUtUT3V4Q3FCdzhmVVhsM1M5TTBlZEN4czVST3RLM3B2Y0VNdG1GWFQxVWpwTG42RTljd1g5bUllR2pyV2V5NmZsYWRscUZzVG42OTZ3SnBtZXJIV0dqeEs5ajVFTUVSR1Z5c0JTN3JlZjh3bHgwOWFDN1VwZXlLUkk4OVVTQ213NFNCQVhuaFozY0cwdmRBcWxxU1BoTmtTZjZBR21TUW91R3VvMm1FU0FkeVA4a3hVUXM5MVJKVnJOYnlUU01wSkpVOXR0cTFEeFViag?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Charente Libre"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "lkcklbzy1pdkpxa25krtqoc5",
-     "title": "15-year deal: Papua LNG marketing venture to supply Marubeni with 900,000 metric tons a year",
-     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQemZfRkI5ZmJZQWpZVWJaSTF4dVNFeFo5amwya21ia3NuazlocFRXWFBOYWdhNTNLZmpocDQ5NVZaYzI5UDRudE9jdTRxZlNXbkFsM3pCaTFibVVIb3pHcEM0dFpvRUhydzVOQWJjMk1sRmZqZHJfMHN3MU83bVNBWXQwekktMUlGZW5Rd0FJYTFlZlVvX05GcXd0VkxWZ2hYVGtrTkltMjA2elBLTjlYVU5SbWJ2bFRmSlBZT3lKcklBZy1pdkpXa25KRTQ?oc=5",
-     "tags": [
-      "gas",
-      "watch",
       "deal",
-      "markets",
-      "fr",
-      "power"
+      "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "Pipeline and Gas Journal",
-      "Yahoo Finance France",
-      "Boursier.com"
+      "Energy Monitor",
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un contrat à long terme pour la fourniture de gaz naturel liquéfié est signé.",
-     "what_en": "A long-term contract for the supply of liquefied natural gas is signed.",
+     "what": "Le fonds de pension canadien et le fonds français prennent ensemble une participation dans ce fournisseur intégré du nord de l'Allemagne.",
+     "what_en": "The Canadian pension fund and the French fund jointly take a stake in this integrated utility of northern Germany.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1027,169 +1153,170 @@
     "agenda",
     "post"
    ],
-   "headline": "Macron lance une troisième phase d'EPR2",
-   "headline_en": "Macron launches third phase of EPR2",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "mbreauplushautdepuis2022",
-     "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
-     "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
+     "id": "lllnnlftfdka3pqnvezdwoc5",
+     "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5",
      "tags": [
-      "fr",
-      "renewables",
+      "markets",
       "power",
-      "markets",
-      "report"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix spot moyen de l’électricité sur le marché français a atteint 213 €/MWh en novembre, contre 166 €/MWh en octobre, son plus haut niveau depuis la crise de 2022, selon l’observatoire mensuel de Storio Energy. L’écart moyen entre…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ceunetroisiemephasedepr2",
-     "title": "Nucléaire : Emmanuel Macron lance une « troisième phase » d'EPR2",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/1405658290022314/nucleaire-emmanuel-macron-lance-une-troisieme-phase-depr2",
-     "tags": [
-      "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "La Tribune",
-      "Les Echos",
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron lance une troisième phase d'EPR2 avec quatre nouveaux sites.",
-     "what_en": "Emmanuel Macron launches a third phase of EPR2 with four new sites.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "3f4f84b5c082ed744ac86a20",
-     "title": "EEX/ECC Press Release - EEX and ECC extend trading and clearing hours for natural gas derivatives",
-     "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15775&cHash=b0e3dae63f4f84b5c082ed744ac86a20",
-     "tags": [
-      "markets",
-      "gas"
-     ],
-     "sources": [
-      "EEX"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "EEX et ECC étendent les heures de trading et de clearing pour les dérivés de gaz naturel.",
-     "what_en": "EEX and ECC extend trading and clearing hours for natural gas derivatives.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "1h1adbenxvnbuffcjqxbwoc5",
-     "title": "Prix de l'énergie - Le prix du gaz en hausse après une attaque contre un méthanier qatari",
-     "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPMnFYNjF5TjgyVTRYQmN1LUhoZ3h6RFFYSHNmN2lEcXEzUm1VTjQ1RHlMcnRJNjYtVjZlak56M290X09OMFc4SzB5YmxtS04xWWtMdlNwN1VRNXBJUkJadWZQWFhvMWdvSk5YdVRFa1Y3LWV6QVZZMXpKN0plOERlbkdQZ09GZmozZGlnRmZUdGZEb2stWGljZzFYNjM1LTQyb2hIZ1lEcWh6anhvWW1xSWk5dmdPR1R1dDNWclBaRU5RRW9VcVZnbDl4Vk96OGVkb2k2YXZaS0p4QjJFb3NBYjRFeGVXWDVBRG5YM1h1aDBENXVnbUFfcjQxbw?oc=5",
-     "tags": [
-      "markets",
       "gas",
       "watch",
       "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "La Libre.be"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "C'est le deuxième méthanier touché ce mois-ci en traversant le détroit, et le Qatar accuse l'Iran d'avoir visé ce navire de sa compagnie Nakilat.",
+     "what_en": "It is the second LNG carrier hit this month crossing the strait, and Qatar accuses Iran of targeting this vessel of its Nakilat fleet.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "y3nxf2blvqeuhtv3rmyveoc5",
-     "title": "Maud Bregeon : « La filière nucléaire ne se remettrait pas de l'arrivée au pouvoir de Jean-Luc Mélenchon",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPcDFPYlpyNG4yZmE5Umt3dzJjTmM5RDJCeFhNaXNLWDAwMGxsb1lBZTJNYmR2eGtBQnc0LU1uM1VQOC11WWtEenB3QW4zaXh4Q1JYX0Z1MjZ0VGhxQ0Jic1I0RVFyVWVvOHJxTjl1ZmVDa3BBdmJFVUVUR3VTVk96UWFyZVNISTFUYkFpNG9vM1pPaTlBaUtnekYtYk96WVd6VzE2LUVYYkVZZmhwYXRkRU84cDRHQm8wTEhEQUpRRWVkQ0VwN1QwbzBBejN5WHl0TWh1YllvR0ZFU3V1c1BtaVpqVkktRFRFNXloZjdHWmg1WjY3NXF2blVqeUhTV3RmYVE?oc=5",
+     "id": "retenus6819474823448html",
+     "title": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+     "link": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
      "tags": [
       "fr",
       "power",
-      "watch"
+      "watch",
+      "regulation",
+      "support",
+      "markets",
+      "gas"
      ],
+     "section": "regulation",
      "sources": [
-      "Les Echos"
+      "Le Monde · Énergies",
+      "Les Echos",
+      "La Tribune",
+      "Watts Else",
+      "Gaz d'aujourd'hui",
+      "100 transitions"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'arrivée au pouvoir de Jean-Luc Mélenchon pourrait avoir un impact négatif sur la filière nucléaire.",
-     "what_en": "Jean-Luc Mélenchon's rise to power could have a negative impact on the nuclear industry.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "epr2macronsites48903php4",
-     "title": "Nouveau nucléaire : une relance à tout prix",
-     "link": "https://www.actu-environnement.com/ae/news/relance-nucleaire-epr2-macron-sites-48903.php4",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "Actu-Environnement"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron annonce la construction de quatre nouvelles paires d'EPR2.",
-     "what_en": "Emmanuel Macron announces the construction of four new pairs of EPR2.",
+     "what": "Les réacteurs seront construits à Chinon, Nogent-sur-Seine, au Blayais et à Creys-Mépieu.",
+     "what_en": "The reactors will be built at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Mépieu.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "mbre2026objectifdecembre",
-     "title": "Nucléaire : après le recul de novembre, combien EDF doit-il produire en décembre ?",
-     "link": "https://lenergeek.com/2026/12/08/edf-production-nucleaire-novembre-2026-objectif-decembre/",
+     "id": "unpremierfeuverteuropeen",
+     "title": "Face à la crise énergétique, Emmanuel Macron obtient un premier feu vert européen pour relancer le nucléaire",
+     "link": "https://wattselse.com/veille/article/4849/face-a-la-crise-energetique-emmanuel-macron-obtient-un-premier-feu-vert-europeen",
      "tags": [
       "fr",
-      "power"
+      "power",
+      "regulation",
+      "build"
      ],
+     "section": "regulation",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Tant que Bruxelles n'a pas statué sur les aides à EDF, le calendrier des six premiers EPR2 reste conditionné, et les huit suivants n'ont pas de date de mise en service.",
+     "what_en": "Until Brussels rules on the aid to EDF, the schedule of the first six EPR2 remains conditional, and the next eight have no start date.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "esolairequelerythmede202",
+     "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+     "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon le mix nucléaire et la consommation, le besoin de solaire après 2030 varie d'environ 1 à 15 GW par an.",
+     "what_en": "Depending on the nuclear mix and demand, the solar need after 2030 ranges from about 1 to 15 GW a year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "argaisonyamalembargo2027",
+     "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
+     "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "EDF a produit 31,2 TWh d’électricité nucléaire en novembre 2026.",
-     "what_en": "EDF produced 31.2 TWh of nuclear electricity in November 2026.",
+     "what": "L'interdiction européenne des dernières importations de GNL russe sous contrat de long terme s'applique dans 24 jours, au 1er janvier.",
+     "what_en": "The EU ban on the last Russian LNG imports under long-term contracts applies in 24 days, on 1 January.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "or20central20europe3ca3e",
-     "title": "ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for Central Europe",
-     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-consult-amendments-electricity-day-ahead-capacity-calculation-methodology-central-europe%22%20hreflang%3D%22en%22%3EACER%20to%20consult%20on%20amendments%20to%20the%20electricity%20day-ahead%20capacity%20calculation%20methodology%20for%20Central%20Europe%3C/a%3E",
+     "id": "mberoffshoretenderlaunch",
+     "title": "Belgium sets offshore wind tender launch date",
+     "link": "https://www.renews.biz/offshore-wind/belgium-sets-21-december-offshore-tender-launch/",
      "tags": [
+      "power",
+      "renewables",
       "regulation",
-      "markets",
-      "power"
+      "watch"
      ],
+     "section": "projects",
      "sources": [
-      "ACER"
+      "reNEWS",
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ACER consulte sur des amendements à la méthodologie de calcul de capacité pour l'Europe centrale.",
-     "what_en": "ACER consults on amendments to the capacity calculation methodology for Central Europe.",
+     "what": "Les règles révisées de l'appel d'offres de la zone Princess Elisabeth restreignent les turbines chinoises.",
+     "what_en": "The revised rules of the Princess Elisabeth Zone tender restrict Chinese turbines.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "imcoardianagreeinvestewe",
+     "title": "AIMCo and Ardian agree to invest in German energy utility EWE",
+     "link": "https://www.energymonitor.ai/news/aimco-ardian-agree-invest-ewe/",
+     "tags": [
+      "power",
+      "deal",
+      "renewables"
+     ],
+     "section": "deals",
+     "sources": [
+      "Energy Monitor",
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fonds de pension canadien et le fonds français prennent ensemble une participation dans ce fournisseur intégré du nord de l'Allemagne.",
+     "what_en": "The Canadian pension fund and the French fund jointly take a stake in this integrated utility of northern Germany.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1217,184 +1344,172 @@
     "agenda",
     "post"
    ],
-   "headline": "Emmanuel Macron lance une troisième phase d'EPR2",
-   "headline_en": "Emmanuel Macron launches a third phase of EPR2",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ontratsbatteriesmegapack",
-     "title": "Fusion Tesla-SpaceX abandonnée : que vont devenir les contrats de batteries ?",
-     "link": "https://lenergeek.com/2026/12/08/tesla-spacex-fusion-abandon-contrats-batteries-megapack/",
+     "id": "lllnnlftfdka3pqnvezdwoc5",
+     "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
-      "deal",
-      "watch"
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'EnerGeek",
-      "L'Energeek"
+      "Bloomberg.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Tesla et SpaceX ont renoncé à fusionner. Les deux entreprises entretiennent des relations commerciales dans le domaine du stockage d’électricité.",
-     "what_en": "Tesla and SpaceX have abandoned their merger plans. The two companies have significant commercial relationships in the field of electricity storage.",
+     "what": "C'est le deuxième méthanier touché ce mois-ci en traversant le détroit, et le Qatar accuse l'Iran d'avoir visé ce navire de sa compagnie Nakilat.",
+     "what_en": "It is the second LNG carrier hit this month crossing the strait, and Qatar accuses Iran of targeting this vessel of its Nakilat fleet.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ationdaccisedelelectrici",
-     "title": "Autoconsommation collective : le Sénat supprime l’exonération d’accise de l’électricité partagée par le réseau",
-     "link": "https://wattselse.com/veille/article/4838/autoconsommation-collective-le-senat-supprime-lexoneration-daccise-de-lelectrici",
+     "id": "retenus6819474823448html",
+     "title": "Nucléaire : Emmanuel Macron annonce huit réacteurs EPR2 supplémentaires et dévoile les sites retenus",
+     "link": "https://www.lemonde.fr/politique/article/2026/12/08/nucleaire-emmanuel-macron-annonce-huit-reacteurs-epr2-supplementaires-et-devoile-les-sites-retenus_6819474_823448.html",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "regulation",
+      "support",
+      "markets",
+      "gas"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Le Monde · Énergies",
+      "Les Echos",
+      "La Tribune",
+      "Watts Else",
+      "Gaz d'aujourd'hui",
+      "100 transitions"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les réacteurs seront construits à Chinon, Nogent-sur-Seine, au Blayais et à Creys-Mépieu.",
+     "what_en": "The reactors will be built at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Mépieu.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "unpremierfeuverteuropeen",
+     "title": "Face à la crise énergétique, Emmanuel Macron obtient un premier feu vert européen pour relancer le nucléaire",
+     "link": "https://wattselse.com/veille/article/4849/face-a-la-crise-energetique-emmanuel-macron-obtient-un-premier-feu-vert-europeen",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "renewables"
+      "build"
      ],
+     "section": "regulation",
      "sources": [
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat a adopté un amendement qui réserve l’exonération d’accise à l’électricité produite sur site.",
-     "what_en": "The Senate adopted an amendment that reserves the tax exemption for electricity produced on site.",
+     "what": "Tant que Bruxelles n'a pas statué sur les aides à EDF, le calendrier des six premiers EPR2 reste conditionné, et les huit suivants n'ont pas de date de mise en service.",
+     "what_en": "Until Brussels rules on the aid to EDF, the schedule of the first six EPR2 remains conditional, and the next eight have no start date.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ceunetroisiemephasedepr2",
-     "title": "Nucléaire : Emmanuel Macron lance une « troisième phase » d'EPR2",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/1405658290022314/nucleaire-emmanuel-macron-lance-une-troisieme-phase-depr2",
+     "id": "esolairequelerythmede202",
+     "title": "Quatre scénarios de RTE sur cinq demandent moins de solaire que le rythme de 2025",
+     "link": "https://wattselse.com/veille/article/4841/quatre-scenarios-de-rte-sur-cinq-demandent-moins-de-solaire-que-le-rythme-de-202",
      "tags": [
       "fr",
       "power",
-      "watch"
-     ],
-     "sources": [
-      "La Tribune",
-      "Les Echos",
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emmanuel Macron a dévoilé les quatre sites pour construire huit réacteurs EPR2 supplémentaires.",
-     "what_en": "Emmanuel Macron revealed the four sites for building eight additional EPR2 reactors.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "mbreauplushautdepuis2022",
-     "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
-     "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
-     "tags": [
-      "fr",
-      "renewables",
-      "power",
-      "markets",
-      "report"
-     ],
-     "sources": [
-      "L'Écho du solaire"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix spot moyen de l’électricité sur le marché français a atteint 213 €/MWh en novembre, contre 166 €/MWh en octobre, son plus haut niveau depuis la crise de 2022, selon l’observatoire mensuel de Storio Energy. L’écart moyen entre…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "kv1y2v6wgthwmr2lwn4uqoc5",
-     "title": "PPE3 Neutre ouvre les candidatures aux projets renouvelables le 26 janvier",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNcVZUc3I5bFctM0prd0cxN1ZsaW04Zks0UXdRaGt1WHJfUmY0aDBxUXJIQUxKTXcxcExNWjVVaTNsc2dmS1VOQ0hxOUNZWEFiS0JLbk03cUtKMFFVcUxnRmpnM2cxaHA1QVdPdlVET295bEtIdlNhU24wN0FyNGt1ekV1Y2V6WGtHWmR2LWN4UQ?oc=5",
-     "tags": [
-      "fr",
       "regulation",
-      "watch",
       "renewables"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'Energeek"
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'ouverture des candidatures pour les projets renouvelables dans le cadre de PPE3 Neutre est prévue, ce qui concerne les producteurs d'énergie renouvelable.",
-     "what_en": "The opening of applications for renewable projects under PPE3 Neutre is scheduled, which affects renewable energy producers.",
+     "what": "Selon le mix nucléaire et la consommation, le besoin de solaire après 2030 varie d'environ 1 à 15 GW par an.",
+     "what_en": "Depending on the nuclear mix and demand, the solar need after 2030 ranges from about 1 to 15 GW a year.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "ddhakvnbdrgne9iawxsdwoc5",
-     "title": "Macron announces eight more French nuclear reactors despite cost, climate concerns",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMEVaaTU2QmJWR2xnYm1BNzNtc0xTWGladWhuRzZJV3ZEV0JyZ1FManFabzg0N1oxUzJzZEQzUUJkSHJOTU1zUlM1enh5WDVfWXJLZ2kzVTdxM2V3VWNCVEExeDJJNjFPeFpxblVBVlBRQU1KSnJqY3d1VWh0Z3JJckpEenJKSWtBOEFKUmRHTzJ0dWNZbFZFSVhMVVlRM0t5QmFQV196dDdhakVNbDRGNE9IaWxSdw?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "carbon",
-      "fr"
-     ],
-     "sources": [
-      "Reuters"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Cela implique une augmentation de la production d'électricité nucléaire",
-     "what_en": "This implies an increase in nuclear electricity production",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "y3nxf2blvqeuhtv3rmyveoc5",
-     "title": "Maud Bregeon : « La filière nucléaire ne se remettrait pas de l'arrivée au pouvoir de Jean-Luc Mélenchon",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPcDFPYlpyNG4yZmE5Umt3dzJjTmM5RDJCeFhNaXNLWDAwMGxsb1lBZTJNYmR2eGtBQnc0LU1uM1VQOC11WWtEenB3QW4zaXh4Q1JYX0Z1MjZ0VGhxQ0Jic1I0RVFyVWVvOHJxTjl1ZmVDa3BBdmJFVUVUR3VTVk96UWFyZVNISTFUYkFpNG9vM1pPaTlBaUtnekYtYk96WVd6VzE2LUVYYkVZZmhwYXRkRU84cDRHQm8wTEhEQUpRRWVkQ0VwN1QwbzBBejN5WHl0TWh1YllvR0ZFU3V1c1BtaVpqVkktRFRFNXloZjdHWmg1WjY3NXF2blVqeUhTV3RmYVE?oc=5",
+     "id": "argaisonyamalembargo2027",
+     "title": "GNL russe : la France reçoit la 200e cargaison européenne de Yamal avant l’embargo",
+     "link": "https://lenergeek.com/2026/12/08/gnl-russe-france-200e-cargaison-yamal-embargo-2027/",
      "tags": [
       "fr",
       "power",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'interdiction européenne des dernières importations de GNL russe sous contrat de long terme s'applique dans 24 jours, au 1er janvier.",
+     "what_en": "The EU ban on the last Russian LNG imports under long-term contracts applies in 24 days, on 1 January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mberoffshoretenderlaunch",
+     "title": "Belgium sets offshore wind tender launch date",
+     "link": "https://www.renews.biz/offshore-wind/belgium-sets-21-december-offshore-tender-launch/",
+     "tags": [
+      "power",
+      "renewables",
+      "regulation",
       "watch"
      ],
+     "section": "projects",
      "sources": [
-      "Les Echos"
+      "reNEWS",
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'arrivée au pouvoir de Jean-Luc Mélenchon pourrait avoir un impact négatif sur la filière nucléaire.",
-     "what_en": "Jean-Luc Mélenchon's rise to power could have a negative impact on the nuclear industry.",
+     "what": "Les règles révisées de l'appel d'offres de la zone Princess Elisabeth restreignent les turbines chinoises.",
+     "what_en": "The revised rules of the Princess Elisabeth Zone tender restrict Chinese turbines.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "3snltyllsaxd6y2pfa2fboc5",
-     "title": "La France prépare de nouveaux EPR2 pour sécuriser son électricité",
-     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPb1lVYWtBX2FZb201RXpoR0MtR09jcHdwSzJ2SVNwcUFFYTY0MmpzX2lRN25KNkM0ekZmaWM4NGZTRFFJd2ZnTUY1Sno1Qm5HU0dfMFZveDJUekRGZ3JHdlVxNWVCWjZZR0RwYVZJaEFlVU5MdmJiZ012UnZMV3NjZC14Sy1DbDNQWXdHWS14MDNLVGFtaU9DWmd5bFd2S1p6eVlJckxfRzJDUGk0QW1qRnMwNzFsRWtqR3B3SnltYllSaXd6Y2pfa2FB?oc=5",
+     "id": "imcoardianagreeinvestewe",
+     "title": "AIMCo and Ardian agree to invest in German energy utility EWE",
+     "link": "https://www.energymonitor.ai/news/aimco-ardian-agree-invest-ewe/",
      "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "power"
+      "power",
+      "deal",
+      "renewables"
      ],
+     "section": "deals",
      "sources": [
-      "Connaissance des Énergies"
+      "Energy Monitor",
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Cela vise à améliorer la sécurité énergétique",
-     "what_en": "This aims to improve energy security",
+     "what": "Le fonds de pension canadien et le fonds français prennent ensemble une participation dans ce fournisseur intégré du nord de l'Allemagne.",
+     "what_en": "The Canadian pension fund and the French fund jointly take a stake in this integrated utility of northern Germany.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1429,8 +1544,14 @@
   }
  ],
  "pinned": null,
- "brief": "La disponibilité du parc nucléaire français est limitée à 52,0 GW, ce qui pousse les prix à la hausse. La consommation d'électricité est également élevée en raison du froid, ce qui accentue la pression sur les prix. Le gouvernement a annoncé la construction de huit nouveaux réacteurs EPR2, mais cela n'aura pas d'impact immédiat sur les prix. Les attaques contre les pétroliers dans le détroit d'Ormuz et les actions des Houthis visant les installations énergétiques saoudiennes entretiennent la prime de risque géopolitique,. Les exportations de gaz norvégiennes sont en baisse en raison d'un incident sur un site de production, ce qui pousse les prix du gaz à la hausse. Cependant, les flux norvégiens devraient revenir à des niveaux normaux, ce qui pourrait modérer les prix.",
- "brief_en": "French nuclear power availability is limited to 52.0 GW, pushing prices up. Electricity consumption is also high due to cold weather, increasing pressure on prices. The government has announced the construction of eight new EPR2 reactors, but this will not have an immediate impact on prices. Attacks on tankers in the Strait of Hormuz and Houthi actions targeting Saudi energy facilities maintain the geopolitical risk premium, pushing oil prices up. Norwegian gas exports are down due to an incident at a production site, pushing gas prices up. However, Norwegian flows are expected to return to normal levels, which could moderate prices.",
- "brief_links": [],
- "brief_auto": "context"
+ "brief": "Le retour du vent fait chuter le spot français à 214 €/MWh pour ce mercredi (−24 %). La France cote désormais au-dessus de l'Allemagne, à 196 €/MWh, et des Pays-Bas, à 187 €/MWh. Les prévisions ont effacé le retour du froid annoncé pour le 13 : les températures resteraient proches ou au-dessus des normales jusqu'au 18 décembre, avec un vent supérieur à la normale presque chaque jour. Le gaz a pourtant rebondi mardi, à 79 €/MWh (+3 %), après l'attaque d'un méthanier qatari dans le détroit d'Ormuz, le deuxième touché ce mois-ci. La courbe a suivi : le contrat janvier remonte à 198 €/MWh et le Cal 27 à 119 €/MWh (+2 %). Lundi, le prix des écarts, payé par les acteurs dont la production ou la consommation s'écarte de leur prévision, a atteint 8 186 €/MWh à 15 h 15, son plus haut depuis le début de la série en octobre 2024. Avec 77 GW de consommation, peu de vent et des échanges presque nuls, RTE a dû activer la réserve secondaire jusqu'au haut de sa courbe d'offres. Aucun article n'en parle encore. Côté nucléaire, Emmanuel Macron a annoncé mardi huit réacteurs EPR2 supplémentaires, sur quatre sites.",
+ "brief_en": "The return of wind sends the French spot down to 214 €/MWh for this Wednesday (−24%). France now trades above Germany, at 196 €/MWh, and the Netherlands, at 187 €/MWh. Forecasts have erased the cold spell expected from the 13th: temperatures would stay close to or above normal until 18 December, with wind above normal almost every day. Gas nevertheless rebounded on Tuesday, to 79 €/MWh (+3%), after an attack on a Qatari LNG carrier in the Strait of Hormuz, the second hit this month. The curve followed: January rose back to 198 €/MWh and Cal 27 to 119 €/MWh (+2%). On Monday, the imbalance price, paid by players whose output or consumption departs from their forecast, reached 8,186 €/MWh at 15:15, its highest since the series began in October 2024. With 77 GW of demand, little wind and near-zero exchanges, RTE had to activate the secondary reserve up to the top of its offer curve. No article covers it yet. On nuclear, Emmanuel Macron announced on Tuesday eight more EPR2 reactors, on four sites.",
+ "brief_links": [
+  {
+   "title": "Qatari LNG Tanker Caught Fire in Strait of Hormuz After Attack",
+   "source": "Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMy1UcE9uRkdHOTIyLU15eW9WVS1iOHFfSTZWdjZ3QWRKUkdtMEdPTVdwUEk4WDMzdl9qUzR1eERjeFg3eHV3d3VJVWFaVXJUZ09wU3RDaHhUVGJwYWtRMFpUYk1UQkhZZk5FSXNhWHhlRG8zQUdjQzdsZGdndlFEZkI2TUphWDlRYkdhTy1UNWJTZzBVZ3RCenZ1R3lsb1Y3UldfUlllNnlfTFdka3pQNVEzdw?oc=5"
+  }
+ ],
+ "brief_auto": "claude"
 }
