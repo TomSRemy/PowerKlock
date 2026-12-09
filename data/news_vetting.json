@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -2513,6 +2513,246 @@
     "en": "Little-known Russian agency."
    },
    "date": "2026-12-08"
+  },
+  "Afrique sur 7": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information africain peu connu.",
+    "en": "Little-known African news site."
+   },
+   "date": "2026-12-09"
+  },
+  "Apple": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'entreprise hors sujet.",
+    "en": "Corporate site, off topic."
+   },
+   "date": "2026-12-09"
+  },
+  "Báo Cần Thơ": {
+   "level": "state",
+   "why": {
+    "fr": "Journal provincial vietnamien d'État.",
+    "en": "Vietnamese provincial state newspaper."
+   },
+   "date": "2026-12-09"
+  },
+  "Construction Briefing": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel du BTP.",
+    "en": "Construction trade outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "Crypto Briefing": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site d'actualité des cryptomonnaies.",
+    "en": "Cryptocurrency news site."
+   },
+   "date": "2026-12-09"
+  },
+  "Egypt Oil & Gas": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel du pétrole et du gaz en Égypte.",
+    "en": "Egyptian oil and gas trade outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "El Watan": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien algérien.",
+    "en": "Algerian daily."
+   },
+   "date": "2026-12-09"
+  },
+  "euro petrole": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel français du pétrole et de l'énergie.",
+    "en": "French oil and energy trade outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "GB News": {
+   "level": "activist",
+   "why": {
+    "fr": "Chaîne britannique à la ligne politique très marquée.",
+    "en": "British channel with a very marked political line."
+   },
+   "date": "2026-12-09"
+  },
+  "HotAir": {
+   "level": "activist",
+   "why": {
+    "fr": "Blog politique américain très engagé.",
+    "en": "Highly partisan US political blog."
+   },
+   "date": "2026-12-09"
+  },
+  "Installer Online": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel britannique des installateurs.",
+    "en": "British installers' trade outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "irish-presidency.consilium.europa.eu": {
+   "level": "official",
+   "why": {
+    "fr": "Site de la présidence irlandaise du Conseil de l'UE.",
+    "en": "Site of the Irish presidency of the Council of the EU."
+   },
+   "date": "2026-12-09"
+  },
+  "L'Avenir": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional belge.",
+    "en": "Belgian regional daily."
+   },
+   "date": "2026-12-09"
+  },
+  "La Lettre M": {
+   "level": "press",
+   "why": {
+    "fr": "Lettre d'information économique régionale (Occitanie).",
+    "en": "Regional business newsletter (Occitanie)."
+   },
+   "date": "2026-12-09"
+  },
+  "Melles750": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-09"
+  },
+  "Mer et Marine": {
+   "level": "press",
+   "why": {
+    "fr": "Média maritime français.",
+    "en": "French maritime outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "Meteora Web": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site météo grand public peu connu.",
+    "en": "Little-known popular weather site."
+   },
+   "date": "2026-12-09"
+  },
+  "Military.com": {
+   "level": "press",
+   "why": {
+    "fr": "Média américain spécialisé défense.",
+    "en": "US defence news outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "Pasquale Pillitteri": {
+   "level": "unverified",
+   "why": {
+    "fr": "Blog personnel.",
+    "en": "Personal blog."
+   },
+   "date": "2026-12-09"
+  },
+  "Ports et corridors": {
+   "level": "press",
+   "why": {
+    "fr": "Média professionnel portuaire et logistique.",
+    "en": "Ports and logistics trade outlet."
+   },
+   "date": "2026-12-09"
+  },
+  "Réseau Sortir du nucléaire": {
+   "level": "association",
+   "why": {
+    "fr": "Fédération d'associations antinucléaires.",
+    "en": "Federation of anti-nuclear associations."
+   },
+   "date": "2026-12-09"
+  },
+  "TF1 Info": {
+   "level": "press",
+   "why": {
+    "fr": "Service d'information de TF1.",
+    "en": "TF1's news service."
+   },
+   "date": "2026-12-09"
+  },
+  "The Taos News": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire local américain.",
+    "en": "US local weekly."
+   },
+   "date": "2026-12-09"
+  },
+  "The Times of India": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien indien.",
+    "en": "Indian daily."
+   },
+   "date": "2026-12-09"
+  },
+  "VOI.ID": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information indonésien peu connu.",
+    "en": "Little-known Indonesian news site."
+   },
+   "date": "2026-12-09"
+  },
+  "Windtech International": {
+   "level": "press",
+   "why": {
+    "fr": "Revue professionnelle de l'éolien.",
+    "en": "Wind energy trade magazine."
+   },
+   "date": "2026-12-09"
+  },
+  "Windward": {
+   "level": "commercial",
+   "why": {
+    "fr": "Société de données maritimes.",
+    "en": "Maritime data company."
+   },
+   "date": "2026-12-09"
+  },
+  "www.tmgm.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-09"
+  },
+  "yespress.io": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-09"
+  },
+  "شبكة تواصل الإخبارية": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information saoudien peu connu.",
+    "en": "Little-known Saudi news site."
+   },
+   "date": "2026-12-09"
   }
  }
 }
