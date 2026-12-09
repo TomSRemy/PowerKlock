@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T04:40:18+00:00",
+ "updated": "2026-12-09T04:41:00+00:00",
  "outlets": [
   {
    "outlet": "Afrique sur 7",
@@ -44,12 +44,6 @@
    "first_seen": "2026-12-08"
   },
   {
-   "outlet": "euro petrole",
-   "site": "euro-petrole.com",
-   "n": 1,
-   "first_seen": "2026-12-09"
-  },
-  {
    "outlet": "GB News",
    "site": "gbnews.com",
    "n": 1,
@@ -70,6 +64,12 @@
   {
    "outlet": "irish-presidency.consilium.europa.eu",
    "site": "irish-presidency.consilium.europa.eu",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Juriguide",
+   "site": "juriguide.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
