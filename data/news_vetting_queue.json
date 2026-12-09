@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09T05:41:02+00:00",
+ "updated": "2026-12-09T06:40:57+00:00",
  "outlets": [
   {
-   "outlet": "AAstocks",
-   "site": "aastocks.com",
+   "outlet": "8AM Media",
+   "site": "8am.media",
    "n": 1,
    "first_seen": "2026-12-09"
   },
   {
-   "outlet": "femina.fr",
-   "site": "femina.fr",
+   "outlet": "AAstocks",
+   "site": "aastocks.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
@@ -20,8 +20,20 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
    "outlet": "Le Quotidien de La Réunion",
    "site": "lequotidien.re",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Lequotidien",
+   "site": "lequotidien.lu",
    "n": 1,
    "first_seen": "2026-12-09"
   }
