@@ -156,7 +156,7 @@
     const S = cs && cs.series || {}, P = k => (S[k] || {}).points || [];
     await PKConv.calGas();   // how the Cal follows gas (the site's one sentence)
     const fresh = dg && Date.now() - Date.parse(dg.updated) < 5 * 864e5, ctxT = fresh ? (dg.context || []) : [], OL = fresh ? (dg.outlook || {}) : {};
-    const NOTE = T('notes de marché', 'market notes'), PRICE = T('tendance des prix', 'price trend');
+    const NOTE = T('notes de marché · rédigé automatiquement', 'market notes · written automatically'), PRICE = T('tendance des prix', 'price trend');
     const chip = t => `<span class="wk-chip ${t === 'up' ? 'wk-up' : t === 'down' ? 'wk-dn' : 'wk-fl'}">${t === 'up' ? '↑ ' + T('haussier', 'bullish') : t === 'down' ? '↓ ' + T('baissier', 'bearish') : '→ ' + T('neutre', 'neutral')}</span>`;
     const byPrice = c => c == null || Math.abs(c) < 1 ? 'flat' : c > 0 ? 'up' : 'down';
     const txt = o => { if (!o) return ''; const t = String((isFr() ? o.text : (o.text_en || o.text)) || '').replace(/\.?\s*$/, '.'); return esc(t.charAt(0).toUpperCase() + t.slice(1)); };
