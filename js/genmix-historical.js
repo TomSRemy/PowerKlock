@@ -1158,39 +1158,44 @@
   function _gmhDrillBuildBanner(tab, zone, p) {
     const builder = window._gmBuildMarketBanner;
     if (typeof builder !== 'function') return '';
-    const ZONE_NAMES = window.GM_ZONE_NAMES || window._GMD_ZONE_NAMES || {};
-    const country = ZONE_NAMES[zone] || zone;
-    const period = window._gmhPeriod;
+    // written in the page's language (_gmT, js/genmix.js): what the data shows, never what to do
+    const T = window._gmT, N = window._gmN, SG = window._gmSigned;
+    const country = window._gmZoneName(zone);
+    const period = window._gmPeriodName(window._gmhPeriod);
+    const W = t => `<strong style="color:#fff">${t}</strong>`;
 
     if (tab === 'profile') {
       const max = Math.max(...p.dailySeries.load);
       const min = Math.min(...p.dailySeries.load);
       const avg = p.avgLoadGW;
       const spread = max - min;
-      const line1 = `${country} · period ${period} · avg load <strong style="color:#fff">${avg.toFixed(2)} GW</strong>, range <strong style="color:#fff">${min.toFixed(1)}–${max.toFixed(1)} GW</strong> (spread ${spread.toFixed(1)} GW).`;
+      const line1 = T(`${country} · over ${period} · average load ${W(N(avg, 2) + ' GW')}, from ${W(N(min, 1) + ' to ' + N(max, 1) + ' GW')} day to day (gap ${N(spread, 1)} GW).`,
+        `${country} · sur ${period} · consommation moyenne ${W(N(avg, 2) + ' GW')}, de ${W(N(min, 1) + ' à ' + N(max, 1) + ' GW')} selon les jours (écart ${N(spread, 1)} GW).`);
       let verdict = '';
-      if (spread / avg > 0.3) verdict = `Wide swing in daily load — strong seasonal/weather variability, useful signal for BESS arbitrage modelling.`;
-      else if (spread / avg < 0.15) verdict = `Stable daily load profile, baseload-driven zone.`;
-      else verdict = `Typical seasonal variation, no anomaly stand-out.`;
+      if (spread / avg > 0.3) verdict = T(`Wide swing in daily load: the season and the weather move demand a lot over the period.`, `Forte amplitude de la consommation journalière : la saison et la météo la font beaucoup varier sur la période.`);
+      else if (spread / avg < 0.15) verdict = T(`Stable daily load, little moved by the season or the weather.`, `Consommation journalière stable, peu sensible à la saison et à la météo.`);
+      else verdict = T(`Usual seasonal variation, no day out of line.`, `Variation saisonnière habituelle, aucun jour hors norme.`);
       return builder({ line1, verdict });
     }
     if (tab === 'mix') {
-      const FUEL_META = window.GM_FUEL_META || {};
-      const dom = FUEL_META[p.dom] || { label: p.dom };
-      const line1 = `${country} mix over ${period} · <strong style="color:#fff">${dom.label}</strong> dominant at ${((p[p.dom] || 0) / p.totalTWh * 100).toFixed(0)}%. Renewables ${p.renPct.toFixed(0)}%, fossil ${p.fosPct.toFixed(0)}%.`;
+      const domPct = N((p[p.dom] || 0) / p.totalTWh * 100, 0), ren = N(p.renPct, 0), fos = N(p.fosPct, 0);
+      const line1 = T(`${country} mix over ${period} · ${W(window._gmFuelName(p.dom))} first with ${domPct} %. Renewables ${ren} %, fossil ${fos} %.`,
+        `${country} · mix sur ${period} : ${W(window._gmFuelName(p.dom))} en tête avec ${domPct} %. Renouvelables ${ren} %, fossiles ${fos} %.`);
       let verdict = '';
-      if (p.renPct > 60) verdict = `High REN penetration this period — strong capture-rate compression for wind/solar, watch cannibalisation risk on PPA economics.`;
-      else if (p.fosPct > 30) verdict = `Fossil-heavy period — strong correlation between gas/coal spreads and zonal prices.`;
-      else verdict = `Balanced mix · neither extreme.`;
+      if (p.renPct > 60) verdict = T(`Renewables above 60 % over the period: in sunny or windy hours they push the price down, and wind and solar parks earn less than the average price.`,
+        `Renouvelables au-dessus de 60 % sur la période : aux heures de soleil ou de vent, ils tirent le prix vers le bas, et les parcs éoliens et solaires touchent moins que le prix moyen.`);
+      else if (p.fosPct > 30) verdict = T(`Fossil-heavy period: the cost of gas, coal and CO₂ weighs directly on the zone’s prices.`, `Période très fossile : le coût du gaz, du charbon et du CO₂ pèse directement sur les prix de la zone.`);
+      else verdict = T(`Balanced mix over the period, neither mostly renewable nor mostly fossil.`, `Mix équilibré sur la période, ni surtout renouvelable ni surtout fossile.`);
       return builder({ line1, verdict });
     }
     if (tab === 'carbon') {
-      const line1 = `${country} carbon · period avg <strong style="color:#fff">${Math.round(p.co2)} g/kWh</strong>. ${p.dCo2Y1 == null ? 'No Y-1 archive for comparison.' : `Y-1 delta <strong style="color:#fff">${p.dCo2Y1 >= 0 ? '+' : ''}${Math.round(p.dCo2Y1)} g/kWh</strong>.`}`;
+      const line1 = T(`${country} carbon intensity · period average ${W(N(p.co2, 0) + ' g CO₂/kWh')}. ${p.dCo2Y1 == null ? 'No archive a year earlier to compare.' : `Against a year earlier ${W(SG(p.dCo2Y1, 0) + ' g CO₂/kWh')}.`}`,
+        `${country} · intensité carbone moyenne sur la période ${W(N(p.co2, 0) + ' g CO₂/kWh')}. ${p.dCo2Y1 == null ? 'Pas d’archive un an plus tôt pour comparer.' : `Sur un an : ${W(SG(p.dCo2Y1, 0) + ' g CO₂/kWh')}.`}`);
       let verdict = '';
       if (p.dCo2Y1 == null) verdict = '';
-      else if (p.dCo2Y1 < -20) verdict = `Decarbonisation trajectory on track — clear improvement vs Y-1, attractive zone for low-carbon offtake.`;
-      else if (p.dCo2Y1 > 20) verdict = `Backsliding vs Y-1 — likely fossil ramp-up (gas-dispatch arbitrage, nuclear maintenance).`;
-      else verdict = `Stable carbon intensity YoY — incremental progress.`;
+      else if (p.dCo2Y1 < -20) verdict = T(`Clearly lower than a year earlier: a smaller fossil share in the mix.`, `Nettement plus bas qu’un an plus tôt : une part fossile plus faible dans le mix.`);
+      else if (p.dCo2Y1 > 20) verdict = T(`Clearly higher than a year earlier: fossil plants ran more, for example to make up for less nuclear or less wind.`, `Nettement plus haut qu’un an plus tôt : les centrales fossiles ont davantage tourné, par exemple pour compenser moins de nucléaire ou moins de vent.`);
+      else verdict = T(`Close to a year earlier (less than 20 g CO₂/kWh apart).`, `Proche d’un an plus tôt (moins de 20 g CO₂/kWh d’écart).`);
       return builder({ line1, verdict });
     }
     if (tab === 'seasonal') {
@@ -1199,8 +1204,10 @@
       const wk = mean(c.slice(0, 5).flat()), we = mean(c.slice(5).flat());
       const byH = Array.from({ length: 24 }, (_, h) => mean(c.map(r => r[h])));
       const pk = byH.indexOf(Math.max(...byH));
-      const line1 = `${country} typical generation shape over ${period} · weekends ${wk > 0 ? Math.round((we / wk - 1) * 100) : 0}% vs weekdays, highest hour ${String(pk).padStart(2, '0')}:00.`;
-      return builder({ line1, verdict: 'Average of the archived days, by weekday and hour.' });
+      const d = wk > 0 ? Math.round((we / wk - 1) * 100) : 0;
+      const line1 = T(`${country} typical generation shape over ${period} · weekends ${SG(d, 0)} % against weekdays, highest hour ${String(pk).padStart(2, '0')}:00.`,
+        `${country} · profil type de production sur ${period} · week-ends ${SG(d, 0)} % par rapport à la semaine, heure la plus haute ${pk} h.`);
+      return builder({ line1, verdict: T('Average of the archived days, by weekday and hour.', 'Moyenne des jours archivés, par jour de la semaine et par heure.') });
     }
     return '';
   }
@@ -1559,8 +1566,11 @@
   function _gmhczBuildBanner(view, pdata) {
     const builder = window._gmBuildMarketBanner;
     if (typeof builder !== 'function') return '';
-    const period = window._gmhPeriod;
+    const T = window._gmT, N = window._gmN;
+    const period = window._gmPeriodName(window._gmhPeriod);
     const zones = Object.keys(pdata);
+    const W = t => `<strong style="color:#fff">${t}</strong>`;
+    const LBL = { ren: T('Renewable %', '% renouvelable'), co2: 'CO₂ g/kWh', load: T('Average load GW', 'consommation moyenne GW'), energy: T('Energy TWh', 'énergie TWh') };
 
     const ranks = zones.map(z => ({ z, ...pdata[z] }));
     const topRen = [...ranks].sort((a, b) => b.renPct - a.renPct)[0];
@@ -1568,29 +1578,39 @@
 
     if (view === 'ranking') {
       const metric = window._gmhcz.metric;
-      const lbl = { ren: 'Renewable %', co2: 'CO₂ g/kWh', load: 'Avg load GW', energy: 'Energy TWh' }[metric];
-      const ranked = [...zones].sort((a, b) => metric === 'co2' ? pdata[a][metric === 'co2' ? 'co2' : metric === 'ren' ? 'renPct' : metric === 'load' ? 'avgLoadGW' : 'energyTWh'] - pdata[b][metric === 'co2' ? 'co2' : metric === 'ren' ? 'renPct' : metric === 'load' ? 'avgLoadGW' : 'energyTWh'] : pdata[b][metric === 'co2' ? 'co2' : metric === 'ren' ? 'renPct' : metric === 'load' ? 'avgLoadGW' : 'energyTWh'] - pdata[a][metric === 'co2' ? 'co2' : metric === 'ren' ? 'renPct' : metric === 'load' ? 'avgLoadGW' : 'energyTWh']);
+      const lbl = LBL[metric];
+      const ranked = [...zones].sort((a, b) => metric === 'co2' ? _gmhczMetricValue(pdata[a], metric) - _gmhczMetricValue(pdata[b], metric) : _gmhczMetricValue(pdata[b], metric) - _gmhczMetricValue(pdata[a], metric));
       const top = ranked[0]; const bot = ranked[ranked.length - 1];
       const topV = _gmhczMetricValue(pdata[top], metric);
       const botV = _gmhczMetricValue(pdata[bot], metric);
-      const line1 = `Cross-zone period ${period} on <strong style="color:#fff">${lbl}</strong> · top <strong style="color:#fff">${top}</strong>, bottom <strong style="color:#fff">${bot}</strong>. Spread ${Math.abs(topV - botV).toFixed(1)}${_gmhczMetricUnit(metric)}.`;
-      const verdict = `Geographic dispersion structural over ${period}. ${metric === 'co2' ? 'Low-carbon zones offer attractive offtake terms.' : 'Capture-price differentials follow REN penetration.'}`;
+      const gap = N(Math.abs(topV - botV), 1) + (metric === 'ren' ? T(' pts', ' points') : metric === 'co2' ? ' g CO₂/kWh' : _gmhczMetricUnit(metric));
+      const line1 = T(`Zones over ${period} on ${W(lbl)} · first ${W(top)}, last ${W(bot)}. Gap ${gap}.`,
+        `Zones sur ${period}, ${W(lbl)} · en tête ${W(top)}, en dernier ${W(bot)}. Écart ${gap}.`);
+      const verdict = metric === 'co2' ? T(`The gap holds over ${period}: it comes from each zone’s fleet (nuclear, hydro and renewables against gas and coal), not from a few days.`, `L’écart tient sur ${period} : il vient du parc de chaque zone (nucléaire, hydraulique et renouvelables contre gaz et charbon), pas de quelques jours.`)
+        : metric === 'ren' ? T(`Over ${period} the gap reflects each zone’s fleet; where renewables weigh more, wind and solar push the price down more often.`, `Sur ${period}, l’écart reflète le parc de chaque zone ; là où les renouvelables pèsent plus, l’éolien et le solaire tirent plus souvent le prix vers le bas.`)
+        : T(`Over ${period} the gap mostly reflects the size of each zone’s demand.`, `Sur ${period}, l’écart reflète surtout la taille de la consommation de chaque zone.`);
       return builder({ line1, verdict });
     }
     if (view === 'heatmap') {
-      const line1 = `EU mix structure over ${period} · top REN: <strong style="color:#fff">${topRen.z}</strong> (${topRen.renPct.toFixed(0)}%). Cleanest grid: <strong style="color:#fff">${cleanCo2.z}</strong> (${Math.round(cleanCo2.co2)} g/kWh).`;
-      const verdict = `Period heatmap shows structural shares — useful for identifying zones with consistent renewable penetration (offtake/PPA targets).`;
+      const line1 = T(`Mix of each zone over ${period} · most renewable: ${W(topRen.z)} (${N(topRen.renPct, 0)} %). Lowest carbon intensity: ${W(cleanCo2.z)} (${N(cleanCo2.co2, 0)} g CO₂/kWh).`,
+        `Mix de chaque zone sur ${period} · la plus renouvelable : ${W(topRen.z)} (${N(topRen.renPct, 0)} %). Plus faible intensité carbone : ${W(cleanCo2.z)} (${N(cleanCo2.co2, 0)} g CO₂/kWh).`);
+      const verdict = T(`Each cell is a source’s share over the period: it shows which zones keep a high renewable share over time.`,
+        `Chaque case donne la part d’une source sur la période : on y voit quelles zones gardent une forte part renouvelable dans la durée.`);
       return builder({ line1, verdict });
     }
     if (view === 'trends') {
-      const line1 = `Daily trajectory over ${period} on <strong style="color:#fff">${{ ren: 'REN %', co2: 'CO₂ g/kWh', load: 'avg load GW', energy: 'daily energy TWh' }[window._gmhcz.metric]}</strong> · ${zones.length} zones overlaid.`;
-      const verdict = `Look for divergent paths (decarbonisation winners vs laggards) and synchronised swings (weather-driven correlations).`;
+      const tl = { ren: T('Renewable %', '% renouvelable'), co2: 'CO₂ g/kWh', load: T('average load GW', 'consommation moyenne GW'), energy: T('daily energy TWh', 'énergie par jour TWh') }[window._gmhcz.metric];
+      const line1 = T(`Day by day over ${period} on ${W(tl)} · ${zones.length} zones overlaid.`, `Jour par jour sur ${period}, ${W(tl)} · ${zones.length} zones superposées.`);
+      const verdict = T(`Curves that part show zones whose mix changes on its own; curves that move together follow the same weather.`,
+        `Les courbes qui s’écartent montrent des zones dont le mix évolue à part ; celles qui bougent ensemble suivent la même météo.`);
       return builder({ line1, verdict });
     }
     if (view === 'spread') {
       const ref = window._gmhcz.ref;
-      const line1 = `Spread vs <strong style="color:#fff">${ref}</strong> on ${{ ren: 'REN %', co2: 'CO₂ g/kWh' }[window._gmhcz.metric] || 'metric'}, period ${period}.`;
-      const verdict = `Use this to size cross-border offtake premiums and quantify carbon-arbitrage between zones.`;
+      const line1 = T(`Gap to ${W(ref)} on ${{ ren: 'Renewable %', co2: 'CO₂ g/kWh' }[window._gmhcz.metric] || 'the measure'}, over ${period}.`,
+        `Écart avec ${W(ref)} sur ${{ ren: '% renouvelable', co2: 'CO₂ g/kWh' }[window._gmhcz.metric] || 'la mesure'}, sur ${period}.`);
+      const verdict = T(`Each bar is a zone’s value minus ${ref}’s over the period, in the measure’s own unit.`,
+        `Chaque barre donne la valeur d’une zone moins celle de ${ref} sur la période, dans l’unité de la mesure.`);
       return builder({ line1, verdict });
     }
     return '';

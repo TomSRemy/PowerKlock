@@ -496,53 +496,54 @@
     let title, body;
     const dec = v => _fr() ? String(v).replace('.', ',') : v;   // 12.5 → 12,5
     const fmt2 = (v, d) => dec(fmt(v, d));
+    // a power price, the gas plant cost and TTF in €/MWh, EUA in €/t (full units, both languages)
     if (_fr()) {   // the same sentences in French
       const nbF = ZONE_SHORT[data.nbZone] || 'voisin';
       if (moment.kind === 'floor') {
-        title = dowCap + ' ' + time + ' · ' + ((solar || 0) > (wind || 0) ? 'le solaire' : 'l’éolien') + ' fait le prix';
+        title = dowCap + ' ' + time + ' · ' + ((solar || 0) > (wind || 0) ? 'le solaire' : 'l’éolien') + ' fait baisser le prix';
         if (ok(windSpeed)) parts.push('vent à ' + fmt2(windSpeed) + ' m/s (100 m)');
         if (ok(wind) || ok(solar)) parts.push(W(fmt2((wind || 0) + (solar || 0)) + ' GW d’éolien et de solaire') + (load != null ? ' pour ' + fmt2(demand) + ' GW de demande (' + renCover + ' %)' : ''));
         if (ok(resid) && ok(nucA)) parts.push('demande résiduelle de ' + fmt2(resid) + ' GW, ' + (resid < nucA ? 'sous' : 'au-dessus de') + ' ' + fmt2(nucA, 0) + ' GW de nucléaire disponible');
-        body = (parts.length ? parts.join(', ') + ' : ' : '') + 'le gaz sort de l’ordre de mérite' + (ok(srmc) ? ' (coût ' + fmt2(srmc, 0) + ' €)' : '') + ', le prix tombe à <b style="color:#14D3A9">' + fmt2(price, 1) + ' €</b>' + (ok(nbP) ? ' (' + nbF + ' ' + fmt2(nbP, 0) + ' €)' : '') + '.';
+        body = (parts.length ? parts.join(', ') + ' : ' : '') + 'plus de vent et de soleil font baisser le prix, qui tombe à <b style="color:#14D3A9">' + fmt2(price, 1) + ' €/MWh</b>' + (ok(srmc) && price < srmc ? ', sous le coût d’une centrale gaz (' + fmt2(srmc, 0) + ' €/MWh)' : '') + (ok(nbP) ? ' ; ' + nbF + ' ' + fmt2(nbP, 0) + ' €/MWh' : '') + '.';
       } else if (moment.kind === 'peak') {
         title = dowCap + ' ' + time + ' · pic';
         if (ok(wind)) parts.push('seulement <b style="color:#ED6965">' + fmt2(wind) + ' GW</b> d’éolien' + (ok(windSpeed) ? ' (' + fmt2(windSpeed) + ' m/s)' : ''));
         if (ok(load)) parts.push('demande à ' + fmt2(demand) + ' GW');
         if (ok(resid) && ok(nucA)) parts.push('demande résiduelle ' + W(fmt2(resid) + ' GW') + ' pour ' + fmt2(nucA, 0) + ' GW de nucléaire');
         body = (parts.length ? parts.join(', ') + ' : ' : '') + (ok(fossil) && fossil > 0.5 ? 'les centrales gaz tournent (' + W(fmt2(fossil) + ' GW') + ')' : 'il faut des imports et des centrales flexibles')
-          + (ok(srmc) ? ', prix ' + (price > srmc ? W(fmt2(price - srmc, 0) + ' € au-dessus') : W(fmt2(srmc - price, 0) + ' € en dessous')) + ' du coût d’une centrale gaz (CCGT 49,1 %, ' + fmt2(srmc, 0) + ' €)' : '')
-          + (ok(ttf) && ok(eua) ? '. TTF ' + fmt2(ttf, 0) + ' · EUA ' + fmt2(eua, 0) : '') + '.';
+          + (ok(srmc) ? ', prix ' + (price > srmc ? W(fmt2(price - srmc, 0) + ' €/MWh au-dessus') : W(fmt2(srmc - price, 0) + ' €/MWh en dessous')) + ' du coût d’une centrale gaz (CCGT 49,1 %, ' + fmt2(srmc, 0) + ' €/MWh)' : '')
+          + (ok(ttf) && ok(eua) ? '. TTF ' + fmt2(ttf, 0) + ' €/MWh · EUA ' + fmt2(eua, 0) + ' €/t' : '') + '.';
       } else if (moment.kind === 'cannibalisation') {
         const solarCover = demand ? ((solar || 0) / demand * 100).toFixed(0) : null;
-        title = dowCap + ' ' + time + ' · courbe en canard';
-        body = 'Le solaire à ' + W(fmt2(solar) + ' GW') + (solarCover ? ' couvre ' + solarCover + ' % de la demande' : '') + ' à midi : cannibalisation classique, prix à <b style="color:#5FA8D3">' + fmt2(price, 1) + ' €</b>. Le taux de capture solaire en pâtit.';
+        title = dowCap + ' ' + time + ' · creux solaire';
+        body = 'Le solaire à ' + W(fmt2(solar) + ' GW') + (solarCover ? ' couvre ' + solarCover + ' % de la demande' : '') + ' à midi : il tire le prix à <b style="color:#5FA8D3">' + fmt2(price, 1) + ' €/MWh</b>. Les parcs solaires touchent moins à ces heures.';
       } else {
         title = dowCap + ' · creux du week-end';
-        body = (ok(demand) && demand > 0 ? 'Industrie à l’arrêt, demande ' + W(fmt2(demand) + ' GW') + ', ' : 'Industrie à l’arrêt, ') + 'le nucléaire module, l’hydraulique stocke. Pas de tension, prix ' + fmt2(price, 0) + ' €' + (ok(srmc) ? ' pour un coût de centrale gaz de ' + fmt2(srmc, 0) + ' €' : '') + '.';
+        body = (ok(demand) && demand > 0 ? 'Week-end, demande plus faible à ' + W(fmt2(demand) + ' GW') + ', ' : 'Week-end, demande plus faible, ') + 'le nucléaire module, l’hydraulique stocke. Pas de tension, prix ' + fmt2(price, 0) + ' €/MWh' + (ok(srmc) ? ' pour un coût de centrale gaz de ' + fmt2(srmc, 0) + ' €/MWh' : '') + '.';
       }
       return { title: title, body: body.charAt(0).toUpperCase() + body.slice(1), price: fmt2(price, price < 1 ? 2 : 1), spark: fmt(spark, 0) };
     }
     if (moment.kind === 'floor') {
-      title = dowCap + ' ' + time + ' · ' + ((solar || 0) > (wind || 0) ? 'solar' : 'wind') + ' sets the price';
+      title = dowCap + ' ' + time + ' · ' + ((solar || 0) > (wind || 0) ? 'solar' : 'wind') + ' pulls the price down';
       if (ok(windSpeed)) parts.push('wind at ' + fmt(windSpeed) + ' m/s (100 m)');
-      if (ok(wind) || ok(solar)) parts.push(W(fmt((wind || 0) + (solar || 0)) + ' GW of wind and solar') + (load != null ? ' for ' + fmt(demand) + ' GW of demand (' + renCover + '%)' : ''));
+      if (ok(wind) || ok(solar)) parts.push(W(fmt((wind || 0) + (solar || 0)) + ' GW of wind and solar') + (load != null ? ' for ' + fmt(demand) + ' GW of demand (' + renCover + ' %)' : ''));
       if (ok(resid) && ok(nucA)) parts.push('residual load ' + fmt(resid) + ' GW ' + (resid < nucA ? 'below' : 'above') + ' the ' + fmt(nucA, 0) + ' GW of nuclear available');
-      body = (parts.length ? parts.join(', ') + ': ' : '') + 'gas is out of the merit order' + (ok(srmc) ? ' (cost ' + fmt(srmc, 0) + ' €)' : '') + ', so the price falls to <b style="color:#14D3A9">' + fmt(price, 1) + ' €</b>' + (ok(nbP) ? ' (' + nbN + ' ' + fmt(nbP, 0) + ' €)' : '') + '.';
+      body = (parts.length ? parts.join(', ') + ': ' : '') + 'more wind and sun push the price down, to <b style="color:#14D3A9">' + fmt(price, 1) + ' €/MWh</b>' + (ok(srmc) && price < srmc ? ', below a gas plant’s cost (' + fmt(srmc, 0) + ' €/MWh)' : '') + (ok(nbP) ? '; ' + nbN + ' ' + fmt(nbP, 0) + ' €/MWh' : '') + '.';
     } else if (moment.kind === 'peak') {
       title = dowCap + ' ' + time + ' · spike';
       if (ok(wind)) parts.push('only <b style="color:#ED6965">' + fmt(wind) + ' GW</b> of wind' + (ok(windSpeed) ? ' (' + fmt(windSpeed) + ' m/s)' : ''));
       if (ok(load)) parts.push('demand at ' + fmt(demand) + ' GW');
-      if (ok(resid) && ok(nucA)) parts.push('residual load ' + W(fmt(resid) + ' GW') + ' vs ' + fmt(nucA, 0) + ' GW of nuclear');
+      if (ok(resid) && ok(nucA)) parts.push('residual load ' + W(fmt(resid) + ' GW') + ' against ' + fmt(nucA, 0) + ' GW of nuclear');
       body = (parts.length ? parts.join(', ') + ': ' : '') + (ok(fossil) && fossil > 0.5 ? 'gas plants run (' + W(fmt(fossil) + ' GW') + ')' : 'imports and flexible plants are needed')
-        + (ok(srmc) ? ', price ' + (price > srmc ? W(fmt(price - srmc, 0) + ' € above') : W(fmt(srmc - price, 0) + ' € below')) + ' the gas plant cost (CCGT 49.1 %, ' + fmt(srmc, 0) + ' €)' : '')
-        + (ok(ttf) && ok(eua) ? '. TTF ' + fmt(ttf, 0) + ' · EUA ' + fmt(eua, 0) : '') + '.';
+        + (ok(srmc) ? ', price ' + (price > srmc ? W(fmt(price - srmc, 0) + ' €/MWh above') : W(fmt(srmc - price, 0) + ' €/MWh below')) + ' a gas plant’s cost (CCGT 49.1 %, ' + fmt(srmc, 0) + ' €/MWh)' : '')
+        + (ok(ttf) && ok(eua) ? '. TTF ' + fmt(ttf, 0) + ' €/MWh · EUA ' + fmt(eua, 0) + ' €/t' : '') + '.';
     } else if (moment.kind === 'cannibalisation') {
       const solarCover = demand ? ((solar || 0) / demand * 100).toFixed(0) : null;
-      title = dowCap + ' ' + time + ' · duck curve';
-      body = 'Solar at ' + W(fmt(solar) + ' GW') + (solarCover ? ' covers ' + solarCover + '% of demand' : '') + ' at midday: classic cannibalisation, price at <b style="color:#5FA8D3">' + fmt(price, 1) + ' €</b>. Solar capture rate hit.';
+      title = dowCap + ' ' + time + ' · solar dip';
+      body = 'Solar at ' + W(fmt(solar) + ' GW') + (solarCover ? ' covers ' + solarCover + ' % of demand' : '') + ' at midday: it pulls the price to <b style="color:#5FA8D3">' + fmt(price, 1) + ' €/MWh</b>. Solar parks earn less in these hours.';
     } else {
       title = dowCap + ' · weekend lull';
-      body = (ok(demand) && demand > 0 ? 'Industry idle, load ' + W(fmt(demand) + ' GW') + ', ' : 'Industry idle, ') + 'nuclear modulating, hydro storing. No system stress, price ' + fmt(price, 0) + ' €' + (ok(srmc) ? ' vs a gas plant cost of ' + fmt(srmc, 0) + ' €' : '') + '.';
+      body = (ok(demand) && demand > 0 ? 'Weekend, lower demand at ' + W(fmt(demand) + ' GW') + ', ' : 'Weekend, lower demand, ') + 'nuclear modulating, hydro storing. No tension, price ' + fmt(price, 0) + ' €/MWh' + (ok(srmc) ? ' against a gas plant cost of ' + fmt(srmc, 0) + ' €/MWh' : '') + '.';
     }
     return { title: title, body: body.charAt(0).toUpperCase() + body.slice(1), price: fmt(price, price < 1 ? 2 : 1), spark: fmt(spark, 0) };
   }
@@ -919,10 +920,10 @@
       '<div class="ma-ht-time">' + dateLbl + ' · ' + timeLbl + (isFc ? ' ' + (window.PKF ? PKF.chip('Forecast') : '') : '') + '</div>'
       + box('Prices',
           '<div class="ma-ht-hero">'
-          + '<div class="ma-ht-hero-cell" style="border-left-color:' + priceColor + '"><div class="lab">Day-ahead ' + (ZONE_SHORT[STATE.zone] || '') + '</div><div class="big" style="color:' + priceColor + '">' + fx(price, price < 1 ? 2 : 1) + ' <span class="u">€</span></div></div>'
-          + '<div class="ma-ht-hero-cell" style="border-left-color:' + sparkColor + '"><div class="lab">vs gas plant cost (CCGT 49.1 %)</div><div class="big" style="color:' + sparkColor + '">' + (has(spark) ? (spark >= 0 ? '+' : '') + fx(spark, 0) : '--') + ' <span class="u">€</span></div></div>'
+          + '<div class="ma-ht-hero-cell" style="border-left-color:' + priceColor + '"><div class="lab">Day-ahead ' + (ZONE_SHORT[STATE.zone] || '') + '</div><div class="big" style="color:' + priceColor + '">' + fx(price, price < 1 ? 2 : 1) + ' <span class="u">€/MWh</span></div></div>'
+          + '<div class="ma-ht-hero-cell" style="border-left-color:' + sparkColor + '"><div class="lab">vs gas plant cost (CCGT 49.1 %)</div><div class="big" style="color:' + sparkColor + '">' + (has(spark) ? (spark >= 0 ? '+' : '') + fx(spark, 0) : '--') + ' <span class="u">€/MWh</span></div></div>'
           + '</div>'
-          + rows([[DRIVER_COLOURS.ttf, 'Gas plant cost', srmc, '€', 0], ['rgba(127,200,248,0.75)', (_fr() ? 'Prix ' + (ZONE_SHORT[STATE.data.nbZone] || 'voisin') : (ZONE_SHORT[STATE.data.nbZone] || 'Neighbour') + ' price'), nbP, '€', 0]]))
+          + rows([[DRIVER_COLOURS.ttf, 'Gas plant cost', srmc, '€/MWh', 0], ['rgba(127,200,248,0.75)', (_fr() ? 'Prix ' + (ZONE_SHORT[STATE.data.nbZone] || 'voisin') : (ZONE_SHORT[STATE.data.nbZone] || 'Neighbour') + ' price'), nbP, '€/MWh', 0]]))
       + box('Who sets the price', '<div class="ma-ht-marginal" style="background:' + _hexA(mgColor, 0.15) + ';color:' + mgColor + '">' + dot(mgColor) + marginal + '</div>')
       + (isFc ? fcBlock : '')
       + box('Generation and demand', rows([
@@ -959,7 +960,7 @@
     if (!host) return;
     const moments = STATE.cursors;
     if (!moments.length) {
-      host.innerHTML = '<div style="color:var(--tx3);font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px">No key moment detected. Flat market or insufficient data.</div>';
+      host.innerHTML = '<div style="color:var(--tx3);font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px">' + (_fr() ? 'Aucun moment marquant : marché plat ou données insuffisantes.' : 'No key moment detected: flat market or not enough data.') + '</div>';
       return;
     }
     host.innerHTML = moments.map(function (m, i) {
@@ -969,7 +970,7 @@
         + '<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">'
         + '<div class="ma-badge" style="background:' + _hexA(colour, 0.18) + ';color:' + colour + '">' + (i + 1) + '</div>'
         + '<div style="font-size:11.5px;color:#fff;font-weight:700">' + n.title + '</div>'
-        + '<div style="margin-left:auto;font-family:\'JetBrains Mono\',monospace;font-size:10px;color:' + colour + ';font-weight:700">' + n.price + ' €</div>'
+        + '<div style="margin-left:auto;font-family:\'JetBrains Mono\',monospace;font-size:10px;color:' + colour + ';font-weight:700">' + n.price + ' €/MWh</div>'
         + '</div>'
         + '<div style="font-size:11px;color:#B8C9D9;line-height:1.65">' + n.body + '</div>'
         + '</div>';
@@ -987,7 +988,7 @@
     const host = document.getElementById('ma-cursor-badges');
     if (!host) return;
     const moments = STATE.cursors;
-    const labels = _fr() ? { floor: 'Plancher', peak: 'Pic', cannibalisation: 'Cannibalisation', weekend: 'Week-end' } : { floor: 'Floor', peak: 'Peak', cannibalisation: 'Cannibal', weekend: 'Weekend' };
+    const labels = _fr() ? { floor: 'Plancher', peak: 'Pic', cannibalisation: 'Creux solaire', weekend: 'Week-end' } : { floor: 'Floor', peak: 'Peak', cannibalisation: 'Solar dip', weekend: 'Weekend' };
     host.innerHTML = moments.map(function (m, i) {
       const colour = EPISODE_KIND_COLOURS[m.kind] || '#7A93AB';
       const dt = STATE.data.flat.slotDates[m.idx];
@@ -995,7 +996,7 @@
       const time = String(dt.getHours()).padStart(2, '0') + 'h';
       const price = STATE.data.flat.price[m.idx];
       return '<span class="ma-cursor-badge" style="color:' + colour + ';border-color:' + _hexA(colour, 0.4) + ';background:' + _hexA(colour, 0.12) + '">'
-        + '<b>' + (i + 1) + ' · ' + (labels[m.kind] || m.kind) + '</b>&nbsp; ' + day + ' ' + time + ' · ' + (price == null ? '--' : price.toFixed(price < 1 ? 2 : 1)) + ' €'
+        + '<b>' + (i + 1) + ' · ' + (labels[m.kind] || m.kind) + '</b>&nbsp; ' + day + ' ' + time + ' · ' + (price == null ? '--' : (_fr() ? price.toFixed(price < 1 ? 2 : 1).replace('.', ',') : price.toFixed(price < 1 ? 2 : 1))) + ' €/MWh'
         + '</span>';
     }).join('');
   }
@@ -1008,13 +1009,15 @@
   function _avg(a) { const v = (a || []).filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; }
   function _buildAIContext() {
     const f = STATE.data.flat;
+    const gpc = i => { const t = f.drivers.ttf[i], e = f.drivers.eua[i]; return t != null && e != null ? t / 0.5 + 0.37 * e : null; };   // the AI's convention (prompt)
+    const G = f.price.map((p, i) => gpc(i));
     const moments = STATE.cursors.map(function (m) {
       const dt = f.slotDates[m.idx];
       return {
         kind: m.kind,
         date: dt.toISOString().slice(0, 16),
         price: _r(f.price[m.idx], 1),
-        spark: _r(f.spark[m.idx], 0),
+        price_minus_gas_plant_cost: f.price[m.idx] != null && G[m.idx] != null ? _r(f.price[m.idx] - G[m.idx], 0) : null,
         wind_GW: _r(f.wind[m.idx], 1),
         solar_GW: _r(f.solar[m.idx], 1),
         load_GW: _r(f.load[m.idx], 1),
@@ -1022,7 +1025,7 @@
         wind_speed: _r(f.drivers.windSpeed[m.idx], 0),
         ttf: _r(f.drivers.ttf[m.idx], 1),
         eua: _r(f.drivers.eua[m.idx], 1),
-        gas_plant_cost: _r(f.srmc[m.idx], 0),
+        gas_plant_cost: _r(G[m.idx], 0),
         residual_load_GW: _r(f.resid[m.idx], 1),
         nuclear_available_GW: _r(f.drivers.nucAvail[m.idx], 1),
         net_import_GW: _r(f.drivers.flux[m.idx], 1),
@@ -1031,7 +1034,6 @@
       };
     });
     const prices = f.price.filter(function (p) { return p != null; });
-    const sparks = f.spark.filter(function (p) { return p != null; });
     return {
       zone: STATE.zone,
       window_days: STATE.windowDays,
@@ -1039,13 +1041,12 @@
       price_min: _r(Math.min.apply(null, prices), 1),
       price_max: _r(Math.max.apply(null, prices), 1),
       price_avg: _r(_avg(prices), 1),
-      spark_min: _r(Math.min.apply(null, sparks), 0),
-      spark_max: _r(Math.max.apply(null, sparks), 0),
+      units: { prices: '€/MWh', ttf: '€/MWh', eua: '€/t', power: 'GW', gas_plant_cost: '€/MWh = TTF ÷ 0.5 + 0.37 × EUA' },
       ttf_avg: _r(_avg(f.drivers.ttf), 1),
       eua_avg: _r(_avg(f.drivers.eua), 1),
       negative_hours: prices.filter(function (p) { return p < 0; }).length,
-      gas_plant_cost_avg: _r(_avg(f.srmc), 0),
-      share_of_slots_above_gas_cost: (function () { let n = 0, a = 0; f.price.forEach(function (p, i) { if (p != null && f.srmc[i] != null) { n++; if (p >= f.srmc[i]) a++; } }); return n ? _r(a / n * 100, 0) : null; })(),
+      gas_plant_cost_avg: _r(_avg(G), 0),
+      share_of_slots_above_gas_cost: (function () { let n = 0, a = 0; f.price.forEach(function (p, i) { if (p != null && G[i] != null) { n++; if (p >= G[i]) a++; } }); return n ? _r(a / n * 100, 0) : null; })(),
       neighbour: STATE.data.nbZone,
       neighbour_price_avg: _r(_avg(f.nbPrice), 1),
       residual_load_avg_GW: _r(_avg(f.resid), 1),
@@ -1074,23 +1075,32 @@
     const P = idx.map(i => f.price[i]), avg = _avg(P), hi = idx.reduce((a, i) => f.price[i] > f.price[a] ? i : a, idx[0]), lo = idx.reduce((a, i) => f.price[i] < f.price[a] ? i : a, idx[0]);
     const when = i => { const d = f.slotDates[i]; return d.toLocaleDateString(_loc(), { weekday: 'short', day: 'numeric' }) + ' ' + String(d.getHours()).padStart(2, '0') + (fr ? ' h' : ':00'); };
     const S = [];
-    S.push(T2('Sur la fenêtre, le day-ahead ', 'Over the window, the day-ahead ') + ZN(STATE.zone) + T2(' a fait ', ' averaged ') + B(n(avg, 1) + ' €/MWh') + T2(' en moyenne, de ', ', from ') + B(n(f.price[lo], 0) + ' €', '#14D3A9') + ' (' + when(lo) + ')' + T2(' à ', ' to ') + B(n(f.price[hi], 0) + ' €', '#ED6965') + ' (' + when(hi) + ').');
+    S.push(T2('Sur la fenêtre, le day-ahead ', 'Over the window, the day-ahead ') + ZN(STATE.zone) + T2(' a fait ', ' averaged ') + B(n(avg, 1) + ' €/MWh') + T2(' en moyenne, de ', ', from ') + B(n(f.price[lo], 0) + ' €/MWh', '#14D3A9') + ' (' + when(lo) + ')' + T2(' à ', ' to ') + B(n(f.price[hi], 0) + ' €/MWh', '#ED6965') + ' (' + when(hi) + ').');
     const gs = idx.filter(i => f.srmc[i] != null), gasSet = gs.filter(i => f.price[i] >= f.srmc[i] - 5).length;
     if (gs.length) { const sh = gasSet / gs.length * 100;
-      S.push(sh >= 40 ? T2('Le gaz a fixé le prix ', 'Gas set the price ') + B(n(sh, 0) + ' %') + T2(' du temps (prix au niveau du coût d’une centrale gaz) : le TTF et le CO₂ comptent directement.', ' of the time (price at a gas plant’s cost): TTF and CO₂ matter directly.')
-        : T2('Le prix n’a atteint le coût d’une centrale gaz que ', 'The price reached a gas plant’s cost only ') + B(n(sh, 0) + ' %') + T2(' du temps : nucléaire, hydraulique et renouvelables fixent le prix, l’histoire est physique plus que gazière.', ' of the time: nuclear, hydro and renewables set it, the story is physical rather than gas.')); }
+      S.push(sh >= 40 ? T2('Le gaz a fixé le prix ', 'Gas set the price ') + B(n(sh, 0) + ' %') + T2(' du temps (prix au niveau du coût d’une centrale gaz) : un TTF ou un CO₂ plus cher fait alors monter le prix directement.', ' of the time (price at a gas plant’s cost): a dearer TTF or CO₂ then pushes the price up directly.')
+        : T2('Le prix n’a atteint le coût d’une centrale gaz que ', 'The price reached a gas plant’s cost only ') + B(n(sh, 0) + ' %') + T2(' du temps : nucléaire, hydraulique et renouvelables fixent le prix, la météo et la disponibilité comptent plus que le gaz.', ' of the time: nuclear, hydro and renewables set it, weather and availability matter more than gas.')); }
     const nb = idx.filter(i => f.nbPrice[i] != null);
     if (nb.length) { const cp = nb.filter(i => Math.abs(f.price[i] - f.nbPrice[i]) < 1).length / nb.length * 100, gap = _avg(nb.map(i => f.price[i] - f.nbPrice[i]));
-      S.push(T2('Couplage avec ', 'Coupling with ') + (STATE.data.nbZone ? ZN(STATE.data.nbZone) : T2('le voisin', 'the neighbour')) + ' : ' + B(n(cp, 0) + ' %') + T2(' des heures au même prix ; écart moyen ', ' of hours at the same price; mean gap ') + B((gap >= 0 ? '+' : '') + n(gap, 1) + ' €') + '.'); }
+      const ART = { DE_LU: 'l’Allemagne', BE: 'la Belgique', NL: 'les Pays-Bas', ES: 'l’Espagne', FR: 'la France', PT: 'le Portugal', CH: 'la Suisse', IT_NORD: 'l’Italie du Nord', AT: 'l’Autriche', PL: 'la Pologne' };
+      S.push(T2('Couplage avec ', 'Coupling with ') + (STATE.data.nbZone ? (fr ? (ART[STATE.data.nbZone] || ZN(STATE.data.nbZone)) : ZN(STATE.data.nbZone)) : T2('le voisin', 'the neighbour')) + T2(' : ', ': ') + B(n(cp, 0) + ' %') + T2(' des heures au même prix ; écart moyen ', ' of hours at the same price; mean gap ') + B((gap >= 0 ? '+' : '') + n(gap, 1) + ' €/MWh') + '.'); }
     const rn = idx.filter(i => f.resid[i] != null && f.drivers.nucAvail[i] != null);
     if (rn.length) { const over = rn.filter(i => f.resid[i] > f.drivers.nucAvail[i]).length / rn.length * 100;
       S.push(T2('La charge résiduelle (conso − éolien − solaire) a dépassé le nucléaire disponible ', 'Residual load (demand − wind − solar) exceeded available nuclear ') + B(n(over, 0) + ' %', over > 30 ? '#ED6965' : '#14D3A9') + T2(' des heures : ', ' of hours: ') + (over > 30 ? T2('il a fallu des imports ou du gaz, d’où les pointes.', 'imports or gas were needed, hence the peaks.') : T2('le nucléaire et les renouvelables ont suffi la plupart du temps.', 'nuclear and renewables were enough most of the time.'))); }
     const neg = P.filter(p => p <= 0).length, w = _avg(idx.map(i => f.wind[i])), so = _avg(idx.map(i => f.solar[i]));
-    S.push(T2('Éolien ', 'Wind ') + B(n(w, 1) + ' GW') + T2(' et solaire ', ' and solar ') + B(n(so, 1) + ' GW') + T2(' en moyenne', ' on average') + (neg ? T2(' ; ', '; ') + B(neg + T2(' créneaux à 0 € ou moins', ' slots at 0 € or below'), '#14D3A9') : '') + '.');
+    S.push(T2('Éolien ', 'Wind ') + B(n(w, 1) + ' GW') + T2(' et solaire ', ' and solar ') + B(n(so, 1) + ' GW') + T2(' en moyenne', ' on average') + (neg ? T2(' ; ', '; ') + B(neg + T2(' créneaux à 0 €/MWh ou moins', ' slots at 0 €/MWh or below'), '#14D3A9') : '') + '.');
     const ttf = f.drivers.ttf.filter(v => v != null), eua = f.drivers.eua.filter(v => v != null);
     if (ttf.length > 1 && eua.length > 1) { const dt = (ttf[ttf.length - 1] / ttf[0] - 1) * 100, de = (eua[eua.length - 1] / eua[0] - 1) * 100;
       S.push(Math.abs(dt) < 3 && Math.abs(de) < 3 ? T2('TTF et CO₂ stables : les mouvements de prix viennent de la météo et de la disponibilité, pas des combustibles.', 'TTF and CO₂ steady: price moves come from weather and availability, not fuels.')
-        : T2('Combustibles : TTF ', 'Fuels: TTF ') + B(pc(dt)) + T2(', CO₂ ', ', CO₂ ') + B(pc(de)) + T2(' sur la fenêtre.', ' over the window.')); }
+        : (() => {   // each fuel's effect on a gas plant's cost (TTF ÷ 0.5 + 0.37 × EUA): dearer gas or CO₂ → up; « malgré » when they pull apart
+          const cT = (ttf[ttf.length - 1] - ttf[0]) / 0.5, cE = 0.37 * (eua[eua.length - 1] - eua[0]), dc = cT + cE, up = dc >= 0;
+          const mixed = Math.abs(dt) >= 3 && Math.abs(de) >= 3 && Math.sign(cT) !== Math.sign(cE);
+          const lead = Math.sign(cT) === Math.sign(dc) ? ['TTF', dt] : ['CO₂', de], other = lead[0] === 'TTF' ? ['CO₂', de] : ['TTF', dt];
+          const cost = B((up ? '+' : '−') + n(Math.abs(dc), 1) + ' €/MWh', up ? '#ED6965' : '#14D3A9');
+          return mixed
+            ? T2('Combustibles : le coût d’une centrale gaz (TTF ÷ 0,5 + 0,37 × EUA) ' + (up ? 'monte' : 'baisse') + ' de ', 'Fuels: a gas plant’s cost (TTF ÷ 0.5 + 0.37 × EUA) ' + (up ? 'rises' : 'falls') + ' by ') + cost + T2(' avec le ', ' with ') + lead[0] + ' ' + B(pc(lead[1])) + T2(', malgré le ', ', despite ') + other[0] + ' ' + B(pc(other[1])) + T2(' sur la fenêtre.', ' over the window.')
+            : T2('Combustibles : TTF ', 'Fuels: TTF ') + B(pc(dt)) + T2(', CO₂ ', ', CO₂ ') + B(pc(de)) + T2(' sur la fenêtre : le coût d’une centrale gaz (TTF ÷ 0,5 + 0,37 × EUA) ' + (up ? 'monte' : 'baisse') + ' de ', ' over the window: a gas plant’s cost (TTF ÷ 0.5 + 0.37 × EUA) ' + (up ? 'rises' : 'falls') + ' by ') + cost + '.';
+        })()); }
     out.innerHTML = '<div style="font-family:Inter,sans-serif;font-size:12.5px;color:var(--tx2);line-height:1.75">' + S.join(' ') + '</div>';
   }
 
@@ -1099,14 +1109,24 @@
     const out = document.getElementById('ma-ai-content');
     const btn = document.getElementById('ma-ai-btn');
     if (!out) return;
+    const fr = _fr();
     STATE.aiBusy = true;
-    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Analysing...'; }
-    out.innerHTML = '<div style="color:var(--tx3);font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px">Building causal market read...</div>';
+    if (btn) { btn.disabled = true; btn.innerHTML = fr ? '⏳ Rédaction…' : '⏳ Writing…'; }
+    out.innerHTML = '<div style="color:var(--tx3);font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px">' + (fr ? 'Rédaction de la lecture du marché…' : 'Writing the market read…') + '</div>';
 
     const ctx = _buildAIContext();
-    const systemPrompt = 'You are a senior power market analyst writing for a director-level origination audience (PPA, BESS, supply). Given window data with prices, the gas plant cost (CCGT fuel + CO2: price above it = gas in the money, price far below = nuclear/hydro/renewables set the price), the neighbour’s price, residual load (demand − wind − solar) against nuclear availability and net imports, key moments and drivers (TTF, EUA, wind, weather), write a SHORT causal market read.\n\nStyle:\n- Trading desk morning note tone\n- UK English\n- 3-5 punchy sentences, no bullets\n- Each sentence chains causes: "X happened, therefore Y, therefore Z"\n- Be specific with numbers\n- Use <b style="color:#fff">…</b> to highlight key figures, fuels, and turning points\n- Use <b style="color:#14D3A9">…</b> for positive/floor values and <b style="color:#ED6965">…</b> for peaks/risks\n- Focus on what an originator needs: capture rates, marginal fuel switches, BESS arbitrage spreads, PPA stress signals\n- No preamble. Just the text.\n\nReading order: the weather drives the supply mix, which drives the marginal fuel and price. If TTF and EUA are stable, the price story is physical (weather, availability), not commodity. In France, compare residual load with nuclear availability: when residual load exceeds it, imports or gas set the price. Say how often the price reached the gas plant cost and whether the market stayed coupled with the neighbour. Reflect this hierarchy explicitly.';
+    // the site describes markets, it never tells the reader what to do (CLAUDE.md, owner's rule for every written analysis)
+    const systemPrompt = 'You are a power market analyst. You describe what happened on the market over the window, from the data given only. '
+      + 'You NEVER give advice: no recommendation, no "should", "consider", "watch", "opportunity", nothing about buying, selling, hedging or what the reader should do.\n\n'
+      + 'Language: ' + (fr ? 'write in French (French typography: a space before ; : ? ! and %, decimal comma, « » quotes).' : 'write in UK English.') + '\n'
+      + 'Units: always in full. Power prices, the gas plant cost and TTF in €/MWh; EUA in €/t; power in GW, energy in GWh or TWh; shares in %. Never "€" alone for a power price.\n'
+      + 'Gas plant cost: convention TTF ÷ 0.5 + 0.37 × EUA, in €/MWh (gas_plant_cost in the data). A price at or above it means gas sets the price; a price far below means nuclear, hydro or renewables set it.\n'
+      + 'Effects, cause by cause: more nuclear, wind or solar output pushes the price down; cold weather, higher load, dearer gas (TTF) or dearer CO₂ (EUA) push it up. Give each cause its effect. When causes pull in opposite directions, say so with ' + (fr ? '"malgré" (e.g. "le prix monte malgré plus de vent, la demande ayant augmenté davantage")' : '"despite" (e.g. "the price rose despite more wind, as demand rose more")') + '.\n'
+      + 'Reading order: weather → supply mix → which plant sets the price → price. In France, compare residual load (demand − wind − solar) with nuclear availability: above it, imports or gas set the price. Say how often the price reached the gas plant cost and whether the market stayed coupled with its neighbour. If TTF and EUA were steady, say the moves come from weather and availability.\n'
+      + 'Format: 3 to 5 plain sentences, no bullets, no preamble, no title, figures from the data only (never invented). Simple words, no trading-desk jargon. '
+      + 'Use <b style="color:#fff">…</b> for key figures, <b style="color:#14D3A9">…</b> for lows and falls, <b style="color:#ED6965">…</b> for peaks and rises.';
 
-    const userPrompt = 'Analyse this ' + ctx.window_days + '-day window for ' + ctx.zone + ':\n\n' + JSON.stringify(ctx, null, 2);
+    const userPrompt = (fr ? 'Décris cette fenêtre de ' + ctx.window_days + ' jours pour ' + ctx.zone + ' :\n\n' : 'Describe this ' + ctx.window_days + '-day window for ' + ctx.zone + ':\n\n') + JSON.stringify(ctx, null, 2);
 
     // AI proxy URL — your Cloudflare Worker (holds the API key server-side).
     // Replace YOUR-SUBDOMAIN with your deployed Worker URL after setup.
@@ -1126,11 +1146,12 @@
       const data = await response.json();
       const text = (data.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('\n');
       // the model's text is escaped, then only its <b style="color:#…"> highlights are given back
-      const safe = String(text || 'No response received.').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+      const safe = String(text || (fr ? 'Aucune réponse reçue.' : 'No response received.')).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
         .replace(/&lt;b style=&quot;color:(#[0-9A-Fa-f]{3,6})&quot;&gt;/g, '<b style="color:$1">').replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>');
-      out.innerHTML = '<div style="font-family:\'Inter\',sans-serif;font-size:12px;color:#B8C9D9;line-height:1.7">' + safe + '</div>';
+      out.innerHTML = '<div style="font-family:\'Inter\',sans-serif;font-size:12px;color:#B8C9D9;line-height:1.7">' + safe + '</div>'
+        + '<div style="margin-top:6px;font-size:10px;color:var(--tx3);font-style:italic">' + (fr ? 'Rédigé automatiquement (IA) à partir des données de la fenêtre.' : 'Written automatically (AI) from the window’s data.') + '</div>';
     } catch (err) {
-      out.innerHTML = '<div style="color:#ED6965;font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px">API error: ' + err.message + '. On a static deployment a serverless proxy is needed to hide the API key.</div>';
+      out.innerHTML = '<div style="color:#ED6965;font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px>' + (fr ? 'Erreur de l’IA : ' + err.message + '. La lecture calculée reste disponible : rechargez la page.' : 'AI error: ' + err.message + '. The computed read stays available: reload the page.') + '</div>';
     } finally {
       STATE.aiBusy = false;
       if (btn) { btn.disabled = false; btn.innerHTML = (_fr() ? 'Version IA (facultatif)' : 'AI version (optional)'); }

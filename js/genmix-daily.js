@@ -469,38 +469,54 @@ function _gmdczBuildBannerHtml(view) {
   const renAvg   = ranksRen.length ? ranksRen.reduce((s,r)=>s+r.value,0) / ranksRen.length : 0;
   const co2Avg   = ranksCo2.length ? ranksCo2.reduce((s,r)=>s+r.value,0) / ranksCo2.length : 0;
 
+  // written in the page's language (_gmT, js/genmix.js): what the data shows, never what to do
+  const W = t => `<strong style="color:#fff">${t}</strong>`;
+  const mLbl = m => _gmT(_gmdczMetricLabel(m), ({ ren: '% renouvelable', lowc: '% bas carbone', co2: 'CO₂ g/kWh', total: 'production totale GW' })[m] || '% renouvelable');
+  const uOf = m => ({ ren: ' %', lowc: ' %', co2: ' g CO₂/kWh', total: ' GW' })[m] || '';
+  const vOf = (m, v) => _gmN(v, m === 'co2' ? 0 : 1) + uOf(m);
+
   if (view === 'ranking') {
-    const metricLbl = _gmdczMetricLabel(metric);
-    const top = _gmdczRanking(metric)[0];
-    const bottom = _gmdczRanking(metric)[_gmdczRanking(metric).length - 1];
-    const unit = _gmdczMetricUnit(metric);
+    const ranked = _gmdczRanking(metric);
+    const top = ranked[0];
+    const bottom = ranked[ranked.length - 1];
     if (!top || !bottom) return '';
-    const line1 = `Cross-zone ranking on <strong style="color:#fff">${metricLbl}</strong> · top: <strong style="color:#fff">${top.zone}</strong> ${top.value.toFixed(1)}${unit}, bottom: <strong style="color:#fff">${bottom.zone}</strong> ${bottom.value.toFixed(1)}${unit}.`;
+    const line1 = _gmT(`Zones ranked on ${W(mLbl(metric))} · first: ${W(top.zone)} ${vOf(metric, top.value)}, last: ${W(bottom.zone)} ${vOf(metric, bottom.value)}.`,
+      `Classement des zones sur ${W(mLbl(metric))} · en tête : ${W(top.zone)} ${vOf(metric, top.value)}, en dernier : ${W(bottom.zone)} ${vOf(metric, bottom.value)}.`);
     const spread = Math.abs(top.value - bottom.value);
-    const verdict = `Spread max-min: ${spread.toFixed(1)} ${unit}. ${metric === 'co2' ? 'Wide carbon gap across EU today — geographic arbitrage on low-carbon offtake.' : 'REN/share dispersion drives capture-price differential across zones.'}`;
+    const gap = metric === 'ren' || metric === 'lowc' ? _gmN(spread, 1) + _gmT(' pts', ' points') : vOf(metric, spread);
+    const why = {
+      co2: _gmT('Zones with much nuclear, hydro or renewables sit at the top, those burning gas or coal at the bottom.', 'Les zones riches en nucléaire, hydraulique ou renouvelables sont en tête, celles qui brûlent du gaz ou du charbon en dernier.'),
+      ren: _gmT('Where the renewable share is high, wind and solar push the price down more often.', 'Là où la part renouvelable est forte, l’éolien et le solaire tirent plus souvent le prix vers le bas.'),
+      lowc: _gmT('Nuclear, hydro and renewables together: the zones at the top burn little gas or coal.', 'Nucléaire, hydraulique et renouvelables réunis : les zones en tête brûlent peu de gaz ou de charbon.'),
+      total: _gmT('It mostly reflects the size of each country’s demand.', 'Il reflète surtout la taille de la consommation de chaque pays.'),
+    }[metric] || '';
+    const verdict = _gmT(`Gap between first and last: ${gap}. ${why}`, `Écart entre le premier et le dernier : ${gap}. ${why}`);
     return window._gmBuildMarketBanner({ line1, verdict });
   }
 
   if (view === 'heatmap') {
-    const line1 = `EU mix structure today · top REN: <strong style="color:#fff">${topRen.zone}</strong> (${topRen.value.toFixed(0)}%). Cleanest grid: <strong style="color:#fff">${cleanCo2.zone}</strong> (${cleanCo2.value.toFixed(0)} g/kWh).`;
-    const verdict = `Heatmap intensity highlights fuel concentrations. Nuclear-heavy zones anchor low CO₂; wind/solar zones swing with weather.`;
+    const line1 = _gmT(`Mix of each zone today · most renewable: ${W(topRen.zone)} (${_gmN(topRen.value, 0)} %). Lowest carbon intensity: ${W(cleanCo2.zone)} (${_gmN(cleanCo2.value, 0)} g CO₂/kWh).`,
+      `Mix de chaque zone aujourd’hui · la plus renouvelable : ${W(topRen.zone)} (${_gmN(topRen.value, 0)} %). Plus faible intensité carbone : ${W(cleanCo2.zone)} (${_gmN(cleanCo2.value, 0)} g CO₂/kWh).`);
+    const verdict = _gmT(`Each cell is a source’s share of a zone’s output. Zones with much nuclear stay low-carbon; those with much wind and solar change with the weather.`,
+      `Chaque case donne la part d’une source dans la production d’une zone. Les zones très nucléaires restent bas carbone ; celles riches en éolien et solaire varient avec la météo.`);
     return window._gmBuildMarketBanner({ line1, verdict });
   }
 
   if (view === 'profiles') {
-    const line1 = `24h overlay on <strong style="color:#fff">${_gmdczMetricLabel(metric)}</strong> across ${zones.length} zones · FR highlighted in bold.`;
-    const verdict = `Look for synchronicity (solar peak ~13h) and divergence (wind patterns). Cross-zone arbitrage opportunities live where curves cross.`;
+    const line1 = _gmT(`${W(mLbl(metric))} hour by hour in ${zones.length} zones · France in bold.`,
+      `${W(mLbl(metric))} heure par heure dans ${zones.length} zones · la France en gras.`);
+    const verdict = _gmT(`Solar peaks around 13:00 in every zone at once; wind differs from one zone to the next, which is where the curves part.`,
+      `Le solaire culmine vers 13 h partout en même temps ; l’éolien diffère d’une zone à l’autre, c’est là que les courbes s’écartent.`);
     return window._gmBuildMarketBanner({ line1, verdict });
   }
 
   if (view === 'spread') {
     const refVal = _gmdczValueFor(ref, metric);
     if (refVal == null) return '';
-    const refValFmt = (metric === 'co2') ? refVal.toFixed(0)
-                     : (metric === 'total') ? refVal.toFixed(1)
-                     : refVal.toFixed(1);
-    const line1 = `Spread vs <strong style="color:#fff">${ref}</strong> on ${_gmdczMetricLabel(metric)} · reference value ${refValFmt}${_gmdczMetricUnit(metric)}.`;
-    const verdict = `Positive spread = better than ${ref}. Use this view to size cross-border offtake opportunities relative to your home zone.`;
+    const line1 = _gmT(`Gap to ${W(ref)} on ${mLbl(metric)} · reference value ${vOf(metric, refVal)}.`,
+      `Écart avec ${W(ref)} sur ${mLbl(metric)} · valeur de référence ${vOf(metric, refVal)}.`);
+    const verdict = _gmT(`A positive gap means the zone does better than ${ref} on this measure (more renewable, or less CO₂).`,
+      `Un écart positif veut dire que la zone fait mieux que ${ref} sur cette mesure (plus de renouvelable, ou moins de CO₂).`);
     return window._gmBuildMarketBanner({ line1, verdict });
   }
 

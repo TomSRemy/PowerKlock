@@ -142,6 +142,24 @@ const GM_ZONE_NAMES = {
   NL:'Netherlands', PT:'Portugal', GB:'Great Britain', IT_NORD:'Italy North',
 };
 
+// ── French / English for the written market reads (the banners are built here in both languages: js/i18n.js only
+// swaps whole labels, and a sentence cut by <strong> tags would show half English) ──
+function _gmFr() { return !window.PKI18n || PKI18n.lang !== 'en'; }
+function _gmT(en, fr) { return _gmFr() ? fr : en; }
+function _gmN(v, d) { if (v == null || !isFinite(v)) return '–'; let t = (+v).toFixed(d == null ? 1 : d); if (/^-0(\.0+)?$/.test(t)) t = t.slice(1); t = t.replace('-', '−'); return _gmFr() ? t.replace('.', ',') : t; }
+function _gmSigned(v, d) { return (v >= 0 ? '+' : '') + _gmN(v, d); }
+const GM_ZONE_FR = { FR: 'France', DE_LU: 'Allemagne', ES: 'Espagne', BE: 'Belgique', NL: 'Pays-Bas', PT: 'Portugal', GB: 'Grande-Bretagne', IT_NORD: 'Italie Nord' };
+function _gmZoneName(z) { return _gmFr() ? (GM_ZONE_FR[z] || GM_ZONE_NAMES[z] || z) : (GM_ZONE_NAMES[z] || z); }
+const GM_FUEL_FR = { nuclear: 'nucléaire', wind: 'éolien', solar: 'solaire', hydro: 'hydraulique', biomass: 'biomasse', fossil: 'fossile', other: 'autre' };
+function _gmFuelName(k) { return _gmFr() ? (GM_FUEL_FR[k] || k) : ((GM_FUEL_META[k] && GM_FUEL_META[k].label) || k); }
+// the historical period buttons (js/genmix-historical.js), written out: "over 3 months" / "sur 3 mois"
+function _gmPeriodName(p) {
+  const L = { '7D': ['7 days', '7 jours'], '1M': ['1 month', '1 mois'], '3M': ['3 months', '3 mois'], '6M': ['6 months', '6 mois'], 'YTD': ['the year to date', 'l’année en cours'],
+    '1Y': ['12 months', '12 mois'], '2Y': ['2 years', '2 ans'], '5Y': ['5 years', '5 ans'], 'All': ['the whole archive', 'toute l’archive'], custom: ['the chosen dates', 'les dates choisies'] }[p];
+  return L ? _gmT(L[0], L[1]) : (p || '');
+}
+Object.assign(window, { _gmFr, _gmT, _gmN, _gmSigned, _gmZoneName, _gmFuelName, _gmPeriodName });
+
 // ── Compute stats for a zone snapshot (from _genmixData) ────────
 function _gmStats(mix) {
   if (!mix || !mix.total) return null;
@@ -191,7 +209,7 @@ function _gmBuildMarketBanner({ line1, verdict, icon }) {
   if (!line1) return '';
   const ICO = icon || '◈';
   const verdictHtml = verdict
-    ? `<span style="display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(251,191,36,0.22);font-style:italic;color:rgba(255,255,255,0.82)">Market read : <span>${verdict}</span></span>`   // the verdict in its own element: translated whole (assets/i18n_fr*.json)
+    ? `<span style="display:block;margin-top:6px;padding-top:6px;border-top:1px dashed rgba(251,191,36,0.22);font-style:italic;color:rgba(255,255,255,0.82)">${_gmT('Market read:', 'Lecture du marché :')} <span>${verdict}</span></span>`   // written in the page's language by the callers (_gmT)
     : '';
   return `<div class="ho-analyst-banner" style="margin-top:14px;padding:11px 14px;font-size:11.5px;border-radius:3px;color:#FBBF24;background:rgba(251,191,36,0.08);border-left:3px solid #FBBF24;line-height:1.6">
     <span style="margin-right:8px">${ICO}</span>${line1}${verdictHtml}
@@ -220,22 +238,25 @@ function _gmBuildMainBannerHtml() {
   const renAvg = rows.reduce((s, r) => s + r.renPct, 0) / rows.length;
   const co2Avg = rows.reduce((s, r) => s + r.co2, 0) / rows.length;
 
-  // Line 1 : facts
-  const line1 = `Cleanest grid today: <strong style="color:#fff">${cleanCo2.z}</strong> (${cleanCo2.co2.toFixed(0)} g/kWh). Top renewable: <strong style="color:#fff">${topRen.z}</strong> (${topRen.renPct.toFixed(0)}%, ${(GM_FUEL_META[topRen.dom]?.label || topRen.dom).toLowerCase()}-led). EU avg ${renAvg.toFixed(0)}% REN · ${co2Avg.toFixed(0)} g/kWh.`;
+  // Line 1: facts
+  const W = t => `<strong style="color:#fff">${t}</strong>`;
+  const line1 = _gmT(`Lowest carbon intensity today: ${W(cleanCo2.z)} (${_gmN(cleanCo2.co2, 0)} g CO₂/kWh). Most renewable: ${W(topRen.z)} (${_gmN(topRen.renPct, 0)} %, mostly ${_gmFuelName(topRen.dom).toLowerCase()}). Average of the zones: ${_gmN(renAvg, 0)} % renewable, ${_gmN(co2Avg, 0)} g CO₂/kWh.`,
+    `Plus faible intensité carbone du jour : ${W(cleanCo2.z)} (${_gmN(cleanCo2.co2, 0)} g CO₂/kWh). Plus renouvelable : ${W(topRen.z)} (${_gmN(topRen.renPct, 0)} %, surtout ${_gmFuelName(topRen.dom)}). Moyenne des zones : ${_gmN(renAvg, 0)} % renouvelable, ${_gmN(co2Avg, 0)} g CO₂/kWh.`);
 
-  // Verdict : FR positioning vs EU
+  // Verdict: France against the average of the zones (a description, never advice)
   let verdict = '';
   if (fr) {
     const frVsEu = fr.renPct - renAvg;
     const frVsCo2 = fr.co2 - co2Avg;
-    const renSign = frVsEu >= 0 ? '+' : '';
-    const co2Sign = frVsCo2 >= 0 ? '+' : '';
     if (frVsCo2 < -50) {
-      verdict = `FR runs ${Math.abs(frVsCo2).toFixed(0)} g/kWh below the EU mean (${renSign}${frVsEu.toFixed(0)}pts REN), keeping its low-carbon edge through nuclear baseload.`;
+      verdict = _gmT(`France runs ${_gmN(Math.abs(frVsCo2), 0)} g CO₂/kWh below the average of the zones (${_gmSigned(frVsEu, 0)} pts of renewables): its nuclear output keeps it low-carbon.`,
+        `La France est ${_gmN(Math.abs(frVsCo2), 0)} g CO₂/kWh sous la moyenne des zones (${_gmSigned(frVsEu, 0)} points de renouvelables) : sa production nucléaire la garde bas carbone.`);
     } else if (frVsCo2 < 0) {
-      verdict = `FR slightly below EU mean (${co2Sign}${frVsCo2.toFixed(0)} g/kWh, ${renSign}${frVsEu.toFixed(0)}pts REN). Steady low-carbon footprint.`;
+      verdict = _gmT(`France slightly below the average of the zones (${_gmSigned(frVsCo2, 0)} g CO₂/kWh, ${_gmSigned(frVsEu, 0)} pts of renewables): a steady low-carbon mix.`,
+        `La France un peu sous la moyenne des zones (${_gmSigned(frVsCo2, 0)} g CO₂/kWh, ${_gmSigned(frVsEu, 0)} points de renouvelables) : un mix bas carbone stable.`);
     } else {
-      verdict = `FR runs +${frVsCo2.toFixed(0)} g/kWh above the EU mean (${renSign}${frVsEu.toFixed(0)}pts REN). Watch the fossil component today.`;
+      verdict = _gmT(`France runs ${_gmSigned(frVsCo2, 0)} g CO₂/kWh above the average of the zones (${_gmSigned(frVsEu, 0)} pts of renewables): its fossil plants weigh more than usual today.`,
+        `La France est ${_gmSigned(frVsCo2, 0)} g CO₂/kWh au-dessus de la moyenne des zones (${_gmSigned(frVsEu, 0)} points de renouvelables) : ses centrales fossiles pèsent plus que d’habitude aujourd’hui.`);
     }
   }
 
@@ -848,65 +869,82 @@ function _gmDrillDispatchRender(zone) {
 // MARKET READ generator · drill row (per tab)
 // ─────────────────────────────────────────────────────────────────
 function _gmDrillBuildBannerHtml(tab, zone, mix, st) {
-  const country = GM_ZONE_NAMES[zone] || zone;
+  const country = _gmZoneName(zone);
   const co2C = _gmCo2Color(st.co2);
-  const co2Verdict = (st.co2 < 50) ? 'very low-carbon' : (st.co2 < 150) ? 'low-carbon' : (st.co2 < 400) ? 'moderate' : 'carbon-intensive';
+  const W = t => `<strong style="color:#fff">${t}</strong>`;
+  const co2Verdict = (st.co2 < 50) ? _gmT('very low-carbon', 'très bas carbone') : (st.co2 < 150) ? _gmT('low-carbon', 'bas carbone') : (st.co2 < 400) ? _gmT('moderate', 'modérée') : _gmT('carbon-intensive', 'élevée');
+  const pct = k => _gmN(((mix[k] || 0) / st.total) * 100, 0);
+  const ren = _gmN(st.renPct, 0), fos = _gmN(st.fosPct, 0);
 
   if (tab === 'profile') {
     // Real 15-min arrays of the drill day (set by _gmRenderProfileReal).
     const ps = window._gmProfileStats;
     if (!ps || ps.zone !== zone) {
-      const line1 = `${country} total ${(st.total/1000).toFixed(2)} GW · ${st.renPct.toFixed(0)}% REN. Top fuel: <strong style="color:#fff">${GM_FUEL_META[st.dom]?.label || st.dom}</strong> at ${(((mix[st.dom]||0)/st.total)*100).toFixed(0)}%.`;
+      const line1 = _gmT(`${country}: ${_gmN(st.total / 1000, 2)} GW generated in total, ${ren} % renewable. Largest source: ${W(_gmFuelName(st.dom))}, ${pct(st.dom)} %.`,
+        `${country} : ${_gmN(st.total / 1000, 2)} GW produits au total, ${ren} % renouvelable. Première source : ${W(_gmFuelName(st.dom))}, ${pct(st.dom)} %.`);
       return _gmBuildMarketBanner({ line1 });
     }
     const { solarPeak, solarAt, nucBase, fossilPeak, fossilAt, slots, nSlots, day } = ps;
-    const line1 = `${country} · ${day} · solar peak <strong style="color:#fff">${solarPeak.toFixed(2)} GW</strong>${solarAt ? ' at ' + solarAt : ''}, nuclear average <strong style="color:#fff">${nucBase.toFixed(2)} GW</strong>, fossil peak <strong style="color:#fff">${fossilPeak.toFixed(2)} GW</strong>${fossilAt ? ' at ' + fossilAt : ''}${slots < nSlots ? ` · ${slots}/${nSlots} slots published` : ''}.`;
+    const hm = t => _gmFr() ? String(t).replace(':', ' h ') : t;
+    const line1 = _gmT(`${country} · ${day} · solar peak ${W(_gmN(solarPeak, 2) + ' GW')}${solarAt ? ' at ' + solarAt : ''}, nuclear average ${W(_gmN(nucBase, 2) + ' GW')}, fossil peak ${W(_gmN(fossilPeak, 2) + ' GW')}${fossilAt ? ' at ' + fossilAt : ''}${slots < nSlots ? ` · ${slots}/${nSlots} slots published` : ''}.`,
+      `${country} · ${day} · pic solaire ${W(_gmN(solarPeak, 2) + ' GW')}${solarAt ? ' à ' + hm(solarAt) : ''}, nucléaire moyen ${W(_gmN(nucBase, 2) + ' GW')}, pic fossile ${W(_gmN(fossilPeak, 2) + ' GW')}${fossilAt ? ' à ' + hm(fossilAt) : ''}${slots < nSlots ? ` · ${slots}/${nSlots} créneaux publiés` : ''}.`);
     let verdict = '';
     if (st.renPct >= 60) {
-      verdict = `Wind+solar drive the shape today. Mid-day price softening likely on solar surplus.`;
+      verdict = _gmT(`Wind and solar make ${ren} % of output and shape the day; a large midday solar output pushes prices down.`,
+        `L’éolien et le solaire font ${ren} % de la production et dessinent la journée ; un fort solaire à midi tire les prix vers le bas.`);
     } else if (nucBase * 1000 > st.total / 2) {
-      verdict = `Flat nuclear baseload dominates · prices anchor around marginal fossil ramps morning/evening.`;
+      verdict = _gmT(`Nuclear runs flat and covers more than half of output; fossil plants mostly cover the morning and evening ramps, where they often set the price.`,
+        `Le nucléaire, stable, couvre plus de la moitié de la production ; les centrales fossiles couvrent surtout les rampes du matin et du soir, où elles fixent souvent le prix.`);
     } else if (st.fosPct > 30) {
-      verdict = `Fossil-heavy day — gas/coal sets marginal price across most slots.`;
+      verdict = _gmT(`Fossil plants make ${fos} % of output: gas or coal sets the price in most slots.`,
+        `Les centrales fossiles font ${fos} % de la production : le gaz ou le charbon fixe le prix sur la plupart des créneaux.`);
     } else {
-      verdict = `Mixed shape: REN moderate, residual demand on flexible thermal.`;
+      verdict = _gmT(`Mixed day: renewables ${ren} %, the rest met by nuclear, hydro and flexible thermal plants.`,
+        `Journée mixte : renouvelables ${ren} %, le reste couvert par le nucléaire, l’hydraulique et les centrales thermiques flexibles.`);
     }
     return _gmBuildMarketBanner({ line1, verdict });
   }
 
   if (tab === 'mix') {
-    const topF = GM_FUEL_META[st.dom] || GM_FUEL_META.other;
-    const topPct = (((mix[st.dom] || 0) / st.total) * 100).toFixed(0);
-    const line1 = `${country} mix · <strong style="color:#fff">${topF.label}</strong> dominates at ${topPct}% of generation. Renewables ${st.renPct.toFixed(0)}%. Fossil ${st.fosPct.toFixed(0)}%.`;
+    const line1 = _gmT(`${country} mix · ${W(_gmFuelName(st.dom))} first with ${pct(st.dom)} % of generation. Renewables ${ren} %, fossil ${fos} %.`,
+      `${country} · mix : ${W(_gmFuelName(st.dom))} en tête avec ${pct(st.dom)} % de la production. Renouvelables ${ren} %, fossiles ${fos} %.`);
     let verdict = '';
     if (st.fosPct < 5 && st.renPct > 50) {
-      verdict = `Decarbonised mix: very low fossil share. Capture prices for variable REN typically strong on days like today.`;
+      verdict = _gmT(`Almost no fossil output (${fos} %) and more than half renewable: a low-carbon mix today.`,
+        `Presque pas de fossile (${fos} %) et plus de la moitié renouvelable : un mix bas carbone aujourd’hui.`);
     } else if (st.fosPct > 30) {
-      verdict = `Fossil-led mix. Capture rates for wind/solar depressed when REN coincides with high fossil dispatch.`;
+      verdict = _gmT(`Fossil plants make ${fos} % of output: gas or coal sets the price in many hours, and dearer gas or CO₂ pushes it up.`,
+        `Les centrales fossiles font ${fos} % de la production : le gaz ou le charbon fixe le prix sur bien des heures, et un gaz ou un CO₂ plus cher le fait monter.`);
     } else {
-      verdict = `Balanced mix, neither extreme. Watch shifts in dominant fuel through the day.`;
+      verdict = _gmT(`In between: fossil plants, at ${fos} %, are neither absent nor dominant.`,
+        `Entre les deux : les centrales fossiles, à ${fos} %, ne sont ni absentes ni dominantes.`);
     }
     return _gmBuildMarketBanner({ line1, verdict });
   }
 
   if (tab === 'carbon') {
-    const line1 = `${country} carbon intensity · current snapshot <strong style="color:${co2C}">${Math.round(st.co2)} g/kWh</strong> (${co2Verdict}). REN ${st.renPct.toFixed(0)}%, nuclear ${(((mix.nuclear||0)/st.total)*100).toFixed(0)}%.`;
+    const line1 = _gmT(`${country} carbon intensity · current snapshot <strong style="color:${co2C}">${_gmN(st.co2, 0)} g CO₂/kWh</strong> (${co2Verdict}). Renewables ${ren} %, nuclear ${pct('nuclear')} %.`,
+      `${country} · intensité carbone du moment <strong style="color:${co2C}">${_gmN(st.co2, 0)} g CO₂/kWh</strong> (${co2Verdict}). Renouvelables ${ren} %, nucléaire ${pct('nuclear')} %.`);
     let verdict = '';
     if (st.co2 < 50) {
-      verdict = `Among the cleanest grids in Europe today. Strong PPA pricing potential for low-carbon offtake here.`;
+      verdict = _gmT(`Among the lowest carbon intensities in Europe today: nuclear, hydro and renewables cover almost all output.`,
+        `Parmi les intensités carbone les plus basses d’Europe aujourd’hui : nucléaire, hydraulique et renouvelables couvrent presque toute la production.`);
     } else if (st.co2 < 150) {
-      verdict = `Solid low-carbon footprint. CO₂ price exposure (EUA cost in spot) limited for thermal margins.`;
+      verdict = _gmT(`Low carbon intensity: few fossil plants run, so the CO₂ price (EUA) weighs little on the power price here.`,
+        `Intensité carbone basse : peu de centrales fossiles tournent, le prix du CO₂ (EUA) pèse donc peu sur le prix de l’électricité ici.`);
     } else if (st.co2 < 400) {
-      verdict = `Moderate carbon intensity. EUA pass-through becomes material for marginal generators.`;
+      verdict = _gmT(`Moderate intensity: fossil plants run often enough for the CO₂ price (EUA) to show in the power price.`,
+        `Intensité modérée : les centrales fossiles tournent assez pour que le prix du CO₂ (EUA) se retrouve dans le prix de l’électricité.`);
     } else {
-      verdict = `High-carbon mix today — EUA cost weighs heavily on the marginal price.`;
+      verdict = _gmT(`High intensity: fossil plants dominate, and a dearer CO₂ (EUA) pushes the power price up.`,
+        `Intensité élevée : les centrales fossiles dominent, et un CO₂ (EUA) plus cher fait monter le prix de l’électricité.`);
     }
     return _gmBuildMarketBanner({ line1, verdict });
   }
 
   if (tab === 'netpos') {
-    const line1 = `${country} cross-border net position · awaiting ENTSO-E flows endpoint integration.`;
-    return _gmBuildMarketBanner({ line1, verdict: 'Will populate in v2.1.', icon: '⏱' });
+    const line1 = _gmT(`${country} cross-border net position · ENTSO-E flows not connected yet.`, `${country} · solde des échanges · flux ENTSO-E pas encore branchés.`);
+    return _gmBuildMarketBanner({ line1, verdict: _gmT('Coming in a later version.', 'Arrive dans une prochaine version.'), icon: '⏱' });
   }
 
   return '';
