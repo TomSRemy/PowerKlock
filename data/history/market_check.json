@@ -1,8 +1,8 @@
 {
-"updated": "2026-12-09T04:49:42+00:00",
+"updated": "2026-12-10T02:49:58+00:00",
 "window": [
-"2026-10-24",
-"2026-12-08"
+"2026-10-25",
+"2026-12-09"
 ],
 "generation": {
 "agree_days": 46,
@@ -10,11 +10,11 @@
 "days": []
 },
 "brent": {
-"agree": 27,
+"agree": 32,
 "differ": 0,
 "days": [],
 "tolerance_pct": 30.0,
-"mean_gap_pct": -1.5
+"mean_gap_pct": -2.4
 },
 "eurusd": {
 "agree": 28,
