@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:40:59+00:00",
+ "updated": "2026-12-10T15:41:02+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -56,6 +56,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Decode39",
+   "site": "decode39.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Econostrum.info",
    "site": "econostrum.info",
    "n": 1,
@@ -98,6 +104,18 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "MCE TV",
+   "site": "mcetv.ouest-france.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Moomoo",
+   "site": "moomoo.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "safety4sea",
    "site": "safety4sea.com",
    "n": 1,
@@ -122,8 +140,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Usbek & Rica",
-   "site": "usbeketrica.com",
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-10"
   },
