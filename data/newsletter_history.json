@@ -1,39 +1,6 @@
 {
  "_about": "links, titles and brief of the last 10 editions of 7 O'Klock (scripts/news_letter.py): never twice the same article",
  "days": {
-  "2026-11-30": {
-   "links": [
-    "https://afieg.fr/prix-de-lelectricite-la-france-championne-du-contre-son-camps/",
-    "https://news.google.com/rss/articles/CBMi6AFBVV95cUxObjloZVpOOWRTVzZpNHRpeEc0c1NoV1M5Q3l2QWpnYUlQRkZYazcwRHZ3OXJ5UXNYVVktSDYzSHhsazlUY2MwWTRXOC1FUHVzc0lCMzBXbHNCQ2hOc05VYTU1SFNpNXZiWDl2ZC1nQWhXMjh1SVA5Q013UXFqdDZtQmNRNHE0dVBEelNZVEplT3YyVGtyWm43czBBTjE1a0d6YVhfVlEzc2dfcjlCaFhUTkJ4enNpVmh0STl1SnFHTUYwbnk5ZkJUanBpbWJYSjZoMy1DTmczU0MtX3VyN2E2dTFBS1FHbEFL?oc=5",
-    "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcWZLY0tJSTZ3c2pGNFFuLVl6T0xBcUMyWU5XMG10dndNVlZ6dDl1SDA2VHh1UXpMakgwSTExYkQyNDlpNXZ3ZmwzbUlZc1FJWjI4TkJFbng3c2ZKVHA3WmlHSHRhQ2xXNE1EMUpCUFIyZ2UzRS1CRGNrS0luNlpWVW9Jd2NwbE1PcVBQSFBuNXJ0ckhSajV0ZlJSaw?oc=5",
-    "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaVNqc1hUalJKbF9hUllrVm1kSDk4c25fUHZmcHI2VEhENnhPM1hiSlZ4U1dyZ0ZrMDllX0s5Y0J6ZDVMSXpBeVRPVEZPQ2VtQy1lMG5yb3pJYmtvR0N2UUQ3cEFrYTBhMDN0WnpHbTFkODkxVTIzdzY2ZHlaS0JSMkFNbHMxaFh3UVM0UXAyWGhHUEVNSGRqdXpGOWw?oc=5",
-    "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZW9XWmZtNlNyQjkwaEpYeUVORm1CSERhb2tVTVE0V3N3RkphUksxX1phcDltLV95NnVkd1I2UWdrMlRnaHJkT0JNZWR2QUd2WWU0M2YxeWp2ZEU1YUZOWHkzcmhZOVpfN2J6ZkFGX2lQcGJqMXFDVDZwYW96Q0tVcXNlZkUtUWZCYi1Wb25WdFJ5eTk0LVRJNzFqcTdVeFRqUS1DRjZB?oc=5",
-    "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT1VsTm9ILXFidHNySFZFRkt0SC1jSjQwWU1uOF9BNHhBNGp3MnNGUDdiUW10a2drSzdWaVU2TmU2M2FNVTRLNFJVSXVXMzNiRU1wWlB4dXZ1NWxDNGoxei16Q0ZoMm8xakpEdy1YcHZKQXBEWWxlcjJWdkc1MjlfdEYxLWtWSFVMc3pzMW1yV1NjVVdGWU5rNnNkOWFqLWFQSUFBTEY4LXNFcVNKaGJzWHdHRTg5RUFyRkNwTmlR?oc=5",
-    "https://news.google.com/rss/articles/CBMiywFBVV95cUxPNWU3eXdTeUZGUXFMSW9TMmZmX2czX2prV2dHZHRxS1JnS1VuUHZVcDNUR3RlQVRLbHYyRERpeHdkSkZLY2hrZjVLV0FidnJXbXQ5YVhudjg5c3AzZF8yNVM5Q3NNN1NFLXdnVzlEZG9lRk92RU14ekd1NVk1U3IyUEQtR2dscWtlWmMtRUt6NTNxWXhia3N2UlJxTFBBT3hEaURoaVI0Sl9EUkJxUWkzSVQwWmxPQVVhd1A2UzhabjdHdFpwa2p6YlBYOA?oc=5",
-    "https://wattselse.com/veille/article/4693/205-000-panneaux-solaires-pour-210-gwh-par-an-greenit-voit-grand-en-sicile",
-    "https://wattselse.com/veille/article/4696/windcoop-laureate-de-35-millions-pour-un-deuxieme-navire-a-voiles",
-    "https://wattselse.com/veille/article/4698/electricite-pourquoi-le-versement-nucleaire-universel-pourrait-rester-a-zero-en",
-    "https://www.gazdaujourdhui.fr/presidentielle-2027-reconcilier-transition-energetique-et-pouvoir-dachat/",
-    "https://www.greenunivers.com/2026/11/bay-wa-r-e-prepare-sa-premiere-centrale-solaire-flottante-en-france-440015/",
-    "https://www.pv-tech.org/france-terminate-3-5gw-solar-pv-contracts/"
-   ],
-   "titles": [
-    "205 000 panneaux solaires pour 210 GWh par an : GreenIT voit grand en Sicile",
-    "Bay Wa r.e. prépare sa première centrale solaire flottante en France",
-    "France targeting termination of 3.5GW solar PV contracts",
-    "Houthis Threaten Saudi Red Sea Ports As Coalition Mounts ‘Military Response’",
-    "La Suisse relève ses subventions solaires et révise six ordonnances énergétiques",
-    "L’Opep+ repousse ses nouvelles références de production à juin 2027",
-    "PRIX DE L’ÉLECTRICITÉ : LA FRANCE CHAMPIONNE DU CONTRE-SON-CAMPS",
-    "Pellinge redoute une extension de la guerre en mer Baltique",
-    "Présidentielle 2027 : réconcilier transition énergétique et pouvoir d’achat",
-    "Recyclage : Rosi, une pépite française au coeur de la filière des panneaux solaires",
-    "US Disables Ship Trying To Leave Iran, As Tehran Vows To Confront Blockade",
-    "Windcoop lauréate de 3,5 millions pour un deuxième navire à voiles",
-    "Électricité : pourquoi le versement nucléaire universel pourrait rester à zéro en 2027"
-   ],
-   "brief": "Le spot français remonte à 241 €/MWh pour ce lundi, en hausse de 18 % sur dimanche, malgré des températures au-dessus des normales. Le vent, environ deux fois plus faible qu'en temps normal, et un nucléaire disponible à 46,1 GW, soit 7,5 GW sous la prévision de l'exploitant, maintiennent la tension ; l'Allemagne cote plus haut, à 252 €/MWh. Ce répit des températures sera bref : elles repasseraient nettement sous les normales du 5 au 14 décembre, avec un vent faible jusque vers le 13, ce qui expose le spot à un nouvel épisode de tension. Côté pétrole, l'Opep+ a maintenu sa production dimanche et repoussé à juin 2027 ses nouvelles références de quotas : l'offre ne change pas."
-  },
   "2026-12-01": {
    "links": [
     "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
@@ -391,6 +358,55 @@
     "Vingt EPR2 en perspective : la France engage une relance nucléaire sans précédent depuis cinquante ans"
    ],
    "brief": "Le spot français recule à 184 €/MWh pour ce jeudi, en baisse de 14 % sur la journée et pour le troisième jour de suite. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C. Le gaz baisse lui aussi, à 76 €/MWh à la clôture d'hier (−3 %), avec un temps plus doux et des livraisons de GNL qui tiennent malgré les attaques dans le Golfe. Le coût d'une centrale au gaz descend ainsi vers 183 €/MWh : le spot du jour est revenu à ce niveau, sans la prime de rareté des derniers jours. La courbe suit : à la clôture d'hier, le contrat janvier cède 3 % à 191 €/MWh et le Cal 27 2 % à 116 €/MWh. Le répit pourrait être bref. Le vent repasserait sous sa normale vendredi, puis à près de la moitié de celle-ci samedi, avant de revenir dès dimanche, malgré une douceur qui dure jusqu'au 18. Le nucléaire disponible, à environ 52,3 GW d'après les arrêts déclarés, reste 3,1 GW sous la prévision de l'exploitant, ce qui laisse peu de marge un jour sans vent."
+  },
+  "2026-12-11": {
+   "links": [
+    "https://carbon-pulse.com/580385/",
+    "https://lenergeek.com/2026/12/10/gaz-janvier-2027-prix-repere-cee-cpb/",
+    "https://lenergeek.com/2026/12/10/henri-guaino-lci-fusion-asn-irsn-asnr-surete-nucleaire-10-decembre-2026/",
+    "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOaWNIVWxSeHNVV3hOOUYyaHpGN1FRUXBERXFFUkVySmJ2Q0ZpOFBYanlJcEpmREo0Y3E1RWFrOXJIRnJLTHItRlhDdWw1WFlZVnlNM3FWaTdUMURIUWJKSkxleldEc1hKNVJDSkNJMWl4cG9SaWs0QXdJcGY1WUZoWW1BNVlMUm5YSmppVmNDV280eWhJeUdxaWdGX3Y3Z0RtS2NNM1hBcmJTWXh3RFp6Z05fVEh3UWhoN1F3RnVMZ2tZOElhcEVnVzZGSktzTUJMZmZJdElHcTdyMi1Ub0NxVVBOM1ppUFVVUEN1Wk9pN0tRdw?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX3EyY01DWDNDaUItREdKSUNQWU9OWThpb3Vybm5TZWk4VW51UExxWjFCQWJ2by1lR3FuWER3ZjZvZGxKelg1c0lDZDhSVUp2RVRrZS04VDVBVnlpZXVDZnZzMGJXTUV3bE84NGo1QWswNnhzdXFqRVRXaDBPN3loTHFLQTdZV2tSYTJfdw?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc0pJX2JsdU9WeWlYZmpNaVVBVEI4TTJTd1lyaTBQOWdVV3JzY0I1N1dFcUdpQ0tjQUp4VWFkNU1oZWRhWEhUdEtBQjlUam02cVRWSmd0WjJqLVp6cWtNbm1HQk5haE5rZVhVb1pQNTJ5ZFpFQlVDYmxlVmpMZjZGLVFsbTdTVGVJa29ueDlvaw?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMEtna0NuejhreDAtb05pVDgyNTZ5cktfWDJuRlRvSnV5SW1xemtkTjFCTzZWZWtBQVRoLUNyQ2s3VngzdXJ3cjc1QkpHX01JOGpSYjVJdldHRFVvQW9hZENYZWZPeHoyLXIwZzlZN1BfcXZ2X2lLb1BSSkdIcVhrOVhpSnlBMFRpQm9YTUJ4LTQzaFBp?oc=5",
+    "https://news.google.com/rss/articles/CBMilAFBVV95cUxObDV1bU85LWttdTdPMVlFOGpGREEyYjlVUWRhZUJVWnI5b2h4TFlTQ2NkZmQ5T3hOLVZJcnc5ekhGS3B4bnpiUE1SVXhoMW9sVm9KYWlmM2MtcFRuRFZoaEFXb2FQdnhTNDZoZ3lsWEIyaGowYTJxQWJuYjNZR1BCY1ZJcGNSS3h0c2VIN1ZNcEd3cjI5?oc=5",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxOczFxQ2dFYS1iTlBOLU9GSFlWSkdzdjFRdmxtaVBTOTV6T3pIVm5iTm9lOGdEd25HY0tsUHJoaGxseXZPckxLems3VTlyVXRTUnd2TDJwRnA3VmJ0bHJjSFc4OWdvRm5GUG1JOFN4MFkwZG1Yd1FMQUU3UzljZ0psTFlWbUxSNzVidEZadXRiUkZydVRYMXB0clMzaUt6RVBzcFhPdg?oc=5",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeDIzc0Q3RVRhOXZwXzdaYTFwcDk1WlN5THZ2M2UxTlVIbjluNFFvSXRCN2F0Vk0wUXVzQjI2d2Q3eVNRc1lMQnVrX3d3TS1iM01TMVJjNGd3NF9TZlMxWEx0c1VpOF9HbHZteDdmU0EtSnBmaERob2J0M2h0Ny1YMTM0UHNSZFVUeTRYNGV1YzB0aEpZbHFYdVNCTHQ1WC1jai1RaTlCX3BjX0RH?oc=5",
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
+    "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVWgxX1lva1oyMFhGU0taVVo0Sl9rUjI4LUtrODZoV1VFbmNFb1I2WGtxbTZyV3FiUXgwdWJ0RVB2ZHlWQUwxdXoxS3dwWDBtUXlOeWVVZnNybW1wUkx2c1hGcGdXX3lzM0ZRcTNIby1CZ3MwSGdmMDF3SkNodmppTXNCTmlxR2pBQkpGRU9wOGJXSTNNU0VKRjdXT2xnclFoWG9jZVVfZlZWaWpKNzk3NWFtUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ3RzMDFfQjV5NlJhUktLOUFleTlpMnJ0QjRJdVlMTjRSMHkxMkx4RUYtMmpDcDg5UFMxTWJPT1hDUktzTUlmNEIyWko5WS1YbUtfQUxrNWI0TkZWdUZuVWlDOFhZa255ekFHVzJvc3VzeHB3Skp1NVpkRmhMQ19zVlRzNldoQl8wbWYya3I2bmZ1Vy1MbjlEUlYtOHY5VlpOQlJoSWlGZEcyU05CVDIxRjAwVFJyZ0x3NWJrSm5Cazk5Zw?oc=5",
+    "https://wattselse.com/veille/article/4883/en-direct-denergaia-syrius-presente-une-batterie-residentielle-avec-onduleur-int",
+    "https://www.energiesdelamer.eu/2026/12/10/danemark-suite-a-un-accord-entre-le-gouvernement-et-les-partis-parlementaires-lagence-danoise-de-lenergie-annule-lappel-doffres-nordsoen-syd/",
+    "https://www.greenunivers.com/2026/12/avec-sa-centrale-hydro-cette-commune-couvre-lessentiel-de-ses-besoins-electriques-440964/",
+    "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
+    "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
+    "https://www.lemonde.fr/economie/article/2026/12/10/en-italie-le-secteur-de-l-acier-a-l-arret-a-cause-du-prix-de-l-electricite_6820216_3234.html",
+    "https://www.pv-tech.org/new-york-plans-3-2gw-new-solar-pv-2-8gw-batteries/",
+    "https://www.renews.biz/onshore-wind/edf-completes-dunside-wind-farm-site-investigations/"
+   ],
+   "titles": [
+    "Avec sa centrale hydro, une commune couvre l’essentiel de ses besoins électriques",
+    "Danemark : suite à un accord entre le Gouvernement et les partis parlementaires l’Agence danoise de l’énergie annule l’appel d’offres Nordsøen Syd",
+    "EDF completes Dunside wind farm site investigations",
+    "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies depuis la France",
+    "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+    "En Italie, le secteur de l’acier à l’arrêt à cause du prix de l’électricité",
+    "French PE firm to buy US battery storage developer Lightshift Energy",
+    "La CRE relève le prix repère du gaz au 1er janvier",
+    "New York plans to add 3.2GW of new solar PV, 2.8GW of batteries in latest plan",
+    "Nouvelle hausse du prix du gaz, réforme des titres-restaurant, frais bancaires des pros : les 3 infos du jour",
+    "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
+    "Prix du gaz : en janvier 2027, les coûts du biogaz et des économies d’énergie évoluent aussi",
+    "Prix du gaz : le TTF recule après l’alerte d’Ormuz",
+    "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
+    "QUADRA energy et e.optimum signent un PPA éolien de 50 GWh pour 2027",
+    "Stockage, diversifications… : les coulisses d’Energaïa 2026",
+    "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
+    "Sûreté nucléaire : Henri Guaino critique la fusion de l’ASN et de l’IRSN",
+    "ZESCO and Orascom Sign Power Purchase Agreement for 250 MW Solar",
+    "ZESCO et Orascom signent un contrat d'achat pour 250 MW solaires",
+    "[En direct d’Energaïa] Syrius présente une batterie résidentielle avec onduleur intégré et jusqu’à 3 kW d’entrée photovoltaïque"
+   ],
+   "brief": "La disponibilité du parc nucléaire français est de 51,8 GW, ce qui soutient les prix. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C, ce qui fait baisser les prix. Les livraisons de gaz norvégiennes se sont rétablies après les travaux de maintenance, ce qui a contribué à la baisse des prix."
   }
  }
 }
