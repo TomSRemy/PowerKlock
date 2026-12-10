@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:37:25+00:00",
+ "updated": "2026-12-10T17:40:57+00:00",
  "outlets": [
   {
    "outlet": "24/7 Wall St.",
@@ -104,6 +104,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Kingofgeek",
+   "site": "kingofgeek.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "l'Agriculteur Normand",
    "site": "agriculteur-normand.com",
    "n": 1,
@@ -146,8 +152,20 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "The Arab Weekly",
    "site": "thearabweekly.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "www.horizons-journal.fr",
+   "site": "horizons-journal.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
