@@ -165,6 +165,9 @@
     // way, trust that computed figure instead of repeating a chip that now contradicts it.
     const look = (key, tones, move) => { const o = OL[key], computed = byPrice(move);
       if (o && o.tone && (computed === 'flat' || o.tone === computed)) return [o.tone, NOTE, o];
+      // a note or the notes' words against the week's price move: the bubble follows the price (the owner, 10 Dec. 2026:
+      // gas shown « haussier » while it lost 6 % on the week)
+      if (computed !== 'flat') return [computed, PRICE, null];
       const up = (tones || []).filter(x => x > 0).length, dn = (tones || []).filter(x => x < 0).length;
       if (up || dn) return [up > dn ? 'up' : dn > up ? 'down' : 'flat', NOTE, null];
       return [computed, PRICE, null]; };

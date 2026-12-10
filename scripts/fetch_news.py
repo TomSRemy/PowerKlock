@@ -1538,6 +1538,22 @@ def _prev_date(link):
 AGGREGATORS = {"wattselse"}
 
 
+# an adopted amendment's subjects from its own words (the owner, 10 Dec. 2026: the generic subject rules gave the ASNR's
+# budget « Transactions »): support contracts, renewables, gas, carbon, power; regulation always first
+PARL_TOPICS = [
+    ("support", r"S0?6|S10|S21|tarifs? d.achat|obligation d.achat|compl[ée]ment de r[ée]mun[ée]ration|charges de service public|CSPE|soutien"),
+    ("renewables", r"photovolta|solaire|[ée]olien|hydro[ée]lectri|redevance hydraulique|renouvelable|agrivolta|g[ée]othermi"),
+    ("gas", r"\bgaz\b|biom[ée]thane|biogaz|m[ée]thanisation|hydrog[èe]ne"),
+    ("carbon", r"carbone|\bCO2\b|quotas d.[ée]mission|SEQE|ETS\b"),
+    ("power", r"[ée]lectricit[ée]|nucl[ée]aire|ASNR?\b|EDF|r[ée]seau public|accise|IFER|stockage|capacit[ée]"),
+]
+
+
+def parliament_topics(text):
+    found = [k for k, rx in PARL_TOPICS if re.search(rx, text, re.I)]
+    return ["regulation"] + found[:3]
+
+
 def add_items(out, items, src, now, limit, extra=None):
     kept = 0
     seen = {i["link"] for i in out} | {i["title"].lower() for i in out}
@@ -1593,6 +1609,8 @@ def add_items(out, items, src, now, limit, extra=None):
             rec.update(extra)
         if it.get("extra"):
             rec.update(it["extra"])     # an item's own fields (the Parliament reader: the amendment's number, fate, opinions)
+        if rec.get("parliament"):
+            rec["topics"] = parliament_topics(rec["title"] + " " + (rec.get("snippet") or ""))
         out.append(rec)
         seen.add(it["link"]); seen.add(it["title"].lower())
         kept += 1

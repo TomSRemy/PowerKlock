@@ -260,3 +260,69 @@ def check_outlook(tone, text):
     if len(found) == 1 and found[0] != tone:
         return found[0], f"outlook tone {tone} → {found[0]}: the sentence says {found[0]}"
     return tone, None
+
+
+def cal_gas_fit(chain, cs, today=None):
+    """The Cal–gas sentence's coefficient, as js/pk-market-conv.js › fit(): daily changes of the next French Cal on those
+    of TTF for the same year and of the EUA over the last 12 months; b = €/MWh of Cal per €/MWh of gas."""
+    from datetime import date, timedelta
+    today = today or date.today()
+    yrs = ((chain or {}).get("FR") or {}).get("years") or {}
+    gy = ((cs or {}).get("calYears") or {}).get("ttf") or {}
+    eua = (((cs or {}).get("series") or {}).get("eua") or {}).get("points") or []
+    ks = sorted(int(y) for y in yrs if y.isdigit() and int(y) > today.year and str(y) in gy)
+    if not ks or not eua:
+        return None
+    k = str(ks[0]); C, G = yrs[k], gy[k]
+    frm = (today - timedelta(days=365)).isoformat()
+
+    def as_of(ds, vs):
+        st = {"i": 0, "v": None}
+        def f(d):
+            while st["i"] < len(ds) and ds[st["i"]] <= d:
+                if vs[st["i"]] is not None:
+                    st["v"] = vs[st["i"]]
+                st["i"] += 1
+            return st["v"]
+        return f
+    g, e = as_of(G["dates"], G["values"]), as_of([x[0] for x in eua], [x[1] for x in eua])
+    R = []
+    for d, v in zip(C["dates"], C["values"]):
+        gv, ev = g(d), e(d)
+        if v is not None and gv is not None and ev is not None:
+            R.append((d, v, gv, ev))
+    Y, X1, X2 = [], [], []
+    for i in range(1, len(R)):
+        if R[i][0] >= frm:
+            Y.append(R[i][1] - R[i - 1][1]); X1.append(R[i][2] - R[i - 1][2]); X2.append(R[i][3] - R[i - 1][3])
+    n = len(Y)
+    if n < 60:
+        return None
+    m1, m2, my = sum(X1) / n, sum(X2) / n, sum(Y) / n
+    s11 = sum((a - m1) ** 2 for a in X1); s22 = sum((b - m2) ** 2 for b in X2)
+    s12 = sum((a - m1) * (b - m2) for a, b in zip(X1, X2))
+    s1y = sum((a - m1) * (y - my) for a, y in zip(X1, Y)); s2y = sum((b - m2) * (y - my) for b, y in zip(X2, Y))
+    det = s11 * s22 - s12 * s12
+    if not det:
+        return None
+    b = (s22 * s1y - s12 * s2y) / det
+    return {"b": b, "x": 10 * b, "year": int(k), "n": n}
+
+
+def gas_week(gas_pts, cal_pts):
+    """The gas move over the Cal's own last 7 days, as js gasWeek()."""
+    from datetime import date, timedelta
+    if not gas_pts or not cal_pts:
+        return None
+    d = cal_pts[-1][0]; d0 = (date.fromisoformat(d) - timedelta(days=7)).isoformat()
+
+    def at(x):
+        v = None
+        for dd, y in gas_pts:
+            if dd > x:
+                break
+            if y is not None:
+                v = y
+        return v
+    a, b = at(d), at(d0)
+    return a - b if a is not None and b is not None else None

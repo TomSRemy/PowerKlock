@@ -732,7 +732,12 @@ def expert_brief(day):
         dFR = p1[-1][1] - w0 if p1 and w0 is not None else None
         ty = ((cs.get("calYears") or {}).get("ttf") or {}).get(ys[0])
         tP = [(d, v) for d, v in zip(ty["dates"], ty["values"]) if v is not None] if ty else []
-        gas = (tP[-1][1] - back(tP, 7)) * 2 if tP and back(tP, 7) is not None else None
+        # the same reading as the Expert view (js/pk-market-conv.js): the gas move over the Cal's own week, times the
+        # Cal–gas coefficient measured over 12 months (10 Dec. 2026; before: 2 × ΔTTF on misaligned days)
+        import market_conv as _mc
+        _fit = _mc.cal_gas_fit(ch, cs, date.fromisoformat(day))
+        _dT = _mc.gas_week(tP, p1)
+        gas = _dT * _fit["b"] if _fit and _dT is not None else None
         if gas is not None and dFR is not None:
             if abs(dFR - gas) < 1:
                 r_fr, r_en = "le mouvement français vient du gaz.", "the French move comes from gas."
@@ -740,8 +745,8 @@ def expert_brief(day):
                 r_fr, r_en = "la France monte plus que le gaz seul (nucléaire, demande).", "France rises more than gas alone (nuclear, demand)."
             else:
                 r_fr, r_en = "la France monte moins que le gaz seul (nucléaire et demande détendus).", "France rises less than gas alone (nuclear and demand relaxed)."
-            FR.append(f"Sur le Cal {ys[0]} ({n(p1[-1][1], 0)} €/MWh), le gaz seul pèserait ≈ {sg(gas)} € sur la semaine : {r_fr}")
-            EN.append(f"On Cal {ys[0]} ({p1[-1][1]:.0f} €/MWh), gas alone would weigh ≈ {sge(gas)} € on the week: {r_en}")
+            FR.append(f"Sur le Cal {ys[0]} ({n(p1[-1][1], 0)} €/MWh), le gaz seul pèserait ≈ {sg(gas)} €/MWh sur la semaine : {r_fr}")
+            EN.append(f"On Cal {ys[0]} ({p1[-1][1]:.0f} €/MWh), gas alone would weigh ≈ {sge(gas)} €/MWh on the week: {r_en}")
         if len(ys) > 1:
             w1, wl = wk(p1), [x for x in (wk(pts(y)) for y in ys[1:]) if x is not None]
             if wl and w1 is not None:
