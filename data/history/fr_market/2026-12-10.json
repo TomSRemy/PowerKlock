@@ -10,7 +10,17 @@
    "nuclearCapacity": {
     "actualMW": 51848.94,
     "forecastMW": 55385
-   }
+   },
+   "spot": 182.27
+  },
+  "UK": {
+   "spot": 168.1
+  },
+  "DE": {
+   "spot": 176.65
+  },
+  "NL": {
+   "spot": 179.49
   }
  }
 }
