@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "updated": "2026-12-09T23:06:26+00:00",
+ "updated": "2026-12-10T06:01:01+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -104,6 +104,66 @@
  ],
  "official": [
   {
+   "title": "Arrêté du 30 novembre 2026 modifiant l'arrêté du 21 novembre 2025 relatif à la délivrance des attestations de capacité aux opérateurs prévues à l'article R. 543-99 du code de l'environnement",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222227",
+   "source": "Journal officiel",
+   "date": "2026-12-10T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official"
+   ]
+  },
+  {
+   "title": "Arrêté du 3 novembre 2026 délimitant la zone nucléaire à accès réglementé du centre nucléaire de production d'électricité de Cruas-Meysse",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222414",
+   "source": "Journal officiel",
+   "date": "2026-12-10T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "power"
+   ]
+  },
+  {
+   "title": "Arrêté du 26 novembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222430",
+   "source": "Journal officiel",
+   "date": "2026-12-10T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "build",
+    "power"
+   ]
+  },
+  {
+   "title": "Arrêté du 4 décembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222475",
+   "source": "Journal officiel",
+   "date": "2026-12-10T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "build",
+    "power"
+   ]
+  },
+  {
+   "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
+   "source": "Journal officiel",
+   "date": "2026-12-10T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official"
+   ]
+  },
+  {
    "title": "Appel d’offres portant sur la réalisation et l’exploitation d’installations de production d’électricité à partir de l’énergie solaire et situées dans les zones non interconnectées",
    "link": "https://www.cre.fr/documents/appels-doffres/appel-d-offres-portant-sur-la-realisation-et-l-exploitation-d-installations-de-production-d-electricite-a-partir-de-l-energie-solaire-et-situees-da.html#maj-2026-12-09",
    "source": "CRE — Appels d'offres",
@@ -115,110 +175,9 @@
     "power",
     "renewables"
    ]
-  },
-  {
-   "title": "Amendement adopté II-1684 · Financer, par un abondement de 250 millions d’euros, l’extension du dispositif de compensation des coûts…",
-   "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1684.html",
-   "source": "Sénat",
-   "date": "2026-12-09T14:05:21+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "parliament"
-   ]
-  },
-  {
-   "title": "Amendement adopté II-1370 · Instaurer un mécanisme de solidarité fiscale territoriale permettant de mieux répartir les retombées…",
-   "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1370.html",
-   "source": "Sénat",
-   "date": "2026-12-09T14:05:21+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "parliament",
-    "power"
-   ]
-  },
-  {
-   "title": "Amendement adopté II-1184 · Permettre aux projets de demander une indexation permettant de refléter la hausse des coûts observées depuis…",
-   "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1184.html",
-   "source": "Sénat",
-   "date": "2026-12-09T14:05:21+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "parliament",
-    "geopolitics",
-    "renewables"
-   ]
-  },
-  {
-   "title": "Amendement adopté II-1107 · Ajoute un million d’euros en autorisations d’engagement et en crédits de paiement au programme 793 «…",
-   "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1107.html",
-   "source": "Sénat",
-   "date": "2026-12-09T14:05:21+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "parliament",
-    "build"
-   ]
-  },
-  {
-   "title": "Amendement adopté II-1086 · Majorer les crédits de l’action 01 « Politique de l’énergie » du programme 174 « Énergie",
-   "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1086.html",
-   "source": "Sénat",
-   "date": "2026-12-09T14:05:21+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "parliament",
-    "build",
-    "power"
-   ]
   }
  ],
- "pubs": [
-  {
-   "title": "Renewables 2026: Key findings webinar",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9uZTFEaThsWmRLWS0tWlY3cUpQaVU1Q1FSekRsRVZvb3hZbmdCaEtrekJIZnp2NU9pdE9FVlViLURvQzIwem5yRjVpdWlvdmFuLWstWTZXTlNscWRCSk11UEF5eHgtN1B1UENGcE9ZclQ?oc=5",
-   "source": "IEA - International Energy Agency",
-   "date": "2026-12-07T14:10:36+00:00",
-   "tags": [
-    "power",
-    "markets",
-    "watch",
-    "renewables",
-    "report",
-    "major"
-   ]
-  },
-  {
-   "title": "EEX Customer Information - Extension of trading and clearing hours for EEX natural gas derivatives markets",
-   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15776&cHash=5f99fcd55a7a462ec6692eb955e1e958",
-   "source": "EEX",
-   "date": "2026-12-07T12:00:00+00:00",
-   "tags": [
-    "markets",
-    "gas"
-   ]
-  },
-  {
-   "title": "EEX/ECC Press Release - EEX and ECC extend trading and clearing hours for natural gas derivatives",
-   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15775&cHash=b0e3dae63f4f84b5c082ed744ac86a20",
-   "source": "EEX",
-   "date": "2026-12-07T12:00:00+00:00",
-   "tags": [
-    "markets",
-    "gas"
-   ]
-  }
- ],
+ "pubs": [],
  "cons": [
   {
    "title": "Projet d’arrêté portant création du programme « Maison électrique » dans le cadre du dispositif des certificats d’économies d’énergie",
@@ -359,10 +318,10 @@
    ]
   },
   {
-   "title": "pv magazine France vous donne rendez-vous sur le salon Energaia qui ouvre ses portes à Montpellier",
-   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORWQ5MkVGaXlUSFJhbEdfT3ViaWlkdTZYblMwamlWWnpaMndmemw0OHR6WTJZOHZlblhPSE1ZcGxTOTVlZ0h2aHhtSkRibmVOMWNnMUNLdnhIMHVqSkh1RzNEdTFHSlBvYmZaQXBrNkw3ZTRrRUdWNUNhVjBfT1ZtWnpjVzhpekVKNlF3aWNsNzlHcGlWb2YxZlZObjJWYmUydGF4TDRmT0otSDdpVzBTWEVZaW9IOUliVEd3OVV2QWZpY01PRGVMcHJTUkhVWGR4T1JN?oc=5",
+   "title": "- pv magazine France",
+   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQWVp3b0dkc1JLeFcyNGszdFlSM3RnNE10cHdkcVFuaHJFeXpQQ0thdFY1Tm9FYU1EeFV2M2lBcGZlV0xfRXVUMm5GQndYWUc4bmEzWkJXRVhMLU9uUXlkMVFLODE3bmFnWFJxUmdNcF9tN1ROZkN4Sks0T3MyTjRIOVM4aUdSWWlZcUhscmtyYVkwVzlJcm5CS2ZHUU9XTkxKc1cydzVmNjIyUlpfWFRCSFBzUXRvUEx0bDM3NE85bk5mZEUtWHBSeldONlk5NnIzRzdQRExPMEVwMWEzcmo3ZUVrZlhXQmM2NG1lTTVvM1pfMHBHLWc?oc=5",
    "source": "pv magazine France",
-   "date": "2026-12-09T09:30:00+00:00",
+   "date": "2026-12-10T01:31:57+00:00",
    "n": 1,
    "tags": [
     "fr",
@@ -406,172 +365,216 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat examine le projet de loi sur le secteur nucléaire",
-   "headline_en": "The Senate examines the nuclear sector bill",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ativesausecteurnucleaire",
-     "title": "Nucléaire : le Gouvernement veut accélérer la construction de nouvelles installations pour l’aval du cycle du combustible (projet de loi portant diverses dispositions relatives au secteur nucléaire)",
-     "link": "https://www.gossement-avocats.com/blog/nucleaire-le-gouvernement-veut-accelerer-la-construction-de-nouvelles-installations-du-cycle-du-combustible-projet-de-loi-portant-diverses-dispositions-relatives-au-secteur-nucleaire/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Gossement Avocats",
-      "Cabinet Gossement AVOCATS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le 14 décembre 2026, le Sénat doit examiner en séance publique le projet de loi n° 72 portant diverses dispositions relatives au secteur nucléaire. Sa commission des affaires économiques a adopté le texte le 2 décembre 2026. Le…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ctricite2040decembre2026",
-     "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
-     "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
+     "id": "linreserveshiver20262027",
+     "title": "Gaz : la France a déjà puisé dans près d’un tiers de ses réserves depuis début novembre",
+     "link": "https://lenergeek.com/2026/12/09/gaz-stocks-france-declin-reserves-hiver-2026-2027/",
      "tags": [
       "fr",
       "power",
-      "gas",
-      "regulation"
+      "gas"
      ],
+     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe de travail lancé le 7 décembre examinera les technologies et les modèles économiques à l’horizon 2040. Il doit rendre ses conclusions début 2028. L’article La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz…",
-     "what_en": null,
+     "what": "Les stocks français sont passés sous 60 % de remplissage le 6 décembre, alors que la France continue d'importer du gaz, notamment de Norvège.",
+     "what_en": "French storage fell below 60 % full on 6 December, while France keeps importing gas, notably from Norway.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "wnewsolarpv28gwbatteries",
-     "title": "New York plans to add 3.2GW of new solar PV, 2.8GW of batteries in latest plan",
-     "link": "https://www.pv-tech.org/new-york-plans-3-2gw-new-solar-pv-2-8gw-batteries/",
+     "id": "9usuj3vkdxbu0wevhvyncoc5",
+     "title": "Le pétrole recule malgré les attaques contre les pétroliers du Golfe",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeTM4bS1oSjdWb3gtaDM2NUpVTDRUajFwa0YyR3VKdEFfbWhYRmZMVy1YaE92UnVqeFpQV2hQMWlMbkpIcFRmcmpGWDVKYUNueGFDMm5qMHZDTXg5TXllWTAwTTNUN3FUYW9mTEFScmI1MmR1Q25TQktVTHdqQnNXZHpPUndnUHhOZ2pwZE1OdFdGbnkxRVI3ZW1QTC1PN1pmNHNmeDUwdTQ3T0lrWGpMRkRvUWRXR19USUJ3VkdxbU0weVhVYnc?oc=5",
      "tags": [
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "PV Tech"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "New York prévoit ajouter 3,2 GW de nouvelles installations solaires et 2,8 GW de batteries.",
-     "what_en": "New York plans to add 3.2 GW of new solar installations and 2.8 GW of batteries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ffrespourleolienoffshore",
-     "title": "La Belgique a fixé la date de lancement de son appel d’offres pour l’éolien offshore",
-     "link": "https://www.energiesdelamer.eu/2026/12/09/la-belgique-a-fixe-la-date-de-lancement-de-son-appel-doffres-pour-leolien-offshore/",
-     "tags": [
-      "fr",
-      "renewables",
-      "regulation"
-     ],
-     "sources": [
-      "Énergies de la mer"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La Belgique lance un appel d'offres pour l'éolien offshore le 21 décembre 2026.",
-     "what_en": "Belgium launches an offshore wind tender on December 21, 2026.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nmoehsbex1otzsbgtfc3coc5",
-     "title": "Document - Préférence européenne : à Bruxelles, un accord allant du PPE aux Verts sort (provisoirement) le nucléaire de l’accélérateur industriel et y intègre les réseaux",
-     "link": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPVjdCMWNyanVYbE5FRlQ4clpIUUoyQWNpUzB3b2Q5TkE2V0NTeXlBamFVNGxCSUlTVUxrQko2R2ZxYi1uY1F4Zk0xLUNaQmJEOXFMUGdweUdBZnZoaHBXMmQ4YzV1aVM3b3czQ1d5UnRIQzBZb0xHQURlLUJTWnB6QmRnZ0gtQ2YtMVBfNVptZURLSmkybllJclhNelFMYjdIMXZxdTRwZDV0Mlh3QUZHNi1HbGthQjdJdHM1VTU1aWVxM0RSbWJfWVpOMVFGbEVNZ2tfLWMyYzN4ZHdNbUhfZWktQmo0RlVhRTk3aXdka3E4aWpJMFpRdng3YWdIQkJxVHZ5OWZoRU12dDFpVXZkdlVZblZXNVgxZmJkRVlIaUNmOEhSbEx1OTZSbGtFc3c?oc=5",
-     "tags": [
-      "regulation",
-      "watch",
-      "power"
-     ],
-     "sources": [
-      "Contexte"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'accord prévoit une exclusion temporaire du nucléaire et une intégration des réseaux dans l'accélérateur industriel.",
-     "what_en": "The agreement temporarily excludes nuclear power and includes networks in the industrial accelerator.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "elechodanslapresselocale",
-     "title": "Inauguration de la centrale photovoltaïque citoyenne de Candate : un bel écho dans la presse locale",
-     "link": "https://energie-partagee.org/inauguration-de-la-centrale-photovoltaique-citoyenne-de-candate-un-bel-echo-dans-la-presse-locale/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "build",
-      "renewables"
-     ],
-     "sources": [
-      "Énergie Partagée"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Inaugurée le vendredi 9 octobre 2026 à Saint-Paul-lès-Dax, la centrale photovoltaïque citoyenne de Candate a suscité un vif intérêt auprès des médias locaux et régionaux. Retour sur un projet emblématique pour le territoire et sur la revue…",
-     "what_en": null,
-     "for_you": "Investissement de 4 millions d'euros",
-     "for_you_en": "Investment of 4 million euros"
-    },
-    {
-     "id": "ttpscarbonpulsecom579843",
-     "title": "INTERVIEW: Footnote in CORSIA rules shuts out eight countries, project developer CEO claims",
-     "link": "https://carbon-pulse.com/579843/",
-     "tags": [
-      "carbon",
-      "regulation"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Une note de bas de page dans les règles CORSIA affecte huit pays.",
-     "what_en": "A footnote in CORSIA rules affects eight countries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "or20central20europe3ca3e",
-     "title": "ACER to consult on amendments to the electricity day-ahead capacity calculation methodology for Central Europe",
-     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-consult-amendments-electricity-day-ahead-capacity-calculation-methodology-central-europe%22%20hreflang%3D%22en%22%3EACER%20to%20consult%20on%20amendments%20to%20the%20electricity%20day-ahead%20capacity%20calculation%20methodology%20for%20Central%20Europe%3C/a%3E",
-     "tags": [
-      "regulation",
       "markets",
-      "power"
+      "fr",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "ACER"
+      "Connaissance des Énergies"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ACER consulte sur des amendements à la méthodologie de calcul de capacité électrique.",
-     "what_en": "ACER consults on amendments to the electricity capacity calculation methodology.",
+     "what": "Le Brent a cédé environ 1 % mercredi : la hausse plus forte que prévu des stocks de brut américains a pesé davantage que les nouvelles attaques dans le Golfe.",
+     "what_en": "Brent lost about 1 % on Wednesday: a larger-than-expected build in US crude stocks weighed more than the new attacks in the Gulf.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ly59ofelectricityin20262",
+     "title": "Germany expects renewables to supply 59% of electricity in 2026",
+     "link": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Berlin prévoit 314,5 TWh d'électricité renouvelable en 2026 (+7,9 %), dont 105,6 TWh de solaire, avec 18,5 GW de photovoltaïque installés dans l'année.",
+     "what_en": "Berlin forecasts 314.5 TWh of renewable power in 2026 (+7.9 %), including 105.6 TWh of solar, with 18.5 GW of PV added in the year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "splansfrancedecembre2026",
+     "title": "Crises électriques : Bruxelles publie ses avis sur les plans nationaux et attend les mises à jour",
+     "link": "https://lenergeek.com/2026/12/09/crises-electriques-europe-avis-plans-france-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont trois mois pour donner suite aux recommandations. La Commission examine notamment l'assistance entre voisins en cas de pénurie.",
+     "what_en": "Member states have three months to act on the recommendations. The Commission looks in particular at assistance between neighbours in a shortage.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rfidjorftext000055222479",
+     "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+     "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
+     "tags": [
+      "fr",
+      "regulation",
+      "official"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Journal officiel"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Publié au Journal officiel du 10 décembre, l'arrêté change les bonifications des fiches des pompes à chaleur air/eau et eau/eau dans le logement.",
+     "what_en": "Published in the Journal officiel of 10 December, the order changes the bonuses of the standard sheets for air-to-water and water-to-water heat pumps in housing.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "g5kv2c3c0m3swtfwfvdeaoc5",
+     "title": "TotalEnergies and RWE merge three sites to create 5 GW wind energy hub offshore Germany",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDhSN01QZTJUdXpfXzZOWkZGQUdiY085bVc5dDR6cUNUSDVlSzJDX0VuRjNLNThLSHhVNmJJbnhtMFR6QlJjcDFvNVhqQUtJVkotRFhjS1BrSkM3MmFBYXBwcTl6b212MFY1UzdQSzNOOXYyazlPX3RMdjE5OTRCeG54RGJTNG9mVElCTVhFUzlCcERVWXFxLVNXRkxnTVNpeGZqaGRCWHVCOVNDT2RQNjlXMkpWTVZXUzJmc1NIVzZYR1pQekhwT0lsdUEzVVFCMG5KV2c3c0M3SWtFWFVDeA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pôle Windbostel réunit deux projets de 2 GW et un de 1 GW à 110 km au nord-ouest de Borkum. TotalEnergies en détient 60 %, RWE 40 %, avec une décision d'investissement visée en 2028 et une première production en 2032.",
+     "what_en": "The Windbostel cluster joins two 2 GW projects and a 1 GW one, 110 km north-west of Borkum. TotalEnergies holds 60 %, RWE 40 %, with an investment decision targeted in 2028 and first power in 2032.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jpbdz4cerqwku5ehbvn3moc5",
+     "title": "Belgium to launch long-awaited offshore wind tender on Dec. 21",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUdUcDBQZXdkb2dWblZWUTNrMG85anBxVUpFeDNfbk1saGsxSGM5aUxXZGZTYzNMNWo3MjhuT2lva2tnandzR0NHemFab19LcVhIcGhvbmJwLVE5SVJ4RTlNNmYtbmhadExKVkR4clNIdXNYTm5IbzhleUJKVElXWFZ6cU5oSDZSZnlVTFluVFVsWjRudHRvdl9kamFuOUNKQ1BKNkJNdWJPbDZ4cERqWkU5eHBvN3M?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce premier lot de la zone Princesse Élisabeth porte sur environ 700 MW, soutenus par un régime d'aide d'environ 2 Md€ validé par Bruxelles en novembre.",
+     "what_en": "This first lot of the Princess Elisabeth zone covers about 700 MW, backed by a support scheme of about €2bn approved by Brussels in November.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rmjhhb3jhrmtladnjq0xboc5",
+     "title": "Seine-et-Marne : inauguration de la première centrale de stockage par batteries d’Akuo en France continentale",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQQ0JmbzZmd1N3YWFPZk1xbS0ydzNRWHF6b3ExVlhUNFVvcWJKUWRjMy1YcW9wYzBCMV9UdmtwU1p3N1JMMnZhUk1ZNHVPUi01Tko3VWMyT0VzRENNOHpLSl9iWjNwTFcxbEJWU0p6VVVSMmlOalQ2dnJJd2dnODUzQkRESTJvSnRkSE9pUjJvV0thSnF6cFJFZldrZk80NkJ6M2FJOHFBb0xmdlRGRlZNaWRjTlQtWWo0SGJuNkR5YndBODVBTGk0ZkF5QVFnWjh3QkhENzNXeU1sNk1LOThHLVQzdWRPQm5nVXRXc2huNUgyQThuSGN5RlJsLWE5N1Fvd3FsVURtLVg1VVFGcTlrMjhhb3JHRmtLaDNjQ0xB?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "build"
+     ],
+     "section": "projects",
+     "sources": [
+      "Le Moniteur"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le site d'Annet, de 17 MW pour 60 MWh, vend sa production sur les marchés de l'électricité et des services au réseau.",
+     "what_en": "The Annet site, 17 MW for 60 MWh, sells its output on the power and grid-services markets.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jzhmun0bjhibznfzkj0baoc5",
+     "title": "Vestas turbine blade failure halts operations at Hollandse Kust West offshore wind farm",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTU1WalFUWDlZdTB1b3hZOC1LLWJYTjdMN0h3RjkxMmxUR0lpbWRmT3lPX0pXUXlaWlVnZnctTGhoN0VGVVk1dUI3WVc5UWxocWNUaGdTX21JYkNHaGRqdmJDcmxLcHFJZGxsV2hZZ1lYSVh4dkVkZndjNnlKNGpsRmdKQl9SSmdzaGt0Qkx3dlNtSUJtLWUtWmU1azF5ekczd1JGMXJfSXZXNmFlVWtyTHYwYUVpLWZUNkgtR1E4UWk3RDVuWmliYVI2UFNjNWE5TjZHMUN0bjhibzNfZkJ0bA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une pale d'une éolienne V236 de 15 MW s'est rompue le 7 décembre sur ce parc néerlandais de 760 MW. Vestas et le développeur Ecowende ont ouvert une enquête sur la cause.",
+     "what_en": "A blade of a 15 MW V236 turbine broke on 7 December at this 760 MW Dutch wind farm. Vestas and developer Ecowende have opened an investigation into the cause.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ectricitechocenergetique",
+     "title": "Chauffage : le choc énergétique de 2026 révèle la fracture entre le fioul, le gaz et l’électricité",
+     "link": "https://lenergeek.com/2026/12/09/chauffage-2026-fioul-gaz-electricite-choc-energetique/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fioul a pris près de 70 % en un an, l'électricité 2,7 % en octobre 2026, selon un classement départemental publié le 7 décembre.",
+     "what_en": "Heating oil rose nearly 70 % in a year, electricity 2.7 % in October 2026, according to a ranking by département published on 7 December.",
      "for_you": null,
      "for_you_en": null
     }
@@ -599,49 +602,216 @@
     "markets",
     "post"
    ],
-   "headline": "Le Sénat examine le projet de loi nucléaire",
-   "headline_en": "The Senate examines the nuclear law project",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ativesausecteurnucleaire",
-     "title": "Nucléaire : le Gouvernement veut accélérer la construction de nouvelles installations pour l’aval du cycle du combustible (projet de loi portant diverses dispositions relatives au secteur nucléaire)",
-     "link": "https://www.gossement-avocats.com/blog/nucleaire-le-gouvernement-veut-accelerer-la-construction-de-nouvelles-installations-du-cycle-du-combustible-projet-de-loi-portant-diverses-dispositions-relatives-au-secteur-nucleaire/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Gossement Avocats",
-      "Cabinet Gossement AVOCATS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le 14 décembre 2026, le Sénat doit examiner en séance publique le projet de loi n° 72 portant diverses dispositions relatives au secteur nucléaire. Sa commission des affaires économiques a adopté le texte le 2 décembre 2026. Le…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ctricite2040decembre2026",
-     "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
-     "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
+     "id": "linreserveshiver20262027",
+     "title": "Gaz : la France a déjà puisé dans près d’un tiers de ses réserves depuis début novembre",
+     "link": "https://lenergeek.com/2026/12/09/gaz-stocks-france-declin-reserves-hiver-2026-2027/",
      "tags": [
       "fr",
       "power",
-      "gas",
-      "regulation"
+      "gas"
      ],
+     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE lance un groupe de travail sur la chaleur et le froid bas carbone. Il doit rendre ses conclusions début 2028.",
-     "what_en": "The CRE launches a working group on low-carbon heat and cold. It is expected to submit its conclusions in early 2028.",
+     "what": "Les stocks français sont passés sous 60 % de remplissage le 6 décembre, alors que la France continue d'importer du gaz, notamment de Norvège.",
+     "what_en": "French storage fell below 60 % full on 6 December, while France keeps importing gas, notably from Norway.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "9usuj3vkdxbu0wevhvyncoc5",
+     "title": "Le pétrole recule malgré les attaques contre les pétroliers du Golfe",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeTM4bS1oSjdWb3gtaDM2NUpVTDRUajFwa0YyR3VKdEFfbWhYRmZMVy1YaE92UnVqeFpQV2hQMWlMbkpIcFRmcmpGWDVKYUNueGFDMm5qMHZDTXg5TXllWTAwTTNUN3FUYW9mTEFScmI1MmR1Q25TQktVTHdqQnNXZHpPUndnUHhOZ2pwZE1OdFdGbnkxRVI3ZW1QTC1PN1pmNHNmeDUwdTQ3T0lrWGpMRkRvUWRXR19USUJ3VkdxbU0weVhVYnc?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent a cédé environ 1 % mercredi : la hausse plus forte que prévu des stocks de brut américains a pesé davantage que les nouvelles attaques dans le Golfe.",
+     "what_en": "Brent lost about 1 % on Wednesday: a larger-than-expected build in US crude stocks weighed more than the new attacks in the Gulf.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ly59ofelectricityin20262",
+     "title": "Germany expects renewables to supply 59% of electricity in 2026",
+     "link": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Berlin prévoit 314,5 TWh d'électricité renouvelable en 2026 (+7,9 %), dont 105,6 TWh de solaire, avec 18,5 GW de photovoltaïque installés dans l'année.",
+     "what_en": "Berlin forecasts 314.5 TWh of renewable power in 2026 (+7.9 %), including 105.6 TWh of solar, with 18.5 GW of PV added in the year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "splansfrancedecembre2026",
+     "title": "Crises électriques : Bruxelles publie ses avis sur les plans nationaux et attend les mises à jour",
+     "link": "https://lenergeek.com/2026/12/09/crises-electriques-europe-avis-plans-france-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont trois mois pour donner suite aux recommandations. La Commission examine notamment l'assistance entre voisins en cas de pénurie.",
+     "what_en": "Member states have three months to act on the recommendations. The Commission looks in particular at assistance between neighbours in a shortage.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rfidjorftext000055222479",
+     "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+     "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
+     "tags": [
+      "fr",
+      "regulation",
+      "official"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Journal officiel"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Publié au Journal officiel du 10 décembre, l'arrêté change les bonifications des fiches des pompes à chaleur air/eau et eau/eau dans le logement.",
+     "what_en": "Published in the Journal officiel of 10 December, the order changes the bonuses of the standard sheets for air-to-water and water-to-water heat pumps in housing.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "g5kv2c3c0m3swtfwfvdeaoc5",
+     "title": "TotalEnergies and RWE merge three sites to create 5 GW wind energy hub offshore Germany",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDhSN01QZTJUdXpfXzZOWkZGQUdiY085bVc5dDR6cUNUSDVlSzJDX0VuRjNLNThLSHhVNmJJbnhtMFR6QlJjcDFvNVhqQUtJVkotRFhjS1BrSkM3MmFBYXBwcTl6b212MFY1UzdQSzNOOXYyazlPX3RMdjE5OTRCeG54RGJTNG9mVElCTVhFUzlCcERVWXFxLVNXRkxnTVNpeGZqaGRCWHVCOVNDT2RQNjlXMkpWTVZXUzJmc1NIVzZYR1pQekhwT0lsdUEzVVFCMG5KV2c3c0M3SWtFWFVDeA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pôle Windbostel réunit deux projets de 2 GW et un de 1 GW à 110 km au nord-ouest de Borkum. TotalEnergies en détient 60 %, RWE 40 %, avec une décision d'investissement visée en 2028 et une première production en 2032.",
+     "what_en": "The Windbostel cluster joins two 2 GW projects and a 1 GW one, 110 km north-west of Borkum. TotalEnergies holds 60 %, RWE 40 %, with an investment decision targeted in 2028 and first power in 2032.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jpbdz4cerqwku5ehbvn3moc5",
+     "title": "Belgium to launch long-awaited offshore wind tender on Dec. 21",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUdUcDBQZXdkb2dWblZWUTNrMG85anBxVUpFeDNfbk1saGsxSGM5aUxXZGZTYzNMNWo3MjhuT2lva2tnandzR0NHemFab19LcVhIcGhvbmJwLVE5SVJ4RTlNNmYtbmhadExKVkR4clNIdXNYTm5IbzhleUJKVElXWFZ6cU5oSDZSZnlVTFluVFVsWjRudHRvdl9kamFuOUNKQ1BKNkJNdWJPbDZ4cERqWkU5eHBvN3M?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce premier lot de la zone Princesse Élisabeth porte sur environ 700 MW, soutenus par un régime d'aide d'environ 2 Md€ validé par Bruxelles en novembre.",
+     "what_en": "This first lot of the Princess Elisabeth zone covers about 700 MW, backed by a support scheme of about €2bn approved by Brussels in November.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rmjhhb3jhrmtladnjq0xboc5",
+     "title": "Seine-et-Marne : inauguration de la première centrale de stockage par batteries d’Akuo en France continentale",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQQ0JmbzZmd1N3YWFPZk1xbS0ydzNRWHF6b3ExVlhUNFVvcWJKUWRjMy1YcW9wYzBCMV9UdmtwU1p3N1JMMnZhUk1ZNHVPUi01Tko3VWMyT0VzRENNOHpLSl9iWjNwTFcxbEJWU0p6VVVSMmlOalQ2dnJJd2dnODUzQkRESTJvSnRkSE9pUjJvV0thSnF6cFJFZldrZk80NkJ6M2FJOHFBb0xmdlRGRlZNaWRjTlQtWWo0SGJuNkR5YndBODVBTGk0ZkF5QVFnWjh3QkhENzNXeU1sNk1LOThHLVQzdWRPQm5nVXRXc2huNUgyQThuSGN5RlJsLWE5N1Fvd3FsVURtLVg1VVFGcTlrMjhhb3JHRmtLaDNjQ0xB?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "build"
+     ],
+     "section": "projects",
+     "sources": [
+      "Le Moniteur"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le site d'Annet, de 17 MW pour 60 MWh, vend sa production sur les marchés de l'électricité et des services au réseau.",
+     "what_en": "The Annet site, 17 MW for 60 MWh, sells its output on the power and grid-services markets.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jzhmun0bjhibznfzkj0baoc5",
+     "title": "Vestas turbine blade failure halts operations at Hollandse Kust West offshore wind farm",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTU1WalFUWDlZdTB1b3hZOC1LLWJYTjdMN0h3RjkxMmxUR0lpbWRmT3lPX0pXUXlaWlVnZnctTGhoN0VGVVk1dUI3WVc5UWxocWNUaGdTX21JYkNHaGRqdmJDcmxLcHFJZGxsV2hZZ1lYSVh4dkVkZndjNnlKNGpsRmdKQl9SSmdzaGt0Qkx3dlNtSUJtLWUtWmU1azF5ekczd1JGMXJfSXZXNmFlVWtyTHYwYUVpLWZUNkgtR1E4UWk3RDVuWmliYVI2UFNjNWE5TjZHMUN0bjhibzNfZkJ0bA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une pale d'une éolienne V236 de 15 MW s'est rompue le 7 décembre sur ce parc néerlandais de 760 MW. Vestas et le développeur Ecowende ont ouvert une enquête sur la cause.",
+     "what_en": "A blade of a 15 MW V236 turbine broke on 7 December at this 760 MW Dutch wind farm. Vestas and developer Ecowende have opened an investigation into the cause.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ectricitechocenergetique",
+     "title": "Chauffage : le choc énergétique de 2026 révèle la fracture entre le fioul, le gaz et l’électricité",
+     "link": "https://lenergeek.com/2026/12/09/chauffage-2026-fioul-gaz-electricite-choc-energetique/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fioul a pris près de 70 % en un an, l'électricité 2,7 % en octobre 2026, selon un classement départemental publié le 7 décembre.",
+     "what_en": "Heating oil rose nearly 70 % in a year, electricity 2.7 % in October 2026, according to a ranking by département published on 7 December.",
      "for_you": null,
      "for_you_en": null
     }
@@ -669,185 +839,218 @@
     "agenda",
     "post"
    ],
-   "headline": "ZESCO signe un PPA pour une centrale solaire de 250 MW",
-   "headline_en": "ZESCO signs PPA for 250MW solar plant",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ambianpvpowerplantmumbwa",
-     "title": "PPA agreed for 250MW Zambian PV power plant",
-     "link": "https://www.pv-tech.org/ppa-250mw-zambian-pv-power-plant-mumbwa/",
+     "id": "linreserveshiver20262027",
+     "title": "Gaz : la France a déjà puisé dans près d’un tiers de ses réserves depuis début novembre",
+     "link": "https://lenergeek.com/2026/12/09/gaz-stocks-france-declin-reserves-hiver-2026-2027/",
      "tags": [
-      "power",
-      "markets",
-      "renewables",
       "fr",
-      "watch"
+      "power",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "PV Tech",
-      "Zambia Monitor"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ZESCO a signé un PPA pour une centrale solaire de 250 MW en Zambie.",
-     "what_en": "ZESCO signed a PPA for a 250MW solar plant in Zambia.",
+     "what": "Les stocks français sont passés sous 60 % de remplissage le 6 décembre, alors que la France continue d'importer du gaz, notamment de Norvège.",
+     "what_en": "French storage fell below 60 % full on 6 December, while France keeps importing gas, notably from Norway.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ss3h0c2vin1znced3cji5oc5",
-     "title": "QUADRA energy et e.optimum signent un PPA éolien de 50 GWh pour 2027",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObDV1bU85LWttdTdPMVlFOGpGREEyYjlVUWRhZUJVWnI5b2h4TFlTQ2NkZmQ5T3hOLVZJcnc5ekhGS3B4bnpiUE1SVXhoMW9sVm9KYWlmM2MtcFRuRFZoaEFXb2FQdnhTNDZoZ3lsWEIyaGowYTJxQWJuYjNZR1BCY1ZJcGNSS3h0c2VIN1ZNcEd3cjI5?oc=5",
+     "id": "9usuj3vkdxbu0wevhvyncoc5",
+     "title": "Le pétrole recule malgré les attaques contre les pétroliers du Golfe",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeTM4bS1oSjdWb3gtaDM2NUpVTDRUajFwa0YyR3VKdEFfbWhYRmZMVy1YaE92UnVqeFpQV2hQMWlMbkpIcFRmcmpGWDVKYUNueGFDMm5qMHZDTXg5TXllWTAwTTNUN3FUYW9mTEFScmI1MmR1Q25TQktVTHdqQnNXZHpPUndnUHhOZ2pwZE1OdFdGbnkxRVI3ZW1QTC1PN1pmNHNmeDUwdTQ3T0lrWGpMRkRvUWRXR19USUJ3VkdxbU0weVhVYnc?oc=5",
      "tags": [
       "markets",
       "fr",
       "watch",
-      "renewables"
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "energynews.pro"
+      "Connaissance des Énergies"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Ceci montre un exemple de PPA éolien, un mécanisme clé pour la production d'électricité renouvelable.",
-     "what_en": "This shows an example of a wind PPA, a key mechanism for renewable electricity production.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "035transitionenergetique",
-     "title": "Biocarburants contre e-fuels : l’Europe divise les filières énergétiques avec l’échéance de 2035",
-     "link": "https://lenergeek.com/2026/12/09/biocarburants-efuels-2035-transition-energetique/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "deal",
-      "renewables"
-     ],
-     "sources": [
-      "L'EnerGeek",
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L’arbitrage ne porte pas sur la reconnaissance des biocarburants comme renouvelables, acquise par ailleurs, mais sur leur accès au débouché automobile spécifique : la valeur industrielle d’un carburant dépend donc du texte qui l’admet dans…",
-     "what_en": null,
+     "what": "Le Brent a cédé environ 1 % mercredi : la hausse plus forte que prévu des stocks de brut américains a pesé davantage que les nouvelles attaques dans le Golfe.",
+     "what_en": "Brent lost about 1 % on Wednesday: a larger-than-expected build in US crude stocks weighed more than the new attacks in the Gulf.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "elechodanslapresselocale",
-     "title": "Inauguration de la centrale photovoltaïque citoyenne de Candate : un bel écho dans la presse locale",
-     "link": "https://energie-partagee.org/inauguration-de-la-centrale-photovoltaique-citoyenne-de-candate-un-bel-echo-dans-la-presse-locale/",
+     "id": "ly59ofelectricityin20262",
+     "title": "Germany expects renewables to supply 59% of electricity in 2026",
+     "link": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
      "tags": [
-      "fr",
-      "regulation",
       "power",
-      "assoc",
-      "build",
       "renewables"
      ],
+     "section": "markets",
      "sources": [
-      "Énergie Partagée"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Inaugurée le vendredi 9 octobre 2026 à Saint-Paul-lès-Dax, la centrale photovoltaïque citoyenne de Candate a suscité un vif intérêt auprès des médias locaux et régionaux. Retour sur un projet emblématique pour le territoire et sur la revue…",
-     "what_en": null,
+     "what": "Berlin prévoit 314,5 TWh d'électricité renouvelable en 2026 (+7,9 %), dont 105,6 TWh de solaire, avec 18,5 GW de photovoltaïque installés dans l'année.",
+     "what_en": "Berlin forecasts 314.5 TWh of renewable power in 2026 (+7.9 %), including 105.6 TWh of solar, with 18.5 GW of PV added in the year.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "xdhr19px0vnoe94v09ydwoc5",
-     "title": "[En direct d’Energaïa] Voltec présente un module photovoltaïque cadré de seulement 7,5 kg",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOS3E3QmtnSEo3UmJkWDdMbjdwRlg2OGZzdTVEdUlYQXZRUGFxczVUd3dXeTVMRDI4UjFJM3VXNlJzVjN0T3Y1NzRPY255Znh1QkU5YURKcEtBazJjLWRGWmdhT2haLTlsLUNjSG9wYWc2VUJJUkpndmtuUEFDSXFSaTUzT2V1c2RlX1RyNzhHV1lUVk5xWG8tQlhMVEI3U2dqMlVQc3RET2tMSmprNnJjQjdNeXdHR19PX0VnOE94V09ydw?oc=5",
+     "id": "splansfrancedecembre2026",
+     "title": "Crises électriques : Bruxelles publie ses avis sur les plans nationaux et attend les mises à jour",
+     "link": "https://lenergeek.com/2026/12/09/crises-electriques-europe-avis-plans-france-decembre-2026/",
      "tags": [
       "fr",
-      "power",
-      "regulation",
-      "renewables"
+      "power"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine France",
-      "Watts Else"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le segment des toitures industrielles non dimensionnées pour du photovoltaïque classique s’ouvre à des modules allégés, où la contrainte n’est plus la puissance unitaire mais la charge admissible et le coût de renforcement évité. Source :…",
-     "what_en": null,
+     "what": "Les États membres ont trois mois pour donner suite aux recommandations. La Commission examine notamment l'assistance entre voisins en cas de pénurie.",
+     "what_en": "Member states have three months to act on the recommendations. The Commission looks in particular at assistance between neighbours in a shortage.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ffrespourleolienoffshore",
-     "title": "La Belgique a fixé la date de lancement de son appel d’offres pour l’éolien offshore",
-     "link": "https://www.energiesdelamer.eu/2026/12/09/la-belgique-a-fixe-la-date-de-lancement-de-son-appel-doffres-pour-leolien-offshore/",
+     "id": "rfidjorftext000055222479",
+     "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+     "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
      "tags": [
       "fr",
+      "regulation",
+      "official"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Journal officiel"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Publié au Journal officiel du 10 décembre, l'arrêté change les bonifications des fiches des pompes à chaleur air/eau et eau/eau dans le logement.",
+     "what_en": "Published in the Journal officiel of 10 December, the order changes the bonuses of the standard sheets for air-to-water and water-to-water heat pumps in housing.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "g5kv2c3c0m3swtfwfvdeaoc5",
+     "title": "TotalEnergies and RWE merge three sites to create 5 GW wind energy hub offshore Germany",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDhSN01QZTJUdXpfXzZOWkZGQUdiY085bVc5dDR6cUNUSDVlSzJDX0VuRjNLNThLSHhVNmJJbnhtMFR6QlJjcDFvNVhqQUtJVkotRFhjS1BrSkM3MmFBYXBwcTl6b212MFY1UzdQSzNOOXYyazlPX3RMdjE5OTRCeG54RGJTNG9mVElCTVhFUzlCcERVWXFxLVNXRkxnTVNpeGZqaGRCWHVCOVNDT2RQNjlXMkpWTVZXUzJmc1NIVzZYR1pQekhwT0lsdUEzVVFCMG5KV2c3c0M3SWtFWFVDeA?oc=5",
+     "tags": [
+      "gas",
       "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pôle Windbostel réunit deux projets de 2 GW et un de 1 GW à 110 km au nord-ouest de Borkum. TotalEnergies en détient 60 %, RWE 40 %, avec une décision d'investissement visée en 2028 et une première production en 2032.",
+     "what_en": "The Windbostel cluster joins two 2 GW projects and a 1 GW one, 110 km north-west of Borkum. TotalEnergies holds 60 %, RWE 40 %, with an investment decision targeted in 2028 and first power in 2032.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jpbdz4cerqwku5ehbvn3moc5",
+     "title": "Belgium to launch long-awaited offshore wind tender on Dec. 21",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUdUcDBQZXdkb2dWblZWUTNrMG85anBxVUpFeDNfbk1saGsxSGM5aUxXZGZTYzNMNWo3MjhuT2lva2tnandzR0NHemFab19LcVhIcGhvbmJwLVE5SVJ4RTlNNmYtbmhadExKVkR4clNIdXNYTm5IbzhleUJKVElXWFZ6cU5oSDZSZnlVTFluVFVsWjRudHRvdl9kamFuOUNKQ1BKNkJNdWJPbDZ4cERqWkU5eHBvN3M?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
       "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "Énergies de la mer"
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Belgique lance un appel d'offres pour l'éolien offshore le 21 décembre 2026.",
-     "what_en": "Belgium launches offshore wind tender on December 21, 2026.",
+     "what": "Ce premier lot de la zone Princesse Élisabeth porte sur environ 700 MW, soutenus par un régime d'aide d'environ 2 Md€ validé par Bruxelles en novembre.",
+     "what_en": "This first lot of the Princess Elisabeth zone covers about 700 MW, backed by a support scheme of about €2bn approved by Brussels in November.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ativesausecteurnucleaire",
-     "title": "Nucléaire : le Gouvernement veut accélérer la construction de nouvelles installations pour l’aval du cycle du combustible (projet de loi portant diverses dispositions relatives au secteur nucléaire)",
-     "link": "https://www.gossement-avocats.com/blog/nucleaire-le-gouvernement-veut-accelerer-la-construction-de-nouvelles-installations-du-cycle-du-combustible-projet-de-loi-portant-diverses-dispositions-relatives-au-secteur-nucleaire/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Gossement Avocats",
-      "Cabinet Gossement AVOCATS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le 14 décembre 2026, le Sénat doit examiner en séance publique le projet de loi n° 72 portant diverses dispositions relatives au secteur nucléaire. Sa commission des affaires économiques a adopté le texte le 2 décembre 2026. Le…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tluvfsvv3vthnawz5agpfoc5",
-     "title": "Le constructeur de centrales solaires Sireos cible l'international",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYnRxek9PNnVDeDdVTjA5OU81cmozYkZuczBaMEVZbk4yOVI5WFZ6UkM5a2phR0pCaDY4MzRtV2RMeHVEQnNqZ0FwcnBPdEt5SGdlblk5eFFycHFtSEVKcnBIN09ubTBVM1JxSjBJQXNxeVhaRFJ5LTU4V0lILXZQQWQ3bVVpak5LY1NVSFhnam9VdjdsbDdTeDZQOVJMcDBFSXNHZFRfSDgwdmUtLUVFSVV3VThNaWZ5aGpF?oc=5",
+     "id": "rmjhhb3jhrmtladnjq0xboc5",
+     "title": "Seine-et-Marne : inauguration de la première centrale de stockage par batteries d’Akuo en France continentale",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQQ0JmbzZmd1N3YWFPZk1xbS0ydzNRWHF6b3ExVlhUNFVvcWJKUWRjMy1YcW9wYzBCMV9UdmtwU1p3N1JMMnZhUk1ZNHVPUi01Tko3VWMyT0VzRENNOHpLSl9iWjNwTFcxbEJWU0p6VVVSMmlOalQ2dnJJd2dnODUzQkRESTJvSnRkSE9pUjJvV0thSnF6cFJFZldrZk80NkJ6M2FJOHFBb0xmdlRGRlZNaWRjTlQtWWo0SGJuNkR5YndBODVBTGk0ZkF5QVFnWjh3QkhENzNXeU1sNk1LOThHLVQzdWRPQm5nVXRXc2huNUgyQThuSGN5RlJsLWE5N1Fvd3FsVURtLVg1VVFGcTlrMjhhb3JHRmtLaDNjQ0xB?oc=5",
      "tags": [
       "fr",
       "power",
       "watch",
-      "renewables"
+      "build"
      ],
+     "section": "projects",
      "sources": [
-      "Les Echos"
+      "Le Moniteur"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'expansion à l'international d'un constructeur de centrales solaires reflète la tendance à la mondialisation des énergies renouvelables.",
-     "what_en": "The international expansion of a solar power plant builder reflects the trend of globalization of renewable energies.",
+     "what": "Le site d'Annet, de 17 MW pour 60 MWh, vend sa production sur les marchés de l'électricité et des services au réseau.",
+     "what_en": "The Annet site, 17 MW for 60 MWh, sells its output on the power and grid-services markets.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "jzhmun0bjhibznfzkj0baoc5",
+     "title": "Vestas turbine blade failure halts operations at Hollandse Kust West offshore wind farm",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTU1WalFUWDlZdTB1b3hZOC1LLWJYTjdMN0h3RjkxMmxUR0lpbWRmT3lPX0pXUXlaWlVnZnctTGhoN0VGVVk1dUI3WVc5UWxocWNUaGdTX21JYkNHaGRqdmJDcmxLcHFJZGxsV2hZZ1lYSVh4dkVkZndjNnlKNGpsRmdKQl9SSmdzaGt0Qkx3dlNtSUJtLWUtWmU1azF5ekczd1JGMXJfSXZXNmFlVWtyTHYwYUVpLWZUNkgtR1E4UWk3RDVuWmliYVI2UFNjNWE5TjZHMUN0bjhibzNfZkJ0bA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une pale d'une éolienne V236 de 15 MW s'est rompue le 7 décembre sur ce parc néerlandais de 760 MW. Vestas et le développeur Ecowende ont ouvert une enquête sur la cause.",
+     "what_en": "A blade of a 15 MW V236 turbine broke on 7 December at this 760 MW Dutch wind farm. Vestas and developer Ecowende have opened an investigation into the cause.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ectricitechocenergetique",
+     "title": "Chauffage : le choc énergétique de 2026 révèle la fracture entre le fioul, le gaz et l’électricité",
+     "link": "https://lenergeek.com/2026/12/09/chauffage-2026-fioul-gaz-electricite-choc-energetique/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fioul a pris près de 70 % en un an, l'électricité 2,7 % en octobre 2026, selon un classement départemental publié le 7 décembre.",
+     "what_en": "Heating oil rose nearly 70 % in a year, electricity 2.7 % in October 2026, according to a ranking by département published on 7 December.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -873,29 +1076,152 @@
     "agenda",
     "post"
    ],
-   "headline": "ZESCO signe un PPA pour une centrale solaire de 250 MW",
-   "headline_en": "ZESCO signs PPA for 250MW solar plant",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ambianpvpowerplantmumbwa",
-     "title": "PPA agreed for 250MW Zambian PV power plant",
-     "link": "https://www.pv-tech.org/ppa-250mw-zambian-pv-power-plant-mumbwa/",
+     "id": "linreserveshiver20262027",
+     "title": "Gaz : la France a déjà puisé dans près d’un tiers de ses réserves depuis début novembre",
+     "link": "https://lenergeek.com/2026/12/09/gaz-stocks-france-declin-reserves-hiver-2026-2027/",
      "tags": [
-      "power",
-      "markets",
-      "renewables",
       "fr",
-      "watch"
+      "power",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "PV Tech",
-      "Zambia Monitor"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ZESCO a signé un PPA avec les développeurs d'une centrale solaire de 250 MW en Zambie.",
-     "what_en": "ZESCO has signed a PPA with the developers of a 250MW solar plant in Zambia.",
+     "what": "Les stocks français sont passés sous 60 % de remplissage le 6 décembre, alors que la France continue d'importer du gaz, notamment de Norvège.",
+     "what_en": "French storage fell below 60 % full on 6 December, while France keeps importing gas, notably from Norway.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "9usuj3vkdxbu0wevhvyncoc5",
+     "title": "Le pétrole recule malgré les attaques contre les pétroliers du Golfe",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeTM4bS1oSjdWb3gtaDM2NUpVTDRUajFwa0YyR3VKdEFfbWhYRmZMVy1YaE92UnVqeFpQV2hQMWlMbkpIcFRmcmpGWDVKYUNueGFDMm5qMHZDTXg5TXllWTAwTTNUN3FUYW9mTEFScmI1MmR1Q25TQktVTHdqQnNXZHpPUndnUHhOZ2pwZE1OdFdGbnkxRVI3ZW1QTC1PN1pmNHNmeDUwdTQ3T0lrWGpMRkRvUWRXR19USUJ3VkdxbU0weVhVYnc?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Connaissance des Énergies"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent a cédé environ 1 % mercredi : la hausse plus forte que prévu des stocks de brut américains a pesé davantage que les nouvelles attaques dans le Golfe.",
+     "what_en": "Brent lost about 1 % on Wednesday: a larger-than-expected build in US crude stocks weighed more than the new attacks in the Gulf.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ly59ofelectricityin20262",
+     "title": "Germany expects renewables to supply 59% of electricity in 2026",
+     "link": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Berlin prévoit 314,5 TWh d'électricité renouvelable en 2026 (+7,9 %), dont 105,6 TWh de solaire, avec 18,5 GW de photovoltaïque installés dans l'année.",
+     "what_en": "Berlin forecasts 314.5 TWh of renewable power in 2026 (+7.9 %), including 105.6 TWh of solar, with 18.5 GW of PV added in the year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "splansfrancedecembre2026",
+     "title": "Crises électriques : Bruxelles publie ses avis sur les plans nationaux et attend les mises à jour",
+     "link": "https://lenergeek.com/2026/12/09/crises-electriques-europe-avis-plans-france-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont trois mois pour donner suite aux recommandations. La Commission examine notamment l'assistance entre voisins en cas de pénurie.",
+     "what_en": "Member states have three months to act on the recommendations. The Commission looks in particular at assistance between neighbours in a shortage.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rfidjorftext000055222479",
+     "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+     "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
+     "tags": [
+      "fr",
+      "regulation",
+      "official"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Journal officiel"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Publié au Journal officiel du 10 décembre, l'arrêté change les bonifications des fiches des pompes à chaleur air/eau et eau/eau dans le logement.",
+     "what_en": "Published in the Journal officiel of 10 December, the order changes the bonuses of the standard sheets for air-to-water and water-to-water heat pumps in housing.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "g5kv2c3c0m3swtfwfvdeaoc5",
+     "title": "TotalEnergies and RWE merge three sites to create 5 GW wind energy hub offshore Germany",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDhSN01QZTJUdXpfXzZOWkZGQUdiY085bVc5dDR6cUNUSDVlSzJDX0VuRjNLNThLSHhVNmJJbnhtMFR6QlJjcDFvNVhqQUtJVkotRFhjS1BrSkM3MmFBYXBwcTl6b212MFY1UzdQSzNOOXYyazlPX3RMdjE5OTRCeG54RGJTNG9mVElCTVhFUzlCcERVWXFxLVNXRkxnTVNpeGZqaGRCWHVCOVNDT2RQNjlXMkpWTVZXUzJmc1NIVzZYR1pQekhwT0lsdUEzVVFCMG5KV2c3c0M3SWtFWFVDeA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pôle Windbostel réunit deux projets de 2 GW et un de 1 GW à 110 km au nord-ouest de Borkum. TotalEnergies en détient 60 %, RWE 40 %, avec une décision d'investissement visée en 2028 et une première production en 2032.",
+     "what_en": "The Windbostel cluster joins two 2 GW projects and a 1 GW one, 110 km north-west of Borkum. TotalEnergies holds 60 %, RWE 40 %, with an investment decision targeted in 2028 and first power in 2032.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jpbdz4cerqwku5ehbvn3moc5",
+     "title": "Belgium to launch long-awaited offshore wind tender on Dec. 21",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUdUcDBQZXdkb2dWblZWUTNrMG85anBxVUpFeDNfbk1saGsxSGM5aUxXZGZTYzNMNWo3MjhuT2lva2tnandzR0NHemFab19LcVhIcGhvbmJwLVE5SVJ4RTlNNmYtbmhadExKVkR4clNIdXNYTm5IbzhleUJKVElXWFZ6cU5oSDZSZnlVTFluVFVsWjRudHRvdl9kamFuOUNKQ1BKNkJNdWJPbDZ4cERqWkU5eHBvN3M?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce premier lot de la zone Princesse Élisabeth porte sur environ 700 MW, soutenus par un régime d'aide d'environ 2 Md€ validé par Bruxelles en novembre.",
+     "what_en": "This first lot of the Princess Elisabeth zone covers about 700 MW, backed by a support scheme of about €2bn approved by Brussels in November.",
      "for_you": null,
      "for_you_en": null
     },
@@ -909,145 +1235,59 @@
       "watch",
       "build"
      ],
+     "section": "projects",
      "sources": [
       "Le Moniteur"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Ceci montre un développement de stockage d'énergie par batteries.",
-     "what_en": "This shows a development of battery energy storage.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "035transitionenergetique",
-     "title": "Biocarburants contre e-fuels : l’Europe divise les filières énergétiques avec l’échéance de 2035",
-     "link": "https://lenergeek.com/2026/12/09/biocarburants-efuels-2035-transition-energetique/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "deal",
-      "renewables"
-     ],
-     "sources": [
-      "L'EnerGeek",
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L’arbitrage ne porte pas sur la reconnaissance des biocarburants comme renouvelables, acquise par ailleurs, mais sur leur accès au débouché automobile spécifique : la valeur industrielle d’un carburant dépend donc du texte qui l’admet dans…",
-     "what_en": null,
+     "what": "Le site d'Annet, de 17 MW pour 60 MWh, vend sa production sur les marchés de l'électricité et des services au réseau.",
+     "what_en": "The Annet site, 17 MW for 60 MWh, sells its output on the power and grid-services markets.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "gtractionpostacquisition",
-     "title": "NextPower Energy Storage targets 20-30% growth, standalone division gaining traction post-acquisition",
-     "link": "https://www.energy-storage.news/nextpower-energy-storage-targets-20-30-growth-standalone-division-gaining-traction-post-acquisition/",
+     "id": "jzhmun0bjhibznfzkj0baoc5",
+     "title": "Vestas turbine blade failure halts operations at Hollandse Kust West offshore wind farm",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTU1WalFUWDlZdTB1b3hZOC1LLWJYTjdMN0h3RjkxMmxUR0lpbWRmT3lPX0pXUXlaWlVnZnctTGhoN0VGVVk1dUI3WVc5UWxocWNUaGdTX21JYkNHaGRqdmJDcmxLcHFJZGxsV2hZZ1lYSVh4dkVkZndjNnlKNGpsRmdKQl9SSmdzaGt0Qkx3dlNtSUJtLWUtWmU1azF5ekczd1JGMXJfSXZXNmFlVWtyTHYwYUVpLWZUNkgtR1E4UWk3RDVuWmliYVI2UFNjNWE5TjZHMUN0bjhibzNfZkJ0bA?oc=5",
      "tags": [
-      "power",
-      "deal",
-      "renewables"
-     ],
-     "sources": [
-      "Energy-Storage.news"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Energy-Storage.news Premium catches up with Tom Cornell, CEO of Energy Storage at solar and battery energy storage system (BESS) solutions provider NextPower, at RE+ 2026, in Las Vegas, Nevada, US.",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "desdelais68197993232html",
-     "title": "Nucléaire : l’enjeu incontournable de la maîtrise des coûts et des délais",
-     "link": "https://www.lemonde.fr/idees/article/2026/12/09/nucleaire-l-enjeu-incontournable-de-la-maitrise-des-couts-et-des-delais_6819799_3232.html",
-     "tags": [
-      "fr",
-      "deal",
-      "power"
-     ],
-     "sources": [
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emanuel Macron annonce la construction de huit nouveaux réacteurs.",
-     "what_en": "Emanuel Macron announces construction of eight new reactors.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ss3h0c2vin1znced3cji5oc5",
-     "title": "QUADRA energy et e.optimum signent un PPA éolien de 50 GWh pour 2027",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObDV1bU85LWttdTdPMVlFOGpGREEyYjlVUWRhZUJVWnI5b2h4TFlTQ2NkZmQ5T3hOLVZJcnc5ekhGS3B4bnpiUE1SVXhoMW9sVm9KYWlmM2MtcFRuRFZoaEFXb2FQdnhTNDZoZ3lsWEIyaGowYTJxQWJuYjNZR1BCY1ZJcGNSS3h0c2VIN1ZNcEd3cjI5?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Ceci montre un exemple de PPA éolien, un mécanisme clé pour la production d'électricité renouvelable.",
-     "what_en": "This shows an example of a wind PPA, a key mechanism for renewable electricity production.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ativesausecteurnucleaire",
-     "title": "Nucléaire : le Gouvernement veut accélérer la construction de nouvelles installations pour l’aval du cycle du combustible (projet de loi portant diverses dispositions relatives au secteur nucléaire)",
-     "link": "https://www.gossement-avocats.com/blog/nucleaire-le-gouvernement-veut-accelerer-la-construction-de-nouvelles-installations-du-cycle-du-combustible-projet-de-loi-portant-diverses-dispositions-relatives-au-secteur-nucleaire/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
+      "gas",
+      "renewables",
       "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Gossement Avocats",
-      "Cabinet Gossement AVOCATS"
+      "Offshore Magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le 14 décembre 2026, le Sénat doit examiner en séance publique le projet de loi n° 72 portant diverses dispositions relatives au secteur nucléaire. Sa commission des affaires économiques a adopté le texte le 2 décembre 2026. Le…",
-     "what_en": null,
+     "what": "Une pale d'une éolienne V236 de 15 MW s'est rompue le 7 décembre sur ce parc néerlandais de 760 MW. Vestas et le développeur Ecowende ont ouvert une enquête sur la cause.",
+     "what_en": "A blade of a 15 MW V236 turbine broke on 7 December at this 760 MW Dutch wind farm. Vestas and developer Ecowende have opened an investigation into the cause.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "yser6s0xtrdzjugziufdzoc5",
-     "title": "[En direct d’Energaïa] L’ACBOX, un BESS assemblé en France",
-     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQVWNzclZUU3k4UGxEVFNDZHJnTlIyTDA1WUxxamhNQkcwWTB3dTgycHpXcEY5dVZCSFp5X2YwdkVXbnQyT0lpQ2FscngyYXJudDF3bFphYmpCcTVvSFNxUGZYS3ZRWWkybDB6YTNNcDJSZTBqdlMycHdMTXRoVzY5c05WcDI5TTgySER6S0xTRDZJUGZIUFdz?oc=5",
+     "id": "ectricitechocenergetique",
+     "title": "Chauffage : le choc énergétique de 2026 révèle la fracture entre le fioul, le gaz et l’électricité",
+     "link": "https://lenergeek.com/2026/12/09/chauffage-2026-fioul-gaz-electricite-choc-energetique/",
      "tags": [
       "fr",
       "power",
-      "watch"
+      "gas"
      ],
+     "section": "supply",
      "sources": [
-      "pv magazine France"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Ceci présente un système de stockage d'énergie assemblé localement.",
-     "what_en": "This presents a locally assembled energy storage system.",
+     "what": "Le fioul a pris près de 70 % en un an, l'électricité 2,7 % en octobre 2026, selon un classement départemental publié le 7 décembre.",
+     "what_en": "Heating oil rose nearly 70 % in a year, electricity 2.7 % in October 2026, according to a ranking by département published on 7 December.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1073,193 +1313,216 @@
     "agenda",
     "post"
    ],
-   "headline": "La France renforce ses investissements publics dans la R&D énergétique",
-   "headline_en": "France strengthens public investments in energy R&D",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ambianpvpowerplantmumbwa",
-     "title": "PPA agreed for 250MW Zambian PV power plant",
-     "link": "https://www.pv-tech.org/ppa-250mw-zambian-pv-power-plant-mumbwa/",
-     "tags": [
-      "power",
-      "markets",
-      "renewables",
-      "fr",
-      "watch"
-     ],
-     "sources": [
-      "PV Tech",
-      "Zambia Monitor"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "ZESCO signe un accord de purchase d'électricité avec des développeurs pour une centrale solaire de 250 MW en Zambie.",
-     "what_en": "ZESCO signs power purchase agreement with developers for 250MW solar plant in Zambia.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ativesausecteurnucleaire",
-     "title": "Nucléaire : le Gouvernement veut accélérer la construction de nouvelles installations pour l’aval du cycle du combustible (projet de loi portant diverses dispositions relatives au secteur nucléaire)",
-     "link": "https://www.gossement-avocats.com/blog/nucleaire-le-gouvernement-veut-accelerer-la-construction-de-nouvelles-installations-du-cycle-du-combustible-projet-de-loi-portant-diverses-dispositions-relatives-au-secteur-nucleaire/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Gossement Avocats",
-      "Cabinet Gossement AVOCATS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Sénat examine un projet de loi pour accélérer la construction de nouvelles installations nucléaires.",
-     "what_en": "The Senate examines a bill to accelerate the construction of new nuclear facilities.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "iomethanesurdixans441169",
-     "title": "Engie signe pour fournir 470 GWh de biométhane sur dix ans",
-     "link": "https://www.greenunivers.com/2026/12/engie-signe-pour-fournir-470-gwh-de-biomethane-sur-dix-ans-441169/",
+     "id": "linreserveshiver20262027",
+     "title": "Gaz : la France a déjà puisé dans près d’un tiers de ses réserves depuis début novembre",
+     "link": "https://lenergeek.com/2026/12/09/gaz-stocks-france-declin-reserves-hiver-2026-2027/",
      "tags": [
       "fr",
       "power",
-      "gas",
-      "markets"
+      "gas"
      ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": [
-      {
-       "source": "La Libre.be",
-       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcm5NTHd6WHN2ZTRlR1REdVUwRllvZWg1QktNeTV4QUJFWjZhTDYwYktBcUxEdGphY2c0dXljdk9oTUxEdG1odnNQenpnUUo4azIwQU44SGoxS2hYckdpZHFVaFNnWmgxcFRGOHBJbU9wX3ZUX21OSXZUMC1WaEJBX3Q3Z1FraUM0Wi0ydmg1WHg1M1NtRUNNNU9nUWJnUDZfa2wtNEM3VEczYWw1Smx2WFRQdGNScjVvVGxoLTNWemFySXo3OGNzeGVYZ3pnalQz?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "Arkema, BASF et maintenant le groupe Oléon. Alors que les prix du gaz naturel ont fortement monté sur les marchés, Engie signe L’article Engie signe pour fournir 470 GWh de biométhane sur dix ans est apparu en premier sur GreenUnivers .",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "lnub1nntzdnqtvlz2rnqqoc5",
-     "title": "Prix du gaz : fin des importations russes, blocage du détroit d'Ormuz... pourquoi le marché européen est sous pression",
-     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPLUVsMk1UWlBLd1k1Ry1LOTQ0MmU3bU44ZVJ6Nkc2d3J5LVR6ZVdSWi1oYjRSQW9pWE0xVTZNWENpRDhybmx0V2NpZ2Uwd2ZISll1OURkQXBZV0NVQlR6Uy1FZXVhRUZ0RTRaWWZhZGpiM2ViYm9iZFVQV2l2T29xQngzYmdBanA2Y0ViRkpoTE40anVVT0oxeml4UTVSb25WR19XTnJ5MWZQUFpkbFBoU0VjSW9SbzNQUDVOVzFWRnpSZmhYNGZYa1VHT1d3WFFISEhKQW1TaFdhZHpFNTViUUlWYlNub1NnTzdNQTVLZ2RnQQ?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "geopolitics"
-     ],
-     "sources": [
-      "ladepeche.fr"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les facteurs géopolitiques influencent les prix du gaz.",
-     "what_en": "Geopolitical factors influence gas prices.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "desdelais68197993232html",
-     "title": "Nucléaire : l’enjeu incontournable de la maîtrise des coûts et des délais",
-     "link": "https://www.lemonde.fr/idees/article/2026/12/09/nucleaire-l-enjeu-incontournable-de-la-maitrise-des-couts-et-des-delais_6819799_3232.html",
-     "tags": [
-      "fr",
-      "deal",
-      "power"
-     ],
-     "sources": [
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Emanuel Macron annonce la construction de huit nouveaux réacteurs nucléaires.",
-     "what_en": "Emanuel Macron announces the construction of eight new nuclear reactors.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ctricite2040decembre2026",
-     "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
-     "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "gas",
-      "regulation"
-     ],
+     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE étudie l'effet des réseaux de chaleur et de froid sur le gaz et l'électricité à l'horizon 2040.",
-     "what_en": "CRE studies the impact of heat and cold networks on gas and electricity by 2040.",
+     "what": "Les stocks français sont passés sous 60 % de remplissage le 6 décembre, alors que la France continue d'importer du gaz, notamment de Norvège.",
+     "what_en": "French storage fell below 60 % full on 6 December, while France keeps importing gas, notably from Norway.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "mentsrdenergiefrance2025",
-     "title": "R&D : la France renforce ses investissements publics, portée par le nucléaire et l’hydrogène",
-     "link": "https://www.gazdaujourdhui.fr/investissements-rd-energie-france-2025/",
+     "id": "9usuj3vkdxbu0wevhvyncoc5",
+     "title": "Le pétrole recule malgré les attaques contre les pétroliers du Golfe",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeTM4bS1oSjdWb3gtaDM2NUpVTDRUajFwa0YyR3VKdEFfbWhYRmZMVy1YaE92UnVqeFpQV2hQMWlMbkpIcFRmcmpGWDVKYUNueGFDMm5qMHZDTXg5TXllWTAwTTNUN3FUYW9mTEFScmI1MmR1Q25TQktVTHdqQnNXZHpPUndnUHhOZ2pwZE1OdFdGbnkxRVI3ZW1QTC1PN1pmNHNmeDUwdTQ3T0lrWGpMRkRvUWRXR19USUJ3VkdxbU0weVhVYnc?oc=5",
      "tags": [
+      "markets",
       "fr",
-      "gas",
-      "power"
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "Gaz d'aujourd'hui"
+      "Connaissance des Énergies"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La France investit 2,45 milliards d'euros dans la R&D énergétique en 2025.",
-     "what_en": "France invests 2.45 billion euros in energy R&D in 2025.",
+     "what": "Le Brent a cédé environ 1 % mercredi : la hausse plus forte que prévu des stocks de brut américains a pesé davantage que les nouvelles attaques dans le Golfe.",
+     "what_en": "Brent lost about 1 % on Wednesday: a larger-than-expected build in US crude stocks weighed more than the new attacks in the Gulf.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "jce1inmp0dlzprwdry193oc5",
-     "title": "Arrêt progressif ou relance à marche forcée : ce que proposent les candidats à la présidentielle sur le nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQak1qd1M5OGNrYTRIOUllN0F5a0lVNDg2OWZoSlQwNVFzQ2R6RG5zRmUzTXhTcGxCX21SVzhmQVphZkxlZGhGVjJXd0FDa0xydWIya0p2dzkwczl0TGJ1a1ZTdTBwVWo1aDFCbDU3Zmcza3YxUS1uUldKeGVPSFVkeUVFVHJ5S2prT3d4dDZZMmpwdmNLZ1J1b0h6TW54Q1FTWXo4RV9sT2FBaEF0N3Y0R1p2X3gzWGYzaFJEcWxaTDVNVjVxSFIyQWlYM3hRR2RJSHNPeW8zdWhDMFUzNzlVMktlcUV3cXR0azhhQVNVWnRWczFiS2hJcE1INmp0dlZPRWdrY193?oc=5",
+     "id": "ly59ofelectricityin20262",
+     "title": "Germany expects renewables to supply 59% of electricity in 2026",
+     "link": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Berlin prévoit 314,5 TWh d'électricité renouvelable en 2026 (+7,9 %), dont 105,6 TWh de solaire, avec 18,5 GW de photovoltaïque installés dans l'année.",
+     "what_en": "Berlin forecasts 314.5 TWh of renewable power in 2026 (+7.9 %), including 105.6 TWh of solar, with 18.5 GW of PV added in the year.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "splansfrancedecembre2026",
+     "title": "Crises électriques : Bruxelles publie ses avis sur les plans nationaux et attend les mises à jour",
+     "link": "https://lenergeek.com/2026/12/09/crises-electriques-europe-avis-plans-france-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont trois mois pour donner suite aux recommandations. La Commission examine notamment l'assistance entre voisins en cas de pénurie.",
+     "what_en": "Member states have three months to act on the recommendations. The Commission looks in particular at assistance between neighbours in a shortage.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rfidjorftext000055222479",
+     "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+     "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
+     "tags": [
+      "fr",
+      "regulation",
+      "official"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Journal officiel"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Publié au Journal officiel du 10 décembre, l'arrêté change les bonifications des fiches des pompes à chaleur air/eau et eau/eau dans le logement.",
+     "what_en": "Published in the Journal officiel of 10 December, the order changes the bonuses of the standard sheets for air-to-water and water-to-water heat pumps in housing.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "g5kv2c3c0m3swtfwfvdeaoc5",
+     "title": "TotalEnergies and RWE merge three sites to create 5 GW wind energy hub offshore Germany",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDhSN01QZTJUdXpfXzZOWkZGQUdiY085bVc5dDR6cUNUSDVlSzJDX0VuRjNLNThLSHhVNmJJbnhtMFR6QlJjcDFvNVhqQUtJVkotRFhjS1BrSkM3MmFBYXBwcTl6b212MFY1UzdQSzNOOXYyazlPX3RMdjE5OTRCeG54RGJTNG9mVElCTVhFUzlCcERVWXFxLVNXRkxnTVNpeGZqaGRCWHVCOVNDT2RQNjlXMkpWTVZXUzJmc1NIVzZYR1pQekhwT0lsdUEzVVFCMG5KV2c3c0M3SWtFWFVDeA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pôle Windbostel réunit deux projets de 2 GW et un de 1 GW à 110 km au nord-ouest de Borkum. TotalEnergies en détient 60 %, RWE 40 %, avec une décision d'investissement visée en 2028 et une première production en 2032.",
+     "what_en": "The Windbostel cluster joins two 2 GW projects and a 1 GW one, 110 km north-west of Borkum. TotalEnergies holds 60 %, RWE 40 %, with an investment decision targeted in 2028 and first power in 2032.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jpbdz4cerqwku5ehbvn3moc5",
+     "title": "Belgium to launch long-awaited offshore wind tender on Dec. 21",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUdUcDBQZXdkb2dWblZWUTNrMG85anBxVUpFeDNfbk1saGsxSGM5aUxXZGZTYzNMNWo3MjhuT2lva2tnandzR0NHemFab19LcVhIcGhvbmJwLVE5SVJ4RTlNNmYtbmhadExKVkR4clNIdXNYTm5IbzhleUJKVElXWFZ6cU5oSDZSZnlVTFluVFVsWjRudHRvdl9kamFuOUNKQ1BKNkJNdWJPbDZ4cERqWkU5eHBvN3M?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce premier lot de la zone Princesse Élisabeth porte sur environ 700 MW, soutenus par un régime d'aide d'environ 2 Md€ validé par Bruxelles en novembre.",
+     "what_en": "This first lot of the Princess Elisabeth zone covers about 700 MW, backed by a support scheme of about €2bn approved by Brussels in November.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rmjhhb3jhrmtladnjq0xboc5",
+     "title": "Seine-et-Marne : inauguration de la première centrale de stockage par batteries d’Akuo en France continentale",
+     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxQQ0JmbzZmd1N3YWFPZk1xbS0ydzNRWHF6b3ExVlhUNFVvcWJKUWRjMy1YcW9wYzBCMV9UdmtwU1p3N1JMMnZhUk1ZNHVPUi01Tko3VWMyT0VzRENNOHpLSl9iWjNwTFcxbEJWU0p6VVVSMmlOalQ2dnJJd2dnODUzQkRESTJvSnRkSE9pUjJvV0thSnF6cFJFZldrZk80NkJ6M2FJOHFBb0xmdlRGRlZNaWRjTlQtWWo0SGJuNkR5YndBODVBTGk0ZkF5QVFnWjh3QkhENzNXeU1sNk1LOThHLVQzdWRPQm5nVXRXc2huNUgyQThuSGN5RlJsLWE5N1Fvd3FsVURtLVg1VVFGcTlrMjhhb3JHRmtLaDNjQ0xB?oc=5",
      "tags": [
       "fr",
       "power",
-      "watch"
+      "watch",
+      "build"
      ],
+     "section": "projects",
      "sources": [
-      "Les Echos"
+      "Le Moniteur"
      ],
-     "free": [
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRlhXX0ZZZ1hrZ2xpN3BvZTZzWFYwSTUtLWNZajEzbnJSdWd2OWR5V1BCazNYVGxRVnp0TXhSQWdldFEwZlJXLWUyWHhjZUhEejBtX0lIbFpMS1UydHRUM0t3Y3NqTWFMOUR3ekVWdzFYRHFVNEdCVVVoVDhEclVJc1Jyd3gyZllQM3B4aGxwdGI3THRoNm81amhEUQ?oc=5"
-      },
-      {
-       "source": "La Vie.fr",
-       "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNOEJaZUl4akZtOTdDVFBsLVAydWZ2OHpkOUVmdjhyNE50SUQzRXlUVDBzcTBNOGJUNnExODZscjVhc0pMbmEyQW1JM1podFlIRkxZckhBUENDdE44WDB3UDJNNnBTYW94Z0huM2FtQTItNU9ZaXoyWWRZdFlrbk5jUHNyUVZXdHdKNmY2blM1RDdKeU1FeHZuRU93UnpXVjJnZnlhOGlHSVlpWnYzTFdEZUNFU0dPQQ?oc=5"
-      },
-      {
-       "source": "TF1 Info",
-       "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQcl91bXRQSzV0MGppdnl6Vk12aUIzTERMX1d0NWM3bDFjTl9pV1cxQkxNaTlfM01OYjJ2LTd0dDU5Q1E3d0w5OGkybTRnY0RNR2Q3amw4UDE5QUxVNGFFTWg2TjBsY2lreFlPVHNFRnJremFVZjBLRFItSXFISzhiTHhPZmdwVnVoXzd3Vy1QRUFoM1AtMHpnSlpQcEo0UlhoTXNVY21SWkxSRG55TE9YM0dCbTVJTUM3MmxLbndZMy1QVmZmYjZucXJhLXdIZmF3Qy05T0hxd194WTRZNjJyZVVUblBGYkxE?oc=5"
-      }
-     ],
+     "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Le site d'Annet, de 17 MW pour 60 MWh, vend sa production sur les marchés de l'électricité et des services au réseau.",
+     "what_en": "The Annet site, 17 MW for 60 MWh, sells its output on the power and grid-services markets.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jzhmun0bjhibznfzkj0baoc5",
+     "title": "Vestas turbine blade failure halts operations at Hollandse Kust West offshore wind farm",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTU1WalFUWDlZdTB1b3hZOC1LLWJYTjdMN0h3RjkxMmxUR0lpbWRmT3lPX0pXUXlaWlVnZnctTGhoN0VGVVk1dUI3WVc5UWxocWNUaGdTX21JYkNHaGRqdmJDcmxLcHFJZGxsV2hZZ1lYSVh4dkVkZndjNnlKNGpsRmdKQl9SSmdzaGt0Qkx3dlNtSUJtLWUtWmU1azF5ekczd1JGMXJfSXZXNmFlVWtyTHYwYUVpLWZUNkgtR1E4UWk3RDVuWmliYVI2UFNjNWE5TjZHMUN0bjhibzNfZkJ0bA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une pale d'une éolienne V236 de 15 MW s'est rompue le 7 décembre sur ce parc néerlandais de 760 MW. Vestas et le développeur Ecowende ont ouvert une enquête sur la cause.",
+     "what_en": "A blade of a 15 MW V236 turbine broke on 7 December at this 760 MW Dutch wind farm. Vestas and developer Ecowende have opened an investigation into the cause.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ectricitechocenergetique",
+     "title": "Chauffage : le choc énergétique de 2026 révèle la fracture entre le fioul, le gaz et l’électricité",
+     "link": "https://lenergeek.com/2026/12/09/chauffage-2026-fioul-gaz-electricite-choc-energetique/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fioul a pris près de 70 % en un an, l'électricité 2,7 % en octobre 2026, selon un classement départemental publié le 7 décembre.",
+     "what_en": "Heating oil rose nearly 70 % in a year, electricity 2.7 % in October 2026, according to a ranking by département published on 7 December.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1287,138 +1550,152 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Gouvernement accélère la construction de nouvelles installations nucléaires",
-   "headline_en": "The Government accelerates the construction of new nuclear facilities",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ativesausecteurnucleaire",
-     "title": "Nucléaire : le Gouvernement veut accélérer la construction de nouvelles installations pour l’aval du cycle du combustible (projet de loi portant diverses dispositions relatives au secteur nucléaire)",
-     "link": "https://www.gossement-avocats.com/blog/nucleaire-le-gouvernement-veut-accelerer-la-construction-de-nouvelles-installations-du-cycle-du-combustible-projet-de-loi-portant-diverses-dispositions-relatives-au-secteur-nucleaire/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "Gossement Avocats",
-      "Cabinet Gossement AVOCATS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le 14 décembre 2026, le Sénat doit examiner en séance publique le projet de loi n° 72 portant diverses dispositions relatives au secteur nucléaire. Sa commission des affaires économiques a adopté le texte le 2 décembre 2026. Le…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ctricite2040decembre2026",
-     "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
-     "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
+     "id": "linreserveshiver20262027",
+     "title": "Gaz : la France a déjà puisé dans près d’un tiers de ses réserves depuis début novembre",
+     "link": "https://lenergeek.com/2026/12/09/gaz-stocks-france-declin-reserves-hiver-2026-2027/",
      "tags": [
       "fr",
       "power",
-      "gas",
-      "regulation"
+      "gas"
      ],
+     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE étudie l'effet des réseaux de chaleur et de froid sur le gaz et l'électricité. Un groupe de travail a été lancé le 7 décembre.",
-     "what_en": "CRE is studying the effect of heat and cold networks on gas and electricity. A working group was launched on December 7.",
-     "for_you": "Conclusions du groupe de travail début 2028",
-     "for_you_en": "Working group conclusions in early 2028"
+     "what": "Les stocks français sont passés sous 60 % de remplissage le 6 décembre, alors que la France continue d'importer du gaz, notamment de Norvège.",
+     "what_en": "French storage fell below 60 % full on 6 December, while France keeps importing gas, notably from Norway.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "ambianpvpowerplantmumbwa",
-     "title": "PPA agreed for 250MW Zambian PV power plant",
-     "link": "https://www.pv-tech.org/ppa-250mw-zambian-pv-power-plant-mumbwa/",
+     "id": "9usuj3vkdxbu0wevhvyncoc5",
+     "title": "Le pétrole recule malgré les attaques contre les pétroliers du Golfe",
+     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQeTM4bS1oSjdWb3gtaDM2NUpVTDRUajFwa0YyR3VKdEFfbWhYRmZMVy1YaE92UnVqeFpQV2hQMWlMbkpIcFRmcmpGWDVKYUNueGFDMm5qMHZDTXg5TXllWTAwTTNUN3FUYW9mTEFScmI1MmR1Q25TQktVTHdqQnNXZHpPUndnUHhOZ2pwZE1OdFdGbnkxRVI3ZW1QTC1PN1pmNHNmeDUwdTQ3T0lrWGpMRkRvUWRXR19USUJ3VkdxbU0weVhVYnc?oc=5",
      "tags": [
-      "power",
       "markets",
-      "renewables",
       "fr",
-      "watch"
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "PV Tech",
-      "Zambia Monitor"
+      "Connaissance des Énergies"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ZESCO a signé un accord d'achat d'électricité pour une centrale solaire de 250MW en Zambie.",
-     "what_en": "ZESCO has signed a power purchase agreement for a 250MW solar plant in Zambia.",
+     "what": "Le Brent a cédé environ 1 % mercredi : la hausse plus forte que prévu des stocks de brut américains a pesé davantage que les nouvelles attaques dans le Golfe.",
+     "what_en": "Brent lost about 1 % on Wednesday: a larger-than-expected build in US crude stocks weighed more than the new attacks in the Gulf.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "iomethanesurdixans441169",
-     "title": "Engie signe pour fournir 470 GWh de biométhane sur dix ans",
-     "link": "https://www.greenunivers.com/2026/12/engie-signe-pour-fournir-470-gwh-de-biomethane-sur-dix-ans-441169/",
+     "id": "ly59ofelectricityin20262",
+     "title": "Germany expects renewables to supply 59% of electricity in 2026",
+     "link": "https://www.pv-magazine.com/2026/12/09/germany-expects-renewables-to-supply-59-of-electricity-in-2026-2/",
      "tags": [
-      "fr",
       "power",
-      "gas",
-      "markets"
+      "renewables"
      ],
+     "section": "markets",
      "sources": [
-      "GreenUnivers"
+      "pv magazine"
      ],
-     "free": [
-      {
-       "source": "La Libre.be",
-       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcm5NTHd6WHN2ZTRlR1REdVUwRllvZWg1QktNeTV4QUJFWjZhTDYwYktBcUxEdGphY2c0dXljdk9oTUxEdG1odnNQenpnUUo4azIwQU44SGoxS2hYckdpZHFVaFNnWmgxcFRGOHBJbU9wX3ZUX21OSXZUMC1WaEJBX3Q3Z1FraUM0Wi0ydmg1WHg1M1NtRUNNNU9nUWJnUDZfa2wtNEM3VEczYWw1Smx2WFRQdGNScjVvVGxoLTNWemFySXo3OGNzeGVYZ3pnalQz?oc=5"
-      }
-     ],
+     "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Arkema, BASF et maintenant le groupe Oléon. Alors que les prix du gaz naturel ont fortement monté sur les marchés, Engie signe L’article Engie signe pour fournir 470 GWh de biométhane sur dix ans est apparu en premier sur GreenUnivers .",
-     "what_en": null,
+     "what": "Berlin prévoit 314,5 TWh d'électricité renouvelable en 2026 (+7,9 %), dont 105,6 TWh de solaire, avec 18,5 GW de photovoltaïque installés dans l'année.",
+     "what_en": "Berlin forecasts 314.5 TWh of renewable power in 2026 (+7.9 %), including 105.6 TWh of solar, with 18.5 GW of PV added in the year.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "desdelais68197993232html",
-     "title": "Nucléaire : l’enjeu incontournable de la maîtrise des coûts et des délais",
-     "link": "https://www.lemonde.fr/idees/article/2026/12/09/nucleaire-l-enjeu-incontournable-de-la-maitrise-des-couts-et-des-delais_6819799_3232.html",
+     "id": "splansfrancedecembre2026",
+     "title": "Crises électriques : Bruxelles publie ses avis sur les plans nationaux et attend les mises à jour",
+     "link": "https://lenergeek.com/2026/12/09/crises-electriques-europe-avis-plans-france-decembre-2026/",
      "tags": [
       "fr",
-      "deal",
       "power"
      ],
+     "section": "regulation",
      "sources": [
-      "Le Monde · Énergies"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Emanuel Macron a annoncé la construction de huit nouveaux réacteurs nucléaires.",
-     "what_en": "Emanuel Macron has announced the construction of eight new nuclear reactors.",
+     "what": "Les États membres ont trois mois pour donner suite aux recommandations. La Commission examine notamment l'assistance entre voisins en cas de pénurie.",
+     "what_en": "Member states have three months to act on the recommendations. The Commission looks in particular at assistance between neighbours in a shortage.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ffrespourleolienoffshore",
-     "title": "La Belgique a fixé la date de lancement de son appel d’offres pour l’éolien offshore",
-     "link": "https://www.energiesdelamer.eu/2026/12/09/la-belgique-a-fixe-la-date-de-lancement-de-son-appel-doffres-pour-leolien-offshore/",
+     "id": "rfidjorftext000055222479",
+     "title": "Arrêté du 8 décembre 2026 portant modification des bonifications associées aux fiches d'opérations standardisées portant les références BAR-TH-171 et BAR-TH-172 du dispositif des certificats d'économies d'énergie",
+     "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222479",
      "tags": [
       "fr",
-      "renewables",
-      "regulation"
+      "regulation",
+      "official"
      ],
+     "section": "regulation",
      "sources": [
-      "Énergies de la mer"
+      "Journal officiel"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "09/12/2026 – energiesdelamer.eu. Les règles révisées de la vente aux enchères de la zone Princesse Elisabeth incluent des restrictions sur les turbines chinoises. La Belgique relancera officiellement l’appel d’offres pour […]",
-     "what_en": null,
+     "what": "Publié au Journal officiel du 10 décembre, l'arrêté change les bonifications des fiches des pompes à chaleur air/eau et eau/eau dans le logement.",
+     "what_en": "Published in the Journal officiel of 10 December, the order changes the bonuses of the standard sheets for air-to-water and water-to-water heat pumps in housing.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "g5kv2c3c0m3swtfwfvdeaoc5",
+     "title": "TotalEnergies and RWE merge three sites to create 5 GW wind energy hub offshore Germany",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQcDhSN01QZTJUdXpfXzZOWkZGQUdiY085bVc5dDR6cUNUSDVlSzJDX0VuRjNLNThLSHhVNmJJbnhtMFR6QlJjcDFvNVhqQUtJVkotRFhjS1BrSkM3MmFBYXBwcTl6b212MFY1UzdQSzNOOXYyazlPX3RMdjE5OTRCeG54RGJTNG9mVElCTVhFUzlCcERVWXFxLVNXRkxnTVNpeGZqaGRCWHVCOVNDT2RQNjlXMkpWTVZXUzJmc1NIVzZYR1pQekhwT0lsdUEzVVFCMG5KV2c3c0M3SWtFWFVDeA?oc=5",
+     "tags": [
+      "gas",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "Offshore Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le pôle Windbostel réunit deux projets de 2 GW et un de 1 GW à 110 km au nord-ouest de Borkum. TotalEnergies en détient 60 %, RWE 40 %, avec une décision d'investissement visée en 2028 et une première production en 2032.",
+     "what_en": "The Windbostel cluster joins two 2 GW projects and a 1 GW one, 110 km north-west of Borkum. TotalEnergies holds 60 %, RWE 40 %, with an investment decision targeted in 2028 and first power in 2032.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "jpbdz4cerqwku5ehbvn3moc5",
+     "title": "Belgium to launch long-awaited offshore wind tender on Dec. 21",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUdUcDBQZXdkb2dWblZWUTNrMG85anBxVUpFeDNfbk1saGsxSGM5aUxXZGZTYzNMNWo3MjhuT2lva2tnandzR0NHemFab19LcVhIcGhvbmJwLVE5SVJ4RTlNNmYtbmhadExKVkR4clNIdXNYTm5IbzhleUJKVElXWFZ6cU5oSDZSZnlVTFluVFVsWjRudHRvdl9kamFuOUNKQ1BKNkJNdWJPbDZ4cERqWkU5eHBvN3M?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce premier lot de la zone Princesse Élisabeth porte sur environ 700 MW, soutenus par un régime d'aide d'environ 2 Md€ validé par Bruxelles en novembre.",
+     "what_en": "This first lot of the Princess Elisabeth zone covers about 700 MW, backed by a support scheme of about €2bn approved by Brussels in November.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1432,39 +1709,59 @@
       "watch",
       "build"
      ],
+     "section": "projects",
      "sources": [
       "Le Moniteur"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Ceci montre un développement de stockage d'énergie par batteries.",
-     "what_en": "This shows a development of battery energy storage.",
+     "what": "Le site d'Annet, de 17 MW pour 60 MWh, vend sa production sur les marchés de l'électricité et des services au réseau.",
+     "what_en": "The Annet site, 17 MW for 60 MWh, sells its output on the power and grid-services markets.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "lpwqnjube8tvtdkmtfeawoc5",
-     "title": "[En direct d’Energaïa] Raccordement gagnant avec Glint Grid",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNLUJUYnQzYjgtQkxOdzd4czVCMGZvRkgtbGNvelVaZEloWlY1VGRzSlFlY1JIRFBqa2EyaTFEOWNrRkIySFZXUUVCVGhKYm1Xdk5TclZBWkJvVU5JXzdUVnZzWnpVbXBzSWl3bnQzdG1NZzhHYVN3Z1NpSno4NWpvMTdBZEdNTTR4MDdCclpwQnJUbE8tVTdKMTFEaw?oc=5",
+     "id": "jzhmun0bjhibznfzkj0baoc5",
+     "title": "Vestas turbine blade failure halts operations at Hollandse Kust West offshore wind farm",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQTU1WalFUWDlZdTB1b3hZOC1LLWJYTjdMN0h3RjkxMmxUR0lpbWRmT3lPX0pXUXlaWlVnZnctTGhoN0VGVVk1dUI3WVc5UWxocWNUaGdTX21JYkNHaGRqdmJDcmxLcHFJZGxsV2hZZ1lYSVh4dkVkZndjNnlKNGpsRmdKQl9SSmdzaGt0Qkx3dlNtSUJtLWUtWmU1azF5ekczd1JGMXJfSXZXNmFlVWtyTHYwYUVpLWZUNkgtR1E4UWk3RDVuWmliYVI2UFNjNWE5TjZHMUN0bjhibzNfZkJ0bA?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "watch",
-      "build"
+      "gas",
+      "renewables",
+      "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "pv magazine France"
+      "Offshore Magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le raccordement au réseau électrique est facilité par des solutions innovantes",
-     "what_en": "The grid connection is made easier by innovative solutions",
+     "what": "Une pale d'une éolienne V236 de 15 MW s'est rompue le 7 décembre sur ce parc néerlandais de 760 MW. Vestas et le développeur Ecowende ont ouvert une enquête sur la cause.",
+     "what_en": "A blade of a 15 MW V236 turbine broke on 7 December at this 760 MW Dutch wind farm. Vestas and developer Ecowende have opened an investigation into the cause.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "ectricitechocenergetique",
+     "title": "Chauffage : le choc énergétique de 2026 révèle la fracture entre le fioul, le gaz et l’électricité",
+     "link": "https://lenergeek.com/2026/12/09/chauffage-2026-fioul-gaz-electricite-choc-energetique/",
+     "tags": [
+      "fr",
+      "power",
+      "gas"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le fioul a pris près de 70 % en un an, l'électricité 2,7 % en octobre 2026, selon un classement départemental publié le 7 décembre.",
+     "what_en": "Heating oil rose nearly 70 % in a year, electricity 2.7 % in October 2026, according to a ranking by département published on 7 December.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1499,9 +1796,19 @@
   }
  ],
  "pinned": null,
- "brief": "La disponibilité du parc nucléaire français est de 52,7 GW, soit 3,2 GW de plus qu'il y a 7 jours, ce qui fait baisser les prix. La consommation d'électricité est élevée en raison du froid. Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz et les actions des Houthis visant les installations énergétiques saoudiennes entretiennent la prime de risque géopolitique, ce qui fait monter les prix.",
- "brief_en": "French nuclear availability is 52.7 GW, 3.2 GW more than 7 days ago, which lowers prices. Electricity consumption is high due to cold weather. Iranian attacks on tankers in the Strait of Hormuz and Houthi actions targeting Saudi energy facilities maintain the geopolitical risk premium, which raises prices.",
+ "brief": "Le spot français recule à 184 €/MWh pour ce jeudi, en baisse de 14 % sur la journée et pour le troisième jour de suite. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C. Le gaz baisse lui aussi, à 76 €/MWh à la clôture d'hier (−3 %), avec un temps plus doux et des livraisons de GNL qui tiennent malgré les attaques dans le Golfe. Le coût d'une centrale au gaz descend ainsi vers 183 €/MWh : le spot du jour est revenu à ce niveau, sans la prime de rareté des derniers jours. La courbe suit : à la clôture d'hier, le contrat janvier cède 3 % à 191 €/MWh et le Cal 27 2 % à 116 €/MWh. Le répit pourrait être bref. Le vent repasserait sous sa normale vendredi, puis à près de la moitié de celle-ci samedi, avant de revenir dès dimanche, malgré une douceur qui dure jusqu'au 18. Le nucléaire disponible, à environ 52,3 GW d'après les arrêts déclarés, reste 3,1 GW sous la prévision de l'exploitant, ce qui laisse peu de marge un jour sans vent.",
+ "brief_en": "The French spot falls to 184 €/MWh for this Thursday, down 14 % on the day and for the third day running. Wind blows about 75 % above normal and temperatures are more than 3 °C above normal. Gas falls too, to 76 €/MWh at yesterday's close (−3 %), with milder weather and LNG deliveries holding up despite the attacks in the Gulf. A gas plant's cost thus drops towards 183 €/MWh: today's spot is back at that level, without the scarcity premium of the last days. The curve follows: at yesterday's close, the January contract loses 3 % to 191 €/MWh and Cal 27 2 % to 116 €/MWh. The respite may be short. Wind would fall below normal on Friday, then to about half of it on Saturday, before returning from Sunday, despite mild weather lasting until the 18th. Available nuclear, about 52.3 GW according to declared outages, stays 3.1 GW below the operator's forecast, which leaves little margin on a windless day.",
  "brief_links": [],
- "parliament": [],
- "brief_auto": "context"
+ "parliament": [
+  {
+   "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1184.html",
+   "chamber": "Sénat",
+   "status": "Adopté",
+   "num": "II-1184",
+   "text": "PLF 2027",
+   "what": "Les lauréats des appels d'offres d'éolien en mer désignés avant le 1er juillet 2024, dont le parc n'est pas entièrement en service, pourraient demander une autre indexation de leur tarif et décaler la prise d'effet de leur contrat de 18 mois au plus, pour faire face à la hausse des coûts entre 2021 et 2024. Vote du Sénat, à confirmer en CMP.",
+   "what_en": "Offshore wind tender winners designated before 1 July 2024 whose farm is not fully in service could ask for a different indexation of their tariff and delay their contract's start by up to 18 months, to face the cost rise of 2021 to 2024. A Senate vote, to be confirmed by the joint committee."
+  }
+ ],
+ "brief_auto": "claude"
 }
