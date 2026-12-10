@@ -121,7 +121,7 @@
         // « vs <start of the window> »: js/kpi-tone.js reads a dated comparison and colours the card (rise red, fall green)
         `<div class="kpi-chg ${tone(a.dy)}">${sg(a.dy)} € (${sg(a.dy / a.r * 100)} %) vs ${new Date(a.d0 + 'T12:00:00Z').toLocaleDateString(window.PKI18n && PKI18n.lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</div>` +
         `<div class="kpi-meta cqp-why">${why}</div>` +
-        (o.compact ? '' : `<div class="cqp-expl" aria-hidden="true"><i style="width:${Math.round(S.r2 * 100)}%"></i></div><div class="kpi-meta">${tr(fill('{r} % explained · gas pass-through × {b}', { r: Math.round(S.r2 * 100), b: S.b.toFixed(2) }))}</div>`) +
+        (o.compact ? '' : `<div class="cqp-expl" aria-hidden="true"><i style="width:${Math.round(S.r2 * 100)}%"></i></div><div class="kpi-meta">${fill(window.PKI18n && PKI18n.lang === 'en' ? '{r} % explained · day-ahead gas × {b}' : '{r} % expliqué · gaz day-ahead × {b}', { r: Math.round(S.r2 * 100), b: S.b.toFixed(2) })}</div>`) +   // day-ahead TTF: not the gas of the Cal's delivery year (PKConv.calGasText)
         `</${tag}>`;
     }).join('');
   }
@@ -144,10 +144,13 @@
     const el = $('cqp-lede'); if (!el) return;
     const a = agg('cal', st.week, st.per), s = agg('spot', st.week, st.per), g0 = xval('ttf', st.week - st.per), g1 = xval('ttf', st.week);
     if (!a || !s || !g0 || !g1) { el.textContent = ''; return; }
-    const g = (g1 / g0 - 1) * 100, cal = L('cal').sub;
-    const key = g < 0 ? 'Over the period, gas fell {g}. {cal} moved {c}, spot {s}. Gas sets the near-term price; {cal} depends far less on it.'
-      : 'Over the period, gas rose {g}. {cal} moved {c}, spot {s}. Gas sets the near-term price; {cal} depends far less on it.';
-    el.innerHTML = fill(tr(key), { g: `<b>${Math.abs(g).toFixed(0)} %</b>`, cal: esc(cal), c: `<b class="${tone(a.dy)}">${sg(a.dy)} €/MWh</b>`, s: `<b class="${tone(s.dy)}">${sg(s.dy)} €/MWh</b>` });
+    const g = (g1 / g0 - 1) * 100, cal = L('cal').sub, fr = !window.PKI18n || PKI18n.lang !== 'en';
+    // how the Cal follows gas: the site's one sentence (js/pk-market-conv.js, 12 months of Cal against gas for the same
+    // delivery year); it replaces « Gas sets the near-term price; Cal depends far less on it » (Dec. 2026)
+    if (!PKConv.calGasNow() && !st.cgWait) { st.cgWait = 1; PKConv.calGas().then(() => lede()); }
+    const key = fr ? (g < 0 ? 'Sur la période, le gaz (TTF day-ahead) a baissé de {g}. Le {cal} a fait {c}, le spot {s}.' : 'Sur la période, le gaz (TTF day-ahead) a monté de {g}. Le {cal} a fait {c}, le spot {s}.')
+      : (g < 0 ? 'Over the period, gas (TTF day-ahead) fell {g}. {cal} moved {c}, spot {s}.' : 'Over the period, gas (TTF day-ahead) rose {g}. {cal} moved {c}, spot {s}.');
+    el.innerHTML = fill(key, { g: `<b>${Math.abs(g).toFixed(0)} %</b>`, cal: esc(cal), c: `<b class="${tone(a.dy)}">${sg(a.dy)} €/MWh</b>`, s: `<b class="${tone(s.dy)}">${sg(s.dy)} €/MWh</b>` }) + ' ' + esc(PKConv.calGasText()) + '.';
   }
   function kpis() {
     const box = $('cqp-kpis'); if (!box) return;

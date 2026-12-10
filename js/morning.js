@@ -285,7 +285,7 @@ function _mrnDayStats(hr) {
 // ── PowerKlock index: low-carbon coverage and the price it implies ──
 // coverage = (nuclear + hydro + wind + solar + bioenergy) ÷ consumption, day by day (RTE éCO2mix). Above 100 %, France
 // covers its demand without gas and exports: prices fall towards the neighbours' or below; under 100 %, gas plants set the price.
-// Implied price = what a gas plant costs to run (TTF ÷ 0.55 + 0.37 × EUA) × a curve of the coverage, fitted on the last
+// Implied price = what a gas plant costs to run (PKConv.gasPlantCost: TTF ÷ 0.5 + 0.37 × EUA, the site's one convention) × a curve of the coverage, fitted on the last
 // three years (least absolute error): the benchmark the day's spot is read against.
 function _mrnIndex(rted, P) {
   const rows = rted && rted.rows; if (!rows || !rows.length) return null;
@@ -296,7 +296,7 @@ function _mrnIndex(rted, P) {
     const cov = ((x.nuclearAvg || 0) + (x.hydroAvg || 0) + (x.windAvg || 0) + (x.solarAvg || 0) + (x.bioAvg || 0)) / x.loadAvg * 100;
     const g = at(ttf, x.d), e = at(eua, x.d); if (g == null || e == null) return;
     const wd = new Date(x.d + 'T12:00:00Z').getUTCDay();
-    D.push({ d: x.d, cov, srmc: g / 0.55 + 0.37 * e, p: x.base, we: wd === 0 || wd === 6 ? 1 : 0 }); });
+    D.push({ d: x.d, cov, srmc: PKConv.gasPlantCost(g, e), p: x.base, we: wd === 0 || wd === 6 ? 1 : 0 }); });
   const fit = D.filter(x => x.p != null); if (fit.length < 200) return null;
   // weekends: lower demand than the coverage alone says (w = their discount)
   const f = (x, a, b, w) => x.srmc / (1 + Math.exp(-(a - b * (x.cov - 100)))) * (1 - w * x.we);
@@ -318,7 +318,7 @@ function _mrnAhead(I, rted, P, wxo, fmo) {
   const norm = {}; rows.forEach(x => { const y = +x.d.slice(0, 4); if (y < y0 || x.d >= today.slice(0, 4) + '-01-01' && y >= +today.slice(0, 4) || !x.loadAvg) return;
     const k = x.d.slice(5), o = norm[k] || (norm[k] = { n: 0, load: 0, hydro: 0, bio: 0 }); o.n++; o.load += x.loadAvg; o.hydro += x.hydroAvg || 0; o.bio += x.bioAvg || 0; });
   const nl = _mrnLast(P('fr_nuc_avail')), ttf = _mrnLast(P('ttf')), eua = _mrnLast(P('eua')); if (!nl || !ttf || !eua) return null;
-  const srmc = ttf[1] / 0.55 + 0.37 * eua[1], nuc = nl[1] * 0.92;
+  const srmc = PKConv.gasPlantCost(ttf[1], eua[1]), nuc = nl[1] * 0.92;
   const days = F.temp.days, V = (s, i) => F[s] && F[s].mean ? F[s].mean[i] : null, N = (s, i) => F[s] && F[s].normal ? F[s].normal[i] : null;
   const out = [];
   days.forEach((d, i) => { if (d <= today) return; const o = norm[d.slice(5)]; if (!o || !o.n) return;
@@ -369,6 +369,7 @@ async function _mrnFacts() {
   k.nucCap = fwd && fwd.nuclearCapacity;
   k.rted = rted;
   try { k.idx = _mrnIndex(rted, P); if (k.idx) k.idx.ahead = _mrnAhead(k.idx, rted, P, wxo, fmo); } catch (e) { console.warn('[index]', e); k.idx = k.idx || null; }
+  k.calGas = await PKConv.calGas();   // how the Cal follows gas, the site's one sentence (js/pk-market-conv.js)
   return k;
 }
 
@@ -377,7 +378,7 @@ function _mrnSpot(k, el) {
   const host = el || document.getElementById('mrn-days'); if (!host) return;
   const B = v => '<b>' + v + '</b>', H = h => _mrnFr() ? h + ' h' : String(h).padStart(2, '0') + ':00';
   const card = (title, st, ref, refLbl, chip) => `<div class="mrn3-day"><div class="mrn3-day-h"><span>${title}</span>${chip}</div>
-    <div><span class="mrn3-big">${_mN(st.base, 1)}<small>€/MWh base</small></span>${ref != null ? ` <span class="mrn3-kv">${refLbl} <b class="${st.base - ref > 0 ? 'mrn-up' : 'mrn-dn'}">${_mS(st.base - ref, 1)} €</b></span>` : ''}</div>
+    <div><span class="mrn3-big">${_mN(st.base, 1)}<small>€/MWh base</small></span>${ref != null ? ` <span class="mrn3-kv">${refLbl} <b class="${st.base - ref > 0 ? 'mrn-up' : 'mrn-dn'}">${_mS(st.base - ref, 1)} €/MWh</b></span>` : ''}</div>
     <div class="mrn3-kv">${_mT('pointe 8–20 h', 'peak 8–20h')} ${B(_mN(st.peak, 1))} · min ${B(_mN(st.min, 1))} ${_mT('à', 'at')} ${H(st.minH)} · max ${B(_mN(st.max, 1))} ${_mT('à', 'at')} ${H(st.maxH)} · ${B(st.zero + ' h')} ${_mT('à 0 € ou moins', 'at 0 € or below')}</div></div>`;
   const real = `<span class="mrn3-chip real">${_mT('prix réel', 'actual price')}</span>`;
   const sT = _mrnDayStats(k.today), sY = _mrnDayStats(k.yday), sM = _mrnDayStats(k.tomorrow);
@@ -478,8 +479,8 @@ function _mrnFund(k, calcEl, cid) {
   calc.innerHTML = term(_mT('Demande prévue', 'Expected demand'), G(m('load')), 'GW', _mT('normale 2023–25, corrigée de la température', 'normal 2023–25, temperature-corrected')) + op('vs') +
     term(_mT('Offre bas carbone', 'Low-carbon supply'), G(supply), 'GW', `<i style="background:var(--fuel-nuclear)"></i>${G(m('nuc'))} <i style="background:var(--fuel-hydro)"></i>${G(m('hydro'))} <i style="background:var(--fuel-wind)"></i>${G(m('wind'))} <i style="background:var(--fuel-solar)"></i>${G(m('solar'))} <i style="background:var(--fuel-biomass)"></i>${G(m('bio'))}`) + op('=') +
     term(_mT('Couverture moy. 4 sem.', 'Coverage, 4-week average'), _mN(A.cov4, 0), '%', A.cov4 >= 100 ? _mT('au-dessus de 100 % : peu de gaz appelé', 'above 100 %: little gas needed') : _mT('sous 100 % : le gaz fixe le prix', 'below 100 %: gas sets the price')) + op('×') +
-    term(_mT('Coût d’une centrale gaz (rendement 55 %)', 'Gas plant cost (55 % efficiency)'), _mN(A.srmc, 0), '€/MWh', `TTF ${ttf ? _mN(ttf[1], 1) : '–'} ÷ ${_mT('0,55', '0.55')} + ${_mT('0,37', '0.37')} × EUA ${eua ? _mN(eua[1], 1) : '–'}`) + op('+') +
-    term(_mT('Correction récente', 'Recent correction'), _mS(A.corr, 0), '€', _mT('écart moyen de l’indice sur 14 jours (voisins, imports)', 'the index’s mean error over 14 days (neighbours, imports)')) + op('→') +
+    term(_mT('Coût d’une centrale gaz (rendement 50 %)', 'Gas plant cost (50 % efficiency)'), _mN(A.srmc, 0), '€/MWh', `TTF ${ttf ? _mN(ttf[1], 1) : '–'} ÷ ${_mT('0,5', '0.5')} + ${_mT('0,37', '0.37')} × EUA ${eua ? _mN(eua[1], 1) : '–'}`) + op('+') +
+    term(_mT('Correction récente', 'Recent correction'), _mS(A.corr, 0), '€/MWh', _mT('écart moyen de l’indice sur 14 jours (voisins, imports)', 'the index’s mean error over 14 days (neighbours, imports)')) + op('→') +
     term(_mT('Spot attendu, 4 sem.', 'Expected spot, 4 wks'), _mN(A.fair4, 0), '€/MWh', (sp7 ? _mT('vs ', 'vs ') + _mN(sp7, 0) + _mT(' € les 7 derniers jours', ' € the last 7 days') : '') + (M ? ' · ' + _mT('forward ', 'forward ') + M.m.slice(5) + '/' + M.m.slice(2, 4) + ' ' + _mN(M.fwd, 0) + ' €' : ''), 'fd-res') +
     `<p class="fd-bt">${_mT('Backtest 2024–26 (walk-forward) : erreur moyenne 16 à 20 € sur 4 semaines, contre 23 € pour le forward du mois ; quand l’indice s’écarte du forward de plus de 10 €, le mois lui donne raison 8 à 9 fois sur 10 (17 mois testés).', 'Backtest 2024–26 (walk-forward): mean error 16 to 20 € over 4 weeks, against 23 € for the month-ahead forward; when the index differs from the forward by more than 10 €, the month proves it right 8 to 9 times out of 10 (17 months tested).')}</p>`;
   if (!window._fuelChart) return;
@@ -615,12 +616,14 @@ function _mrnTileList(k) {
       // green name beside a neutral-coloured chart reads as a contradiction)
       `${_mrnSpark(A ? A.days.slice(0, 28).map(x => x.fair) : since(pts, 60).map(p => p[1]), A && sp7 ? tone(ci) : tone(-c))}${foot(kv(_mT('couv. auj.', 'cover today'), _mN(L.cov, 0) + ' %'), A ? _mT('4 sem.', '4 wks') : _mT('60 j', '60 d'))}</a>`); }
   // Explain: one line under each tile (shown when the switch is on)
-  return T.map(h => { const id = (h.match(/data-tile="(\w+)"/) || [])[1], x = id && MRN_EX[id]; return x ? h.replace(/<\/a>$/, `<span class="mrn-x">${_mT(x[0], x[1])}</span></a>`) : h; });
+  return T.map(h => { const id = (h.match(/data-tile="(\w+)"/) || [])[1], x = id && MRN_EX[id]; return x ? h.replace(/<\/a>$/, `<span class="mrn-x">${_mrnCalGas(_mT(x[0], x[1]))}</span></a>`) : h; });
 }
+// the site's one sentence on how the Cal follows gas, put in place of {calgas} (js/pk-market-conv.js)
+const _mrnCalGas = t => t.replace('{calgas}', () => PKConv.calGasText());
 // Discovery: three tiles, each with a line on what it is
 function _mrnLearnTiles(T, L) {
   const by = id => T.find(x => x.includes('data-tile="' + id + '"')) || '';
-  if (L) L.innerHTML = [['cal', _mT('Ce que coûte un MWh livré l’an prochain, acheté aujourd’hui. Il suit surtout le gaz.', 'What a MWh delivered next year costs, bought today. It follows gas above all.')],
+  if (L) L.innerHTML = [['cal', _mrnCalGas(_mT('Ce que coûte un MWh livré l’an prochain, acheté aujourd’hui. {calgas}.', 'What a MWh delivered next year costs, bought today. {calgas}.'))],
     ['ttf', _mT('Le prix du gaz européen. Les jours sans vent ni soleil, les centrales au gaz fixent le prix de l’électricité.', 'The European gas price. On days without wind or sun, gas plants set the power price.')],
     ['idx', _mT('La part de la consommation couverte par le nucléaire, l’hydraulique et les renouvelables. Au-dessus de 100 %, la France n’a pas besoin du gaz : les prix baissent.', 'The share of demand covered by nuclear, hydro and renewables. Above 100 %, France needs no gas: prices fall.')]]
     .map(([id, t]) => by(id) ? `<div class="mrn3-lt">${by(id)}<p>${t}</p></div>` : '').join('');
@@ -700,7 +703,7 @@ async function _mrnWeeks(k, el) {
   if (st) g.push(`<div class="mrn2-g"><div>${_mT('Stockages de gaz UE remplis à', 'EU gas storage filled to')} <b>${_mN(st[1], 1)} %</b> <span class="mrn2-gs" style="display:inline">${_mT('de leur capacité', 'of capacity')}</span></div><div class="mrn2-bar"><div class="mrn2-fill" style="width:${Math.min(100, st[1])}%;background:${st[1] < 80 ? 'var(--down)' : 'var(--up)'}"></div><div class="mrn2-mark" style="left:90%"></div></div><div class="mrn2-gs">${_mT('Repère : objectif UE de 90 % au 1er novembre', 'Mark: EU target of 90 % by 1 November')}${ly != null ? ' · ' + _mS(st[1] - ly, 1) + _mT(' pts vs il y a un an', ' pts vs a year ago') : ''}</div></div>`);
   const nu = _mrnLast(k.P('fr_nuc_avail')), nf = _mrnLast(k.P('fr_nuc_avail_fc')), ny = nu ? _mrnBack(k.P('fr_nuc_avail'), 365) : null, FLEET = 63000;
   if (nu) {
-    const short = nf && nu[1] < nf[1] - 1000;   // below what EDF announced: tighter supply, firmer prices
+    const short = nf && (PKConv.nuclear(nu[1], nf[1]) || {}).dir === 'up';   // below what EDF announced (±1 GW): tighter supply, firmer prices
     g.push(`<div class="mrn2-g"><div>${_mT('Nucléaire disponible', 'Nuclear available')} <b>${_mN(nu[1] / 1000, 1)} GW</b> <span class="mrn2-gs" style="display:inline">${_mT('sur 63 GW installés', 'of 63 GW installed')}</span></div>` +
       `<div class="mrn2-bar"><div class="mrn2-fill" style="width:${Math.min(100, nu[1] / FLEET * 100).toFixed(1)}%;background:${short ? 'var(--down)' : 'var(--up)'}"></div>${nf ? `<div class="mrn2-mark" style="left:${Math.min(100, nf[1] / FLEET * 100).toFixed(1)}%"></div>` : ''}</div>` +
       `<div class="mrn2-gs">${nf ? _mT('Repère : prévision d’EDF ', 'Mark: EDF forecast ') + _mN(nf[1] / 1000, 1) + ' GW (' + _mS((nu[1] - nf[1]) / 1000, 1) + ' GW)' : ''}${ny != null ? ' · ' + _mS((nu[1] - ny) / 1000, 1) + _mT(' GW vs il y a un an', ' GW vs a year ago') : ''}</div></div>`);
@@ -832,18 +835,24 @@ function _mrnQuick(k, el) {
   const host = el || document.getElementById('mrn-q-moved'); if (!host) return;
   const L = [], B = t => '<b>' + t + '</b>';
   const sT = _mrnDayStats(k.today), sY = _mrnDayStats(k.yday), sM = _mrnDayStats(k.tomorrow);
-  if (sT) L.push([_mT('Spot', 'Spot'), _mT('aujourd’hui ', 'today ') + B(_mN(sT.base, 1) + ' €') + (sY ? ' (' + _mS(sT.base - sY.base, 1) + ' €)' : '') + (sT.zero ? _mT(`, ${sT.zero} h à 0 €`, `, ${sT.zero} h at 0 €`) : '') +
-    (sM ? _mT(' ; demain ', '; tomorrow ') + B(_mN(sM.base, 1) + ' €') : k.fc && k.fc.price ? _mT(' ; demain prévu ≈ ', '; tomorrow forecast ≈ ') + _mN(_mrnMean(k.fc.price), 0) + ' €' : '') + '.']);
+  // the day's direction: ±5 % against the day before (PKConv.dir, the spot rule), with its horizon
+  const dw = (a, b) => { const d = PKConv.dir((a / b - 1) * 100, 'spot'); return d === 'up' ? _mT('en hausse ', 'up ') : d === 'down' ? _mT('en baisse ', 'down ') : _mT('stable ', 'steady '); };
+  if (sT) L.push([_mT('Spot', 'Spot'), _mT('aujourd’hui ', 'today ') + B(_mN(sT.base, 1) + ' €/MWh') + (sY ? ', ' + dw(sT.base, sY.base) + PKConv.HZ.day + ' (' + _mS(sT.base - sY.base, 1) + ' €/MWh)' : '') + (sT.zero ? _mT(`, ${sT.zero} h à 0 €/MWh`, `, ${sT.zero} h at 0 €/MWh`) : '') +
+    (sM ? _mT(' ; demain ', '; tomorrow ') + B(_mN(sM.base, 1) + ' €/MWh') : k.fc && k.fc.price ? _mT(' ; demain prévu ≈ ', '; tomorrow forecast ≈ ') + _mN(_mrnMean(k.fc.price), 0) + ' €/MWh' : '') + '.']);
   const c = k.cals[0], ty = k.cs && k.cs.calYears && k.cs.calYears.ttf && c && k.cs.calYears.ttf[c.y];
-  if (c && ty) { const tP = ty.dates.map((d, i) => [d, ty.values[i]]), dT = _mrnLast(tP)[1] - _mrnBack(tP, 7), dF = _mrnLast(c.pts)[1] - _mrnBack(c.pts, 7);
-    L.push([_mT('Forwards', 'Forwards'), (Math.abs(dF - 2 * dT) < 1 ? _mT('le Cal ' + c.y + ' suit le gaz', 'Cal ' + c.y + ' follows gas') : dF > 2 * dT ? _mT('le Cal ' + c.y + ' monte plus que le gaz', 'Cal ' + c.y + ' rises more than gas') : _mT('le Cal ' + c.y + ' monte moins que le gaz', 'Cal ' + c.y + ' rises less than gas')) +
-      _mT(' : le gaz seul pèserait ', ': gas alone would weigh ') + B('≈ ' + _mS(2 * dT, 1) + ' €') + _mT(' sur la semaine.', ' on the week.')]); }
+  // what gas alone would have done: the gas move × how the Cal followed gas over 12 months (PKConv.calGas, the same figure
+  // as the site's sentence « 10 €/MWh de gaz en plus ont ajouté environ X €/MWh au Cal »)
+  if (c && ty && PKConv.calGasNow()) { const tP = ty.dates.map((d, i) => [d, ty.values[i]]), dT = PKConv.gasWeek(tP, c.pts), dF = _mrnLast(c.pts)[1] - _mrnBack(c.pts, 7), gp = PKConv.gasPart(dT);
+    L.push([_mT('Forwards', 'Forwards'), _mT('le Cal ' + c.y + ' fait ', 'Cal ' + c.y + ' moved ') + B(_mS(dF, 1) + ' €/MWh') + _mT(', le gaz seul pèserait ', ', gas alone would weigh ') + B('≈ ' + _mS(gp, 1) + ' €/MWh') + ' ' + PKConv.HZ.week +
+      (Math.abs(dF - gp) < 1 ? _mT(' : le Cal suit le gaz.', ': the Cal follows gas.') : _mT(' : l’écart vient de la France (nucléaire, demande).', ': the gap is French (nuclear, demand).'))]); }
   const st = _mrnLast(k.P('agsi')), ly = st && _mrnBack(k.P('agsi'), 365);
   if (st && ly != null) L.push([_mT('Gaz', 'Gas'), _mT('stocks UE ', 'EU storage ') + B(_mS(st[1] - ly, 1) + ' pts') + _mT(' sur un an', ' on a year') + (st[1] < ly ? _mT(' : peu de marge avant l’hiver.', ': little margin before winter.') : '.')]);
   const br = k.P('brent'), v60 = br.filter(p => p[0] >= _mrnAdd(_mrnLast(br)[0], -60)).map(p => p[1]), lb = _mrnLast(br);
   if (lb && v60.length > 10) L.push([_mT('Pétrole', 'Oil'), lb[1] >= Math.max(...v60) - 1e-9 ? _mT('Brent au plus haut sur 60 jours.', 'Brent at a 60-day high.') : lb[1] <= Math.min(...v60) + 1e-9 ? _mT('Brent au plus bas sur 60 jours.', 'Brent at a 60-day low.') : _mT('Brent dans sa fourchette de 60 jours.', 'Brent within its 60-day range.')]);
   const av = _mrnLast(k.P('fr_nuc_avail')), fc = _mrnLast(k.P('fr_nuc_avail_fc'));
-  if (av && fc) { const g = (fc[1] - av[1]) / 1000; L.push([_mT('Nucléaire', 'Nuclear'), Math.abs(g) < 1 ? _mT('conforme à la prévision de l’exploitant.', 'in line with the operator forecast.') : B(_mN(Math.abs(g), 1) + ' GW') + (g > 0 ? _mT(' sous la prévision de l’exploitant.', ' below the operator forecast.') : _mT(' au-dessus de la prévision de l’exploitant.', ' above the operator forecast.'))]); }
+  // the nuclear signal: available against the operator's forecast (PKConv.nuclear: below it supports prices)
+  const ng = av && fc ? PKConv.nuclear(av[1], fc[1]) : null;
+  if (ng) L.push([_mT('Nucléaire', 'Nuclear'), ng.dir === 'flat' ? _mT('conforme à la prévision de l’exploitant.', 'in line with the operator forecast.') : B(_mN(Math.abs(ng.gap) / 1000, 1) + ' GW') + (ng.gap < 0 ? _mT(' sous la prévision de l’exploitant : ', ' below the operator forecast: ') : _mT(' au-dessus de la prévision de l’exploitant : ', ' above the operator forecast: ')) + PKConv.effectText(ng.dir) + '.']);
   host.innerHTML = L.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
 }
 
@@ -855,27 +864,33 @@ function _mrnStory(k) {
   const B = t => '<b>' + t + '</b>', sT = _mrnDayStats(k.today), sM = _mrnDayStats(k.tomorrow), cards = [];
   const nl = _mrnLast(k.P('fr_nuc_avail')), nf = _mrnLast(k.P('fr_nuc_avail_fc')), ttf = k.P('ttf'), tl = _mrnLast(ttf), t7 = tl ? (tl[1] / _mrnBack(ttf, 7) - 1) * 100 : null;
   // 1 · the day ahead
-  if (sM && sT) { const x = sM.base / Math.max(1, sT.base);
+  // tomorrow against today: the spot rule, ±5 % on the day (PKConv.dir)
+  if (sM && sT) { const x = sM.base / Math.max(1, sT.base), pc = (x - 1) * 100, dd = PKConv.dir(pc, 'spot');
     cards.push([_mT('Demain', 'Tomorrow'), _mT(`Demain, l’électricité coûtera ${B(_mN(sM.base, 0) + ' €/MWh')} en moyenne`, `Tomorrow, power will cost ${B(_mN(sM.base, 0) + ' €/MWh')} on average`),
-      (x > 1.5 ? _mT(`${_mN(x, 1)} fois plus qu’aujourd’hui (${_mN(sT.base, 0)} €). `, `${_mN(x, 1)} times today (${_mN(sT.base, 0)} €). `) : x < 0.67 ? _mT(`Bien moins qu’aujourd’hui (${_mN(sT.base, 0)} €). `, `Much less than today (${_mN(sT.base, 0)} €). `) : _mT(`Proche d’aujourd’hui (${_mN(sT.base, 0)} €). `, `Close to today (${_mN(sT.base, 0)} €). `)) +
-      (sM.zero ? _mT(`${sM.zero} heures à 0 € ou moins : le soleil et le vent produiront plus que la France ne consomme. `, `${sM.zero} hours at 0 € or below: sun and wind will produce more than France uses. `) : '') +
-      _mT(`L’heure la plus chère : ${sM.maxH} h (${_mN(sM.max, 0)} €), quand la demande monte et le soleil se couche.`, `The dearest hour: ${sM.maxH}:00 (${_mN(sM.max, 0)} €), when demand rises and the sun sets.`)]); }
+      (x > 1.5 ? _mT(`${_mN(x, 1)} fois plus qu’aujourd’hui (${_mN(sT.base, 0)} €/MWh). `, `${_mN(x, 1)} times today (${_mN(sT.base, 0)} €/MWh). `) : dd === 'up' ? _mT(`En hausse sur la journée : ${_mS(pc, 0)} % par rapport à aujourd’hui (${_mN(sT.base, 0)} €/MWh). `, `Up over the day: ${_mS(pc, 0)} % against today (${_mN(sT.base, 0)} €/MWh). `) : dd === 'down' ? _mT(`En baisse sur la journée : ${_mS(pc, 0)} % par rapport à aujourd’hui (${_mN(sT.base, 0)} €/MWh). `, `Down over the day: ${_mS(pc, 0)} % against today (${_mN(sT.base, 0)} €/MWh). `) : _mT(`Stable sur la journée : proche d’aujourd’hui (${_mN(sT.base, 0)} €/MWh). `, `Steady over the day: close to today (${_mN(sT.base, 0)} €/MWh). `)) +
+      (sM.zero ? _mT(`${sM.zero} heures à 0 €/MWh ou moins : le soleil et le vent produiront plus que la France ne consomme. `, `${sM.zero} hours at 0 €/MWh or below: sun and wind will produce more than France uses. `) : '') +
+      _mT(`L’heure la plus chère : ${sM.maxH} h (${_mN(sM.max, 0)} €/MWh), quand la demande monte et le soleil se couche.`, `The dearest hour: ${sM.maxH}:00 (${_mN(sM.max, 0)} €/MWh), when demand rises and the sun sets.`)]); }
   else if (sT) cards.push([_mT('Aujourd’hui', 'Today'), _mT(`Aujourd’hui, l’électricité coûte ${B(_mN(sT.base, 0) + ' €/MWh')} en moyenne`, `Today, power costs ${B(_mN(sT.base, 0) + ' €/MWh')} on average`),
-    (k.fc && k.fc.price ? _mT(`Le prix de demain sort vers 13 h ; notre prévision : environ ${_mN(_mrnMean(k.fc.price.filter(v => v != null)), 0)} €. `, `Tomorrow's price comes out around 13:00; our forecast: about ${_mN(_mrnMean(k.fc.price.filter(v => v != null)), 0)} €. `) : '') + (sT.zero ? _mT(`${sT.zero} h à 0 € ou moins aujourd’hui.`, `${sT.zero} h at 0 € or below today.`) : '')]);
-  // 2 · gas
+    (k.fc && k.fc.price ? _mT(`Le prix de demain sort vers 13 h ; notre prévision : environ ${_mN(_mrnMean(k.fc.price.filter(v => v != null)), 0)} €/MWh. `, `Tomorrow's price comes out around 13:00; our forecast: about ${_mN(_mrnMean(k.fc.price.filter(v => v != null)), 0)} €/MWh. `) : '') + (sT.zero ? _mT(`${sT.zero} h à 0 €/MWh ou moins aujourd’hui.`, `${sT.zero} h at 0 €/MWh or below today.`) : '')]);
+  // 2 · gas: the cost of a gas plant, the site's one convention (PKConv.gasPlantCost: TTF ÷ 0.5 + 0.37 × EUA)
+  const el = _mrnLast(k.P('eua')), gc = tl && el ? PKConv.gasPlantCost(tl[1], el[1]) : null;
   if (tl) cards.push([_mT('Le gaz', 'Gas'), _mT(`Le gaz européen est à ${B(_mN(tl[1], 1) + ' €/MWh')}`, `European gas is at ${B(_mN(tl[1], 1) + ' €/MWh')}`) + (t7 != null ? ` (${_mS(t7, 1)} % ${_mT('sur 7 jours', 'over 7 days')})` : ''),
-    _mT(`Quand le vent et le soleil manquent, ce sont les centrales au gaz qui fixent le prix de l’électricité : à ce niveau, une centrale coûte environ ${_mN(tl[1] / 0.55, 0)} € par MWh produit, avant le CO₂.`, `When wind and sun are short, gas plants set the power price: at this level a plant costs about ${_mN(tl[1] / 0.55, 0)} € per MWh produced, before CO₂.`)]);
+    gc != null ? _mT(`Quand le vent et le soleil manquent, ce sont les centrales au gaz qui fixent le prix de l’électricité : à ce niveau, une centrale coûte environ ${_mN(gc, 0)} €/MWh produit, CO₂ compris (rendement 50 %).`, `When wind and sun are short, gas plants set the power price: at this level a plant costs about ${_mN(gc, 0)} €/MWh produced, CO₂ included (50 % efficiency).`)
+      : _mT(`Quand le vent et le soleil manquent, ce sont les centrales au gaz qui fixent le prix de l’électricité : à ce niveau, une centrale coûte environ ${_mN(PKConv.fuelCost(tl[1]), 0)} €/MWh produit, avant le CO₂ (rendement 50 %).`, `When wind and sun are short, gas plants set the power price: at this level a plant costs about ${_mN(PKConv.fuelCost(tl[1]), 0)} €/MWh produced, before CO₂ (50 % efficiency).`)]);
   // 3 · nuclear
   if (nl) cards.push([_mT('Le nucléaire', 'Nuclear'), _mT(`${B(_mN(nl[1] / 1000, 1) + ' GW')} de nucléaire disponibles sur 63`, `${B(_mN(nl[1] / 1000, 1) + ' GW')} of nuclear available out of 63`),
-    (nf ? (nf[1] - nl[1] > 1500 ? _mT(`C’est ${_mN((nf[1] - nl[1]) / 1000, 1)} GW de moins que ce qu’EDF annonçait : il faut plus de gaz, ce qui pousse les prix vers le haut. `, `That is ${_mN((nf[1] - nl[1]) / 1000, 1)} GW less than EDF announced: more gas is needed, which pushes prices up. `) : _mT('En ligne avec ce qu’EDF annonçait. ', 'In line with what EDF announced. ')) : '') +
+    // the nuclear signal: available against the operator's forecast (PKConv.nuclear), read the same way everywhere
+    ((ng => !ng ? '' : ng.dir === 'up' ? _mT(`C’est ${_mN(-ng.gap / 1000, 1)} GW de moins que ce qu’EDF annonçait : il faut plus de gaz, ce qui pousse les prix vers le haut. `, `That is ${_mN(-ng.gap / 1000, 1)} GW less than EDF announced: more gas is needed, which pushes prices up. `)
+      : ng.dir === 'down' ? _mT(`C’est ${_mN(ng.gap / 1000, 1)} GW de plus que ce qu’EDF annonçait : moins de gaz appelé, ce qui pèse sur les prix. `, `That is ${_mN(ng.gap / 1000, 1)} GW more than EDF announced: less gas is called, which weighs on prices. `)
+      : _mT('En ligne avec ce qu’EDF annonçait. ', 'In line with what EDF announced. '))(nl && nf ? PKConv.nuclear(nl[1], nf[1]) : null)) +
     _mT('Le nucléaire fait les deux tiers de l’électricité française : chaque réacteur compte.', 'Nuclear makes two thirds of French power: every reactor counts.')]);
   // 4 · the year ahead
   const c = k.cals[0]; if (c) { const l = _mrnLast(c.pts), c7 = (l[1] / _mrnBack(c.pts, 7) - 1) * 100;
-    cards.push([_mT('L’an prochain', 'Next year'), _mT(`Un MWh livré toute l’année ${c.y} se paie ${B(_mN(l[1], 1) + ' €')} aujourd’hui`, `A MWh delivered all through ${c.y} costs ${B(_mN(l[1], 1) + ' €')} today`),
-      _mT(`${_mS(c7, 1)} % sur la semaine. C’est le prix auquel les entreprises et les fournisseurs se couvrent ; il suit surtout le gaz de l’an prochain.`, `${_mS(c7, 1)} % on the week. It is the price companies and suppliers hedge at; it follows next year's gas above all.`)]); }
+    cards.push([_mT('L’an prochain', 'Next year'), _mT(`Un MWh livré toute l’année ${c.y} se paie ${B(_mN(l[1], 1) + ' €/MWh')} aujourd’hui`, `A MWh delivered all through ${c.y} costs ${B(_mN(l[1], 1) + ' €/MWh')} today`),
+      _mT(`${_mS(c7, 1)} % sur la semaine. C’est le prix auquel les entreprises et les fournisseurs se couvrent. `, `${_mS(c7, 1)} % over the week. It is the price companies and suppliers hedge at. `) + PKConv.calGasText() + '.']); }
   // 5 · the weeks ahead (PowerKlock index)
   const A = k.idx && k.idx.ahead; if (A) cards.push([_mT('Les semaines à venir', 'The weeks ahead'), _mT(`Les fondamentaux annoncent ${B(_mN(A.fair4, 0) + ' €/MWh')} en moyenne sur 4 semaines`, `The fundamentals point to ${B(_mN(A.fair4, 0) + ' €/MWh')} on average over 4 weeks`),
-    _mT(`D’après la météo prévue, le nucléaire disponible et le prix du gaz (indice PowerKlock).`, `From the weather outlook, the nuclear available and the gas price (PowerKlock index).`) + (A.month ? _mT(` Le marché cote ${A.month.m} à ${_mN(A.month.fwd, 0)} € : ${A.month.fair > A.month.fwd ? 'les fondamentaux disent plus cher' : 'les fondamentaux disent moins cher'}.`, ` The market prices ${A.month.m} at ${_mN(A.month.fwd, 0)} €: ${A.month.fair > A.month.fwd ? 'the fundamentals say dearer' : 'the fundamentals say cheaper'}.`) : '')]);
+    _mT(`D’après la météo prévue, le nucléaire disponible et le prix du gaz (indice PowerKlock).`, `From the weather outlook, the nuclear available and the gas price (PowerKlock index).`) + (A.month ? _mT(` Le marché cote ${A.month.m} à ${_mN(A.month.fwd, 0)} €/MWh : ${A.month.fair > A.month.fwd ? 'les fondamentaux disent plus cher' : 'les fondamentaux disent moins cher'}.`, ` The market prices ${A.month.m} at ${_mN(A.month.fwd, 0)} €/MWh: ${A.month.fair > A.month.fwd ? 'the fundamentals say dearer' : 'the fundamentals say cheaper'}.`) : '')]);
   if (!cards.length) { host.innerHTML = '<div class="fuel-note">' + _mT('Données indisponibles.', 'Data not available.') + '</div>'; return; }
   let i = 0;
   const draw = () => { const [lbl, t, x] = cards[i];
@@ -917,7 +932,7 @@ function _mrnQuiz(k) {
 }
 // ══ Explain: a line under each figure of Quick look and Expert, on what it is and why it moves ══
 const MRN_EX = {
-  cal: ['Le prix d’un MWh livré toute l’année prochaine, acheté aujourd’hui. Il suit surtout le gaz de l’an prochain.', 'The price of a MWh delivered all next year, bought today. It follows next year’s gas above all.'],
+  cal: ['Le prix d’un MWh livré toute l’année prochaine, acheté aujourd’hui. {calgas}.', 'The price of a MWh delivered all next year, bought today. {calgas}.'],
   ttf: ['Le prix du gaz européen. Les jours sans vent ni soleil, les centrales au gaz fixent le prix de l’électricité.', 'The European gas price. On days without wind or sun, gas plants set the power price.'],
   eua: ['Le prix du droit d’émettre une tonne de CO₂. Il s’ajoute au coût des centrales au gaz et au charbon (≈ 0,37 t par MWh pour le gaz).', 'The price of the right to emit a tonne of CO₂. It adds to the cost of gas and coal plants (≈ 0.37 t per MWh for gas).'],
   brent: ['Le pétrole. Peu utilisé pour produire l’électricité, mais il entraîne le gaz et signale les tensions géopolitiques.', 'Oil. Little used to make power, but it pulls gas along and signals geopolitical stress.'],
@@ -929,7 +944,7 @@ const MRN_EXC = {
   'mrn-sptm': ['Le prix spot moyen de chaque mois sur un an : base (toutes les heures) et pointe (8 h – 20 h).', 'The average spot price of each month over a year: baseload (every hour) and peak (8:00–20:00).'],
   'mrn-sp30': ['Le prix spot de chaque jour du dernier mois. Les creux suivent le vent, le soleil et les week-ends ; les pics, le froid et le gaz.', 'The spot price of each day of the last month. Dips follow wind, sun and weekends; spikes follow cold spells and gas.'],
   'mrn-fwdp': ['Le prix, jour après jour, des contrats à terme (mois, trimestres, années) : ce que le marché paie aujourd’hui pour une livraison future.', 'The price, day after day, of forward contracts (months, quarters, years): what the market pays today for future delivery.'],
-  'mrn-ttfc': ['La même chose pour le gaz TTF. Le gaz fixe souvent le prix de l’électricité, les deux courbes bougent ensemble.', 'The same for TTF gas. Gas often sets the power price, so the two curves move together.'],
+  'mrn-ttfc': ['La même chose pour le gaz TTF. {calgas}.', 'The same for TTF gas. {calgas}.'],
   'mrn-drv': ['Le Cal+1 France face à ce qui le fait bouger : le gaz de l’an prochain, le CO₂ et le Cal+1 allemand.', 'France Cal+1 against what moves it: next year’s gas, CO₂ and the German Cal+1.'],
   'mrn-wxt': ['La température prévue contre la normale du même jour. Plus froid que la normale : plus de chauffage électrique, donc plus de consommation et des prix plus hauts en hiver.', 'The forecast temperature against the normal for the same day. Colder than normal means more electric heating, so more demand and higher prices in winter.'],
   'mrn-fload': ['La consommation française contre la moyenne 2016–2025 des mêmes jours. Au-dessus : la demande pousse les prix.', 'French consumption against the 2016–2025 average of the same days. Above it, demand pushes prices up.'],
@@ -955,7 +970,7 @@ function _mrnExplainCharts() {
     const c = document.getElementById(id), card = c && c.closest('.chart-container, .fuel-card'); if (!card) return;
     let p = card.querySelector(':scope > p.mrn-x');
     if (!p) { p = document.createElement('p'); p.className = 'mrn-x'; const h = card.querySelector('.fuel-card-head'); if (h) h.after(p); else card.prepend(p); }
-    p.textContent = _mT(x[0], x[1]);
+    p.textContent = _mrnCalGas(_mT(x[0], x[1]));
   });
 }
 function _mrnExplain(on) {
@@ -972,13 +987,17 @@ function _mrnLearn(k, o) {
   const sent = o.sent;
   const sT = _mrnDayStats(k.today), sY = _mrnDayStats(k.yday), m30 = _mrnMean(k.spotDays.slice(-30).map(r => r.avg)), B = t => '<b>' + t + '</b>';
   const c = k.cals[0], c7 = c ? (_mrnLast(c.pts)[1] / _mrnBack(c.pts, 7) - 1) * 100 : null, ttf = k.P('ttf'), t7 = ttf.length ? (_mrnLast(ttf)[1] / _mrnBack(ttf, 7) - 1) * 100 : null;
-  const av = _mrnLast(k.P('fr_nuc_avail')), fc = _mrnLast(k.P('fr_nuc_avail_fc')), nucLow = av && fc && fc[1] - av[1] > 2000;
+  const av = _mrnLast(k.P('fr_nuc_avail')), fc = _mrnLast(k.P('fr_nuc_avail_fc')), ngl = av && fc ? PKConv.nuclear(av[1], fc[1]) : null;   // the nuclear signal (±1 GW)
   let p1 = '';
   if (sT && m30) { const lvl = sT.base < m30 * .7 ? _mT('<b class="mrn-dn">bon marché</b>', '<b class="mrn-dn">cheap</b>') : sT.base > m30 * 1.3 ? _mT('<b class="mrn-up">chère</b>', '<b class="mrn-up">expensive</b>') : _mT('dans la moyenne du mois', 'close to the month’s average');
-    p1 = _mT('L’électricité est ', 'Power is ') + lvl + _mT(' aujourd’hui (', ' today (') + B(_mN(sT.base, 0) + ' €/MWh') + (sY ? _mT(' contre ', ' against ') + _mN(sY.base, 0) + _mT(' € hier', ' € yesterday') : '') + ')' + (sT.zero >= 2 ? _mT(', avec des heures à 0 € quand le vent et le soleil dépassent la consommation', ', with hours at 0 € when wind and sun exceed consumption') : '') + '. '; }
+    p1 = _mT('L’électricité est ', 'Power is ') + lvl + _mT(' aujourd’hui (', ' today (') + B(_mN(sT.base, 0) + ' €/MWh') + (sY ? _mT(' contre ', ' against ') + _mN(sY.base, 0) + _mT(' €/MWh hier', ' €/MWh yesterday') : '') + ')' + (sT.zero >= 2 ? _mT(', avec des heures à 0 €/MWh quand le vent et le soleil dépassent la consommation', ', with hours at 0 €/MWh when wind and sun exceed consumption') : '') + '. '; }
   let p2 = '';
-  if (c && c7 != null) { const why = [t7 != null && Math.abs(t7) >= 2 ? (t7 > 0 ? _mT('le gaz monte', 'gas is rising') : _mT('le gaz baisse', 'gas is falling')) : null, nucLow ? _mT('il y a moins de nucléaire disponible que prévu', 'less nuclear is available than planned') : null].filter(Boolean);
-    p2 = _mT('Pour ' + c.y + ', le prix ', 'For ' + c.y + ', the price ') + (c7 > 1 ? _mT('<b class="mrn-up">monte</b>', '<b class="mrn-up">is rising</b>') : c7 < -1 ? _mT('<b class="mrn-dn">baisse</b>', '<b class="mrn-dn">is falling</b>') : _mT('est stable', 'is steady')) + (why.length ? _mT(' parce que ', ' because ') + why.join(_mT(' et qu’', ' and ')) : '') + '.'; }
+  // the year ahead over the week (forward rule: ±1 %, PKConv.dir); a cause is given only when its effect (PKConv.effect)
+  // goes the way the price went: no « the price rises because gas falls »
+  if (c && c7 != null) { const d = PKConv.dir(c7, 'fwd'), gd = PKConv.dir(t7, 'fwd');
+    const why = d === 'flat' ? [] : [gd && gd !== 'flat' && PKConv.effect('gas', t7) === d ? (gd === 'up' ? _mT('le gaz monte', 'gas is rising') : _mT('le gaz baisse', 'gas is falling')) : null,
+      ngl && ngl.dir === d ? (d === 'up' ? _mT('il y a moins de nucléaire disponible que prévu', 'less nuclear is available than planned') : _mT('il y a plus de nucléaire disponible que prévu', 'more nuclear is available than planned')) : null].filter(Boolean);
+    p2 = _mT('Pour ' + c.y + ', le prix ', 'For ' + c.y + ', the price ') + (d === 'up' ? _mT('<b class="mrn-up">monte</b>', '<b class="mrn-up">is rising</b>') : d === 'down' ? _mT('<b class="mrn-dn">baisse</b>', '<b class="mrn-dn">is falling</b>') : _mT('est stable', 'is steady')) + ' ' + PKConv.HZ.week + (why.length ? _mT(' parce que ', ' because ') + why.join(_mT(' et qu’', ' and ')) : '') + '.'; }
   if (sent) sent.innerHTML = p1 + p2;
   // today hour by hour, coloured: 0 € or below, normal, expensive. Today's price not received yet (a data gap,
   // data/data_gaps.json): yesterday's, dated, and the reader is told (PK.gapText)
@@ -1005,14 +1024,14 @@ function _mrnLearn(k, o) {
       if (gap && box) { if (!g) { g = document.createElement('div'); g.className = 'pk-gap-note'; g.style.cssText = 'font-size:11px;color:var(--text3);margin:0 0 4px'; box.before(g); }
         g.textContent = PK.gapText(k.t, 'FR', k.y); PK.markGap(g, k.t, 'FR', k.y); }
       else if (g) g.remove(); }
-    if (n && sT) n.innerHTML = (sT.zero ? _mT(`<b>En vert</b> : ${sT.zero} h à 0 € ou moins, quand le vent et le soleil produisent plus que la France ne consomme. `, `<b>Green</b>: ${sT.zero} h at 0 € or below, when wind and sun produce more than France consumes. `) : '') +
-      _mT(`<b>En rouge</b> : plus de 1,5 fois la moyenne du jour. Le plus cher : ${sT.maxH} h (${_mN(sT.max, 0)} €)` + (sT.maxH >= 17 && sT.maxH <= 21 ? ', quand le soleil se couche et que la demande monte.' : '.'), `<b>Red</b>: above 1.5 times the day’s average. The most expensive: ${sT.maxH}:00 (${_mN(sT.max, 0)} €)` + (sT.maxH >= 17 && sT.maxH <= 21 ? ', when the sun sets and demand rises.' : '.'));
+    if (n && sT) n.innerHTML = (sT.zero ? _mT(`<b>En vert</b> : ${sT.zero} h à 0 €/MWh ou moins, quand le vent et le soleil produisent plus que la France ne consomme. `, `<b>Green</b>: ${sT.zero} h at 0 €/MWh or below, when wind and sun produce more than France consumes. `) : '') +
+      _mT(`<b>En rouge</b> : plus de 1,5 fois la moyenne du jour. Le plus cher : ${sT.maxH} h (${_mN(sT.max, 0)} €/MWh)` + (sT.maxH >= 17 && sT.maxH <= 21 ? ', quand le soleil se couche et que la demande monte.' : '.'), `<b>Red</b>: above 1.5 times the day’s average. The most expensive: ${sT.maxH}:00 (${_mN(sT.max, 0)} €/MWh)` + (sT.maxH >= 17 && sT.maxH <= 21 ? ', when the sun sets and demand rises.' : '.'));
   }
   const ic = d => `<i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
   const M = [
-    [ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'), _mT('<b>Pour un parc solaire</b> : les heures de midi sont souvent les moins chères ; le prix capté reste sous la moyenne. Un contrat qui arrête la production aux prix négatifs protège.', '<b>For a solar park</b>: midday hours are often the cheapest; the captured price stays below the average. A contract that stops output at negative prices protects.')],
+    [ic('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>'), _mT('<b>Pour un parc solaire</b> : les heures de midi sont souvent les moins chères ; le prix capté reste sous la moyenne, et les heures sous 0 €/MWh ne rapportent rien.', '<b>For a solar park</b>: midday hours are often the cheapest; the captured price stays below the average, and hours under 0 €/MWh earn nothing.')],
     [ic('<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/>'), _mT('<b>Pour un parc éolien</b> : les jours de vent fort, tout le parc produit en même temps et le prix baisse ; l’éolien capte un peu moins que la moyenne.', '<b>For a wind park</b>: on windy days the whole fleet produces at once and the price falls; wind captures a little less than the average.')],
-    [ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'), _mT(`<b>Pour un achat d’électricité ${c ? c.y : ''}</b> : ` + (c7 > 1 ? 'le prix monte ; fixer une partie maintenant limite le risque d’une nouvelle hausse.' : c7 < -1 ? 'le prix baisse ; attendre peut payer, mais le risque reste ouvert.' : 'le prix est stable ; c’est le moment de décider sans pression.'), `<b>For a ${c ? c.y : ''} power purchase</b>: ` + (c7 > 1 ? 'the price is rising; fixing part of it now limits the risk of a further rise.' : c7 < -1 ? 'the price is falling; waiting may pay, but the risk stays open.' : 'the price is steady; a good time to decide without pressure.'))],
+    [ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'), ((d => _mT(`<b>Pour un achat d’électricité ${c ? c.y : ''}</b> : ` + (d === 'up' ? 'le prix monte sur la semaine ; un prix fixé aujourd’hui coûte plus cher qu’il y a 7 jours.' : d === 'down' ? 'le prix baisse sur la semaine ; un prix fixé aujourd’hui coûte moins cher qu’il y a 7 jours.' : 'le prix est stable sur la semaine ; il bouge avec le gaz et le nucléaire.'), `<b>For a ${c ? c.y : ''} power purchase</b>: ` + (d === 'up' ? 'the price is rising over the week; a price fixed today costs more than 7 days ago.' : d === 'down' ? 'the price is falling over the week; a price fixed today costs less than 7 days ago.' : 'the price is steady over the week; it moves with gas and nuclear.')))(PKConv.dir(c7, 'fwd')))],
     [ic('<circle cx="12" cy="12" r="2"/><path d="M12 10V3a9 9 0 0 1 7.8 4.5L13.7 11M10.3 11 4.2 7.5A9 9 0 0 1 12 3M13.7 13l6.1 3.5A9 9 0 0 1 4.2 16.5L10.3 13"/>'), _mT('<b>Le nucléaire</b> fait l’essentiel de la production française : chaque réacteur qui revient fait baisser les prix de l’hiver.', '<b>Nuclear</b> makes most of France’s power: each reactor coming back lowers winter prices.')],
   ];
   const means = o.means; if (means) means.innerHTML = M.map(([i, t]) => `<div>${i}<span>${t}</span></div>`).join('');
