@@ -107,7 +107,9 @@ check(MC.merge_topics([], digest)[0]["topic"] == "Golfe", "no brief: the digest'
 src = open(os.path.join(ROOT, 'scripts', 'build_tv.py'), encoding='utf-8').read()
 check("MC.merge_topics(" in src, "build_tv.py builds the TV context with market_conv.merge_topics")
 tv = open(os.path.join(ROOT, 'tv', 'index.html'), encoding='utf-8').read()
-check("brunchDay()" in tv and "[1, 2].includes(" in tv, "the PowerBrunch page is Monday and Tuesday only")
+# the old weather-factors page (brunchPage), no longer shown since the screen's redesign, was removed (the owner, 10 Dec.
+# 2026: « Ok supprime »): it must not come back half-wired, calling elements the screen no longer has
+check("brunchPage" not in tv and "$('fx')" not in tv and "$('geo')" not in tv, "no page drawing into elements the TV screen lacks")
 
 # ── gas plant cost and nuclear signal ──
 check(abs(MC.gas_plant_cost(40, 80) - (80 + 29.6)) < 1e-9, "gas plant cost = TTF / 0.5 + 0.37 x EUA")

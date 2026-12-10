@@ -2291,6 +2291,22 @@ def main():
     # and the last 36 hours whatever their rank: the morning task reads the feed at 05:50 and pushes its brief a few
     # minutes later, and a run in between cut an article it had just chosen (8 Dec. 2026)
     fresh = (now - timedelta(hours=36)).isoformat(timespec="seconds")
+    # and the previous run's articles of those 36 hours, and the chosen ones, even when their source no longer returns
+    # them (the owner, 10 Dec. 2026: a press search's window moves, and articles seen at 05:50 had left the file at
+    # 05:52, the 36-hour rule only keeping what this run fetched); an article already here, or told by a group of this
+    # run, is not added twice
+    try:
+        prev = json.loads(OUT.read_text()).get("items") or []
+    except (OSError, ValueError, AttributeError):
+        prev = []
+    have = {r["link"] for r in out} | {o.get("link") for r in out for o in r.get("other_sources") or []}
+    carried = [r for r in prev if isinstance(r, dict) and r.get("link") and r["link"] not in have
+               and (str(r.get("date") or "") >= fresh or picked(r))]
+    for r in carried:
+        r.setdefault("tags", [])
+    out += carried
+    if carried:
+        print(f"  carried over from the previous run: {len(carried)} articles")
     keep = [r for r in out if (r["date"] >= month and ({"official", "report", "research"} & set(r["tags"]))) or picked(r) or r["date"] >= fresh]
     rest = [r for r in out if r not in keep][: max(0, MAX_ITEMS - len(keep))]
     items = sorted(keep + rest, key=lambda i: i["date"], reverse=True)
