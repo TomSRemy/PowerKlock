@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-10T08:41:03+00:00",
+ "updated": "2026-12-10T09:40:58+00:00",
  "outlets": [
+  {
+   "outlet": "Courrier picard",
+   "site": "courrier-picard.fr",
+   "n": 2,
+   "first_seen": "2026-12-10"
+  },
   {
    "outlet": "AOL.co.uk",
    "site": "aol.co.uk",
@@ -8,20 +14,20 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Courrier picard",
-   "site": "courrier-picard.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Invezz",
-   "site": "invezz.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "Kingofgeek",
    "site": "kingofgeek.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Le Tribunal du Net",
+   "site": "letribunaldunet.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "L’Éveil de la Haute-Loire",
+   "site": "leveil.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -40,6 +46,12 @@
   {
    "outlet": "Sud Radio",
    "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-10"
   },
