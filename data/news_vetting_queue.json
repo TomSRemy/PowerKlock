@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:40:56+00:00",
+ "updated": "2026-12-10T19:41:03+00:00",
  "outlets": [
   {
    "outlet": "24/7 Wall St.",
@@ -44,6 +44,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Belga Share",
+   "site": "belgashare.be",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Council Live",
    "site": "video.consilium.europa.eu",
    "n": 1,
@@ -62,8 +68,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Econostrum.info",
-   "site": "econostrum.info",
+   "outlet": "femina.fr",
+   "site": "femina.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
