@@ -1575,7 +1575,7 @@
     ] : [
       _fuelKpi('PPA price', f2(o.ppa), '€/MWh', `${tech} · ${T0}–${T1} · ${(o.ppa / o.ref * 100).toFixed(1)} % of forward`, ''),
       _fuelKpi('Reference forward', f2(o.ref), '€/MWh', 'average of the tenor Cal contracts'),
-      _fuelKpi('Shape discount used', pc(o.sdCh), '', `${o.pdMode === 'past' ? 'P' + S.pct + ' of the past' : 'projected, trend + P' + S.pct + ' offset'} (${o.useAsset ? 'asset' : 'national'})`),
+      _fuelKpi('Shape discount used', pc(o.sdCh), '', FRDOC() ? `${o.pdMode === 'past' ? 'P' + S.pct + ' du passé' : 'projetée, tendance + écart P' + S.pct} (${o.useAsset ? 'parc' : 'nationale'})` : `${o.pdMode === 'past' ? 'P' + S.pct + ' of the past' : 'projected, trend + P' + S.pct + ' offset'} (${o.useAsset ? 'asset' : 'national'})`),
       _fuelKpi('Break-even', o.be ? 'P' + o.be : '> P100', '', 'percentile where the P&L turns negative', o.be && o.be <= S.pct ? 'down' : 'up'),
       _fuelKpi('Production', f0(o.volume), 'MWh/yr', o.auto.volume && S.volume == null ? autoSrc(o.auto.volume[1]) : FRDOC() ? 'saisie' : 'entered'),
     ]).join('');
@@ -1590,7 +1590,7 @@
       step('5 · Risk premium', '−' + f2(wm.premium) + ' €/MWh', `${o.alpha} % of simulated deliveries earn less`),
       step('PPA price', f2(o.ppa) + ' €/MWh', `imbalance −${f2(o.imb)}, GO +${f2(o.goW)}, margin −${f2(o.margin)}`, 'final'),
     ].join('') : fm ? [
-      step('1 · Forward curve', f2(fm.refW) + ' €/MWh', `hourly FPC calibrated on ${fm.used.length} quotes (${esc(fm.used.slice(0, 4).join(', '))}${fm.used.length > 4 ? '…' : ''}) · <a href="#hs-pp-fpc" data-go="hs-pp-fpc">curve</a>`),
+      step('1 · Forward curve', f2(fm.refW) + ' €/MWh', `${FRDOC() ? 'FPC horaire calée sur ' + fm.used.length + ' cotations' : 'hourly FPC calibrated on ' + fm.used.length + ' quotes'} (${esc(fm.used.slice(0, 4).join(', '))}${fm.used.length > 4 ? '…' : ''}) · <a href="#hs-pp-fpc" data-go="hs-pp-fpc">curve</a>`),
       step('2 · Forward profile cost', pc(fm.fwd[0].fwdCost), `expected ${S.tech} production × FPC, ${T0} (no link with the weather)`),
       step('3 · Cannibalisation', pc(fm.fwd[0].cannib) + (fm.fwd.length > 1 ? ' → ' + pc(fm.fwd[fm.fwd.length - 1].cannib) : ''), `historical (1) − decorrelated (3) on ${fm.years.length} years, ${fm.flat ? 'flat' : 'projected with capacity'} · <a href="#hs-pp-fpc" data-go="hs-pp-fpc">by year</a>`),
       step('4 · Capture value', f2(fm.fair) + ' €/MWh', 'Cal × (1 + profile cost + cannibalisation), weighted'),
@@ -1721,7 +1721,7 @@
     ppaChart(cid, { type: 'scatter', data: { datasets: ds }, plugins: [labelPlugin(marks)],
       options: _fuelOpts({ interaction: { mode: 'nearest', intersect: true }, plugins: { pkHoverReadout: false,
         legend: { display: true, position: 'bottom', onClick: legendClick, labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8, filter: (it, data) => !data.datasets[it.datasetIndex].trend } },
-        tooltip: { enabled: true, filter: it => !it.dataset.trend, callbacks: { label: c => c.raw.gw ? ` France PPE3 ${c.raw.yr}: ${c.raw.gw} GW` : ` ${CNAME[c.raw.c]} ${c.raw.yr}: ${c.raw.x.toFixed(1)} ${mode === 'gw' ? 'GW' : '%'} · capture ${c.raw.y.toFixed(1)} %` } } },
+        tooltip: { enabled: true, filter: it => !it.dataset.trend, callbacks: { label: c => c.raw.gw ? ` France PPE3 ${c.raw.yr}: ${c.raw.gw} GW` : ` ${(window.PKI18n ? PKI18n.tr(CNAME[c.raw.c]) : CNAME[c.raw.c])} ${c.raw.yr}: ${c.raw.x.toFixed(1)} ${mode === 'gw' ? 'GW' : '%'} · capture ${c.raw.y.toFixed(1)} %` } } },
         layout: { padding: { right: 24, top: 10 } }, scales: { x: Object.assign(_fuelAxis(tech + ' installed, ' + axName), { type: 'linear', min: 0 }), y: _fuelAxis('capture rate, % of baseload') } }) }, 'ppa-capture-countries');
     const fit = ds.filter(d => d.trend && !d.hidden).map(d => `${d.cc} R² ${d.r2.toFixed(2)}`).join(', ');
     const e = document.getElementById(subId); if (e) e.textContent = `One point per year, 2022 left out · dashed: trend of each country${fit ? ' (' + fit + ')' : ''} · ${st.conv === 'pos' ? 'hours > 0 €' : 'all hours'} · click a country in the legend to hide or show it · Energy-Charts output for every country (France differs from the RTE-based charts by 2–3 points on solar)`;
@@ -1911,7 +1911,7 @@
     const L0 = o.tenor.map(String), Y = o.years;
     const order = Array.from(mc.U, (u, i) => [u, i]).sort((a, b) => a[0] - b[0]);
     const pick = q => order[Math.min(mc.N - 1, Math.floor(q * (mc.N - 1)))][1];
-    const hi3 = [[pick(0.05), 'Bad future', '#ED6965'], [pick(0.5), 'Middle future', '#FFFFFF'], [pick(0.95), 'Good future', '#14D3A9']];
+    const hi3 = [[pick(0.05), FRDOC() ? 'Avenir défavorable' : 'Bad future', '#ED6965'], [pick(0.5), FRDOC() ? 'Avenir médian' : 'Middle future', '#FFFFFF'], [pick(0.95), FRDOC() ? 'Avenir favorable' : 'Good future', '#14D3A9']];
     const bg = Array.from({ length: 12 }, (_, k) => Math.floor((k + 0.5) * mc.N / 12));
     const series = (get, central, unit, file, cid) => ppaChart(cid, { type: 'line', data: { labels: L0, datasets: [
       ...bg.map(i => ({ label: '_f' + i, data: Y.map((r, t) => +get(t, i, r).toFixed(1)), borderColor: 'rgba(184,201,217,.22)', borderWidth: 1, pointRadius: 0, fill: false })),
