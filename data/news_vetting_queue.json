@@ -1,9 +1,27 @@
 {
- "updated": "2026-12-10T12:41:01+00:00",
+ "updated": "2026-12-10T13:41:13+00:00",
  "outlets": [
+  {
+   "outlet": "Forbes Middle East",
+   "site": "forbesmiddleeast.com",
+   "n": 2,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "24/7 Wall St.",
+   "site": "247wallst.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
   {
    "outlet": "allnews.ch",
    "site": "allnews.ch",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "ANI News",
+   "site": "aninews.in",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -26,14 +44,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Business Wire",
-   "site": "businesswire.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Centre Presse Aveyron",
-   "site": "centrepresseaveyron.fr",
+   "outlet": "Coinpedia",
+   "site": "coinpedia.org",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -44,8 +56,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Forbes Middle East",
-   "site": "forbesmiddleeast.com",
+   "outlet": "Econostrum.info",
+   "site": "econostrum.info",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -62,8 +74,14 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Invezz",
-   "site": "invezz.com",
+   "outlet": "Indonesia Business Post",
+   "site": "indonesiabusinesspost.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Jean-Marc Morandini",
+   "site": "jeanmarcmorandini.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -82,12 +100,6 @@
   {
    "outlet": "Moomoo",
    "site": "moomoo.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Orange Actualités",
-   "site": "actu.orange.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
