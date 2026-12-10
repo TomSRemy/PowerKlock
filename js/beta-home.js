@@ -119,7 +119,14 @@
     const negY = negP && negP.zones && negP.zones[bz] && negP.zones[bz][Y] && negP.zones[bz][Y].mh ? negP.zones[bz][Y].mh.flat().reduce((s, v) => s + (+v || 0), 0) : null;
     const bm = bess && bess.months ? bess.months.slice(-1)[0] : null;
     const lf = load && load.countries && load.countries.FR, pkLoad = lf && lf.forecast ? Math.max(...lf.forecast.filter(x => x)) / 1000 : null;
-    const gm = fm && fm.generationMix, gmTot = gm ? Object.values(gm).reduce((s, v) => s + v, 0) : null;
+    // France generation: the day's average since midnight by source (ENTSO-E, data/genmix.json), whose total is the
+    // whole output. The market cockpit's mix (fr_market.json) is not summed: its « hydro » is run-of-river only, so its
+    // total read 67.4 GW on 7 Dec. 2026 where RTE measured 70.7 GW; it stays as the fallback, nuclear only.
+    const gm = fm && fm.generationMix, gx = await get('data/genmix.json'), gxF = gx && gx.countries && gx.countries.FR;
+    const gxDay = gx && gx.updated ? new Date(gx.updated).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }) : null;
+    const genLine = gxF && gxF.total > 0 && gxF.nuclear > 0
+      ? T('production ', 'generation ') + dm(gxDay) + T(' : ', ': ') + num(gxF.total / 1000) + ' GW, ' + T('dont nucléaire ', 'of which nuclear ') + num(gxF.nuclear / 1000) + ' · ENTSO-E'
+      : gm && gm.nuclear ? T('nucléaire ', 'nuclear ') + dm(fm.generationMixDate) + T(' : ', ': ') + num(gm.nuclear) + ' GW' : '';
 
     // ── news ──
     const top = ((nl && nl.top) || []).slice().sort((a, b) => ((b.tags || []).includes('fr') ? 1 : 0) - ((a.tags || []).includes('fr') ? 1 : 0)).slice(0, 3);
@@ -163,7 +170,7 @@
    bm && bm['2h'] ? num(bm['2h'].pf) : null, T('k€/MW/an', 'k€/MW/yr'), T('batterie 2 h, ', '2 h battery, ') + (bm ? monthName(bm.m) : '') + T(' en rythme annuel', ' at an annual rate') + frOnly,
    'bess-spreads', { zone: isFR ? 'FR' : bz, n: '30' }, T('Spreads batterie TB1 à TB4 · 30 derniers jours', 'Battery spreads TB1 to TB4 · last 30 days'))}</div>
  <div class="pkh-s4">${card('sys', 'system/overview', T('Système', 'Power system'), T('Production, consommation, échanges', 'Generation, demand, flows'),
-   pkLoad ? num(pkLoad) : null, 'GW', T('pointe de consommation prévue aujourd’hui · RTE', 'peak demand forecast today · RTE') + (gm ? '<br>' + T('production ', 'generation ') + dm(fm.generationMixDate) + T(' : ', ': ') + num(gmTot) + ' GW, ' + T('dont nucléaire ', 'of which nuclear ') + num(gm.nuclear) : '') + frOnly,
+   pkLoad ? num(pkLoad) : null, 'GW', T('pointe de consommation prévue aujourd’hui · RTE', 'peak demand forecast today · RTE') + (genLine ? '<br>' + genLine : '') + frOnly,
    'fr-sys-prod', { day: 'latest' }, T('Production par source et consommation, aujourd’hui · GW · RTE', 'Generation by source and demand, today · GW · RTE'), 'pkh-sys')}</div>
  <div class="pkh-s7">${card('ana', 'markets/drivers', T('Analyse', 'Analysis'), T('Ce qui fait le prix, bilan, comparateur', 'What drives the price, review, comparator'),
    null, '', T('Ce qui a fait bouger le spot et les échéances cette semaine, facteur par facteur', 'What moved the spot and the maturities this week, factor by factor'),
