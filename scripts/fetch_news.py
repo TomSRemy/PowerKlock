@@ -2291,6 +2291,15 @@ def main():
     # and the last 36 hours whatever their rank: the morning task reads the feed at 05:50 and pushes its brief a few
     # minutes later, and a run in between cut an article it had just chosen (8 Dec. 2026)
     fresh = (now - timedelta(hours=36)).isoformat(timespec="seconds")
+    # at least since the last e-mail sent (data/newsletter_sent.json › daily, 07:00 Paris): Monday's letter chooses among
+    # everything since Friday's, and Saturday's and Sunday's editions are the site's only (the owner, 10 Dec. 2026)
+    try:
+        sent = json.loads((OUT.parent / "newsletter_sent.json").read_text()).get("daily")
+        if sent:
+            since = datetime.fromisoformat(sent + "T07:00:00").replace(tzinfo=__import__("zoneinfo").ZoneInfo("Europe/Paris")).astimezone(timezone.utc).isoformat(timespec="seconds")
+            fresh = min(fresh, since)
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
     # and the previous run's articles of those 36 hours, and the chosen ones, even when their source no longer returns
     # them (the owner, 10 Dec. 2026: a press search's window moves, and articles seen at 05:50 had left the file at
     # 05:52, the 36-hour rule only keeping what this run fetched); an article already here, or told by a group of this
