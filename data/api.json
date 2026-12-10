@@ -1,6 +1,6 @@
 {
  "name": "PowerKlock data API",
- "updated": "2026-12-10T06:08:14Z",
+ "updated": "2026-12-10T12:04:48Z",
  "usage": "Plain HTTPS GET, JSON, no key. Cite the source of each dataset. Times are Paris delivery days unless stated.",
  "datasets": [
   {
@@ -105,7 +105,7 @@
    "content": "Per day: price sums and counts, solar and wind output and revenue, for all hours and for hours with a price > 0 — aggregate any window into capture prices and rates.",
    "refresh": "daily",
    "source": "PowerKlock, from RTE and ENTSO-E",
-   "sizeKB": 486
+   "sizeKB": 487
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/cre_m0.json",
@@ -121,7 +121,7 @@
    "content": "Weekly stored energy (MWh) since 2015 for FR, CH, ES, PT, AT, IT, NO, SE, FI.",
    "refresh": "weekly",
    "source": "ENTSO-E Transparency Platform",
-   "sizeKB": 126
+   "sizeKB": 127
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/capacity.json",
