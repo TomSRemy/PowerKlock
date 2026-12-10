@@ -354,8 +354,8 @@ async function _renHistory() {
   const zone = (document.getElementById('ren-country') || {}).value || 'FR';
   const rows = await _renRows(zone, REN.window);
   document.getElementById('ren-coverage').textContent = rows.length
-    ? `${rows.length} days with generation data for ${zone} (${_renFmtDay(rows[0].d)} → ${_renFmtDay(rows[rows.length - 1].d)})`
-    : `No generation history for ${zone} in this window`;
+    ? ((!window.PKI18n || PKI18n.lang !== 'en') ? `${rows.length} jours avec des données de production pour ${zone} (${_renFmtDay(rows[0].d)} → ${_renFmtDay(rows[rows.length - 1].d)})` : `${rows.length} days with generation data for ${zone} (${_renFmtDay(rows[0].d)} → ${_renFmtDay(rows[rows.length - 1].d)})`)
+    : ((!window.PKI18n || PKI18n.lang !== 'en') ? `Pas d’historique de production pour ${zone} sur cette période` : `No generation history for ${zone} in this window`);
   PKW.draw('ren-cr', 'ren-cr', { zone, rows });
   PKW.draw('ren-daily', 'ren-daily', { zone, rows });
   if (!rows.length) { document.getElementById('ren-summary-tbody').innerHTML = ''; return; }

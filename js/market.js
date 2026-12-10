@@ -28,7 +28,7 @@ async function _cbFrance(day) {
   const d = await PK_E2M.day(day);
   const B = PK_E2M.BORDERS;
   if (!d || !d.published) {
-    document.getElementById('cb-kpis').innerHTML = `<div class="fuel-note" style="grid-column:1/-1">No éCO2mix exchange data for ${_renFmtDay(day)} (the real-time dataset covers roughly the last 7 weeks).</div>`;
+    document.getElementById('cb-kpis').innerHTML = `<div class="fuel-note" style="grid-column:1/-1">${(!window.PKI18n || PKI18n.lang !== 'en') ? 'Pas de données d’échanges éCO2mix pour le ' + _renFmtDay(day) + ' (le jeu de données temps réel couvre à peu près les 7 dernières semaines).' : 'No éCO2mix exchange data for ' + _renFmtDay(day) + ' (the real-time dataset covers roughly the last 7 weeks).'}</div>`;
     ['cb-intraday', 'cb-days'].forEach(id => noDataMsg(id, 'No data for this day', ''));
     document.getElementById('cb-tbody').innerHTML = '';
     return;
@@ -171,7 +171,7 @@ _cbReg({
     if (p.country && p.country !== 'FR') return _cbEcIntraday(cid, p.country, p.day);
     const day = p.day || await _cbLatestDay();
     const d = await PK_E2M.day(day);
-    if (!d || !d.published) { noDataMsg(cid, 'No éCO2mix exchange data for ' + _renFmtDay(day), ''); return null; }
+    if (!d || !d.published) { noDataMsg(cid, ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Pas de données d’échanges éCO2mix pour le ' : 'No éCO2mix exchange data for ') + _renFmtDay(day), ''); return null; }
     const B = PK_E2M.BORDERS, n = 96, lbls = makeTimeLabels(n);
     const net = Array.from({ length: n }, (_, i) => { const v = B.map(b => d[b.key][i]); return v.every(x => x == null) ? null : v.reduce((a, x) => a + (x || 0), 0); });
     const ds = B.map(b => ({ label: b.label, data: d[b.key].map(v => v == null ? null : v / 1000), backgroundColor: rgba(b.color, .6), borderColor: b.color, borderWidth: 1, fill: true, pointRadius: 0, tension: 0, stack: 'x' }));
@@ -218,7 +218,7 @@ _cbReg({
   async draw(cid, p) {
     const day = p.day || await _cbLatestDay();
     const d = await PK_E2M.day(day);
-    if (!d || !d.published) { noDataMsg(cid, 'No éCO2mix exchange data for ' + _renFmtDay(day), ''); return null; }
+    if (!d || !d.published) { noDataMsg(cid, ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Pas de données d’échanges éCO2mix pour le ' : 'No éCO2mix exchange data for ') + _renFmtDay(day), ''); return null; }
     const B = PK_E2M.BORDERS;
     const avg = B.map(b => { const v = d[b.key].filter(x => x != null); return v.length ? v.reduce((a, x) => a + x, 0) / v.length / 1000 : null; });
     _fuelChart(cid, { type: 'bar', data: { labels: B.map(b => b.label), datasets: [
