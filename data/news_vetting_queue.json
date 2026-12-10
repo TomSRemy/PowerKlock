@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-10T16:52:30+00:00",
+ "updated": "2026-12-10T17:14:38+00:00",
  "outlets": [
-  {
-   "outlet": "Forbes Middle East",
-   "site": "forbesmiddleeast.com",
-   "n": 2,
-   "first_seen": "2026-12-10"
-  },
   {
    "outlet": "24/7 Wall St.",
    "site": "247wallst.com",
@@ -58,6 +52,12 @@
   {
    "outlet": "Econostrum.info",
    "site": "econostrum.info",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Forbes Middle East",
+   "site": "forbesmiddleeast.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -136,6 +136,12 @@
   {
    "outlet": "The Arab Weekly",
    "site": "thearabweekly.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Usbek & Rica",
+   "site": "usbeketrica.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
