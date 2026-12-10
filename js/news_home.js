@@ -46,6 +46,37 @@ const _nhClock = d => (Date.now() - d < 864e5) ? new Date(d).toLocaleTimeString(
 const _nhSnip = (s, title) => { s = (s || '').trim(); if (!s || /^the post |appeared first on/i.test(s) || s.length < 40) return ''; return s.toLowerCase().startsWith((title || '').toLowerCase().slice(0, 30)) ? '' : s; };
 const _nhA = (url, inner, cls) => `<a${cls ? ` class="${cls}"` : ''} href="${_newsEsc(/^https?:\/\//.test(url || '') ? url : '#')}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
 
+// the language of a title, from its small words and accents: 'fr', 'en' or '' (too short to tell) (decision D8)
+const _NH_FR = /\b(le|la|les|des|du|une|un|pour|sur|dans|avec|et|est|au|aux|par|ce|cette|qui|que|son|ses|pas|plus|face|vers|selon|après|entre|sans)\b|[éèêàùçœ«»]/gi;
+const _NH_EN = /\b(the|of|and|to|in|for|with|on|is|are|from|by|as|at|its|after|says|said|over|into|will|new|amid|could|than)\b/gi;
+const _NH_FRW = new RegExp(_NH_FR.source, 'i'), _NH_ENW = new RegExp(_NH_EN.source, 'i');   // one-word tests (no /g state)
+function _nhLang(t) {
+  const s = ' ' + String(t || '').toLowerCase() + ' ', f = (s.match(_NH_FR) || []).length, e = (s.match(_NH_EN) || []).length;
+  return f > e ? 'fr' : e > f ? 'en' : '';
+}
+// the distinctive words of a title, accents removed: names, codes and numbers say the same story in two languages
+// (« Hormuz », « EPR2 », « 99 MW »); small words of either language and the sector's common words do not count
+const _NH_COMMON = new Set('les des une pour sur avec dans the and for with from that this after says said energy energie electricite electricity power prix price market marche france french europe european new nouvelle nouveau gas gaz year annee'.split(' '));
+const _nhWords = t => new Set(String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().match(/[a-z0-9]+/g)?.filter(w => (w.length > 3 || /\d/.test(w)) && !_NH_COMMON.has(w) && !_NH_FRW.test(' ' + w + ' ') && !_NH_ENW.test(' ' + w + ' ')) || []);
+// a French title for the same story as an English lead, never from a noai outlet: first among the outlets grouped with
+// it (scripts/fetch_news.py puts the same story's outlets under other_sources), else a French article of the two days
+// around it sharing distinctive words with it (two with a figure, else three with a name)
+function _nhFrenchTwin(lead, it, items) {
+  const ok = o => o && o.title && o.link && !o.noai && _nhLang(o.title) === 'fr';
+  const grouped = ((it && it.other_sources) || []).find(ok);
+  if (grouped) return grouped;
+  const w0 = _nhWords(lead.title), t0 = it && it.date ? Date.parse(it.date) : Date.now();
+  let best = null, bestN = 1;
+  items.forEach(x => {
+    if (!ok(x) || x.link === lead.link || Math.abs(Date.parse(x.date) - t0) > 2 * 864e5) return;
+    const shared = [...w0].filter(w => _nhWords(x.title).has(w));
+    // a figure (« 250 MW », « 21 Dec. », not a year) and a word, else three words, one of them a name
+    const fig = shared.some(w => /^\d{2,}$/.test(w) && !/^(19|20)\d\d$/.test(w)), words = shared.filter(w => !/^\d+$/.test(w)), name = shared.some(w => /[A-Z]/.test((lead.title.match(new RegExp('\\b' + w.slice(0, 4), 'i')) || [''])[0]));
+    if (shared.length > bestN && (fig ? words.length >= 1 : words.length >= 3 && name)) { best = x; bestN = shared.length; }
+  });
+  return best;
+}
+
 // the reader's edition of today's newsletter: the stories of their subjects (js/news.js › _nlMine)
 function _nhProfile(E) { return E && E.profiles && Object.keys(E.profiles).length ? _nlMine(E) : null; }
 
@@ -68,6 +99,19 @@ async function renderNewsHome() {
   const readable = s => { const it = byLink(s.link); return !_NEWS_PAID.test(((s.sources || [])[0] || '') + ' ' + (it ? it.source : '')) || (s.free || (it && it.free) || []).length; };
   let lead = pin ? { title: pin.title, link: pin.link, what: (_newsPinNotes || {})[pin.link] || '', tags: pin.topics || pin.tags, sources: [pin.source] } : (st.find(s => textOf(s) && !s.ctx && readable(s)) || st.find(s => textOf(s) && readable(s)) || st.find(s => textOf(s)) || st[0]);
   if (!lead && items[0]) lead = { title: items[0].title, link: items[0].link, tags: items[0].topics || items[0].tags, sources: [items[0].source] };
+  // (owner, decision D8, 10 Dec. 2026) the French site leads in French: a title in English gives way to a French outlet
+  // covering the same story (one grouped with it, else a French title of the last two days naming the same things),
+  // never a noai outlet; failing that the original title stays, marked « EN » (« FR » on the English site)
+  let leadLang = '';
+  if (lead) {
+    const tl = _nhLang(lead.title);
+    if (!en && tl === 'en' && !(pin && pin.link === lead.link)) {   // an editor's pick stays as chosen, marked
+      const fr = _nhFrenchTwin(lead, byLink(lead.link), items);
+      if (fr) lead = Object.assign({}, lead, { title: fr.title, link: fr.link, sources: [fr.source] });
+      else leadLang = 'en';
+    } else if (!en && tl === 'en') leadLang = 'en';
+    else if (en && tl === 'fr') leadLang = 'fr';
+  }
   const leadItem = lead && byLink(lead.link);
   if (lead) seen.add(lead.link);
   let leadWhat = lead ? textOf(lead) : '';
@@ -78,7 +122,7 @@ async function renderNewsHome() {
   }
   const th = tags => { const t = _NL_TH.find(x => (tags || []).includes(x[0])); return t ? _newsT(t[1], t[2]) : ''; };
   const leadH = lead ? `<section class="nh-lead"><span class="nh-k nh-k-lead">${pin && pin.link === lead.link ? _newsT('À la une · choisi par la rédaction', 'Top story · editor’s pick') : _newsT('À la une', 'Top story')}${th(lead.tags) ? ' · ' + _newsEsc(th(lead.tags)) : ''}</span>
-    <h2>${_nhA(lead.link, _newsEsc(lead.title))}</h2>${lead.what || lead.for_you
+    <h2>${_nhA(lead.link, _newsEsc(lead.title))}${leadLang ? ` <span class="nh-lang" translate="no" title="${_newsT(leadLang === 'en' ? 'Titre en anglais, tel que publié' : 'Titre en français, tel que publié', leadLang === 'en' ? 'Title in English, as published' : 'Title in French, as published')}">${leadLang.toUpperCase()}</span>` : ''}</h2>${lead.what || lead.for_you
       ? `<p class="nh-ret"><b>${_newsT('À retenir.', 'Takeaway.')}</b> ${_newsEsc(_newsKeep(lead, en))}</p>`
       : leadWhat ? `<p class="nh-chapo">${_newsEsc(leadWhat)}</p>` : ''}
     <span class="nh-src">${_newsEsc((lead.sources || []).slice(0, 2).join(' · '))}${leadItem ? ' · ' + _nhAgo(leadItem.date) : ''} · ${_nhA(lead.link, _newsT('Lire l’article', 'Read the article'), 'nh-read')}${_newsPinBtn({ link: lead.link })}${_newsPinNoteBtn({ link: lead.link })}</span>
