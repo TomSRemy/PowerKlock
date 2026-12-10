@@ -3,7 +3,8 @@
 A scheduled Claude task (claude.ai, the owner's account) writes `data/newsletter_brief.json` every day at 05:47 Paris,
 before the newsletter (07:00). The owner asked for it on 25 Nov. 2026: the free models of the site write vague French and
 wrong causes. It is « Le point du matin » of the newsletter: `daily` for 7 O'Klock, `weekly` for PowerBrunch on Monday
-(scripts/news_letter.py › claude_brief). The Expert view (data/market_digest.json) is not touched: the owner likes it as it is.
+(scripts/news_letter.py › claude_brief). Since 10 Dec. 2026 the brief is also the site's reference reading of the day:
+the Expert view's « Pourquoi ça bouge » (data/market_digest.json, 07:30 and 17:30) is written from it (« Site conventions » below).
 
 ## The order of the morning, never changed (the owner, 7 Dec. 2026: « règle ce qui n'a pas fonctionné »)
 7 Dec. 2026 the web searches ran after the brief was published, and an article chosen at 05:50 had left the feed at
@@ -123,13 +124,28 @@ view shows the same morning. Before writing, read what it shows:
 - its computed sentences, the same as the site's (spot, Cal against gas alone, weather, nuclear, gas, carbon):
   `python3 -I -c "import sys; sys.path.insert(0, 'scripts'); import news_letter as n; print(n.expert_brief('<today>'))"`
   from the repository's root (with a clone; with the GitHub tools only, compute them from the same files);
-- its market context and week-ahead calls in `data/market_digest.json` (`context`, `outlook`: tone up / down / flat).
+- its market context and week-ahead calls in `data/market_digest.json` (`context`, `outlook`: tone up / down / flat),
+  written the evening before: a cause the data no longer support (a cold spell the forecasts erased) is not kept, since
+  the 07:30 run rewrites the context from your brief.
 Then check each sentence of the brief against them: same direction for each market (a market shown rising is not
 « en baisse »), same cause where the Expert view gives one (if it says « nucléaire et demande détendus » on the Cal,
 do not write that demand drives the Cal up). When the figures disagree with an Expert sentence, leave that point out
 rather than contradict it, and say why in your final message so the owner can fix the site. Say the horizon of a move
 (« sur la veille », « depuis trois jours », « sur la semaine »): the Expert view's « stable sur la semaine » compares two
 7-day averages, and a three-day rise inside it is not a contradiction once the horizon is written.
+
+## Site conventions (the owner, 10 Dec. 2026: one reading of the day, the same reasoning everywhere)
+The brief's `daily` is the reference reading of the day. scripts/market_digest.py (07:30 and 17:30 Paris) receives its
+text and the cause of each topic and may not contradict them; the 17:30 run departs from them only for what changed
+since the morning (the next day's day-ahead, nuclear, wind, the gas close), and says so: « Depuis ce matin, … ». The TV
+screen shows your topics first. Write so that each topic's cause is plain, with these conventions
+(scripts/market_conv.py and js/pk-market-conv.js hold them):
+- gas plant cost = TTF / 0.5 + 0.37 × EUA, in €/MWh; no other formula;
+- effect sign of each cause: more nuclear, wind, solar, hydro or imports → prices down; cold, higher load, dearer gas or
+  CO₂ → up; a topic mixing a down cause and an up cause says « malgré » before the minor one and takes the net sign;
+- nuclear: the signal is the available fleet against the operator's forecast (below the forecast supports prices);
+- « stable », « hausse », « baisse » say what they are measured against (« sur la journée », « sur la semaine »);
+- units in full: €/MWh, €/t, GW, $/b, never a bare « € » for a price.
 
 ## What to write
 `{"asof": "<today, Paris>", "written": "<ISO time>", "daily": [...], "weekly": [...], "history": [...], "articles": [...], "articles_week": [...], "links": [...], "links_week": [...], "parliament": [...]}` (`parliament` optional: see « Au Parlement » below), each item

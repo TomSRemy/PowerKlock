@@ -90,10 +90,10 @@
     const gc = [], ttf = P('ttf'), tl = last(ttf), eua = P('eua'), el = last(eua), ag = P('agsi'), al = last(ag);
     if (tl) { const b = back(ttf, 7), c = b ? (tl[1] / b - 1) * 100 : null;
       gc.push(card(T('Gaz TTF', 'TTF gas'), N(tl[1], 1), '€/MWh', c == null ? '' : S(c, 1) + ' % ' + T('sur 7 jours', 'over 7 days'), tone(c, 0.5),
-        T(`Quand le vent et le soleil manquent, les centrales au gaz fixent le prix de l’électricité : à ce niveau, une centrale coûte environ ${B(N(tl[1] / 0.55, 0) + ' €')} par MWh produit, avant le CO₂.`, `When wind and sun are short, gas plants set the power price: at this level a plant costs about ${B(N(tl[1] / 0.55, 0) + ' €')} per MWh produced, before CO₂.`), since(ttf, 60), null, AX60)); }
+        T(`Quand le vent et le soleil manquent, les centrales au gaz fixent le prix de l’électricité : à ce niveau, une centrale coûte environ ${B(N(tl[1] / 0.5, 0) + ' €/MWh')} produit, avant le CO₂ (rendement 50 %).`, `When wind and sun are short, gas plants set the power price: at this level a plant costs about ${B(N(tl[1] / 0.5, 0) + ' €/MWh')} produced, before CO₂ (50 % efficiency).`), since(ttf, 60), null, AX60)); }
     if (el) { const b = back(eua, 7), c = b ? (el[1] / b - 1) * 100 : null;
       gc.push(card(T('CO₂ · EUA', 'CO₂ · EUA'), N(el[1], 1), '€/t', c == null ? '' : S(c, 1) + ' % ' + T('sur 7 jours', 'over 7 days'), tone(c, 0.5),
-        T(`Le droit d’émettre une tonne de CO₂. Il ajoute environ ${B(N(0.37 * el[1], 0) + ' €')} au coût d’un MWh produit au gaz.`, `The right to emit one tonne of CO₂. It adds about ${B(N(0.37 * el[1], 0) + ' €')} to the cost of a MWh made from gas.`), since(eua, 60), null, AX60)); }
+        T(`Le droit d’émettre une tonne de CO₂. Il ajoute environ ${B(N(0.37 * el[1], 0) + ' €/MWh')} au coût d’une centrale au gaz (0,37 t par MWh).`, `The right to emit one tonne of CO₂. It adds about ${B(N(0.37 * el[1], 0) + ' €/MWh')} to a gas plant’s cost (0.37 t per MWh).`), since(eua, 60), null, AX60)); }
     if (al) { const ly = back(ag, 365), d = ly != null ? al[1] - ly : null;
       gc.push(card(T('Stocks de gaz UE', 'EU gas storage'), N(al[1], 1), '%', d == null ? '' : S(d, 1) + ' pts ' + T('sur un an', 'on a year'), tone(d, 0.5, true),
         d != null && d < 0 ? T('Moins de gaz en stock qu’il y a un an : moins de marge avant l’hiver.', 'Less gas in storage than a year ago: less margin before winter.') : T('Les stocks font la marge de l’Europe pour l’hiver.', 'Storage is Europe’s margin for the winter.'), since(ag, 60), null, AX60)); }
@@ -138,7 +138,7 @@
         return { kind: 'text', label: T('Pourquoi ça bouge · ', 'Why it moves · ') + top,
           q: tn === 'up' ? T('Ce qui pousse les prix à la hausse', 'What is pushing prices up') : tn === 'down' ? T('Ce qui fait baisser les prix', 'What is pulling prices down') : T('Ce qui fait bouger les prix', 'What is moving prices'),
           figs: pick(c.text + ' ' + (c.text_en || '')), tone: tn, sent: esc(isEn ? (c.text_en || c.text) : c.text),
-          src: T('Source : notes de marché PowerKlock', 'Source: PowerKlock market notes') + (k.dgAsof ? ' · ' + day(k.dgAsof) : '') }; }) };
+          src: T('Rédigé automatiquement à partir des données et de la veille PowerKlock', 'Written automatically from PowerKlock’s data and news watch') + (k.dgAsof ? ' · ' + day(k.dgAsof) : '') }; }) };
       const ip = out.findIndex(x => x.id === 'price'); out.splice(ip + 1, 0, why);
     }
     // Europe: today's average price, zone by zone, France highlighted (the Europe reel)

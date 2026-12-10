@@ -957,7 +957,9 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     if (n > 2) { o.push(`<text x="8" y="${H - 10}" fill="#7A93AB" font-size="19">${esc(DSHORT(days[0]))}</text><text x="${W - 8}" y="${H - 10}" fill="#7A93AB" font-size="19" text-anchor="end">${esc(DSHORT(days[n - 1]))}</text>`); }
     svg.innerHTML = o.join(''); }
 
-  function brunchPage(D) { const X = D.wx, F = D.wf && D.wf.spot, rows = []; if (!X) return;
+  // PowerBrunch (its title and keys) is Monday's letter: shown on Mondays and Tuesdays (Paris) only, skipped otherwise
+  const brunchDay = () => [1, 2].includes(new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' })).getDay());
+  function brunchPage(D) { const X = D.wx, F = D.wf && D.wf.spot, rows = []; if (!X || !brunchDay()) return;
     const ti = X.days.indexOf(D.today), from = Math.max(ti - 14, 0), to = Math.min(ti + 15, X.days.length), days = X.days.slice(from, to), sl = a2 => a2.slice(from, to);
     const past7 = (S2, k) => { const v = []; for (let i = Math.max(ti - 7, 0); i < ti; i++) if (S2.actual[i] != null && S2.normal[i] != null) v.push(k(S2.actual[i], S2.normal[i])); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
     const next = (S2, k, n) => { const v = []; for (let i = ti + 1; i <= Math.min(ti + n, X.days.length - 1); i++) if (S2.mean[i] != null && S2.normal[i] != null) v.push(k(S2.mean[i], S2.normal[i])); return v.length ? v.reduce((a2, b2) => a2 + b2, 0) / v.length : null; };
@@ -979,11 +981,11 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     // nuclear vs last year
     { const N = D.nuc28 || [], l7 = N.slice(-7), d = l7.reduce((a2, r) => a2 + r[1] - r[2], 0) / (l7.length || 1), k = (D.brief.keys || []).find(x => /nucl/i.test(x.bold));
       rows.push({ id: 'nuc', nm: 'Nucléaire', vs: `${sg(d, 1)} GW`, vsS: 'vs même période l’an dernier', ef: efH(eff('nuc'), since),
-        av: k ? `<b class="d">${esc(k.bold)}</b><span>${esc(k.text)}</span>` : '<b>–</b>', days: N.map(r => r[0]), a: N.map(r => r[1]), n: N.map(r => r[2]), fc: N.map(() => null), lo: [], hi: [], bad: (v, n2) => v < n2 }); }
+        av: k ? `<b class="${(() => { const g = last((D.nucgap || []).filter(r => r[1] != null && r[2] != null)); return !g || Math.abs(g[2] - g[1]) <= 1 ? '' : g[2] > g[1] ? 'u' : 'd'; })()}">${esc(k.bold)}</b><span>${esc(k.text)}</span>` : '<b>–</b>', days: N.map(r => r[0]), a: N.map(r => r[1]), n: N.map(r => r[2]), fc: N.map(() => null), lo: [], hi: [], bad: (v, n2) => v < n2 }); }
     // gas vs its 3-month average
     { const G = D.ttf.slice(-28), avg = D.ttf.slice(-91).reduce((a2, p2) => a2 + p2[1], 0) / Math.min(D.ttf.length, 91), l = last(D.ttf)[1], O = (D.digest.outlook || {}).gas;
       rows.push({ id: 'gas', nm: 'Gaz (TTF)', vs: `${sg(pc(l, avg), 0)} %`, vsS: `vs moyenne 3 mois (${nf(avg, 0)} €)`, ef: efH(eff('ttf'), since),
-        av: O ? `<b class="${O.tone === 'up' ? 'u' : O.tone === 'down' ? 'd' : ''}">${O.tone === 'up' ? 'En hausse' : O.tone === 'down' ? 'En baisse' : 'Stable'}</b><span>${esc(O.text)}</span>` : '',
+        av: O ? `<b class="${O.tone === 'up' ? 'u' : O.tone === 'down' ? 'd' : ''}">${O.tone === 'up' ? 'En hausse' : O.tone === 'down' ? 'En baisse' : 'Stable'} sur la semaine</b><span>${esc(O.text)}</span>` : '',
         days: G.map(p2 => p2[0]), a: G.map(p2 => p2[1]), n: G.map(() => avg), fc: G.map(() => null), lo: [], hi: [], bad: (v, n2) => v > n2 }); }
     $('fx').innerHTML = rows.map(r => `<div class="fr"><div><div class="nm">${r.nm}</div><div class="vs">${r.vs}<small>${r.vsS}</small></div></div><div class="ch"><svg id="fx-${r.id}" role="img" aria-label="${r.nm} face à la normale"></svg></div>${r.ef}<div class="av">${r.av}</div></div>`).join('');
     rows.forEach(r => fxChart($('fx-' + r.id), r.days, r.a, r.n, r.fc, r.lo, r.hi, D.today, r.bad));
@@ -1136,7 +1138,10 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     const X = D.wx, i0 = X ? X.days.indexOf(D.today) : -1; if (i0 >= 0) { const dt = X.temp.mean[i0] - X.temp.normal[i0], wr = (X.wind.mean[i0] / X.wind.normal[i0] - 1) * 100;
       if (!isNaN(dt)) add('temp', dt < 0 ? 'Froid pour la saison' : 'Doux pour la saison', dt < 0, st(dt, [1, 2.5, 4]));
       if (!isNaN(wr)) add('wind', wr < 0 ? 'Peu de vent' : 'Beaucoup de vent', wr < 0, st(wr, [15, 35, 60])); }
-    const N7 = (D.nuc28 || []).slice(-7).filter(r => r[1] && r[2]); if (N7.length) { const v = N7.reduce((z, r) => z + r[1] - r[2], 0) / N7.length; add('nuc', v < 0 ? 'Moins de nucléaire que l’an dernier' : 'Plus de nucléaire que l’an dernier', v < 0, st(v, [1.5, 3.5, 6])); }
+    // nuclear: available against the operator's forecast, the site's convention (below the forecast supports prices); last year only without it
+    const NG = last((D.nucgap || []).filter(r => r[1] != null && r[2] != null)), N7 = (D.nuc28 || []).slice(-7).filter(r => r[1] && r[2]);
+    if (NG) { const v = NG[2] - NG[1]; add('nuc', v > 0 ? 'Nucléaire sous la prévision' : 'Nucléaire au-dessus de la prévision', v > 0, st(v, [1, 2.5, 4])); }
+    else if (N7.length) { const v = N7.reduce((z, r) => z + r[1] - r[2], 0) / N7.length; add('nuc', v < 0 ? 'Moins de nucléaire que l’an dernier' : 'Plus de nucléaire que l’an dernier', v < 0, st(v, [1.5, 3.5, 6])); }
     const S7 = (D.sol28 || []).slice(-7).filter(r => r[1] != null && r[2]); if (S7.length) { const a2 = S7.reduce((z, r) => z + r[1], 0), b2 = S7.reduce((z, r) => z + r[2], 0), v = (a2 / b2 - 1) * 100; add('sol', v < 0 ? 'Moins de solaire que l’an dernier' : 'Plus de solaire que l’an dernier', v < 0, st(v, [15, 30, 50])); }
     const m1 = (p2, k, nm) => { if (!p2 || p2.length < 25) return; const v = (last(p2)[1] / back(p2, 30) - 1) * 100; if (isNaN(v)) return; add(k, `${nm} ${v > 0 ? 'en hausse' : 'en baisse'} sur un mois`, v > 0, st(v, [5, 10, 20])); };
     m1(D.ttf, 'ttf', 'Gaz'); m1(D.eua, 'co2', 'CO₂');
@@ -1144,14 +1149,14 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     // always the same seven factors in the same places, so the screen reads the same way every day
     const ORD = ['load', 'temp', 'wind', 'sol', 'nuc', 'ttf', 'co2', 'geo'], NM = { load: 'Consommation', temp: 'Température', wind: 'Vent', sol: 'Solaire', nuc: 'Nucléaire', ttf: 'Gaz', co2: 'CO₂', geo: 'Géopolitique' };
     const SUB = { load: ['au-dessus de la normale', 'sous la normale', 'normale'], temp: ['froid pour la saison', 'doux pour la saison', 'de saison'], wind: ['peu de vent', 'beaucoup de vent', 'normal'], sol: ['moins que l’an dernier', 'plus que l’an dernier', 'comme l’an dernier'],
-      nuc: ['moins que l’an dernier', 'plus que l’an dernier', 'comme l’an dernier'], ttf: ['en hausse sur un mois', 'en baisse sur un mois', 'stable sur un mois'], co2: ['en hausse sur un mois', 'en baisse sur un mois', 'stable sur un mois'], geo: ['tensions', 'détente', 'calme'] };
+      nuc: NG ? ['sous la prévision de l’exploitant', 'au-dessus de la prévision', 'conforme à la prévision'] : ['moins que l’an dernier', 'plus que l’an dernier', 'comme l’an dernier'], ttf: ['en hausse sur un mois', 'en baisse sur un mois', 'stable sur un mois'], co2: ['en hausse sur un mois', 'en baisse sur un mois', 'stable sur un mois'], geo: ['tensions', 'détente', 'calme'] };
     if (!F.some(f => f.k === 'geo')) F.push({ k: 'geo', up: false, n: 0 });
     const FF = ORD.map(k => { const g = F.filter(f => f.k === k); if (!g.length) return null; const up2 = g.filter(f => f.up && f.n).length, dn2 = g.filter(f => !f.up && f.n).length, f0 = g.sort((a2, b2) => b2.n - a2.n)[0];
       return { k, n: f0.n, up: f0.up, sub: k === 'geo' && f0.n ? `${f0.up ? 'tensions' : 'détente'} : ${g.filter(x => x.n).map(x => x.nm.split(' : ')[1]).join(', ')}` : SUB[k][f0.n ? (f0.up ? 0 : 1) : 2], up2, dn2 }; }).filter(Boolean);
     const su = FF.filter(f => f.n && f.up).reduce((z, f) => z + f.n, 0), sd = FF.filter(f => f.n && !f.up).reduce((z, f) => z + f.n, 0), sc2 = (su - sd) / Math.max(su + sd, 3);
     const vd = su > sd + 1 ? ['Hausse', 'u'] : sd > su + 1 ? ['Baisse', 'd'] : ['Stable', ''];
     $('drv').closest('section').classList.add('l3');
-    $('c-w-t').textContent = 'Ce qui pousse le prix aujourd’hui'; $('c-w-s').textContent = 'Météo et consommation face à la normale · solaire et nucléaire face à l’an dernier · gaz et CO₂ face au mois dernier · actualité';
+    $('c-w-t').textContent = 'Ce qui pousse le prix aujourd’hui'; $('c-w-s').textContent = `Météo et consommation face à la normale · solaire face à l’an dernier · nucléaire face à ${NG ? 'la prévision de l’exploitant' : 'l’an dernier'} · gaz et CO₂ face au mois dernier · actualité`;
     { const lg = $('drv').parentElement.querySelector('.lg'); if (lg) lg.style.display = 'none'; }
     // a dial: needle towards the side that weighs more
     const R = 190, cx = 260, cy = 220, ang = Math.PI * (1 - (sc2 + 1) / 2), nx = cx + Math.cos(ang) * (R - 34), ny = cy - Math.sin(ang) * (R - 34), arc = (a0, a1, c) => { const p0 = [cx + Math.cos(a0) * R, cy - Math.sin(a0) * R], p1 = [cx + Math.cos(a1) * R, cy - Math.sin(a1) * R]; return `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${R} ${R} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" fill="none" stroke="${c}" stroke-width="34"/>`; };
@@ -1257,7 +1262,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     const N = D.nucfc || []; if (N.length > 2) { const a2 = N[0][1], b2 = N[2][1], d = b2 - a2;
       F.push({ s: d < -2 ? -1 : d > 2 ? 1 : 0, n: 'Nucléaire', t: `${nf(a2, 0)} GW à l’arrêt aujourd’hui, ${nf(b2, 0)} GW dans 2 semaines (${N[2][2]} réacteurs)` }); }
     const g = ((D.digest || {}).outlook || {}).gas, tt = (() => { const l = last(D.ttf), b0 = back(D.ttf, 7); return l && b0 ? pc(l[1], b0) : null; })();
-    if (g) F.push({ s: g.tone === 'up' ? 1 : g.tone === 'down' ? -1 : 0, n: 'Gaz', t: `TTF ${nf(last(D.ttf)[1], 0)} €/MWh, ${sg(tt, 0)} % sur 7 jours · ${g.tone === 'up' ? 'attendu en hausse' : g.tone === 'down' ? 'attendu en baisse' : 'attendu stable'}` });
+    if (g) F.push({ s: g.tone === 'up' ? 1 : g.tone === 'down' ? -1 : 0, n: 'Gaz', t: `TTF ${nf(last(D.ttf)[1], 0)} €/MWh, ${sg(tt, 0)} % sur 7 jours · ${g.tone === 'up' ? 'attendu en hausse' : g.tone === 'down' ? 'attendu en baisse' : 'attendu stable'} sur la semaine` });
     const cx = (D.ctx || []).filter(c => c.tone === 'up' || c.tone === 'down'); if (cx.length) { const sc = cx.reduce((a2, c) => a2 + (c.tone === 'up' ? 1 : -1), 0);
       F.push({ s: Math.sign(sc), n: 'Géopolitique', t: cx.map(c => `${c.t} ${c.tone === 'up' ? '▲' : '▼'}`).join(' · ') + ' · ' + cx[0].x.split(/[,.]/)[0].toLowerCase() }); }
     const sum = F.reduce((a2, f) => a2 + f.s, 0), mxs = Math.max(3, F.length), k = Math.max(-1, Math.min(1, sum / mxs));

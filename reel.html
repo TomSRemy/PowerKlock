@@ -386,7 +386,8 @@ svg{width:100%;height:auto;overflow:visible}
   function briefScene(dg) {
     const items = (dg.context || []).slice(0, 3), GAP = 1900, FIRST = 600;
     return { id: 'brief', ms: FIRST + items.length * GAP + 900, html: `<div class="kick">${T('Le point marché', 'Market brief')}</div>
-      <div class="brief">${items.map(c => `<div class="${c.tone === 'up' ? 'up' : c.tone === 'down' ? 'down' : ''}"><b>${EN ? c.topic_en : c.topic} ${c.tone === 'up' ? '▲' : c.tone === 'down' ? '▼' : ''}</b>${words(first(EN ? c.text_en : c.text), 150, 55, 'wb')}</div>`).join('')}</div>`,
+      <div class="brief">${items.map(c => `<div class="${c.tone === 'up' ? 'up' : c.tone === 'down' ? 'down' : ''}"><b>${EN ? c.topic_en : c.topic} ${c.tone === 'up' ? '▲' : c.tone === 'down' ? '▼' : ''}</b>${words(first(EN ? c.text_en : c.text), 150, 55, 'wb')}</div>`).join('')}</div>
+      <div class="sub src2">${T('Rédigé automatiquement à partir des données et de la veille <span translate="no">PowerKlock</span>', 'Written automatically from <span translate="no">PowerKlock</span>’s data and news watch')}</div>`,
       play(root) {
         const it = [...root.querySelectorAll('.brief > div')];
         it.forEach(e => e.classList.remove('in', 'dim'));
@@ -495,12 +496,12 @@ svg{width:100%;height:auto;overflow:visible}
   // ── clean spark spread: today's baseload minus the gas and CO₂ cost of a 49 % gas plant (formula of the site's spark page) ──
   function sparkScene(zones, ttf, eua) {
     const Z = [['FR', 'FR'], ['DE_LU', 'DE'], ['BE', 'BE'], ['NL', 'NL'], ['IT_NORD', 'IT-N'], ['ES', 'ES'], ['PL', 'PL']];
-    const gas = ttf / 0.4913, co2 = eua * 0.202 / 0.4913, css = v => v - gas - co2;   // a 49 % CCGT: 2.04 MWh of gas and 0.41 t of CO₂ per MWh
+    const gas = ttf / 0.4913, co2 = eua * 0.202 / 0.4913, css = v => v - gas - co2;   // a 49 % CCGT: 2.04 MWh of gas and 0.41 t of CO₂ per MWh (the clean spark spread of Markets)
     const F = zones.FR && zones.FR.avg; if (F == null) return null;
     const m = css(F), top = Math.max(F, gas + co2, 1);
     // France, step by step: what the plant sells at, what its gas and its CO₂ cost, what is left
-    const rows = [[T('Prix spot moyen', 'Average spot'), F, '', '#E6EDF3'], [T('− Gaz', '− Gas'), gas, `TTF ${fmt(ttf, 1)} € ÷ 49 %`, '#F97316'],
-      [T('− CO₂', '− CO₂'), co2, `EUA ${fmt(eua, 1)} € × 0,41 t`, '#8D99AE'], [T('= Marge', '= Margin'), m, '', m >= 0 ? '#4ADE80' : '#ED6965']];
+    const rows = [[T('Prix spot moyen', 'Average spot'), F, '', '#E6EDF3'], [T('− Gaz', '− Gas'), gas, `TTF ${fmt(ttf, 1)} €/MWh ÷ 49 %`, '#F97316'],
+      [T('− CO₂', '− CO₂'), co2, `EUA ${fmt(eua, 1)} €/t × 0,41 t`, '#8D99AE'], [T('= Marge', '= Margin'), m, '', m >= 0 ? '#4ADE80' : '#ED6965']];
     const others = Z.slice(1).filter(([k]) => zones[k] && zones[k].avg != null).map(([k, c]) => ({ c, v: css(zones[k].avg) })).sort((a, b) => b.v - a.v);
     return { id: 'spark', hot: m < 0, ms: 600 + 4 * 700 + 1800, sayAt: 600 + 4 * 700 + 200,
       say: m >= 0 ? T(`CCGT dans la monnaie : marge de ${fmt(m, 0)} €/MWh.`, `CCGT in the money: a ${fmt(m, 0)} €/MWh margin.`)

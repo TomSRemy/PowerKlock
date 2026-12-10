@@ -6,6 +6,9 @@ import csv, json, os, sys
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import market_conv as MC  # noqa: E402   the site's conventions for written readings
+
 repo = sys.argv[1] if len(sys.argv) > 1 else '.'
 out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(repo, 'data', 'tv.json')
 D = os.path.join(repo, 'data')
@@ -220,6 +223,9 @@ for m in sorted(FM)[:6]:
     bench = [mlong.get('%d-%s' % (y, m[5:])) for y in (2023, 2024, 2025)]
     bench = [b for b in bench if b is not None]
     fwdm.append({'m': m, 'v': FM[m]['value'], 'bench': round(sum(bench) / len(bench), 1) if bench else None, 'from': FM[m]['from']})
+# nuclear available against the operator's forecast, GW (the convention's nuclear signal: below the forecast supports prices)
+NA, NF = cs.get('fr_nuc_avail', {}).get('points') or [], dict((cs.get('fr_nuc_avail_fc', {}).get('points') or []))
+nucgap = [[d, round(v / 1000, 1), round(NF[d] / 1000, 1)] for d, v in NA if d in NF][-14:]
 nuc28 = [[d, round((GALL[d]['nuclear'] or 0) / 1000, 2), round(((GALL.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('nuclear') or 0) / 1000, 2)] for d in [x for x in sorted(GALL) if x < today][-21:]]
 # solar output, this year against the same date last year (TV, Pourquoi ce prix)
 sol28 = [[d, round((GALL[d]['solar'] or 0) / 1000, 2), round(((GALL.get(str(int(d[:4]) - 1) + d[4:]) or {}).get('solar') or 0) / 1000, 2)] for d in [x for x in sorted(GALL) if x < today][-21:]]
@@ -249,10 +255,12 @@ for k in range(90, 0, -1):
     norm = [roll7(str(y) + d[4:]) for y in range(2016, 2026) if d[5:] != '02-29']
     norm = [x for x in norm if x]
     loadn.append([d, round(LH[d], 2) if d in LH else None, round(roll7(d), 2) if roll7(d) else None, round(sum(norm) / len(norm), 2) if norm else None])
-ctx = [{'t': c['topic'], 'x': c['text'], 'tone': c.get('tone')} for c in (dg.get('context') or []) if c.get('topic') != 'France']
-for it in (NB.get('daily') or []):
-    if it.get('topic') in ('Pétrole', 'Géopolitique', 'Gaz'):
-        ctx.append({'t': it['topic'], 'x': it['text'], 'tone': None})
+# the context (« Pourquoi ce prix › Géopolitique », ticker, outlook): one reading of each subject (the owner, 10 Dec. 2026).
+# The Claude morning brief first (its tone from its main cause, scripts/market_conv.py), the Expert view's AI topics only
+# for a subject the brief does not cover; a brief older than yesterday is not read
+nb_fresh = (NB.get('asof') or '') >= (date.fromisoformat(paris_today) - timedelta(days=1)).isoformat()
+ctx = [{'t': c['topic'], 'x': c['text'], 'tone': c['tone'], 'src': c['from']}
+       for c in MC.merge_topics(NB.get('daily') if nb_fresh else [], dg.get('context') or [])]
 cre = sorted([r for r in J('cre_tenders.json')['rows'] if r.get('result') and r.get('price') and r['tech'] in ('Photovoltaïque sol', 'Éolien terrestre', 'Photovoltaïque bâtiment')], key=lambda r: r['result'])
 cre = [{'d': r['result'], 'tech': r['tech'], 'p': r['price'], 'kept': r['kept_mw'], 'off': r['offered_mw'], 'ao': r['ao'], 'per': r['period']} for r in cre if r['result'] >= '2021-01-01']
 
@@ -285,7 +293,7 @@ data = {
     'system': system,
     'drivers': drivers,
     'extra': extra,
-    'wx': wx, 'fwdm': fwdm, 'brief': brief, 'wf': wf, 'nuc28': nuc28, 'sol28': sol28, 'mixd': mixd, 'today_pc': today_pc, 'loadn': loadn, 'ctx': ctx, 'cre': cre,
+    'wx': wx, 'fwdm': fwdm, 'brief': brief, 'wf': wf, 'nuc28': nuc28, 'nucgap': nucgap, 'sol28': sol28, 'mixd': mixd, 'today_pc': today_pc, 'loadn': loadn, 'ctx': ctx, 'cre': cre,
     'negmonths': negmonths,
     'monthly': monthly,
 }

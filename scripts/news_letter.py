@@ -26,6 +26,7 @@ import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import market_conv as MC   # noqa: E402   the conventions of written readings (gas plant cost, effect signs, nuclear signal)
 from morning_mail import load as dload, spot   # noqa: E402
 from news_digest import COMMON, PARIS, PROXY, energy, focus, same_story, sid, similar, top_posts   # noqa: E402
 import news_charts   # noqa: E402
@@ -417,7 +418,7 @@ def fundamentals(day):
 def pk_index(day):
     """the reading of the PowerKlock index (Today › Expert, js/morning.js _mrnIndex): France's low-carbon output (nuclear,
     hydro, wind, solar, bioenergy) against its consumption on the last day RTE published, against the day before; the cost of
-    a gas plant's MWh (TTF / 0.55 efficiency + 0.37 t CO2 × EUA, the site's convention); the temperature against normal"""
+    a gas plant's MWh (TTF / 0.5 + 0.37 x EUA, the site's convention, scripts/market_conv.py); the temperature against normal"""
     out = {}
     try:
         rows = json.load(open(os.path.join(ROOT, "data", "history", "rte", "fr_daily.json")))["rows"]
@@ -432,7 +433,7 @@ def pk_index(day):
     try:
         S = json.load(open(os.path.join(ROOT, "data", "history", "commodities_series.json")))["series"]
         ttf, eua = S["ttf"]["points"][-1][1], S["eua"]["points"][-1][1]
-        out["coût_MWh_centrale_gaz"] = round(ttf / 0.55 + 0.37 * eua)
+        out["coût_MWh_centrale_gaz"] = round(MC.gas_plant_cost(ttf, eua))
     except (OSError, ValueError, KeyError, IndexError, TypeError):
         pass
     try:
@@ -480,7 +481,11 @@ def what_moved():
             out["nucléaire"] = {"disponible_GW": round(nu[-1][1] / 1000, 1), "sur_7_jours_GW": round((nu[-1][1] - w) / 1000, 1) if w else None,
                                 "sur_un_an_GW": round((nu[-1][1] - yb) / 1000, 1) if yb else None,
                                 "sous_la_prévision_de_l_exploitant_GW": round((nf[-1][1] - nu[-1][1]) / 1000, 1) if nf and nf[-1][1] > nu[-1][1] else 0,
-                                "lecture": "moins de nucléaire, c'est plus de gaz appelé et des prix en hausse ; son retour pèserait sur les prix"}
+                                # the convention's nuclear signal: available against the operator's forecast
+                                "lecture": {1: "sous la prévision de l'exploitant : plus de gaz appelé, un soutien aux prix",
+                                            -1: "au-dessus de la prévision de l'exploitant : moins de gaz appelé, des prix détendus",
+                                            0: "en ligne avec la prévision de l'exploitant : pas de signal"}[MC.nuclear_signal(nu[-1][1] / 1000, nf[-1][1] / 1000 if nf else None)]
+                                if nf else "moins de nucléaire, c'est plus de gaz appelé et des prix en hausse ; son retour pèserait sur les prix"}
         tt, ag = P("ttf"), P("agsi")
         if tt:
             w = back(tt, 7)
@@ -491,7 +496,7 @@ def what_moved():
         eu = P("eua")
         if eu and back(eu, 7) is not None:
             d = eu[-1][1] - back(eu, 7)
-            out["carbone"] = {"EUA_€": round(eu[-1][1], 1), "effet_sur_le_coût_d_une_centrale_gaz_€": round(0.37 * d, 1)}
+            out["carbone"] = {"EUA_€": round(eu[-1][1], 1), "effet_sur_le_coût_d_une_centrale_gaz_€_MWh": round(MC.co2_effect(d), 1)}
     except (OSError, ValueError, KeyError, IndexError, TypeError, ZeroDivisionError):
         pass
     return out
@@ -796,9 +801,10 @@ def expert_brief(day):
         en = f"Nuclear available {nl / 1000:.1f} GW" + (f" ({sge((nl - w) / 1000)} GW on the week" + (f", {sge((nl - yb) / 1000)} GW on a year)" if yb is not None else ")") if w is not None else "") + "."
         if nf:
             gap, f1 = nl - nf[-1][1], nf[-1][1] / 1000
-            if abs(gap) < 1000:
+            sig = MC.nuclear_signal(nl / 1000, f1)     # the convention: below the operator's forecast supports prices
+            if sig == 0:
                 fr += f" En ligne avec la prévision de l’exploitant ({n(f1)} GW)."; en += f" In line with the operator's forecast ({f1:.1f} GW)."
-            elif gap < 0:
+            elif sig > 0:
                 fr += f" {n(-gap / 1000)} GW sous la prévision de l’exploitant ({n(f1)} GW) : plus de gaz appelé, un soutien aux prix."
                 en += f" {-gap / 1000:.1f} GW below the operator's forecast ({f1:.1f} GW): more gas called, a support for prices."
             else:
@@ -824,8 +830,8 @@ def expert_brief(day):
         b = back(eua, 7)
         d = eua[-1][1] - (b if b is not None else eua[-1][1])
         if abs(d) >= 0.5:
-            FR.append(f"Carbone : {sg(0.37 * d)} € sur le coût d’une centrale gaz sur la semaine (EUA à {n(eua[-1][1])} €/t).")
-            EN.append(f"Carbon: {sge(0.37 * d)} € on a gas plant's cost over the week (EUA at {eua[-1][1]:.1f} €/t).")
+            FR.append(f"Carbone : {sg(MC.co2_effect(d))} €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à {n(eua[-1][1])} €/t).")
+            EN.append(f"Carbon: {sge(MC.co2_effect(d))} €/MWh on a gas plant's cost over the week (EUA at {eua[-1][1]:.1f} €/t).")
     return " ".join(FR), " ".join(EN)
 
 
@@ -1284,7 +1290,7 @@ def week_figures(today):
 # computed from the site's files only, for the morning task to write from and for the mail to show. A reading of the
 # market, never advice. The gas plant: a combined-cycle plant of 50 % efficiency emitting 0.37 tCO2 per MWh of power, its
 # short-run cost = TTF / 0.5 + 0.37 × EUA at the week's last closes (the convention of the site's clean spark spread)
-GAS_EFF, GAS_CO2 = 0.5, 0.37
+GAS_EFF, GAS_CO2 = MC.GAS_EFF, MC.GAS_CO2
 BALANCE = (("load", "Consommation", "loadAvg"), ("nuclear", "Nucléaire", "nuclearAvg"), ("wind", "Éolien", "windAvg"), ("solar", "Solaire", "solarAvg"),
            ("hydro", "Hydraulique", "hydroAvg"), ("gas", "Gaz", "gasAvg"), ("exchanges", "Échanges (− = exports)", "exchAvg"))
 
@@ -1315,7 +1321,7 @@ def week_fundamentals(today):
 
     def cost(day):
         ttf, eua = close("ttf", day), close("eua", day)
-        return (ttf, eua, ttf / GAS_EFF + GAS_CO2 * eua) if ttf is not None and eua is not None else (ttf, eua, None)
+        return (ttf, eua, MC.gas_plant_cost(ttf, eua)) if ttf is not None and eua is not None else (ttf, eua, None)
     t1, u1, c1 = cost(e1)
     t0, u0, c0 = cost(e0)
     out["gas_plant"] = {"eff": GAS_EFF, "co2": GAS_CO2, "ttf": t1, "eua": u1, "cost": r2(c1), "ttf_prev": t0, "eua_prev": u0, "cost_prev": r2(c0)}
@@ -1353,7 +1359,7 @@ def week_fundamentals(today):
     out["curve"] = {"m1_month": nxt, "m1": m1, "m1_asof": fm.get("asOf"), "cal1_year": today.year + 1, "cal1": cal,
                     "m1_minus_cost": dif(m1, c1), "spot_minus_m1": dif(sp1, m1), "cal1_minus_cost": dif(cal, c1)}
     # the sensitivities, plain arithmetic: 10 €/MWh of gas is 20 €/MWh of power at 50 %; 10 €/t of CO2 is 3.7 €/MWh
-    out["sens"] = {"ttf_10": round(10 / GAS_EFF, 1), "eua_10": round(10 * GAS_CO2, 1)}
+    out["sens"] = {"ttf_10": round(MC.gas_effect(10), 1), "eua_10": round(MC.co2_effect(10), 1)}
     return out
 
 
