@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-10T05:04:47+00:00",
+ "updated": "2026-12-10T06:31:59+00:00",
  "asof": "2026-12-10",
- "notes": 6,
+ "notes": 5,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français est de 52,3 GW, soit 3,1 GW en dessous de la prévision de l'exploitant. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C, ce qui fait baisser les prix. Malgré cela, le nucléaire disponible reste limité, ce qui pourrait faire monter les prix si le vent devait repasser sous sa normale.",
-   "text_en": "French nuclear availability is 52.3 GW, 3.1 GW below the operator's forecast. Wind is blowing about 75% above its normal and temperatures are above normal by more than 3°C, which is lowering prices. However, available nuclear power remains limited, which could drive prices up if wind were to drop below its normal level.",
-   "tone": "down"
+   "text": "La disponibilité du parc nucléaire français est de 52,3 GW, ce qui reste 3,1 GW sous la prévision de l'exploitant. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C, ce qui fait reculer le spot français à 184 €/MWh. Cependant, le répit pourrait être bref car le vent repasserait sous sa normale vendredi, puis à près de la moitié de celle-ci samedi, avant de revenir dès dimanche. Le nucléaire disponible reste donc une préoccupation pour les prix, malgré le vent actuel. Le gaz baisse lui aussi, à 76 €/MWh, avec un temps plus doux et des livraisons de GNL qui tiennent malgré les attaques dans le Golfe.",
+   "text_en": "The availability of the French nuclear fleet is 52.3 GW, which remains 3.1 GW below the operator's forecast. The wind is blowing about 75% above its normal level and temperatures are exceeding normal levels by more than 3°C, causing the French spot price to fall to 184 €/MWh. However, the respite could be brief as the wind is expected to drop below its normal level on Friday, then to about half of that on Saturday, before returning on Sunday. The available nuclear power therefore remains a concern for prices, despite the current wind. Gas prices are also falling, to 76 €/MWh, with milder weather and LNG deliveries holding up despite attacks in the Gulf.",
+   "tone": "up"
   }
  ],
  "outlook": {
   "oil": {
-   "tone": "down",
-   "text": "La reprise des exportations du Golfe pourrait modérer les cours du pétrole",
-   "text_en": "The recovery of Gulf exports could moderate oil prices"
+   "tone": "flat",
+   "text": "Le pétrole devrait rester stable sur la semaine",
+   "text_en": "Oil should remain stable over the week"
   },
   "gas": {
    "tone": "down",
-   "text": "Les livraisons de GNL et le temps plus doux pourraient faire baisser les prix du gaz",
-   "text_en": "LNG deliveries and milder weather could lower over the week gas prices"
+   "text": "Le gaz devrait continuer à baisser sur la semaine",
+   "text_en": "Gas should continue to fall over the week"
   },
   "power": {
    "tone": "flat",
-   "text": "Les prix de l'électricité pourraient rester stables sur la semaine en raison de la balance entre l'offre et la demande",
-   "text_en": "Electricity prices could remain stable over the week due to the balance between supply and demand"
+   "text": "L'électricité devrait rester stable sur la semaine",
+   "text_en": "Power should remain stable over the week"
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone pourraient rester stables sur la semaine en raison de la demande accrue des énergéticiens",
-   "text_en": "Carbon prices could remain stable over the week due to increased demand from energy companies"
+   "text": "Le carbone devrait rester stable sur la semaine",
+   "text_en": "Carbon should remain stable over the week"
   }
  }
 }
