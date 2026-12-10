@@ -55,8 +55,8 @@
     let agg = null;
     try { await PKC.ready; const av = PKC.pts('fr_nuc_avail', true); if (av.length) agg = (FR_NUC_INSTALLED_MW - av[av.length - 1][1]) / 1000; } catch (e) { agg = null; }
     box.innerHTML =
-      _fuelKpi(T('Réacteurs à l’arrêt', 'Reactors out'), String(cur.length), '', T(`${sg(cur.length - was, 0)} vs il y a 7 jours (${was}) · dont ${forced.length} fortuits`, `${sg(cur.length - was, 0)} vs 7 days ago (${was}) · ${forced.length} forced`)) +
-      _fuelKpi(T('Indisponible maintenant', 'Unavailable now'), num(gw, 1), 'GW', agg != null ? T(`${sg(gw - agg, 1)} GW vs agrégat de l’exploitant (${num(agg, 1)} GW)`, `${sg(gw - agg, 1)} GW vs operator aggregate (${num(agg, 1)} GW)`) : '') +
+      _fuelKpi(T('Réacteurs à l’arrêt', 'Reactors out'), String(cur.length), '', T(`${sg(cur.length - was, 0)} vs il y a 7 jours (${was}) · dont ${forced.length} fortuits`, `${sg(cur.length - was, 0)} vs 7 days ago (${was}) · ${forced.length} forced`), null, 'down') +
+      _fuelKpi(T('Indisponible maintenant', 'Unavailable now'), num(gw, 1), 'GW', agg != null ? T(`${sg(gw - agg, 1)} GW vs agrégat de l’exploitant (${num(agg, 1)} GW)`, `${sg(gw - agg, 1)} GW vs operator aggregate (${num(agg, 1)} GW)`) : '', null, 'down') +
       _fuelKpi(T('Dont fortuit', 'Of which forced'), num(gwF, 1), 'GW', T('arrêts non planifiés', 'unplanned outages')) +
       _fuelKpi(T('Prochain retour', 'Next return'), nextBack ? esc(nextBack.unit) : '–', '', nextBack ? T('prévu le ', 'expected ') + dlong(nextBack.end) : '') +
       _fuelKpi(T('Arrêts fortuits publiés', 'Forced outages published'), String(week.length), '', T('sur 7 jours', 'last 7 days'));

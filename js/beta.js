@@ -482,7 +482,7 @@
   window.PKBeta.views = Object.assign(window.PKBeta.views || {}, { eua: [['Gas & carbon', ['hs-eua-0', 'hs-eua-1']], ['Coal & oil', ['hs-eua-2']]] });
 
   // ── Mix de production (owner, note 233: « style similaire à Spot »): one reading line at the top, like Spot's market
-  // read, written from the figures of the board itself; the cards that are not prices stay neutral (colours say price) ──
+  // read, written from the figures of the board itself; its cards take the good / bad tone (decision D2: data-good) ──
   (function genmixRead() {
     const body = $('hs-body-gm-main'), strip = $('gm-main-kpi-strip'), tb = document.querySelector('#gm-table tbody'); if (!body || !strip || !tb) return;
     const read = document.createElement('div'); read.className = 'pkb-read'; read.id = 'pkb-gm-read'; body.insertBefore(read, body.firstChild);

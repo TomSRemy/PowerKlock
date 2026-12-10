@@ -1,8 +1,10 @@
 // ════════════════════════════════════════════════════════════════════
 // KPI TONE — one colour rule for every change on the site (owner, 1 Dec. 2026, STYLEGUIDE § 6):
 //   red   = it rises,   green = it falls,   grey = steady (less than 0.5 %).
-// The same rule for a price, a production, a capture rate, CO₂, a temperature: the colour says the direction of the
-// change, never whether it is good news (that depends on who reads: a buyer, a producer). The figure itself stays white.
+// That is the rule for prices and anything priced. A physical quantity (MW, %, CO₂…) takes a GOOD / BAD tone instead
+// (owner, decision D2, 10 Dec. 2026): its card says which way is good with data-good="up" (more renewables, more
+// nuclear availability, more gas in store: a rise is green, a fall red) or data-good="down" (CO₂, fossil, outages,
+// consumption: a rise is red, a fall green). The figure itself stays white.
 //   · a key-figure card (.kpi-card) takes the colour of its change on its left border and on the line of the change;
 //   · any change written with an arrow (▲ ▼) anywhere on a page takes the same colour, whatever module wrote it.
 // A card without a change (a level, a share) stays neutral.
@@ -37,7 +39,9 @@
     if (!leaf) { c.classList.add('kpi-flat'); return; }
     const value = num((c.querySelector('.kpi-value') || {}).textContent || '');
     const d = direction(leaf.textContent, value);
-    c.classList.add(CLS[d], 'pk-toned');
+    // data-good="up": more is good news, the colours of a rise and a fall swap (the leaf keeps its direction class)
+    const cls = c.dataset.good === 'up' ? { rise: CLS.fall, fall: CLS.rise, steady: CLS.steady }[d] : CLS[d];
+    c.classList.add(cls, 'pk-toned');
     leaf.classList.add('pk-tone', 'pk-tone-' + d);
   }
   // an arrow anywhere (tables, tiles, notes): the text that starts with ▲ ▼ takes the colour of its direction
@@ -62,7 +66,7 @@
     later();
   }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   window.addEventListener('load', () => setTimeout(run, 500));
-  window.PKTone = { direction, run };
+  window.PKTone = { direction, run, card };
 
   const css = document.createElement('style');
   css.textContent = `
@@ -74,6 +78,8 @@
   .bl-k .bl-kl { color: var(--text3) !important; }   /* the review's tiles: the label stays neutral, only the change is coloured */
   .pk-tone-rise, .pk-tone-rise * { color: var(--down) !important; } .pk-tone-fall, .pk-tone-fall * { color: var(--up) !important; }
   .pk-tone-steady, .pk-tone-steady * { color: #8D99AE !important; }
+  .kpi-card[data-good="up"] .pk-tone-rise, .kpi-card[data-good="up"] .pk-tone-rise * { color: var(--up) !important; }
+  .kpi-card[data-good="up"] .pk-tone-fall, .kpi-card[data-good="up"] .pk-tone-fall * { color: var(--down) !important; }
   `;
   document.head.appendChild(css);
 })();

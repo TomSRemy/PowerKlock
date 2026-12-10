@@ -24,9 +24,10 @@ function _fuelDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
-function _fuelKpi(label, value, unit, sub, tone) {
+// good: a physical quantity says which way is good news, 'up' (renewables, availability) or 'down' (CO₂, outages): js/kpi-tone.js
+function _fuelKpi(label, value, unit, sub, tone, good) {
   const cls = tone === 'up' ? 'kpi-up' : tone === 'down' ? 'kpi-down' : 'kpi-flat';
-  return `<div class="kpi-card ${cls}"><div class="kpi-label">${label}</div>` +
+  return `<div class="kpi-card ${cls}"${good === 'up' || good === 'down' ? ` data-good="${good}"` : ''}><div class="kpi-label">${label}</div>` +
     `<div class="kpi-value">${value}<span class="kpi-unit">${unit || ''}</span></div>` +
     `<div class="kpi-meta">${sub || ''}</div></div>`;
 }

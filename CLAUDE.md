@@ -54,6 +54,11 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   values). Charts side by side start at the same height; titles and units wrap, never cut.
 - Every `.kpi-card` carries a comparison (previous period, last year, or national for a region) and takes its
   colour from `js/kpi-tone.js` (rise red, fall green, grey only when steady under 0.5 %); never a row of grey cards.
+  A tool's result card (PPA pricer, Carbon, BESS, BOA, forecast) compares too: default scenario, national average,
+  last year or market benchmark (owner, D3, 10 Dec. 2026).
+- **Good / bad tone for physical quantities** (owner, D2, 10 Dec. 2026): a card in MW, %, CO₂… says which way is good
+  with `data-good="up"` (renewables, nuclear availability, gas in store: rise green) or `data-good="down"` (CO₂,
+  fossil, outages, consumption: rise red); prices keep rise red, fall green. One rule per card, never two on a page.
 - A chart compares what matters to the reader (a region against the national figure, a day against the day before),
   never two unrelated series joined by lines.
 - Explanations and sources under a chart stay short (one line: source and what is shown); anything longer (method,

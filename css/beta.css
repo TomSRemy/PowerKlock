@@ -573,13 +573,9 @@ html.pk-beta .pr-tabs-bar .pk-views .tab-btn.active { border-color: var(--accent
 .pkb-os-g .pkb-ec-c { flex: 1 1 auto; position: relative; }
 .pkb-os-g .pkb-ec-c canvas { position: absolute; inset: 0; }
 .pkb-os-g .pkb-ec-html { overflow: auto; }
-/* Mix de production: a reading line like Spot's, and neutral cards (colours are for prices) (owner, note 233) */
+/* Mix de production: a reading line like Spot's (owner, note 233); its cards take the good / bad tone of js/kpi-tone.js (decision D2) */
 .pkb-read { margin: 0 0 14px; padding: 11px 16px; border-left: 3px solid #FFD166; border-radius: 6px; background: rgba(255,209,102,.07); color: var(--text2); font-size: 13.5px; line-height: 1.55; }
 .pkb-read b { color: var(--text); }
-html.pk-beta #gm-main-kpi-strip .kpi-card { border-left-color: var(--kpi-flat) !important; box-shadow: none !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-label { color: var(--text3) !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-value { color: var(--text) !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-meta { color: var(--text2) !important; }
 /* Carte d'Europe (owner, note 234): the map gets the room (the country card goes under it), the legend leaves the land */
 @media (min-width: 1251px) and (max-width: 1700px) {
   html.pk-beta .pm-wrap { grid-template-columns: 230px minmax(0, 1fr) !important; }
@@ -594,8 +590,8 @@ html.pk-beta .pm-legend { top: auto !important; bottom: 12px; right: auto !impor
 html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position:relative"],
 html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position: relative"] { max-height: none !important; min-height: 220px; }
 html.pk-beta #gm-main-kpi-strip .kpi-value, html.pk-beta #gm-main-kpi-strip .kpi-value * { color: var(--text) !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-meta, html.pk-beta #gm-main-kpi-strip .kpi-meta * { color: var(--text2) !important; }
 html.pk-beta #gm-main-kpi-strip .kpi-value .kpi-unit { color: var(--text3) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-label { color: var(--text3) !important; }   /* the label stays neutral: only the change and the edge take the tone */
 
 /* M0 page: the 12-month table scrolls inside its card so the pair keeps one height (no empty space under the short table) */
 html.pk-beta #m0-official { max-height: 430px; overflow: auto; }
