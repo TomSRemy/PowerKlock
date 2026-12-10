@@ -2753,6 +2753,222 @@
     "en": "Little-known Saudi news site."
    },
    "date": "2026-12-09"
+  },
+  "Mediaterranee": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information méditerranéen peu connu.",
+    "en": "Little-known Mediterranean news site."
+   },
+   "date": "2026-12-10"
+  },
+  "Allianz Trade": {
+   "level": "commercial",
+   "why": {
+    "fr": "Assureur-crédit, publications d’entreprise.",
+    "en": "Credit insurer, corporate publications."
+   },
+   "date": "2026-12-10"
+  },
+  "Boursenews.ma": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier marocain.",
+    "en": "Moroccan stock-market site."
+   },
+   "date": "2026-12-10"
+  },
+  "CFE Énergies": {
+   "level": "association",
+   "why": {
+    "fr": "Syndicat de l’encadrement du secteur de l’énergie.",
+    "en": "Managers’ trade union of the energy sector."
+   },
+   "date": "2026-12-10"
+  },
+  "Dataconomy": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site technologique, contenus souvent générés.",
+    "en": "Tech site, often generated content."
+   },
+   "date": "2026-12-10"
+  },
+  "Delta FM": {
+   "level": "press",
+   "why": {
+    "fr": "Radio locale du Nord.",
+    "en": "Local radio in northern France."
+   },
+   "date": "2026-12-10"
+  },
+  "Exchange Rates UK": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de cours de change.",
+    "en": "Exchange-rate site."
+   },
+   "date": "2026-12-10"
+  },
+  "Juriguide": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de conseils juridiques grand public.",
+    "en": "Consumer legal-advice site."
+   },
+   "date": "2026-12-10"
+  },
+  "LaPresse News": {
+   "level": "unverified",
+   "why": {
+    "fr": "Agrégateur d’actualités italien.",
+    "en": "Italian news aggregator."
+   },
+   "date": "2026-12-10"
+  },
+  "Lequotidien": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien luxembourgeois.",
+    "en": "Luxembourg daily newspaper."
+   },
+   "date": "2026-12-10"
+  },
+  "lexpress.mu": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien mauricien.",
+    "en": "Mauritian daily newspaper."
+   },
+   "date": "2026-12-10"
+  },
+  "Mac4Ever": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’actualité technologique.",
+    "en": "Tech news site."
+   },
+   "date": "2026-12-10"
+  },
+  "Maghreb Émergent": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique algérien en ligne.",
+    "en": "Algerian online business media."
+   },
+   "date": "2026-12-10"
+  },
+  "marketscreener.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier et de données financières.",
+    "en": "Stock-market and financial data site."
+   },
+   "date": "2026-12-10"
+  },
+  "Materia Rinnovabile | Renewable Matter": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine sur l’économie circulaire et l’énergie.",
+    "en": "Magazine on circular economy and energy."
+   },
+   "date": "2026-12-10"
+  },
+  "Mehr News Agency": {
+   "level": "state",
+   "why": {
+    "fr": "Agence de presse iranienne proche du pouvoir.",
+    "en": "Iranian news agency close to the government."
+   },
+   "date": "2026-12-10"
+  },
+  "MoneyVox": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information sur les finances personnelles.",
+    "en": "Personal-finance news site."
+   },
+   "date": "2026-12-10"
+  },
+  "Mosaique FM": {
+   "level": "press",
+   "why": {
+    "fr": "Radio privée tunisienne.",
+    "en": "Tunisian private radio."
+   },
+   "date": "2026-12-10"
+  },
+  "NewsCord": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-10"
+  },
+  "Notebookcheck.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’essais et d’actualité technologique.",
+    "en": "Tech reviews and news site."
+   },
+   "date": "2026-12-10"
+  },
+  "parlons-politique.fr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’opinion politique peu connu.",
+    "en": "Little-known political opinion site."
+   },
+   "date": "2026-12-10"
+  },
+  "Planet.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information grand public.",
+    "en": "General-interest news site."
+   },
+   "date": "2026-12-10"
+  },
+  "Ré à la Hune": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-10"
+  },
+  "Shanghai Metals Market": {
+   "level": "commercial",
+   "why": {
+    "fr": "Fournisseur de prix des métaux (SMM).",
+    "en": "Metals price provider (SMM)."
+   },
+   "date": "2026-12-10"
+  },
+  "Sumitomo Corporation": {
+   "level": "commercial",
+   "why": {
+    "fr": "Communiqués d’un groupe de négoce japonais.",
+    "en": "Releases of a Japanese trading house."
+   },
+   "date": "2026-12-10"
+  },
+  "الإذاعة الجزائرية |": {
+   "level": "state",
+   "why": {
+    "fr": "Radio publique algérienne.",
+    "en": "Algerian state radio."
+   },
+   "date": "2026-12-10"
+  },
+  "وكالة سوا الإخبارية": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site palestinien peu connu.",
+    "en": "Little-known Palestinian site."
+   },
+   "date": "2026-12-10"
   }
  }
 }
