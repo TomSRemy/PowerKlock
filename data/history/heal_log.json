@@ -5,7 +5,7 @@
 "day": "2026-11-21",
 "zone": "FR",
 "result": "empty",
-"answer": "error: HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)"
+"answer": "error: 599 Server Error: status code 599 for url: https://web-api.tp.entsoe.eu/api?securityToken=bc863e7e-3495-43f0-916b-e838173afb01&documentType=A44&in_Domain=10YFR-RTE------C&out_Domain=10YFR-RTE------C&p"
 },
 {
 "day": "2026-11-21",
