@@ -522,6 +522,15 @@ function setStats(id, stats) {
   if (el) el.innerHTML = statsHtml(stats);
 }
 
+const NODATA_FR = [
+  ['No generation data for ', 'Pas de données de production pour '], ['No generation history for ', 'Pas d’historique de production pour '],
+  ['No capacity data for ', 'Pas de données de puissance installée pour '], ['No day-ahead history for ', 'Pas d’historique day-ahead pour '],
+  ['No CO₂ data for ', 'Pas de données CO₂ pour le '], ['No RTE data for ', 'Pas de données RTE pour le '], ['No storage data for ', 'Pas de données de stockage pour le '],
+  ['No Energy-Charts flow data for ', 'Pas de données de flux Energy-Charts pour '], ['Hourly profile not available for ', 'Profil horaire indisponible pour '],
+  ['No history for ', 'Pas d’historique pour '], ['No price data for ', 'Pas de données de prix pour '], ['No forecast for ', 'Pas de prévision pour '],
+  ['No calendar contracts quoted for ', 'Aucun contrat calendaire coté pour '], ['No Elia imbalance data for ', 'Pas de données d’écarts Elia pour '],
+  ['No load data stored for ', 'Pas de consommation enregistrée pour '], ['No installed-capacity data for ', 'Pas de puissance installée publiée pour '],
+];
 function noDataMsg(canvasId, msg, hint) {
   const c = document.getElementById(canvasId);
   if (!c) return;
@@ -535,7 +544,13 @@ function noDataMsg(canvasId, msg, hint) {
     c.style.display = 'none';
     wrap.appendChild(msgDiv);
   }
-  const text = msg || 'No historical data yet';
+  let text = msg || 'No historical data yet';
+  // a message ending on a zone, a region or a day: its English start is swapped here on the French site (the fixed
+  // messages are in assets/i18n_fr.json)
+  if (!window.PKI18n || PKI18n.lang !== 'en') {
+    const fr = NODATA_FR.find(([en]) => text.startsWith(en));
+    if (fr) text = fr[1] + text.slice(fr[0].length).replace(/ on (?=\S+ \d)/, ' le ');
+  }
   // Default hint assumes an ENTSO-E source backfill.py can fill; callers with
   // a different/external data source (EUA, Imbalance, FCR, …) pass their own.
   const hintText = hint == null ? 'Not published yet: it comes with the next data update' : hint;
