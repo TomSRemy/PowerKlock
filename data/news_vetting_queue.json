@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T16:08:49+00:00",
+ "updated": "2026-12-10T16:30:06+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -136,6 +136,12 @@
   {
    "outlet": "The Arab Weekly",
    "site": "thearabweekly.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-10"
   },
