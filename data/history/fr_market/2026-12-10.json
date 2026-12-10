@@ -4,5 +4,13 @@
   "gas": 1,
   "power": 3,
   "date": "2026-12-10"
+ },
+ "countries": {
+  "FR": {
+   "nuclearCapacity": {
+    "actualMW": 51848.94,
+    "forecastMW": 55385
+   }
+  }
  }
 }

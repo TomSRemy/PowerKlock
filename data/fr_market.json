@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-10T07:08:10.305123+00:00",
+ "lastUpdate": "2026-12-10T08:44:16.674505+00:00",
  "spot": {
   "value": 184.36,
   "unit": "EUR/MWh",
@@ -119,9 +119,10 @@
  ],
  "forwardCurveDate": "2026-12-09",
  "nuclearCapacity": {
+  "actualMW": 51848.94,
   "forecastMW": 55385
  },
- "nuclearCapacityDate": null,
+ "nuclearCapacityDate": "2026-12-10",
  "generationMix": {
   "gas": 6.77,
   "wind": 1.09,
@@ -259,9 +260,10 @@
    ],
    "forwardCurveDate": "2026-12-09",
    "nuclearCapacity": {
+    "actualMW": 51848.94,
     "forecastMW": 55385
    },
-   "nuclearCapacityDate": null,
+   "nuclearCapacityDate": "2026-12-10",
    "generationMix": {
     "gas": 6.77,
     "wind": 1.09,
@@ -396,15 +398,15 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 21.2,
-    "wind": 8.44,
-    "solar": 0.54,
-    "nuclear": 4.24,
-    "hydro": 0.49,
-    "biomass": 2.95,
-    "other": 1.8
+    "gas": 17.44,
+    "wind": 12.78,
+    "solar": 0.69,
+    "nuclear": 4.17,
+    "hydro": 0.48,
+    "biomass": 2.94,
+    "other": 1.03
    },
-   "generationMixDate": "2026-12-08"
+   "generationMixDate": "2026-12-09"
   },
   "DE": {
    "label": "Germany",
