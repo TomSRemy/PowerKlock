@@ -274,7 +274,8 @@ def main():
         if part(0) and p.evaluate("!!document.getElementById('cf-ex')"):
             p.evaluate("showPage('carbonfoot')"); p.wait_for_timeout(1500)
             p.evaluate("document.getElementById('cf-example').click()"); p.wait_for_timeout(9000)
-            p.evaluate("[...document.querySelectorAll('#page-carbonfoot .pk-views .tab-btn')].find(b => b.textContent === 'Carbon').click()"); p.wait_for_timeout(1500)
+            # the view that shows the carbon matrix: « Détail » / Detail in the site's layout, Carbon in the previous one (?classic=1)
+            p.evaluate("(() => { const want = document.documentElement.classList.contains('pk-beta') ? 'Detail' : 'Carbon'; [...document.querySelectorAll('#page-carbonfoot .pk-views .tab-btn')].find(b => pkEN(b.textContent.trim()) === want).click(); })()"); p.wait_for_timeout(1500)
             p.evaluate("(document.querySelector('#cf-ex td[data-a]') || {click(){}}).click()"); p.wait_for_timeout(800)
             if 'g/kWh' not in p.evaluate("document.getElementById('cf-ex-detail').innerText"):
                 errors.append('[tools] carbon explorer: a click on the matrix opens no detail')

@@ -12,7 +12,13 @@
   // (js/beta-shell.js) is hidden page by page, each of its pages counted in the section of the current menu that holds
   // it (PKBeta.legacySection for the pages only the beta has). Set up before the public page's switch below: the limits
   // apply to an approved account whether that switch is on or not.
-  const LIMIT_HOME = '#today?v=2';
+  // where an address the account may not open leads (owner, 10 Dec. 2026): the reader's start page (js/nav-v2.js, Home by
+  // default), Home if that one is closed to the account too; the previous layout keeps Today's Expert view
+  const limitHome = () => {
+    const r = window.pkStartRoute ? pkStartRoute() : 'home';
+    if (r === 'today') return '#today?v=2';
+    return '#' + (routeOk(r) ? r : 'home');
+  };
   let allowed = null;
   const secOfRoute = r => {
     if (window.PKBeta && PKBeta.on && PKBeta.legacySection) { const s = PKBeta.legacySection(r); if (s !== null && s !== undefined) return s; }
@@ -22,12 +28,12 @@
   const routeOk = route => {
     if (!allowed) return true;
     const r = (route != null ? String(route) : location.hash.replace(/^#/, '')).split('?')[0];
-    if (!r || /^(today|solo=|board=)/.test(r)) return true;
+    if (!r || /^(today|home|solo=|board=)/.test(r)) return true;
     if (/^dashboards/.test(r)) return allowed.includes('dashboards');
     const s = secOfRoute(r);
     return !s || allowed.includes(s);
   };
-  const back = () => location.replace(location.pathname + location.search + LIMIT_HOME);
+  const back = () => location.replace(location.pathname + location.search + limitHome());
   function limit(sections) {
     allowed = Array.isArray(sections) ? sections : null;
     document.querySelectorAll('#sidebar .sidebar-section[id^="sec-"]').forEach(sec => {
@@ -62,7 +68,7 @@
     let el = document.getElementById('pk-gate');
     if (!el) { el = document.createElement('div'); el.id = 'pk-gate'; document.body.prepend(el); }
     const A = window.PKAccount, mail = A && A.user && A.user.email ? A.user.email : '';
-    el.innerHTML = `<div class="pk-gate-in"><img src="assets/logo-header.png" alt="PowerKlock" translate="no"><span class="pk-gate-beta">${T('bêta', 'beta')}</span><span class="pk-gate-sp"></span>` +
+    el.innerHTML = `<div class="pk-gate-in"><img src="assets/logo-header-beta.png" alt="PowerKlock" translate="no"><span class="pk-gate-sp"></span>` +
       (state === 'pending'
         ? `<span class="pk-gate-m"><b>${T('Votre compte attend validation.', 'Your account is waiting for approval.')}</b><span>${T('Vous recevrez un e-mail une fois l’accès ouvert', 'You will get an e-mail once access is open')} · ${PK.esc(mail)}</span></span><button type="button" class="pk-gate-out" id="pk-gate-out">${T('Se déconnecter', 'Sign out')}</button>`
         : `<span class="pk-gate-m"><b>${T('Pour en voir plus, connectez-vous.', 'To see more, sign in.')}</b><span>${T('Gratuit. Nouveaux comptes ouverts après validation.', 'Free. New accounts open after approval.')}</span></span><button type="button" class="pk-gate-up" id="pk-gate-up"><span class="pk-gate-lg">${T('Créer un compte', 'Create an account')}</span><span class="pk-gate-sm">${T('Créer un compte', 'Create an account')}</span></button><button type="button" class="pk-gate-go" id="pk-gate-go"><span class="pk-gate-lg">${T('Se connecter', 'Sign in')}</span><span class="pk-gate-sm">${T('Connexion', 'Sign in')}</span></button>`) + '</div>';

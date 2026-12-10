@@ -405,7 +405,7 @@ def journal(today, E, ed, wk, mine):
     srcs = ', '.join(sorted({r.get('src') for r in E.get('markets') or [] if r.get('src')}))
     brief_sep = f'</p><p style="{f};margin:10px 0 0;font-size:15.5px;line-height:1.6;color:#121212">'   # the brief's second paragraph
     head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0">'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="{f};font-size:13px;color:#6B6B6B;vertical-align:middle"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a><span style="vertical-align:middle;margin-left:10px">{frday(today)}</span></td>'
+            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="{f};font-size:13px;color:#6B6B6B;vertical-align:middle"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a><span style="vertical-align:middle;margin-left:10px">{frday(today)}</span></td>'
             f'</tr></table>'
             f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:8px 0 12px"><tr><td style="vertical-align:bottom"><p style="{serif};margin:0;font-size:32px;font-weight:700;color:#121212">{TITLE[wk]}</p>'
             f'<p style="{f};margin:3px 0 0;font-size:13.5px;color:#6B6B6B">{SUB[wk]}{" · semaine du " + frday(today - timedelta(days=7)) if wk else ""}</p></td>{wx}</tr></table>'
@@ -784,7 +784,7 @@ def brunch_v2(today, E, img, imgs):
     wx = (f'<td class="stk" style="text-align:right;vertical-align:bottom;white-space:nowrap;padding-top:8px">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
           f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px;color:#FFFFFF"><b>{esc(w["label"][0])}</b><br><span style="color:#9FB0C0">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else ''
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
-            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
+            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
             f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:12px 0 0"><tr><td style="vertical-align:bottom">'
             f'<p style="{serif};margin:0;font-size:34px;line-height:1.1;font-weight:700;color:#FFFFFF;white-space:nowrap">Power<span style="color:#14D3A9">Brunch</span></p>'
@@ -939,7 +939,7 @@ def brunch(today, E, st, mine, keep, report, free, img, imgs):
     span = f'semaine du {start.day}{"" if start.month == end.month else " " + MONTHS[start.month - 1]} au {end.day} {MONTHS[end.month - 1]}'
     # ── the dark band: brand, date, title in two colours ──
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
-            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
+            f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
             f'<p style="{serif};margin:12px 0 0;font-size:34px;line-height:1.1;font-weight:700;color:#FFFFFF">Power<span style="color:#14D3A9">Brunch</span></p>'
             f'<p style="{f};margin:4px 0 0;font-size:13.5px;color:#9FB0C0">La semaine servie à point · {span}</p></td></tr>')

@@ -158,7 +158,7 @@
             ${cfg.subtitle ? `<div class="pk-fs-screenshot-subtitle">${esc(cfg.subtitle)}</div>` : ''}
           </div>
           ${cfg.noLogo ? '' : `<div class="pk-fs-screenshot-logo">
-            <img src="assets/logo-header.png" alt="PowerKlock" class="pk-fs-screenshot-logo-img">
+            <img src="assets/logo-header-beta.png" alt="PowerKlock" class="pk-fs-screenshot-logo-img">
           </div>`}
         </div>
         <div class="pk-fs-screenshot-chart-wrap">

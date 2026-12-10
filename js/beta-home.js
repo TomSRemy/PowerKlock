@@ -56,7 +56,7 @@
   const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const startSeg = () => { const v = lsG('pk-start') || 'home';
     return `<div class="pkh-start" role="group" aria-label="${T('Page d’ouverture', 'Start page')}"><span>${T('Ouvrir le site sur', 'Open the site on')}</span>` +
-      [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['intel/news', T('Veille', 'News')], ['dashboards', T('Mes tableaux', 'My dashboards')]].map(([k, l]) =>
+      [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['dashboards', T('Mes tableaux', 'My dashboards')]].map(([k, l]) =>
         `<button type="button" data-pkh-start="${k}" aria-pressed="${k === v}" class="${k === v ? 'on' : ''}">${l}</button>`).join('') + '</div>'; };
   let built = false, building = false;
   async function build() {

@@ -1,42 +1,17 @@
-// Beta: the new page layout of docs/ETAT_DES_LIEUX_STRUCTURES.md, behind a switch in the top bar.
-// Off by default: visitors see the site as it is. The owner turns it on with the "Bêta" button (or ?beta=1),
-// the choice is kept in this browser, and the page reloads so each layout starts from a clean state.
-// The beta only MOVES existing blocks (charts, tables, KPI strips) and renames sections: every chart keeps its
-// own code, data and interactions, and nothing is removed. Pages are added one by one once validated.
-// Since 20 Nov. 2026 the beta also carries a new shell (js/beta-shell.js, css/beta.css, loaded only when it is on):
-// menu by job, search field, path and header on every page, site map, origination line on Today, one chart grid.
+// The site's page layout (docs/ETAT_DES_LIEUX_STRUCTURES.md), built as the « beta » from 20 Nov. 2026 and the site for
+// everyone since 10 Dec. 2026 (owner). window.pkLayoutNew (index.html head) decides: a reader who chose the previous version
+// with the « Ancienne version » link at the foot of the menu keeps it until 24 Dec. 2026, then the old layout goes.
+// The layout only MOVES existing blocks (charts, tables, KPI strips) and renames sections: every chart keeps its
+// own code, data and interactions, and nothing is removed.
+// It carries a shell (js/beta-shell.js, css/beta.css): menu by job, search field, path and header on every page,
+// site map, origination line on Today, one chart grid.
 // scripts/inventory_site.py and scripts/inventory_diff.py prove that every chart, table and figure is still there.
 (function () {
-  let on = false;
-  try { on = localStorage.getItem('pk-beta') === '1'; } catch (e) { /* storage blocked: beta stays off */ }
-  const q = /[?&]beta=([01])/.exec(location.search);
-  if (q) { on = q[1] === '1'; try { localStorage.setItem('pk-beta', on ? '1' : '0'); } catch (e) { /* ignore */ } }
+  const on = window.pkLayoutNew !== false;
   window.PKBeta = { on };
   const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
   const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   if (on) document.documentElement.classList.add('pk-beta');
-
-  // ── Switch in the top bar ──
-  function addButton() {
-    const right = document.querySelector('.topbar-right');
-    if (!right || document.getElementById('pk-beta-btn')) return;
-    const b = document.createElement('button');
-    b.type = 'button'; b.id = 'pk-beta-btn';
-    b.className = 'pk-theme-btn pk-beta-btn' + (on ? ' on' : '');
-    b.textContent = T('Bêta', 'Beta');
-    b.title = on ? T('Bêta activée : revenir à la version actuelle', 'Beta on: back to the current version')
-                 : T('Essayer la nouvelle organisation des pages', 'Try the new page layout');
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.addEventListener('click', () => {
-      try { localStorage.setItem('pk-beta', on ? '0' : '1'); } catch (e) { /* ignore */ }
-      // the same address with a #page never reloads by itself: clean the address, then reload
-      const u = new URL(location.href); u.searchParams.delete('beta');
-      try { history.replaceState(history.state, '', u.toString()); } catch (e) { /* keep the address as it is */ }
-      location.reload();
-    });
-    right.insertBefore(b, right.firstChild);
-  }
-  addButton();
   if (!on) return;
   // the shell: its style sheet is asked for by js/nav-v2.js before the first paint (never on the public page or a
   // shared dashboard); its script comes here, in order
@@ -736,13 +711,4 @@
     document.addEventListener('click', () => setTimeout(mark, 400));
   })();
 
-  // ── Beta notice ── (not on a shared dashboard or a bare page: no button there to switch, and no site chrome; css/site.css
-  // hides it too when the shared board is recognised later)
-  if (/^#solo=/.test(location.hash) || document.documentElement.classList.contains('pk-bare') || document.body.classList.contains('pk-solo')) return;
-  const main = document.querySelector('main') || document.body;
-  const note = document.createElement('div');
-  note.className = 'pk-beta-note';
-  note.innerHTML = T('<b>Version bêta</b> · nouvelle organisation de <i>Électricité spot › Vue d’ensemble</i> et <i>Day-ahead › Quotidien</i>. Bouton « Bêta » en haut pour revenir à la version actuelle.',
-                     '<b>Beta</b> · new layout of <i>Power spot › Overview</i> and <i>Day-ahead › Daily</i>. “Beta” button at the top to go back to the current version.');
-  main.insertBefore(note, main.firstChild);
 })();

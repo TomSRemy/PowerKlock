@@ -261,6 +261,8 @@
     s.items.map(it => it.group ? '<div class="pkb-group"><div class="pkb-group-t">' + esc(L(it)) + '</div>' + it.pages.map(p => link(p, 'pkb-item')).join('') + '</div>' : link(it, 'pkb-item')).join('') +
     '</section>').join('') +
     '<div class="pkb-pane-foot">' + '<button type="button" data-pkb-search>' + T('Rechercher', 'Search') + ' · Ctrl K</button>' +
+    // the previous layout, for two weeks (owner, 10 Dec. 2026: until 24 Dec. 2026, index.html head PK_CLASSIC_UNTIL): one discreet link
+    (window.pkClassicOffered ? '<a class="pkb-classic" href="?classic=1" data-pkb-classic title="' + T('Revenir à l’ancienne présentation du site (jusqu’au 24 décembre 2026)', 'Back to the previous layout of the site (until 24 December 2026)') + '">' + T('Ancienne version', 'Previous version') + '</a>' : '') +
     // the games stay out of the menu (owner, 5 Dec. 2026): one small muted button at its foot leads to them
     '<a class="pkb-games" href="#games" data-route="games" title="' + T('Jeux', 'Games') + '" aria-label="' + T('Jeux', 'Games') + '">' +
     svg('<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/>') + '</a></div>';
@@ -347,6 +349,7 @@
     b.after(d);
   })();
   document.addEventListener('click', e => { if (e.target.closest('[data-pkb-search]')) openSearch(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-pkb-classic]') && window.pkSetLayout) { e.preventDefault(); pkSetLayout(true); } });
 
   // ── site map page ──
   const sm = document.createElement('div');
@@ -791,17 +794,6 @@
   // the section name in the path opens that section in the menu too
   document.addEventListener('click', e => { const a = e.target.closest('a[data-pkb-sec]'); if (a) showSec(a.dataset.pkbSec); });
   sync();
-
-  // ── beta notice: what changed, in one line; can be closed ──
-  (function notice() {
-    const n = document.querySelector('.pk-beta-note'); if (!n) return;
-    let closed = false; try { closed = localStorage.getItem('pk-beta-note') === '0'; } catch (e) { /* ignore */ }
-    if (closed) { n.remove(); return; }
-    n.innerHTML = '<span>' + T('<b>Version bêta</b> · rubriques par métier, Électricité et Gaz & CO₂ séparés, la Météo en rubrique à part, la Veille en journal « Around the Klock ». Aucun graphique n’est retiré. Bouton « Bêta » en haut pour revenir à la version actuelle.',
-      '<b>Beta</b> · sections by job, Power and Gas & CO₂ apart, Weather as a section of its own, Intelligence as a newspaper, « Around the Klock ». No chart is removed. “Beta” button at the top to go back to the current version.') +
-      '</span><button type="button" class="pk-beta-note-x" aria-label="' + T('Fermer', 'Close') + '">×</button>';
-    n.querySelector('button').addEventListener('click', () => { n.remove(); try { localStorage.setItem('pk-beta-note', '0'); } catch (e) { /* ignore */ } });
-  })();
 
   // ── Today: the originator's benchmarks first, the stories after the figures ──
   (function home() {
