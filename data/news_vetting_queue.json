@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:39:41+00:00",
+ "updated": "2026-12-10T04:40:57+00:00",
  "outlets": [
   {
    "outlet": "Mediaterranee",
@@ -34,6 +34,18 @@
   {
    "outlet": "Delta FM",
    "site": "deltafm.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Exchange Rates UK",
+   "site": "exchangerates.org.uk",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Juriguide",
+   "site": "juriguide.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -92,6 +104,12 @@
    "first_seen": "2026-12-09"
   },
   {
+   "outlet": "MoneyVox",
+   "site": "moneyvox.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Mosaique FM",
    "site": "mosaiquefm.net",
    "n": 1,
@@ -130,6 +148,12 @@
   {
    "outlet": "Shanghai Metals Market",
    "site": "news.metal.com",
+   "n": 1,
+   "first_seen": "2026-12-09"
+  },
+  {
+   "outlet": "Sumitomo Corporation",
+   "site": "sumitomocorp.com",
    "n": 1,
    "first_seen": "2026-12-09"
   },
