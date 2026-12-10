@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T15:41:02+00:00",
+ "updated": "2026-12-10T16:08:49+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -80,6 +80,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "ID, l'Info Durable",
+   "site": "linfodurable.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Indonesia Business Post",
    "site": "indonesiabusinesspost.com",
    "n": 1,
@@ -92,8 +98,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Kingofgeek",
-   "site": "kingofgeek.com",
+   "outlet": "l'Agriculteur Normand",
+   "site": "agriculteur-normand.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -128,20 +134,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "The Arab Weekly",
    "site": "thearabweekly.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-10"
   },
