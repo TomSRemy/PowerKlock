@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T14:03:33+00:00",
+ "updated": "2026-12-10T14:40:59+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -68,6 +68,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "FXStreet",
+   "site": "fxstreet.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Indonesia Business Post",
    "site": "indonesiabusinesspost.com",
    "n": 1,
@@ -80,14 +86,14 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Le Tribunal du Net",
-   "site": "letribunaldunet.fr",
+   "outlet": "Kingofgeek",
+   "site": "kingofgeek.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
+   "outlet": "Le Tribunal du Net",
+   "site": "letribunaldunet.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -100,6 +106,12 @@
   {
    "outlet": "Savoie News",
    "site": "savoie-news.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
