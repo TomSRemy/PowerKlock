@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T13:41:13+00:00",
+ "updated": "2026-12-10T14:03:33+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -68,12 +68,6 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "horizonactu.fr",
-   "site": "horizonactu.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "Indonesia Business Post",
    "site": "indonesiabusinesspost.com",
    "n": 1,
@@ -82,12 +76,6 @@
   {
    "outlet": "Jean-Marc Morandini",
    "site": "jeanmarcmorandini.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Kingofgeek",
-   "site": "kingofgeek.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -116,20 +104,8 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "The Arab Weekly",
    "site": "thearabweekly.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-10"
   },
