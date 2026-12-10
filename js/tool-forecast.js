@@ -151,7 +151,9 @@
       const r = await fetch(DATA_BASE + 'history/daily/' + iso + '.json', { cache: 'no-cache' }); if (!r.ok) return null;
       const j = await r.json(), a = j.zones && j.zones[zone] && j.zones[zone].hourly;
       if (!Array.isArray(a) || !a.some(v => v != null)) return null;
-      const k = a.length / 24; return Array.from({ length: 24 }, (_, h) => { const v = a.slice(h * k, h * k + k).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; });
+      const k = a.length / 24, out = Array.from({ length: 24 }, (_, h) => { const v = a.slice(h * k, h * k + k).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; });
+      out.avg = j.zones[zone].avg;   // the published daily average (a 25-hour day keeps 96 quarter-hours: their mean is not the day's price)
+      return out;
     } catch (_) { return null; }
   }
 
@@ -244,7 +246,7 @@
     const calTxt = !sc && p50k ? TT(`niveau calé sur le P50 saisi (${S.p50} kWh/kWc, modèle ×${p50k.toFixed(2)})`, `level set on the P50 entered (${S.p50} kWh/kWc, model ×${p50k.toFixed(2)})`)
       : sc ? TT(`calé sur la production mesurée du site (${sc.period}, erreur ${(sc.nmae0 * 100).toFixed(1)} → ${(sc.nmae1 * 100).toFixed(1)} % de la capacité)`, `calibrated on the site’s metered output (${sc.period}, error ${(sc.nmae0 * 100).toFixed(1)} → ${(sc.nmae1 * 100).toFixed(1)} % of capacity)`)
       : S.tech === 'solar' && S.calFr ? TT('correction mensuelle apprise sur la production solaire française', 'monthly correction learned on French solar output') : TT('modèle générique', 'generic model');
-    if (st) st.textContent = `${S.tech === 'solar' ? TT('Solaire', 'Solar') : TT('Éolien', 'Wind')} · ${f2(S.lat)}, ${f2(S.lon)} · ${f1(S.mw)} MW · ${TT('moyenne de', 'average of')} ${nModels} ${TT('modèles météo', 'weather models')} · ${calTxt} · ${TT('relevé à', 'fetched')} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })}`;
+    if (st) st.textContent = `${S.tech === 'solar' ? TT('Solaire', 'Solar') : TT('Éolien', 'Wind')} · ${f2(S.lat)}, ${f2(S.lon)} · ${f1(S.mw)} MW · ${nModels > 1 ? TT('moyenne de', 'average of') + ' ' + nModels + ' ' + TT('modèles météo', 'weather models') : TT('1 modèle météo', '1 weather model')} · ${calTxt} · ${TT('relevé à', 'fetched')} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })}`;
   }
 
   function render(R) {
@@ -300,12 +302,12 @@
       const E = prod.reduce((s, v) => s + (v || 0), 0);
       if (!pr) { rows.push({ d, E, none: true }); continue; }
       let rev = 0, neg = 0, negE = 0; prod.forEach((v, hh) => { if (v == null || pr[hh] == null) return; if (pr[hh] <= 0) { neg++; negE += v; if (S.curt) { const k = siteCal() && siteCal().curtRatio != null ? siteCal().curtRatio : 0; negE -= v * k; rev += v * k * pr[hh]; return; } } rev += v * pr[hh]; });
-      const base = pr.filter(x => x != null).reduce((s, x) => s + x, 0) / pr.filter(x => x != null).length;
+      const base = pr.avg != null ? pr.avg : pr.filter(x => x != null).reduce((s, x) => s + x, 0) / pr.filter(x => x != null).length;
       const Ep = S.curt ? E - negE : E;
       rows.push({ d, E: Ep, rev, cap: Ep ? rev / Ep : null, base, neg, negE });
     }
     const name = d => d === t0 ? 'Today' : 'Tomorrow';
-    host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Day</th><th>Production MWh</th><th>Day-ahead base €/MWh</th><th>Capture price €/MWh</th><th>Revenue €</th><th>Hours ≤ 0 €</th><th>Output in those hours MWh</th></tr></thead><tbody>` +
+    host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Day</th><th>Production MWh</th><th>Day-ahead base €/MWh</th><th>Capture price €/MWh</th><th translate="no">${TT('Revenu €', 'Revenue €')}</th><th>Hours ≤ 0 €</th><th>Output in those hours MWh</th></tr></thead><tbody>` +
       rows.map(r => r.none ? `<tr><td style="text-align:left">${name(r.d)}</td><td>${f1(r.E)}</td><td colspan="5" style="text-align:left;color:var(--tx3)">day-ahead prices not published yet (around 13:00 the day before)</td></tr>`
         : `<tr><td style="text-align:left">${name(r.d)}</td><td>${f1(r.E)}</td><td>${f2(r.base)}</td><td><b>${f2(r.cap)}</b></td><td>${f0(r.rev)}</td><td>${r.neg}</td><td>${f1(r.negE)}${r.negE > 0 ? (S.curt ? ' <span style="color:var(--tx3)">· curtailed</span>' : ' <span style="color:#ED6965">· curtail?</span>') : ''}</td></tr>`).join('') +
       `</tbody></table></div><div class="fuel-note">Zone ${S.zone} · forecast production × the hourly day-ahead price of the zone. Hours at zero or negative prices: output there is paid nothing or costs money, the hours to curtail under a contract that allows it.</div>`;
@@ -356,6 +358,8 @@
   }
   function wire() {
     const page = $('page-fcst'); if (!page || page.dataset.wired) return; page.dataset.wired = '1';
+    // the units beside the fields in the reader's language (kWc and /an in French, kWp and /yr in English)
+    { const em = $('fc-p50') && $('fc-p50').parentNode.querySelector('em'); if (em) { em.setAttribute('translate', 'no'); em.textContent = TT('kWh/kWc/an', 'kWh/kWp/yr'); } }
     const ids = { 'fc-inj': 'inj', 'fc-p50': 'p50', 'fc-tech': 'tech', 'fc-lat': 'lat', 'fc-lon': 'lon', 'fc-mw': 'mw', 'fc-tilt': 'tilt', 'fc-az': 'az', 'fc-loss-s': 'lossS', 'fc-hub': 'hub', 'fc-cls': 'cls', 'fc-loss-w': 'lossW', 'fc-zone': 'zone' };
     // sane ranges: a value outside is brought back to the nearest limit, and said so
     const RANGE = { lat: [-90, 90, 'latitude'], lon: [-180, 180, 'longitude'], mw: [0.01, 5000, 'capacity (MW)'], tilt: [0, 90, 'tilt (°)'], az: [-180, 180, 'azimuth (°)'],

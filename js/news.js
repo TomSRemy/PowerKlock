@@ -1358,6 +1358,9 @@ function loadOverview() {
 // needs a duration, so those results are labelled with the assumption.
 const CONV_POWER = { MW: 1, GW: 1e3 };                     // in MW
 const CONV_ENERGY = { MWh: 1, GWh: 1e3, TWh: 1e6 };        // in MWh
+// prices (the page says « energy, power and price units »): the wholesale €/MWh in the units of a bill, and a yearly
+// price per MW of power (capacity, battery tolls: k€/MW/yr) as its equivalent per hour and per MWh of baseload
+const CONV_PRICE = { '€/MWh': 1, 'k€/MW/an': 1000 / 8760 };   // in €/MWh (k€/MW/yr ÷ 8,760 h)
 
 function setConvUnit(unit, btn) {
   convUnit = unit;
@@ -1375,10 +1378,17 @@ function _convFmt(v) {
 
 function updateConverter() {
   const val = parseFloat(document.getElementById('conv-input').value) || 0;
-  const isPower = convUnit in CONV_POWER;
-  const base = val * (isPower ? CONV_POWER[convUnit] : CONV_ENERGY[convUnit]);   // MW or MWh
+  const isPower = convUnit in CONV_POWER, isPrice = convUnit in CONV_PRICE;
+  const base = val * (isPrice ? CONV_PRICE[convUnit] : isPower ? CONV_POWER[convUnit] : CONV_ENERGY[convUnit]);   // €/MWh, MW or MWh
   const cards = [];
-  if (isPower) {
+  if (isPrice) {
+    const L = (f, e) => { try { return localStorage.getItem('pk-lang') === 'en' ? e : f; } catch (_) { return f; } };
+    cards.push({ u: '€/MWh', v: base, d: L('prix de gros de l’électricité', 'wholesale power price') });
+    cards.push({ u: 'c€/kWh', v: base / 10, d: L('centimes par kWh, comme sur une facture (hors taxes et réseau)', 'cents per kWh, as on a bill (before taxes and grid fees)') });
+    cards.push({ u: '€/kWh', v: base / 1000, d: L('1 MWh = 1 000 kWh', '1 MWh = 1,000 kWh') });
+    cards.push({ u: L('k€/MW/an', 'k€/MW/yr'), k: 'k€/MW/an', v: base * 8.76, d: L('1 MW pendant 8 760 h : capacité, toll de batterie', '1 MW over 8,760 h: capacity, battery toll') });
+    cards.push({ u: L('€/MW/jour', '€/MW/day'), v: base * 24, d: L('1 MW pendant 24 h : prix des réserves (FCR, aFRR)', '1 MW over 24 h: reserve prices (FCR, aFRR)') });
+  } else if (isPower) {
     Object.keys(CONV_POWER).forEach(u => cards.push({ u, v: base / CONV_POWER[u], d: u === 'MW' ? 'Megawatt (power)' : 'Gigawatt = 1,000 MW' }));
     cards.push({ u: 'MWh / hour', v: base, d: 'energy delivered in one hour at full output' });
     cards.push({ u: 'TWh / year', v: base * 8760 / 1e6, d: 'at 100% load factor (8,760 h)' });
@@ -1387,7 +1397,7 @@ function updateConverter() {
     cards.push({ u: 'MW average', v: base / 8760, d: 'if spread evenly over one year' });
   }
   document.getElementById('conv-results').innerHTML = cards.map(c => {
-    const active = c.u === convUnit ? 'border-color:var(--accent)' : '';
+    const active = (c.k || c.u) === convUnit ? 'border-color:var(--accent)' : '';
     return `<div class="conv-result" style="${active}">
       <div class="conv-result-label">${c.u}</div>
       <div class="conv-result-value">${_convFmt(c.v)}</div>

@@ -244,7 +244,8 @@ details.pkb-meth { margin-top: 8px; }
         '<div class="pk-gf-group pkb-chips" id="pkb-cf-prof" role="group" aria-label="' + T('Profil de consommation', 'Consumption profile') + '">' +
           '<button type="button" class="pk-gf-btn" data-p="office">' + T('Bureau (exemple)', 'Office (example)') + '</button>' +
           '<button type="button" class="pk-gf-btn" data-p="PRO1">' + T('Commerce ou bureau ≤ 36 kVA', 'Shop or office ≤ 36 kVA') + '</button>' +
-          '<button type="button" class="pk-gf-btn" data-p="RES1">' + T('Logement', 'Home') + '</button></div>' +
+          '<button type="button" class="pk-gf-btn" data-p="RES1">' + T('Logement', 'Home') + '</button>' +
+          '<button type="button" class="pk-gf-btn" data-p="flat">' + T('Industrie en continu', 'Round-the-clock industry') + '</button></div>' +
         '<div class="cf-form" style="grid-template-columns:minmax(0,1fr)"><label class="cf-field"><span>' + T('Consommation par an', 'Consumption per year') + '</span><span class="cf-in"><input type="number" id="pkb-cf-mwh" min="0.1" step="any"><em>MWh</em></span></label></div>' +
         '<div class="cf-status" id="pkb-cf-prof-src"></div>' +
         '<details class="pk-howto" id="pkb-cf-file"><summary>' + T('Ou déposez votre courbe (CSV, Excel, export Enedis) : elle remplace le profil type', 'Or drop your curve (CSV, Excel, Enedis export): it replaces the standard profile') + '</summary></details></div>' +
@@ -289,7 +290,7 @@ details.pkb-meth { margin-top: 8px; }
     const openDetail = id => { const el = $(id); if (!el) return; el.classList.remove('collapsed'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
 
     // ── step 1: a profile and a yearly consumption, no file needed ──
-    const PROF = { office: null, PRO1: null, RES1: null };
+    const PROF = { office: null, PRO1: null, RES1: null, flat: null };
     let prof = ls('pk-cf-prof') || 'office'; if (!(prof in PROF)) prof = 'office';
     const mwhIn = $('pkb-cf-mwh');
     const paintProf = () => wrap.querySelectorAll('#pkb-cf-prof .pk-gf-btn').forEach(b => b.classList.toggle('active', b.dataset.p === prof));
@@ -299,6 +300,9 @@ details.pkb-meth { margin-top: 8px; }
         const rows = window.PKCarbonTool.example(); let k = 0; for (let i = 1; i < rows.length; i++) k += +rows[i][1];
         return (PROF[p] = { rows, kwh: k, year: 2025, label: T('Exemple de l’outil : immeuble de bureaux', 'Tool example: office building'), src: T('Courbe d’exemple de l’outil (synthétique : un bureau ouvert en semaine de 7 h à 19 h 30, chauffage et climatisation selon la saison), 2025.', 'The tool’s example curve (synthetic: an office open on weekdays 7:00–19:30, heating and cooling by season), 2025.') });
       }
+      // an industrial site running day and night (3 × 8): the same power every quarter-hour of 2025, no data file needed
+      if (p === 'flat') { const n = 35040; return (PROF[p] = { shape: new Array(n).fill(1), t0: Date.parse('2024-12-31T23:00:00Z'), sum: n, year: 2025, label: T('Industrie en continu (ruban)', 'Round-the-clock industry (flat load)'),
+        src: T('Profil plat (synthétique) : la même puissance à chaque quart d’heure de 2025, comme un site industriel en 3 × 8 sans arrêt. Déposez la courbe du site pour ses arrêts et ses pointes.', 'Flat profile (synthetic): the same power every quarter-hour of 2025, like an industrial site running three shifts without a stop. Drop the site’s curve for its stops and peaks.') }); }
       const j = await get('data/enedis_profiles/' + p + '.json'); if (!j || !j.v) return null;
       const t0 = Date.parse(j.t0), s = j.v.reduce((a, b) => a + b, 0);
       return (PROF[p] = { shape: j.v, t0, sum: s, year: j.year, label: EN() ? j.label_en : j.label_fr,
@@ -325,7 +329,9 @@ details.pkb-meth { margin-top: 8px; }
       prof = b.dataset.p; ls('pk-cf-prof', prof); paintProf(); loadProfile();
     });
     let tm = null;
-    mwhIn.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { if (+mwhIn.value > 0) { if (prof !== 'office') ls('pk-cf-mwh', mwhIn.value); loadProfile(); } }, 500); });
+    mwhIn.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { if (+mwhIn.value > 0) { if (prof !== 'office') ls('pk-cf-mwh', mwhIn.value); loadProfile(); }
+      // 0, a negative figure or text: the result below stays the previous one, so say what is expected
+      else if (mwhIn.value !== '' || mwhIn.validity.badInput) $('pkb-cf-prof-src').textContent = T('Indiquez une consommation annuelle supérieure à 0 MWh : le résultat ci-dessous est celui de la valeur précédente.', 'Enter a yearly consumption above 0 MWh: the result below is the previous value’s.'); }, 500); });
     paintProf();
 
     // ── step 2: the contract in one question ──

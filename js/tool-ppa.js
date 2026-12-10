@@ -2478,7 +2478,12 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   function genNote(o) {
     let el = $('pp-gen-note'); const G = D.fcst && D.fcst.generator, fr = FRDOC();
     const age = G && G.asOf ? (Date.now() - Date.parse(G.asOf + 'T12:00:00Z')) / 864e5 : null;
-    const msg = !G || o.ppaGen == null
+    const hz = G && G.horizon, t1 = o.tenor && o.tenor[o.tenor.length - 1], t0 = o.tenor && o.tenor[0];
+    // a delivery that runs past the years the generator simulates has no published price: the weekly job is not at fault
+    const out = hz && o.ppaGen == null && (t1 > hz[1] || t0 < hz[0]);
+    const msg = out ? (fr ? `<b>Pas de prix publié pour cette livraison :</b> le générateur de scénarios simule les années ${hz[0]} à ${hz[1]}. Les méthodes de référence ci-dessous couvrent toute la durée ; pour un prix publié, terminez la livraison en ${hz[1]} au plus tard.`
+        : `<b>No published price for this delivery:</b> the scenario generator simulates the years ${hz[0]} to ${hz[1]}. The reference methods below cover the whole tenor; for a published price, end the delivery in ${hz[1]} at the latest.`)
+      : !G || o.ppaGen == null
       ? (fr ? '<b>Générateur de scénarios indisponible :</b> le prix affiché retombe sur les méthodes de référence. Le job hebdomadaire est à relancer.' : '<b>Scenario generator unavailable:</b> the price shown falls back on the reference methods. The weekly job needs a rerun.')
       : G.restored ? (fr ? `<b>Générateur remis depuis la semaine précédente (${G.asOf}) :</b> le calcul de cette semaine a échoué, le prix publié reste celui du générateur mais n’est pas à jour.` : `<b>Generator put back from the previous week (${G.asOf}):</b> this week's run failed; the published price stays the generator's but is not up to date.`)
       : age != null && age > 10 ? (fr ? `<b>Générateur daté du ${G.asOf} :</b> plus de 10 jours, le job hebdomadaire n’a pas tourné.` : `<b>Generator dated ${G.asOf}:</b> over 10 days old, the weekly job has not run.`) : '';
@@ -2546,7 +2551,12 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
   function wire() {
     const page = $('page-ppapricer'); if (!page || page.dataset.wired) return;
     page.dataset.wired = '1';
-    Object.entries(FIELDS).forEach(([id, k]) => { const e = $(id); if (e) e.addEventListener('change', ev => { const v = ev.target.value === '' ? null : parseFloat(ev.target.value); S[k] = v != null && isFinite(v) ? v : null; run(); }); });
+    // a value outside its range goes back to the automatic one (a capacity or volume of 0 or less, a discount rate of −100 %
+    // priced "NaN"; a share above 100 % is not a share)
+    const RANGE = { mw: [1e-6, 1e5], volume: [1e-6, 1e9], degr: [0, 20], disc: [0, 50], alpha: [1, 50], curtPct: [0, 100], tenorStart: [thisYear(), thisYear() + 40], tenorEnd: [thisYear(), thisYear() + 40] };
+    Object.entries(FIELDS).forEach(([id, k]) => { const e = $(id); if (e) e.addEventListener('change', ev => { let v = ev.target.value === '' ? null : parseFloat(ev.target.value); const r = RANGE[k];
+      if (v != null && isFinite(v) && r && (v < r[0] || v > r[1])) { v = null; ev.target.value = ''; }
+      S[k] = v != null && isFinite(v) ? v : null; run(); }); });
     page.addEventListener('click', e => { const t = e.target.closest('.pp-auto.man[data-k]'); if (!t) return; e.preventDefault(); S[t.dataset.k] = null; const id = Object.keys(FIELDS).find(i => FIELDS[i] === t.dataset.k); if (id) $(id).value = ''; run(); });
     [['pp-tech', 'tech'], ['pp-basis', 'basis'], ['pp-model', 'model'], ['pp-conv', 'conv'], ['pp-method', 'method'], ['pp-hedge', 'hedge']].forEach(([id, k]) => { const e = $(id); if (e) { e.value = S[k]; e.addEventListener('change', ev => { S[k] = ev.target.value; if (k === 'tech') S.years = null; run(); }); } });
     // the hedge ratio priced and the two risks the aggregator can leave out of the price
@@ -2564,6 +2574,8 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     const vh = $('pp-vsa-h'); if (vh) vh.addEventListener('change', () => { VSH = vh.value; renderVsActual(); });
     // first and last month delivered (January → December by default: whole calendar years)
     ['pp-m0', 'pp-m1'].forEach(id => { const el = $(id); if (el) el.addEventListener('change', e => { S[id === 'pp-m0' ? 'm0' : 'm1'] = +e.target.value; run(); }); });
+    // « mai » in lower case like the eleven other months (the page dictionary reads « May » as the short month of the tables, « Mai »)
+    if (FRDOC()) ['pp-m0', 'pp-m1'].forEach(id => { const o5 = $(id) && $(id).querySelector('option[value="5"]'); if (o5) { o5.setAttribute('translate', 'no'); o5.textContent = 'mai'; } });
     $('pp-pct').addEventListener('input', e => { $('pp-pct-v').textContent = 'P' + e.target.value; });
     $('pp-xlsx').addEventListener('click', exportXlsx);
     // the inputs stay folded once folded; the folded bar shows their summary
@@ -2658,7 +2670,7 @@ ${FRDOC() ? `<p>RTE éCO2mix (production nationale, 15 min) · prix day-ahead EN
     const I = o.modelRiskInfo || null;
     return { gen: GEN_ONLY(), pub: o.ppaGen, tech: S.tech, tenor: o.tenor, m0: o.m0, m1: o.m1, fwds: o.fwds, fwdDate: D.fwdDate, known: Object.keys(D.fwd).map(Number).sort(),
       hedge: o.hedgeUsed, imb: o.imb, goW: o.goW, margin: o.margin, add: o.add, volume: o.volume, useAsset: !!o.useAsset, assetName: S.assetName, lo: o.ppaGenLo, hi: o.ppaGenHi,
-      mae: I && I.maeEur, maeN: I && I.n, modelRisk: o.modelRiskDyn, wf: sumWfSteps(o), adv: advCount(), auto: o.auto, ppaRefs: { pct: o.ppaPct, build: o.ppaBuild, fpc: o.ppaFpc, wx: o.ppaWx, eu: o.ppaEu } };
+      mae: I && I.maeEur, maeN: I && I.n, modelRisk: o.modelRiskDyn, wf: sumWfSteps(o), adv: advCount(), auto: o.auto, horizon: (D.fcst && D.fcst.generator && D.fcst.generator.horizon) || null, ppaRefs: { pct: o.ppaPct, build: o.ppaBuild, fpc: o.ppaFpc, wx: o.ppaWx, eu: o.ppaEu } };
   }
   // the published price of the other technology on the same inputs (the national profile): forward shape and weather
   // simulation left out (not in that price), kept per inputs
