@@ -91,3 +91,31 @@ both = nxt.replace('<TimeSeries>', '<TimeSeries><Period><timeInterval><start>202
                    + '</Period></TimeSeries><TimeSeries>', 1)
 assert all(p['price'] == 190 for p in fd.parse_prices(both, '202611210000', '202611220000')), 'day asked for not kept'
 print('ok a day not yet published stays empty (the next day is not filed under it)')
+
+# 25-hour day: the day's figures are counted on its 100 quarter-hours, not on the 96 slots. The first 02:00 hour is
+# negative for two quarter-hours, the second time it is positive: 0.5 h negative as published (the slots, which hold
+# the repeated hour once, averaged, would say 0 h), minimum -10, average over 100 points. Belgium, 25 Oct. 2026:
+# 5.5 h negative at ENTSO-E and Energy-Charts, 5.0 h on the slots.
+import pk_time
+long_p = [50.0] * 100
+long_p[8], long_p[9] = -10.0, -10.0      # 02:00 and 02:15, first time
+long_p[12], long_p[13] = 30.0, 30.0      # 02:00 and 02:15, second time
+xl = doc('2026-10-24T22:00Z', '2026-10-25T23:00Z', 'PT15M', long_p)
+for name, slots in (('live reader', fd.parse_prices(xl, '202610242200', '202610252300')),
+                    ('backfill reader', es._parse_prices_xml(xl, es._parse_dt('202610242200'), es._parse_dt('202610252300')))):
+    st = pk_time.day_stats(slots)
+    assert st['negH'] == 0.5, f'{name}: negative hours {st["negH"]}, expected 0.5'
+    assert st['min'] == -10.0 and st['max'] == 50.0, f'{name}: {st}'
+    assert st['avg'] == round(sum(long_p) / 100, 2), f'{name}: average {st["avg"]} is not the mean of the 100 points'
+snap = es.build_daily_snapshot('2026-10-25', {'BE': es._parse_prices_xml(xl, es._parse_dt('202610242200'), es._parse_dt('202610252300'))}, {})
+assert snap['zones']['BE']['negH'] == 0.5 and snap['zones']['BE']['avg'] == round(sum(long_p) / 100, 2), snap['zones']['BE']
+assert len(snap['zones']['BE']['hourly']) == 96
+# hours to the quarter-hour: 11 negative quarter-hours are 2.75 h, not 2.8 h
+q = [10.0] * 96
+for i in range(11):
+    q[40 + i] = -1.0
+assert es.build_daily_snapshot('2026-03-19', {'FR': q}, {})['zones']['FR']['negH'] == 2.75
+# monthly weights: the hour 02:00-03:00 of the last Sunday of October counts twice, no other slot does
+assert sum(pk_time.slot_weights('2026-10-25')) == 100 and pk_time.slot_weights('2026-10-25')[8:12] == [2, 2, 2, 2]
+assert sum(pk_time.slot_weights('2026-10-18')) == 96 and sum(pk_time.slot_weights('2026-03-29')) == 96 and sum(pk_time.slot_weights('2025-10-26')) == 100
+print('ok 25-hour day: average, extremes and negative hours on the 100 quarter-hours; hours to the quarter-hour')

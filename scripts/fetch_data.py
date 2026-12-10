@@ -241,12 +241,11 @@ def parse_prices(xml_text, req_start_str=None, req_end_str=None):
     from pk_time import local_slots
     out = _Slots({'hour': k, 'price': v} for k, v in enumerate(local_slots(best, carry_forward)))
     out.day_prices = [v for v in carry_forward(_day_len(best)) if v is not None]   # every point of the day (92, 96 or 100 quarter-hours)
+    out.res_minutes = best['res_minutes']
     return out
 
 
-class _Slots(list):
-    """the 96 slots, plus .day_prices: all the day's points, for its average (a 25-hour day counts its repeated hour twice)"""
-    day_prices = None
+from pk_time import DaySlots as _Slots   # the 96 slots, plus .day_prices: all the day's points, for its average, extremes and negative hours
 
 
 def _day_len(best):
@@ -396,11 +395,15 @@ def fetch_prices(offset=0):
             prices = [p['price'] for p in pts if p['price'] is not None]
             if not prices:
                 continue
-            day_p  = getattr(pts, 'day_prices', None) or prices   # all the day's points (clock-change days: 92 or 100)
-            avg    = round(sum(day_p)/len(day_p), 2)
-            mn, mx = min(prices), max(prices)
-            min_slot = next(p['hour'] for p in pts if p['price'] is not None and p['price']==mn)
-            max_slot = next(p['hour'] for p in pts if p['price'] is not None and p['price']==mx)
+            # the day's figures on all its points (clock-change days: 92 or 100 quarter-hours), not on the 96 slots:
+            # the repeated hour of the 25-hour day is held once, averaged, in the slots
+            from pk_time import day_stats
+            st     = day_stats(pts)
+            avg    = st['avg']
+            mn, mx = st['min'], st['max']
+            priced = [p for p in pts if p['price'] is not None]
+            min_slot = min(priced, key=lambda p: abs(p['price'] - mn))['hour']   # the slot of that price (the nearest one when it sits in the repeated hour)
+            max_slot = min(priced, key=lambda p: abs(p['price'] - mx))['hour']
             n_slots = len(pts)
             mins_per_slot = round(24*60/n_slots) if n_slots > 0 else 60
             def slot_to_hhmm(slot):
@@ -409,12 +412,10 @@ def fetch_prices(offset=0):
                 return f"{h:02d}:{m:02d}"
             min_hr = slot_to_hhmm(min_slot)
             max_hr = slot_to_hhmm(max_slot)
-            # ── Negative hours: count slots with price < 0, multiply by slot duration
-            # Use mins_per_slot (computed above) to be consistent across granularities.
-            # Store in MINUTES (integer) to avoid float noise; the frontend converts to "HH h MM min".
-            neg_slot_count = sum(1 for p in pts if p['price'] is not None and p['price'] < 0)
-            neg_minutes = neg_slot_count * mins_per_slot   # always integer minutes
-            neg_hrs = round(neg_minutes / 60, 2)            # for backward compat (zones in 60-min get whole hours)
+            # ── Negative hours: every published point below 0 × its length (15 or 60 min). Counted on the day's own
+            # points: on the 25-hour day the 96 slots missed the quarter-hours negative only one of the two times
+            # (Belgium 25 Oct. 2026: 5.5 h published, 5.0 h on the slots; 26 Oct. 2025: 2.25 h against 2.0 h).
+            neg_hrs = st['negH']
 
             # Yesterday for delta
             vs_yday = None
@@ -639,14 +640,15 @@ def finalize_yesterday():
                     filled[i] = new_hourly[i]
                     n_filled += 1
             if n_filled:
-                valid = [v for v in filled if v is not None]
-                n_slots = len(filled)
-                mins_per_slot = round(24 * 60 / n_slots) if n_slots else 60
+                # the day now equals the fresh document: its figures on all its points (a 25-hour day has 100
+                # quarter-hours, the mean of the 96 slots is not its average); else on the slots as filled
+                from pk_time import day_stats
+                st = day_stats(new_pts if filled == new_hourly else filled)
                 ze['hourly'] = filled
-                ze['min'] = round(min(valid), 2)
-                ze['max'] = round(max(valid), 2)
-                ze['avg'] = round(sum(valid) / len(valid), 2)
-                ze['negH'] = round(sum(1 for v in valid if v < 0) * mins_per_slot / 60, 2)
+                ze['min'] = st['min']
+                ze['max'] = st['max']
+                ze['avg'] = st['avg']
+                ze['negH'] = st['negH']
                 pk, off = peak_offpeak_from_hourly(filled)
                 if pk is not None:
                     ze['peakAvg'] = pk
@@ -997,6 +999,9 @@ def fetch_crossborder():
                                 'out_Domain':to_eic,'periodStart':today,'periodEnd':tomorrow})
                 imp_vals = _flow_quantities(xml_i)
                 avg_imp = round(sum(imp_vals)/len(imp_vals)) if imp_vals else 0
+                if not exp_vals and not imp_vals:   # nothing published for this border: no line, never a flow of 0 MW that was not measured
+                    print(f"    {from_c}->{to_c}: no flow published")
+                    continue
                 flows.append({
                     'partner': f"{to_c} · {ZONE_NAMES.get(to_c,to_c)}",
                     'imports': avg_imp,
@@ -1046,6 +1051,27 @@ def keep_missing(path, fresh, hours=6):
             print(f"  {path}: {c} missing this run, last snapshot kept")
     return fresh
 
+def keep_missing_flows(path, fresh, hours=6):
+    """Cross-border flows: a country whose borders all came back empty this run (ENTSO-E answered nothing for
+    France on 10 Dec. 2026 at 17:53 UTC: the file went out with "FR": [] and the France flows vanished from the
+    pages) keeps its last snapshot when it is under `hours` old. Returns (countries, {country: time of the
+    snapshot kept}); the borders are lists, so the time is written beside them, under 'kept_from'."""
+    kept = {}
+    try:
+        with open(path) as f:
+            old = json.load(f)
+        was = old.get('kept_from') or {}
+        for c, v in (old.get('countries') or {}).items():
+            if fresh.get(c) or not v:
+                continue
+            at = was.get(c) or old['updated']
+            if datetime.utcnow() - datetime.fromisoformat(at.rstrip('Z')) <= timedelta(hours=hours):
+                fresh[c] = v; kept[c] = at
+                print(f"  {path}: {c} empty this run, last snapshot kept ({at})")
+    except (OSError, ValueError, KeyError, AttributeError):
+        pass
+    return fresh, kept
+
 if __name__ == '__main__':
     ts = datetime.utcnow().isoformat() + 'Z'
     print(f"\nPowerDesk fetch — {ts}\n")
@@ -1069,7 +1095,8 @@ if __name__ == '__main__':
     write_json('data/load.json', {'updated': ts, 'slotTz': 'Europe/Paris', 'countries': keep_missing('data/load.json', load)})
 
     crossborder = fetch_crossborder()
-    write_json('data/crossborder.json', {'updated': ts, 'countries': crossborder})
+    crossborder, xb_kept = keep_missing_flows('data/crossborder.json', crossborder)
+    write_json('data/crossborder.json', dict({'updated': ts, 'countries': crossborder}, **({'kept_from': xb_kept} if xb_kept else {})))
 
     # ── Write daily history snapshot ──
     today_str = datetime.utcnow().strftime('%Y-%m-%d')

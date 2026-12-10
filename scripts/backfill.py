@@ -198,7 +198,7 @@ def summarise(hourly):
         'avg': round(sum(valid)/len(valid), 2),
         'min': round(min(valid), 2),
         'max': round(max(valid), 2),
-        'negH': round(len(neg) * mins_per_slot / 60, 1),
+        'negH': round(len(neg) * mins_per_slot / 60, 2),   # to the quarter-hour: 2.75 h, not 2.8 h
         'n': n,
     }
 

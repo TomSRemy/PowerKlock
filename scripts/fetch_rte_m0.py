@@ -21,7 +21,9 @@ from datetime import datetime, timezone
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DAILY = os.path.join(ROOT, 'data', 'history', 'daily')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pk_time import slot_weights   # noqa: E402
+DAILY =os.path.join(ROOT, 'data', 'history', 'daily')
 OUT = os.path.join(ROOT, 'data', 'm0.json')
 DATASET = 'courbes-de-production-mensuelles-eolien-solaire-complement-de-remuneration'
 URL = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/' + DATASET +
@@ -103,11 +105,15 @@ def main():
     months = []
     for ym in sorted(acc):
         m = acc[ym]
-        # Monthly baseload from the same daily files (every published slot).
-        base_v = []
+        # Monthly baseload from the same daily files: every published slot, the repeated hour of the 25-hour day
+        # (held once in the 96 slots) counted twice, so the month's real hours as EPEX and the CRE count them
+        # (October 2026: 165.83, against 166.05 on the plain slots).
+        b_sum = b_n = 0.0
         for d in sorted(m['days']):
-            base_v.extend(v for v in fr_prices(d) if v is not None)
-        base = sum(base_v) / len(base_v) if base_v else None
+            for v, k in zip(fr_prices(d), slot_weights(d)):
+                if v is not None:
+                    b_sum += v * k; b_n += k
+        base = b_sum / b_n if b_n else None
         if not m['w'] or base is None:
             continue
         wind_m0 = m['pw'] / m['w']

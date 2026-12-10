@@ -429,8 +429,11 @@ def _parse_prices_xml(xml_text, req_start=None, req_end=None):
         return out
 
     # on the zone's own clock: the clock-change days have 92 or 100 quarter-hours (scripts/pk_time.py)
-    from pk_time import local_slots
-    return local_slots(best, carry_forward)
+    from pk_time import local_slots, DaySlots, day_points
+    out = DaySlots(local_slots(best, carry_forward))
+    out.day_prices = day_points(best, carry_forward)   # every point of the day, for its average and negative hours
+    out.res_minutes = best['res_minutes']
+    return out
 
 
 def _parse_generation_xml(xml_text):
@@ -604,17 +607,17 @@ def build_daily_snapshot(date_str, prices_per_zone, genmix_per_zone):
         valid = [p for p in hourly if p is not None]
         if not valid:
             continue
-        n_slots = len(hourly)
-        mins_per_slot = round(24 * 60 / n_slots) if n_slots > 0 else 15
-        neg_h = round(sum(1 for p in valid if p < 0) * mins_per_slot / 60, 1)
-        high_h = round(sum(1 for p in valid if p > 100) * mins_per_slot / 60, 1)
+        # the day's figures on every published point (25-hour day: 100 quarter-hours, the slots hold 96), hours to
+        # the quarter-hour: rounded to a tenth, 2.75 h read 2.8 h (742 zone-days from Oct. 2025 to Oct. 2026)
+        from pk_time import day_stats
+        st = day_stats(hourly)
         zone_entry = {
-            'avg':    round(sum(valid) / len(valid), 2),
-            'min':    round(min(valid), 2),
-            'max':    round(max(valid), 2),
-            'negH':   neg_h,
-            'highH':  high_h,
-            'hourly': hourly,
+            'avg':    st['avg'],
+            'min':    st['min'],
+            'max':    st['max'],
+            'negH':   st['negH'],
+            'highH':  st['highH'],
+            'hourly': list(hourly),
         }
         pk, off = peak_offpeak_from_hourly(hourly)
         if pk is not None:  zone_entry['peakAvg'] = pk
