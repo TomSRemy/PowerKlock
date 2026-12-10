@@ -1,15 +1,39 @@
 {
- "updated": "2026-12-10T09:40:58+00:00",
+ "updated": "2026-12-10T10:40:59+00:00",
  "outlets": [
-  {
-   "outlet": "Courrier picard",
-   "site": "courrier-picard.fr",
-   "n": 2,
-   "first_seen": "2026-12-10"
-  },
   {
    "outlet": "AOL.co.uk",
    "site": "aol.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Centre Presse Aveyron",
+   "site": "centrepresseaveyron.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Courrier picard",
+   "site": "courrier-picard.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Forbes Middle East",
+   "site": "forbesmiddleeast.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "fr.qz.com",
+   "site": "fr.qz.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Invezz",
+   "site": "invezz.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -20,14 +44,26 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Le Tribunal du Net",
    "site": "letribunaldunet.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "L’Éveil de la Haute-Loire",
-   "site": "leveil.fr",
+   "outlet": "Orange Actualités",
+   "site": "actu.orange.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "safety4sea",
+   "site": "safety4sea.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -52,6 +88,18 @@
   {
    "outlet": "UkrMedia News",
    "site": "ukrmedia.news",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Usbek & Rica",
+   "site": "usbeketrica.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Афинские Новости",
+   "site": "fr.rua.gr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
