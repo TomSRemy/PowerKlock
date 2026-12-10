@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-10T05:41:11+00:00",
+ "updated": "2026-12-10T06:40:54+00:00",
  "outlets": [
+  {
+   "outlet": "AOL.co.uk",
+   "site": "aol.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Courrier picard",
+   "site": "courrier-picard.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Invezz",
+   "site": "invezz.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
   {
    "outlet": "Kingofgeek",
    "site": "kingofgeek.com",
@@ -10,6 +28,12 @@
   {
    "outlet": "Sud Radio",
    "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "新华网",
+   "site": "french.news.cn",
    "n": 1,
    "first_seen": "2026-12-10"
   }
