@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-10T17:14:38+00:00",
+ "updated": "2026-12-10T17:37:25+00:00",
  "outlets": [
   {
    "outlet": "24/7 Wall St.",
    "site": "247wallst.com",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "agefi.com",
+   "site": "agefi.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -116,6 +122,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Merci pour l’info",
+   "site": "mercipourlinfo.fr",
+   "n": 1,
+   "first_seen": "2026-12-10"
+  },
+  {
    "outlet": "Moomoo",
    "site": "moomoo.com",
    "n": 1,
@@ -136,12 +148,6 @@
   {
    "outlet": "The Arab Weekly",
    "site": "thearabweekly.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Usbek & Rica",
-   "site": "usbeketrica.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
