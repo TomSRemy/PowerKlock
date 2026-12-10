@@ -2,7 +2,7 @@
 """Walk-forward backtest of the PowerKlock index (js/morning.js, _mrnIndex and _mrnAhead).
 
 The index: coverage = (nuclear + hydro + wind + solar + bioenergy) / consumption; implied price = gas plant cost
-(TTF / 0.55 + 0.37 x EUA) x 1 / (1 + exp(-(a - b (coverage - 100)))) x (1 - w on weekends), the curve fitted on the
+(TTF / 0.5 + 0.37 x EUA) x 1 / (1 + exp(-(a - b (coverage - 100)))) x (1 - w on weekends), the curve fitted on the
 three years before the day it is used.
 
 Every Monday from 2024-01-01, using only what was known that day:
@@ -67,7 +67,7 @@ def main():
 
     def srmc(d):
         g, e = at(tk, ttf, d), at(ek, eua, d)
-        return None if g is None or e is None else g / 0.55 + 0.37 * e
+        return None if g is None or e is None else g / 0.5 + 0.37 * e
 
     def low_carbon(r):
         return (r.get('nuclearAvg') or 0) + (r.get('hydroAvg') or 0) + (r.get('windAvg') or 0) + (r.get('solarAvg') or 0) + (r.get('bioAvg') or 0)
