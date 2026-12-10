@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-23",
+ "updated": "2026-12-10",
  "about": "Events that explain the French and European power markets, past and upcoming: regulation, market, gas and geopolitics, nuclear, grid, weather. Each date is checked against its source. kind: reg | marche | gaz | geo | nucleaire | reseau | meteo. importance 1-3: 3 = shown as an explanatory block on the charts first. short: the block text. tags: the charts it concerns.",
  "kinds": {
   "reg": [
@@ -1469,6 +1469,34 @@
    "short": [
     "Arrêt prix < 0 dès 5 MW",
     "Stop at < 0 € from 5 MW"
+   ]
+  },
+  {
+   "id": "forecast-miss-2026-12-07",
+   "date": "2026-12-07",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing",
+    "spot"
+   ],
+   "title": [
+    "Erreur de prévision : écarts à 8 186 €/MWh",
+    "Forecast miss: imbalance at €8,186/MWh"
+   ],
+   "text": [
+    "Lundi après-midi, la consommation dépasse la prévision de la veille de RTE jusqu’à 7,2 GW (16h) et le solaire produit 5,8 GW au lieu de 9,3 GW prévus (14h) : il manque environ 10 GW. La fréquence descend à 49,889 Hz (14h52). Les réserves européennes partagées atteignent leur plafond de 15 000 €/MWh (relevé belge Elia, 15h15 à 15h42) et le prix des écarts français monte à 8 186 €/MWh sur 15h15-15h30, pour 333 €/MWh en day-ahead. Selon RTE, il a fait 2 à 3 °C de moins que prévu et le brouillard ne s’est pas levé.",
+    "On Monday afternoon demand ran up to 7.2 GW above RTE’s day-ahead forecast (16:00) and solar produced 5.8 GW instead of the 9.3 GW forecast (14:00): about 10 GW short. Frequency fell to 49.889 Hz (14:52). The shared European reserves hit their €15,000/MWh cap (Belgian Elia record, 15:15 to 15:42) and the French imbalance price rose to €8,186/MWh on 15:15-15:30, against €333/MWh day-ahead. According to RTE, it was 2 to 3 °C colder than forecast and the fog did not lift."
+   ],
+   "source": [
+    "RTE éCO2mix (ODRÉ), ENTSO-E, Elia, Energy-Charts",
+    "https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/"
+   ],
+   "kind": "reseau",
+   "importance": 2,
+   "short": [
+    "Écarts à 8 186 €/MWh",
+    "Imbalance at €8,186/MWh"
    ]
   },
   {
