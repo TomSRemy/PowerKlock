@@ -1,44 +1,44 @@
 {
- "updated": "2026-12-09T16:32:30+00:00",
- "asof": "2026-12-09",
+ "updated": "2026-12-10T00:48:23+00:00",
+ "asof": "2026-12-10",
  "notes": 6,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français est de 52,7 GW, soit 3,2 GW de plus qu'il y a 7 jours, ce qui fait baisser les prix. La consommation d'électricité est élevée en raison du froid.",
-   "text_en": "French nuclear availability is 52.7 GW, 3.2 GW more than 7 days ago, which lowers prices. Electricity consumption is high due to cold weather.",
-   "tone": "down"
+   "text": "La disponibilité du parc nucléaire français demeure limitée à 52,8 GW, ce qui soutient les prix. Malgré une production éolienne moindre, les prix spot de l’électricité ont atteint leur plus haut niveau depuis le début de l’année, à 214 €/MWh.",
+   "text_en": "The availability of the French nuclear fleet remains limited to 52.8 GW, which supports prices. Despite lower wind production, spot electricity prices reached their highest level since the beginning of the year, at 214 €/MWh.",
+   "tone": "up"
   },
   {
    "topic": "Golfe",
    "topic_en": "Gulf",
-   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d'Ormuz et les actions des Houthis visant les installations énergétiques saoudiennes entretiennent la prime de risque géopolitique, ce qui fait monter les prix.",
-   "text_en": "Iranian attacks on tankers in the Strait of Hormuz and Houthi actions targeting Saudi energy facilities maintain the geopolitical risk premium, which raises prices.",
+   "text": "Les attaques iraniennes contre les pétroliers dans le détroit d’Ormuz entretiennent la prime de risque géopolitique, ce qui pousse les prix à la hausse. Les chargements de brut, de condensats et de produits raffinés dans le Golfe ont retrouvé en novembre plus de 80 % de leurs volumes d’avant-guerre.",
+   "text_en": "Iranian attacks on tankers in the Strait of Hormuz maintain the geopolitical risk premium, driving prices up. Crude, condensate, and refined product loadings in the Gulf recovered to over 80% of pre-war levels in November.",
    "tone": "up"
   }
  ],
  "outlook": {
   "oil": {
    "tone": "up",
-   "text": "La reprise des exportations du Golfe devrait modérer les cours du brut",
-   "text_en": "The recovery of Gulf exports is expected to moderate crude prices"
+   "text": "Les tensions géopolitiques dans le Golfe devraient maintenir les prix du pétrole à la hausse sur la semaine.",
+   "text_en": "Geopolitical tensions in the Gulf are expected to keep oil prices rising over the week."
   },
   "gas": {
    "tone": "up",
-   "text": "Les tensions sur les stocks européens devraient maintenir les prix du gaz élevés",
-   "text_en": "Tensions on European stocks are expected to keep gas prices high"
+   "text": "Les stocks européens de gaz fondent à l’approche de l’hiver, ce qui devrait maintenir les prix du gaz à la hausse sur la semaine.",
+   "text_en": "European gas stocks are dwindling as winter approaches, which is expected to keep gas prices rising."
   },
   "power": {
    "tone": "flat",
-   "text": "Les prix de l'électricité devraient rester stables en raison de la disponibilité nucléaire et de la consommation élevée",
-   "text_en": "Electricity prices are expected to remain stable due to nuclear availability and high consumption"
+   "text": "Les prix de l’électricité devraient rester stables sur la semaine, malgré des conditions de production moins favorables.",
+   "text_en": "Electricity prices are expected to remain stable over the week, despite less favorable production conditions."
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone devraient rester stables en raison de la demande accrue des énergéticiens",
-   "text_en": "Carbon prices are expected to remain stable due to increased demand from energy companies"
+   "text": "Les prix du carbone devraient rester stables sur la semaine, en attendant les résultats de la révision du système d’échange de quotas d’émission.",
+   "text_en": "Carbon prices are expected to remain stable over the week, pending the outcome of the emissions trading system review."
   }
  }
 }
