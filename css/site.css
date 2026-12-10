@@ -5363,3 +5363,33 @@ html[data-theme="light"] .ma-date-pick input[type="date"] { color-scheme: light;
 html:not(.pk-beta) [data-pkb-only] { display: none !important; }
 .res-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px; margin: 0; font-size: 12px; color: var(--text2); pointer-events: none; }
 .res-empty[hidden] { display: none; }
+
+/* ── Layout audit of 10 Dec. 2026: every page and view at 390, 1024, 1180 and 1280 px, in French and English ── */
+/* tables built by the PPA pricer (products, hedging, M0 formulas) were wider than their section and lost their last
+   columns at the right edge: they scroll in their own box */
+.table-scroll { overflow-x: auto; max-width: 100%; }
+/* tables with fixed columns, squeezed under the width their columns need (zone code over the zone name, « INTRADAY ·
+   €/MWh » over « Σ VOLATILITY », min / max over the negative hours): they keep that width and scroll in their box */
+#ho-table { min-width: 1200px; }
+#neg-table { min-width: 1060px; }
+#ho-table thead th, #neg-table thead th { white-space: normal; }
+/* a table's header (title, then a badge or buttons): on a phone the title was squeezed to one letter per line beside
+   a badge that does not wrap (Spark & dark spreads). The title keeps a readable width, the rest goes under it. */
+.table-header { flex-wrap: wrap; gap: 6px 12px; }
+.table-header > .table-title { min-width: min(100%, 14em); }
+.table-header > .source-badge { white-space: normal; max-width: 100%; }
+@media (max-width: 768px) {
+  /* My dashboards: the row of boards scrolls inside the page instead of widening it (the page scrolled sideways) */
+  .pkd-tabs { max-width: 100%; }
+  /* Guarantees of origin: four figures in one row left 74 px per card; two per row */
+  #go-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+/* the line under a tile's figure was cut with « … » where the tile is narrow (« -29.9 vs previ… » on the map's market
+   panel, « -13.9 % vs day bef… » on the home page, « ± 8 % usual » on the forecast tiles): it wraps */
+html .pm-m-s, html .pkf-t-s, html .pkh-st .s { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+/* Capture › projection P10 · P50 · P90: the table was 18 px wider than its card at 1180 and 1280 px (the P90 column
+   touched the edge) */
+#cn-proj-table .pp-ptab :is(th, td) { padding-left: 6px; padding-right: 6px; }
+/* Carbon footprint › « What you can do »: a table of sentences, kept at the width of a phone (its lines wrap) instead
+   of the 600 px every phone table gets, which cut each sentence at the edge */
+@media (max-width: 768px) { .table-wrap table.pkb-act { min-width: 0; } }

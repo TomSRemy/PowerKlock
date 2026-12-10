@@ -1423,7 +1423,7 @@ document.addEventListener('click', e => {   // a tile opens its chart full size 
   .mrn3-fw{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--text3);margin-top:3px} .mrn3-fw b{color:var(--text);font:600 13.5px 'JetBrains Mono',monospace}
   .mrn3-fw i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle} .mrn3-fw .mrn-up{color:var(--down)} .mrn3-fw .mrn-down{color:var(--up)}
   .mrn2-tile svg{height:40px}
-  .mrn-nw{white-space:nowrap} .mrn3-tx{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--text3);margin-top:4px;white-space:nowrap} .mrn3-tx>span:first-child{overflow:hidden;text-overflow:ellipsis} .mrn3-tx b{color:var(--text2);font-weight:600;font-variant-numeric:tabular-nums}
+  .mrn-nw{white-space:nowrap} .mrn3-tx{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;font-size:11px;color:var(--text3);margin-top:4px} .mrn3-tx>span:first-child{min-width:0;overflow-wrap:anywhere} .mrn3-tx>span:last-child{flex:none;white-space:nowrap} .mrn3-tx b{color:var(--text2);font-weight:600;font-variant-numeric:tabular-nums}
   .mrn3-dim{color:var(--text3)}
   .mrn3-th{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;min-width:0} .mrn3-th .wk-chip{font-size:10px;flex:none} .mrn3-th .mrn2-tn{flex:1 1 auto;min-width:0}
   .mrn3-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}   /* what moved, full width (its tiles in one row), then the news, full width */

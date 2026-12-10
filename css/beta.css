@@ -1028,3 +1028,12 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
   html.pk-beta { --ticker-h: 0px; --topbar-h: 44px; }
   html.pk-beta .ticker { display: none !important; }
 }
+/* the menu's fold button sat half under the pages of the section when they open beside the icons: it moves to their edge */
+html.pk-beta body:has(.sidebar.collapsed.pkb-fly) .sidebar-collapse-btn { left: calc(var(--pkb-rail) + 236px - 10px); z-index: 301; }
+/* phone: the sub-views of a view (the pricer's eight methods) are one row that scrolls sideways, like the views above
+   them; wrapped on four rows they made the sticky bar 227 px tall (js/beta-shell.js brings the active one into view) */
+@media (max-width: 768px) {
+  html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+  html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews::-webkit-scrollbar { display: none; }
+  html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews .tab-btn { flex: none; white-space: nowrap; }
+}
