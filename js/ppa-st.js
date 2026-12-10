@@ -15,6 +15,15 @@
   const f1 = v => v == null || !isFinite(v) ? '–' : (+v).toFixed(1);
   const pc = v => v == null || !isFinite(v) ? '–' : (v * 100).toFixed(1) + ' %';
   const esc = PK.esc;   // js/pk-core.js
+  // every result card carries a comparison (owner, decision D3, 10 Dec. 2026): the change first, in a span, so
+  // js/kpi-tone.js reads and colours it
+  const _fr = () => !window.PKI18n || PKI18n.lang !== 'en';
+  const sgC = (v, d) => Math.abs(v) < 0.5 * Math.pow(10, -d) ? '= 0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+  const vsC = (v, unit, fr, en, d = 2) => v == null || !isFinite(v) ? '' : `<span>${sgC(v, d)}${unit ? ' ' + unit : ''} vs ${_fr() ? fr : en} · </span>`;
+  const vsCp = (cur, ref, fr, en, d = 1) => cur == null || !ref ? '' : vsC((cur / ref - 1) * 100, '%', fr, en, d);
+  // the Cal of each year as settled on the PowerKlock PPA benchmark's latest day (data/history/ppa_benchmark.json, EEX)
+  let BNF = null;
+  fetch(DATA_BASE + 'history/ppa_benchmark.json').then(r => r.ok ? r.json() : null).then(j => { const ks = j && j.days ? Object.keys(j.days).sort() : []; if (ks.length) BNF = j.days[ks[ks.length - 1]].fwd || null; }).catch(() => {});
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const lab = k => MON[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4);
   const NAMES = { hybrid: 'Blend of 4 methods', weather: 'Weather simulation', regional: 'European price model', regionalMC: 'European model, simulated', fpc: 'Forward shape', step: 'Capacity trend', dashboard: 'Past discount', weather: 'Weather simulation' };
@@ -120,12 +129,12 @@
     const pnl = mwhPaid ? [-per * mwhPaid / 1000, per * mwhPaid / 1000] : null;
     const rule = h.used === 'ensemble' ? `average of ${h.members.map(m => NAMES[m]).join(', ')}` : h.pick === 'season' ? `${NAMES[h.summerBest]} in summer, ${NAMES[h.winterBest]} in winter` : h.pick === 'avg2' ? `average of ${NAMES[h.ranking[0]]} and ${NAMES[h.ranking[1]]}` : h.pick === 'bestDebiased' ? `${NAMES[h.ranking[0]]}, bias removed` : NAMES[h.ranking[0]];
     $('pp-st-kpis').innerHTML = H ? [
-      _fuelKpi('PPA price', f2(H.ppa), '€/MWh', `${c.tech === 'solar' ? 'Solar' : 'Wind'} · ${lab(ks[0])} → ${lab(ks[ks.length - 1])} · ensemble`, ''),
-      _fuelKpi('80 % range', f1(lo) + '–' + f1(hi), '€/MWh', `± ${f1(band.hi)} capture pts: the replay's errors, ${band.n} years`),
-      _fuelKpi('Forward', f2(H.fwd), '€/MWh', 'weighted by the output paid, month by month'),
-      _fuelKpi('Capture rate', pc(H.capture), '', `value ÷ forward · ${c.conv === 'curt' ? 'curtailed at < 0 €' : 'every hour paid'}`),
-      _fuelKpi('P&L, 80 % range', pnl ? (pnl[0] >= 0 ? '+' : '−') + Math.abs(pnl[0]).toFixed(0) + ' / +' + pnl[1].toFixed(0) : '–', 'k€', pnl ? `${Math.round(mwhPaid).toLocaleString('en-GB')} MWh paid over the period · model error and weather combined` : 'needs the asset\'s yearly output'),
-      _fuelKpi(c.conv === 'curt' ? 'Output paid' : 'Costs and GO', c.conv === 'curt' ? pc(H.paid) : f2(H.cost), c.conv === 'curt' ? '' : '€/MWh', c.conv === 'curt' ? 'the rest is curtailed at prices < 0' : 'imbalance, GO, margin (inputs above)'),
+      _fuelKpi('PPA price', f2(H.ppa), '€/MWh', vsCp(H.ppa, H.fwd, `forward (${f2(H.fwd)})`, `forward (${f2(H.fwd)})`) + `${c.tech === 'solar' ? 'Solar' : 'Wind'} · ${lab(ks[0])} → ${lab(ks[ks.length - 1])} · ensemble`, ''),
+      _fuelKpi('80 % range', f1(lo) + '–' + f1(hi), '€/MWh', vsC(lo - H.ppa, '€', `prix PPA, bas de la fourchette (${f2(H.ppa)})`, `PPA price, low end (${f2(H.ppa)})`) + `± ${f1(band.hi)} capture pts: the replay's errors, ${band.n} years`),
+      _fuelKpi('Forward', f2(H.fwd), '€/MWh', (BNF && BNF[ks[0].slice(0, 4)] != null ? vsCp(H.fwd, BNF[ks[0].slice(0, 4)], `Cal ${ks[0].slice(0, 4)} (${f2(BNF[ks[0].slice(0, 4)])})`, `Cal ${ks[0].slice(0, 4)} (${f2(BNF[ks[0].slice(0, 4)])})`) : '') + 'weighted by the output paid, month by month'),
+      _fuelKpi('Capture rate', pc(H.capture), '', vsC((H.capture - 1) * 100, 'pts', 'base (100 %)', 'baseload (100 %)', 1) + `value ÷ forward · ${c.conv === 'curt' ? 'curtailed at < 0 €' : 'every hour paid'}`, null, 'up'),
+      _fuelKpi('P&L, 80 % range', pnl ? (pnl[0] >= 0 ? '+' : '−') + Math.abs(pnl[0]).toFixed(0) + ' / +' + pnl[1].toFixed(0) : '–', 'k€', pnl ? vsCp(per, band.hi / 100 * H.fwd, 'erreur de modèle seule', 'model error alone', 0) + `${Math.round(mwhPaid).toLocaleString('en-GB')} MWh paid over the period · model error and weather combined` : 'needs the asset\'s yearly output'),
+      _fuelKpi(c.conv === 'curt' ? 'Output paid' : 'Costs and GO', c.conv === 'curt' ? pc(H.paid) : f2(H.cost), c.conv === 'curt' ? '' : '€/MWh', c.conv === 'curt' ? vsC((H.paid - 1) * 100, 'pts', 'toutes les heures payées', 'every hour paid', 1) + 'the rest is curtailed at prices < 0' : 'imbalance, GO, margin (inputs above)', null, c.conv === 'curt' ? 'up' : 'down'),
     ].join('') : '';
     $('pp-st-note').innerHTML = (h.used === 'ensemble' ? `<b>Ensemble</b> = ${rule}, equal weights.`
       : `<b>Hybrid</b> = ${rule}: the combination that erred least on 2019–2023, set before looking at 2024–2026.`) +
