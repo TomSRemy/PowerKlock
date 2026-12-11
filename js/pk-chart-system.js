@@ -322,7 +322,7 @@
   var FILE_MAX = {   // hours; data/<file> → the watchdog's limit (scripts/check_data_freshness.py › WATCHED)
     'weather_outlook.json': 30, 'weather/forecast_FR.json': 6, 'news.json': 8, 'prices.json': 14, 'genmix.json': 14,
     'renewables.json': 14, 'load.json': 14, 'crossborder.json': 14, 'm0.json': 72, 'rte_pp.json': 30,
-    'drivers/frames.json': 72, 'history/reserves_fr.json': 30,
+    'drivers/frames.json': 72, 'history/reserves_fr.json': 30, 'app.json': 3,
   };
   var FILES = {};   // data/<file> → { updated, error } as the page read it (every response.json() of a data file)
   try {

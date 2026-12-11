@@ -56,6 +56,8 @@ jobs:
         run: pip install -q scikit-learn==1.6.1 matplotlib==3.9.2 && python tests/test_newsletter.py && python tests/test_market_conv.py
       - name: Site logic
         run: python tests/test_site_logic.py && python tests/test_beta_parity.py && python tests/test_ppa_frozen.py && python tests/test_consistency.py && python tests/test_style_rules.py
+      - name: Phone app (data/app.json draws the same Today and Grid as the site's files)
+        run: python tests/test_app_json.py
       - name: Office TV screen (every page with real, degraded and missing data)
         run: python tests/test_tv.py
 
