@@ -1281,7 +1281,6 @@ if __name__ == '__main__':
     # ── Write daily history snapshot ──
     today_str = datetime.utcnow().strftime('%Y-%m-%d')
     daily_path = f'data/history/daily/{today_str}.json'
-    monthly_path = f'data/history/monthly/{today_str[:7]}.json'
     summary_path = 'data/history/summary.json'
 
     # ── Helper: compute peak/off-peak averages from 96 quarter-hourly slots ──
@@ -1406,40 +1405,6 @@ if __name__ == '__main__':
     except Exception as _fe:
         print(f'[finalize] skipped: {_fe}')
 
-    # Update monthly summary (load existing if present, merge)
-    import os
-    if os.path.exists(monthly_path):
-        with open(monthly_path) as f:
-            monthly_data = json.load(f)
-    else:
-        monthly_data = {'month': today_str[:7], 'zones': {}}
-
-    for z in prices:
-        code = z['code']
-        # Reuse helpers above
-        pk, off = peak_offpeak_from_hourly(z['hourly'])
-        gm = genmix.get(code) if genmix else None
-        rp, dom = ren_pct_and_dom_fuel(gm) if gm else (None, None)
-        entry = {
-            'd': today_str,
-            'avg': z['today'],
-            'min': z['min'],
-            'max': z['max'],
-            'negH': z['negHours'],
-        }
-        if pk is not None:  entry['peakAvg'] = pk
-        if off is not None: entry['offAvg']  = off
-        if rp is not None:  entry['renPct']  = rp
-        if dom is not None: entry['domFuel'] = dom
-        if code not in monthly_data['zones']:
-            monthly_data['zones'][code] = []
-        # Replace or append today
-        monthly_data['zones'][code] = [
-            d for d in monthly_data['zones'][code] if d['d'] != today_str
-        ]
-        monthly_data['zones'][code].append(entry)
-    write_json(monthly_path, monthly_data)
-
     # Update all-time summary
     if os.path.exists(summary_path):
         with open(summary_path) as f:
@@ -1508,6 +1473,17 @@ if __name__ == '__main__':
                 print(f"[D+1] only {len(nxt)} zones published yet — skipped")
     except Exception as _e:
         print(f"[D+1] skipped: {_e}")
+
+    # Monthly files: rebuilt from the daily files of the months just written (yesterday finalized, today, D+1), never
+    # from this run's own fetch. Before 11 Dec. 2026 the run appended its own row for today and nothing rewrote it,
+    # so every later correction of a daily file stayed out of the monthly files (scripts/build_monthly.py).
+    try:
+        from build_monthly import rebuild as rebuild_monthly
+        _now = datetime.utcnow()
+        m = rebuild_monthly({(_now + timedelta(days=k)).strftime('%Y-%m') for k in (-1, 0, 1)})
+        print(f"[monthly] {m['changed']} rows changed, {m['added']} added, {m['removed']} removed")
+    except Exception as _e:
+        print(f"[monthly] skipped: {_e}")
 
     print(fetch_stats())
     print("\nDone. All data files written.")

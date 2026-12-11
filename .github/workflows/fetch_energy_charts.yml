@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/history/capacity.json data/history/flows data/history/country_capture.json data/history/hourly_cannib.json data/history/genmix_daily data/history/daily data/history/summary.json
+          git add data/history/capacity.json data/history/flows data/history/country_capture.json data/history/hourly_cannib.json data/history/genmix_daily data/history/daily data/history/summary.json data/history/monthly
           if git diff --staged --quiet; then echo "No change"; exit 0; fi
           git commit -q -m "data: Energy-Charts capacity and flows $(date -u '+%Y-%m-%d %H:%M UTC')"
           # other bots push to main at the same time (late morning runs pile up): stash anything the scripts left

@@ -908,6 +908,11 @@ def recalc_summary_from_daily():
         json.dump(summary, f, separators=(',', ':'))
     from summary_lite import write_lite   # Today's light copy (France, prices only)
     write_lite(summary, os.path.join(os.path.dirname(SUMMARY_PATH), 'summary_fr.json'))
+    # the monthly files are copies of the same daily files: they follow every rebuild (repairs, heals, backfills),
+    # else a corrected day stayed wrong in them (4,175 zone-days on 11 Dec. 2026, scripts/build_monthly.py)
+    from build_monthly import rebuild as rebuild_monthly
+    m = rebuild_monthly()
+    print(f"  Monthly files: {m['changed']} rows changed, {m['added']} added, {m['removed']} removed")
 
     print("\nRecalc done:")
     print(f"  Files processed: {stats['files']}")
