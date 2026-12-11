@@ -111,6 +111,8 @@
     'markets/capacity': { page: 'capgc' } });
   // Formation › Vidéos and Fiches (js/beta-learn.js, owner, 8 Dec. 2026)
   if (beta) Object.assign(R, { 'learn/videos': { page: 'learn' }, 'learn/guides': { page: 'learnguides' } });
+  // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, no menu entry
+  if (beta) Object.assign(R, { 'tools/bess-stack': { page: 'pkmk-bess' }, 'tools/load-cost': { page: 'pkmk-load' } });
   // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
   const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
 

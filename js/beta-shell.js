@@ -195,6 +195,7 @@
     'intel/news': ['intel/analysis'],
     'intel/regulation': ['renewables/m0'],
     'tools/compare': ['intel/analysis'],
+    'tools/bess-stack': ['tools/bess-index', 'markets/bess', 'tools/boa', 'markets/spot/imbalance'], 'tools/load-cost': ['tools/carbon', 'tools/ppa', 'renewables/ppa-ref', 'markets/forwards'],
     'system/replay': ['system/map', 'intel/analysis'],
     'tools/carbon': ['system/carbon', 'markets/go'],
     'status': ['methodology', 'api'], 'methodology': ['status', 'api'], 'api': ['status', 'methodology'], 'about': ['methodology', 'status'],
@@ -221,6 +222,13 @@
   const byRoute = {}, secOf = {}, groupOf = {};
   IA.forEach(s => s.items.forEach(it => (it.group ? it.pages : [it]).forEach(p => { byRoute[p.r] = p; secOf[p.r] = s; if (it.group) groupOf[p.r] = it; })));
   HIDDEN.forEach(p => { byRoute[p.r] = p; secOf[p.r] = IA[IA.length - 1]; });
+  // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, the path of
+  // their future section and a header, but no menu entry, no search result and no row in the site map
+  const MOCK = [
+    [P('tools/bess-stack', 'Valeur d’une batterie, marché par marché', 'Battery value, market by market', 'tool', 'Maquette : ce qu’une batterie de 1 MW / 2 h a gagné en France sur 30 jours et 12 mois, marché par marché, avec une règle de partage simple et les prix déjà publiés sur le site.', 'Mockup: what a 1 MW / 2 h battery earned in France over 30 days and 12 months, market by market, with a simple split rule and the prices the site already publishes.'), 'flex'],
+    [P('tools/load-cost', 'Ma courbe de charge', 'My load curve', 'tool', 'Maquette : le coût de votre consommation au prix spot day-ahead, face à un prix fixe et à un PPA solaire. Le fichier reste dans votre navigateur.', 'Mockup: the cost of your consumption at the day-ahead spot price, against a fixed price and a solar PPA. The file stays in your browser.'), 'analysis'],
+  ];
+  MOCK.forEach(([p, sid]) => { byRoute[p.r] = p; secOf[p.r] = IA.find(s => s.id === sid); });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });
   const pagesOf = s => s.items.reduce((a, it) => a.concat(it.group ? it.pages : [it]), []);
   // a page whose name is used in another section too (« Forwards ») is named with its section in a link
@@ -275,7 +283,7 @@
   const LEGACY_SEC = { 'home': '', 'sitemap': '', 'learn/videos': '', 'learn/guides': '', 'infographics': 'tools', 'analysis/overview': 'tools',
     'fuels/overview': 'markets', 'flex/overview': 'markets', 'markets/capacity': 'markets',
     'renewables/overview': 'renewables', 'renewables/ppa-ref': 'renewables', 'renewables/production': 'renewables',
-    'system/overview': 'power-system', 'system/weather/hydro': 'power-system' };
+    'system/overview': 'power-system', 'system/weather/hydro': 'power-system', 'tools/bess-stack': 'markets', 'tools/load-cost': 'tools' };
   PKBeta.legacySection = r => (Object.prototype.hasOwnProperty.call(LEGACY_SEC, r) ? LEGACY_SEC[r] : null);
   let routeAllowed = () => true;
   PKBeta.limitMenu = ok => {
@@ -391,7 +399,7 @@
   // ── every page: path, header, sister pages, see also ──
   // the page on screen: the address says it; where the address cannot follow (a frame without history), the document does
   const WHERE = Object.assign({ 'infographics': 'infographics', 'markets/go/auctions': 'goprices', 'tools/bess': 'bess',
-    'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap' }, ROOT);
+    'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap', 'tools/bess-stack': 'pkmk-bess', 'tools/load-cost': 'pkmk-load' }, ROOT);
   const activePage = () => document.querySelector('main #page-mydash.active') || document.querySelector('main .page.active');   // a dashboard is shown over the page left behind
   const domKey = () => { const pg = activePage(); if (!pg) return null;
     if (pg.id !== 'page-prices') return pg.id.slice(5);
