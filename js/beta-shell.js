@@ -129,6 +129,8 @@
           P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
           P('tools/forecast', 'Prévision de production', 'Production forecast', 'tool', 'La prévision solaire ou éolienne d’un site, ce qu’elle vaut et sa fiabilité mesurée.', 'The solar or wind forecast of a site, what it is worth and its measured reliability.'),
           P('tools/carbon', 'Empreinte carbone', 'Carbon footprint', 'tool', 'L’empreinte carbone, le coût et la couverture solaire d’une courbe de consommation.', 'The carbon footprint, cost and solar coverage of a consumption curve.'),
+          // (owner, 11 Dec. 2026) the mockup « Ma courbe de charge » becomes a page: js/beta-load-cost.js, loaded by js/beta-mockups.js
+          P('tools/load-cost', 'Ma courbe de charge', 'My load curve', 'tool', 'Le coût de votre consommation au spot, à prix fixe et avec un PPA solaire : réalisé sur votre période, puis projeté sur l’an prochain aux prix à terme. Le fichier reste dans votre navigateur.', 'The cost of your consumption on the spot, at a fixed price and with a solar PPA: actual over your period, then projected over next year at forward prices. The file stays in your browser.'),
           P('tools/converter', 'Convertisseur', 'Converter', 'tool', 'Convertir les unités d’énergie, de puissance et de prix.', 'Convert energy, power and price units.'),
         ]),
       ] },
@@ -199,7 +201,7 @@
     'tools/compare': ['intel/analysis'],
     'tools/bess-stack': ['tools/bess-index', 'markets/bess', 'tools/boa', 'markets/spot/imbalance', 'markets/capacity'], 'tools/load-cost': ['tools/carbon', 'tools/ppa', 'renewables/ppa-ref', 'markets/forwards'],
     'system/replay': ['system/map', 'intel/analysis'],
-    'tools/carbon': ['system/carbon', 'markets/go'],
+    'tools/carbon': ['tools/load-cost', 'system/carbon', 'markets/go'],
     'status': ['methodology', 'api'], 'methodology': ['status', 'api'], 'api': ['status', 'methodology'], 'about': ['methodology', 'status'],
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
@@ -209,7 +211,7 @@
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
     'system/generation/outages': 'remit', 'system/demand': 'load', 'system/demand/flows': 'crossborder', 'system/france': 'frsystem', 'system/france/regions': 'regions',
     'system/weather': 'wxcities', 'system/weather/hdd': 'wxhdd', 'system/carbon': 'carbonintensity', 'system/replay': 'replay', 'tools/ppa': 'ppapricer', 'tools/boa': 'boa',
-    'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
+    'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/load-cost': 'pkmk-load', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
     'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about',
     'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities', 'learn/videos': 'learn', 'learn/guides': 'learnguides' };
   // five page types (owner, 23 Nov. 2026; docs/ETAT_DES_LIEUX_STRUCTURES.md § 3): S1 dashboard, S2 analysis, S3 list,
@@ -227,7 +229,6 @@
   // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, the path of
   // their future section and a header, but no menu entry, no search result and no row in the site map
   const MOCK = [
-    [P('tools/load-cost', 'Ma courbe de charge', 'My load curve', 'tool', 'Maquette : le coût de votre consommation au prix spot day-ahead, face à un prix fixe et à un PPA solaire. Le fichier reste dans votre navigateur.', 'Mockup: the cost of your consumption at the day-ahead spot price, against a fixed price and a solar PPA. The file stays in your browser.'), 'analysis'],
   ];
   MOCK.forEach(([p, sid]) => { byRoute[p.r] = p; secOf[p.r] = IA.find(s => s.id === sid); });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });

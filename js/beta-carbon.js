@@ -266,6 +266,11 @@ details.pkb-meth { margin-top: 8px; }
     if (ct) $('pkb-cf-s2').appendChild(ct);
     if (status) $('pkb-cf-s3').insertBefore(status, $('pkb-cf-sheet'));
     if (see) see.remove();   // the result is right below: no « see the result » button
+    // « Ma courbe de charge » prices the same curve three ways, past and next year (owner, 11 Dec. 2026: two pages,
+    // linked both ways, not merged): the link sits where this tool shows the cost of the curve's shape
+    const fixHost = $('cf-fix');
+    if (fixHost && window.PKBeta.on) fixHost.insertAdjacentHTML('afterend', '<p class="fuel-note pkb-cf-also" data-pk-nofold>' + T('Voir aussi : ', 'See also: ') + '<a href="#tools/load-cost" data-route="tools/load-cost">' + T('Ma courbe de charge', 'My load curve') + '</a>' +
+      T(', qui chiffre la même courbe au spot, à prix fixe et avec un PPA solaire, sur votre période puis sur l’an prochain.', ', which prices the same curve on the spot, at a fixed price and with a solar PPA, over your period then over next year.') + '</p>');
     $('pkb-cf-sheet').addEventListener('click', () => { const b = $('cf-ppt'); if (b) b.click(); });
 
     // the result, right under the input
