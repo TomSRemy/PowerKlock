@@ -216,9 +216,9 @@
 "carbon": "flat"
 },
 "2026-12-11": {
-"oil": "up",
-"gas": "down",
-"power": "flat",
+"oil": "down",
+"gas": "up",
+"power": "up",
 "carbon": "flat"
 }
 }
