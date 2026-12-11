@@ -3,6 +3,7 @@ A fake ENTSO-E answers every request with a synthetic document (a few fail: 599 
 script runs twice in a temporary folder, one request at a time (ENTSOE_WORKERS=1) and eight at a time: the files it
 writes and its log must be the same, each distinct request must be sent once (plus one retry when it failed with a
 5xx), a 400 is not retried, and the requests stay spaced under the per-minute limit."""
+import difflib
 import contextlib, hashlib, io, json, os, runpy, shutil, sys, tempfile, threading, time
 from datetime import datetime, timedelta
 
@@ -190,7 +191,8 @@ def test_same_files_and_log():
     assert sorted(f1) == sorted(f8), (sorted(f1), sorted(f8))
     for k in f1:
         assert f1[k] == f8[k], f'{k} differs between one and eight requests at a time'
-    assert l1 == l8, 'the log differs between one and eight requests at a time'
+    assert l1 == l8, 'the log differs between one and eight requests at a time:\n' + '\n'.join(   # the lines that differ, to find why
+        difflib.unified_diff(l1.splitlines(), l8.splitlines(), 'one at a time', 'eight at a time', lineterm='', n=1))
     prices = json.loads(f8['data/prices.json'])['zones']
     fr = next(z for z in prices if z['code'] == 'FR')
     assert fr['vsYday'] is not None, 'France today failed once and must come back on the retry'
