@@ -107,8 +107,8 @@
         (x.co30 == null ? '–' : '+' + num(x.co30 - Math.max(x.da30, (x.co_fcr30 || 0) + 0), 0)) + '</td><td>' + f(x.co_rl30 != null ? x.co_rl30 : x.rl_da30) + '</td><td>' +
         (x.co_rl30_ratio != null ? num(x.co_rl30_ratio * 100, 0) + (fr() ? ' %' : '%') : x.rl_da30_ratio != null ? num(x.rl_da30_ratio * 100, 0) + (fr() ? ' %' : '%') : '–') + '</td></tr>').join('') + '</tbody>';
     $('bess-eu-note').textContent = T(
-      'Même batterie partout : 1 MW, 2 h, programme parfait net d’usure, preneur de prix. Day-ahead seul : prix ENTSO-E de chaque zone. Co-optimisé : un programme par jour qui partage le MW entre day-ahead, FCR (prix de règlement de chaque pays dans l’enchère commune, par bloc de 4 heures) et, pour l’Allemagne, la capacité aFRR (prix moyen des offres retenues, hausse et baisse séparées, 1 heure d’énergie gardée). Les zones sans réserve publiée en open data n’ont que le day-ahead. Le gain compare au meilleur marché seul (day-ahead seul ou FCR seule pour tout le MW).',
-      'Same battery everywhere: 1 MW, 2 h, perfect schedule net of wear, price taker. Day-ahead alone: ENTSO-E prices of each zone. Co-optimised: one schedule a day sharing the MW between day-ahead, FCR (settlement price of each country in the common auction, per 4-hour block) and, for Germany, aFRR capacity (average price of the accepted bids, up and down apart, 1 hour of energy kept). Zones without reserve prices in open data have the day-ahead only. The gain compares with the best single market (day-ahead alone or FCR alone for the whole MW).');
+      'Même batterie partout : 1 MW, 2 h, programme parfait net d’usure, preneur de prix. Day-ahead seul : prix ENTSO-E de chaque zone. Co-optimisé : un programme par jour qui partage le MW entre day-ahead, FCR (prix de règlement de chaque pays dans l’enchère commune, par bloc de 4 heures) et, pour l’Allemagne, la capacité aFRR (prix moyen des offres retenues, hausse et baisse séparées, 1 heure d’énergie gardée ; 27,5 minutes par MW de FCR et pas de tarif de réseau, selon les règles allemandes ; ailleurs 15 minutes et le tarif français). Les zones sans réserve publiée en open data n’ont que le day-ahead. Le gain compare au meilleur marché seul (day-ahead seul ou FCR seule pour tout le MW).',
+      'Same battery everywhere: 1 MW, 2 h, perfect schedule net of wear, price taker. Day-ahead alone: ENTSO-E prices of each zone. Co-optimised: one schedule a day sharing the MW between day-ahead, FCR (settlement price of each country in the common auction, per 4-hour block) and, for Germany, aFRR capacity (average price of the accepted bids, up and down apart, 1 hour of energy kept; 27.5 minutes per MW of FCR and no grid fee, per the German rules; elsewhere 15 minutes and the French fee). Zones without reserve prices in open data have the day-ahead only. The gain compares with the best single market (day-ahead alone or FCR alone for the whole MW).');
   }
   // ── PowerKlock BESS index (data/history/bess_index.json, scripts/bess_optim.py): forward and realised, 1 MW / 2 h ──
   let idxP = null;
@@ -259,24 +259,31 @@
     document.dispatchEvent(new CustomEvent('pk-bess-data', { detail: doc }));
   }
 
-  // ── Capacity mechanism: certified capacity = installed power × constraint coefficient (Kj × Kh) ──
-  const KJKH = { 0.5: 0.84, 1: 0.88, 2: 0.93, 3: 0.95, 4: 0.97, 5: 0.98, 6: 0.99, 8: 1 };
+  // ── Capacity mechanism: certified capacity = installed power × battery coefficient × daily stock coefficient Kj ──
+  // New mechanism, from delivery period 2026-2027: 0.55 (battery, standard method) × Kj (0.5 h 0.17, 1 h 0.33, 2 h 0.58,
+  // 3 h 0.75, 4 h 0.86, 5 h 0.94, 6 h and more 1.00), Kh = 1: RTE, auction report PL 2026/2027 (3.1) and parameter report
+  // (table 6: 1 h 0.18, 2 h 0.32), CRE deliberation 2026-43. OLD: the coefficients of the mechanism that ended on
+  // 31 Oct. 2026 (RTE battery convention, April 2022), kept for the comparison.
+  const KJKH = { 0.5: 0.09, 1: 0.18, 2: 0.32, 3: 0.41, 4: 0.47, 5: 0.52, 6: 0.55, 8: 0.55 };
+  const KJKH_OLD = { 0.5: 0.84, 1: 0.88, 2: 0.93, 3: 0.95, 4: 0.97, 5: 0.98, 6: 0.99, 8: 1 };
   function cm() {
     if (!$('cm-kpis')) return;
     const mw = Math.max(+$('cm-mw').value || 0, 0), h = +$('cm-h').value, price = +$('cm-p').value;
     $('cm-p-d').textContent = price;
-    const k = KJKH[h] || 1, cert = mw * k, rev = cert * price;   // MW × €/kW × 1000 kW/MW = k€
+    const k = KJKH[h] || 0.55, ko = KJKH_OLD[h] || 1, cert = mw * k, rev = cert * price;   // MW × €/kW × 1000 kW/MW = k€
     $('cm-kpis').innerHTML =
       _fuelKpi('Coefficient', num(k, 2), '', 'by duration') +
       _fuelKpi('Certified capacity', num(cert, 1), 'MW', 'power × coefficient') +
       _fuelKpi('Revenue', num(rev, 0), 'k€/yr', 'certified MW × price') +
-      _fuelKpi('Per MW installed', num(mw ? rev / mw : 0, 1), 'k€/MW/yr', 'adds to the other streams');
+      // D3: the result compares with the old mechanism's coefficient for the same battery and price
+      _fuelKpi('Per MW installed', num(mw ? rev / mw : 0, 1), 'k€/MW/yr', (k < ko ? '▼ ' : k > ko ? '▲ ' : '= ') + num((k / ko - 1) * 100, 0) + (fr() ? ' % vs ancien mécanisme (' + num(ko, 2) + ')' : ' % vs the old mechanism (' + num(ko, 2) + ')'), k < ko ? 'down' : k > ko ? 'up' : null, 'up');
     // every duration at the same price, the chosen one highlighted (note 67)
     if ($('cm-chart') && window._fuelChart) {
       const hs = Object.keys(KJKH).map(Number).sort((a, b) => a - b);
       _fuelChart('cm-chart', { type: 'bar', data: { labels: hs.map(x => (x < 1 ? '30 min' : x + ' h')), datasets: [
-        { label: 'k€ per installed MW per year', data: hs.map(x => Math.round(KJKH[x] * price * 10) / 10), backgroundColor: hs.map(x => x === h ? 'rgba(127,200,248,.95)' : 'rgba(127,200,248,.35)'), borderRadius: 3 },
-      ] }, options: _fuelOpts({ plugins: { legend: { display: false }, tooltip: { callbacks: { afterLabel: c => 'coefficient ' + num(KJKH[hs[c.dataIndex]], 2) } } },
+        { label: fr() ? 'Nouveau mécanisme (depuis nov. 2026)' : 'New mechanism (from Nov. 2026)', data: hs.map(x => Math.round(KJKH[x] * price * 10) / 10), backgroundColor: hs.map(x => x === h ? 'rgba(127,200,248,.95)' : 'rgba(127,200,248,.45)'), borderRadius: 3 },
+        { label: fr() ? 'Ancien mécanisme (jusqu’à oct. 2026)' : 'Old mechanism (until Oct. 2026)', data: hs.map(x => Math.round(KJKH_OLD[x] * price * 10) / 10), backgroundColor: 'rgba(184,201,217,.35)', borderRadius: 3 },
+      ] }, options: _fuelOpts({ plugins: { legend: { display: true }, tooltip: { callbacks: { afterLabel: c => 'coefficient ' + num((c.datasetIndex ? KJKH_OLD : KJKH)[hs[c.dataIndex]], 2) } } },
         scales: { x: _fuelXAxis(), y: _fuelAxis('k€/MW/yr', { beginAtZero: true }) } }) }, 'capacity-by-duration');
     }
   }

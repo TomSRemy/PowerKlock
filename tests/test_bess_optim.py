@@ -67,8 +67,12 @@ for _ in range(10):
     ge += c is not None and c[0] + c[1] - b.PARAMS['wear'] * c[2] >= max(da[0] - b.PARAMS['wear'] * da[1], sum(blocks)) - 1e-6
 check('co-optimised >= the better of day-ahead alone and FCR alone', ge == 10, ge)
 
-co_a = b.cooptimise_day(flat, None, 2, b.PARAMS['wear'], afrr={'up': [10.0] * 6, 'down': [5.0] * 6})
-check('aFRR on flat prices: 1 MW up and 1 MW down all day (24 x 10 + 24 x 5)', co_a and abs(co_a[4] - 360) < 1e-6, co_a)
+# aFRR on flat prices: lossless and free trading, a 2 h battery holds 1 MW up and 1 MW down all day; with the real
+# losses (energy kept = activation / eta up, x eta down) a little less, never more
+_ll = {**b.PARAMS, 'rte': 1.0, 'grid_withdrawal': 0.0, 'grid_injection': 0.0}
+co_a = b.cooptimise_day(flat, None, 2, 0.0, _ll, afrr={'up': [10.0] * 6, 'down': [5.0] * 6})
+co_l = b.cooptimise_day(flat, None, 2, b.PARAMS['wear'], afrr={'up': [10.0] * 6, 'down': [5.0] * 6})
+check('aFRR on flat prices: 1 MW up and 1 MW down all day (24 x 10 + 24 x 5), less with losses', co_a and abs(co_a[4] - 360) < 1e-6 and co_l and 340 < co_l[4] < 360, (co_a, co_l))
 co_1h = b.cooptimise_day(flat, None, 1, b.PARAMS['wear'], afrr={'up': [10.0] * 6, 'down': [0.0] * 6})
 # a 1 h battery starts half full: it holds at least the 0.5 MW its energy covers, and buys energy to hold more when that pays
 check('a 1 h battery: upward aFRR limited by stored energy, charging to hold more when it pays', co_1h and 0.5 - 1e-6 <= co_1h[5] <= 1 + 1e-9 and co_1h[4] + co_1h[0] >= 120 - 1e-6, co_1h)
@@ -106,7 +110,7 @@ for i in range(N):
     soc = o['soc']
     prev = np.concatenate([[0.5 * e], soc[:-1]])
     okc += (np.all(o['d'] + f + u <= 1 + 1e-7) and np.all(o['c'] + f + w <= 1 + 1e-7)                    # power
-            and np.all(soc - b.FCR_H * f - b.AFRR_H * u >= -1e-7) and np.all(soc + b.FCR_H * f + b.AFRR_H * w <= e + 1e-7)   # energy kept
+            and np.all(soc - (b.FCR_H * f + b.AFRR_H * u) / eta >= -1e-7) and np.all(soc + (b.FCR_H * f + b.AFRR_H * w) * eta <= e + 1e-7)   # energy kept, losses included
             and np.allclose(soc, prev + eta * o['c'] * b.DT - o['d'] * b.DT / eta, atol=1e-7)             # the state of charge follows
             and abs(soc[-1] - 0.5 * e) < 1e-7 and o['mwh'] <= b.PARAMS['max_cycles_day'] * e + 1e-7)      # start = end, cycles
     ge += s_ is not None and net(o) >= net(s_) - 1e-6
@@ -119,11 +123,26 @@ check('stack: a day with day-ahead prices only = the day-ahead optimum', same ==
 s_ = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 24, 'down': [5.0] * 24}, 2, W, fix=b.SIMPLE)
 check('stack, fixed split on flat prices: a quarter of FCR and a quarter of aFRR all day',
       s_ and abs(s_['fcr'] - 150) < 1e-6 and abs(s_['up'] + s_['down'] - 90) < 1e-6 and abs(s_['da']) < 1e-6, s_ and {k: s_[k] for k in ('da', 'fcr', 'up', 'down')})
-# a 1 h battery cannot hold 1 MW of aFRR both ways (1 h of energy each way): at most 0.5 MW each way without trading
-o1 = b.stack_day(flat, None, {'up': [10.0] * 24, 'down': [10.0] * 24}, 1, W)
-check('stack: 1 h of energy limits the aFRR held both ways to half the MW', o1 and abs(o1['up'] + o1['down'] - 240 * 0.5 * 2) < 1e-6, o1 and (o1['up'], o1['down']))
-o2 = b.stack_day(flat, None, {'up': [10.0] * 24, 'down': [10.0] * 24}, 2, W)
-check('stack: 2 h of energy hold the whole MW both ways', o2 and abs(o2['up'] + o2['down'] - 480) < 1e-6, o2 and (o2['up'], o2['down']))
+# a 1 h battery cannot hold 1 MW of aFRR both ways (1 h of energy each way at the grid connection, losses included)
+# u / eta of energy above empty and u x eta of room below full, so u = e / (1/eta + eta) each way
+eta = b.PARAMS['rte'] ** 0.5
+mid = {**b.PARAMS, 'soc_start': (1 / eta) / (1 / eta + eta)}   # the state of charge where both ways fit, no trade needed
+ll = {**b.PARAMS, 'rte': 1.0, 'grid_withdrawal': 0.0, 'grid_injection': 0.0}   # lossless: the bounds are exact
+o1 = b.stack_day(flat, None, {'up': [10.0] * 24, 'down': [10.0] * 24}, 1, 0.0, ll)
+check('stack: 1 h of energy limits the aFRR held both ways to half the MW', o1 and abs(o1['up'] + o1['down'] - 240) < 1e-6, o1 and (o1['up'], o1['down']))
+o2 = b.stack_day(flat, None, {'up': [10.0] * 24, 'down': [10.0] * 24}, 2, 0.0, ll)
+o2l = b.stack_day(flat, None, {'up': [10.0] * 24, 'down': [10.0] * 24}, 2, W)
+check('stack: 2 h of energy hold the whole MW both ways (lossless), a little less with losses', o2 and abs(o2['up'] + o2['down'] - 480) < 1e-6 and o2l and 460 < o2l['up'] + o2l['down'] < 480, o2 and (o2['up'], o2['down'], o2l['up'] + o2l['down']))
+o2b = b.stack_day(flat, None, {'up': [10.0] * 24, 'down': [10.0] * 24}, 2, 0.0, ll, res_a=2.0)
+check('stack: keeping 2 h per MW of aFRR halves what a 2 h battery holds', o2b and abs(o2b['up'] + o2b['down'] - 240) < 1e-6, o2b and (o2b['up'], o2b['down']))
+# Germany: 27.5 min kept per MW of FCR each way (PQ conditions 3.1.5); a 0.5 h battery holds less FCR than with 15 min
+fde = b.stack_day(flat, [100.0] * 6, None, 0.5, W, mid, res_h=b.RES_RULES['DE_LU']['fcr_h'])
+ffr = b.stack_day(flat, [100.0] * 6, None, 0.5, W, mid, res_h=b.RES_RULES['FR']['fcr_h'])
+fmax = lambda e, r: min(1.0, e / (r / eta + r * eta))   # noqa: E731
+check('stack: the German FCR energy rule holds less FCR on a short battery than the French one',
+      fde and ffr and np.allclose(fde['f'], fmax(0.5, 27.5 / 60), atol=1e-6) and np.allclose(ffr['f'], fmax(0.5, 0.25), atol=1e-6) and fmax(0.5, 27.5 / 60) < 0.6, fde and (fde['f'], ffr['f']))
+check('zones: German storage pays no grid fee (§ 118 (6) EnWG), France keeps the TURPE assumption',
+      b.zone_prm('DE_LU')['grid_withdrawal'] == 0 and b.zone_prm('FR')['grid_withdrawal'] == b.PARAMS['grid_withdrawal'] > 0, b.zone_prm('DE_LU'))
 # hourly aFRR products: the MW follows the dear hour, not the block mean
 hot = [0.0] * 24
 hot[18] = 200.0
@@ -151,6 +170,20 @@ s8 = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 6, 'down': [5.0] * 6}, 2, W,
 o8 = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 6, 'down': [5.0] * 6}, 2, W, act=act)
 check('stack with energy: the fixed split holds a quarter of aFRR each way and stays below the optimum',
       s8 and np.allclose(s8['u'], 0.25) and np.allclose(s8['w'], 0.25) and net(o8) >= net(s8) - 1e-6, s8 and (net(s8), net(o8)))
+
+# ── capacity mechanism: the certified share of a battery is the same on every page and follows RTE's new rules
+# (0.55 battery coefficient × daily stock coefficient Kj: RTE parameter report 2026/2027, table 6) ──
+import os, re  # noqa: E402,E401
+KJ = {0.5: 0.17, 1: 0.33, 2: 0.58, 3: 0.75, 4: 0.86, 5: 0.94, 6: 1.0, 8: 1.0}
+want = {h: round(0.55 * k + 1e-9, 2) for h, k in KJ.items()}
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = lambda f: open(os.path.join(root, 'js', f), encoding='utf-8').read()   # noqa: E731
+m = re.search(r'const KJKH = \{([^}]*)\}', src('bess.js'))
+calc = {float(k): float(v) for k, v in re.findall(r'([\d.]+):\s*([\d.]+)', m.group(1))} if m else {}
+check('capacity: the calculator uses 0.55 × Kj for every duration', calc == want, (calc, want))
+for f, name in (('beta-bess-stack.js', 'const KJKH = '), ('bess-boa.js', 'const kc = ')):
+    m = re.search(re.escape(name) + r"\{ '1h': ([\d.]+), '2h': ([\d.]+), '4h': ([\d.]+) \}", src(f))
+    check(f'capacity: {f} uses the same certified shares (1 h, 2 h, 4 h)', m and tuple(map(float, m.groups())) == (want[1], want[2], want[4]), m and m.groups())
 
 print('FAILED' if fails else 'all bess optimiser checks pass')
 sys.exit(1 if fails else 0)

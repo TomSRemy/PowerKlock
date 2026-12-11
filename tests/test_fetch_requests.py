@@ -184,7 +184,12 @@ def test_same_files_and_log():
         fake8 = FakeEntsoe()
         f8, l8 = run_script(8, fake8)
         return f1, l1, f8, l8, fake8
+    repo_months = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'history', 'monthly')
+    snap = lambda: {n: open(os.path.join(repo_months, n), 'rb').read() for n in sorted(os.listdir(repo_months))} if os.path.isdir(repo_months) else {}
+    before = snap()
     f1, l1, f8, l8, fake8 = _same_moment(both)
+    # the run works in its own folder: the repository's monthly files are not touched (11 Dec. 2026: they were)
+    assert snap() == before, 'a test run changed the repository monthly files'
     assert '[entsoe]' in l8 and 'retried' in l8
     f1, l1 = _clean(f1, l1)
     f8, l8 = _clean(f8, l8)
