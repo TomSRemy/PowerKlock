@@ -1450,8 +1450,20 @@ if __name__ == '__main__':
     try:
         if datetime.utcnow().hour >= 11:
             nxt = fetch_prices(1)
-            if len(nxt) >= 20:
-                d1 = (datetime.utcnow() + timedelta(days=1)).strftime('%Y-%m-%d')
+            d1 = (datetime.utcnow() + timedelta(days=1)).strftime('%Y-%m-%d')
+            d1_path = f'data/history/daily/{d1}.json'
+            # zones an earlier run of today already saved for D+1 (an auction result does not change): a run that
+            # reads few zones (ENTSO-E errors) still adds the late ones (10 Dec. 2026: Italy North came at 14:03
+            # with 11 other zones, under the 20 needed, was dropped, and stayed missing until the evening)
+            d1_old = {}
+            try:
+                with open(d1_path) as fh:
+                    _o = json.load(fh)
+                if _o.get('pricesOnly') and _o.get('date') == d1:
+                    d1_old = _o.get('zones') or {}
+            except (OSError, ValueError, AttributeError):
+                d1_old = {}
+            if len(nxt) >= 20 or (nxt and len(d1_old) >= 20):
                 snap = {'date': d1, 'zones': {}, 'pricesOnly': True}
                 for z in nxt:
                     e = {'avg': z['today'], 'min': z['min'], 'max': z['max'], 'negH': z['negHours'], 'hourly': z['hourly']}
@@ -1459,7 +1471,12 @@ if __name__ == '__main__':
                     if pk is not None: e['peakAvg'] = pk
                     if off is not None: e['offAvg'] = off
                     snap['zones'][z['code']] = e
-                write_json(f'data/history/daily/{d1}.json', snap)
+                kept = [c for c in d1_old if c not in snap['zones']]
+                for c in kept:
+                    snap['zones'][c] = d1_old[c]
+                if kept:
+                    print(f"[D+1] {len(nxt)} zones read this run, {len(kept)} kept from an earlier run: {', '.join(kept)}")
+                write_json(d1_path, snap)
             else:
                 print(f"[D+1] only {len(nxt)} zones published yet — skipped")
     except Exception as _e:

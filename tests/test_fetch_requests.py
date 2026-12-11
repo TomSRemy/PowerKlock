@@ -72,8 +72,10 @@ class _Resp:
 class FakeEntsoe:
     """answers like ENTSO-E; counts each request; some fail (see _fail)"""
 
-    def __init__(self, transient=True, delay=0.002):
+    def __init__(self, transient=True, delay=0.002, d1_only=None):
         self.calls, self.lock, self.transient, self.delay = {}, threading.Lock(), transient, delay
+        self.d1_only = d1_only                           # EIC codes that have tomorrow's prices (None: all)
+        self.d1 = (datetime.utcnow() + timedelta(days=1)).strftime('%Y%m%d') + '0000'
         self.d0 = (datetime.utcnow()).strftime('%Y%m%d') + '0000'
         self.dm1 = (datetime.utcnow() - timedelta(days=1)).strftime('%Y%m%d') + '0000'
 
@@ -99,10 +101,14 @@ class FakeEntsoe:
         code = self._fail(p, n)
         if code:
             return _Resp(url, code, '')
+        if (self.d1_only is not None and p['documentType'] == 'A44' and p['periodStart'] == self.d1
+                and p['in_Domain'] not in self.d1_only):
+            return _Resp(url, 200, '<Acknowledgement_MarketDocument><Reason><text>No matching data found</text>'
+                                   '</Reason></Acknowledgement_MarketDocument>')
         return _Resp(url, 200, _doc(p))
 
 
-def _seed(folder):
+def _seed(folder, d1_zones=()):
     """yesterday's daily file with a gap in France's prices (finalize fills it) and generation to refresh"""
     y = (datetime.utcnow() - timedelta(days=1)).strftime('%Y-%m-%d')
     hourly = [50.0] * 96
@@ -112,15 +118,20 @@ def _seed(folder):
     os.makedirs(os.path.join(folder, 'data', 'history', 'daily'))
     with open(os.path.join(folder, 'data', 'history', 'daily', f'{y}.json'), 'w') as f:
         json.dump({'date': y, 'zones': zones, 'slotTz': 'Europe/Paris'}, f)
+    if d1_zones:
+        d1 = (datetime.utcnow() + timedelta(days=1)).strftime('%Y-%m-%d')
+        old = {c: {'avg': 1.0, 'min': 1.0, 'max': 1.0, 'negH': 0, 'hourly': [1.0] * 96} for c in d1_zones}
+        with open(os.path.join(folder, 'data', 'history', 'daily', f'{d1}.json'), 'w') as f:
+            json.dump({'date': d1, 'zones': old, 'pricesOnly': True}, f)
 
 
-def run_script(workers, fake):
+def run_script(workers, fake, d1_zones=()):
     """the whole fetch_data.py in a fresh folder; returns ({path: content}, log)"""
     folder = tempfile.mkdtemp(prefix='pk-fetch-')
     cwd, env = os.getcwd(), os.environ.get('ENTSOE_WORKERS')
     saved = requests.get, requests.Session.get
     try:
-        _seed(folder)
+        _seed(folder, d1_zones)
         os.chdir(folder)
         os.environ['ENTSOE_WORKERS'] = str(workers)
         requests.get = lambda url, **kw: fake.get(url, **kw)
@@ -207,6 +218,43 @@ def test_old_request_count():
     print(f'ok {total} requests a run')
 
 
+@contextlib.contextmanager
+def _afternoon():
+    """the scripts see 15:00 UTC today (tomorrow's prices are read after 11:00)"""
+    import datetime as dtm
+    real = dtm.datetime
+
+    class Afternoon(real):
+        @classmethod
+        def utcnow(cls):
+            return real.utcnow().replace(hour=15)
+    dtm.datetime = Afternoon
+    try:
+        yield
+    finally:
+        dtm.datetime = real
+
+
+def test_next_day_merge():
+    """a run that reads few zones for tomorrow adds them to what an earlier run saved; with no earlier file, it
+    waits for 20 zones as before"""
+    eic = {'FR': '10YFR-RTE------C', 'IT_NORD': '10Y1001A1001A73I'}
+    d1 = (datetime.utcnow() + timedelta(days=1)).strftime('%Y-%m-%d')
+    path = f'data/history/daily/{d1}.json'
+    earlier = ['FR', 'DE_LU', 'BE', 'NL', 'ES', 'PT', 'AT', 'CH', 'CZ', 'SK', 'HU', 'RO', 'HR', 'SI', 'RS', 'GR',
+               'BG', 'DK_W', 'DK_E', 'SE', 'NO_1']
+    with _afternoon():
+        files, log = _same_moment(lambda: run_script(8, FakeEntsoe(transient=False, d1_only=set(eic.values())), earlier))
+        zones = json.loads(files[path])['zones']
+        assert set(zones) == set(earlier) | {'IT_NORD'}, sorted(zones)
+        assert zones['FR']['avg'] != 1.0, 'France read again this run'
+        assert zones['DE_LU']['avg'] == 1.0, 'Germany kept from the earlier run'
+        assert '[D+1] 2 zones read this run, 20 kept from an earlier run' in log, log[-400:]
+        files, log = _same_moment(lambda: run_script(8, FakeEntsoe(transient=False, d1_only=set(eic.values()))))
+        assert path not in files and '[D+1] only 2 zones published yet' in log
+    print('ok tomorrow: late zones added to the earlier file, 20 zones needed for a first file')
+
+
 def test_rate_and_breaker():
     import importlib.util
     spec = importlib.util.spec_from_file_location('fd_rate', SCRIPT)
@@ -251,4 +299,5 @@ if __name__ == '__main__':
     test_rate_and_breaker()
     test_same_files_and_log()
     test_old_request_count()
+    test_next_day_merge()
     print('all fetch request tests passed')
