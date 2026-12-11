@@ -202,7 +202,11 @@ def main():
                         && !c.parentElement.querySelector('.no-data-msg')).map(c => c.id);
                     const gaps = [...root.querySelectorAll('.fuel-grid-2 > .chart-container')].filter(vis).map(card => {{
                         const c = card.querySelector('canvas'); if (!c || !vis(c) || !c.getBoundingClientRect().height) return null;   // a hidden chart is not a gap
-                        const g = card.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom; return g > 90 ? (c.id || '?') + ' ' + Math.round(g) + 'px' : null; }}).filter(Boolean);
+                        const g = card.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom; if (g <= 90) return null;
+                        // what the card looked like, so a failure in CI names its cause (11 Dec. 2026: gaps seen in CI only)
+                        const bx = c.parentElement, R = e => Math.round(e.getBoundingClientRect().height), hd = card.querySelector('.fuel-card-head'), ch = window.Chart && Chart.getChart(c);
+                        const why = `card ${{R(card)}} · head ${{hd ? R(hd) : '-'}} · box ${{R(bx)}} [${{bx.style.cssText}}] flex ${{getComputedStyle(bx).flex}} · canvas ${{R(c)}} sized ${{c.dataset.pkbSized || '-'}} chart ${{ch ? Math.round(ch.height) : '-'}} · row ${{[...card.parentElement.children].map(x => R(x)).join('/')}}`;
+                        return (c.id || '?') + ' ' + Math.round(g) + 'px (' + why + ')'; }}).filter(Boolean);
                     // the charter (STYLEGUIDE § 5 and § 6 bis): nothing under 10 px; an arrow takes the colour of its
                     // direction (▲ red, ▼ green); a key figure itself stays white. A physical quantity whose card says more is
                     // good news (data-good="up": renewables, availability, decision D2) takes the reverse: ▲ green, ▼ red
@@ -243,6 +247,9 @@ def main():
                     line = f"[{tag}] {x}"
                     (warnings if line in KNOWN_WARNINGS else errors).append(line)
                 for g in r['gaps']:
+                    g, _, why = g.partition(' (')
+                    if why:
+                        print(f"  [{tag}] {g}: {why.rstrip(')')}")
                     line = f"[{tag}] empty space under chart {g}"
                     (warnings if line in KNOWN_WARNINGS else errors).append(line)
 
