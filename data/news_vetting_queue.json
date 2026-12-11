@@ -1,213 +1,33 @@
 {
- "updated": "2026-12-11T08:41:11+00:00",
+ "updated": "2026-12-11T09:40:57+00:00",
  "outlets": [
   {
-   "outlet": "Forbes Middle East",
-   "site": "forbesmiddleeast.com",
-   "n": 2,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "A&O Shearman",
-   "site": "aoshearman.com",
+   "outlet": "agefi.com",
+   "site": "agefi.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "ActuIA",
-   "site": "actuia.com",
+   "outlet": "kalkine.co.uk",
+   "site": "kalkine.co.uk",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "ANI News",
-   "site": "aninews.in",
+   "outlet": "Report.az",
+   "site": "report.az",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "AOL.co.uk",
-   "site": "aol.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Association AVEM",
-   "site": "avem.fr",
+   "outlet": "Telos-eu.",
+   "site": "telos-eu.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Atalayar",
-   "site": "atalayar.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Batijournal",
-   "site": "batijournal.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Breizh-info.com",
-   "site": "breizh-info.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "China Daily",
-   "site": "chinadaily.com.cn",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Consultor",
-   "site": "consultor.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Council Live",
-   "site": "video.consilium.europa.eu",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Decode39",
-   "site": "decode39.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "femina.fr",
-   "site": "femina.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "fr.qz.com",
-   "site": "fr.qz.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "France Routes",
-   "site": "franceroutes.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "FranceTransactions.com",
-   "site": "francetransactions.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "FXStreet",
-   "site": "fxstreet.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Indonesia Business Post",
-   "site": "indonesiabusinesspost.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "ING Think",
-   "site": "think.ing.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "ITdaily.",
-   "site": "itdaily.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Journal de l'Economie",
-   "site": "journaldeleconomie.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Kingofgeek",
-   "site": "kingofgeek.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "La Lettre",
-   "site": "lalettre.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Le Tribunal du Net",
-   "site": "letribunaldunet.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "logos-pres.md",
-   "site": "logos-pres.md",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Ocean Energy Resources",
-   "site": "ocean-energyresources.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Pajhwok Afghan News",
-   "site": "pajhwok.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Portugal.fr",
-   "site": "portugal.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "POSITIVR",
-   "site": "positivr.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Savoie News",
-   "site": "savoie-news.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "STUFF Magazine",
-   "site": "stuffmagazine.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Афинские Новости",
-   "site": "fr.rua.gr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "新华网",
-   "site": "french.news.cn",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "재경일보",
-   "site": "news.jkn.co.kr",
+   "outlet": "Usbek & Rica",
+   "site": "usbeketrica.com",
    "n": 1,
    "first_seen": "2026-12-11"
   }
