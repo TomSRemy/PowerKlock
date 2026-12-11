@@ -1642,7 +1642,7 @@
       `</tbody></table></div><div class="fuel-note">${build ? 'Low / high: projected shape discount ± 1.28 σ (P90 / P10 of the projection).' : 'Low / high: 90th / 10th percentile of the historical shape discount.'} Spot stress scales the forward; cannibalisation stress shifts the shape discount; volume stress scales production. Beyond history: shocks the past years never showed (amplified gap, 1-in-100 tail, named situations), on the same low / central / high discount. No hedge in this table.</div>`;
     // asset diagnostics
     const ad = $('pp-asset-info');
-    if (ad) ad.textContent = o.ast ? `${S.assetName}: capture rate ${o.ast.map(x => x.year + ' ' + pc(x.cpPct) + (x.negMwh > 0.05 && S.conv !== 'all' ? ' (' + f0(x.negMwh) + ' MWh at prices < 0 left out)' : '')).join(' · ')}` : `No asset curve: national ${tech.toLowerCase()} profile (RTE) used. Load a curve or a test curve to price an asset's own profile.`;
+    if (ad) ad.textContent = o.ast ? `${S.assetName}${FRDOC() ? ' : taux de capture' : ': capture rate'} ${o.ast.map(x => x.year + ' ' + pc(x.cpPct) + (x.negMwh > 0.05 && S.conv !== 'all' ? ' (' + f0(x.negMwh) + (FRDOC() ? ' MWh à prix < 0 écartés)' : ' MWh at prices < 0 left out)') : '')).join(' · ')}` : `No asset curve: national ${tech.toLowerCase()} profile (RTE) used. Load a curve or a test curve to price an asset's own profile.`;
     renderDoc(o);
     renderCompare(o);
     renderBacktest();

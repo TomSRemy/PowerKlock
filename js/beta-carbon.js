@@ -244,8 +244,7 @@ details.pkb-meth { margin-top: 8px; }
         '<div class="pk-gf-group pkb-chips" id="pkb-cf-prof" role="group" aria-label="' + T('Profil de consommation', 'Consumption profile') + '">' +
           '<button type="button" class="pk-gf-btn" data-p="office">' + T('Bureau (exemple)', 'Office (example)') + '</button>' +
           '<button type="button" class="pk-gf-btn" data-p="PRO1">' + T('Commerce ou bureau ≤ 36 kVA', 'Shop or office ≤ 36 kVA') + '</button>' +
-          '<button type="button" class="pk-gf-btn" data-p="RES1">' + T('Logement', 'Home') + '</button>' +
-          '<button type="button" class="pk-gf-btn" data-p="flat">' + T('Industrie en continu', 'Round-the-clock industry') + '</button></div>' +
+          '<button type="button" class="pk-gf-btn" data-p="RES1">' + T('Logement', 'Home') + '</button></div>' +
         '<div class="cf-form" style="grid-template-columns:minmax(0,1fr)"><label class="cf-field"><span>' + T('Consommation par an', 'Consumption per year') + '</span><span class="cf-in"><input type="number" id="pkb-cf-mwh" min="0.1" step="any"><em>MWh</em></span></label></div>' +
         '<div class="cf-status" id="pkb-cf-prof-src"></div>' +
         '<details class="pk-howto" id="pkb-cf-file"><summary>' + T('Ou déposez votre courbe (CSV, Excel, export Enedis) : elle remplace le profil type', 'Or drop your curve (CSV, Excel, Enedis export): it replaces the standard profile') + '</summary></details></div>' +
@@ -254,7 +253,7 @@ details.pkb-meth { margin-top: 8px; }
           '<button type="button" class="pk-gf-btn active" data-o="std">' + T('Offre standard', 'Standard offer') + '</button>' +
           '<button type="button" class="pk-gf-btn" data-o="go">' + T('Offre verte (GO)', 'Green offer (GOs)') + '</button>' +
           '<button type="button" class="pk-gf-btn" data-o="ppa">PPA</button></div>' +
-        '<div class="cf-status" id="pkb-cf-offer-t">' + T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : EEX). Les garanties d’origine, le PPA et le facteur du fournisseur se règlent ci-dessous.', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: EEX). Guarantees of origin, the PPA and the supplier factor are set below.') + '</div></div>' +
+        '<div class="cf-status" id="pkb-cf-offer-t">' + T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : AIB). Les garanties d’origine, le PPA et le facteur du fournisseur se règlent ci-dessous.', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: AIB). Guarantees of origin, the PPA and the supplier factor are set below.') + '</div></div>' +
       '<div class="pp-step" id="pkb-cf-s3"><div class="pp-group-t">' + T('3 · Résultat', '3 · Result') + '</div>' +
         '<div class="cf-status" style="margin-bottom:8px">' + T('Calculé dès qu’un choix change, sans bouton : voir ci-dessous.', 'Computed as soon as a choice changes, no button: see below.') + '</div>' +
         '<button type="button" class="pk-btn-primary" id="pkb-cf-sheet">' + T('Télécharger la fiche (PowerPoint)', 'Download the sheet (PowerPoint)') + '</button></div>';
@@ -290,7 +289,7 @@ details.pkb-meth { margin-top: 8px; }
     const openDetail = id => { const el = $(id); if (!el) return; el.classList.remove('collapsed'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); };
 
     // ── step 1: a profile and a yearly consumption, no file needed ──
-    const PROF = { office: null, PRO1: null, RES1: null, flat: null };
+    const PROF = { office: null, PRO1: null, RES1: null };
     let prof = ls('pk-cf-prof') || 'office'; if (!(prof in PROF)) prof = 'office';
     const mwhIn = $('pkb-cf-mwh');
     const paintProf = () => wrap.querySelectorAll('#pkb-cf-prof .pk-gf-btn').forEach(b => b.classList.toggle('active', b.dataset.p === prof));
@@ -300,9 +299,6 @@ details.pkb-meth { margin-top: 8px; }
         const rows = window.PKCarbonTool.example(); let k = 0; for (let i = 1; i < rows.length; i++) k += +rows[i][1];
         return (PROF[p] = { rows, kwh: k, year: 2025, label: T('Exemple de l’outil : immeuble de bureaux', 'Tool example: office building'), src: T('Courbe d’exemple de l’outil (synthétique : un bureau ouvert en semaine de 7 h à 19 h 30, chauffage et climatisation selon la saison), 2025.', 'The tool’s example curve (synthetic: an office open on weekdays 7:00–19:30, heating and cooling by season), 2025.') });
       }
-      // an industrial site running day and night (3 × 8): the same power every quarter-hour of 2025, no data file needed
-      if (p === 'flat') { const n = 35040; return (PROF[p] = { shape: new Array(n).fill(1), t0: Date.parse('2024-12-31T23:00:00Z'), sum: n, year: 2025, label: T('Industrie en continu (ruban)', 'Round-the-clock industry (flat load)'),
-        src: T('Profil plat (synthétique) : la même puissance à chaque quart d’heure de 2025, comme un site industriel en 3 × 8 sans arrêt. Déposez la courbe du site pour ses arrêts et ses pointes.', 'Flat profile (synthetic): the same power every quarter-hour of 2025, like an industrial site running three shifts without a stop. Drop the site’s curve for its stops and peaks.') }); }
       const j = await get('data/enedis_profiles/' + p + '.json'); if (!j || !j.v) return null;
       const t0 = Date.parse(j.t0), s = j.v.reduce((a, b) => a + b, 0);
       return (PROF[p] = { shape: j.v, t0, sum: s, year: j.year, label: EN() ? j.label_en : j.label_fr,
@@ -345,7 +341,7 @@ details.pkb-meth { margin-top: 8px; }
       else { if (ct) ct.open = true; setVal('cf-go', 0); const p = $('cf-ppa'); if (p) { p.focus(); if (!+p.value) setVal('cf-ppa', mwh); } }
       const tx = $('pkb-cf-offer-t'); if (tx) tx.textContent = b.dataset.o === 'go' ? T('Garanties d’origine sur toute la consommation (modifiable ci-dessous) : le market-based les compte à 0 g.', 'Guarantees of origin on the whole consumption (change it below): the market-based figure counts them at 0 g.')
         : b.dataset.o === 'ppa' ? T('Volume du PPA renouvelable et sa filière ci-dessous : il couvre vos quarts d’heure au profil national de la filière.', 'Volume of the renewable PPA and its technology below: it covers your quarter-hours with the technology’s national profile.')
-        : T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : EEX).', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: EEX).');
+        : T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : AIB).', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: AIB).');
     });
 
     // ── the convention: the same quarter-hours, the other factor ──
