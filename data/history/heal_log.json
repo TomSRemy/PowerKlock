@@ -5,13 +5,13 @@
 "day": "2026-11-21",
 "zone": "FR",
 "result": "empty",
-"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>324d5a6827c946f2"
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>7a1aa6e6344e4864"
 },
 {
 "day": "2026-11-21",
 "zone": "NL",
 "result": "empty",
-"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>ebd0d7474b5a40a6"
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>2c4dcaf59b0b4248"
 }
 ]
 }

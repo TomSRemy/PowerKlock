@@ -1480,8 +1480,9 @@ if __name__ == '__main__':
     try:
         from build_monthly import rebuild as rebuild_monthly
         _now = datetime.utcnow()
-        # the run's own data folder (relative, like every file it writes), not the repository's: a test run in a
-        # temporary folder rewrote the real monthly file and made its own log differ between two runs
+        # in the folder this run writes to (data/history here, like every other file of this script), not the
+        # repository's own copy: run elsewhere (tests/test_fetch_requests.py, in a scratch folder) it changed the real
+        # monthly files, and two runs in a row logged different counts (CI, 11 Dec. 2026, 21:46 UTC)
         m = rebuild_monthly({(_now + timedelta(days=k)).strftime('%Y-%m') for k in (-1, 0, 1)}, hist=os.path.join('data', 'history'))
         print(f"[monthly] {m['changed']} rows changed, {m['added']} added, {m['removed']} removed")
     except Exception as _e:
