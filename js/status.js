@@ -31,7 +31,7 @@
         const ok = await exists('history/daily/' + ds + '.json');
         const hm = +parisHM(new Date()).replace(':', '');
         // The 12:00 UTC run is often delayed by GitHub's scheduler: late only after 17:00 Paris.
-        return { at: null, late: !ok && hm >= 1700, pending: !ok && hm < 1700, detail: ok ? 'delivery ' + ds + ' published' : (hm < 1700 ? 'expected after ~14:00' : 'not published yet') };
+        return { at: null, late: !ok && hm >= 1700, pending: !ok && hm < 1700, detail: ok ? ((!window.PKI18n || PKI18n.lang !== 'en') ? 'livraison du ' + ds + ' publiée' : 'delivery ' + ds + ' published') : (hm < 1700 ? ((!window.PKI18n || PKI18n.lang !== 'en') ? 'attendu après ~14:00' : 'expected after ~14:00') : ((!window.PKI18n || PKI18n.lang !== 'en') ? 'pas encore publié' : 'not published yet')) };
       } },
     { id: 'rte_pp', label: 'PP peak days', provider: 'RTE Signal API, else red Tempo days', kind: 'repo', cadence: 'several times a day around RTE’s signal',
       async check() { const j = await getJSON('rte_pp.json'); const d = j && (j.checked || j.updated) ? new Date(j.checked || j.updated) : null;
@@ -154,7 +154,7 @@
         <td class="l">${r.source.kind === 'live' ? 'browser, live' : 'repository'}</td>
         <td>${String(fmt(r.at)).split(' ').map(x => '<span style="white-space:nowrap">' + x + '</span>').join(' ')}</td><td class="l">${r.source.cadence}</td>
         <td class="l">${pill(r.state)}${r.detail ? ' <span style="color:var(--text3)">' + r.detail + '</span>' : ''}</td></tr>`).join('');
-    document.getElementById('status-checked').textContent = 'Checked ' + fmt(new Date()) + ' (Paris)';
+    document.getElementById('status-checked').textContent = ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Vérifié le ' : 'Checked ') + fmt(new Date()) + ' (Paris)';
 
     // Feed problems found while loading data (js/data.js pkSanitizeZones…)
     const fi = document.getElementById('status-issues');

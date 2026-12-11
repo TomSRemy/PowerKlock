@@ -106,7 +106,7 @@ _frsReg({
     const ds = E ? borders.filter(([k]) => Array.isArray(E[k]) && E[k].some(v => v != null)).map(([k, l, c]) =>
       ({ type: 'bar', label: l, data: _frsGW(E[k]), backgroundColor: c + 'CC', borderWidth: 0, stack: 'e', barPercentage: 1, categoryPercentage: 1 })) : [];
     if (R && Array.isArray(R.exchanges)) ds.push({ type: 'line', label: 'Physical net', data: _frsGW(R.exchanges), borderColor: '#F8FAFC', borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0 });
-    if (!ds.length) { noDataMsg(cid, 'No exchange data for ' + _frsFmtDay(day), ''); return { day }; }
+    if (!ds.length) { noDataMsg(cid, ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Pas de données d’échanges pour le ' : 'No exchange data for ') + _frsFmtDay(day), ''); return { day }; }
     _fuelChart(cid, { type: 'bar', data: { labels: _frsLabels(), datasets: ds },
       options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { stacked: true, ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 8, maxRotation: 0 } }), y: _fuelAxis('GW (+ import)', { stacked: true }) },
         plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } } }) }, 'fr-exchanges-' + day);

@@ -144,7 +144,7 @@
     const eua = cm && cm.series && cm.series.eua, euaPts = eua ? last30(eua.points) : null;
     const goPts = gc && cy ? last30(gc.split('\n').slice(1).map(l => l.split(',')).filter(r => r[4] === 'GO AIB Renewable' && r[5] === cy[0] && r[6]).map(r => [r[1], r[7] ? (+r[6] + +r[7]) / 2 : +r[6]]).sort((x, y) => x[0].localeCompare(y[0]))) : null;
     const fw = [ft('Cal+1 <s>' + fname('Y+1') + '</s>', fpts('Y+1'), '€', '#markets/forwards'), ft('Q+1 <s>' + fname('Q+1') + '</s>', fpts('Q+1'), '€', '#markets/forwards'), ft('M+1 <s>' + fname('M+1') + '</s>', fpts('M+1'), '€', '#markets/forwards'),
-      ft('TTF <s>Cal' + (cy ? cy[0].slice(2) : '') + '</s>', ttfPts, '€', '#markets/fuels'), ft('EUA <s>' + (eua ? String(eua.contract || '').replace(/^CO2 EUA /, '') : '') + '</s>', euaPts, '€/t', '#markets/fuels'), ft('GO <s>' + (cy ? cy[0] : '') + '</s>', goPts, '€', '#markets/go')].join('');
+      ft('TTF <s>Cal' + (cy ? cy[0].slice(2) : '') + '</s>', ttfPts, '€', '#markets/fuels'), ft('EUA <s>' + (eua ? (window.PKI18n ? PKI18n.num : String)(String(eua.contract || '').replace(/^CO2 EUA /, '')) : '') + '</s>', euaPts, '€/t', '#markets/fuels'), ft('GO <s>' + (cy ? cy[0] : '') + '</s>', goPts, '€', '#markets/go')].join('');
     if (fw) out.push(blk(T('Courbe et commodités', 'Curve and commodities'), `<div class="pa-fts">${fw}</div>`, 'EEX · ICE · Commerg',
       T('Électricité France base (EEX), gaz TTF Cal et quotas EUA (relevés quotidiens PowerKlock), garanties d’origine (Commerg, chaque semaine). Courbe grise : 30 dernières séances (30 semaines pour les GO). Pourcentage : variation sur la séance précédente, en rouge si le prix monte, en vert s’il baisse. Prix en €/MWh, EUA en €/t.', 'France baseload power (EEX), TTF Cal gas and EUA allowances (PowerKlock daily closes), guarantees of origin (Commerg, weekly). Grey line: last 30 sessions (30 weeks for GO). Percentage: change on the previous session, red if the price rises, green if it falls. Prices in €/MWh, EUA in €/t.'),
       fm && fm.forwardCurveDate ? esc(shortDate(fm.forwardCurveDate)) : ''));
@@ -346,7 +346,7 @@
     if (!signed()) return `<h2 class="pa-h">${T('Mes tableaux', 'My boards')}</h2>` + signIn(T('Vos propres pages de graphiques, enregistrées sur votre compte et retrouvées sur chaque appareil.', 'Your own pages of charts, saved to your account and found on every device.'));
     const B = window.PKDash && PKDash.boards ? PKDash.boards() : [];
     return `<h2 class="pa-h">${T('Mes tableaux', 'My boards')}</h2><div class="pa-date">${B.length} ${T(B.length > 1 ? 'tableaux' : 'tableau', B.length > 1 ? 'boards' : 'board')}</div>
-      <div class="pa-card pa-list pa-boards">${B.map(b => `<button type="button" data-board="${esc(b.id)}"><b>${esc(b.name)}</b><span>${b.n} ${T('widgets', 'widgets')} ›</span></button>`).join('') || `<p class="pa-note">${T('Aucun tableau pour l’instant.', 'No board yet.')}</p>`}</div>
+      <div class="pa-card pa-list pa-boards">${B.map(b => `<button type="button" data-board="${esc(b.id)}"><b>${esc(window.PKI18n ? PKI18n.tr(b.name) : b.name)}</b><span>${b.n} ${T('widgets', 'widgets')} ›</span></button>`).join('') || `<p class="pa-note">${T('Aucun tableau pour l’instant.', 'No board yet.')}</p>`}</div>
       <p class="pa-note">${T('Un tableau s’ouvre en pleine page, un graphique par ligne. Ajoutez des graphiques depuis n’importe quelle page avec ☆.', 'A board opens full page, one chart per row. Add charts from any page with ☆.')}</p>${full('#dashboards', T('Gérer mes tableaux', 'Manage my boards'))}`;
   }
 

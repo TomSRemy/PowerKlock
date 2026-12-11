@@ -578,8 +578,8 @@
       // a series that crosses or nears zero (net imports) has no meaningful % change (8 Nov 2026: « ▼ 992 % »): its change is given in its unit
       const absMove = d.id === 'flux' || (v0 != null && vN != null && (Math.sign(v0) !== Math.sign(vN) || Math.abs(v0) < 1));
       const deltaTxt = !valid.length ? (d.src || 'not available') : isFlat && !absMove ? 'stable over the window'
-        : absMove ? (Math.abs(delta) < 0.05 ? 'stable over the window' : arrow + ' ' + Math.abs(delta).toFixed(d.dec) + ' ' + d.unit + ' over the window')
-        : (arrow + ' ' + Math.abs(deltaPct).toFixed(0) + '% over the window');
+        : absMove ? (Math.abs(delta) < 0.05 ? 'stable over the window' : arrow + ' ' + Math.abs(delta).toFixed(d.dec) + ' ' + d.unit + (_fr() ? ' sur la fenêtre' : ' over the window'))
+        : (arrow + ' ' + Math.abs(deltaPct).toFixed(0) + (_fr() ? ' % sur la fenêtre' : '% over the window'));
       const min = valid.length ? Math.min.apply(null, valid) : 0;
       const max = valid.length ? Math.max.apply(null, valid) : 1;
       const range = (max - min) || 1;

@@ -348,8 +348,8 @@ async function renderHDD() {
     if (!w.length) return '';
     const mt = w.reduce((s, x) => s + x.t, 0) / w.length, mn = w.reduce((s, x) => s + (x.n || 0), 0) / w.length;
     const h = w.reduce((s, x) => s + _hdd(x.t), 0), hn = w.reduce((s, x) => s + (_hdd(x.n) || 0), 0), c = w.reduce((s, x) => s + _cdd(x.t), 0);
-    const p = hn ? (h / hn - 1) * 100 : null, fut = m > today ? ' <span style="color:var(--text3)">(fcst)</span>' : (_renAdd(m, 6) > today ? ' <span style="color:var(--text3)">(partial fcst)</span>' : '');
-    return `<tr><td>w/c ${_renFmtDay(m)}${fut}</td><td>${mt.toFixed(1)}</td><td>${mn.toFixed(1)}</td><td>${h.toFixed(0)}</td><td>${hn.toFixed(0)}</td>` +
+    const p = hn ? (h / hn - 1) * 100 : null, fut = m > today ? ' <span style="color:var(--text3)">' + ((!window.PKI18n || PKI18n.lang !== 'en') ? '(prév.)' : '(fcst)') + '</span>' : (_renAdd(m, 6) > today ? ' <span style="color:var(--text3)">' + ((!window.PKI18n || PKI18n.lang !== 'en') ? '(prév. partielle)' : '(partial fcst)') + '</span>' : '');
+    return `<tr><td>${(!window.PKI18n || PKI18n.lang !== 'en') ? 'semaine du ' : 'w/c '}${_renFmtDay(m)}${fut}</td><td>${mt.toFixed(1)}</td><td>${mn.toFixed(1)}</td><td>${h.toFixed(0)}</td><td>${hn.toFixed(0)}</td>` +
       `<td style="color:${p == null ? 'var(--text3)' : p > 0 ? 'var(--down)' : 'var(--up)'}">${p == null ? '–' : _fuelSigned(p, 0) + '%'}</td><td>${c.toFixed(1)}</td></tr>`;
   }).join('');
   document.getElementById('hdd-note').textContent = `HDD = max(0, 18 °C − daily mean), CDD = max(0, daily mean − 21 °C), on the population-weighted daily mean of ${WX_CITIES[cc].map(c => c[0]).join(', ')}. ` +

@@ -85,7 +85,7 @@
           y: { type: 'category', grid: { display: false }, ticks: { color: C_TX2, font: { size: 10 }, autoSkip: false } },
         },
         plugins: { legend: { position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10 } }, zoom: false,
-          tooltip: { callbacks: { title: it => it[0].raw.e.unit, label: it => { const e = it.raw.e; return [`${it.dataset.label} · ${num(e.unavail, 0)} MW ${T('indisponibles', 'unavailable')}`, `${dlong(e.start)} → ${dlong(e.end)}`, e.reason ? e.reason : ''].filter(Boolean); } } } } }) }, 'nuclear-outages');
+          tooltip: { callbacks: { title: it => it[0].raw.e.unit, label: it => { const e = it.raw.e; return [`${it.dataset.label} · ${num(e.unavail, 0)} MW ${T('indisponibles', 'unavailable')}`, `${dlong(e.start)} → ${dlong(e.end)}`, e.reason ? reasonText(e.reason) : ''].filter(Boolean); } } } } }) }, 'nuclear-outages');
 
     // announced availability, day by day for the next 120 days (notes 77, 97): installed capacity minus the outages
     // announced for that day, one unit counted once with its largest unavailability; last year's actual alongside
