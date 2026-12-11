@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-11T22:17:54+00:00",
+ "updated": "2026-12-11T23:40:57+00:00",
  "outlets": [
-  {
-   "outlet": "TradeWinds News",
-   "site": "tradewindsnews.com",
-   "n": 2,
-   "first_seen": "2026-12-11"
-  },
   {
    "outlet": "Aaj TV",
    "site": "aaj.tv",
@@ -40,18 +34,6 @@
   {
    "outlet": "Gotrade",
    "site": "heygotrade.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Icade",
-   "site": "icade.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "International Business Times UK",
-   "site": "ibtimes.co.uk",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -92,8 +74,20 @@
    "first_seen": "2026-12-11"
   },
   {
+   "outlet": "TradeWinds News",
+   "site": "tradewindsnews.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
    "outlet": "Usbek & Rica",
    "site": "usbeketrica.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "شبكة يافا الإخبارية",
+   "site": "yaffaps.com",
    "n": 1,
    "first_seen": "2026-12-11"
   }

@@ -8,8 +8,78 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:cons-ce93090a3ce63c75@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant création du programme « Maison électrique » dans 
+ le cadre du dispositif des certificats d’économ
+DESCRIPTION:Projet d’arrêté portant création du programme « Maison é
+ lectrique » dans le cadre du dispositif des certificats d’économies d
+ ’énergie\nDate limite de réponse. Source : Ministère · Énergies et 
+ climat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/
+ projet-d-arrete-portant-creation-du-programme-a3503.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-creation-du-programme-a3503.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-8c4645aca67c99c8@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté modifiant les critères d’éligibilité de la bonification 
+ associée de la fiche d’opération standardisée TR
+DESCRIPTION:Projet d’arrêté modifiant les critères d’éligibilité d
+ e la bonification associée de la fiche d’opération standardisée TRA-E
+ Q-130\nDate limite de réponse. Source : Ministère · Énergies et climat
+ \nhttps://www.consultations-publiques.developpement-durable.gouv.fr/projet
+ -d-arrete-modifiant-les-criteres-d-a3513.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-modifiant-les-criteres-d-a3513.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-a9e4d5d790d94ff8@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant création du programme « Prêt électrification TPE-
+ PME » dans le cadre du dispositif des certifica
+DESCRIPTION:Projet d’arrêté portant création du programme « Prêt él
+ ectrification TPE-PME » dans le cadre du dispositif des certificats d’
+ économies d’énergie\nDate limite de réponse. Source : Ministère · 
+ Énergies et climat\nhttps://www.consultations-publiques.developpement-dur
+ able.gouv.fr/projet-d-arrete-portant-creation-du-programme-pret-a3515.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-creation-du-programme-pret-a3515.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-b5c6f429254d0d04@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ de décret modifiant le décret n° 2026-413 du 29 mai 2026 relatif à l
+ ’instruction des demandes d’agrément de modèl
+DESCRIPTION:Projet de décret modifiant le décret n° 2026-413 du 29 mai 2
+ 026 relatif à l’instruction des demandes d’agrément de modèles de p
+ ompes à chaleur en matière de qualité et de résilience industrielle et
+  deux projets d’arrêtés\nDate limite de réponse. Source : Ministère 
+ · Énergies et climat\nhttps://www.consultations-publiques.developpement-
+ durable.gouv.fr/projet-de-decret-modifiant-le-decret-no-2026-413-a3514.htm
+ l
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-de-decret-modifiant-le-decret-no-2026-413-a3514.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cons-3538b24dc0d00dce@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fin de consultation · RTE · Projet Feuillane-Jonquières : l’en
@@ -23,8 +93,114 @@ URL:https://www.rte-france.com/actualites/2026-12-08-feuillane-jonquieres-e
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cons-c02d4e325d95022a@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant création du programme « Adapt’Santé » du dispos
+ itif des certificats d’économies d’énergie
+DESCRIPTION:Projet d’arrêté portant création du programme « Adapt’S
+ anté » du dispositif des certificats d’économies d’énergie\nDate l
+ imite de réponse. Source : Ministère · Énergies et climat\nhttps://www
+ .consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-por
+ tant-creation-du-programme-a3517.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-creation-du-programme-a3517.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-f02e0dd97d92d0e1@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté prolongeant des bonifications dans le cadre du dispositif des
+  certificats d’économie d’énergie
+DESCRIPTION:Projet d’arrêté prolongeant des bonifications dans le cadre
+  du dispositif des certificats d’économie d’énergie\nDate limite de 
+ réponse. Source : Ministère · Énergies et climat\nhttps://www.consulta
+ tions-publiques.developpement-durable.gouv.fr/projet-d-arrete-prolongeant-
+ des-bonifications-dans-a3516.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-prolongeant-des-bonifications-dans-a3516.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-3d373d3c2e51a92a@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant évolutions des fiches d’opérations standardisées
+  relatives à l’isolation du dispositif des certi
+DESCRIPTION:Projet d’arrêté portant évolutions des fiches d’opérati
+ ons standardisées relatives à l’isolation du dispositif des certificat
+ s d’économie d’énergie\nDate limite de réponse. Source : Ministère
+  · Énergies et climat\nhttps://www.consultations-publiques.developpement
+ -durable.gouv.fr/projet-d-arrete-portant-evolutions-des-fiches-d-a3518.htm
+ l
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-evolutions-des-fiches-d-a3518.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-168c9011b641d45a@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté modifiant l’arrêté du 29 décembre 2014 relatif aux modal
+ ités d’application du dispositif des certificats
+DESCRIPTION:Projet d’arrêté modifiant l’arrêté du 29 décembre 2014
+  relatif aux modalités d’application du dispositif des certificats d’
+ économies d’énergie\nDate limite de réponse. Source : Ministère · 
+ Énergies et climat\nhttps://www.consultations-publiques.developpement-dur
+ able.gouv.fr/projet-d-arrete-modifiant-l-arrete-du-29-decembre-a3519.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-modifiant-l-arrete-du-29-decembre-a3519.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-45c0ba1563eaf952@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant modification des programmes de Location sociale de vo
+ itures électriques et Advenir dans le cadre
+DESCRIPTION:Projet d’arrêté portant modification des programmes de Loca
+ tion sociale de voitures électriques et Advenir dans le cadre du disposit
+ if des certificats d’économies d’énergie\nDate limite de réponse. S
+ ource : Ministère · Énergies et climat\nhttps://www.consultations-publi
+ ques.developpement-durable.gouv.fr/projet-d-arrete-portant-modification-de
+ s-a3521.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-modification-des-a3521.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-b9577c1ca89cfb8d@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Consult
+ ation du public sur le projet de décret modifiant le décret n°2020-26 d
+ u 14 janvier 2020 relatif à la prime de tr
+DESCRIPTION:Consultation du public sur le projet de décret modifiant le d
+ écret n°2020-26 du 14 janvier 2020 relatif à la prime de transition én
+ ergétique et le projet d’arrêté modifiant l’arrêté du 14 janvier 
+ 2020 relatif à la prime de transition énergétique\nDate limite de répo
+ nse. Source : Ministère · Énergies et climat\nhttps://www.consultations
+ -publiques.developpement-durable.gouv.fr/consultation-du-public-sur-le-pro
+ jet-de-decret-a3494.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/consu
+ ltation-du-public-sur-le-projet-de-decret-a3494.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cons-3cdc1ebef92fab48@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Fin de consultation · RTE · La concertation préalable sur le pro
@@ -40,8 +216,43 @@ URL:https://www.rte-france.com/actualites/2026-10-12-lancement-concertation
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cons-675108acfa7563e9@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Arrêt
+ é modifiant les critères d’éligibilité des bonifications associés a
+ ux fiches d’opérations standardisées TRA-EQ-128 
+DESCRIPTION:Arrêté modifiant les critères d’éligibilité des bonifica
+ tions associés aux fiches d’opérations standardisées TRA-EQ-128 et TR
+ A-EQ-129\nDate limite de réponse. Source : Ministère · Énergies et cli
+ mat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/arr
+ ete-modifiant-les-criteres-d-eligibilite-des-a3472.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/arret
+ e-modifiant-les-criteres-d-eligibilite-des-a3472.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-0c44af30ac7228e5@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261116
+DTEND;VALUE=DATE:20261117
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté supprimant la fiche d’opération standardisée BAR-TH-159 
+ « Pompe à chaleur hybride individuelle » du disp
+DESCRIPTION:Projet d’arrêté supprimant la fiche d’opération standard
+ isée BAR-TH-159 « Pompe à chaleur hybride individuelle » du dispositif
+  des certificats d’économies d’énergie\nDate limite de réponse. Sou
+ rce : Ministère · Énergies et climat\nhttps://www.consultations-publiqu
+ es.developpement-durable.gouv.fr/projet-d-arrete-supprimant-la-fiche-d-ope
+ ration-a3473.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-supprimant-la-fiche-d-operation-a3473.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cons-f8d72c0940c2d364@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Fin de consultation · RTE · Création d'une ligne électrique ent
@@ -55,8 +266,61 @@ URL:https://www.rte-france.com/actualites/2026-09-29-cp-eguzon-marmagne-con
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cons-37af0577ea96bd23@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté relatif au plan d’action établi sur la base des recommanda
+ tions découlant de l’audit énergétique ou sur 
+DESCRIPTION:Projet d’arrêté relatif au plan d’action établi sur la b
+ ase des recommandations découlant de l’audit énergétique ou sur la ba
+ se du système de management de l’énergie\nDate limite de réponse. Sou
+ rce : Ministère · Énergies et climat\nhttps://www.consultations-publiqu
+ es.developpement-durable.gouv.fr/projet-d-arrete-relatif-au-plan-d-action-
+ etabli-a3483.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-relatif-au-plan-d-action-etabli-a3483.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-7557c4e0e82fe9e1@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant la création de la fiche d’opération standardisée
+  IND-UT-142\, du référentiel de contrôle et de la
+DESCRIPTION:Projet d’arrêté portant la création de la fiche d’opéra
+ tion standardisée IND-UT-142\, du référentiel de contrôle et de la bon
+ ification associés\nDate limite de réponse. Source : Ministère · Éner
+ gies et climat\nhttps://www.consultations-publiques.developpement-durable.
+ gouv.fr/projet-d-arrete-portant-la-creation-de-la-fiche-d-a3487.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-la-creation-de-la-fiche-d-a3487.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-9f9d427373c71589@powerklock.com
+DTSTAMP:20261211T235211Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant modification des bonifications associées aux fiches 
+ d’opérations standardisées portant les référ
+DESCRIPTION:Projet d’arrêté portant modification des bonifications asso
+ ciées aux fiches d’opérations standardisées portant les références 
+ BAR-TH-171 et BAR-TH-172 du dispositif des certificats d’économies d’
+ énergie\nDate limite de réponse. Source : Ministère · Énergies et cli
+ mat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/pro
+ jet-d-arrete-portant-modification-des-a3490.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-modification-des-a3490.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ev-neg-5mw@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Arrêt aux prix négatifs dès 5 MW
@@ -72,27 +336,27 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-forecast-miss-2026-12-07@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Erreur de prévision : écarts à 4 711 €/MWh
 DESCRIPTION:Lundi après-midi\, la consommation dépasse la prévision de l
  a veille de RTE jusqu’à 7\,2 GW (16h) et le solaire produit 5\,8 GW au 
  lieu de 9\,3 GW prévus (14h) : il manque environ 10 GW. La fréquence des
- cend à 49\,889 Hz (14h52). Les réserves européennes partagées atteigne
- nt leur plafond de 15 000 €/MWh (relevé belge Elia\, 15h15 à 15h44) et
-  le prix des écarts français monte à 4 711 €/MWh sur 15h15-15h30 (val
- eur publiée au 11 décembre\, encore révisable)\, pour 333 €/MWh en da
- y-ahead. Selon RTE\, il a fait 2 à 3 °C de moins que prévu et le brouil
- lard ne s’est pas levé.\nSource : RTE éCO2mix (ODRÉ)\, ENTSO-E\, Elia
- \, Energy-Charts\nhttps://odre.opendatasoft.com/explore/dataset/eco2mix-na
- tional-tr/\nhttps://powerklock.com/#intel/regulation
+ cend à 49\,889 Hz (14h52). Le prix marginal belge de l’énergie d’éq
+ uilibrage atteint le plafond européen de 15 000 €/MWh de 15h15 à 15h44
+  (Elia) et le prix des écarts français monte à 4 711 €/MWh sur 15h15-
+ 15h30 (valeur publiée au 11 décembre\, encore révisable)\, pour 333 €
+ /MWh en day-ahead. Selon RTE\, il a fait 2 à 3 °C de moins que prévu et
+  le brouillard ne s’est pas levé.\nSource : RTE éCO2mix (ODRÉ)\, ENTS
+ O-E\, Elia\, Energy-Charts\nhttps://odre.opendatasoft.com/explore/dataset/
+ eco2mix-national-tr/\nhttps://powerklock.com/#intel/regulation
 URL:https://odre.opendatasoft.com/explore/dataset/eco2mix-national-tr/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-cbam-cert@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Vente des certificats CBAM
@@ -104,7 +368,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-neg-1mw-apply@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Arrêt aux prix négatifs dès 1 MW
@@ -120,7 +384,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-cfd-2way@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:Contrats pour différence bidirectionnels obligatoires
@@ -133,7 +397,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-ets2@powerklock.com
-DTSTAMP:20261211T195146Z
+DTSTAMP:20261211T235211Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
 SUMMARY:Démarrage de l’ETS2 (bâtiments\, transport)
