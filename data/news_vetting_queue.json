@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-11T11:40:56+00:00",
+ "updated": "2026-12-11T11:53:20+00:00",
  "outlets": [
-  {
-   "outlet": "Al Arabiya English",
-   "site": "english.alarabiya.net",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
   {
    "outlet": "Brent & Kilburn Times",
    "site": "kilburntimes.co.uk",
@@ -20,8 +14,8 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Kurdistan24",
-   "site": "kurdistan24.net",
+   "outlet": "lefilia.fr",
+   "site": "lefilia.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -34,12 +28,6 @@
   {
    "outlet": "PubAffairs Bruxelles",
    "site": "pubaffairsbruxelles.eu",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
