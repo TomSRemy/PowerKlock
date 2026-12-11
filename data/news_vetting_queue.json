@@ -1,15 +1,21 @@
 {
- "updated": "2026-12-11T09:40:57+00:00",
+ "updated": "2026-12-11T10:32:04+00:00",
  "outlets": [
   {
-   "outlet": "agefi.com",
-   "site": "agefi.com",
+   "outlet": "Al Arabiya English",
+   "site": "english.alarabiya.net",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "kalkine.co.uk",
-   "site": "kalkine.co.uk",
+   "outlet": "lefilia.fr",
+   "site": "lefilia.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "PubAffairs Bruxelles",
+   "site": "pubaffairsbruxelles.eu",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -28,6 +34,12 @@
   {
    "outlet": "Usbek & Rica",
    "site": "usbeketrica.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "www.thenationalnews.com",
+   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-11"
   }
