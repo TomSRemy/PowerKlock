@@ -1,27 +1,15 @@
 {
- "updated": "2026-12-10T19:41:03+00:00",
+ "updated": "2026-12-11T04:41:02+00:00",
  "outlets": [
   {
-   "outlet": "24/7 Wall St.",
-   "site": "247wallst.com",
-   "n": 1,
+   "outlet": "Forbes Middle East",
+   "site": "forbesmiddleeast.com",
+   "n": 2,
    "first_seen": "2026-12-10"
   },
   {
    "outlet": "agefi.com",
    "site": "agefi.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "allnews.ch",
-   "site": "allnews.ch",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "ANI News",
-   "site": "aninews.in",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -44,10 +32,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Belga Share",
-   "site": "belgashare.be",
+   "outlet": "Breizh-info.com",
+   "site": "breizh-info.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "China Daily Global Edition",
+   "site": "global.chinadaily.com.cn",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Council Live",
@@ -68,14 +62,14 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "femina.fr",
-   "site": "femina.fr",
+   "outlet": "Entrevue.fr",
+   "site": "entrevue.fr",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Forbes Middle East",
-   "site": "forbesmiddleeast.com",
+   "outlet": "femina.fr",
+   "site": "femina.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -98,22 +92,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "ID, l'Info Durable",
-   "site": "linfodurable.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Indonesia Business Post",
-   "site": "indonesiabusinesspost.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "Kingofgeek",
    "site": "kingofgeek.com",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "l'Agriculteur Normand",
@@ -128,10 +116,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "MCE TV",
-   "site": "mcetv.ouest-france.fr",
+   "outlet": "Les Affiches de Grenoble et du Dauphiné",
+   "site": "affiches.fr",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "logos-pres.md",
+   "site": "logos-pres.md",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Merci pour l’info",
@@ -146,10 +140,10 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "safety4sea",
-   "site": "safety4sea.com",
+   "outlet": "NDTV Profit",
+   "site": "ndtvprofit.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Savoie News",
@@ -170,10 +164,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "www.horizons-journal.fr",
-   "site": "horizons-journal.fr",
+   "outlet": "Usbek & Rica",
+   "site": "usbeketrica.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "www.indiagazette.com",
+   "site": "indiagazette.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Афинские Новости",
@@ -186,6 +186,12 @@
    "site": "french.news.cn",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "재경일보",
+   "site": "news.jkn.co.kr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   }
  ]
 }
