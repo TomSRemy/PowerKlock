@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11T13:41:00+00:00",
+ "updated": "2026-12-11T14:07:19+00:00",
  "outlets": [
   {
-   "outlet": "Economies.com",
-   "site": "economies.com",
+   "outlet": "ENGIE",
+   "site": "particuliers.engie.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -20,14 +20,14 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Newswav",
-   "site": "newswav.com",
+   "outlet": "PR Newswire",
+   "site": "prnewswire.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "PR Newswire",
-   "site": "prnewswire.com",
+   "outlet": "PressTV",
+   "site": "presstv.co.uk",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -38,20 +38,8 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
    "outlet": "Telos-eu.",
    "site": "telos-eu.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "The Irish News",
-   "site": "irishnews.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -70,12 +58,6 @@
   {
    "outlet": "www.indiagazette.com",
    "site": "indiagazette.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "www.thenationalnews.com",
-   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-11"
   }
