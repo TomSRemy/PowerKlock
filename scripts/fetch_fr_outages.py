@@ -27,6 +27,9 @@ FUEL = {'B14': 'nuclear', 'B04': 'gas', 'B05': 'coal', 'B06': 'oil', 'B10': 'pum
         'B12': 'hydro', 'B01': 'biomass', 'B16': 'solar', 'B18': 'wind', 'B19': 'wind', 'B20': 'other', 'B17': 'waste'}
 TYPE = {'A53': 'planned', 'A54': 'forced'}
 DEAD = {'A09', 'A13'}   # cancelled, withdrawn
+# EDF writes its reasons in French and in English, split by a line of dashes: the whole message is kept (200 characters
+# cut the second language off, owner decision D10, 10 Dec. 2026); the bound only guards against a runaway message
+REASON_MAX = 3000
 
 
 def first(el, tag):
@@ -80,7 +83,7 @@ def parse(xml_text):
                         'fuel': FUEL.get(psr, 'other'), 'type': TYPE.get(txt(ts, 'businessType'), 'other'),
                         'start': start, 'end': end, 'nominal': nominal, 'avail': a,
                         'unavail': round(nominal - a, 1) if nominal is not None and a is not None else None,
-                        'reason': reason[:200], 'published': published})
+                        'reason': reason[:REASON_MAX], 'published': published})
     return out
 
 

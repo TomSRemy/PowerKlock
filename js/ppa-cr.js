@@ -20,6 +20,12 @@
   const f0 = v => v == null || !isFinite(v) ? '–' : Math.round(v).toLocaleString('en-GB');
   const esc = PK.esc;   // js/pk-core.js
   const FRL = () => !window.PKI18n || PKI18n.lang !== 'en';
+  // every result card carries a comparison (owner, decision D3, 10 Dec. 2026): the change first, in a span, so
+  // js/kpi-tone.js reads and colours it
+  const _fr = () => !window.PKI18n || PKI18n.lang !== 'en';
+  const sgC = (v, d) => Math.abs(v) < 0.5 * Math.pow(10, -d) ? '= 0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+  const vsC = (v, unit, fr, en, d = 2) => v == null || !isFinite(v) ? '' : `<span>${sgC(v, d)}${unit ? ' ' + unit : ''} vs ${_fr() ? fr : en} · </span>`;
+  const vsCp = (cur, ref, fr, en, d = 1) => cur == null || !ref ? '' : vsC((cur / ref - 1) * 100, '%', fr, en, d);
   const Y0 = 2017;
   const S = { formula: 'ab', margin: 2, feeMWh: 0.5, feeMonth: 0, imbF: 1.5, imb: null, stop: true, years: 'recent', vol: null };
   let M0 = null, IMB = null, HOURLY = {}, loading = null, LAST = null;
@@ -142,12 +148,13 @@
     const sB = b => (b >= 0 ? '− ' : '+ ') + f2(Math.abs(b));
     const fm = f => f === 'a' ? `${f1(sol.out.a.A * 100)} % × M0` : f === 'b' ? `M0 ${sB(sol.out.b.B)} €/MWh` : `${f1(sol.out.ab.A * 100)} % × M0 ${sB(sol.out.ab.B)} €/MWh`;
     const yrs = [...new Set(rows.map(r => r.ym.slice(0, 4)))];
+    const calW = M0Y && wY > 0 && M0Y.every(r => r.fwd != null) ? M0Y.reduce((s, r) => s + r.fwd * r.w, 0) / wY : null;
     $('pp-cr-kpis').innerHTML = [
-      _fuelKpi('Formula to offer', S.formula === 'a' ? f1(ab.A * 100) + ' %' : S.formula === 'b' ? sB(ab.B) : f1(ab.A * 100) + ' % ' + sB(ab.B), S.formula === 'a' ? '× M0' : '€/MWh', fm(S.formula)),
-      _fuelKpi('Park vs M0', f1((sol.ratio - 1) * 100), '%', `the park earns ${f1(sol.ratio * 100)} % of the M0 (${yrs[0]}–${yrs[yrs.length - 1]}, ${P.own ? 'its own curve' : 'national profile'})`),
-      _fuelKpi('Costs to cover', f2(cost), '€/MWh', `imbalance ${f2(imb)} + fees ${f2(S.feeMWh + feeMonthMWh)} + margin ${f2(S.margin)}`),
-      _fuelKpi('Selfee margin, P10', sim ? f2(sim.p10) : '–', '€/MWh', sim ? `P50 ${f2(sim.p50)} · P90 ${f2(sim.p90)} · loss in ${Math.round(sim.loss * 100)} % of years` : ''),
-      _fuelKpi('M0 level priced', f2(sol.L), '€/MWh', M0Y ? (FRL() ? `Cal ${M0Y[0].y}–${M0Y[M0Y.length - 1].y} × capture nationale du générateur (v2)` : `Cal ${M0Y[0].y}–${M0Y[M0Y.length - 1].y} × national capture of the generator (v2)`) : L ? `expected from the forwards, next ${fc.length} months, weighted by output` : 'average of the months used')].join('');
+      _fuelKpi('Formula to offer', S.formula === 'a' ? f1(ab.A * 100) + ' %' : S.formula === 'b' ? sB(ab.B) : f1(ab.A * 100) + ' % ' + sB(ab.B), S.formula === 'a' ? '× M0' : '€/MWh', (S.formula === 'b' ? vsC(-ab.B, '€', 'M0', 'M0') : vsC((ab.A - 1) * 100, 'pts', 'M0 (100 %)', 'M0 (100 %)', 1)) + fm(S.formula)),
+      _fuelKpi('Park vs M0', f1((sol.ratio - 1) * 100), '%', vsC((sol.ratio - 1) * 100, '%', 'M0', 'M0', 1) + `the park earns ${f1(sol.ratio * 100)} % of the M0 (${yrs[0]}–${yrs[yrs.length - 1]}, ${P.own ? 'its own curve' : 'national profile'})`),
+      _fuelKpi('Costs to cover', f2(cost), '€/MWh', vsC(imb - nat, '€', `écarts, moyenne nationale (${f2(nat)})`, `imbalance, national average (${f2(nat)})`) + `imbalance ${f2(imb)} + fees ${f2(S.feeMWh + feeMonthMWh)} + margin ${f2(S.margin)}`),
+      _fuelKpi('Selfee margin, P10', sim ? f2(sim.p10) : '–', '€/MWh', sim ? vsC(sim.p10 - S.margin, '€', `marge visée (${f2(S.margin)})`, `target margin (${f2(S.margin)})`) + `P50 ${f2(sim.p50)} · P90 ${f2(sim.p90)} · loss in ${Math.round(sim.loss * 100)} % of years` : '', null, 'up'),
+      _fuelKpi('M0 level priced', f2(sol.L), '€/MWh', vsCp(sol.L, calW, `Cal pondéré (${f2(calW)})`, `weighted Cal (${f2(calW)})`) + (M0Y ? (FRL() ? `Cal ${M0Y[0].y}–${M0Y[M0Y.length - 1].y} × capture nationale du générateur (v2)` : `Cal ${M0Y[0].y}–${M0Y[M0Y.length - 1].y} × national capture of the generator (v2)`) : L ? `expected from the forwards, next ${fc.length} months, weighted by output` : 'average of the months used'))].join('');
     const m0t = $('pp-cr-m0y');
     if (m0t) m0t.innerHTML = M0Y ? `<div class="table-scroll"><table class="data-table"><thead><tr><th style="text-align:left">Year</th><th>Cal €/MWh</th><th>National capture</th><th>M0 expected</th><th>M0 P10</th><th>M0 P90</th></tr></thead><tbody>${M0Y.map(r => `<tr><td style="text-align:left">${r.y}</td><td>${f2(r.fwd)}</td><td>${f1(r.capture * 100)} %</td><td>${f2(r.m0)}</td><td>${f2(r.p10)}</td><td>${f2(r.p90)}</td></tr>`).join('')}</tbody></table></div><div class="fuel-note">${FRL() ? `M0 attendu = le Cal de l’année (lu mois par mois) × le taux de capture national de la filière donné par le générateur de scénarios (la méthode publiée), avec arrêt sous ${f2(stopT(st)).replace('.', ',')} €/MWh ; P10 et P90 tirés de son Monte-Carlo complet. Les A et B du contrat sont fixés sur la moyenne du ténor.` : `M0 expected = the Cal of the year (read month by month) × the national capture rate of the technology from the scenario generator (the published method), stopping below ${f2(stopT(st))} €/MWh; P10 and P90 from its full Monte Carlo. The contract's A and B are set at the tenor's average.`}</div>` : '';
     // the three formulas side by side

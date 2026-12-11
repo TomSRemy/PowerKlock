@@ -13,10 +13,11 @@
   // the page shows the part in its own language (the whole message when it has one language only)
   const frScore = s => (s.match(/[éèêàçùâîôû]|\b(la|le|les|des|du|une|est|sont|pour|avec|sera|seront|par|sur)\b/gi) || []).length
     - (s.match(/\b(the|will|is|are|of|to|for|with|be|by|at|on)\b/gi) || []).length;
-  // (the feed keeps 200 characters: a part cut short gives way to the complete one)
+  // the feed keeps the whole message since 10 Dec. 2026 (decision D10; 200 characters before): in a message cut at 200,
+  // a second part cut short gives way to the complete first one
   const reasonText = r => { r = String(r || ''); const p = r.split(/\s*-{3,}\s*/).map(x => x.trim()).filter(Boolean); if (p.length === 1) return p[0]; if (p.length !== 2) return r;
     const frFirst = frScore(p[0]) >= frScore(p[1]), want = fr() === frFirst ? 0 : 1;
-    return want === 1 && r.length >= 199 ? p[0] : p[want]; };
+    return want === 1 && r.length === 200 ? p[0] : p[want]; };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const num = (v, d) => v == null || !isFinite(v) ? '–' : fr() ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
   const DAY = 864e5;
@@ -55,8 +56,8 @@
     let agg = null;
     try { await PKC.ready; const av = PKC.pts('fr_nuc_avail', true); if (av.length) agg = (FR_NUC_INSTALLED_MW - av[av.length - 1][1]) / 1000; } catch (e) { agg = null; }
     box.innerHTML =
-      _fuelKpi(T('Réacteurs à l’arrêt', 'Reactors out'), String(cur.length), '', T(`${sg(cur.length - was, 0)} vs il y a 7 jours (${was}) · dont ${forced.length} fortuits`, `${sg(cur.length - was, 0)} vs 7 days ago (${was}) · ${forced.length} forced`)) +
-      _fuelKpi(T('Indisponible maintenant', 'Unavailable now'), num(gw, 1), 'GW', agg != null ? T(`${sg(gw - agg, 1)} GW vs agrégat de l’exploitant (${num(agg, 1)} GW)`, `${sg(gw - agg, 1)} GW vs operator aggregate (${num(agg, 1)} GW)`) : '') +
+      _fuelKpi(T('Réacteurs à l’arrêt', 'Reactors out'), String(cur.length), '', T(`${sg(cur.length - was, 0)} vs il y a 7 jours (${was}) · dont ${forced.length} fortuits`, `${sg(cur.length - was, 0)} vs 7 days ago (${was}) · ${forced.length} forced`), null, 'down') +
+      _fuelKpi(T('Indisponible maintenant', 'Unavailable now'), num(gw, 1), 'GW', agg != null ? T(`${sg(gw - agg, 1)} GW vs agrégat de l’exploitant (${num(agg, 1)} GW)`, `${sg(gw - agg, 1)} GW vs operator aggregate (${num(agg, 1)} GW)`) : '', null, 'down') +
       _fuelKpi(T('Dont fortuit', 'Of which forced'), num(gwF, 1), 'GW', T('arrêts non planifiés', 'unplanned outages')) +
       _fuelKpi(T('Prochain retour', 'Next return'), nextBack ? esc(nextBack.unit) : '–', '', nextBack ? T('prévu le ', 'expected ') + dlong(nextBack.end) : '') +
       _fuelKpi(T('Arrêts fortuits publiés', 'Forced outages published'), String(week.length), '', T('sur 7 jours', 'last 7 days'));
@@ -115,7 +116,7 @@
     $('ro-table').innerHTML = `<thead><tr><th style="text-align:left">${T('Réacteur', 'Unit')}</th><th style="text-align:left">${T('Type', 'Type')}</th><th>${T('Début', 'Start')}</th><th>${T('Fin prévue', 'Expected end')}</th><th>${T('MW indisp.', 'MW out')}</th><th style="text-align:left">${T('Motif', 'Reason')}</th><th>${T('Publié', 'Published')}</th></tr></thead><tbody>` +
       rows.slice(0, 80).map(e => `<tr><td class="l" style="text-align:left;font-weight:600">${esc(e.unit)}${dt(e.start) <= now ? ` <span style="color:var(--text3);font-weight:400">· ${T('en cours', 'now')}</span>` : ''}</td>` +
         `<td class="l" style="text-align:left;color:${e.type === 'forced' ? C_FORCED : C_PLAN}">${e.type === 'forced' ? T('Fortuit', 'Forced') : T('Planifié', 'Planned')}</td>` +
-        `<td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td><td class="l" style="text-align:left;color:var(--text2)">${esc(reasonText(e.reason))}</td><td>${e.published ? dshort(e.published.slice(0, 16) + 'Z') : ''}</td></tr>`).join('') + '</tbody>';
+        `<td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td><td class="l ro-why" style="text-align:left;color:var(--text2)">${esc(reasonText(e.reason))}</td><td>${e.published ? dshort(e.published.slice(0, 16) + 'Z') : ''}</td></tr>`).join('') + '</tbody>';
   }
   window.PKRemitUnits = { render };
 })();

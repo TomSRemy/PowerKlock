@@ -1250,9 +1250,9 @@
 
       kpiHost.innerHTML = `
         <div class="kpi-card"><div class="kpi-label">Zones in scope</div><div class="kpi-value">${zones.length}<span class="kpi-unit">zones</span></div><div class="kpi-meta">period ${window._gmhPeriod}</div></div>
-        <div class="kpi-card"><div class="kpi-label">Top REN avg</div><div class="kpi-value">${rankRen[0]}</div><div class="kpi-meta"><span>${sg(topRen.renPct - avgRen, 1)} pts vs panel avg · </span>${topRen.renPct.toFixed(0)}% over period</div></div>
-        <div class="kpi-card"><div class="kpi-label">Cleanest grid avg</div><div class="kpi-value">${rankCo2[0]}</div><div class="kpi-meta"><span>${sg(cleanCo2.co2 - avgCo2, 0)} g vs panel avg · </span>${Math.round(cleanCo2.co2)} g/kWh</div></div>
-        <div class="kpi-card"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">${frVsEu != null ? sg(frVsEu, 1) + ' pts vs panel avg · ' : ''}FR ${fr ? fr.renPct.toFixed(0) : '--'}% vs ${avgRen.toFixed(0)}%</div></div>
+        <div class="kpi-card" data-good="up"><div class="kpi-label">Top REN avg</div><div class="kpi-value">${rankRen[0]}</div><div class="kpi-meta"><span>${sg(topRen.renPct - avgRen, 1)} pts vs panel avg · </span>${topRen.renPct.toFixed(0)}% over period</div></div>
+        <div class="kpi-card" data-good="down"><div class="kpi-label">Cleanest grid avg</div><div class="kpi-value">${rankCo2[0]}</div><div class="kpi-meta"><span>${sg(cleanCo2.co2 - avgCo2, 0)} g vs panel avg · </span>${Math.round(cleanCo2.co2)} g/kWh</div></div>
+        <div class="kpi-card" data-good="up"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">${frVsEu != null ? sg(frVsEu, 1) + ' pts vs panel avg · ' : ''}FR ${fr ? fr.renPct.toFixed(0) : '--'}% vs ${avgRen.toFixed(0)}%</div></div>
         <div class="kpi-card"><div class="kpi-label">Panel load</div><div class="kpi-value">${zones.reduce((s, z) => s + (pdata[z] ? pdata[z].avgLoadGW : 0), 0).toFixed(0)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">sum of zone averages</div></div>`;
     }
 

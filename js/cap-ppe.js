@@ -32,8 +32,8 @@
     // each card carries its change (kpi-tone: rise red, fall green): the level against the year before, the pace against the pace needed
     const sg = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2);
     const tile = (lab, a, t) => { const p = pace(a), nd = need(a, t), ok = p >= nd, n = a.length;
-      return _fuelKpi(lab + ' · end ' + y0, a[n - 1].toFixed(1), 'GW', (n > 1 && a[n - 2] != null ? `<span>${sg(a[n - 1] - a[n - 2])} GW vs ${ys[n - 2]} · </span>` : '') + `PPE3 ${PPE3[t][2030]} GW in 2030, ${t === 'solar' ? '55–80' : '35–40'} in 2035`) +
-        _fuelKpi(lab + ' · pace', p.toFixed(2), 'GW/yr', `<span>${sg(p - nd)} GW/yr vs the ${nd.toFixed(2)} needed to 2030 · </span>${ok ? 'on track (last 3 years)' : 'behind (last 3 years)'}`); };
+      return _fuelKpi(lab + ' · end ' + y0, a[n - 1].toFixed(1), 'GW', (n > 1 && a[n - 2] != null ? `<span>${sg(a[n - 1] - a[n - 2])} GW vs ${ys[n - 2]} · </span>` : '') + `PPE3 ${PPE3[t][2030]} GW in 2030, ${t === 'solar' ? '55–80' : '35–40'} in 2035`, null, 'up') +
+        _fuelKpi(lab + ' · pace', p.toFixed(2), 'GW/yr', `<span>${sg(p - nd)} GW/yr vs the ${nd.toFixed(2)} needed to 2030 · </span>${ok ? 'on track (last 3 years)' : 'behind (last 3 years)'}`, null, 'up'); };
     if (k) k.innerHTML = tile('Solar', S, 'solar') + tile('Onshore wind', W, 'wind');
     return { sub: `GW, end of year (RTE, ODRÉ) · PPE3 (decree 2026-76, 13 Feb 2026): solar 48 GW in 2030, 55–80 GW in 2035; onshore wind 31 GW, then 35–40 GW · 2035 drawn at the middle of the range, the value the PPA pricer's capture projections use` };
   }

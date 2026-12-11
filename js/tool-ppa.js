@@ -1016,6 +1016,20 @@
   const sgn = v => (v > 0 ? '+' : '') + f0(v);
   const quantFloat = (v, p) => { const r = p * (v.length - 1), lo = Math.floor(r), hi = Math.min(lo + 1, v.length - 1); return v[lo] + (v[hi] - v[lo]) * (r - lo); };
   const esc = PK.esc;   // js/pk-core.js
+  // every result card carries a comparison (owner, decision D3, 10 Dec. 2026): the change first, in a span, so
+  // js/kpi-tone.js reads and colours it. The market benchmark is the PowerKlock PPA benchmark
+  // (data/history/ppa_benchmark.json, scripts/ppa_daily.py): this pricer at its default settings, run once a day.
+  let BN = null;
+  get('history/ppa_benchmark.json').then(j => { const ks = j && j.days ? Object.keys(j.days).sort() : []; if (ks.length) BN = Object.assign({ day: ks[ks.length - 1] }, j.days[ks[ks.length - 1]]); });
+  const sgC = (v, d) => Math.abs(v) < 0.5 * Math.pow(10, -d) ? '= 0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+  const vsC = (v, unit, fr, en, d = 2) => v == null || !isFinite(v) ? '' : `<span>${sgC(v, d)}${unit ? ' ' + unit : ''} vs ${FRDOC() ? fr : en} · </span>`;
+  const vsCp = (cur, ref, fr, en, d = 1) => cur == null || !ref ? '' : vsC((cur / ref - 1) * 100, '%', fr, en, d);
+  // key: the benchmark's figure of the same technology (ppa = the published price, build / pct / fpc / wx / eu = each method, ref = the forward)
+  const vsBench = (v, key, tech) => { const b = BN && BN[tech || S.tech], r = b && b[key]; if (v == null || r == null) return ''; const tn = String(BN.tenor || '').split('-'), tl = tn.length > 1 ? tn[0] + '–' + tn[tn.length - 1] : tn[0];
+    return vsC(v - r, '€', `référence PowerKlock (${f2(r)}, ${tl})`, `PowerKlock benchmark (${f2(r)}, ${tl})`); };
+  // the first delivery year against the last, for a figure shown « a → b »
+  const vsYears = (a, b, y0, y1, k = 100) => a == null || b == null || y1 === y0 ? '' : vsC((b - a) * k, 'pts', `${y0} (en ${y1})`, `${y0} (in ${y1})`, 1);
+  const vsDefault = (o, k, v) => { const a = o.auto && o.auto[k]; return a && a[0] != null ? vsCp(v, a[0], 'scénario par défaut', 'default scenario', 0) : ''; };
   const MODEL_T = { capacity: 'driven by installed capacity (PPE3)', flat: 'flat at the last year used', damped: 'trend halving every year', linear: 'straight line (past-discount formula)' };
 
   // plain-language help on every input (ⓘ next to its label)
@@ -1465,10 +1479,13 @@
     // capacity left blank: the one that gives the expected production at the national load factor
     const mwE = o.mw || (o.lf ? o.volume / (o.lf * 8760) : null);
     const tech = S.tech === 'wind' ? 'Wind' : 'Solar', flh = mwE ? o.volume / mwE : null, negLost = o.years.reduce((a, r) => a + (r.negShare || 0), 0) / o.years.length;
+    const ns0 = o.years[0].negShare, ns1 = o.years[o.years.length - 1].negShare;
     $('pp-park-tiles').innerHTML = _fuelKpi('Technology', tech, '', o.useAsset ? 'own production curve' : 'national profile (RTE)') +
-      _fuelKpi('Installed capacity', n1(mwE), 'MW', o.mw ? 'input' : 'from production ÷ national load factor') + _fuelKpi('Expected production', f0(o.volume), 'MWh/yr', 'P50') +
-      _fuelKpi('Load factor', flh ? n1(flh / 87.6) : '–', '%', 'production ÷ (capacity × 8 760 h)') + _fuelKpi('Full-load hours', flh ? f0(flh) : '–', 'h/yr', 'production ÷ capacity') +
-      _fuelKpi('Lost at prices < 0', S.conv === 'all' ? '0' : n1(negLost * 100), '%', S.conv === 'all' ? 'all hours paid' : 'average over the delivery years');
+      _fuelKpi('Installed capacity', n1(mwE), 'MW', o.lf ? vsCp(mwE, o.volume / (o.lf * 8760), 'capacité au facteur de charge national', 'capacity at the national load factor', 0) + (o.mw ? 'input' : 'from production ÷ national load factor') : (o.mw ? 'input' : 'from production ÷ national load factor'), null, 'up') +
+      _fuelKpi('Expected production', f0(o.volume), 'MWh/yr', vsDefault(o, 'volume', o.volume) + 'P50', null, 'up') +
+      _fuelKpi('Load factor', flh ? n1(flh / 87.6) : '–', '%', (flh && o.lf ? vsC(flh / 87.6 - o.lf * 100, 'pts', `facteur de charge national (${n1(o.lf * 100)} %)`, `national load factor (${n1(o.lf * 100)} %)`, 1) : '') + 'production ÷ (capacity × 8 760 h)', null, 'up') +
+      _fuelKpi('Full-load hours', flh ? f0(flh) : '–', 'h/yr', (flh && o.lf ? vsCp(flh, o.lf * 8760, `national (${f0(o.lf * 8760)} h)`, `national (${f0(o.lf * 8760)} h)`, 0) : '') + 'production ÷ capacity', null, 'up') +
+      _fuelKpi('Lost at prices < 0', S.conv === 'all' ? '0' : n1(negLost * 100), '%', S.conv === 'all' ? 'all hours paid' : vsYears(ns0, ns1, o.years[0].y, o.years[o.years.length - 1].y) + 'average over the delivery years', null, 'down');
     $('pp-park-schema-sub').textContent = o.useAsset ? S.assetName : (S.tech === 'wind' ? 'National wind profile' : 'National solar profile');
     const box = (x, a, b) => `<rect x="${x}" y="30" width="120" height="70" rx="10" fill="var(--bg3)" stroke="var(--border2)"/><text x="${x + 60}" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">${a}</text><text x="${x + 60}" y="82" text-anchor="middle" font-size="11" fill="var(--text3)">${b}</text>`;
     const arr = x => `<line x1="${x}" x2="${x + 34}" y1="65" y2="65" stroke="#14D3A9" stroke-width="2"/><polygon points="${x + 34},60 ${x + 42},65 ${x + 34},70" fill="#14D3A9"/>`;
@@ -1549,34 +1566,34 @@
     if (wm) {
       const Y0 = wm.years[0], Y1 = wm.years[wm.years.length - 1];
       $('pp-kpis').innerHTML = [
-        _fuelKpi('PPA price', f2(o.ppa), '€/MWh', `${tech} · ${T0}–${T1} · Monte Carlo on simulated weather`, ''),
-        _fuelKpi('Capture rate', pc(Y0.rate) + (wm.years.length > 1 ? ' → ' + pc(Y1.rate) : ''), '', `average of ${wm.N} simulated years per delivery year`),
-        _fuelKpi('Cannibalisation', pc(Y0.cannib) + (wm.years.length > 1 ? ' → ' + pc(Y1.cannib) : ''), '', 'same-year prices vs prices of another simulated year'),
-        _fuelKpi('Capture value', f2(wm.fair), '€/MWh', 'average over the simulated years'),
-        _fuelKpi('Risk premium', f2(wm.premium), '€/MWh', `${o.alpha} % of simulated deliveries earn less than the price`),
+        _fuelKpi('PPA price', f2(o.ppa), '€/MWh', vsBench(o.ppa, 'ppa') + `${tech} · ${T0}–${T1} · Monte Carlo on simulated weather`, ''),
+        _fuelKpi('Capture rate', pc(Y0.rate) + (wm.years.length > 1 ? ' → ' + pc(Y1.rate) : ''), '', vsYears(Y0.rate, Y1.rate, T0, T1) + `average of ${wm.N} simulated years per delivery year`, null, 'up'),
+        _fuelKpi('Cannibalisation', pc(Y0.cannib) + (wm.years.length > 1 ? ' → ' + pc(Y1.cannib) : ''), '', vsYears(Y0.cannib, Y1.cannib, T0, T1) + 'same-year prices vs prices of another simulated year'),
+        _fuelKpi('Capture value', f2(wm.fair), '€/MWh', vsCp(wm.fair, o.refW || o.ref, `forward pondéré (${f2(o.refW || o.ref)})`, `weighted forward (${f2(o.refW || o.ref)})`) + 'average over the simulated years'),
+        _fuelKpi('Risk premium', f2(wm.premium), '€/MWh', vsCp(wm.fair - wm.premium, wm.fair, 'valeur de capture', 'capture value') + `${o.alpha} % of simulated deliveries earn less than the price`),
       ].join('');
     }
     const fm = !wm && S.method === 'fpc' && o.m3 ? o.m3 : null;
     if (wm) {} else
     if (fm) { const F0 = fm.fwd[0], F1 = fm.fwd[fm.fwd.length - 1]; $('pp-kpis').innerHTML = [
-      _fuelKpi('PPA price', f2(o.ppa), '€/MWh', `${tech} · ${T0}–${T1} · asset-specific FPC method`, ''),
-      _fuelKpi('Forward profile cost', pc(F0.fwdCost) + (fm.fwd.length > 1 ? ' → ' + pc(F1.fwdCost) : ''), '', 'expected production on the forward curve (FPC)'),
-      _fuelKpi('Cannibalisation', pc(F0.cannib) + (fm.fwd.length > 1 ? ' → ' + pc(F1.cannib) : ''), '', fm.flat ? 'flat at the average of the years used' : 'projected with installed capacity'),
-      _fuelKpi('Capture value', f2(fm.fair), '€/MWh', 'Cal × (1 + profile cost + cannibalisation)'),
-      _fuelKpi('Risk premium', f2(fm.premium), '€/MWh', `spread of the yearly cannibalisation (± ${(fm.sigC * 100).toFixed(1)} pts), ${o.alpha} % accepted`),
+      _fuelKpi('PPA price', f2(o.ppa), '€/MWh', vsBench(o.ppa, 'ppa') + `${tech} · ${T0}–${T1} · asset-specific FPC method`, ''),
+      _fuelKpi('Forward profile cost', pc(F0.fwdCost) + (fm.fwd.length > 1 ? ' → ' + pc(F1.fwdCost) : ''), '', vsYears(F0.fwdCost, F1.fwdCost, T0, T1) + 'expected production on the forward curve (FPC)'),
+      _fuelKpi('Cannibalisation', pc(F0.cannib) + (fm.fwd.length > 1 ? ' → ' + pc(F1.cannib) : ''), '', vsYears(F0.cannib, F1.cannib, T0, T1) + (fm.flat ? 'flat at the average of the years used' : 'projected with installed capacity')),
+      _fuelKpi('Capture value', f2(fm.fair), '€/MWh', vsCp(fm.fair, fm.refW, `forward pondéré (${f2(fm.refW)})`, `weighted forward (${f2(fm.refW)})`) + 'Cal × (1 + profile cost + cannibalisation)'),
+      _fuelKpi('Risk premium', f2(fm.premium), '€/MWh', vsCp(fm.fair - fm.premium, fm.fair, 'valeur de capture', 'capture value') + `spread of the yearly cannibalisation (± ${(fm.sigC * 100).toFixed(1)} pts), ${o.alpha} % accepted`),
     ].join(''); } else
     $('pp-kpis').innerHTML = (build ? [
-      _fuelKpi('PPA price', f2(o.ppa), '€/MWh', `${tech} · ${T0}–${T1} · ${(o.ppa / o.refW * 100).toFixed(1)} % of forward`, ''),
-      _fuelKpi('Capture value', f2(o.fair), '€/MWh', 'forward × quoted-month factor × (1 − projected shape discount), no risk'),
-      _fuelKpi('Risk premium', f2(o.premium), '€/MWh', `${o.alpha} % chance of loss accepted · Monte Carlo`),
-      _fuelKpi('Chance of loss', mcA ? (mcA.prob * 100).toFixed(1) : '–', '%', 'at the PPA price, margin included', mcA && mcA.prob > 0.5 ? 'down' : 'up'),
-      _fuelKpi('Production', f0(o.volume), 'MWh/yr', o.auto.volume && S.volume == null ? autoSrc(o.auto.volume[1]) : FRDOC() ? 'saisie' : 'entered'),
+      _fuelKpi('PPA price', f2(o.ppa), '€/MWh', vsBench(o.ppa, 'ppa') + `${tech} · ${T0}–${T1} · ${(o.ppa / o.refW * 100).toFixed(1)} % of forward`, ''),
+      _fuelKpi('Capture value', f2(o.fair), '€/MWh', vsCp(o.fair, o.refW, `forward pondéré (${f2(o.refW)})`, `weighted forward (${f2(o.refW)})`) + 'forward × quoted-month factor × (1 − projected shape discount), no risk'),
+      _fuelKpi('Risk premium', f2(o.premium), '€/MWh', vsCp(o.fair - o.premium, o.fair, 'valeur de capture', 'capture value') + `${o.alpha} % chance of loss accepted · Monte Carlo`),
+      _fuelKpi('Chance of loss', mcA ? (mcA.prob * 100).toFixed(1) : '–', '%', (mcA ? vsC(mcA.prob * 100 - o.alpha, 'pts', `risque accepté (${o.alpha} %)`, `risk accepted (${o.alpha} %)`, 1) : '') + 'at the PPA price, margin included', mcA && mcA.prob > 0.5 ? 'down' : 'up', 'down'),
+      _fuelKpi('Production', f0(o.volume), 'MWh/yr', vsDefault(o, 'volume', o.volume) + (o.auto.volume && S.volume == null ? autoSrc(o.auto.volume[1]) : FRDOC() ? 'saisie' : 'entered'), null, 'up'),
     ] : [
-      _fuelKpi('PPA price', f2(o.ppa), '€/MWh', `${tech} · ${T0}–${T1} · ${(o.ppa / o.ref * 100).toFixed(1)} % of forward`, ''),
-      _fuelKpi('Reference forward', f2(o.ref), '€/MWh', 'average of the tenor Cal contracts'),
-      _fuelKpi('Shape discount used', pc(o.sdCh), '', `${o.pdMode === 'past' ? 'P' + S.pct + ' of the past' : 'projected, trend + P' + S.pct + ' offset'} (${o.useAsset ? 'asset' : 'national'})`),
-      _fuelKpi('Break-even', o.be ? 'P' + o.be : '> P100', '', 'percentile where the P&L turns negative', o.be && o.be <= S.pct ? 'down' : 'up'),
-      _fuelKpi('Production', f0(o.volume), 'MWh/yr', o.auto.volume && S.volume == null ? autoSrc(o.auto.volume[1]) : FRDOC() ? 'saisie' : 'entered'),
+      _fuelKpi('PPA price', f2(o.ppa), '€/MWh', vsBench(o.ppa, 'ppa') + `${tech} · ${T0}–${T1} · ${(o.ppa / o.ref * 100).toFixed(1)} % of forward`, ''),
+      _fuelKpi('Reference forward', f2(o.ref), '€/MWh', vsBench(o.ref, 'ref') + 'average of the tenor Cal contracts'),
+      _fuelKpi('Shape discount used', pc(o.sdCh), '', vsYears(o.years[0].fsd, o.years[o.years.length - 1].fsd, T0, T1) + `${o.pdMode === 'past' ? 'P' + S.pct + ' of the past' : 'projected, trend + P' + S.pct + ' offset'} (${o.useAsset ? 'asset' : 'national'})`, null, 'down'),
+      _fuelKpi('Break-even', o.be ? 'P' + o.be : '> P100', '', vsC((o.be || 100) - S.pct, '', `P${S.pct} choisi`, `P${S.pct} chosen`, 0) + 'percentile where the P&L turns negative', o.be && o.be <= S.pct ? 'down' : 'up', 'up'),
+      _fuelKpi('Production', f0(o.volume), 'MWh/yr', vsDefault(o, 'volume', o.volume) + (o.auto.volume && S.volume == null ? autoSrc(o.auto.volume[1]) : FRDOC() ? 'saisie' : 'entered'), null, 'up'),
     ]).join('');
     // the price, step by step: each step points to the chart it comes from
     const first = o.years[0], last = o.years[o.years.length - 1];
@@ -1940,11 +1957,11 @@
       annotation: { annotations: { ppa: mark(o.ppa, '#FBBF24', 'PPA ' + f2(o.ppa), 'start'), dash: mark(o.ppaPct, '#B8C9D9', 'Past discount ' + f2(o.ppaPct), 'end') } } },
       scales: { x: Object.assign(_fuelAxis('PPA price offered, €/MWh'), { type: 'linear' }), y: _fuelAxis('chance of loss, %', { min: 0, max: 100 }), y1: _fuelAxis('k€ per year', { position: 'right', grid: { display: false } }) } }) }, 'ppa-price-risk-curve');
     $('pp-mc-kpis').innerHTML = [
-      _fuelKpi('P50 total P&L', k(A.pc[50]), 'k€', `${o.tenor.length} years at ${f2(o.ppa)} €/MWh`, A.pc[50] >= 0 ? 'up' : 'down'),
-      _fuelKpi('P10 / P90', k(A.pc[10]) + ' / ' + k(A.pc[90]), 'k€', 'downside / upside'),
-      _fuelKpi('Chance of loss', (A.prob * 100).toFixed(1), '%', 'total P&L below zero, margin included', A.prob > 0.5 ? 'down' : A.prob < 0.2 ? 'up' : ''),
-      _fuelKpi('Expected shortfall', k(A.es), 'k€', 'average of the worst 10 %', 'down'),
-      _fuelKpi('Value per MWh', f2(mc.mean), '€/MWh', `average · P${o.alpha} ${f2(o.qU)} · capture value ${f2(o.fair)}`),
+      _fuelKpi('P50 total P&L', k(A.pc[50]), 'k€', vsC(A.pc[50], 'k€', 'équilibre (0)', 'break-even (0)', 0) + `${o.tenor.length} years at ${f2(o.ppa)} €/MWh`, A.pc[50] >= 0 ? 'up' : 'down', 'up'),
+      _fuelKpi('P10 / P90', k(A.pc[10]) + ' / ' + k(A.pc[90]), 'k€', vsC(A.pc[10] - A.pc[50], 'k€', 'P50 (P10)', 'P50 (P10)', 0) + 'downside / upside', null, 'up'),
+      _fuelKpi('Chance of loss', (A.prob * 100).toFixed(1), '%', vsC(A.prob * 100 - o.alpha, 'pts', `risque accepté (${o.alpha} %)`, `risk accepted (${o.alpha} %)`, 1) + 'total P&L below zero, margin included', A.prob > 0.5 ? 'down' : A.prob < 0.2 ? 'up' : '', 'down'),
+      _fuelKpi('Expected shortfall', k(A.es), 'k€', vsC(A.es - A.pc[50], 'k€', 'P50', 'P50', 0) + 'average of the worst 10 %', 'down', 'up'),
+      _fuelKpi('Value per MWh', f2(mc.mean), '€/MWh', vsC(mc.mean - o.ppa, '€', `prix PPA (${f2(o.ppa)})`, `PPA price (${f2(o.ppa)})`) + `average · P${o.alpha} ${f2(o.qU)} · capture value ${f2(o.fair)}`),
     ].join('');
     // distribution of the value per MWh, with the price lines
     const lo = mc.Us[Math.floor(mc.N * 0.005)], hi = mc.Us[Math.floor(mc.N * 0.995)], nb = 44, w = (hi - lo) / nb || 1, hU = new Array(nb).fill(0);
@@ -2180,8 +2197,11 @@
       ['Weather simulation', o.ppaWx, o.m4 ? quantFloat(o.m4.U, 0.10) - o.m4.refW * o.add / 100 - o.imb + o.goW - o.margin : null, o.m4 ? quantFloat(o.m4.U, 0.50) - o.m4.refW * o.add / 100 - o.imb + o.goW - o.margin : null, '#E07B39'],
       // the European model carries the capacity trend's risk: its range is that Monte Carlo's, moved to its own value
       ['European price model', o.ppaEu, o.eu && mc ? atA(0.10) + o.euFair - o.fair : null, o.eu && mc ? atA(0.50) + o.euFair - o.fair : null, '#5B9BD5']].filter(x => x[1] != null);
-    $('pp-cmp-kpis').innerHTML = meth.map(([l, v, lo, hi]) => _fuelKpi(l, f2(v), '€/MWh', lo != null ? `${f2(lo)} – ${f2(hi)} at 10–50 % risk` : 'risks entered by hand')).join('') +
-      _fuelKpi('Spread', f2(Math.max(...meth.map(x => x[1])) - Math.min(...meth.map(x => x[1]))), '€/MWh', 'highest − lowest method');
+    // each method against the same method in the PowerKlock benchmark (default settings, latest day)
+    const BK = { 'Past discount': 'pct', 'Capacity trend': 'build', 'Forward shape': 'fpc', 'Weather simulation': 'wx', 'European price model': 'eu' };
+    const bb = BN && BN[S.tech], bv = bb ? Object.values(BK).map(x => bb[x]).filter(x => x != null) : [], spr = Math.max(...meth.map(x => x[1])) - Math.min(...meth.map(x => x[1]));
+    $('pp-cmp-kpis').innerHTML = meth.map(([l, v, lo, hi]) => _fuelKpi(l, f2(v), '€/MWh', vsBench(v, BK[l]) + (lo != null ? `${f2(lo)} – ${f2(hi)} at 10–50 % risk` : 'risks entered by hand'))).join('') +
+      _fuelKpi('Spread', f2(spr), '€/MWh', (bv.length > 1 ? vsC(spr - (Math.max(...bv) - Math.min(...bv)), '€', `écart de la référence PowerKlock (${f2(Math.max(...bv) - Math.min(...bv))})`, `PowerKlock benchmark spread (${f2(Math.max(...bv) - Math.min(...bv))})`) : '') + 'highest − lowest method', null, 'down');
     ppaChart('pp-cmp-price', { type: 'bar', data: { labels: meth.map(x => window.PKI18n ? PKI18n.tr(x[0]) : x[0]), datasets: [
       { label: 'Range', data: meth.map(x => x[2] != null ? [x[2], x[3]] : null), backgroundColor: meth.map(x => x[4] + '33'), borderColor: meth.map(x => x[4]), borderWidth: 1, barPercentage: 0.25, grouped: false },
       { label: 'PPA price', data: meth.map(x => +x[1].toFixed(2)), backgroundColor: meth.map(x => x[4] + 'CC'), borderRadius: 3, barPercentage: 0.6, grouped: false },

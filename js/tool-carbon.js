@@ -437,6 +437,12 @@
   const em = (g, small) => g == null ? ['–', 't CO₂'] : (small ? [f0(g / 1000), 'kg CO₂'] : [f2(g / 1e6), 't CO₂']);
   const MWh = kwh => kwh >= 10000 ? f1(kwh / 1000) + ' MWh' : f0(kwh) + ' kWh';
   const eur = v => Math.abs(v) >= 10000 ? f1(v / 1000) + ' k€' : f0(v) + ' €';
+  // every result card carries a comparison (owner, decision D3, 10 Dec. 2026): the change first, in a span, so
+  // js/kpi-tone.js reads and colours it; « = » when the two are the same
+  const sgn = (v, d) => Math.abs(v) < 0.5 * Math.pow(10, -d) ? '= 0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d);
+  const vs = (v, unit, fr, en, d = 1) => v == null || !isFinite(v) ? '' : `<span>${sgn(v, d)}${unit ? ' ' + unit : ''} vs ${_c(fr, en)} · </span>`;
+  const vsPct = (cur, ref, fr, en, d = 1) => cur == null || !ref ? '' : vs((cur / ref - 1) * 100, '%', fr, en, d);
+  const renShare = o => { const tot = MIX.reduce((a, [k]) => a + (o.mix[k] || 0), 0); return tot ? ['hydro', 'wind', 'solar', 'bio'].reduce((a, k) => a + (o.mix[k] || 0), 0) / tot : null; };
   const legend = () => ({ display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10, filter: it => !/^_/.test(it.text) } });
   const xCat = () => Object.assign(_fuelXAxis(), { grid: { display: false } });
   function heat(hostId, grid, unit, pal) {
@@ -503,13 +509,17 @@
   function renderOverview(o) {
     const timing = o.ciAnnual && o.ciHourly ? (o.ciHourly / o.ciAnnual - 1) * 100 : null, small = (o.emLocation || 0) < 1e6;
     const eL = em(o.emLocation, small), eM = em(o.emMarket, small), shape = o.costAvg != null && o.baseAvg ? (o.costAvg / o.baseAvg - 1) * 100 : null;
+    // the last month against the one before, per day (months can be partial)
+    const dpm = {}; o.days.forEach(d => { dpm[d.slice(0, 7)] = (dpm[d.slice(0, 7)] || 0) + 1; });
+    const mk = Object.keys(o.monthly).sort(), mL = mk[mk.length - 1], mP = mk[mk.length - 2], monN = m => new Date(m + '-15T12:00:00Z').toLocaleDateString(_c('fr-FR', 'en-GB'), { month: 'long', timeZone: 'UTC' });
+    const perDay = m => m && dpm[m] ? o.monthly[m].E / dpm[m] : null, rs = renShare(o);
     $('cf-kpis').innerHTML = [
-      _fuelKpi('Consumption', o.E < 100000 ? f2(o.E / 1000) : f1(o.E / 1000), 'MWh', _c(`${o.days.length} jours · moyenne ${f0(o.avgKW)} kW`, `${o.days.length} days · average ${f0(o.avgKW)} kW`)),
-      _fuelKpi('Peak power', f0(o.peak.v), 'kW', _c(`talon ${f0(o.baseKW)} kW · facteur de charge ${pc(o.loadFactor)}`, `base ${f0(o.baseKW)} kW · load factor ${pc(o.loadFactor)}`)),
-      _fuelKpi('Location-based', eL[0], eL[1], `${f1(o.ciHourly)} g/kWh (${convTag()}) · ${_c('moment', 'timing')} ${timing == null ? '–' : (timing > 0 ? '+' : '') + timing.toFixed(1) + ' %'}`, timing == null ? '' : timing <= 0 ? 'up' : 'down'),
-      _fuelKpi('Market-based', eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor') : `${f1(o.emMarket / o.E)} g/kWh`),
+      _fuelKpi('Consumption', o.E < 100000 ? f2(o.E / 1000) : f1(o.E / 1000), 'MWh', (mP ? vsPct(perDay(mL), perDay(mP), `${monN(mP)} (par jour, ${monN(mL)})`, `${monN(mP)} (per day, ${monN(mL)})`) : '') + _c(`${o.days.length} jours · moyenne ${f0(o.avgKW)} kW`, `${o.days.length} days · average ${f0(o.avgKW)} kW`), null, 'down'),
+      _fuelKpi('Peak power', f0(o.peak.v), 'kW', vsPct(o.peak.v, o.p95, `niveau dépassé 5 % du temps (${f0(o.p95)} kW)`, `level exceeded 5 % of the time (${f0(o.p95)} kW)`, 0) + _c(`talon ${f0(o.baseKW)} kW · facteur de charge ${pc(o.loadFactor)}`, `base ${f0(o.baseKW)} kW · load factor ${pc(o.loadFactor)}`), null, 'down'),
+      _fuelKpi('Location-based', eL[0], eL[1], vs(timing, '%', `moyenne France (${f1(o.ciAnnual)} g/kWh)`, `French average (${f1(o.ciAnnual)} g/kWh)`) + `${f1(o.ciHourly)} g/kWh (${convTag()})`, timing == null ? '' : timing <= 0 ? 'up' : 'down', 'down'),
+      _fuelKpi('Market-based', eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor') : vsPct(o.emMarket, o.emLocation, 'location-based', 'location-based') + `${f1(o.emMarket / o.E)} g/kWh`, null, 'down'),
       _fuelKpi('Spot cost', f2(o.costAvg), '€/MWh', shape == null ? '' : `${shape > 0 ? '+' : ''}${shape.toFixed(1)} % ${_c('vs base', 'vs baseload')} · ${eur(o.cost)}`, shape == null ? '' : shape > 0 ? 'down' : 'up'),
-      _fuelKpi('Renewable coverage', o.coverage ? Math.round(o.coverage * 100) : '0', '%', o.hourly != null ? _c(`heure par heure ${pc(o.hourly)}`, `hour by hour ${pc(o.hourly)}`) : 'GOs + PPA, annual volume', o.coverage >= 0.999 ? 'up' : ''),
+      _fuelKpi('Renewable coverage', o.coverage ? Math.round(o.coverage * 100) : '0', '%', (rs == null ? '' : vs(((o.coverage || 0) - rs) * 100, 'pts', `part renouvelable du réseau (${pc(rs)})`, `renewable share of the grid (${pc(rs)})`, 0)) + (o.hourly != null ? _c(`heure par heure ${pc(o.hourly)}`, `hour by hour ${pc(o.hourly)}`) : _c('GO + PPA, volume annuel', 'GOs + PPA, annual volume')), o.coverage >= 0.999 ? 'up' : '', 'up'),
     ].join('');
     words(o);
     summary(o, timing, shape);
@@ -580,17 +590,17 @@
     ] }, options: _fuelOpts({ plugins: { legend: legend() }, scales: { x: _fuelXAxis(), y: _fuelAxis('kWh', { beginAtZero: true }), y1: _fuelAxis('€/MWh', { position: 'right', grid: { display: false } }) } }) }, 'carbon-cost-hours');
     const cp = o.capacity, ce = $('cf-cap-kpis');
     if (ce) ce.innerHTML = cp ? [
-      _fuelKpi('Capacity cost', eur(cp.cost), '', _c(`${f1(cp.mw * 1000)} kW en moyenne sur les plages de pointe × 18 647 €/MW (hiver 2026-27)`, `${f1(cp.mw * 1000)} kW average in the peak windows × 18,647 €/MW (winter 2026-27)`)),
-      _fuelKpi('Peak vs average', cp.avgMW ? (cp.mw / cp.avgMW * 100).toFixed(0) : '–', '%', 'your load in the peak windows ÷ your average load', cp.mw > cp.avgMW ? 'down' : 'up'),
-      _fuelKpi('Saving per kW cut', f1(CAP_PRICE / 1000), '€', _c(`chaque kW de moins sur les plages des ${cp.days.length} jours de pointe, chaque hiver`, `each kW less in the ${cp.days.length} peak days' windows, every winter`)),
+      _fuelKpi('Capacity cost', eur(cp.cost), '', vsPct(cp.mw, cp.avgMW, `profil plat (${eur(cp.avgMW * CAP_PRICE)})`, `flat profile (${eur(cp.avgMW * CAP_PRICE)})`, 0) + _c(`${f1(cp.mw * 1000)} kW en moyenne sur les plages de pointe × 18 647 €/MW (hiver 2026-27)`, `${f1(cp.mw * 1000)} kW average in the peak windows × 18,647 €/MW (winter 2026-27)`)),
+      _fuelKpi('Peak vs average', cp.avgMW ? (cp.mw / cp.avgMW * 100).toFixed(0) : '–', '%', (cp.avgMW ? vs((cp.mw / cp.avgMW - 1) * 100, 'pts', 'profil plat (100 %)', 'flat profile (100 %)', 0) : '') + _c('votre puissance sur les plages de pointe ÷ votre puissance moyenne', 'your load in the peak windows ÷ your average load'), cp.mw > cp.avgMW ? 'down' : 'up', 'down'),
+      _fuelKpi('Saving per kW cut', f1(CAP_PRICE / 1000), '€', (o.costAvg ? vsPct(CAP_PRICE / 1000, cp.days.length * 6 * o.costAvg / 1000, `l’énergie de ce kW sur ces plages (${f1(cp.days.length * 6 * o.costAvg / 1000)} €)`, `this kW's energy in those windows (${f1(cp.days.length * 6 * o.costAvg / 1000)} €)`, 0) : '') + _c(`chaque kW de moins sur les plages des ${cp.days.length} jours de pointe, chaque hiver`, `each kW less in the ${cp.days.length} peak days' windows, every winter`), null, 'up'),
     ].join('') + `<div class="fuel-note" style="grid-column:1/-1">${_c(`Plages de pointe : 07h–10h et 17h–20h les jours de pointe d’hiver de RTE (jusqu’à 22 par hiver, annoncés la veille). La liste de RTE n’est pas publique ici : les ${cp.days.length} jours ouvrés de plus forte consommation nationale dans vos données en tiennent lieu`, `Peak windows: 07:00–10:00 and 17:00–20:00 on RTE's winter peak days (up to 22 per winter, announced the day before). RTE's own list is not public here: the ${cp.days.length} weekdays of highest national consumption in your data stand in for them`)} (${cp.days.slice(0, 6).join(', ')}${cp.days.length > 6 ? '…' : ''}).</div>` : `<div class="fuel-note" style="grid-column:1/-1">${_c('Aucun jour ouvré d’hiver (novembre à mars) dans vos données : le coût de capacité en a besoin.', 'No winter weekday (November to March) in your data: the capacity cost needs one.')}</div>`;
     renderFixed(o);
     renderAccDay(o);
     const fx = o.flex, pct = +S.settings.flexPct || 0;
     $('cf-flex-kpis').innerHTML = [
-      _fuelKpi('Energy moved', MWh(fx.moved), '', _c(`${pct} % de chaque jour, même jour, sans nouvelle pointe`, `${pct} % of each day, same day, no new peak`)),
-      _fuelKpi('Saving on the spot', eur(fx.save), '', o.cost ? _c(`${(fx.save / o.cost * 100).toFixed(1)} % du coût de l’énergie`, `${(fx.save / o.cost * 100).toFixed(1)} % of the energy cost`) : '', fx.save > 0 ? 'up' : ''),
-      _fuelKpi('Emissions change', (fx.dCO2 > 0 ? '+' : '') + f0(fx.dCO2 / 1000), 'kg CO₂', o.em ? `${(fx.dCO2 / o.em * 100).toFixed(1)} % ${_c('en location-based', 'location-based')}` : '', fx.dCO2 < 0 ? 'up' : fx.dCO2 > 0 ? 'down' : ''),
+      _fuelKpi('Energy moved', MWh(fx.moved), '', vsPct(pct, 10, 'scénario par défaut (10 %)', 'default scenario (10 %)', 0) + _c(`${pct} % de chaque jour, même jour, sans nouvelle pointe`, `${pct} % of each day, same day, no new peak`)),
+      _fuelKpi('Saving on the spot', eur(fx.save), '', o.cost ? vs(-fx.save / o.cost * 100, '%', `coût de l’énergie sans décalage (${eur(o.cost)})`, `energy cost without moving (${eur(o.cost)})`) + _c('même jour, sans nouvelle pointe', 'same day, no new peak') : '', fx.save > 0 ? 'up' : ''),
+      _fuelKpi('Emissions change', (fx.dCO2 > 0 ? '+' : '') + f0(fx.dCO2 / 1000), 'kg CO₂', o.em ? vs(fx.dCO2 / o.em * 100, '%', 'vos émissions location-based', 'your location-based emissions') + _c('les heures déplacées changent de mix', 'the moved hours change mix') : '', fx.dCO2 < 0 ? 'up' : fx.dCO2 > 0 ? 'down' : '', 'down'),
     ].join('');
     _fuelChart('cf-flex', { type: 'line', data: { labels: HRS, datasets: [
       { label: 'Today: average kWh per hour', data: fx.before.map(v => Math.round(v)), borderColor: 'rgba(127,200,248,.8)', borderWidth: 2, pointRadius: 0, tension: 0, fill: false },
@@ -606,12 +616,14 @@
       $('cf-pv-kpis').innerHTML = '<div class="fuel-note" style="grid-column:1/-1">Enter a size in kWp to simulate an installation on your site.</div>';
       ['cf-pv-day', 'cf-pv-m'].forEach(id => noDataMsg(id, 'Enter an installation size (kWp)', 'The production follows the national solar profile of the same days (RTE)'));
     } else {
+      // against the size the page suggests (your average load, o.pvAuto): the default scenario
+      const pa = o.pvAuto || {}, sug = _c(`taille suggérée (${f0(o.pvHint)} kWc)`, `suggested size (${f0(o.pvHint)} kWp)`);
       $('cf-pv-kpis').innerHTML = [
-        _fuelKpi('Production', MWh(pv.prod), '', _c(`${f0(kwp)} kWc × ${f0(+S.settings.pvYield || 1150)} kWh/kWc/an`, `${f0(kwp)} kWp × ${f0(+S.settings.pvYield || 1150)} kWh/kWp/yr`)),
-        _fuelKpi('Self-consumed', pc(pv.prod ? pv.self / pv.prod : null), '', MWh(pv.self) + _c(' utilisés sur site', ' used on site')),
-        _fuelKpi('Coverage of your needs', pc(o.E ? pv.self / o.E : null), '', 'self-sufficiency'),
-        _fuelKpi('Spot value', eur(pv.valSelf), '', _c(`achats évités · surplus valant ${eur(pv.valSurplus)}`, `avoided purchases · surplus worth ${eur(pv.valSurplus)}`), 'up'),
-        _fuelKpi('CO₂ avoided', em(pv.co2, pv.co2 < 1e6).join(' '), '', 'location-based, on self-consumption', 'up'),
+        _fuelKpi('Production', MWh(pv.prod), '', vsPct(pv.prod, pa.prod, sug, sug, 0) + _c(`${f0(kwp)} kWc × ${f0(+S.settings.pvYield || 1150)} kWh/kWc/an`, `${f0(kwp)} kWp × ${f0(+S.settings.pvYield || 1150)} kWh/kWp/yr`), null, 'up'),
+        _fuelKpi('Self-consumed', pc(pv.prod ? pv.self / pv.prod : null), '', (pv.prod && pa.prod ? vs((pv.self / pv.prod - pa.self / pa.prod) * 100, 'pts', sug, sug, 0) : '') + MWh(pv.self) + _c(' utilisés sur site', ' used on site'), null, 'up'),
+        _fuelKpi('Coverage of your needs', pc(o.E ? pv.self / o.E : null), '', (o.E && pa.prod ? vs((pv.self - pa.self) / o.E * 100, 'pts', sug, sug, 0) : '') + _c('autonomie', 'self-sufficiency'), null, 'up'),
+        _fuelKpi('Spot value', eur(pv.valSelf), '', vsPct(pv.valSelf, pa.valSelf, sug, sug, 0) + _c(`achats évités · surplus valant ${eur(pv.valSurplus)}`, `avoided purchases · surplus worth ${eur(pv.valSurplus)}`), 'up', 'up'),
+        _fuelKpi('CO₂ avoided', em(pv.co2, pv.co2 < 1e6).join(' '), '', vsPct(pv.co2, pa.co2, sug, sug, 0) + _c('location-based, sur l’autoconsommation', 'location-based, on self-consumption'), 'up', 'up'),
       ].join('');
       _fuelChart('cf-pv-day', { type: 'line', data: { labels: HRS, datasets: [
         { label: 'Self-consumed solar', data: pv.hourS.map(v => Math.round(v)), borderColor: 'rgba(251,191,36,.9)', backgroundColor: 'rgba(251,191,36,.35)', fill: 'origin', borderWidth: 0, pointRadius: 0, tension: 0 },
@@ -740,10 +752,11 @@
   function render247(o) {
     const host = $('cf-247'); if (!host) return;
     const pv = o.pv || {}, matched = (o.ppa.match || 0) + (pv.self || 0), annual = Math.min(o.E, (+S.settings.go || 0) * 1000 + (+S.settings.ppa || 0) * 1000 + (pv.self || 0));
+    const sc = o.E ? Math.min(1, matched / o.E) * 100 : null, an = o.E ? annual / o.E * 100 : null, gap = o.E ? (annual - Math.min(annual, matched)) / o.E * 100 : null, rs = renShare(o);
     host.innerHTML = [
-      _fuelKpi('24/7 score', o.E ? (Math.min(1, matched / o.E) * 100).toFixed(1) : '–', '%', 'consumption matched hour by hour by your PPA and on-site solar'),
-      _fuelKpi('Annual matching', o.E ? (annual / o.E * 100).toFixed(1) : '–', '%', 'the same contracts counted over the year (GO included), the usual claim'),
-      _fuelKpi('Gap', o.E ? ((annual - Math.min(annual, matched)) / o.E * 100).toFixed(1) : '–', 'pts', 'what annual matching claims beyond hour-by-hour reality'),
+      _fuelKpi('24/7 score', sc == null ? '–' : sc.toFixed(1), '%', (sc == null ? '' : vs(sc - an, 'pts', 'couverture annuelle', 'annual matching')) + _c('consommation couverte heure par heure par votre PPA et le solaire sur site', 'consumption matched hour by hour by your PPA and on-site solar'), null, 'up'),
+      _fuelKpi('Annual matching', an == null ? '–' : an.toFixed(1), '%', (an == null || rs == null ? '' : vs(an - rs * 100, 'pts', `part renouvelable du réseau (${pc(rs)})`, `renewable share of the grid (${pc(rs)})`, 0)) + _c('les mêmes contrats comptés sur l’année (GO incluses), la revendication habituelle', 'the same contracts counted over the year (GO included), the usual claim'), null, 'up'),
+      _fuelKpi('Gap', gap == null ? '–' : gap.toFixed(1), 'pts', (gap == null ? '' : vs(gap, 'pts', `score 24/7 (${sc.toFixed(1)} %)`, `24/7 score (${sc.toFixed(1)} %)`)) + _c('ce que la couverture annuelle revendique au-delà de la réalité heure par heure', 'what annual matching claims beyond hour-by-hour reality'), null, 'down'),
     ].join('') + '<div class="fuel-note" style="grid-column:1/-1">' + _c('Couverture 24/7, telle que Google et le 24/7 Carbon-Free Energy Compact la comptent : une heure n’est couverte que par de la production renouvelable de cette même heure. Les garanties d’origine sont des certificats annuels : elles comptent dans la couverture annuelle, pas en 24/7.', '24/7 matching, as Google and the 24/7 Carbon-Free Energy Compact count it: an hour is covered only by renewable production of that same hour. Guarantees of origin are yearly certificates: they count in annual matching, not in 24/7.') + '</div>';
   }
 
@@ -755,10 +768,10 @@
     const lbl = { cal1: 'Cal ' + x.months[0].k.slice(0, 4), cal2: 'Cal ' + x.months[0].k.slice(0, 4), next12: _c('12 prochains mois', 'next 12 months') }[x.period];
     const pct1 = v => (v * 100).toFixed(1) + ' %';
     host.innerHTML = `<div class="kpi-strip fuel-kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">` + [
-      _fuelKpi('Forward value · energy', f2(x.energy), '€/MWh', _c(`${lbl} · fourchette ${f2(x.lo)}–${f2(x.hi)} selon l’année d’historique`, `${lbl} · range ${f2(x.lo)}–${f2(x.hi)} with each history year`)),
-      _fuelKpi('Your profile factor', pct1(x.factor), '', _c(`vs le prix à terme base pondéré par votre volume (${f2(x.base)} €/MWh) · mesuré sur ${x.histYears.join(' et ')}${x.realised ? ' · ' + pct1(x.realised) + ' sur votre propre période' : ''}`, `vs the forward baseload weighted by your volume (${f2(x.base)} €/MWh) · measured on ${x.histYears.join(' and ')}${x.realised ? ' · ' + pct1(x.realised) + ' in your own period' : ''}`), x.factor > 1 ? 'down' : 'up'),
-      _fuelKpi('Capacity', x.cap == null ? '–' : f2(x.cap), '€/MWh', x.cap == null ? _c('il faut un jour ouvré d’hiver dans vos données', 'needs a winter weekday in your data') : 'winter peak days, spread over the year'),
-      _fuelKpi('Energy + capacity', f2(x.total), '€/MWh', _c(`≈ ${eur(x.total * x.E / 1000)} pour ${f1(x.E / 1000)} MWh`, `≈ ${eur(x.total * x.E / 1000)} for ${f1(x.E / 1000)} MWh`)),
+      _fuelKpi('Forward value · energy', f2(x.energy), '€/MWh', vsPct(x.energy, o.costAvg, `votre coût spot (${f2(o.costAvg)} €/MWh)`, `your spot cost (${f2(o.costAvg)} €/MWh)`) + _c(`${lbl} · fourchette ${f2(x.lo)}–${f2(x.hi)} selon l’année d’historique`, `${lbl} · range ${f2(x.lo)}–${f2(x.hi)} with each history year`)),
+      _fuelKpi('Your profile factor', pct1(x.factor), '', vs((x.factor - 1) * 100, '%', 'prix base', 'baseload') + _c(`le prix à terme base pondéré par votre volume (${f2(x.base)} €/MWh) · mesuré sur ${x.histYears.join(' et ')}${x.realised ? ' · ' + pct1(x.realised) + ' sur votre propre période' : ''}`, `the forward baseload weighted by your volume (${f2(x.base)} €/MWh) · measured on ${x.histYears.join(' and ')}${x.realised ? ' · ' + pct1(x.realised) + ' in your own period' : ''}`), x.factor > 1 ? 'down' : 'up'),
+      _fuelKpi('Capacity', x.cap == null ? '–' : f2(x.cap), '€/MWh', x.cap == null ? _c('il faut un jour ouvré d’hiver dans vos données', 'needs a winter weekday in your data') : vsPct(x.cap, CAP_PRICE / 8760, `profil plat (${f2(CAP_PRICE / 8760)} €/MWh)`, `flat profile (${f2(CAP_PRICE / 8760)} €/MWh)`, 0) + _c('jours de pointe d’hiver, répartis sur l’année', 'winter peak days, spread over the year')),
+      _fuelKpi('Energy + capacity', f2(x.total), '€/MWh', vsPct(x.total, x.base, `prix à terme base (${f2(x.base)} €/MWh)`, `forward baseload (${f2(x.base)} €/MWh)`) + _c(`≈ ${eur(x.total * x.E / 1000)} pour ${f1(x.E / 1000)} MWh`, `≈ ${eur(x.total * x.E / 1000)} for ${f1(x.E / 1000)} MWh`)),
     ].join('') + `</div><div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Month</th><th>Volume MWh</th><th>Forward base €/MWh</th><th style="text-align:left">Contract</th><th>Profile factor</th><th>Forward value €/MWh</th></tr></thead><tbody>` +
       x.months.map(r => `<tr><td style="text-align:left">${MON[+r.k.slice(5) - 1]} ${r.k.slice(0, 4)}</td><td>${f1(r.E / 1000)}</td><td>${f2(r.F)}</td><td style="text-align:left;color:var(--tx3)">${esc(r.from || '')}</td><td>${pct1(r.fac)}</td><td><b>${f2(r.F * r.fac)}</b></td></tr>`).join('') +
       `</tbody></table></div><div class="fuel-note">${_c(`Ce n’est pas un prix fixe de fournisseur : c’est ce que vaut votre profil sur les prix à terme du jour. Calcul : le prix à terme base de chaque mois (dernier règlement, ${esc(x.asOf || '')} ; un mois sans contrat propre prend son trimestre, sa saison ou son année, profilé par les ratios du spot) × votre facteur de profil de ce mois, c’est-à-dire ce que votre jour ouvré moyen et votre week-end moyen auraient coûté sur le spot français en ${x.histYears.join(' et ')}, divisé par le prix base (la fourchette prend chaque année seule). Volume = vos jours moyens répétés sur le calendrier de livraison. Capacité = le coût des jours de pointe d’hiver ci-dessus, réparti sur le volume. <b>Non inclus</b> : TURPE, taxes (accise, CTA, TVA), garanties d’origine, la marge du fournisseur et sa prime de risque (volume, forme, écarts), qu’aucune source publique ne permet de chiffrer : saisissez celles de votre fournisseur dans la facture ci-dessous.`,

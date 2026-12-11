@@ -266,11 +266,18 @@
     PKBess.load().then(doc => {
       const el = $('boa-anchor'); if (!el || !doc) return;
       const L = doc.summary_ltm[S.dur] || doc.summary_ltm['2h'], daMid = g('boa-m-da-cod'), hh = S.dur.replace('h', ' h');
-      el.innerHTML = _fuelKpi(T('Day-ahead alone, last 12 months', 'Day-ahead seul, 12 derniers mois'), f1(L.pw), T('k€/MW/yr', 'k€/MW/an'), T(hh + ' battery · perfect schedule · net of wear', 'batterie ' + hh + ' · programme parfait · net d’usure')) +
-        _fuelKpi(T('Day-ahead alone, no foresight', 'Day-ahead seul, sans anticipation'), f1(L.nv), T('k€/MW/yr', 'k€/MW/an'), T(hh + ' battery · fixed schedule', 'batterie ' + hh + ' · programme fixe')) +
-        _fuelKpi(T('Mid scenario: DA + intraday at COD', 'Scénario central : DA + intraday au COD'), f1(daMid), T('k€/MW/yr', 'k€/MW/an'), LIVE.daSrc || T('from the assumptions above', 'd’après les hypothèses ci-dessus')) +
-        _fuelKpi(T('FCR, 1 MW all year', 'FCR, 1 MW toute l’année'), LIVE.fcr == null ? '–' : f1(LIVE.fcr), T('k€/MW/yr', 'k€/MW/an'), T(`France · ${LIVE.fcrN} days`, `France · ${LIVE.fcrN} jours`)) +
-        _fuelKpi(T('Debt rate', 'Taux de la dette'), f2(P().rate * 100), '%', T('10-year € + margin', '10 ans € + marge'));
+      // every card compares (owner, decision D3, 10 Dec. 2026), the change first so js/kpi-tone.js colours it: the last
+      // 12 months against the 12 before (monthly file, days-weighted), the scenario and FCR against day-ahead, the debt against the ECB rate
+      const sg = v => (Math.abs(v) < 0.05 ? '= 0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(1));
+      const vs = (v, u, en, frs) => v == null || !isFinite(v) ? '' : '<span>' + sg(v) + (u ? ' ' + u : '') + ' vs ' + T(en, frs) + ' · </span>';
+      const M = doc.months || [], yr = (a, k) => { const d = a.reduce((s, m) => s + (m.days || 0), 0); return d && a.every(m => m[S.dur]) ? a.reduce((s, m) => s + m[S.dur][k] * m.days, 0) / d : null; };
+      const ch = k => { const a = yr(M.slice(-12), k), b = yr(M.slice(-24, -12), k); return M.length >= 24 && a != null && b ? (a / b - 1) * 100 : null; };
+      const r10 = LIVE.r10 == null ? R10_FALLBACK : LIVE.r10;
+      el.innerHTML = _fuelKpi(T('Day-ahead alone, last 12 months', 'Day-ahead seul, 12 derniers mois'), f1(L.pw), T('k€/MW/yr', 'k€/MW/an'), vs(ch('pw'), '%', 'the 12 months before', 'les 12 mois d’avant') + T(hh + ' battery · perfect schedule · net of wear', 'batterie ' + hh + ' · programme parfait · net d’usure')) +
+        _fuelKpi(T('Day-ahead alone, no foresight', 'Day-ahead seul, sans anticipation'), f1(L.nv), T('k€/MW/yr', 'k€/MW/an'), vs(ch('nv'), '%', 'the 12 months before', 'les 12 mois d’avant') + T(hh + ' battery · fixed schedule', 'batterie ' + hh + ' · programme fixe')) +
+        _fuelKpi(T('Mid scenario: DA + intraday at COD', 'Scénario central : DA + intraday au COD'), f1(daMid), T('k€/MW/yr', 'k€/MW/an'), vs(L.pw ? (daMid / L.pw - 1) * 100 : null, '%', 'day-ahead alone, 12 months', 'day-ahead seul, 12 mois') + (LIVE.daSrc || T('from the assumptions above', 'd’après les hypothèses ci-dessus'))) +
+        _fuelKpi(T('FCR, 1 MW all year', 'FCR, 1 MW toute l’année'), LIVE.fcr == null ? '–' : f1(LIVE.fcr), T('k€/MW/yr', 'k€/MW/an'), vs(LIVE.fcr != null && L.pw ? (LIVE.fcr / L.pw - 1) * 100 : null, '%', 'day-ahead alone, 12 months', 'day-ahead seul, 12 mois') + T(`France · ${LIVE.fcrN} days`, `France · ${LIVE.fcrN} jours`)) +
+        _fuelKpi(T('Debt rate', 'Taux de la dette'), f2(P().rate * 100), '%', vs(P().rate * 100 - r10, 'pts', `ECB 10-year rate (${f2(r10)} %)`, `taux BCE 10 ans (${f2(r10)} %)`) + T('10-year € + margin', '10 ans € + marge'));
     });
   }
 

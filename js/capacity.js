@@ -108,17 +108,17 @@
     const ren = i => ['Wind onshore', 'Wind offshore', 'Solar', 'Hydro', 'Biomass & waste'].reduce((a, k) => a + ((fam[k] || [])[i] || 0), 0);
     const f1 = v => v == null ? '–' : v.toFixed(1);
     const sg = v => v == null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(1);
-    // each card against the year before (same file): the change line first, so kpi-tone colours it (rise red, fall green)
+    // each card against the year before (same file): the change line first, so kpi-tone colours it (decision D2: more capacity green, more gas + coal red)
     const p1 = li - 1, wind = i => ((fam['Wind onshore'] || [])[i] || 0) + ((fam['Wind offshore'] || [])[i] || 0);
     const gc = i => ((fam.Gas || [])[i] || 0) + ((fam['Coal & lignite'] || [])[i] || 0);
     const vsP = (f, more) => p1 >= 0 ? `<span>${sg(f(li) - f(p1))} GW vs ${c.years[p1]}${more ? ' · ' : ''}</span>` + (more || '') : (more || '');
     document.getElementById('cap-kpis').innerHTML =
-      _fuelKpi('Total installed', f1(tot(li)), 'GW', vsP(tot, String(c.years[li]))) +
-      _fuelKpi('Renewables', f1(ren(li)), 'GW', vsP(ren, (ren(li) / tot(li) * 100).toFixed(0) + '% of installed')) +
-      _fuelKpi('Solar', f1((fam.Solar || [])[li]), 'GW', vsP(i => (fam.Solar || [])[i] || 0)) +
-      _fuelKpi('Wind', f1(wind(li)), 'GW', vsP(wind, 'onshore + offshore')) +
-      _fuelKpi('Nuclear', f1((fam.Nuclear || [])[li] || 0), 'GW', vsP(i => (fam.Nuclear || [])[i] || 0)) +
-      _fuelKpi('Gas + coal', f1(gc(li)), 'GW', vsP(gc));
+      _fuelKpi('Total installed', f1(tot(li)), 'GW', vsP(tot, String(c.years[li])), null, 'up') +
+      _fuelKpi('Renewables', f1(ren(li)), 'GW', vsP(ren, (ren(li) / tot(li) * 100).toFixed(0) + '% of installed'), null, 'up') +
+      _fuelKpi('Solar', f1((fam.Solar || [])[li]), 'GW', vsP(i => (fam.Solar || [])[i] || 0), null, 'up') +
+      _fuelKpi('Wind', f1(wind(li)), 'GW', vsP(wind, 'onshore + offshore'), null, 'up') +
+      _fuelKpi('Nuclear', f1((fam.Nuclear || [])[li] || 0), 'GW', vsP(i => (fam.Nuclear || [])[i] || 0), null, 'up') +
+      _fuelKpi('Gas + coal', f1(gc(li)), 'GW', vsP(gc), null, 'down');
     document.getElementById('cap-table-title').textContent = 'By technology · ' + cTitle(cc) + ' ' + c.years[li];
     document.getElementById('cap-tbody').innerHTML = FAMILIES.filter(f => fam[f[0]] && fam[f[0]][li]).map(f => {
       const v = fam[f[0]][li], old = y5 >= 0 ? fam[f[0]][y5] : null;
