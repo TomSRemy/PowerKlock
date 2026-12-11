@@ -32,7 +32,10 @@
   const calUnit = c => c === 'UK' ? '£/MWh' : '€/MWh';
 
   const esc = PK.esc;   // js/pk-core.js
-  const zoneList = () => (typeof ZONES !== 'undefined' ? ZONES : []).slice().sort((a, b) => a.name.localeCompare(b.name));
+  // the reader's favourite zones first and ticked for a new alert (decision D11), France otherwise
+  const zoneList = () => { const l = (typeof ZONES !== 'undefined' ? ZONES : []).slice().sort((a, b) => a.name.localeCompare(b.name)); return window.PKFav ? PKFav.order(l, 'code') : l; };
+  const calFav = () => { const f = (window.PKFav ? PKFav.list() : []).map(z => z.split('_')[0]).find(c => CAL_C.some(x => x[0] === c)); return f || 'FR'; };   // the Cal of the first favourite country that has one
+  const zoneOn = () => { const f = window.PKFav ? PKFav.list().filter(z => zoneList().some(x => x.code === z)) : []; return f.length ? f : ['FR']; };
   const zoneName = c => ((typeof ZONES !== 'undefined' ? ZONES : []).find(z => z.code === c) || {}).name || c;
   const flagOf = c => ((typeof ZONES !== 'undefined' ? ZONES : []).find(z => z.code === c) || {}).flag || '';
   const base = () => (typeof DATA_BASE !== 'undefined' && DATA_BASE ? DATA_BASE : 'data/');
@@ -202,8 +205,8 @@
         <div class="pk-al-sec">New alert</div>
         <label class="pkd-field"><span>Type</span><select id="pk-al-kind">${GROUPS.map(([g, ks]) => `<optgroup label="${g}">${ks.map(k => `<option value="${k}">${KINDS[k].label}</option>`).join('')}</optgroup>`).join('')}</select></label>
         <div class="pk-al-help" id="pk-al-help"></div>
-        <div id="pk-al-zones-wrap"><div class="pk-al-lbl">Zones</div><div class="pk-al-zones" id="pk-al-zones">${zoneList().map(z => `<label class="pk-al-z"><input type="checkbox" value="${z.code}"${z.code === 'FR' ? ' checked' : ''}><span>${z.flag} ${esc(z.name)}</span></label>`).join('')}</div></div>
-        <div class="pk-al-cal" id="pk-al-cal-wrap"><label class="pkd-field"><span>Country</span><select id="pk-al-cc">${CAL_C.map(([c]) => `<option value="${c}">${calName(c)}</option>`).join('')}</select></label>
+        <div id="pk-al-zones-wrap"><div class="pk-al-lbl">Zones</div><div class="pk-al-zones" id="pk-al-zones">${zoneList().map(z => `<label class="pk-al-z"><input type="checkbox" value="${z.code}"${zoneOn().includes(z.code) ? ' checked' : ''}><span>${window.PKFav && PKFav.has(z.code) ? '<b class="pk-fav-star" aria-hidden="true">★</b>' : ''}${z.flag} ${esc(z.name)}</span></label>`).join('')}</div></div>
+        <div class="pk-al-cal" id="pk-al-cal-wrap"><label class="pkd-field"><span>Country</span><select id="pk-al-cc">${CAL_C.map(([c]) => `<option value="${c}"${c === calFav() ? ' selected' : ''}>${calName(c)}</option>`).join('')}</select></label>
           <label class="pkd-field"><span>Contract</span><select id="pk-al-cn">${[1, 2, 3].map(n => `<option value="${n}">Cal+${n} (${new Date().getFullYear() + n})</option>`).join('')}</select></label>
           <label class="pkd-field" id="pk-al-per-wrap"><span>Over</span><select id="pk-al-per"><option value="1d">One session</option><option value="1w">One week</option></select></label>
           <label class="pkd-field" id="pk-al-unit-wrap"><span>Unit</span><select id="pk-al-unit"><option value="eur">€/MWh</option><option value="pct">%</option></select></label></div>
