@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T15:40:59+00:00",
+ "updated": "2026-12-11T16:40:54+00:00",
  "outlets": [
   {
    "outlet": "Euro Weekly News",
@@ -16,6 +16,12 @@
   {
    "outlet": "Gotrade",
    "site": "heygotrade.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Luxembourg Times",
+   "site": "luxtimes.lu",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -50,12 +56,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Tasnim",
-   "site": "tasnimnews.ir",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
    "outlet": "Telos-eu.",
    "site": "telos-eu.com",
    "n": 1,
@@ -80,8 +80,8 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "www.indiagazette.com",
-   "site": "indiagazette.com",
+   "outlet": "شبكة يافا الإخبارية",
+   "site": "yaffaps.com",
    "n": 1,
    "first_seen": "2026-12-11"
   }

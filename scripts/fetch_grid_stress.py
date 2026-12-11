@@ -23,6 +23,7 @@ alert (js/alerts.js, scripts/alerts.py):
 """
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -120,13 +121,47 @@ def elia(d):
     return out
 
 
-def entsoe_up(areas, d0, d1):
-    """upward activation prices (aFRR + mFRR) of the areas, per quarter-hour, days d0..d1 included, read a week per
-    request → {day: {max, maxAt, capQh, n}}"""
+def _iso_step(res):
+    """PT15M, PT1M, PT4S, PT1H → seconds"""
+    m = re.match(r'PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$', res or '')
+    return (int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)) if m else 900
+
+
+def _up_prices(xml):
+    """{utc quarter-hour start: highest upward activation price in it} from an A84 document, any resolution"""
+    out = {}
+    for ts in re.findall(r'<TimeSeries>(.*?)</TimeSeries>', xml or '', re.S):
+        if (re.search(r'<flowDirection.direction>(\w+)<', ts) or [None, None])[1] != 'A01':
+            continue
+        for per in re.findall(r'<Period>(.*?)</Period>', ts, re.S):
+            st = re.search(r'<start>(.*?)</start>', per)
+            if not st:
+                continue
+            t0 = datetime.strptime(st.group(1).strip(), '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
+            step = _iso_step((re.search(r'<resolution>(.*?)</resolution>', per) or [None, ''])[1].strip())
+            for pos, val in re.findall(r'<position>(\d+)</position>.*?<activation_Price.amount>([-\d.]+)</activation_Price.amount>', per, re.S):
+                t = t0 + timedelta(seconds=step * (int(pos) - 1))
+                q = t.replace(minute=t.minute - t.minute % 15, second=0)
+                out[q] = max(float(val), out.get(q, float('-inf')))
+    return out
+
+
+# what each zone publishes on ENTSO-E (A84, upward and downward, checked 11 Dec. 2026 with --diag): Germany per control
+# area as realised (A16) aFRR (A96) and mFRR (A97); the Netherlands by process: aFRR central (A67, PICASSO) and local
+# (A68) selection, mFRR scheduled (A60) and direct (A61) activation
+QUERIES = {
+    'de': [(a, 'A16', bt) for a in DE_AREAS for bt in ('A96', 'A97')],
+    'nl': [(NL_AREA, pt, None) for pt in ('A67', 'A68', 'A60', 'A61')],
+}
+
+
+def entsoe_up(key, d0, d1):
+    """highest upward activation price per quarter-hour of a zone, days d0..d1 included, a week per request
+    → {day: {max, maxAt, capQh, n}}"""
     if not os.environ.get('ENTSOE_TOKEN'):
         return {}
     try:
-        from fetch_fr_imbalance_cost import fetch, series, text_in
+        from fetch_fr_imbalance_cost import fetch
     except Exception as e:   # noqa: BLE001
         DIAG.append(f'ENTSO-E helpers: {e}')
         return {}
@@ -136,18 +171,17 @@ def entsoe_up(areas, d0, d1):
         nxt = min(d + timedelta(days=7), d1 + timedelta(days=1))
         p0 = bounds(d)[0].astimezone(timezone.utc).strftime('%Y%m%d%H%M')
         p1 = bounds(nxt)[0].astimezone(timezone.utc).strftime('%Y%m%d%H%M')
-        for area in areas:
-            for bt in ('A96', 'A97'):
-                try:
-                    xml = fetch({'documentType': 'A84', 'processType': 'A16', 'businessType': bt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1})
-                    ser = series(xml, 'activation_Price.amount', lambda ts: ('up',) if text_in(ts, 'flowDirection.direction') == 'A01' else None)
-                except Exception as e:   # noqa: BLE001
-                    DIAG.append(f'A84 {area} {bt}: {str(e)[:80]}')
-                    continue
-                for pts in ser.values():
-                    for t, v in pts.items():
-                        if v is not None:
-                            vals[t] = max(v, vals.get(t, v))
+        for area, pt, bt in QUERIES[key]:
+            q = {'documentType': 'A84', 'processType': pt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1}
+            if bt:
+                q['businessType'] = bt
+            try:
+                got = _up_prices(fetch(q))
+            except Exception as e:   # noqa: BLE001
+                DIAG.append(f'A84 {key} {area} {pt} {bt}: {str(e)[:80]}')
+                continue
+            for t, v in got.items():
+                vals[t] = max(v, vals.get(t, v))
         d = nxt
     by = {}
     for t, v in vals.items():
@@ -225,13 +259,51 @@ def stress(rec):
     return s
 
 
+def diagnose(day='2026-12-07'):
+    """--diag: what ENTSO-E sends back for the Netherlands (A84) and for the French imbalance prices (A85) on one day,
+    printed to the job's log only (no data written): why the Netherlands stay empty, and every price ENTSO-E gives for
+    the quarter-hour 15:15 Paris of 7 Dec. 2026 (8,186 €/MWh seen elsewhere vs 4,711 in the site's file)."""
+    import fetch_fr_imbalance_cost as F
+    d = datetime.fromisoformat(day).date()
+    a, b = bounds(d)
+    p0, p1 = a.astimezone(timezone.utc).strftime('%Y%m%d%H%M'), b.astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+    for area in (NL_AREA,):
+        for pt, bt in [('A16', 'A96'), ('A16', 'A97'), ('A16', None)] + [(x, None) for x in ('A47', 'A51', 'A60', 'A61', 'A67', 'A68')]:
+            q = {'documentType': 'A84', 'processType': pt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1}
+            if bt:
+                q['businessType'] = bt
+            try:
+                x = F.fetch(q) or ''
+            except Exception as e:   # noqa: BLE001
+                print('NL A84', pt, bt, 'error', str(e)[:300])
+                continue
+            print('NL A84', pt, bt, 'len', len(x), 'TimeSeries', x.count('<TimeSeries>'), 'directions', sorted(set(re.findall(r'<flowDirection.direction>(\w+)<', x))),
+                  'businessTypes', sorted(set(re.findall(r'<businessType>(\w+)<', x))), 'head', x[:160].replace('\n', ' ') if x.count('<TimeSeries>') == 0 else '')
+    x = F.fetch({'documentType': 'A85', 'controlArea_Domain': F.FR, 'periodStart': p0, 'periodEnd': p1}) or ''
+    print('FR A85 len', len(x), 'TimeSeries', len(re.findall(r'<TimeSeries>', x)))
+    want = datetime(d.year, d.month, d.day, 15, 15, tzinfo=PARIS).astimezone(timezone.utc)
+    for i, ts in enumerate(re.findall(r'<TimeSeries>(.*?)</TimeSeries>', x, re.S)):
+        head = {k: (re.search(f'<{k}>(.*?)</{k}>', ts) or [None, None])[1] for k in ('mRID', 'businessType', 'price_Measure_Unit.name')}
+        for per in re.findall(r'<Period>(.*?)</Period>', ts, re.S):
+            st = datetime.strptime(re.search(r'<start>(.*?)</start>', per).group(1), '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
+            res = re.search(r'<resolution>(.*?)</resolution>', per).group(1)
+            step = F.minutes(res)
+            pos = int((want - st).total_seconds() // 60 // step) + 1
+            for pt in re.findall(r'<Point>(.*?)</Point>', per, re.S):
+                if int(re.search(r'<position>(\d+)</position>', pt).group(1)) == pos:
+                    print('  A85 series', i, head, res, 'start', st.isoformat(), 'pos', pos, '→', re.sub(r'\s+', ' ', pt)[:400])
+    print('helper diag:', F.DIAG[-12:])
+
+
 def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if '--diag' in sys.argv:
+        return diagnose()
     old = _load('grid_stress.json') or {'days': {}}
     days = old.get('days') or {}
     n = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else (4 if days else 60)
     today = datetime.now(PARIS).date()
-    ent = {key: entsoe_up(areas, today - timedelta(days=n), today - timedelta(days=1)) for key, areas in (('de', DE_AREAS), ('nl', [NL_AREA]))}
+    ent = {key: entsoe_up(key, today - timedelta(days=n), today - timedelta(days=1)) for key in QUERIES}
     for k in range(n, 0, -1):
         d = today - timedelta(days=k)
         rec = dict(days.get(d.isoformat()) or {})
