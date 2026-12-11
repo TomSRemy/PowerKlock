@@ -5215,6 +5215,35 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
 .pa-xv { font: 600 11px 'JetBrains Mono', Menlo, monospace; fill: var(--text2); }
 .pa-xg { font: 700 11px 'JetBrains Mono', Menlo, monospace; }
 .pa-area { height: 90px; margin-top: 8px; }
+/* Grid v3 (10 Dec. 2026): two small charts side by side, figures with their comparison, the PP strip, forced outages */
+.pa-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.pa-two > div { min-width: 0; }
+.pa-mv { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px; }
+.pa-mv small { flex: 0 0 100%; font-size: 11px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-mv small i, .pa-hk small i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+.pa-mv b { font: 700 21px 'JetBrains Mono', Menlo, monospace; letter-spacing: -.03em; }
+.pa-mv span, .pa-md span { font-size: 11.5px; color: var(--text3); }
+.pa-md { font: 600 12px 'JetBrains Mono', Menlo, monospace; min-height: 17px; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-md span { font-family: 'Inter', sans-serif; font-weight: 400; }
+.pa-plot { height: 70px; }
+.pa-hv2 > span:not(.pa-chip) { font-size: 12.5px; }
+.pa-hv2 { gap: 6px; }
+.pa-hk em { display: block; font: normal 600 11px 'JetBrains Mono', Menlo, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-hk em span { font: 400 10.5px 'Inter', sans-serif; color: var(--text3); }
+.pa-hk b s { text-decoration: none; font: 500 11px 'Inter', sans-serif; color: var(--text3); }
+.pa-pps { display: grid; grid-template-columns: repeat(23, 1fr); gap: 3px; }
+.pa-pps i { aspect-ratio: 1; border-radius: 3px; background: var(--bg3); }
+.pa-pps i.r { background: #ED6965; } .pa-pps i.w { background: #E8ECF2; } .pa-pps i.b { background: #4E8FE0; }
+.pa-pps i.q { background: none; border: 1px dashed var(--text3); }
+.pa-pps i.t { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pa-pp .pa-axis b { color: var(--text); font-weight: 600; } .pa-pp .pa-axis b.up { color: #ED6965; }
+.pa-lg i.pa-sq { width: 9px; height: 9px; border-radius: 2px; }
+.pa-hbs2 > div { grid-template-columns: 112px 1fr 44px 46px; }
+.pa-hbs2 span i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; }
+.pa-hbs2 b { font: 600 12px 'JetBrains Mono', Menlo, monospace; text-align: right; }
+.pa-xmap .pa-hv { margin-bottom: 2px; }
+.pa-lg .pa-lr { margin-left: auto; color: var(--text2); } .pa-lg .pa-lr.up { color: #ED6965; } .pa-lg .pa-lr.dn { color: #14D3A9; } .pa-lg .pa-lr b { font: 700 12px 'JetBrains Mono', Menlo, monospace; color: var(--text); }
+.pa-hkt { font-size: 11px; color: var(--text3); margin: 10px 0 -6px; }
 .pa-hf { font-size: 18px; vertical-align: 2px; }
 .pa-dl { color: #E7B25C; font-weight: 600; }
 /* the brand in running text (js/brand.js): Power.Klock, the dot and Klock in the accent green, as the logo */
