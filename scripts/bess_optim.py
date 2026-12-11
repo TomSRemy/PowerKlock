@@ -157,8 +157,9 @@ def cooptimise_day(p, fcr, hours, wear, prm=PARAMS, res_h=0.25, cap=1.0, afrr=No
         bk = t // per
         row([(T + t, 1.0), (F + bk, 1.0), (U + bk, 1.0)], 1.0)                       # discharge + FCR + aFRR up <= 1
         row([(t, 1.0), (F + bk, 1.0), (Wd + bk, 1.0)], 1.0)                          # charge + FCR + aFRR down <= 1
-        row([(2 * T + t, -1.0), (F + bk, res_h), (U + bk, res_a)], -prm['soc_min'] * e)   # energy kept to go up
-        row([(2 * T + t, 1.0), (F + bk, res_h), (Wd + bk, res_a)], prm['soc_max'] * e)    # room kept to go down
+        # energy kept to go up (what leaves the cells is the grid-side energy / eta) and room kept to go down (eta x it)
+        row([(2 * T + t, -1.0), (F + bk, res_h / eta), (U + bk, res_a / eta)], -prm['soc_min'] * e)
+        row([(2 * T + t, 1.0), (F + bk, res_h * eta), (Wd + bk, res_a * eta)], prm['soc_max'] * e)
     row([(T + t, DT) for t in range(T)], prm['max_cycles_day'] * e)                   # cycles
     A_ub = coo_matrix((uv, (ur, uc)), shape=(k, n)).tocsr()
     zero = (0, 0)
@@ -231,10 +232,10 @@ def realistic_da(p, p_fc, hours, wear, prm=PARAMS):
     return at_prices(p, c, d, prm) - wear * float(np.sum(d) * DT)
 
 
-def realistic_co(p, p_fc, fcr, fcr_fc, hours, wear, prm=PARAMS, afrr=None, afrr_fc=None):
+def realistic_co(p, p_fc, fcr, fcr_fc, hours, wear, prm=PARAMS, afrr=None, afrr_fc=None, res_h=0.25):
     """day-ahead + FCR (+ aFRR capacity) scheduled on the forecasts, paid at the real prices: (total net of wear,
     day-ahead net of wear, FCR, aFRR), EUR, or None. Reserves are pay-as-cleared: the MW held earn the real price."""
-    r = cooptimise_day(p_fc, fcr_fc, hours, wear, prm, afrr=afrr_fc, detail=True)
+    r = cooptimise_day(p_fc, fcr_fc, hours, wear, prm, res_h=res_h, afrr=afrr_fc, detail=True)
     if r is None:
         return None
     c, d, f, u, w = r[-1]
@@ -488,20 +489,21 @@ def build_europe(days=370, k=2):
             if not h or len(h) != 96 or any(v is None for v in h):
                 continue
             p = np.array(h, dtype=float)
-            r = optimise_day(p, k, W)
+            zp, rh = zone_prm(z), RES_RULES.get(z, RES_RULES['FR'])['fcr_h']
+            r = optimise_day(p, k, W, zp)
             if r is None:
                 continue
             e = {'da': r[0] - W * r[1]}
             fb = (res.get('fcr') or {}).get(z)
             af = res.get('afrr_de') if z == 'DE_LU' else None
             if fb or af:
-                co = cooptimise_day(p, fb, k, W, afrr=af)
+                co = cooptimise_day(p, fb, k, W, zp, res_h=rh, afrr=af)
                 if co:
                     e.update(co=co[0] + co[1] + co[4] - W * co[2], co_da=co[0] - W * co[2], co_fcr=co[1], co_afrr=co[4], f=co[3])
             # without perfect foresight: the 7 previous days' average prices (and reserve prices) as the forecast
             pp = forecast(hist[z], d)
             if pp is not None:
-                rd = realistic_da(p, pp, k, W)
+                rd = realistic_da(p, pp, k, W, zp)
                 if rd is not None:
                     e['rl_da'] = rd
                 if 'co' in e:
@@ -510,7 +512,7 @@ def build_europe(days=370, k=2):
                     if z == 'DE_LU':
                         up, dn = forecast(afh['up'], d), forecast(afh['down'], d)
                         afp = {'up': list(up), 'down': list(dn)} if up is not None and dn is not None else None
-                    rc = realistic_co(p, pp, fb, None if fbp is None else list(fbp), k, W, afrr=af, afrr_fc=afp)
+                    rc = realistic_co(p, pp, fb, None if fbp is None else list(fbp), k, W, zp, afrr=af, afrr_fc=afp, res_h=rh)
                     if rc is not None:
                         e['co_rl'] = rc[0]
             hist[z][d] = p
@@ -555,7 +557,8 @@ def build_europe(days=370, k=2):
            'note': 'kEUR per MW per year. da: day-ahead alone, perfect schedule net of wear. co: day-ahead + FCR (+ aFRR capacity '
                    'for DE_LU) in one schedule a day, price taker. rl_da / co_rl: the same without perfect foresight (scheduled on '
                    'the 7 previous days\' average prices, paid at the day\'s own); *_ratio: what they keep of the perfect value, same days. '
-                   '30 = last 30 delivery days.',
+                   '30 = last 30 delivery days. Energy kept per MW of FCR: 27.5 min each way in DE_LU (German PQ conditions), 15 min '
+                   'elsewhere; grid fees: none in DE_LU (storage exemption, § 118 (6) EnWG), the French assumption elsewhere.',
            'zones': out}
     with open(EU_OUT, 'w') as f:
         json.dump(doc, f, separators=(',', ':'))
@@ -571,10 +574,10 @@ def build_europe(days=370, k=2):
 #   · day-ahead arbitrage on the 96 quarter-hours.
 # Rules (the same for every zone, written on the page):
 #   power    discharge + FCR + aFRR up <= 1 MW and charge + FCR + aFRR down <= 1 MW at every quarter-hour;
-#   energy   at every quarter-hour the state of charge keeps FCR_H hours of the FCR power both ways (15 minutes of
-#            full activation, the minimum asked of a limited energy reservoir in continental Europe; some TSOs ask 30)
-#            and AFRR_H hour(s) of the aFRR power in its direction (1 hour of full activation: the product period in
-#            France; a common working rule for storage, the battery recharging between periods);
+#   energy   at every quarter-hour the state of charge keeps, per MW held, the hours of full activation the zone's
+#            grid operator asks of a limited energy reservoir (RES_RULES, at the grid connection, losses included):
+#            FCR both ways, aFRR in the direction sold. Up and down are kept separately, so a 2 h battery at half
+#            charge can hold 1 MW of aFRR up and 1 MW down at once (both rulebooks allow it, see RES_RULES);
 #   the rest as the day-ahead optimiser above: round-trip efficiency on both legs, grid fee on the energy drawn, wear
 #   per MWh discharged inside the objective, the cap on full cycles per day, start = end state of charge at 50 %.
 # aFRR activation energy (act): only where a free source gives both the volumes activated and their price. The
@@ -585,7 +588,26 @@ def build_europe(days=370, k=2):
 # a feasible point of the same programme, so the optimum is never below it; the gap is the value of optimisation.
 STACK_OUT = os.path.join(ROOT, 'data', 'history', 'bess_stack.json')
 STACK_FROM = '2026-01-01'          # first delivery day of RTE's daily aFRR capacity auction on the Services Portal
-FCR_H, AFRR_H = 0.25, 1.0          # hours of full activation kept in energy, per MW of FCR / of aFRR
+FCR_H, AFRR_H = 0.25, 1.0          # hours of full activation kept in energy, per MW of FCR / of aFRR (France)
+# Energy a limited energy reservoir keeps per MW of reserve, by zone (hours of full activation, each direction):
+#  FR  FCR 15 min: RTE, Règles Services Système fréquence (CRE 2024-44), 4.G.2 and 4.L.3.2.4.1 (alert state, SOGL
+#      art. 156(9)-(10)); aFRR 1 h: 4.L.3.2.4.1, energy « durant toute la période pendant laquelle la Réserve
+#      Secondaire est programmée », and the capacity product is the hour (4.H.4.2.1); symmetric offers are allowed
+#      (4.H.4.2.2.1), so up and down are held at once with energy kept each way.
+#  DE  FCR 27.5 min: PQ-Bedingungen (regelleistung.net, 5 July 2024) 3.1.5: 15 min for the alert state + the larger
+#      of a previous activation (15 min at 100 mHz = 7.5 min) and a 30-min storage-management lag at 50 mHz
+#      (7.5 min) + 5 min to switch to reserve operation; aFRR 60 min of the marketable power: 2.7.1 (« in the case of a
+#      combined reservation of positive and negative FRR, operating ranges must be reserved in both directions »),
+#      the rest of the 4-hour block covered by storage management (intraday trades, 2.7.2-2.7.3).
+RES_RULES = {'FR': {'fcr_h': FCR_H, 'afrr_h': AFRR_H}, 'DE_LU': {'fcr_h': 27.5 / 60, 'afrr_h': 1.0}}
+# Grid fees by zone (EUR/MWh). France: PARAMS (TURPE 7 HTB, see Methodology). Germany: storage built before
+# 4 Aug. 2029 is exempt from network charges on the energy it draws and feeds back, for 20 years (§ 118 (6) EnWG),
+# and Germany has no injection charge.
+ZONE_PRM = {'DE_LU': {'grid_withdrawal': 0.0, 'grid_injection': 0.0}}
+
+
+def zone_prm(z, prm=PARAMS):
+    return {**prm, **ZONE_PRM.get(z, {})}
 SIMPLE = {'da': 0.5, 'fcr': 0.25, 'afrr': 0.25}
 STACK_DETAIL_DAYS = 14
 STACK_SENS = (2.0, 4.0)            # the optimum again with 2 h and 4 h of energy kept per MW of aFRR (how much the rule weighs)
@@ -669,8 +691,10 @@ def stack_day(p, fcr, afrr, hours, wear, prm=PARAMS, res_h=FCR_H, res_a=AFRR_H, 
         us, ws = [U + ak * L + m for m in range(L)], [W + ak * L + m for m in range(L)]
         row([(T + t, 1.0), (F + bk, 1.0)] + [(v, 1.0) for v in us], 1.0)                              # discharge + FCR + aFRR up <= 1
         row([(t, 1.0), (F + bk, 1.0)] + [(v, 1.0) for v in ws], 1.0)                                  # charge + FCR + aFRR down <= 1
-        row([(2 * T + t, -1.0), (F + bk, res_h)] + [(v, res_a) for v in us], -prm['soc_min'] * e)     # energy kept to go up
-        row([(2 * T + t, 1.0), (F + bk, res_h)] + [(v, res_a) for v in ws], prm['soc_max'] * e)       # room kept to go down
+        # energy kept to go up: res hours of full activation at the grid connection = res / eta out of the cells;
+        # room kept to go down: res x eta into the cells (the same losses as the day-ahead legs)
+        row([(2 * T + t, -1.0), (F + bk, res_h / eta)] + [(v, res_a / eta) for v in us], -prm['soc_min'] * e)
+        row([(2 * T + t, 1.0), (F + bk, res_h * eta)] + [(v, res_a * eta) for v in ws], prm['soc_max'] * e)
     row([(T + t, DT) for t in range(T)] + [(U + j * L + m, float(np.sum(seg(lv[m]['up'], j)) * DT)) for j in range(n) for m in range(1, L)],
         prm['max_cycles_day'] * e)                                                                    # cycles, activation included
     A_ub = coo_matrix((uv, (ur, uc)), shape=(k, nv)).tocsr()
@@ -751,11 +775,12 @@ def stack_inputs_de():
     return out
 
 
-def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM):
+def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM, rules=None):
     """The stack of one zone: per duration and delivery day, the optimum and the simple rule, EUR per MW per day net
     of wear. prices: {day: 96 prices}; inputs: {day: (fcr blocks, afrr, act)}."""
     days = [d for d in sorted(prices) if d >= first and d in inputs]
     W = prm['wear']
+    rh, ra = (rules or RES_RULES['FR'])['fcr_h'], (rules or RES_RULES['FR'])['afrr_h']
     r1 = lambda v: round(float(v), 1)          # noqa: E731
     out = {'days': [], 'energy': any(inputs[d][2] for d in days)}
     keep = {f'{h}h': {'opt': {k: [] for k in ('da', 'fcr', 'up', 'down', 'en')}, 'simple': {k: [] for k in ('da', 'fcr', 'afrr', 'en')}, 'cyc': []} for h in DURATIONS}
@@ -765,8 +790,8 @@ def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM):
         fb, af, act = inputs[d]
         res = {}
         for h in DURATIONS:
-            o = stack_day(prices[d], fb, af, h, W, prm, act=act)
-            s = stack_day(prices[d], fb, af, h, W, prm, fix=SIMPLE, act=act)
+            o = stack_day(prices[d], fb, af, h, W, prm, res_h=rh, res_a=ra, act=act)
+            s = stack_day(prices[d], fb, af, h, W, prm, res_h=rh, res_a=ra, fix=SIMPLE, act=act)
             if o is None or s is None:
                 res = None
                 break
@@ -784,7 +809,7 @@ def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM):
                 k['simple'][key].append(r1(v))
             k['cyc'].append(round(o['mwh'] / h, 2))
             for a in STACK_SENS:
-                x = stack_day(prices[d], fb, af, h, W, prm, res_a=a, act=act)
+                x = stack_day(prices[d], fb, af, h, W, prm, res_h=rh, res_a=a, act=act)
                 sens[f'{h}h'][str(int(a))].append(None if x is None else x['da'] + x['fcr'] + x['up'] + x['down'] + x['en'] - x['wear'])
             detail.setdefault(d, {})[f'{h}h'] = {'f': [round(float(v), 3) for v in o['f']], 'u': [round(float(v), 3) for v in o['u']],
                                                 'w': [round(float(v), 3) for v in o['w']],
@@ -813,18 +838,20 @@ def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM):
                               'simple': round(tot('simple', ix) / 1000, 2)} for m, ix in sorted(by.items())]
         out[hk] = {'opt': k['opt'], 'simple': k['simple']}
     out['detail'] = {d: detail[d] for d in ds[-STACK_DETAIL_DAYS:]}
+    out['rules'] = {'fcr_h': round(rh, 4), 'afrr_h': ra}
+    out['grid'] = {'withdrawal': prm['grid_withdrawal'], 'injection': prm['grid_injection']}
     return out
 
 
 def build_stack(prices, prm=PARAMS):
     zones = {}
-    fr = stack_zone(prices, stack_inputs_fr(), prm)
+    fr = stack_zone(prices, stack_inputs_fr(), zone_prm('FR', prm), rules=RES_RULES['FR'])
     if fr:
         zones['FR'] = fr
     inp = stack_inputs_de()
     if inp:
         pde = {d: day_prices(os.path.join(DAILY, d + '.json'), 'DE_LU') for d in inp}
-        de = stack_zone({d: p for d, p in pde.items() if p is not None}, inp, prm)
+        de = stack_zone({d: p for d, p in pde.items() if p is not None}, inp, zone_prm('DE_LU', prm), rules=RES_RULES['DE_LU'])
         if de:
             try:
                 de['bids'] = json.load(open(sorted(glob.glob(os.path.join(ROOT, 'data', 'history', 'de_afrr_energy', '*.json')))[-1])).get('bids')
@@ -833,7 +860,7 @@ def build_stack(prices, prm=PARAMS):
             zones['DE_LU'] = de
     doc = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
            'battery': '1 MW of power; 1 h, 2 h and 4 h of energy',
-           'params': prm, 'rules': {'fcr_h': FCR_H, 'afrr_h': AFRR_H, 'simple': SIMPLE},
+           'params': prm, 'rules': {'fcr_h': FCR_H, 'afrr_h': AFRR_H, 'simple': SIMPLE, 'by_zone': RES_RULES},
            'note': 'FR: France, aFRR capacity per hour (RTE daily auction), no activation energy (no free volumes). DE_LU: Germany, '
                    'aFRR capacity per 4-hour block (average accepted bid), aFRR energy from the PICASSO marginal prices of the German '
                    'area per bid level (`bids`: day-ahead price of the quarter-hour +/- m EUR/MWh, or never called). '
@@ -841,6 +868,7 @@ def build_stack(prices, prm=PARAMS):
                    'aFRR capacity up / down, en = aFRR activation energy, counted only when `energy` is true); summary = kEUR per '
                    'MW per year over `window` (the last 365 days at most: mean per day x 365); months = kEUR per MW per month; '
                    'summary.afrr_h = the total again with 2 h and 4 h of energy kept per MW of aFRR instead of rules.afrr_h; '
+                   'rules / grid per zone = the energy kept per MW of reserve (hours of full activation, each direction) and the grid fees (EUR/MWh) used; '
                    'detail = the optimum of the last days: MW in FCR per 4-hour block (f), in aFRR up / down per product period '
                    '(u, w), MW drawn (c) and sent (d) on day-ahead per quarter-hour. simple = the MW shared by the fixed rule '
                    'of `rules.simple` all day, under the same rules.',
