@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""Grid under stress, day by day (Paris delivery days) → data/history/grid_stress.json.
+
+One line per day, used by Markets › Day-ahead › Balancing (js/grid-stress.js) and by the « grid under stress »
+alert (js/alerts.js, scripts/alerts.py):
+  freq    grid frequency, Energy-Charts / Fraunhofer ISE (CC BY 4.0), one value per second measured at Freiburg
+          (the continental European grid is synchronous, so it is France's frequency too): daily minimum and its time,
+          seconds below 49.95 Hz in all, and the longest stretch below 49.95 Hz (from, to)
+  be      Belgian marginal price of upward balancing energy per minute (Elia open data ods165, no key): it carries the
+          common European aFRR price (PICASSO) and its €15,000/MWh cap: minutes at the cap, daily maximum and its time
+  de, nl  prices of activated balancing energy (ENTSO-E A84, aFRR and mFRR, upward), per quarter-hour: maximum and
+          quarter-hours at the cap; needs ENTSOE_TOKEN (skipped without it)
+  fr      from files the site already keeps (no new source):
+          forecast error (data/history/forecast: TSO day-ahead forecasts and actuals, Energy-Charts / ENTSO-E,
+          hourly): largest gap demand − forecast, solar and wind shortfalls, residual shortfall = the three added;
+          French imbalance price PRE− (data/history/fr_imbalance_price, ENTSO-E A85): max and quarter-hours > 1,000;
+          oil and coal running (data/history/rte, éCO2mix): daily average MW
+  stress  the alert thresholds met that day (imbalance > 1,000 €/MWh, frequency under 49.95 Hz for more than 10
+          minutes in a row, residual shortfall above 5 GW)
+
+    python scripts/fetch_grid_stress.py            # the last 4 days (60 when there is no file yet)
+    python scripts/fetch_grid_stress.py --days 30
+"""
+import json
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'data', 'history', 'grid_stress.json')
+PARIS = ZoneInfo('Europe/Paris')
+UA = {'User-Agent': 'PowerKlock data job'}
+CAP = 15000.0            # harmonised cap of the European balancing platforms, €/MWh (ACER Decision 09/2024, Annex I)
+F_LOW = 49.95            # Hz
+THR = {'imb': 1000.0, 'freqMin': 10.0, 'gapGW': 5.0}
+DE_AREAS = ['10YDE-RWENET---I', '10YDE-EON------1', '10YDE-ENBW-----N', '10YDE-VE-------2']   # the four German control areas
+NL_AREA = '10YNL----------L'
+DIAG = []
+
+
+def bounds(d):
+    a = datetime(d.year, d.month, d.day, tzinfo=PARIS)
+    b = datetime.combine(d + timedelta(days=1), datetime.min.time(), tzinfo=PARIS)
+    return a, b
+
+
+def hms(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).astimezone(PARIS).strftime('%H:%M:%S')
+
+
+def get(url, **kw):
+    for k in range(3):
+        try:
+            r = requests.get(url, headers=UA, timeout=90, **kw)
+            if r.status_code == 200:
+                return r
+            DIAG.append(f'{url.split("?")[0]} HTTP {r.status_code}')
+        except requests.RequestException as e:
+            DIAG.append(f'{url.split("?")[0]} {type(e).__name__}')
+    return None
+
+
+def frequency(d):
+    a, b = bounds(d)
+    r = get('https://api.energy-charts.info/frequency', params={'region': 'DE-Freiburg', 'start': a.isoformat(), 'end': b.isoformat()})
+    if not r:
+        return None
+    try:
+        j = r.json()
+    except ValueError:
+        return None
+    pts = [(t, v) for t, v in zip(j.get('unix_seconds') or [], j.get('data') or []) if v is not None and a.timestamp() <= t < b.timestamp()]
+    if len(pts) < 3600:          # less than an hour of data: not a day
+        return None
+    t_min, v_min = min(pts, key=lambda p: p[1])
+    below = sum(1 for _, v in pts if v < F_LOW)
+    best, run, start, best_from, best_to, prev = 0, 0, None, None, None, None
+    for t, v in pts:
+        if v < F_LOW and prev is not None and t - prev <= 2 and run:
+            run += t - prev
+        elif v < F_LOW:
+            run, start = 1, t
+        else:
+            run = 0
+        if v < F_LOW and run > best:
+            best, best_from, best_to = run, start, t
+        prev = t
+    return {'min': round(v_min, 3), 'minAt': hms(t_min), 'belowMin': round(below / 60, 1), 'n': len(pts),
+            'longestMin': round(best / 60, 1), 'longestFrom': hms(best_from) if best_from else None, 'longestTo': hms(best_to) if best_to else None}
+
+
+def elia(d):
+    a, b = bounds(d)
+    au, bu = a.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), b.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    rows = None
+    for ds in ('ods165', 'ods161'):   # validated history, then near real time
+        r = get(f'https://opendata.elia.be/api/explore/v2.1/catalog/datasets/{ds}/exports/json',
+                params={'select': 'datetime,marginalincrementalprice', 'where': f'datetime>="{au}" and datetime<"{bu}"', 'order_by': 'datetime'})
+        try:
+            rows = [x for x in (r.json() if r else []) if x.get('marginalincrementalprice') is not None]
+        except ValueError:
+            rows = []
+        if len(rows) >= 60:
+            break
+    if not rows or len(rows) < 60:
+        return None
+    top = max(rows, key=lambda x: x['marginalincrementalprice'])
+    at_cap = [x for x in rows if x['marginalincrementalprice'] >= CAP - 0.01]
+    out = {'max': round(top['marginalincrementalprice'], 2), 'maxAt': datetime.fromisoformat(top['datetime']).astimezone(PARIS).strftime('%H:%M'),
+           'capMin': len(at_cap), 'n': len(rows)}
+    if at_cap:
+        out['capFrom'] = datetime.fromisoformat(at_cap[0]['datetime']).astimezone(PARIS).strftime('%H:%M')
+        out['capTo'] = datetime.fromisoformat(at_cap[-1]['datetime']).astimezone(PARIS).strftime('%H:%M')
+    return out
+
+
+def entsoe_up(areas, d):
+    """upward activation prices (aFRR + mFRR) of the areas, per quarter-hour → max and quarter-hours at the cap"""
+    if not os.environ.get('ENTSOE_TOKEN'):
+        return None
+    try:
+        from fetch_fr_imbalance_cost import fetch, series, text_in
+    except Exception as e:   # noqa: BLE001
+        DIAG.append(f'ENTSO-E helpers: {e}')
+        return None
+    a, b = bounds(d)
+    p0, p1 = a.astimezone(timezone.utc).strftime('%Y%m%d%H%M'), b.astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+    vals = {}
+    for area in areas:
+        for bt in ('A96', 'A97'):
+            try:
+                xml = fetch({'documentType': 'A84', 'processType': 'A16', 'businessType': bt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1})
+                ser = series(xml, 'activation_Price.amount', lambda ts: ('up',) if text_in(ts, 'flowDirection.direction') == 'A01' else None)
+            except Exception as e:   # noqa: BLE001
+                DIAG.append(f'A84 {area} {bt}: {str(e)[:80]}')
+                continue
+            for pts in ser.values():
+                for t, v in pts.items():
+                    if v is not None:
+                        vals[t] = max(v, vals.get(t, v))
+    if not vals:
+        return None
+    t, v = max(vals.items(), key=lambda p: p[1])
+    return {'max': round(v, 2), 'maxAt': t.astimezone(PARIS).strftime('%H:%M'), 'capQh': sum(1 for x in vals.values() if x >= CAP - 0.01), 'n': len(vals)}
+
+
+def _load(rel):
+    try:
+        return json.load(open(os.path.join(ROOT, 'data', 'history', rel)))
+    except (OSError, ValueError):
+        return None
+
+
+def forecast_error(d):
+    """hourly (Energy-Charts: TSO day-ahead forecasts and actuals); the same calculation as js/grid-stress.js"""
+    j = _load(f'forecast/{d:%Y-%m}.json')
+    fr = ((j or {}).get('days') or {}).get(d.isoformat(), {}).get('FR')
+    if not fr:
+        return None
+
+    def gap(k, sign):
+        s = fr.get(k) or {}
+        fc, act = s.get('fc') or [], s.get('act') or []
+        return [sign * (a - f) if a is not None and f is not None else None for a, f in zip(act, fc)]
+    load, solar, wind = gap('load', 1), gap('solar', -1), gap('wind', -1)
+    n = len(load)
+    if not n or all(x is None for x in load):
+        return None
+    resid = [None if load[i] is None else load[i] + (solar[i] if i < len(solar) and solar[i] is not None else 0) + (wind[i] if i < len(wind) and wind[i] is not None else 0) for i in range(n)]
+    hours = [i for i, x in enumerate(resid) if x is not None]
+    if len(hours) < 20:          # a day still being published
+        return None
+    i = max(hours, key=lambda k: resid[k])
+    il = max((k for k in hours if load[k] is not None), key=lambda k: load[k])
+    return {'residMaxMW': round(resid[i]), 'residAt': f'{i:02d}:00', 'loadAtMW': round(load[i]), 'solarAtMW': round(solar[i] or 0), 'windAtMW': round(wind[i] or 0),
+            'loadMaxMW': round(load[il]), 'loadAt': f'{il:02d}:00'}
+
+
+def fr_imbalance(d):
+    j = _load(f'fr_imbalance_price/{d:%Y-%m}.json')
+    v = (((j or {}).get('days') or {}).get(d.isoformat()) or {}).get('short') or []
+    v = [x for x in v if x is not None]
+    if len(v) < 90:
+        return None
+    return {'shortMax': round(max(v), 2), 'over1000': sum(1 for x in v if x > THR['imb'])}
+
+
+def fossil(d):
+    j = _load(f'rte/{d:%Y-%m}.json')
+    day = ((j or {}).get('days') or {}).get(d.isoformat())
+    if not day:
+        return None
+    out = {}
+    for k in ('oil', 'coal'):
+        v = [x for x in (day.get(k) or []) if x is not None]
+        if len(v) >= 80:
+            out[k] = round(sum(v) / len(v))
+    return out or None
+
+
+def stress(rec):
+    f, fe, im = rec.get('freq') or {}, rec.get('fe') or {}, rec.get('imb') or {}
+    s = []
+    if im.get('shortMax') is not None and im['shortMax'] > THR['imb']:
+        s.append('imb')
+    if f.get('longestMin') is not None and f['longestMin'] > THR['freqMin']:
+        s.append('freq')
+    if fe.get('residMaxMW') is not None and fe['residMaxMW'] > THR['gapGW'] * 1000:
+        s.append('gap')
+    return s
+
+
+def main():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    old = _load('grid_stress.json') or {'days': {}}
+    days = old.get('days') or {}
+    n = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else (4 if days else 60)
+    today = datetime.now(PARIS).date()
+    for k in range(n, 0, -1):
+        d = today - timedelta(days=k)
+        rec = dict(days.get(d.isoformat()) or {})
+        for key, fn in (('freq', frequency), ('be', elia), ('fe', forecast_error), ('imb', fr_imbalance), ('fossil', fossil)):
+            v = fn(d)
+            if v is not None:
+                rec[key] = v
+        for key, areas in (('de', DE_AREAS), ('nl', [NL_AREA])):
+            v = entsoe_up(areas, d)
+            if v is not None:
+                rec[key] = v
+        rec['stress'] = stress(rec)
+        days[d.isoformat()] = rec
+        print(d, json.dumps(rec)[:300])
+    if not any(v.get('freq') or v.get('be') for v in days.values()):
+        sys.exit('no frequency and no Elia price read: ' + '; '.join(DIAG[-5:]))
+    json.dump({'updated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+               'source': 'Energy-Charts / Fraunhofer ISE (frequency, CC BY 4.0; TSO forecasts), Elia open data (ods165), ENTSO-E (A84, A85), RTE éCO2mix',
+               'thresholds': THR, 'cap': CAP, 'diag': DIAG[-10:], 'days': dict(sorted(days.items())[-400:])},
+              open(OUT, 'w'), separators=(',', ':'))
+
+
+if __name__ == '__main__':
+    main()

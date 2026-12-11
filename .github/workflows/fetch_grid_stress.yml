@@ -1,0 +1,57 @@
+name: Grid under stress (frequency, reserves at the cap, forecast error)
+
+# Day by day: grid frequency (Energy-Charts / Fraunhofer ISE, CC BY 4.0), Belgian marginal balancing price per minute
+# (Elia open data), German and Dutch activation prices (ENTSO-E A84), and from files the site already keeps the
+# forecast error, the French imbalance price and oil and coal running → data/history/grid_stress.json
+# (scripts/fetch_grid_stress.py), for Markets › Day-ahead › Balancing and the « grid under stress » alert.
+
+on:
+  # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it at 05:00 Paris)
+  push:
+    branches: [main]
+    paths: ['scripts/fetch_grid_stress.py', '.github/workflows/fetch_grid_stress.yml']
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days back to (re)read (empty = 4, or 60 without a file)'
+        required: false
+        default: ''
+
+concurrency:
+  group: fetch-grid-stress
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests==2.33.1
+      - name: Grid stress
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          if [ -n "$DAYS" ]; then python scripts/fetch_grid_stress.py --days "$DAYS"; else python scripts/fetch_grid_stress.py; fi
+      - name: Commit and push
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add data/history/grid_stress.json 2>/dev/null || exit 0
+          git diff --staged --quiet && exit 0
+          git commit -q -m "data: grid stress $(date -u '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
+      - name: E-mail on failure
+        if: failure()
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          WORKFLOW: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/notify_failure.py || true

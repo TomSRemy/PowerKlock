@@ -33,6 +33,8 @@
      "utc": ["30 7 * * *", "13 10 * * *", "47 13 * * *", "19 18 * * *", "41 22 * * *"]},
     {"workflow": "fetch_weather.yml", "why": "the Open-Meteo answers the weather charts use, copied every 3 hours into data/weather/ so readers' browsers no longer hit its rate limit (about 100 views got HTTP 429, the owner, 5 Dec. 2026)",
      "utc": ["27 */3 * * *"]},
+    {"workflow": "fetch_grid_stress.yml", "why": "grid under stress: frequency, reserves at the cap, forecast error, for the Balancing page and the alert; at 05:00 Paris, before the alert e-mails (the owner, 11 Dec. 2026)",
+     "paris": ["0 5 * * *"]},
     {"workflow": "fetch_fr_activation.yml", "why": "French balancing activation prices, every morning",
      "utc": ["15 7 * * *"]},
     {"workflow": "fetch_fr_imbalance.yml", "pass_cron": true, "why": "imbalance cost: last 4 days every day, last two months on Monday",

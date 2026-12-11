@@ -12,7 +12,7 @@
   const LS = 'pk-alerts-v1';
   // grouped in the panel's list: spot prices, RTE peak days, annual forwards, PPA and correlations
   const GROUPS = [['Spot prices', ['neg_price', 'base_above', 'base_below']], ['RTE peak days (France)', ['pp']],
-    ['Annual forwards (Cal)', ['cal_move', 'cal_above', 'cal_below']], ['PPA and correlations', ['ppa_move', 'corr_break']]];
+    ['Annual forwards (Cal)', ['cal_move', 'cal_above', 'cal_below']], ['PPA and correlations', ['ppa_move', 'corr_break']], ['Grid (France)', ['grid_stress']]];
   const KINDS = {
     neg_price: { label: 'Negative prices', help: 'Negative day-ahead prices in one of the zones, counted by the quarter-hour: 0.25 h means a single negative quarter-hour.' },
     base_above: { label: 'Baseload above', help: 'The day’s average (baseload) above a price.' },
@@ -22,13 +22,14 @@
     cal_above: { label: 'Cal: above a price', help: 'An annual contract settles above a price.' },
     cal_below: { label: 'Cal: below a price', help: 'An annual contract settles below a price.' },
     ppa_move: { label: 'PPA benchmark: weekly move', help: 'The PPA benchmark (solar or wind, recalculated every day by the pricer) moved by more than a threshold over 7 days, up or down.' },
+    grid_stress: { label: 'Grid under stress', help: 'France, the day before: imbalance price above €1,000/MWh, frequency under 49.95 Hz for more than 10 minutes in a row, or more than 5 GW short of the day-ahead forecasts (Markets › Day-ahead › Balancing).' },
     corr_break: { label: 'Correlation break', help: 'A watched pair (Cal FR / TTF, Cal FR / Cal DE, TTF / EUA…, Tools › Comparator) moves together much more or much less over the last 60 days than over a year.' },
   };
   const L = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
   const CAL_C = [['FR', '🇫🇷', 'France', 'France'], ['DE', '🇩🇪', 'Germany', 'Allemagne'], ['NL', '🇳🇱', 'Netherlands', 'Pays-Bas'], ['UK', '🇬🇧', 'United Kingdom', 'Royaume-Uni']];
   const calName = c => { const x = CAL_C.find(y => y[0] === c) || [c, '', c, c]; return x[1] + ' ' + L(x[3], x[2]); };
   const isCal = k => k === 'cal_move' || k === 'cal_above' || k === 'cal_below';
-  const noZones = k => k.startsWith('pp') || isCal(k) || k === 'ppa_move' || k === 'corr_break';
+  const noZones = k => k.startsWith('pp') || isCal(k) || k === 'ppa_move' || k === 'corr_break' || k === 'grid_stress';
   const calUnit = c => c === 'UK' ? '£/MWh' : '€/MWh';
 
   const esc = PK.esc;   // js/pk-core.js
@@ -109,7 +110,7 @@
     for (const d of days) {
       const zones = await getDay(d);
       rules.filter(r => r.active !== false).forEach(r => {
-        if (isCal(r.kind) || r.kind === 'ppa_move' || r.kind === 'corr_break') return;
+        if (isCal(r.kind) || r.kind === 'ppa_move' || r.kind === 'corr_break' || r.kind === 'grid_stress') return;
         if (r.kind === 'pp') {
           const e = pp[d]; if (e && (e.pp || e.pp1 || e.pp2)) out.push({ d, z: 'FR', kind: r.kind, text: fmtDay(d) + ' is a PP day (RTE peak-period signal)' });
           return;
@@ -151,6 +152,16 @@
       const w = await fetch(base() + 'corr_watch.json').then(x => x.json()), wd = (w.updated || '').slice(0, 10);
       if (wd >= addDays(today(), -3)) cb.forEach(r => (w.pairs || []).forEach(p => { if (Math.abs(p.delta) >= (r.threshold != null ? r.threshold : 0.3)) out.push({ d: wd, z: 'FR', kind: 'corr_break', text: `${p.a} / ${p.b}: ${p.c365.toFixed(2)} over a year → ${p.c60.toFixed(2)} over 60 days` }); }));
     } catch (_) { /* no watch file yet */ }
+    // grid under stress: the days of the last three with a threshold met (data/history/grid_stress.json, written at 05:00 Paris)
+    if (rules.some(r => r.active !== false && r.kind === 'grid_stress')) try {
+      const g = (await fetch(base() + 'history/grid_stress.json').then(x => x.json())).days || {};
+      Object.keys(g).filter(d => d >= addDays(today(), -2)).forEach(d => { const s = g[d].stress || []; if (!s.length) return;
+        const im = g[d].imb, f = g[d].freq, fe = g[d].fe, w = [];
+        if (s.includes('imb') && im) w.push(L(`écarts à ${Math.round(im.shortMax).toLocaleString('en-GB')} €/MWh`, `imbalance at €${Math.round(im.shortMax).toLocaleString('en-GB')}/MWh`));
+        if (s.includes('freq') && f) w.push(L(`fréquence sous 49,95 Hz pendant ${Math.round(f.longestMin)} min`, `frequency under 49.95 Hz for ${Math.round(f.longestMin)} min`));
+        if (s.includes('gap') && fe) w.push(L(`${(fe.residMaxMW / 1000).toFixed(1).replace('.', ',')} GW manquants sur les prévisions`, `${(fe.residMaxMW / 1000).toFixed(1)} GW short of the forecasts`));
+        out.push({ d, z: 'FR', kind: 'grid_stress', text: L('Réseau sous tension le ', 'Grid under stress on ') + fmtDay(d) + ' : ' + w.join(', ') }); });
+    } catch (_) { /* no file yet */ }
     // one line per day, zone and kind
     const seen = new Set();
     hits = out.filter(h => { const k = h.d + h.z + h.kind; if (seen.has(k)) return false; seen.add(k); return true; });
@@ -181,7 +192,7 @@
   function ruleText(r) {
     const k = KINDS[r.kind] || { label: r.kind }, p = r.params || {};
     const cc = CAL_C.find(x => x[0] === (p.country || (r.zones || [])[0])) || CAL_C[0];
-    const zs = r.kind === 'pp' || r.kind === 'ppa_move' ? 'France' : isCal(r.kind) ? `${calName(cc[0])} · Cal+${p.cal || 1}` : r.kind === 'corr_break' ? 'Watched pairs' : (r.zones || []).map(z => flagOf(z) + ' ' + zoneName(z)).join(', ');
+    const zs = r.kind === 'pp' || r.kind === 'ppa_move' || r.kind === 'grid_stress' ? 'France' : isCal(r.kind) ? `${calName(cc[0])} · Cal+${p.cal || 1}` : r.kind === 'corr_break' ? 'Watched pairs' : (r.zones || []).map(z => flagOf(z) + ' ' + zoneName(z)).join(', ');
     const cond = r.kind === 'neg_price' ? ` · ≥ ${r.min_hours || 0.25} h` : r.kind.startsWith('base_') ? ` · ${r.threshold} €/MWh`
       : r.kind === 'cal_move' ? ` · ±${r.threshold} ${p.unit === 'pct' ? '%' : calUnit(cc[0])} ${p.period === '1w' ? L('sur une semaine', 'over a week') : L('en une séance', 'in one session')}`
       : r.kind === 'cal_above' || r.kind === 'cal_below' ? ` · ${r.threshold} ${calUnit(cc[0])}` : r.kind === 'ppa_move' ? ` · ±${r.threshold} €/MWh` : r.kind === 'corr_break' ? ` · gap ≥ ${r.threshold}` : '';

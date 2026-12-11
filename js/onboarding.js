@@ -21,14 +21,15 @@
     cal_above: [T('Cal : au-dessus d’un prix', 'Cal: above a price'), T('Un contrat annuel clôture au-dessus d’un prix.', 'An annual contract settles above a price.')],
     cal_below: [T('Cal : en dessous d’un prix', 'Cal: below a price'), T('Un contrat annuel clôture en dessous d’un prix.', 'An annual contract settles below a price.')],
     ppa_move: [T('Référence PPA : mouvement sur 7 jours', 'PPA benchmark: 7-day move'), T('La référence PPA solaire ou éolien bouge fortement en une semaine.', 'The solar or wind PPA benchmark moves sharply in a week.')],
+    grid_stress: [T('Réseau sous tension (France)', 'Grid under stress (France)'), T('Prix des écarts au-dessus de 1 000 €/MWh, fréquence sous 49,95 Hz plus de 10 minutes ou manque de plus de 5 GW sur les prévisions de la veille.', 'Imbalance price above €1,000/MWh, frequency under 49.95 Hz for more than 10 minutes or more than 5 GW short of the day-ahead forecasts.')],
     corr_break: [T('Rupture de corrélation', 'Correlation break'), T('Deux marchés suivis (Cal FR / TTF, Cal FR / Cal DE…) ne bougent plus ensemble comme d’habitude.', 'Two watched markets (Cal FR / TTF, Cal FR / Cal DE…) stop moving together as usual.')],
   };
   const GROUPS = [[T('Prix spot', 'Spot prices'), ['neg_price', 'base_above', 'base_below']], [T('Jours de pointe RTE', 'RTE peak days'), ['pp']],
-    [T('Forwards annuels (Cal)', 'Annual forwards (Cal)'), ['cal_move', 'cal_above', 'cal_below']], [T('PPA et corrélations', 'PPA and correlations'), ['ppa_move', 'corr_break']]];
+    [T('Forwards annuels (Cal)', 'Annual forwards (Cal)'), ['cal_move', 'cal_above', 'cal_below']], [T('PPA et corrélations', 'PPA and correlations'), ['ppa_move', 'corr_break']], [T('Réseau', 'Grid'), ['grid_stress']]];
   const CAL_C = [['FR', '🇫🇷', T('France', 'France')], ['DE', '🇩🇪', T('Allemagne', 'Germany')], ['NL', '🇳🇱', T('Pays-Bas', 'Netherlands')], ['UK', '🇬🇧', T('Royaume-Uni', 'United Kingdom')]];
   const DEF = { neg_price: { zones: ['FR'], min_hours: 0.25 }, base_above: { zones: ['FR'], threshold: 150 }, base_below: { zones: ['FR'], threshold: 20 }, pp: {},
     cal_move: { threshold: 3, params: { country: 'FR', cal: 1, period: '1d', unit: 'eur' } }, cal_above: { threshold: 130, params: { country: 'FR', cal: 1 } },
-    cal_below: { threshold: 80, params: { country: 'FR', cal: 1 } }, ppa_move: { threshold: 3 }, corr_break: { threshold: 0.3 } };
+    cal_below: { threshold: 80, params: { country: 'FR', cal: 1 } }, ppa_move: { threshold: 3 }, corr_break: { threshold: 0.3 }, grid_stress: {} };
   const PROPOSED = ['neg_price', 'pp'];
   const zones = () => { const Z = (typeof ZONES !== 'undefined' && ZONES.length ? ZONES : [{ code: 'FR', name: 'France', flag: '🇫🇷' }]).slice();
     const s = Z.sort((a, b) => (a.code === 'FR' ? -1 : b.code === 'FR' ? 1 : zn(a).localeCompare(zn(b))));

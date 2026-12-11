@@ -25,6 +25,10 @@
   const dshort = iso => dt(iso).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' });
   const dlong = iso => dt(iso).toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' });
   const C_PLAN = '#7FC8F8', C_FORCED = '#ED6965';
+  // a strike, whatever the fuel (owner, 11 Dec. 2026: Fos-sur-Mer gas plants out on « Strike notice » on 7 Dec.)
+  const STRIKE = /strike|gr[eè]ve|mouvement social|social movement|industrial action/i;
+  const isStrike = e => STRIKE.test(String(e.reason || ''));
+  const strikeBadge = () => `<span class="ro-strike">${T('grève', 'strike')}</span>`;
 
   async function render() {
     const box = $('ro-kpis'); if (!box) return;
@@ -61,6 +65,23 @@
       _fuelKpi(T('Dont fortuit', 'Of which forced'), num(gwF, 1), 'GW', T('arrêts non planifiés', 'unplanned outages')) +
       _fuelKpi(T('Prochain retour', 'Next return'), nextBack ? esc(nextBack.unit) : '–', '', nextBack ? T('prévu le ', 'expected ') + dlong(nextBack.end) : '') +
       _fuelKpi(T('Arrêts fortuits publiés', 'Forced outages published'), String(week.length), '', T('sur 7 jours', 'last 7 days'));
+    // strikes, every fuel: units out now or announced, the MW out now against 7 days ago
+    const allEv = (j && j.events || []).filter(e => e.unavail != null && e.unavail > 0 && isStrike(e) && dt(e.end) > now - DAY);
+    const sNow = {}, sAgo = {};
+    allEv.forEach(e => { if (dt(e.start) <= now && dt(e.end) > now && (!sNow[e.unit] || e.unavail > sNow[e.unit].unavail)) sNow[e.unit] = e; });
+    (j && j.events || []).filter(e => e.unavail > 0 && isStrike(e) && dt(e.start) <= ago && dt(e.end) > ago).forEach(e => { sAgo[e.unit] = Math.max(sAgo[e.unit] || 0, e.unavail); });
+    const mwS = Object.values(sNow).reduce((a, e) => a + e.unavail, 0), mwA = Object.values(sAgo).reduce((a, v) => a + v, 0);
+    box.insertAdjacentHTML('beforeend', _fuelKpi(T('En grève maintenant', 'On strike now'), num(mwS, 0), 'MW',
+      `${sg(mwS - mwA, 0)} MW vs ${T('il y a 7 jours', '7 days ago')} · ${Object.keys(sNow).length} ${T('unité(s), toutes filières', 'unit(s), every fuel')}`, null, 'down'));
+    let sc = $('ro-strike'); if (!sc) { sc = document.createElement('div'); sc.id = 'ro-strike'; box.parentNode.insertBefore(sc, box.nextSibling); }
+    const FUEL = { nuclear: T('nucléaire', 'nuclear'), gas: T('gaz', 'gas'), coal: T('charbon', 'coal'), oil: T('fioul', 'oil'), hydro: T('hydraulique', 'hydro') };
+    const sRows = allEv.slice().sort((a, b) => dt(a.start) - dt(b.start));
+    sc.innerHTML = sRows.length ? `<div class="table-wrap" style="margin:0 0 14px"><div class="table-title" style="margin:0 0 6px">${T('Arrêts pour grève déclarés (REMIT), toutes filières', 'Strike outages declared (REMIT), every fuel')}</div>` +
+      `<table class="fuel-table"><thead><tr><th style="text-align:left">${T('Unité', 'Unit')}</th><th style="text-align:left">${T('Filière', 'Fuel')}</th><th>${T('Début', 'Start')}</th><th>${T('Fin prévue', 'Expected end')}</th><th>${T('MW indisp.', 'MW out')}</th><th style="text-align:left">${T('Motif', 'Reason')}</th></tr></thead><tbody>` +
+      sRows.slice(0, 30).map(e => `<tr><td class="l" style="text-align:left;font-weight:600">${esc(e.unit)}${dt(e.start) <= now ? ` <span style="color:var(--text3);font-weight:400">· ${T('en cours', 'now')}</span>` : ''}</td>` +
+        `<td class="l" style="text-align:left">${esc(FUEL[e.fuel] || e.fuel || '')}</td><td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td>` +
+        `<td class="l" style="text-align:left;color:var(--text2)">${strikeBadge()} ${esc(reasonText(e.reason))}</td></tr>`).join('') +
+      `</tbody></table><div class="fuel-note">${T('Source : ENTSO-E (messages REMIT des exploitants) · motif contenant « grève » ou « strike ».', 'Source: ENTSO-E (operators’ REMIT messages) · reason containing « strike » or « grève ».')}</div></div>` : '';
     $('ro-upd').textContent = T('ENTSO-E · ', 'ENTSO-E · ') + (j.updated ? dlong(j.updated) + ' ' + j.updated.slice(11, 16) + ' UTC' : '');
 
     // timeline: every nuclear outage that overlaps [−14 days, +120 days], one row per unit
@@ -116,7 +137,10 @@
     $('ro-table').innerHTML = `<thead><tr><th style="text-align:left">${T('Réacteur', 'Unit')}</th><th style="text-align:left">${T('Type', 'Type')}</th><th>${T('Début', 'Start')}</th><th>${T('Fin prévue', 'Expected end')}</th><th>${T('MW indisp.', 'MW out')}</th><th style="text-align:left">${T('Motif', 'Reason')}</th><th>${T('Publié', 'Published')}</th></tr></thead><tbody>` +
       rows.slice(0, 80).map(e => `<tr><td class="l" style="text-align:left;font-weight:600">${esc(e.unit)}${dt(e.start) <= now ? ` <span style="color:var(--text3);font-weight:400">· ${T('en cours', 'now')}</span>` : ''}</td>` +
         `<td class="l" style="text-align:left;color:${e.type === 'forced' ? C_FORCED : C_PLAN}">${e.type === 'forced' ? T('Fortuit', 'Forced') : T('Planifié', 'Planned')}</td>` +
-        `<td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td><td class="l ro-why" style="text-align:left;color:var(--text2)">${esc(reasonText(e.reason))}</td><td>${e.published ? dshort(e.published.slice(0, 16) + 'Z') : ''}</td></tr>`).join('') + '</tbody>';
+        `<td>${dlong(e.start)}</td><td>${dlong(e.end)}</td><td>${num(e.unavail, 0)}</td><td class="l ro-why" style="text-align:left;color:var(--text2)">${isStrike(e) ? strikeBadge() + ' ' : ''}${esc(reasonText(e.reason))}</td><td>${e.published ? dshort(e.published.slice(0, 16) + 'Z') : ''}</td></tr>`).join('') + '</tbody>';
   }
+  const css = document.createElement('style');
+  css.textContent = '.ro-strike{display:inline-block;font:700 10.5px Outfit,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:4px;border:1px solid rgba(255,253,130,.5);color:var(--accent);background:rgba(255,253,130,.08)}';
+  document.head.appendChild(css);
   window.PKRemitUnits = { render };
 })();

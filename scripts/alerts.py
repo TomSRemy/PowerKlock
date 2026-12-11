@@ -51,7 +51,7 @@ import alert_mail  # noqa: E402  the mail and notification layout
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # every alert kind this script sends; the same list as the two forms (js/alerts.js, js/onboarding.js) and the database
 # check (warehouse/migrations): tests/test_consistency.py fails when one of them differs
-KINDS = ('neg_price', 'base_above', 'base_below', 'pp', 'cal_move', 'cal_above', 'cal_below', 'ppa_move', 'corr_break')
+KINDS = ('neg_price', 'base_above', 'base_below', 'pp', 'cal_move', 'cal_above', 'cal_below', 'ppa_move', 'corr_break', 'grid_stress')
 DAILY = os.path.join(ROOT, 'data', 'history', 'daily')
 PARIS = ZoneInfo('Europe/Paris')
 SITE = 'https://powerklock.com/'
@@ -182,11 +182,29 @@ def evaluate(rules, days):
                     if abs(p['delta']) >= thr:
                         out.append((r, date.fromisoformat(wd), p['a'] + '/' + p['b'], f'Correlation {p["a"]} / {p["b"]}: {p["c365"]:+.2f} over a year, '
                                                                                 f'{p["c60"]:+.2f} over 60 days ({"tightening" if p["delta"] > 0 else "breaking"}).'))
+    # grid under stress (France): the days of the last three with a threshold met, data/history/grid_stress.json
+    # (scripts/fetch_grid_stress.py, 05:00 Paris): imbalance price, frequency, forecast error
+    if any(r['kind'] == 'grid_stress' for r in rules):
+        g = (_load('history/grid_stress.json') or {}).get('days') or {}
+        for ds, rec in sorted(g.items()):
+            d = date.fromisoformat(ds)
+            if d < min(days) - timedelta(days=2) or not rec.get('stress'):
+                continue
+            s, w = rec['stress'], []
+            if 'imb' in s and rec.get('imb'):
+                w.append(f'imbalance price PRE− at {rec["imb"]["shortMax"]:,.0f} €/MWh')
+            if 'freq' in s and rec.get('freq'):
+                w.append(f'frequency under 49.95 Hz for {rec["freq"]["longestMin"]:.0f} min in a row (lowest {rec["freq"]["min"]:.3f} Hz)')
+            if 'gap' in s and rec.get('fe'):
+                w.append(f'{rec["fe"]["residMaxMW"] / 1000:.1f} GW short of the day-ahead forecasts at {rec["fe"]["residAt"]}')
+            for r in rules:
+                if r['kind'] == 'grid_stress':
+                    out.append((r, d, 'FR', f'Grid under stress in France on {fmt_day(d)}: ' + '; '.join(w) + '.'))
     for d in days:
         zones = day_file(d)
         for r in rules:
             kind = r['kind']
-            if kind in ('cal_move', 'cal_above', 'cal_below', 'ppa_move', 'corr_break'):
+            if kind in ('cal_move', 'cal_above', 'cal_below', 'ppa_move', 'corr_break', 'grid_stress'):
                 continue
             if kind == 'pp':
                 e = pp.get(d.isoformat())
