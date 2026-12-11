@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-10T23:06:25+00:00",
+ "updated": "2026-12-11T06:01:11+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -104,6 +104,19 @@
  ],
  "official": [
   {
+   "title": "Arrêté du 8 décembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055233466",
+   "source": "Journal officiel",
+   "date": "2026-12-11T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "build",
+    "power"
+   ]
+  },
+  {
    "title": "Modèle de Contrat d’Accès et d’Exploitation (CAE) au Réseau public de Distribution d’Enedis pour une Installation de Production de puissance ≤ 36 kVA raccordée en basse tension en France métropolitaine continentale",
    "link": "https://www.cre.fr/documents/deliberations/modele-de-contrat-dacces-et-dexploitation-cae-au-reseau-public-de-distribution-denedis-pour-une-installation-de-production-de-puissance-36-kva-raccordee-en-basse-tension-en-france-metropolitaine-continentale.html",
    "source": "CRE — Délibérations",
@@ -164,22 +177,23 @@
     "build",
     "power"
    ]
-  },
-  {
-   "title": "Appel d’offres portant sur la réalisation et l’exploitation d’installations de production d’électricité à partir de l’énergie solaire et situées dans les zones non interconnectées",
-   "link": "https://www.cre.fr/documents/appels-doffres/appel-d-offres-portant-sur-la-realisation-et-l-exploitation-d-installations-de-production-d-electricite-a-partir-de-l-energie-solaire-et-situees-da.html#maj-2026-12-09",
-   "source": "CRE — Appels d'offres",
-   "date": "2026-12-09T16:33:38+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "power",
-    "renewables"
-   ]
   }
  ],
  "pubs": [
+  {
+   "title": "Renewables 2026: Key findings webinar",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9uZTFEaThsWmRLWS0tWlY3cUpQaVU1Q1FSekRsRVZvb3hZbmdCaEtrekJIZnp2NU9pdE9FVlViLURvQzIwem5yRjVpdWlvdmFuLWstWTZXTlNscWRCSk11UEF5eHgtN1B1UENGcE9ZclQ?oc=5",
+   "source": "IEA - International Energy Agency",
+   "date": "2026-12-10T14:15:00+00:00",
+   "tags": [
+    "power",
+    "markets",
+    "watch",
+    "renewables",
+    "report",
+    "major"
+   ]
+  },
   {
    "title": "EEX Customer Information - EEX to activate additional EU ETS2 Future maturities",
    "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15786&cHash=ae0f480a6cfa462203a5477f415e16f0",
@@ -247,16 +261,16 @@
    "theme": "other"
   },
   {
-   "title": "Projet d’arrêté portant création du programme « Adapt’Santé » du dispositif des certificats d’économies d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3517.html",
-   "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-24",
-   "opened": "2026-12-03",
-   "theme": "cee"
+   "title": "Projet Feuillane-Jonquières : l’enquête publique se poursuit jusqu’au 23 décembre",
+   "link": "https://www.rte-france.com/actualites/2026-12-08-feuillane-jonquieres-enquete-publique-poursuit",
+   "source": "RTE",
+   "deadline": "2026-12-23",
+   "opened": "2026-12-08",
+   "theme": "other"
   },
   {
-   "title": "Projet d’arrêté prolongeant des bonifications dans le cadre du dispositif des certificats d’économie d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-prolongeant-des-bonifications-dans-a3516.html",
+   "title": "Projet d’arrêté portant création du programme « Adapt’Santé » du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3517.html",
    "source": "Ministère · Énergies et climat",
    "deadline": "2026-12-24",
    "opened": "2026-12-03",
@@ -323,20 +337,6 @@
    ]
   },
   {
-   "title": "La CRE relève le prix repère du gaz au 1er janvier",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ3RzMDFfQjV5NlJhUktLOUFleTlpMnJ0QjRJdVlMTjRSMHkxMkx4RUYtMmpDcDg5UFMxTWJPT1hDUktzTUlmNEIyWko5WS1YbUtfQUxrNWI0TkZWdUZuVWlDOFhZa255ekFHVzJvc3VzeHB3Skp1NVpkRmhMQ19zVlRzNldoQl8wbWYya3I2bmZ1Vy1MbjlEUlYtOHY5VlpOQlJoSWlGZEcyU05CVDIxRjAwVFJyZ0x3NWJrSm5Cazk5Zw?oc=5",
-   "source": "Connaissance des Énergies",
-   "date": "2026-12-10T09:30:48+00:00",
-   "n": 1,
-   "tags": [
-    "markets",
-    "fr",
-    "watch",
-    "gas",
-    "regulation"
-   ]
-  },
-  {
    "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
    "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
    "source": "La Tribune",
@@ -377,19 +377,29 @@
    ]
   },
   {
-   "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-   "source": "Reuters",
-   "date": "2026-12-10T05:45:43+00:00",
-   "n": 3,
+   "title": "Facture de gaz : une nouvelle hausse de 3,9 % attend les ménages français dès le 1er janvier",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNU21Na1VmTjBxSHgzNzF3U05haXkyT2F1WU1TQUpNYlItTWFTOWpCNlQ5TGxtNWZDbnZBOGlPbm5aM3ZPVVdQUEo1RThMMVlWTU8xRnNrbDBHZ3VRbVJNZ094OGpBaWYzWXFZY2l4TnQyWlFJeEVrSXh0Q01UcUtONnVLOWZnZmg1dEdraGFfRnFNbVNkNmpROGhTR3dUVTBnVFV6OVUxOFp4dWQ3VHU0LWd5RFNTQnhOeTF0cEJrYU81OUtQVlpMYkkwNFJWU2szM0pVc1lDc0RyeHpZS1REcWtoTEU?oc=5",
+   "source": "Charente Libre",
+   "date": "2026-12-10T11:21:50+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "regulation",
+    "watch",
+    "gas"
+   ]
+  },
+  {
+   "title": "Can Macron's Nuclear Push Keep France Ahead of China",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZkZfNkRqTUxUZ19ldzFidHFOUF9CamVJOENuaTFnYnJMTnlvMl8taGR6bloxSU5QSU5Cd2ZUT0k2d042d0xQaHNBbEFxQnM3OUVKYTE3TGFvS2djZmdWMnJoYVFaMWE3c2thRHkzM3hEc2M5Ni05ekI5OEJCM2Mxa0ZJZF9jRmRRTnVfc25kRE5VTDNZVjFRYVhNM3pvVTl3dWpadGFfNkx2UzV1cnh30gG0AUFVX3lxTE9ySnAwa0dCMkRoVElhdUNsUFdndXR5Q1JuODBDYXNnLUJGQ09adHgzamp0Y3dXekdzYTRPVG5JYXo4NGd2Znd0Skdhb3hxNTVZQ2FqcEc1MnVYQzBvcjFITTRodEg4WmtRMDRKZDBycTRVWkNkZDNoZXM3dkg0ZkJneGlpUXV5UlJCZzFjQjNFYXk1cmY1b2l1YnlIU2ZZeGY4dTV4TGpxaUdBdS1rS0ZsNXNZbw?oc=5",
+   "source": "Crude Oil Prices Today | OilPrice.com",
+   "date": "2026-12-10T22:00:00+00:00",
+   "n": 1,
    "tags": [
     "markets",
-    "power",
     "gas",
     "watch",
-    "renewables",
-    "fr",
-    "support"
+    "power"
    ]
   }
  ],
@@ -436,8 +446,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE révise les coûts des certificats d'économies d'énergie. Le prix repère du gaz augmente de 3,9 % en janvier 2027.",
-     "what_en": "The CRE revises the costs of energy savings certificates. The gas reference price increases by 3.9% in January 2027.",
+     "what": "La CRE révise les coûts des certificats d'économies d'énergie et de production de biogaz. Le prix repère du gaz augmente de 3,9 % en janvier 2027.",
+     "what_en": "The CRE revises the costs of energy savings certificates and biogas production. The gas reference price increases by 3.9% in January 2027.",
      "for_you": null,
      "for_you_en": null
     },
@@ -457,8 +467,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "EDF approuve le financement du chantier industriel du siècle. Le conseil d’administration de l’énergéticien vote l'investissement.",
-     "what_en": "EDF approves the financing of the industrial project of the century. The board of directors votes for the investment.",
+     "what": "EDF approuve le financement du chantier industriel du siècle pour la première salve de réacteurs nucléaires de nouvelle génération.",
+     "what_en": "EDF approves the financing of the industrial project of the century for the first wave of new generation nuclear reactors.",
      "for_you": null,
      "for_you_en": null
     },
@@ -478,37 +488,10 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa est organisé à Montpellier. Il balançait entre deux ambiances : l’inquiétude et la créativité.",
-     "what_en": "The Energaïa trade show is held in Montpellier. It balanced between two atmospheres: concern and creativity.",
+     "what": "Le salon Energaïa est organisé à Montpellier.",
+     "what_en": "The Energaïa trade show is held in Montpellier.",
      "for_you": null,
      "for_you_en": null
-    },
-    {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "fr",
-      "support"
-     ],
-     "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Modernisation de centrales hydroélectriques",
-     "what_en": "Hydropower plant upgrade",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
     },
     {
      "id": "vvfzlzwawpknzk3nwftuqoc5",
@@ -547,30 +530,62 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L’Agence danoise de l’énergie annule l’appel d’offres Nordsøen Syd. Le gouvernement a assoupli les conditions et relevé le plafond des subventions.",
-     "what_en": "The Danish Energy Agency cancels the Nordsøen Syd tender. The government has relaxed the conditions and raised the subsidy ceiling.",
+     "what": "L'Agence danoise de l'énergie annule l'appel d'offres Nordsøen Syd pour le parc éolien offshore de 1 GW.",
+     "what_en": "The Danish Energy Agency cancels the Nordsøen Syd tender for the 1 GW offshore wind farm.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "wnewsolarpv28gwbatteries",
-     "title": "New York plans to add 3.2GW of new solar PV, 2.8GW of batteries in latest plan",
-     "link": "https://www.pv-tech.org/new-york-plans-3-2gw-new-solar-pv-2-8gw-batteries/",
+     "id": "vz3joaulvtmnuadrnrkvroc5",
+     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
      "tags": [
+      "markets",
       "power",
-      "regulation",
-      "renewables"
+      "gas",
+      "watch",
+      "renewables",
+      "follow",
+      "support"
      ],
      "sources": [
-      "PV Tech"
+      "Reuters",
+      "TradingView",
+      "Boursorama"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "New York plans to add 3.2GW of new solar PV, 2.8GW of batteries. The New York Power Authority publishes a draft of its 2027-28 Renewables Strategic Plan.",
-     "what_en": "New York plans to add 3.2GW of new solar PV, 2.8GW of batteries. The New York Power Authority publishes a draft of its 2027-28 Renewables Strategic Plan.",
+     "what": "L'upgrade de centrales hydroélectriques est lié à des contrats d'achat d'électricité.",
+     "what_en": "Hydropower plant upgrades are related to power purchase agreements.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "xpaczvrluzkn3q4oudivqoc5",
+     "title": "Qair taps CATL for 800 MWh of battery storage in Poland",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbURQaE42WFBNRmZTNlQ3Yl9sT0wyQlUwYVo3dHBLanI5Nk5hbkRTbThhSko1Mk54REplbC03UkJEX282Y0VndEUwRUVPdUtGYzJyaEN2OG9ISi01YjQ3RUpPdVlOTm1UVW9sTE1TOHl3cWhFckUxQXE1aG1oUjEwSlVULS03QXd5a0tZcXpaczVrLUZKN3Q4OUdIVQ?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "power",
+      "markets",
+      "fr"
+     ],
+     "sources": [
+      "Renewables Now",
+      "Tecsol Quotidien",
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des batteries stockent de l'énergie pour une utilisation future.",
+     "what_en": "Batteries store energy for future use.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
     },
     {
      "id": "vfsbtdtvgvja29uedlvawoc5",
@@ -589,10 +604,11 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Un contrat d'achat d'électricité solaire est signé pour une quantité définie.",
+     "what_en": "A solar power purchase agreement is signed for a defined quantity.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
@@ -618,8 +634,8 @@
     "markets",
     "post"
    ],
-   "headline": "EDF approuve le financement de réacteurs nucléaires",
-   "headline_en": "EDF approves financing for new nuclear reactors",
+   "headline": "EDF approuve le financement du nucléaire",
+   "headline_en": "EDF approves nuclear financing",
    "stories": [
     {
      "id": "antierindustrieldusiecle",
@@ -637,8 +653,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le conseil d’administration d'EDF a voté l'investissement pour les réacteurs nucléaires de nouvelle génération (EPR2).",
-     "what_en": "EDF's board of directors voted to invest in new generation nuclear reactors (EPR2).",
+     "what": "Le conseil d'administration d'EDF a voté l'investissement pour les réacteurs nucléaires de nouvelle génération (EPR2).",
+     "what_en": "EDF's board of directors has voted to invest in new generation nuclear reactors (EPR2).",
      "for_you": "Investissement conditionné à l'adoption du Projet de loi de finances",
      "for_you_en": "Investment conditional on the adoption of the Finance Bill"
     },
@@ -658,8 +674,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa a lieu à Montpellier avec une ambiance inquiète et créative.",
-     "what_en": "The Energaïa trade show is taking place in Montpellier with a worried and creative atmosphere.",
+     "what": "Le salon Energaïa a lieu à Montpellier.",
+     "what_en": "The Energaïa trade show is taking place in Montpellier.",
      "for_you": null,
      "for_you_en": null
     },
@@ -710,35 +726,9 @@
     "agenda",
     "post"
    ],
-   "headline": "Huit États membres de l'UE demandent une cible d'énergie propre pour 2040",
-   "headline_en": "Eight EU states call for clean energy target by 2040",
+   "headline": "Huit États de l'UE veulent un objectif d'énergie propre incluant nucléaire et renouvelables",
+   "headline_en": "Eight EU states call for clean energy target including nuclear and renewables",
    "stories": [
-    {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "fr",
-      "support"
-     ],
-     "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Sumitomo et TEPCO vont améliorer 16 centrales hydroélectriques dans le cadre d'un PPA avec Google",
-     "what_en": "Sumitomo and TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "for_you": null,
-     "for_you_en": null
-    },
     {
      "id": "vvfzlzwawpknzk3nwftuqoc5",
      "title": "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
@@ -762,9 +752,9 @@
      "for_you_en": null
     },
     {
-     "id": "ss3h0c2vin1znced3cji5oc5",
-     "title": "QUADRA energy et e.optimum signent un PPA éolien de 50 GWh pour 2027",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObDV1bU85LWttdTdPMVlFOGpGREEyYjlVUWRhZUJVWnI5b2h4TFlTQ2NkZmQ5T3hOLVZJcnc5ekhGS3B4bnpiUE1SVXhoMW9sVm9KYWlmM2MtcFRuRFZoaEFXb2FQdnhTNDZoZ3lsWEIyaGowYTJxQWJuYjNZR1BCY1ZJcGNSS3h0c2VIN1ZNcEd3cjI5?oc=5",
+     "id": "hwy3hfb0rscg56dfy0c1eoc5",
+     "title": "Masdar inks PPA for 400 MW floating PV project in Malaysia",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeWdwZmE0cXN5LTVfZV9rWkN1VnJSVVJtVXpuemtWeFJEYWhYSVFuTG9OMlFtS0QxWkViTkFVTGF0RnlFdXVka1FpeHBxY2QybG5qWWZmRzA2UTFUTnBKcmhjQzVHTDRZUVozMkJpbUpJSGhBeHRkb0NTbmY1cmN0QkdqSVBia1o2dWh4TDVoZWhwY3hFb0RScG56dFY0c1E?oc=5",
      "tags": [
       "markets",
       "fr",
@@ -772,16 +762,15 @@
       "renewables"
      ],
      "sources": [
-      "energynews.pro"
+      "pv magazine Global"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Cela montre une tendance vers les contrats de gré à gré pour l'approvisionnement en électricité renouvelable.",
-     "what_en": "This shows a trend towards bilateral contracts for renewable electricity supply.",
+     "what": "Masdar signe un PPA pour un projet de 400 MW de PV flottant en Malaisie",
+     "what_en": "Masdar inks PPA for 400 MW floating PV project in Malaysia",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
      "id": "vier2027prixrepereceecpb",
@@ -805,6 +794,33 @@
      "what_en": null,
      "for_you": null,
      "for_you_en": null
+    },
+    {
+     "id": "vz3joaulvtmnuadrnrkvroc5",
+     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "renewables",
+      "follow",
+      "support"
+     ],
+     "sources": [
+      "Reuters",
+      "TradingView",
+      "Boursorama"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'upgrade de centrales hydroélectriques est lié à des contrats d'achat d'électricité.",
+     "what_en": "Hydropower plant upgrades are related to power purchase agreements.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
     },
     {
      "id": "dentielleaveconduleurint",
@@ -845,8 +861,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa 2026 a lieu à Montpellier",
-     "what_en": "Energaïa 2026 trade show takes place in Montpellier",
+     "what": "Le salon Energaïa a lieu à Montpellier",
+     "what_en": "Energaïa trade show takes place in Montpellier",
      "for_you": null,
      "for_you_en": null
     },
@@ -866,8 +882,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "92MW Scottish Borders project targets construction start in late 2027",
-     "what_en": null,
+     "what": "EDF termine les investigations sur le site de l'énergie éolienne de Dunside",
+     "what_en": "EDF completes site investigations for Dunside wind farm",
      "for_you": null,
      "for_you_en": null
     },
@@ -887,8 +903,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Huit États membres de l'UE demandent une cible d'énergie propre pour 2040",
-     "what_en": "Eight EU states call for clean energy target by 2040",
+     "what": "Huit États de l'UE veulent un objectif d'énergie propre pour 2040",
+     "what_en": "Eight EU states call for clean energy target for 2040",
      "for_you": null,
      "for_you_en": null
     }
@@ -917,7 +933,7 @@
     "post"
    ],
    "headline": "EDF approuve le financement de réacteurs nucléaires",
-   "headline_en": "EDF approves nuclear reactor financing",
+   "headline_en": "EDF approves financing for nuclear reactors",
    "stories": [
     {
      "id": "vz3joaulvtmnuadrnrkvroc5",
@@ -929,7 +945,7 @@
       "gas",
       "watch",
       "renewables",
-      "fr",
+      "follow",
       "support"
      ],
      "sources": [
@@ -1049,10 +1065,11 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Un contrat d'achat d'électricité solaire est signé pour une quantité définie.",
+     "what_en": "A solar power purchase agreement is signed for a defined quantity.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     },
     {
      "id": "issesdenergaia2026441263",
@@ -1070,7 +1087,7 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa se déroule à Montpellier",
+     "what": "Le salon Energaïa a lieu à Montpellier",
      "what_en": "Energaïa trade show takes place in Montpellier",
      "for_you": null,
      "for_you_en": null
@@ -1093,7 +1110,7 @@
      "report_link": null,
      "report_name": null,
      "what": "Un fonds d'investissement français acquiert un développeur américain de stockage d'énergie par batterie",
-     "what_en": "A French private equity firm is acquiring a US battery storage developer",
+     "what_en": "A French private equity firm is acquiring a US battery energy storage developer",
      "for_you": null,
      "for_you_en": null,
      "ctx": true
@@ -1123,7 +1140,7 @@
     "post"
    ],
    "headline": "EDF approuve le financement de réacteurs nucléaires",
-   "headline_en": "EDF approves financing for new nuclear reactors",
+   "headline_en": "EDF approves financing of nuclear reactors",
    "stories": [
     {
      "id": "vz3joaulvtmnuadrnrkvroc5",
@@ -1135,7 +1152,7 @@
       "gas",
       "watch",
       "renewables",
-      "fr",
+      "follow",
       "support"
      ],
      "sources": [
@@ -1146,7 +1163,7 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Sumitomo et TEPCO vont moderniser 16 centrales hydroélectriques",
+     "what": "Sumitomo et TEPCO vont améliorer 16 centrales hydroélectriques",
      "what_en": "Sumitomo and TEPCO to upgrade 16 hydropower plants",
      "for_you": null,
      "for_you_en": null
@@ -1190,8 +1207,8 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix du gaz TTF varie en fonction des alertes géopolitiques.",
-     "what_en": "The TTF gas price fluctuates based on geopolitical alerts.",
+     "what": "Le recul du TTF impacte les coûts de production d'électricité",
+     "what_en": "The TTF decline affects electricity production costs",
      "for_you": null,
      "for_you_en": null,
      "ctx": true
@@ -1278,32 +1295,29 @@
      "report_link": null,
      "report_name": null,
      "what": "Le salon Energaïa se déroule à Montpellier",
-     "what_en": "The Energaïa trade show takes place in Montpellier",
+     "what_en": "Energaïa trade show takes place in Montpellier",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "bmfrpqm9ytuj4ltqzafbpoc5",
-     "title": "ZESCO and Orascom Sign Power Purchase Agreement for 250 MW Solar",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMEtna0NuejhreDAtb05pVDgyNTZ5cktfWDJuRlRvSnV5SW1xemtkTjFCTzZWZWtBQVRoLUNyQ2s3VngzdXJ3cjc1QkpHX01JOGpSYjVJdldHRFVvQW9hZENYZWZPeHoyLXIwZzlZN1BfcXZ2X2lLb1BSSkdIcVhrOVhpSnlBMFRpQm9YTUJ4LTQzaFBp?oc=5",
+     "id": "ectricite68202163234html",
+     "title": "En Italie, le secteur de l’acier à l’arrêt à cause du prix de l’électricité",
+     "link": "https://www.lemonde.fr/economie/article/2026/12/10/en-italie-le-secteur-de-l-acier-a-l-arret-a-cause-du-prix-de-l-electricite_6820216_3234.html",
      "tags": [
+      "fr",
       "markets",
-      "watch",
-      "renewables",
-      "fr"
+      "power"
      ],
      "sources": [
-      "energynews.pro",
-      "Zambia Monitor"
+      "Le Monde · Énergies"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un accord de purchase d'électricité solaire est signé pour 250 MW.",
-     "what_en": "A power purchase agreement for 250 MW of solar energy is signed.",
+     "what": "La sidérurgie italienne suspend sa production",
+     "what_en": "Italian steel industry suspends production",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1329,8 +1343,8 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE augmente le prix repère du gaz de 3,9 % en janvier 2027",
-   "headline_en": "The CRE increases the gas reference price by 3.9% in January 2027",
+   "headline": "Prix repère du gaz augmente de 3,9 % en janvier 2027",
+   "headline_en": "Gas reference price increases by 3.9% in January 2027",
    "stories": [
     {
      "id": "vier2027prixrepereceecpb",
@@ -1356,33 +1370,6 @@
      "for_you_en": null
     },
     {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "fr",
-      "support"
-     ],
-     "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Modernisation de centrales hydroélectriques",
-     "what_en": "Hydropower plant upgrade",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
      "id": "ectricite68202163234html",
      "title": "En Italie, le secteur de l’acier à l’arrêt à cause du prix de l’électricité",
      "link": "https://www.lemonde.fr/economie/article/2026/12/10/en-italie-le-secteur-de-l-acier-a-l-arret-a-cause-du-prix-de-l-electricite_6820216_3234.html",
@@ -1398,7 +1385,7 @@
      "report_link": null,
      "report_name": null,
      "what": "La sidérurgie italienne suspend sa production jusqu’au 15 janvier en raison de l’envolée des prix de l’énergie.",
-     "what_en": "The Italian steel industry suspends production until January 15 due to the surge in energy prices.",
+     "what_en": "The Italian steel industry suspends production until January 15 due to soaring energy prices.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1418,10 +1405,35 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le conseil d’administration d’EDF approuve le financement de la première salve de réacteurs nucléaires de nouvelle génération (EPR2).",
-     "what_en": "EDF's board of directors approves the financing of the first wave of new-generation nuclear reactors (EPR2).",
+     "what": "EDF approuve le financement du « chantier industriel du siècle » pour les réacteurs nucléaires de nouvelle génération (EPR2).",
+     "what_en": "EDF approves the financing of the 'industrial project of the century' for the new generation nuclear reactors (EPR2).",
      "for_you": null,
      "for_you_en": null
+    },
+    {
+     "id": "xpaczvrluzkn3q4oudivqoc5",
+     "title": "Qair taps CATL for 800 MWh of battery storage in Poland",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbURQaE42WFBNRmZTNlQ3Yl9sT0wyQlUwYVo3dHBLanI5Nk5hbkRTbThhSko1Mk54REplbC03UkJEX282Y0VndEUwRUVPdUtGYzJyaEN2OG9ISi01YjQ3RUpPdVlOTm1UVW9sTE1TOHl3cWhFckUxQXE1aG1oUjEwSlVULS03QXd5a0tZcXpaczVrLUZKN3Q4OUdIVQ?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "power",
+      "markets",
+      "fr"
+     ],
+     "sources": [
+      "Renewables Now",
+      "Tecsol Quotidien",
+      "energynews.pro"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des batteries stockent de l'énergie pour une utilisation future.",
+     "what_en": "Batteries store energy for future use.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
     },
     {
      "id": "besoinselectriques440964",
@@ -1443,10 +1455,10 @@
      ],
      "report_link": null,
      "report_name": null,
-     "what": "La commune de Passy en Haute-Savoie bascule dans une opération d’autoconsommation collective d’électricité.",
-     "what_en": "The commune of Passy in Haute-Savoie switches to a collective electricity self-consumption operation.",
-     "for_you": null,
-     "for_you_en": null
+     "what": "La commune de Passy en Haute-Savoie couvre l’essentiel de ses besoins électriques avec sa centrale hydro.",
+     "what_en": "The town of Passy in Haute-Savoie covers most of its electricity needs with its hydroelectric plant.",
+     "for_you": "100 000 € d’économies sur la facture en dix mois",
+     "for_you_en": "100,000 euros in savings on the bill in ten months"
     },
     {
      "id": "vvfzlzwawpknzk3nwftuqoc5",
@@ -1471,6 +1483,33 @@
      "for_you_en": null
     },
     {
+     "id": "vz3joaulvtmnuadrnrkvroc5",
+     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "renewables",
+      "follow",
+      "support"
+     ],
+     "sources": [
+      "Reuters",
+      "TradingView",
+      "Boursorama"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'upgrade de centrales hydroélectriques est lié à des contrats d'achat d'électricité.",
+     "what_en": "Hydropower plant upgrades are related to power purchase agreements.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
      "id": "dentielleaveconduleurint",
      "title": "[En direct d’Energaïa] Syrius présente une batterie résidentielle avec onduleur intégré et jusqu’à 3 kW d’entrée photovoltaïque",
      "link": "https://wattselse.com/veille/article/4883/en-direct-denergaia-syrius-presente-une-batterie-residentielle-avec-onduleur-int",
@@ -1492,29 +1531,6 @@
      "what_en": null,
      "for_you": null,
      "for_you_en": null
-    },
-    {
-     "id": "bmfrpqm9ytuj4ltqzafbpoc5",
-     "title": "ZESCO and Orascom Sign Power Purchase Agreement for 250 MW Solar",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMEtna0NuejhreDAtb05pVDgyNTZ5cktfWDJuRlRvSnV5SW1xemtkTjFCTzZWZWtBQVRoLUNyQ2s3VngzdXJ3cjc1QkpHX01JOGpSYjVJdldHRFVvQW9hZENYZWZPeHoyLXIwZzlZN1BfcXZ2X2lLb1BSSkdIcVhrOVhpSnlBMFRpQm9YTUJ4LTQzaFBp?oc=5",
-     "tags": [
-      "markets",
-      "watch",
-      "renewables",
-      "fr"
-     ],
-     "sources": [
-      "energynews.pro",
-      "Zambia Monitor"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un accord de purchase d'électricité solaire est signé pour 250 MW.",
-     "what_en": "A power purchase agreement for 250 MW of solar energy is signed.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
     }
    ],
    "ai": true
