@@ -1,12 +1,18 @@
 name: Reserves (FCR, aFRR) and debt rate
 
 # What a battery is paid for holding reserve in France and the cost of money (scripts/fetch_reserves.py)
-# → data/history/reserves_fr.json, read by Markets › Batteries (Reserves view) and Tools › BOA pricer.
+# → data/history/reserves_fr.json, read by Power › Balancing (Reserves view), Flexibility › Batteries, the battery
+#   value page and Tools › BOA pricer.
 #   · FCR: French settlement price of the common European auction (regelleistung.net daily results export)
-#   · aFRR: ENTSO-E Transparency, procured balancing capacity prices (A15, aFRR A51), when France publishes them
+#   · aFRR capacity: results of RTE's daily auction, hour by hour, up and down (RTE Services Portal, public, no key);
+#     ENTSO-E (A15 / A51) never gave a French price and is only a three-minute fallback
 #   · aFRR energy: PICASSO cross-border marginal prices of the RTE area (TransnetBW public API, no key)
+#   · capacity mechanism: RTE's auction results (Services Portal) and the capacity guarantee registry (ODRÉ)
 #   · ECB data API: euro area AAA 10-year spot rate
 # The last 21 days are fetched again each time (late corrections); the FCR auction for D is held on D-1 morning.
+# 8 to 11 Dec. 2026: ENTSO-E's time-outs ran past the 30 minutes, the job was cancelled before it wrote anything and no
+# e-mail left (a cancelled job is not a failed one). Now the script stops asking after 20 minutes and writes after each
+# source, the step is cut at 25 minutes (a failure, not a cancellation), what was written is committed either way.
 
 on:
   # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
@@ -35,10 +41,12 @@ jobs:
       - name: Install dependencies
         run: pip install requests openpyxl
       - name: Fetch
+        timeout-minutes: 25
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
-        run: python scripts/fetch_reserves.py
+        run: python -u scripts/fetch_reserves.py
       - name: Commit and push
+        if: always()
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
@@ -56,7 +64,7 @@ jobs:
           done
           exit 1
       - name: E-mail on failure
-        if: failure()
+        if: failure() || cancelled()
         env:
           GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
           GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
