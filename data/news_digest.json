@@ -1,33 +1,46 @@
 {
  "daily": {
   "date": "2026-12-11",
-  "updated": "2026-12-10T23:06:06+00:00",
+  "updated": "2026-12-11T16:15:23+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "antierindustrieldusiecle",
-    "text": "EDF approuve le financement de nouveaux réacteurs nucléaires : cela sécurise l'approvisionnement en électricité pour les années à venir",
-    "text_en": "EDF approves financing for new nuclear reactors: this secures electricity supply for the coming years",
-    "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-    "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
+    "id": "rlaphase1duprogrammeepr2",
+    "text": "EDF investit dans 6 réacteurs EPR2 : les producteurs d'électricité renouvelable doivent s'adapter",
+    "text_en": "EDF invests in 6 EPR2 reactors: renewable energy producers must adapt",
+    "title": "Le CA d’EDF autorise ce jour à l’unanimité la décision finale d’investissement pour la phase 1 du programme EPR2",
+    "link": "https://www.energiesdelamer.eu/2026/12/11/le-ca-dedf-autorise-ce-jour-a-lunanimite-la-decision-finale-dinvestissement-pour-la-phase-1-du-programme-epr2/",
     "sources": [
-     "La Tribune"
+     "Énergies de la mer",
+     "L'Usine Nouvelle",
+     "World Nuclear News"
     ]
    },
    {
-    "id": "fjyz0x3nwjrsm5cazk5zwoc5",
-    "text": "La CRE relève le prix repère du gaz : les coûts de production et les prix à la consommation seront impactés",
-    "text_en": "CRE raises gas reference price: production costs and consumer prices will be affected",
-    "title": "La CRE relève le prix repère du gaz au 1er janvier",
-    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ3RzMDFfQjV5NlJhUktLOUFleTlpMnJ0QjRJdVlMTjRSMHkxMkx4RUYtMmpDcDg5UFMxTWJPT1hDUktzTUlmNEIyWko5WS1YbUtfQUxrNWI0TkZWdUZuVWlDOFhZa255ekFHVzJvc3VzeHB3Skp1NVpkRmhMQ19zVlRzNldoQl8wbWYya3I2bmZ1Vy1MbjlEUlYtOHY5VlpOQlJoSWlGZEcyU05CVDIxRjAwVFJyZ0x3NWJrSm5Cazk5Zw?oc=5",
+    "id": "h2vxdmu21ici1gelk4wncoc5",
+    "text": "EDF approuve un plan de 100 milliards d'euros pour 6 réacteurs nucléaires : les coûts de production d'électricité seront impactés",
+    "text_en": "EDF approves a 100 billion euro plan for 6 nuclear reactors: electricity production costs will be impacted",
+    "title": "France's EDF approves €100 billion plan to build six nuclear reactors",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMzM5YnhJOTJ1SGplekxhazhna1NsX3pIZ3pJZDdPeGRZYVFmRHhCd3Ntb21QbmNzcHJqaVhCMFluVFMyLVE2b3VVcEZEVHFuams4aTI3UGE1bDFrVXBHbkNIVnprTlhtR2tFYXVyWVdVTXRpajdGRkZXdFRON2VQN2ZfSG01WE9tQ3FCdld1bF9wYXFiY2ZCU3ZyVXJuLXNfNkFTZndqM2h2VXdmU21ici1Gelk4Wnc?oc=5",
     "sources": [
-     "Connaissance des Énergies"
+     "Reuters",
+     "TradingView"
+    ]
+   },
+   {
+    "id": "fgznjjiwfzvx0x1thrqqqoc5",
+    "text": "La France lance un appel d'offres pour 640 GWh de biométhane : les fournisseurs de gaz doivent se positionner",
+    "text_en": "France launches a tender for 640 GWh of biomethane: gas suppliers must position themselves",
+    "title": "France opens 640GWh biomethane tender with 15-year contracts",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX3NZcjlvS0VPVVpFUkhrdTl6VWtidHVMZFF6b29haEljSHp3RUk4bFF4Zmp4c0FwSGgtdmEya00wa2w4b0tvWFFUQ3l5cmdNNWs2VGRXWXBRejRobGhla2xhWHI3YWFqMmI2QTlDM09ZYW1lTFFtVGVaTndFUWUySUN6Z096YlpWcEdTVUJraFgzNjJiWFZVX0x1THRQQQ?oc=5",
+    "sources": [
+     "Bioenergy Insight Magazine"
     ]
    },
    {
     "id": "xb0clmzaut6rvbzcfhpdgoc5",
-    "text": "ERG fournira de l'électricité renouvelable à TotalEnergies : cela concrétise la demande croissante d'énergies propres",
-    "text_en": "ERG will supply renewable electricity to TotalEnergies: this materializes the growing demand for clean energy",
+    "text": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies : les contrats d'approvisionnement évoluent",
+    "text_en": "ERG will supply 530 GWh of renewable electricity to TotalEnergies: supply contracts are evolving",
     "title": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies depuis la France",
     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOczFxQ2dFYS1iTlBOLU9GSFlWSkdzdjFRdmxtaVBTOTV6T3pIVm5iTm9lOGdEd25HY0tsUHJoaGxseXZPckxLems3VTlyVXRTUnd2TDJwRnA3VmJ0bHJjSFc4OWdvRm5GUG1JOFN4MFkwZG1Yd1FMQUU3UzljZ0psTFlWbUxSNzVidEZadXRiUkZydVRYMXB0clMzaUt6RVBzcFhPdg?oc=5",
     "sources": [
@@ -35,23 +48,13 @@
     ]
    },
    {
-    "id": "ttpscarbonpulsecom580385",
-    "text": "Huit États membres de l'UE demandent une cible « d'énergie propre » incluant le nucléaire : cela pourrait modifier les objectifs climatiques européens",
-    "text_en": "Eight EU member states call for a 'clean energy' target including nuclear: this could change European climate objectives",
-    "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
-    "link": "https://carbon-pulse.com/580385/",
+    "id": "olitainecontinentalehtml",
+    "text": "La CRE publie un modèle de contrat d'accès au réseau pour les installations de production : les règles de raccordement sont fixées",
+    "text_en": "CRE publishes a model contract for access to the grid for production facilities: connection rules are set",
+    "title": "Modèle de Contrat d’Accès et d’Exploitation (CAE) au Réseau public de Distribution d’Enedis pour une Installation de Production de puissance ≤ 36 kVA raccordée en basse tension en France métropolitaine continentale",
+    "link": "https://www.cre.fr/documents/deliberations/modele-de-contrat-dacces-et-dexploitation-cae-au-reseau-public-de-distribution-denedis-pour-une-installation-de-production-de-puissance-36-kva-raccordee-en-basse-tension-en-france-metropolitaine-continentale.html",
     "sources": [
-     "Carbon Pulse"
-    ]
-   },
-   {
-    "id": "ctricite2040decembre2026",
-    "text": "La CRE étudie l'effet des réseaux de chaleur et de froid sur le gaz et l'électricité : cela prépare la planification énergétique à long terme",
-    "text_en": "CRE studies the effect of heat and cold networks on gas and electricity: this prepares long-term energy planning",
-    "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
-    "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
-    "sources": [
-     "L'EnerGeek"
+     "CRE — Délibérations"
     ]
    }
   ]

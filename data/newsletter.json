@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-11T06:01:11+00:00",
+ "updated": "2026-12-11T16:15:39+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -39,8 +39,8 @@
   },
   {
    "label": [
-    "Heures ≤ 0 € aujourd'hui",
-    "Hours ≤ 0 € today"
+    "Heures ≤ 0 € demain",
+    "Hours ≤ 0 € tomorrow"
    ],
    "value": 0,
    "unit": "h",
@@ -50,8 +50,8 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-12-11",
-   "ref_d": "2026-12-10"
+   "d": "2026-12-12",
+   "ref_d": "2026-12-11"
   },
   {
    "label": [
@@ -90,19 +90,45 @@
     "Garanties d'origine 2027",
     "Guarantees of origin 2027"
    ],
-   "value": 1.85,
+   "value": 1.91,
    "unit": "€/MWh",
    "page": "markets/go",
    "src": "Commerg",
    "show": "pct",
    "hours": false,
-   "chg": -0.06,
-   "pct": -3.4,
-   "d": "2026-12-04",
-   "ref_d": "2026-11-27"
+   "chg": 0.05,
+   "pct": 3.0,
+   "d": "2026-12-11",
+   "ref_d": "2026-12-04"
   }
  ],
  "official": [
+  {
+   "title": "Appel d’offres portant sur la réalisation et l’exploitation d’Installations de production de biométhane « Installations de capacité inférieure à 19,5 GWh PCS/an »",
+   "link": "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-de-biomethane-installations-de-capacite-inferieure-a-195-gwh-pcs/an.html#maj-2026-12-11",
+   "source": "CRE — Appels d'offres",
+   "date": "2026-12-11T08:58:58+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "power",
+    "gas"
+   ]
+  },
+  {
+   "title": "Projet d’arrêté modifiant l’arrêté du 5 janvier 2024 fixant les conditions d'achat de l'électricité produite par les installations implantées sur bâtiment, hangar ou ombrière utilisant l'énergie solaire photovoltaïque,…",
+   "link": "https://www.cre.fr/documents/deliberations/projet-darrete-modifiant-larrete-du-5-janvier-2024-fixant-les-conditions-dachat-de-lelectricite-produite-par-les-installations-implantees-sur-batiment-hangar-ou-ombriere-utilisant-lenergie-solaire-photovoltaique-dune-puissance-crete-installee-inferieure-ou-egale-a-500-kilowatts-situees-dans-les-zni.html",
+   "source": "CRE — Délibérations",
+   "date": "2026-12-11T08:13:10+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "power",
+    "renewables"
+   ]
+  },
   {
    "title": "Arrêté du 8 décembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
    "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055233466",
@@ -151,35 +177,33 @@
     "official",
     "power"
    ]
-  },
-  {
-   "title": "Arrêté du 26 novembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222430",
-   "source": "Journal officiel",
-   "date": "2026-12-10T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "build",
-    "power"
-   ]
-  },
-  {
-   "title": "Arrêté du 4 décembre 2026 autorisant l'exercice de l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs pertes",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055222475",
-   "source": "Journal officiel",
-   "date": "2026-12-10T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "build",
-    "power"
-   ]
   }
  ],
  "pubs": [
+  {
+   "title": "EEX Press Release - EEX supports Taiwan’s emerging emission trading with auction platform",
+   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15790&cHash=d125b8862220e167d49b4aa37d5daecc",
+   "source": "EEX",
+   "date": "2026-12-11T12:00:00+00:00",
+   "tags": [
+    "markets",
+    "carbon"
+   ]
+  },
+  {
+   "title": "Gaz : une nouvelle hausse de 5,8 % annoncée pour décembre",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdXZyMzFVY3FPc3AybjFQMHlBNVBRNFU5MWcxV0hNZnAxVmNTdVhWa1dIa3Z3WHMtSmJDcm1ZSkJCTkdGQXV6RnZkZ0tUeVpfNk4zV0tPalNUNkU2cVdaR080ei10OU1KTlpFdzhia1RLeUctTzhHMUc4U0k1M2tPVU9rZ3VUZ1g5d1lKN0RSd2h0clE?oc=5",
+   "source": "femina.fr",
+   "date": "2026-12-10T17:25:39+00:00",
+   "tags": [
+    "fr",
+    "report",
+    "markets",
+    "regulation",
+    "watch",
+    "gas"
+   ]
+  },
   {
    "title": "Renewables 2026: Key findings webinar",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9uZTFEaThsWmRLWS0tWlY3cUpQaVU1Q1FSekRsRVZvb3hZbmdCaEtrekJIZnp2NU9pdE9FVlViLURvQzIwem5yRjVpdWlvdmFuLWstWTZXTlNscWRCSk11UEF5eHgtN1B1UENGcE9ZclQ?oc=5",
@@ -213,16 +237,6 @@
     "markets",
     "power",
     "gas",
-    "report"
-   ]
-  },
-  {
-   "title": "UN land report: Five key takeaways for climate, food, nature and people",
-   "link": "https://www.carbonbrief.org/un-land-report-five-key-takeaways-for-climate-food-nature-and-people",
-   "source": "Carbon Brief",
-   "date": "2026-12-10T06:00:00+00:00",
-   "tags": [
-    "carbon",
     "report"
    ]
   }
@@ -284,26 +298,17 @@
   "weekly": false,
   "items": [
    {
-    "text": "EDF approuve le financement de nouveaux réacteurs nucléaires : cela sécurise l'approvisionnement en électricité pour les années à venir",
-    "text_en": "EDF approves financing for new nuclear reactors: this secures electricity supply for the coming years",
-    "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-    "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
+    "text": "La France lance un appel d'offres pour 640 GWh de biométhane : les fournisseurs de gaz doivent se positionner",
+    "text_en": "France launches a tender for 640 GWh of biomethane: gas suppliers must position themselves",
+    "title": "France opens 640GWh biomethane tender with 15-year contracts",
+    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX3NZcjlvS0VPVVpFUkhrdTl6VWtidHVMZFF6b29haEljSHp3RUk4bFF4Zmp4c0FwSGgtdmEya00wa2w4b0tvWFFUQ3l5cmdNNWs2VGRXWXBRejRobGhla2xhWHI3YWFqMmI2QTlDM09ZYW1lTFFtVGVaTndFUWUySUN6Z096YlpWcEdTVUJraFgzNjJiWFZVX0x1THRQQQ?oc=5",
     "sources": [
-     "La Tribune"
+     "Bioenergy Insight Magazine"
     ]
    },
    {
-    "text": "La CRE relève le prix repère du gaz : les coûts de production et les prix à la consommation seront impactés",
-    "text_en": "CRE raises gas reference price: production costs and consumer prices will be affected",
-    "title": "La CRE relève le prix repère du gaz au 1er janvier",
-    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ3RzMDFfQjV5NlJhUktLOUFleTlpMnJ0QjRJdVlMTjRSMHkxMkx4RUYtMmpDcDg5UFMxTWJPT1hDUktzTUlmNEIyWko5WS1YbUtfQUxrNWI0TkZWdUZuVWlDOFhZa255ekFHVzJvc3VzeHB3Skp1NVpkRmhMQ19zVlRzNldoQl8wbWYya3I2bmZ1Vy1MbjlEUlYtOHY5VlpOQlJoSWlGZEcyU05CVDIxRjAwVFJyZ0x3NWJrSm5Cazk5Zw?oc=5",
-    "sources": [
-     "Connaissance des Énergies"
-    ]
-   },
-   {
-    "text": "ERG fournira de l'électricité renouvelable à TotalEnergies : cela concrétise la demande croissante d'énergies propres",
-    "text_en": "ERG will supply renewable electricity to TotalEnergies: this materializes the growing demand for clean energy",
+    "text": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies : les contrats d'approvisionnement évoluent",
+    "text_en": "ERG will supply 530 GWh of renewable electricity to TotalEnergies: supply contracts are evolving",
     "title": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies depuis la France",
     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOczFxQ2dFYS1iTlBOLU9GSFlWSkdzdjFRdmxtaVBTOTV6T3pIVm5iTm9lOGdEd25HY0tsUHJoaGxseXZPckxLems3VTlyVXRTUnd2TDJwRnA3VmJ0bHJjSFc4OWdvRm5GUG1JOFN4MFkwZG1Yd1FMQUU3UzljZ0psTFlWbUxSNzVidEZadXRiUkZydVRYMXB0clMzaUt6RVBzcFhPdg?oc=5",
     "sources": [
@@ -311,29 +316,42 @@
     ]
    },
    {
-    "text": "Huit États membres de l'UE demandent une cible « d'énergie propre » incluant le nucléaire : cela pourrait modifier les objectifs climatiques européens",
-    "text_en": "Eight EU member states call for a 'clean energy' target including nuclear: this could change European climate objectives",
-    "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
-    "link": "https://carbon-pulse.com/580385/",
+    "text": "La CRE publie un modèle de contrat d'accès au réseau pour les installations de production : les règles de raccordement sont fixées",
+    "text_en": "CRE publishes a model contract for access to the grid for production facilities: connection rules are set",
+    "title": "Modèle de Contrat d’Accès et d’Exploitation (CAE) au Réseau public de Distribution d’Enedis pour une Installation de Production de puissance ≤ 36 kVA raccordée en basse tension en France métropolitaine continentale",
+    "link": "https://www.cre.fr/documents/deliberations/modele-de-contrat-dacces-et-dexploitation-cae-au-reseau-public-de-distribution-denedis-pour-une-installation-de-production-de-puissance-36-kva-raccordee-en-basse-tension-en-france-metropolitaine-continentale.html",
     "sources": [
-     "Carbon Pulse"
+     "CRE — Délibérations"
     ]
    }
   ]
  },
  "top": [
   {
-   "title": "[En direct d’Energaïa] Syrius présente une batterie résidentielle avec onduleur intégré et jusqu’à 3 kW d’entrée photovoltaïque",
-   "link": "https://wattselse.com/veille/article/4883/en-direct-denergaia-syrius-presente-une-batterie-residentielle-avec-onduleur-int",
-   "source": "Watts Else",
-   "date": "2026-12-10T09:00:00+00:00",
-   "n": 2,
+   "title": "Demand and renewables reshape France’s nuclear pulse",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTmswS1RtdzZNNlpVcU1MRTZVTEk1WGcyT2wtZUw3MENnQ2dKWmRwZVFibGZjenl1TDJqMEZtYm11YmowMmhNczMtSlhnNUtKa1NFdnRJRVNFbTE4VGdMZVpta1RWbEE0a21DQjROVFJoNGRLNFJZZkdzc3F1YUsxMFZ6WDZIWTdtMnVnTXlHX0JmOGppcGc?oc=5",
+   "source": "montelnews",
+   "date": "2026-12-11T09:33:41+00:00",
+   "n": 1,
    "tags": [
-    "fr",
+    "markets",
     "power",
-    "regulation",
+    "gas",
+    "watch",
+    "renewables"
+   ]
+  },
+  {
+   "title": "France opens 640GWh biomethane tender with 15-year contracts",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX3NZcjlvS0VPVVpFUkhrdTl6VWtidHVMZFF6b29haEljSHp3RUk4bFF4Zmp4c0FwSGgtdmEya00wa2w4b0tvWFFUQ3l5cmdNNWs2VGRXWXBRejRobGhla2xhWHI3YWFqMmI2QTlDM09ZYW1lTFFtVGVaTndFUWUySUN6Z096YlpWcEdTVUJraFgzNjJiWFZVX0x1THRQQQ?oc=5",
+   "source": "Bioenergy Insight Magazine",
+   "date": "2026-12-11T09:47:23+00:00",
+   "n": 1,
+   "tags": [
     "renewables",
-    "watch"
+    "gas",
+    "watch",
+    "regulation"
    ]
   },
   {
@@ -350,43 +368,29 @@
    ]
   },
   {
-   "title": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies depuis la France",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOczFxQ2dFYS1iTlBOLU9GSFlWSkdzdjFRdmxtaVBTOTV6T3pIVm5iTm9lOGdEd25HY0tsUHJoaGxseXZPckxLems3VTlyVXRTUnd2TDJwRnA3VmJ0bHJjSFc4OWdvRm5GUG1JOFN4MFkwZG1Yd1FMQUU3UzljZ0psTFlWbUxSNzVidEZadXRiUkZydVRYMXB0clMzaUt6RVBzcFhPdg?oc=5",
+   "title": "La CRE relève de 3,9 % le prix repère du gaz en janvier",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdmZsODZlYWRSS09yYnlOUnVqWkM0MjNzOENmSzlHRTV2ZDhuaFBhM3RuSDhQVnhPTjhHNld3SDZFRnh3UlNBSjNJa3VmVTFZZHlyR0RhT214MXRTV1FwMkNHNVVEVWF5djZHaEFwYkhNY2VRa0F4dk1EV1VnaWtSWg?oc=5",
    "source": "energynews.pro",
-   "date": "2026-12-10T07:52:05+00:00",
-   "n": 1,
-   "tags": [
-    "markets",
-    "fr",
-    "watch",
-    "power",
-    "renewables"
-   ]
-  },
-  {
-   "title": "French PE firm to buy US battery storage developer Lightshift Energy",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeDIzc0Q3RVRhOXZwXzdaYTFwcDk1WlN5THZ2M2UxTlVIbjluNFFvSXRCN2F0Vk0wUXVzQjI2d2Q3eVNRc1lMQnVrX3d3TS1iM01TMVJjNGd3NF9TZlMxWEx0c1VpOF9HbHZteDdmU0EtSnBmaERob2J0M2h0Ny1YMTM0UHNSZFVUeTRYNGV1YzB0aEpZbHFYdVNCTHQ1WC1jai1RaTlCX3BjX0RH?oc=5",
-   "source": "Renewables Now",
-   "date": "2026-12-10T13:11:02+00:00",
-   "n": 1,
-   "tags": [
-    "renewables",
-    "watch",
-    "deal",
-    "power"
-   ]
-  },
-  {
-   "title": "Facture de gaz : une nouvelle hausse de 3,9 % attend les ménages français dès le 1er janvier",
-   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNU21Na1VmTjBxSHgzNzF3U05haXkyT2F1WU1TQUpNYlItTWFTOWpCNlQ5TGxtNWZDbnZBOGlPbm5aM3ZPVVdQUEo1RThMMVlWTU8xRnNrbDBHZ3VRbVJNZ094OGpBaWYzWXFZY2l4TnQyWlFJeEVrSXh0Q01UcUtONnVLOWZnZmg1dEdraGFfRnFNbVNkNmpROGhTR3dUVTBnVFV6OVUxOFp4dWQ3VHU0LWd5RFNTQnhOeTF0cEJrYU81OUtQVlpMYkkwNFJWU2szM0pVc1lDc0RyeHpZS1REcWtoTEU?oc=5",
-   "source": "Charente Libre",
-   "date": "2026-12-10T11:21:50+00:00",
+   "date": "2026-12-11T07:16:47+00:00",
    "n": 1,
    "tags": [
     "fr",
     "regulation",
     "watch",
     "gas"
+   ]
+  },
+  {
+   "title": "France’s renewables need new route-to-market strategies ahead of subsidy auctions’ uncertainty",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNaExCMkhDVFlfSTRpQjdGbHR5N05jelViZ3dreWZfN19jT3pRMV9pT0hmSW9Xdjg0TTdNVU5uYW5Eem92VTBoTDdaRHlzMTY4WHFmZURTbWlicjNseW0weDdRTXduRWtzZ0VmZ0x5eU5QZGlxVTEtSGU5Rjl5aVhnbllWckRPYmcwOVdxTVg5N1FFYW1CMmtKTk1ibWFFZ0NvME5yWk9DVVNaQQ?oc=5",
+   "source": "Aurora Energy Research",
+   "date": "2026-12-10T20:26:33+00:00",
+   "n": 1,
+   "tags": [
+    "power",
+    "markets",
+    "watch",
+    "renewables"
    ]
   },
   {
@@ -425,190 +429,257 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE révise les coûts des certificats d'économies d'énergie",
-   "headline_en": "The CRE revises the costs of energy savings certificates",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "vier2027prixrepereceecpb",
-     "title": "Prix du gaz : en janvier 2027, les coûts du biogaz et des économies d’énergie évoluent aussi",
-     "link": "https://lenergeek.com/2026/12/10/gaz-janvier-2027-prix-repere-cee-cpb/",
+     "id": "stissement10decembre2026",
+     "title": "Six EPR2, EDF approuve l’investissement sous condition d’un feu vert européen",
+     "link": "https://lenergeek.com/2026/12/11/edf-epr2-six-reacteurs-investissement-10-decembre-2026/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "gas",
-      "markets"
+      "build"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE révise les coûts des certificats d'économies d'énergie et de production de biogaz. Le prix repère du gaz augmente de 3,9 % en janvier 2027.",
-     "what_en": "The CRE revises the costs of energy savings certificates and biogas production. The gas reference price increases by 3.9% in January 2027.",
+     "what": "Le conseil d'administration a voté le 10 décembre sur un devis de 72,8 Md€ aux prix de 2020. Le prêt public et le contrat de prix attendent encore le feu vert européen.",
+     "what_en": "The board voted on 10 December on a 72.8 bn€ estimate at 2020 prices. The public loan and the price contract still await the EU's approval.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "antierindustrieldusiecle",
-     "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
+     "id": "utoritedesuretenucleaire",
+     "title": "Penly devient une « véritable installation nucléaire » après le feu vert de l’Autorité de sûreté nucléaire",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/65596453981538/penly-devient-une-veritable-installation-nucleaire-apres-le-feu-vert-de-l-autorite-de-surete-nucleaire",
      "tags": [
       "fr",
-      "deal",
-      "regulation",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
       "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "EDF approuve le financement du chantier industriel du siècle pour la première salve de réacteurs nucléaires de nouvelle génération.",
-     "what_en": "EDF approves the financing of the industrial project of the century for the first wave of new generation nuclear reactors.",
+     "what": "Le site, qui accueillera les deux premiers réacteurs EPR2, a obtenu un avis favorable de l'Autorité de sûreté nucléaire et de radioprotection.",
+     "what_en": "The site, which will host the first two EPR2 reactors, received a favourable opinion from the nuclear safety authority.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "issesdenergaia2026441263",
-     "title": "Stockage, diversifications… : les coulisses d’Energaïa 2026",
-     "link": "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
+     "id": "nstrationreactoratnogent",
+     "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+     "link": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
+     "tags": [
+      "power",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "World Nuclear News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Après le débat public, Newcleo installera à Nogent-sur-Seine son réacteur de démonstration LFR-AS-30, refroidi au plomb, à côté de son usine de combustible MOX, et renonce à Chinon.",
+     "what_en": "After the public debate, Newcleo will build its LFR-AS-30 lead-cooled demonstration reactor at Nogent-sur-Seine, next to its MOX fuel plant, and gives up Chinon.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enjanvier68203003244html",
+     "title": "Gaz : le prix de référence augmentera de 3,9 % en janvier",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/10/gaz-le-prix-de-reference-augmentera-de-3-9-en-janvier_6820300_3244.html",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation",
+      "markets",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Le Monde · Énergies",
+      "Libération",
+      "Europe 1"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue l'effet à 12 € TTC en moyenne sur la facture de janvier des ménages concernés.",
+     "what_en": "The CRE puts the effect at 12 € incl. tax on average on the January bill of the households concerned.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nconseilue10decembre2026",
+     "title": "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables",
+     "link": "https://lenergeek.com/2026/12/10/electricite-redevances-reseau-position-conseil-ue-10-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont adopté leur mandat de négociation le 10 décembre : ils veulent publier les tarifs d'acheminement selon un modèle commun.",
+     "what_en": "Member states adopted their negotiating mandate on 10 December: they want network tariffs published on a common model.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580385",
+     "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+     "link": "https://carbon-pulse.com/580385/",
+     "tags": [
+      "carbon",
+      "power",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France et sept autres États demandent un objectif pour 2040 qui compte à la fois le nucléaire et les renouvelables.",
+     "what_en": "France and seven other states call for a 2040 target counting both nuclear and renewables.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580226",
+     "title": "BRIEFING: France draws red lines ahead of crunch EU talks on ETS reform",
+     "link": "https://carbon-pulse.com/580226/",
+     "tags": [
+      "carbon",
+      "fr"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Au conseil des ministres de l'Environnement de vendredi, la France défendra des ajustements sur le maritime, les incinérateurs de déchets et la répartition des revenus du marché du carbone.",
+     "what_en": "At Friday's environment ministers' meeting, France will push for adjustments on shipping, waste incinerators and the sharing of carbon market revenues.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "teseuilseaupuissance2027",
+     "title": "Centres de données : les seuils d’eau et d’électricité qui compteront dès 2027",
+     "link": "https://lenergeek.com/2026/12/10/centres-donnees-accise-electricite-seuils-eau-puissance-2027/",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décret publié le 10 décembre fixe les seuils d'efficacité à respecter pour bénéficier de l'accise réduite sur l'électricité.",
+     "what_en": "The decree published on 10 December sets the efficiency thresholds required for the reduced electricity excise.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eegupdateandgridspackage",
+     "title": "Germany adopts EEG update and Grids Package",
+     "link": "https://www.renews.biz/onshore-wind/germany-adopts-eeg-update-and-grids-package/",
+     "tags": [
+      "power",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa est organisé à Montpellier.",
-     "what_en": "The Energaïa trade show is held in Montpellier.",
+     "what": "Le nouveau cadre pour les renouvelables, voté le 10 décembre, doit entrer en vigueur en janvier.",
+     "what_en": "The new renewables framework, voted on 10 December, should come into force in January.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vvfzlzwawpknzk3nwftuqoc5",
-     "title": "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVWgxX1lva1oyMFhGU0taVVo0Sl9rUjI4LUtrODZoV1VFbmNFb1I2WGtxbTZyV3FiUXgwdWJ0RVB2ZHlWQUwxdXoxS3dwWDBtUXlOeWVVZnNybW1wUkx2c1hGcGdXX3lzM0ZRcTNIby1CZ3MwSGdmMDF3SkNodmppTXNCTmlxR2pBQkpGRU9wOGJXSTNNU0VKRjdXT2xnclFoWG9jZVVfZlZWaWpKNzk3NWFtUQ?oc=5",
+     "id": "ridprojectsinthenorthsea",
+     "title": "Germany approves North Sea grid projects",
+     "link": "https://www.renews.biz/offshore-wind/germany-approves-eight-offshore-grid-projects-in-the-north-sea/",
      "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "power"
+      "power",
+      "renewables"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Carenews"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Jusqu'à 53,8 GW d'éolien en mer seront raccordés au continent d'ici 2038.",
+     "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "lappeldoffresnordsoensyd",
-     "title": "Danemark : suite à un accord entre le Gouvernement et les partis parlementaires l’Agence danoise de l’énergie annule l’appel d’offres Nordsøen Syd",
-     "link": "https://www.energiesdelamer.eu/2026/12/10/danemark-suite-a-un-accord-entre-le-gouvernement-et-les-partis-parlementaires-lagence-danoise-de-lenergie-annule-lappel-doffres-nordsoen-syd/",
+     "id": "rewindtendertoaugust2027",
+     "title": "Berlin delays offshore wind tender to August 2027",
+     "link": "https://www.renews.biz/offshore-wind/germany-postpones-offshore-wind-tender-to-august-2027/",
      "tags": [
-      "fr",
+      "power",
       "renewables",
       "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "Énergies de la mer"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'Agence danoise de l'énergie annule l'appel d'offres Nordsøen Syd pour le parc éolien offshore de 1 GW.",
-     "what_en": "The Danish Energy Agency cancels the Nordsøen Syd tender for the 1 GW offshore wind farm.",
+     "what": "Ce report suit celui de la loi sur l'éolien en mer.",
+     "what_en": "The delay follows the postponement of the Offshore Wind Energy Act.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
+     "id": "upplyissuestwodaysinarow",
+     "title": "UK faces electricity supply issues two days in a row",
+     "link": "https://www.energylivenews.com/2026/12/10/uk-faces-electricity-supply-issues-two-days-in-a-row/",
      "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "follow",
-      "support"
+      "power"
      ],
+     "section": "markets",
      "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
+      "Energy Live News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'upgrade de centrales hydroélectriques est lié à des contrats d'achat d'électricité.",
-     "what_en": "Hydropower plant upgrades are related to power purchase agreements.",
+     "what": "Le gestionnaire du système britannique demande aux producteurs de rendre davantage de capacité disponible.",
+     "what_en": "Britain's system operator is asking generators to make more capacity available.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "xpaczvrluzkn3q4oudivqoc5",
-     "title": "Qair taps CATL for 800 MWh of battery storage in Poland",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbURQaE42WFBNRmZTNlQ3Yl9sT0wyQlUwYVo3dHBLanI5Nk5hbkRTbThhSko1Mk54REplbC03UkJEX282Y0VndEUwRUVPdUtGYzJyaEN2OG9ISi01YjQ3RUpPdVlOTm1UVW9sTE1TOHl3cWhFckUxQXE1aG1oUjEwSlVULS03QXd5a0tZcXpaczVrLUZKN3Q4OUdIVQ?oc=5",
-     "tags": [
-      "renewables",
-      "watch",
-      "power",
-      "markets",
-      "fr"
-     ],
-     "sources": [
-      "Renewables Now",
-      "Tecsol Quotidien",
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Des batteries stockent de l'énergie pour une utilisation future.",
-     "what_en": "Batteries store energy for future use.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "vfsbtdtvgvja29uedlvawoc5",
-     "title": "ZESCO et Orascom signent un contrat d'achat pour 250 MW solaires",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc0pJX2JsdU9WeWlYZmpNaVVBVEI4TTJTd1lyaTBQOWdVV3JzY0I1N1dFcUdpQ0tjQUp4VWFkNU1oZWRhWEhUdEtBQjlUam02cVRWSmd0WjJqLVp6cWtNbm1HQk5haE5rZVhVb1pQNTJ5ZFpFQlVDYmxlVmpMZjZGLVFsbTdTVGVJa29ueDlvaw?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "renewables"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un contrat d'achat d'électricité solaire est signé pour une quantité définie.",
-     "what_en": "A solar power purchase agreement is signed for a defined quantity.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -634,71 +705,255 @@
     "markets",
     "post"
    ],
-   "headline": "EDF approuve le financement du nucléaire",
-   "headline_en": "EDF approves nuclear financing",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "antierindustrieldusiecle",
-     "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
+     "id": "stissement10decembre2026",
+     "title": "Six EPR2, EDF approuve l’investissement sous condition d’un feu vert européen",
+     "link": "https://lenergeek.com/2026/12/11/edf-epr2-six-reacteurs-investissement-10-decembre-2026/",
      "tags": [
       "fr",
-      "deal",
-      "regulation",
+      "power",
+      "build"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le conseil d'administration a voté le 10 décembre sur un devis de 72,8 Md€ aux prix de 2020. Le prêt public et le contrat de prix attendent encore le feu vert européen.",
+     "what_en": "The board voted on 10 December on a 72.8 bn€ estimate at 2020 prices. The public loan and the price contract still await the EU's approval.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "utoritedesuretenucleaire",
+     "title": "Penly devient une « véritable installation nucléaire » après le feu vert de l’Autorité de sûreté nucléaire",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/65596453981538/penly-devient-une-veritable-installation-nucleaire-apres-le-feu-vert-de-l-autorite-de-surete-nucleaire",
+     "tags": [
+      "fr",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
       "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le conseil d'administration d'EDF a voté l'investissement pour les réacteurs nucléaires de nouvelle génération (EPR2).",
-     "what_en": "EDF's board of directors has voted to invest in new generation nuclear reactors (EPR2).",
-     "for_you": "Investissement conditionné à l'adoption du Projet de loi de finances",
-     "for_you_en": "Investment conditional on the adoption of the Finance Bill"
-    },
-    {
-     "id": "issesdenergaia2026441263",
-     "title": "Stockage, diversifications… : les coulisses d’Energaïa 2026",
-     "link": "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le salon Energaïa a lieu à Montpellier.",
-     "what_en": "The Energaïa trade show is taking place in Montpellier.",
+     "what": "Le site, qui accueillera les deux premiers réacteurs EPR2, a obtenu un avis favorable de l'Autorité de sûreté nucléaire et de radioprotection.",
+     "what_en": "The site, which will host the first two EPR2 reactors, received a favourable opinion from the nuclear safety authority.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vier2027prixrepereceecpb",
-     "title": "Prix du gaz : en janvier 2027, les coûts du biogaz et des économies d’énergie évoluent aussi",
-     "link": "https://lenergeek.com/2026/12/10/gaz-janvier-2027-prix-repere-cee-cpb/",
+     "id": "nstrationreactoratnogent",
+     "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+     "link": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
      "tags": [
-      "fr",
       "power",
-      "regulation",
-      "gas",
-      "markets"
+      "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "World Nuclear News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix repère du gaz cesse d'être un simple reflet des cotations de marché : une partie de son évolution dépend de paramètres administratifs, le niveau d'obligation CPB fixé par décret et le coût des CEE, si bien que la facture des…",
-     "what_en": null,
+     "what": "Après le débat public, Newcleo installera à Nogent-sur-Seine son réacteur de démonstration LFR-AS-30, refroidi au plomb, à côté de son usine de combustible MOX, et renonce à Chinon.",
+     "what_en": "After the public debate, Newcleo will build its LFR-AS-30 lead-cooled demonstration reactor at Nogent-sur-Seine, next to its MOX fuel plant, and gives up Chinon.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enjanvier68203003244html",
+     "title": "Gaz : le prix de référence augmentera de 3,9 % en janvier",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/10/gaz-le-prix-de-reference-augmentera-de-3-9-en-janvier_6820300_3244.html",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation",
+      "markets",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Le Monde · Énergies",
+      "Libération",
+      "Europe 1"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue l'effet à 12 € TTC en moyenne sur la facture de janvier des ménages concernés.",
+     "what_en": "The CRE puts the effect at 12 € incl. tax on average on the January bill of the households concerned.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nconseilue10decembre2026",
+     "title": "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables",
+     "link": "https://lenergeek.com/2026/12/10/electricite-redevances-reseau-position-conseil-ue-10-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont adopté leur mandat de négociation le 10 décembre : ils veulent publier les tarifs d'acheminement selon un modèle commun.",
+     "what_en": "Member states adopted their negotiating mandate on 10 December: they want network tariffs published on a common model.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580385",
+     "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+     "link": "https://carbon-pulse.com/580385/",
+     "tags": [
+      "carbon",
+      "power",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France et sept autres États demandent un objectif pour 2040 qui compte à la fois le nucléaire et les renouvelables.",
+     "what_en": "France and seven other states call for a 2040 target counting both nuclear and renewables.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580226",
+     "title": "BRIEFING: France draws red lines ahead of crunch EU talks on ETS reform",
+     "link": "https://carbon-pulse.com/580226/",
+     "tags": [
+      "carbon",
+      "fr"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Au conseil des ministres de l'Environnement de vendredi, la France défendra des ajustements sur le maritime, les incinérateurs de déchets et la répartition des revenus du marché du carbone.",
+     "what_en": "At Friday's environment ministers' meeting, France will push for adjustments on shipping, waste incinerators and the sharing of carbon market revenues.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "teseuilseaupuissance2027",
+     "title": "Centres de données : les seuils d’eau et d’électricité qui compteront dès 2027",
+     "link": "https://lenergeek.com/2026/12/10/centres-donnees-accise-electricite-seuils-eau-puissance-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décret publié le 10 décembre fixe les seuils d'efficacité à respecter pour bénéficier de l'accise réduite sur l'électricité.",
+     "what_en": "The decree published on 10 December sets the efficiency thresholds required for the reduced electricity excise.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eegupdateandgridspackage",
+     "title": "Germany adopts EEG update and Grids Package",
+     "link": "https://www.renews.biz/onshore-wind/germany-adopts-eeg-update-and-grids-package/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le nouveau cadre pour les renouvelables, voté le 10 décembre, doit entrer en vigueur en janvier.",
+     "what_en": "The new renewables framework, voted on 10 December, should come into force in January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ridprojectsinthenorthsea",
+     "title": "Germany approves North Sea grid projects",
+     "link": "https://www.renews.biz/offshore-wind/germany-approves-eight-offshore-grid-projects-in-the-north-sea/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Jusqu'à 53,8 GW d'éolien en mer seront raccordés au continent d'ici 2038.",
+     "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rewindtendertoaugust2027",
+     "title": "Berlin delays offshore wind tender to August 2027",
+     "link": "https://www.renews.biz/offshore-wind/germany-postpones-offshore-wind-tender-to-august-2027/",
+     "tags": [
+      "power",
+      "renewables",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce report suit celui de la loi sur l'éolien en mer.",
+     "what_en": "The delay follows the postponement of the Offshore Wind Energy Act.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "upplyissuestwodaysinarow",
+     "title": "UK faces electricity supply issues two days in a row",
+     "link": "https://www.energylivenews.com/2026/12/10/uk-faces-electricity-supply-issues-two-days-in-a-row/",
+     "tags": [
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Live News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gestionnaire du système britannique demande aux producteurs de rendre davantage de capacité disponible.",
+     "what_en": "Britain's system operator is asking generators to make more capacity available.",
      "for_you": null,
      "for_you_en": null
     }
@@ -726,164 +981,112 @@
     "agenda",
     "post"
    ],
-   "headline": "Huit États de l'UE veulent un objectif d'énergie propre incluant nucléaire et renouvelables",
-   "headline_en": "Eight EU states call for clean energy target including nuclear and renewables",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "vvfzlzwawpknzk3nwftuqoc5",
-     "title": "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVWgxX1lva1oyMFhGU0taVVo0Sl9rUjI4LUtrODZoV1VFbmNFb1I2WGtxbTZyV3FiUXgwdWJ0RVB2ZHlWQUwxdXoxS3dwWDBtUXlOeWVVZnNybW1wUkx2c1hGcGdXX3lzM0ZRcTNIby1CZ3MwSGdmMDF3SkNodmppTXNCTmlxR2pBQkpGRU9wOGJXSTNNU0VKRjdXT2xnclFoWG9jZVVfZlZWaWpKNzk3NWFtUQ?oc=5",
+     "id": "stissement10decembre2026",
+     "title": "Six EPR2, EDF approuve l’investissement sous condition d’un feu vert européen",
+     "link": "https://lenergeek.com/2026/12/11/edf-epr2-six-reacteurs-investissement-10-decembre-2026/",
      "tags": [
-      "markets",
       "fr",
-      "watch",
-      "support",
+      "power",
+      "build"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le conseil d'administration a voté le 10 décembre sur un devis de 72,8 Md€ aux prix de 2020. Le prêt public et le contrat de prix attendent encore le feu vert européen.",
+     "what_en": "The board voted on 10 December on a 72.8 bn€ estimate at 2020 prices. The public loan and the price contract still await the EU's approval.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "utoritedesuretenucleaire",
+     "title": "Penly devient une « véritable installation nucléaire » après le feu vert de l’Autorité de sûreté nucléaire",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/65596453981538/penly-devient-une-veritable-installation-nucleaire-apres-le-feu-vert-de-l-autorite-de-surete-nucleaire",
+     "tags": [
+      "fr",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Carenews"
+      "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Le site, qui accueillera les deux premiers réacteurs EPR2, a obtenu un avis favorable de l'Autorité de sûreté nucléaire et de radioprotection.",
+     "what_en": "The site, which will host the first two EPR2 reactors, received a favourable opinion from the nuclear safety authority.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "hwy3hfb0rscg56dfy0c1eoc5",
-     "title": "Masdar inks PPA for 400 MW floating PV project in Malaysia",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeWdwZmE0cXN5LTVfZV9rWkN1VnJSVVJtVXpuemtWeFJEYWhYSVFuTG9OMlFtS0QxWkViTkFVTGF0RnlFdXVka1FpeHBxY2QybG5qWWZmRzA2UTFUTnBKcmhjQzVHTDRZUVozMkJpbUpJSGhBeHRkb0NTbmY1cmN0QkdqSVBia1o2dWh4TDVoZWhwY3hFb0RScG56dFY0c1E?oc=5",
+     "id": "nstrationreactoratnogent",
+     "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+     "link": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
      "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "pv magazine Global"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Masdar signe un PPA pour un projet de 400 MW de PV flottant en Malaisie",
-     "what_en": "Masdar inks PPA for 400 MW floating PV project in Malaysia",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "vier2027prixrepereceecpb",
-     "title": "Prix du gaz : en janvier 2027, les coûts du biogaz et des économies d’énergie évoluent aussi",
-     "link": "https://lenergeek.com/2026/12/10/gaz-janvier-2027-prix-repere-cee-cpb/",
-     "tags": [
-      "fr",
       "power",
-      "regulation",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "World Nuclear News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Après le débat public, Newcleo installera à Nogent-sur-Seine son réacteur de démonstration LFR-AS-30, refroidi au plomb, à côté de son usine de combustible MOX, et renonce à Chinon.",
+     "what_en": "After the public debate, Newcleo will build its LFR-AS-30 lead-cooled demonstration reactor at Nogent-sur-Seine, next to its MOX fuel plant, and gives up Chinon.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enjanvier68203003244html",
+     "title": "Gaz : le prix de référence augmentera de 3,9 % en janvier",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/10/gaz-le-prix-de-reference-augmentera-de-3-9-en-janvier_6820300_3244.html",
+     "tags": [
+      "fr",
       "gas",
-      "markets"
-     ],
-     "sources": [
-      "L'EnerGeek",
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le prix repère du gaz cesse d'être un simple reflet des cotations de marché : une partie de son évolution dépend de paramètres administratifs, le niveau d'obligation CPB fixé par décret et le coût des CEE, si bien que la facture des…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "follow",
-      "support"
-     ],
-     "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'upgrade de centrales hydroélectriques est lié à des contrats d'achat d'électricité.",
-     "what_en": "Hydropower plant upgrades are related to power purchase agreements.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "dentielleaveconduleurint",
-     "title": "[En direct d’Energaïa] Syrius présente une batterie résidentielle avec onduleur intégré et jusqu’à 3 kW d’entrée photovoltaïque",
-     "link": "https://wattselse.com/veille/article/4883/en-direct-denergaia-syrius-presente-une-batterie-residentielle-avec-onduleur-int",
-     "tags": [
-      "fr",
-      "power",
       "regulation",
-      "renewables",
+      "markets",
       "watch"
      ],
+     "section": "supply",
      "sources": [
-      "Watts Else",
-      "pv magazine France"
+      "Le Monde · Énergies",
+      "Libération",
+      "Europe 1"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le segment résidentiel français du stockage voit arriver un acteur positionné sur l’intégration onduleur-batterie, ce qui déplace la concurrence vers la compatibilité avec des installations PV existantes plutôt que vers la seule capacité…",
-     "what_en": null,
+     "what": "La CRE évalue l'effet à 12 € TTC en moyenne sur la facture de janvier des ménages concernés.",
+     "what_en": "The CRE puts the effect at 12 € incl. tax on average on the January bill of the households concerned.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "issesdenergaia2026441263",
-     "title": "Stockage, diversifications… : les coulisses d’Energaïa 2026",
-     "link": "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
+     "id": "nconseilue10decembre2026",
+     "title": "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables",
+     "link": "https://lenergeek.com/2026/12/10/electricite-redevances-reseau-position-conseil-ue-10-decembre-2026/",
      "tags": [
       "fr",
-      "power",
-      "regulation",
-      "renewables"
+      "power"
      ],
+     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa a lieu à Montpellier",
-     "what_en": "Energaïa trade show takes place in Montpellier",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ndfarmsiteinvestigations",
-     "title": "EDF completes Dunside wind farm site investigations",
-     "link": "https://www.renews.biz/onshore-wind/edf-completes-dunside-wind-farm-site-investigations/",
-     "tags": [
-      "power",
-      "renewables",
-      "build",
-      "fr"
-     ],
-     "sources": [
-      "reNEWS"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "EDF termine les investigations sur le site de l'énergie éolienne de Dunside",
-     "what_en": "EDF completes site investigations for Dunside wind farm",
+     "what": "Les États membres ont adopté leur mandat de négociation le 10 décembre : ils veulent publier les tarifs d'acheminement selon un modèle commun.",
+     "what_en": "Member states adopted their negotiating mandate on 10 December: they want network tariffs published on a common model.",
      "for_you": null,
      "for_you_en": null
     },
@@ -897,14 +1100,136 @@
       "renewables",
       "fr"
      ],
+     "section": "regulation",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Huit États de l'UE veulent un objectif d'énergie propre pour 2040",
-     "what_en": "Eight EU states call for clean energy target for 2040",
+     "what": "La France et sept autres États demandent un objectif pour 2040 qui compte à la fois le nucléaire et les renouvelables.",
+     "what_en": "France and seven other states call for a 2040 target counting both nuclear and renewables.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580226",
+     "title": "BRIEFING: France draws red lines ahead of crunch EU talks on ETS reform",
+     "link": "https://carbon-pulse.com/580226/",
+     "tags": [
+      "carbon",
+      "fr"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Au conseil des ministres de l'Environnement de vendredi, la France défendra des ajustements sur le maritime, les incinérateurs de déchets et la répartition des revenus du marché du carbone.",
+     "what_en": "At Friday's environment ministers' meeting, France will push for adjustments on shipping, waste incinerators and the sharing of carbon market revenues.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "teseuilseaupuissance2027",
+     "title": "Centres de données : les seuils d’eau et d’électricité qui compteront dès 2027",
+     "link": "https://lenergeek.com/2026/12/10/centres-donnees-accise-electricite-seuils-eau-puissance-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décret publié le 10 décembre fixe les seuils d'efficacité à respecter pour bénéficier de l'accise réduite sur l'électricité.",
+     "what_en": "The decree published on 10 December sets the efficiency thresholds required for the reduced electricity excise.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eegupdateandgridspackage",
+     "title": "Germany adopts EEG update and Grids Package",
+     "link": "https://www.renews.biz/onshore-wind/germany-adopts-eeg-update-and-grids-package/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le nouveau cadre pour les renouvelables, voté le 10 décembre, doit entrer en vigueur en janvier.",
+     "what_en": "The new renewables framework, voted on 10 December, should come into force in January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ridprojectsinthenorthsea",
+     "title": "Germany approves North Sea grid projects",
+     "link": "https://www.renews.biz/offshore-wind/germany-approves-eight-offshore-grid-projects-in-the-north-sea/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Jusqu'à 53,8 GW d'éolien en mer seront raccordés au continent d'ici 2038.",
+     "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rewindtendertoaugust2027",
+     "title": "Berlin delays offshore wind tender to August 2027",
+     "link": "https://www.renews.biz/offshore-wind/germany-postpones-offshore-wind-tender-to-august-2027/",
+     "tags": [
+      "power",
+      "renewables",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce report suit celui de la loi sur l'éolien en mer.",
+     "what_en": "The delay follows the postponement of the Offshore Wind Energy Act.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "upplyissuestwodaysinarow",
+     "title": "UK faces electricity supply issues two days in a row",
+     "link": "https://www.energylivenews.com/2026/12/10/uk-faces-electricity-supply-issues-two-days-in-a-row/",
+     "tags": [
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Live News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gestionnaire du système britannique demande aux producteurs de rendre davantage de capacité disponible.",
+     "what_en": "Britain's system operator is asking generators to make more capacity available.",
      "for_you": null,
      "for_you_en": null
     }
@@ -932,188 +1257,257 @@
     "agenda",
     "post"
    ],
-   "headline": "EDF approuve le financement de réacteurs nucléaires",
-   "headline_en": "EDF approves financing for nuclear reactors",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "follow",
-      "support"
-     ],
-     "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Sumitomo et TEPCO vont moderniser 16 centrales hydroélectriques",
-     "what_en": "Sumitomo and TEPCO to upgrade 16 hydropower plants",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "vvfzlzwawpknzk3nwftuqoc5",
-     "title": "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVWgxX1lva1oyMFhGU0taVVo0Sl9rUjI4LUtrODZoV1VFbmNFb1I2WGtxbTZyV3FiUXgwdWJ0RVB2ZHlWQUwxdXoxS3dwWDBtUXlOeWVVZnNybW1wUkx2c1hGcGdXX3lzM0ZRcTNIby1CZ3MwSGdmMDF3SkNodmppTXNCTmlxR2pBQkpGRU9wOGJXSTNNU0VKRjdXT2xnclFoWG9jZVVfZlZWaWpKNzk3NWFtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "power"
-     ],
-     "sources": [
-      "Carenews"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "dentielleaveconduleurint",
-     "title": "[En direct d’Energaïa] Syrius présente une batterie résidentielle avec onduleur intégré et jusqu’à 3 kW d’entrée photovoltaïque",
-     "link": "https://wattselse.com/veille/article/4883/en-direct-denergaia-syrius-presente-une-batterie-residentielle-avec-onduleur-int",
+     "id": "stissement10decembre2026",
+     "title": "Six EPR2, EDF approuve l’investissement sous condition d’un feu vert européen",
+     "link": "https://lenergeek.com/2026/12/11/edf-epr2-six-reacteurs-investissement-10-decembre-2026/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "renewables",
-      "watch"
+      "build"
      ],
-     "sources": [
-      "Watts Else",
-      "pv magazine France"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le segment résidentiel français du stockage voit arriver un acteur positionné sur l’intégration onduleur-batterie, ce qui déplace la concurrence vers la compatibilité avec des installations PV existantes plutôt que vers la seule capacité…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "antierindustrieldusiecle",
-     "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
-     "tags": [
-      "fr",
-      "deal",
-      "regulation",
-      "power"
-     ],
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le conseil d’administration de l’énergéticien vient de voter l'investissement en faveur de la première salve de réacteurs nucléaires de nouvelle génération (EPR2). Il est cependant conditionné à l'adoption du Projet de loi de finances et…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "enucleaire10decembre2026",
-     "title": "Sûreté nucléaire : Henri Guaino critique la fusion de l’ASN et de l’IRSN",
-     "link": "https://lenergeek.com/2026/12/10/henri-guaino-lci-fusion-asn-irsn-asnr-surete-nucleaire-10-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "deal",
-      "regulation"
-     ],
+     "section": "nuclear_grid",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Sur LCI, Henri Guaino a contesté le regroupement de l’ASN et de l’IRSN. Que prévoit la loi pour distinguer l’expertise de la décision au sein de l’ASNR ? L’article Sûreté nucléaire : Henri Guaino critique la fusion de l’ASN et de l’IRSN…",
-     "what_en": null,
+     "what": "Le conseil d'administration a voté le 10 décembre sur un devis de 72,8 Md€ aux prix de 2020. Le prêt public et le contrat de prix attendent encore le feu vert européen.",
+     "what_en": "The board voted on 10 December on a 72.8 bn€ estimate at 2020 prices. The public loan and the price contract still await the EU's approval.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vfsbtdtvgvja29uedlvawoc5",
-     "title": "ZESCO et Orascom signent un contrat d'achat pour 250 MW solaires",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNc0pJX2JsdU9WeWlYZmpNaVVBVEI4TTJTd1lyaTBQOWdVV3JzY0I1N1dFcUdpQ0tjQUp4VWFkNU1oZWRhWEhUdEtBQjlUam02cVRWSmd0WjJqLVp6cWtNbm1HQk5haE5rZVhVb1pQNTJ5ZFpFQlVDYmxlVmpMZjZGLVFsbTdTVGVJa29ueDlvaw?oc=5",
+     "id": "utoritedesuretenucleaire",
+     "title": "Penly devient une « véritable installation nucléaire » après le feu vert de l’Autorité de sûreté nucléaire",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/65596453981538/penly-devient-une-veritable-installation-nucleaire-apres-le-feu-vert-de-l-autorite-de-surete-nucleaire",
      "tags": [
-      "markets",
       "fr",
-      "watch",
-      "support",
-      "renewables"
+      "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "energynews.pro"
+      "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un contrat d'achat d'électricité solaire est signé pour une quantité définie.",
-     "what_en": "A solar power purchase agreement is signed for a defined quantity.",
+     "what": "Le site, qui accueillera les deux premiers réacteurs EPR2, a obtenu un avis favorable de l'Autorité de sûreté nucléaire et de radioprotection.",
+     "what_en": "The site, which will host the first two EPR2 reactors, received a favourable opinion from the nuclear safety authority.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "issesdenergaia2026441263",
-     "title": "Stockage, diversifications… : les coulisses d’Energaïa 2026",
-     "link": "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
+     "id": "nstrationreactoratnogent",
+     "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+     "link": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
+     "tags": [
+      "power",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "World Nuclear News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Après le débat public, Newcleo installera à Nogent-sur-Seine son réacteur de démonstration LFR-AS-30, refroidi au plomb, à côté de son usine de combustible MOX, et renonce à Chinon.",
+     "what_en": "After the public debate, Newcleo will build its LFR-AS-30 lead-cooled demonstration reactor at Nogent-sur-Seine, next to its MOX fuel plant, and gives up Chinon.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "enjanvier68203003244html",
+     "title": "Gaz : le prix de référence augmentera de 3,9 % en janvier",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/10/gaz-le-prix-de-reference-augmentera-de-3-9-en-janvier_6820300_3244.html",
      "tags": [
       "fr",
-      "power",
+      "gas",
       "regulation",
-      "renewables"
+      "markets",
+      "watch"
      ],
+     "section": "supply",
      "sources": [
-      "GreenUnivers"
+      "Le Monde · Énergies",
+      "Libération",
+      "Europe 1"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa a lieu à Montpellier",
-     "what_en": "Energaïa trade show takes place in Montpellier",
+     "what": "La CRE évalue l'effet à 12 € TTC en moyenne sur la facture de janvier des ménages concernés.",
+     "what_en": "The CRE puts the effect at 12 € incl. tax on average on the January bill of the households concerned.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "1wc1jai1ratlcx3bjx0rhoc5",
-     "title": "French PE firm to buy US battery storage developer Lightshift Energy",
-     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeDIzc0Q3RVRhOXZwXzdaYTFwcDk1WlN5THZ2M2UxTlVIbjluNFFvSXRCN2F0Vk0wUXVzQjI2d2Q3eVNRc1lMQnVrX3d3TS1iM01TMVJjNGd3NF9TZlMxWEx0c1VpOF9HbHZteDdmU0EtSnBmaERob2J0M2h0Ny1YMTM0UHNSZFVUeTRYNGV1YzB0aEpZbHFYdVNCTHQ1WC1jai1RaTlCX3BjX0RH?oc=5",
+     "id": "nconseilue10decembre2026",
+     "title": "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables",
+     "link": "https://lenergeek.com/2026/12/10/electricite-redevances-reseau-position-conseil-ue-10-decembre-2026/",
      "tags": [
-      "renewables",
-      "watch",
-      "deal",
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont adopté leur mandat de négociation le 10 décembre : ils veulent publier les tarifs d'acheminement selon un modèle commun.",
+     "what_en": "Member states adopted their negotiating mandate on 10 December: they want network tariffs published on a common model.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580385",
+     "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+     "link": "https://carbon-pulse.com/580385/",
+     "tags": [
+      "carbon",
       "power",
+      "renewables",
       "fr"
      ],
+     "section": "regulation",
      "sources": [
-      "Renewables Now"
+      "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un fonds d'investissement français acquiert un développeur américain de stockage d'énergie par batterie",
-     "what_en": "A French private equity firm is acquiring a US battery energy storage developer",
+     "what": "La France et sept autres États demandent un objectif pour 2040 qui compte à la fois le nucléaire et les renouvelables.",
+     "what_en": "France and seven other states call for a 2040 target counting both nuclear and renewables.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580226",
+     "title": "BRIEFING: France draws red lines ahead of crunch EU talks on ETS reform",
+     "link": "https://carbon-pulse.com/580226/",
+     "tags": [
+      "carbon",
+      "fr"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Au conseil des ministres de l'Environnement de vendredi, la France défendra des ajustements sur le maritime, les incinérateurs de déchets et la répartition des revenus du marché du carbone.",
+     "what_en": "At Friday's environment ministers' meeting, France will push for adjustments on shipping, waste incinerators and the sharing of carbon market revenues.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "teseuilseaupuissance2027",
+     "title": "Centres de données : les seuils d’eau et d’électricité qui compteront dès 2027",
+     "link": "https://lenergeek.com/2026/12/10/centres-donnees-accise-electricite-seuils-eau-puissance-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décret publié le 10 décembre fixe les seuils d'efficacité à respecter pour bénéficier de l'accise réduite sur l'électricité.",
+     "what_en": "The decree published on 10 December sets the efficiency thresholds required for the reduced electricity excise.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eegupdateandgridspackage",
+     "title": "Germany adopts EEG update and Grids Package",
+     "link": "https://www.renews.biz/onshore-wind/germany-adopts-eeg-update-and-grids-package/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le nouveau cadre pour les renouvelables, voté le 10 décembre, doit entrer en vigueur en janvier.",
+     "what_en": "The new renewables framework, voted on 10 December, should come into force in January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ridprojectsinthenorthsea",
+     "title": "Germany approves North Sea grid projects",
+     "link": "https://www.renews.biz/offshore-wind/germany-approves-eight-offshore-grid-projects-in-the-north-sea/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Jusqu'à 53,8 GW d'éolien en mer seront raccordés au continent d'ici 2038.",
+     "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rewindtendertoaugust2027",
+     "title": "Berlin delays offshore wind tender to August 2027",
+     "link": "https://www.renews.biz/offshore-wind/germany-postpones-offshore-wind-tender-to-august-2027/",
+     "tags": [
+      "power",
+      "renewables",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce report suit celui de la loi sur l'éolien en mer.",
+     "what_en": "The delay follows the postponement of the Offshore Wind Energy Act.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "upplyissuestwodaysinarow",
+     "title": "UK faces electricity supply issues two days in a row",
+     "link": "https://www.energylivenews.com/2026/12/10/uk-faces-electricity-supply-issues-two-days-in-a-row/",
+     "tags": [
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Live News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gestionnaire du système britannique demande aux producteurs de rendre davantage de capacité disponible.",
+     "what_en": "Britain's system operator is asking generators to make more capacity available.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1139,183 +1533,255 @@
     "agenda",
     "post"
    ],
-   "headline": "EDF approuve le financement de réacteurs nucléaires",
-   "headline_en": "EDF approves financing of nuclear reactors",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "gas",
-      "watch",
-      "renewables",
-      "follow",
-      "support"
-     ],
-     "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Sumitomo et TEPCO vont améliorer 16 centrales hydroélectriques",
-     "what_en": "Sumitomo and TEPCO to upgrade 16 hydropower plants",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "vier2027prixrepereceecpb",
-     "title": "Prix du gaz : en janvier 2027, les coûts du biogaz et des économies d’énergie évoluent aussi",
-     "link": "https://lenergeek.com/2026/12/10/gaz-janvier-2027-prix-repere-cee-cpb/",
+     "id": "stissement10decembre2026",
+     "title": "Six EPR2, EDF approuve l’investissement sous condition d’un feu vert européen",
+     "link": "https://lenergeek.com/2026/12/11/edf-epr2-six-reacteurs-investissement-10-decembre-2026/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "gas",
-      "markets"
+      "build"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix repère du gaz cesse d'être un simple reflet des cotations de marché : une partie de son évolution dépend de paramètres administratifs, le niveau d'obligation CPB fixé par décret et le coût des CEE, si bien que la facture des…",
-     "what_en": null,
+     "what": "Le conseil d'administration a voté le 10 décembre sur un devis de 72,8 Md€ aux prix de 2020. Le prêt public et le contrat de prix attendent encore le feu vert européen.",
+     "what_en": "The board voted on 10 December on a 72.8 bn€ estimate at 2020 prices. The public loan and the price contract still await the EU's approval.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "3lothflqtdzv2tsytjfdwoc5",
-     "title": "Prix du gaz : le TTF recule après l’alerte d’Ormuz",
-     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX3EyY01DWDNDaUItREdKSUNQWU9OWThpb3Vybm5TZWk4VW51UExxWjFCQWJ2by1lR3FuWER3ZjZvZGxKelg1c0lDZDhSVUp2RVRrZS04VDVBVnlpZXVDZnZzMGJXTUV3bE84NGo1QWswNnhzdXFqRVRXaDBPN3loTHFLQTdZV2tSYTJfdw?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "geopolitics"
-     ],
-     "sources": [
-      "Challenges TN"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le recul du TTF impacte les coûts de production d'électricité",
-     "what_en": "The TTF decline affects electricity production costs",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "vvfzlzwawpknzk3nwftuqoc5",
-     "title": "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVWgxX1lva1oyMFhGU0taVVo0Sl9rUjI4LUtrODZoV1VFbmNFb1I2WGtxbTZyV3FiUXgwdWJ0RVB2ZHlWQUwxdXoxS3dwWDBtUXlOeWVVZnNybW1wUkx2c1hGcGdXX3lzM0ZRcTNIby1CZ3MwSGdmMDF3SkNodmppTXNCTmlxR2pBQkpGRU9wOGJXSTNNU0VKRjdXT2xnclFoWG9jZVVfZlZWaWpKNzk3NWFtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "power"
-     ],
-     "sources": [
-      "Carenews"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "antierindustrieldusiecle",
-     "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
+     "id": "utoritedesuretenucleaire",
+     "title": "Penly devient une « véritable installation nucléaire » après le feu vert de l’Autorité de sûreté nucléaire",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/65596453981538/penly-devient-une-veritable-installation-nucleaire-apres-le-feu-vert-de-l-autorite-de-surete-nucleaire",
      "tags": [
       "fr",
-      "deal",
-      "regulation",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
       "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "EDF investit dans des réacteurs nucléaires de nouvelle génération",
-     "what_en": "EDF invests in new generation nuclear reactors",
+     "what": "Le site, qui accueillera les deux premiers réacteurs EPR2, a obtenu un avis favorable de l'Autorité de sûreté nucléaire et de radioprotection.",
+     "what_en": "The site, which will host the first two EPR2 reactors, received a favourable opinion from the nuclear safety authority.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "1ppufvvuen1wk9pn0trdwoc5",
-     "title": "Nouvelle hausse du prix du gaz, réforme des titres-restaurant, frais bancaires des pros : les 3 infos du jour",
-     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOaWNIVWxSeHNVV3hOOUYyaHpGN1FRUXBERXFFUkVySmJ2Q0ZpOFBYanlJcEpmREo0Y3E1RWFrOXJIRnJLTHItRlhDdWw1WFlZVnlNM3FWaTdUMURIUWJKSkxleldEc1hKNVJDSkNJMWl4cG9SaWs0QXdJcGY1WUZoWW1BNVlMUm5YSmppVmNDV280eWhJeUdxaWdGX3Y3Z0RtS2NNM1hBcmJTWXh3RFp6Z05fVEh3UWhoN1F3RnVMZ2tZOElhcEVnVzZGSktzTUJMZmZJdElHcTdyMi1Ub0NxVVBOM1ppUFVVUEN1Wk9pN0tRdw?oc=5",
+     "id": "nstrationreactoratnogent",
+     "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+     "link": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
      "tags": [
-      "fr",
-      "regulation",
-      "watch",
-      "gas",
-      "markets"
+      "power",
+      "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "MoneyVox"
+      "World Nuclear News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Après le débat public, Newcleo installera à Nogent-sur-Seine son réacteur de démonstration LFR-AS-30, refroidi au plomb, à côté de son usine de combustible MOX, et renonce à Chinon.",
+     "what_en": "After the public debate, Newcleo will build its LFR-AS-30 lead-cooled demonstration reactor at Nogent-sur-Seine, next to its MOX fuel plant, and gives up Chinon.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "issesdenergaia2026441263",
-     "title": "Stockage, diversifications… : les coulisses d’Energaïa 2026",
-     "link": "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
+     "id": "enjanvier68203003244html",
+     "title": "Gaz : le prix de référence augmentera de 3,9 % en janvier",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/10/gaz-le-prix-de-reference-augmentera-de-3-9-en-janvier_6820300_3244.html",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation",
+      "markets",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Le Monde · Énergies",
+      "Libération",
+      "Europe 1"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue l'effet à 12 € TTC en moyenne sur la facture de janvier des ménages concernés.",
+     "what_en": "The CRE puts the effect at 12 € incl. tax on average on the January bill of the households concerned.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nconseilue10decembre2026",
+     "title": "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables",
+     "link": "https://lenergeek.com/2026/12/10/electricite-redevances-reseau-position-conseil-ue-10-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont adopté leur mandat de négociation le 10 décembre : ils veulent publier les tarifs d'acheminement selon un modèle commun.",
+     "what_en": "Member states adopted their negotiating mandate on 10 December: they want network tariffs published on a common model.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580385",
+     "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+     "link": "https://carbon-pulse.com/580385/",
+     "tags": [
+      "carbon",
+      "power",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France et sept autres États demandent un objectif pour 2040 qui compte à la fois le nucléaire et les renouvelables.",
+     "what_en": "France and seven other states call for a 2040 target counting both nuclear and renewables.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580226",
+     "title": "BRIEFING: France draws red lines ahead of crunch EU talks on ETS reform",
+     "link": "https://carbon-pulse.com/580226/",
+     "tags": [
+      "carbon",
+      "fr"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Au conseil des ministres de l'Environnement de vendredi, la France défendra des ajustements sur le maritime, les incinérateurs de déchets et la répartition des revenus du marché du carbone.",
+     "what_en": "At Friday's environment ministers' meeting, France will push for adjustments on shipping, waste incinerators and the sharing of carbon market revenues.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "teseuilseaupuissance2027",
+     "title": "Centres de données : les seuils d’eau et d’électricité qui compteront dès 2027",
+     "link": "https://lenergeek.com/2026/12/10/centres-donnees-accise-electricite-seuils-eau-puissance-2027/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "renewables"
+      "regulation"
      ],
+     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le salon Energaïa se déroule à Montpellier",
-     "what_en": "Energaïa trade show takes place in Montpellier",
+     "what": "Le décret publié le 10 décembre fixe les seuils d'efficacité à respecter pour bénéficier de l'accise réduite sur l'électricité.",
+     "what_en": "The decree published on 10 December sets the efficiency thresholds required for the reduced electricity excise.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ectricite68202163234html",
-     "title": "En Italie, le secteur de l’acier à l’arrêt à cause du prix de l’électricité",
-     "link": "https://www.lemonde.fr/economie/article/2026/12/10/en-italie-le-secteur-de-l-acier-a-l-arret-a-cause-du-prix-de-l-electricite_6820216_3234.html",
+     "id": "eegupdateandgridspackage",
+     "title": "Germany adopts EEG update and Grids Package",
+     "link": "https://www.renews.biz/onshore-wind/germany-adopts-eeg-update-and-grids-package/",
      "tags": [
-      "fr",
-      "markets",
-      "power"
+      "power",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Le Monde · Énergies"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La sidérurgie italienne suspend sa production",
-     "what_en": "Italian steel industry suspends production",
+     "what": "Le nouveau cadre pour les renouvelables, voté le 10 décembre, doit entrer en vigueur en janvier.",
+     "what_en": "The new renewables framework, voted on 10 December, should come into force in January.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ridprojectsinthenorthsea",
+     "title": "Germany approves North Sea grid projects",
+     "link": "https://www.renews.biz/offshore-wind/germany-approves-eight-offshore-grid-projects-in-the-north-sea/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Jusqu'à 53,8 GW d'éolien en mer seront raccordés au continent d'ici 2038.",
+     "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "rewindtendertoaugust2027",
+     "title": "Berlin delays offshore wind tender to August 2027",
+     "link": "https://www.renews.biz/offshore-wind/germany-postpones-offshore-wind-tender-to-august-2027/",
+     "tags": [
+      "power",
+      "renewables",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ce report suit celui de la loi sur l'éolien en mer.",
+     "what_en": "The delay follows the postponement of the Offshore Wind Energy Act.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "upplyissuestwodaysinarow",
+     "title": "UK faces electricity supply issues two days in a row",
+     "link": "https://www.energylivenews.com/2026/12/10/uk-faces-electricity-supply-issues-two-days-in-a-row/",
+     "tags": [
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Live News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gestionnaire du système britannique demande aux producteurs de rendre davantage de capacité disponible.",
+     "what_en": "Britain's system operator is asking generators to make more capacity available.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1343,192 +1809,255 @@
     "agenda",
     "post"
    ],
-   "headline": "Prix repère du gaz augmente de 3,9 % en janvier 2027",
-   "headline_en": "Gas reference price increases by 3.9% in January 2027",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "vier2027prixrepereceecpb",
-     "title": "Prix du gaz : en janvier 2027, les coûts du biogaz et des économies d’énergie évoluent aussi",
-     "link": "https://lenergeek.com/2026/12/10/gaz-janvier-2027-prix-repere-cee-cpb/",
+     "id": "stissement10decembre2026",
+     "title": "Six EPR2, EDF approuve l’investissement sous condition d’un feu vert européen",
+     "link": "https://lenergeek.com/2026/12/11/edf-epr2-six-reacteurs-investissement-10-decembre-2026/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "gas",
-      "markets"
+      "build"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le prix repère du gaz augmente de 3,9 % en janvier 2027. La CRE révise les coûts des certificats d'économies d'énergie et de production de biogaz.",
-     "what_en": "The gas reference price increases by 3.9% in January 2027. The CRE revises the costs of energy savings certificates and biogas production.",
+     "what": "Le conseil d'administration a voté le 10 décembre sur un devis de 72,8 Md€ aux prix de 2020. Le prêt public et le contrat de prix attendent encore le feu vert européen.",
+     "what_en": "The board voted on 10 December on a 72.8 bn€ estimate at 2020 prices. The public loan and the price contract still await the EU's approval.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ectricite68202163234html",
-     "title": "En Italie, le secteur de l’acier à l’arrêt à cause du prix de l’électricité",
-     "link": "https://www.lemonde.fr/economie/article/2026/12/10/en-italie-le-secteur-de-l-acier-a-l-arret-a-cause-du-prix-de-l-electricite_6820216_3234.html",
+     "id": "utoritedesuretenucleaire",
+     "title": "Penly devient une « véritable installation nucléaire » après le feu vert de l’Autorité de sûreté nucléaire",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/65596453981538/penly-devient-une-veritable-installation-nucleaire-apres-le-feu-vert-de-l-autorite-de-surete-nucleaire",
      "tags": [
       "fr",
-      "markets",
       "power"
      ],
-     "sources": [
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La sidérurgie italienne suspend sa production jusqu’au 15 janvier en raison de l’envolée des prix de l’énergie.",
-     "what_en": "The Italian steel industry suspends production until January 15 due to soaring energy prices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "antierindustrieldusiecle",
-     "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
-     "tags": [
-      "fr",
-      "deal",
-      "regulation",
-      "power"
-     ],
+     "section": "nuclear_grid",
      "sources": [
       "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "EDF approuve le financement du « chantier industriel du siècle » pour les réacteurs nucléaires de nouvelle génération (EPR2).",
-     "what_en": "EDF approves the financing of the 'industrial project of the century' for the new generation nuclear reactors (EPR2).",
+     "what": "Le site, qui accueillera les deux premiers réacteurs EPR2, a obtenu un avis favorable de l'Autorité de sûreté nucléaire et de radioprotection.",
+     "what_en": "The site, which will host the first two EPR2 reactors, received a favourable opinion from the nuclear safety authority.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "xpaczvrluzkn3q4oudivqoc5",
-     "title": "Qair taps CATL for 800 MWh of battery storage in Poland",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbURQaE42WFBNRmZTNlQ3Yl9sT0wyQlUwYVo3dHBLanI5Nk5hbkRTbThhSko1Mk54REplbC03UkJEX282Y0VndEUwRUVPdUtGYzJyaEN2OG9ISi01YjQ3RUpPdVlOTm1UVW9sTE1TOHl3cWhFckUxQXE1aG1oUjEwSlVULS03QXd5a0tZcXpaczVrLUZKN3Q4OUdIVQ?oc=5",
+     "id": "nstrationreactoratnogent",
+     "title": "Newcleo to build both MOX plant and demonstration reactor at Nogent",
+     "link": "https://www.world-nuclear-news.org/articles/newcleo-to-build-both-mox-plant-and-demonstration-reactor-at-nogent",
      "tags": [
-      "renewables",
-      "watch",
       "power",
-      "markets",
-      "fr"
+      "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "Renewables Now",
-      "Tecsol Quotidien",
-      "energynews.pro"
+      "World Nuclear News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Des batteries stockent de l'énergie pour une utilisation future.",
-     "what_en": "Batteries store energy for future use.",
+     "what": "Après le débat public, Newcleo installera à Nogent-sur-Seine son réacteur de démonstration LFR-AS-30, refroidi au plomb, à côté de son usine de combustible MOX, et renonce à Chinon.",
+     "what_en": "After the public debate, Newcleo will build its LFR-AS-30 lead-cooled demonstration reactor at Nogent-sur-Seine, next to its MOX fuel plant, and gives up Chinon.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "besoinselectriques440964",
-     "title": "Avec sa centrale hydro, une commune couvre l’essentiel de ses besoins électriques",
-     "link": "https://www.greenunivers.com/2026/12/avec-sa-centrale-hydro-cette-commune-couvre-lessentiel-de-ses-besoins-electriques-440964/",
+     "id": "enjanvier68203003244html",
+     "title": "Gaz : le prix de référence augmentera de 3,9 % en janvier",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/10/gaz-le-prix-de-reference-augmentera-de-3-9-en-janvier_6820300_3244.html",
      "tags": [
       "fr",
+      "gas",
+      "regulation",
+      "markets",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Le Monde · Énergies",
+      "Libération",
+      "Europe 1"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue l'effet à 12 € TTC en moyenne sur la facture de janvier des ménages concernés.",
+     "what_en": "The CRE puts the effect at 12 € incl. tax on average on the January bill of the households concerned.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nconseilue10decembre2026",
+     "title": "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables",
+     "link": "https://lenergeek.com/2026/12/10/electricite-redevances-reseau-position-conseil-ue-10-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les États membres ont adopté leur mandat de négociation le 10 décembre : ils veulent publier les tarifs d'acheminement selon un modèle commun.",
+     "what_en": "Member states adopted their negotiating mandate on 10 December: they want network tariffs published on a common model.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580385",
+     "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+     "link": "https://carbon-pulse.com/580385/",
+     "tags": [
+      "carbon",
+      "power",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France et sept autres États demandent un objectif pour 2040 qui compte à la fois le nucléaire et les renouvelables.",
+     "what_en": "France and seven other states call for a 2040 target counting both nuclear and renewables.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580226",
+     "title": "BRIEFING: France draws red lines ahead of crunch EU talks on ETS reform",
+     "link": "https://carbon-pulse.com/580226/",
+     "tags": [
+      "carbon",
+      "fr"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Au conseil des ministres de l'Environnement de vendredi, la France défendra des ajustements sur le maritime, les incinérateurs de déchets et la répartition des revenus du marché du carbone.",
+     "what_en": "At Friday's environment ministers' meeting, France will push for adjustments on shipping, waste incinerators and the sharing of carbon market revenues.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "teseuilseaupuissance2027",
+     "title": "Centres de données : les seuils d’eau et d’électricité qui compteront dès 2027",
+     "link": "https://lenergeek.com/2026/12/10/centres-donnees-accise-electricite-seuils-eau-puissance-2027/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décret publié le 10 décembre fixe les seuils d'efficacité à respecter pour bénéficier de l'accise réduite sur l'électricité.",
+     "what_en": "The decree published on 10 December sets the efficiency thresholds required for the reduced electricity excise.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eegupdateandgridspackage",
+     "title": "Germany adopts EEG update and Grids Package",
+     "link": "https://www.renews.biz/onshore-wind/germany-adopts-eeg-update-and-grids-package/",
+     "tags": [
       "power",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "GreenUnivers"
-     ],
-     "free": [
-      {
-       "source": "Enerzine",
-       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTTVGNGpWeDBiLTJxR0FZdzRTcFMyNlJHSGlVbFRPQXlhMVZVbFI1NUsyb1VXeW1ISGxZSHlZUEdwZlZJekxlVm1JMGVkcFdISFo5OGpmNnRKNEE0MGdzTzl5eU5BQUxmZW02Z1V2OU9PeENYQnowMXZid29BSU1pTWU4X2JEMHNvLXozOU95RzhIM0xFQXAxdlNKT0lNenZIQXZkWWdwQlZIRmRoVzdyeTd3?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "La commune de Passy en Haute-Savoie couvre l’essentiel de ses besoins électriques avec sa centrale hydro.",
-     "what_en": "The town of Passy in Haute-Savoie covers most of its electricity needs with its hydroelectric plant.",
-     "for_you": "100 000 € d’économies sur la facture en dix mois",
-     "for_you_en": "100,000 euros in savings on the bill in ten months"
-    },
-    {
-     "id": "vvfzlzwawpknzk3nwftuqoc5",
-     "title": "Prix négatifs de l'électricité : une bonne nouvelle pour la transition énergétique ?",
-     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVWgxX1lva1oyMFhGU0taVVo0Sl9rUjI4LUtrODZoV1VFbmNFb1I2WGtxbTZyV3FiUXgwdWJ0RVB2ZHlWQUwxdXoxS3dwWDBtUXlOeWVVZnNybW1wUkx2c1hGcGdXX3lzM0ZRcTNIby1CZ3MwSGdmMDF3SkNodmppTXNCTmlxR2pBQkpGRU9wOGJXSTNNU0VKRjdXT2xnclFoWG9jZVVfZlZWaWpKNzk3NWFtUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "support",
-      "power"
-     ],
-     "sources": [
-      "Carenews"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Le nouveau cadre pour les renouvelables, voté le 10 décembre, doit entrer en vigueur en janvier.",
+     "what_en": "The new renewables framework, voted on 10 December, should come into force in January.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vz3joaulvtmnuadrnrkvroc5",
-     "title": "Sumitomo, TEPCO to upgrade 16 hydropower plants under Google PPA",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTHBKLUhFQ1N3dklvWTVDSXNtVlNtWVFUMGFMVm1sc1pXS2F5VjF4OU9sbUVNd1BhVVFYbTNsVWFlTkZ1ZEIzUHNQZFJrV2lBWVlFcENzdE1icEMzRW5jOGlwWnZXdnFqN2E0UlprRUEyZzh4QkJ2dXFzQmd5YWdRU0xjOUZ4czM2Mkppa2VHcUZDWnV6YUw2eFJFcHNCQm1fQjNvZ3JoaUlVTmNuaDRnRkVR?oc=5",
+     "id": "ridprojectsinthenorthsea",
+     "title": "Germany approves North Sea grid projects",
+     "link": "https://www.renews.biz/offshore-wind/germany-approves-eight-offshore-grid-projects-in-the-north-sea/",
      "tags": [
-      "markets",
       "power",
-      "gas",
-      "watch",
-      "renewables",
-      "follow",
-      "support"
+      "renewables"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Reuters",
-      "TradingView",
-      "Boursorama"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'upgrade de centrales hydroélectriques est lié à des contrats d'achat d'électricité.",
-     "what_en": "Hydropower plant upgrades are related to power purchase agreements.",
+     "what": "Jusqu'à 53,8 GW d'éolien en mer seront raccordés au continent d'ici 2038.",
+     "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "dentielleaveconduleurint",
-     "title": "[En direct d’Energaïa] Syrius présente une batterie résidentielle avec onduleur intégré et jusqu’à 3 kW d’entrée photovoltaïque",
-     "link": "https://wattselse.com/veille/article/4883/en-direct-denergaia-syrius-presente-une-batterie-residentielle-avec-onduleur-int",
+     "id": "rewindtendertoaugust2027",
+     "title": "Berlin delays offshore wind tender to August 2027",
+     "link": "https://www.renews.biz/offshore-wind/germany-postpones-offshore-wind-tender-to-august-2027/",
      "tags": [
-      "fr",
       "power",
-      "regulation",
       "renewables",
-      "watch"
+      "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "Watts Else",
-      "pv magazine France"
+      "reNEWS"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le segment résidentiel français du stockage voit arriver un acteur positionné sur l’intégration onduleur-batterie, ce qui déplace la concurrence vers la compatibilité avec des installations PV existantes plutôt que vers la seule capacité…",
-     "what_en": null,
+     "what": "Ce report suit celui de la loi sur l'éolien en mer.",
+     "what_en": "The delay follows the postponement of the Offshore Wind Energy Act.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "upplyissuestwodaysinarow",
+     "title": "UK faces electricity supply issues two days in a row",
+     "link": "https://www.energylivenews.com/2026/12/10/uk-faces-electricity-supply-issues-two-days-in-a-row/",
+     "tags": [
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Live News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le gestionnaire du système britannique demande aux producteurs de rendre davantage de capacité disponible.",
+     "what_en": "Britain's system operator is asking generators to make more capacity available.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1565,9 +2094,9 @@
   }
  ],
  "pinned": null,
- "brief": "La disponibilité du parc nucléaire français est de 51,8 GW, ce qui soutient les prix. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C, ce qui fait baisser les prix. Les livraisons de gaz norvégiennes se sont rétablies après les travaux de maintenance, ce qui a contribué à la baisse des prix.",
- "brief_en": "French nuclear availability is 51.8 GW, which supports prices. The wind is blowing about 75% above its normal and temperatures are exceeding normals by more than 3°C, which is lowering prices. Norwegian gas deliveries have recovered after maintenance work, which has contributed to the price drop.",
+ "brief": "Le spot français reste à 182 €/MWh pour ce vendredi, presque inchangé sur la journée, avec un vent proche de sa normale et des températures supérieures d'environ 3 °C aux normales. Il cote un peu au-dessus de l'Allemagne, à 177 €/MWh. Le gaz a regagné 2 % jeudi, à 78 €/MWh, alors que les attaques de navires se poursuivent autour d'Ormuz. Le coût d'une centrale au gaz remonte ainsi vers 186 €/MWh : le spot reste juste en dessous, sans prime de rareté pour le deuxième jour. La courbe bouge peu : à la clôture d'hier, le contrat janvier cote 192 €/MWh et le Cal 27 117 €/MWh. Le risque se déplace vers le début de la semaine prochaine. Le vent faiblirait samedi, reviendrait dimanche, puis passerait nettement sous sa normale du 14 au 16 décembre, à environ la moitié le 15. Le nucléaire disponible, à environ 51,1 GW d'après les arrêts déclarés, se situe 5,6 GW sous la prévision de l'exploitant, qui l'a relevée à 56,7 GW : l'écart s'est creusé et laisse moins de marge pour ces journées peu ventées.",
+ "brief_en": "The French spot stays at 182 €/MWh for this Friday, almost unchanged on the day, with wind close to normal and temperatures about 3 °C above normal. It trades slightly above Germany, at 177 €/MWh. Gas regained 2 % on Thursday, to 78 €/MWh, as attacks on ships continue around Hormuz. A gas plant's cost thus rises back towards 186 €/MWh: the spot stays just below it, without a scarcity premium for the second day. The curve barely moves: at yesterday's close, the January contract trades at 192 €/MWh and Cal 27 at 117 €/MWh. The risk shifts to early next week. Wind would weaken on Saturday, return on Sunday, then fall well below normal from 14 to 16 December, to about half on the 15th. Available nuclear, about 51.1 GW according to declared outages, is 5.6 GW below the operator's forecast, raised to 56.7 GW: the gap has widened and leaves less margin for these low-wind days.",
  "brief_links": [],
  "parliament": [],
- "brief_auto": "context"
+ "brief_auto": "claude"
 }
