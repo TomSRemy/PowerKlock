@@ -133,6 +133,43 @@ def main():
         check('previous version chosen (stored 0): kept before 24 Dec. 2026', opening("localStorage.setItem('pk-beta', '0'); Date.now = () => Date.parse('2026-12-24T23:00:00+01:00');")[:2] == [False, '#today'])
         check('previous version chosen (stored 0): ignored from 25 Dec. 2026, no link', opening("localStorage.setItem('pk-beta', '0'); Date.now = () => Date.parse('2026-12-25T00:30:00+01:00');") == [True, '#home', False, False, None])
 
+        # ── favourite zones (owner, decision D11, 10 Dec. 2026): 1 to 3 zones kept in this browser (pk-fav-zones); their
+        # prices first on Home and Today, zone filters open on the first one, new alerts offered on them; none = as before ──
+        def favs(init='', route='home', wait=6000, js='null'):
+            q = b.new_page(viewport={'width': 1440, 'height': 900})
+            q.add_init_script("try { localStorage.setItem('pk-lang', 'fr'); " + init + " } catch (e) {}")
+            q.goto(url + '#' + route); q.wait_for_timeout(wait)
+            r = q.evaluate("""(() => ({
+                list: window.PKFav ? PKFav.list() : null, top: (document.getElementById('pk-zone') || {}).value,
+                home: [...document.querySelectorAll('#pkh .pkh-chips .pkh-st .kl')].map(e => e.textContent.trim()).filter(t => /^★?Spot /.test(t)),
+                ask: !!document.querySelector('#pkh .pkh-fav-ask'),
+                today: [...document.querySelectorAll('#mrn-q-fav .mrn-fav-n')].map(e => e.textContent.trim()),
+                days: [...document.querySelectorAll('#mrn-quick .mrn-3d .mu-day-t')].map(e => e.textContent.split('·')[0].trim()).slice(0, 1),
+                spt: (document.getElementById('spt-zone') || {}).value || null }))()""")
+            r['js'] = q.evaluate(js)
+            q.close()
+            return r
+        alertZones = "(() => { PKAlerts.open(); const m = document.getElementById('pk-alert-modal'); if (!m) return null; const z = [...m.querySelectorAll('#pk-al-zones input')]; const r = { first: z.slice(0, 3).map(i => i.value), on: z.filter(i => i.checked).map(i => i.value), cal: m.querySelector('#pk-al-cc').value }; m.remove(); return r; })()"
+        F3 = "localStorage.setItem('pk-fav-zones', JSON.stringify(['DE_LU', 'FR', 'BE']));"
+        n0 = favs(js=alertZones)
+        check('favourites: none set, the site as before (zone Europe, one France spot tile, no star, the prompt shown, alerts on France)',
+              n0['list'] == [] and n0['top'] == 'all' and n0['home'] == ['Spot France'] and n0['ask'] and n0['js'] and n0['js']['on'] == ['FR'] and n0['js']['cal'] == 'FR', n0)
+        check('favourites: the prompt dismissed stays away', not favs("localStorage.setItem('pk-fav-prompt', 'off');")['ask'])
+        f3 = favs(F3, js=alertZones)
+        check('favourites: Home shows their spot first, in the reader\'s order, marked ★', f3['home'][:3] == ['★Spot Allemagne', '★Spot France', '★Spot Belgique'] and not f3['ask'], f3)
+        check('favourites: the zone at the top opens on the first one (nothing chosen there)', f3['top'] == 'DE', f3['top'])
+        check('favourites: the alert form offers them first and ticked, the Cal on the first country', f3['js'] and f3['js']['first'] == ['DE_LU', 'FR', 'BE'] and f3['js']['on'] == ['DE_LU', 'FR', 'BE'] and f3['js']['cal'] == 'DE', f3['js'])
+        check('favourites: a zone chosen at the top is kept', favs(F3 + "localStorage.setItem('pk-scope', 'all');")['top'] == 'all')
+        t3 = favs(F3, 'today', 9000)
+        check('favourites: Today shows their prices first, and the three days on the first one', t3['today'] == ['★Allemagne', '★France', '★Belgique'] and t3['days'] == ['Allemagne'], t3)
+        t0 = favs('', 'today', 9000)
+        check('favourites: none set, Today as before (no strip, the three days on France)', t0['today'] == [] and t0['days'] == ['France'], t0)
+        pz = "(() => { toggleStrongSection('hs-spot-trend'); return document.getElementById('spt-zone').value; })()"
+        check('favourites: a page\'s zone filter opens on the first favourite (zone Europe at the top)', favs("localStorage.setItem('pk-fav-zones', '[\"CZ\",\"FR\"]');", 'markets/spot', 7000, pz)['js'] == 'CZ')
+        check('favourites: none set, the page\'s zone filter as before (France)', favs('', 'markets/spot', 7000, pz)['js'] == 'FR')
+        check('favourites: order puts them first, the rest as they were', p.evaluate("(() => { localStorage.setItem('pk-fav-zones', '[\"BE\",\"NL\"]'); const r = PKFav.order(['FR', 'DE_LU', 'NL', 'BE', 'ES']); localStorage.removeItem('pk-fav-zones'); return [r, PKFav.order(['FR', 'DE_LU', 'NL'])]; })()")
+              == [['BE', 'NL', 'FR', 'DE_LU', 'ES'], ['FR', 'DE_LU', 'NL']])
+
         # ── PPA pricer: the four methods give a price, all in a plausible range ──
         p.evaluate("PKNav.go('tools/ppa')"); p.wait_for_timeout(9000)
         vals = p.evaluate("[...document.querySelectorAll('#pp-resbar .pp-rb b')].map(b => parseFloat(b.textContent.replace(/[\\s\\u202f]/g, '').replace(',', '.')))")

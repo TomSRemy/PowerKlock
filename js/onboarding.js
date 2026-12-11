@@ -31,7 +31,14 @@
     cal_below: { threshold: 80, params: { country: 'FR', cal: 1 } }, ppa_move: { threshold: 3 }, corr_break: { threshold: 0.3 } };
   const PROPOSED = ['neg_price', 'pp'];
   const zones = () => { const Z = (typeof ZONES !== 'undefined' && ZONES.length ? ZONES : [{ code: 'FR', name: 'France', flag: '🇫🇷' }]).slice();
-    return Z.sort((a, b) => (a.code === 'FR' ? -1 : b.code === 'FR' ? 1 : zn(a).localeCompare(zn(b)))); };
+    const s = Z.sort((a, b) => (a.code === 'FR' ? -1 : b.code === 'FR' ? 1 : zn(a).localeCompare(zn(b))));
+    return window.PKFav ? PKFav.order(s, 'code') : s; };   // the reader's favourite zones first (decision D11)
+  // a new alert: its defaults, on the reader's favourite zones when they have some (France otherwise)
+  const favZ = () => { const f = window.PKFav ? PKFav.list() : [], Z = zones().map(z => z.code); return f.filter(z => Z.includes(z)); };
+  const defOf = kind => { const d = JSON.parse(JSON.stringify(DEF[kind])); if (d.zones && favZ().length) d.zones = favZ();
+    const fc = (window.PKFav ? PKFav.list() : []).map(z => z.split('_')[0]).find(c => CAL_C.some(x => x[0] === c));   // a Cal alert: the first favourite country with one
+    if (fc && d.params && d.params.country) d.params.country = fc;
+    return d; };
   const isCal = k => /^cal_/.test(k);
   const zn = z => (window.PKI18n && PKI18n.tr ? PKI18n.tr(z.name) : z.name);   // the zone's French name (assets/i18n_fr.json)
 
@@ -49,12 +56,12 @@
     Object.keys(AL).forEach(kind => {
       const mine = rules.filter(x => x.kind === kind);
       if (mine.length) mine.forEach(x => alerts.push({ id: x.id, kind, on: x.active !== false, zones: x.zones || ['FR'], min_hours: x.min_hours, threshold: x.threshold, params: x.params || {}, email_to: x.email_to || '' }));
-      else alerts.push(Object.assign({ kind, on: !me.onboarded_at && !rules.length && PROPOSED.includes(kind), email_to: '' }, JSON.parse(JSON.stringify(DEF[kind]))));
+      else alerts.push(Object.assign({ kind, on: !me.onboarded_at && !rules.length && PROPOSED.includes(kind), email_to: '' }, defOf(kind)));
     });
     S = { me, first: !me.onboarded_at, interests: new Set(me.interests || []), france: !!me.france, daily: me.onboarded_at ? !!me.daily : true, weekly: !!me.weekly,
       email_to: me.email_to || '', keywords: ((k && k.data) || []).map(x => x.keyword), alerts, alertTo: '',
       lang: (window.PKI18n && PKI18n.lang) || 'fr', theme: 'dark',
-      view: lsGet('pk-view-default-morning', '2'), start: lsGet('pk-start', 'home') };
+      view: lsGet('pk-view-default-morning', '2'), start: lsGet('pk-start', 'home'), fav: window.PKFav ? PKFav.list() : [] };
   }
 
   // ── pieces ──
@@ -113,6 +120,8 @@
 
       ${window.PKBeta && PKBeta.on ? `<label class="ob-f">${T('Page d’ouverture', 'Start page')}</label>${seg('start', S.start, [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['dashboards', T('Mes tableaux', 'My dashboards')]])}
       <div class="ob-hint">${T('La page qui s’ouvre quand vous arrivez sur PowerKlock. Le logo mène toujours à l’accueil.', 'The page that opens when you arrive on PowerKlock. The logo always leads home.')}</div>` : ''}
+      ${window.PKFav ? `<label class="ob-f">${T('Zones favorites', 'Favourite zones')}</label><div id="ob-fav"></div>
+      <div class="ob-hint">${T('Leurs prix passent en premier sur l’accueil et Aujourd’hui ; les filtres de zone s’ouvrent sur la première ; les nouvelles alertes vous les proposent.', 'Their prices come first on Home and Today; the zone filters open on the first one; new alerts offer them.')}</div>` : ''}
       ${window.PKBeta && PKBeta.on ? '' : `<label class="ob-f">${T('Page Aujourd’hui', 'Today page')}</label>${seg('view', S.view, [['0', T('Coup d’œil', 'Quick look')], ['1', T('Découverte', 'Discovery')], ['2', 'Expert']])}
       <div class="ob-hint">${T('Coup d’œil : l’essentiel en un écran. Découverte : chaque chiffre expliqué. Expert : tous les chiffres et les lectures d’analyste.', 'Quick look: the essentials on one screen. Discovery: each figure explained. Expert: every figure and the analyst reads.')}</div>`}`,
     summary: () => { const on = S.alerts.filter(a => a.on);
@@ -121,7 +130,7 @@
         <div class="ob-row"><span>${T('Sujets', 'Subjects')}</span><b>${S.interests.size ? S.interests.size + ' ' + T('sujets', 'subjects') : T('édition générale', 'general edition')} · ${S.france ? T('France d’abord', 'France first') : T('France et Europe', 'France and Europe')}</b></div>
         <div class="ob-row"><span>Newsletter</span><b>${[S.daily && '7 O’Klock', S.weekly && 'PowerBrunch'].filter(Boolean).join(', ') || T('aucune', 'none')}</b></div>
         <div class="ob-row"><span>${T('Alertes', 'Alerts')}</span><b>${on.length ? on.map(a => AL[a.kind][0]).filter((x, i, l) => l.indexOf(x) === i).join(', ') : T('aucune', 'none')}</b></div>
-        <div class="ob-row"><span>${T('Affichage', 'Display')}</span><b>${S.lang === 'en' ? 'English' : 'Français'}${window.PKBeta && PKBeta.on ? '' : ' · ' + [T('Coup d’œil', 'Quick look'), T('Découverte', 'Discovery'), 'Expert'][+S.view]}</b></div>
+        <div class="ob-row"><span>${T('Affichage', 'Display')}</span><b>${S.lang === 'en' ? 'English' : 'Français'}${window.PKBeta && PKBeta.on ? '' : ' · ' + [T('Coup d’œil', 'Quick look'), T('Découverte', 'Discovery'), 'Expert'][+S.view]}${S.fav && S.fav.length && window.PKFav ? ' · ★ ' + S.fav.map(z => esc(PKFav.name(z))).join(', ') : ''}</b></div>
       </div>${window.PKTour ? `<p class="ob-hint">${T('Une visite guidée d’une minute vous montre ensuite où trouver chaque chose.', 'A one-minute guided tour then shows you where everything is.')}</p>` : ''}`; },
   };
   const ORDER = ['welcome', 'subjects', 'newsletter', 'alerts', 'display', 'summary'];
@@ -154,6 +163,7 @@
       const i = +id.slice(1); keepInputs(); S.alerts[i].on = !S.alerts[i].on; draw(); scrollToAlert(i);
     }));
     const to = $('#ob-to'); if (to) to.addEventListener('input', () => { S.email_to = to.value.trim(); });
+    const fv = $('#ob-fav'); if (fv && window.PKFav) PKFav.picker(fv, S.fav, l => { S.fav = l; });
     const kw = $('#ob-kw'), add = () => { kw.value.split(',').map(x => x.trim()).filter(Boolean).forEach(v => { if (!S.keywords.some(k => k.toLowerCase() === v.toLowerCase())) S.keywords.push(v.slice(0, 60)); }); kw.value = ''; keepInputs(); draw(); const k2 = box.querySelector('#ob-kw'); if (k2) k2.focus(); };
     if (kw) { kw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); } }); $('#ob-kwadd').addEventListener('click', add); }
     all('[data-kwdel]').forEach(b => b.addEventListener('click', () => { S.keywords.splice(+b.dataset.kwdel, 1); keepInputs(); draw(); }));
@@ -165,7 +175,7 @@
     all('[data-sel]').forEach(s => s.addEventListener('change', () => { const [i, f] = s.dataset.sel.split('|'), a = S.alerts[+i]; a.params = Object.assign({}, a.params, { [f]: f === 'cal' ? +s.value : s.value }); keepInputs(); draw(); scrollToAlert(+i); }));
     all('[data-to]').forEach(inp => inp.addEventListener('input', () => { S.alerts[+inp.dataset.to].email_to = inp.value.trim(); }));
     all('[data-add]').forEach(b => b.addEventListener('click', () => { keepInputs(); const i = +b.dataset.add, a = S.alerts[i];
-      S.alerts.splice(i + 1, 0, Object.assign({ kind: a.kind, on: true, email_to: '' }, JSON.parse(JSON.stringify(DEF[a.kind])))); draw(); scrollToAlert(i + 1); }));
+      S.alerts.splice(i + 1, 0, Object.assign({ kind: a.kind, on: true, email_to: '' }, defOf(a.kind))); draw(); scrollToAlert(i + 1); }));
     all('[data-dd]').forEach(dd => {
       const i = +dd.dataset.dd, boxes = [...dd.querySelectorAll('.ob-zo input')];
       const sync = () => { S.alerts[i].zones = boxes.filter(x => x.checked).map(x => x.value); };
@@ -232,6 +242,7 @@
       if (window.PKTheme) PKTheme.apply(S.theme); else lsSet('pk-theme', S.theme);
       lsSet('pk-view-default-morning', S.view);
       if (window.PKBeta && PKBeta.on) lsSet('pk-start', S.start);
+      if (window.PKFav && S.fav.join() !== PKFav.list().join()) PKFav.set(S.fav);
       if (S.lang !== ((window.PKI18n && PKI18n.lang) || 'fr')) lsSet('pk-lang', S.lang);
       try { localStorage.setItem('pk-nl-interests', JSON.stringify({ interests: [...S.interests], france: S.france })); } catch (_) {}
       if (window.PKAlerts && PKAlerts.refresh) PKAlerts.refresh();

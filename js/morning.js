@@ -356,6 +356,7 @@ async function _mrnFacts() {
   k.today = _mrnHourly(fr(a)); k.tomorrow = _mrnHourly(fr(b)); k.yday = _mrnHourly(fr(c));
   k.todayQ = _mrnQuarter(fr(a)); k.tomorrowQ = _mrnQuarter(fr(b)); k.ydayQ = _mrnQuarter(fr(c));   // the spot chart, by quarter-hour
   k.zones = a && a.zones;   // every bidding zone of today, for the stories' Europe ranking
+  k.zonesY = c && c.zones; k.zonesTm = b && b.zones;   // the reader's favourite zones (decision D11): yesterday and tomorrow
   k.bess = await bessP; k.dgAsof = dgFresh ? dg.asof : null;
   // the brief announces only published prices: no forecast figure for tomorrow (not reliable enough to announce;
   // it stays on its own chart with its record, js/pk-forecast.js)
@@ -405,7 +406,9 @@ function _mrn3Days() {
   const W = window.PKW && PKW.get('fr-spot-day'); if (!W) return;
   document.querySelectorAll('[data-3d]').forEach(box => {
     box.innerHTML = ['yesterday', 'today', 'tomorrow'].map(d => `<section class="chart-container fuel-card mrn-3d-c" data-day="${d}"><div class="mrn-3d-h"></div></section>`).join('');
-    box.querySelectorAll('.mrn-3d-c').forEach(c => W.html(c.querySelector('.mrn-3d-h'), { zone: 'FR', day: c.dataset.day }).catch(() => {}));
+    // the reader's first favourite zone (decision D11), France otherwise
+    const Z = (window.PKFav && PKFav.first()) || 'FR';
+    box.querySelectorAll('.mrn-3d-c').forEach(c => W.html(c.querySelector('.mrn-3d-h'), { zone: Z, day: c.dataset.day }).catch(() => {}));
   });
 }
 function _mrnSpotChart(k, cid, prob) {
@@ -555,7 +558,27 @@ function _mrnNegAlert(k) {
   ['mrn-q-negal', 'mrn-negal'].forEach(id => { const el = document.getElementById(id); if (!el) return; el.innerHTML = html; el.hidden = !html;
     const b = el.querySelector('.mrn-negal-b'); if (b) b.addEventListener('click', () => { if (window.PKAlerts) PKAlerts.open(); }); });
 }
+// the reader's favourite zones (decision D11, js/scope.js PKFav): their day-ahead price first, above the tiles, marked ★.
+// None set: nothing here, the page as before.
+function _mrnFav(k) {
+  const F = window.PKFav ? PKFav.list() : [];
+  [['mrn-q-fav', 'mrn-q-tiles'], ['mrn-fav', 'mrn-kpis']].forEach(([id, before]) => {
+    let host = document.getElementById(id);
+    if (!F.length) { if (host) host.remove(); return; }
+    const ref = document.getElementById(before); if (!ref) return;
+    if (!host) { host = document.createElement('section'); host.id = id; host.className = 'mrn-fav'; ref.parentNode.insertBefore(host, ref); }
+    const z = (m, c) => m && m[c] && m[c].avg != null ? m[c].avg : null;
+    const tiles = F.map(c => {
+      const v = z(k.zones, c), p = z(k.zonesY, c), t = z(k.zonesTm, c), ch = v != null && p ? (v / p - 1) * 100 : null;
+      const col = ch == null || Math.abs(ch) < 0.5 ? 'var(--kpi-flat, #8D99AE)' : ch > 0 ? '#ED6965' : '#14D3A9';   // rising prices red, falling green
+      return `<a class="mrn-fav-t" href="#markets/spot" data-route="markets/spot" style="border-left-color:${col}"><span class="mrn-fav-n"><span class="pk-fav-star" aria-hidden="true">★</span>${PKFav.name(c)}</span>`
+        + `<b>${_mN(v, 1)}<small> €/MWh</small></b><span class="mrn-fav-c" style="color:${col}">${ch == null ? '–' : (ch > 0 ? '▲ ' : ch < 0 ? '▼ ' : '') + _mS(ch, 1) + ' %'} ${_mT('vs veille', 'vs day before')}</span>`
+        + `<span class="mrn-fav-m">${t != null ? _mT('demain ', 'tomorrow ') + _mN(t, 1) + ' €/MWh' : _mT('demain : publié vers 13 h', 'tomorrow: out around 13:00')}</span></a>`; }).join('');
+    host.innerHTML = `<div class="mrn-fav-h"><span>${_mT('Vos zones · spot du jour', 'Your zones · today’s spot')}</span><span class="mrn-fav-s">${_mT('Source : ENTSO-E, prix day-ahead', 'Source: ENTSO-E day-ahead prices')}</span></div><div class="mrn-fav-g">${tiles}</div>`;
+  });
+}
 function _mrnTiles(k) {
+  _mrnFav(k);
   const T = _mrnTileList(k);
   const host = document.getElementById('mrn-kpis'); if (host) host.innerHTML = T.join('');
   const q = document.getElementById('mrn-q-tiles'); if (q) q.innerHTML = T.join('');
@@ -1451,3 +1474,5 @@ document.addEventListener('click', e => {   // a tile opens its chart full size 
   `;
   document.head.appendChild(css);
 })();
+// favourite zones changed (Settings › Display, the prompt on Home): their strip and the three days follow
+document.addEventListener('pk-fav-change', () => { if (MRN.k) { try { _mrnFav(MRN.k); _mrn3Days(); } catch (e) { console.warn('[morning] favourites', e); } } });

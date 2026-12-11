@@ -34,7 +34,63 @@
   const FR_ZONES = C.FR.nb;
   const ls = { get() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }, set(v) { try { localStorage.setItem(KEY, v); } catch (_) {} } };
   const valid = v => C[v] ? v : 'all';
-  let scope = valid(ls.get());
+
+  // ── favourite zones (owner, decision D11, 10 Dec. 2026): the reader picks 1 to 3 day-ahead zones once (Settings ›
+  // Display, or the prompt on Home), kept in this browser (pk-fav-zones). Home and Today show their prices first, the
+  // zone filters open on the first one when the reader has chosen nothing else, new alerts are offered on them. None set:
+  // the site as before. The zones are those of the day-ahead files (data/history/daily/<D>.json).
+  const FAV_KEY = 'pk-fav-zones', FAV_MAX = 3;
+  const FAV_Z = [['FR', 'France', 'France'], ['DE_LU', 'Allemagne', 'Germany'], ['BE', 'Belgique', 'Belgium'], ['NL', 'Pays-Bas', 'Netherlands'],
+    ['ES', 'Espagne', 'Spain'], ['PT', 'Portugal', 'Portugal'], ['IT_NORD', 'Italie Nord', 'Italy North'], ['IT_SICI', 'Italie Sicile', 'Italy Sicily'], ['CH', 'Suisse', 'Switzerland'],
+    ['AT', 'Autriche', 'Austria'], ['PL', 'Pologne', 'Poland'], ['CZ', 'Tchéquie', 'Czechia'], ['SK', 'Slovaquie', 'Slovakia'], ['HU', 'Hongrie', 'Hungary'], ['SI', 'Slovénie', 'Slovenia'],
+    ['HR', 'Croatie', 'Croatia'], ['RO', 'Roumanie', 'Romania'], ['BG', 'Bulgarie', 'Bulgaria'], ['GR', 'Grèce', 'Greece'], ['RS', 'Serbie', 'Serbia'], ['ME', 'Monténégro', 'Montenegro'],
+    ['MK', 'Macédoine du Nord', 'North Macedonia'], ['DK_W', 'Danemark Ouest', 'Denmark West'], ['DK_E', 'Danemark Est', 'Denmark East'], ['NO_1', 'Norvège Sud-Est', 'Norway South-East'],
+    ['SE', 'Suède', 'Sweden'], ['FI', 'Finlande', 'Finland'], ['EE', 'Estonie', 'Estonia'], ['LV', 'Lettonie', 'Latvia'], ['LT', 'Lituanie', 'Lithuania']];
+  const favEN = () => !!(window.PKI18n && PKI18n.lang === 'en');
+  const favT = (fr, en) => (favEN() ? en : fr);
+  const favName = z => { const r = FAV_Z.find(x => x[0] === z); return r ? r[favEN() ? 2 : 1] : z; };
+  const favRead = () => { let v = null; try { v = JSON.parse(localStorage.getItem(FAV_KEY) || 'null'); } catch (_) { v = null; }
+    return Array.isArray(v) ? v.filter((z, i) => typeof z === 'string' && FAV_Z.some(x => x[0] === z) && v.indexOf(z) === i).slice(0, FAV_MAX) : []; };
+  const favCountry = z => Object.keys(C).find(k => C[k].z === z) || null;   // DE_LU → DE: the country of the zone selector at the top
+  const favScope = () => { const f = favRead()[0]; return (f && favCountry(f)) || 'all'; };
+  const favEsc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // the picker: the zones chosen (a chip each, ✕ removes it) and a list to add one, up to three
+  function favPicker(host, list, onChange) {
+    let cur = (list || []).slice(0, FAV_MAX);
+    const draw = () => {
+      host.innerHTML = `<div class="pk-fav-pick" translate="no"><div class="pk-fav-chips">${cur.map((z, i) => `<span class="pk-fav-chip"><b aria-hidden="true">★</b>${favEsc(favName(z))}<small>${i ? '' : favT('par défaut', 'default')}</small><button type="button" data-fav-rm="${z}" aria-label="${favT('Retirer ', 'Remove ') + favEsc(favName(z))}">✕</button></span>`).join('')}`
+        + (cur.length < FAV_MAX ? `<select class="pk-fav-add" aria-label="${favT('Ajouter une zone favorite', 'Add a favourite zone')}"><option value="">${cur.length ? favT('+ Ajouter une zone', '+ Add a zone') : favT('Choisir une zone…', 'Choose a zone…')}</option>${FAV_Z.filter(x => !cur.includes(x[0])).map(x => `<option value="${x[0]}">${favEsc(favName(x[0]))}</option>`).join('')}</select>` : '')
+        + `</div><div class="pk-fav-hint">${cur.length ? favT('La première ouvre les filtres de zone. Jusqu’à 3 zones.', 'The first one opens the zone filters. Up to 3 zones.') : favT('1 à 3 zones : leurs prix passent en premier.', '1 to 3 zones: their prices come first.')}</div></div>`;
+      host.querySelectorAll('[data-fav-rm]').forEach(b => b.addEventListener('click', () => { cur = cur.filter(z => z !== b.dataset.favRm); draw(); onChange(cur.slice()); }));
+      const add = host.querySelector('.pk-fav-add');
+      if (add) add.addEventListener('change', () => { if (add.value && !cur.includes(add.value)) { cur.push(add.value); draw(); onChange(cur.slice()); const n = host.querySelector('.pk-fav-add'); if (n) n.focus(); } });
+    };
+    draw();
+  }
+  window.PKFav = {
+    MAX: FAV_MAX,
+    ZONES: FAV_Z.map(x => x[0]),
+    list: favRead,
+    first: () => favRead()[0] || null,
+    has: z => favRead().includes(z),
+    name: favName,
+    country: favCountry,
+    // favourites first, in the reader's order, then the rest as they were
+    order(arr, key) { const f = favRead(), k = typeof key === 'function' ? key : (key ? x => x[key] : x => x);
+      if (!f.length) return arr.slice();
+      return arr.map((x, i) => [x, i]).sort((a, b) => { const fa = f.indexOf(k(a[0])), fb = f.indexOf(k(b[0])); return (fa < 0 ? 99 : fa) - (fb < 0 ? 99 : fb) || a[1] - b[1]; }).map(x => x[0]); },
+    set(list) {
+      const v = (list || []).filter((z, i, l) => FAV_Z.some(x => x[0] === z) && l.indexOf(z) === i).slice(0, FAV_MAX);
+      try { if (v.length) localStorage.setItem(FAV_KEY, JSON.stringify(v)); else localStorage.removeItem(FAV_KEY); } catch (_) {}
+      // the zone at the top follows the first favourite while the reader has not chosen one there
+      if (!ls.get() && typeof followFav === 'function') followFav();
+      document.dispatchEvent(new CustomEvent('pk-fav-change', { detail: v }));
+      return v;
+    },
+    picker: favPicker,
+  };
+
+  let scope = (() => { const s = ls.get(); return s ? valid(s) : favScope(); })();
   const one = () => scope === 'all' ? null : new Set([C[scope].z]);   // zone filter of boards and tables
   let preset = new Set();          // pages whose selectors were set for this activation
   const userSet = new WeakSet();   // selectors the user changed by hand
@@ -133,6 +189,15 @@
     applyChrome(); priceZones();
     Object.keys(FILTERS).forEach(runFilter);
   }
+  // favourites changed and no zone chosen at the top: the site's zone becomes the first favourite (nothing stored)
+  function followFav() {
+    const s = favScope(); if (s === scope) return;
+    scope = s; preset = new Set();
+    applyChrome(); priceZones();
+    Object.keys(FILTERS).forEach(runFilter);
+    const p = document.querySelector('.page.active'), id = p ? p.id.replace('page-', '') : null;
+    if (id && scope !== 'all') { presetPage(id); preset.add('f:' + id); runFiltersFor(id); }
+  }
 
   window.PKScope = {
     get: () => scope,
@@ -172,6 +237,18 @@
 
   const css = document.createElement('style');
   css.textContent = `
+  .pk-fav-pick{display:flex;flex-direction:column;gap:6px}
+  .pk-fav-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pk-fav-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 10px;border-radius:999px;border:1px solid var(--accent,#FFD166);background:var(--accent-dim,rgba(255,209,102,.12));color:var(--text);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .pk-fav-chip b{color:var(--accent,#FFD166);font-size:12px}
+  .pk-fav-chip small{font-weight:400;color:var(--text3);font-size:10.5px}
+  .pk-fav-chip small:empty{display:none}
+  .pk-fav-chip button{border:0;background:none;color:var(--text3);cursor:pointer;font-size:11px;min-width:24px;min-height:24px;border-radius:50%}
+  .pk-fav-chip button:hover{color:var(--text);background:var(--bg3)}
+  .pk-fav-add{background:var(--bg3);border:1px solid var(--border2);border-radius:999px;color:var(--text);font:inherit;font-size:12.5px;padding:5px 10px;max-width:100%}
+  .pk-fav-hint{font-size:11.5px;color:var(--text3)}
+  .ob .pk-fav-hint{display:none}
+  .pk-fav-star{color:var(--accent,#FFD166);margin-right:3px}
   .pk-scope-pill{display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:4px 10px;border-radius:999px;border:1px solid rgba(20,211,169,.45);background:rgba(20,211,169,.10);color:#14D3A9;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}
   .pk-scope-pill span{opacity:.7;font-size:13px;line-height:1}
   .pk-scope-pill:hover{background:rgba(20,211,169,.18)}
