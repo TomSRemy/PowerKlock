@@ -944,9 +944,13 @@
       }
     }));
     // first every height, then the measures: a chart shrunk before its neighbour would read the neighbour's old height
-    const set = todo.filter(({ c, ch, box, r, want }) => {
+    const set = todo.filter(({ c, ch, box, r, want, pair }) => {
       c.dataset.pkbSized = String(want); c.dataset.pkbChart = String(ch.id);
-      if (Math.abs(r.height - want) < 6) return false;
+      // a chart beside a chart fills its card: a cut to L left by an earlier pass, when its neighbour was not drawn yet,
+      // is undone (it kept 103 px of empty card under Morning › capture rates, smoke test, 11 Dec. 2026)
+      const stale = pair && box.style.flex === '0 0 auto';
+      if (stale) box.style.flex = '';
+      if (Math.abs(r.height - want) < 6 && !stale) return false;
       box.classList.add('pkb-sized');
       box.style.height = want + 'px'; box.style.minHeight = '0'; box.style.maxHeight = 'none';
       if (c.style.height) c.style.height = want + 'px';
