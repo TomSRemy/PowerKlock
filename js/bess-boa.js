@@ -73,7 +73,7 @@
       '<div id="r-step">' + row('boa-step', T('Floor step-down (%/yr)', 'Baisse annuelle du floor (%/an)'), 0, 5, 0.5, 0, '%', 1) + '</div>' +
       '<div id="r-share">' + row('boa-share', T('Developer share of the upside (%)', 'Part de l’upside pour le développeur (%)'), 50, 95, 5, 70, '%') + '</div>' +
       '<div id="r-toll" hidden>' + row('boa-toll', T('Toll price (k€/MW/yr)', 'Prix du toll (k€/MW/an)'), 40, 250, 1, 87, 'k') + '</div>' +
-      '<div id="r-pfrac" hidden>' + row('boa-pfrac', T('Tolled fraction (%)', 'Part sous toll (%)'), 20, 80, 5, 60, '%') + '</div></div>' +
+      '<div id="r-pfrac" hidden>' + row('boa-pfrac', T('Tolled fraction (%)', 'Part sous toll (%)'), 20, 80, 5, 60, '%') + '</div><p class="boa-note" id="boa-be-note"></p></div>' +
       '<div class="boa-div"></div><div class="boa-sec">' + T('Financing · optimistic defaults', 'Financement · valeurs par défaut optimistes') + '</div>' +
       row('boa-capex', 'CAPEX (k€/MW)', 400, 1600, 10, 750, 'k') + row('boa-opex', T('OPEX (k€/MW/yr)', 'OPEX (k€/MW/an)'), 8, 25, 1, 12, 'k') + row('boa-ltv', T('Gearing, LTV (%)', 'Gearing, LTV (%)'), 40, 85, 5, 70, '%') +
       row('boa-marg', T('Bank margin over the 10-year rate (%)', 'Marge bancaire sur le taux 10 ans (%)'), 0.5, 4, 0.05, 1.75, '%', 2) + '<p class="boa-note" id="boa-rate-note"></p>' + row('boa-tenor', T('Debt tenor (years)', 'Maturité de la dette (années)'), 5, 15, 1, 10, 'yrs') + row('boa-deg', T('Degradation (%/yr)', 'Dégradation (%/an)'), 1, 4, 0.5, 2, '%', 1) +
@@ -218,6 +218,13 @@
     if (!S.own.floor) follow('boa-floor', fMin);
     if (!S.own.toll) follow('boa-toll', s === 'partial' ? pMin : tMin);
     p = P();
+    // what the default is, so a client does not read it as a spot price (owner, 11 Dec. 2026)
+    const bn = $('boa-be-note'), bv = s === 'floor' ? fMin : s === 'toll' ? tMin : s === 'partial' ? pMin : null;
+    // the lead stays in sight (js/ux-fixes.js folds the rest under « Méthode et sources »)
+    const isF = s === 'floor';
+    if (bn) bn.textContent = bv == null ? '' : T(`Bankable ${isF ? 'floor' : 'toll'} of the day: ${f1(bv)} k, not a spot price. `, `${isF ? 'Floor' : 'Toll'} finançable du jour : ${f1(bv)} k, pas un prix spot. `) +
+      T(`The lowest ${isF ? 'floor' : 'toll'} that keeps the DSCR ≥ 1.20× every year over the whole debt tenor, on long-term assumptions (CAPEX, gearing, ECB 10-year rate + margin, revenue path to 2037); recomputed daily, mainly through the rate and the Cal forward.`,
+        `Le ${isF ? 'floor' : 'toll'} le plus bas qui garde un DSCR ≥ 1,20× chaque année sur toute la durée de la dette, avec des hypothèses de long terme (CAPEX, gearing, taux BCE 10 ans + marge, revenus jusqu’en 2037) ; recalculé chaque jour, surtout via le taux et le forward Cal.`);
     document.querySelectorAll('#boa-in-root .bess-val, #boa-batt-root .bess-val').forEach(sp => {
       const v = g(sp.id.slice(0, -2)), d = +sp.dataset.dec; const u = sp.dataset.u;
       const n = fr() ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
