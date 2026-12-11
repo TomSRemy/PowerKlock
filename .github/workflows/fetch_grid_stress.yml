@@ -16,6 +16,10 @@ on:
         description: 'Days back to (re)read (empty = 4, or 60 without a file)'
         required: false
         default: ''
+      diag:
+        description: 'Print what ENTSO-E returns (Netherlands A84, France A85 on 7 Dec. 2026), write nothing'
+        required: false
+        default: ''
 
 concurrency:
   group: fetch-grid-stress
@@ -37,7 +41,9 @@ jobs:
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
           DAYS: ${{ inputs.days }}
+          DIAG: ${{ inputs.diag }}
         run: |
+          if [ -n "$DIAG" ]; then python scripts/fetch_grid_stress.py --diag; exit 0; fi
           if [ -n "$DAYS" ]; then python scripts/fetch_grid_stress.py --days "$DAYS"; else python scripts/fetch_grid_stress.py; fi
       - name: Commit and push
         run: |

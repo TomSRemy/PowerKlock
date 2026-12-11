@@ -225,8 +225,47 @@ def stress(rec):
     return s
 
 
+def diagnose(day='2026-12-07'):
+    """--diag: what ENTSO-E sends back for the Netherlands (A84) and for the French imbalance prices (A85) on one day,
+    printed to the job's log only (no data written): why the Netherlands stay empty, and every price ENTSO-E gives for
+    the quarter-hour 15:15 Paris of 7 Dec. 2026 (8,186 €/MWh seen elsewhere vs 4,711 in the site's file)."""
+    import re
+    import fetch_fr_imbalance_cost as F
+    d = datetime.fromisoformat(day).date()
+    a, b = bounds(d)
+    p0, p1 = a.astimezone(timezone.utc).strftime('%Y%m%d%H%M'), b.astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+    for area in (NL_AREA,):
+        for bt in ('A96', 'A97', None):
+            q = {'documentType': 'A84', 'processType': 'A16', 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1}
+            if bt:
+                q['businessType'] = bt
+            try:
+                x = F.fetch(q) or ''
+            except Exception as e:   # noqa: BLE001
+                print('NL A84', bt, 'error', str(e)[:300])
+                continue
+            print('NL A84', bt, 'len', len(x), 'TimeSeries', x.count('<TimeSeries>'), 'directions', sorted(set(re.findall(r'<flowDirection.direction>(\w+)<', x))),
+                  'businessTypes', sorted(set(re.findall(r'<businessType>(\w+)<', x))), 'head', x[:160].replace('\n', ' ') if x.count('<TimeSeries>') == 0 else '')
+    x = F.fetch({'documentType': 'A85', 'controlArea_Domain': F.FR, 'periodStart': p0, 'periodEnd': p1}) or ''
+    print('FR A85 len', len(x), 'TimeSeries', len(re.findall(r'<TimeSeries>', x)))
+    want = datetime(d.year, d.month, d.day, 15, 15, tzinfo=PARIS).astimezone(timezone.utc)
+    for i, ts in enumerate(re.findall(r'<TimeSeries>(.*?)</TimeSeries>', x, re.S)):
+        head = {k: (re.search(f'<{k}>(.*?)</{k}>', ts) or [None, None])[1] for k in ('mRID', 'businessType', 'price_Measure_Unit.name')}
+        for per in re.findall(r'<Period>(.*?)</Period>', ts, re.S):
+            st = datetime.strptime(re.search(r'<start>(.*?)</start>', per).group(1), '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
+            res = re.search(r'<resolution>(.*?)</resolution>', per).group(1)
+            step = F.minutes(res)
+            pos = int((want - st).total_seconds() // 60 // step) + 1
+            for pt in re.findall(r'<Point>(.*?)</Point>', per, re.S):
+                if int(re.search(r'<position>(\d+)</position>', pt).group(1)) == pos:
+                    print('  A85 series', i, head, res, 'start', st.isoformat(), 'pos', pos, '→', re.sub(r'\s+', ' ', pt)[:400])
+    print('helper diag:', F.DIAG[-12:])
+
+
 def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if '--diag' in sys.argv:
+        return diagnose()
     old = _load('grid_stress.json') or {'days': {}}
     days = old.get('days') or {}
     n = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else (4 if days else 60)
