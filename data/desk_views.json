@@ -1,7 +1,31 @@
 {
- "updated": "2026-12-10T16:32:13+00:00",
+ "updated": "2026-12-11T06:31:57+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
+  {
+   "desk": "ENGIE",
+   "date": "2026-12-10",
+   "link": null,
+   "title": "Energy Market News 10/12/2026: tensions on the electricity spot markets",
+   "headlines": [
+    {
+     "section": "Global context",
+     "headline": "Concerns over AI are putting pressure on the markets"
+    },
+    {
+     "section": "Oil",
+     "headline": "A market surplus in 2027?"
+    },
+    {
+     "section": "Gas",
+     "headline": "The significant inflow of LNG is keeping prices on a downward trend"
+    }
+   ],
+   "lean": {
+    "oil": "down",
+    "gas": "down"
+   }
+  },
   {
    "desk": "TotalEnergies",
    "date": "2026-12-08",
@@ -113,30 +137,6 @@
     "gas": "up",
     "co2": "flat",
     "oil": "flat"
-   }
-  },
-  {
-   "desk": "ENGIE",
-   "date": "2026-12-03",
-   "link": null,
-   "title": "Energy Market News 03/12/2026: cold weather and lack of wind support electricity prices",
-   "headlines": [
-    {
-     "section": "Global context",
-     "headline": "Markets rebound"
-    },
-    {
-     "section": "Oil",
-     "headline": "Supply tensions surge once again"
-    },
-    {
-     "section": "Gas",
-     "headline": "Weather conditions are keeping the market under pressure"
-    }
-   ],
-   "lean": {
-    "oil": "up",
-    "gas": "up"
    }
   }
  ]

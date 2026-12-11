@@ -1,44 +1,51 @@
 {
- "updated": "2026-12-10T16:32:24+00:00",
- "asof": "2026-12-10",
+ "updated": "2026-12-11T06:32:11+00:00",
+ "asof": "2026-12-11",
  "notes": 6,
  "engine": "proxy",
  "context": [
   {
    "topic": "France",
    "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français est de 51,8 GW, ce qui soutient les prix. Le vent souffle environ 75 % au-dessus de sa normale et les températures dépassent les normales de plus de 3 °C, ce qui fait baisser les prix.",
-   "text_en": "French nuclear availability is 51.8 GW, which supports prices. The wind is blowing about 75% above its normal and temperatures are exceeding normals by more than 3°C, which is lowering prices.",
-   "tone": "down"
+   "text": "La disponibilité du parc nucléaire français est limitée à 51,8 GW, ce qui soutient les prix. La consommation d'électricité est élevée en raison du froid, ce qui pousse les prix à la hausse. Le gaz est à 78,01 €/MWh et le CO₂ à 82,71 €/t, ce qui influence les coûts de production d'électricité.",
+   "text_en": "French nuclear availability is limited to 51.8 GW, supporting prices. Electricity consumption is high due to cold weather, pushing prices up. Gas is at 78.01 €/MWh and CO₂ at 82.71 €/t, influencing electricity production costs.",
+   "tone": "up"
+  },
+  {
+   "topic": "Golfe",
+   "topic_en": "Gulf",
+   "text": "Les attaques contre les pétroliers dans le détroit d’Ormuz entretiennent la prime de risque géopolitique, ce qui pousse les prix du pétrole à la hausse. Les exportations de pétrole du Golfe sont à 80 % de leurs niveaux d'avant-guerre.",
+   "text_en": "Attacks on tankers in the Strait of Hormuz maintain the geopolitical risk premium, pushing oil prices up. Gulf oil exports are at 80% of pre-war levels.",
+   "tone": "up"
   },
   {
    "topic": "Norvège",
    "topic_en": "Norway",
-   "text": "Les livraisons de gaz norvégiennes se sont rétablies après les travaux de maintenance, ce qui a contribué à la baisse des prix.",
-   "text_en": "Norwegian gas deliveries have recovered after maintenance work, which has contributed to the price drop.",
+   "text": "Les exportations de gaz norvégiennes se sont rétablies après les travaux de maintenance, ce qui a limité la hausse des prix du gaz. Les niveaux de stockage de gaz en Europe sont à 61 %.",
+   "text_en": "Norwegian gas exports have recovered after maintenance work, limiting the rise in gas prices. European gas storage levels are at 61%.",
    "tone": "down"
   }
  ],
  "outlook": {
   "oil": {
-   "tone": "down",
-   "text": "La production de pétrole américain est en hausse sur la semaine, ce qui devrait faire baisser les prix.",
-   "text_en": "US oil production is increasing, which should lower over the week prices."
+   "tone": "up",
+   "text": "Les prix du pétrole devraient rester élevés en raison des tensions géopolitiques dans le Golfe",
+   "text_en": "Oil prices are expected to remain high due to geopolitical tensions in the Gulf"
   },
   "gas": {
    "tone": "down",
-   "text": "Les livraisons de GNL et les températures plus douces devraient faire baisser les prix.",
-   "text_en": "LNG deliveries and milder temperatures should lower over the week prices."
+   "text": "Les prix du gaz devraient baisser en raison de l'arrivée de GNL en Europe",
+   "text_en": "Gas prices are expected to fall over the week due to the arrival of LNG in Europe"
   },
   "power": {
-   "tone": "down",
-   "text": "Le vent et les températures plus douces devraient faire baisser les prix.",
-   "text_en": "Wind and milder temperatures should lower over the week prices."
+   "tone": "flat",
+   "text": "Les prix de l'électricité devraient rester stables sur la semaine en raison de la balance entre l'offre et la demande",
+   "text_en": "Electricity prices are expected to remain stable over the week due to the balance between supply and demand"
   },
   "carbon": {
    "tone": "flat",
-   "text": "Les prix du carbone devraient rester stables sur la semaine.",
-   "text_en": "Carbon prices should remain stable over the week."
+   "text": "Les prix du carbone devraient rester stables sur la semaine en raison de la réglementation européenne",
+   "text_en": "Carbon prices are expected to remain stable over the week due to European regulation"
   }
  }
 }
