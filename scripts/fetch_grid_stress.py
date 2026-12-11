@@ -235,16 +235,16 @@ def diagnose(day='2026-12-07'):
     a, b = bounds(d)
     p0, p1 = a.astimezone(timezone.utc).strftime('%Y%m%d%H%M'), b.astimezone(timezone.utc).strftime('%Y%m%d%H%M')
     for area in (NL_AREA,):
-        for bt in ('A96', 'A97', None):
-            q = {'documentType': 'A84', 'processType': 'A16', 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1}
+        for pt, bt in [('A16', 'A96'), ('A16', 'A97'), ('A16', None)] + [(x, None) for x in ('A47', 'A51', 'A60', 'A61', 'A67', 'A68')]:
+            q = {'documentType': 'A84', 'processType': pt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1}
             if bt:
                 q['businessType'] = bt
             try:
                 x = F.fetch(q) or ''
             except Exception as e:   # noqa: BLE001
-                print('NL A84', bt, 'error', str(e)[:300])
+                print('NL A84', pt, bt, 'error', str(e)[:300])
                 continue
-            print('NL A84', bt, 'len', len(x), 'TimeSeries', x.count('<TimeSeries>'), 'directions', sorted(set(re.findall(r'<flowDirection.direction>(\w+)<', x))),
+            print('NL A84', pt, bt, 'len', len(x), 'TimeSeries', x.count('<TimeSeries>'), 'directions', sorted(set(re.findall(r'<flowDirection.direction>(\w+)<', x))),
                   'businessTypes', sorted(set(re.findall(r'<businessType>(\w+)<', x))), 'head', x[:160].replace('\n', ' ') if x.count('<TimeSeries>') == 0 else '')
     x = F.fetch({'documentType': 'A85', 'controlArea_Domain': F.FR, 'periodStart': p0, 'periodEnd': p1}) or ''
     print('FR A85 len', len(x), 'TimeSeries', len(re.findall(r'<TimeSeries>', x)))
