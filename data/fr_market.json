@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-11T07:08:26.911173+00:00",
+ "lastUpdate": "2026-12-11T08:44:16.459290+00:00",
  "spot": {
   "value": 182.27,
   "unit": "EUR/MWh",
@@ -318,7 +318,7 @@
      "contract": "UK Q1 27 base",
      "marketId": 189670,
      "unit": "GBP/MWh",
-     "value": 164.5,
+     "value": 164.49,
      "date": "2026-12-10",
      "varD1Pct": 2.47,
      "varW1Pct": -4.53
@@ -330,7 +330,7 @@
      "unit": "GBP/MWh",
      "value": 128.44,
      "date": "2026-12-10",
-     "varD1Pct": 2.5,
+     "varD1Pct": 2.49,
      "varW1Pct": -0.02
     },
     {
@@ -361,7 +361,7 @@
      "value": 116.65,
      "date": "2026-12-10",
      "varD1Pct": 1.93,
-     "varW1Pct": -0.29
+     "varW1Pct": -0.28
     },
     {
      "tenor": "Y+1",
@@ -391,22 +391,22 @@
      "value": 70.97,
      "date": "2026-12-10",
      "varD1Pct": 1.37,
-     "varW1Pct": 1.49
+     "varW1Pct": 1.48
     }
    ],
    "forwardCurveDate": "2026-12-10",
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 17.44,
-    "wind": 12.78,
-    "solar": 0.69,
-    "nuclear": 4.17,
-    "hydro": 0.48,
-    "biomass": 2.94,
-    "other": 1.03
+    "gas": 9.22,
+    "wind": 17.67,
+    "solar": 0.58,
+    "nuclear": 4.06,
+    "hydro": 0.45,
+    "biomass": 2.87,
+    "other": 0.78
    },
-   "generationMixDate": "2026-12-09"
+   "generationMixDate": "2026-12-10"
   },
   "DE": {
    "label": "Germany",
