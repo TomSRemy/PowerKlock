@@ -54,11 +54,15 @@ jobs:
         env:
           MARKET_API_URL: ${{ secrets.MARKET_API_URL }}
         run: PYTHONPATH=scripts python scripts/fetch_commodities.py
+      - name: Phone app's light data file (data/app.json)
+        if: steps.due.outputs.run == 'true'
+        run: python scripts/build_app_json.py || echo "::warning::data/app.json not rebuilt"
       - name: Commit and push data files
         if: steps.due.outputs.run == 'true'
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
+          git add data/app.json 2>/dev/null || true   # the app's light file, when it was rebuilt
           git add data/fr_market.json data/history/fr_market/ data/history/fr_market_series.json data/history/fr_market_calchain.json data/history/fr_market_contracts.json data/history/fr_market_contracts_*.json data/history/fr_market_rolling.json data/history/fr_forward_monthly.json data/commodities.json data/history/commodities_series.json data/history/ttf_contracts.json
           if git diff --staged --quiet; then
             echo "No data changes — skipping commit."

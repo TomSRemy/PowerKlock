@@ -30,12 +30,17 @@ jobs:
       - name: Build data/tv.json
         run: python scripts/build_tv.py . data/tv.json
 
+      # the phone app's light file is rebuilt here too: this job runs every 15 minutes, so it catches the inputs of
+      # every job that does not rebuild it itself (PP signal, weather, imbalance prices, auctions, newsletter…)
+      - name: Phone app's light data file (data/app.json)
+        run: python scripts/build_app_json.py || echo "::warning::data/app.json not rebuilt"
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/tv.json
-          git diff --cached --quiet || git commit -m "data: TV screen $(date -u +%Y-%m-%dT%H:%M)"
+          git add data/app.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "data: TV screen and phone app $(date -u +%Y-%m-%dT%H:%M)"
           # a data job may have pushed meanwhile: rebase on it, then push (5 tries)
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 8; done; exit 1
       - name: E-mail on failure

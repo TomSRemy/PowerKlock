@@ -50,6 +50,9 @@ jobs:
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: python scripts/heal_price_gaps.py
+      - name: Phone app's light data file (data/app.json)
+        if: steps.check.outputs.run == 'true'
+        run: python scripts/build_app_json.py || echo "::warning::data/app.json not rebuilt"
       # the prices are saved before the slower extras (news, yearly files…): a run cut later still leaves them on the site
       - name: Save the prices at once
         if: steps.check.outputs.run == 'true'
