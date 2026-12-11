@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T05:40:57+00:00",
+ "updated": "2026-12-11T06:40:59+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -60,12 +60,6 @@
    "site": "decode39.com",
    "n": 1,
    "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Entrevue.fr",
-   "site": "entrevue.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
   },
   {
    "outlet": "femina.fr",
@@ -140,14 +134,14 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "NDTV Profit",
-   "site": "ndtvprofit.com",
+   "outlet": "Pajhwok Afghan News",
+   "site": "pajhwok.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "NextPlz",
-   "site": "nextplz.fr",
+   "outlet": "POSITIVR",
+   "site": "positivr.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -162,18 +156,6 @@
    "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "The Arab Weekly",
-   "site": "thearabweekly.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Usbek & Rica",
-   "site": "usbeketrica.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
   },
   {
    "outlet": "www.indiagazette.com",
