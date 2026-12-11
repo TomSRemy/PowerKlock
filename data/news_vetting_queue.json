@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:41:02+00:00",
+ "updated": "2026-12-11T05:40:57+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -18,6 +18,12 @@
    "site": "aol.co.uk",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Association AVEM",
+   "site": "avem.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Atalayar",
@@ -46,12 +52,6 @@
   {
    "outlet": "Council Live",
    "site": "video.consilium.europa.eu",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Courrier picard",
-   "site": "courrier-picard.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -86,10 +86,10 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Haver Analytics",
-   "site": "haver.com",
+   "outlet": "ITdaily.",
+   "site": "itdaily.fr",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Kingofgeek",
@@ -110,6 +110,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "La Lettre",
+   "site": "lalettre.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
    "outlet": "Le Tribunal du Net",
    "site": "letribunaldunet.fr",
    "n": 1,
@@ -128,12 +134,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Merci pour l’info",
-   "site": "mercipourlinfo.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "Moomoo",
    "site": "moomoo.com",
    "n": 1,
@@ -142,6 +142,12 @@
   {
    "outlet": "NDTV Profit",
    "site": "ndtvprofit.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "NextPlz",
+   "site": "nextplz.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
