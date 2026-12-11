@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-11T19:41:01+00:00",
+ "updated": "2026-12-11T22:17:54+00:00",
  "outlets": [
+  {
+   "outlet": "TradeWinds News",
+   "site": "tradewindsnews.com",
+   "n": 2,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Aaj TV",
+   "site": "aaj.tv",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
   {
    "outlet": "Connectionivoirienne",
    "site": "connectionivoirienne.net",
@@ -38,14 +50,14 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "MarketWatch",
-   "site": "marketwatch.com",
+   "outlet": "International Business Times UK",
+   "site": "ibtimes.co.uk",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Newswav",
-   "site": "newswav.com",
+   "outlet": "MarketWatch",
+   "site": "marketwatch.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -82,12 +94,6 @@
   {
    "outlet": "Usbek & Rica",
    "site": "usbeketrica.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "شبكة يافا الإخبارية",
-   "site": "yaffaps.com",
    "n": 1,
    "first_seen": "2026-12-11"
   }
