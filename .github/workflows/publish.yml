@@ -83,6 +83,7 @@ jobs:
           for f in js/*.js js/*/*.js; do case "$f" in js/vendor/*) continue;; esac; node --check "$f" || exit 1; done
           python tests/test_calculations.py
           python tests/test_prices_dst.py
+          python tests/test_monthly_daily.py
           python tests/test_fetch_requests.py
           python tests/test_site_worker.py
           python tests/test_site_logic.py

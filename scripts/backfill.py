@@ -394,9 +394,6 @@ Modes:
     os.makedirs(daily_dir, exist_ok=True)
     os.makedirs(monthly_dir, exist_ok=True)
 
-    # Track monthly aggregates
-    monthly = {}  # (YYYY-MM, zone) -> list of daily summaries
-
     total_days = (end - start).days + 1
     done = 0
 
@@ -509,40 +506,12 @@ Modes:
             pct = done / total_days * 100
             print(f"  Progress: {done}/{total_days} days ({pct:.0f}%) — last: {date_str}")
 
-    # Build monthly summaries
+    # Monthly files: rebuilt from the daily files (scripts/build_monthly.py), the same rows as every other writer
     print("\nBuilding monthly summaries...")
-    for d in date_range(start, end):
-        date_str = d.isoformat()
-        ym = date_str[:7]
-        daily_path = os.path.join(daily_dir, f'{date_str}.json')
-        if not os.path.exists(daily_path):
-            continue
-        with open(daily_path) as f:
-            day_data = json.load(f)
-        for zone, zd in day_data.get('zones', {}).items():
-            if zd and zd.get('avg') is not None:
-                key = (ym, zone)
-                if key not in monthly:
-                    monthly[key] = []
-                monthly[key].append({
-                    'd': date_str,
-                    'avg': zd['avg'],
-                    'min': zd['min'],
-                    'max': zd['max'],
-                    'negH': zd['negH'],
-                })
-
-    # Write monthly files: one per month, all zones
-    by_month = {}
-    for (ym, zone), days in monthly.items():
-        if ym not in by_month:
-            by_month[ym] = {}
-        by_month[ym][zone] = days
-
-    for ym, zones_data in by_month.items():
-        path = os.path.join(monthly_dir, f'{ym}.json')
-        with open(path, 'w') as f:
-            json.dump({'month': ym, 'zones': zones_data}, f, separators=(',', ':'))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_monthly import rebuild as rebuild_monthly
+    by_month = sorted({d.isoformat()[:7] for d in date_range(start, end)})
+    rebuild_monthly(by_month, hist=os.path.join(args.out, 'history'))
 
     # Build all-time summary (daily avg per zone, no hourly)
     print("Building all-time summary...")

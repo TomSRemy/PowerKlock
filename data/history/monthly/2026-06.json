@@ -4,12 +4,14 @@
     "PL": [
       {
         "d": "2026-06-01",
-        "avg": 158.47,
+        "avg": 155.56,
         "min": 107.5,
         "max": 406.43,
         "negH": 0.0,
-        "peakAvg": 135.77,
-        "offAvg": 178.33
+        "peakAvg": 132.8,
+        "offAvg": 178.33,
+        "renPct": 26.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-02",
@@ -18,16 +20,20 @@
         "max": 174.72,
         "negH": 0.0,
         "peakAvg": 107.33,
-        "offAvg": 136.74
+        "offAvg": 136.74,
+        "renPct": 33.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-03",
-        "avg": 115.75,
+        "avg": 115.72,
         "min": 59.89,
         "max": 162.92,
         "negH": 0.0,
-        "peakAvg": 107.72,
-        "offAvg": 123.62
+        "peakAvg": 107.81,
+        "offAvg": 123.62,
+        "renPct": 34.6,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-04",
@@ -36,34 +42,42 @@
         "max": 126.11,
         "negH": 4.25,
         "peakAvg": 40.42,
-        "offAvg": 104.42
+        "offAvg": 104.42,
+        "renPct": 37.1,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-05",
-        "avg": 124.88,
+        "avg": 123.87,
         "min": 98.0,
         "max": 187.75,
         "negH": 0.0,
-        "peakAvg": 117.3,
-        "offAvg": 132.47
+        "peakAvg": 116.83,
+        "offAvg": 130.91,
+        "renPct": 26.5,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-06",
-        "avg": 90.9,
+        "avg": 86.17,
         "min": -0.07,
         "max": 159.53,
-        "negH": 1.75,
-        "peakAvg": 48.68,
-        "offAvg": 128.73
+        "negH": 2.75,
+        "peakAvg": 43.6,
+        "offAvg": 128.73,
+        "renPct": 35.8,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-07",
-        "avg": 73.33,
+        "avg": 64.55,
         "min": -23.51,
         "max": 145.78,
         "negH": 3.75,
-        "peakAvg": 31.73,
-        "offAvg": 105.9
+        "peakAvg": 23.82,
+        "offAvg": 105.27,
+        "renPct": 34.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-08",
@@ -72,7 +86,9 @@
         "max": 215.27,
         "negH": 0.0,
         "peakAvg": 94.86,
-        "offAvg": 140.26
+        "offAvg": 140.26,
+        "renPct": 32.7,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-09",
@@ -81,61 +97,75 @@
         "max": 174.97,
         "negH": 0.0,
         "peakAvg": 105.93,
-        "offAvg": 133.58
+        "offAvg": 133.58,
+        "renPct": 33.2,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-10",
-        "avg": 135.85,
+        "avg": 134.71,
         "min": 97.23,
         "max": 229.43,
         "negH": 0.0,
-        "peakAvg": 128.73,
-        "offAvg": 142.37
+        "peakAvg": 127.06,
+        "offAvg": 142.37,
+        "renPct": 22.3,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-11",
-        "avg": 121.96,
+        "avg": 120.14,
         "min": 80.0,
         "max": 180.07,
         "negH": 0.0,
-        "peakAvg": 110.47,
-        "offAvg": 131.77
+        "peakAvg": 108.5,
+        "offAvg": 131.77,
+        "renPct": 25.1,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-12",
-        "avg": 111.27,
+        "avg": 111.22,
         "min": 65.38,
         "max": 189.06,
         "negH": 0.0,
-        "peakAvg": 103.59,
-        "offAvg": 118.78
+        "peakAvg": 103.65,
+        "offAvg": 118.78,
+        "renPct": 33.1,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-13",
-        "avg": 71.64,
+        "avg": 66.78,
         "min": -1.6,
         "max": 148.68,
         "negH": 0.75,
-        "peakAvg": 48.41,
-        "offAvg": 91.34
+        "peakAvg": 41.59,
+        "offAvg": 91.96,
+        "renPct": 40.1,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-14",
-        "avg": 37.4,
+        "avg": 35.84,
         "min": -26.7,
         "max": 123.45,
-        "negH": 8.5,
-        "peakAvg": 8.97,
-        "offAvg": 63.46
+        "negH": 8.75,
+        "peakAvg": 8.21,
+        "offAvg": 63.46,
+        "renPct": 42.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-15",
-        "avg": 78.71,
+        "avg": 77.89,
         "min": 0.0,
         "max": 171.67,
         "negH": 0.0,
-        "peakAvg": 43.0,
-        "offAvg": 113.68
+        "peakAvg": 42.1,
+        "offAvg": 113.68,
+        "renPct": 47.9,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-16",
@@ -144,7 +174,9 @@
         "max": 197.74,
         "negH": 0.0,
         "peakAvg": 77.57,
-        "offAvg": 134.43
+        "offAvg": 134.43,
+        "renPct": 43.8,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-17",
@@ -153,7 +185,9 @@
         "max": 176.83,
         "negH": 0.0,
         "peakAvg": 91.96,
-        "offAvg": 141.93
+        "offAvg": 141.93,
+        "renPct": 33.8,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-18",
@@ -162,7 +196,9 @@
         "max": 504.56,
         "negH": 0.0,
         "peakAvg": 105.9,
-        "offAvg": 184.65
+        "offAvg": 184.65,
+        "renPct": 28.2,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-19",
@@ -171,25 +207,31 @@
         "max": 250.2,
         "negH": 0.0,
         "peakAvg": 81.42,
-        "offAvg": 144.33
+        "offAvg": 144.33,
+        "renPct": 30.5,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-20",
-        "avg": 111.61,
+        "avg": 98.82,
         "min": -0.02,
         "max": 230.43,
-        "negH": 1.25,
-        "peakAvg": 80.48,
-        "offAvg": 135.61
+        "negH": 3.25,
+        "peakAvg": 62.03,
+        "offAvg": 135.61,
+        "renPct": 37.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-21",
-        "avg": 100.57,
+        "avg": 84.85,
         "min": -0.01,
         "max": 164.52,
-        "negH": 0.5,
-        "peakAvg": 56.49,
-        "offAvg": 130.88
+        "negH": 2.5,
+        "peakAvg": 38.83,
+        "offAvg": 130.88,
+        "renPct": 34.8,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-22",
@@ -198,7 +240,9 @@
         "max": 311.96,
         "negH": 0.0,
         "peakAvg": 91.31,
-        "offAvg": 156.12
+        "offAvg": 156.12,
+        "renPct": 35.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-23",
@@ -207,80 +251,96 @@
         "max": 581.52,
         "negH": 0.0,
         "peakAvg": 113.33,
-        "offAvg": 224.01
+        "offAvg": 224.01,
+        "renPct": 31.9,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-24",
-        "avg": 179.07,
+        "avg": 176.84,
         "min": 1.18,
         "max": 703.99,
         "negH": 0.0,
-        "peakAvg": 110.67,
-        "offAvg": 247.48
+        "peakAvg": 108.39,
+        "offAvg": 245.29,
+        "renPct": 29.2,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-25",
-        "avg": 139.5,
+        "avg": 139.54,
         "min": 24.31,
         "max": 424.61,
         "negH": 0.0,
         "peakAvg": 99.89,
-        "offAvg": 179.96
+        "offAvg": 179.18,
+        "renPct": 31.7,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-26",
-        "avg": 134.71,
+        "avg": 134.54,
         "min": 25.53,
         "max": 443.72,
         "negH": 0.0,
         "peakAvg": 97.92,
-        "offAvg": 172.28
+        "offAvg": 171.16,
+        "renPct": 31.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-27",
-        "avg": 105.6,
+        "avg": 104.5,
         "min": 0.01,
         "max": 298.5,
         "negH": 0.0,
-        "peakAvg": 64.09,
-        "offAvg": 146.24
+        "peakAvg": 62.75,
+        "offAvg": 146.24,
+        "renPct": 36.1,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-28",
-        "avg": 94.5,
+        "avg": 88.58,
         "min": -0.75,
         "max": 194.88,
-        "negH": 1.75,
-        "peakAvg": 51.9,
-        "offAvg": 131.77
+        "negH": 2.0,
+        "peakAvg": 45.4,
+        "offAvg": 131.77,
+        "renPct": 33.6,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-29",
-        "avg": 147.42,
+        "avg": 146.34,
         "min": 77.26,
         "max": 411.75,
         "negH": 0.0,
-        "peakAvg": 123.4,
-        "offAvg": 170.44
+        "peakAvg": 122.24,
+        "offAvg": 170.44,
+        "renPct": 32.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-30",
-        "avg": 164.5,
+        "avg": 161.26,
         "min": 81.12,
         "max": 533.88,
         "negH": 0.0,
-        "peakAvg": 137.09,
-        "offAvg": 193.15
+        "peakAvg": 136.04,
+        "offAvg": 186.48,
+        "renPct": 29.1,
+        "domFuel": "Gas"
       }
     ],
     "DK_W": [
       {
         "d": "2026-06-01",
-        "avg": 152.55,
+        "avg": 151.86,
         "min": 86.0,
         "max": 422.28,
         "negH": 0.0,
-        "peakAvg": 123.81,
+        "peakAvg": 123.02,
         "offAvg": 180.7
       },
       {
@@ -303,11 +363,11 @@
       },
       {
         "d": "2026-06-04",
-        "avg": 64.05,
+        "avg": 63.48,
         "min": 6.54,
         "max": 121.75,
         "negH": 0.0,
-        "peakAvg": 41.28,
+        "peakAvg": 40.62,
         "offAvg": 86.35
       },
       {
@@ -321,30 +381,30 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 94.9,
+        "avg": 94.1,
         "min": 12.61,
         "max": 164.04,
         "negH": 0.0,
-        "peakAvg": 58.05,
+        "peakAvg": 57.21,
         "offAvg": 130.99
       },
       {
         "d": "2026-06-07",
-        "avg": 47.81,
+        "avg": 47.31,
         "min": -31.37,
         "max": 148.73,
         "negH": 8.75,
-        "peakAvg": 7.9,
+        "peakAvg": 7.74,
         "offAvg": 86.88
       },
       {
         "d": "2026-06-08",
-        "avg": 127.47,
+        "avg": 127.49,
         "min": 62.99,
         "max": 227.3,
         "negH": 0.0,
-        "peakAvg": 107.03,
-        "offAvg": 148.35
+        "peakAvg": 107.02,
+        "offAvg": 147.95
       },
       {
         "d": "2026-06-09",
@@ -384,30 +444,30 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 26.22,
+        "avg": 25.67,
         "min": -31.27,
         "max": 108.98,
-        "negH": 9.25,
-        "peakAvg": -7.59,
+        "negH": 9.5,
+        "peakAvg": -7.28,
         "offAvg": 58.62
       },
       {
         "d": "2026-06-14",
-        "avg": 32.55,
+        "avg": 25.76,
         "min": -2.68,
         "max": 100.42,
-        "negH": 3.5,
-        "peakAvg": 9.25,
-        "offAvg": 46.93
+        "negH": 4.5,
+        "peakAvg": 5.57,
+        "offAvg": 45.95
       },
       {
         "d": "2026-06-15",
-        "avg": 70.25,
+        "avg": 65.09,
         "min": 1.33,
         "max": 172.68,
         "negH": 0.0,
-        "peakAvg": 43.47,
-        "offAvg": 93.61
+        "peakAvg": 37.38,
+        "offAvg": 92.79
       },
       {
         "d": "2026-06-16",
@@ -447,20 +507,20 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 100.47,
+        "avg": 87.91,
         "min": -0.02,
         "max": 199.54,
-        "negH": 1.25,
-        "peakAvg": 56.37,
+        "negH": 3.25,
+        "peakAvg": 42.27,
         "offAvg": 133.55
       },
       {
         "d": "2026-06-21",
-        "avg": 97.58,
+        "avg": 83.36,
         "min": 0.0,
         "max": 154.18,
         "negH": 0.0,
-        "peakAvg": 52.57,
+        "peakAvg": 37.24,
         "offAvg": 129.47
       },
       {
@@ -510,20 +570,20 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 101.7,
+        "avg": 100.66,
         "min": 2.0,
         "max": 264.26,
         "negH": 0.0,
-        "peakAvg": 59.58,
+        "peakAvg": 58.38,
         "offAvg": 142.94
       },
       {
         "d": "2026-06-28",
-        "avg": 89.52,
+        "avg": 86.77,
         "min": 0.0,
         "max": 168.19,
         "negH": 0.0,
-        "peakAvg": 45.95,
+        "peakAvg": 43.18,
         "offAvg": 130.37
       },
       {
@@ -584,12 +644,12 @@
       },
       {
         "d": "2026-06-05",
-        "avg": 98.69,
+        "avg": 98.89,
         "min": 16.3,
         "max": 194.75,
         "negH": 0.0,
         "peakAvg": 81.21,
-        "offAvg": 116.55
+        "offAvg": 116.57
       },
       {
         "d": "2026-06-06",
@@ -602,11 +662,11 @@
       },
       {
         "d": "2026-06-07",
-        "avg": 51.08,
+        "avg": 50.55,
         "min": -1.93,
         "max": 141.81,
         "negH": 1.25,
-        "peakAvg": 15.3,
+        "peakAvg": 15.0,
         "offAvg": 86.11
       },
       {
@@ -656,29 +716,29 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 35.35,
+        "avg": 34.71,
         "min": 2.38,
         "max": 105.45,
         "negH": 0.0,
-        "peakAvg": 12.08,
+        "peakAvg": 11.79,
         "offAvg": 57.64
       },
       {
         "d": "2026-06-14",
-        "avg": 23.75,
+        "avg": 19.54,
         "min": -1.2,
         "max": 98.89,
-        "negH": 3.0,
-        "peakAvg": 9.18,
+        "negH": 4.25,
+        "peakAvg": 5.92,
         "offAvg": 33.16
       },
       {
         "d": "2026-06-15",
-        "avg": 61.28,
+        "avg": 60.7,
         "min": 5.0,
         "max": 170.02,
         "negH": 0.0,
-        "peakAvg": 43.93,
+        "peakAvg": 43.13,
         "offAvg": 78.27
       },
       {
@@ -719,20 +779,20 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 98.65,
+        "avg": 86.32,
         "min": -0.02,
         "max": 195.95,
-        "negH": 1.25,
-        "peakAvg": 55.31,
+        "negH": 3.25,
+        "peakAvg": 41.48,
         "offAvg": 131.15
       },
       {
         "d": "2026-06-21",
-        "avg": 95.95,
+        "avg": 80.97,
         "min": 0.0,
         "max": 155.01,
         "negH": 0.0,
-        "peakAvg": 52.86,
+        "peakAvg": 36.36,
         "offAvg": 125.58
       },
       {
@@ -791,12 +851,12 @@
       },
       {
         "d": "2026-06-28",
-        "avg": 80.13,
+        "avg": 80.99,
         "min": 11.72,
         "max": 167.62,
         "negH": 0.0,
         "peakAvg": 44.32,
-        "offAvg": 116.71
+        "offAvg": 117.65
       },
       {
         "d": "2026-06-29",
@@ -847,11 +907,11 @@
       },
       {
         "d": "2026-06-04",
-        "avg": 91.43,
+        "avg": 88.57,
         "min": 0.0,
         "max": 233.99,
         "negH": 0.0,
-        "peakAvg": 46.91,
+        "peakAvg": 43.98,
         "offAvg": 133.17
       },
       {
@@ -865,20 +925,20 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 87.74,
+        "avg": 84.09,
         "min": -0.07,
         "max": 156.91,
-        "negH": 2.0,
-        "peakAvg": 43.89,
+        "negH": 2.75,
+        "peakAvg": 40.23,
         "offAvg": 127.95
       },
       {
         "d": "2026-06-07",
-        "avg": 46.28,
+        "avg": 45.11,
         "min": -55.18,
         "max": 144.37,
-        "negH": 9.75,
-        "peakAvg": 1.66,
+        "negH": 10.25,
+        "peakAvg": 1.19,
         "offAvg": 89.04
       },
       {
@@ -892,12 +952,12 @@
       },
       {
         "d": "2026-06-09",
-        "avg": 126.81,
+        "avg": 127.73,
         "min": 15.99,
         "max": 224.63,
         "negH": 0.0,
         "peakAvg": 97.51,
-        "offAvg": 156.74
+        "offAvg": 157.95
       },
       {
         "d": "2026-06-10",
@@ -928,11 +988,11 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 48.92,
+        "avg": 47.42,
         "min": -52.99,
         "max": 212.15,
-        "negH": 7.75,
-        "peakAvg": 7.89,
+        "negH": 8.25,
+        "peakAvg": 6.59,
         "offAvg": 88.25
       },
       {
@@ -991,20 +1051,20 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 112.9,
+        "avg": 98.78,
         "min": -0.02,
         "max": 395.19,
-        "negH": 1.25,
-        "peakAvg": 73.93,
+        "negH": 3.25,
+        "peakAvg": 55.45,
         "offAvg": 142.12
       },
       {
         "d": "2026-06-21",
-        "avg": 100.57,
+        "avg": 84.85,
         "min": -0.01,
         "max": 191.49,
-        "negH": 0.5,
-        "peakAvg": 52.85,
+        "negH": 1.75,
+        "peakAvg": 36.34,
         "offAvg": 133.37
       },
       {
@@ -1054,20 +1114,20 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 121.5,
+        "avg": 120.23,
         "min": 0.03,
         "max": 445.09,
         "negH": 0.0,
-        "peakAvg": 74.29,
+        "peakAvg": 72.74,
         "offAvg": 167.73
       },
       {
         "d": "2026-06-28",
-        "avg": 103.79,
+        "avg": 96.22,
         "min": -0.34,
         "max": 278.92,
-        "negH": 1.0,
-        "peakAvg": 58.15,
+        "negH": 1.5,
+        "peakAvg": 49.66,
         "offAvg": 142.78
       },
       {
@@ -1078,6 +1138,15 @@
         "negH": 0.0,
         "peakAvg": 194.32,
         "offAvg": 251.14
+      },
+      {
+        "d": "2026-06-30",
+        "avg": 290.71,
+        "min": 91.35,
+        "max": 999.0,
+        "negH": 0.0,
+        "peakAvg": 260.62,
+        "offAvg": 320.8
       }
     ],
     "SK": [
@@ -1128,20 +1197,20 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 85.6,
+        "avg": 83.81,
         "min": -0.07,
         "max": 157.74,
-        "negH": 2.25,
-        "peakAvg": 42.43,
+        "negH": 2.75,
+        "peakAvg": 40.67,
         "offAvg": 126.96
       },
       {
         "d": "2026-06-07",
-        "avg": 45.11,
+        "avg": 43.97,
         "min": -51.51,
         "max": 144.58,
-        "negH": 10.0,
-        "peakAvg": -0.05,
+        "negH": 10.5,
+        "peakAvg": -0.44,
         "offAvg": 88.39
       },
       {
@@ -1191,11 +1260,11 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 34.43,
+        "avg": 33.23,
         "min": -52.99,
         "max": 114.4,
-        "negH": 9.75,
-        "peakAvg": -8.59,
+        "negH": 10.25,
+        "peakAvg": -9.2,
         "offAvg": 75.66
       },
       {
@@ -1254,20 +1323,20 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 103.5,
+        "avg": 90.56,
         "min": -0.02,
         "max": 236.5,
-        "negH": 1.25,
-        "peakAvg": 61.55,
+        "negH": 3.25,
+        "peakAvg": 46.16,
         "offAvg": 134.96
       },
       {
         "d": "2026-06-21",
-        "avg": 98.75,
+        "avg": 83.32,
         "min": -0.01,
         "max": 168.2,
-        "negH": 0.5,
-        "peakAvg": 51.3,
+        "negH": 2.5,
+        "peakAvg": 35.27,
         "offAvg": 131.37
       },
       {
@@ -1299,12 +1368,12 @@
       },
       {
         "d": "2026-06-25",
-        "avg": 156.24,
+        "avg": 156.11,
         "min": 24.83,
         "max": 500.27,
         "negH": 0.0,
         "peakAvg": 116.33,
-        "offAvg": 196.99
+        "offAvg": 195.88
       },
       {
         "d": "2026-06-26",
@@ -1326,11 +1395,11 @@
       },
       {
         "d": "2026-06-28",
-        "avg": 92.62,
+        "avg": 88.75,
         "min": -0.59,
         "max": 242.69,
-        "negH": 1.75,
-        "peakAvg": 48.7,
+        "negH": 2.0,
+        "peakAvg": 44.63,
         "offAvg": 132.87
       },
       {
@@ -1341,150 +1410,159 @@
         "negH": 0.0,
         "peakAvg": 161.87,
         "offAvg": 203.57
+      },
+      {
+        "d": "2026-06-30",
+        "avg": 247.79,
+        "min": 91.35,
+        "max": 755.42,
+        "negH": 0.0,
+        "peakAvg": 229.46,
+        "offAvg": 266.12
       }
     ],
     "DE_LU": [
       {
         "d": "2026-06-01",
-        "avg": 150.26,
-        "min": 50.2,
-        "max": 440.96,
+        "avg": 151.86,
+        "min": 86.0,
+        "max": 422.28,
         "negH": 0.0,
-        "peakAvg": 117.4,
-        "offAvg": 183.12,
-        "renPct": 61.9,
+        "peakAvg": 123.02,
+        "offAvg": 180.7,
+        "renPct": 55.8,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-02",
-        "avg": 123.9,
-        "min": 78.55,
-        "max": 195.06,
+        "avg": 122.02,
+        "min": 78.86,
+        "max": 177.62,
         "negH": 0.0,
-        "peakAvg": 111.23,
-        "offAvg": 136.57,
-        "renPct": 63.0,
+        "peakAvg": 109.65,
+        "offAvg": 134.39,
+        "renPct": 60.6,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-03",
-        "avg": 99.62,
-        "min": 14.54,
-        "max": 164.57,
+        "avg": 102.64,
+        "min": 25.89,
+        "max": 154.15,
         "negH": 0.0,
-        "peakAvg": 78.8,
-        "offAvg": 120.44,
-        "renPct": 49.3,
-        "domFuel": "Gas"
+        "peakAvg": 85.97,
+        "offAvg": 119.3,
+        "renPct": 67.8,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-04",
-        "avg": 60.25,
-        "min": -3.89,
-        "max": 120.93,
-        "negH": 2.5,
-        "peakAvg": 34.77,
-        "offAvg": 85.73,
-        "renPct": 71.0,
+        "avg": 61.34,
+        "min": -0.08,
+        "max": 121.75,
+        "negH": 3.5,
+        "peakAvg": 35.88,
+        "offAvg": 86.81,
+        "renPct": 78.9,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-05",
-        "avg": 99.58,
-        "min": 18.25,
-        "max": 206.75,
+        "avg": 100.36,
+        "min": 16.0,
+        "max": 194.72,
         "negH": 0.0,
-        "peakAvg": 78.74,
-        "offAvg": 120.41,
-        "renPct": 72.7,
-        "domFuel": "Solar"
+        "peakAvg": 80.82,
+        "offAvg": 119.9,
+        "renPct": 70.1,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-06",
-        "avg": 90.71,
-        "min": -21.15,
-        "max": 169.01,
-        "negH": 3.25,
-        "peakAvg": 45.13,
-        "offAvg": 136.28,
-        "renPct": 58.3,
+        "avg": 88.42,
+        "min": -0.06,
+        "max": 164.04,
+        "negH": 2.0,
+        "peakAvg": 45.86,
+        "offAvg": 130.99,
+        "renPct": 63.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-07",
-        "avg": 49.32,
+        "avg": 42.67,
         "min": -50.25,
-        "max": 145.91,
-        "negH": 8.0,
-        "peakAvg": 4.88,
-        "offAvg": 93.76,
-        "renPct": 77.6,
-        "domFuel": "Solar"
+        "max": 148.73,
+        "negH": 10.25,
+        "peakAvg": -1.54,
+        "offAvg": 86.88,
+        "renPct": 73.6,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-08",
-        "avg": 124.44,
-        "min": 56.19,
-        "max": 224.03,
+        "avg": 124.25,
+        "min": 43.7,
+        "max": 227.3,
         "negH": 0.0,
-        "peakAvg": 104.02,
-        "offAvg": 144.86,
-        "renPct": 42.9,
-        "domFuel": "Gas"
+        "peakAvg": 100.56,
+        "offAvg": 147.95,
+        "renPct": 59.6,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-09",
-        "avg": 98.62,
-        "min": 1.15,
-        "max": 171.41,
+        "avg": 96.87,
+        "min": 0.09,
+        "max": 162.52,
         "negH": 0.0,
-        "peakAvg": 66.23,
-        "offAvg": 131.0,
-        "renPct": 66.1,
+        "peakAvg": 64.14,
+        "offAvg": 129.61,
+        "renPct": 68.6,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-10",
-        "avg": 126.2,
-        "min": 71.17,
+        "avg": 122.51,
+        "min": 64.0,
         "max": 239.68,
         "negH": 0.0,
-        "peakAvg": 108.01,
-        "offAvg": 144.39,
-        "renPct": 67.2,
-        "domFuel": "Solar"
+        "peakAvg": 102.99,
+        "offAvg": 142.03,
+        "renPct": 59.6,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-11",
-        "avg": 115.97,
-        "min": 30.07,
-        "max": 193.83,
+        "avg": 112.06,
+        "min": 30.03,
+        "max": 187.41,
         "negH": 0.0,
-        "peakAvg": 90.45,
-        "offAvg": 141.5,
-        "renPct": 57.7,
+        "peakAvg": 86.7,
+        "offAvg": 137.43,
+        "renPct": 59.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-12",
-        "avg": 97.48,
-        "min": 45.99,
-        "max": 129.62,
+        "avg": 97.46,
+        "min": 51.26,
+        "max": 134.49,
         "negH": 0.0,
-        "peakAvg": 85.96,
-        "offAvg": 109.0,
-        "renPct": 59.7,
+        "peakAvg": 89.3,
+        "offAvg": 105.62,
+        "renPct": 65.5,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-13",
-        "avg": 27.49,
+        "avg": 26.82,
         "min": -52.99,
         "max": 110.49,
-        "negH": 9.75,
-        "peakAvg": -13.05,
-        "offAvg": 67.17,
-        "renPct": 83.1,
+        "negH": 10.25,
+        "peakAvg": -13.48,
+        "offAvg": 67.11,
+        "renPct": 81.1,
         "domFuel": "Wind"
       },
       {
@@ -1495,184 +1573,184 @@
         "negH": 11.0,
         "peakAvg": -3.82,
         "offAvg": 54.06,
-        "renPct": 84.4,
+        "renPct": 80.7,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-15",
-        "avg": 73.93,
-        "min": -4.9,
-        "max": 168.58,
-        "negH": 2.5,
-        "peakAvg": 37.8,
-        "offAvg": 110.07,
-        "renPct": 80.2,
+        "avg": 74.26,
+        "min": -3.0,
+        "max": 172.17,
+        "negH": 4.5,
+        "peakAvg": 36.38,
+        "offAvg": 112.15,
+        "renPct": 75.0,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-16",
-        "avg": 115.54,
-        "min": 44.98,
-        "max": 203.81,
+        "avg": 113.08,
+        "min": 40.67,
+        "max": 195.87,
         "negH": 0.0,
-        "peakAvg": 93.16,
-        "offAvg": 137.92,
-        "renPct": 61.4,
-        "domFuel": "Solar"
+        "peakAvg": 91.7,
+        "offAvg": 134.45,
+        "renPct": 55.7,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-17",
-        "avg": 117.27,
-        "min": 52.86,
-        "max": 186.41,
+        "avg": 117.63,
+        "min": 55.71,
+        "max": 174.87,
         "negH": 0.0,
-        "peakAvg": 92.2,
-        "offAvg": 142.35,
-        "renPct": 65.2,
+        "peakAvg": 94.11,
+        "offAvg": 141.15,
+        "renPct": 57.2,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-18",
-        "avg": 138.63,
-        "min": 15.55,
-        "max": 516.74,
+        "avg": 139.92,
+        "min": 11.01,
+        "max": 544.75,
         "negH": 0.0,
-        "peakAvg": 87.17,
-        "offAvg": 190.09,
-        "renPct": 67.3,
+        "peakAvg": 86.18,
+        "offAvg": 193.65,
+        "renPct": 57.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-19",
-        "avg": 110.56,
-        "min": 12.64,
-        "max": 218.03,
+        "avg": 108.18,
+        "min": 9.63,
+        "max": 212.62,
         "negH": 0.0,
-        "peakAvg": 77.75,
-        "offAvg": 143.37,
-        "renPct": 69.8,
+        "peakAvg": 73.69,
+        "offAvg": 142.68,
+        "renPct": 61.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-20",
-        "avg": 88.65,
-        "min": -5.29,
-        "max": 199.53,
-        "negH": 3.75,
-        "peakAvg": 43.31,
-        "offAvg": 133.04,
-        "renPct": 75.4,
+        "avg": 87.47,
+        "min": -0.02,
+        "max": 194.17,
+        "negH": 3.25,
+        "peakAvg": 42.11,
+        "offAvg": 132.83,
+        "renPct": 67.1,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-21",
-        "avg": 83.41,
-        "min": -8.9,
-        "max": 166.41,
-        "negH": 2.75,
-        "peakAvg": 37.2,
-        "offAvg": 129.62,
-        "renPct": 70.0,
+        "avg": 83.0,
+        "min": -0.01,
+        "max": 154.44,
+        "negH": 2.5,
+        "peakAvg": 36.51,
+        "offAvg": 129.49,
+        "renPct": 61.8,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-22",
-        "avg": 132.76,
-        "min": 35.98,
-        "max": 409.67,
+        "avg": 124.09,
+        "min": 29.71,
+        "max": 308.06,
         "negH": 0.0,
-        "peakAvg": 103.31,
-        "offAvg": 162.2,
-        "renPct": 66.6,
+        "peakAvg": 92.01,
+        "offAvg": 156.16,
+        "renPct": 59.3,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-23",
-        "avg": 172.14,
-        "min": 50.91,
-        "max": 578.69,
+        "avg": 174.91,
+        "min": 57.33,
+        "max": 615.02,
         "negH": 0.0,
-        "peakAvg": 115.35,
-        "offAvg": 228.93,
-        "renPct": 60.3,
+        "peakAvg": 119.03,
+        "offAvg": 230.79,
+        "renPct": 52.3,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-24",
-        "avg": 202.51,
-        "min": 59.67,
-        "max": 823.55,
+        "avg": 207.84,
+        "min": 64.25,
+        "max": 747.1,
         "negH": 0.0,
-        "peakAvg": 131.77,
-        "offAvg": 273.25,
-        "renPct": 61.7,
+        "peakAvg": 137.91,
+        "offAvg": 277.77,
+        "renPct": 53.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-25",
-        "avg": 134.45,
-        "min": 39.86,
-        "max": 301.12,
+        "avg": 133.54,
+        "min": 23.39,
+        "max": 363.0,
         "negH": 0.0,
-        "peakAvg": 97.01,
-        "offAvg": 171.89,
-        "renPct": 64.3,
+        "peakAvg": 90.93,
+        "offAvg": 176.15,
+        "renPct": 57.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-26",
-        "avg": 136.97,
-        "min": 28.12,
-        "max": 424.44,
+        "avg": 135.11,
+        "min": 28.54,
+        "max": 406.17,
         "negH": 0.0,
-        "peakAvg": 99.39,
-        "offAvg": 174.56,
-        "renPct": 53.5,
-        "domFuel": "Gas"
+        "peakAvg": 98.67,
+        "offAvg": 171.56,
+        "renPct": 60.4,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-27",
-        "avg": 102.58,
-        "min": 1.72,
-        "max": 256.69,
-        "negH": 0.0,
-        "peakAvg": 60.44,
-        "offAvg": 144.72,
-        "renPct": 66.8,
+        "avg": 99.42,
+        "min": -0.01,
+        "max": 252.34,
+        "negH": 0.25,
+        "peakAvg": 57.44,
+        "offAvg": 141.4,
+        "renPct": 61.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-28",
-        "avg": 86.3,
-        "min": -2.29,
-        "max": 171.58,
-        "negH": 2.0,
-        "peakAvg": 40.56,
-        "offAvg": 132.04,
-        "renPct": 73.0,
+        "avg": 85.0,
+        "min": -0.92,
+        "max": 166.72,
+        "negH": 2.25,
+        "peakAvg": 40.02,
+        "offAvg": 129.99,
+        "renPct": 66.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-29",
-        "avg": 148.91,
-        "min": 81.68,
-        "max": 432.61,
+        "avg": 140.28,
+        "min": 77.26,
+        "max": 341.8,
         "negH": 0.0,
-        "peakAvg": 120.41,
-        "offAvg": 177.41,
-        "renPct": 60.3,
-        "domFuel": "Solar"
+        "peakAvg": 114.69,
+        "offAvg": 165.86,
+        "renPct": 52.8,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-30",
-        "avg": 195.0,
-        "min": 92.67,
-        "max": 579.57,
+        "avg": 187.33,
+        "min": 91.35,
+        "max": 536.72,
         "negH": 0.0,
-        "peakAvg": 149.21,
-        "offAvg": 240.8,
-        "renPct": 56.7,
-        "domFuel": "Solar"
+        "peakAvg": 156.87,
+        "offAvg": 217.78,
+        "renPct": 49.8,
+        "domFuel": "Gas"
       }
     ],
     "CZ": [
@@ -1683,7 +1761,9 @@
         "max": 396.4,
         "negH": 0.0,
         "peakAvg": 124.63,
-        "offAvg": 175.28
+        "offAvg": 175.28,
+        "renPct": 13.0,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-02",
@@ -1692,7 +1772,9 @@
         "max": 174.25,
         "negH": 0.0,
         "peakAvg": 106.9,
-        "offAvg": 136.95
+        "offAvg": 136.95,
+        "renPct": 16.9,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-03",
@@ -1701,16 +1783,20 @@
         "max": 160.96,
         "negH": 0.0,
         "peakAvg": 105.59,
-        "offAvg": 124.21
+        "offAvg": 124.21,
+        "renPct": 11.8,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-04",
-        "avg": 71.87,
+        "avg": 67.38,
         "min": -0.19,
         "max": 126.03,
-        "negH": 3.25,
-        "peakAvg": 44.3,
-        "offAvg": 96.0
+        "negH": 4.75,
+        "peakAvg": 38.75,
+        "offAvg": 96.0,
+        "renPct": 18.3,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-05",
@@ -1719,25 +1805,31 @@
         "max": 185.77,
         "negH": 0.0,
         "peakAvg": 86.84,
-        "offAvg": 120.06
+        "offAvg": 120.06,
+        "renPct": 13.6,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-06",
-        "avg": 88.4,
+        "avg": 84.72,
         "min": -0.07,
         "max": 158.77,
-        "negH": 2.0,
-        "peakAvg": 45.41,
-        "offAvg": 127.81
+        "negH": 2.75,
+        "peakAvg": 41.63,
+        "offAvg": 127.81,
+        "renPct": 19.7,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-07",
-        "avg": 45.14,
+        "avg": 44.0,
         "min": -50.8,
         "max": 145.25,
-        "negH": 10.0,
-        "peakAvg": 0.03,
-        "offAvg": 88.36
+        "negH": 10.5,
+        "peakAvg": -0.37,
+        "offAvg": 88.36,
+        "renPct": 18.7,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-08",
@@ -1746,7 +1838,9 @@
         "max": 206.2,
         "negH": 0.0,
         "peakAvg": 93.12,
-        "offAvg": 136.32
+        "offAvg": 136.32,
+        "renPct": 20.1,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-09",
@@ -1755,7 +1849,9 @@
         "max": 153.92,
         "negH": 0.0,
         "peakAvg": 88.23,
-        "offAvg": 131.11
+        "offAvg": 131.11,
+        "renPct": 11.6,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-10",
@@ -1764,7 +1860,9 @@
         "max": 226.0,
         "negH": 0.0,
         "peakAvg": 108.43,
-        "offAvg": 141.83
+        "offAvg": 141.83,
+        "renPct": 9.4,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-11",
@@ -1773,7 +1871,9 @@
         "max": 168.75,
         "negH": 0.0,
         "peakAvg": 94.18,
-        "offAvg": 127.19
+        "offAvg": 127.19,
+        "renPct": 15.0,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-12",
@@ -1782,16 +1882,20 @@
         "max": 139.72,
         "negH": 0.0,
         "peakAvg": 93.37,
-        "offAvg": 109.95
+        "offAvg": 109.95,
+        "renPct": 14.6,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-13",
-        "avg": 32.96,
+        "avg": 31.79,
         "min": -52.99,
         "max": 109.98,
-        "negH": 9.75,
-        "peakAvg": -9.88,
-        "offAvg": 74.02
+        "negH": 10.25,
+        "peakAvg": -10.44,
+        "offAvg": 74.02,
+        "renPct": 21.0,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-14",
@@ -1800,7 +1904,9 @@
         "max": 122.49,
         "negH": 11.5,
         "peakAvg": -6.34,
-        "offAvg": 52.81
+        "offAvg": 52.81,
+        "renPct": 20.6,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-15",
@@ -1809,7 +1915,9 @@
         "max": 170.03,
         "negH": 0.5,
         "peakAvg": 38.09,
-        "offAvg": 111.75
+        "offAvg": 111.75,
+        "renPct": 18.4,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-16",
@@ -1818,16 +1926,20 @@
         "max": 190.16,
         "negH": 0.0,
         "peakAvg": 76.87,
-        "offAvg": 132.85
+        "offAvg": 132.85,
+        "renPct": 15.9,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-17",
-        "avg": 116.17,
+        "avg": 116.31,
         "min": 47.79,
         "max": 175.53,
         "negH": 0.0,
         "peakAvg": 91.17,
-        "offAvg": 141.71
+        "offAvg": 141.44,
+        "renPct": 15.0,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-18",
@@ -1836,7 +1948,9 @@
         "max": 495.07,
         "negH": 0.0,
         "peakAvg": 84.83,
-        "offAvg": 185.84
+        "offAvg": 185.84,
+        "renPct": 15.5,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-19",
@@ -1845,25 +1959,31 @@
         "max": 190.42,
         "negH": 0.0,
         "peakAvg": 72.39,
-        "offAvg": 139.44
+        "offAvg": 139.44,
+        "renPct": 16.7,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-20",
-        "avg": 97.46,
+        "avg": 85.28,
         "min": -0.02,
         "max": 176.23,
-        "negH": 1.25,
-        "peakAvg": 53.92,
-        "offAvg": 130.11
+        "negH": 3.25,
+        "peakAvg": 40.44,
+        "offAvg": 130.11,
+        "renPct": 17.1,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-21",
-        "avg": 97.26,
+        "avg": 82.06,
         "min": -0.01,
         "max": 153.23,
-        "negH": 0.5,
-        "peakAvg": 50.25,
-        "offAvg": 129.57
+        "negH": 2.5,
+        "peakAvg": 34.55,
+        "offAvg": 129.57,
+        "renPct": 17.3,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-22",
@@ -1872,7 +1992,9 @@
         "max": 312.77,
         "negH": 0.0,
         "peakAvg": 92.34,
-        "offAvg": 156.1
+        "offAvg": 156.1,
+        "renPct": 17.3,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-23",
@@ -1881,7 +2003,9 @@
         "max": 572.79,
         "negH": 0.0,
         "peakAvg": 119.82,
-        "offAvg": 223.32
+        "offAvg": 223.32,
+        "renPct": 15.7,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-24",
@@ -1890,16 +2014,20 @@
         "max": 692.19,
         "negH": 0.0,
         "peakAvg": 131.85,
-        "offAvg": 265.54
+        "offAvg": 265.54,
+        "renPct": 17.1,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-25",
-        "avg": 129.46,
+        "avg": 129.6,
         "min": 24.61,
         "max": 327.6,
         "negH": 0.0,
         "peakAvg": 89.42,
-        "offAvg": 170.35
+        "offAvg": 169.78,
+        "renPct": 16.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-26",
@@ -1908,25 +2036,31 @@
         "max": 387.21,
         "negH": 0.0,
         "peakAvg": 96.47,
-        "offAvg": 167.0
+        "offAvg": 167.0,
+        "renPct": 16.2,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-27",
-        "avg": 95.9,
+        "avg": 94.9,
         "min": 0.0,
         "max": 200.83,
         "negH": 0.0,
-        "peakAvg": 56.34,
-        "offAvg": 134.62
+        "peakAvg": 55.17,
+        "offAvg": 134.62,
+        "renPct": 16.4,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-28",
-        "avg": 86.72,
+        "avg": 83.1,
         "min": -0.81,
         "max": 162.86,
-        "negH": 1.75,
-        "peakAvg": 42.77,
-        "offAvg": 127.0
+        "negH": 2.0,
+        "peakAvg": 39.19,
+        "offAvg": 127.0,
+        "renPct": 16.2,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-29",
@@ -1935,7 +2069,9 @@
         "max": 250.91,
         "negH": 0.0,
         "peakAvg": 107.08,
-        "offAvg": 147.94
+        "offAvg": 147.94,
+        "renPct": 14.1,
+        "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-30",
@@ -1944,7 +2080,9 @@
         "max": 518.32,
         "negH": 0.0,
         "peakAvg": 150.34,
-        "offAvg": 197.91
+        "offAvg": 197.91,
+        "renPct": 13.3,
+        "domFuel": "Gas"
       }
     ],
     "LT": [
@@ -1995,12 +2133,12 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 88.94,
+        "avg": 89.18,
         "min": 12.52,
         "max": 159.53,
         "negH": 0.0,
         "peakAvg": 60.44,
-        "offAvg": 118.04
+        "offAvg": 117.91
       },
       {
         "d": "2026-06-07",
@@ -2031,11 +2169,11 @@
       },
       {
         "d": "2026-06-10",
-        "avg": 93.21,
+        "avg": 92.34,
         "min": 10.11,
         "max": 224.23,
         "negH": 0.0,
-        "peakAvg": 67.26,
+        "peakAvg": 66.07,
         "offAvg": 118.62
       },
       {
@@ -2067,21 +2205,21 @@
       },
       {
         "d": "2026-06-14",
-        "avg": 28.77,
+        "avg": 22.56,
         "min": -0.01,
         "max": 108.06,
-        "negH": 0.25,
-        "peakAvg": 14.81,
-        "offAvg": 37.58
+        "negH": 0.5,
+        "peakAvg": 9.01,
+        "offAvg": 36.11
       },
       {
         "d": "2026-06-15",
-        "avg": 71.82,
+        "avg": 71.36,
         "min": 9.6,
         "max": 170.98,
         "negH": 0.0,
         "peakAvg": 54.52,
-        "offAvg": 89.5
+        "offAvg": 88.21
       },
       {
         "d": "2026-06-16",
@@ -2094,11 +2232,11 @@
       },
       {
         "d": "2026-06-17",
-        "avg": 99.21,
+        "avg": 96.73,
         "min": 8.8,
         "max": 170.14,
         "negH": 0.0,
-        "peakAvg": 58.25,
+        "peakAvg": 55.86,
         "offAvg": 137.6
       },
       {
@@ -2121,29 +2259,29 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 55.66,
+        "avg": 52.76,
         "min": -0.06,
         "max": 137.3,
-        "negH": 4.5,
-        "peakAvg": 19.58,
-        "offAvg": 87.97
+        "negH": 5.75,
+        "peakAvg": 17.54,
+        "offAvg": 87.98
       },
       {
         "d": "2026-06-21",
-        "avg": 52.52,
+        "avg": 48.19,
         "min": 0.21,
         "max": 152.0,
         "negH": 0.0,
-        "peakAvg": 28.22,
+        "peakAvg": 23.62,
         "offAvg": 72.76
       },
       {
         "d": "2026-06-22",
-        "avg": 105.05,
+        "avg": 104.06,
         "min": 4.99,
         "max": 308.22,
         "negH": 0.0,
-        "peakAvg": 55.09,
+        "peakAvg": 54.15,
         "offAvg": 153.98
       },
       {
@@ -2157,12 +2295,12 @@
       },
       {
         "d": "2026-06-24",
-        "avg": 128.43,
+        "avg": 127.96,
         "min": 58.25,
         "max": 365.74,
         "negH": 0.0,
         "peakAvg": 105.34,
-        "offAvg": 152.0
+        "offAvg": 150.57
       },
       {
         "d": "2026-06-25",
@@ -2202,11 +2340,11 @@
       },
       {
         "d": "2026-06-29",
-        "avg": 77.72,
+        "avg": 75.39,
         "min": 14.0,
         "max": 155.46,
         "negH": 0.0,
-        "peakAvg": 45.58,
+        "peakAvg": 43.59,
         "offAvg": 107.19
       },
       {
@@ -2267,12 +2405,12 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 89.48,
+        "avg": 89.72,
         "min": 12.52,
         "max": 159.53,
         "negH": 0.0,
         "peakAvg": 61.52,
-        "offAvg": 118.04
+        "offAvg": 117.91
       },
       {
         "d": "2026-06-07",
@@ -2303,11 +2441,11 @@
       },
       {
         "d": "2026-06-10",
-        "avg": 93.21,
+        "avg": 92.34,
         "min": 10.11,
         "max": 224.23,
         "negH": 0.0,
-        "peakAvg": 67.26,
+        "peakAvg": 66.07,
         "offAvg": 118.62
       },
       {
@@ -2339,21 +2477,21 @@
       },
       {
         "d": "2026-06-14",
-        "avg": 28.77,
+        "avg": 22.56,
         "min": -0.01,
         "max": 108.06,
-        "negH": 0.25,
-        "peakAvg": 14.81,
-        "offAvg": 37.58
+        "negH": 0.5,
+        "peakAvg": 9.01,
+        "offAvg": 36.11
       },
       {
         "d": "2026-06-15",
-        "avg": 71.82,
+        "avg": 71.36,
         "min": 9.6,
         "max": 170.98,
         "negH": 0.0,
         "peakAvg": 54.52,
-        "offAvg": 89.5
+        "offAvg": 88.21
       },
       {
         "d": "2026-06-16",
@@ -2366,11 +2504,11 @@
       },
       {
         "d": "2026-06-17",
-        "avg": 99.21,
+        "avg": 96.73,
         "min": 8.8,
         "max": 170.14,
         "negH": 0.0,
-        "peakAvg": 58.25,
+        "peakAvg": 55.86,
         "offAvg": 137.6
       },
       {
@@ -2393,48 +2531,48 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 55.66,
+        "avg": 52.76,
         "min": -0.06,
         "max": 137.3,
-        "negH": 4.5,
-        "peakAvg": 19.58,
-        "offAvg": 87.97
+        "negH": 5.75,
+        "peakAvg": 17.54,
+        "offAvg": 87.98
       },
       {
         "d": "2026-06-21",
-        "avg": 52.53,
+        "avg": 48.2,
         "min": 0.23,
         "max": 152.0,
         "negH": 0.0,
-        "peakAvg": 28.24,
+        "peakAvg": 23.63,
         "offAvg": 72.76
       },
       {
         "d": "2026-06-22",
-        "avg": 99.31,
+        "avg": 93.04,
         "min": 4.99,
         "max": 308.22,
         "negH": 0.0,
-        "peakAvg": 38.37,
+        "peakAvg": 34.72,
         "offAvg": 151.36
       },
       {
         "d": "2026-06-23",
-        "avg": 102.74,
+        "avg": 101.98,
         "min": 24.98,
         "max": 248.38,
         "negH": 0.0,
-        "peakAvg": 61.51,
+        "peakAvg": 60.86,
         "offAvg": 143.11
       },
       {
         "d": "2026-06-24",
-        "avg": 128.43,
+        "avg": 127.96,
         "min": 58.25,
         "max": 365.74,
         "negH": 0.0,
         "peakAvg": 105.34,
-        "offAvg": 152.0
+        "offAvg": 150.57
       },
       {
         "d": "2026-06-25",
@@ -2443,7 +2581,7 @@
         "max": 214.88,
         "negH": 0.0,
         "peakAvg": 77.71,
-        "offAvg": 145.65
+        "offAvg": 145.66
       },
       {
         "d": "2026-06-26",
@@ -2474,20 +2612,20 @@
       },
       {
         "d": "2026-06-29",
-        "avg": 76.36,
+        "avg": 73.97,
         "min": 14.0,
         "max": 155.46,
         "negH": 0.0,
-        "peakAvg": 42.72,
+        "peakAvg": 40.74,
         "offAvg": 107.19
       },
       {
         "d": "2026-06-30",
-        "avg": 138.99,
+        "avg": 136.49,
         "min": 9.78,
         "max": 637.55,
         "negH": 0.0,
-        "peakAvg": 85.16,
+        "peakAvg": 82.4,
         "offAvg": 190.57
       }
     ],
@@ -2512,11 +2650,11 @@
       },
       {
         "d": "2026-06-03",
-        "avg": 118.6,
+        "avg": 118.1,
         "min": 53.97,
         "max": 171.63,
         "negH": 0.0,
-        "peakAvg": 106.44,
+        "peakAvg": 105.7,
         "offAvg": 130.51
       },
       {
@@ -2530,29 +2668,29 @@
       },
       {
         "d": "2026-06-05",
-        "avg": 108.11,
+        "avg": 108.81,
         "min": 19.12,
         "max": 176.27,
         "negH": 0.0,
         "peakAvg": 90.3,
-        "offAvg": 126.3
+        "offAvg": 127.33
       },
       {
         "d": "2026-06-06",
-        "avg": 85.06,
+        "avg": 82.4,
         "min": -0.07,
         "max": 154.47,
-        "negH": 2.5,
-        "peakAvg": 41.69,
+        "negH": 3.25,
+        "peakAvg": 39.09,
         "offAvg": 125.71
       },
       {
         "d": "2026-06-07",
-        "avg": 46.84,
+        "avg": 45.66,
         "min": -48.84,
         "max": 143.76,
-        "negH": 9.25,
-        "peakAvg": 2.16,
+        "negH": 9.75,
+        "peakAvg": 1.68,
         "offAvg": 89.65
       },
       {
@@ -2566,7 +2704,7 @@
       },
       {
         "d": "2026-06-09",
-        "avg": 121.09,
+        "avg": 121.1,
         "min": 15.99,
         "max": 186.1,
         "negH": 0.0,
@@ -2584,11 +2722,11 @@
       },
       {
         "d": "2026-06-11",
-        "avg": 94.51,
+        "avg": 94.71,
         "min": 6.1,
         "max": 174.0,
         "negH": 0.0,
-        "peakAvg": 64.15,
+        "peakAvg": 65.17,
         "offAvg": 124.24
       },
       {
@@ -2602,11 +2740,11 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 39.32,
+        "avg": 38.01,
         "min": -52.99,
         "max": 146.9,
-        "negH": 8.5,
-        "peakAvg": -5.53,
+        "negH": 9.0,
+        "peakAvg": -6.27,
         "offAvg": 82.3
       },
       {
@@ -2665,20 +2803,20 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 99.92,
+        "avg": 87.43,
         "min": -0.02,
         "max": 192.07,
-        "negH": 1.25,
-        "peakAvg": 57.93,
+        "negH": 3.25,
+        "peakAvg": 43.45,
         "offAvg": 131.4
       },
       {
         "d": "2026-06-21",
-        "avg": 95.68,
+        "avg": 82.72,
         "min": -0.01,
         "max": 159.61,
-        "negH": 0.5,
-        "peakAvg": 47.35,
+        "negH": 1.75,
+        "peakAvg": 34.52,
         "offAvg": 130.92
       },
       {
@@ -2710,11 +2848,11 @@
       },
       {
         "d": "2026-06-25",
-        "avg": 141.06,
+        "avg": 141.04,
         "min": 25.54,
         "max": 358.01,
         "negH": 0.0,
-        "peakAvg": 103.31,
+        "peakAvg": 104.05,
         "offAvg": 178.04
       },
       {
@@ -2728,21 +2866,21 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 101.34,
+        "avg": 100.28,
         "min": 0.1,
         "max": 241.89,
         "negH": 0.0,
-        "peakAvg": 61.39,
+        "peakAvg": 60.12,
         "offAvg": 140.45
       },
       {
         "d": "2026-06-28",
-        "avg": 85.1,
+        "avg": 85.88,
         "min": 0.0,
         "max": 174.3,
         "negH": 0.0,
         "peakAvg": 42.58,
-        "offAvg": 128.53
+        "offAvg": 129.18
       },
       {
         "d": "2026-06-29",
@@ -2772,7 +2910,7 @@
         "negH": 0.0,
         "peakAvg": 117.57,
         "offAvg": 170.97,
-        "renPct": 10.7,
+        "renPct": 7.7,
         "domFuel": "Gas"
       },
       {
@@ -2783,7 +2921,7 @@
         "negH": 0.0,
         "peakAvg": 115.99,
         "offAvg": 128.89,
-        "renPct": 18.1,
+        "renPct": 15.9,
         "domFuel": "Gas"
       },
       {
@@ -2794,18 +2932,18 @@
         "negH": 0.0,
         "peakAvg": 77.28,
         "offAvg": 110.59,
-        "renPct": 49.7,
+        "renPct": 32.7,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-04",
-        "avg": 59.73,
+        "avg": 55.37,
         "min": -0.05,
         "max": 109.12,
-        "negH": 1.75,
-        "peakAvg": 37.79,
+        "negH": 2.75,
+        "peakAvg": 32.28,
         "offAvg": 78.46,
-        "renPct": 69.7,
+        "renPct": 42.3,
         "domFuel": "Wind"
       },
       {
@@ -2816,40 +2954,40 @@
         "negH": 0.0,
         "peakAvg": 80.9,
         "offAvg": 114.05,
-        "renPct": 53.1,
-        "domFuel": "Wind"
+        "renPct": 21.6,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-06",
-        "avg": 87.14,
+        "avg": 87.48,
         "min": -0.06,
         "max": 165.58,
         "negH": 1.25,
         "peakAvg": 48.23,
-        "offAvg": 126.88,
-        "renPct": 22.6,
+        "offAvg": 126.74,
+        "renPct": 21.4,
         "domFuel": "Gas"
       },
       {
         "d": "2026-06-07",
-        "avg": 41.21,
+        "avg": 40.15,
         "min": -50.2,
         "max": 149.63,
-        "negH": 9.5,
-        "peakAvg": -2.07,
+        "negH": 10.0,
+        "peakAvg": -2.38,
         "offAvg": 82.68,
-        "renPct": 64.1,
+        "renPct": 36.0,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-08",
-        "avg": 129.08,
+        "avg": 129.1,
         "min": 62.99,
         "max": 227.3,
         "negH": 0.0,
         "peakAvg": 110.38,
-        "offAvg": 148.18,
-        "renPct": 25.7,
+        "offAvg": 147.81,
+        "renPct": 17.4,
         "domFuel": "Gas"
       },
       {
@@ -2860,7 +2998,7 @@
         "negH": 0.75,
         "peakAvg": 56.65,
         "offAvg": 123.03,
-        "renPct": 46.8,
+        "renPct": 26.4,
         "domFuel": "Wind"
       },
       {
@@ -2871,7 +3009,7 @@
         "negH": 0.0,
         "peakAvg": 93.0,
         "offAvg": 135.66,
-        "renPct": 36.8,
+        "renPct": 17.2,
         "domFuel": "Gas"
       },
       {
@@ -2882,7 +3020,7 @@
         "negH": 0.0,
         "peakAvg": 91.47,
         "offAvg": 132.25,
-        "renPct": 21.8,
+        "renPct": 19.2,
         "domFuel": "Gas"
       },
       {
@@ -2893,18 +3031,18 @@
         "negH": 0.0,
         "peakAvg": 79.63,
         "offAvg": 99.42,
-        "renPct": 56.8,
+        "renPct": 37.9,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-13",
-        "avg": 29.8,
+        "avg": 29.43,
         "min": -52.99,
         "max": 130.62,
-        "negH": 9.5,
-        "peakAvg": -12.77,
-        "offAvg": 71.47,
-        "renPct": 57.3,
+        "negH": 10.0,
+        "peakAvg": -13.21,
+        "offAvg": 72.06,
+        "renPct": 33.4,
         "domFuel": "Wind"
       },
       {
@@ -2915,7 +3053,7 @@
         "negH": 10.75,
         "peakAvg": -3.1,
         "offAvg": 63.18,
-        "renPct": 59.6,
+        "renPct": 33.2,
         "domFuel": "Wind"
       },
       {
@@ -2926,7 +3064,7 @@
         "negH": 3.0,
         "peakAvg": 46.11,
         "offAvg": 115.96,
-        "renPct": 35.9,
+        "renPct": 16.5,
         "domFuel": "Gas"
       },
       {
@@ -2937,7 +3075,7 @@
         "negH": 0.0,
         "peakAvg": 102.53,
         "offAvg": 134.84,
-        "renPct": 11.5,
+        "renPct": 6.6,
         "domFuel": "Gas"
       },
       {
@@ -2948,8 +3086,8 @@
         "negH": 0.0,
         "peakAvg": 100.28,
         "offAvg": 139.71,
-        "renPct": 60.0,
-        "domFuel": "Wind"
+        "renPct": 17.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-18",
@@ -2959,7 +3097,7 @@
         "negH": 0.0,
         "peakAvg": 89.24,
         "offAvg": 198.02,
-        "renPct": 6.6,
+        "renPct": 4.2,
         "domFuel": "Gas"
       },
       {
@@ -2970,29 +3108,29 @@
         "negH": 0.0,
         "peakAvg": 78.55,
         "offAvg": 143.83,
-        "renPct": 14.0,
+        "renPct": 8.8,
         "domFuel": "Gas"
       },
       {
         "d": "2026-06-20",
-        "avg": 98.53,
+        "avg": 88.26,
         "min": -0.04,
         "max": 200.41,
-        "negH": 1.75,
-        "peakAvg": 54.44,
+        "negH": 3.25,
+        "peakAvg": 43.1,
         "offAvg": 133.43,
-        "renPct": 17.2,
+        "renPct": 7.1,
         "domFuel": "Gas"
       },
       {
         "d": "2026-06-21",
-        "avg": 100.21,
+        "avg": 84.55,
         "min": -0.01,
         "max": 152.21,
-        "negH": 0.5,
-        "peakAvg": 57.75,
+        "negH": 2.5,
+        "peakAvg": 39.7,
         "offAvg": 129.4,
-        "renPct": 10.9,
+        "renPct": 10.1,
         "domFuel": "Gas"
       },
       {
@@ -3003,7 +3141,7 @@
         "negH": 0.0,
         "peakAvg": 91.26,
         "offAvg": 155.44,
-        "renPct": 29.9,
+        "renPct": 16.5,
         "domFuel": "Gas"
       },
       {
@@ -3014,7 +3152,7 @@
         "negH": 0.0,
         "peakAvg": 112.74,
         "offAvg": 239.18,
-        "renPct": 10.2,
+        "renPct": 5.7,
         "domFuel": "Gas"
       },
       {
@@ -3025,7 +3163,7 @@
         "negH": 0.0,
         "peakAvg": 138.92,
         "offAvg": 317.06,
-        "renPct": 9.0,
+        "renPct": 7.6,
         "domFuel": "Gas"
       },
       {
@@ -3036,7 +3174,7 @@
         "negH": 0.0,
         "peakAvg": 82.69,
         "offAvg": 174.08,
-        "renPct": 21.0,
+        "renPct": 15.5,
         "domFuel": "Gas"
       },
       {
@@ -3047,7 +3185,7 @@
         "negH": 0.0,
         "peakAvg": 94.36,
         "offAvg": 171.75,
-        "renPct": 21.6,
+        "renPct": 13.2,
         "domFuel": "Gas"
       },
       {
@@ -3058,18 +3196,18 @@
         "negH": 0.0,
         "peakAvg": 57.85,
         "offAvg": 144.97,
-        "renPct": 14.4,
+        "renPct": 8.1,
         "domFuel": "Gas"
       },
       {
         "d": "2026-06-28",
-        "avg": 86.5,
+        "avg": 83.8,
         "min": -2.07,
         "max": 163.4,
-        "negH": 3.0,
-        "peakAvg": 40.95,
+        "negH": 3.5,
+        "peakAvg": 38.39,
         "offAvg": 129.2,
-        "renPct": 14.1,
+        "renPct": 15.2,
         "domFuel": "Gas"
       },
       {
@@ -3080,7 +3218,18 @@
         "negH": 0.0,
         "peakAvg": 115.49,
         "offAvg": 175.7,
-        "renPct": 8.2,
+        "renPct": 5.9,
+        "domFuel": "Gas"
+      },
+      {
+        "d": "2026-06-30",
+        "avg": 200.38,
+        "min": 91.35,
+        "max": 589.78,
+        "negH": 0.0,
+        "peakAvg": 164.53,
+        "offAvg": 236.23,
+        "renPct": 2.0,
         "domFuel": "Gas"
       }
     ],
@@ -3132,20 +3281,20 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 84.58,
+        "avg": 82.82,
         "min": -0.06,
         "max": 154.93,
-        "negH": 2.5,
-        "peakAvg": 41.17,
+        "negH": 3.0,
+        "peakAvg": 39.45,
         "offAvg": 126.19
       },
       {
         "d": "2026-06-07",
-        "avg": 47.26,
+        "avg": 46.08,
         "min": -45.44,
         "max": 143.88,
-        "negH": 9.25,
-        "peakAvg": 2.98,
+        "negH": 9.75,
+        "peakAvg": 2.46,
         "offAvg": 89.7
       },
       {
@@ -3195,20 +3344,20 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 41.0,
+        "avg": 39.66,
         "min": -52.99,
         "max": 138.3,
-        "negH": 8.5,
-        "peakAvg": -2.96,
+        "negH": 9.0,
+        "peakAvg": -3.8,
         "offAvg": 83.13
       },
       {
         "d": "2026-06-14",
-        "avg": 40.6,
+        "avg": 40.17,
         "min": -29.96,
         "max": 134.03,
-        "negH": 9.0,
-        "peakAvg": 6.21,
+        "negH": 9.25,
+        "peakAvg": 6.06,
         "offAvg": 74.27
       },
       {
@@ -3231,12 +3380,12 @@
       },
       {
         "d": "2026-06-17",
-        "avg": 118.61,
+        "avg": 118.72,
         "min": 42.7,
         "max": 188.98,
         "negH": 0.0,
         "peakAvg": 93.11,
-        "offAvg": 144.65
+        "offAvg": 144.33
       },
       {
         "d": "2026-06-18",
@@ -3258,20 +3407,20 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 102.16,
+        "avg": 89.38,
         "min": -0.02,
         "max": 227.15,
-        "negH": 1.25,
-        "peakAvg": 60.69,
+        "negH": 3.25,
+        "peakAvg": 45.52,
         "offAvg": 133.25
       },
       {
         "d": "2026-06-21",
-        "avg": 97.36,
+        "avg": 83.16,
         "min": -0.01,
         "max": 165.38,
-        "negH": 0.5,
-        "peakAvg": 49.31,
+        "negH": 1.75,
+        "peakAvg": 34.93,
         "offAvg": 131.4
       },
       {
@@ -3294,12 +3443,12 @@
       },
       {
         "d": "2026-06-24",
-        "avg": 196.99,
+        "avg": 196.36,
         "min": 58.37,
         "max": 643.27,
         "negH": 0.0,
         "peakAvg": 138.29,
-        "offAvg": 256.94
+        "offAvg": 254.44
       },
       {
         "d": "2026-06-25",
@@ -3330,11 +3479,11 @@
       },
       {
         "d": "2026-06-28",
-        "avg": 91.96,
+        "avg": 88.13,
         "min": 0.0,
         "max": 202.93,
         "negH": 0.0,
-        "peakAvg": 48.43,
+        "peakAvg": 44.4,
         "offAvg": 131.86
       },
       {
@@ -3345,278 +3494,347 @@
         "negH": 0.0,
         "peakAvg": 161.14,
         "offAvg": 206.88
+      },
+      {
+        "d": "2026-06-30",
+        "avg": 263.59,
+        "min": 91.35,
+        "max": 1000.04,
+        "negH": 0.0,
+        "peakAvg": 250.97,
+        "offAvg": 276.22
       }
     ],
     "AT": [
       {
         "d": "2026-06-01",
-        "avg": 143.06,
-        "min": 71.61,
-        "max": 316.36,
+        "avg": 146.9,
+        "min": 85.0,
+        "max": 357.8,
         "negH": 0.0,
-        "peakAvg": 119.02,
-        "offAvg": 167.11
+        "peakAvg": 125.45,
+        "offAvg": 168.35,
+        "renPct": 94.7,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-02",
-        "avg": 124.73,
-        "min": 64.44,
-        "max": 189.03,
+        "avg": 121.67,
+        "min": 63.47,
+        "max": 173.47,
         "negH": 0.0,
-        "peakAvg": 108.13,
-        "offAvg": 141.33
+        "peakAvg": 104.8,
+        "offAvg": 138.54,
+        "renPct": 95.5,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-03",
-        "avg": 111.47,
-        "min": 33.53,
-        "max": 164.24,
+        "avg": 115.54,
+        "min": 53.97,
+        "max": 169.36,
         "negH": 0.0,
-        "peakAvg": 94.08,
-        "offAvg": 128.87
+        "peakAvg": 101.84,
+        "offAvg": 129.25,
+        "renPct": 95.1,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-04",
-        "avg": 70.44,
-        "min": -19.58,
-        "max": 144.59,
-        "negH": 2.75,
-        "peakAvg": 39.64,
-        "offAvg": 101.9
+        "avg": 70.29,
+        "min": 0.03,
+        "max": 139.19,
+        "negH": 0.0,
+        "peakAvg": 40.25,
+        "offAvg": 100.34,
+        "renPct": 95.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-05",
-        "avg": 105.29,
-        "min": 39.33,
-        "max": 183.97,
+        "avg": 103.57,
+        "min": 20.82,
+        "max": 177.19,
         "negH": 0.0,
-        "peakAvg": 90.25,
-        "offAvg": 120.32
+        "peakAvg": 85.66,
+        "offAvg": 121.49,
+        "renPct": 95.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-06",
-        "avg": 87.61,
-        "min": -6.34,
-        "max": 155.85,
-        "negH": 2.75,
-        "peakAvg": 45.79,
-        "offAvg": 129.43
+        "avg": 82.02,
+        "min": -0.07,
+        "max": 154.95,
+        "negH": 3.5,
+        "peakAvg": 38.56,
+        "offAvg": 125.48,
+        "renPct": 95.1,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-07",
-        "avg": 53.38,
-        "min": -75.11,
-        "max": 144.67,
-        "negH": 7.5,
-        "peakAvg": 8.95,
-        "offAvg": 97.81
+        "avg": 45.16,
+        "min": -50.36,
+        "max": 143.85,
+        "negH": 10.0,
+        "peakAvg": 1.14,
+        "offAvg": 89.18,
+        "renPct": 94.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-08",
-        "avg": 117.82,
-        "min": 44.8,
-        "max": 197.86,
+        "avg": 109.74,
+        "min": 35.97,
+        "max": 194.42,
         "negH": 0.0,
-        "peakAvg": 99.09,
-        "offAvg": 136.54
+        "peakAvg": 89.35,
+        "offAvg": 130.14,
+        "renPct": 95.5,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-09",
-        "avg": 113.5,
-        "min": 30.54,
-        "max": 160.23,
+        "avg": 113.45,
+        "min": 16.86,
+        "max": 162.47,
         "negH": 0.0,
-        "peakAvg": 93.22,
-        "offAvg": 133.78
+        "peakAvg": 90.36,
+        "offAvg": 136.55,
+        "renPct": 92.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-10",
-        "avg": 128.56,
-        "min": 80.38,
-        "max": 207.51,
+        "avg": 126.67,
+        "min": 74.2,
+        "max": 211.85,
         "negH": 0.0,
-        "peakAvg": 116.82,
-        "offAvg": 140.3
+        "peakAvg": 112.53,
+        "offAvg": 140.82,
+        "renPct": 95.7,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-11",
-        "avg": 101.87,
+        "avg": 87.55,
         "min": -5.0,
-        "max": 162.55,
-        "negH": 0.25,
-        "peakAvg": 75.43,
-        "offAvg": 128.31
+        "max": 157.46,
+        "negH": 2.75,
+        "peakAvg": 52.88,
+        "offAvg": 122.22,
+        "renPct": 96.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-12",
-        "avg": 101.67,
-        "min": 59.49,
-        "max": 136.63,
+        "avg": 102.77,
+        "min": 42.95,
+        "max": 141.99,
         "negH": 0.0,
-        "peakAvg": 90.73,
-        "offAvg": 112.61
+        "peakAvg": 91.77,
+        "offAvg": 113.77,
+        "renPct": 96.1,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-13",
-        "avg": 26.48,
-        "min": -110.01,
-        "max": 112.09,
-        "negH": 9.0,
-        "peakAvg": -20.99,
-        "offAvg": 73.96
+        "avg": 32.25,
+        "min": -52.99,
+        "max": 114.56,
+        "negH": 9.25,
+        "peakAvg": -8.79,
+        "offAvg": 73.29,
+        "renPct": 95.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-14",
-        "avg": 23.68,
-        "min": -63.04,
-        "max": 117.09,
-        "negH": 9.75,
-        "peakAvg": -12.85,
-        "offAvg": 60.22
+        "avg": 26.65,
+        "min": -34.72,
+        "max": 122.77,
+        "negH": 10.75,
+        "peakAvg": -6.37,
+        "offAvg": 59.68,
+        "renPct": 95.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-15",
-        "avg": 79.49,
-        "min": 4.98,
-        "max": 160.19,
+        "avg": 76.68,
+        "min": 1.0,
+        "max": 170.38,
         "negH": 0.0,
-        "peakAvg": 47.4,
-        "offAvg": 111.59
+        "peakAvg": 42.73,
+        "offAvg": 110.62,
+        "renPct": 95.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-16",
-        "avg": 102.7,
-        "min": 14.51,
-        "max": 183.43,
-        "negH": 0.0,
-        "peakAvg": 71.39,
-        "offAvg": 134.01
+        "avg": 100.5,
+        "min": -20.05,
+        "max": 185.78,
+        "negH": 0.25,
+        "peakAvg": 67.3,
+        "offAvg": 133.7,
+        "renPct": 95.7,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-17",
-        "avg": 114.22,
-        "min": 33.89,
-        "max": 185.41,
+        "avg": 116.49,
+        "min": 43.45,
+        "max": 177.51,
         "negH": 0.0,
-        "peakAvg": 85.47,
-        "offAvg": 142.97
+        "peakAvg": 90.79,
+        "offAvg": 142.19,
+        "renPct": 95.5,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-18",
-        "avg": 126.88,
-        "min": 11.45,
-        "max": 427.48,
+        "avg": 131.78,
+        "min": 11.01,
+        "max": 463.71,
         "negH": 0.0,
-        "peakAvg": 79.99,
-        "offAvg": 173.77
+        "peakAvg": 82.87,
+        "offAvg": 180.69,
+        "renPct": 93.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-19",
-        "avg": 106.37,
-        "min": 0.79,
-        "max": 200.07,
+        "avg": 104.98,
+        "min": 7.83,
+        "max": 198.79,
         "negH": 0.0,
-        "peakAvg": 73.3,
-        "offAvg": 139.44
+        "peakAvg": 71.26,
+        "offAvg": 138.7,
+        "renPct": 95.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-20",
-        "avg": 85.2,
-        "min": -5.59,
-        "max": 173.29,
-        "negH": 3.0,
-        "peakAvg": 41.15,
-        "offAvg": 129.24
+        "avg": 85.81,
+        "min": -0.02,
+        "max": 174.04,
+        "negH": 3.25,
+        "peakAvg": 41.56,
+        "offAvg": 130.05,
+        "renPct": 95.0,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-21",
-        "avg": 81.27,
-        "min": -11.88,
-        "max": 153.59,
-        "negH": 4.0,
-        "peakAvg": 34.9,
-        "offAvg": 127.64
+        "avg": 81.9,
+        "min": -6.08,
+        "max": 154.85,
+        "negH": 3.75,
+        "peakAvg": 33.64,
+        "offAvg": 130.16,
+        "renPct": 95.1,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-22",
-        "avg": 127.73,
-        "min": 31.24,
-        "max": 370.29,
+        "avg": 124.47,
+        "min": 30.01,
+        "max": 316.02,
         "negH": 0.0,
-        "peakAvg": 95.13,
-        "offAvg": 160.34
+        "peakAvg": 92.91,
+        "offAvg": 156.04,
+        "renPct": 93.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-23",
-        "avg": 164.14,
-        "min": 53.7,
+        "avg": 169.46,
+        "min": 60.48,
         "max": 542.16,
         "negH": 0.0,
-        "peakAvg": 115.87,
-        "offAvg": 212.41
+        "peakAvg": 120.92,
+        "offAvg": 217.99,
+        "renPct": 92.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-24",
-        "avg": 189.96,
-        "min": 35.24,
-        "max": 709.01,
+        "avg": 192.31,
+        "min": 31.58,
+        "max": 645.2,
         "negH": 0.0,
-        "peakAvg": 128.02,
-        "offAvg": 251.89
+        "peakAvg": 128.82,
+        "offAvg": 255.81,
+        "renPct": 91.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-25",
-        "avg": 134.28,
-        "min": 25.94,
-        "max": 282.35,
+        "avg": 132.95,
+        "min": 25.41,
+        "max": 321.74,
         "negH": 0.0,
-        "peakAvg": 99.73,
-        "offAvg": 168.84
+        "peakAvg": 95.89,
+        "offAvg": 170.01,
+        "renPct": 91.2,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-26",
-        "avg": 135.26,
-        "min": 24.89,
-        "max": 362.81,
+        "avg": 132.11,
+        "min": 13.38,
+        "max": 371.1,
         "negH": 0.0,
-        "peakAvg": 100.65,
-        "offAvg": 169.88
+        "peakAvg": 97.88,
+        "offAvg": 166.34,
+        "renPct": 93.0,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-27",
-        "avg": 97.84,
-        "min": 1.05,
-        "max": 213.44,
-        "negH": 0.0,
-        "peakAvg": 55.94,
-        "offAvg": 139.73
+        "avg": 95.62,
+        "min": -0.25,
+        "max": 203.13,
+        "negH": 1.0,
+        "peakAvg": 56.22,
+        "offAvg": 135.02,
+        "renPct": 93.2,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-28",
-        "avg": 84.02,
-        "min": -6.04,
-        "max": 157.36,
-        "negH": 2.75,
-        "peakAvg": 39.83,
-        "offAvg": 128.21
+        "avg": 83.99,
+        "min": -1.25,
+        "max": 156.35,
+        "negH": 3.0,
+        "peakAvg": 40.74,
+        "offAvg": 127.23,
+        "renPct": 93.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-29",
-        "avg": 141.8,
-        "min": 83.03,
-        "max": 296.45,
+        "avg": 133.73,
+        "min": 77.26,
+        "max": 280.77,
         "negH": 0.0,
-        "peakAvg": 121.7,
-        "offAvg": 161.91
+        "peakAvg": 116.66,
+        "offAvg": 150.8,
+        "renPct": 93.4,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-30",
-        "avg": 161.91,
-        "min": 95.81,
-        "max": 399.01,
+        "avg": 154.47,
+        "min": 91.35,
+        "max": 390.52,
         "negH": 0.0,
-        "peakAvg": 136.74,
-        "offAvg": 187.07
+        "peakAvg": 127.52,
+        "offAvg": 181.42,
+        "renPct": 92.3,
+        "domFuel": "Hydro"
       }
     ],
     "RS": [
@@ -3658,11 +3876,11 @@
       },
       {
         "d": "2026-06-05",
-        "avg": 90.12,
+        "avg": 86.78,
         "min": 10.0,
         "max": 167.01,
         "negH": 0.0,
-        "peakAvg": 68.81,
+        "peakAvg": 63.91,
         "offAvg": 109.65
       },
       {
@@ -3679,7 +3897,7 @@
         "avg": 50.97,
         "min": -45.5,
         "max": 132.58,
-        "negH": 2.25,
+        "negH": 9.0,
         "peakAvg": 14.24,
         "offAvg": 87.7
       },
@@ -3703,11 +3921,11 @@
       },
       {
         "d": "2026-06-10",
-        "avg": 119.29,
+        "avg": 115.78,
         "min": 34.99,
         "max": 192.08,
         "negH": 0.0,
-        "peakAvg": 91.82,
+        "peakAvg": 87.09,
         "offAvg": 144.47
       },
       {
@@ -3721,38 +3939,38 @@
       },
       {
         "d": "2026-06-12",
-        "avg": 74.08,
+        "avg": 74.33,
         "min": 25.18,
         "max": 115.78,
         "negH": 0.0,
-        "peakAvg": 60.25,
+        "peakAvg": 61.9,
         "offAvg": 86.77
       },
       {
         "d": "2026-06-13",
-        "avg": 35.13,
+        "avg": 35.12,
         "min": -8.68,
         "max": 115.08,
-        "negH": 2.25,
+        "negH": 9.0,
         "peakAvg": 12.31,
-        "offAvg": 60.02
+        "offAvg": 57.93
       },
       {
         "d": "2026-06-14",
         "avg": 37.62,
         "min": -19.91,
         "max": 107.0,
-        "negH": 2.25,
+        "negH": 9.0,
         "peakAvg": 10.72,
         "offAvg": 64.52
       },
       {
         "d": "2026-06-15",
-        "avg": 55.5,
+        "avg": 53.4,
         "min": 2.03,
         "max": 142.5,
         "negH": 0.0,
-        "peakAvg": 44.11,
+        "peakAvg": 40.85,
         "offAvg": 65.94
       },
       {
@@ -3775,11 +3993,11 @@
       },
       {
         "d": "2026-06-18",
-        "avg": 76.93,
+        "avg": 79.14,
         "min": 8.1,
         "max": 140.0,
         "negH": 0.0,
-        "peakAvg": 46.92,
+        "peakAvg": 53.84,
         "offAvg": 104.43
       },
       {
@@ -3793,11 +4011,11 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 87.36,
+        "avg": 83.93,
         "min": 3.6,
         "max": 161.5,
         "negH": 0.0,
-        "peakAvg": 48.68,
+        "peakAvg": 45.04,
         "offAvg": 122.83
       },
       {
@@ -3868,7 +4086,7 @@
         "avg": 61.37,
         "min": -0.01,
         "max": 167.01,
-        "negH": 0.25,
+        "negH": 1.0,
         "peakAvg": 48.25,
         "offAvg": 74.48
       },
@@ -3879,15 +4097,15 @@
         "max": 455.08,
         "negH": 0.0,
         "peakAvg": 154.64,
-        "offAvg": 145.24
+        "offAvg": 145.25
       },
       {
         "d": "2026-06-30",
-        "avg": 253.21,
+        "avg": 250.98,
         "min": 95.19,
         "max": 800.0,
         "negH": 0.0,
-        "peakAvg": 252.62,
+        "peakAvg": 248.21,
         "offAvg": 253.76
       }
     ],
@@ -3939,30 +4157,30 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 70.02,
+        "avg": 70.39,
         "min": 9.37,
         "max": 119.4,
         "negH": 0.0,
         "peakAvg": 57.5,
-        "offAvg": 82.81
+        "offAvg": 83.28
       },
       {
         "d": "2026-06-07",
-        "avg": 24.92,
+        "avg": 25.24,
         "min": 0.14,
         "max": 145.78,
         "negH": 0.0,
         "peakAvg": 12.99,
-        "offAvg": 37.65
+        "offAvg": 37.48
       },
       {
         "d": "2026-06-08",
-        "avg": 106.87,
+        "avg": 107.76,
         "min": 13.83,
         "max": 237.65,
         "negH": 0.0,
         "peakAvg": 116.28,
-        "offAvg": 97.27
+        "offAvg": 99.24
       },
       {
         "d": "2026-06-09",
@@ -3975,30 +4193,30 @@
       },
       {
         "d": "2026-06-10",
-        "avg": 61.26,
+        "avg": 60.73,
         "min": 7.01,
         "max": 222.19,
         "negH": 0.0,
-        "peakAvg": 29.74,
-        "offAvg": 92.11
+        "peakAvg": 29.34,
+        "offAvg": 92.12
       },
       {
         "d": "2026-06-11",
-        "avg": 84.62,
+        "avg": 83.78,
         "min": 3.77,
         "max": 185.43,
         "negH": 0.0,
         "peakAvg": 97.11,
-        "offAvg": 71.87
+        "offAvg": 70.46
       },
       {
         "d": "2026-06-12",
-        "avg": 89.98,
+        "avg": 89.56,
         "min": 8.0,
         "max": 359.01,
         "negH": 0.0,
         "peakAvg": 98.87,
-        "offAvg": 80.89
+        "offAvg": 80.25
       },
       {
         "d": "2026-06-13",
@@ -4011,21 +4229,21 @@
       },
       {
         "d": "2026-06-14",
-        "avg": 24.97,
+        "avg": 18.59,
         "min": -0.01,
         "max": 108.06,
-        "negH": 0.25,
-        "peakAvg": 14.81,
-        "offAvg": 31.99
+        "negH": 0.5,
+        "peakAvg": 9.01,
+        "offAvg": 28.18
       },
       {
         "d": "2026-06-15",
-        "avg": 66.8,
+        "avg": 66.4,
         "min": 9.6,
         "max": 170.98,
         "negH": 0.0,
         "peakAvg": 52.66,
-        "offAvg": 81.25
+        "offAvg": 80.14
       },
       {
         "d": "2026-06-16",
@@ -4038,21 +4256,21 @@
       },
       {
         "d": "2026-06-17",
-        "avg": 13.49,
+        "avg": 12.21,
         "min": 1.98,
         "max": 46.5,
         "negH": 0.0,
-        "peakAvg": 11.9,
-        "offAvg": 15.35
+        "peakAvg": 11.31,
+        "offAvg": 13.11
       },
       {
         "d": "2026-06-18",
-        "avg": 67.32,
+        "avg": 66.92,
         "min": 20.01,
         "max": 250.18,
         "negH": 0.0,
         "peakAvg": 52.27,
-        "offAvg": 82.69
+        "offAvg": 81.57
       },
       {
         "d": "2026-06-19",
@@ -4065,48 +4283,48 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 10.67,
+        "avg": 9.47,
         "min": -0.06,
         "max": 130.35,
-        "negH": 5.25,
-        "peakAvg": 0.93,
-        "offAvg": 19.3
+        "negH": 6.75,
+        "peakAvg": 1.0,
+        "offAvg": 17.93
       },
       {
         "d": "2026-06-21",
-        "avg": 39.5,
+        "avg": 34.44,
         "min": -0.01,
         "max": 152.0,
         "negH": 0.5,
-        "peakAvg": 21.55,
-        "offAvg": 56.2
+        "peakAvg": 18.06,
+        "offAvg": 50.83
       },
       {
         "d": "2026-06-22",
-        "avg": 19.96,
+        "avg": 16.86,
         "min": 1.44,
         "max": 147.55,
         "negH": 0.0,
-        "peakAvg": 4.49,
-        "offAvg": 34.29
+        "peakAvg": 4.06,
+        "offAvg": 29.66
       },
       {
         "d": "2026-06-23",
-        "avg": 49.6,
+        "avg": 46.13,
         "min": 1.98,
         "max": 155.84,
         "negH": 0.0,
-        "peakAvg": 41.16,
-        "offAvg": 59.51
+        "peakAvg": 40.93,
+        "offAvg": 51.33
       },
       {
         "d": "2026-06-24",
-        "avg": 121.59,
+        "avg": 121.14,
         "min": 38.21,
         "max": 365.74,
         "negH": 0.0,
         "peakAvg": 104.4,
-        "offAvg": 139.15
+        "offAvg": 137.88
       },
       {
         "d": "2026-06-25",
@@ -4146,21 +4364,21 @@
       },
       {
         "d": "2026-06-29",
-        "avg": 66.01,
+        "avg": 64.05,
         "min": 4.99,
         "max": 155.46,
         "negH": 0.0,
-        "peakAvg": 39.28,
+        "peakAvg": 37.59,
         "offAvg": 90.51
       },
       {
         "d": "2026-06-30",
-        "avg": 37.8,
+        "avg": 36.57,
         "min": 1.99,
         "max": 579.31,
         "negH": 0.0,
-        "peakAvg": 17.07,
-        "offAvg": 57.65
+        "peakAvg": 16.63,
+        "offAvg": 56.5
       }
     ],
     "RO": [
@@ -4175,11 +4393,11 @@
       },
       {
         "d": "2026-06-02",
-        "avg": 121.79,
+        "avg": 121.21,
         "min": 65.09,
         "max": 171.6,
         "negH": 0.0,
-        "peakAvg": 105.05,
+        "peakAvg": 104.24,
         "offAvg": 138.19
       },
       {
@@ -4193,12 +4411,12 @@
       },
       {
         "d": "2026-06-04",
-        "avg": 90.85,
+        "avg": 91.05,
         "min": 5.44,
         "max": 210.77,
         "negH": 0.0,
         "peakAvg": 52.13,
-        "offAvg": 130.4
+        "offAvg": 129.97
       },
       {
         "d": "2026-06-05",
@@ -4211,21 +4429,21 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 97.79,
+        "avg": 84.55,
         "min": 0.0,
         "max": 156.59,
         "negH": 0.0,
-        "peakAvg": 56.31,
+        "peakAvg": 41.06,
         "offAvg": 128.04
       },
       {
         "d": "2026-06-07",
-        "avg": 58.9,
+        "avg": 55.04,
         "min": -28.58,
         "max": 144.3,
-        "negH": 7.75,
-        "peakAvg": 16.78,
-        "offAvg": 97.36
+        "negH": 9.0,
+        "peakAvg": 13.78,
+        "offAvg": 96.29
       },
       {
         "d": "2026-06-08",
@@ -4238,20 +4456,20 @@
       },
       {
         "d": "2026-06-09",
-        "avg": 124.05,
+        "avg": 124.02,
         "min": 15.33,
         "max": 221.03,
         "negH": 0.0,
-        "peakAvg": 94.02,
-        "offAvg": 154.73
+        "peakAvg": 93.43,
+        "offAvg": 154.62
       },
       {
         "d": "2026-06-10",
-        "avg": 125.66,
+        "avg": 125.04,
         "min": 15.0,
         "max": 219.7,
         "negH": 0.0,
-        "peakAvg": 108.46,
+        "peakAvg": 107.57,
         "offAvg": 142.5
       },
       {
@@ -4274,11 +4492,11 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 48.02,
+        "avg": 46.03,
         "min": -52.99,
         "max": 178.51,
-        "negH": 7.5,
-        "peakAvg": 6.13,
+        "negH": 8.0,
+        "peakAvg": 4.78,
         "offAvg": 87.28
       },
       {
@@ -4292,11 +4510,11 @@
       },
       {
         "d": "2026-06-15",
-        "avg": 91.1,
+        "avg": 90.24,
         "min": 0.91,
         "max": 193.33,
         "negH": 0.0,
-        "peakAvg": 58.12,
+        "peakAvg": 57.08,
         "offAvg": 123.4
       },
       {
@@ -4337,30 +4555,30 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 109.58,
+        "avg": 95.89,
         "min": -0.02,
         "max": 343.2,
-        "negH": 1.25,
-        "peakAvg": 69.75,
+        "negH": 3.25,
+        "peakAvg": 52.31,
         "offAvg": 139.46
       },
       {
         "d": "2026-06-21",
-        "avg": 100.11,
+        "avg": 84.47,
         "min": -0.01,
         "max": 183.15,
-        "negH": 0.5,
-        "peakAvg": 52.45,
+        "negH": 1.75,
+        "peakAvg": 36.06,
         "offAvg": 132.87
       },
       {
         "d": "2026-06-22",
-        "avg": 123.84,
+        "avg": 124.05,
         "min": 0.63,
         "max": 315.66,
         "negH": 0.0,
         "peakAvg": 92.1,
-        "offAvg": 156.25
+        "offAvg": 156.0
       },
       {
         "d": "2026-06-23",
@@ -4400,30 +4618,39 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 120.04,
+        "avg": 120.52,
         "min": 0.05,
         "max": 441.3,
         "negH": 0.0,
-        "peakAvg": 74.88,
-        "offAvg": 165.19
+        "peakAvg": 73.33,
+        "offAvg": 167.72
       },
       {
         "d": "2026-06-28",
-        "avg": 106.73,
+        "avg": 95.62,
         "min": 0.0,
         "max": 297.31,
         "negH": 0.0,
-        "peakAvg": 63.59,
+        "peakAvg": 50.34,
         "offAvg": 140.89
       },
       {
         "d": "2026-06-29",
-        "avg": 207.17,
+        "avg": 223.54,
         "min": 77.26,
         "max": 811.24,
         "negH": 0.0,
-        "peakAvg": 185.08,
-        "offAvg": 230.24
+        "peakAvg": 197.13,
+        "offAvg": 249.95
+      },
+      {
+        "d": "2026-06-30",
+        "avg": 293.44,
+        "min": 91.35,
+        "max": 1015.65,
+        "negH": 0.0,
+        "peakAvg": 267.23,
+        "offAvg": 319.65
       }
     ],
     "BE": [
@@ -4435,18 +4662,18 @@
         "negH": 0.0,
         "peakAvg": 114.88,
         "offAvg": 148.45,
-        "renPct": 70.1,
+        "renPct": 55.4,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-02",
-        "avg": 126.32,
+        "avg": 126.16,
         "min": 92.45,
         "max": 217.0,
         "negH": 0.0,
-        "peakAvg": 127.44,
-        "offAvg": 125.2,
-        "renPct": 56.6,
+        "peakAvg": 127.5,
+        "offAvg": 124.82,
+        "renPct": 50.3,
         "domFuel": "Gas"
       },
       {
@@ -4457,18 +4684,18 @@
         "negH": 0.0,
         "peakAvg": 74.22,
         "offAvg": 107.41,
-        "renPct": 84.7,
+        "renPct": 75.6,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-04",
-        "avg": 56.19,
+        "avg": 52.59,
         "min": -0.03,
         "max": 107.81,
-        "negH": 1.5,
-        "peakAvg": 36.31,
-        "offAvg": 73.54,
-        "renPct": 88.5,
+        "negH": 2.25,
+        "peakAvg": 31.01,
+        "offAvg": 74.16,
+        "renPct": 78.9,
         "domFuel": "Wind"
       },
       {
@@ -4479,29 +4706,29 @@
         "negH": 0.0,
         "peakAvg": 86.43,
         "offAvg": 107.43,
-        "renPct": 82.4,
-        "domFuel": "Solar"
+        "renPct": 65.5,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-06",
-        "avg": 86.37,
+        "avg": 84.57,
         "min": -0.05,
         "max": 164.24,
         "negH": 0.25,
-        "peakAvg": 53.62,
+        "peakAvg": 51.39,
         "offAvg": 117.76,
-        "renPct": 71.3,
+        "renPct": 66.3,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-07",
-        "avg": 38.46,
+        "avg": 37.46,
         "min": -50.16,
         "max": 148.3,
-        "negH": 9.5,
-        "peakAvg": -2.51,
+        "negH": 10.0,
+        "peakAvg": -2.8,
         "offAvg": 77.73,
-        "renPct": 85.9,
+        "renPct": 73.4,
         "domFuel": "Wind"
       },
       {
@@ -4512,19 +4739,19 @@
         "negH": 0.0,
         "peakAvg": 123.95,
         "offAvg": 141.22,
-        "renPct": 56.5,
-        "domFuel": "Solar"
+        "renPct": 47.6,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-09",
-        "avg": 86.99,
+        "avg": 87.11,
         "min": 0.9,
         "max": 162.7,
         "negH": 0.0,
         "peakAvg": 54.4,
-        "offAvg": 120.26,
-        "renPct": 79.6,
-        "domFuel": "Solar"
+        "offAvg": 119.82,
+        "renPct": 70.4,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-10",
@@ -4534,7 +4761,7 @@
         "negH": 0.0,
         "peakAvg": 88.44,
         "offAvg": 125.29,
-        "renPct": 79.6,
+        "renPct": 59.9,
         "domFuel": "Solar"
       },
       {
@@ -4545,8 +4772,8 @@
         "negH": 0.0,
         "peakAvg": 101.86,
         "offAvg": 125.38,
-        "renPct": 70.0,
-        "domFuel": "Solar"
+        "renPct": 59.4,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-12",
@@ -4556,29 +4783,29 @@
         "negH": 0.0,
         "peakAvg": 75.95,
         "offAvg": 97.53,
-        "renPct": 83.9,
+        "renPct": 75.0,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-13",
-        "avg": 29.61,
+        "avg": 28.51,
         "min": -52.99,
         "max": 123.88,
-        "negH": 9.5,
-        "peakAvg": -12.44,
+        "negH": 10.0,
+        "peakAvg": -12.89,
         "offAvg": 69.92,
-        "renPct": 85.3,
-        "domFuel": "Wind"
+        "renPct": 73.7,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-14",
-        "avg": 28.99,
+        "avg": 28.69,
         "min": -29.96,
         "max": 141.89,
-        "negH": 10.5,
-        "peakAvg": -3.13,
+        "negH": 10.75,
+        "peakAvg": -3.07,
         "offAvg": 60.44,
-        "renPct": 81.1,
+        "renPct": 68.1,
         "domFuel": "Solar"
       },
       {
@@ -4589,7 +4816,7 @@
         "negH": 0.5,
         "peakAvg": 48.1,
         "offAvg": 118.0,
-        "renPct": 75.7,
+        "renPct": 56.7,
         "domFuel": "Solar"
       },
       {
@@ -4600,7 +4827,7 @@
         "negH": 0.0,
         "peakAvg": 111.49,
         "offAvg": 134.61,
-        "renPct": 75.2,
+        "renPct": 56.1,
         "domFuel": "Solar"
       },
       {
@@ -4611,19 +4838,19 @@
         "negH": 0.0,
         "peakAvg": 107.74,
         "offAvg": 138.48,
-        "renPct": 63.5,
-        "domFuel": "Solar"
+        "renPct": 52.3,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-18",
-        "avg": 141.93,
+        "avg": 141.92,
         "min": 11.01,
         "max": 549.83,
         "negH": 0.0,
         "peakAvg": 91.72,
         "offAvg": 192.13,
-        "renPct": 63.6,
-        "domFuel": "Solar"
+        "renPct": 47.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-19",
@@ -4633,29 +4860,29 @@
         "negH": 0.0,
         "peakAvg": 84.13,
         "offAvg": 142.47,
-        "renPct": 67.6,
-        "domFuel": "Solar"
+        "renPct": 53.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-20",
-        "avg": 102.12,
+        "avg": 88.29,
         "min": -0.02,
         "max": 193.46,
-        "negH": 0.75,
-        "peakAvg": 61.37,
+        "negH": 3.0,
+        "peakAvg": 44.75,
         "offAvg": 131.83,
-        "renPct": 70.1,
+        "renPct": 55.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-21",
-        "avg": 103.13,
+        "avg": 87.02,
         "min": -0.01,
         "max": 158.19,
-        "negH": 0.5,
-        "peakAvg": 63.59,
+        "negH": 2.5,
+        "peakAvg": 43.72,
         "offAvg": 130.32,
-        "renPct": 69.9,
+        "renPct": 55.8,
         "domFuel": "Solar"
       },
       {
@@ -4666,7 +4893,7 @@
         "negH": 0.0,
         "peakAvg": 93.6,
         "offAvg": 154.4,
-        "renPct": 69.9,
+        "renPct": 52.2,
         "domFuel": "Solar"
       },
       {
@@ -4677,7 +4904,7 @@
         "negH": 0.0,
         "peakAvg": 127.24,
         "offAvg": 241.93,
-        "renPct": 46.3,
+        "renPct": 37.9,
         "domFuel": "Gas"
       },
       {
@@ -4688,8 +4915,8 @@
         "negH": 0.0,
         "peakAvg": 157.5,
         "offAvg": 357.59,
-        "renPct": 51.8,
-        "domFuel": "Solar"
+        "renPct": 44.8,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-25",
@@ -4699,7 +4926,7 @@
         "negH": 0.0,
         "peakAvg": 103.7,
         "offAvg": 175.22,
-        "renPct": 62.0,
+        "renPct": 54.1,
         "domFuel": "Solar"
       },
       {
@@ -4710,8 +4937,8 @@
         "negH": 0.0,
         "peakAvg": 117.63,
         "offAvg": 169.76,
-        "renPct": 60.9,
-        "domFuel": "Solar"
+        "renPct": 51.4,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-27",
@@ -4721,18 +4948,18 @@
         "negH": 0.0,
         "peakAvg": 62.39,
         "offAvg": 151.38,
-        "renPct": 62.1,
+        "renPct": 50.9,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-28",
-        "avg": 86.73,
+        "avg": 82.22,
         "min": 0.0,
         "max": 150.0,
         "negH": 0.0,
-        "peakAvg": 42.43,
+        "peakAvg": 38.03,
         "offAvg": 126.42,
-        "renPct": 67.7,
+        "renPct": 57.7,
         "domFuel": "Solar"
       },
       {
@@ -4743,8 +4970,8 @@
         "negH": 0.0,
         "peakAvg": 116.63,
         "offAvg": 184.38,
-        "renPct": 58.7,
-        "domFuel": "Solar"
+        "renPct": 47.0,
+        "domFuel": "Gas"
       },
       {
         "d": "2026-06-30",
@@ -4754,318 +4981,318 @@
         "negH": 0.0,
         "peakAvg": 169.68,
         "offAvg": 252.24,
-        "renPct": 32.3,
+        "renPct": 27.2,
         "domFuel": "Gas"
       }
     ],
     "IT_NORD": [
       {
         "d": "2026-06-01",
-        "avg": 128.02,
+        "avg": 126.11,
         "min": 59.0,
         "max": 174.79,
         "negH": 0.0,
-        "peakAvg": 113.82,
-        "offAvg": 141.91
+        "peakAvg": 109.31,
+        "offAvg": 142.9
       },
       {
         "d": "2026-06-02",
-        "avg": 142.42,
+        "avg": 143.4,
         "min": 112.5,
         "max": 174.79,
         "negH": 0.0,
-        "peakAvg": 144.12,
-        "offAvg": 141.06
+        "peakAvg": 145.31,
+        "offAvg": 141.49
       },
       {
         "d": "2026-06-03",
-        "avg": 139.22,
+        "avg": 139.07,
         "min": 70.78,
         "max": 179.35,
         "negH": 0.0,
-        "peakAvg": 137.92,
-        "offAvg": 140.31
+        "peakAvg": 137.59,
+        "offAvg": 140.55
       },
       {
         "d": "2026-06-04",
-        "avg": 135.93,
+        "avg": 137.16,
         "min": 64.7,
         "max": 180.9,
         "negH": 0.0,
-        "peakAvg": 125.72,
-        "offAvg": 150.15
+        "peakAvg": 126.13,
+        "offAvg": 148.19
       },
       {
         "d": "2026-06-05",
-        "avg": 135.37,
+        "avg": 136.44,
         "min": 60.0,
         "max": 176.27,
         "negH": 0.0,
-        "peakAvg": 126.51,
-        "offAvg": 146.75
+        "peakAvg": 127.54,
+        "offAvg": 145.34
       },
       {
         "d": "2026-06-06",
-        "avg": 133.81,
+        "avg": 133.5,
         "min": 48.12,
         "max": 174.66,
         "negH": 0.0,
-        "peakAvg": 123.95,
-        "offAvg": 143.45
+        "peakAvg": 123.34,
+        "offAvg": 143.66
       },
       {
         "d": "2026-06-07",
-        "avg": 101.06,
+        "avg": 98.86,
         "min": 0.0,
         "max": 177.58,
         "negH": 0.0,
-        "peakAvg": 67.34,
-        "offAvg": 139.34
+        "peakAvg": 60.09,
+        "offAvg": 137.63
       },
       {
         "d": "2026-06-08",
-        "avg": 141.29,
+        "avg": 142.08,
         "min": 69.0,
         "max": 194.42,
         "negH": 0.0,
-        "peakAvg": 127.88,
-        "offAvg": 155.37
+        "peakAvg": 128.47,
+        "offAvg": 155.69
       },
       {
         "d": "2026-06-09",
-        "avg": 145.56,
+        "avg": 144.23,
         "min": 108.93,
         "max": 186.1,
         "negH": 0.0,
-        "peakAvg": 140.42,
-        "offAvg": 152.42
+        "peakAvg": 139.71,
+        "offAvg": 148.75
       },
       {
         "d": "2026-06-10",
-        "avg": 148.54,
+        "avg": 145.96,
         "min": 121.0,
         "max": 190.46,
         "negH": 0.0,
-        "peakAvg": 145.29,
-        "offAvg": 152.94
+        "peakAvg": 144.63,
+        "offAvg": 147.3
       },
       {
         "d": "2026-06-11",
-        "avg": 129.22,
+        "avg": 128.14,
         "min": 60.0,
         "max": 174.0,
         "negH": 0.0,
-        "peakAvg": 115.09,
-        "offAvg": 146.18
+        "peakAvg": 112.94,
+        "offAvg": 143.35
       },
       {
         "d": "2026-06-12",
-        "avg": 125.01,
+        "avg": 126.06,
         "min": 59.34,
         "max": 175.84,
         "negH": 0.0,
-        "peakAvg": 108.48,
-        "offAvg": 142.75
+        "peakAvg": 110.48,
+        "offAvg": 141.64
       },
       {
         "d": "2026-06-13",
-        "avg": 92.18,
+        "avg": 94.73,
         "min": 0.49,
         "max": 164.5,
         "negH": 0.0,
-        "peakAvg": 52.74,
-        "offAvg": 139.7
+        "peakAvg": 51.75,
+        "offAvg": 137.71
       },
       {
         "d": "2026-06-14",
-        "avg": 95.34,
+        "avg": 91.1,
         "min": 0.0,
         "max": 155.72,
         "negH": 0.0,
-        "peakAvg": 52.58,
-        "offAvg": 134.98
+        "peakAvg": 47.92,
+        "offAvg": 134.27
       },
       {
         "d": "2026-06-15",
-        "avg": 132.21,
+        "avg": 131.06,
         "min": 60.0,
         "max": 172.99,
         "negH": 0.0,
-        "peakAvg": 126.71,
-        "offAvg": 138.92
+        "peakAvg": 124.81,
+        "offAvg": 137.31
       },
       {
         "d": "2026-06-16",
-        "avg": 134.13,
+        "avg": 132.51,
         "min": 105.33,
         "max": 180.06,
         "negH": 0.0,
-        "peakAvg": 128.16,
-        "offAvg": 141.82
+        "peakAvg": 128.0,
+        "offAvg": 137.02
       },
       {
         "d": "2026-06-17",
-        "avg": 134.84,
+        "avg": 134.94,
         "min": 103.52,
         "max": 177.51,
         "negH": 0.0,
-        "peakAvg": 124.83,
-        "offAvg": 143.98
+        "peakAvg": 125.44,
+        "offAvg": 144.45
       },
       {
         "d": "2026-06-18",
-        "avg": 141.27,
+        "avg": 140.44,
         "min": 102.3,
         "max": 191.46,
         "negH": 0.0,
-        "peakAvg": 134.28,
-        "offAvg": 148.08
+        "peakAvg": 133.42,
+        "offAvg": 147.46
       },
       {
         "d": "2026-06-19",
-        "avg": 136.81,
+        "avg": 136.8,
         "min": 106.0,
         "max": 191.46,
         "negH": 0.0,
-        "peakAvg": 128.94,
-        "offAvg": 144.51
+        "peakAvg": 128.5,
+        "offAvg": 145.1
       },
       {
         "d": "2026-06-20",
-        "avg": 123.27,
+        "avg": 124.21,
         "min": 50.0,
         "max": 174.04,
         "negH": 0.0,
-        "peakAvg": 108.12,
-        "offAvg": 141.08
+        "peakAvg": 109.34,
+        "offAvg": 139.08
       },
       {
         "d": "2026-06-21",
-        "avg": 102.57,
+        "avg": 96.3,
         "min": 0.0,
         "max": 159.61,
         "negH": 0.0,
-        "peakAvg": 65.52,
-        "offAvg": 133.17
+        "peakAvg": 59.55,
+        "offAvg": 133.06
       },
       {
         "d": "2026-06-22",
-        "avg": 141.69,
+        "avg": 141.82,
         "min": 115.2,
         "max": 199.91,
         "negH": 0.0,
-        "peakAvg": 138.09,
-        "offAvg": 145.05
+        "peakAvg": 138.0,
+        "offAvg": 145.65
       },
       {
         "d": "2026-06-23",
-        "avg": 156.23,
+        "avg": 154.3,
         "min": 115.2,
         "max": 278.1,
         "negH": 0.0,
-        "peakAvg": 142.45,
-        "offAvg": 170.66
+        "peakAvg": 141.34,
+        "offAvg": 167.26
       },
       {
         "d": "2026-06-24",
-        "avg": 164.27,
+        "avg": 164.04,
         "min": 114.0,
         "max": 307.58,
         "negH": 0.0,
-        "peakAvg": 149.45,
-        "offAvg": 179.44
+        "peakAvg": 146.58,
+        "offAvg": 181.5
       },
       {
         "d": "2026-06-25",
-        "avg": 151.3,
+        "avg": 149.82,
         "min": 115.1,
         "max": 260.0,
         "negH": 0.0,
-        "peakAvg": 142.81,
-        "offAvg": 161.58
+        "peakAvg": 142.6,
+        "offAvg": 157.05
       },
       {
         "d": "2026-06-26",
-        "avg": 158.4,
+        "avg": 156.26,
         "min": 133.48,
         "max": 260.0,
         "negH": 0.0,
-        "peakAvg": 149.34,
-        "offAvg": 168.59
+        "peakAvg": 148.8,
+        "offAvg": 163.73
       },
       {
         "d": "2026-06-27",
-        "avg": 129.09,
+        "avg": 128.23,
         "min": 60.0,
         "max": 187.25,
         "negH": 0.0,
-        "peakAvg": 115.14,
-        "offAvg": 143.38
+        "peakAvg": 114.27,
+        "offAvg": 142.18
       },
       {
         "d": "2026-06-28",
-        "avg": 121.15,
+        "avg": 121.36,
         "min": 50.0,
         "max": 175.63,
         "negH": 0.0,
-        "peakAvg": 104.07,
-        "offAvg": 138.62
+        "peakAvg": 104.35,
+        "offAvg": 138.38
       },
       {
         "d": "2026-06-29",
-        "avg": 160.74,
+        "avg": 156.89,
         "min": 130.43,
         "max": 252.3,
         "negH": 0.0,
-        "peakAvg": 160.02,
-        "offAvg": 161.37
+        "peakAvg": 155.01,
+        "offAvg": 158.77
       },
       {
         "d": "2026-06-30",
-        "avg": 157.75,
+        "avg": 154.04,
         "min": 132.24,
         "max": 249.07,
         "negH": 0.0,
-        "peakAvg": 155.16,
-        "offAvg": 160.22
+        "peakAvg": 152.0,
+        "offAvg": 156.08
       }
     ],
     "GR": [
       {
         "d": "2026-06-01",
-        "avg": 127.2,
+        "avg": 97.12,
         "min": 0.0,
         "max": 185.0,
         "negH": 0.0,
-        "peakAvg": 101.29,
-        "offAvg": 140.98
+        "peakAvg": 52.76,
+        "offAvg": 141.48
       },
       {
         "d": "2026-06-02",
-        "avg": 126.65,
+        "avg": 96.31,
         "min": 0.0,
         "max": 171.6,
         "negH": 0.0,
-        "peakAvg": 108.06,
+        "peakAvg": 56.28,
         "offAvg": 136.33
       },
       {
         "d": "2026-06-03",
-        "avg": 106.21,
+        "avg": 85.72,
         "min": 0.0,
         "max": 150.0,
         "negH": 0.0,
-        "peakAvg": 71.9,
-        "offAvg": 125.91
+        "peakAvg": 45.03,
+        "offAvg": 126.42
       },
       {
         "d": "2026-06-04",
-        "avg": 90.85,
+        "avg": 91.05,
         "min": 5.44,
         "max": 210.77,
         "negH": 0.0,
         "peakAvg": 52.13,
-        "offAvg": 130.4
+        "offAvg": 129.97
       },
       {
         "d": "2026-06-05",
@@ -5078,48 +5305,48 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 103.5,
+        "avg": 81.97,
         "min": 0.0,
         "max": 156.59,
         "negH": 0.0,
-        "peakAvg": 61.5,
+        "peakAvg": 35.94,
         "offAvg": 128.0
       },
       {
         "d": "2026-06-07",
-        "avg": 65.39,
+        "avg": 57.86,
         "min": -5.0,
         "max": 144.3,
-        "negH": 6.5,
-        "peakAvg": 25.63,
-        "offAvg": 97.36
+        "negH": 9.0,
+        "peakAvg": 19.43,
+        "offAvg": 96.29
       },
       {
         "d": "2026-06-08",
-        "avg": 114.98,
+        "avg": 95.42,
         "min": -0.01,
         "max": 198.86,
-        "negH": 0.25,
-        "peakAvg": 92.07,
-        "offAvg": 131.27
+        "negH": 3.5,
+        "peakAvg": 61.37,
+        "offAvg": 129.47
       },
       {
         "d": "2026-06-09",
-        "avg": 118.72,
+        "avg": 114.46,
         "min": -0.01,
         "max": 221.03,
-        "negH": 0.25,
-        "peakAvg": 81.46,
-        "offAvg": 154.36
+        "negH": 1.25,
+        "peakAvg": 74.67,
+        "offAvg": 154.26
       },
       {
         "d": "2026-06-10",
-        "avg": 112.91,
+        "avg": 104.15,
         "min": -0.01,
         "max": 200.9,
-        "negH": 0.25,
-        "peakAvg": 85.17,
-        "offAvg": 136.52
+        "negH": 1.5,
+        "peakAvg": 70.97,
+        "offAvg": 137.32
       },
       {
         "d": "2026-06-11",
@@ -5141,30 +5368,30 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 50.41,
+        "avg": 49.69,
         "min": -34.0,
         "max": 169.1,
-        "negH": 8.25,
-        "peakAvg": 13.69,
-        "offAvg": 86.33
+        "negH": 9.0,
+        "peakAvg": 12.62,
+        "offAvg": 86.75
       },
       {
         "d": "2026-06-14",
-        "avg": 65.58,
+        "avg": 59.78,
         "min": -10.0,
         "max": 175.01,
-        "negH": 7.75,
-        "peakAvg": 27.42,
+        "negH": 9.75,
+        "peakAvg": 22.18,
         "offAvg": 97.38
       },
       {
         "d": "2026-06-15",
-        "avg": 86.59,
+        "avg": 86.75,
         "min": 0.0,
         "max": 180.14,
         "negH": 0.0,
-        "peakAvg": 49.67,
-        "offAvg": 126.01
+        "peakAvg": 48.82,
+        "offAvg": 124.68
       },
       {
         "d": "2026-06-16",
@@ -5186,421 +5413,430 @@
       },
       {
         "d": "2026-06-18",
-        "avg": 114.22,
+        "avg": 76.83,
         "min": -0.01,
         "max": 170.45,
-        "negH": 0.25,
-        "peakAvg": 92.74,
+        "negH": 7.75,
+        "peakAvg": 32.28,
         "offAvg": 121.37
       },
       {
         "d": "2026-06-19",
-        "avg": 110.11,
+        "avg": 76.84,
         "min": -0.01,
         "max": 150.05,
-        "negH": 0.25,
-        "peakAvg": 85.1,
+        "negH": 7.25,
+        "peakAvg": 33.68,
         "offAvg": 120.01
       },
       {
         "d": "2026-06-20",
-        "avg": 101.99,
+        "avg": 69.4,
         "min": -0.02,
         "max": 143.77,
-        "negH": 1.25,
-        "peakAvg": 75.65,
-        "offAvg": 111.52
+        "negH": 8.5,
+        "peakAvg": 26.79,
+        "offAvg": 112.0
       },
       {
         "d": "2026-06-21",
-        "avg": 99.58,
+        "avg": 68.43,
         "min": -1.0,
         "max": 145.91,
-        "negH": 2.0,
-        "peakAvg": 64.21,
-        "offAvg": 113.88
+        "negH": 9.5,
+        "peakAvg": 25.36,
+        "offAvg": 111.5
       },
       {
         "d": "2026-06-22",
-        "avg": 113.65,
+        "avg": 82.87,
         "min": -0.01,
         "max": 191.08,
-        "negH": 0.25,
-        "peakAvg": 86.82,
+        "negH": 5.5,
+        "peakAvg": 39.79,
         "offAvg": 125.95
       },
       {
         "d": "2026-06-23",
-        "avg": 131.93,
+        "avg": 123.69,
         "min": 0.0,
         "max": 298.03,
         "negH": 0.0,
-        "peakAvg": 106.56,
-        "offAvg": 154.07
+        "peakAvg": 92.4,
+        "offAvg": 154.98
       },
       {
         "d": "2026-06-24",
-        "avg": 139.18,
+        "avg": 139.85,
         "min": 40.0,
         "max": 300.0,
         "negH": 0.0,
-        "peakAvg": 113.38,
-        "offAvg": 163.85
+        "peakAvg": 115.18,
+        "offAvg": 164.52
       },
       {
         "d": "2026-06-25",
-        "avg": 121.42,
+        "avg": 121.33,
         "min": 11.09,
         "max": 262.0,
         "negH": 0.0,
-        "peakAvg": 84.62,
-        "offAvg": 159.03
+        "peakAvg": 82.97,
+        "offAvg": 159.69
       },
       {
         "d": "2026-06-26",
-        "avg": 100.22,
+        "avg": 87.69,
         "min": -0.01,
         "max": 186.07,
-        "negH": 0.25,
-        "peakAvg": 59.89,
+        "negH": 1.75,
+        "peakAvg": 44.91,
         "offAvg": 130.47
       },
       {
         "d": "2026-06-27",
-        "avg": 111.68,
+        "avg": 74.45,
         "min": -0.01,
         "max": 160.0,
-        "negH": 0.25,
-        "peakAvg": 94.28,
+        "negH": 7.75,
+        "peakAvg": 31.42,
         "offAvg": 117.48
       },
       {
         "d": "2026-06-28",
-        "avg": 101.61,
+        "avg": 69.97,
         "min": -1.0,
         "max": 152.4,
-        "negH": 2.25,
-        "peakAvg": 64.72,
-        "offAvg": 116.85
+        "negH": 9.75,
+        "peakAvg": 25.57,
+        "offAvg": 114.38
       },
       {
         "d": "2026-06-29",
-        "avg": 125.09,
+        "avg": 86.5,
         "min": -0.01,
         "max": 280.03,
-        "negH": 0.25,
-        "peakAvg": 112.44,
-        "offAvg": 129.98
+        "negH": 5.25,
+        "peakAvg": 41.37,
+        "offAvg": 131.64
+      },
+      {
+        "d": "2026-06-30",
+        "avg": 137.72,
+        "min": 0.0,
+        "max": 519.29,
+        "negH": 0.0,
+        "peakAvg": 81.82,
+        "offAvg": 193.63
       }
     ],
     "ME": [
       {
         "d": "2026-06-01",
-        "avg": 127.11,
-        "min": 49.0,
+        "avg": 134.7,
+        "min": 49.98,
         "max": 263.0,
         "negH": 0.0,
-        "peakAvg": 108.57,
-        "offAvg": 135.8
+        "peakAvg": 102.12,
+        "offAvg": 167.28
       },
       {
         "d": "2026-06-02",
-        "avg": 112.58,
-        "min": 7.0,
+        "avg": 121.5,
+        "min": 49.0,
         "max": 175.0,
         "negH": 0.0,
-        "peakAvg": 95.4,
-        "offAvg": 121.45
+        "peakAvg": 95.63,
+        "offAvg": 147.37
       },
       {
         "d": "2026-06-03",
-        "avg": 100.24,
+        "avg": 106.26,
         "min": 7.0,
         "max": 170.05,
         "negH": 0.0,
-        "peakAvg": 89.32,
-        "offAvg": 105.69
+        "peakAvg": 76.43,
+        "offAvg": 136.09
       },
       {
         "d": "2026-06-04",
-        "avg": 101.11,
+        "avg": 94.21,
         "min": 15.1,
-        "max": 174.0,
+        "max": 154.0,
         "negH": 0.0,
-        "peakAvg": 104.81,
-        "offAvg": 99.38
+        "peakAvg": 71.97,
+        "offAvg": 116.46
       },
       {
         "d": "2026-06-05",
-        "avg": 97.9,
-        "min": 5.02,
+        "avg": 105.26,
+        "min": 30.07,
         "max": 174.0,
         "negH": 0.0,
-        "peakAvg": 70.47,
-        "offAvg": 112.05
+        "peakAvg": 78.81,
+        "offAvg": 131.71
       },
       {
         "d": "2026-06-06",
-        "avg": 86.76,
-        "min": 0.0,
-        "max": 156.04,
+        "avg": 87.91,
+        "min": 5.02,
+        "max": 153.27,
         "negH": 0.0,
-        "peakAvg": 74.62,
-        "offAvg": 91.32
+        "peakAvg": 44.55,
+        "offAvg": 131.27
       },
       {
         "d": "2026-06-07",
-        "avg": 82.82,
+        "avg": 71.16,
         "min": 0.0,
-        "max": 160.09,
+        "max": 156.04,
         "negH": 0.0,
-        "peakAvg": 88.22,
-        "offAvg": 79.62
+        "peakAvg": 24.7,
+        "offAvg": 117.62
       },
       {
         "d": "2026-06-08",
-        "avg": 92.21,
+        "avg": 79.34,
         "min": 21.0,
         "max": 160.09,
         "negH": 0.0,
-        "peakAvg": 97.54,
-        "offAvg": 89.45
+        "peakAvg": 67.28,
+        "offAvg": 91.4
       },
       {
         "d": "2026-06-09",
-        "avg": 110.91,
+        "avg": 103.33,
         "min": 40.0,
-        "max": 181.0,
+        "max": 159.0,
         "negH": 0.0,
-        "peakAvg": 115.59,
-        "offAvg": 108.49
+        "peakAvg": 80.89,
+        "offAvg": 125.78
       },
       {
         "d": "2026-06-10",
-        "avg": 111.63,
-        "min": 40.01,
+        "avg": 118.65,
+        "min": 50.04,
         "max": 181.0,
         "negH": 0.0,
-        "peakAvg": 95.48,
-        "offAvg": 119.96
+        "peakAvg": 98.92,
+        "offAvg": 138.38
       },
       {
         "d": "2026-06-11",
-        "avg": 97.09,
-        "min": 39.05,
+        "avg": 104.74,
+        "min": 40.01,
         "max": 173.0,
         "negH": 0.0,
-        "peakAvg": 86.14,
-        "offAvg": 102.56
+        "peakAvg": 75.3,
+        "offAvg": 134.19
       },
       {
         "d": "2026-06-12",
-        "avg": 78.14,
-        "min": 0.0,
+        "avg": 89.44,
+        "min": 39.05,
         "max": 127.07,
         "negH": 0.0,
-        "peakAvg": 70.45,
-        "offAvg": 80.3
+        "peakAvg": 76.77,
+        "offAvg": 102.11
       },
       {
         "d": "2026-06-13",
-        "avg": 65.78,
+        "avg": 44.05,
         "min": 0.0,
-        "max": 129.0,
+        "max": 104.02,
         "negH": 0.0,
-        "peakAvg": 88.5,
-        "offAvg": 58.51
+        "peakAvg": 19.08,
+        "offAvg": 69.01
       },
       {
         "d": "2026-06-14",
-        "avg": 72.78,
+        "avg": 46.4,
         "min": 0.0,
-        "max": 163.0,
+        "max": 129.0,
         "negH": 0.0,
-        "peakAvg": 79.62,
-        "offAvg": 68.51
+        "peakAvg": 18.75,
+        "offAvg": 74.04
       },
       {
         "d": "2026-06-15",
-        "avg": 87.27,
+        "avg": 72.5,
         "min": 10.07,
         "max": 163.0,
         "negH": 0.0,
-        "peakAvg": 96.83,
-        "offAvg": 82.16
+        "peakAvg": 50.86,
+        "offAvg": 94.14
       },
       {
         "d": "2026-06-16",
-        "avg": 100.85,
-        "min": 36.41,
+        "avg": 100.01,
+        "min": 48.0,
         "max": 153.0,
         "negH": 0.0,
-        "peakAvg": 93.58,
-        "offAvg": 104.37
+        "peakAvg": 80.43,
+        "offAvg": 119.6
       },
       {
         "d": "2026-06-17",
-        "avg": 93.21,
-        "min": 7.1,
+        "avg": 103.74,
+        "min": 36.41,
         "max": 140.01,
         "negH": 0.0,
-        "peakAvg": 73.59,
-        "offAvg": 102.7
+        "peakAvg": 82.01,
+        "offAvg": 125.47
       },
       {
         "d": "2026-06-18",
-        "avg": 90.93,
+        "avg": 81.29,
         "min": 7.1,
-        "max": 146.28,
+        "max": 139.07,
         "negH": 0.0,
-        "peakAvg": 99.52,
-        "offAvg": 86.63
+        "peakAvg": 49.31,
+        "offAvg": 113.27
       },
       {
         "d": "2026-06-19",
-        "avg": 93.15,
-        "min": 14.0,
-        "max": 159.0,
+        "avg": 95.62,
+        "min": 29.95,
+        "max": 146.28,
         "negH": 0.0,
-        "peakAvg": 78.73,
-        "offAvg": 100.83
+        "peakAvg": 82.76,
+        "offAvg": 108.48
       },
       {
         "d": "2026-06-20",
-        "avg": 83.19,
-        "min": 10.0,
+        "avg": 88.79,
+        "min": 14.0,
         "max": 159.0,
         "negH": 0.0,
-        "peakAvg": 66.28,
-        "offAvg": 91.65
+        "peakAvg": 55.27,
+        "offAvg": 122.3
       },
       {
         "d": "2026-06-21",
-        "avg": 91.81,
+        "avg": 77.6,
         "min": 10.0,
-        "max": 198.0,
+        "max": 149.92,
         "negH": 0.0,
-        "peakAvg": 105.28,
-        "offAvg": 85.08
+        "peakAvg": 41.46,
+        "offAvg": 113.73
       },
       {
         "d": "2026-06-22",
-        "avg": 110.67,
+        "avg": 106.03,
         "min": 18.52,
         "max": 198.0,
         "negH": 0.0,
-        "peakAvg": 113.37,
-        "offAvg": 109.31
+        "peakAvg": 81.29,
+        "offAvg": 130.77
       },
       {
         "d": "2026-06-23",
-        "avg": 114.49,
-        "min": 45.9,
-        "max": 192.01,
+        "avg": 115.3,
+        "min": 50.04,
+        "max": 191.98,
         "negH": 0.0,
-        "peakAvg": 112.86,
-        "offAvg": 115.33
+        "peakAvg": 92.05,
+        "offAvg": 138.55
       },
       {
         "d": "2026-06-24",
-        "avg": 122.1,
+        "avg": 113.62,
         "min": 45.9,
-        "max": 199.99,
+        "max": 192.01,
         "negH": 0.0,
-        "peakAvg": 142.36,
-        "offAvg": 113.72
+        "peakAvg": 91.8,
+        "offAvg": 135.44
       },
       {
         "d": "2026-06-25",
-        "avg": 125.32,
-        "min": 46.61,
+        "avg": 137.27,
+        "min": 85.09,
         "max": 199.99,
         "negH": 0.0,
-        "peakAvg": 113.64,
-        "offAvg": 131.16
+        "peakAvg": 136.11,
+        "offAvg": 138.42
       },
       {
         "d": "2026-06-26",
-        "avg": 121.82,
+        "avg": 128.96,
         "min": 46.61,
-        "max": 219.99,
+        "max": 199.99,
         "negH": 0.0,
-        "peakAvg": 129.42,
-        "offAvg": 117.14
+        "peakAvg": 109.91,
+        "offAvg": 148.01
       },
       {
         "d": "2026-06-27",
-        "avg": 105.11,
-        "min": 5.03,
+        "avg": 123.02,
+        "min": 76.09,
         "max": 219.99,
         "negH": 0.0,
-        "peakAvg": 76.39,
-        "offAvg": 120.49
+        "peakAvg": 109.31,
+        "offAvg": 136.72
       },
       {
         "d": "2026-06-28",
-        "avg": 102.42,
-        "min": 0.0,
-        "max": 220.02,
+        "avg": 83.47,
+        "min": 5.03,
+        "max": 150.0,
         "negH": 0.0,
-        "peakAvg": 119.61,
-        "offAvg": 93.54
+        "peakAvg": 45.92,
+        "offAvg": 121.01
       },
       {
         "d": "2026-06-29",
-        "avg": 135.45,
+        "avg": 117.67,
         "min": 0.0,
-        "max": 229.0,
+        "max": 220.02,
         "negH": 0.0,
-        "peakAvg": 162.85,
-        "offAvg": 122.66
+        "peakAvg": 91.18,
+        "offAvg": 144.16
       },
       {
         "d": "2026-06-30",
-        "avg": 175.46,
-        "min": 120.0,
-        "max": 450.08,
+        "avg": 157.13,
+        "min": 125.1,
+        "max": 229.0,
         "negH": 0.0,
-        "peakAvg": 231.13,
-        "offAvg": 151.34
+        "peakAvg": 155.9,
+        "offAvg": 158.37
       }
     ],
     "BG": [
       {
         "d": "2026-06-01",
-        "avg": 123.86,
+        "avg": 123.11,
         "min": 11.01,
         "max": 185.0,
         "negH": 0.0,
-        "peakAvg": 105.17,
-        "offAvg": 142.54
+        "peakAvg": 103.21,
+        "offAvg": 143.01
       },
       {
         "d": "2026-06-02",
-        "avg": 121.79,
+        "avg": 121.21,
         "min": 65.09,
         "max": 171.6,
         "negH": 0.0,
-        "peakAvg": 105.05,
+        "peakAvg": 104.24,
         "offAvg": 138.19
       },
       {
         "d": "2026-06-03",
-        "avg": 114.91,
+        "avg": 115.27,
         "min": 55.93,
         "max": 157.24,
         "negH": 0.0,
         "peakAvg": 101.81,
-        "offAvg": 128.28
+        "offAvg": 128.74
       },
       {
         "d": "2026-06-04",
-        "avg": 90.85,
+        "avg": 91.05,
         "min": 5.44,
         "max": 210.77,
         "negH": 0.0,
         "peakAvg": 52.13,
-        "offAvg": 130.4
+        "offAvg": 129.97
       },
       {
         "d": "2026-06-05",
@@ -5613,48 +5849,48 @@
       },
       {
         "d": "2026-06-06",
-        "avg": 95.52,
+        "avg": 82.59,
         "min": 0.0,
         "max": 156.59,
         "negH": 0.0,
-        "peakAvg": 50.98,
+        "peakAvg": 37.18,
         "offAvg": 128.0
       },
       {
         "d": "2026-06-07",
-        "avg": 65.39,
+        "avg": 57.86,
         "min": -5.0,
         "max": 144.3,
-        "negH": 6.5,
-        "peakAvg": 25.63,
-        "offAvg": 97.36
+        "negH": 9.0,
+        "peakAvg": 19.43,
+        "offAvg": 96.29
       },
       {
         "d": "2026-06-08",
-        "avg": 104.44,
+        "avg": 104.37,
         "min": 11.0,
         "max": 198.86,
         "negH": 0.0,
         "peakAvg": 79.28,
-        "offAvg": 131.27
+        "offAvg": 129.47
       },
       {
         "d": "2026-06-09",
-        "avg": 117.21,
+        "avg": 117.4,
         "min": 11.01,
         "max": 221.03,
         "negH": 0.0,
-        "peakAvg": 80.85,
-        "offAvg": 154.36
+        "peakAvg": 80.54,
+        "offAvg": 154.26
       },
       {
         "d": "2026-06-10",
-        "avg": 113.05,
+        "avg": 112.15,
         "min": 11.01,
         "max": 200.9,
         "negH": 0.0,
-        "peakAvg": 89.07,
-        "offAvg": 136.52
+        "peakAvg": 86.99,
+        "offAvg": 137.32
       },
       {
         "d": "2026-06-11",
@@ -5676,29 +5912,29 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 49.88,
+        "avg": 49.7,
         "min": -34.0,
         "max": 169.1,
-        "negH": 8.25,
-        "peakAvg": 13.42,
-        "offAvg": 86.33
+        "negH": 8.75,
+        "peakAvg": 12.65,
+        "offAvg": 86.75
       },
       {
         "d": "2026-06-14",
-        "avg": 65.58,
+        "avg": 59.78,
         "min": -10.0,
         "max": 175.01,
-        "negH": 7.75,
-        "peakAvg": 27.42,
+        "negH": 9.75,
+        "peakAvg": 22.18,
         "offAvg": 97.38
       },
       {
         "d": "2026-06-15",
-        "avg": 86.52,
+        "avg": 85.71,
         "min": 0.91,
         "max": 180.14,
         "negH": 0.0,
-        "peakAvg": 51.16,
+        "peakAvg": 50.27,
         "offAvg": 121.15
       },
       {
@@ -5721,75 +5957,75 @@
       },
       {
         "d": "2026-06-18",
-        "avg": 85.9,
+        "avg": 84.09,
         "min": 5.1,
         "max": 177.19,
         "negH": 0.0,
-        "peakAvg": 47.88,
+        "peakAvg": 46.63,
         "offAvg": 121.54
       },
       {
         "d": "2026-06-19",
-        "avg": 84.2,
+        "avg": 81.88,
         "min": 7.66,
         "max": 150.05,
         "negH": 0.0,
-        "peakAvg": 43.85,
+        "peakAvg": 41.74,
         "offAvg": 122.03
       },
       {
         "d": "2026-06-20",
-        "avg": 80.83,
+        "avg": 70.53,
         "min": -0.02,
         "max": 143.77,
-        "negH": 1.25,
-        "peakAvg": 39.48,
-        "offAvg": 111.62
+        "negH": 3.25,
+        "peakAvg": 28.96,
+        "offAvg": 112.11
       },
       {
         "d": "2026-06-21",
-        "avg": 85.69,
+        "avg": 70.62,
         "min": -0.01,
         "max": 147.53,
-        "negH": 0.5,
-        "peakAvg": 41.16,
-        "offAvg": 116.01
+        "negH": 1.75,
+        "peakAvg": 27.55,
+        "offAvg": 113.7
       },
       {
         "d": "2026-06-22",
-        "avg": 95.09,
+        "avg": 91.5,
         "min": 7.18,
         "max": 191.08,
         "negH": 0.0,
-        "peakAvg": 61.37,
+        "peakAvg": 57.0,
         "offAvg": 126.0
       },
       {
         "d": "2026-06-23",
-        "avg": 128.31,
+        "avg": 128.38,
         "min": 11.0,
         "max": 298.03,
         "negH": 0.0,
-        "peakAvg": 102.13,
-        "offAvg": 154.49
+        "peakAvg": 101.37,
+        "offAvg": 155.4
       },
       {
         "d": "2026-06-24",
-        "avg": 141.1,
+        "avg": 141.66,
         "min": 60.0,
         "max": 300.0,
         "negH": 0.0,
-        "peakAvg": 116.2,
-        "offAvg": 164.92
+        "peakAvg": 117.77,
+        "offAvg": 165.55
       },
       {
         "d": "2026-06-25",
-        "avg": 121.01,
+        "avg": 121.58,
         "min": 11.09,
         "max": 262.0,
         "negH": 0.0,
-        "peakAvg": 84.52,
-        "offAvg": 159.11
+        "peakAvg": 83.39,
+        "offAvg": 159.76
       },
       {
         "d": "2026-06-26",
@@ -5802,311 +6038,311 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 81.46,
+        "avg": 76.99,
         "min": 0.05,
         "max": 160.0,
         "negH": 0.0,
-        "peakAvg": 40.18,
+        "peakAvg": 36.4,
         "offAvg": 117.59
       },
       {
         "d": "2026-06-28",
-        "avg": 82.26,
+        "avg": 73.01,
         "min": 0.0,
         "max": 152.4,
         "negH": 0.0,
-        "peakAvg": 39.05,
-        "offAvg": 117.2
+        "peakAvg": 31.09,
+        "offAvg": 114.94
       },
       {
         "d": "2026-06-29",
-        "avg": 92.56,
+        "avg": 90.32,
         "min": 8.43,
         "max": 280.03,
         "negH": 0.0,
-        "peakAvg": 53.35,
-        "offAvg": 129.98
+        "peakAvg": 49.0,
+        "offAvg": 131.64
       },
       {
         "d": "2026-06-30",
-        "avg": 152.6,
+        "avg": 148.44,
         "min": 9.99,
         "max": 519.29,
         "negH": 0.0,
-        "peakAvg": 95.27,
+        "peakAvg": 91.73,
         "offAvg": 205.15
       }
     ],
     "IT_SICI": [
       {
         "d": "2026-06-01",
-        "avg": 121.3,
+        "avg": 106.99,
         "min": 0.0,
         "max": 174.79,
         "negH": 0.0,
-        "peakAvg": 94.03,
-        "offAvg": 141.91
+        "peakAvg": 71.07,
+        "offAvg": 142.9
       },
       {
         "d": "2026-06-02",
-        "avg": 128.33,
+        "avg": 123.33,
         "min": 1.0,
         "max": 174.79,
         "negH": 0.0,
-        "peakAvg": 112.41,
-        "offAvg": 141.06
+        "peakAvg": 105.17,
+        "offAvg": 141.49
       },
       {
         "d": "2026-06-03",
-        "avg": 121.81,
+        "avg": 112.58,
         "min": 1.0,
         "max": 179.35,
         "negH": 0.0,
-        "peakAvg": 97.66,
-        "offAvg": 140.31
+        "peakAvg": 84.61,
+        "offAvg": 140.55
       },
       {
         "d": "2026-06-04",
-        "avg": 135.93,
+        "avg": 137.16,
         "min": 64.7,
         "max": 180.9,
         "negH": 0.0,
-        "peakAvg": 125.72,
-        "offAvg": 150.15
+        "peakAvg": 126.13,
+        "offAvg": 148.19
       },
       {
         "d": "2026-06-05",
-        "avg": 135.66,
+        "avg": 137.17,
         "min": 60.0,
         "max": 176.27,
         "negH": 0.0,
-        "peakAvg": 126.51,
-        "offAvg": 146.79
+        "peakAvg": 127.54,
+        "offAvg": 146.8
       },
       {
         "d": "2026-06-06",
-        "avg": 133.41,
+        "avg": 134.11,
         "min": 48.12,
         "max": 174.66,
         "negH": 0.0,
-        "peakAvg": 123.95,
-        "offAvg": 143.85
+        "peakAvg": 123.34,
+        "offAvg": 144.88
       },
       {
         "d": "2026-06-07",
-        "avg": 100.79,
+        "avg": 101.3,
         "min": 0.0,
         "max": 177.58,
         "negH": 0.0,
-        "peakAvg": 67.34,
-        "offAvg": 143.36
+        "peakAvg": 60.09,
+        "offAvg": 142.5
       },
       {
         "d": "2026-06-08",
-        "avg": 143.64,
+        "avg": 144.37,
         "min": 69.0,
         "max": 213.05,
         "negH": 0.0,
-        "peakAvg": 128.35,
-        "offAvg": 160.12
+        "peakAvg": 128.88,
+        "offAvg": 159.87
       },
       {
         "d": "2026-06-09",
-        "avg": 148.95,
+        "avg": 148.45,
         "min": 108.93,
         "max": 200.0,
         "negH": 0.0,
-        "peakAvg": 140.73,
-        "offAvg": 161.41
+        "peakAvg": 139.99,
+        "offAvg": 156.9
       },
       {
         "d": "2026-06-10",
-        "avg": 149.12,
+        "avg": 148.56,
         "min": 121.0,
         "max": 190.46,
         "negH": 0.0,
-        "peakAvg": 145.34,
-        "offAvg": 153.08
+        "peakAvg": 144.68,
+        "offAvg": 152.44
       },
       {
         "d": "2026-06-11",
-        "avg": 129.22,
+        "avg": 128.14,
         "min": 60.0,
         "max": 174.0,
         "negH": 0.0,
-        "peakAvg": 115.09,
-        "offAvg": 146.18
+        "peakAvg": 112.94,
+        "offAvg": 143.35
       },
       {
         "d": "2026-06-12",
-        "avg": 129.72,
+        "avg": 88.22,
         "min": 0.0,
         "max": 173.98,
         "negH": 0.0,
-        "peakAvg": 98.27,
-        "offAvg": 142.75
+        "peakAvg": 34.8,
+        "offAvg": 141.64
       },
       {
         "d": "2026-06-13",
-        "avg": 92.31,
+        "avg": 95.49,
         "min": 0.49,
         "max": 169.37,
         "negH": 0.0,
-        "peakAvg": 52.74,
-        "offAvg": 141.24
-      },
-      {
-        "d": "2026-06-14",
-        "avg": 95.59,
-        "min": 0.0,
-        "max": 155.72,
-        "negH": 0.0,
-        "peakAvg": 52.58,
-        "offAvg": 135.45
-      },
-      {
-        "d": "2026-06-15",
-        "avg": 128.63,
-        "min": 60.0,
-        "max": 172.99,
-        "negH": 0.0,
-        "peakAvg": 119.1,
+        "peakAvg": 51.75,
         "offAvg": 139.23
       },
       {
+        "d": "2026-06-14",
+        "avg": 91.3,
+        "min": 0.0,
+        "max": 155.72,
+        "negH": 0.0,
+        "peakAvg": 47.92,
+        "offAvg": 134.68
+      },
+      {
+        "d": "2026-06-15",
+        "avg": 128.02,
+        "min": 60.0,
+        "max": 172.99,
+        "negH": 0.0,
+        "peakAvg": 118.5,
+        "offAvg": 137.55
+      },
+      {
         "d": "2026-06-16",
-        "avg": 135.17,
+        "avg": 133.48,
         "min": 105.33,
         "max": 180.06,
         "negH": 0.0,
-        "peakAvg": 128.16,
-        "offAvg": 144.18
+        "peakAvg": 128.0,
+        "offAvg": 138.96
       },
       {
         "d": "2026-06-17",
-        "avg": 134.97,
+        "avg": 135.06,
         "min": 103.52,
         "max": 177.51,
         "negH": 0.0,
-        "peakAvg": 124.83,
-        "offAvg": 144.23
+        "peakAvg": 125.44,
+        "offAvg": 144.69
       },
       {
         "d": "2026-06-18",
-        "avg": 141.4,
+        "avg": 138.85,
         "min": 99.48,
         "max": 191.46,
         "negH": 0.0,
-        "peakAvg": 133.79,
-        "offAvg": 148.08
+        "peakAvg": 130.25,
+        "offAvg": 147.46
       },
       {
         "d": "2026-06-19",
-        "avg": 136.44,
+        "avg": 136.4,
         "min": 106.0,
         "max": 191.46,
         "negH": 0.0,
-        "peakAvg": 128.19,
-        "offAvg": 144.51
+        "peakAvg": 127.7,
+        "offAvg": 145.1
       },
       {
         "d": "2026-06-20",
-        "avg": 123.27,
+        "avg": 124.21,
         "min": 50.0,
         "max": 174.04,
         "negH": 0.0,
-        "peakAvg": 108.12,
-        "offAvg": 141.08
+        "peakAvg": 109.34,
+        "offAvg": 139.08
       },
       {
         "d": "2026-06-21",
-        "avg": 102.57,
+        "avg": 96.3,
         "min": 0.0,
         "max": 159.61,
         "negH": 0.0,
-        "peakAvg": 65.52,
-        "offAvg": 133.17
+        "peakAvg": 59.55,
+        "offAvg": 133.06
       },
       {
         "d": "2026-06-22",
-        "avg": 141.69,
+        "avg": 141.82,
         "min": 115.2,
         "max": 199.91,
         "negH": 0.0,
-        "peakAvg": 138.09,
-        "offAvg": 145.05
+        "peakAvg": 138.0,
+        "offAvg": 145.65
       },
       {
         "d": "2026-06-23",
-        "avg": 156.23,
+        "avg": 154.3,
         "min": 115.2,
         "max": 278.1,
         "negH": 0.0,
-        "peakAvg": 142.45,
-        "offAvg": 170.66
+        "peakAvg": 141.34,
+        "offAvg": 167.26
       },
       {
         "d": "2026-06-24",
-        "avg": 158.79,
+        "avg": 162.18,
         "min": 114.0,
         "max": 285.0,
         "negH": 0.0,
-        "peakAvg": 144.41,
-        "offAvg": 173.89
+        "peakAvg": 144.05,
+        "offAvg": 180.31
       },
       {
         "d": "2026-06-25",
-        "avg": 150.65,
+        "avg": 149.25,
         "min": 107.22,
         "max": 260.0,
         "negH": 0.0,
-        "peakAvg": 141.62,
-        "offAvg": 161.58
+        "peakAvg": 141.46,
+        "offAvg": 157.05
       },
       {
         "d": "2026-06-26",
-        "avg": 158.42,
+        "avg": 156.08,
         "min": 130.92,
         "max": 260.0,
         "negH": 0.0,
-        "peakAvg": 149.17,
-        "offAvg": 168.59
+        "peakAvg": 148.44,
+        "offAvg": 163.73
       },
       {
         "d": "2026-06-27",
-        "avg": 129.09,
+        "avg": 128.23,
         "min": 60.0,
         "max": 187.25,
         "negH": 0.0,
-        "peakAvg": 115.14,
-        "offAvg": 143.38
+        "peakAvg": 114.27,
+        "offAvg": 142.18
       },
       {
         "d": "2026-06-28",
-        "avg": 121.15,
+        "avg": 121.36,
         "min": 50.0,
         "max": 175.63,
         "negH": 0.0,
-        "peakAvg": 104.07,
-        "offAvg": 138.62
+        "peakAvg": 104.35,
+        "offAvg": 138.38
       },
       {
         "d": "2026-06-29",
-        "avg": 160.49,
+        "avg": 156.47,
         "min": 130.43,
         "max": 252.3,
         "negH": 0.0,
-        "peakAvg": 159.45,
-        "offAvg": 161.37
+        "peakAvg": 154.16,
+        "offAvg": 158.77
       },
       {
         "d": "2026-06-30",
-        "avg": 156.19,
+        "avg": 151.12,
         "min": 132.24,
         "max": 249.07,
         "negH": 0.0,
-        "peakAvg": 151.3,
-        "offAvg": 160.22
+        "peakAvg": 146.16,
+        "offAvg": 156.08
       }
     ],
     "FI": [
@@ -6148,12 +6384,12 @@
       },
       {
         "d": "2026-06-05",
-        "avg": 40.55,
+        "avg": 40.15,
         "min": 2.0,
         "max": 128.31,
         "negH": 0.0,
         "peakAvg": 32.1,
-        "offAvg": 49.19
+        "offAvg": 48.2
       },
       {
         "d": "2026-06-06",
@@ -6166,21 +6402,21 @@
       },
       {
         "d": "2026-06-07",
-        "avg": 13.98,
+        "avg": 13.89,
         "min": 0.31,
         "max": 81.54,
         "negH": 0.0,
         "peakAvg": 9.9,
-        "offAvg": 18.15
+        "offAvg": 17.88
       },
       {
         "d": "2026-06-08",
-        "avg": 103.83,
+        "avg": 104.74,
         "min": 13.82,
         "max": 237.31,
         "negH": 0.0,
         "peakAvg": 116.2,
-        "offAvg": 91.19
+        "offAvg": 93.28
       },
       {
         "d": "2026-06-09",
@@ -6211,11 +6447,11 @@
       },
       {
         "d": "2026-06-12",
-        "avg": 34.29,
+        "avg": 34.2,
         "min": 8.0,
         "max": 67.98,
         "negH": 0.0,
-        "peakAvg": 33.4,
+        "peakAvg": 33.23,
         "offAvg": 35.17
       },
       {
@@ -6229,12 +6465,12 @@
       },
       {
         "d": "2026-06-14",
-        "avg": 22.02,
+        "avg": 17.3,
         "min": 0.0,
         "max": 107.92,
         "negH": 0.0,
-        "peakAvg": 14.27,
-        "offAvg": 27.18
+        "peakAvg": 9.0,
+        "offAvg": 25.59
       },
       {
         "d": "2026-06-15",
@@ -6256,21 +6492,21 @@
       },
       {
         "d": "2026-06-17",
-        "avg": 12.56,
+        "avg": 11.97,
         "min": 1.99,
         "max": 46.51,
         "negH": 0.0,
-        "peakAvg": 11.76,
-        "offAvg": 13.36
+        "peakAvg": 11.29,
+        "offAvg": 12.65
       },
       {
         "d": "2026-06-18",
-        "avg": 43.84,
+        "avg": 43.75,
         "min": 20.05,
         "max": 83.7,
         "negH": 0.0,
         "peakAvg": 44.86,
-        "offAvg": 42.79
+        "offAvg": 42.63
       },
       {
         "d": "2026-06-19",
@@ -6283,57 +6519,57 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 1.72,
+        "avg": 1.53,
         "min": -0.03,
         "max": 9.52,
-        "negH": 3.75,
-        "peakAvg": 0.73,
-        "offAvg": 2.53
+        "negH": 5.5,
+        "peakAvg": 0.71,
+        "offAvg": 2.35
       },
       {
         "d": "2026-06-21",
-        "avg": 3.35,
+        "avg": 2.69,
         "min": -0.02,
         "max": 8.92,
-        "negH": 1.25,
-        "peakAvg": 3.32,
-        "offAvg": 3.38
+        "negH": 3.5,
+        "peakAvg": 3.02,
+        "offAvg": 2.35
       },
       {
         "d": "2026-06-22",
-        "avg": 3.68,
+        "avg": 3.51,
         "min": 1.44,
         "max": 7.3,
         "negH": 0.0,
         "peakAvg": 2.98,
-        "offAvg": 4.35
+        "offAvg": 4.04
       },
       {
         "d": "2026-06-23",
-        "avg": 39.01,
+        "avg": 36.14,
         "min": 1.99,
         "max": 87.39,
         "negH": 0.0,
-        "peakAvg": 39.95,
-        "offAvg": 37.87
+        "peakAvg": 39.74,
+        "offAvg": 32.55
       },
       {
         "d": "2026-06-24",
-        "avg": 82.5,
+        "avg": 83.15,
         "min": 38.21,
         "max": 149.99,
         "negH": 0.0,
-        "peakAvg": 90.01,
+        "peakAvg": 91.01,
         "offAvg": 75.3
       },
       {
         "d": "2026-06-25",
-        "avg": 46.86,
+        "avg": 47.0,
         "min": 17.91,
         "max": 97.93,
         "negH": 0.0,
         "peakAvg": 50.61,
-        "offAvg": 43.03
+        "offAvg": 43.38
       },
       {
         "d": "2026-06-26",
@@ -6364,230 +6600,276 @@
       },
       {
         "d": "2026-06-29",
-        "avg": 25.3,
+        "avg": 24.2,
         "min": -10.01,
         "max": 51.92,
-        "negH": 2.0,
-        "peakAvg": 25.85,
-        "offAvg": 24.75
+        "negH": 2.75,
+        "peakAvg": 25.4,
+        "offAvg": 22.99
       },
       {
         "d": "2026-06-30",
-        "avg": 16.98,
+        "avg": 16.68,
         "min": 2.0,
         "max": 49.0,
         "negH": 0.0,
-        "peakAvg": 16.92,
-        "offAvg": 17.04
+        "peakAvg": 16.63,
+        "offAvg": 16.73
       }
     ],
     "CH": [
       {
         "d": "2026-06-01",
-        "avg": 121.02,
+        "avg": 118.56,
         "min": 51.73,
-        "max": 159.42,
+        "max": 153.82,
         "negH": 0.0,
-        "peakAvg": 119.97,
-        "offAvg": 121.54
+        "peakAvg": 100.4,
+        "offAvg": 136.72,
+        "renPct": 86.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-02",
-        "avg": 109.33,
-        "min": 14.55,
+        "avg": 123.48,
+        "min": 86.33,
         "max": 159.42,
         "negH": 0.0,
-        "peakAvg": 86.5,
-        "offAvg": 120.74
+        "peakAvg": 111.2,
+        "offAvg": 135.75,
+        "renPct": 81.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-03",
-        "avg": 95.6,
+        "avg": 95.18,
         "min": 14.55,
         "max": 152.0,
         "negH": 0.0,
-        "peakAvg": 96.23,
-        "offAvg": 95.28
+        "peakAvg": 72.08,
+        "offAvg": 118.28,
+        "renPct": 86.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-04",
-        "avg": 97.56,
-        "min": 38.18,
-        "max": 150.79,
+        "avg": 96.01,
+        "min": 81.17,
+        "max": 113.49,
         "negH": 0.0,
-        "peakAvg": 98.79,
-        "offAvg": 96.95
+        "peakAvg": 92.77,
+        "offAvg": 99.26,
+        "renPct": 81.0,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-05",
-        "avg": 94.46,
-        "min": 0.32,
+        "avg": 99.11,
+        "min": 38.18,
         "max": 150.79,
         "negH": 0.0,
-        "peakAvg": 71.02,
-        "offAvg": 106.18
+        "peakAvg": 84.04,
+        "offAvg": 114.19,
+        "renPct": 77.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-06",
-        "avg": 69.65,
-        "min": -26.87,
+        "avg": 89.81,
+        "min": 0.32,
         "max": 143.68,
-        "negH": 2.5,
-        "peakAvg": 35.0,
-        "offAvg": 86.98
+        "negH": 0.0,
+        "peakAvg": 50.72,
+        "offAvg": 128.89,
+        "renPct": 75.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-07",
-        "avg": 79.84,
+        "avg": 49.5,
         "min": -26.87,
-        "max": 139.19,
-        "negH": 2.5,
-        "peakAvg": 105.49,
-        "offAvg": 67.81
+        "max": 136.46,
+        "negH": 10.0,
+        "peakAvg": 3.0,
+        "offAvg": 96.0,
+        "renPct": 72.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-08",
-        "avg": 114.48,
+        "avg": 112.52,
         "min": 61.12,
-        "max": 142.4,
+        "max": 139.19,
         "negH": 0.0,
-        "peakAvg": 116.72,
-        "offAvg": 113.32
+        "peakAvg": 98.36,
+        "offAvg": 126.68,
+        "renPct": 74.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-09",
-        "avg": 119.79,
+        "avg": 117.35,
         "min": 95.5,
-        "max": 150.01,
+        "max": 142.4,
         "negH": 0.0,
-        "peakAvg": 122.12,
-        "offAvg": 118.62
+        "peakAvg": 109.86,
+        "offAvg": 124.83,
+        "renPct": 69.7,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-10",
-        "avg": 114.01,
-        "min": 25.24,
+        "avg": 122.23,
+        "min": 96.19,
         "max": 150.01,
         "negH": 0.0,
-        "peakAvg": 93.4,
-        "offAvg": 123.67
+        "peakAvg": 114.72,
+        "offAvg": 129.75,
+        "renPct": 72.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-11",
-        "avg": 101.47,
+        "avg": 106.78,
         "min": 25.24,
         "max": 138.67,
         "negH": 0.0,
-        "peakAvg": 93.69,
-        "offAvg": 105.49
+        "peakAvg": 83.43,
+        "offAvg": 130.13,
+        "renPct": 73.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-12",
-        "avg": 58.02,
-        "min": -113.37,
+        "avg": 97.67,
+        "min": 57.37,
         "max": 120.69,
-        "negH": 2.25,
-        "peakAvg": -2.4,
-        "offAvg": 88.23
+        "negH": 0.0,
+        "peakAvg": 87.9,
+        "offAvg": 107.45,
+        "renPct": 69.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-13",
-        "avg": 20.48,
+        "avg": 18.36,
         "min": -113.37,
-        "max": 105.03,
-        "negH": 4.5,
-        "peakAvg": 14.95,
-        "offAvg": 23.24
+        "max": 95.9,
+        "negH": 9.0,
+        "peakAvg": -33.31,
+        "offAvg": 70.03,
+        "renPct": 70.5,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-14",
-        "avg": 47.25,
+        "avg": 22.6,
         "min": -45.0,
-        "max": 150.32,
-        "negH": 2.25,
-        "peakAvg": 65.29,
-        "offAvg": 38.23
+        "max": 105.03,
+        "negH": 9.0,
+        "peakAvg": -12.94,
+        "offAvg": 58.13,
+        "renPct": 70.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-15",
-        "avg": 93.05,
+        "avg": 71.9,
         "min": 4.28,
-        "max": 172.7,
+        "max": 150.32,
         "negH": 0.0,
-        "peakAvg": 111.12,
-        "offAvg": 84.01
+        "peakAvg": 39.02,
+        "offAvg": 104.78,
+        "renPct": 74.2,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-16",
-        "avg": 111.11,
-        "min": 44.94,
+        "avg": 114.2,
+        "min": 57.55,
         "max": 172.7,
         "negH": 0.0,
-        "peakAvg": 100.1,
-        "offAvg": 116.98
+        "peakAvg": 94.43,
+        "offAvg": 133.98,
+        "renPct": 73.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-17",
-        "avg": 107.42,
-        "min": 40.03,
+        "avg": 109.17,
+        "min": 44.94,
         "max": 148.74,
         "negH": 0.0,
-        "peakAvg": 98.93,
-        "offAvg": 111.95
+        "peakAvg": 85.46,
+        "offAvg": 132.87,
+        "renPct": 74.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-18",
-        "avg": 102.3,
-        "min": 13.0,
+        "avg": 107.13,
+        "min": 40.03,
         "max": 143.79,
         "negH": 0.0,
-        "peakAvg": 85.46,
-        "offAvg": 110.45
+        "peakAvg": 85.0,
+        "offAvg": 129.27,
+        "renPct": 74.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-19",
-        "avg": 87.01,
-        "min": -1.3,
+        "avg": 99.94,
+        "min": 13.0,
         "max": 139.0,
-        "negH": 0.5,
-        "peakAvg": 61.71,
-        "offAvg": 100.5
+        "negH": 0.0,
+        "peakAvg": 73.1,
+        "offAvg": 126.77,
+        "renPct": 73.0,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-20",
-        "avg": 79.56,
+        "avg": 77.83,
         "min": -1.3,
-        "max": 139.78,
-        "negH": 0.5,
-        "peakAvg": 59.47,
-        "offAvg": 88.97
+        "max": 130.0,
+        "negH": 2.0,
+        "peakAvg": 39.67,
+        "offAvg": 115.99,
+        "renPct": 73.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-21",
-        "avg": 98.66,
+        "avg": 83.76,
         "min": 0.0,
-        "max": 188.44,
+        "max": 139.78,
         "negH": 0.0,
-        "peakAvg": 108.92,
-        "offAvg": 93.37
+        "peakAvg": 40.06,
+        "offAvg": 127.46,
+        "renPct": 74.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-22",
-        "avg": 126.56,
+        "avg": 115.25,
         "min": 35.85,
-        "max": 224.97,
+        "max": 188.44,
         "negH": 0.0,
-        "peakAvg": 137.76,
-        "offAvg": 120.97
+        "peakAvg": 87.44,
+        "offAvg": 143.06,
+        "renPct": 76.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-23",
-        "avg": 149.21,
-        "min": 86.0,
-        "max": 318.91,
+        "avg": 137.88,
+        "min": 86.9,
+        "max": 224.97,
         "negH": 0.0,
-        "peakAvg": 166.87,
-        "offAvg": 140.38
+        "peakAvg": 118.13,
+        "offAvg": 157.63,
+        "renPct": 79.0,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-24",
@@ -6596,34 +6878,42 @@
         "max": 318.91,
         "negH": 0.0,
         "peakAvg": 128.5,
-        "offAvg": 192.59
+        "offAvg": 192.59,
+        "renPct": 80.6,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-25",
+        "avg": 138.38,
+        "min": 62.75,
+        "max": 223.62,
+        "negH": 0.0,
+        "peakAvg": 112.16,
+        "offAvg": 164.6,
+        "renPct": 79.7,
+        "domFuel": "Hydro"
+      },
+      {
+        "d": "2026-06-26",
         "avg": 130.97,
         "min": 75.04,
         "max": 214.26,
         "negH": 0.0,
         "peakAvg": 108.86,
-        "offAvg": 153.08
-      },
-      {
-        "d": "2026-06-26",
-        "avg": 113.9,
-        "min": 3.5,
-        "max": 214.26,
-        "negH": 0.0,
-        "peakAvg": 85.3,
-        "offAvg": 128.21
+        "offAvg": 153.08,
+        "renPct": 79.9,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-27",
-        "avg": 91.64,
-        "min": -2.0,
+        "avg": 96.84,
+        "min": 3.5,
         "max": 167.01,
-        "negH": 0.75,
-        "peakAvg": 72.06,
-        "offAvg": 101.42
+        "negH": 0.0,
+        "peakAvg": 60.0,
+        "offAvg": 133.68,
+        "renPct": 79.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-28",
@@ -6632,36 +6922,42 @@
         "max": 155.79,
         "negH": 3.0,
         "peakAvg": 45.46,
-        "offAvg": 127.41
+        "offAvg": 127.41,
+        "renPct": 70.8,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-29",
-        "avg": 131.76,
+        "avg": 125.58,
         "min": 82.21,
-        "max": 199.88,
+        "max": 171.01,
         "negH": 0.0,
-        "peakAvg": 136.89,
-        "offAvg": 129.2
+        "peakAvg": 111.01,
+        "offAvg": 140.14,
+        "renPct": 73.3,
+        "domFuel": "Hydro"
       },
       {
         "d": "2026-06-30",
-        "avg": 135.67,
+        "avg": 137.95,
         "min": 92.0,
         "max": 199.88,
         "negH": 0.0,
-        "peakAvg": 127.48,
-        "offAvg": 139.76
+        "peakAvg": 123.29,
+        "offAvg": 152.61,
+        "renPct": 74.5,
+        "domFuel": "Hydro"
       }
     ],
     "NO_1": [
       {
         "d": "2026-06-01",
-        "avg": 112.92,
+        "avg": 112.83,
         "min": 88.16,
         "max": 167.66,
         "negH": 0.0,
         "peakAvg": 113.04,
-        "offAvg": 112.8
+        "offAvg": 112.62
       },
       {
         "d": "2026-06-02",
@@ -6764,11 +7060,11 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 34.97,
+        "avg": 34.6,
         "min": -9.6,
         "max": 76.79,
         "negH": 1.0,
-        "peakAvg": 16.29,
+        "peakAvg": 15.95,
         "offAvg": 53.26
       },
       {
@@ -6782,39 +7078,39 @@
       },
       {
         "d": "2026-06-15",
-        "avg": 71.26,
+        "avg": 70.99,
         "min": 41.28,
         "max": 99.12,
         "negH": 0.0,
-        "peakAvg": 62.88,
+        "peakAvg": 62.51,
         "offAvg": 79.47
       },
       {
         "d": "2026-06-16",
-        "avg": 85.21,
+        "avg": 85.08,
         "min": 66.27,
         "max": 102.69,
         "negH": 0.0,
-        "peakAvg": 82.82,
+        "peakAvg": 82.68,
         "offAvg": 87.49
       },
       {
         "d": "2026-06-17",
-        "avg": 77.7,
+        "avg": 77.66,
         "min": 67.19,
         "max": 90.74,
         "negH": 0.0,
         "peakAvg": 74.05,
-        "offAvg": 81.51
+        "offAvg": 81.26
       },
       {
         "d": "2026-06-18",
-        "avg": 71.74,
+        "avg": 71.73,
         "min": 47.61,
         "max": 85.78,
         "negH": 0.0,
         "peakAvg": 67.14,
-        "offAvg": 76.44
+        "offAvg": 76.32
       },
       {
         "d": "2026-06-19",
@@ -6836,11 +7132,11 @@
       },
       {
         "d": "2026-06-21",
-        "avg": 42.45,
+        "avg": 40.22,
         "min": 3.54,
         "max": 71.26,
         "negH": 0.0,
-        "peakAvg": 26.91,
+        "peakAvg": 24.38,
         "offAvg": 56.05
       },
       {
@@ -6863,21 +7159,21 @@
       },
       {
         "d": "2026-06-24",
-        "avg": 69.59,
+        "avg": 69.51,
         "min": 53.49,
         "max": 120.0,
         "negH": 0.0,
         "peakAvg": 65.66,
-        "offAvg": 73.69
+        "offAvg": 73.35
       },
       {
         "d": "2026-06-25",
-        "avg": 72.37,
+        "avg": 72.72,
         "min": 39.86,
         "max": 100.42,
         "negH": 0.0,
         "peakAvg": 64.11,
-        "offAvg": 81.18
+        "offAvg": 81.34
       },
       {
         "d": "2026-06-26",
@@ -6890,30 +7186,30 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 67.03,
+        "avg": 67.33,
         "min": 6.0,
         "max": 96.23,
         "negH": 0.0,
         "peakAvg": 45.97,
-        "offAvg": 88.54
+        "offAvg": 88.69
       },
       {
         "d": "2026-06-28",
-        "avg": 65.32,
+        "avg": 65.66,
         "min": 11.72,
         "max": 98.53,
         "negH": 0.0,
         "peakAvg": 40.97,
-        "offAvg": 90.19
+        "offAvg": 90.34
       },
       {
         "d": "2026-06-29",
-        "avg": 90.65,
+        "avg": 90.77,
         "min": 73.2,
         "max": 104.08,
         "negH": 0.0,
         "peakAvg": 87.83,
-        "offAvg": 93.59
+        "offAvg": 93.71
       },
       {
         "d": "2026-06-30",
@@ -6928,12 +7224,12 @@
     "MK": [
       {
         "d": "2026-06-01",
-        "avg": 116.64,
+        "avg": 110.69,
         "min": 0.1,
         "max": 222.08,
         "negH": 0.0,
-        "peakAvg": 114.48,
-        "offAvg": 117.72
+        "peakAvg": 60.55,
+        "offAvg": 160.84
       },
       {
         "d": "2026-06-02",
@@ -6946,96 +7242,123 @@
       },
       {
         "d": "2026-06-03",
-        "avg": 98.74,
-        "min": 19.03,
+        "avg": 104.69,
+        "min": 31.0,
         "max": 155.0,
         "negH": 0.0,
-        "peakAvg": 83.62,
-        "offAvg": 106.3
+        "peakAvg": 77.73,
+        "offAvg": 131.66
       },
       {
         "d": "2026-06-04",
-        "avg": 97.76,
-        "min": 6.0,
-        "max": 200.04,
+        "avg": 92.79,
+        "min": 19.03,
+        "max": 143.05,
         "negH": 0.0,
-        "peakAvg": 95.17,
-        "offAvg": 99.05
+        "peakAvg": 65.78,
+        "offAvg": 119.8
       },
       {
         "d": "2026-06-05",
-        "avg": 94.72,
-        "min": 3.6,
+        "avg": 102.73,
+        "min": 6.0,
         "max": 200.04,
         "negH": 0.0,
-        "peakAvg": 70.13,
-        "offAvg": 107.41
+        "peakAvg": 66.38,
+        "offAvg": 139.07
       },
       {
         "d": "2026-06-06",
-        "avg": 86.36,
+        "avg": 87.97,
         "min": 3.6,
         "max": 148.02,
         "negH": 0.0,
         "peakAvg": 45.84,
-        "offAvg": 130.57
+        "offAvg": 130.1
+      },
+      {
+        "d": "2026-06-07",
+        "avg": 62.9,
+        "min": 0.1,
+        "max": 142.0,
+        "negH": 0.0,
+        "peakAvg": 23.52,
+        "offAvg": 102.29
       },
       {
         "d": "2026-06-08",
-        "avg": 88.74,
+        "avg": 64.97,
         "min": 0.1,
-        "max": 167.42,
+        "max": 150.01,
         "negH": 0.0,
-        "peakAvg": 87.93,
-        "offAvg": 89.26
+        "peakAvg": 47.97,
+        "offAvg": 81.97
       },
       {
         "d": "2026-06-09",
-        "avg": 104.04,
+        "avg": 98.98,
         "min": 2.03,
-        "max": 188.0,
+        "max": 167.42,
         "negH": 0.0,
-        "peakAvg": 100.38,
-        "offAvg": 105.86
+        "peakAvg": 66.5,
+        "offAvg": 131.45
       },
       {
         "d": "2026-06-10",
-        "avg": 105.06,
-        "min": 0.1,
+        "avg": 109.1,
+        "min": 5.02,
         "max": 188.0,
         "negH": 0.0,
-        "peakAvg": 86.36,
-        "offAvg": 113.83
+        "peakAvg": 77.92,
+        "offAvg": 140.27
       },
       {
         "d": "2026-06-11",
-        "avg": 95.86,
+        "avg": 96.65,
         "min": 0.1,
         "max": 177.03,
         "negH": 0.0,
-        "peakAvg": 89.25,
-        "offAvg": 99.27
+        "peakAvg": 56.86,
+        "offAvg": 136.44
       },
       {
         "d": "2026-06-12",
-        "avg": 79.89,
-        "min": 0.1,
+        "avg": 91.08,
+        "min": 50.01,
         "max": 132.21,
         "negH": 0.0,
-        "peakAvg": 76.38,
-        "offAvg": 80.8
+        "peakAvg": 79.64,
+        "offAvg": 102.52
       },
       {
         "d": "2026-06-13",
-        "avg": 61.99,
+        "avg": 44.97,
         "min": 0.1,
-        "max": 114.0,
+        "max": 134.0,
         "negH": 0.0,
-        "peakAvg": 46.28,
-        "offAvg": 67.71
+        "peakAvg": 19.25,
+        "offAvg": 70.7
+      },
+      {
+        "d": "2026-06-14",
+        "avg": 72.05,
+        "min": 0.57,
+        "max": 172.79,
+        "negH": 0.0,
+        "peakAvg": 48.77,
+        "offAvg": 95.33
       },
       {
         "d": "2026-06-15",
+        "avg": 83.18,
+        "min": 6.0,
+        "max": 140.0,
+        "negH": 0.0,
+        "peakAvg": 46.13,
+        "offAvg": 120.23
+      },
+      {
+        "d": "2026-06-16",
         "avg": 95.29,
         "min": 20.01,
         "max": 161.85,
@@ -7044,49 +7367,85 @@
         "offAvg": 120.45
       },
       {
-        "d": "2026-06-16",
-        "avg": 96.24,
-        "min": 15.01,
-        "max": 161.85,
-        "negH": 0.0,
-        "peakAvg": 85.31,
-        "offAvg": 101.71
-      },
-      {
         "d": "2026-06-17",
-        "avg": 90.0,
-        "min": 2.05,
-        "max": 160.0,
+        "avg": 97.2,
+        "min": 15.01,
+        "max": 150.0,
         "negH": 0.0,
-        "peakAvg": 70.7,
-        "offAvg": 99.65
+        "peakAvg": 66.72,
+        "offAvg": 127.67
       },
       {
         "d": "2026-06-18",
-        "avg": 84.07,
+        "avg": 82.8,
         "min": 2.05,
-        "max": 184.3,
+        "max": 160.0,
         "negH": 0.0,
-        "peakAvg": 78.32,
-        "offAvg": 87.13
+        "peakAvg": 47.99,
+        "offAvg": 117.62
       },
       {
         "d": "2026-06-19",
-        "avg": 93.05,
-        "min": 0.1,
+        "avg": 86.7,
+        "min": 3.0,
         "max": 184.3,
         "negH": 0.0,
-        "peakAvg": 92.93,
-        "offAvg": 93.09
+        "peakAvg": 49.82,
+        "offAvg": 123.58
       },
       {
         "d": "2026-06-20",
-        "avg": 101.86,
+        "avg": 80.66,
         "min": 0.1,
         "max": 158.0,
         "negH": 0.0,
-        "peakAvg": 58.97,
+        "peakAvg": 34.44,
         "offAvg": 126.88
+      },
+      {
+        "d": "2026-06-21",
+        "avg": 77.36,
+        "min": 0.1,
+        "max": 152.99,
+        "negH": 0.0,
+        "peakAvg": 33.45,
+        "offAvg": 121.27
+      },
+      {
+        "d": "2026-06-22",
+        "avg": 117.39,
+        "min": 27.51,
+        "max": 225.6,
+        "negH": 0.0,
+        "peakAvg": 85.6,
+        "offAvg": 149.18
+      },
+      {
+        "d": "2026-06-23",
+        "avg": 105.96,
+        "min": 3.99,
+        "max": 179.99,
+        "negH": 0.0,
+        "peakAvg": 71.91,
+        "offAvg": 140.0
+      },
+      {
+        "d": "2026-06-24",
+        "avg": 115.82,
+        "min": 48.0,
+        "max": 230.0,
+        "negH": 0.0,
+        "peakAvg": 93.95,
+        "offAvg": 137.68
+      },
+      {
+        "d": "2026-06-25",
+        "avg": 117.96,
+        "min": 48.01,
+        "max": 199.99,
+        "negH": 0.0,
+        "peakAvg": 91.14,
+        "offAvg": 144.78
       },
       {
         "d": "2026-06-26",
@@ -7099,39 +7458,39 @@
       },
       {
         "d": "2026-06-27",
-        "avg": 90.1,
+        "avg": 89.22,
         "min": 0.1,
         "max": 153.0,
         "negH": 0.0,
-        "peakAvg": 74.33,
-        "offAvg": 96.93
+        "peakAvg": 47.64,
+        "offAvg": 130.8
       },
       {
         "d": "2026-06-28",
-        "avg": 104.68,
+        "avg": 72.23,
         "min": 0.1,
-        "max": 249.99,
+        "max": 140.0,
         "negH": 0.0,
-        "peakAvg": 126.03,
-        "offAvg": 95.85
+        "peakAvg": 34.77,
+        "offAvg": 109.68
       },
       {
         "d": "2026-06-29",
-        "avg": 138.91,
+        "avg": 106.64,
         "min": 0.1,
-        "max": 362.0,
+        "max": 249.99,
         "negH": 0.0,
-        "peakAvg": 146.57,
-        "offAvg": 134.54
+        "peakAvg": 57.48,
+        "offAvg": 155.79
       },
       {
         "d": "2026-06-30",
-        "avg": 165.35,
+        "avg": 148.05,
         "min": 3.99,
-        "max": 520.02,
+        "max": 362.0,
         "negH": 0.0,
-        "peakAvg": 199.36,
-        "offAvg": 147.8
+        "peakAvg": 98.24,
+        "offAvg": 197.85
       }
     ],
     "SE": [
@@ -7146,12 +7505,12 @@
       },
       {
         "d": "2026-06-02",
-        "avg": 119.96,
+        "avg": 120.03,
         "min": 75.71,
         "max": 193.89,
         "negH": 0.0,
         "peakAvg": 111.65,
-        "offAvg": 128.45
+        "offAvg": 128.42
       },
       {
         "d": "2026-06-03",
@@ -7173,11 +7532,11 @@
       },
       {
         "d": "2026-06-05",
-        "avg": 20.43,
+        "avg": 20.27,
         "min": 2.82,
         "max": 57.92,
         "negH": 0.0,
-        "peakAvg": 18.83,
+        "peakAvg": 18.55,
         "offAvg": 21.99
       },
       {
@@ -7218,21 +7577,21 @@
       },
       {
         "d": "2026-06-10",
-        "avg": 30.41,
+        "avg": 30.17,
         "min": 7.1,
         "max": 82.23,
         "negH": 0.0,
-        "peakAvg": 23.85,
+        "peakAvg": 23.5,
         "offAvg": 36.84
       },
       {
         "d": "2026-06-11",
-        "avg": 56.01,
+        "avg": 55.46,
         "min": 3.63,
         "max": 114.63,
         "negH": 0.0,
         "peakAvg": 68.38,
-        "offAvg": 43.37
+        "offAvg": 42.55
       },
       {
         "d": "2026-06-12",
@@ -7245,21 +7604,21 @@
       },
       {
         "d": "2026-06-13",
-        "avg": 20.47,
+        "avg": 20.31,
         "min": 2.38,
         "max": 78.03,
         "negH": 0.0,
-        "peakAvg": 17.29,
+        "peakAvg": 17.03,
         "offAvg": 23.59
       },
       {
         "d": "2026-06-14",
-        "avg": 2.98,
+        "avg": 2.68,
         "min": 0.15,
         "max": 33.22,
         "negH": 0.0,
-        "peakAvg": 1.21,
-        "offAvg": 4.62
+        "peakAvg": 1.11,
+        "offAvg": 4.24
       },
       {
         "d": "2026-06-15",
@@ -7281,12 +7640,12 @@
       },
       {
         "d": "2026-06-17",
-        "avg": 11.17,
+        "avg": 10.98,
         "min": 1.74,
         "max": 45.22,
         "negH": 0.0,
-        "peakAvg": 9.84,
-        "offAvg": 12.5
+        "peakAvg": 9.68,
+        "offAvg": 12.28
       },
       {
         "d": "2026-06-18",
@@ -7308,48 +7667,48 @@
       },
       {
         "d": "2026-06-20",
-        "avg": 3.59,
+        "avg": 3.56,
         "min": 1.72,
         "max": 9.5,
         "negH": 0.0,
         "peakAvg": 3.55,
-        "offAvg": 3.63
+        "offAvg": 3.58
       },
       {
         "d": "2026-06-21",
-        "avg": 3.49,
+        "avg": 3.25,
         "min": 0.54,
         "max": 8.9,
         "negH": 0.0,
-        "peakAvg": 3.67,
-        "offAvg": 3.34
+        "peakAvg": 3.23,
+        "offAvg": 3.27
       },
       {
         "d": "2026-06-22",
-        "avg": 3.88,
+        "avg": 3.73,
         "min": 1.93,
         "max": 7.32,
         "negH": 0.0,
-        "peakAvg": 3.37,
-        "offAvg": 4.48
+        "peakAvg": 3.36,
+        "offAvg": 4.1
       },
       {
         "d": "2026-06-23",
-        "avg": 36.46,
+        "avg": 36.82,
         "min": 4.95,
         "max": 87.37,
         "negH": 0.0,
-        "peakAvg": 40.13,
-        "offAvg": 32.53
+        "peakAvg": 39.71,
+        "offAvg": 33.93
       },
       {
         "d": "2026-06-24",
-        "avg": 83.04,
+        "avg": 82.99,
         "min": 38.21,
         "max": 149.95,
         "negH": 0.0,
         "peakAvg": 90.98,
-        "offAvg": 74.92
+        "offAvg": 74.99
       },
       {
         "d": "2026-06-25",
@@ -7389,880 +7748,884 @@
       },
       {
         "d": "2026-06-29",
-        "avg": 10.87,
+        "avg": 10.78,
         "min": -29.49,
         "max": 50.2,
         "negH": 9.5,
-        "peakAvg": 5.81,
+        "peakAvg": 5.73,
         "offAvg": 15.84
       },
       {
         "d": "2026-06-30",
-        "avg": 11.89,
+        "avg": 10.74,
         "min": 1.83,
         "max": 38.32,
         "negH": 0.0,
-        "peakAvg": 11.51,
-        "offAvg": 12.22
+        "peakAvg": 9.91,
+        "offAvg": 11.58
       }
     ],
     "PT": [
       {
         "d": "2026-06-01",
-        "avg": 71.21,
+        "avg": 69.68,
         "min": 1.2,
         "max": 152.43,
         "negH": 0.0,
-        "peakAvg": 30.24,
-        "offAvg": 114.19,
-        "renPct": 83.7,
-        "domFuel": "Solar"
+        "peakAvg": 27.39,
+        "offAvg": 111.98,
+        "renPct": 82.2,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-02",
-        "avg": 60.15,
+        "avg": 51.08,
         "min": -0.1,
         "max": 122.77,
-        "negH": 1.75,
-        "peakAvg": 15.14,
-        "offAvg": 92.79,
-        "renPct": 85.6,
+        "negH": 5.0,
+        "peakAvg": 9.14,
+        "offAvg": 93.02,
+        "renPct": 83.1,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-03",
-        "avg": 69.85,
+        "avg": 56.16,
         "min": -0.11,
         "max": 138.05,
-        "negH": 1.25,
-        "peakAvg": 12.2,
-        "offAvg": 107.81,
-        "renPct": 84.0,
-        "domFuel": "Hydro"
+        "negH": 2.75,
+        "peakAvg": 7.09,
+        "offAvg": 105.24,
+        "renPct": 80.1,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-04",
-        "avg": 71.8,
+        "avg": 55.62,
         "min": -0.5,
         "max": 135.01,
-        "negH": 2.5,
-        "peakAvg": 13.75,
-        "offAvg": 103.92,
-        "renPct": 85.6,
+        "negH": 5.75,
+        "peakAvg": 7.43,
+        "offAvg": 103.82,
+        "renPct": 82.4,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-05",
-        "avg": 56.45,
+        "avg": 57.8,
         "min": 0.51,
         "max": 131.0,
         "negH": 0.0,
-        "peakAvg": 16.94,
-        "offAvg": 103.43,
-        "renPct": 82.5,
-        "domFuel": "Hydro"
+        "peakAvg": 15.58,
+        "offAvg": 100.02,
+        "renPct": 80.5,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-06",
-        "avg": 65.19,
+        "avg": 55.7,
         "min": 0.21,
         "max": 127.45,
         "negH": 0.0,
-        "peakAvg": 16.31,
-        "offAvg": 100.95,
-        "renPct": 81.1,
+        "peakAvg": 10.41,
+        "offAvg": 101.0,
+        "renPct": 77.6,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-07",
-        "avg": 62.28,
+        "avg": 52.44,
         "min": -2.0,
         "max": 125.54,
-        "negH": 1.75,
-        "peakAvg": 8.48,
-        "offAvg": 99.09,
-        "renPct": 80.3,
-        "domFuel": "Hydro"
+        "negH": 2.75,
+        "peakAvg": 4.66,
+        "offAvg": 100.23,
+        "renPct": 77.2,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-08",
-        "avg": 60.15,
+        "avg": 58.08,
         "min": 0.0,
         "max": 123.08,
         "negH": 0.0,
-        "peakAvg": 20.86,
-        "offAvg": 97.7,
-        "renPct": 85.1,
-        "domFuel": "Hydro"
+        "peakAvg": 18.7,
+        "offAvg": 97.46,
+        "renPct": 82.1,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-09",
-        "avg": 57.75,
+        "avg": 51.12,
         "min": -0.03,
         "max": 130.01,
-        "negH": 0.5,
-        "peakAvg": 10.24,
-        "offAvg": 95.53,
-        "renPct": 83.1,
+        "negH": 1.0,
+        "peakAvg": 7.59,
+        "offAvg": 94.65,
+        "renPct": 81.3,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-10",
-        "avg": 51.15,
+        "avg": 38.96,
         "min": -0.66,
         "max": 97.5,
-        "negH": 2.75,
-        "peakAvg": 9.88,
-        "offAvg": 73.11,
-        "renPct": 83.6,
+        "negH": 7.25,
+        "peakAvg": 5.1,
+        "offAvg": 72.81,
+        "renPct": 81.2,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-11",
-        "avg": 46.28,
+        "avg": 35.16,
         "min": -0.01,
         "max": 124.4,
-        "negH": 0.25,
-        "peakAvg": 6.75,
-        "offAvg": 67.36,
-        "renPct": 84.5,
+        "negH": 3.75,
+        "peakAvg": 4.52,
+        "offAvg": 65.8,
+        "renPct": 80.5,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-12",
-        "avg": 42.7,
+        "avg": 29.7,
         "min": -0.01,
         "max": 117.45,
-        "negH": 0.5,
-        "peakAvg": 10.41,
-        "offAvg": 58.46,
-        "renPct": 85.8,
+        "negH": 4.75,
+        "peakAvg": 4.74,
+        "offAvg": 54.66,
+        "renPct": 81.7,
         "domFuel": "Wind"
       },
       {
         "d": "2026-06-13",
-        "avg": 63.19,
+        "avg": 45.62,
         "min": -1.0,
         "max": 129.46,
-        "negH": 2.0,
-        "peakAvg": 9.71,
-        "offAvg": 86.45,
-        "renPct": 81.0,
+        "negH": 6.75,
+        "peakAvg": 3.81,
+        "offAvg": 87.44,
+        "renPct": 78.5,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-14",
-        "avg": 65.05,
+        "avg": 60.69,
         "min": -2.0,
         "max": 137.43,
-        "negH": 4.5,
-        "peakAvg": 11.53,
-        "offAvg": 111.34,
-        "renPct": 78.9,
+        "negH": 8.25,
+        "peakAvg": 7.4,
+        "offAvg": 113.98,
+        "renPct": 76.9,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-15",
-        "avg": 92.05,
+        "avg": 87.75,
         "min": 0.84,
         "max": 165.2,
         "negH": 0.0,
-        "peakAvg": 48.33,
-        "offAvg": 138.13,
-        "renPct": 79.9,
+        "peakAvg": 40.64,
+        "offAvg": 134.86,
+        "renPct": 79.2,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-16",
-        "avg": 98.56,
+        "avg": 98.3,
         "min": 18.08,
         "max": 159.16,
         "negH": 0.0,
-        "peakAvg": 67.51,
-        "offAvg": 134.51,
-        "renPct": 81.1,
+        "peakAvg": 64.33,
+        "offAvg": 132.28,
+        "renPct": 79.6,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-17",
-        "avg": 100.53,
+        "avg": 98.7,
         "min": 34.6,
         "max": 158.02,
         "negH": 0.0,
-        "peakAvg": 67.82,
-        "offAvg": 131.11,
-        "renPct": 77.8,
+        "peakAvg": 66.46,
+        "offAvg": 130.94,
+        "renPct": 78.6,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-18",
-        "avg": 96.86,
+        "avg": 96.58,
         "min": 11.01,
         "max": 142.67,
         "negH": 0.0,
-        "peakAvg": 67.65,
-        "offAvg": 126.76,
-        "renPct": 78.1,
+        "peakAvg": 66.81,
+        "offAvg": 126.35,
+        "renPct": 76.7,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-19",
-        "avg": 99.66,
+        "avg": 94.01,
         "min": 2.76,
         "max": 150.01,
         "negH": 0.0,
-        "peakAvg": 66.81,
-        "offAvg": 127.92
+        "peakAvg": 60.79,
+        "offAvg": 127.23,
+        "renPct": 78.6,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-20",
-        "avg": 77.16,
+        "avg": 67.02,
         "min": -0.01,
         "max": 129.45,
-        "negH": 0.25,
-        "peakAvg": 23.97,
-        "offAvg": 118.39,
-        "renPct": 79.3,
-        "domFuel": "Hydro"
+        "negH": 1.25,
+        "peakAvg": 16.29,
+        "offAvg": 117.75,
+        "renPct": 76.3,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-21",
-        "avg": 64.16,
+        "avg": 56.81,
         "min": -0.81,
         "max": 143.31,
-        "negH": 3.5,
-        "peakAvg": 8.62,
-        "offAvg": 110.22
+        "negH": 5.5,
+        "peakAvg": 5.99,
+        "offAvg": 107.64,
+        "renPct": 73.3,
+        "domFuel": "Solar"
       },
       {
         "d": "2026-06-22",
-        "avg": 99.36,
+        "avg": 99.89,
         "min": 30.01,
         "max": 185.9,
         "negH": 0.0,
-        "peakAvg": 73.97,
-        "offAvg": 126.47,
-        "renPct": 79.7,
+        "peakAvg": 73.46,
+        "offAvg": 126.31,
+        "renPct": 75.9,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-23",
-        "avg": 114.03,
+        "avg": 112.42,
         "min": 71.4,
         "max": 185.01,
         "negH": 0.0,
-        "peakAvg": 90.08,
-        "offAvg": 137.99,
-        "renPct": 80.8,
+        "peakAvg": 88.57,
+        "offAvg": 136.27,
+        "renPct": 76.2,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-24",
-        "avg": 90.47,
+        "avg": 95.57,
         "min": 28.0,
         "max": 146.5,
         "negH": 0.0,
         "peakAvg": 62.15,
-        "offAvg": 129.32,
-        "renPct": 81.5,
+        "offAvg": 128.98,
+        "renPct": 75.4,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-25",
-        "avg": 78.41,
+        "avg": 79.56,
         "min": 1.0,
         "max": 150.01,
         "negH": 0.0,
-        "peakAvg": 37.55,
-        "offAvg": 124.38,
-        "renPct": 81.1,
+        "peakAvg": 35.28,
+        "offAvg": 123.84,
+        "renPct": 79.6,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-26",
-        "avg": 87.68,
+        "avg": 87.5,
         "min": 3.08,
         "max": 151.43,
         "negH": 0.0,
-        "peakAvg": 50.64,
-        "offAvg": 126.45,
-        "renPct": 80.3,
+        "peakAvg": 48.0,
+        "offAvg": 127.0,
+        "renPct": 76.3,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-27",
-        "avg": 89.53,
+        "avg": 70.19,
         "min": -0.01,
         "max": 161.45,
-        "negH": 0.25,
-        "peakAvg": 30.59,
-        "offAvg": 124.61,
-        "renPct": 79.0,
+        "negH": 1.75,
+        "peakAvg": 15.93,
+        "offAvg": 124.45,
+        "renPct": 75.1,
         "domFuel": "Hydro"
       },
       {
         "d": "2026-06-28",
-        "avg": 84.08,
+        "avg": 66.46,
         "min": 0.0,
         "max": 141.99,
         "negH": 0.0,
-        "peakAvg": 25.46,
-        "offAvg": 118.49,
-        "renPct": 80.1,
-        "domFuel": "Hydro"
+        "peakAvg": 14.32,
+        "offAvg": 118.6,
+        "renPct": 78.6,
+        "domFuel": "Wind"
       },
       {
         "d": "2026-06-29",
-        "avg": 82.97,
+        "avg": 83.51,
         "min": 4.53,
         "max": 151.53,
         "negH": 0.0,
-        "peakAvg": 48.82,
-        "offAvg": 118.65,
-        "renPct": 83.1,
+        "peakAvg": 48.84,
+        "offAvg": 118.18,
+        "renPct": 80.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-30",
-        "avg": 100.61,
+        "avg": 95.35,
         "min": 45.5,
         "max": 136.75,
         "negH": 0.0,
-        "peakAvg": 71.89,
-        "offAvg": 122.01,
-        "renPct": 79.9,
+        "peakAvg": 68.4,
+        "offAvg": 122.31,
+        "renPct": 79.6,
         "domFuel": "Hydro"
       }
     ],
     "ES": [
       {
         "d": "2026-06-01",
-        "avg": 69.8,
-        "min": 8.41,
-        "max": 141.63,
+        "avg": 69.68,
+        "min": 1.2,
+        "max": 152.43,
         "negH": 0.0,
-        "peakAvg": 36.24,
-        "offAvg": 105.61,
-        "renPct": 71.1,
+        "peakAvg": 27.39,
+        "offAvg": 111.98,
+        "renPct": 62.9,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-02",
-        "avg": 52.6,
-        "min": -13.26,
-        "max": 122.65,
-        "negH": 7.0,
-        "peakAvg": 7.26,
-        "offAvg": 98.9,
-        "renPct": 75.2,
+        "avg": 51.08,
+        "min": -0.1,
+        "max": 122.77,
+        "negH": 5.0,
+        "peakAvg": 9.14,
+        "offAvg": 93.02,
+        "renPct": 65.8,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-03",
-        "avg": 61.42,
-        "min": -15.0,
-        "max": 149.22,
-        "negH": 3.5,
-        "peakAvg": 10.66,
-        "offAvg": 110.02,
-        "renPct": 73.7,
+        "avg": 55.74,
+        "min": -20.0,
+        "max": 133.24,
+        "negH": 6.25,
+        "peakAvg": 6.46,
+        "offAvg": 105.03,
+        "renPct": 65.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-04",
-        "avg": 56.06,
-        "min": -12.18,
-        "max": 129.19,
-        "negH": 5.25,
-        "peakAvg": 7.51,
-        "offAvg": 104.62,
-        "renPct": 74.7,
-        "domFuel": "Solar"
-      },
-      {
-        "d": "2026-06-05",
-        "avg": 54.22,
-        "min": -10.82,
-        "max": 133.43,
-        "negH": 2.75,
-        "peakAvg": 16.05,
-        "offAvg": 92.4,
-        "renPct": 70.2,
-        "domFuel": "Solar"
-      },
-      {
-        "d": "2026-06-06",
-        "avg": 62.06,
-        "min": -5.51,
-        "max": 133.8,
-        "negH": 6.5,
-        "peakAvg": 11.96,
-        "offAvg": 111.1,
-        "renPct": 70.3,
-        "domFuel": "Solar"
-      },
-      {
-        "d": "2026-06-07",
-        "avg": 52.64,
-        "min": -13.66,
-        "max": 132.69,
-        "negH": 9.5,
-        "peakAvg": -2.4,
-        "offAvg": 105.34,
-        "renPct": 65.3,
-        "domFuel": "Solar"
-      },
-      {
-        "d": "2026-06-08",
-        "avg": 59.08,
-        "min": -7.67,
-        "max": 130.31,
-        "negH": 3.0,
-        "peakAvg": 19.86,
-        "offAvg": 98.3,
+        "avg": 55.32,
+        "min": -14.97,
+        "max": 125.52,
+        "negH": 3.25,
+        "peakAvg": 5.43,
+        "offAvg": 105.22,
         "renPct": 66.5,
         "domFuel": "Solar"
       },
       {
+        "d": "2026-06-05",
+        "avg": 57.75,
+        "min": 0.51,
+        "max": 131.0,
+        "negH": 0.0,
+        "peakAvg": 15.48,
+        "offAvg": 100.02,
+        "renPct": 63.9,
+        "domFuel": "Solar"
+      },
+      {
+        "d": "2026-06-06",
+        "avg": 55.48,
+        "min": -0.11,
+        "max": 127.45,
+        "negH": 5.75,
+        "peakAvg": 9.96,
+        "offAvg": 101.0,
+        "renPct": 65.7,
+        "domFuel": "Solar"
+      },
+      {
+        "d": "2026-06-07",
+        "avg": 53.08,
+        "min": -13.31,
+        "max": 139.12,
+        "negH": 9.75,
+        "peakAvg": -1.46,
+        "offAvg": 107.62,
+        "renPct": 63.5,
+        "domFuel": "Solar"
+      },
+      {
+        "d": "2026-06-08",
+        "avg": 60.98,
+        "min": -7.0,
+        "max": 132.14,
+        "negH": 2.5,
+        "peakAvg": 21.66,
+        "offAvg": 100.31,
+        "renPct": 64.9,
+        "domFuel": "Solar"
+      },
+      {
         "d": "2026-06-09",
-        "avg": 45.31,
-        "min": -12.78,
-        "max": 118.65,
-        "negH": 9.0,
-        "peakAvg": 3.51,
-        "offAvg": 86.23,
-        "renPct": 71.2,
+        "avg": 50.81,
+        "min": -0.03,
+        "max": 130.01,
+        "negH": 6.5,
+        "peakAvg": 6.98,
+        "offAvg": 94.65,
+        "renPct": 67.7,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-10",
-        "avg": 46.24,
-        "min": 0.23,
-        "max": 105.94,
+        "avg": 44.32,
+        "min": 0.0,
+        "max": 104.49,
         "negH": 0.0,
-        "peakAvg": 14.5,
-        "offAvg": 77.98,
-        "renPct": 67.8,
+        "peakAvg": 10.81,
+        "offAvg": 77.84,
+        "renPct": 66.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-11",
-        "avg": 27.51,
-        "min": -15.89,
-        "max": 115.37,
-        "negH": 7.5,
-        "peakAvg": 1.33,
-        "offAvg": 53.7,
-        "renPct": 71.0,
+        "avg": 34.86,
+        "min": -0.01,
+        "max": 124.4,
+        "negH": 6.0,
+        "peakAvg": 4.27,
+        "offAvg": 65.45,
+        "renPct": 66.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-12",
-        "avg": 27.9,
-        "min": -9.5,
-        "max": 117.2,
-        "negH": 4.75,
-        "peakAvg": 3.85,
-        "offAvg": 53.54,
-        "renPct": 72.6,
+        "avg": 29.55,
+        "min": -0.09,
+        "max": 117.45,
+        "negH": 7.25,
+        "peakAvg": 4.44,
+        "offAvg": 54.66,
+        "renPct": 66.3,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-13",
-        "avg": 52.53,
-        "min": -2.14,
-        "max": 128.32,
-        "negH": 5.0,
-        "peakAvg": 7.81,
-        "offAvg": 87.94,
-        "renPct": 66.2,
+        "avg": 45.19,
+        "min": -2.1,
+        "max": 129.46,
+        "negH": 8.75,
+        "peakAvg": 2.94,
+        "offAvg": 87.44,
+        "renPct": 62.6,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-14",
-        "avg": 64.24,
-        "min": -2.91,
-        "max": 140.94,
-        "negH": 7.25,
-        "peakAvg": 10.02,
-        "offAvg": 113.84,
-        "renPct": 62.4,
+        "avg": 60.48,
+        "min": -2.1,
+        "max": 137.43,
+        "negH": 8.25,
+        "peakAvg": 6.98,
+        "offAvg": 113.98,
+        "renPct": 57.9,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-15",
         "avg": 87.75,
-        "min": 2.27,
-        "max": 167.91,
+        "min": 0.84,
+        "max": 165.2,
         "negH": 0.0,
-        "peakAvg": 43.82,
-        "offAvg": 132.61,
-        "renPct": 63.6,
+        "peakAvg": 40.64,
+        "offAvg": 134.86,
+        "renPct": 57.2,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-16",
-        "avg": 101.87,
-        "min": 26.32,
-        "max": 161.17,
+        "avg": 98.3,
+        "min": 18.08,
+        "max": 159.16,
         "negH": 0.0,
-        "peakAvg": 74.33,
-        "offAvg": 131.25,
-        "renPct": 60.5,
+        "peakAvg": 64.33,
+        "offAvg": 132.28,
+        "renPct": 53.2,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-17",
-        "avg": 97.04,
-        "min": -0.15,
-        "max": 156.56,
-        "negH": 0.25,
-        "peakAvg": 60.12,
-        "offAvg": 133.95,
-        "renPct": 59.7,
+        "avg": 94.9,
+        "min": 4.1,
+        "max": 158.02,
+        "negH": 0.0,
+        "peakAvg": 58.86,
+        "offAvg": 130.94,
+        "renPct": 55.3,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-18",
-        "avg": 86.95,
-        "min": -3.32,
-        "max": 147.31,
-        "negH": 0.25,
-        "peakAvg": 44.69,
-        "offAvg": 130.12,
-        "renPct": 64.0,
+        "avg": 92.64,
+        "min": 11.01,
+        "max": 142.67,
+        "negH": 0.0,
+        "peakAvg": 58.93,
+        "offAvg": 126.35,
+        "renPct": 56.6,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-19",
-        "avg": 82.33,
-        "min": -0.41,
-        "max": 146.01,
-        "negH": 0.5,
-        "peakAvg": 39.56,
-        "offAvg": 126.96,
-        "renPct": 65.3,
+        "avg": 85.28,
+        "min": 0.84,
+        "max": 150.01,
+        "negH": 0.0,
+        "peakAvg": 43.34,
+        "offAvg": 127.23,
+        "renPct": 57.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-20",
-        "avg": 64.43,
-        "min": -7.59,
-        "max": 132.8,
-        "negH": 5.75,
-        "peakAvg": 13.95,
-        "offAvg": 115.99,
-        "renPct": 64.3,
+        "avg": 66.35,
+        "min": -0.02,
+        "max": 129.45,
+        "negH": 4.75,
+        "peakAvg": 14.96,
+        "offAvg": 117.75,
+        "renPct": 59.7,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-21",
-        "avg": 56.52,
-        "min": -7.47,
-        "max": 140.95,
-        "negH": 7.75,
-        "peakAvg": 5.67,
-        "offAvg": 104.19,
-        "renPct": 64.6,
+        "avg": 56.77,
+        "min": -0.81,
+        "max": 143.31,
+        "negH": 6.5,
+        "peakAvg": 5.9,
+        "offAvg": 107.64,
+        "renPct": 60.6,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-22",
-        "avg": 103.2,
-        "min": 48.72,
-        "max": 186.02,
+        "avg": 99.89,
+        "min": 30.01,
+        "max": 185.9,
         "negH": 0.0,
-        "peakAvg": 80.03,
-        "offAvg": 126.36,
-        "renPct": 65.2,
+        "peakAvg": 73.46,
+        "offAvg": 126.31,
+        "renPct": 56.3,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-23",
-        "avg": 114.36,
-        "min": 84.05,
-        "max": 181.01,
+        "avg": 112.42,
+        "min": 71.4,
+        "max": 185.01,
         "negH": 0.0,
-        "peakAvg": 94.65,
-        "offAvg": 134.49,
-        "renPct": 58.3,
+        "peakAvg": 88.57,
+        "offAvg": 136.27,
+        "renPct": 54.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-24",
-        "avg": 92.17,
-        "min": 27.06,
-        "max": 144.67,
+        "avg": 95.57,
+        "min": 28.0,
+        "max": 146.5,
         "negH": 0.0,
-        "peakAvg": 61.18,
-        "offAvg": 123.82,
-        "renPct": 60.5,
+        "peakAvg": 62.15,
+        "offAvg": 128.98,
+        "renPct": 54.9,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-25",
-        "avg": 82.11,
-        "min": -0.04,
-        "max": 159.65,
-        "negH": 0.25,
-        "peakAvg": 38.27,
-        "offAvg": 125.04,
-        "renPct": 61.1,
+        "avg": 79.56,
+        "min": 1.0,
+        "max": 150.01,
+        "negH": 0.0,
+        "peakAvg": 35.28,
+        "offAvg": 123.84,
+        "renPct": 56.6,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-26",
-        "avg": 99.72,
-        "min": 22.14,
-        "max": 162.62,
+        "avg": 87.5,
+        "min": 3.08,
+        "max": 151.43,
         "negH": 0.0,
-        "peakAvg": 71.83,
-        "offAvg": 127.62,
-        "renPct": 60.9,
+        "peakAvg": 48.0,
+        "offAvg": 127.0,
+        "renPct": 56.0,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-27",
-        "avg": 75.96,
-        "min": -9.75,
-        "max": 166.89,
-        "negH": 5.75,
-        "peakAvg": 17.35,
-        "offAvg": 127.24,
-        "renPct": 58.1,
+        "avg": 70.19,
+        "min": -0.01,
+        "max": 161.45,
+        "negH": 1.75,
+        "peakAvg": 15.93,
+        "offAvg": 124.45,
+        "renPct": 55.5,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-28",
-        "avg": 68.54,
-        "min": -6.37,
-        "max": 140.55,
-        "negH": 4.5,
-        "peakAvg": 21.29,
-        "offAvg": 114.8,
-        "renPct": 57.5,
+        "avg": 66.46,
+        "min": 0.0,
+        "max": 141.99,
+        "negH": 0.0,
+        "peakAvg": 14.32,
+        "offAvg": 118.6,
+        "renPct": 55.3,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-29",
-        "avg": 85.58,
-        "min": 19.45,
-        "max": 179.12,
+        "avg": 83.51,
+        "min": 4.53,
+        "max": 151.53,
         "negH": 0.0,
-        "peakAvg": 57.46,
-        "offAvg": 114.31,
-        "renPct": 67.1,
+        "peakAvg": 48.84,
+        "offAvg": 118.18,
+        "renPct": 60.9,
         "domFuel": "Solar"
       },
       {
         "d": "2026-06-30",
-        "avg": 100.45,
-        "min": 38.62,
-        "max": 147.6,
+        "avg": 95.35,
+        "min": 45.5,
+        "max": 136.75,
         "negH": 0.0,
-        "peakAvg": 76.39,
-        "offAvg": 124.0,
-        "renPct": 66.5,
+        "peakAvg": 68.4,
+        "offAvg": 122.31,
+        "renPct": 58.0,
         "domFuel": "Solar"
       }
     ],
     "FR": [
       {
         "d": "2026-06-01",
-        "avg": 57.41,
+        "avg": 55.33,
         "min": 1.2,
         "max": 172.55,
         "negH": 0.0,
-        "peakAvg": 33.62,
-        "offAvg": 79.17,
-        "renPct": 30.2,
+        "peakAvg": 30.42,
+        "offAvg": 80.23,
+        "renPct": 27.3,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-02",
-        "avg": 28.8,
+        "avg": 23.1,
         "min": -0.1,
         "max": 122.77,
-        "negH": 1.75,
-        "peakAvg": 14.49,
+        "negH": 5.0,
+        "peakAvg": 8.75,
         "offAvg": 37.45,
-        "renPct": 31.9,
+        "renPct": 30.0,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-03",
-        "avg": 13.05,
+        "avg": 8.96,
         "min": -0.11,
         "max": 48.45,
-        "negH": 2.0,
-        "peakAvg": 7.82,
-        "offAvg": 15.66,
-        "renPct": 35.3,
+        "negH": 7.25,
+        "peakAvg": 3.57,
+        "offAvg": 14.35,
+        "renPct": 34.3,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-04",
-        "avg": 13.23,
+        "avg": 8.13,
         "min": -0.02,
         "max": 82.5,
-        "negH": 1.0,
-        "peakAvg": 9.56,
-        "offAvg": 15.11,
-        "renPct": 38.3,
-        "domFuel": "Nuclear"
-      },
-      {
-        "d": "2026-06-05",
-        "avg": 35.44,
-        "min": 0.0,
-        "max": 131.0,
-        "negH": 0.0,
-        "peakAvg": 17.04,
-        "offAvg": 53.03,
-        "renPct": 33.0,
-        "domFuel": "Nuclear"
-      },
-      {
-        "d": "2026-06-06",
-        "avg": 22.04,
-        "min": -0.11,
-        "max": 127.45,
-        "negH": 4.25,
-        "peakAvg": 3.54,
-        "offAvg": 31.67,
+        "negH": 5.75,
+        "peakAvg": 3.99,
+        "offAvg": 12.28,
         "renPct": 35.1,
         "domFuel": "Nuclear"
       },
       {
+        "d": "2026-06-05",
+        "avg": 32.52,
+        "min": 0.0,
+        "max": 131.0,
+        "negH": 0.0,
+        "peakAvg": 15.33,
+        "offAvg": 49.72,
+        "renPct": 29.2,
+        "domFuel": "Nuclear"
+      },
+      {
+        "d": "2026-06-06",
+        "avg": 16.74,
+        "min": -0.11,
+        "max": 127.45,
+        "negH": 8.5,
+        "peakAvg": 1.82,
+        "offAvg": 31.67,
+        "renPct": 32.9,
+        "domFuel": "Nuclear"
+      },
+      {
         "d": "2026-06-07",
-        "avg": 14.36,
+        "avg": 13.72,
         "min": -50.08,
         "max": 125.54,
-        "negH": 9.5,
-        "peakAvg": -12.7,
+        "negH": 10.0,
+        "peakAvg": -12.3,
         "offAvg": 39.73,
-        "renPct": 28.2,
+        "renPct": 26.1,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-08",
-        "avg": 29.59,
+        "avg": 28.05,
         "min": 0.0,
         "max": 114.0,
         "negH": 0.0,
-        "peakAvg": 20.93,
+        "peakAvg": 18.77,
         "offAvg": 37.34,
-        "renPct": 28.3,
+        "renPct": 26.9,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-09",
-        "avg": 43.74,
+        "avg": 32.81,
         "min": -0.03,
         "max": 123.01,
-        "negH": 1.75,
-        "peakAvg": 13.96,
+        "negH": 7.25,
+        "peakAvg": 6.98,
         "offAvg": 58.64,
-        "renPct": 28.1,
+        "renPct": 26.8,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-10",
-        "avg": 44.66,
+        "avg": 33.49,
         "min": -0.11,
         "max": 88.44,
-        "negH": 2.5,
-        "peakAvg": 11.06,
+        "negH": 7.25,
+        "peakAvg": 5.52,
         "offAvg": 61.46,
-        "renPct": 25.0,
+        "renPct": 24.3,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-11",
-        "avg": 16.44,
+        "avg": 11.64,
         "min": -0.01,
         "max": 62.44,
-        "negH": 0.75,
-        "peakAvg": 10.01,
-        "offAvg": 19.31,
-        "renPct": 27.4,
+        "negH": 6.25,
+        "peakAvg": 4.37,
+        "offAvg": 18.91,
+        "renPct": 26.9,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-12",
-        "avg": 34.73,
+        "avg": 25.69,
         "min": -0.09,
         "max": 112.56,
-        "negH": 2.0,
-        "peakAvg": 9.24,
+        "negH": 7.25,
+        "peakAvg": 4.44,
         "offAvg": 46.94,
-        "renPct": 33.0,
+        "renPct": 31.6,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-13",
-        "avg": 24.95,
+        "avg": 23.94,
         "min": -52.99,
         "max": 115.31,
-        "negH": 9.25,
-        "peakAvg": -11.89,
+        "negH": 9.75,
+        "peakAvg": -12.36,
         "offAvg": 60.25,
-        "renPct": 29.7,
+        "renPct": 28.6,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-14",
-        "avg": 28.12,
+        "avg": 27.83,
         "min": -29.96,
         "max": 131.53,
         "negH": 10.25,
-        "peakAvg": -3.49,
+        "peakAvg": -3.42,
         "offAvg": 59.07,
-        "renPct": 29.0,
+        "renPct": 27.1,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-15",
-        "avg": 78.74,
+        "avg": 75.84,
         "min": 0.0,
         "max": 165.2,
         "negH": 0.0,
-        "peakAvg": 43.5,
+        "peakAvg": 40.64,
         "offAvg": 111.04,
-        "renPct": 32.3,
+        "renPct": 28.8,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-16",
-        "avg": 97.76,
+        "avg": 95.51,
         "min": 18.08,
         "max": 168.13,
         "negH": 0.0,
-        "peakAvg": 69.95,
+        "peakAvg": 67.19,
         "offAvg": 123.83,
-        "renPct": 29.6,
+        "renPct": 26.6,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-17",
-        "avg": 97.96,
+        "avg": 98.32,
         "min": 4.1,
         "max": 158.02,
         "negH": 0.0,
         "peakAvg": 67.39,
-        "offAvg": 129.19,
-        "renPct": 26.7,
+        "offAvg": 129.26,
+        "renPct": 24.2,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-18",
-        "avg": 93.49,
+        "avg": 93.9,
         "min": 11.01,
         "max": 156.29,
         "negH": 0.0,
         "peakAvg": 69.04,
-        "offAvg": 118.46,
-        "renPct": 26.6,
+        "offAvg": 118.76,
+        "renPct": 24.9,
         "domFuel": "Nuclear"
       },
       {
@@ -8273,73 +8636,73 @@
         "negH": 0.0,
         "peakAvg": 49.61,
         "offAvg": 117.74,
-        "renPct": 31.3,
+        "renPct": 28.1,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-20",
-        "avg": 85.49,
+        "avg": 73.02,
         "min": -0.02,
         "max": 134.9,
-        "negH": 0.75,
-        "peakAvg": 45.19,
+        "negH": 3.25,
+        "peakAvg": 32.01,
         "offAvg": 114.04,
-        "renPct": 26.8,
+        "renPct": 25.9,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-21",
-        "avg": 73.94,
+        "avg": 61.62,
         "min": -0.01,
         "max": 143.31,
-        "negH": 0.5,
-        "peakAvg": 32.53,
+        "negH": 2.5,
+        "peakAvg": 21.68,
         "offAvg": 101.56,
-        "renPct": 27.8,
+        "renPct": 26.7,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-22",
-        "avg": 104.91,
+        "avg": 106.8,
         "min": 30.01,
         "max": 199.91,
         "negH": 0.0,
         "peakAvg": 86.85,
-        "offAvg": 124.17,
-        "renPct": 30.3,
+        "offAvg": 126.74,
+        "renPct": 27.9,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-23",
-        "avg": 137.88,
+        "avg": 136.12,
         "min": 71.4,
         "max": 278.1,
         "negH": 0.0,
-        "peakAvg": 116.42,
-        "offAvg": 159.83,
-        "renPct": 30.5,
+        "peakAvg": 114.59,
+        "offAvg": 157.66,
+        "renPct": 28.3,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-24",
-        "avg": 158.87,
+        "avg": 157.87,
         "min": 80.52,
         "max": 433.42,
         "negH": 0.0,
         "peakAvg": 136.77,
-        "offAvg": 182.98,
-        "renPct": 28.4,
+        "offAvg": 178.97,
+        "renPct": 27.5,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-25",
-        "avg": 115.87,
+        "avg": 116.02,
         "min": 32.06,
         "max": 260.0,
         "negH": 0.0,
         "peakAvg": 95.52,
-        "offAvg": 139.13,
-        "renPct": 29.7,
+        "offAvg": 136.52,
+        "renPct": 29.5,
         "domFuel": "Nuclear"
       },
       {
@@ -8349,52 +8712,52 @@
         "max": 263.28,
         "negH": 0.0,
         "peakAvg": 107.5,
-        "offAvg": 147.38,
-        "renPct": 29.4,
+        "offAvg": 146.96,
+        "renPct": 28.9,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-27",
-        "avg": 88.36,
+        "avg": 88.03,
         "min": 0.01,
         "max": 181.53,
         "negH": 0.0,
-        "peakAvg": 53.63,
-        "offAvg": 123.09,
-        "renPct": 31.3,
+        "peakAvg": 52.51,
+        "offAvg": 123.55,
+        "renPct": 30.1,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-28",
-        "avg": 86.83,
+        "avg": 78.21,
         "min": 0.0,
         "max": 150.46,
         "negH": 0.0,
-        "peakAvg": 45.9,
-        "offAvg": 119.92,
-        "renPct": 29.9,
+        "peakAvg": 36.33,
+        "offAvg": 120.08,
+        "renPct": 28.5,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-29",
-        "avg": 125.07,
+        "avg": 124.55,
         "min": 77.26,
         "max": 252.3,
         "negH": 0.0,
         "peakAvg": 113.73,
-        "offAvg": 136.9,
-        "renPct": 30.3,
+        "offAvg": 135.36,
+        "renPct": 28.4,
         "domFuel": "Nuclear"
       },
       {
         "d": "2026-06-30",
-        "avg": 123.36,
+        "avg": 123.5,
         "min": 59.75,
         "max": 249.07,
         "negH": 0.0,
         "peakAvg": 109.24,
-        "offAvg": 137.79,
-        "renPct": 27.6,
+        "offAvg": 137.76,
+        "renPct": 27.5,
         "domFuel": "Nuclear"
       }
     ]
