@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-11T17:52:50+00:00",
+ "updated": "2026-12-11T18:41:01+00:00",
  "outlets": [
+  {
+   "outlet": "Connectionivoirienne",
+   "site": "connectionivoirienne.net",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
   {
    "outlet": "Effy | Rénovation énergétique",
    "site": "effy.fr",
@@ -74,8 +80,20 @@
    "first_seen": "2026-12-11"
   },
   {
+   "outlet": "The Dark Side Of The Boom",
+   "site": "thedarksideoftheboom.substack.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
    "outlet": "The Independent",
    "site": "independent.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "TheCable",
+   "site": "thecable.ng",
    "n": 1,
    "first_seen": "2026-12-11"
   },
