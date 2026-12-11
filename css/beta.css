@@ -66,6 +66,8 @@ html.pk-beta .sidebar.pkb-nav { display: grid; grid-template-columns: var(--pkb-
 .pkb-pane-foot a.pkb-games { margin-left: auto; padding: 4px 6px; border-color: transparent; opacity: .45; }
 .pkb-pane-foot a.pkb-games:hover, .pkb-pane-foot a.pkb-games:focus-visible { opacity: 1; }
 .pkb-pane-foot a.pkb-games svg { width: 15px; height: 15px; }
+/* the previous layout, offered until 24 Dec. 2026 (js/beta-shell.js): a muted text link, no frame */
+.pkb-pane-foot a.pkb-classic { border-color: transparent; padding: 4px 6px; }
 .pkb-pane .pk-nv-zone { padding: 10px 10px 0; }
 /* collapsed (Ctrl+B, or a narrow window): the rail stays, a section opens beside it */
 html.pk-beta .sidebar.pkb-nav.collapsed { width: var(--pkb-rail) !important; min-width: var(--pkb-rail) !important; overflow: visible; grid-template-columns: var(--pkb-rail); }
@@ -103,12 +105,6 @@ html.pk-beta .pr-tabs-bar { border-radius: var(--pkb-r); padding: 7px 12px; min-
   .pkb-see { justify-content: flex-start; }
 }
 
-/* ── beta notice: one slim line, can be closed ── */
-html.pk-beta .pk-beta-note { display: flex; align-items: center; gap: 10px; margin: 12px 24px 0; padding: 7px 12px; }
-html.pk-beta .pk-beta-note > span { flex: 1; min-width: 0; }
-.pk-beta-note-x { flex: none; width: 24px; height: 24px; border: 0; border-radius: 5px; background: transparent; color: var(--text3); font-size: 15px; line-height: 1; cursor: pointer; }
-.pk-beta-note-x:hover { color: var(--text); background: var(--bg3); }
-@media (max-width: 768px) { html.pk-beta .pk-beta-note { margin: 10px 14px 0; } }
 
 /* ── one grid for sections, KPI strips and charts ── */
 html.pk-beta .hist-section.hist-section-strong { border-radius: 12px; }
@@ -776,8 +772,6 @@ html.pk-beta {
   --highlight: #B8C9D9;
   --gen-solar: #F5A524;
 }
-html.pk-beta .pk-beta-btn.on { background: rgba(255, 253, 130, .1); }
-html.pk-beta .pk-beta-note { border-color: rgba(255, 253, 130, .35); border-left-color: var(--accent); background: rgba(255, 253, 130, .05); }
 /* Outils › Pricer PPA (js/beta-ppa.js, notes 173 and 174): five fields on one line, the price that counts very large,
    the fair price and the replay error next to it, the cascade in 8 bars beside them */
 #page-ppapricer .pkb-pp-in { grid-template-columns: minmax(100px, .7fr) minmax(160px, 1.2fr) minmax(170px, 1.4fr) minmax(170px, 1.4fr) minmax(140px, 1fr); align-items: end; margin-bottom: 6px; }

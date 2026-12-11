@@ -234,7 +234,8 @@ def main():
         ok = g.evaluate("['markets/capacity', 'fuels/overview', 'system/overview', 'renewables/ppa-ref', 'tools/ppa', 'sitemap'].map(r => PKGate.routeOk(r))")
         check('limits: beta-only routes follow their section (capacity, fuels allowed; system, PPA benchmark, pricer refused)', ok == [True, True, False, False, False, True], ok)
         open_hash(g, 'system/overview', 1500)
-        check('limits: a refused beta address leads back to Today', g.evaluate("location.hash").startswith('#today'), g.evaluate("location.hash"))
+        # (owner, 10 Dec. 2026, D6) it leads to the reader's start page, Home by default
+        check('limits: a refused beta address leads back to the start page (Home)', g.evaluate("location.hash") == '#home', g.evaluate("location.hash"))
         g.evaluate("PKGate.limit(null)")
         check('limits: lifted, every page is back', g.evaluate("[...document.querySelectorAll('.pkb-pane a.pkb-item')].every(a => !a.hidden)"))
         g.close()

@@ -111,7 +111,7 @@
     display: () => `<h1>${T('Votre affichage', 'Your display')}</h1><p class="ob-lead">${T('Comment le site s’ouvre pour vous, sur ce navigateur.', 'How the site opens for you, on this browser.')}</p>
       <label class="ob-f">${T('Langue', 'Language')}</label>${seg('lang', S.lang, [['fr', 'Français'], ['en', 'English']])}
 
-      ${window.PKBeta && PKBeta.on ? `<label class="ob-f">${T('Page d’ouverture', 'Start page')}</label>${seg('start', S.start, [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['intel/news', T('Veille', 'News')], ['dashboards', T('Mes tableaux de bord', 'My dashboards')]])}
+      ${window.PKBeta && PKBeta.on ? `<label class="ob-f">${T('Page d’ouverture', 'Start page')}</label>${seg('start', S.start, [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['dashboards', T('Mes tableaux', 'My dashboards')]])}
       <div class="ob-hint">${T('La page qui s’ouvre quand vous arrivez sur PowerKlock. Le logo mène toujours à l’accueil.', 'The page that opens when you arrive on PowerKlock. The logo always leads home.')}</div>` : ''}
       ${window.PKBeta && PKBeta.on ? '' : `<label class="ob-f">${T('Page Aujourd’hui', 'Today page')}</label>${seg('view', S.view, [['0', T('Coup d’œil', 'Quick look')], ['1', T('Découverte', 'Discovery')], ['2', 'Expert']])}
       <div class="ob-hint">${T('Coup d’œil : l’essentiel en un écran. Découverte : chaque chiffre expliqué. Expert : tous les chiffres et les lectures d’analyste.', 'Quick look: the essentials on one screen. Discovery: each figure explained. Expert: every figure and the analyst reads.')}</div>`}`,
@@ -133,7 +133,7 @@
     const name = mode === 'first' ? ORDER[cur] : TABS[cur][0];
     const steps = ORDER.length - 2;   // welcome and summary are not counted
     const k = mode === 'first' && cur > 0 && cur <= steps ? `<div class="ob-k">${T('Étape', 'Step')} ${cur} ${T('sur', 'of')} ${steps}${name === 'alerts' ? ' · ' + T('facultatif', 'optional') : ''}</div>` : '';
-    box.innerHTML = `<div class="ob-top"><img src="assets/logo-header.png" alt="PowerKlock" translate="no" class="ob-logo">${mode === 'first' ? `<button type="button" class="ob-later" id="ob-later">${T('Plus tard', 'Later')}</button>` : `<button type="button" class="ob-later" id="ob-close" aria-label="${T('Fermer', 'Close')}">✕</button>`}</div>
+    box.innerHTML = `<div class="ob-top"><img src="assets/logo-header-beta.png" alt="PowerKlock" translate="no" class="ob-logo">${mode === 'first' ? `<button type="button" class="ob-later" id="ob-later">${T('Plus tard', 'Later')}</button>` : `<button type="button" class="ob-later" id="ob-close" aria-label="${T('Fermer', 'Close')}">✕</button>`}</div>
       ${mode === 'first' ? `<div class="ob-bar">${ORDER.map((_, i) => `<i class="${i <= cur ? 'on' : ''}"></i>`).join('')}</div>` : `<div class="ob-tabs" role="tablist">${TABS.map(([t, l], i) => `<button type="button" role="tab" data-tab="${i}" class="${i === cur ? 'on' : ''}" aria-selected="${i === cur}">${l}</button>`).join('')}</div>`}
       <div class="ob-step">${k}${SCREENS[name]()}</div>
       <div class="ob-msg" id="ob-msg" role="status"></div>

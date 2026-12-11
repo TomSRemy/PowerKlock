@@ -16,7 +16,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // the palette's solar (js/pk-chart-system.js, loaded after this file): a deeper gold on the beta. Per-month colours
   // (projected months paler) are not recoloured by the palette plugin, so the value is taken here
-  const SOLAR = (() => { try { const q = /[?&]beta=([01])/.exec(location.search); return (q ? q[1] === '1' : localStorage.getItem('pk-beta') === '1') ? '#F5A524' : '#FBBF24'; } catch (_) { return '#FBBF24'; } })();
+  const SOLAR = window.pkLayoutNew !== false ? '#F5A524' : '#FBBF24';   // the new layout's deeper gold (index.html head)
   const SRC = [['nuclear', ['Nucléaire', 'Nuclear'], '#9B6BC4'], ['hydro', ['Hydraulique', 'Hydro'], '#5CB2F5'], ['wind', ['Éolien', 'Wind'], '#14D3A9'], ['solar', ['Solaire', 'Solar'], SOLAR],
     ['bio', ['Bioénergies', 'Bioenergy'], '#4E8A2C'], ['gas', ['Gaz', 'Gas'], '#F79A3E'], ['coal', ['Charbon', 'Coal'], '#83563A'], ['oil', ['Fioul', 'Oil'], '#E0525A']];   // = PK_PAL.fuel
   const BORDER = { GB: ['Grande-Bretagne', 'Great Britain'], CH: ['Suisse', 'Switzerland'], IT: ['Italie', 'Italy'], DE: ['Allemagne', 'Germany'], BE: ['Belgique', 'Belgium'], ES: ['Espagne', 'Spain'] };

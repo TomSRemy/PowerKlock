@@ -59,9 +59,8 @@
 
   // Beta palette: the logo's yellow is the accent and the first zone (FR); NL takes the mint FR leaves.
   // The "now" marker turns light grey, text is softened, solar moves to a deeper gold. Off beta: unchanged.
-  var _pkBeta = false;
-  try { _pkBeta = localStorage.getItem('pk-beta') === '1'; } catch (e) { /* storage blocked */ }
-  var _pkBq = /[?&]beta=([01])/.exec(location.search); if (_pkBq) _pkBeta = _pkBq[1] === '1';
+  // (the new layout, the site since 10 Dec. 2026: window.pkLayoutNew, decided in the index.html head)
+  var _pkBeta = window.pkLayoutNew !== false;
   if (_pkBeta) {
     PK_PAL.ink.text = '#DCE4EE';
     PK_PAL.now = '#B8C9D9';
