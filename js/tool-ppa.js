@@ -1926,7 +1926,7 @@
     // 2a · the premium, source by source
     if (o.premSrc) {
       const src = [['Cannibalisation drift', o.premSrc.shape, '#FBBF24'], ['Production', o.premSrc.volume, '#7FC8F8'], ['Price level' + (mc.hedged ? ' (hedged)' : ''), o.premSrc.price, '#E07B39'], ['All together', o.premium, '#ED6965']];
-      ppaChart('pp-mc-src', { type: 'bar', data: { labels: src.map(x => x[0]), datasets: [{ label: '€/MWh', data: src.map(x => +x[1].toFixed(2)), backgroundColor: src.map(x => x[2]), borderRadius: 3 }] },
+      ppaChart('pp-mc-src', { type: 'bar', data: { labels: src.map(x => window.PKI18n ? PKI18n.tr(x[0]) : x[0]), datasets: [{ label: '€/MWh', data: src.map(x => +x[1].toFixed(2)), backgroundColor: src.map(x => x[2]), borderRadius: 3 }] },
         options: _fuelOpts({ indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: _fuelAxis('risk premium, €/MWh', { beginAtZero: true }), y: Object.assign(_fuelXAxis(), { grid: { display: false } }) } }) }, 'ppa-risk-premium-sources');
     }
     // 2b · price → chance of loss and expected P&L
