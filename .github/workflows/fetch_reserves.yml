@@ -51,7 +51,9 @@ jobs:
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
           git add data/history/reserves_fr.json
+          if [ -f data/history/fr_afrr_hours.json ]; then git add data/history/fr_afrr_hours.json; fi
           if [ -d data/history/fr_afrr_energy ]; then git add data/history/fr_afrr_energy; fi
+          if [ -d data/history/de_afrr_energy ]; then git add data/history/de_afrr_energy; fi
           if git diff --staged --quiet; then
             echo "No change — skipping commit."
             exit 0

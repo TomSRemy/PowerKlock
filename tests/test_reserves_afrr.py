@@ -149,13 +149,16 @@ D = date(2026, 12, 5)
 v = fr.rte_days(rte_doc(D, up=lambda h: 40.0 if h < 4 else 4.0, down=lambda h: 1.0 if h < 12 else 3.0)).get('2026-12-05', {})
 check('rte: unit, price per step × 4 = €/MW/h, plain mean of the day', v.get('afrr') == {'up': 10.0, 'down': 2.0}, v)
 check('rte: 6 blocks of 4 hours, Paris time', v.get('afrr_blocks') == {'up': [40.0, 4.0, 4.0, 4.0, 4.0, 4.0], 'down': [1.0, 1.0, 1.0, 3.0, 3.0, 3.0]}, v)
+check('rte: one price per hour, in time order (the product of the auction is the hour)',
+      v.get('afrr_hours') == {'up': [40.0] * 4 + [4.0] * 20, 'down': [1.0] * 12 + [3.0] * 12}, v.get('afrr_hours'))
 check('rte: MW contracted, mean of the day', v.get('afrr_mw') == {'up': 650, 'down': 650}, v)
 check('rte: FCR day = sum of the steps, blocks = sum of 4 hours', v.get('fcr') == 192.0 and v.get('fcr_blocks') == [32.0] * 6, v)
 check('rte: only the days of the answer', list(fr.rte_days(rte_doc(D))) == ['2026-12-05'])
 # 25-hour and 23-hour days: 100 and 92 steps, the day keeps its mean
 for dd, hours in ((date(2026, 10, 25), 25), (date(2026, 3, 29), 23)):
     v = fr.rte_days(rte_doc(dd, fcr=lambda h: 4.0)).get(dd.isoformat(), {})
-    check(f'rte: {hours}-hour day', v.get('afrr') == {'up': 10.0, 'down': 2.0} and v.get('fcr') == 4.0 * hours, v)
+    check(f'rte: {hours}-hour day', v.get('afrr') == {'up': 10.0, 'down': 2.0} and v.get('fcr') == 4.0 * hours
+          and len(v['afrr_hours']['up']) == hours, v)
 # a day lacking steps in one direction: that direction is left out, the other and FCR stay
 v = fr.rte_days(rte_doc(D, drop=8)).get('2026-12-05', {})
 check('rte: a partial direction is left out', v.get('afrr') == {'down': 2.0} and 'fcr' in v, v)
