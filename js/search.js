@@ -22,6 +22,8 @@
     return [(w.source || '').split(' · ').map(fr).join(' · '), d && (d !== w.desc || !window.PKI18n || PKI18n.lang === 'en') ? d : pg ? fr(pg) : ''].filter(Boolean).join(' · '); };
   // the words people type for a page whose menu name says it differently (owner, note 29: « bilan carbone » found nothing)
   const SYN = {
+    // « Ma courbe de charge » (owner, 11 Dec. 2026): the words a buyer types for the cost of a consumption
+    'tools/load-cost': 'courbe de charge ma courbe de charge consommation cout de ma consommation facture budget energie prix fixe spot ppa solaire couverture prime de profil profil projection annee prochaine forwards load curve my load curve consumption cost energy budget fixed price hedge profile premium next year',
     'tools/carbon': 'bilan carbone empreinte carbone empreinte scope 2 scope2 ges gaz a effet de serre emissions facteur d emission csrd esrs bilan ges carbon footprint ghg emissions footprint',
     // Balancing: imbalance prices, reserve prices and activations (owner, 6 Dec. 2026)
     'markets/spot/imbalance': 'equilibrage reserves reserve fcr afrr mfrr ecarts prix des ecarts desequilibre activations capacite d equilibrage regelleistung balancing reserves imbalance activation',
