@@ -6,8 +6,10 @@ alert (js/alerts.js, scripts/alerts.py):
   freq    grid frequency, Energy-Charts / Fraunhofer ISE (CC BY 4.0), one value per second measured at Freiburg
           (the continental European grid is synchronous, so it is France's frequency too): daily minimum and its time,
           seconds below 49.95 Hz in all, and the longest stretch below 49.95 Hz (from, to)
-  be      Belgian marginal price of upward balancing energy per minute (Elia open data ods165, no key): it carries the
-          common European aFRR price (PICASSO) and its €15,000/MWh cap: minutes at the cap, daily maximum and its time
+  be      Belgian prices of upward balancing energy per minute (Elia open data ods165, no key): the marginal
+          incremental price (MIP, the highest price of the upward aFRR and mFRR energy activated in the minute):
+          minutes exactly at the €15,000/MWh cap, daily maximum and its time; and the aFRR price alone (r2priceup,
+          the common PICASSO price): its maximum and the minutes from 14,999 €/MWh (it nears the cap, not on it)
   de, nl  prices of activated balancing energy (ENTSO-E A84, aFRR and mFRR, upward), per quarter-hour: maximum and
           quarter-hours at the cap; needs ENTSOE_TOKEN (skipped without it)
   fr      from files the site already keeps (no new source):
@@ -37,6 +39,7 @@ PARIS = ZoneInfo('Europe/Paris')
 UA = {'User-Agent': 'PowerKlock data job'}
 CAP = 15000.0            # harmonised cap of the European balancing platforms, €/MWh (ACER Decision 09/2024, Annex I)
 F_LOW = 49.95            # Hz
+AFRR_TOL = 1.0           # €/MWh: the aFRR price counts as at the cap from 14,999 €/MWh
 THR = {'imb': 1000.0, 'freqMin': 10.0, 'gapGW': 5.0}
 DE_AREAS = ['10YDE-RWENET---I', '10YDE-EON------1', '10YDE-ENBW-----N', '10YDE-VE-------2']   # the four German control areas
 NL_AREA = '10YNL----------L'
@@ -102,7 +105,7 @@ def elia(d):
     rows = None
     for ds in ('ods165', 'ods161'):   # validated history, then near real time
         r = get(f'https://opendata.elia.be/api/explore/v2.1/catalog/datasets/{ds}/exports/json',
-                params={'select': 'datetime,marginalincrementalprice', 'where': f'datetime>="{au}" and datetime<"{bu}"', 'order_by': 'datetime'})
+                params={'select': 'datetime,marginalincrementalprice' + (',r2priceup' if ds == 'ods165' else ''), 'where': f'datetime>="{au}" and datetime<"{bu}"', 'order_by': 'datetime'})
         try:
             rows = [x for x in (r.json() if r else []) if x.get('marginalincrementalprice') is not None]
         except ValueError:
@@ -115,9 +118,18 @@ def elia(d):
     at_cap = [x for x in rows if x['marginalincrementalprice'] >= CAP - 0.01]
     out = {'max': round(top['marginalincrementalprice'], 2), 'maxAt': datetime.fromisoformat(top['datetime']).astimezone(PARIS).strftime('%H:%M'),
            'capMin': len(at_cap), 'n': len(rows)}
+    hm = lambda x: datetime.fromisoformat(x['datetime']).astimezone(PARIS).strftime('%H:%M')
     if at_cap:
-        out['capFrom'] = datetime.fromisoformat(at_cap[0]['datetime']).astimezone(PARIS).strftime('%H:%M')
-        out['capTo'] = datetime.fromisoformat(at_cap[-1]['datetime']).astimezone(PARIS).strftime('%H:%M')
+        out['capFrom'], out['capTo'] = hm(at_cap[0]), hm(at_cap[-1])
+    # the Belgian aFRR price (r2priceup): the common PICASSO price, which nears the cap without settling exactly on
+    # it (14,999.93 to 14,999.99 €/MWh on 7 Dec. 2026): counted at the cap from 14,999 €/MWh, within 1 €
+    af = [x for x in rows if x.get('r2priceup') is not None]
+    if len(af) >= 60:
+        top_a = max(af, key=lambda x: x['r2priceup'])
+        near = [x for x in af if x['r2priceup'] >= CAP - AFRR_TOL]
+        out['afrr'] = {'max': round(top_a['r2priceup'], 2), 'maxAt': hm(top_a), 'capMin': len(near)}
+        if near:
+            out['afrr']['capFrom'], out['afrr']['capTo'] = hm(near[0]), hm(near[-1])
     return out
 
 
@@ -308,7 +320,7 @@ def main():
         d = today - timedelta(days=k)
         rec = dict(days.get(d.isoformat()) or {})
         for key, fn in (('freq', frequency), ('be', elia), ('fe', forecast_error), ('imb', fr_imbalance), ('fossil', fossil)):
-            if key in ('freq', 'be') and rec.get(key) and k > 4:   # a day read whole is not read again (the last 4 are)
+            if key in ('freq', 'be') and rec.get(key) and k > 4 and (key != 'be' or 'afrr' in rec[key]):   # a day read whole is not read again (the last 4 are)
                 continue
             v = fn(d)
             if v is not None:

@@ -16,6 +16,17 @@ fails = []
 navlog = []
 
 
+def explain(p):
+    """after « Execution context was destroyed »: let the events come in, then ask the new document how it was opened
+    (reload, back_forward or navigate), from where, and what the page and the browser said just before"""
+    try:
+        p.wait_for_timeout(1500)
+        navlog.append('now at · ' + p.url)
+        navlog.append('new document · ' + str(p.evaluate("(() => { const n = performance.getEntriesByType('navigation')[0] || {}; return [n.type, n.name, document.referrer, document.readyState, history.length]; })()")))
+    except Exception as e:
+        navlog.append('could not ask the page: ' + str(e)[:200])
+
+
 def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name + ('' if ok else ' · ' + str(detail)[:300]))
     if not ok:
@@ -38,6 +49,10 @@ def main():
         cdp.on('Page.frameRequestedNavigation', lambda e: navlog.append(f"requested · {e.get('reason')} · {e.get('disposition')} · {e.get('url')}"))
         p.on('framenavigated', lambda f: navlog.append('navigated · ' + f.url) if f == p.main_frame else None)
         p.on('console', lambda m: navlog.append(f'console {m.type} · {m.text[:200]}') if m.type in ('error', 'warning') else None)
+        p.on('crash', lambda *_: navlog.append('page crashed (renderer)'))
+        cdp.on('Inspector.targetCrashed', lambda e: navlog.append('target crashed'))
+        cdp.on('Page.frameScheduledNavigation', lambda e: navlog.append(f"scheduled · {e.get('reason')} · {e.get('url')}"))
+        cdp.on('Page.frameStartedLoading', lambda e: navlog.append('started loading · ' + str(e.get('frameId'))[:8]))
         errs = []
         p.on('pageerror', lambda e: errs.append(str(e)[:200]))
         # diagnosis of a rare CI failure (« Execution context was destroyed » at the spiral widget, since 10 Dec. 2026):
@@ -102,7 +117,11 @@ def main():
         p.evaluate("window.showPage('map')"); p.wait_for_timeout(3500)
         check('lazy page through showPage (search, links): Leaflet and the map drawn', p.evaluate("[!!window.L, !!window.PKMap, document.querySelector('.page.active').id, !!document.querySelector('#page-map .leaflet-container')]") == [True, True, 'page-map', True],
               p.evaluate("[!!window.L, !!window.PKMap, document.querySelector('.page.active').id, !!document.querySelector('#page-map .leaflet-container')]"))
-        sp = p.evaluate("(async () => { const h = document.createElement('div'); document.body.appendChild(h); await PKW.get('fr-spiral').html(h); const n = h.querySelectorAll('canvas').length; h.remove(); return n; })()")
+        try:
+            sp = p.evaluate("(async () => { const h = document.createElement('div'); document.body.appendChild(h); await PKW.get('fr-spiral').html(h); const n = h.querySelectorAll('canvas').length; h.remove(); return n; })()")
+        except Exception:
+            explain(p)
+            raise
         check('dashboard widget drawn with a page\'s code (fr-spiral loads js/spiral.js)', sp > 0, sp)
 
         # ── menu (the site's layout): the open page's section is shown with the page marked; its own section's button
