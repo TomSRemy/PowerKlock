@@ -469,7 +469,7 @@
 
           <!-- KPI strip 6 cards · zone-specific period aggregates -->
           <div class="kpi-strip" id="gmh-drill-kpi-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:14px;margin-top:14px">
-            <div class="kpi-card">
+            <div class="kpi-card" data-good="down">
               <div class="kpi-label">Avg load</div>
               <div class="kpi-value">${p.avgLoadGW.toFixed(2)}<span class="kpi-unit">GW</span></div>
               <div class="kpi-meta">period average</div>
@@ -479,22 +479,22 @@
               <div class="kpi-value">${p.energyTWh.toFixed(1)}<span class="kpi-unit">TWh</span></div>
               <div class="kpi-meta">over ${period}</div>
             </div>
-            <div class="kpi-card" style="border-left-color:${renC}">
+            <div class="kpi-card" data-good="up" style="border-left-color:${renC}">
               <div class="kpi-label">% Renewable</div>
               <div class="kpi-value" style="color:${renC}">${p.renPct.toFixed(1)}<span class="kpi-unit">%</span></div>
               <div class="kpi-meta">${p.dRenY1 == null ? sgn(p.renPct - panRen, 1) + ' pts vs panel avg' : (p.dRenY1 >= 0 ? '+' : '') + p.dRenY1.toFixed(1) + ' pts vs Y-1'}</div>
             </div>
-            <div class="kpi-card" style="border-left-color:#14D3A9">
+            <div class="kpi-card" data-good="up" style="border-left-color:#14D3A9">
               <div class="kpi-label">Wind</div>
               <div class="kpi-value">${p.wind.toFixed(1)}<span class="kpi-unit">TWh</span></div>
               <div class="kpi-meta">${(p.wind / p.totalTWh * 100).toFixed(1)}% share</div>
             </div>
-            <div class="kpi-card" style="border-left-color:#FBBF24">
+            <div class="kpi-card" data-good="up" style="border-left-color:#FBBF24">
               <div class="kpi-label">Solar</div>
               <div class="kpi-value">${p.solar.toFixed(1)}<span class="kpi-unit">TWh</span></div>
               <div class="kpi-meta">${(p.solar / p.totalTWh * 100).toFixed(1)}% share</div>
             </div>
-            <div class="kpi-card" style="border-left-color:${co2C}">
+            <div class="kpi-card" data-good="down" style="border-left-color:${co2C}">
               <div class="kpi-label">Avg CO₂</div>
               <div class="kpi-value" style="color:${co2C}">${Math.round(p.co2)}<span class="kpi-unit">g/kWh</span></div>
               <div class="kpi-meta">${p.dCo2Y1 == null ? sgn(p.co2 - panCo2, 0) + ' g vs panel avg' : (p.dCo2Y1 >= 0 ? '+' : '') + Math.round(p.dCo2Y1) + ' g vs Y-1'}</div>
@@ -1253,7 +1253,7 @@
         <div class="kpi-card" data-good="up"><div class="kpi-label">Top REN avg</div><div class="kpi-value">${rankRen[0]}</div><div class="kpi-meta"><span>${sg(topRen.renPct - avgRen, 1)} pts vs panel avg · </span>${topRen.renPct.toFixed(0)}% over period</div></div>
         <div class="kpi-card" data-good="down"><div class="kpi-label">Cleanest grid avg</div><div class="kpi-value">${rankCo2[0]}</div><div class="kpi-meta"><span>${sg(cleanCo2.co2 - avgCo2, 0)} g vs panel avg · </span>${Math.round(cleanCo2.co2)} g/kWh</div></div>
         <div class="kpi-card" data-good="up"><div class="kpi-label">FR vs panel avg</div><div class="kpi-value">${frVsEu != null ? (frVsEu >= 0 ? '+' : '') + frVsEu.toFixed(1) : '--'}<span class="kpi-unit">pts REN</span></div><div class="kpi-meta">${frVsEu != null ? sg(frVsEu, 1) + ' pts vs panel avg · ' : ''}FR ${fr ? fr.renPct.toFixed(0) : '--'}% vs ${avgRen.toFixed(0)}%</div></div>
-        <div class="kpi-card"><div class="kpi-label">Panel load</div><div class="kpi-value">${zones.reduce((s, z) => s + (pdata[z] ? pdata[z].avgLoadGW : 0), 0).toFixed(0)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">sum of zone averages</div></div>`;
+        <div class="kpi-card" data-good="down"><div class="kpi-label">Panel load</div><div class="kpi-value">${zones.reduce((s, z) => s + (pdata[z] ? pdata[z].avgLoadGW : 0), 0).toFixed(0)}<span class="kpi-unit">GW</span></div><div class="kpi-meta">sum of zone averages</div></div>`;
     }
 
     // Tabs
@@ -1544,7 +1544,9 @@
 
     host.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3);margin-bottom:6px">Δ vs <strong style="color:var(--tx)">${ref}</strong> · positive = ${metric === 'co2' ? 'dirtier (worse)' : 'better than'} ${ref}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3);margin-bottom:6px" translate="no">${(window.PKI18n && PKI18n.lang === 'en')
+          ? `Δ vs <strong style="color:var(--tx)">${ref}</strong> · positive = ${metric === 'co2' ? `dirtier than ${ref} (worse)` : `better than ${ref}`}`
+          : `Écart vs <strong style="color:var(--tx)">${ref}</strong> · positif = ${metric === 'co2' ? `plus carboné que ${ref} (moins bien)` : `mieux que ${ref}`}`}</div>
         ${sorted.map(s => {
           const pos = s.v >= 0;
           // For CO2 positive means dirtier (red), for others positive means better (green)

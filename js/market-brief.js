@@ -299,10 +299,13 @@
   async function next30(host) {
     const [wx, fm, cs] = await Promise.all([get('weather_outlook.json'), get('history/fr_forward_monthly.json'), get('history/commodities_series.json')]);
     const out = [];
+    // French: decimal comma and French dates (the English site keeps points)
+    const loc = () => isFr() ? 'fr-FR' : 'en-GB', dec = t => isFr() ? String(t).replace(/\./g, ',') : String(t);
+    const fx = (v, d) => dec((+v).toFixed(d)), sgx = (v, d) => dec(sg(v, d));
     // month-ahead forward
     if (fm && fm.months) { const ks = Object.keys(fm.months).sort(), m1 = ks[0], m2 = ks[1], v1 = fm.months[m1], v2 = m2 && fm.months[m2];
-      const lbl = k => new Date(k + '-15T12:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-      out.push(sec(PK.icon('calendar', 14), `Month ahead · ${lbl(m1)} <b>${(+v1.value).toFixed(2)} €/MWh</b>`, `${v1.peakRatio ? `peak about ${(v1.value * v1.peakRatio).toFixed(0)} €/MWh. ` : ''}${v2 ? `${lbl(m2)} ${(+v2.value).toFixed(2)} €/MWh. ` : ''}Settlements of ${esc(fm.asOf || '')}.`));
+      const lbl = k => new Date(k + '-15T12:00:00Z').toLocaleDateString(loc(), { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      out.push(sec(PK.icon('calendar', 14), `${T('Mois prochain', 'Month ahead')} · ${lbl(m1)} <b>${fx(v1.value, 2)} €/MWh</b>`, `${v1.peakRatio ? T(`pointe environ ${fx(v1.value * v1.peakRatio, 0)} €/MWh. `, `peak about ${fx(v1.value * v1.peakRatio, 0)} €/MWh. `) : ''}${v2 ? `${lbl(m2)} ${fx(v2.value, 2)} €/MWh. ` : ''}${T('Cotations du', 'Settlements of')} ${esc(fm.asOf || '')}.`));
     }
     // weather, week by week against normal
     const F = wx && wx.countries && wx.countries.FR && wx.countries.FR.series;
@@ -323,7 +326,7 @@
           ...[windy ? T(`vent au-dessus de la normale sur ${windy} semaine${pl(windy)} (${wl(w => w.wind > 10)}) : prix plus bas, plus d’heures négatives à midi`, `wind above normal in ${windy} week${pl(windy)} (${wl(w => w.wind > 10)}): lower prices, more negative hours at midday`) : null,
             calm ? T(`vent sous la normale sur ${calm} semaine${pl(calm)} (${wl(w => w.wind < -10)}) : plus de gaz brûlé, ${PKConv.effectText('up')}`, `wind below normal in ${calm} week${pl(calm)} (${wl(w => w.wind < -10)}): more gas burnt, ${PKConv.effectText('up')}`) : null].filter(Boolean)];
         if (!windy && !calm) take.push(T('vent proche de la normale', 'wind close to normal'));
-        out.push(sec(PK.icon('cloud', 14), 'Weather · France, the next 4 weeks against normal', `<div class="mb-wk">${weeks.map((w, k) => `<div><b>Week ${k + 1} · ${new Date(w.from + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}</b>${w.dT == null ? '–' : `<span class="${w.dT < 0 ? 'mb-up' : 'mb-dn'}">${sg(w.dT)} °C</span>`} · ${T('vent', 'wind')} ${w.wind == null ? '–' : `<span class="${w.wind < 0 ? 'mb-up' : 'mb-dn'}">${sg(w.wind, 0)} %</span>`} · ${T('soleil', 'sun')} ${w.sun == null ? '–' : sg(w.sun, 0) + ' %'}</div>`).join('')}</div><div style="margin-top:5px">${take.join(T(' ; ', '; '))}.</div>`));
+        out.push(sec(PK.icon('cloud', 14), T('Météo · France, les 4 prochaines semaines face à la normale', 'Weather · France, the next 4 weeks against normal'), `<div class="mb-wk">${weeks.map((w, k) => `<div><b>${T('Semaine', 'Week')} ${k + 1} · ${new Date(w.from + 'T12:00:00Z').toLocaleDateString(loc(), { day: 'numeric', month: 'short', timeZone: 'UTC' })}</b>${w.dT == null ? '–' : `<span class="${w.dT < 0 ? 'mb-up' : 'mb-dn'}">${sgx(w.dT)} °C</span>`} · ${T('vent', 'wind')} ${w.wind == null ? '–' : `<span class="${w.wind < 0 ? 'mb-up' : 'mb-dn'}">${sgx(w.wind, 0)} %</span>`} · ${T('soleil', 'sun')} ${w.sun == null ? '–' : sgx(w.sun, 0) + ' %'}</div>`).join('')}</div><div style="margin-top:5px">${take.join(T(' ; ', '; '))}.</div>`));
       }
     }
     // nuclear and gas storage
@@ -331,13 +334,13 @@
     const av = last(P('fr_nuc_avail')), fc = last(P('fr_nuc_avail_fc'));
     // the nuclear signal (PKConv.nuclear): available below the operator's forecast = less nuclear than planned = supports
     // prices; above it = weighs on them (it read the other way until Dec. 2026)
-    const ng = av && fc ? PKConv.nuclear(av[1], fc[1]) : null, gw = v => (Math.abs(v) / 1000).toFixed(1);
-    if (av) out.push(sec('⚛', `Nuclear · France <b>${(av[1] / 1000).toFixed(1)} GW</b> available`, T('sur 63 GW installés', 'of 63 GW installed') + (ng ? T(` ; prévision de l’exploitant ${gw(fc[1])} GW : `, `; operator forecast ${gw(fc[1])} GW: `) +
+    const ng = av && fc ? PKConv.nuclear(av[1], fc[1]) : null, gw = v => fx(Math.abs(v) / 1000, 1);
+    if (av) out.push(sec('⚛', T(`Nucléaire · France <b>${fx(av[1] / 1000, 1)} GW</b> disponibles`, `Nuclear · France <b>${fx(av[1] / 1000, 1)} GW</b> available`), T('sur 63 GW installés', 'of 63 GW installed') + (ng ? T(` ; prévision de l’exploitant ${gw(fc[1])} GW : `, `; operator forecast ${gw(fc[1])} GW: `) +
       (ng.dir === 'flat' ? T('disponible en ligne avec la prévision', 'available in line with it') : ng.gap < 0 ? T(`disponible ${gw(ng.gap)} GW sous la prévision, moins de nucléaire que prévu, ${PKConv.effectText(ng.dir)}`, `available ${gw(ng.gap)} GW below it, less nuclear than planned, ${PKConv.effectText(ng.dir)}`)
         : T(`disponible ${gw(ng.gap)} GW au-dessus de la prévision, plus de nucléaire que prévu, ${PKConv.effectText(ng.dir)}`, `available ${gw(ng.gap)} GW above it, more nuclear than planned, ${PKConv.effectText(ng.dir)}`)) : '') + '.'));
     const st = last(P('agsi'));
-    if (st) { const ly = back(P('agsi'), 365); out.push(sec(PK.icon('tank', 14), `Gas storage · EU <b>${st[1].toFixed(1)} %</b> full`, `${ly != null ? `${sg(st[1] - ly)} points vs a year ago. ` : ''}${st[1] < 80 ? 'Below the 80 % comfort mark heading into winter: gas, and French power through the gas plants, stay sensitive to cold spells.' : 'Comfortable level for the start of winter.'}`)); }
-    host.innerHTML = out.length ? `<div class="mb">${out.join('')}<div class="mb-note">Weather: ensemble outlook against the 2016–2025 normal (Open-Meteo, RTE fit); forwards: latest settlements; nuclear: operator data.</div></div>` : '<div class="fuel-note">Outlook data not available.</div>';
+    if (st) { const ly = back(P('agsi'), 365); out.push(sec(PK.icon('tank', 14), T(`Stockage de gaz · UE <b>${fx(st[1], 1)} %</b> plein`, `Gas storage · EU <b>${fx(st[1], 1)} %</b> full`), `${ly != null ? T(`${sgx(st[1] - ly)} points sur un an. `, `${sgx(st[1] - ly)} points vs a year ago. `) : ''}${st[1] < 80 ? T('Sous le seuil de confort de 80 % à l’entrée de l’hiver : le gaz, et l’électricité française via les centrales à gaz, restent sensibles aux vagues de froid.', 'Below the 80 % comfort mark heading into winter: gas, and French power through the gas plants, stay sensitive to cold spells.') : T('Niveau confortable pour le début de l’hiver.', 'Comfortable level for the start of winter.')}`)); }
+    host.innerHTML = out.length ? `<div class="mb">${out.join('')}<div class="mb-note">${T('Météo : prévision d’ensemble face à la normale 2016–2025 (Open-Meteo, ajustement RTE) ; forwards : dernières cotations ; nucléaire : données de l’exploitant.', 'Weather: ensemble outlook against the 2016–2025 normal (Open-Meteo, RTE fit); forwards: latest settlements; nuclear: operator data.')}</div></div>` : `<div class="fuel-note">${T('Données de perspective indisponibles.', 'Outlook data not available.')}</div>`;
   }
 
   if (window.PKW) {

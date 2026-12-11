@@ -186,10 +186,16 @@
     const el = $('boa-best'); el.className = 'boa-best boa-' + tone; el.innerHTML = '<b class="boa-best-h">' + head + '</b>' + T(': ', ' : ') + msg;
   }
 
-  function setTile(id, value, tone) {
+  // cmp: the comparison line (owner, decision D3, 10 Dec. 2026: every tool result compares), put before the tile's own note
+  function setTile(id, value, tone, cmp) {
     const t = $(id), v = $(id + '-v'); if (!t || !v) return;
     v.textContent = value; t.className = 'boa-tile' + (tone ? ' boa-' + tone : '');
+    const s = t.querySelector('.boa-tile-s'); if (!s) return;
+    if (s.dataset.base == null) s.dataset.base = s.textContent;
+    s.textContent = (cmp ? cmp + ' · ' : '') + s.dataset.base;
   }
+  // a signed gap, written « +0,15× vs … » (the change first, as on every card)
+  const gap = (a, b, d, u) => a == null || b == null || !isFinite(a) || !isFinite(b) ? '' : (a - b >= 0 ? '+' : '−') + (fr() ? Math.abs(a - b).toFixed(d).replace('.', ',') : Math.abs(a - b).toFixed(d)) + u;
 
   // the danger zone under 1.20×, painted behind the lines
   const zone = { id: 'boaZone', beforeDatasetsDraw(c) {
@@ -235,8 +241,8 @@
     const minD = Math.min(...R.map(r => r.dscr)), avgD = R.reduce((a, r) => a + r.dscr, 0) / n;
     const br = all.low.findIndex(r => r.dscr < 1.2), avgM = R.reduce((a, r) => a + r.stk, 0) / n;
     setTile('boa-t-ds', f1(ds) + ' k', null);
-    setTile('boa-t-min', f2(minD) + '×', band(minD));
-    setTile('boa-t-avg', f2(avgD) + '×', null);
+    setTile('boa-t-min', f2(minD) + '×', band(minD), gap(minD, 1.2, 2, '×') + T(' vs 1.20× bank minimum', ' vs minimum bancaire 1,20×'));
+    setTile('boa-t-avg', f2(avgD) + '×', null, gap(avgD, 1.2, 2, '×') + T(' vs 1.20× bank minimum', ' vs minimum bancaire 1,20×'));
     setTile('boa-t-br', br >= 0 ? String(BOA_START + br) : T('None', 'Aucune'), br >= 0 ? 'warn' : 'ok');
     setTile('boa-t-m', f1(avgM) + ' k', avgM >= 0 ? 'ok' : 'bad');
     best(s, p, ds, stacks.mid);
@@ -247,9 +253,9 @@
     if (g3) g3.textContent = tMin == null ? T('Full tolling: no toll reaches a DSCR of 1.20× with this financing.', 'Tolling complet : aucun toll n’atteint un DSCR de 1,20× avec ce financement.')
       : T(`Full tolling: the bank needs a toll of ${f1(tMin)} k or more, the offtaker keeps a margin below ${f1(tMax)} k. `, `Tolling complet : la banque demande un toll d’au moins ${f1(tMin)} k, l’acheteur garde une marge tant qu’il reste sous ${f1(tMax)} k. `) +
         (tMin <= tMax ? T('A deal exists between the two; the offtaker margin shrinks in the late years.', 'Un accord existe entre les deux ; la marge de l’acheteur fond en fin de contrat.') : T('No toll suits both with this financing.', 'Aucun toll ne convient aux deux avec ce financement.'));
-    setTile('boa-t-fmin', fMin == null ? '–' : f1(fMin) + ' k', fMin == null ? 'bad' : s === 'floor' && p.floor >= fMin ? 'ok' : 'warn');
-    setTile('boa-t-tmin', tMin == null ? '–' : f1(tMin) + ' k', tMin == null ? 'bad' : tMin <= tMax ? 'ok' : 'bad');
-    setTile('boa-t-tmax', f1(tMax) + ' k', tMin != null && tMin <= tMax ? 'ok' : 'bad');
+    setTile('boa-t-fmin', fMin == null ? '–' : f1(fMin) + ' k', fMin == null ? 'bad' : s === 'floor' && p.floor >= fMin ? 'ok' : 'warn', fMin == null ? '' : gap(fMin, p.floor, 1, ' k') + T(` vs your floor (${f1(p.floor)} k)`, ` vs votre floor (${f1(p.floor)} k)`));
+    setTile('boa-t-tmin', tMin == null ? '–' : f1(tMin) + ' k', tMin == null ? 'bad' : tMin <= tMax ? 'ok' : 'bad', tMin == null ? '' : gap(tMin, p.toll, 1, ' k') + T(` vs your toll (${f1(p.toll)} k)`, ` vs votre toll (${f1(p.toll)} k)`));
+    setTile('boa-t-tmax', f1(tMax) + ' k', tMin != null && tMin <= tMax ? 'ok' : 'bad', gap(tMax, p.toll, 1, ' k') + T(` vs your toll (${f1(p.toll)} k)`, ` vs votre toll (${f1(p.toll)} k)`));
 
     const years = Array.from({ length: n }, (_, i) => String(BOA_START + i)), show = S.scen === 'all' ? ['low', 'mid', 'high'] : [S.scen];
     const dsd = show.map(k => ({ label: 'DSCR (' + SC(k) + ')', data: all[k].map(r => +r.dscr.toFixed(2)), borderColor: COL[k], backgroundColor: 'transparent', borderWidth: 2, pointRadius: 4.5,

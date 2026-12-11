@@ -113,6 +113,8 @@
   // French unless the EN / FR button says English (js/i18n.js): dates and the generated sentences
   const _fr = () => !window.PKI18n || PKI18n.lang !== 'en';
   const _loc = () => _fr() ? 'fr-FR' : 'en-GB';
+  // a clock time: French « 08 h » / « 08 h 15 » (non-breaking space), English « 08:00 » / « 08:15 »
+  const _hh = dt => { const h = String(dt.getHours()).padStart(2, '0'), m = dt.getMinutes(), mm = String(m).padStart(2, '0'); return _fr() ? h + '\u00a0h' + (m ? '\u00a0' + mm : '') : h + ':' + mm; };
   function _fmtDate(d) { return d.toISOString().slice(0, 10); }
   function _dayLabel(d) {
     return d.toLocaleDateString(_loc(), { weekday: 'short' }) + ' ' + d.toISOString().slice(8, 10) + '/' + d.toISOString().slice(5, 7);
@@ -480,7 +482,7 @@
     const fossil = f.mix.fossil[i];
     const dt = f.slotDates[i];
     const dow = dt.toLocaleDateString(_loc(), { weekday: 'long' });
-    const time = String(dt.getHours()).padStart(2, '0') + 'h';
+    const time = _hh(dt);
     // Demand: ENTSO-E load when stored, otherwise total generation.
     const totGen = ['nuclear', 'hydro', 'fossil', 'biomass', 'other'].reduce((t, k) => t + (f.mix[k][i] || 0), 0) + (wind || 0) + (solar || 0);
     const demand = load != null ? load : totGen;
@@ -872,7 +874,7 @@
 
     const dt = f.slotDates[idx];
     const dateLbl = dt.toLocaleDateString(_loc(), { weekday: 'short', day: '2-digit', month: '2-digit' });
-    const timeLbl = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+    const timeLbl = _hh(dt);
 
     const price = f.price[idx];
     const spark = f.spark[idx];
@@ -999,7 +1001,7 @@
       const colour = EPISODE_KIND_COLOURS[m.kind] || '#7A93AB';
       const dt = STATE.data.flat.slotDates[m.idx];
       const day = dt.toLocaleDateString(_loc(), { weekday: 'short' });
-      const time = String(dt.getHours()).padStart(2, '0') + 'h';
+      const time = _hh(dt);
       const price = STATE.data.flat.price[m.idx];
       return '<span class="ma-cursor-badge" style="color:' + colour + ';border-color:' + _hexA(colour, 0.4) + ';background:' + _hexA(colour, 0.12) + '">'
         + '<b>' + (i + 1) + ' · ' + (labels[m.kind] || m.kind) + '</b>&nbsp; ' + day + ' ' + time + ' · ' + (price == null ? '--' : (_fr() ? price.toFixed(price < 1 ? 2 : 1).replace('.', ',') : price.toFixed(price < 1 ? 2 : 1))) + ' €/MWh'
@@ -1079,7 +1081,7 @@
     const pc = v => Math.abs(v) < 0.5 ? T2('stable', 'steady') : (v >= 0 ? '+' : '−') + n(Math.abs(v), 0) + ' %';
     const idx = f.price.map((p, i) => p != null ? i : -1).filter(i => i >= 0); if (!idx.length) { out.innerHTML = ''; return; }
     const P = idx.map(i => f.price[i]), avg = _avg(P), hi = idx.reduce((a, i) => f.price[i] > f.price[a] ? i : a, idx[0]), lo = idx.reduce((a, i) => f.price[i] < f.price[a] ? i : a, idx[0]);
-    const when = i => { const d = f.slotDates[i]; return d.toLocaleDateString(_loc(), { weekday: 'short', day: 'numeric' }) + ' ' + String(d.getHours()).padStart(2, '0') + (fr ? ' h' : ':00'); };
+    const when = i => { const d = f.slotDates[i]; return d.toLocaleDateString(_loc(), { weekday: 'short', day: 'numeric' }) + ' ' + _hh(d); };
     const S = [];
     S.push(T2('Sur la fenêtre, le day-ahead ', 'Over the window, the day-ahead ') + ZN(STATE.zone) + T2(' a fait ', ' averaged ') + B(n(avg, 1) + ' €/MWh') + T2(' en moyenne, de ', ', from ') + B(n(f.price[lo], 0) + ' €/MWh', '#14D3A9') + ' (' + when(lo) + ')' + T2(' à ', ' to ') + B(n(f.price[hi], 0) + ' €/MWh', '#ED6965') + ' (' + when(hi) + ').');
     const gs = idx.filter(i => f.srmc[i] != null), gasSet = gs.filter(i => f.price[i] >= f.srmc[i] - 5).length;
@@ -1157,7 +1159,7 @@
       out.innerHTML = '<div style="font-family:\'Inter\',sans-serif;font-size:12px;color:#B8C9D9;line-height:1.7">' + safe + '</div>'
         + '<div style="margin-top:6px;font-size:10px;color:var(--tx3);font-style:italic">' + (fr ? 'Rédigé automatiquement (IA) à partir des données de la fenêtre.' : 'Written automatically (AI) from the window’s data.') + '</div>';
     } catch (err) {
-      out.innerHTML = '<div style="color:#ED6965;font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px>' + (fr ? 'Erreur de l’IA : ' + err.message + '. La lecture calculée reste disponible : rechargez la page.' : 'AI error: ' + err.message + '. The computed read stays available: reload the page.') + '</div>';
+      out.innerHTML = '<div style="color:#ED6965;font-family:\'JetBrains Mono\',monospace;font-size:11px;padding:10px">' + (fr ? 'Erreur de l’IA : ' + err.message + '. La lecture calculée reste disponible : rechargez la page.' : 'AI error: ' + err.message + '. The computed read stays available: reload the page.') + '</div>';
     } finally {
       STATE.aiBusy = false;
       if (btn) { btn.disabled = false; btn.innerHTML = (_fr() ? 'Version IA (facultatif)' : 'AI version (optional)'); }

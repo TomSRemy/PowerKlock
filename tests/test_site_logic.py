@@ -10,6 +10,10 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(os.environ.get('SMOKE_PORT', '8799')) + 1
 fails = []
+# what the main page did just before a failure (11 Dec. 2026: once in CI, « Execution context was destroyed » during the
+# fr-spiral check, never seen locally): each navigation the page asked for, with Chromium's reason, and its console
+# errors; printed only when the run stops on an exception, so the next occurrence names its cause
+navlog = []
 
 
 def check(name, ok, detail=''):
@@ -30,6 +34,10 @@ def main():
         b = pw.chromium.launch()
         p = b.new_page(viewport={'width': 1440, 'height': 900})
         p.add_init_script("try { localStorage.setItem('pk-lang', 'fr') } catch (e) {}")
+        cdp = p.context.new_cdp_session(p); cdp.send('Page.enable')
+        cdp.on('Page.frameRequestedNavigation', lambda e: navlog.append(f"requested · {e.get('reason')} · {e.get('disposition')} · {e.get('url')}"))
+        p.on('framenavigated', lambda f: navlog.append('navigated · ' + f.url) if f == p.main_frame else None)
+        p.on('console', lambda m: navlog.append(f'console {m.type} · {m.text[:200]}') if m.type in ('error', 'warning') else None)
         errs = []
         p.on('pageerror', lambda e: errs.append(str(e)[:200]))
         # diagnosis of a rare CI failure (« Execution context was destroyed » at the spiral widget, since 10 Dec. 2026):
@@ -270,4 +278,9 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:
+        print('── the page just before it stopped (last 40 events) ──')
+        print('\n'.join(navlog[-40:]))
+        raise

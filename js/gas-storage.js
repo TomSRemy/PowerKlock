@@ -100,7 +100,7 @@
       _fuelKpi(T('Un an plus tôt', 'A year earlier'), nf(a.lastYear, 1), '%',
         ly == null ? '' : `${T('même jour', 'same day')}, ${gy(a.gasYear - 1)} · ${sg(ly, 1)} pts`, null, 'up') +
       _fuelKpi(T('Scénario au 31 mars', 'Scenario to 31 March'), p ? nf(p.median[p.median.length - 1], 0) : '–', '%',
-        p ? `${T('médiane de', 'median of')} ${p.winters.length} ${T('hivers rejoués', 'replayed winters')} · ${T('plus tendu', 'tightest')} (${gy(p.tightest.year)}) : ${nf(p.tightest.end, 0)} %` : '') +
+        p ? `${T('médiane de', 'median of')} ${p.winters.length} ${T('hivers rejoués', 'replayed winters')} · ${T('plus tendu', 'tightest')} (${gy(p.tightest.year)}) : ${nf(p.tightest.end, 0)} %` : '', null, 'up') +
       _fuelKpi(T('Soutirage net (7 j)', 'Net withdrawal (7 d)'), w ? nf(w.last7, 0) : '–', T('GWh/j', 'GWh/d'),
         w && w.mean5 != null ? `${T('moyenne 5 ans au même jour', '5-year mean, same day')} : ${nf(w.mean5, 0)} ${T('GWh/j', 'GWh/d')}` : '',
         w && w.mean5 != null && w.last7 != null ? (w.last7 > w.mean5 ? 'down' : 'up') : null, 'down');

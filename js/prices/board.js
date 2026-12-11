@@ -969,7 +969,7 @@ function buildHourlyDetail(idx, z) {
         <div class="kpi-meta">max − min</div>
       </div>
       <!-- 6. Mix (renewable + dominant fuel) -->
-      <div class="kpi-card" id="row-kpi-${idx}-mix">
+      <div class="kpi-card" id="row-kpi-${idx}-mix" data-good="up">
         <div class="kpi-label">Mix</div>
         <div style="font-size:14px;font-weight:700;font-family:'JetBrains Mono',monospace;line-height:1.15">
           ${mixRenPct!=null?mixRenPct.toFixed(1):'--'}<span class="kpi-unit">%</span><span style="font-size:9px;color:var(--tx3);margin-left:5px;font-weight:400">renewable</span>

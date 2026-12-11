@@ -1788,32 +1788,32 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
 
             <!-- KPI strip · 6 cards · FR ↔ EU symmetry on period aggregates -->
             <div class="kpi-strip" id="gmh-main-kpi-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:12px">
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">FR avg load</div>
                 <div class="kpi-value" id="gmh-kpi-fr-load">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gmh-kpi-fr-load-meta">period average</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">FR % renewable</div>
                 <div class="kpi-value" id="gmh-kpi-fr-ren">--<span class="kpi-unit">%</span></div>
                 <div class="kpi-meta" id="gmh-kpi-fr-ren-meta">period share</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">FR avg CO₂</div>
                 <div class="kpi-value" id="gmh-kpi-fr-co2">--<span class="kpi-unit">g/kWh</span></div>
                 <div class="kpi-meta" id="gmh-kpi-fr-co2-meta">period weighted avg</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">Panel load</div>
                 <div class="kpi-value" id="gmh-kpi-eu-load">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gmh-kpi-eu-load-meta">sum across zones</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Panel %REN</div>
                 <div class="kpi-value" id="gmh-kpi-eu-ren">--<span class="kpi-unit">%</span></div>
                 <div class="kpi-meta" id="gmh-kpi-eu-ren-meta">weighted avg</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">Panel CO₂</div>
                 <div class="kpi-value" id="gmh-kpi-eu-co2">--<span class="kpi-unit">g/kWh</span></div>
                 <div class="kpi-meta" id="gmh-kpi-eu-co2-meta">weighted avg</div>
@@ -2033,27 +2033,27 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
 
             <!-- KPI strip historical -->
             <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:14px">
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Wind avg</div>
                 <div class="kpi-value" id="gm-hist-kpi-wind">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-wind-meta">period mean</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Wind peak</div>
                 <div class="kpi-value" id="gm-hist-kpi-windmax">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-windmax-meta">period max</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Solar avg</div>
                 <div class="kpi-value" id="gm-hist-kpi-solar">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-solar-meta">period mean</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Solar peak</div>
                 <div class="kpi-value" id="gm-hist-kpi-solarmax">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-solarmax-meta">period max</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Wind capacity factor</div>
                 <div class="kpi-value" id="gm-hist-kpi-cf">--<span class="kpi-unit">%</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-cf-meta">avg / peak</div>
@@ -2231,17 +2231,17 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
         </div>
         <div class="hist-section-body open" id="hs-body-load-0">
 <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">Peak Actual</div>
           <div class="kpi-value" id="load-kpi-peak-actual">--<span class="kpi-unit">GW</span></div>
           <div class="kpi-chg" id="load-kpi-peak-actual-sub">--</div>
         </div>
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">Peak Forecast</div>
           <div class="kpi-value" id="load-kpi-peak-fc">--<span class="kpi-unit">GW</span></div>
           <div class="kpi-chg" id="load-kpi-peak-fc-sub">--</div>
         </div>
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">Avg Actual</div>
           <div class="kpi-value" id="load-kpi-avg">--<span class="kpi-unit">GW</span></div>
           <div class="kpi-chg" id="load-kpi-avg-sub">daily avg</div>
@@ -2251,7 +2251,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <div class="kpi-value" id="load-kpi-dev">--<span class="kpi-unit">%</span></div>
           <div class="kpi-chg" id="load-kpi-dev-sub">fc vs actual</div>
         </div>
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">YoY Demand Change</div>
           <div class="kpi-value" id="load-kpi-yoy">--<span class="kpi-unit">%</span></div>
           <div class="kpi-chg" id="load-kpi-yoy-sub">vs same day LY</div>
@@ -3971,7 +3971,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <svg class="hist-section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="hist-section-body open" id="hs-body-drivers-1">
-          <p class="fuel-note cqp-method">Sensitivities come from one-year linear regressions (Nov 2025 to Nov 2026): daily changes for the forwards, daily levels for the spot. Weight of a fundamental = its importance in the regression × the explained share (R²). Contribution over the period = sensitivity × change of the fundamental, summed week by week. Unexplained covers alignment with Germany, expectations and anything the measured fundamentals miss.</p>
+          <p class="fuel-note cqp-method">Sensitivities come from one-year linear regressions (Nov 2025 to Nov 2026): daily changes for the forwards, daily levels for the spot. Weight of a fundamental = its importance in the regression × the explained share (R²). Contribution over the period = sensitivity × change of the fundamental, summed week by week. Unexplained covers alignment with Germany, expectations and anything the measured fundamentals miss. A week = the 7 days ending on the latest price (last settlement for the forwards, counted back 7 days at a time), the same window as the Expert view and Forward › analyst read.</p>
           <p class="fuel-note cqp-method">Limits: TTF day-ahead stands in for the TTF forwards, which are not stored yet; nuclear availability is known only in the short term, so it has no measurable effect on the forwards. M+1 has been quoted in the warehouse since March 2026 only.</p>
           <p class="fuel-note cqp-method">Latest days: a delivery day is final once RTE has published at least 88 of its 96 quarter-hours and its TTF close and nuclear availability are out; only final days enter the regressions. The days after it, up to tomorrow once its day-ahead auction is out, are shown as provisional, with the published day-ahead average and, for what is missing, the RTE quarter-hours published so far completed with the day-ahead forecasts (PowerKlock combined forecast for wind and solar, TSO forecast for demand), a nuclear availability estimated from the ENTSO-E REMIT outages (fleet capacity seen over the last 7 published days minus the unavailability of the day) and the last TTF close. The actual figures replace them at the next updates.</p>
         </div>
