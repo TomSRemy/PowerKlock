@@ -1,33 +1,6 @@
 {
  "_about": "links, titles and brief of the last 10 editions of 7 O'Klock (scripts/news_letter.py): never twice the same article",
  "days": {
-  "2026-12-01": {
-   "links": [
-    "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbzZjUV9hVUNCMUROSkEwNGp4UmpOcnY1bmxsay1ld09Md04wTHRmdFh6ODhYQktzYTRvVDBCdFQtSHRFT2VMRDlRQklCUU0yYThzQW1nQWZ1cVhIdXBkbTdVa3NZb2xIZ0dJN3hzR19yN0xVUzlrWDlLUFRTYXpPVGRqMnIweHVhWDExYmF1NDFsZHN0d2lFekgwQU9XWXBacVlFQzFGOHdFZjRPTG8yUmNYb0RnZmQyQ29pOUtNQ0syWElBSlVpaFVFMlN5WU5i?oc=5",
-    "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOc1FiQy1BUmxLWlNXblIwa3dUT0JsTnl5X3Vwa2puSG4tUVdXSklIQ09TSXB2UnR3RXZzZzVYUkdsQ1VkUjZRR0VCcVNPVEJqWTExaS1SU3ZBcWZBcDltMUpBNlZodnVSRnU1RG5iUi1weHo0N0F6eUx4M19TOE9WdWEzX0RKQnRKZlR0S2NQSk1IOFRnZ0U1bVI4OXRXTU1xUHhrdHh6a21vN0xLQi1YVVJTWXZyM2RfZ05xaWtRekNWZnNSSnRLcFBFUXRXY01nZHBB0gHgAUFVX3lxTE4tUTQ0OFdrYl81TUxlODdlcjhUY1Z1SGt4S3VMZVp2dlF3cnZXbllZUVNQWkl2d1dXdHJhU0dFa0pVMFl0SmMtV2tjTFYyd2R0c1lHaTRCODRxMi1qQk90Y09TUnBQQnhTa2R5NkE3dmczQ3BnbnM4eHRBRDRWUHVUUVh2Wng4VDdUbUtSSTBTamwtY3pzdHZqMjVQRldJUHFpNFZva3JzR1gxWWxFUnRhZUtvY2Y0bHZES1JYd1dQVWV6RzdZcjlzemxfMXdBWEVsYUFQMUFiM2k1cDVveGxE?oc=5",
-    "https://news.google.com/rss/articles/CBMiggJBVV95cUxQcnNZX1ZwNWl4Z0RqSnh3OGRfc0FBMEJGNFhKTVdOazI4QkRFTkZlZ1NMbHlNN25hWnNSZjY5V0xBTUdjLURtUzRBeFZCODNzbXhKOTJHM29hekJCVjVQNnZ0Y3YxZ1ZlWVctT2doZjloal9hV3U3RmVqT3ZBMUZiV29fSk42bE04ZTUyQUxfU3hNYVM3ODhCRmFaU2tHb2R6WTFKVjJBZGtrYVBhQkpLb09JS1lqZ3lzN1YwMUJ5SFRYZmdJU01LSGlnbmotSlFleGhxd2pOb1I5REhkMUtham5paklFLTNVUjNPRTFHYW83b1R6UWN0Wm0tYjVrRjBOaVE?oc=5",
-    "https://news.google.com/rss/articles/CBMingJBVV95cUxONnNLZmlCOUxhUEM1UlloamJFWEhxekJodThGX1kxekxKZ0JPV1hwWThERWwzaTRTNEg3bC1aeGJ0NXFMZEVoRnY4cGJ5Rjk3ZC1NZzJlOWlGN3ZrTVdwRWkwWnd6eVgwNnBjV1ZHSnJ4Z1JRajNIMDVidFJfOWM2Q0thZ3JpN2l0bllBRldQT3NGWWV6cnkwcXJKU05aQmgwUFFTb3NFUHRlNDlHMklpTGdNc1NzQnJnUUU3X3JPV3ZJcy1laE84Mk9keW5CSWhJVFk2TWNJT1MyaWM5ZExEUzhwa1JNOGdfX3gwOW84aGpfdkozb3hSSXgwWHMxS28yS1hzUXduUDlxRTRJNXEwYVJzdlNZYmVlTU5ZVVNB?oc=5",
-    "https://wattselse.com/veille/article/4740/la-production-solaire-de-lallemagne-passe-la-barre-des-100-twh",
-    "https://www.enerplan.asso.fr/edf-oa-demo-de-lespace-producteur/",
-    "https://www.enerplan.asso.fr/lettre-au-premier-ministre-sur-larret-des-contrats-solaires/",
-    "https://www.gazdaujourdhui.fr/la-france-franchit-le-cap-des-165-twh-de-capacites-installees-les-nouveaux-projets-repartent-a-la-hausse/",
-    "https://www.greenunivers.com/2026/11/lautoconsommation-collective-prospere-malgre-les-incertitudes-fiscales-440168/",
-    "https://www.pv-tech.org/pvf-europe-first-4t-perovskite-silicon-tandem-module-pilot-line/"
-   ],
-   "titles": [
-    "EDF OA – Démo de l’espace producteur",
-    "Gas Market Winter Outlook 2026-27: LNG Market Uncertainty and Lower-Than-Usual European Stocks Underpin Continued Price Volatility",
-    "IPVF inaugurates Europe’s first 4T perovskite-silicon tandem module pilot line",
-    "La France franchit le cap des 16,5 TWh de capacités installées, les nouveaux projets repartent à la hausse",
-    "La production solaire de l’Allemagne passe la barre des 100 TWh",
-    "Lettre au Premier ministre sur l’arrêt des contrats solaires",
-    "L’autoconsommation collective prospère malgré les incertitudes fiscales",
-    "Second train at Texas' Golden Pass LNG misses completion target in latest project delay",
-    "Un an après le sévère avis défavorable du commissaire-enquêteur : comment RTE va relancer en 2027 le dossier à 30 M€ du poste source dans les Corbières",
-    "[Prix de l’électricité] VNU : la CRE propose une deuxième année sans redistribution des revenus du nucléaire"
-   ],
-   "brief": "Le spot français recule à 230 €/MWh pour ce mardi (−5 %), mais il passe au-dessus de l'Allemagne, qui cède davantage, à 218 €/MWh. Le vent reste faible, à environ 60 % de son niveau habituel, alors que les températures sont au-dessus des normales. Les prévisions ont changé depuis hier. Le froid attendu à partir du 5 décembre serait moins marqué, mais le vent tomberait à environ 40 % de la normale du 4 au 9 décembre. Ce manque de vent devient le principal facteur de tension pour la semaine prochaine. Les stockages de gaz européens sont descendus à 66,0 % le 27 novembre, soit 1,2 point de moins en deux jours, au moment où l'hiver commence."
-  },
   "2026-12-02": {
    "links": [
     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
@@ -405,6 +378,77 @@
     "Électricité, le Conseil de l’UE veut rendre les tarifs de réseau comparables"
    ],
    "brief": "Le spot français reste à 182 €/MWh pour ce vendredi, presque inchangé sur la journée, avec un vent proche de sa normale et des températures supérieures d'environ 3 °C aux normales. Il cote un peu au-dessus de l'Allemagne, à 177 €/MWh. Le gaz a regagné 2 % jeudi, à 78 €/MWh, alors que les attaques de navires se poursuivent autour d'Ormuz. Le coût d'une centrale au gaz remonte ainsi vers 186 €/MWh : le spot reste juste en dessous, sans prime de rareté pour le deuxième jour. La courbe bouge peu : à la clôture d'hier, le contrat janvier cote 192 €/MWh et le Cal 27 117 €/MWh. Le risque se déplace vers le début de la semaine prochaine. Le vent faiblirait samedi, reviendrait dimanche, puis passerait nettement sous sa normale du 14 au 16 décembre, à environ la moitié le 15. Le nucléaire disponible, à environ 51,1 GW d'après les arrêts déclarés, se situe 5,6 GW sous la prévision de l'exploitant, qui l'a relevée à 56,7 GW : l'écart s'est creusé et laisse moins de marge pour ces journées peu ventées."
+  },
+  "2026-12-12": {
+   "links": [
+    "https://carbon-pulse.com/580749/",
+    "https://carbon-pulse.com/580817/",
+    "https://lenergeek.com/2026/12/10/henri-guaino-lci-fusion-asn-irsn-asnr-surete-nucleaire-10-decembre-2026/",
+    "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOWExDbWRpaGtwa016eGlIejVWUHVzbDhWLU4xaFhsY0hpcTVEYS0yNGd4d2wzaWIyaV85QWd4MDFJZFFHN0Jnd2IzWE03dW5SZGtNLWlMUjZMZzlncjFJdEtpWGVPdnI4OThPckZXTm8zbUVuVlhMR1d0ZV96QThxYnJIakt3SHlnV0VJZllkckRmSzI1cDNfOWRBMUI1d19WaGxlazkzSDlrOUJzSmVFNnlMSkJDejgwVlk3b2I4cDN4eEJuZWh2Q0wwM0pqVDdaRl9JbExBOTNKdmJNTVJBX0RXWThPQ18zLWRCME8xblpTVmNLQmpqdDh3?oc=5",
+    "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTWtDZlE2R1JaQmxTblJMMFNqaGhPWXhLSF9iT1RVMEtXbTVZTGU1Z2NocS1nb2lFNTJXdDdaNFdUWEY0OFFhZ3AyNzFTOEFVTVR4d3N1Znd3Ql8tenJ0ZVRnSXgwMHNPa1NOVGJRT2pXVHRZbk5BQTAybXBCNUFlbkdIVlEtanJtMTFpaEhCOGwwYWtfcnQwV0UtOWNhV3hlSkdlam04TWt4RWk2OXBzRy1WN3NZUEhsWjFrdlFNUGVVOVhIbHZtdmFVR3p0RXNoc09fWTdqdVRXdw?oc=5",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
+    "https://news.google.com/rss/articles/CBMijAFBVV95cUxOX3EyY01DWDNDaUItREdKSUNQWU9OWThpb3Vybm5TZWk4VW51UExxWjFCQWJ2by1lR3FuWER3ZjZvZGxKelg1c0lDZDhSVUp2RVRrZS04VDVBVnlpZXVDZnZzMGJXTUV3bE84NGo1QWswNnhzdXFqRVRXaDBPN3loTHFLQTdZV2tSYTJfdw?oc=5",
+    "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcGlkZzhFOC1sRVl0bnNIbHVfaE5XSDJ6NHZOTFpoNWxfZk5ONXRhNV9Ic2RoNUxNWHNNQlZseHRtWTFKWm1pQ3p6ZEQ5Y291WVFEc0Q3VHJUdktLV3pxMkJycURoYnpxeTdPZWdJU01wTHdnN1I3ZjlGU1FiSTdnRFRmQm1Mdng4b3o3eDF3aEczUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZm1fWnJEQWxEc0NnYWdNTjJQTWpuRzJqNVVZVWNPdTZfbU5pVHQ1al9jRDRCQWNscFZua1JRRm9GM1dKT0R4TzhuQnhCcDZIRWJWRHBJYjR2bUxkZ0FLc3B2enVFdTQ0ZDk4b3RTUzBuUk8zYzlLS2ItbTBhZGVxOF9TODdMSmdweTREcm02ejNBazBpN2d6Uw?oc=5",
+    "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbURQaE42WFBNRmZTNlQ3Yl9sT0wyQlUwYVo3dHBLanI5Nk5hbkRTbThhSko1Mk54REplbC03UkJEX282Y0VndEUwRUVPdUtGYzJyaEN2OG9ISi01YjQ3RUpPdVlOTm1UVW9sTE1TOHl3cWhFckUxQXE1aG1oUjEwSlVULS03QXd5a0tZcXpaczVrLUZKN3Q4OUdIVQ?oc=5",
+    "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNS1zZ3hiY2tEdjI0OVQxMlFXaks3UFpCcVJXRTJUUlRlUUM3V0hqa1VyS21GTEhvZjJ1N1BHTEZSdHNpOExCalNDTjNXcWZYeEQ2MDYwT09Ka1hOdmpoWGpqbHdjS3ZNaWNoaHROVEE3ZDlPUDVfeU9Xd2lFbDVaSGMzUmdoZzFYem5od1YzY216OFp0R0QyWG5ZZUYwc0th?oc=5",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxPY2JXTHlQa1lNTEN2R2JWYnM1YjZBVDRHSXBqSDF1MlAwT1pBOWlUU3l1ZllRVldIMmJjaUZCVU0tTzlRXy0wRTJzR0h0LVNYLXVSbWN4S3hFUzRfME8yTGJqb2FVVlE3Y0QwN0dxZmVsRUhubTUybDZpY283OUhxU0p4Q2ZicEZNYjRHV0pYdWlOMG52N2FHc2tRZkd6czV6UVE?oc=5",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPYVQyOTVvcXBoY04xVENycUF1MXVPbG5QdnBUZjdIWEo4S3I4R0d3cXJnc3phOHJoQW96Z3lJa294UTVOYkxlWW9JQkRzUVdwa29kYlhSR1lwWnJ1SmpkM1J3TUtkdmh5eDFnSFVTc1MzN0F5RTgxV0U4cTk0OEN6ZXdSc1NIeHZmZGNlWUNXdk8tLURzVGZtanRhSU9LVldlZlYwdDd3X3ZkUQ?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxPN08zczN6Y0tkYVN6ZjNrWmlZeGhDRlN3alpkUXVCdVdsOFo5Zl85NnFJRkFWYjZsNkRrV084R1pGMGwwRUROcmxabHBZc05mc3lpOC1NeW02eS1TQ2cxRUVya0tTX2c2Wi1JWXVwVzdVZzZDRzBwSlBGOFloTnpzQ0RrT0JsWExVYXlYcmU4Y1pab0phc3VmQjF2OG1ZNzdBazVDWS13cnlZVlU2aldFMURxSUFoZEhGX21ISENVNA?oc=5",
+    "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQWVVic2NLd0hEalZURzlyeldycGRSdjBMcmVqTlEybkcwUUVXMlptMlhFYUxUUTZFU2lQQmhlVlpYaEt2VnBwU1JYWnJXN3dUbkdTS2E5ZnJQOWpLcl9XN0tEb21Ga1Rmcl9ycm5PTndNRURuSEJLSWRfM2ZTZjJab0JFcWo0N0Z6MWJhSDdscnRJVmJiVHY2M2w2eVkzWUhKLXlvc3h5QjVBaXFwUG84bFZJRU5TZmtZNHRtY3dyNHFQWnhQSWpRdXA0aF9ERGpVaVNaNVpzZmRuckpYdUt5TVVMVDVFM29jQVJDNno0TlB4d1dNVXhkTTRlcDMtNVZmNW45dWlvY3pmVlpYRlNiNW9vYllVdS1LcElJWXEwcnR5UlZfQW4tWW1MS1VzVTBtMlphMnJwZ2xpOEZkYTMtbTJKTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMixwFBVV95cUxQcjVlVkl4V29EZnoxamh4eGNybWZVdDFFTDJocVdvTjdyeVRXcVN4MkdNM1NpOWpLQUVyN2RNRWVEX2JaeVhTRGJ3YzQtTnQtbEZRb3ZRS3luaGZJS0FBel9yd1JHYTE5S1VUT3I0UEN1TmhDejB2VW9rbFBrakxGZl8tUzJwOFhEdV9CaFAtUUo0dWdvckxXaGVmTDMxRXRyWFZWa1cyUlFJaVhSLTRaUWpheGl1YnYyRF9TZ0VsRlJFQmFKbXk4?oc=5",
+    "https://news.google.com/rss/articles/CBMizgJBVV95cUxNY2lOSW9welRSdjVsVm5CV1pWQ25KcUhFVzh6RHJfSWhFNjJ1eVdkT20tZm1uYWpDblZyeEQzNmQ2LUQ1b3VlNVF5QzVrdHQ2WFVvYUVjb0ZCTDhOTUdtT2RkQmYwSVpySV9BRkhzTVpTN0FrSHA3V0VyY2VFWGxNMkJmQnFma0xKaUtmZTBiZmEtU3U1a0hCWVpwS290UllXc3hCY0lQT18zalo5WnowMl9qVXJxYURxSk5BUVkxdE52OWFHZnowaVUtWkMzdWtta3RyT29DRDIzb0ZFSWRXbnB6ZlNYbjFsMTdaeFN5RTVLZ2RSRjBfUnFLWUFYb3JXQk85Q09XaUs2MWRqV1BOLWhkYWx2NndMY0VLam9hVHU0SVJtanRkWmdZTTNzSFcwTm5zdlJHbTNMWmZpcDdWOUFrNWlZRlBWUlhfNzRR?oc=5",
+    "https://www.cre.fr/actualites/toute-lactualite/la-cre-emet-un-avis-favorable-sur-le-projet-darrete-modifiant-larrete-s24-fixant-les-conditions-de-soutien-des-projets-pv-batiment-de-puissance-inferieure-a-500-kwc-en-zones-non-interconnectees.html",
+    "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15790&cHash=d125b8862220e167d49b4aa37d5daecc",
+    "https://www.energiesdelamer.eu/2026/12/11/la-loi-nest-pas-prete-lallemagne-reporte-lappel-doffres-pour-leolien-offshore-a-aout-2027/",
+    "https://www.energy-storage.news/from-macse-to-merchant-how-italian-bess-industry-has-matured-through-the-cold-shower-of-state-backed-auctions/",
+    "https://www.energy-storage.news/new-york-power-authority-targets-2-8gw-of-new-battery-storage-in-draft-strategic-plan/",
+    "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+    "https://www.greenunivers.com/2026/12/avec-sa-centrale-hydro-cette-commune-couvre-lessentiel-de-ses-besoins-electriques-440964/",
+    "https://www.greenunivers.com/2026/12/budget-le-point-sur-les-tractations-autour-des-enr-electriques-441436/",
+    "https://www.greenunivers.com/2026/12/financer-un-data-center-avec-solaire-stockage-compte-rendu-441218/",
+    "https://www.greenunivers.com/2026/12/france-renouvelables-calcule-des-cspe-en-baisse-pour-2026-441414/",
+    "https://www.greenunivers.com/2026/12/stockage-diversifications-les-coulisses-denergaia-2026-441263/",
+    "https://www.lechodusolaire.fr/tsun-a-energaia-2026-le-stockage-ac-au-service-du-solaire-residentiel/?utm_source=rss&utm_medium=rss&utm_campaign=tsun-a-energaia-2026-le-stockage-ac-au-service-du-solaire-residentiel",
+    "https://www.pv-tech.org/masdar-signs-ppa-400mw-floating-solar-pv-malaysia/",
+    "https://www.renews.biz/onshore-wind/edf-completes-dunside-wind-farm-site-investigations/",
+    "https://www.windpowermonthly.com/article/1977480/germany-postpones-next-offshore-wind-auction"
+   ],
+   "titles": [
+    "Alight ajoute une batterie de 30 MW à son parc solaire finlandais",
+    "Apple signs its first offshore wind power purchase agreement",
+    "Avec sa centrale hydro, une commune couvre l’essentiel de ses besoins électriques",
+    "Budget : le point sur les tractations autour des EnR électriques",
+    "Comment un foyer français a réduit sa facture d’électricité de 26 % grâce au stockage intelligent de Zendure",
+    "EDF and RWE could be winners from new French offshore wind support measure",
+    "EDF completes Dunside wind farm site investigations",
+    "EEX Press Release - EEX supports Taiwan’s emerging emission trading with auction platform",
+    "En son centre névralgique de R&D lyonnais, Arkema se prépare à équiper les futures générations de batteries",
+    "Financer un data center avec solaire + stockage [Compte rendu]",
+    "Five EU countries urge Brussels to tap ETS funds to cut industrial power costs",
+    "France Renouvelables calcule des CSPE en baisse pour 2026",
+    "France and Italy sound alarm over EU gas stocks",
+    "From MACSE to merchant?: How Italian BESS industry has matured through the ‘cold shower’ of state-backed auctions",
+    "Germany postpones next offshore wind auction",
+    "La CRE émet un avis favorable sur le projet d’arrêté modifiant l’arrêté S24 fixant les conditions de soutien des projets PV Bâtiment de puissance inférieure à 500 kWc en zones non interconnectées",
+    "La France et l’Italie veulent définir un niveau plancher de stocks de gaz afin de faciliter le remplissage en 2027",
+    "La loi n’est pas prête – L’Allemagne reporte l’appel d’offres pour l’éolien offshore à août 2027",
+    "Masdar signs PPA for 400MW floating solar project in Malaysia",
+    "New York Power Authority targets 2.8GW of new battery storage in draft strategic plan",
+    "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+    "Prix du gaz : allez-vous payer 12 euros de plus sur votre facture en janvier ?",
+    "Prix du gaz : le TTF recule après l’alerte d’Ormuz",
+    "Qair taps CATL for 800 MWh of battery storage in Poland",
+    "Siparex lève 315 M€ pour son deuxième fonds dédié au nucléaire français",
+    "Stockage, diversifications… : les coulisses d’Energaïa 2026",
+    "Sûreté nucléaire : Henri Guaino critique la fusion de l’ASN et de l’IRSN",
+    "TSUN à EnerGaïa 2026 : le stockage AC au service du solaire résidentiel",
+    "Too many options",
+    "UN carbon methodology panel weighs insurance, cash reserve as backstops for removal reversals",
+    "Uniper, Flower ink deal for 96 MW of BESS capacity in Germany",
+    "Éolien en mer : alors que l’appel d’offres suit son cours, les doutes et les critiques sur le projet du parc à Oléron ressortent lors de la réunion publique à Rochefort"
+   ],
+   "brief": "La disponibilité du parc nucléaire français est de 51,0 GW, soit 5,7 GW en dessous de la prévision de l'exploitant, ce qui soutient les prix. Le vent est proche de sa normale et les températures sont supérieures d'environ 3 °C aux normales, ce qui fait baisser les prix. Malgré cela, le nucléaire disponible se situe sous la prévision de l'exploitant,."
   }
  }
 }
