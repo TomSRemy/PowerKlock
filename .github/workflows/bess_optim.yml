@@ -2,7 +2,9 @@ name: BESS day-ahead value
 
 # What 1 MW of battery (1 h, 2 h, 4 h) earns on the French day-ahead market, from the prices already in the repository
 # (scripts/bess_optim.py) → data/history/bess_da.json. No outside source: it runs after the price jobs.
-# Everything is recomputed each time (about a minute): the file keeps 120 days of detail and the monthly history.
+# Also the revenue stack, optimal ex post (FCR, aFRR capacity, day-ahead; one programme a day) → data/history/bess_stack.json,
+# from the reserve prices of fetch_reserves.yml (reserves_fr.json, fr_afrr_hours.json).
+# Everything is recomputed each time (about two minutes): the file keeps 120 days of detail and the monthly history.
 
 on:
   # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
@@ -36,7 +38,7 @@ jobs:
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/history/bess_da.json data/history/bess_index.json data/history/bess_europe.json
+          git add data/history/bess_da.json data/history/bess_index.json data/history/bess_europe.json data/history/bess_stack.json
           if git diff --staged --quiet; then
             echo "No change — skipping commit."
             exit 0
