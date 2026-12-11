@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-11T16:40:54+00:00",
+ "updated": "2026-12-11T17:41:35+00:00",
  "outlets": [
+  {
+   "outlet": "Effy | Rénovation énergétique",
+   "site": "effy.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
   {
    "outlet": "Euro Weekly News",
    "site": "euroweeklynews.com",
@@ -20,8 +26,8 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Luxembourg Times",
-   "site": "luxtimes.lu",
+   "outlet": "Icade",
+   "site": "icade.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -46,6 +52,12 @@
   {
    "outlet": "PubAffairs Bruxelles",
    "site": "pubaffairsbruxelles.eu",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "RMC Sport",
+   "site": "rmcsport.bfmtv.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
