@@ -5428,3 +5428,10 @@ html .pm-m-s, html .pkf-t-s, html .pkh-st .s { white-space: normal; overflow: vi
    no longer runs past the card. */
 @media (max-width: 700px) { div:has(> #mrn-creg), div:has(> #mrn-cregw) { height: 440px !important; } #mrn-creg, #mrn-cregw { height: 100% !important; }
   html .mrn3-sel, html .mrn3-sel select { min-width: 0; max-width: 100%; } }
+/* when each chart's data is from, next to its source (js/pk-chart-system.js, pkFresh): one short line; late = warning tone */
+.source-badge { flex-wrap: wrap; row-gap: 2px; }
+.source-badge .pk-fresh { font-weight: 500; letter-spacing: 0; white-space: nowrap; color: var(--text3); }
+.source-badge .pk-fresh::before { content: '·'; margin-right: 6px; }
+.pk-fresh-line { margin-top: 4px; font-size: var(--pk-fs-caption, 10px); color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+.pk-fresh.pk-fresh-late { color: var(--warn); font-weight: 600; cursor: help; }
+.source-badge:has(.pk-fresh-late) { border-color: rgba(238,155,0,.45); }

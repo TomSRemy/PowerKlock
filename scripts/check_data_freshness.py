@@ -36,6 +36,10 @@ WATCHED = [
     # at 7 Nov 2026 for 13 days. Rebuilt after every warehouse sync and rewritten when a figure changes
     # (a new delivery day every day): 3 days leave room for a late feed, not for a job that stopped.
     ('data/drivers/frames.json', 'updated', 72),
+    # Power › Balancing › Reserves: FCR and aFRR after the D-1 auction, fetched once a day (fetch_reserves.yml); a failing
+    # source (regelleistung.net) left it at 8 Dec 2026 without anyone told. The site's charts read the same limit
+    # (js/pk-chart-system.js › FILE_MAX, kept equal by tests/test_style_rules.py).
+    ('data/history/reserves_fr.json', 'updated', 30),
 ]
 # files whose own "error" field means broken regardless of age (set when the fetch itself failed
 # but something — e.g. an older successful payload — was still written or kept)

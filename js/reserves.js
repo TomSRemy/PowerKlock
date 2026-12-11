@@ -23,6 +23,8 @@
     AT: ['Autriche', 'Austria'], CH: ['Suisse', 'Switzerland'], DK_W: ['Danemark Ouest', 'Denmark West'], SI: ['Slovénie', 'Slovenia'], CZ: ['Tchéquie', 'Czechia'] };
   const pal = () => window.PK_PAL || { zone: { FR: '#14D3A9' }, price: { up: '#ED6965', down: '#14D3A9' }, reference: '#B8C9D9', neutral: '#7A93AB' };
 
+  // each chart says when its data is from, and turns to a warning when the file is older than its limit (js/pk-chart-system.js)
+  const FRESH = { file: 'history/reserves_fr.json' };
   const load = () => S.p || (S.p = fetch('data/history/reserves_fr.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => { S.doc = j; return j; }));
 
   // a day's 6 blocks of the common auction (EUR/MW per 4-hour block) → €/MW/h
@@ -88,7 +90,7 @@
     _fuelChart('res-fcr', { type: 'line', data: { labels: b.lab, datasets: [
       _fuelLineDs(T('FCR France, par bloc', 'FCR France, per block'), b.val, P.zone.FR, { pkSteps: true, borderWidth: 1.5 }),
       _fuelLineDs(T('Moyenne du jour', 'Day average'), dayAvg, P.reference, { pkSteps: true, borderWidth: 1.2, borderDash: [4, 3] }),
-    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false }), scales: { x: blockAxis(b.lab), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'fcr-france-blocks');
+    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: blockAxis(b.lab), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'fcr-france-blocks');
     $('res-fcr-sub').textContent = T(`€/MW/h · prix de règlement français de l’enchère commune, un prix par bloc de 4 h · ${fd(days[0])} – ${fd(last)}`,
       `€/MW/h · French settlement price of the common auction, one price per 4-hour block · ${fd(days[0])} – ${fd(last)}`);
 
@@ -99,7 +101,7 @@
     _fuelChart('res-zones', { type: 'bar', data: { labels: zs.map(z => T(ZONES[z][0], ZONES[z][1])), datasets: [
       { label: T(`${S.n} derniers jours`, `Last ${S.n} days`), data: cur.map(v => v == null ? null : +v.toFixed(2)), backgroundColor: zs.map(z => z === 'FR' ? P.zone.FR : 'rgba(141,153,174,.8)'), borderWidth: 0 },
       { label: T(`${S.n} jours d’avant`, `${S.n} days before`), data: bef.map(v => v == null ? null : +v.toFixed(2)), backgroundColor: 'rgba(141,153,174,.3)', borderWidth: 0 },
-    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false }), scales: { x: _fuelXAxis(), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'fcr-by-zone');
+    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: _fuelXAxis(), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'fcr-by-zone');
 
     // ── aFRR Germany, up and down per block ──
     const dds = deDays.filter(d => d >= days[0]);
@@ -107,14 +109,14 @@
     _fuelChart('res-afrr-de', { type: 'line', data: { labels: up.lab, datasets: [
       _fuelLineDs(T('Hausse (aFRR+)', 'Up (aFRR+)'), up.val, P.price.up, { pkSteps: true }),
       _fuelLineDs(T('Baisse (aFRR−)', 'Down (aFRR−)'), dn.val, P.reference, { pkSteps: true }),
-    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false }), scales: { x: blockAxis(up.lab), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-germany-blocks');
+    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: blockAxis(up.lab), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-germany-blocks');
 
     // ── aFRR France: daily figures (straight lines, one point a day), or why there are none yet ──
     const fds = faDays.filter(d => d >= days[0]), empty = $('res-afrr-fr-empty');
     _fuelChart('res-afrr-fr', { type: 'line', data: { labels: fds, datasets: [
       _fuelLineDs(T('Hausse', 'Up'), fds.map(d => frA[d].up != null ? frA[d].up : null), P.price.up, { pkSteps: false }),
       _fuelLineDs(T('Baisse', 'Down'), fds.map(d => frA[d].down != null ? frA[d].down : null), P.reference, { pkSteps: false }),
-    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false }), scales: { x: _fuelDayAxis(fds), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-france');
+    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: _fuelDayAxis(fds), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-france');
     if (empty) {
       empty.hidden = !!fds.length;
       empty.textContent = faDays.length ? T('Pas de prix aFRR français sur cette période.', 'No French aFRR price over this period.')

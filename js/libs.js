@@ -533,7 +533,8 @@ function addFullscreen(canvasId, content) {
       window.pkOpenOrUpdate({
         title: cfg.title || cv.dataset.fsTitle || (titleEl ? [...titleEl.childNodes].filter(n => !(n.classList && n.classList.contains('pkf-chip'))).map(n => n.textContent).join('').trim() : canvasId),
         subtitle: cfg.subtitle || ((cv.closest('.chart-container')?.querySelector('.fuel-card-sub') || {}).textContent || '').trim(),
-        source: cfg.source || ((cv.closest('.chart-container')?.querySelector('.source-badge') || {}).textContent || '').trim(),
+        // the source and, after a « · », the time of the latest data (js/pk-chart-system.js, .pk-fresh)
+        source: cfg.source || [...((cv.closest('.chart-container')?.querySelector('.source-badge') || {}).childNodes || [])].map(n => ((n.classList && n.classList.contains('pk-fresh')) ? ' · ' : '') + n.textContent).join('').trim(),
         filenameStem: canvasId,
         storageKey: 'fs:' + canvasId,
         kpis: cfg.kpis || null,

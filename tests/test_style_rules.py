@@ -149,7 +149,21 @@ if E.get('profiles') and E.get('markets'):
     if re.search(r'line-height:18px;white-space:nowrap;overflow:hidden', mail):
         errors.append('morning_mail: the pill line of a tile must be free to wrap (no <style> on a phone)')
 
+# 7. Every chart says when its data is from (owner, 11 Dec. 2026: js/pk-chart-system.js, pkFresh), with the expected
+# delays of the data watchdog: the file limits the charts read are the watchdog's own (scripts/check_data_freshness.py)
+import check_data_freshness as cdf  # noqa: E402
+_cs = read('js/pk-chart-system.js')
+_fm = re.search(r'var FILE_MAX = \{(.*?)\};', _cs, re.S)
+_js_max = dict((k, int(v)) for k, v in re.findall(r"'([^']+)':\s*(\d+)", _fm.group(1))) if _fm else {}
+_py_max = {rel[len('data/'):]: hrs for rel, _f, hrs in cdf.WATCHED}
+if _js_max != _py_max:
+    errors.append(f'pk-chart-system.js FILE_MAX differs from check_data_freshness.WATCHED: {sorted(set(_js_max.items()) ^ set(_py_max.items()))}')
+if "id: 'pkFresh'" not in _cs or 'afterUpdate: function (chart, args, opts) { try { freshCheck(chart, opts); }' not in _cs:
+    errors.append('pk-chart-system.js: the pkFresh plugin (time of the latest data on every chart) is not registered')
+if '.pk-fresh.pk-fresh-late' not in read('css/site.css'):
+    errors.append('css/site.css: a late chart (.pk-fresh-late) has no warning tone')
+
 if errors:
     print('\n'.join('✗ ' + e for e in errors))
     sys.exit(1)
-print('✓ style rules: colours of a change, 10 px floor, French view labels, sources, charter, newsletter dark mode')
+print('✓ style rules: colours of a change, 10 px floor, French view labels, sources, charter, newsletter dark mode, chart freshness')

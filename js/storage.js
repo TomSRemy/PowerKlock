@@ -292,7 +292,9 @@ _imbReg({
       { label: IMB_L.long(), data: im.long, borderColor: '#14D3A9', borderWidth: 1.8, pointRadius: 0, tension: 0 },
       { label: 'Day-ahead', data: da || [], borderColor: '#FFFFFF', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0 },
     ] }, options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 13, maxRotation: 0 } }), y: _fuelAxis('€/MWh') },
-      plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10 } }, zoom: ZOOM_CFG } }) }, 'fr-imbalance-' + day);
+      plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 10 } }, zoom: ZOOM_CFG,
+        // imbalance prices arrive the day after (fetched every morning about 10:20 Paris): late only beyond 36 h (js/pk-chart-system.js)
+        pkFresh: { rhythm: 'sub', hours: 36 } } }) }, 'fr-imbalance-' + day);
     return { sub: _renFmtDay(day) };
   },
 });
