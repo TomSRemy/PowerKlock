@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:41:01+00:00",
+ "updated": "2026-12-11T19:41:01+00:00",
  "outlets": [
   {
    "outlet": "Connectionivoirienne",
@@ -62,18 +62,6 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "RMC Sport",
-   "site": "rmcsport.bfmtv.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
    "outlet": "Telos-eu.",
    "site": "telos-eu.com",
    "n": 1,
@@ -82,18 +70,6 @@
   {
    "outlet": "The Dark Side Of The Boom",
    "site": "thedarksideoftheboom.substack.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "The Independent",
-   "site": "independent.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "TheCable",
-   "site": "thecable.ng",
    "n": 1,
    "first_seen": "2026-12-11"
   },
