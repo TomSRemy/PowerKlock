@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-11T12:40:57+00:00",
+ "updated": "2026-12-11T13:41:00+00:00",
  "outlets": [
+  {
+   "outlet": "Economies.com",
+   "site": "economies.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Gotrade",
+   "site": "heygotrade.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
   {
    "outlet": "Icade",
    "site": "icade.fr",
@@ -8,14 +20,8 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Invezz",
-   "site": "invezz.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Kurdistan24",
-   "site": "kurdistan24.net",
+   "outlet": "Newswav",
+   "site": "newswav.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -40,6 +46,12 @@
   {
    "outlet": "Telos-eu.",
    "site": "telos-eu.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "The Irish News",
+   "site": "irishnews.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
