@@ -31,14 +31,11 @@ jobs:
         env:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: python scripts/fetch_fr_outages.py
-      - name: Phone app's light data file (data/app.json)
-        run: python scripts/build_app_json.py || echo "::warning::data/app.json not rebuilt"
       - name: Commit and push
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
           git add data/history/fr_outages.json 2>/dev/null || exit 0
-          git add data/app.json 2>/dev/null || true   # the app's light file, when it was rebuilt
           git diff --staged --quiet && exit 0
           git commit -q -m "data: FR unit outages $(date -u '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done

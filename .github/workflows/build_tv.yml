@@ -30,8 +30,9 @@ jobs:
       - name: Build data/tv.json
         run: python scripts/build_tv.py . data/tv.json
 
-      # the phone app's light file is rebuilt here too: this job runs every 15 minutes, so it catches the inputs of
-      # every job that does not rebuild it itself (PP signal, weather, imbalance prices, auctions, newsletter…)
+      # the phone app's light file (scripts/build_app_json.py) is built here and only here (owner, 11 Dec. 2026): this
+      # job runs every 15 minutes by day and every hour at night, so it catches the inputs of every data job. Unchanged,
+      # the file is rewritten at most once an hour. A failing builder only warns: the TV screen is still committed.
       - name: Phone app's light data file (data/app.json)
         run: python scripts/build_app_json.py || echo "::warning::data/app.json not rebuilt"
       - name: Commit and push if changed

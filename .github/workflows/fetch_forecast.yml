@@ -79,15 +79,11 @@ jobs:
       - name: Combined forecast, second pass
         if: steps.due.outputs.run == 'yes'
         run: cd scripts && python fcst_live.py || echo "::warning::combined forecast failed"
-      - name: Phone app's light data file (data/app.json)
-        if: steps.due.outputs.run == 'yes'
-        run: python scripts/build_app_json.py || echo "::warning::data/app.json not rebuilt"
       - name: Commit and push
         if: steps.due.outputs.run == 'yes'
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/app.json 2>/dev/null || true   # the app's light file, when it was rebuilt
           git add data/forecast.json data/history/forecast data/neg_forecast.json data/history/neg_forecast_rex.json data/fr_fc_combined.json data/carbon_insights.json
           if git diff --staged --quiet; then echo "No change"; exit 0; fi
           git commit -q -m "data: forecasts $(date -u '+%Y-%m-%d %H:%M')"

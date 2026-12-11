@@ -10,9 +10,10 @@ js/app.js reads it first (lite()) and falls back to the site's own file for anyt
 everything when app.json is missing or older than two hours. tests/test_app_json.py checks that both ways draw the
 same screens. France's generation of the day is not in it: the app reads it live (RTE éCO2mix through js/fr-rte.js).
 
-Run after the jobs that refresh its inputs (fetch.yml, fetch_forecast.yml, fetch_fr_market.yml, fetch_fr_outages.yml)
-and by build_tv.yml every 15 minutes, which catches the inputs of every other job. It is rewritten when its content
-changes, and at least every 45 minutes so the app can tell a fresh file from one that is no longer built.
+Built by ONE job only (owner, 11 Dec. 2026): build_tv.yml, every 15 minutes by day and every hour at night
+(workers/scheduler/schedule.json), which catches the inputs of every data job. It is rewritten when its content
+changes; unchanged, at most once an hour (so a quiet night does not commit it every run), which is enough for the app
+(it trusts the file for two hours) and for the watchdog (scripts/check_data_freshness.py, 3 hours).
 """
 import json
 import os
@@ -22,7 +23,8 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 PARIS = ZoneInfo('Europe/Paris')
-HEARTBEAT_S = 45 * 60          # rewritten at least this often, even unchanged (the app trusts it for 2 hours)
+HEARTBEAT_S = 55 * 60          # unchanged, rewritten no more often than this: once per hourly night run, at most once an hour
+                               # by day (the app trusts it for 2 hours, the watchdog for 3)
 SESSIONS = 30                  # sessions drawn by the sparklines of Today
 NUC_DAYS = 21                  # days of nuclear availability kept (the app draws 14 and compares with 7 days before)
 
