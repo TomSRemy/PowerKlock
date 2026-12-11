@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-11T11:53:20+00:00",
+ "updated": "2026-12-11T12:40:57+00:00",
  "outlets": [
   {
-   "outlet": "Brent & Kilburn Times",
-   "site": "kilburntimes.co.uk",
+   "outlet": "Icade",
+   "site": "icade.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -14,20 +14,26 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "lefilia.fr",
-   "site": "lefilia.fr",
+   "outlet": "Kurdistan24",
+   "site": "kurdistan24.net",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Muslim Network TV",
-   "site": "muslimnetwork.tv",
+   "outlet": "PR Newswire",
+   "site": "prnewswire.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
    "outlet": "PubAffairs Bruxelles",
    "site": "pubaffairsbruxelles.eu",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
