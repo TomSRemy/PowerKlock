@@ -24,6 +24,7 @@ alert (js/alerts.js, scripts/alerts.py):
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -58,6 +59,8 @@ def get(url, **kw):
             if r.status_code == 200:
                 return r
             DIAG.append(f'{url.split("?")[0]} HTTP {r.status_code}')
+            if r.status_code == 429:          # rate limit (Energy-Charts): wait, then try again
+                time.sleep(30 * (k + 1))
         except requests.RequestException as e:
             DIAG.append(f'{url.split("?")[0]} {type(e).__name__}')
     return None
@@ -233,6 +236,8 @@ def main():
         d = today - timedelta(days=k)
         rec = dict(days.get(d.isoformat()) or {})
         for key, fn in (('freq', frequency), ('be', elia), ('fe', forecast_error), ('imb', fr_imbalance), ('fossil', fossil)):
+            if key in ('freq', 'be') and rec.get(key) and k > 4:   # a day read whole is not read again (the last 4 are)
+                continue
             v = fn(d)
             if v is not None:
                 rec[key] = v
