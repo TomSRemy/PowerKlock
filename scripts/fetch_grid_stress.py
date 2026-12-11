@@ -117,34 +117,43 @@ def elia(d):
     return out
 
 
-def entsoe_up(areas, d):
-    """upward activation prices (aFRR + mFRR) of the areas, per quarter-hour → max and quarter-hours at the cap"""
+def entsoe_up(areas, d0, d1):
+    """upward activation prices (aFRR + mFRR) of the areas, per quarter-hour, days d0..d1 included, read a week per
+    request → {day: {max, maxAt, capQh, n}}"""
     if not os.environ.get('ENTSOE_TOKEN'):
-        return None
+        return {}
     try:
         from fetch_fr_imbalance_cost import fetch, series, text_in
     except Exception as e:   # noqa: BLE001
         DIAG.append(f'ENTSO-E helpers: {e}')
-        return None
-    a, b = bounds(d)
-    p0, p1 = a.astimezone(timezone.utc).strftime('%Y%m%d%H%M'), b.astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+        return {}
     vals = {}
-    for area in areas:
-        for bt in ('A96', 'A97'):
-            try:
-                xml = fetch({'documentType': 'A84', 'processType': 'A16', 'businessType': bt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1})
-                ser = series(xml, 'activation_Price.amount', lambda ts: ('up',) if text_in(ts, 'flowDirection.direction') == 'A01' else None)
-            except Exception as e:   # noqa: BLE001
-                DIAG.append(f'A84 {area} {bt}: {str(e)[:80]}')
-                continue
-            for pts in ser.values():
-                for t, v in pts.items():
-                    if v is not None:
-                        vals[t] = max(v, vals.get(t, v))
-    if not vals:
-        return None
-    t, v = max(vals.items(), key=lambda p: p[1])
-    return {'max': round(v, 2), 'maxAt': t.astimezone(PARIS).strftime('%H:%M'), 'capQh': sum(1 for x in vals.values() if x >= CAP - 0.01), 'n': len(vals)}
+    d = d0
+    while d <= d1:
+        nxt = min(d + timedelta(days=7), d1 + timedelta(days=1))
+        p0 = bounds(d)[0].astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+        p1 = bounds(nxt)[0].astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+        for area in areas:
+            for bt in ('A96', 'A97'):
+                try:
+                    xml = fetch({'documentType': 'A84', 'processType': 'A16', 'businessType': bt, 'controlArea_Domain': area, 'periodStart': p0, 'periodEnd': p1})
+                    ser = series(xml, 'activation_Price.amount', lambda ts: ('up',) if text_in(ts, 'flowDirection.direction') == 'A01' else None)
+                except Exception as e:   # noqa: BLE001
+                    DIAG.append(f'A84 {area} {bt}: {str(e)[:80]}')
+                    continue
+                for pts in ser.values():
+                    for t, v in pts.items():
+                        if v is not None:
+                            vals[t] = max(v, vals.get(t, v))
+        d = nxt
+    by = {}
+    for t, v in vals.items():
+        by.setdefault(t.astimezone(PARIS).date().isoformat(), {})[t] = v
+    out = {}
+    for day, dv in by.items():
+        t, v = max(dv.items(), key=lambda p: p[1])
+        out[day] = {'max': round(v, 2), 'maxAt': t.astimezone(PARIS).strftime('%H:%M'), 'capQh': sum(1 for x in dv.values() if x >= CAP - 0.01), 'n': len(dv)}
+    return out
 
 
 def _load(rel):
@@ -219,6 +228,7 @@ def main():
     days = old.get('days') or {}
     n = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else (4 if days else 60)
     today = datetime.now(PARIS).date()
+    ent = {key: entsoe_up(areas, today - timedelta(days=n), today - timedelta(days=1)) for key, areas in (('de', DE_AREAS), ('nl', [NL_AREA]))}
     for k in range(n, 0, -1):
         d = today - timedelta(days=k)
         rec = dict(days.get(d.isoformat()) or {})
@@ -226,10 +236,9 @@ def main():
             v = fn(d)
             if v is not None:
                 rec[key] = v
-        for key, areas in (('de', DE_AREAS), ('nl', [NL_AREA])):
-            v = entsoe_up(areas, d)
-            if v is not None:
-                rec[key] = v
+        for key in ('de', 'nl'):
+            if ent[key].get(d.isoformat()):
+                rec[key] = ent[key][d.isoformat()]
         rec['stress'] = stress(rec)
         days[d.isoformat()] = rec
         print(d, json.dumps(rec)[:300])
