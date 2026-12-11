@@ -78,6 +78,9 @@ jobs:
         if: steps.diff.outputs.code == 'yes' && steps.tested.outputs.tested != 'yes'
         run: |
           pip install -q playwright==1.48.0 requests==2.33.1 ruff==0.17.2
+          # the runner image lists Microsoft's package source, which sometimes answers 403 and stops apt (and so the
+          # browser install) although the site needs nothing from it (11 Dec. 2026): left out before installing
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources || true
           python -m playwright install --with-deps chromium
           ruff check scripts tests warehouse
           for f in js/*.js js/*/*.js; do case "$f" in js/vendor/*) continue;; esac; node --check "$f" || exit 1; done
