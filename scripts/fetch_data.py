@@ -1480,7 +1480,9 @@ if __name__ == '__main__':
     try:
         from build_monthly import rebuild as rebuild_monthly
         _now = datetime.utcnow()
-        m = rebuild_monthly({(_now + timedelta(days=k)).strftime('%Y-%m') for k in (-1, 0, 1)})
+        # the run's own data folder (relative, like every file it writes), not the repository's: a test run in a
+        # temporary folder rewrote the real monthly file and made its own log differ between two runs
+        m = rebuild_monthly({(_now + timedelta(days=k)).strftime('%Y-%m') for k in (-1, 0, 1)}, hist=os.path.join('data', 'history'))
         print(f"[monthly] {m['changed']} rows changed, {m['added']} added, {m['removed']} removed")
     except Exception as _e:
         print(f"[monthly] skipped: {_e}")
