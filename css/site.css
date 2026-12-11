@@ -5372,7 +5372,9 @@ html:not(.pk-beta) [data-pkb-only] { display: none !important; }
    €/MWh » over « Σ VOLATILITY », min / max over the negative hours): they keep that width and scroll in their box */
 #ho-table { min-width: 1200px; }
 #neg-table { min-width: 1060px; }
-#ho-table thead th, #neg-table thead th { white-space: normal; }
+#neg-cc-table { min-width: 880px; }
+#gmh-table { min-width: 1000px; }
+#ho-table thead th, #neg-table thead th, #neg-cc-table thead th, #gmh-table thead th { white-space: normal; }
 /* a table's header (title, then a badge or buttons): on a phone the title was squeezed to one letter per line beside
    a badge that does not wrap (Spark & dark spreads). The title keeps a readable width, the rest goes under it. */
 .table-header { flex-wrap: wrap; gap: 6px 12px; }
@@ -5392,4 +5394,9 @@ html .pm-m-s, html .pkf-t-s, html .pkh-st .s { white-space: normal; overflow: vi
 #cn-proj-table .pp-ptab :is(th, td) { padding-left: 6px; padding-right: 6px; }
 /* Carbon footprint › « What you can do »: a table of sentences, kept at the width of a phone (its lines wrap) instead
    of the 600 px every phone table gets, which cut each sentence at the edge */
-@media (max-width: 768px) { .table-wrap table.pkb-act { min-width: 0; } }
+@media (max-width: 768px) { .table-wrap table.pkb-act { min-width: 0 !important; } }
+/* Today › Renewables on a phone: the five tiles were three per row (the rule for 1250 px came after the one for
+   900 px), 100 px each, their text one word or one letter per line; two per row. The period list of the regional
+   capture chart no longer runs past its card (js/morning.js). */
+@media (max-width: 700px) { .mrn2-tiles.mrn3-tiles.mrn-rtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mrn-ao-r { flex-wrap: wrap; } .mrn-ao-r > span { flex: 1 1 6em; } .mrn-ao-r b { margin-left: auto; }

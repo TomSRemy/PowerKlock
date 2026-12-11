@@ -666,8 +666,14 @@
             color: '#7A93AB', font: { family: 'JetBrains Mono', size: 10 },
             autoSkip: false, maxRotation: 0,
             callback: function (val, idx) {
-              const labels = _buildXLabels();
-              return labels[idx] || '';
+              const labels = _buildXLabels(), l = labels[idx];
+              if (!l) return '';
+              // (layout audit, 10 Dec. 2026) on a phone a day is 50 px wide and « lun. 07/12 » needs 65: the labels
+              // ran over each other. Under 70 px a day the date alone, under 38 px one day in two.
+              const spd = STATE.data.slotsPerDay || 24, per = (this.width || 600) / Math.max(1, labels.length / spd);
+              if (per >= 70) return l;
+              const short = l.split(' ').pop();
+              return per >= 38 || Math.round(idx / spd) % 2 === 0 ? short : '';
             },
           },
         },

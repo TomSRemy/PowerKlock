@@ -1423,14 +1423,14 @@ document.addEventListener('click', e => {   // a tile opens its chart full size 
   .mrn3-fw{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--text3);margin-top:3px} .mrn3-fw b{color:var(--text);font:600 13.5px 'JetBrains Mono',monospace}
   .mrn3-fw i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle} .mrn3-fw .mrn-up{color:var(--down)} .mrn3-fw .mrn-down{color:var(--up)}
   .mrn2-tile svg{height:40px}
-  .mrn-nw{white-space:nowrap} .mrn3-tx{display:flex;justify-content:space-between;align-items:flex-end;gap:6px;font-size:11px;color:var(--text3);margin-top:4px} .mrn3-tx>span:first-child{min-width:0;overflow-wrap:anywhere} .mrn3-tx>span:last-child{flex:none;white-space:nowrap} .mrn3-tx b{color:var(--text2);font-weight:600;font-variant-numeric:tabular-nums}
+  .mrn-nw{white-space:nowrap} .mrn3-tx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2px 6px;font-size:11px;color:var(--text3);margin-top:4px} .mrn3-tx>span:first-child{flex:1 1 7em;min-width:0} .mrn3-tx>span:last-child{flex:none;white-space:nowrap} .mrn3-tx b{color:var(--text2);font-weight:600;font-variant-numeric:tabular-nums}
   .mrn3-dim{color:var(--text3)}
   .mrn3-th{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;min-width:0} .mrn3-th .wk-chip{font-size:10px;flex:none} .mrn3-th .mrn2-tn{flex:1 1 auto;min-width:0}
   .mrn3-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}   /* what moved, full width (its tiles in one row), then the news, full width */
   .mrn-news-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
   @media (max-width:1100px){.mrn-news-cols{grid-template-columns:minmax(0,1fr)}}   /* minmax(0,…): one-line titles must not widen the column past the screen */
   .mrn3-tbl{height:320px;overflow:auto}
-  .mrn3-sel{display:flex;gap:6px;margin-left:auto;margin-right:8px} .mrn3-sel select{background:var(--bg3);color:var(--text);border:1px solid var(--border2);border-radius:6px;padding:3px 6px;font-size:12px}
+  .mrn3-sel{display:flex;gap:6px;margin-left:auto;margin-right:8px;min-width:0;max-width:100%} .mrn3-sel select{min-width:0;max-width:100%;background:var(--bg3);color:var(--text);border:1px solid var(--border2);border-radius:6px;padding:3px 6px;font-size:12px}
   .mrn3-pair>section{margin:0;min-width:0}
   @media (max-width:1100px){.mrn3-pair{grid-template-columns:1fr}}
   .mrn3-row{margin-bottom:12px}
