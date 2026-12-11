@@ -346,7 +346,7 @@
     }
     const nS = money(n.spot), nF = money(n.fixed), nP = money(n.ppa), calN = mkName(n);
     if (hh) hh.innerHTML = '<b>' + T('Projeté ', 'Projected ') + n.year + '</b> ' + T('sur les forwards au ', 'on the forwards of ') + nodot(dmy(n.asOf, true)) + ' · ' + nf(n.E / 1000, 0) + ' MWh' +
-      (n.left.length ? ' · ' + n.months.length + T(' mois sur 12', ' months of 12') : '');
+      (n.left.length ? ' · ' + n.months.length + T(' mois sur 12', n.months.length > 1 ? ' months of 12' : ' month of 12') : '');
     hn.innerHTML =
       kpi(T('Spot attendu', 'Expected spot'), nS[0], nS[1], chg(n.unit, r.unit, VS_R()), unitOf(n, n.spot) + ' · ' + calN + T(' base ', ' baseload ') + nf(n.cal, 2) + ' €/MWh') +
       kpi(n.userFix ? T('Au prix fixe saisi', 'At the fixed price entered') : T('Prix fixe · ', 'Fixed price · ') + calN + T(' + prime de profil', ' + profile premium'), nF[0], nF[1], chg(n.fixU, r.fixU, VS_R()),
@@ -492,7 +492,7 @@
       : (syn ? T('Profil synthétique. ', 'Synthetic profile. ') : T('Profil type Enedis. ', 'Enedis standard profile. '));
     if (info) info.textContent = what + nf(r.E / 1000, 1) + T(' MWh du ', ' MWh from ') + dmy(r.from, true) + T(' au ', ' to ') + dmy(r.to, true) + T(' (', ' (') + r.days.length + T(' jours de livraison', ' delivery days') +
       (r.skipped ? T(', ' + r.skipped + ' sans prix écartés', ', ' + r.skipped + ' without a price left out') : '') + ').' +
-      (has ? T(' Projeté sur ', ' Projected over ') + n.year + T(' : ', ': ') + nf(n.E / 1000, 1) + ' MWh, ' + n.months.length + T(' mois', ' months') + (n.left.length ? T(' (non projetés, faute de consommation ce mois-là : ', ' (not projected, for want of consumption in that month: ') + n.left.map(m => nodot(my(m))).join(', ') + ')' : '') + '.' : '');
+      (has ? T(' Projeté sur ', ' Projected over ') + n.year + T(' : ', ': ') + nf(n.E / 1000, 1) + ' MWh, ' + n.months.length + T(' mois', n.months.length > 1 ? ' months' : ' month') + (n.left.length ? T(' (non projetés, faute de consommation ce mois-là : ', ' (not projected, for want of consumption in that month: ') + n.left.map(m => nodot(my(m))).join(', ') + ')' : '') + '.' : '');
     if (bd) bd.textContent = nf(r.E / 1000, 0) + ' MWh · ' + T('réalisé ', 'actual ') + nodot(dmy(r.from, true)) + ' – ' + nodot(dmy(r.to, true)) + (has ? T(' · projeté ', ' · projected ') + n.year : '');
     const meta = document.querySelector('#hs-pkmk-lc-cost .pk-hs-meta');
     if (meta) meta.textContent = T('énergie seule · réalisé sur votre période', 'energy only · actual over your period') + (has ? T(', projeté ', ', projected ') + n.year + T(' sur les forwards au ', ' on the forwards of ') + nodot(dmy(n.asOf, true)) : '');
