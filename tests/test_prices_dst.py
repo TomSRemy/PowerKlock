@@ -119,3 +119,22 @@ assert es.build_daily_snapshot('2026-03-19', {'FR': q}, {})['zones']['FR']['negH
 assert sum(pk_time.slot_weights('2026-10-25')) == 100 and pk_time.slot_weights('2026-10-25')[8:12] == [2, 2, 2, 2]
 assert sum(pk_time.slot_weights('2026-10-18')) == 96 and sum(pk_time.slot_weights('2026-03-29')) == 96 and sum(pk_time.slot_weights('2025-10-26')) == 100
 print('ok 25-hour day: average, extremes and negative hours on the 100 quarter-hours; hours to the quarter-hour')
+
+# The stored history, recounted once by scripts/fix_negh_2026_12.py (owner's go, 11 Dec. 2026): the negative hours
+# rounded to a tenth (742 zone-days) are back to the quarter-hour in the daily files and in summary.json. Reference
+# values: the published quarter-hours (ENTSO-E). Belgium 25 Oct. 2026 (5.5 h published) is not among them: its 96
+# stored slots hold the repeated hour once, so it stays 5.0 h until the day is fetched again from ENTSO-E.
+import json
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REF = {('2026-03-19', 'FR'): 2.75, ('2026-03-19', 'ES'): 2.75, ('2026-03-19', 'DE_LU'): 0.25, ('2025-10-04', 'FR'): 4.25,
+       ('2025-10-04', 'DE_LU'): 19.75, ('2025-10-04', 'BE'): 13.25, ('2025-11-04', 'FR'): 0.25, ('2025-10-08', 'FI'): 3.75}
+summ = json.load(open(os.path.join(ROOT, 'data', 'history', 'summary.json')))['zones']
+for (d, z), v in REF.items():
+    e = json.load(open(os.path.join(ROOT, 'data', 'history', 'daily', d + '.json')))['zones'][z]
+    assert e['negH'] == v, f'{d} {z}: daily file says {e["negH"]} h, published {v} h'
+    assert e['negH'] == pk_time.day_stats(e['hourly'])['negH'], f'{d} {z}: not the count of its own slots'
+    row = next(r for r in summ[z] if r['d'] == d)
+    assert row['negH'] == v, f'{d} {z}: summary.json says {row["negH"]} h, published {v} h'
+fr_lite = {r['d']: r for r in json.load(open(os.path.join(ROOT, 'data', 'history', 'summary_fr.json')))['zones']['FR']}
+assert fr_lite['2026-03-19']['negH'] == 2.75, fr_lite['2026-03-19']
+print('ok stored history: negative hours to the quarter-hour (France 19 Mar. 2026: 2.75 h)')
