@@ -40,6 +40,10 @@ WATCHED = [
     # source (regelleistung.net) left it at 8 Dec 2026 without anyone told. The site's charts read the same limit
     # (js/pk-chart-system.js › FILE_MAX, kept equal by tests/test_style_rules.py).
     ('data/history/reserves_fr.json', 'updated', 30),
+    # The phone app's light file (scripts/build_app_json.py, built by build_tv.yml only): rewritten every quarter hour
+    # when it changes and at least once an hour; the app stops trusting it after 2 hours and reads the site's files,
+    # so 3 hours means its builder (a step that only warns) has stopped.
+    ('data/app.json', 'built', 3),
 ]
 # files whose own "error" field means broken regardless of age (set when the fetch itself failed
 # but something — e.g. an older successful payload — was still written or kept)

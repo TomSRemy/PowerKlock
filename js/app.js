@@ -19,6 +19,15 @@
   const C = {};
   const get = p => C[p] || (C[p] = fetch(BASE() + p + (p.includes('?') ? '' : '?t=' + Math.floor(Date.now() / 3e5))).then(r => r.ok ? r.json() : null).catch(() => null));
   const fresh = () => Object.keys(C).forEach(k => delete C[k]);
+  // the app's light data file (data/app.json, scripts/build_app_json.py): what Today and Grid draw, cut from the site's
+  // data files and kept under their names with the same shape (about 60 KB instead of about 2 MB of history files).
+  // Read first; a file it does not hold, and every file when app.json is missing or older than two hours (its job
+  // stopped), is read from the site's own files as before. France's generation of the day is never in it: Grid reads
+  // it live (get()). tests/test_app_json.py checks that both ways draw the same screens.
+  const APP_MAX_AGE = 2 * 3600e3;
+  const bundle = () => C['app.json'] || (C['app.json'] = fetch(BASE() + 'app.json?t=' + Math.floor(Date.now() / 3e5)).then(r => r.ok ? r.json() : null)
+    .then(j => j && j.files && Date.now() - Date.parse(j.built) < APP_MAX_AGE ? j.files : null).catch(() => null));
+  const lite = async p => { const b = await bundle(); return b && b[p] != null ? b[p] : get(p); };
   const signed = () => !!(window.PKAccount && PKAccount.user);
   const approved = () => signed() && !H.classList.contains('pk-public');
 
@@ -102,10 +111,10 @@
     return `<svg class="pa-spk" viewBox="0 0 100 ${h}" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="var(--text3)" stroke-width="1.4" vector-effect="non-scaling-stroke"/><circle cx="${X(n - 1)}" cy="${Y(v[n - 1])}" r="2.6" fill="${COL[dir]}" vector-effect="non-scaling-stroke"/></svg>`;
   }
   const spread2 = hs => { const v = hs.filter(x => x != null).sort((a, b) => a - b); return v.length >= 4 ? (v[v.length - 1] + v[v.length - 2] - v[0] - v[1]) / 2 : null; };
-  const goCsv = () => C['go_prices.csv'] || (C['go_prices.csv'] = fetch(BASE() + 'go_prices.csv?t=' + Math.floor(Date.now() / 3e5)).then(r => r.ok ? r.text() : '').catch(() => ''));
+  const goCsv = async () => { const b = await bundle(); return b && typeof b['go_prices.csv'] === 'string' ? b['go_prices.csv'] : C['go_prices.csv'] || (C['go_prices.csv'] = fetch(BASE() + 'go_prices.csv?t=' + Math.floor(Date.now() / 3e5)).then(r => r.ok ? r.text() : '').catch(() => '')); };
   async function today() {
-    const [E, tmr, tdy, ydy, neg, pp, fm, cm, fc, cap, bd, ev, ac, gc] = await Promise.all([get('newsletter.json'), get('history/daily/' + paris(1) + '.json'), get('history/daily/' + paris() + '.json'), get('history/daily/' + paris(-1) + '.json'),
-      get('neg_forecast.json'), get('rte_pp.json'), get('fr_market.json'), get('commodities.json'), get('history/fr_market_contracts_FR.json'), get('history/fr_capture.json'), get('history/bess_da.json'), get('events.json'), get('auction_calendar.json'), goCsv()]);
+    const [E, tmr, tdy, ydy, neg, pp, fm, cm, fc, cap, bd, ev, ac, gc] = await Promise.all([lite('newsletter.json'), lite('history/daily/' + paris(1) + '.json'), lite('history/daily/' + paris() + '.json'), lite('history/daily/' + paris(-1) + '.json'),
+      lite('neg_forecast.json'), lite('rte_pp.json'), lite('fr_market.json'), lite('commodities.json'), lite('history/fr_market_contracts_FR.json'), lite('history/fr_capture.json'), lite('history/bess_da.json'), lite('events.json'), lite('auction_calendar.json'), goCsv()]);
     const out = [`<h2 class="pa-h">${T('Aujourd’hui', 'Today')}</h2><div class="pa-date">${dayName(paris(), true)}</div>`];
     // the reader's favourite zones (decision D11, js/scope.js PKFav): the first one leads, the others follow in a short list; none: France
     const FV = window.PKFav ? PKFav.list() : [], Z0 = FV[0] || 'FR', zN = c => c === 'FR' ? 'France' : PKFav.name(c);
@@ -241,9 +250,9 @@
   async function grid() {
     if (!approved()) return `<h2 class="pa-h">${T('Réseau', 'Grid')}</h2>` + signIn(T('Ce qui tient les prix : marge du jour et de demain, signal PP, nucléaire et arrêts fortuits, échanges aux frontières, prix d’écart, éolien et solaire face à leur prévision.', 'What holds the prices: today’s and tomorrow’s margin, PP signal, nuclear and forced outages, cross-border position, imbalance prices, wind and solar against their forecast.'));
     const D0 = paris(), D1 = paris(1), Dm = paris(-1), mo = D0.slice(0, 7), pm = (() => { const d = new Date(mo + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0, 7); })();
-    const [g, ld, fc, xb, pr, cm, ou, im, imP, wx, td, pp, ppr, fl, flP] = await Promise.all([get('genmix.json'), get('load.json'), get('forecast.json'), get('crossborder.json'), get('prices.json'), get('commodities.json'), get('history/fr_outages.json'),
-      get('history/fr_imbalance_price/' + mo + '.json'), get('history/fr_imbalance_price/' + pm + '.json'), get('weather_outlook.json'), get('history/daily/' + D0 + '.json'), get('rte_pp.json'), get('rte_pp_raw.json'),
-      get('history/flows/' + mo + '.json'), Dm.slice(0, 7) !== mo ? get('history/flows/' + pm + '.json') : null]);
+    const [g, ld, fc, xb, pr, cm, ou, im, imP, wx, td, pp, ppr, fl, flP] = await Promise.all([lite('genmix.json'), lite('load.json'), lite('forecast.json'), lite('crossborder.json'), lite('prices.json'), lite('commodities.json'), lite('history/fr_outages.json'),
+      lite('history/fr_imbalance_price/' + mo + '.json'), lite('history/fr_imbalance_price/' + pm + '.json'), lite('weather_outlook.json'), get('history/daily/' + D0 + '.json'), lite('rte_pp.json'), lite('rte_pp_raw.json'),
+      lite('history/flows/' + mo + '.json'), Dm.slice(0, 7) !== mo ? lite('history/flows/' + pm + '.json') : null]);
     const m = (g && g.countries && g.countries.FR) || {}, tot = m.total || FUEL.reduce((a, [k]) => a + (m[k] || 0), 0), c = co2(m);
     const upd = g && g.updated ? new Date(g.updated).toLocaleTimeString(en() ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '';
     const out = [`<h2 class="pa-h">${T('Réseau', 'Grid')} <span class="pa-hf">🇫🇷</span></h2><div class="pa-date">${T('ce qui tient les prix', 'what holds the prices')}${upd ? ' · ' + upd : ''}</div>`];
@@ -345,7 +354,7 @@
     //    responsible party) and PRE+ (received by a long one), against that day's spot
     const ID = Object.assign({}, (imP && imP.days) || {}, (im && im.days) || {}), idays = Object.keys(ID).sort();
     if (idays.length) {
-      const dd = idays[idays.length - 1], dp = idays[idays.length - 2], [da, daP] = await Promise.all([get('history/daily/' + dd + '.json'), dp ? get('history/daily/' + dp + '.json') : null]);
+      const dd = idays[idays.length - 1], dp = idays[idays.length - 2], [da, daP] = await Promise.all([lite('history/daily/' + dd + '.json'), dp ? lite('history/daily/' + dp + '.json') : null]);
       const sp = da && da.zones && da.zones.FR && da.zones.FR.hourly, I = ID[dd], Ip = dp ? ID[dp] : null, spA = da && da.zones && da.zones.FR ? da.zones.FR.avg : null;
       const kt = (l, k, col) => { const a = avgOf(I[k]), b = Ip ? avgOf(Ip[k]) : null, p = a != null && b ? (a / b - 1) * 100 : null, d = dirOf(p);
         return `<div><small><i style="background:${col}"></i>${l}</small><b>${nf(a, 0)}<s> €</s></b>${p != null ? `<em><i class="${cls(d)}">${arr(d)} ${sgn(p, 0)} %</i> <span>vs ${T('J-1', 'D-1')}</span></em>` : ''}</div>`; };
@@ -398,6 +407,12 @@
 
   // ── News ──
   let nv = 'une', pendingPost = null;
+  // the country filter of the site's News feed (js/news.js › _newsCty, owner 11 Dec. 2026: « France » in the app too):
+  // the same choice (pk-news-cty, France by default in French), the same rule (strict: the articles ABOUT the country,
+  // plus EU-level topics unless turned off on the site; loose: French sources and articles that name France), the
+  // same data (data/news.json › countries_strict). Shared with the site: turned off here, it is off there too.
+  const NC = { get: () => typeof _newsCty === 'function' ? _newsCty() : '', set: c => { if (typeof _newsSetCty === 'function') _newsSetCty(c); },
+    match: i => { const c = NC.get(); return !c || typeof _newsCtyMatch !== 'function' || _newsCtyMatch(i, c, _newsStrict(), _newsEU()); } };
   async function news() {
     if (!approved()) return `<h2 class="pa-h">${T('Veille', 'News')}</h2>` + signIn(T('L’actualité des marchés de l’électricité choisie pour vous, les textes officiels et les réponses de PowerKlock à vos questions.', 'Power market news chosen for you, official texts and PowerKlock’s answers to your questions.'));
     const [E, dg, N, md] = await Promise.all([get('newsletter.json'), get('news_digest.json'), get('news.json'), get('market_digest.json')]);
@@ -431,8 +446,13 @@
       // official texts: the public consultations still open first, by closing date (data/newsletter.json › cons)
       const CS = off ? ((E && E.cons) || []).filter(c => c.deadline && c.deadline >= paris()).sort((p, q) => p.deadline.localeCompare(q.deadline)) : [];
       if (CS.length) out.push(sec(T('Consultations ouvertes', 'Open consultations'), `<div class="pa-feed">${CS.map(c => `<div>${a(c.link, c.title)}<small>${esc(c.source)} · <b class="pa-dl">${T('jusqu’au', 'until')} ${esc(dayName(c.deadline))}</b></small></div>`).join('')}</div>`));
-      const L = items.filter(i => off ? (i.tags || []).includes('official') : !(i.tags || []).includes('official') && !(i.tags || []).includes('research')).sort((p, q) => String(q.date).localeCompare(String(p.date))).slice(0, 40);
-      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${typeof _newsTrust === 'function' ? _newsTrust(i) : ''}${esc(i.source)} · ${esc(when(i.date))}</small>${typeof _newsPills === 'function' ? `<span class="pa-pills">${_newsPills(i)}</span>` : ''}</div>`).join('')}</div>` : `<p class="pa-note">${T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
+      const L0 = items.filter(i => off ? (i.tags || []).includes('official') : !(i.tags || []).includes('official') && !(i.tags || []).includes('research'));
+      const cty = NC.get(), L = L0.filter(NC.match).sort((p, q) => String(q.date).localeCompare(String(p.date))).slice(0, 40);
+      const cn = cty ? ((typeof _NEWS_CN === 'function' && _NEWS_CN()[cty]) || cty) : 'France', strict = typeof _newsStrict === 'function' && _newsStrict(), eu = strict && typeof _newsEU === 'function' && _newsEU() && cty !== 'EU';
+      out.push(`<div class="pa-cty"><button type="button" class="pa-cty-b${cty ? ' on' : ''}" data-cty="${cty ? '' : 'FR'}" aria-pressed="${!!cty}">${cty === 'FR' || !cty ? '🇫🇷 ' : ''}${esc(cn)}</button><span>${cty
+        ? `${L0.filter(NC.match).length} ${T('sur', 'of')} ${L0.length} · ${strict ? T(`ceux qui parlent du pays${eu ? ' et les sujets européens' : ''}`, `those about the country${eu ? ' and EU-level topics' : ''}`) : cty === 'FR' ? T('sources françaises et articles qui citent la France', 'French sources and articles that name France') : T('articles qui citent le pays', 'articles that name the country')}`
+        : T('tous les pays · touchez pour ne garder que la France', 'every country · tap to keep France only')}</span></div>`);
+      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${typeof _newsTrust === 'function' ? _newsTrust(i) : ''}${esc(i.source)} · ${esc(when(i.date))}</small>${typeof _newsPills === 'function' ? `<span class="pa-pills">${_newsPills(i)}</span>` : ''}</div>`).join('')}</div>` : `<p class="pa-note">${cty && L0.length ? T(`Aucun article sur ce pays (${esc(cn)}) pour l’instant.`, `No article about this country (${esc(cn)}) yet.`) : T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
     }
     out.push(full('#intel/news', T('Toute la Veille', 'All the News')));
     return out.join('');
@@ -553,6 +573,7 @@
     m.querySelectorAll('[data-tip]').forEach(b => b.addEventListener('click', () => { const o = b.closest('.pa-tl').querySelector('[data-tipout]'); if (o) o.textContent = b.dataset.tip; }));
     m.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => { const c = b.closest('.pa-fold'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? T('Réduire', 'Show less') : T('Lire la suite', 'Read more'); }));
     m.querySelectorAll('[data-nv]').forEach(b => b.addEventListener('click', () => { nv = b.dataset.nv; draw(); }));
+    m.querySelectorAll('[data-cty]').forEach(b => b.addEventListener('click', () => { NC.set(b.dataset.cty); draw(); }));
     const ask = m.querySelector('#pa-ask'); if (ask) ask.addEventListener('click', () => { const d = document.getElementById('ask-drawer'); if (d && d.parentNode !== document.body) document.body.appendChild(d);   // out of the hidden News page
       if (typeof _askWire === 'function') _askWire(); if (typeof window.askOpen === 'function') window.askOpen(); });
     const pa = m.querySelector('#pa-post-add'); if (pa) pa.addEventListener('click', async () => {

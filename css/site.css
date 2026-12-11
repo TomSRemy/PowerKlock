@@ -1738,6 +1738,9 @@
   /* Cards side by side share a height: the chart grows to fill its card
      instead of leaving empty space below; tables keep their own height. */
   .fuel-grid-2 > .chart-container { display: flex; flex-direction: column; }
+  /* two charts side by side whose headers differ by more than js/align-rows.js lines up (220 px): the chart sits at the
+     foot of its card instead of leaving a gap under it (Today › Power system, 11 Dec. 2026: 205 px under « par mois ») */
+  .fuel-grid-2 > .chart-container > :has(> canvas) { margin-top: auto; }
   .fuel-grid-2 > .chart-container > div[style*="position:relative"], .fuel-grid-2 > .chart-container > div[style*="position: relative"] { flex: 1 1 auto; }
   .fuel-grid-2 > .chart-container > div[style*="min-height"][style*="flex-direction:column"] { flex: 1 1 auto; }
   .fuel-grid-2 > .table-wrap { align-self: start; }
@@ -5143,6 +5146,11 @@ html.pk-app #pk-app { font-family: 'Inter', sans-serif; }
 .pa-hv span { color: var(--text2); font-size: 13px; }
 .pa-hv i { font: normal 600 14px 'JetBrains Mono', Menlo, monospace; }
 .pa-main .fl { color: var(--text3); }
+/* the country filter of the app's News (js/app.js › NC), the site feed's own choice */
+.pa-cty { display: flex; align-items: center; gap: 10px; margin: -4px 0 10px; min-width: 0; }
+.pa-cty > span { color: var(--text2); font-size: 12.5px; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.pa-cty-b { flex: 0 0 auto; border: 1px solid var(--border2); background: var(--bg2); color: var(--text2); border-radius: 99px; padding: 6px 12px; font: 600 13px 'Inter', sans-serif; cursor: pointer; }
+.pa-cty-b.on { background: rgba(20,211,169,.12); color: var(--accent); border-color: var(--accent); }
 .pa-chip { margin-left: auto; font: 600 12px 'JetBrains Mono', Menlo, monospace !important; background: var(--bg3); border-radius: 99px; padding: 3px 9px; color: var(--text2) !important; }
 .pa-chip + .pa-chip { margin-left: 0; }
 .pa-chip.up { color: #ED6965 !important; } .pa-chip.dn { color: #14D3A9 !important; }

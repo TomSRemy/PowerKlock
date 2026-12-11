@@ -176,6 +176,8 @@
   var PRICE_UNIT = /(€|£|\$|EUR|GBP)\s*\/\s*MWh/i;
   var TIME_OF_DAY = /^\s*\d{1,2}(:\d{2}|\s*h(\d{2})?)\s*$/i;
   var DATETIME = /\d{4}-\d{2}-\d{2}[T ]\d{1,2}:\d{2}/;
+  // a label that ends on a time of day after a day name or date, e.g. « J · ven. 11 déc. · 00:00 » (Day-ahead, js/beta-da48.js)
+  var ENDS_TIME = /(^|[\s·,|–-])\d{1,2}(:\d{2}|\s*h\d{2})\s*$/i;
   function axisTitle(o, id) {
     var sc = o.scales && o.scales[id];
     var t = sc && sc.title && sc.title.display !== false && sc.title.text;
@@ -191,7 +193,7 @@
     else xs = (cfg.data && cfg.data.labels) || [];
     var str = xs.filter(function (v) { return typeof v === 'string' && v; });
     if (str.length >= 6) {
-      var n = 0; for (var i = 0; i < str.length; i++) if (TIME_OF_DAY.test(str[i]) || DATETIME.test(str[i])) n++;
+      var n = 0; for (var i = 0; i < str.length; i++) if (TIME_OF_DAY.test(str[i]) || DATETIME.test(str[i]) || ENDS_TIME.test(str[i])) n++;
       return n >= str.length * 0.8;
     }
     var num = xs.map(function (v) { return v instanceof Date ? v.getTime() : typeof v === 'number' ? v : NaN; }).filter(function (v) { return !isNaN(v); });
@@ -320,7 +322,7 @@
   var FILE_MAX = {   // hours; data/<file> → the watchdog's limit (scripts/check_data_freshness.py › WATCHED)
     'weather_outlook.json': 30, 'weather/forecast_FR.json': 6, 'news.json': 8, 'prices.json': 14, 'genmix.json': 14,
     'renewables.json': 14, 'load.json': 14, 'crossborder.json': 14, 'm0.json': 72, 'rte_pp.json': 30,
-    'drivers/frames.json': 72, 'history/reserves_fr.json': 30,
+    'drivers/frames.json': 72, 'history/reserves_fr.json': 30, 'app.json': 3,
   };
   var FILES = {};   // data/<file> → { updated, error } as the page read it (every response.json() of a data file)
   try {
