@@ -155,6 +155,8 @@ def main():
         check('favourites: none set, the site as before (zone Europe, one France spot tile, no star, the prompt shown, alerts on France)',
               n0['list'] == [] and n0['top'] == 'all' and n0['home'] == ['Spot France'] and n0['ask'] and n0['js'] and n0['js']['on'] == ['FR'] and n0['js']['cal'] == 'FR', n0)
         check('favourites: the prompt dismissed stays away', not favs("localStorage.setItem('pk-fav-prompt', 'off');")['ask'])
+        check('favourites: the prompt is shown on one visit only, never again (owner, 11 Dec. 2026)', not favs("localStorage.setItem('pk-fav-prompt-n', '1');")['ask'])
+        check('favourites: within that first visit the prompt stays (Home rebuilt)', favs("sessionStorage.setItem('pk-fav-seen', '1'); localStorage.setItem('pk-fav-prompt-n', '1');")['ask'])
         f3 = favs(F3, js=alertZones)
         check('favourites: Home shows their spot first, in the reader\'s order, marked ★', f3['home'][:3] == ['★Spot Allemagne', '★Spot France', '★Spot Belgique'] and not f3['ask'], f3)
         check('favourites: the zone at the top opens on the first one (nothing chosen there)', f3['top'] == 'DE', f3['top'])

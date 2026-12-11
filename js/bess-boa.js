@@ -13,7 +13,8 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const BOA_START = 2028, BASE = 10;
-  const S = { struct: 'floor', scen: 'mid', tab: 'pnl', dur: '2h' };
+  // own: the floor or toll the reader moved by hand; otherwise both follow the day's bankable break-even (owner, 11 Dec. 2026)
+  const S = { struct: 'floor', scen: 'mid', tab: 'pnl', dur: '2h', own: {} };
   // indicative CAPEX by duration (k€ per MW of power): the 2 h value is the reference (Capstone DC, Nov. 2025); 1 h and 4 h
   // follow the usual split between power (~270 k€/MW) and energy (~240 k€/MWh) — replace them with real quotes
   const CAPEX = { '1h': 510, '2h': 750, '4h': 1230 };
@@ -72,7 +73,7 @@
       '<div id="r-step">' + row('boa-step', T('Floor step-down (%/yr)', 'Baisse annuelle du floor (%/an)'), 0, 5, 0.5, 0, '%', 1) + '</div>' +
       '<div id="r-share">' + row('boa-share', T('Developer share of the upside (%)', 'Part de l’upside pour le développeur (%)'), 50, 95, 5, 70, '%') + '</div>' +
       '<div id="r-toll" hidden>' + row('boa-toll', T('Toll price (k€/MW/yr)', 'Prix du toll (k€/MW/an)'), 40, 250, 1, 87, 'k') + '</div>' +
-      '<div id="r-pfrac" hidden>' + row('boa-pfrac', T('Tolled fraction (%)', 'Part sous toll (%)'), 20, 80, 5, 60, '%') + '</div></div>' +
+      '<div id="r-pfrac" hidden>' + row('boa-pfrac', T('Tolled fraction (%)', 'Part sous toll (%)'), 20, 80, 5, 60, '%') + '</div><p class="boa-note" id="boa-be-note"></p></div>' +
       '<div class="boa-div"></div><div class="boa-sec">' + T('Financing · optimistic defaults', 'Financement · valeurs par défaut optimistes') + '</div>' +
       row('boa-capex', 'CAPEX (k€/MW)', 400, 1600, 10, 750, 'k') + row('boa-opex', T('OPEX (k€/MW/yr)', 'OPEX (k€/MW/an)'), 8, 25, 1, 12, 'k') + row('boa-ltv', T('Gearing, LTV (%)', 'Gearing, LTV (%)'), 40, 85, 5, 70, '%') +
       row('boa-marg', T('Bank margin over the 10-year rate (%)', 'Marge bancaire sur le taux 10 ans (%)'), 0.5, 4, 0.05, 1.75, '%', 2) + '<p class="boa-note" id="boa-rate-note"></p>' + row('boa-tenor', T('Debt tenor (years)', 'Maturité de la dette (années)'), 5, 15, 1, 10, 'yrs') + row('boa-deg', T('Degradation (%/yr)', 'Dégradation (%/an)'), 1, 4, 0.5, 2, '%', 1) +
@@ -100,7 +101,7 @@
       SLABELS.map((l, i) => '<span><i class="sq" style="background:' + SCOLORS[i] + '"></i>' + l + '</span>').join('') + '</div></div>';
     const tabs = '<div class="boa-card"><div class="boa-tabs" id="boa-tabs">' + pill('t', 'pnl', T('P&L table', 'Tableau de P&L'), 1) + pill('t', 'compare', T('Structure comparison', 'Comparaison des structures')) + '</div>' +
       '<div id="boa-tab-pnl"><p class="boa-note">' + T('DSCR green ≥ 1.20, amber 1.10 to 1.20, red under 1.10.', 'DSCR vert ≥ 1,20, ambre 1,10 à 1,20, rouge sous 1,10.') + ' <button type="button" class="pk-btn-ghost" id="boa-csv">' + T('Download the P&L (CSV)', 'Télécharger le P&L (CSV)') + '</button></p><div class="table-wrap" style="overflow-x:auto"><table class="data-table boa-table" id="boa-pnl"></table></div></div>' +
-      '<div id="boa-tab-compare" hidden><p class="boa-note">' + T('Each structure with its own default terms, mid scenario, current financing. Full tolling is tested on a 7-year debt. Bankable = minimum DSCR ≥ 1.20× every year in the mid scenario.', 'Chaque structure avec ses paramètres par défaut, scénario central, financement actuel. Le tolling complet est testé sur une dette de 7 ans. Finançable = DSCR minimum ≥ 1,20× chaque année dans le scénario central.') + '</p><div class="table-wrap" style="overflow-x:auto"><table class="data-table boa-table" id="boa-cmp"></table></div></div></div>';
+      '<div id="boa-tab-compare" hidden><p class="boa-note">' + T('Each structure at the day’s bankable break-even (its default terms), mid scenario, current financing. Full tolling is tested on a 7-year debt. Bankable = minimum DSCR ≥ 1.20× every year in the mid scenario.', 'Chaque structure au seuil finançable du jour (ses paramètres par défaut), scénario central, financement actuel. Le tolling complet est testé sur une dette de 7 ans. Finançable = DSCR minimum ≥ 1,20× chaque année dans le scénario central.') + '</p><div class="table-wrap" style="overflow-x:auto"><table class="data-table boa-table" id="boa-cmp"></table></div></div></div>';
     const guide = '<div class="boa-guide"><b>' + T('How to use it', 'Comment s’en servir') + '</b><ol>' +
       '<li id="boa-g1"></li>' +
       '<li>' + T('Switch to the low scenario: the year the DSCR dips under 1.20× is where a reopener clause would bite.', 'Passer en scénario bas : l’année où le DSCR passe sous 1,20× est celle où une clause de révision jouerait.') + '</li>' +
@@ -198,15 +199,37 @@
 
   function update() {
     if (!$('boa-in-root') || !$('boa-pnl')) return;
+    rateNote();
+    let p = P();
+    const n = p.tenor, ds = annuity(p), s = S.struct;
+    const stacks = {};
+    ['low', 'mid', 'high'].forEach(k => { stacks[k] = buildStack(...cfgOf(k), n); });
+    // break-evens on the mid scenario: the DSCR rises with the floor or the toll, so a bisection finds the threshold
+    // (the debt service is recomputed for the terms tested, e.g. the 7-year debt of the comparison)
+    const minDscr = (q, st) => Math.min(...rows(stacks.mid, q, annuity(q), st).map(r => r.dscr));
+    const bisect = f => { let lo = 0, hi = 400; if (f(hi) < 1.2) return null; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (f(m) >= 1.2) hi = m; else lo = m; } return hi; };
+    const beOf = (st, key, o) => bisect(v => minDscr(Object.assign({}, p, o || {}, { [key]: v }), st));
+    const fMin = beOf('floor', 'floor'), tMin = beOf('toll', 'toll'), pMin = beOf('partial', 'toll');
+    const capW = stacks.mid.slice(0, n).map((r, i) => Math.pow(1 - p.deg, i)), tMax = stacks.mid.slice(0, n).reduce((a, r, i) => a + r.total * capW[i], 0) / capW.reduce((a, b) => a + b, 0);
+    S.be = { fMin, tMin, tMax, pMin };
+    // the default floor and toll are the day's bankable break-even, rounded up to the slider's step, so the page opens
+    // on a bankable deal; a value the reader set by hand wins
+    const follow = (id, v) => { const el = $(id); if (!el || v == null) return; el.value = Math.min(+el.max, Math.max(+el.min, Math.ceil(v - 1e-9))); };
+    if (!S.own.floor) follow('boa-floor', fMin);
+    if (!S.own.toll) follow('boa-toll', s === 'partial' ? pMin : tMin);
+    p = P();
+    // what the default is, so a client does not read it as a spot price (owner, 11 Dec. 2026)
+    const bn = $('boa-be-note'), bv = s === 'floor' ? fMin : s === 'toll' ? tMin : s === 'partial' ? pMin : null;
+    // the lead stays in sight (js/ux-fixes.js folds the rest under « Méthode et sources »)
+    const isF = s === 'floor';
+    if (bn) bn.textContent = bv == null ? '' : T(`Bankable ${isF ? 'floor' : 'toll'} of the day: ${f1(bv)} k, not a spot price. `, `${isF ? 'Floor' : 'Toll'} finançable du jour : ${f1(bv)} k, pas un prix spot. `) +
+      T(`The lowest ${isF ? 'floor' : 'toll'} that keeps the DSCR ≥ 1.20× every year over the whole debt tenor, on long-term assumptions (CAPEX, gearing, ECB 10-year rate + margin, revenue path to 2037); recomputed daily, mainly through the rate and the Cal forward.`,
+        `Le ${isF ? 'floor' : 'toll'} le plus bas qui garde un DSCR ≥ 1,20× chaque année sur toute la durée de la dette, avec des hypothèses de long terme (CAPEX, gearing, taux BCE 10 ans + marge, revenus jusqu’en 2037) ; recalculé chaque jour, surtout via le taux et le forward Cal.`);
     document.querySelectorAll('#boa-in-root .bess-val, #boa-batt-root .bess-val').forEach(sp => {
       const v = g(sp.id.slice(0, -2)), d = +sp.dataset.dec; const u = sp.dataset.u;
       const n = fr() ? v.toFixed(d).replace('.', ',') : v.toFixed(d);
       sp.textContent = n + (u === '%' ? (fr() ? ' %' : '%') : u === 'k' ? ' k' : u === 'yrs' ? T(' yrs', ' ans') : ' ' + u);
     });
-    rateNote();
-    const p = P(), n = p.tenor, ds = annuity(p), s = S.struct;
-    const stacks = {};
-    ['low', 'mid', 'high'].forEach(k => { stacks[k] = buildStack(...cfgOf(k), n); });
     const all = {}; ['low', 'mid', 'high'].forEach(k => { all[k] = rows(stacks[k], p, ds, s); });
     const act = S.scen === 'all' ? 'mid' : S.scen, R = all[act];
     const minD = Math.min(...R.map(r => r.dscr)), avgD = R.reduce((a, r) => a + r.dscr, 0) / n;
@@ -217,12 +240,6 @@
     setTile('boa-t-br', br >= 0 ? String(BOA_START + br) : T('None', 'Aucune'), br >= 0 ? 'warn' : 'ok');
     setTile('boa-t-m', f1(avgM) + ' k', avgM >= 0 ? 'ok' : 'bad');
     best(s, p, ds, stacks.mid);
-    // break-evens on the mid scenario: the DSCR rises with the floor or the toll, so a bisection finds the threshold
-    const minDscr = (q, st) => Math.min(...rows(stacks.mid, q, ds, st).map(r => r.dscr));
-    const bisect = f => { let lo = 0, hi = 400; if (f(hi) < 1.2) return null; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (f(m) >= 1.2) hi = m; else lo = m; } return hi; };
-    const fMin = bisect(F => minDscr(Object.assign({}, p, { floor: F }), 'floor')), tMin = bisect(t => minDscr(Object.assign({}, p, { toll: t }), 'toll'));
-    const capW = stacks.mid.slice(0, n).map((r, i) => Math.pow(1 - p.deg, i)), tMax = stacks.mid.slice(0, n).reduce((a, r, i) => a + r.total * capW[i], 0) / capW.reduce((a, b) => a + b, 0);
-    S.be = { fMin, tMin, tMax };
     // the guide's two figures, from today's break-evens (mid scenario, this financing)
     const g1 = $('boa-g1'), g3 = $('boa-g3');
     if (g1) g1.textContent = fMin == null ? T('Floor + upside: no floor reaches a DSCR of 1.20× every year with this financing; lower the gearing or lengthen the debt.', 'Floor + upside : aucun floor n’atteint un DSCR de 1,20× chaque année avec ce financement ; baisser le gearing ou allonger la dette.')
@@ -258,8 +275,11 @@
       R.map((r, i) => '<tr><td>' + (BOA_START + i) + '</td><td class="c-mkt">' + f1(r.mkt) + '</td><td class="c-mut">' + f1(Math.pow(1 - p.deg, i) * 100) + ' %</td><td class="c-fl">' + (r.fl == null ? '–' : f1(r.fl)) + '</td><td><b>' + f1(r.dev) + '</b></td><td class="c-mut">' + p.opex + '</td><td>' + f1(r.ebitda) +
         '</td><td class="c-mut">' + f1(ds) + '</td><td>' + chip(r.dscr) + '</td><td style="font-weight:600;color:' + (r.stk >= 0 ? OK : BAD) + '">' + f1(r.stk) + '</td></tr>').join('') + '</tbody>';
 
-    const defs = [['floor', 'Floor + upside ★', { floor: 70, step: 0, sh: 0.7 }, T('Floor 70 k, no step-down, 70/30', 'Floor 70 k, sans baisse, 70/30')], ['toll', T('Full tolling (7-year debt)', 'Tolling complet (dette de 7 ans)'), { toll: 87, tenor: Math.min(n, 7) }, 'Toll 87 k'],
-      ['partial', T('Partial tolling (60%)', 'Tolling partiel (60 %)'), { toll: 90, pf: 0.6 }, T('Toll 90 k on 60%', 'Toll 90 k sur 60 %')], ['merchant', 'Merchant', {}, T('No guarantee', 'Aucune garantie')]];
+    // each structure on the day's bankable break-even (the old fixed terms when none exists with this financing)
+    const up = (v, d) => v == null ? d : Math.min(250, Math.ceil(v - 1e-9));
+    const cF = up(fMin, 70), cT = up(beOf('toll', 'toll', { tenor: Math.min(n, 7) }), 87), cP = up(beOf('partial', 'toll', { pf: 0.6 }), 90);
+    const defs = [['floor', 'Floor + upside ★', { floor: cF, step: 0, sh: 0.7 }, T(`Floor ${cF} k, no step-down, 70/30`, `Floor ${cF} k, sans baisse, 70/30`)], ['toll', T('Full tolling (7-year debt)', 'Tolling complet (dette de 7 ans)'), { toll: cT, tenor: Math.min(n, 7) }, `Toll ${cT} k`],
+      ['partial', T('Partial tolling (60%)', 'Tolling partiel (60 %)'), { toll: cP, pf: 0.6 }, T(`Toll ${cP} k on 60%`, `Toll ${cP} k sur 60 %`)], ['merchant', 'Merchant', {}, T('No guarantee', 'Aucune garantie')]];
     $('boa-cmp').innerHTML = '<thead><tr><th>Structure</th><th>' + T('Terms', 'Paramètres') + '</th><th>' + T('Debt service', 'Service de la dette') + '</th><th>' + T('Minimum DSCR (mid)', 'DSCR minimum (central)') + '</th><th>' + T('Minimum DSCR (low)', 'DSCR minimum (bas)') + '</th><th>' + T('Offtaker margin (mid)', 'Marge de l’acheteur (central)') + '</th><th>' + T('Bankable', 'Finançable') + '</th></tr></thead><tbody>' +
       defs.map(([k, l, o, t]) => {
         const q = Object.assign({}, p, o), d2 = annuity(q), rm = rows(stacks.mid, q, d2, k), rl = rows(stacks.low, q, d2, k);
@@ -291,6 +311,7 @@
   function setup() {
     const root = $('page-boa'); if (!root || root.dataset.boa) return; root.dataset.boa = '1';
     html();
+    root.addEventListener('input', e => { if (e.target.id === 'boa-floor') S.own.floor = 1; if (e.target.id === 'boa-toll') S.own.toll = 1; }, true);
     root.addEventListener('input', e => { if (e.target.closest('#boa-in-root, #boa-batt-root')) update(); });
     const bind = (gid, attr, key) => $(gid).addEventListener('click', e => {
       const b = e.target.closest('button[data-' + attr + ']'); if (!b) return;
@@ -313,7 +334,7 @@
     const apply = (struct, id, v) => {
       if (v == null) return;
       const b = $('boa-struct').querySelector('[data-s="' + struct + '"]'); if (b && S.struct !== struct) b.click();
-      const el = $(id); el.value = Math.min(+el.max, Math.max(+el.min, Math.ceil(v))); update();
+      const el = $(id); el.value = Math.min(+el.max, Math.max(+el.min, Math.ceil(v))); S.own[id === 'boa-floor' ? 'floor' : 'toll'] = 1; update();
     };
     [['boa-t-fmin', 'floor', 'boa-floor', 'fMin'], ['boa-t-tmin', 'toll', 'boa-toll', 'tMin'], ['boa-t-tmax', 'toll', 'boa-toll', 'tMax']].forEach(([tid, st, inp, k]) => {
       const t = $(tid); if (!t) return;
@@ -397,7 +418,8 @@
     $('boa-sp').hidden = s === 'merchant';
     $('r-floor').hidden = $('r-step').hidden = s !== 'floor';   // partial tolling has no floor: toll on a share, market on the rest
     $('r-share').hidden = s !== 'floor'; $('r-toll').hidden = !(s === 'toll' || s === 'partial'); $('r-pfrac').hidden = s !== 'partial';
-    $('boa-floor').value = 70; $('boa-step').value = 0; $('boa-share').value = 70; $('boa-toll').value = s === 'partial' ? 90 : 87; $('boa-pfrac').value = 60;
+    // a new structure starts on its own defaults: floor and toll back on the day's break-even (set in update())
+    S.own = {}; $('boa-floor').value = 70; $('boa-step').value = 0; $('boa-share').value = 70; $('boa-toll').value = s === 'partial' ? 90 : 87; $('boa-pfrac').value = 60;
   }
   if (window.PK && PK.onPage) PK.onPage('boa', () => setTimeout(setup, 0));
 })();

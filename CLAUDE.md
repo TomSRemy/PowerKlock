@@ -63,6 +63,7 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   never two unrelated series joined by lines.
 - Explanations and sources under a chart stay short (one line: source and what is shown); anything longer (method,
   caveats, formulas) goes in a folded « Méthode et sources » block the reader can open.
+  Exception: Home's mini-charts are teasers linking to full pages; one page-level source line (owner, 11 Dec. 2026).
 - Mockups follow these same rules: build them inside the real beta page with the site's own classes and Chart.js,
   so nothing the owner has already asked for needs saying twice.
 - **Prices in steps**: a price delivered over a time step (day-ahead quarter-hour or hour, intraday, imbalance) is drawn
