@@ -47,10 +47,16 @@
   const link = (route, inner, cls = '', extra = '') => `<a class="${cls}" href="#${route}" data-route="${route}"${extra}>${inner}</a>`;
   const tile = (route, label, val, unit, sub, col) => link(route, `<div class="kl">${label}</div><span class="kv">${val}</span><span class="ku">${unit}</span><div class="s">${sub}</div>`, 'pkh-st', ` style="border-left-color:${col}"`);
   const pair = (route, label, a, va, b, vb, more) => link(route, `<div class="kl">${label}</div><div class="p"><span><i>${a}</i><b>${va}</b></span><span><i>${b}</i><b>${vb}</b></span></div><span class="lk">${more} ›</span>`, 'pkh-oc');
+  // MOCKUP (owner, decision D9, 10 Dec. 2026, not live): the sources of the mini-charts. A, the default: one line at the
+  // foot of the page names them all. B, behind ?srcmock=b: one short source line under each chart, the foot keeps its links.
+  const SRCB = /[?&]srcmock=b\b/.test(location.search);
+  const SRC = { elec: 'ENTSO-E', gas: T('données de marché', 'market data'), ren: 'RTE · ENTSO-E', flex: T('ENTSO-E, calcul PowerKlock', 'ENTSO-E, PowerKlock calculation'),
+    sys: 'RTE éCO2mix', ana: T('PowerKlock d’après EEX, ENTSO-E, RTE', 'PowerKlock from EEX, ENTSO-E, RTE') };
   const card = (k, route, name, desc, val, unit, lab, wid, params, cap, extraCls = '') =>
     `<a class="pkh-rub ${extraCls}" style="--c:${COL[k]}" href="#${route}" data-route="${route}"><div class="rh">${chip(k)}<div><div class="rn">${name}</div><div class="rd">${desc}</div></div><span class="ro">${T('Ouvrir', 'Open')} →</span></div>` +
     (val != null ? `<div class="rv"><span class="kv">${val}</span><span class="ku">${unit}</span></div>` : '') + `<div class="rl">${lab}</div>` +
-    `<div class="rc-w"><canvas id="pkh-c-${k}" data-wid="${wid}" data-p='${JSON.stringify(params || {})}'></canvas></div><div class="rc">${cap}</div></a>`;
+    `<div class="rc-w"><canvas id="pkh-c-${k}" data-wid="${wid}" data-p='${JSON.stringify(params || {})}'></canvas></div>` +
+    (SRCB ? `<div class="rc">${cap.replace(/ · (ENTSO-E|RTE)$/, '')}<br><span class="pkh-src">${T('Source', 'Source')} : <span translate="no">${SRC[k] || ''}</span></span></div></a>` : `<div class="rc">${cap}</div></a>`);
 
   // the page PowerKlock opens on, chosen here without an account (also in Settings › Display), kept in this browser
   const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
@@ -184,7 +190,7 @@
   ${cons.map(x => `<a class="pkh-dl" href="${esc(x.link)}" target="_blank" rel="noopener"><b>${dm(x.deadline)}</b><span>${esc(x.title.slice(0, 100))}${x.title.length > 100 ? '…' : ''}<i>${T('consultation', 'consultation')} · ${esc(T(x.source, String(x.source || '').replace(/\bMinistère\b/g, 'Ministry').replace(/Énergies et climat/g, 'Energy and climate')))}</i></span></a>`).join('')}
   ${link('dashboards', `<div class="kl" style="margin-top:14px">${T('Mes tableaux de bord', 'My dashboards')}</div><div class="rd" style="font-size:13.5px;margin-top:4px">${T('Composez votre écran avec n’importe quel graphique du site.', 'Build your own screen with any chart of the site.')} <span style="color:var(--accent);font-weight:600">${T('Ouvrir', 'Open')} ›</span></div>`, 'pkh-dash')}</div>
 </div>
-<div class="pkh-foot">${T('Sources : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
+<div class="pkh-foot">${SRCB ? T('Les sources des repères et des tuiles : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources of the benchmarks and tiles: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date') : T('Sources : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
     built = true; building = false;
     drawWidgets();
   }

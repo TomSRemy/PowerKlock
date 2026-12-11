@@ -315,6 +315,7 @@ a.pkh-rub:hover { border-color: var(--c); }
 .pkh-dl i { display: block; font-style: normal; color: var(--text3); font-size: 12px; margin-top: 2px; }
 .pkh-dash { display: block; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 2px; }
 .pkh-foot { padding: 0 0 36px; font-size: 12px; color: var(--text3); }
+.pkh-rub .rc .pkh-src { color: var(--text3); opacity: .85; }   /* mockup D9 B (?srcmock=b): one source line per mini-chart */
 .pkh-foot a { color: var(--accent) !important; }
 @media (max-width: 1180px) { .pkh-hg { grid-template-columns: 1fr; } .pkh-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pkh-bento > div { grid-column: span 6; } .pkh-bento > div:first-child { grid-column: span 12; } .pkh-atk { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .pkh { padding: 0 16px; } .pkh-hero { margin: 0 -16px; padding: 0 16px; } .pkh-hg { padding: 22px 0; }
