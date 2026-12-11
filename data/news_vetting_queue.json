@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T06:40:59+00:00",
+ "updated": "2026-12-11T07:41:00+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -12,6 +12,12 @@
    "site": "agefi.com",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "ANI News",
+   "site": "aninews.in",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "AOL.co.uk",
@@ -44,8 +50,14 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "China Daily Global Edition",
-   "site": "global.chinadaily.com.cn",
+   "outlet": "China Daily",
+   "site": "chinadaily.com.cn",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Consultor",
+   "site": "consultor.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -72,6 +84,12 @@
    "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "FranceTransactions.com",
+   "site": "francetransactions.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "FXStreet",
@@ -116,12 +134,6 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Les Affiches de Grenoble et du Dauphiné",
-   "site": "affiches.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
    "outlet": "logos-pres.md",
    "site": "logos-pres.md",
    "n": 1,
@@ -156,12 +168,6 @@
    "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "www.indiagazette.com",
-   "site": "indiagazette.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Афинские Новости",
