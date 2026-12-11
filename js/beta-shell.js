@@ -86,6 +86,8 @@
         // (note 49) a page of its own: the Index view of the battery page, no longer a tab of Batteries
         P('tools/bess-index', 'Indice BESS', 'BESS index', 'ana', 'L’indice PowerKlock de la valeur d’une batterie, mois par mois.', 'The PowerKlock index of a battery’s value, month by month.'),
         P('markets/bess', 'Batteries (BESS)', 'Batteries (BESS)', 'ana', 'Les revenus d’une batterie : Europe, valeur day-ahead, réserves, sources de revenus et mécanisme de capacité. Les spreads TB1–TB4 et l’indice BESS ont leur page.', 'A battery’s revenues: Europe, day-ahead value, reserves, revenue streams and capacity mechanism. The TB1–TB4 spreads and the BESS index have their own pages.'),
+        // (owner, 11 Dec. 2026) the mockup became a page once French aFRR prices were found (RTE's daily auction)
+        P('tools/bess-stack', 'Valeur d’une batterie, marché par marché', 'Battery value, market by market', 'tool', 'Ce qu’une batterie de 1 MW (1 h, 2 h ou 4 h) pouvait gagner au mieux, jour par jour, entre day-ahead, FCR et aFRR : l’optimal ex post face à une stratégie simple, et le mécanisme de capacité en ligne annuelle.', 'What a 1 MW battery (1 h, 2 h or 4 h) could earn at best, day by day, across day-ahead, FCR and aFRR: the ex-post optimum against a simple strategy, and the capacity mechanism as a yearly line.'),
       ] },
     { id: 'system', fr: 'Système', en: 'System', lfr: 'Système électrique', len: 'Power system', icon: svg('<path d="M12 2.5 8 21.5M12 2.5l4 19M5 9h14M6.5 15h11M9.6 9l5.6 6M14.4 9l-5.6 6"/>'),
       dfr: 'Production, consommation, échanges, carbone : les fondamentaux physiques.', den: 'Generation, demand, flows, carbon: the physical fundamentals.', items: [
@@ -127,6 +129,8 @@
           P('tools/boa', 'Pricer BOA', 'BOA pricer', 'tool', 'Le prix d’un contrat d’optimisation de batterie pour votre batterie, et les structures de contrat.', 'The price of a battery optimisation agreement for your battery, and the contract structures.'),
           P('tools/forecast', 'Prévision de production', 'Production forecast', 'tool', 'La prévision solaire ou éolienne d’un site, ce qu’elle vaut et sa fiabilité mesurée.', 'The solar or wind forecast of a site, what it is worth and its measured reliability.'),
           P('tools/carbon', 'Empreinte carbone', 'Carbon footprint', 'tool', 'L’empreinte carbone, le coût et la couverture solaire d’une courbe de consommation.', 'The carbon footprint, cost and solar coverage of a consumption curve.'),
+          // (owner, 11 Dec. 2026) the mockup « Ma courbe de charge » becomes a page: js/beta-load-cost.js, loaded by js/beta-mockups.js
+          P('tools/load-cost', 'Ma courbe de charge', 'My load curve', 'tool', 'Le coût de votre consommation au spot, à prix fixe et avec un PPA solaire : réalisé sur votre période, puis projeté sur l’an prochain aux prix à terme. Le fichier reste dans votre navigateur.', 'The cost of your consumption on the spot, at a fixed price and with a solar PPA: actual over your period, then projected over next year at forward prices. The file stays in your browser.'),
           P('tools/converter', 'Convertisseur', 'Converter', 'tool', 'Convertir les unités d’énergie, de puissance et de prix.', 'Convert energy, power and price units.'),
         ]),
       ] },
@@ -174,8 +178,8 @@
     'tools/forecast': ['tools/ppa', 'renewables/production', 'system/weather', 'markets/spot/imbalance'],
     'markets/go': ['tools/ppa', 'renewables/ppa-ref', 'renewables/m0'],
     'renewables/capacity': ['renewables/capture', 'system/generation'],
-    'markets/bess': ['tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance', 'markets/capacity'],
-    'tools/bess-index': ['markets/bess', 'tools/boa'],
+    'markets/bess': ['tools/bess-stack', 'tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance', 'markets/capacity'],
+    'tools/bess-index': ['tools/bess-stack', 'markets/bess', 'tools/boa'],
     'tools/boa': ['markets/bess', 'markets/spot/spread'],
     'markets/spot/negative': ['renewables/capture', 'markets/bess', 'markets/spot'],
     'markets/spot/spread': ['markets/bess', 'tools/boa', 'markets/spot'],
@@ -195,9 +199,9 @@
     'intel/news': ['intel/analysis'],
     'intel/regulation': ['renewables/m0'],
     'tools/compare': ['intel/analysis'],
-    'tools/bess-stack': ['tools/bess-index', 'markets/bess', 'tools/boa', 'markets/spot/imbalance'], 'tools/load-cost': ['tools/carbon', 'tools/ppa', 'renewables/ppa-ref', 'markets/forwards'],
+    'tools/bess-stack': ['tools/bess-index', 'markets/bess', 'tools/boa', 'markets/spot/imbalance', 'markets/capacity'], 'tools/load-cost': ['tools/carbon', 'tools/ppa', 'renewables/ppa-ref', 'markets/forwards'],
     'system/replay': ['system/map', 'intel/analysis'],
-    'tools/carbon': ['system/carbon', 'markets/go'],
+    'tools/carbon': ['tools/load-cost', 'system/carbon', 'markets/go'],
     'status': ['methodology', 'api'], 'methodology': ['status', 'api'], 'api': ['status', 'methodology'], 'about': ['methodology', 'status'],
   };
   // route → where its blocks live in index.html (page id, or page:panel), to list a page's views in the site map
@@ -207,7 +211,7 @@
     'renewables/capture': 'renewables', 'renewables/capacity': 'capacity', 'system/map': 'map', 'system/generation': 'genmix', 'system/generation/nuclear': 'nuclear',
     'system/generation/outages': 'remit', 'system/demand': 'load', 'system/demand/flows': 'crossborder', 'system/france': 'frsystem', 'system/france/regions': 'regions',
     'system/weather': 'wxcities', 'system/weather/hdd': 'wxhdd', 'system/carbon': 'carbonintensity', 'system/replay': 'replay', 'tools/ppa': 'ppapricer', 'tools/boa': 'boa',
-    'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
+    'tools/forecast': 'fcst', 'tools/carbon': 'carbonfoot', 'tools/load-cost': 'pkmk-load', 'tools/compare': 'compare', 'tools/converter': 'converter', 'intel/news': 'news', 'intel/regulation': 'regulation',
     'system/bilan': 'bilan', 'intel/analysis': 'analysis', 'status': 'status', 'api': 'api', 'methodology': 'methodology', 'about': 'about',
     'renewables/production': 'renewables', 'renewables/m0': 'renewables', 'tools/bess-index': 'bess', 'system/weather/hydro': 'wxcities', 'learn/videos': 'learn', 'learn/guides': 'learnguides' };
   // five page types (owner, 23 Nov. 2026; docs/ETAT_DES_LIEUX_STRUCTURES.md § 3): S1 dashboard, S2 analysis, S3 list,
@@ -225,8 +229,6 @@
   // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, the path of
   // their future section and a header, but no menu entry, no search result and no row in the site map
   const MOCK = [
-    [P('tools/bess-stack', 'Valeur d’une batterie, marché par marché', 'Battery value, market by market', 'tool', 'Maquette : ce qu’une batterie de 1 MW / 2 h a gagné en France sur 30 jours et 12 mois, marché par marché, avec une règle de partage simple et les prix déjà publiés sur le site.', 'Mockup: what a 1 MW / 2 h battery earned in France over 30 days and 12 months, market by market, with a simple split rule and the prices the site already publishes.'), 'flex'],
-    [P('tools/load-cost', 'Ma courbe de charge', 'My load curve', 'tool', 'Maquette : le coût de votre consommation au prix spot day-ahead, face à un prix fixe et à un PPA solaire. Le fichier reste dans votre navigateur.', 'Mockup: the cost of your consumption at the day-ahead spot price, against a fixed price and a solar PPA. The file stays in your browser.'), 'analysis'],
   ];
   MOCK.forEach(([p, sid]) => { byRoute[p.r] = p; secOf[p.r] = IA.find(s => s.id === sid); });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });

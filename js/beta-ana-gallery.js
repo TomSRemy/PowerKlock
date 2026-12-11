@@ -26,12 +26,13 @@
     'tools/boa': { fr: 'Pricer BOA', en: 'BOA pricer', qfr: 'Combien vaut ma batterie sous contrat d’optimisation ?', qen: 'What is my battery worth under an optimisation agreement?', pv: 'boa' },
     'tools/forecast': { fr: 'Prévision de production', en: 'Production forecast', qfr: 'Combien mon site va-t-il produire, et à quel point s’y fier ?', qen: 'How much will my site produce, and how far can I trust it?', pv: 'forecast' },
     'tools/carbon': { fr: 'Empreinte carbone', en: 'Carbon footprint', qfr: 'Quelle est l’empreinte carbone de ma consommation ?', qen: 'What is the carbon footprint of my consumption?', pv: 'carbon' },
+    'tools/load-cost': { fr: 'Ma courbe de charge', en: 'My load curve', qfr: 'Combien coûte ma consommation au spot, à prix fixe ou avec un PPA, hier et l’an prochain ?', qen: 'What does my consumption cost on the spot, at a fixed price or with a PPA, last year and next?', pv: 'loadcost' },
     'tools/converter': { fr: 'Convertisseur', en: 'Converter', qfr: 'Combien font 1 MWh en GJ, ou 1 €/MWh en c€/kWh ?', qen: 'How much is 1 MWh in GJ, or 1 €/MWh in c€/kWh?', pv: 'converter' },
   };
   const GRP = {
     understand: { fr: 'Comprendre', en: 'Understand', dfr: 'Ce qui s’est passé et pourquoi', den: 'What happened and why', r: ['markets/drivers', 'intel/analysis', 'system/replay'] },
     explore: { fr: 'Comparer et explorer', en: 'Compare & explore', dfr: 'Les séries du site, côte à côte ou dans le temps long', den: 'The site’s series, side by side or over the long run', r: ['tools/compare', 'infographics'] },
-    calc: { fr: 'Calculer', en: 'Calculate', dfr: 'Pour son propre actif ou sa propre consommation', den: 'For your own asset or consumption', r: ['tools/ppa', 'tools/boa', 'tools/forecast', 'tools/carbon', 'tools/converter'] },
+    calc: { fr: 'Calculer', en: 'Calculate', dfr: 'Pour son propre actif ou sa propre consommation', den: 'For your own asset or consumption', r: ['tools/ppa', 'tools/boa', 'tools/forecast', 'tools/carbon', 'tools/load-cost', 'tools/converter'] },
   };
 
   // ── data: small files the pages already read, fetched once, only when a gallery is opened ──
@@ -154,6 +155,14 @@
       const bar = tot > 0 ? '<div class="pkg-mix">' + F.filter(k => ok(gm[k]) && gm[k] > 0).map(k => '<s style="flex:' + (gm[k] / tot).toFixed(4) + ';background:var(--gen-' + k + ')"></s>').join('') + '</div>' : '';
       return '<div class="pkg-pv-col">' + box(base + '<path d="' + areaD(l, sy) + '" style="fill:' + MUTE + ';opacity:.28"/><path d="' + lineD(l, sy) + '" ' + st(MUTE, 1.4) + '/>') + bar + '</div>';
     },
+    // yesterday's price in steps and a consumption over it: an office open from 7:00 to 19:30 (a made-up shape, as the
+    // page's own sample profile)
+    async loadcost() {
+      const y = await yday(); if (!y) return '';
+      const p = y.z.hourly, n = p.length, l = p.map((_, i) => { const h = i / n * 24; return h >= 7 && h < 19.5 ? (h < 8 || h > 18.5 ? 0.62 : 1) : h >= 5 && h < 7 ? 0.45 : 0.27; });
+      return legend([[ACC, T('prix', 'price')], [MUTE, T('consommation (exemple)', 'consumption (example)')]]) +
+        box(base + '<path d="' + areaD(l, scale(l, 0, 1.08)) + '" style="fill:' + MUTE + ';opacity:.26"/><path d="' + stepD(p, scale(p)) + '" ' + st(ACC, 1.6) + '/>');
+    },
     // the conversions themselves (constants, no data)
     async converter() {
       const nf = v => Number(v).toLocaleString(LOC);
@@ -167,6 +176,7 @@
     [['tools/compare'], T('Comparateur', 'Comparator'), T('spot France et gaz TTF, moyenne par semaine, 26 semaines, chacun sur sa propre échelle (data/drivers/frames.json).', 'France spot and TTF gas, weekly average, 26 weeks, each on its own scale (data/drivers/frames.json).')],
     [['infographics'], T('Spirale des prix', 'Price spiral'), T('spot France moyen de chaque mois depuis 2019, un tour par an du centre vers l’extérieur, du bleu (bon marché) au rouge (cher) (bilan PowerKlock, data/history/bilan.json).', 'average France spot of each month since 2019, one turn a year from the centre outwards, from blue (cheap) to red (dear) (PowerKlock review, data/history/bilan.json).')],
     [['tools/forecast'], T('Prévision de production', 'Production forecast'), T('solaire France d’hier : prévision day-ahead du gestionnaire de réseau (ENTSO-E via Energy-Charts) en tirets, réalisé en trait plein.', 'yesterday’s French solar: the grid operator’s day-ahead forecast (ENTSO-E via Energy-Charts) dashed, actual solid.')],
+    [['tools/load-cost'], T('Ma courbe de charge', 'My load curve'), T('prix day-ahead France d’hier (ENTSO-E) et une consommation de bureau inventée pour l’exemple, ouverte de 7 h à 19 h 30.', 'yesterday’s France day-ahead price (ENTSO-E) and an office consumption made up for the example, open from 7:00 to 19:30.')],
     [['tools/carbon'], T('Empreinte carbone', 'Carbon footprint'), T('consommation française d’hier (ENTSO-E) et le mix de production du jour (couleurs de la page Mix de production).', 'yesterday’s French demand (ENTSO-E) and the day’s generation mix (colours of the Generation mix page).')],
   ];
 
@@ -176,6 +186,7 @@
     'system/replay': '<polygon points="6 4 20 12 6 20 6 4"/>', 'tools/compare': '<path d="M3 17 9 11l4 4 8-8"/><path d="M3 7h6M15 17h6"/>', 'infographics': '<path d="M12 12a2 2 0 1 1 2-2 4 4 0 1 1-4-4 6 6 0 1 1-6 6"/>',
     'tools/ppa': '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/>', 'tools/boa': '<rect x="2.5" y="7" width="16.5" height="10" rx="2"/><path d="M22 10.5v3"/><path d="M11.5 9.2 9 12.3h3.6L10 15"/>',
     'tools/forecast': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4"/>', 'tools/carbon': '<path d="M7 17.5h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10a3.8 3.8 0 0 0 1 7.5z"/>',
+    'tools/load-cost': '<path d="M3 17h3V9h4v5h4V6h4v11h3"/>',
     'tools/converter': '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
   };
   const ico = r => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--cat-power)">' + (ICO[r] || '') + '</svg>';

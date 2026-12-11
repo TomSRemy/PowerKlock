@@ -1,4 +1,11 @@
-"""French aFRR capacity prices (scripts/fetch_reserves.py › afrr_days), without network and without a token.
+"""French aFRR capacity prices (scripts/fetch_reserves.py), without network and without a token.
+
+The source since 11 Dec. 2026 is RTE's Services Portal (results of the daily aFRR auction, hour by hour, up and down):
+a synthetic answer in the portal's own shape checks the unit (price per 15-minute step × 4 = €/MW/h), the Paris
+delivery day (23- and 25-hour days), that a partial day is left out, the FCR figures of the same answer, the calls of
+a run, and the capacity mechanism figures (auction clearing price, over-the-counter guarantees).
+
+ENTSO-E (afrr_days), the fallback that never answered for France:
 
 Since 8 Oct. 2026 ENTSO-E refused every day: « The number of instances (1339) exceeds the allowed maximum (100) for data
 item PROCURED_BALANCING_CAPACITY_R3 ». A synthetic platform answers the same refusal for any window holding more than
@@ -112,6 +119,99 @@ check('refused: nothing', out == {}, out)
 check('refused: 3 then stop', sum('401' in x for x in fr.DIAG) == 3, fr.DIAG)
 check('refused: no token in diag', not any('abc123' in x for x in fr.DIAG), fr.DIAG)
 
+# ── RTE Services Portal: « réserves contractualisées » (the source of French aFRR capacity prices) ──
+PARIS = fr.ZoneInfo('Europe/Paris')
+
+
+def rte_doc(d, up=lambda h: 10.0, down=lambda h: 2.0, fcr=lambda h: 8.0, drop=0, step=15):
+    """A synthetic answer for Paris day d: one row per 15-minute step; aFRR prices in €/MW/h by Paris hour (the
+    portal gives them per step: ÷ 4), FCR likewise; plus rows the reader must ignore (mFRR, SPE products, PERIODIC).
+    drop: the last `drop` upward aFRR steps are missing."""
+    t0 = datetime(d.year, d.month, d.day, tzinfo=PARIS).astimezone(timezone.utc)
+    t1 = (datetime(d.year, d.month, d.day, tzinfo=PARIS) + timedelta(days=1)).astimezone(timezone.utc)
+    n, rows = int((t1 - t0) / timedelta(minutes=step)), []
+    for k in range(n):
+        t = (t0 + timedelta(minutes=step * k)).astimezone(PARIS)
+        iso = t.isoformat()
+        row = lambda rt, dr, p, q, pt='STD', tp='DAILY': {'startDate': iso, 'productType': pt, 'direction': dr, 'volumeQuantity': 2500,  # noqa: E731
+                                                         'quantity': q, 'price': p, 'temporality': tp, 'reserveType': rt}
+        if k < n - drop:
+            rows.append(row('AFRR', 'UP', up(t.hour) / 4, 600.0 if t.hour < 12 else 700.0))
+        rows.append(row('AFRR', 'DOWN', down(t.hour) / 4, 650.0))
+        rows.append(row('FCR', 'UP_DOWN', fcr(t.hour) / 4, 610.0))
+        rows.append(row('MFRR', 'UP', 99.0, 1000.0, 'SPE0', 'PERIODIC'))
+        rows.append(row('MFRR', 'DOWN', 77.0, 225.0, 'SPE'))
+        rows.append(row('AFRR', 'UP', 500.0, 1.0, 'SPE'))          # not the standard product: ignored
+    return {'timeStep': step, 'values': rows}
+
+
+D = date(2026, 12, 5)
+v = fr.rte_days(rte_doc(D, up=lambda h: 40.0 if h < 4 else 4.0, down=lambda h: 1.0 if h < 12 else 3.0)).get('2026-12-05', {})
+check('rte: unit, price per step × 4 = €/MW/h, plain mean of the day', v.get('afrr') == {'up': 10.0, 'down': 2.0}, v)
+check('rte: 6 blocks of 4 hours, Paris time', v.get('afrr_blocks') == {'up': [40.0, 4.0, 4.0, 4.0, 4.0, 4.0], 'down': [1.0, 1.0, 1.0, 3.0, 3.0, 3.0]}, v)
+check('rte: one price per hour, in time order (the product of the auction is the hour)',
+      v.get('afrr_hours') == {'up': [40.0] * 4 + [4.0] * 20, 'down': [1.0] * 12 + [3.0] * 12}, v.get('afrr_hours'))
+check('rte: MW contracted, mean of the day', v.get('afrr_mw') == {'up': 650, 'down': 650}, v)
+check('rte: FCR day = sum of the steps, blocks = sum of 4 hours', v.get('fcr') == 192.0 and v.get('fcr_blocks') == [32.0] * 6, v)
+check('rte: only the days of the answer', list(fr.rte_days(rte_doc(D))) == ['2026-12-05'])
+# 25-hour and 23-hour days: 100 and 92 steps, the day keeps its mean
+for dd, hours in ((date(2026, 10, 25), 25), (date(2026, 3, 29), 23)):
+    v = fr.rte_days(rte_doc(dd, fcr=lambda h: 4.0)).get(dd.isoformat(), {})
+    check(f'rte: {hours}-hour day', v.get('afrr') == {'up': 10.0, 'down': 2.0} and v.get('fcr') == 4.0 * hours
+          and len(v['afrr_hours']['up']) == hours, v)
+# a day lacking steps in one direction: that direction is left out, the other and FCR stay
+v = fr.rte_days(rte_doc(D, drop=8)).get('2026-12-05', {})
+check('rte: a partial direction is left out', v.get('afrr') == {'down': 2.0} and 'fcr' in v, v)
+check('rte: empty or odd answers', fr.rte_days({}) == {} and fr.rte_days({'timeStep': 15, 'values': [{'reserveType': 'AFRR'}]}) == {}
+      and fr.rte_days(None) == {})
+
+# the calls of one run: the last days again, then only the older weeks that lack a price; three failures stop
+have = lambda x: {'fcr', 'afrr'} if x >= date(2026, 11, 1) else {'fcr'} if x >= date(2026, 10, 1) else set()  # noqa: E731
+sp = fr.rte_spans(date(2026, 9, 20), date(2026, 12, 12), have)
+check('spans: recent days first', sp[0] == (date(2026, 12, 2), date(2026, 12, 12)), sp[0])
+check('spans: weeks already held are not asked again', all(a < date(2026, 11, 1) for a, _ in sp[1:]) and len(sp) == 8 and sp[-1][0] == date(2026, 9, 20), sp)
+check('spans: no gap among the missing weeks', all(a[0] == b[1] + timedelta(days=1) for a, b in zip(sp[1:], sp[2:])), sp)
+check('spans: capped per run', len(fr.rte_spans(date(2025, 1, 1), date(2026, 12, 12), lambda x: set(), more=5)) == 6)
+fr.DIAG.clear()
+asked = []
+
+
+def portal(d0, d1):
+    asked.append((d0, d1))
+    if d0 < date(2026, 12, 1):
+        raise RuntimeError('HTTP 503')
+    out = {'timeStep': 15, 'values': []}
+    for i in range((d1 - d0).days + 1):
+        out['values'] += rte_doc(d0 + timedelta(days=i))['values']
+    return out
+
+
+got = fr.rte_reserves([(date(2026, 12, 2), date(2026, 12, 4))] + [(date(2026, 11, k), date(2026, 11, k + 1)) for k in (20, 18, 16, 14, 12)], get=portal, pause=0)
+check('portal: the good days kept', sorted(got) == ['2026-12-02', '2026-12-03', '2026-12-04'] and got['2026-12-03']['afrr']['up'] == 10.0, sorted(got))
+check('portal: 3 failures then stop', len(asked) == 4 and sum('HTTP 503' in x for x in fr.DIAG) == 3, (len(asked), fr.DIAG))
+check('portal: counts in diag', any('3 days with an aFRR price' in x for x in fr.DIAG), fr.DIAG)
+fr.DIAG.clear()
+check('portal: no time left, nothing asked', fr.rte_reserves([(D, D)], get=portal, pause=0, left=lambda: 0) == {} and any('no time left' in x for x in fr.DIAG), fr.DIAG)
+
+# the ENTSO-E fallback stops on its wall clock too
+fr.DIAG.clear()
+out = fr.afrr_days([date(2026, 11, 1)], platform([]), pause=0, seconds=-1)
+check('fallback: time allowed over', out == {} and any('time allowed over' in x for x in fr.DIAG), fr.DIAG)
+
+# capacity mechanism: RTE's auction (figures written the French way) and the guarantees traded over the counter
+a = fr.capacity_auctions({'auctions': {'PL2627-1': {'auctionDate': '2026-07-06', 'clearingPrice': '28 182.99', 'clearingContractedVolume': '82 446.8',
+                                                      'clearingFlexPrice': '14 967.20', 'clearingContractedFlexVolume': '4 700.0'},
+                                         'PL2627-2': {'auctionDate': '2026-10-01', 'clearingPrice': None}}}, 2026)
+check('capacity: auction parsed', a == {'PL2627-1': {'date': '2026-07-06', 'period': '2026-2027', 'price': 28182.99, 'mw': 82446.8, 'flex_price': 14967.2, 'flex_mw': 4700.0}}, a)
+check('capacity: no auction yet', fr.capacity_auctions({'auctions': None}, 2027) == {})
+o = fr.capacity_otc([
+    {'date_saisie': '2026-08-19', 'type': 'Transaction', 'annee_livraison': '2026', 'quantite': '1 000', 'pugc': 0.1, 'prix_unitaire_eur_gc': '60'},
+    {'date_saisie': '2026-09-02', 'type': 'Transaction', 'annee_livraison': '2026', 'quantite': '3 000', 'pugc': 0.1, 'prix_unitaire_eur_gc': '100'},
+    {'date_saisie': '2026-09-03', 'type': 'Transaction', 'annee_livraison': '2026', 'quantite': '9 000', 'pugc': 0.1, 'prix_unitaire_eur_gc': None},
+    {'date_saisie': '2026-09-04', 'type': 'Emission', 'annee_livraison': '2026', 'quantite': '9 000', 'pugc': 0.1, 'prix_unitaire_eur_gc': '5'}])
+check('capacity: guarantees → €/MW/yr weighted by MW, indexed trades and other entries left out',
+      o == {'2026': {'price': 900.0, 'mw': 400.0, 'n': 2, 'last': '2026-09-02'}}, o)
+
 # aFRR energy: PICASSO cross-border marginal prices (TransnetBW CSV, one row per 4-second cycle, RTE_POS / RTE_NEG)
 def cbmp_csv(day_utc0, hours, up_at, n_missing=0):
     """A synthetic CBMP file: up price up_at(t) or N/A, down 50 in the first hour only, another TSO's column around."""
@@ -143,6 +243,21 @@ check('cbmp: no RTE column', fr.cbmp_day('Zeit;TNG_POS;TNG_NEG\n2026-12-06T23:00
 v = fr.cbmp_day(cbmp_csv(datetime(2026, 10, 24, 22, tzinfo=timezone.utc), 25, lambda t: 10), date(2026, 10, 25))
 check('cbmp: 25-hour day folded on 96', v is not None and len(v[1]['up']) == 96 and v[0]['up'] == 10, v and v[0])
 
+# Germany: what a bid at day-ahead ± m is called to deliver (pay-as-cleared): the same synthetic file, read on the
+# RTE columns against a flat day-ahead price of 200: up 300 all day, 15 000 at 15:15, nothing at 03:00; down 50 in the first hour
+g = fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 15000 if spike[0] <= t < spike[1] else None if hole[0] <= t < hole[1] else 300), date(2026, 12, 7),
+                 [200.0] * 96, cols=('RTE_POS', 'RTE_NEG'))
+check('bids: parsed, one list of 96 per level', g is not None and all(len(g[k]) == len(fr.DE_BIDS) and all(len(x) == 96 for x in g[k]) for k in ('up', 'pu', 'down', 'pd')), g and list(g))
+if g:
+    check('bids: an upward bid at day-ahead + 100 is called whenever the price reaches 300, paid 300',
+          g['up'][2][60] == 1 and g['pu'][2][60] == 300 and g['up'][2][12] == 0 and g['pu'][2][12] is None, (g['up'][2][10:14], g['pu'][2][58:62]))
+    check('bids: at day-ahead + 200 only the spike calls it, paid the spike price', sum(g['up'][3]) == 1 and g['up'][3][61] == 1 and g['pu'][3][61] == 15000, sum(g['up'][3]))
+    check('bids: a downward bid is called when the price is at or under day-ahead − m, and pays it',
+          g['down'][2][:5] == [1, 1, 1, 1, 0] and g['pd'][2][0] == 50 and sum(g['down'][3]) == 0, (g['down'][2][:5], g['pd'][2][:2], sum(g['down'][3])))
+check('bids: no day-ahead prices, or a file without the area: nothing', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 300), date(2026, 12, 7), None) is None
+      and fr.cbmp_bids('Zeit;RTE_POS;RTE_NEG\n2026-12-06T23:00:00Z;1;1\n', date(2026, 12, 7), [1.0] * 96) is None)
+check('bids: incomplete day refused', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 1, n_missing=3000), date(2026, 12, 7), [1.0] * 96, cols=('RTE_POS', 'RTE_NEG')) is None)
+
 fr.DIAG.clear()
 
 
@@ -159,4 +274,4 @@ check('picasso: 3 failures then stop', sum('HTTP 503' in x for x in fr.DIAG) == 
 if errors:
     print('\n'.join('FAIL ' + e for e in errors))
     sys.exit(1)
-print('aFRR fetch (synthetic ENTSO-E, 100-instance cap; synthetic PICASSO CBMP): all checks pass')
+print('aFRR fetch (synthetic RTE auction results and capacity mechanism; synthetic ENTSO-E, 100-instance cap; synthetic PICASSO CBMP): all checks pass')
