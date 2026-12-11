@@ -407,6 +407,12 @@
 
   // ── News ──
   let nv = 'une', pendingPost = null;
+  // the country filter of the site's News feed (js/news.js › _newsCty, owner 11 Dec. 2026: « France » in the app too):
+  // the same choice (pk-news-cty, France by default in French), the same rule (strict: the articles ABOUT the country,
+  // plus EU-level topics unless turned off on the site; loose: French sources and articles that name France), the
+  // same data (data/news.json › countries_strict). Shared with the site: turned off here, it is off there too.
+  const NC = { get: () => typeof _newsCty === 'function' ? _newsCty() : '', set: c => { if (typeof _newsSetCty === 'function') _newsSetCty(c); },
+    match: i => { const c = NC.get(); return !c || typeof _newsCtyMatch !== 'function' || _newsCtyMatch(i, c, _newsStrict(), _newsEU()); } };
   async function news() {
     if (!approved()) return `<h2 class="pa-h">${T('Veille', 'News')}</h2>` + signIn(T('L’actualité des marchés de l’électricité choisie pour vous, les textes officiels et les réponses de PowerKlock à vos questions.', 'Power market news chosen for you, official texts and PowerKlock’s answers to your questions.'));
     const [E, dg, N, md] = await Promise.all([get('newsletter.json'), get('news_digest.json'), get('news.json'), get('market_digest.json')]);
@@ -440,8 +446,13 @@
       // official texts: the public consultations still open first, by closing date (data/newsletter.json › cons)
       const CS = off ? ((E && E.cons) || []).filter(c => c.deadline && c.deadline >= paris()).sort((p, q) => p.deadline.localeCompare(q.deadline)) : [];
       if (CS.length) out.push(sec(T('Consultations ouvertes', 'Open consultations'), `<div class="pa-feed">${CS.map(c => `<div>${a(c.link, c.title)}<small>${esc(c.source)} · <b class="pa-dl">${T('jusqu’au', 'until')} ${esc(dayName(c.deadline))}</b></small></div>`).join('')}</div>`));
-      const L = items.filter(i => off ? (i.tags || []).includes('official') : !(i.tags || []).includes('official') && !(i.tags || []).includes('research')).sort((p, q) => String(q.date).localeCompare(String(p.date))).slice(0, 40);
-      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${typeof _newsTrust === 'function' ? _newsTrust(i) : ''}${esc(i.source)} · ${esc(when(i.date))}</small>${typeof _newsPills === 'function' ? `<span class="pa-pills">${_newsPills(i)}</span>` : ''}</div>`).join('')}</div>` : `<p class="pa-note">${T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
+      const L0 = items.filter(i => off ? (i.tags || []).includes('official') : !(i.tags || []).includes('official') && !(i.tags || []).includes('research'));
+      const cty = NC.get(), L = L0.filter(NC.match).sort((p, q) => String(q.date).localeCompare(String(p.date))).slice(0, 40);
+      const cn = cty ? ((typeof _NEWS_CN === 'function' && _NEWS_CN()[cty]) || cty) : 'France', strict = typeof _newsStrict === 'function' && _newsStrict(), eu = strict && typeof _newsEU === 'function' && _newsEU() && cty !== 'EU';
+      out.push(`<div class="pa-cty"><button type="button" class="pa-cty-b${cty ? ' on' : ''}" data-cty="${cty ? '' : 'FR'}" aria-pressed="${!!cty}">${cty === 'FR' || !cty ? '🇫🇷 ' : ''}${esc(cn)}</button><span>${cty
+        ? `${L0.filter(NC.match).length} ${T('sur', 'of')} ${L0.length} · ${strict ? T(`ceux qui parlent du pays${eu ? ' et les sujets européens' : ''}`, `those about the country${eu ? ' and EU-level topics' : ''}`) : cty === 'FR' ? T('sources françaises et articles qui citent la France', 'French sources and articles that name France') : T('articles qui citent le pays', 'articles that name the country')}`
+        : T('tous les pays · touchez pour ne garder que la France', 'every country · tap to keep France only')}</span></div>`);
+      out.push(L.length ? `<div class="pa-feed">${L.map(i => `<div>${a(i.link, i.title)}<small>${typeof _newsTrust === 'function' ? _newsTrust(i) : ''}${esc(i.source)} · ${esc(when(i.date))}</small>${typeof _newsPills === 'function' ? `<span class="pa-pills">${_newsPills(i)}</span>` : ''}</div>`).join('')}</div>` : `<p class="pa-note">${cty && L0.length ? T(`Aucun article sur ce pays (${esc(cn)}) pour l’instant.`, `No article about this country (${esc(cn)}) yet.`) : T('Rien pour l’instant.', 'Nothing yet.')}</p>`);
     }
     out.push(full('#intel/news', T('Toute la Veille', 'All the News')));
     return out.join('');
@@ -562,6 +573,7 @@
     m.querySelectorAll('[data-tip]').forEach(b => b.addEventListener('click', () => { const o = b.closest('.pa-tl').querySelector('[data-tipout]'); if (o) o.textContent = b.dataset.tip; }));
     m.querySelectorAll('[data-more]').forEach(b => b.addEventListener('click', () => { const c = b.closest('.pa-fold'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? T('Réduire', 'Show less') : T('Lire la suite', 'Read more'); }));
     m.querySelectorAll('[data-nv]').forEach(b => b.addEventListener('click', () => { nv = b.dataset.nv; draw(); }));
+    m.querySelectorAll('[data-cty]').forEach(b => b.addEventListener('click', () => { NC.set(b.dataset.cty); draw(); }));
     const ask = m.querySelector('#pa-ask'); if (ask) ask.addEventListener('click', () => { const d = document.getElementById('ask-drawer'); if (d && d.parentNode !== document.body) document.body.appendChild(d);   // out of the hidden News page
       if (typeof _askWire === 'function') _askWire(); if (typeof window.askOpen === 'function') window.askOpen(); });
     const pa = m.querySelector('#pa-post-add'); if (pa) pa.addEventListener('click', async () => {
