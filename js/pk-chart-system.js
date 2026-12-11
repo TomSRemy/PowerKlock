@@ -308,8 +308,8 @@
   //     an axis of hours only takes its day from the card's title or subtitle (a date, « today », « aujourd’hui »),
   //     or from options.plugins.pkFresh.day;
   //   · the usual rhythm, by step (the expected delays of scripts/check_data_freshness.py and js/status.js):
-  //       prices by the quarter-hour or hour (pkSteps): day-ahead, tomorrow's prices due by 14:30 Paris;
-  //       other quarter-hours / hours: 20 h (a 14 h feed + the hours between two fetches);
+  //       quarter-hours / hours: 20 h (a 14 h feed + the hours between two fetches); a day-ahead chart says
+  //       rhythm: 'da' (tomorrow's prices due by 14:30 Paris: js/beta-da48.js, js/market-update.js);
   //       days: 2 days (trading days when the series has no weekend); weeks: 25 days after their Monday; months: 2 behind;
   //   · a chart that names its file (options.plugins.pkFresh.file) is late too when that file's own `updated` is
   //     older than its limit (FILE_MAX below, the same as scripts/check_data_freshness.py, a test keeps them equal).
@@ -548,7 +548,7 @@
       if (!isNaN(u)) { var up = fromDate(u, 'sub'); if (F.error || Date.now() - u.getTime() > FILE_MAX[file] * 3600e3) fileLate = up; if (!p) p = Object.assign(up, { upd: 1 }); }
     }
     if (p) {
-      var rh = (opt && opt.rhythm) || (p.upd ? 'none' : p.g === 'sub' ? (ch._pkSteps > 0 ? 'da' : 'sub') : p.g);
+      var rh = (opt && opt.rhythm) || (p.upd ? 'none' : p.g);
       var why = p.upd ? null : lateness(p, rh, now, opt && opt.hours);
       if (why && chosenDay(card, p)) why = null;
       if (fileLate) why = 'file';

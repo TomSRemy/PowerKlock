@@ -317,6 +317,8 @@
             label: c => { const v = c.raw; if (v == null) return null; return ` ${c.dataset.label}: ${v.toFixed(1)} €/MWh`; } } },
           zoom: ZOOM_CFG,
           annotation: { annotations: ann },
+          // when its latest price is from, under the chart; late when J+1 is still missing after 14:30 (js/pk-chart-system.js)
+          pkFresh: { rhythm: 'da' },
         },
         scales: {
           x: xScale(),

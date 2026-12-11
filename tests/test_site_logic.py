@@ -182,6 +182,11 @@ def main():
         check('freshness: a daily series 6 days old shows the warning', bool(fr['stale']) and fr['stale'][0].startswith('⚠ données au ') and fr['stale'][1], fr['stale'])
         check('freshness: a stale data file (its updated past the watchdog limit) shows the warning', bool(fr['file']) and fr['file'][0].startswith('⚠ mis à jour le ') and fr['file'][1], fr['file'])
         check('freshness: a chart can opt out (tools, simulations)', fr['off'] is None, fr['off'])
+        da_rule = p.evaluate("""(() => { const P = PK_FRESH.parse, L = PK_FRESH.lateness, today = P('2026-12-11 23:45');
+            return [L(today, 'da', P('2026-12-11 13:00')), L(today, 'da', P('2026-12-11 15:00')), L(P('2026-12-12 23:45'), 'da', P('2026-12-11 15:00')),
+                    L(P('2026-12-08'), 'day', P('2026-12-11 12:00')), L(P('2026-12-09'), 'day', P('2026-12-11 12:00')), L(P('Fri 11 Dec · 23:45'), 'sub', P('2026-12-11 15:00'))]; })()""")
+        check('freshness rules: J+1 day-ahead due by 14:30, a daily series late past 2 days, hours read from « 11 Dec · 23:45 »',
+              da_rule == [None, 'da1', None, 'day', None, None], da_rule)
 
         # ── notes: N opens the panel, a note aimed at a chart is saved (this browser, not signed in) with its context and a pin ──
         p.evaluate("PKNav.go('renewables/capture')"); p.wait_for_timeout(800)
