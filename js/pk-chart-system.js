@@ -394,6 +394,10 @@
       return m[4] != null ? pt(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], 'sub') : pt(+m[1], +m[2] - 1, +m[3], 0, 0, 'day');
     }
     if ((m = s.match(/^\s*(\d{4})-(\d{2})\s*$/))) return pt(+m[1], +m[2] - 1, 1, 0, 0, 'month');
+    if ((m = s.match(/^\s*(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?\s*$/)) && +m[2] >= 1 && +m[2] <= 12) {   // 24/12, 24/12 23:00
+      var yy = nearYear(+m[2] - 1, +m[1]);
+      return m[3] != null ? pt(yy, +m[2] - 1, +m[1], +m[3], +m[4], 'sub') : pt(yy, +m[2] - 1, +m[1], 0, 0, 'day');
+    }
     if ((m = s.match(/^\s*((?:19|20)\d{2})\s*$/))) return pt(+m[1], 0, 1, 0, 0, 'year');
     if ((m = s.match(RX_MY))) { var mo = monIdx(m[1]); if (mo >= 0) return pt(m[2].length === 2 ? 2000 + +m[2] : +m[2], mo, 1, 0, 0, 'month'); }
     if ((m = s.match(RX_M))) { var mo2 = monIdx(m[1]); return mo2 >= 0 && ctx && ctx.year ? pt(ctx.year, mo2, 1, 0, 0, 'month') : null; }
@@ -434,6 +438,12 @@
     if (!ctx.day && card) {
       var tt = card.querySelector('.table-title, .pkd-title, .chart-title'), sb = card.querySelector('.fuel-card-sub, .pkd-sub');
       ctx.day = dayInText(tt && tt.textContent) || dayInText(sb && sb.textContent) || null;
+      // else the day chosen for the section (its date field) or written in its title
+      var sec = !ctx.day && ch.canvas && ch.canvas.closest('.hist-section');
+      if (sec) {
+        var di = Array.prototype.find.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }), st = sec.querySelector('.hist-section-title');
+        ctx.day = (di && dayInText(di.value)) || dayInText(st && st.textContent) || null;
+      }
     }
     var best = null;
     shown.forEach(function (d) {
@@ -504,10 +514,23 @@
     var k = dayKey(p), k1 = new Date(p.ord - 864e5).toISOString().slice(0, 10);
     return Array.prototype.some.call(pg.querySelectorAll('input[type="date"]'), function (i) { return i.value && (i.value === k || i.value === k1); });
   }
+  // the card a chart belongs to; a chart drawn straight in a page section (no card) uses the box around its canvas, and its
+  // line goes under that box. Not on Home (its tiles carry their dates), the full-size view or the reader's dashboards.
+  function cardOf(c) {
+    var card = c.closest('.chart-container, .fuel-card, .pkb-da-chart');
+    if (card) return card;
+    var box = c.parentElement;
+    if (!box || box === document.body || !box.parentElement || !c.closest('.page') || c.closest('.pkh, .pkh-rub, #pk-tw, .pkd-item, .grid-stack-item')) return null;
+    // a box laid out in a grid or a row: a line after it would take a cell of its own
+    var ps = getComputedStyle(box.parentElement);
+    if (/grid/.test(ps.display) || (/flex/.test(ps.display) && !/column/.test(ps.flexDirection))) return null;
+    box._pkFreshWrap = 1;
+    return box;
+  }
   function freshCheck(ch, opt) {
     var c = ch.canvas;
     if (!c || !c.isConnected) return;
-    var card = c.closest('.chart-container, .fuel-card, .pkb-da-chart');
+    var card = cardOf(c);
     if (!card) return;
     var off = opt === false || (opt && opt.off) || c.closest('[data-pk-fresh="off"]') || NO_FRESH_ROUTE.test(location.hash || '');
     var st = card._pkFresh || (card._pkFresh = {});
@@ -538,18 +561,19 @@
     var st = card._pkFresh || {}, best = null;
     Object.keys(st).forEach(function (k) { var r = st[k]; if (!best || r.p.ord > best.p.ord || (r.why && !best.why && r.p.ord === best.p.ord)) best = r; });
     if (best) Object.keys(st).forEach(function (k) { if (st[k].why === 'file') best = st[k]; });
-    var el = card.querySelector('.pk-fresh');
-    if (!best) { if (el) el.remove(); return; }
+    var el = card._pkFreshEl && card._pkFreshEl.isConnected ? card._pkFreshEl : card.querySelector('.pk-fresh');
+    if (!best) { if (el) (el.parentElement && el.parentElement.className === 'pk-fresh-line' ? el.parentElement : el).remove(); return; }
     var en = !!(window.PKI18n && PKI18n.lang === 'en'), T = function (f, e) { return en ? e : f; };
-    if (!el || !card.contains(el)) {
+    if (!el || !el.isConnected) {
       el = document.createElement('span'); el.className = 'pk-fresh'; el.setAttribute('translate', 'no');
-      var badge = card.querySelector('.source-badge');
+      var badge = card._pkFreshWrap ? null : card.querySelector('.source-badge');
       if (badge) badge.appendChild(el);
-      else {   // no source badge in the card: one short line under the chart
+      else {   // no source badge: one short line under the chart
         var line = document.createElement('div'); line.className = 'pk-fresh-line'; line.appendChild(el);
-        var cv = card.querySelector('canvas'), wrap = cv && cv.parentElement !== card ? cv.parentElement : cv;
+        var cv = card.querySelector('canvas'), wrap = card._pkFreshWrap ? card : cv && cv.parentElement !== card ? cv.parentElement : cv;
         if (wrap && wrap.parentElement) wrap.insertAdjacentElement('afterend', line); else card.appendChild(line);
       }
+      card._pkFreshEl = el;
     }
     var p = best.p, when = fmtPoint(p, en, best.now);
     var txt = p.upd ? T('mis à jour le ', 'updated ') + when : p.g !== 'day' && p.g !== 'sub' ? T('dernières données : ', 'latest data: ') + when
@@ -595,7 +619,7 @@
       defaults: {},
       afterUpdate: function (chart, args, opts) { try { freshCheck(chart, opts); } catch (_) {} },
       afterDestroy: function (chart) {
-        try { var c = chart.canvas, card = c && c.closest && c.closest('.chart-container, .fuel-card, .pkb-da-chart'); if (card && card._pkFresh) { delete card._pkFresh[c.id || c._pkFid]; paintFresh(card); } } catch (_) {}
+        try { var c = chart.canvas, card = c && c.closest && cardOf(c); if (card && card._pkFresh) { delete card._pkFresh[c.id || c._pkFid]; paintFresh(card); } } catch (_) {}
       },
     });
     Chart.register({
