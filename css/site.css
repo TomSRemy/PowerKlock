@@ -1738,6 +1738,9 @@
   /* Cards side by side share a height: the chart grows to fill its card
      instead of leaving empty space below; tables keep their own height. */
   .fuel-grid-2 > .chart-container { display: flex; flex-direction: column; }
+  /* two charts side by side whose headers differ by more than js/align-rows.js lines up (220 px): the chart sits at the
+     foot of its card instead of leaving a gap under it (Today › Power system, 11 Dec. 2026: 205 px under « par mois ») */
+  .fuel-grid-2 > .chart-container > :has(> canvas) { margin-top: auto; }
   .fuel-grid-2 > .chart-container > div[style*="position:relative"], .fuel-grid-2 > .chart-container > div[style*="position: relative"] { flex: 1 1 auto; }
   .fuel-grid-2 > .chart-container > div[style*="min-height"][style*="flex-direction:column"] { flex: 1 1 auto; }
   .fuel-grid-2 > .table-wrap { align-self: start; }
