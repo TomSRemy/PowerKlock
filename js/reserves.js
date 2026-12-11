@@ -3,7 +3,7 @@
 //   · FCR France per 4-hour block, €/MW/h (block price ÷ 4 h), one price per block drawn flat (pkSteps);
 //   · FCR by zone of the common auction: average of the period against the period before;
 //   · aFRR Germany up and down per 4-hour block (average of the accepted bids, €/MW/h);
-//   · aFRR France up and down (ENTSO-E procured capacity), once the collection has days.
+//   · aFRR France up and down per 4-hour block (hourly prices of RTE's daily auction, RTE Services Portal, €/MW/h).
 // Data: data/history/reserves_fr.json (scripts/fetch_reserves.py). Prices only: what a battery earns from them is
 // Flexibility › Batteries › Reserves (js/bess.js), linked both ways (pkGoView below).
 // ════════════════════════════════════════════════════════════════════
@@ -30,9 +30,10 @@
   // a day's 6 blocks of the common auction (EUR/MW per 4-hour block) → €/MW/h
   const perH = b => Array.isArray(b) && b.length === 6 ? b.map(x => x == null ? null : x / 4) : null;
   // series of blocks over the days: labels « YYYY-MM-DD HH:00 » (delivery day, Paris time; block i starts at 4·i h)
-  function blocks(days, get) {
+  // perHour: the blocks are already in €/MW/h (aFRR); else € per MW per block (FCR), divided by 4
+  function blocks(days, get, perHour) {
     const lab = [], val = [];
-    days.forEach(d => { const b = perH(get(d)); for (let i = 0; i < 6; i++) { lab.push(d + ' ' + String(4 * i).padStart(2, '0') + ':00'); val.push(b ? b[i] : null); } });
+    days.forEach(d => { const g = get(d), b = perHour ? (Array.isArray(g) && g.length === 6 ? g : null) : perH(g); for (let i = 0; i < 6; i++) { lab.push(d + ' ' + String(4 * i).padStart(2, '0') + ':00'); val.push(b ? b[i] : null); } });
     return { lab, val };
   }
   // a block axis read as dates (the hour shows in the tooltip)
@@ -80,7 +81,8 @@
     }
     if (faDays.length) {
       const f1 = faDays[faDays.length - 1], f0 = faDays[faDays.length - 2], g = (d, s) => d && frA[d] ? frA[d][s] : null;
-      k += _fuelKpi(T('aFRR France, hausse', 'aFRR France, up'), num(g(f1, 'up'), 2), unit, vsDay(g(f1, 'up'), g(f0, 'up')) + fd(f1));
+      k += _fuelKpi(T('aFRR France, hausse', 'aFRR France, up'), num(g(f1, 'up'), 2), unit, vsDay(g(f1, 'up'), g(f0, 'up')) + fd(f1)) +
+        _fuelKpi(T('aFRR France, baisse', 'aFRR France, down'), num(g(f1, 'down'), 2), unit, vsDay(g(f1, 'down'), g(f0, 'down')) + fd(f1));
     }
     $('res-kpis').innerHTML = k;
 
@@ -105,35 +107,40 @@
 
     // ── aFRR Germany, up and down per block ──
     const dds = deDays.filter(d => d >= days[0]);
-    const up = blocks(dds, d => eu[d].afrr_de.up), dn = blocks(dds, d => eu[d].afrr_de.down);
+    // (11 Dec. 2026) these blocks are already in €/MW/h: the chart divided them by 4, the key figures did not
+    const up = blocks(dds, d => eu[d].afrr_de.up, true), dn = blocks(dds, d => eu[d].afrr_de.down, true);
     _fuelChart('res-afrr-de', { type: 'line', data: { labels: up.lab, datasets: [
       _fuelLineDs(T('Hausse (aFRR+)', 'Up (aFRR+)'), up.val, P.price.up, { pkSteps: true }),
       _fuelLineDs(T('Baisse (aFRR−)', 'Down (aFRR−)'), dn.val, P.reference, { pkSteps: true }),
     ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: blockAxis(up.lab), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-germany-blocks');
 
-    // ── aFRR France: daily figures (straight lines, one point a day), or why there are none yet ──
-    const fds = faDays.filter(d => d >= days[0]), empty = $('res-afrr-fr-empty');
-    _fuelChart('res-afrr-fr', { type: 'line', data: { labels: fds, datasets: [
-      _fuelLineDs(T('Hausse', 'Up'), fds.map(d => frA[d].up != null ? frA[d].up : null), P.price.up, { pkSteps: false }),
-      _fuelLineDs(T('Baisse', 'Down'), fds.map(d => frA[d].down != null ? frA[d].down : null), P.reference, { pkSteps: false }),
-    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: _fuelDayAxis(fds), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-france');
+    // ── aFRR France, up and down per 4-hour block (mean of the hourly prices of RTE's daily auction), flat over the block ──
+    const frB = R.afrr_blocks || {}, fds = Object.keys(frB).sort().filter(d => d >= days[0]), empty = $('res-afrr-fr-empty');
+    const fu = blocks(fds, d => frB[d].up, true), fn = blocks(fds, d => frB[d].down, true);
+    _fuelChart('res-afrr-fr', { type: 'line', data: { labels: fu.lab, datasets: [
+      _fuelLineDs(T('Hausse (aFRR+)', 'Up (aFRR+)'), fu.val, P.price.up, { pkSteps: true }),
+      _fuelLineDs(T('Baisse (aFRR−)', 'Down (aFRR−)'), fn.val, P.reference, { pkSteps: true }),
+    ] }, options: _fuelOpts({ plugins: Object.assign(_fuelOpts().plugins, { tooltip: tip(unit), pkGuard: false, pkFresh: FRESH }), scales: { x: blockAxis(fu.lab), y: _fuelAxis(unit, { beginAtZero: true }) } }) }, 'afrr-france');
+    const fsub = $('res-afrr-fr-sub');
+    if (fsub) fsub.textContent = T('€/MW/h · prix de l’enchère journalière de RTE, par bloc de 4 heures', '€/MW/h · price of RTE’s daily auction, per 4-hour block') + (fds.length ? ' · ' + fd(fds[0]) + ' – ' + fd(fds[fds.length - 1]) : '');
     if (empty) {
       empty.hidden = !!fds.length;
       empty.textContent = faDays.length ? T('Pas de prix aFRR français sur cette période.', 'No French aFRR price over this period.')
-        : T('Pas encore de prix : la collecte ENTSO-E a été réparée le 6 déc. 2026, l’historique depuis le 20 janv. 2026 se remplit en quelques jours.',
-          'No price yet: the ENTSO-E collection was repaired on 6 Dec. 2026, the history since 20 Jan. 2026 fills in over a few days.');
+        : T('Pas encore de prix aFRR français dans les données.', 'No French aFRR price in the data yet.');
     }
 
     const m = $('res-meth-body');
     if (m) m.innerHTML = T(
-      '<p><b>FCR</b> (réserve primaire) : enchère commune européenne tenue la veille, 6 blocs de 4 heures par jour. Prix de règlement de chaque zone, en € par MW et par bloc, divisé par 4 pour l’avoir en €/MW/h. Source : regelleistung.net, export des résultats de chaque jour de livraison. Données publiques depuis le 20 janv. 2026.</p>' +
+      '<p><b>FCR</b> (réserve primaire) : enchère commune européenne tenue la veille, 6 blocs de 4 heures par jour. Prix de règlement de chaque zone, en € par MW et par bloc, divisé par 4 pour l’avoir en €/MW/h. Source : regelleistung.net, export des résultats de chaque jour de livraison (depuis le 20 janv. 2026) ; pour la France avant ce jour, la publication de la même enchère par RTE.</p>' +
       '<p><b>FCR par zone</b> : moyenne des blocs de la période choisie, face à la même durée juste avant. Les zones couplées ont souvent le même prix ; un écart vient d’une limite d’échange entre elles.</p>' +
-      '<p><b>aFRR Allemagne</b> : prix moyen des offres de capacité retenues, hausse et baisse séparées, par bloc de 4 heures (regelleistung.net). <b>aFRR France</b> : capacité d’équilibrage achetée par RTE, ENTSO-E Transparency (document A15, processus A51), moyenne du jour pondérée par les MW. Hausse = le MW tenu prêt à produire plus, baisse = à produire moins.</p>' +
-      '<p>Ce sont des prix de capacité (payés pour tenir le MW prêt), pas des prix d’énergie activée : ceux-ci sont dans la vue Activations. Ce qu’une batterie en tire : Flexibilité › Batteries › Réserves.</p>',
-      '<p><b>FCR</b> (primary reserve): common European auction held the day before, 6 blocks of 4 hours a day. Settlement price of each zone, in € per MW per block, divided by 4 to read it in €/MW/h. Source: regelleistung.net, results export of each delivery day. Public data since 20 Jan. 2026.</p>' +
+      '<p><b>aFRR Allemagne</b> : prix moyen des offres de capacité retenues, hausse et baisse séparées, par bloc de 4 heures (regelleistung.net).</p>' +
+      '<p><b>aFRR France</b> : résultats de l’enchère journalière de capacité aFRR de RTE (Portail Services RTE, « Capacités d’équilibrage », données publiques), un prix par heure et par sens depuis le 1ᵉʳ janv. 2026. RTE le publie par MW et par pas de 15 minutes : × 4 = €/MW/h. Chiffre du jour = moyenne simple des heures ; bloc = moyenne de ses 4 heures. Hausse = le MW tenu prêt à produire plus, baisse = à produire moins.</p>' +
+      '<p>Ce sont des prix de capacité (payés pour tenir le MW prêt), pas des prix d’énergie activée : ceux-ci sont dans la vue Activations. Ce qu’une batterie en tire : Flexibilité › Valeur d’une batterie, marché par marché.</p>',
+      '<p><b>FCR</b> (primary reserve): common European auction held the day before, 6 blocks of 4 hours a day. Settlement price of each zone, in € per MW per block, divided by 4 to read it in €/MW/h. Source: regelleistung.net, results export of each delivery day (since 20 Jan. 2026); for France before that day, RTE’s publication of the same auction.</p>' +
       '<p><b>FCR by zone</b>: average of the blocks over the chosen period, against the same length just before. Coupled zones often share one price; a gap comes from an exchange limit between them.</p>' +
-      '<p><b>aFRR Germany</b>: average price of the accepted capacity bids, up and down apart, per 4-hour block (regelleistung.net). <b>aFRR France</b>: balancing capacity procured by RTE, ENTSO-E Transparency (document A15, process A51), day average weighted by MW. Up = the MW held ready to produce more, down = to produce less.</p>' +
-      '<p>These are capacity prices (paid to hold the MW ready), not prices of activated energy: those are in the Activations view. What a battery earns from them: Flexibility › Batteries › Reserves.</p>');
+      '<p><b>aFRR Germany</b>: average price of the accepted capacity bids, up and down apart, per 4-hour block (regelleistung.net).</p>' +
+      '<p><b>aFRR France</b>: results of RTE’s daily aFRR capacity auction (RTE Services Portal, “Capacités d’équilibrage”, public data), one price per hour and direction since 1 Jan. 2026. RTE publishes it per MW per 15-minute step: × 4 = €/MW/h. Day figure = plain mean of the hours; block = mean of its 4 hours. Up = the MW held ready to produce more, down = to produce less.</p>' +
+      '<p>These are capacity prices (paid to hold the MW ready), not prices of activated energy: those are in the Activations view. What a battery earns from them: Flexibility › Battery value, market by market.</p>');
   }
 
   function render() { periodButtons(); return load().then(draw); }
