@@ -32,6 +32,11 @@ def main():
         p.add_init_script("try { localStorage.setItem('pk-lang', 'fr') } catch (e) {}")
         errs = []
         p.on('pageerror', lambda e: errs.append(str(e)[:200]))
+        # diagnosis of a rare CI failure (« Execution context was destroyed » at the spiral widget, since 10 Dec. 2026):
+        # log every full navigation and a crash of the page, so the next failure says what happened
+        p.on('framenavigated', lambda f: print('  nav ', f.url[:160]) if f == p.main_frame else None)
+        p.on('crash', lambda _: print('  PAGE CRASHED'))
+        p.on('console', lambda m: print('  console', m.type, m.text[:160]) if m.type in ('error',) and 'spiral' in m.text.lower() else None)
         p.goto(url)
         p.wait_for_timeout(8000)
 
