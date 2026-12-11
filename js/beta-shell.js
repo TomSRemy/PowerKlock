@@ -627,6 +627,10 @@
       ph.ak = ak;
       requestAnimationFrame(() => { const r = ph && ph.r2; if (!r) return; const a = on.getBoundingClientRect(), b = r.getBoundingClientRect(); if (a.left < b.left || a.right > b.right - 28) r.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); });
     }
+    // (layout audit, 10 Dec. 2026) the sub-views under the bar (the pricer's eight methods) are one row that scrolls
+    // sideways too (css/beta.css): wrapped on four rows they made the bar 227 px tall on a phone; the active one is brought into view
+    const sv = st.querySelector(':scope > .pk-subviews:not([hidden])'), svOn = sv && sv.querySelector('.tab-btn.active');
+    if (svOn && ph.sk !== svOn.textContent) { ph.sk = svOn.textContent; requestAnimationFrame(() => { const a = svOn.getBoundingClientRect(), b = sv.getBoundingClientRect(); if (a.left < b.left || a.right > b.right - 28) sv.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); }); }
     // the filters (and anything else the bar held) wait for the sheet
     if (!ph.open) ph.items = [...bar.children].filter(x => !x.matches(PH_KEEP));
     const live = ph.items.filter(x => !x.hidden && x.style.display !== 'none' && x.querySelector('select, input, button, a, [role="button"]'));

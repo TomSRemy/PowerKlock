@@ -3,7 +3,8 @@
 // have subtitles of different lengths (1, 2 or 3 lines): the chart under
 // the shorter one would start higher. Each card's chart is pushed down to
 // the lowest start of its row. Recomputed when the page changes or resizes.
-// Not inside dashboards (their grid sets the card heights).
+// Not inside dashboards (their grid sets the card heights). Cards of the same kind are lined up too: the key charts
+// of an overview (zone buttons above one chart only) and the two-column blocks of the Yearly review.
 // ════════════════════════════════════════════════════════════════════
 (function () {
   'use strict';
@@ -28,7 +29,7 @@
   function align() { alignKpi(); for (let k = 0; k < 3; k++) if (!pass(k === 0)) break; }   // a few passes: lining up one row can move the next
   function pass(reset) {
     const page = document.querySelector('.page.active') || document; if (!page) return;
-    const cards = [...page.querySelectorAll('.chart-container')].filter(c => vis(c) && !c.parentElement.closest('.chart-container') && !c.closest('.grid-stack, .pk-fs, .mrn-3d'));
+    const cards = [...page.querySelectorAll('.chart-container, .pr-home-chart-card, .bl-cols > .bl-blk')].filter(c => vis(c) && !c.parentElement.closest('.chart-container') && !c.closest('.grid-stack, .pk-fs, .mrn-3d'));
     if (reset) cards.forEach(c => { const w = c._pkAlignW; if (w) w.style.marginTop = w.dataset.pkMt || ''; });
     let moved = false;
     const rows = [];
@@ -38,7 +39,7 @@
       if (!row) rows.push(row = { top: r.top, cards: [] }); row.cards.push([c, w, off, r.width]); });
     rows.forEach(g => { if (g.cards.length < 2) return; if (g.cards.reduce((a, x) => a + x[3], 0) > innerWidth) return;   // cards stacked on a phone: nothing to line up
       const mx = Math.max(...g.cards.map(x => x[2]));
-      g.cards.forEach(([, w, off]) => { if (mx - off > 1 && mx - off < 140) { w.style.marginTop = (parseFloat(getComputedStyle(w).marginTop) || 0) + (mx - off) + 'px'; moved = true; } }); });
+      g.cards.forEach(([, w, off]) => { if (mx - off > 1 && mx - off < 220) { w.style.marginTop = (parseFloat(getComputedStyle(w).marginTop) || 0) + (mx - off) + 'px'; moved = true; } }); });
     return moved;
   }
   // 250 ms after the last change, but never more than a second late: some pages change text several times a second
