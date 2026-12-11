@@ -130,14 +130,27 @@ hot[18] = 200.0
 o3 = b.stack_day(flat, [100.0] * 6, {'up': hot, 'down': [0.0] * 24}, 2, W)
 check('stack: an hourly aFRR price is taken for its hour only', o3 and abs(o3['up'] - 200) < 1e-6 and abs(o3['u'][18] - 1) < 1e-6, o3 and (o3['up'], o3['fcr']))
 # aFRR activation energy: 20 % of the held MW called upward all day at 300 EUR/MWh empties the battery unless it recharges
-act = {'up': [0.2] * 96, 'down': [0.0] * 96, 'pu': [300.0] * 96, 'pd': [0.0] * 96}
+act = [{'up': [0.2] * 96, 'down': [0.0] * 96, 'pu': [300.0] * 96, 'pd': [0.0] * 96}]
 o4 = b.stack_day(flat, None, {'up': [10.0] * 6, 'down': [0.0] * 6}, 2, W, act=act)
 eta = b.PARAMS['rte'] ** 0.5
-called = np.repeat(o4['u'], 16) * 0.2 * b.DT
+called = o4['ue']
 prev = np.concatenate([[1.0], o4['soc'][:-1]])
 check('stack: activated energy leaves the battery and is paid at the energy price',
       o4 and np.allclose(o4['soc'], prev + eta * o4['c'] * b.DT - (o4['d'] * b.DT + called) / eta, atol=1e-7)
-      and abs(o4['en'] - 300 * called.sum()) < 1e-6 and o4['mwh'] <= 4 + 1e-7 and o4['c'].sum() > 0, o4 and (o4['en'], o4['mwh']))
+      and abs(o4['en'] - 300 * called.sum()) < 1e-6 and called.sum() > 1 and o4['mwh'] <= 4 + 1e-7 and o4['c'].sum() > 0, o4 and (o4['en'], o4['mwh']))
+# a level that loses money (called upward at 1 EUR/MWh, below wear) is left: the MW is held at « never called »
+bad = [{'up': [0.5] * 96, 'down': [0.0] * 96, 'pu': [1.0] * 96, 'pd': [0.0] * 96}]
+o5 = b.stack_day(flat, None, {'up': [10.0] * 6, 'down': [0.0] * 6}, 2, W, act=bad)
+o6 = b.stack_day(flat, None, {'up': [10.0] * 6, 'down': [0.0] * 6}, 2, W)
+check('stack: a losing energy bid is not placed, the capacity is still held', o5 and abs(o5['en']) < 1e-6 and abs(o5['up'] - o6['up']) < 1e-6, o5 and (o5['en'], o5['up']))
+# downward energy at a negative price: the battery is paid to charge, then sells on day-ahead only if it pays
+neg = [{'up': [0.0] * 96, 'down': [0.25] * 96, 'pu': [0.0] * 96, 'pd': [-100.0] * 96}]
+o7 = b.stack_day(flat, None, {'up': [0.0] * 6, 'down': [1.0] * 6}, 2, W, act=neg)
+check('stack: downward energy at a negative price pays the battery and fills it', o7 and o7['en'] > 0 and abs(o7['en'] - (100 - b.PARAMS['grid_withdrawal']) * o7['we'].sum()) < 1e-6, o7 and (o7['en'], o7['we'].sum()))
+s8 = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 6, 'down': [5.0] * 6}, 2, W, fix=b.SIMPLE, act=act)
+o8 = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 6, 'down': [5.0] * 6}, 2, W, act=act)
+check('stack with energy: the fixed split holds a quarter of aFRR each way and stays below the optimum',
+      s8 and np.allclose(s8['u'], 0.25) and np.allclose(s8['w'], 0.25) and net(o8) >= net(s8) - 1e-6, s8 and (net(s8), net(o8)))
 
 print('FAILED' if fails else 'all bess optimiser checks pass')
 sys.exit(1 if fails else 0)

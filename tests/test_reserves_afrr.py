@@ -243,6 +243,21 @@ check('cbmp: no RTE column', fr.cbmp_day('Zeit;TNG_POS;TNG_NEG\n2026-12-06T23:00
 v = fr.cbmp_day(cbmp_csv(datetime(2026, 10, 24, 22, tzinfo=timezone.utc), 25, lambda t: 10), date(2026, 10, 25))
 check('cbmp: 25-hour day folded on 96', v is not None and len(v[1]['up']) == 96 and v[0]['up'] == 10, v and v[0])
 
+# Germany: what a bid at day-ahead ± m is called to deliver (pay-as-cleared): the same synthetic file, read on the
+# RTE columns against a flat day-ahead price of 200: up 300 all day, 15 000 at 15:15, nothing at 03:00; down 50 in the first hour
+g = fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 15000 if spike[0] <= t < spike[1] else None if hole[0] <= t < hole[1] else 300), date(2026, 12, 7),
+                 [200.0] * 96, cols=('RTE_POS', 'RTE_NEG'))
+check('bids: parsed, one list of 96 per level', g is not None and all(len(g[k]) == len(fr.DE_BIDS) and all(len(x) == 96 for x in g[k]) for k in ('up', 'pu', 'down', 'pd')), g and list(g))
+if g:
+    check('bids: an upward bid at day-ahead + 100 is called whenever the price reaches 300, paid 300',
+          g['up'][2][60] == 1 and g['pu'][2][60] == 300 and g['up'][2][12] == 0 and g['pu'][2][12] is None, (g['up'][2][10:14], g['pu'][2][58:62]))
+    check('bids: at day-ahead + 200 only the spike calls it, paid the spike price', sum(g['up'][3]) == 1 and g['up'][3][61] == 1 and g['pu'][3][61] == 15000, sum(g['up'][3]))
+    check('bids: a downward bid is called when the price is at or under day-ahead − m, and pays it',
+          g['down'][2][:5] == [1, 1, 1, 1, 0] and g['pd'][2][0] == 50 and sum(g['down'][3]) == 0, (g['down'][2][:5], g['pd'][2][:2], sum(g['down'][3])))
+check('bids: no day-ahead prices, or a file without the area: nothing', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 300), date(2026, 12, 7), None) is None
+      and fr.cbmp_bids('Zeit;RTE_POS;RTE_NEG\n2026-12-06T23:00:00Z;1;1\n', date(2026, 12, 7), [1.0] * 96) is None)
+check('bids: incomplete day refused', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 1, n_missing=3000), date(2026, 12, 7), [1.0] * 96, cols=('RTE_POS', 'RTE_NEG')) is None)
+
 fr.DIAG.clear()
 
 

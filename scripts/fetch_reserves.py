@@ -872,7 +872,10 @@ def main():
     ae = doc['afrr_energy']
     want_e = [paris_today - timedelta(days=i) for i in range(1, (paris_today - AFRR_FROM).days + 1)]
     de_held, de_new = de_energy_held(), {}
-    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae or x.isoformat() not in de_held][:int(arg('--energy-days', 10))]
+    # a day is asked again while it lacks the French prices, or the German bids when they can be worked out (a day
+    # whose German day-ahead prices are not 96 quarter-hours, the 23-hour day, never can)
+    de_ok = lambda x: len(de_day_ahead(x) or []) == 96   # noqa: E731
+    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae or (x.isoformat() not in de_held and de_ok(x))][:int(arg('--energy-days', 10))]
     got, qhs = afrr_energy(ask_e, left=None if arg('--energy-days') else left, de=de_new)
     ae.update(got)
     save_afrr_energy_qh(qhs)
