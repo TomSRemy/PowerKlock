@@ -204,7 +204,8 @@ def main():
                         const c = card.querySelector('canvas'); if (!c || !vis(c) || !c.getBoundingClientRect().height) return null;   // a hidden chart is not a gap
                         const g = card.getBoundingClientRect().bottom - c.getBoundingClientRect().bottom; return g > 90 ? (c.id || '?') + ' ' + Math.round(g) + 'px' : null; }}).filter(Boolean);
                     // the charter (STYLEGUIDE § 5 and § 6 bis): nothing under 10 px; an arrow takes the colour of its
-                    // direction (▲ red, ▼ green); a key figure itself stays white
+                    // direction (▲ red, ▼ green); a key figure itself stays white. A physical quantity whose card says more is
+                    // good news (data-good="up": renewables, availability, decision D2) takes the reverse: ▲ green, ▼ red
                     const rgb = c => (c.match(/\\d+/g) || []).slice(0, 3).map(Number);
                     const red = c => {{ const [r, g, b] = rgb(c); return r > 180 && g < 130 && b < 130; }};
                     const green = c => {{ const [r, g, b] = rgb(c); return g > 160 && r < 120; }};
@@ -214,7 +215,8 @@ def main():
                         if (![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
                         const cs = getComputedStyle(e), fs = parseFloat(cs.fontSize), t = e.textContent.trim();
                         if (fs > 0 && fs < 9.95) style.push('text under 10 px (' + cs.fontSize + '): ' + t.slice(0, 30));
-                        if (/^▲/.test(t) && green(cs.color) || /^▼/.test(t) && red(cs.color)) style.push('arrow coloured against its direction: ' + t.slice(0, 30));
+                        const up = !!e.closest('.kpi-card[data-good="up"]'), bad = up ? red : green, good = up ? green : red;
+                        if (/^▲/.test(t) && bad(cs.color) || /^▼/.test(t) && good(cs.color)) style.push('arrow coloured against its direction' + (up ? ' (more is good)' : '') + ': ' + t.slice(0, 30));
                     }});
                     root.querySelectorAll('.kpi-card .kpi-value').forEach(v => {{ if (vis(v) && (red(getComputedStyle(v).color) || green(getComputedStyle(v).color))) style.push('coloured key figure: ' + v.textContent.trim().slice(0, 20)); }});
                     return {{ overflow: document.documentElement.scrollWidth > {width} + 2, undrawn, gaps, style: [...new Set(style)].slice(0, 5) }};
@@ -274,7 +276,8 @@ def main():
         if part(0) and p.evaluate("!!document.getElementById('cf-ex')"):
             p.evaluate("showPage('carbonfoot')"); p.wait_for_timeout(1500)
             p.evaluate("document.getElementById('cf-example').click()"); p.wait_for_timeout(9000)
-            p.evaluate("[...document.querySelectorAll('#page-carbonfoot .pk-views .tab-btn')].find(b => b.textContent === 'Carbon').click()"); p.wait_for_timeout(1500)
+            # the view that shows the carbon matrix: « Détail » / Detail in the site's layout, Carbon in the previous one (?classic=1)
+            p.evaluate("(() => { const want = document.documentElement.classList.contains('pk-beta') ? 'Detail' : 'Carbon'; [...document.querySelectorAll('#page-carbonfoot .pk-views .tab-btn')].find(b => pkEN(b.textContent.trim()) === want).click(); })()"); p.wait_for_timeout(1500)
             p.evaluate("(document.querySelector('#cf-ex td[data-a]') || {click(){}}).click()"); p.wait_for_timeout(800)
             if 'g/kWh' not in p.evaluate("document.getElementById('cf-ex-detail').innerText"):
                 errors.append('[tools] carbon explorer: a click on the matrix opens no detail')

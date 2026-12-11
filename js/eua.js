@@ -24,9 +24,10 @@ function _fuelDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
-function _fuelKpi(label, value, unit, sub, tone) {
+// good: a physical quantity says which way is good news, 'up' (renewables, availability) or 'down' (CO₂, outages): js/kpi-tone.js
+function _fuelKpi(label, value, unit, sub, tone, good) {
   const cls = tone === 'up' ? 'kpi-up' : tone === 'down' ? 'kpi-down' : 'kpi-flat';
-  return `<div class="kpi-card ${cls}"><div class="kpi-label">${label}</div>` +
+  return `<div class="kpi-card ${cls}"${good === 'up' || good === 'down' ? ` data-good="${good}"` : ''}><div class="kpi-label">${label}</div>` +
     `<div class="kpi-value">${value}<span class="kpi-unit">${unit || ''}</span></div>` +
     `<div class="kpi-meta">${sub || ''}</div></div>`;
 }
@@ -518,8 +519,11 @@ async function renderSparkHistory() {
   const info = h && h.info;
   if (!info) { document.getElementById('sprh-note').textContent = ''; return; }
   const firstFuel = (PKC.pts('eua', true)[0] || [])[0];
-  document.getElementById('sprh-note').innerHTML =
-    `${zone}: ${info.n} delivery days from ${_fuelDate(info.first)} to ${_fuelDate(info.last)}. ` +
+  document.getElementById('sprh-note').innerHTML = (!window.PKI18n || PKI18n.lang !== 'en')
+    ? `${zone} : ${info.n} jours de livraison du ${_fuelDate(info.first)} au ${_fuelDate(info.last)}. ` +
+      `Gaz = TTF day-ahead échangé la veille de la livraison ; carbone = clôture EUA ${PKC.contractLabel('eua')} ; charbon = API2 ${PKC.contractLabel('coal')} au cours de clôture EUR/USD. ` +
+      `Pointe = 08:00–20:00. L’historique des combustibles commence le ${_fuelDate(firstFuel)} ; hors FR, les zones n’ont d’historique day-ahead que depuis la date de couverture du rattrapage.`
+    : `${zone}: ${info.n} delivery days from ${_fuelDate(info.first)} to ${_fuelDate(info.last)}. ` +
     `Gas = TTF day-ahead traded the day before delivery; carbon = EUA ${PKC.contractLabel('eua')} close; coal = API2 ${PKC.contractLabel('coal')} at the EUR/USD close. ` +
     `Peak = 08:00–20:00. Fuel history starts ${_fuelDate(firstFuel)}; zones other than FR only have day-ahead history since the backfill coverage date.`;
 }

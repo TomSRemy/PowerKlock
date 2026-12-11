@@ -16,9 +16,9 @@
   'use strict';
   const nav = document.getElementById('sidebar');
   if (!nav) return;
-  // beta (js/beta.js, off by default): its style sheet loads here, before anything paints, and its site map has an address
-  let beta = false; try { beta = localStorage.getItem('pk-beta') === '1'; } catch (_) {}
-  const betaQ = /[?&]beta=([01])/.exec(location.search); if (betaQ) beta = betaQ[1] === '1';
+  // the new layout (js/beta.js, the site since 10 Dec. 2026; window.pkLayoutNew is decided in the index.html head, where a
+  // reader can still keep the previous version until 24 Dec. 2026): its style sheet loads here, before anything paints
+  let beta = window.pkLayoutNew !== false;
   // not on the public page, nor on a shared dashboard (#solo=): those keep their own bare layout
   const de = document.documentElement;
   if (beta && (de.classList.contains('pk-public') || de.classList.contains('pk-bare') || document.body.classList.contains('pk-solo'))) beta = false;
@@ -111,8 +111,13 @@
     'markets/capacity': { page: 'capgc' } });
   // Formation › Vidéos and Fiches (js/beta-learn.js, owner, 8 Dec. 2026)
   if (beta) Object.assign(R, { 'learn/videos': { page: 'learn' }, 'learn/guides': { page: 'learnguides' } });
-  // the page an address without a page opens: Today, or in the beta the page chosen in Settings › Display (this browser)
-  const startRoute = () => { if (!beta) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
+  // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, no menu entry
+  if (beta) Object.assign(R, { 'tools/bess-stack': { page: 'pkmk-bess' }, 'tools/load-cost': { page: 'pkmk-load' } });
+  // the page an address without a page opens (owner, 10 Dec. 2026): the one the reader chose in Settings › Display or on
+  // Home (Accueil, Aujourd'hui or Mes tableaux, kept in this browser), Home by default; the phone app (?app=1, js/app.js)
+  // opens on Today; the previous layout on Today. Also read by js/gate.js (an address an account may not open leads here).
+  const startRoute = () => { if (!beta || /[?&]app=1/.test(location.search)) return 'today'; let v = null; try { v = localStorage.getItem('pk-start'); } catch (_) {} return v && R[v] ? v : 'home'; };
+  window.pkStartRoute = startRoute;
 
   // the menu: [section, [[route, label, icon, group bar?]]]
   const MENU = [
@@ -196,7 +201,9 @@
       '<div class="sidebar-section-label" onclick="toggleSection(\'' + id + '\')">' + sec + ' ' + CHEV + '</div>' +
       '<div class="sidebar-section-items" id="' + id + '-items">' + items.map(x => item(...x)).join('') + '</div></div>';
   });
-  h += '<div class="pk-nv-foot">' + FOOT.map(([r, l]) => '<a class="pk-nv-small" id="nav-' + R[r].page + '" href="#' + r + '" data-route="' + r + '">' + l + '</a>').join('') + '</div>';
+  h += '<div class="pk-nv-foot">' + FOOT.map(([r, l]) => '<a class="pk-nv-small" id="nav-' + R[r].page + '" href="#' + r + '" data-route="' + r + '">' + l + '</a>').join('') +
+    // the previous layout, kept for a reader who chose it (until 24 Dec. 2026): one link back to the new one
+    (beta ? '' : '<a class="pk-nv-small pk-nv-layout" href="?classic=0" onclick="if (window.pkSetLayout) { pkSetLayout(false); return false; }">New version</a>') + '</div>';
   nav.innerHTML = h;
   if (keep) keep.remove();
   nav.classList.add('pk-nv');
@@ -524,7 +531,7 @@
       return;
     }
     // an address typed by hand that is not a page (shared-dashboard and sign-in addresses left alone)
-    if (/^#[a-z]/i.test(location.hash) && !foreignHash()) { notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.'); current = null; go('today', false); }
+    if (/^#[a-z]/i.test(location.hash) && !foreignHash()) { notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici votre page d’ouverture. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing your start page. The menu and the search lead to every page.'); current = null; go('today', false); }
   });
 
   // a script that sets location.hash (a tile, the rail of the beta) relies on popstate, which not every browser fires on a
@@ -565,7 +572,7 @@
     document.addEventListener('click', e => { if (e.target.closest('#go-tabs-nav .tab-btn') || ((e.target.closest('.page.active .pr-tabs-bar .tab-btn') || e.target.closest('.page.active .pk-subviews .tab-btn')) && !silent)) setTimeout(() => write(detect(), true), 0); });
     if (document.body.classList.contains('pk-solo') || foreignHash()) { mark(detect()); return; }
     const r = routeOfHash();
-    if (!r && /^#[a-z]/i.test(location.hash)) notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici Aujourd’hui. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing Today. The menu and the search lead to every page.');
+    if (!r && /^#[a-z]/i.test(location.hash)) notice((!window.PKI18n || PKI18n.lang !== 'en') ? 'Page introuvable (adresse ancienne ou mal tapée) : voici votre page d’ouverture. Le menu et la recherche mènent à toutes les pages.' : 'Page not found (old or mistyped address): showing your start page. The menu and the search lead to every page.');
     go(r || startRoute(), false);
   }, 30));
 

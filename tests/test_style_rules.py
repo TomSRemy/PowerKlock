@@ -33,6 +33,15 @@ if not re.search(r'const STEADY = 0\.5;', tone):
     errors.append('kpi-tone.js: the steady threshold is 0.5 %')
 if '.kpi-card .kpi-value { color: var(--text) !important; }' not in tone:
     errors.append('kpi-tone.js: the key figure itself stays white (var(--text))')
+# D2 (owner, 10 Dec. 2026): physical quantities take a good / bad tone, the card saying which way is good
+if "c.dataset.good === 'up'" not in tone or '.kpi-card[data-good="up"] .pk-tone-rise' not in tone:
+    errors.append('kpi-tone.js: a card with data-good="up" turns a rise green and a fall red (decision D2)')
+_ix = read('index.html')
+for _k, _g in (('fr-ren', 'up'), ('fr-co2', 'down'), ('eu-ren', 'up'), ('eu-co2', 'down')):
+    if not re.search(r'data-good="%s">\s*<div class="kpi-label">[^<]*</div>\s*<div class="kpi-value" id="gm-kpi-%s"' % (_g, _k), _ix):
+        errors.append(f'index.html: the Mix card gm-kpi-{_k} must say data-good="{_g}" (decision D2)')
+if re.search(r'#gm-main-kpi-strip \.kpi-(?:card|meta)[^{]*\{[^}]*(?:kpi-flat|text2)', read('css/beta.css')):
+    errors.append('css/beta.css: the Mix strip is no longer forced neutral (decision D2)')
 css = read('css/site.css')
 root = re.search(r':root\s*\{(.*?)\}', css, re.S).group(1)
 var = lambda n: (re.search(r'--' + n + r'\s*:\s*([^;]+);', root) or [None, ''])[1].strip().lower()

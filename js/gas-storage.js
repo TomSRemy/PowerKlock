@@ -94,16 +94,16 @@
     const ly = a.lastYear == null ? null : a.full - a.lastYear;
     document.getElementById('gsto-kpis').innerHTML =
       _fuelKpi(T('Remplissage UE', 'EU filling level'), nf(a.full, 1), '%',
-        (a.twh != null && a.wgv ? `${nf(a.twh, 0)} TWh ${T('sur', 'of')} ${nf(a.wgv, 0)} TWh · ` : '') + day(a.date)) +
+        (a.twh != null && a.wgv ? `${nf(a.twh, 0)} TWh ${T('sur', 'of')} ${nf(a.wgv, 0)} TWh · ` : '') + day(a.date), null, 'up') +
       _fuelKpi(T('Écart à la moyenne 5 ans', 'Gap to the 5-year mean'), sg(gap, 1), 'pts',
-        gap == null ? '' : `${sg(twh(gap), 0)} TWh vs ${nf(a.mean5, 1)} % (${r})`, gap == null ? null : gap >= 0 ? 'up' : 'down') +
+        gap == null ? '' : `${sg(twh(gap), 0)} TWh vs ${nf(a.mean5, 1)} % (${r})`, gap == null ? null : gap >= 0 ? 'up' : 'down', 'up') +
       _fuelKpi(T('Un an plus tôt', 'A year earlier'), nf(a.lastYear, 1), '%',
-        ly == null ? '' : `${T('même jour', 'same day')}, ${gy(a.gasYear - 1)} · ${sg(ly, 1)} pts`) +
+        ly == null ? '' : `${T('même jour', 'same day')}, ${gy(a.gasYear - 1)} · ${sg(ly, 1)} pts`, null, 'up') +
       _fuelKpi(T('Scénario au 31 mars', 'Scenario to 31 March'), p ? nf(p.median[p.median.length - 1], 0) : '–', '%',
         p ? `${T('médiane de', 'median of')} ${p.winters.length} ${T('hivers rejoués', 'replayed winters')} · ${T('plus tendu', 'tightest')} (${gy(p.tightest.year)}) : ${nf(p.tightest.end, 0)} %` : '') +
       _fuelKpi(T('Soutirage net (7 j)', 'Net withdrawal (7 d)'), w ? nf(w.last7, 0) : '–', T('GWh/j', 'GWh/d'),
         w && w.mean5 != null ? `${T('moyenne 5 ans au même jour', '5-year mean, same day')} : ${nf(w.mean5, 0)} ${T('GWh/j', 'GWh/d')}` : '',
-        w && w.mean5 != null && w.last7 != null ? (w.last7 > w.mean5 ? 'down' : 'up') : null);
+        w && w.mean5 != null && w.last7 != null ? (w.last7 > w.mean5 ? 'down' : 'up') : null, 'down');
   }
 
   function drawEU(j) {

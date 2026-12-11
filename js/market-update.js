@@ -801,8 +801,8 @@ window.PKHydro = {
       const big = me.v > 2e7, lv = big ? (me.v / 1e6).toFixed(1) : (me.v / 1e3).toFixed(0), unit = big ? 'TWh' : 'GWh';
       const sg = v => v == null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(0);
       kp.innerHTML = _fuelKpi(_muT('Stock', 'Stored'), lv, unit, _muT('semaine du ', 'week of ') + me.d) +
-        _fuelKpi(_muT('vs normale', 'vs normal'), sg(me.vsMean), '%', _muT(`moyenne de ${me.n} années, même semaine`, `mean of ${me.n} years, same week`)) +
-        _fuelKpi(_muT('vs l’an dernier', 'vs last year'), sg(me.vsPrev), '%', _muT('même semaine', 'same week')) +
+        _fuelKpi(_muT('vs normale', 'vs normal'), sg(me.vsMean), '%', _muT(`moyenne de ${me.n} années, même semaine`, `mean of ${me.n} years, same week`), null, 'up') +
+        _fuelKpi(_muT('vs l’an dernier', 'vs last year'), sg(me.vsPrev), '%', _muT('même semaine', 'same week'), null, 'up') +
         _fuelKpi(_muT('Rang en Europe', 'Rank in Europe'), (rows.indexOf(me) + 1) + ' / ' + rows.length, '', _muT('écart à la normale', 'gap to normal'));
     }
   },

@@ -1162,7 +1162,7 @@
     modal(`
       <div class="pkd-auth">
         <button class="pkd-ic pkd-auth-x" data-close type="button" title="Close">✕</button>
-        <img class="pkd-auth-logo" src="assets/logo-header.png" alt="PowerKlock" translate="no">
+        <img class="pkd-auth-logo" src="assets/logo-header-beta.png" alt="PowerKlock" translate="no">
         <div class="pkd-auth-title">${V.title}</div>
         <div class="pkd-auth-sub">${V.sub}</div>
         <form class="pkd-auth-form" id="pkd-auth-form" novalidate>${V.body}

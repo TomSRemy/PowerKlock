@@ -40,7 +40,7 @@ window.pkLandingStart = function () {
 
   // ── texts (French first, English ready) ──
   const I = {
-    beta: ['bêta', 'beta'], eyebrow: ['Électricité · France et Europe', 'Power · France and Europe'], discover: ['Découvrir le site', 'Discover the site'], published: ['publié', 'published'],
+    eyebrow: ['Électricité · France et Europe', 'Power · France and Europe'], discover: ['Découvrir le site', 'Discover the site'], published: ['publié', 'published'],
     note0: ['Données publiques recoupées, méthode publiée · accès gratuit sur validation', 'Public data, cross-checked, method published · free access on approval'], 'b-ppa': ['PPA benchmark · France', 'PPA benchmark · France'], 'u-ppas': ['€/MWh solaire', '€/MWh solar'], 'u-ppaw': ['€/MWh éolien', '€/MWh wind'],
     'k-news': ['Veille', 'Intelligence'], 'l-news': ['Presse, réglementation, articles de recherche, consultations et leurs dates limites, triés par sujet et par impact. Choisissez vos sujets : l\'essentiel arrive chaque matin dans votre boîte mail.', 'Press, regulation, research papers, consultations and their deadlines, sorted by topic and impact. Pick your subjects: what matters lands in your inbox every morning.'],
     nl: ['Votre veille de marché, chaque jour ouvré', 'Your market brief, every working day'], 'open-news': ['Ouvrir la veille', 'Open the news'], d30: ['30 j', '30 d'], signin: ['Se connecter', 'Sign in'],
@@ -589,7 +589,7 @@ function buildTiles() {
     if (st === 'approved') {
       try { localStorage.setItem('pk-approved', '1'); } catch (_) {}
       if (from) enter(from);
-      setTimeout(() => { location.href = './#today'; }, from ? 650 : 0);
+      setTimeout(() => { location.href = './'; }, from ? 650 : 0);   // the site opens on the reader's start page (js/nav-v2.js startRoute: Home by default)
       return;
     }
     say(st === 'refused'
@@ -641,5 +641,5 @@ function buildTiles() {
   });
   // back from Google, or already signed in on this browser
   if (A && A.configured) { A.ready().then(u => { if (u) afterSignIn(null); }); if (A.onChange) A.onChange(u => { if (u) afterSignIn(null); }); }
-  const fl = $('#flogo'); if (fl && !fl.getAttribute('src')) fl.src = 'assets/logo-header.png';
+  const fl = $('#flogo'); if (fl && !fl.getAttribute('src')) fl.src = 'assets/logo-header-beta.png';
 };

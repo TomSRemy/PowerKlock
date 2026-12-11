@@ -88,8 +88,18 @@
   // a tooltip or label set later on an element already there (a star's title, a chart's aria-label) is translated too
   const attr = (e, a) => { const v = e.getAttribute(a); if (!v || (e.closest && e.closest('[translate="no"]'))) return; const n = tr(v); if (n !== v) e.setAttribute(a, n); };
   const obs = new MutationObserver(ms => { for (const m of ms) { if (m.type === 'attributes') attr(m.target, m.attributeName); else if (m.type === 'characterData') queued.add(m.target); else m.addedNodes.forEach(n => queued.add(n)); } if (!raf) raf = requestAnimationFrame(flush); });
-  const plugin = { id: 'pkI18n', beforeUpdate(ch) {
+  // tooltip lines written by a chart's own callbacks go through the dictionary too (French numbers, months, labels)
+  const trOut = v => typeof v === 'string' ? tr(v) : Array.isArray(v) ? v.map(x => typeof x === 'string' ? tr(x) : x) : v;
+  const wrapTips = o => {
+    const cb = o && o.plugins && o.plugins.tooltip && o.plugins.tooltip.callbacks; if (!cb || typeof cb !== 'object') return;
+    for (const k of ['title', 'beforeTitle', 'afterTitle', 'beforeBody', 'afterBody', 'beforeLabel', 'label', 'afterLabel', 'beforeFooter', 'footer', 'afterFooter']) {
+      const f = cb[k]; if (typeof f !== 'function' || f.pkI18n) continue;
+      const g = function () { return trOut(f.apply(this, arguments)); }; g.pkI18n = true; cb[k] = g;
+    }
+  };
+  const plugin = { id: 'pkI18n', beforeInit(ch) { if (D) wrapTips(ch.config.options); }, beforeUpdate(ch) {
     if (!D) return;
+    wrapTips(ch.config.options);
     (ch.config.data.datasets || []).forEach(d => { if (typeof d.label === 'string') d.label = tr(d.label); });
     const o = ch.config.options || {};
     Object.values(o.scales || {}).forEach(s => { if (s.title && typeof s.title.text === 'string') s.title.text = tr(s.title.text); });

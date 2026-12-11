@@ -316,7 +316,9 @@ async function loadFromJSON(opts) {
     if (badge) { badge.textContent = 'ENTSO-E · ' + upd; badge.style.color = 'var(--accent)'; }
     // Recompute negHours from actual hourly data (handles 15min resolution)
     pricesData.forEach(z => {
-      if (z.hourly && z.hourly.length > 0) {
+      // the published negative hours win (counted on every step of the day: the 25-hour day has 100 quarter-hours,
+      // the series 96); recomputed from the series only when the file carries none
+      if (z.hourly && z.hourly.length > 0 && !(z.negHrs > 0)) {
         z.negHrs = negHoursFromData(z.hourly);
       }
     });

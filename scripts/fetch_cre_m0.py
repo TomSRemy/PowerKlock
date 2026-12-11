@@ -27,6 +27,8 @@ from datetime import date, datetime, timezone
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pk_time import slot_weights   # noqa: E402
 OUT = os.path.join(ROOT, 'data', 'cre_m0.json')
 URL = 'https://www.cre.fr/fileadmin/Documents/Open_data/Transition_energetique_et_appels_d_offres/Publication_donnees_CR.xlsx'
 PAGE = 'https://www.cre.fr/documents/open-data/donnees-necessaires-au-calcul-des-complements-de-remuneration.html'
@@ -138,22 +140,26 @@ def estimates(months):
             c = cr.get(day)
             if c:
                 a['dC'] += 1
+            # the month's real hours: the hour 02:00-03:00 of the 25-hour day (last Sunday of October), held once in
+            # the 96 slots, counts twice, as at the CRE (October 2026: 166.17 at the CRE, 166.39 on the plain slots)
+            kq = slot_weights(day)
             for q in range(96):
                 v = p[q]
                 if v is None:
                     continue
-                a['pAll'] += v; a['nAll'] += 1
+                k = kq[q]
+                a['pAll'] += v * k; a['nAll'] += k
                 # capture price: every step, negative prices included
-                wa, sa = max(0.0, win[q] or 0.0), max(0.0, sol[q] or 0.0)
+                wa, sa = k * max(0.0, win[q] or 0.0), k * max(0.0, sol[q] or 0.0)
                 a['wA'] += wa; a['wpA'] += wa * v; a['sA'] += sa; a['spA'] += sa * v
                 if v < 0:
-                    a['negQ'] += 1
+                    a['negQ'] += k
                     continue
-                a['pPos'] += v; a['nPos'] += 1
+                a['pPos'] += v * k; a['nPos'] += k
                 if c:
-                    cw, cs = max(0.0, c['wind'][q] or 0.0), max(0.0, c['solar'][q] or 0.0)
+                    cw, cs = k * max(0.0, c['wind'][q] or 0.0), k * max(0.0, c['solar'][q] or 0.0)
                     a['wC'] += cw; a['wpC'] += cw * v; a['sC'] += cs; a['spC'] += cs * v
-                w, s = max(0.0, win[q] or 0.0), max(0.0, sol[q] or 0.0)
+                w, s = k * max(0.0, win[q] or 0.0), k * max(0.0, sol[q] or 0.0)
                 a['w'] += w; a['wp'] += w * v; a['s'] += s; a['sp'] += s * v
         if not a['nAll']:
             continue

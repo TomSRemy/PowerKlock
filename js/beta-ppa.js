@@ -136,6 +136,7 @@
     $('pkb-pp-line').addEventListener('click', e => { if (e.target.closest('[data-pkb-adv]')) { e.preventDefault(); openInputs(); } });
     document.addEventListener('pk-ppa-run', () => { fill(); other(); });
     document.addEventListener('pk-ppa-refs', meta);
+    document.addEventListener('pk-ppa-refs', () => { const h = $('pkb-pp-hero'), B = window.PKPpa && PKPpa.brief && PKPpa.brief(); if (h && h.dataset.nopub && B && B.horizon) h.querySelector('.pkb-pp-hero-s').textContent = noPubText(B); });
   }
   function openInputs() {
     const s = $('hs-pp-in'); if (!s) return;
@@ -144,6 +145,15 @@
   // the offer read against the pricer: the pricer's own reading (pp-offer-out), shown here
   function offer() { const a = $('pp-offer-out'), b = $('pkb-pp-offer-out'); if (a && b) b.innerHTML = a.innerHTML; }
 
+  // the line under an empty price: why (the generator's years) and what the reference methods give, once they are known
+  function noPubText(B) {
+    const hz = B.horizon, t0 = B.tenor[0], t1 = B.tenor[B.tenor.length - 1], techL = B.tech === 'wind' ? T('Éolien', 'Wind') : T('Solaire', 'Solar');
+    const refs = ['build', 'fpc', 'wx', 'eu'].map(k => B.ppaRefs[k]).filter(x => x != null && isFinite(x));
+    return `${techL} · ${t0}${t1 > t0 ? '–' + t1 : ''} · ` + T(`pas de prix publié : le générateur de scénarios simule ${hz[0]}–${hz[1]}. `, `no published price: the scenario generator simulates ${hz[0]}–${hz[1]}. `)
+      + (refs.length > 1 ? T(`Méthodes de référence : ${nf(Math.min(...refs))} à ${nf(Math.max(...refs))} €/MWh (« Comparer les méthodes »). `, `Reference methods: ${nf(Math.min(...refs))} to ${nf(Math.max(...refs))} €/MWh (« Compare the methods »). `)
+        : refs.length ? T(`Méthode de référence (tendance de capacité) : ${nf(refs[0])} €/MWh. `, `Reference method (capacity trend): ${nf(refs[0])} €/MWh. `) : '')
+      + T(`Pour un prix publié, terminez la livraison en ${hz[1]} au plus tard.`, `For a published price, end the delivery in ${hz[1]} at the latest.`);
+  }
   let last = null;
   function fill() {
     const P = window.PKPpa, B = P && P.brief && P.brief(); if (!B) return;
@@ -178,11 +188,17 @@
     const risk = riskLines.reduce((a, [, v]) => a + v, 0);
     const pub = B.gen && B.pub != null ? B.pub : W ? W.price : null;
     hero.querySelector('.pkb-pp-hero-v').innerHTML = `${nf(pub)}<small> €/MWh</small>`;
-    hero.querySelector('.pkb-pp-hero-s').textContent = `${techL} · ${t0}${t1 > t0 ? '–' + t1 : ''} · ${B.gen ? T('générateur de scénarios v2', 'scenario generator v2') : T('moyenne des méthodes cochées', 'average of the methods ticked')}`;
+    // a delivery past the years the generator simulates has no published price: say so, with the reference methods' range,
+    // and take the previous delivery's cascade and sentence away (they were read as this delivery's)
+    const hz = B.horizon, noPub = pub == null && B.gen && hz && (t1 > hz[1] || t0 < hz[0]);
+    hero.querySelector('.pkb-pp-hero-s').textContent = noPub ? noPubText(B)
+      : `${techL} · ${t0}${t1 > t0 ? '–' + t1 : ''} · ${B.gen ? T('générateur de scénarios v2', 'scenario generator v2') : T('moyenne des méthodes cochées', 'average of the methods ticked')}`;
+    hero.dataset.nopub = noPub ? '1' : '';
+    if (pub == null && typeof noDataMsg === 'function') noDataMsg('pkb-pp-wf', T('Pas de prix publié pour cette livraison', 'No published price for this delivery'), noPub ? T(`Le générateur simule ${hz[0]}–${hz[1]}.`, `The generator simulates ${hz[0]}–${hz[1]}.`) : '');
     const fair = pub != null ? pub - risk : null;
     $('pkb-pp-cards').innerHTML = [
       fair != null && riskLines.length ? `<div class="kpi-card"><div class="kpi-label">${T('Prix juste', 'Fair price')}</div><div class="kpi-value">${nf(fair)}<span class="kpi-unit">€/MWh</span></div><div class="kpi-meta">${sg(-risk)} €/MWh vs ${T('prix prudent', 'cautious price')} · ${T('sans prime de risque', 'no risk premium')}</div></div>` : '',
-      B.mae != null ? `<div class="kpi-card"><div class="kpi-label">${T('Erreur au rejeu', 'Replay error')}</div><div class="kpi-value">${nf(B.mae)}<span class="kpi-unit">€/MWh</span></div><div class="kpi-meta">${B.modelRisk != null ? sg(B.mae - B.modelRisk) + ' € vs ' + T('prime d’erreur du modèle', 'model-error premium') + ' (' + nf(B.modelRisk) + ')' : ''} · ${T('écart moyen', 'mean gap')}, ${B.maeN || ''} ${T('livraisons depuis 2023', 'deliveries since 2023')}</div></div>` : '',
+      B.mae != null ? `<div class="kpi-card"><div class="kpi-label">${T('Erreur au rejeu', 'Replay error')}</div><div class="kpi-value">${nf(B.mae)}<span class="kpi-unit">€/MWh</span></div><div class="kpi-meta">${B.modelRisk != null ? sg(B.mae - B.modelRisk) + ' € vs ' + T('prime d’erreur du modèle', 'model-error premium') + ' (' + nf(B.modelRisk) + ') · ' : ''}${T('écart moyen', 'mean gap')}, ${B.maeN || ''} ${T('livraisons depuis 2023', 'deliveries since 2023')}</div></div>` : '',
     ].join('');
     offer();
     cascade(B, steps, pub);
@@ -193,8 +209,8 @@
     const share = calV ? Math.round(pub / calV * 100) : null;
     const parkT = B.useAsset ? T('la courbe ' + (B.assetName || 'chargée'), 'the curve ' + (B.assetName || 'loaded')) : T('profil national', 'national profile');
     $('pkb-pp-say').innerHTML = B.gen && prof != null ? T(
-      `Parc ${B.tech === 'wind' ? 'éolien' : 'solaire'} livré de ${t0} à ${t1}, ${parkT} : <b>${nf(pub)} €/MWh</b> au prix prudent, soit ${share} % du Cal moyen (${nf(calV)}). ${B.tech === 'wind' ? 'L’éolien vaut moins que le Cal parce qu’il produit surtout quand le vent fait baisser les prix' : 'Le solaire vaut moins que le Cal parce qu’il produit l’été et à midi'} (profil ${nf(prof)}, cannibalisation ${nf(can)}) ; les risques portés par l’acheteur coûtent ${nf(-risk)}, les écarts ${nf(-(imb || 0))}, la GO rapporte ${nf(go || 0)}.`,
-      `${B.tech === 'wind' ? 'Wind' : 'Solar'} park delivered from ${t0} to ${t1}, ${parkT}: <b>${nf(pub)} €/MWh</b> at the cautious price, ${share} % of the average Cal (${nf(calV)}). ${B.tech === 'wind' ? 'Wind is worth less than the Cal because it produces most when wind pushes prices down' : 'Solar is worth less than the Cal because it produces in summer and at midday'} (profile ${nf(prof)}, cannibalisation ${nf(can)}); the risks the buyer carries cost ${nf(-risk)}, imbalances ${nf(-(imb || 0))}, the GO brings ${nf(go || 0)}.`) : '';
+      `Parc ${B.tech === 'wind' ? 'éolien' : 'solaire'} livré de ${t0} à ${t1}, ${parkT} : <b>${nf(pub)} €/MWh</b> au prix prudent, soit ${share} % du Cal moyen pondéré par la production payée (${nf(calV)}). ${B.tech === 'wind' ? 'L’éolien vaut moins que le Cal parce qu’il produit surtout quand le vent fait baisser les prix' : 'Le solaire vaut moins que le Cal parce qu’il produit l’été et à midi'} (profil ${nf(prof)}, cannibalisation ${nf(can)}) ; les risques portés par l’acheteur coûtent ${nf(-risk)}, les écarts ${nf(-(imb || 0))}, la GO rapporte ${nf(go || 0)}.`,
+      `${B.tech === 'wind' ? 'Wind' : 'Solar'} park delivered from ${t0} to ${t1}, ${parkT}: <b>${nf(pub)} €/MWh</b> at the cautious price, ${share} % of the Cal averaged on the paid output (${nf(calV)}). ${B.tech === 'wind' ? 'Wind is worth less than the Cal because it produces most when wind pushes prices down' : 'Solar is worth less than the Cal because it produces in summer and at midday'} (profile ${nf(prof)}, cannibalisation ${nf(can)}); the risks the buyer carries cost ${nf(-risk)}, imbalances ${nf(-(imb || 0))}, the GO brings ${nf(go || 0)}.`) : '';
     $('pkb-pp-method').innerHTML = T(
       `<p><b>Prix prudent (fait foi)</b> : le prix publié par le site, celui du générateur de scénarios v2 : la valeur captée (Cal de chaque année × capture simulée, mois par mois et heure par heure) moins les risques que porte l’acheteur, chacun mesuré (erreur du modèle au 75e centile de son rejeu, couverture, volume, équilibrage, coût de couverture, diversification), moins les écarts, plus la GO, moins la marge.</p><p><b>Prix juste</b> : le même sans la prime de risque. <b>Erreur au rejeu</b> : l’écart moyen, en €/MWh, entre le prix que le générateur aurait donné et la valeur réalisée, sur les livraisons depuis 2023 pricées 1 à 3 ans avant.</p><p>La cascade regroupe en une barre les lignes de risque de la décomposition complète (« Comparer les méthodes »). Forwards : cotations de clôture des Cal France base (EEX). Détail de chaque paramètre et de sa source : onglet Méthodes › Méthodologie.</p>`,
       `<p><b>Cautious price (the one that counts)</b>: the price the site publishes, the scenario generator v2’s: the captured value (each year’s Cal × the simulated capture, month by month and hour by hour) less the risks the buyer carries, each measured (model error at the 75th percentile of its replay, hedge, volume, balancing, hedging cost, diversification), less imbalances, plus the GO, less the margin.</p><p><b>Fair price</b>: the same without the risk premium. <b>Replay error</b>: the mean gap, in €/MWh, between the price the generator would have given and the realised value, on deliveries since 2023 priced 1 to 3 years ahead.</p><p>The cascade groups the risk lines of the full breakdown (« Compare the methods ») in one bar. Forwards: closing quotes of the France baseload Cal (EEX). Each parameter and its source: Methods › Methodology tab.</p>`);

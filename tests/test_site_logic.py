@@ -92,12 +92,46 @@ def main():
         sp = p.evaluate("(async () => { const h = document.createElement('div'); document.body.appendChild(h); await PKW.get('fr-spiral').html(h); const n = h.querySelectorAll('canvas').length; h.remove(); return n; })()")
         check('dashboard widget drawn with a page\'s code (fr-spiral loads js/spiral.js)', sp > 0, sp)
 
-        # ── menu: a group's name folds and unfolds its pages without leaving the page ──
+        # ── menu (the site's layout): the open page's section is shown with the page marked; its own section's button
+        # keeps the page; another section's button opens that section on its first page (owner, 30 Nov. 2026) ──
         p.evaluate("PKNav.go('markets/spot/negative')"); p.wait_for_timeout(1200)
-        isopen = lambda: p.evaluate("document.querySelector('.pk-nav-wrap[data-entry=\"markets/spot\"]').classList.contains('open')")
-        p.click('.pk-nav-group[data-route="markets/spot"]'); p.wait_for_timeout(400); a1 = isopen()
-        p.click('.pk-nav-group[data-route="markets/spot"]'); p.wait_for_timeout(400); a2 = isopen()
-        check('menu: a group name folds then unfolds, the page stays', (a1, a2, p.evaluate("location.hash")) == (False, True, '#markets/spot/negative'), (a1, a2))
+        shown = lambda: p.evaluate("(() => { const s = document.querySelector('.pkb-pane .pkb-sec:not([hidden])'); return s ? s.dataset.sec : null; })()")
+        marked = lambda: p.evaluate("(() => { const a = document.querySelector('.pkb-pane .pkb-sec:not([hidden]) a.pkb-item.on'); return a ? a.dataset.route : null; })()")
+        m0 = (shown(), marked())
+        sec0 = m0[0] or 'elec'
+        p.click(f'.pkb-rail-b[data-sec="{sec0}"]'); p.wait_for_timeout(500)
+        m1 = (shown(), marked(), p.evaluate("location.hash"))
+        other = p.evaluate(f"[...document.querySelectorAll('.pkb-rail-b')].map(b => b.dataset.sec).find(s => s !== '{sec0}' && s !== 'home')")
+        p.click(f'.pkb-rail-b[data-sec="{other}"]'); p.wait_for_timeout(1500)
+        m2 = (shown(), marked(), p.evaluate("location.hash"))
+        check('menu: the page\'s section shown with the page marked, its button keeps the page, another opens its first page',
+              m0[1] == 'markets/spot/negative' and m1 == (sec0, 'markets/spot/negative', '#markets/spot/negative')
+              and m2[0] == other and m2[1] is not None and m2[2] == '#' + m2[1], (m0, m1, m2))
+        # the previous layout (offered until 24 Dec. 2026, ?classic=1): a group's name folds and unfolds its pages without leaving the page
+        c = b.new_page(viewport={'width': 1440, 'height': 900})
+        c.goto(url + '?classic=1#markets/spot/negative'); c.wait_for_timeout(3000)
+        isopen = lambda: c.evaluate("document.querySelector('.pk-nav-wrap[data-entry=\"markets/spot\"]').classList.contains('open')")
+        c.click('.pk-nav-group[data-route="markets/spot"]'); c.wait_for_timeout(400); a1 = isopen()
+        c.click('.pk-nav-group[data-route="markets/spot"]'); c.wait_for_timeout(400); a2 = isopen()
+        check('menu (previous layout): a group name folds then unfolds, the page stays', (a1, a2, c.evaluate("location.hash")) == (False, True, '#markets/spot/negative'), (a1, a2))
+        check('previous layout: one link back to the new one, no « bêta » button', c.evaluate("[!!document.querySelector('.pk-nv-layout'), document.documentElement.classList.contains('pk-beta'), !!document.getElementById('pk-beta-btn')]") == [True, False, False])
+        c.close()
+
+        # ── the layout and the start page (owner, 10 Dec. 2026): the new layout for everyone, an empty address opens the
+        # reader's start page (Home by default); a stored choice of the previous version is kept until 24 Dec. 2026 only ──
+        def opening(init='', addr=''):
+            q = b.new_page(viewport={'width': 1440, 'height': 900})
+            q.add_init_script("try { localStorage.setItem('pk-lang', 'fr'); " + init + " } catch (e) {}")
+            q.goto(url + addr); q.wait_for_timeout(3500)
+            r = q.evaluate("[document.documentElement.classList.contains('pk-beta'), location.hash, !!document.getElementById('pk-beta-btn'), !!document.querySelector('.pk-beta-note'), (document.querySelector('.pkb-classic') || {}).textContent || null]")
+            q.close()
+            return r
+        check('empty address: the new layout on Home, no « bêta » button or notice, « Ancienne version » at the foot of the menu', opening() == [True, '#home', False, False, 'Ancienne version'], opening())
+        check('start page chosen: Today', opening("localStorage.setItem('pk-start', 'today');")[:2] == [True, '#today'])
+        check('start page chosen: My dashboards', opening("localStorage.setItem('pk-start', 'dashboards');")[:2] == [True, '#dashboards'])
+        check('old ?beta=1 link: the site as usual', opening('', '?beta=1')[:2] == [True, '#home'])
+        check('previous version chosen (stored 0): kept before 24 Dec. 2026', opening("localStorage.setItem('pk-beta', '0'); Date.now = () => Date.parse('2026-12-24T23:00:00+01:00');")[:2] == [False, '#today'])
+        check('previous version chosen (stored 0): ignored from 25 Dec. 2026, no link', opening("localStorage.setItem('pk-beta', '0'); Date.now = () => Date.parse('2026-12-25T00:30:00+01:00');") == [True, '#home', False, False, None])
 
         # ── PPA pricer: the four methods give a price, all in a plausible range ──
         p.evaluate("PKNav.go('tools/ppa')"); p.wait_for_timeout(9000)
@@ -107,7 +141,8 @@ def main():
 
         # ── Today: a tile opens its chart full size over the page; Esc closes it and the page stays ──
         p.evaluate("PKNav.go('today')"); p.wait_for_timeout(4000)
-        t = p.locator('.mrn2-tile[data-tile]').first
+        t = p.locator('.mrn2-tile[data-tile]:visible').first   # the tiles shown (the site's layout also keeps a hidden « Coup d’œil » set)
+        check('Today: tiles shown', t.count() > 0)
         if t.count():
             t.click(); p.wait_for_timeout(800)
             opened = p.evaluate("document.getElementById('pk-tw').hidden === false && !!Chart.getChart(document.getElementById('pk-tw-chart'))")

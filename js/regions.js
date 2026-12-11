@@ -141,7 +141,7 @@
     params: [REGION_PARAM], defaults: { region: 'Occitanie' },
     async draw(cid, p) {
       const rows = await lfMonthly(p.region);
-      if (!rows.length) { noDataMsg(cid, 'No load factors for ' + p.region, 'ODRÉ'); return null; }
+      if (!rows.length) { noDataMsg(cid, ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Pas de facteurs de charge pour ' : 'No load factors for ') + p.region, 'ODRÉ'); return null; }
       const r1 = v => v == null ? null : +(+v).toFixed(1);
       _fuelChart(cid, { type: 'line', data: { labels: rows.map(r => r.ym), datasets: [
         _fuelLineDs('Wind load factor (%)', rows.map(r => r1(r.wind)), '#14D3A9', { borderWidth: 1.8 }),

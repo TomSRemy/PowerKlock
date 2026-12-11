@@ -419,8 +419,8 @@ function drawGoCalChart() {
     data: {
       labels: cals,
       datasets: [
-        { label:'Bid', data:bids, backgroundColor:rgba(C_UP,.75), borderRadius:4, borderWidth:0 },
-        { label:'Ask', data:asks, backgroundColor:rgba(C_DN,.75), borderRadius:4, borderWidth:0 },
+        { label:(!window.PKI18n || PKI18n.lang !== 'en') ? 'Bid (acheteur)' : 'Bid', data:bids, backgroundColor:rgba(C_UP,.75), borderRadius:4, borderWidth:0 },
+        { label:(!window.PKI18n || PKI18n.lang !== 'en') ? 'Ask (vendeur)' : 'Ask', data:asks, backgroundColor:rgba(C_DN,.75), borderRadius:4, borderWidth:0 },
       ]
     },
     options: {

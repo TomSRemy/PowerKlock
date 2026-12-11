@@ -578,8 +578,8 @@
       // a series that crosses or nears zero (net imports) has no meaningful % change (8 Nov 2026: « ▼ 992 % »): its change is given in its unit
       const absMove = d.id === 'flux' || (v0 != null && vN != null && (Math.sign(v0) !== Math.sign(vN) || Math.abs(v0) < 1));
       const deltaTxt = !valid.length ? (d.src || 'not available') : isFlat && !absMove ? 'stable over the window'
-        : absMove ? (Math.abs(delta) < 0.05 ? 'stable over the window' : arrow + ' ' + Math.abs(delta).toFixed(d.dec) + ' ' + d.unit + ' over the window')
-        : (arrow + ' ' + Math.abs(deltaPct).toFixed(0) + '% over the window');
+        : absMove ? (Math.abs(delta) < 0.05 ? 'stable over the window' : arrow + ' ' + Math.abs(delta).toFixed(d.dec) + ' ' + d.unit + (_fr() ? ' sur la fenêtre' : ' over the window'))
+        : (arrow + ' ' + Math.abs(deltaPct).toFixed(0) + (_fr() ? ' % sur la fenêtre' : '% over the window'));
       const min = valid.length ? Math.min.apply(null, valid) : 0;
       const max = valid.length ? Math.max.apply(null, valid) : 1;
       const range = (max - min) || 1;
@@ -666,8 +666,14 @@
             color: '#7A93AB', font: { family: 'JetBrains Mono', size: 10 },
             autoSkip: false, maxRotation: 0,
             callback: function (val, idx) {
-              const labels = _buildXLabels();
-              return labels[idx] || '';
+              const labels = _buildXLabels(), l = labels[idx];
+              if (!l) return '';
+              // (layout audit, 10 Dec. 2026) on a phone a day is 50 px wide and « lun. 07/12 » needs 65: the labels
+              // ran over each other. Under 70 px a day the date alone, under 38 px one day in two.
+              const spd = STATE.data.slotsPerDay || 24, per = (this.width || 600) / Math.max(1, labels.length / spd);
+              if (per >= 70) return l;
+              const short = l.split(' ').pop();
+              return per >= 38 || Math.round(idx / spd) % 2 === 0 ? short : '';
             },
           },
         },

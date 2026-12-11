@@ -3,10 +3,10 @@
 // copy is kept so the app still opens, with its last data, without a network. Only the site's own files are kept: the
 // page, its scripts, styles and images, and the data files the app reads. It also shows the alert notifications
 // (scripts/alerts.py sends them through Web Push) and opens the app's Alerts tab when one is touched.
-const CACHE = 'pk-v2';   // v2 (Dec. 2026): drops the copies of the licensed market files kept before
+const CACHE = 'pk-v3';   // v3 (10 Dec. 2026): the new layout becomes the site, copies of the previous one are dropped; v2 dropped the licensed market files
 const KEEP = /^\/(index\.html)?$|^\/(js|css|assets)\/|^\/data\/[^/]+\.json$|^\/data\/history\/daily\/|^\/manifest\.webmanifest$/;
 
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/css/site.css', '/js/app.js', '/assets/logo-header.png']).catch(() => {}))); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/css/site.css', '/js/app.js', '/assets/logo-header-beta.png']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 
 self.addEventListener('fetch', e => {

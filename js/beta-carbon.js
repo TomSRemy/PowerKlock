@@ -253,7 +253,7 @@ details.pkb-meth { margin-top: 8px; }
           '<button type="button" class="pk-gf-btn active" data-o="std">' + T('Offre standard', 'Standard offer') + '</button>' +
           '<button type="button" class="pk-gf-btn" data-o="go">' + T('Offre verte (GO)', 'Green offer (GOs)') + '</button>' +
           '<button type="button" class="pk-gf-btn" data-o="ppa">PPA</button></div>' +
-        '<div class="cf-status" id="pkb-cf-offer-t">' + T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : EEX). Les garanties d’origine, le PPA et le facteur du fournisseur se règlent ci-dessous.', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: EEX). Guarantees of origin, the PPA and the supplier factor are set below.') + '</div></div>' +
+        '<div class="cf-status" id="pkb-cf-offer-t">' + T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : AIB). Les garanties d’origine, le PPA et le facteur du fournisseur se règlent ci-dessous.', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: AIB). Guarantees of origin, the PPA and the supplier factor are set below.') + '</div></div>' +
       '<div class="pp-step" id="pkb-cf-s3"><div class="pp-group-t">' + T('3 · Résultat', '3 · Result') + '</div>' +
         '<div class="cf-status" style="margin-bottom:8px">' + T('Calculé dès qu’un choix change, sans bouton : voir ci-dessous.', 'Computed as soon as a choice changes, no button: see below.') + '</div>' +
         '<button type="button" class="pk-btn-primary" id="pkb-cf-sheet">' + T('Télécharger la fiche (PowerPoint)', 'Download the sheet (PowerPoint)') + '</button></div>';
@@ -325,7 +325,9 @@ details.pkb-meth { margin-top: 8px; }
       prof = b.dataset.p; ls('pk-cf-prof', prof); paintProf(); loadProfile();
     });
     let tm = null;
-    mwhIn.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { if (+mwhIn.value > 0) { if (prof !== 'office') ls('pk-cf-mwh', mwhIn.value); loadProfile(); } }, 500); });
+    mwhIn.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { if (+mwhIn.value > 0) { if (prof !== 'office') ls('pk-cf-mwh', mwhIn.value); loadProfile(); }
+      // 0, a negative figure or text: the result below stays the previous one, so say what is expected
+      else if (mwhIn.value !== '' || mwhIn.validity.badInput) $('pkb-cf-prof-src').textContent = T('Indiquez une consommation annuelle supérieure à 0 MWh : le résultat ci-dessous est celui de la valeur précédente.', 'Enter a yearly consumption above 0 MWh: the result below is the previous value’s.'); }, 500); });
     paintProf();
 
     // ── step 2: the contract in one question ──
@@ -339,7 +341,7 @@ details.pkb-meth { margin-top: 8px; }
       else { if (ct) ct.open = true; setVal('cf-go', 0); const p = $('cf-ppa'); if (p) { p.focus(); if (!+p.value) setVal('cf-ppa', mwh); } }
       const tx = $('pkb-cf-offer-t'); if (tx) tx.textContent = b.dataset.o === 'go' ? T('Garanties d’origine sur toute la consommation (modifiable ci-dessous) : le market-based les compte à 0 g.', 'Guarantees of origin on the whole consumption (change it below): the market-based figure counts them at 0 g.')
         : b.dataset.o === 'ppa' ? T('Volume du PPA renouvelable et sa filière ci-dessous : il couvre vos quarts d’heure au profil national de la filière.', 'Volume of the renewable PPA and its technology below: it covers your quarter-hours with the technology’s national profile.')
-        : T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : EEX).', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: EEX).');
+        : T('Sans GO ni PPA, le market-based prend le mix résiduel publié (France : AIB).', 'Without GOs or a PPA, the market-based figure takes the published residual mix (France: AIB).');
     });
 
     // ── the convention: the same quarter-hours, the other factor ──

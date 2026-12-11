@@ -1,0 +1,35 @@
+// ════════════════════════════════════════════════════════════════════
+// BETA · mockups awaiting the owner's go (11 Dec. 2026), loaded by js/beta.js only when the beta is on.
+// A mockup is built inside the real site (CLAUDE.md › Design): its page exists, its address opens it, but it is not in
+// the menu, the search or the site map (js/beta-shell.js MOCK), and its bar carries the badge « Maquette ».
+//   #tools/bess-stack   Valeur d'une batterie, marché par marché   js/beta-bess-stack.js
+//   #tools/load-cost    Ma courbe de charge                        js/beta-load-cost.js
+// This file only adds the two empty pages; the code of a mockup loads the first time its page is opened.
+// ════════════════════════════════════════════════════════════════════
+(function () {
+  'use strict';
+  if (!window.PKBeta || !PKBeta.on) return;
+  const main = document.querySelector('main.main'); if (!main) return;
+  const EN = !!(window.PKI18n && PKI18n.lang === 'en');
+  const T = (fr, en) => (EN ? en : fr);
+  PKBeta.mockups = {};   // page id → function that fills the page (set by the mockup's script)
+  const PAGES = { 'pkmk-bess': 'js/beta-bess-stack.js', 'pkmk-load': 'js/beta-load-cost.js' };
+  Object.keys(PAGES).forEach(pid => {
+    const pg = document.createElement('div');
+    pg.className = 'page pkmk-page'; pg.id = 'page-' + pid;
+    pg.innerHTML = '<div class="pr-tabs-sticky"><div class="pr-tabs-bar"><div class="pr-tabs-bar-filters"><span class="pkb-tpl pkmk-badge">' + T('Maquette', 'Mockup') + '</span></div></div></div>' +
+      '<div class="fuel-note pkmk-wait">' + T('Chargement de la maquette…', 'Loading the mockup…') + '</div>';
+    main.appendChild(pg);
+    let asked = false;
+    const open = () => {
+      if (asked || !pg.classList.contains('active')) return;
+      asked = true;
+      const sc = document.createElement('script'); sc.src = PAGES[pid];
+      sc.onload = () => { const f = PKBeta.mockups[pid]; if (f) f(pg); };
+      sc.onerror = () => { asked = false; const w = pg.querySelector('.pkmk-wait'); if (w) w.textContent = T('La maquette n’a pas pu se charger.', 'The mockup could not load.'); };
+      document.body.appendChild(sc);
+    };
+    new MutationObserver(open).observe(pg, { attributes: true, attributeFilter: ['class'] });
+    open();
+  });
+})();

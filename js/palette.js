@@ -34,10 +34,9 @@ var SERIES_POOL = [
   '#7DD3FC',  // 7. Sky (GB)
   '#8BC34A',  // 8. Green (CH)
 ];  // order validated on #0f1419: worst adjacent CVD ΔE 10.6, normal 21.9 (sitepass/a3/out/palette_validation.txt)
-// Beta palette: FR takes the logo's yellow, NL takes the mint (see js/pk-chart-system.js).
-var PK_BETA_PAL = false;
-try { PK_BETA_PAL = localStorage.getItem('pk-beta') === '1'; } catch (e) { /* storage blocked */ }
-(function () { var q = /[?&]beta=([01])/.exec(location.search); if (q) PK_BETA_PAL = q[1] === '1'; })();
+// The new layout's palette (the site since 10 Dec. 2026; window.pkLayoutNew, index.html head): FR takes the logo's
+// yellow, NL takes the mint (see js/pk-chart-system.js). The previous layout, while a reader keeps it, keeps its colours.
+var PK_BETA_PAL = window.pkLayoutNew !== false;
 if (PK_BETA_PAL) { SERIES_POOL[0] = '#FFFD82'; SERIES_POOL[4] = '#14D3A9'; }
 var SERIES_NEUTRAL = '#7A93AB';
 var SERIES_MAX_DISTINCT = 8;

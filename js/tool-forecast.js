@@ -151,7 +151,9 @@
       const r = await fetch(DATA_BASE + 'history/daily/' + iso + '.json', { cache: 'no-cache' }); if (!r.ok) return null;
       const j = await r.json(), a = j.zones && j.zones[zone] && j.zones[zone].hourly;
       if (!Array.isArray(a) || !a.some(v => v != null)) return null;
-      const k = a.length / 24; return Array.from({ length: 24 }, (_, h) => { const v = a.slice(h * k, h * k + k).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; });
+      const k = a.length / 24, out = Array.from({ length: 24 }, (_, h) => { const v = a.slice(h * k, h * k + k).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; });
+      out.avg = j.zones[zone].avg;   // the published daily average (a 25-hour day keeps 96 quarter-hours: their mean is not the day's price)
+      return out;
     } catch (_) { return null; }
   }
 
@@ -244,7 +246,7 @@
     const calTxt = !sc && p50k ? TT(`niveau calé sur le P50 saisi (${S.p50} kWh/kWc, modèle ×${p50k.toFixed(2)})`, `level set on the P50 entered (${S.p50} kWh/kWc, model ×${p50k.toFixed(2)})`)
       : sc ? TT(`calé sur la production mesurée du site (${sc.period}, erreur ${(sc.nmae0 * 100).toFixed(1)} → ${(sc.nmae1 * 100).toFixed(1)} % de la capacité)`, `calibrated on the site’s metered output (${sc.period}, error ${(sc.nmae0 * 100).toFixed(1)} → ${(sc.nmae1 * 100).toFixed(1)} % of capacity)`)
       : S.tech === 'solar' && S.calFr ? TT('correction mensuelle apprise sur la production solaire française', 'monthly correction learned on French solar output') : TT('modèle générique', 'generic model');
-    if (st) st.textContent = `${S.tech === 'solar' ? TT('Solaire', 'Solar') : TT('Éolien', 'Wind')} · ${f2(S.lat)}, ${f2(S.lon)} · ${f1(S.mw)} MW · ${TT('moyenne de', 'average of')} ${nModels} ${TT('modèles météo', 'weather models')} · ${calTxt} · ${TT('relevé à', 'fetched')} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })}`;
+    if (st) st.textContent = `${S.tech === 'solar' ? TT('Solaire', 'Solar') : TT('Éolien', 'Wind')} · ${f2(S.lat)}, ${f2(S.lon)} · ${f1(S.mw)} MW · ${nModels > 1 ? TT('moyenne de', 'average of') + ' ' + nModels + ' ' + TT('modèles météo', 'weather models') : TT('1 modèle météo', '1 weather model')} · ${calTxt} · ${TT('relevé à', 'fetched')} ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })}`;
   }
 
   function render(R) {
@@ -260,11 +262,16 @@
     const dT = daily.find(x => x.d === t1) || {}, dN = daily.find(x => x.d === t0) || {};
     const capR = R.cap || S.mw, cf7 = capR ? e7 / (capR * 24 * wk.length) : null;
     const kpi = $('fc-kpis'), hasBand = band.hi.some(v => v != null);
+    // every card compares (owner, decision D3, 10 Dec. 2026), the change first so js/kpi-tone.js colours it: today against
+    // yesterday (the same model's output), tomorrow and the week against today
+    const frL = !window.PKI18n || PKI18n.lang !== 'en', TT = (f, e) => frL ? f : e;
+    const vsP = (a, b, f, e) => a == null || !b ? '' : `<span>${Math.abs(a / b - 1) < 0.0005 ? '= 0' : (a >= b ? '+' : '−') + Math.abs((a / b - 1) * 100).toFixed(1)} % vs ${TT(f, e)} · </span>`;
+    const dY = daily.find(x => x.d === addDay(t0, -1)) || {}, cfN = capR && dN.p != null ? dN.p / (capR * 24) : null;
     if (kpi) kpi.innerHTML = [
-      _fuelKpi('Today', f1(dN.p), 'MWh', hasBand ? `band ${f1(dN.lo)}–${f1(dN.hi)} MWh` : ''),
-      _fuelKpi('Tomorrow', f1(dT.p), 'MWh', hasBand ? `band ${f1(dT.lo)}–${f1(dT.hi)} MWh` : ''),
-      _fuelKpi('Next 7 days', f0(e7), 'MWh', hasBand ? `band ${f0(e7lo)}–${f0(e7hi)} MWh` : ''),
-      _fuelKpi('Load factor, 7 days', cf7 == null ? '–' : (cf7 * 100).toFixed(1), '%', `${f1(capR)} MW`),
+      _fuelKpi('Today', f1(dN.p), 'MWh', vsP(dN.p, dY.p, 'hier', 'yesterday') + (hasBand ? `band ${f1(dN.lo)}–${f1(dN.hi)} MWh` : ''), null, 'up'),
+      _fuelKpi('Tomorrow', f1(dT.p), 'MWh', vsP(dT.p, dN.p, 'aujourd’hui', 'today') + (hasBand ? `band ${f1(dT.lo)}–${f1(dT.hi)} MWh` : ''), null, 'up'),
+      _fuelKpi('Next 7 days', f0(e7), 'MWh', vsP(wk.length ? e7 / wk.length : null, dN.p, 'aujourd’hui, par jour', 'today, per day') + (hasBand ? `band ${f0(e7lo)}–${f0(e7hi)} MWh` : ''), null, 'up'),
+      _fuelKpi('Load factor, 7 days', cf7 == null ? '–' : (cf7 * 100).toFixed(1), '%', (cf7 != null && cfN ? `<span>${Math.abs(cf7 - cfN) < 0.0005 ? '= 0' : (cf7 >= cfN ? '+' : '−') + Math.abs((cf7 - cfN) * 100).toFixed(1)} pts vs ${TT('aujourd’hui', 'today')} (${(cfN * 100).toFixed(1)} %) · </span>` : '') + `${f1(capR)} MW`, null, 'up'),
     ].join('');
     // every hour of the forecast, kept for the CSV download (MW, P10 / forecast / P90)
     S.csvRows = T.map((t, i) => [t, P[i], band.lo[i], band.hi[i]]).filter(r => r[1] != null);
@@ -300,12 +307,12 @@
       const E = prod.reduce((s, v) => s + (v || 0), 0);
       if (!pr) { rows.push({ d, E, none: true }); continue; }
       let rev = 0, neg = 0, negE = 0; prod.forEach((v, hh) => { if (v == null || pr[hh] == null) return; if (pr[hh] <= 0) { neg++; negE += v; if (S.curt) { const k = siteCal() && siteCal().curtRatio != null ? siteCal().curtRatio : 0; negE -= v * k; rev += v * k * pr[hh]; return; } } rev += v * pr[hh]; });
-      const base = pr.filter(x => x != null).reduce((s, x) => s + x, 0) / pr.filter(x => x != null).length;
+      const base = pr.avg != null ? pr.avg : pr.filter(x => x != null).reduce((s, x) => s + x, 0) / pr.filter(x => x != null).length;
       const Ep = S.curt ? E - negE : E;
       rows.push({ d, E: Ep, rev, cap: Ep ? rev / Ep : null, base, neg, negE });
     }
     const name = d => d === t0 ? 'Today' : 'Tomorrow';
-    host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Day</th><th>Production MWh</th><th>Day-ahead base €/MWh</th><th>Capture price €/MWh</th><th>Revenue €</th><th>Hours ≤ 0 €</th><th>Output in those hours MWh</th></tr></thead><tbody>` +
+    host.innerHTML = `<div style="overflow-x:auto"><table class="fuel-table"><thead><tr><th style="text-align:left">Day</th><th>Production MWh</th><th>Day-ahead base €/MWh</th><th>Capture price €/MWh</th><th translate="no">${TT('Revenu €', 'Revenue €')}</th><th>Hours ≤ 0 €</th><th>Output in those hours MWh</th></tr></thead><tbody>` +
       rows.map(r => r.none ? `<tr><td style="text-align:left">${name(r.d)}</td><td>${f1(r.E)}</td><td colspan="5" style="text-align:left;color:var(--tx3)">day-ahead prices not published yet (around 13:00 the day before)</td></tr>`
         : `<tr><td style="text-align:left">${name(r.d)}</td><td>${f1(r.E)}</td><td>${f2(r.base)}</td><td><b>${f2(r.cap)}</b></td><td>${f0(r.rev)}</td><td>${r.neg}</td><td>${f1(r.negE)}${r.negE > 0 ? (S.curt ? ' <span style="color:var(--tx3)">· curtailed</span>' : ' <span style="color:#ED6965">· curtail?</span>') : ''}</td></tr>`).join('') +
       `</tbody></table></div><div class="fuel-note">Zone ${S.zone} · forecast production × the hourly day-ahead price of the zone. Hours at zero or negative prices: output there is paid nothing or costs money, the hours to curtail under a contract that allows it.</div>`;
@@ -356,6 +363,8 @@
   }
   function wire() {
     const page = $('page-fcst'); if (!page || page.dataset.wired) return; page.dataset.wired = '1';
+    // the units beside the fields in the reader's language (kWc and /an in French, kWp and /yr in English)
+    { const em = $('fc-p50') && $('fc-p50').parentNode.querySelector('em'); if (em) { em.setAttribute('translate', 'no'); em.textContent = TT('kWh/kWc/an', 'kWh/kWp/yr'); } }
     const ids = { 'fc-inj': 'inj', 'fc-p50': 'p50', 'fc-tech': 'tech', 'fc-lat': 'lat', 'fc-lon': 'lon', 'fc-mw': 'mw', 'fc-tilt': 'tilt', 'fc-az': 'az', 'fc-loss-s': 'lossS', 'fc-hub': 'hub', 'fc-cls': 'cls', 'fc-loss-w': 'lossW', 'fc-zone': 'zone' };
     // sane ranges: a value outside is brought back to the nearest limit, and said so
     const RANGE = { lat: [-90, 90, 'latitude'], lon: [-180, 180, 'longitude'], mw: [0.01, 5000, 'capacity (MW)'], tilt: [0, 90, 'tilt (°)'], az: [-180, 180, 'azimuth (°)'],
@@ -650,11 +659,17 @@
       ERA_LAST = { series, ys, E, p50, p90, how, regName, capY, cap, sdTot };
       // render
       const f = v => (v / 1000).toLocaleString('en-GB', { maximumFractionDigits: 2 });
+      // every card compares (owner, decision D3): the P50 against the last weather year, the P90 against the P50, the
+      // capture rate and the output at prices ≤ 0 of the last year against the year before
+      const frL = !window.PKI18n || PKI18n.lang !== 'en', sgn = (v, u, f2, e2, d = 1) => v == null || !isFinite(v) ? '' : `<span>${Math.abs(v) < 0.5 * Math.pow(10, -d) ? '= 0' : (v > 0 ? '+' : '−') + Math.abs(v).toFixed(d)} ${u} vs ${frL ? f2 : e2} · </span>`;
+      const rate = y => cap[y].v / cap[y].e / (cap[y].b / cap[y].n), negSh = y => cap[y].neg / Y[y] * 100;
+      const yL = capY[capY.length - 1], yP = capY[capY.length - 2], r3 = capY.length ? capY.slice(-3).reduce((s, y) => s + rate(y), 0) / Math.min(3, capY.length) * 100 : null;
+      const eL = E[E.length - 1], yW = ys[ys.length - 1];
       host.innerHTML = `<div class="kpi-strip fuel-kpis" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${[
-        _fuelKpi('P50 yearly output', f(p50), 'GWh', `${Math.round(p50 / S.mw)} kWh/kWc · ${ys.length} weather years`),
-        _fuelKpi('P90 yearly output', f(p90), 'GWh', `${((p90 / p50 - 1) * 100).toFixed(1)} % · weather + model uncertainty`),
-        _fuelKpi('Capture rate, last 3 years', capY.length ? (capY.slice(-3).reduce((s, y) => s + cap[y].v / cap[y].e / (cap[y].b / cap[y].n), 0) / Math.min(3, capY.length) * 100).toFixed(1) : '–', '%', 'on the real day-ahead price of each hour'),
-        _fuelKpi('Output at prices ≤ 0, last year', capY.length ? (cap[capY[capY.length - 1]].neg / Y[capY[capY.length - 1]] * 100).toFixed(1) : '–', '%', `${Math.round(kNeg * 100)} % of it kept (${kHow})`)].join('')}</div>
+        _fuelKpi('P50 yearly output', f(p50), 'GWh', (eL ? sgn((p50 / eL - 1) * 100, '%', `année météo ${yW} (${f(eL)} GWh)`, `weather year ${yW} (${f(eL)} GWh)`) : '') + `${Math.round(p50 / S.mw)} kWh/kWc · ${ys.length} weather years`, null, 'up'),
+        _fuelKpi('P90 yearly output', f(p90), 'GWh', sgn((p90 / p50 - 1) * 100, '%', 'P50', 'P50') + 'weather + model uncertainty', null, 'up'),
+        _fuelKpi('Capture rate, last 3 years', r3 == null ? '–' : r3.toFixed(1), '%', (yP ? sgn((rate(yL) - rate(yP)) * 100, 'pts', `${yP} (en ${yL})`, `${yP} (in ${yL})`) : '') + 'on the real day-ahead price of each hour', null, 'up'),
+        _fuelKpi('Output at prices ≤ 0, last year', capY.length ? negSh(yL).toFixed(1) : '–', '%', (yP ? sgn(negSh(yL) - negSh(yP), 'pts', `${yP} (${negSh(yP).toFixed(1)} %)`, `${yP} (${negSh(yP).toFixed(1)} %)`) : '') + `${Math.round(kNeg * 100)} % of it kept (${kHow})`, null, 'down')].join('')}</div>
         <div class="fuel-grid-2"><div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">Yearly output, ${ys[0]}–${ys[ys.length - 1]}</div><div class="fuel-card-sub">GWh · each weather year replayed on today’s park</div></div><span class="source-badge">ERA5 · RTE</span></div><div style="position:relative;height:260px"><canvas id="fc-hist-y" style="width:100%;height:260px"></canvas></div></div>
         <div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">Capture rate year by year</div><div class="fuel-card-sub">the park’s simulated output on the real day-ahead price of each hour</div></div><span class="source-badge">ERA5 · ENTSO-E</span></div><div style="position:relative;height:260px"><canvas id="fc-hist-c" style="width:100%;height:260px"></canvas></div></div></div>
         <div class="fuel-note">How the level is set: ${how}. P90 = P50 − 1.28 σ, σ combining the spread of the ${ys.length} weather years and the uncertainty of the correction (${(sdModel * 100).toFixed(1)} % a year, less as the park’s own data weighs more). Capture rate: at prices ≤ 0 the park keeps ${Math.round(kNeg * 100)} % of its output (${kHow}); checked on four metered parks over their second year: output value within −0.3 … +7 % with 12 months of metering, −5 … +3 % with none (single-park factor), against +8 … +16 % on the regional prior alone and −12 … −22 % on the annex P50s; the capture rate came out 3–6 points below the real one (the model produces a little more in the cheapest hours).</div>`;

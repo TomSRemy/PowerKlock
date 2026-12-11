@@ -66,6 +66,8 @@ html.pk-beta .sidebar.pkb-nav { display: grid; grid-template-columns: var(--pkb-
 .pkb-pane-foot a.pkb-games { margin-left: auto; padding: 4px 6px; border-color: transparent; opacity: .45; }
 .pkb-pane-foot a.pkb-games:hover, .pkb-pane-foot a.pkb-games:focus-visible { opacity: 1; }
 .pkb-pane-foot a.pkb-games svg { width: 15px; height: 15px; }
+/* the previous layout, offered until 24 Dec. 2026 (js/beta-shell.js): a muted text link, no frame */
+.pkb-pane-foot a.pkb-classic { border-color: transparent; padding: 4px 6px; }
 .pkb-pane .pk-nv-zone { padding: 10px 10px 0; }
 /* collapsed (Ctrl+B, or a narrow window): the rail stays, a section opens beside it */
 html.pk-beta .sidebar.pkb-nav.collapsed { width: var(--pkb-rail) !important; min-width: var(--pkb-rail) !important; overflow: visible; grid-template-columns: var(--pkb-rail); }
@@ -103,12 +105,6 @@ html.pk-beta .pr-tabs-bar { border-radius: var(--pkb-r); padding: 7px 12px; min-
   .pkb-see { justify-content: flex-start; }
 }
 
-/* ── beta notice: one slim line, can be closed ── */
-html.pk-beta .pk-beta-note { display: flex; align-items: center; gap: 10px; margin: 12px 24px 0; padding: 7px 12px; }
-html.pk-beta .pk-beta-note > span { flex: 1; min-width: 0; }
-.pk-beta-note-x { flex: none; width: 24px; height: 24px; border: 0; border-radius: 5px; background: transparent; color: var(--text3); font-size: 15px; line-height: 1; cursor: pointer; }
-.pk-beta-note-x:hover { color: var(--text); background: var(--bg3); }
-@media (max-width: 768px) { html.pk-beta .pk-beta-note { margin: 10px 14px 0; } }
 
 /* ── one grid for sections, KPI strips and charts ── */
 html.pk-beta .hist-section.hist-section-strong { border-radius: 12px; }
@@ -315,6 +311,7 @@ a.pkh-rub:hover { border-color: var(--c); }
 .pkh-dl i { display: block; font-style: normal; color: var(--text3); font-size: 12px; margin-top: 2px; }
 .pkh-dash { display: block; border-top: 1px solid var(--border); margin-top: 6px; padding-top: 2px; }
 .pkh-foot { padding: 0 0 36px; font-size: 12px; color: var(--text3); }
+.pkh-rub .rc .pkh-src { color: var(--text3); opacity: .85; }   /* mockup D9 B (?srcmock=b): one source line per mini-chart */
 .pkh-foot a { color: var(--accent) !important; }
 @media (max-width: 1180px) { .pkh-hg { grid-template-columns: 1fr; } .pkh-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pkh-bento > div { grid-column: span 6; } .pkh-bento > div:first-child { grid-column: span 12; } .pkh-atk { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .pkh { padding: 0 16px; } .pkh-hero { margin: 0 -16px; padding: 0 16px; } .pkh-hg { padding: 22px 0; }
@@ -573,13 +570,9 @@ html.pk-beta .pr-tabs-bar .pk-views .tab-btn.active { border-color: var(--accent
 .pkb-os-g .pkb-ec-c { flex: 1 1 auto; position: relative; }
 .pkb-os-g .pkb-ec-c canvas { position: absolute; inset: 0; }
 .pkb-os-g .pkb-ec-html { overflow: auto; }
-/* Mix de production: a reading line like Spot's, and neutral cards (colours are for prices) (owner, note 233) */
+/* Mix de production: a reading line like Spot's (owner, note 233); its cards take the good / bad tone of js/kpi-tone.js (decision D2) */
 .pkb-read { margin: 0 0 14px; padding: 11px 16px; border-left: 3px solid #FFD166; border-radius: 6px; background: rgba(255,209,102,.07); color: var(--text2); font-size: 13.5px; line-height: 1.55; }
 .pkb-read b { color: var(--text); }
-html.pk-beta #gm-main-kpi-strip .kpi-card { border-left-color: var(--kpi-flat) !important; box-shadow: none !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-label { color: var(--text3) !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-value { color: var(--text) !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-meta { color: var(--text2) !important; }
 /* Carte d'Europe (owner, note 234): the map gets the room (the country card goes under it), the legend leaves the land */
 @media (min-width: 1251px) and (max-width: 1700px) {
   html.pk-beta .pm-wrap { grid-template-columns: 230px minmax(0, 1fr) !important; }
@@ -594,8 +587,8 @@ html.pk-beta .pm-legend { top: auto !important; bottom: 12px; right: auto !impor
 html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position:relative"],
 html.pk-beta .fuel-grid-2 > .chart-container > div[style*="position: relative"] { max-height: none !important; min-height: 220px; }
 html.pk-beta #gm-main-kpi-strip .kpi-value, html.pk-beta #gm-main-kpi-strip .kpi-value * { color: var(--text) !important; }
-html.pk-beta #gm-main-kpi-strip .kpi-meta, html.pk-beta #gm-main-kpi-strip .kpi-meta * { color: var(--text2) !important; }
 html.pk-beta #gm-main-kpi-strip .kpi-value .kpi-unit { color: var(--text3) !important; }
+html.pk-beta #gm-main-kpi-strip .kpi-label { color: var(--text3) !important; }   /* the label stays neutral: only the change and the edge take the tone */
 
 /* M0 page: the 12-month table scrolls inside its card so the pair keeps one height (no empty space under the short table) */
 html.pk-beta #m0-official { max-height: 430px; overflow: auto; }
@@ -779,8 +772,6 @@ html.pk-beta {
   --highlight: #B8C9D9;
   --gen-solar: #F5A524;
 }
-html.pk-beta .pk-beta-btn.on { background: rgba(255, 253, 130, .1); }
-html.pk-beta .pk-beta-note { border-color: rgba(255, 253, 130, .35); border-left-color: var(--accent); background: rgba(255, 253, 130, .05); }
 /* Outils › Pricer PPA (js/beta-ppa.js, notes 173 and 174): five fields on one line, the price that counts very large,
    the fair price and the replay error next to it, the cascade in 8 bars beside them */
 #page-ppapricer .pkb-pp-in { grid-template-columns: minmax(100px, .7fr) minmax(160px, 1.2fr) minmax(170px, 1.4fr) minmax(170px, 1.4fr) minmax(140px, 1fr); align-items: end; margin-bottom: 6px; }
@@ -1028,3 +1019,34 @@ html.pk-beta .logo-img-icon { content: url(../assets/logo-icon-yellow.png); }
   html.pk-beta { --ticker-h: 0px; --topbar-h: 44px; }
   html.pk-beta .ticker { display: none !important; }
 }
+/* the menu's fold button sat half under the pages of the section when they open beside the icons: it moves to their edge */
+html.pk-beta body:has(.sidebar.collapsed.pkb-fly) .sidebar-collapse-btn { left: calc(var(--pkb-rail) + 236px - 10px); z-index: 301; }
+/* phone: the sub-views of a view (the pricer's eight methods) are one row that scrolls sideways, like the views above
+   them; wrapped on four rows they made the sticky bar 227 px tall (js/beta-shell.js brings the active one into view) */
+@media (max-width: 768px) {
+  html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+  html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews::-webkit-scrollbar { display: none; }
+  html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews .tab-btn { flex: none; white-space: nowrap; }
+}
+
+/* ── mockups awaiting the owner's go (js/beta-mockups.js, 11 Dec. 2026): #tools/bess-stack, #tools/load-cost ── */
+.pkmk-page .pkmk-badge { margin-left: 0; vertical-align: 0; color: var(--accent); border-color: var(--accent); }
+.pkmk-page .pkmk-f { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text3); white-space: nowrap; }
+.pkmk-page .pkmk-f input[type=number] { width: 78px; padding: 4px 6px; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text); font: inherit; }
+.pkmk-page .pkmk-warn { margin: 0 0 14px; padding: 8px 12px; font-size: 12px; line-height: 1.55; border: 1px solid var(--border2); border-left: 3px solid var(--warning, #E8C547); border-radius: 6px; color: var(--text2); }
+.pkmk-page .pkmk-warn b { color: var(--text); }
+.pkmk-page .data-table td.num, .pkmk-page .data-table th.num { text-align: right; }
+.pkmk-page .data-table :is(td, th).pkmk-txt { text-align: left; white-space: normal; min-width: min(220px, 42vw); font-family: 'Inter', sans-serif; }
+.pkmk-page .data-table td a { color: var(--accent); text-decoration: none; }
+.pkmk-page .data-table td:first-child { text-align: left; }
+.pkmk-page .pkmk-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+.pkmk-page .pkmk-in .cf-drop { min-height: 132px; }
+.pkmk-page .pkmk-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-content: start; }
+.pkmk-page .pkmk-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text3); min-width: 0; }
+.pkmk-page .pkmk-fields :is(select, input) { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text); font: 500 13px 'Inter', sans-serif; }
+.pkmk-page .pkmk-fields small { color: var(--text3); font-size: 10.5px; line-height: 1.35; }
+.pkmk-page .pkmk-priv { margin: 6px 2px 0; font-size: 11px; color: var(--text3); }
+.pkmk-page .pkmk-priv a { color: var(--accent); }
+.pkmk-page .pkmk-priv b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) { .pkmk-page .pkmk-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .pkmk-page .pkmk-fields { grid-template-columns: minmax(0, 1fr); } .pkmk-page .pkmk-f { white-space: normal; } }

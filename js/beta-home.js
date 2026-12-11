@@ -47,16 +47,22 @@
   const link = (route, inner, cls = '', extra = '') => `<a class="${cls}" href="#${route}" data-route="${route}"${extra}>${inner}</a>`;
   const tile = (route, label, val, unit, sub, col) => link(route, `<div class="kl">${label}</div><span class="kv">${val}</span><span class="ku">${unit}</span><div class="s">${sub}</div>`, 'pkh-st', ` style="border-left-color:${col}"`);
   const pair = (route, label, a, va, b, vb, more) => link(route, `<div class="kl">${label}</div><div class="p"><span><i>${a}</i><b>${va}</b></span><span><i>${b}</i><b>${vb}</b></span></div><span class="lk">${more} ›</span>`, 'pkh-oc');
+  // MOCKUP (owner, decision D9, 10 Dec. 2026, not live): the sources of the mini-charts. A, the default: one line at the
+  // foot of the page names them all. B, behind ?srcmock=b: one short source line under each chart, the foot keeps its links.
+  const SRCB = /[?&]srcmock=b\b/.test(location.search);
+  const SRC = { elec: 'ENTSO-E', gas: T('données de marché', 'market data'), ren: 'RTE · ENTSO-E', flex: T('ENTSO-E, calcul PowerKlock', 'ENTSO-E, PowerKlock calculation'),
+    sys: 'RTE éCO2mix', ana: T('PowerKlock d’après EEX, ENTSO-E, RTE', 'PowerKlock from EEX, ENTSO-E, RTE') };
   const card = (k, route, name, desc, val, unit, lab, wid, params, cap, extraCls = '') =>
     `<a class="pkh-rub ${extraCls}" style="--c:${COL[k]}" href="#${route}" data-route="${route}"><div class="rh">${chip(k)}<div><div class="rn">${name}</div><div class="rd">${desc}</div></div><span class="ro">${T('Ouvrir', 'Open')} →</span></div>` +
     (val != null ? `<div class="rv"><span class="kv">${val}</span><span class="ku">${unit}</span></div>` : '') + `<div class="rl">${lab}</div>` +
-    `<div class="rc-w"><canvas id="pkh-c-${k}" data-wid="${wid}" data-p='${JSON.stringify(params || {})}'></canvas></div><div class="rc">${cap}</div></a>`;
+    `<div class="rc-w"><canvas id="pkh-c-${k}" data-wid="${wid}" data-p='${JSON.stringify(params || {})}'></canvas></div>` +
+    (SRCB ? `<div class="rc">${cap.replace(/ · (ENTSO-E|RTE)$/, '')}<br><span class="pkh-src">${T('Source', 'Source')} : <span translate="no">${SRC[k] || ''}</span></span></div></a>` : `<div class="rc">${cap}</div></a>`);
 
   // the page PowerKlock opens on, chosen here without an account (also in Settings › Display), kept in this browser
   const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const startSeg = () => { const v = lsG('pk-start') || 'home';
     return `<div class="pkh-start" role="group" aria-label="${T('Page d’ouverture', 'Start page')}"><span>${T('Ouvrir le site sur', 'Open the site on')}</span>` +
-      [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['intel/news', T('Veille', 'News')], ['dashboards', T('Mes tableaux', 'My dashboards')]].map(([k, l]) =>
+      [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['dashboards', T('Mes tableaux', 'My dashboards')]].map(([k, l]) =>
         `<button type="button" data-pkh-start="${k}" aria-pressed="${k === v}" class="${k === v ? 'on' : ''}">${l}</button>`).join('') + '</div>'; };
   let built = false, building = false;
   async function build() {
@@ -119,7 +125,14 @@
     const negY = negP && negP.zones && negP.zones[bz] && negP.zones[bz][Y] && negP.zones[bz][Y].mh ? negP.zones[bz][Y].mh.flat().reduce((s, v) => s + (+v || 0), 0) : null;
     const bm = bess && bess.months ? bess.months.slice(-1)[0] : null;
     const lf = load && load.countries && load.countries.FR, pkLoad = lf && lf.forecast ? Math.max(...lf.forecast.filter(x => x)) / 1000 : null;
-    const gm = fm && fm.generationMix, gmTot = gm ? Object.values(gm).reduce((s, v) => s + v, 0) : null;
+    // France generation: the day's average since midnight by source (ENTSO-E, data/genmix.json), whose total is the
+    // whole output. The market cockpit's mix (fr_market.json) is not summed: its « hydro » is run-of-river only, so its
+    // total read 67.4 GW on 7 Dec. 2026 where RTE measured 70.7 GW; it stays as the fallback, nuclear only.
+    const gm = fm && fm.generationMix, gx = await get('data/genmix.json'), gxF = gx && gx.countries && gx.countries.FR;
+    const gxDay = gx && gx.updated ? new Date(gx.updated).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }) : null;
+    const genLine = gxF && gxF.total > 0 && gxF.nuclear > 0
+      ? T('production ', 'generation ') + dm(gxDay) + T(' : ', ': ') + num(gxF.total / 1000) + ' GW, ' + T('dont nucléaire ', 'of which nuclear ') + num(gxF.nuclear / 1000) + ' · ENTSO-E'
+      : gm && gm.nuclear ? T('nucléaire ', 'nuclear ') + dm(fm.generationMixDate) + T(' : ', ': ') + num(gm.nuclear) + ' GW' : '';
 
     // ── news ──
     const top = ((nl && nl.top) || []).slice().sort((a, b) => ((b.tags || []).includes('fr') ? 1 : 0) - ((a.tags || []).includes('fr') ? 1 : 0)).slice(0, 3);
@@ -163,7 +176,7 @@
    bm && bm['2h'] ? num(bm['2h'].pf) : null, T('k€/MW/an', 'k€/MW/yr'), T('batterie 2 h, ', '2 h battery, ') + (bm ? monthName(bm.m) : '') + T(' en rythme annuel', ' at an annual rate') + frOnly,
    'bess-spreads', { zone: isFR ? 'FR' : bz, n: '30' }, T('Spreads batterie TB1 à TB4 · 30 derniers jours', 'Battery spreads TB1 to TB4 · last 30 days'))}</div>
  <div class="pkh-s4">${card('sys', 'system/overview', T('Système', 'Power system'), T('Production, consommation, échanges', 'Generation, demand, flows'),
-   pkLoad ? num(pkLoad) : null, 'GW', T('pointe de consommation prévue aujourd’hui · RTE', 'peak demand forecast today · RTE') + (gm ? '<br>' + T('production ', 'generation ') + dm(fm.generationMixDate) + T(' : ', ': ') + num(gmTot) + ' GW, ' + T('dont nucléaire ', 'of which nuclear ') + num(gm.nuclear) : '') + frOnly,
+   pkLoad ? num(pkLoad) : null, 'GW', T('pointe de consommation prévue aujourd’hui · RTE', 'peak demand forecast today · RTE') + (genLine ? '<br>' + genLine : '') + frOnly,
    'fr-sys-prod', { day: 'latest' }, T('Production par source et consommation, aujourd’hui · GW · RTE', 'Generation by source and demand, today · GW · RTE'), 'pkh-sys')}</div>
  <div class="pkh-s7">${card('ana', 'markets/drivers', T('Analyse', 'Analysis'), T('Ce qui fait le prix, bilan, comparateur', 'What drives the price, review, comparator'),
    null, '', T('Ce qui a fait bouger le spot et les échéances cette semaine, facteur par facteur', 'What moved the spot and the maturities this week, factor by factor'),
@@ -184,7 +197,7 @@
   ${cons.map(x => `<a class="pkh-dl" href="${esc(x.link)}" target="_blank" rel="noopener"><b>${dm(x.deadline)}</b><span>${esc(x.title.slice(0, 100))}${x.title.length > 100 ? '…' : ''}<i>${T('consultation', 'consultation')} · ${esc(T(x.source, String(x.source || '').replace(/\bMinistère\b/g, 'Ministry').replace(/Énergies et climat/g, 'Energy and climate')))}</i></span></a>`).join('')}
   ${link('dashboards', `<div class="kl" style="margin-top:14px">${T('Mes tableaux de bord', 'My dashboards')}</div><div class="rd" style="font-size:13.5px;margin-top:4px">${T('Composez votre écran avec n’importe quel graphique du site.', 'Build your own screen with any chart of the site.')} <span style="color:var(--accent);font-weight:600">${T('Ouvrir', 'Open')} ›</span></div>`, 'pkh-dash')}</div>
 </div>
-<div class="pkh-foot">${T('Sources : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
+<div class="pkh-foot">${SRCB ? T('Les sources des repères et des tuiles : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources of the benchmarks and tiles: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date') : T('Sources : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
     built = true; building = false;
     drawWidgets();
   }

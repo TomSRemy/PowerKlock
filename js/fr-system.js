@@ -106,7 +106,7 @@ _frsReg({
     const ds = E ? borders.filter(([k]) => Array.isArray(E[k]) && E[k].some(v => v != null)).map(([k, l, c]) =>
       ({ type: 'bar', label: l, data: _frsGW(E[k]), backgroundColor: c + 'CC', borderWidth: 0, stack: 'e', barPercentage: 1, categoryPercentage: 1 })) : [];
     if (R && Array.isArray(R.exchanges)) ds.push({ type: 'line', label: 'Physical net', data: _frsGW(R.exchanges), borderColor: '#F8FAFC', borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0 });
-    if (!ds.length) { noDataMsg(cid, 'No exchange data for ' + _frsFmtDay(day), ''); return { day }; }
+    if (!ds.length) { noDataMsg(cid, ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Pas de données d’échanges pour le ' : 'No exchange data for ') + _frsFmtDay(day), ''); return { day }; }
     _fuelChart(cid, { type: 'bar', data: { labels: _frsLabels(), datasets: ds },
       options: _fuelOpts({ scales: { x: Object.assign(_fuelXAxis(), { stacked: true, ticks: { color: C_TX3, font: { size: 10 }, maxTicksLimit: 8, maxRotation: 0 } }), y: _fuelAxis('GW (+ import)', { stacked: true }) },
         plugins: { legend: { display: true, position: 'bottom', labels: { color: C_TX2, font: { size: 10 }, boxWidth: 10, padding: 8 } } } }) }, 'fr-exchanges-' + day);
@@ -247,7 +247,8 @@ async function _frsKpis(day, R, hostId) {   // hostId: the beta's Generation ›
   const g = v => v == null ? '–' : (v / 1000).toFixed(1);
   const upto = n < 96 ? ` · up to ${String(Math.floor((last + 1) / 4)).padStart(2, '0')}:${String((last + 1) % 4 * 15).padStart(2, '0')}` : '';
   // the day before over the same quarter-hours: each tile's title and change follow the site's rule (Tom, notes 81
-  // and 103): red when the change pushes prices up or tightens the system, green when it eases them
+  // and 103, decision D2): red when the change pushes prices up or tightens the system, green when it eases them
+  // (data-good on each card: js/kpi-tone.js)
   let Y = null;
   if (window.pkRte && day) { const d0 = new Date(day + 'T12:00:00Z'); d0.setUTCDate(d0.getUTCDate() - 1); Y = await pkRte.day(d0.toISOString().slice(0, 10)).catch(() => null); }
   const avgY = a => { if (!Y || !Array.isArray(Y[a])) return null; let s = 0, k = 0; Y[a].forEach((v, i) => { if (pub[i] && v != null) { s += v; k++; } }); return k ? s / k : null; };
@@ -259,12 +260,12 @@ async function _frsKpis(day, R, hostId) {   // hostId: the beta's Generation ›
   const dL = pc(la, avgY('load')), dP = pc(prod, prodY), dN = pc(avg(R.nuclear), avgY('nuclear'));
   const dR = prod && prodY ? (ren / prod - renY / prodY) * 100 : null, dC = pc(co2, avgY('co2')), exY = avgY('exchanges'), dX = ex != null && exY != null ? (ex - exY) / 1000 : null;
   host.innerHTML =
-    _fuelKpi('Consumption', g(la), 'GW', `${dL != null ? chg(dL, true, 0.5, sg(dL, 1) + '%') : ''}peak ${g(peak)} GW${lf && la ? ' · D-1 forecast ' + ((la - lf) / lf * 100 >= 0 ? '+' : '') + ((la - lf) / lf * 100).toFixed(1) + '%' : ''}`, tone(dL, true, 0.5)) +
-    _fuelKpi('Production', g(prod), 'GW', `${dP != null ? chg(dP, false, 0.5, sg(dP, 1) + '%') : ''}average${upto}`, tone(dP, false, 0.5)) +
-    _fuelKpi('Nuclear', g(avg(R.nuclear)), 'GW', `${dN != null ? chg(dN, false, 0.5, sg(dN, 1) + '%') : ''}${prod ? Math.round(avg(R.nuclear) / prod * 100) + '% of production' : ''}`, tone(dN, false, 0.5)) +
-    _fuelKpi('Renewables', prod ? Math.round(ren / prod * 100) : '–', '%', `${dR != null ? chg(dR, false, 0.5, sg(dR, 1) + (FRL ? ' pt' : ' pts')) : ''}hydro + wind + solar + bio`, tone(dR, false, 0.5)) +
-    _fuelKpi('CO₂ intensity', co2 == null ? '–' : Math.round(co2), 'g/kWh', `${dC != null ? chg(dC, true, 1, sg(dC, 0) + '%') : ''}RTE, direct emissions`, tone(dC, true, 1)) +
-    _fuelKpi(ex != null && ex < 0 ? 'Net export' : 'Net import', g(ex == null ? null : Math.abs(ex)), 'GW', `${dX != null ? chg(dX, true, 0.2, sg(ex < 0 ? -dX : dX, 1) + ' GW', ex < 0 ? -dX : dX) : ''}physical exchanges`, tone(dX, true, 0.2));
+    _fuelKpi('Consumption', g(la), 'GW', `${dL != null ? chg(dL, true, 0.5, sg(dL, 1) + '%') : ''}peak ${g(peak)} GW${lf && la ? ' · D-1 forecast ' + ((la - lf) / lf * 100 >= 0 ? '+' : '') + ((la - lf) / lf * 100).toFixed(1) + '%' : ''}`, tone(dL, true, 0.5), 'down') +
+    _fuelKpi('Production', g(prod), 'GW', `${dP != null ? chg(dP, false, 0.5, sg(dP, 1) + '%') : ''}average${upto}`, tone(dP, false, 0.5), 'up') +
+    _fuelKpi('Nuclear', g(avg(R.nuclear)), 'GW', `${dN != null ? chg(dN, false, 0.5, sg(dN, 1) + '%') : ''}${prod ? Math.round(avg(R.nuclear) / prod * 100) + '% of production' : ''}`, tone(dN, false, 0.5), 'up') +
+    _fuelKpi('Renewables', prod ? Math.round(ren / prod * 100) : '–', '%', `${dR != null ? chg(dR, false, 0.5, sg(dR, 1) + (FRL ? ' pt' : ' pts')) : ''}hydro + wind + solar + bio`, tone(dR, false, 0.5), 'up') +
+    _fuelKpi('CO₂ intensity', co2 == null ? '–' : Math.round(co2), 'g/kWh', `${dC != null ? chg(dC, true, 1, sg(dC, 0) + '%') : ''}RTE, direct emissions`, tone(dC, true, 1), 'down') +
+    _fuelKpi(ex != null && ex < 0 ? 'Net export' : 'Net import', g(ex == null ? null : Math.abs(ex)), 'GW', `${dX != null ? chg(dX, true, 0.2, sg(ex < 0 ? -dX : dX, 1) + ' GW', ex < 0 ? -dX : dX) : ''}physical exchanges`, tone(dX, true, 0.2), ex != null && ex < 0 ? 'up' : 'down');
 }
 
 async function renderFrSystem() {
