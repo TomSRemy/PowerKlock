@@ -194,6 +194,37 @@ def main():
             p.keyboard.press('Escape'); p.wait_for_timeout(500)
             check('market tile: the FR day-ahead tile opens a year of history, chart 300 px or more', bool(st) and st[0] > 200 and st[1] >= 300 and p.evaluate("location.hash") == '#markets/spot', st)
 
+        # ── every chart says when its data is from, next to its source; a late one turns to a warning (js/pk-chart-system.js, pkFresh) ──
+        da = p.evaluate("(() => { const e = document.querySelector('#pkb-da-chart .pk-fresh'); return e ? e.textContent : null; })()")
+        check('Day-ahead: the main chart says when its latest price is from', bool(da) and da.lstrip('⚠ ').startswith('données '), da)
+        fr = p.evaluate("""(() => {
+            const host = document.querySelector('.page.active') || document.body, out = {};
+            const iso = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
+            const card = (id, labels, data, opt) => {
+              const c = document.createElement('div'); c.className = 'chart-container fuel-card';
+              c.innerHTML = '<div class="fuel-card-head"><div><div class="table-title">t</div></div><span class="source-badge">ENTSO-E</span></div><div style="height:120px"><canvas id="' + id + '"></canvas></div>';
+              host.appendChild(c);
+              const ch = new Chart(document.getElementById(id), { type: 'line', data: { labels, datasets: [{ label: 'x', data }] }, options: { animation: false, plugins: { pkFresh: opt === undefined ? {} : opt } } });
+              const e = c.querySelector('.source-badge .pk-fresh'), r = e ? [e.textContent, e.classList.contains('pk-fresh-late')] : null;
+              ch.destroy(); c.remove(); return r;
+            };
+            const days = n => [...Array(10)].map((_, i) => iso(Date.now() - (n + 9 - i) * 864e5));
+            out.fresh = card('pkt-fresh-a', days(0), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+            out.stale = card('pkt-fresh-b', days(6), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+            PK_FRESH.files['history/reserves_fr.json'] = { updated: new Date(Date.now() - 3 * 864e5).toISOString() };
+            out.file = card('pkt-fresh-c', ['FR', 'DE', 'BE'], [1, 2, 3], { file: 'history/reserves_fr.json' });
+            out.off = card('pkt-fresh-d', days(0), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], false);
+            return out; })()""")
+        check('freshness: a chart card shows « données au » its latest day, in the normal tone', bool(fr['fresh']) and fr['fresh'][0].startswith('données au ') and not fr['fresh'][1], fr['fresh'])
+        check('freshness: a daily series 6 days old shows the warning', bool(fr['stale']) and fr['stale'][0].startswith('⚠ données au ') and fr['stale'][1], fr['stale'])
+        check('freshness: a stale data file (its updated past the watchdog limit) shows the warning', bool(fr['file']) and fr['file'][0].startswith('⚠ mis à jour le ') and fr['file'][1], fr['file'])
+        check('freshness: a chart can opt out (tools, simulations)', fr['off'] is None, fr['off'])
+        da_rule = p.evaluate("""(() => { const P = PK_FRESH.parse, L = PK_FRESH.lateness, today = P('2026-12-11 23:45');
+            return [L(today, 'da', P('2026-12-11 13:00')), L(today, 'da', P('2026-12-11 15:00')), L(P('2026-12-12 23:45'), 'da', P('2026-12-11 15:00')),
+                    L(P('2026-12-08'), 'day', P('2026-12-11 12:00')), L(P('2026-12-09'), 'day', P('2026-12-11 12:00')), L(P('Fri 11 Dec · 23:45'), 'sub', P('2026-12-11 15:00'))]; })()""")
+        check('freshness rules: J+1 day-ahead due by 14:30, a daily series late past 2 days, hours read from « 11 Dec · 23:45 »',
+              da_rule == [None, 'da1', None, 'day', None, None], da_rule)
+
         # ── notes: N opens the panel, a note aimed at a chart is saved (this browser, not signed in) with its context and a pin ──
         p.evaluate("PKNav.go('renewables/capture')"); p.wait_for_timeout(800)
         p.evaluate("document.body.focus()"); p.keyboard.press('n'); p.wait_for_timeout(300)

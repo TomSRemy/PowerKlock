@@ -300,6 +300,294 @@
     });
   }
 
+  // ── When is this chart's data from? (owner, 11 Dec. 2026) ──
+  // Every chart card says when its latest point is from, next to its source (« données au 11 déc. 14:00 », Paris time),
+  // and turns to a warning tone when that is late on the usual rhythm of its data. Read once here for every chart:
+  //   · the latest point: the last label (or x) where a shown dataset has a value: ISO dates and times, « 11 Dec »,
+  //     « déc. 2026 », weeks and months of a year-against-year chart (the most recent year's dataset), epoch times;
+  //     an axis of hours only takes its day from the card's title or subtitle (a date, « today », « aujourd’hui »),
+  //     or from options.plugins.pkFresh.day;
+  //   · the usual rhythm, by step (the expected delays of scripts/check_data_freshness.py and js/status.js):
+  //       quarter-hours / hours: 20 h (a 14 h feed + the hours between two fetches); a day-ahead chart says
+  //       rhythm: 'da' (tomorrow's prices due by 14:30 Paris: js/beta-da48.js, js/market-update.js);
+  //       days: 2 days (trading days when the series has no weekend); weeks: 25 days after their Monday; months: 2 behind;
+  //   · a chart that names its file (options.plugins.pkFresh.file) is late too when that file's own `updated` is
+  //     older than its limit (FILE_MAX below, the same as scripts/check_data_freshness.py, a test keeps them equal).
+  // A point beyond tomorrow (forecasts, forward products) is not a time of data: no line. A point older than the
+  // window of its step (a week of hours, 45 days, …) is a period the reader chose, never « late ».
+  // Opt out: options.plugins.pkFresh = false, or data-pk-fresh="off" on a container; tools and simulations are out.
+  // Rhythm per chart: options.plugins.pkFresh = { rhythm: 'da' | 'sub' | 'day' | 'week' | 'month' | 'none', hours (for 'sub') }.
+  var FILE_MAX = {   // hours; data/<file> → the watchdog's limit (scripts/check_data_freshness.py › WATCHED)
+    'weather_outlook.json': 30, 'weather/forecast_FR.json': 6, 'news.json': 8, 'prices.json': 14, 'genmix.json': 14,
+    'renewables.json': 14, 'load.json': 14, 'crossborder.json': 14, 'm0.json': 72, 'rte_pp.json': 30,
+    'drivers/frames.json': 72, 'history/reserves_fr.json': 30,
+  };
+  var FILES = {};   // data/<file> → { updated, error } as the page read it (every response.json() of a data file)
+  try {
+    var _json = Response.prototype.json;
+    Response.prototype.json = function () {
+      var url = this.url || '';
+      return _json.call(this).then(function (j) {
+        try {
+          var m = url.match(/\/data\/([^?#]+\.json)(?:[?#]|$)/);
+          if (m && j && typeof j === 'object' && !Array.isArray(j) && (j.updated || j.checked)) FILES[m[1]] = { updated: j.updated || j.checked, error: j.error || null };
+        } catch (_) {}
+        return j;
+      });
+    };
+  } catch (_) {}
+
+  var NO_FRESH_ROUTE = /^#?(tools\/|system\/replay|games|methodology|api|about)/;
+  var MON_FR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  var MON_EN = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  var MW = '(janvier|january|janv|jan|f[ée]vrier|february|f[ée]vr|f[ée]v|feb|mars|march|mar|avril|april|avr|apr|mai|may|juin|june|jun|juillet|july|juil|jul|ao[uû]t|august|aug|septembre|september|sept|sep|octobre|october|oct|novembre|november|nov|d[ée]cembre|december|d[ée]c)\\.?(?![a-zà-ÿ])';
+  var RX_DMY = new RegExp('(?<![\\d])(\\d{1,2})(?:er)?\\s+' + MW + '(?:\\s+(\\d{4}))?', 'i');
+  var RX_MY = new RegExp('^\\s*' + MW + "\\s*['’]?(\\d{2}|\\d{4})\\s*$", 'i');
+  var RX_M = new RegExp('^\\s*' + MW + '\\s*$', 'i');
+  var RX_ISO = /(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2})(?::\d{2}(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?/;
+  var RX_TIME = /(?<![\d:.,])(\d{1,2})(?::(\d{2})|\s?h(\d{2})?)(?![\d])/i;
+  var RX_WEEK = /^\s*(?:W|Wk|S|Sem\.?|Week|Semaine)\s?(\d{1,2})\s*$/i;
+  function monIdx(tok) {
+    var t = tok.toLowerCase().replace(/[ée]/g, 'e').replace(/[uû]/g, 'u');
+    if (/^juil|^jul/.test(t)) return 6;
+    if (/^juin|^jun/.test(t)) return 5;
+    if (/^jan/.test(t)) return 0; if (/^fe/.test(t)) return 1; if (/^mar/.test(t)) return 2; if (/^(avr|apr)/.test(t)) return 3;
+    if (/^(mai|may)/.test(t)) return 4; if (/^(aou|aug)/.test(t)) return 7; if (/^sep/.test(t)) return 8; if (/^oct/.test(t)) return 9;
+    if (/^nov/.test(t)) return 10; if (/^dec/.test(t)) return 11;
+    return -1;
+  }
+  function parisParts(d) {
+    var o = {};
+    try {
+      new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+    } catch (_) { return null; }
+    return { y: +o.year, m: +o.month - 1, d: +o.day, h: +o.hour % 24, mi: +o.minute };
+  }
+  // a point: Paris wall-clock parts, its step (g) and an order number (wall clock read as UTC)
+  function pt(y, m, d, h, mi, g) { return { y: y, m: m, d: d, h: h || 0, mi: mi || 0, g: g, ord: Date.UTC(y, m, d, h || 0, mi || 0) }; }
+  function fromDate(dt, g) { var p = parisParts(dt); return p ? pt(p.y, p.m, p.d, p.h, p.mi, g) : null; }
+  var dayKey = function (p) { return p.y + '-' + String(p.m + 1).padStart(2, '0') + '-' + String(p.d).padStart(2, '0'); };
+  function nearYear(m, d) {   // a day without its year: the one closest to today
+    var n = parisParts(new Date()), best = null;
+    [n.y - 1, n.y, n.y + 1].forEach(function (y) { var t = Math.abs(Date.UTC(y, m, d) - Date.UTC(n.y, n.m, n.d)); if (!best || t < best[1]) best = [y, t]; });
+    return best[0];
+  }
+  // a date written in a title or subtitle (the day an axis of hours is about)
+  function dayInText(s) {
+    if (!s) return null;
+    var m = s.match(RX_ISO); if (m) return pt(+m[1], +m[2] - 1, +m[3], 0, 0, 'day');
+    m = s.match(RX_DMY); if (m) { var mo = monIdx(m[2]); if (mo >= 0) return pt(m[3] ? +m[3] : nearYear(mo, +m[1]), mo, +m[1], 0, 0, 'day'); }
+    var n = parisParts(new Date()), off = /\b(today|aujourd.hui|du jour)\b/i.test(s) ? 0 : /\b(yesterday|hier)\b/i.test(s) ? -1 : /\b(tomorrow|demain)\b/i.test(s) ? 1 : null;
+    if (off == null) return null;
+    var t = new Date(Date.UTC(n.y, n.m, n.d + off));
+    return pt(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 0, 0, 'day');
+  }
+  // one label or x value → a point; ctx: { year } for a year-against-year axis, { day } for an axis of hours
+  function parseX(v, ctx) {
+    if (v == null) return null;
+    if (v instanceof Date) return fromDate(v, 'sub');
+    if (typeof v === 'number') return v > 1e11 ? fromDate(new Date(v), 'sub') : null;
+    var s = Array.isArray(v) ? v.join(' ') : String(v), m;
+    if ((m = s.match(RX_ISO))) {
+      if (m[6]) return fromDate(new Date(s.match(RX_ISO)[0].replace(' ', 'T')), 'sub');
+      return m[4] != null ? pt(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], 'sub') : pt(+m[1], +m[2] - 1, +m[3], 0, 0, 'day');
+    }
+    if ((m = s.match(/^\s*(\d{4})-(\d{2})\s*$/))) return pt(+m[1], +m[2] - 1, 1, 0, 0, 'month');
+    if ((m = s.match(/^\s*(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2}))?\s*$/)) && +m[2] >= 1 && +m[2] <= 12) {   // 24/12, 24/12 23:00
+      var yy = nearYear(+m[2] - 1, +m[1]);
+      return m[3] != null ? pt(yy, +m[2] - 1, +m[1], +m[3], +m[4], 'sub') : pt(yy, +m[2] - 1, +m[1], 0, 0, 'day');
+    }
+    if ((m = s.match(/^\s*((?:19|20)\d{2})\s*$/))) return pt(+m[1], 0, 1, 0, 0, 'year');
+    if ((m = s.match(RX_MY))) { var mo = monIdx(m[1]); if (mo >= 0) return pt(m[2].length === 2 ? 2000 + +m[2] : +m[2], mo, 1, 0, 0, 'month'); }
+    if ((m = s.match(RX_M))) { var mo2 = monIdx(m[1]); return mo2 >= 0 && ctx && ctx.year ? pt(ctx.year, mo2, 1, 0, 0, 'month') : null; }
+    if ((m = s.match(RX_WEEK))) {
+      if (!ctx || !ctx.year) return null;
+      var jan4 = Date.UTC(ctx.year, 0, 4), wd = (new Date(jan4).getUTCDay() + 6) % 7, mon = new Date(jan4 - wd * 864e5 + (+m[1] - 1) * 7 * 864e5);
+      return pt(mon.getUTCFullYear(), mon.getUTCMonth(), mon.getUTCDate(), 0, 0, 'week');
+    }
+    var tm = s.match(RX_TIME), dm = s.match(RX_DMY);
+    if (dm) {
+      var mo3 = monIdx(dm[2]); if (mo3 < 0) return null;
+      var y = dm[3] ? +dm[3] : nearYear(mo3, +dm[1]);
+      return tm ? pt(y, mo3, +dm[1], +tm[1], +(tm[2] || tm[3] || 0), 'sub') : pt(y, mo3, +dm[1], 0, 0, 'day');
+    }
+    if (tm && /^\s*\d{1,2}(:\d{2}|\s?h(\d{2})?)\s*$/i.test(s) && ctx && ctx.day) { var D = ctx.day; return pt(D.y, D.m, D.d, +tm[1], +(tm[2] || tm[3] || 0), 'sub'); }
+    return null;
+  }
+  var hasVal = function (v) { return v != null && !(typeof v === 'number' && isNaN(v)) && !(typeof v === 'object' && !Array.isArray(v) && (v.y == null || (typeof v.y === 'number' && isNaN(v.y)))); };
+  // the chart's latest point
+  function latestPoint(ch, opt, card) {
+    var data = (ch.config && ch.config.data) || ch.data || {}, L = data.labels || [], DS = data.datasets || [];
+    var shown = [];
+    DS.forEach(function (d, i) {
+      if (!d || d.pkFresh === false) return;
+      var vis = typeof ch.isDatasetVisible === 'function' ? ch.isDatasetVisible(i) : !d.hidden;
+      if (vis && !(typeof d.label === 'string' && d.label.charAt(0) === '_')) shown.push(d);
+    });
+    if (!shown.length) return null;
+    // year against year: the dataset of the most recent year, its labels read in that year
+    var yr = 0;
+    shown.forEach(function (d) { var m = typeof d.label === 'string' && d.label.match(/(?:^|[^\d–-])((?:19|20)\d{2})(?![\d–-])/); if (m && +m[1] > yr) yr = +m[1]; });
+    var ctx = {};
+    if (yr) {
+      var probe = L.length ? parseX(L[L.length - 1], {}) : null;
+      if (!probe) { ctx.year = yr; shown = shown.filter(function (d) { var m = typeof d.label === 'string' && d.label.match(/(?:^|[^\d–-])((?:19|20)\d{2})(?![\d–-])/); return m && +m[1] === yr; }); }
+    }
+    if (opt && opt.day) { var od = dayInText(String(opt.day)); if (od) ctx.day = od; }
+    if (!ctx.day && card) {
+      var tt = card.querySelector('.table-title, .pkd-title, .chart-title'), sb = card.querySelector('.fuel-card-sub, .pkd-sub');
+      ctx.day = dayInText(tt && tt.textContent) || dayInText(sb && sb.textContent) || null;
+      // else the day chosen for the section (its date field) or written in its title
+      var sec = !ctx.day && ch.canvas && ch.canvas.closest('.hist-section');
+      if (sec) {
+        var di = Array.prototype.find.call(sec.querySelectorAll('input[type="date"]'), function (i) { return i.value; }), st = sec.querySelector('.hist-section-title');
+        ctx.day = (di && dayInText(di.value)) || dayInText(st && st.textContent) || null;
+      }
+    }
+    var best = null;
+    shown.forEach(function (d) {
+      var arr = Array.isArray(d.data) ? d.data : [];
+      var xy = arr.length && arr.some(function (p) { return p && typeof p === 'object' && !Array.isArray(p) && 'x' in p; });
+      if (xy) {
+        arr.forEach(function (p) { if (p && hasVal(p)) { var q = typeof p.x === 'number' && p.x < 1e11 ? parseX(L[p.x], ctx) : parseX(p.x, ctx); if (q && (!best || q.ord > best.ord)) best = q; } });
+        return;
+      }
+      for (var i = Math.min(arr.length, L.length) - 1; i >= 0; i--) {
+        if (!hasVal(arr[i])) continue;
+        var q = parseX(L[i], ctx);
+        // a day-of-year axis of a year-against-year chart (365 or 366 labels named by month)
+        if (ctx.year && L.length >= 365 && L.length <= 366 && (!q || q.g === 'month')) { var t = new Date(Date.UTC(ctx.year, 0, 1 + i)); q = pt(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), 0, 0, 'day'); }
+        if (q && (!best || q.ord > best.ord)) best = q;
+        break;
+      }
+    });
+    if (best && best.g === 'day') {   // trading days only: no Saturday or Sunday among the last labels
+      var tail = L.slice(-15).map(function (l) { return parseX(l, ctx); }).filter(Boolean);
+      best.weekdays = tail.length >= 5 && tail.every(function (p) { var w = new Date(p.ord).getUTCDay(); return w !== 0 && w !== 6; });
+    }
+    return best;
+  }
+  // late on the usual rhythm? → { late, why }
+  function lateness(p, rh, now, hours) {
+    var H = 3600e3, D = 24 * H, age = now.ord - p.ord;
+    var tom = new Date(Date.UTC(now.y, now.m, now.d + 1)), tomKey = tom.toISOString().slice(0, 10), todayKey = dayKey(now);
+    if (rh === 'none') return null;
+    if (rh === 'da') {
+      var after = now.h * 60 + now.mi >= 14 * 60 + 30, need = after ? tomKey : todayKey;
+      return dayKey(p) < need && age < 7 * D ? (after ? 'da1' : 'da0') : null;
+    }
+    if (age < 0) return null;
+    if (rh === 'sub') return age > (hours || 20) * H && age < 7 * D ? 'sub' : null;
+    if (rh === 'day') {
+      var n = 0;
+      for (var t = p.ord + D; t <= now.ord && n < 60; t += D) { var w = new Date(t).getUTCDay(); if (!p.weekdays || (w !== 0 && w !== 6)) n++; }
+      return n > 2 && age < 45 * D ? (p.weekdays ? 'tday' : 'day') : null;
+    }
+    // a week's figure comes out up to ten days after the week (ENTSO-E reservoirs): late past its Monday + 25 days
+    if (rh === 'week') return age > 25 * D && age < 120 * D ? 'week' : null;
+    if (rh === 'month') { var lag = (now.y * 12 + now.m) - (p.y * 12 + p.m); return lag > 2 && lag <= 14 ? 'month' : null; }
+    return null;
+  }
+  var WHY = {
+    da1: ['le day-ahead du lendemain sort vers 13 h et devrait être là à 14 h 30', 'tomorrow’s day-ahead comes out about 1 pm and should be here by 2:30 pm'],
+    da0: ['les prix du jour devraient être là depuis la veille', 'today’s prices should be here since yesterday'],
+    sub: ['ces données arrivent plusieurs fois par jour', 'this data arrives several times a day'],
+    day: ['une valeur par jour, d’habitude à un ou deux jours', 'one value a day, usually one or two days behind'],
+    tday: ['une valeur par jour de bourse, d’habitude à un ou deux jours', 'one value a trading day, usually one or two days behind'],
+    week: ['une valeur par semaine', 'one value a week'],
+    month: ['une valeur par mois, publiée le mois suivant', 'one value a month, published the following month'],
+    file: ['le fichier n’a pas été mis à jour depuis ', 'the file has not been updated since '],
+  };
+  function fmtPoint(p, en, now) {
+    var M = en ? MON_EN : MON_FR, yr = p.y !== now.y ? ' ' + p.y : '';
+    if (p.g === 'year') return String(p.y);
+    if (p.g === 'month') return M[p.m] + ' ' + p.y;
+    var d = p.d + ' ' + M[p.m] + yr;
+    if (p.g === 'week') return (en ? 'week of ' : 'sem. du ') + d;
+    if (p.g === 'sub') return d + ' ' + String(p.h).padStart(2, '0') + ':' + String(p.mi).padStart(2, '0');
+    return d;
+  }
+  // the reader chose this day in a date field of the page (a past day is then not « late »)
+  function chosenDay(card, p) {
+    var pg = (card && card.closest('.page')) || document;
+    var k = dayKey(p), k1 = new Date(p.ord - 864e5).toISOString().slice(0, 10);
+    return Array.prototype.some.call(pg.querySelectorAll('input[type="date"]'), function (i) { return i.value && (i.value === k || i.value === k1); });
+  }
+  // the card a chart belongs to; a chart drawn straight in a page section (no card) uses the box around its canvas, and its
+  // line goes under that box. Not on Home (its tiles carry their dates), the full-size view or the reader's dashboards.
+  function cardOf(c) {
+    var card = c.closest('.chart-container, .fuel-card, .pkb-da-chart');
+    if (card) return card;
+    var box = c.parentElement;
+    if (!box || box === document.body || !box.parentElement || !c.closest('.page') || c.closest('.pkh, .pkh-rub, #pk-tw, .pkd-item, .grid-stack-item')) return null;
+    // a box laid out in a grid or a row: a line after it would take a cell of its own
+    var ps = getComputedStyle(box.parentElement);
+    if (/grid/.test(ps.display) || (/flex/.test(ps.display) && !/column/.test(ps.flexDirection))) return null;
+    box._pkFreshWrap = 1;
+    return box;
+  }
+  function freshCheck(ch, opt) {
+    var c = ch.canvas;
+    if (!c || !c.isConnected) return;
+    var card = cardOf(c);
+    if (!card) return;
+    var off = opt === false || (opt && opt.off) || c.closest('[data-pk-fresh="off"]') || NO_FRESH_ROUTE.test(location.hash || '');
+    var st = card._pkFresh || (card._pkFresh = {});
+    var key = c.id || (c._pkFid || (c._pkFid = 'c' + Math.random().toString(36).slice(2)));
+    if (off) { delete st[key]; return paintFresh(card); }
+    var now = parisParts(new Date()); now = pt(now.y, now.m, now.d, now.h, now.mi, 'sub');
+    var p = latestPoint(ch, opt, card), r = null;
+    if (p) {
+      var tomEnd = Date.UTC(now.y, now.m, now.d + 2);
+      if (p.ord >= tomEnd || (p.ord > now.ord && p.g !== 'sub' && p.g !== 'day')) p = null;   // forecasts, products to deliver: no time of data
+    }
+    var file = opt && opt.file, F = file && FILES[file], fileLate = null;
+    if (F && FILE_MAX[file]) {
+      var us = String(F.updated), u = new Date(/Z$|[+-]\d{2}:?\d{2}$/.test(us) || us.length <= 10 ? us : us + 'Z');
+      if (!isNaN(u)) { var up = fromDate(u, 'sub'); if (F.error || Date.now() - u.getTime() > FILE_MAX[file] * 3600e3) fileLate = up; if (!p) p = Object.assign(up, { upd: 1 }); }
+    }
+    if (p) {
+      var rh = (opt && opt.rhythm) || (p.upd ? 'none' : p.g);
+      var why = p.upd ? null : lateness(p, rh, now, opt && opt.hours);
+      if (why && chosenDay(card, p)) why = null;
+      if (fileLate) why = 'file';
+      r = { p: p, why: why, future: p.ord > now.ord, fileAt: fileLate, now: now };
+    }
+    if (r) st[key] = r; else delete st[key];
+    paintFresh(card);
+  }
+  function paintFresh(card) {
+    var st = card._pkFresh || {}, best = null;
+    Object.keys(st).forEach(function (k) { var r = st[k]; if (!best || r.p.ord > best.p.ord || (r.why && !best.why && r.p.ord === best.p.ord)) best = r; });
+    if (best) Object.keys(st).forEach(function (k) { if (st[k].why === 'file') best = st[k]; });
+    var el = card._pkFreshEl && card._pkFreshEl.isConnected ? card._pkFreshEl : card.querySelector('.pk-fresh');
+    if (!best) { if (el) (el.parentElement && el.parentElement.className === 'pk-fresh-line' ? el.parentElement : el).remove(); return; }
+    var en = !!(window.PKI18n && PKI18n.lang === 'en'), T = function (f, e) { return en ? e : f; };
+    if (!el || !el.isConnected) {
+      el = document.createElement('span'); el.className = 'pk-fresh'; el.setAttribute('translate', 'no');
+      var badge = card._pkFreshWrap ? null : card.querySelector('.source-badge');
+      if (badge) badge.appendChild(el);
+      else {   // no source badge: one short line under the chart
+        var line = document.createElement('div'); line.className = 'pk-fresh-line'; line.appendChild(el);
+        var cv = card.querySelector('canvas'), wrap = card._pkFreshWrap ? card : cv && cv.parentElement !== card ? cv.parentElement : cv;
+        if (wrap && wrap.parentElement) wrap.insertAdjacentElement('afterend', line); else card.appendChild(line);
+      }
+      card._pkFreshEl = el;
+    }
+    var p = best.p, when = fmtPoint(p, en, best.now);
+    var txt = p.upd ? T('mis à jour le ', 'updated ') + when : p.g !== 'day' && p.g !== 'sub' ? T('dernières données : ', 'latest data: ') + when
+      : (best.future ? T('données jusqu’au ', 'data up to ') : T('données au ', 'data as of ')) + when;
+    el.textContent = (best.why ? '⚠ ' : '') + txt;
+    el.classList.toggle('pk-fresh-late', !!best.why);
+    var w = best.why && WHY[best.why];
+    el.title = best.why === 'file' ? T(WHY.file[0], WHY.file[1]) + fmtPoint(best.fileAt, en, best.now) + T(' (heure de Paris), au-delà de son rythme habituel. Voir État des données.', ' (Paris time), beyond its usual rhythm. See Data status.')
+      : w ? T('En retard sur son rythme habituel : ', 'Late on its usual rhythm: ') + T(w[0], w[1]) + T('. Voir État des données.', '. See Data status.')
+      : p.upd ? T('Dernière mise à jour du fichier de données, heure de Paris', 'Latest update of the data file, Paris time')
+      : T('Dernier point du graphique, heure de Paris', 'Latest point of the chart, Paris time');
+    el.dataset.pkFresh = best.why ? 'late' : 'ok';
+  }
+
   // ── Chart.js defaults (STYLEGUIDE § 3): Chart.defaults now reach every chart
   // (the duplicate bundle that used to override them is gone, see libs.js).
   if (window.Chart && Chart.defaults) {
@@ -325,6 +613,15 @@
       TT.titleFont = { family: mono, size: 11, weight: '600' }; TT.titleColor = PK_PAL.ink.text2; TT.titleMarginBottom = 6;
       TT.bodyFont = { family: mono, size: 11 }; TT.bodyColor = '#FFFFFF';
     } catch (_) {}
+    // the time of each chart's latest point, next to its source (see « When is this chart's data from? » above)
+    Chart.register({
+      id: 'pkFresh',
+      defaults: {},
+      afterUpdate: function (chart, args, opts) { try { freshCheck(chart, opts); } catch (_) {} },
+      afterDestroy: function (chart) {
+        try { var c = chart.canvas, card = c && c.closest && cardOf(c); if (card && card._pkFresh) { delete card._pkFresh[c.id || c._pkFid]; paintFresh(card); } } catch (_) {}
+      },
+    });
     Chart.register({
       id: 'pkPalette',
       beforeUpdate: function (chart) {
@@ -360,4 +657,5 @@
   window.PK_CHART_STYLE = UNIFY;
   window.pkFuelKey = fuelKey;
   window.pkZoneKey = zoneKey;
+  window.PK_FRESH = { files: FILES, fileMax: FILE_MAX, parse: parseX, latest: latestPoint, lateness: lateness, check: freshCheck };
 })();

@@ -598,7 +598,10 @@ if (window.PKW) PKW.register({
         segment: { borderColor: c => !fcast && (c.p0.parsed.y < 0 || c.p1.parsed.y < 0) ? '#ED6965' : undefined },   // below 0 €: the price line turns red
         pointRadius: h.map((_, i) => i === lo || i === hi ? 5 : 0), pointBackgroundColor: h.map((_, i) => fcast ? fcCol : i === lo ? '#14D3A9' : '#ED6965'), pointBorderColor: '#0a0e13' },
       { label: T('Moyenne', 'Average'), data: h.map(() => Math.round(avg * 100) / 100), borderColor: avgCol, borderDash: [5, 4], borderWidth: 1.2, pointRadius: 0 },
-    ] }, plugins: [bands], options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, pkFcZone: fcast ? { from: 0, label: 'FORECAST · PowerKlock' } : undefined },
+    ] }, plugins: [bands], options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, pkFcZone: fcast ? { from: 0, label: 'FORECAST · PowerKlock' } : undefined,
+        // the time of its latest price next to the source (js/pk-chart-system.js): the day it shows; « latest » must reach tomorrow after 14:30,
+        // a chosen or previous day is never late; a forecast has no time of data
+        pkFresh: fcast ? false : { day: d, rhythm: ['previous', 'yesterday', 'today', 'tomorrow'].includes(p.day) ? 'none' : 'da' } },
       scales: { x: { ticks: { color: '#7A93AB', font: { size: 11 }, maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,.04)' }, title: { display: true, text: T('heure (Paris)', 'hour (Paris)'), color: '#7A93AB', font: { size: 11 } } }, y: { ticks: { color: '#7A93AB', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,.04)' }, title: { display: true, text: '€/MWh', color: '#7A93AB', font: { size: 11 } } } } } });
     dayCh.$muZone = Z; dayCh.canvas.dataset.fsTitle = zN + ' · ' + dl + (fcast ? ' · ' + T('prévision', 'forecast') : ''); _muSyncDays(Z);
   },

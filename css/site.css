@@ -5448,3 +5448,12 @@ html .pm-m-s, html .pkf-t-s, html .pkh-st .s { white-space: normal; overflow: vi
 .pa-fz > b { font: 600 15px 'JetBrains Mono', monospace; }
 .pa-fz > b em { font: 400 11px Inter, sans-serif; color: var(--text3); font-style: normal; }
 .pa-fz > i { font: 12px 'JetBrains Mono', monospace; font-style: normal; text-align: right; }
+/* when each chart's data is from, next to its source (js/pk-chart-system.js, pkFresh): one short line; late = warning tone */
+.source-badge { flex-wrap: wrap; row-gap: 2px; }
+.source-badge .pk-fresh { font-weight: 500; letter-spacing: 0; white-space: nowrap; color: var(--text3); }
+.source-badge .pk-fresh::before { content: '·'; margin-right: 6px; }
+.pk-fresh-line { margin-top: 4px; font-size: var(--pk-fs-caption, 10px); color: var(--text3); font-family: 'JetBrains Mono', monospace; }
+.pk-fresh.pk-fresh-late { color: var(--warn); font-weight: 600; cursor: help; }
+.source-badge:has(.pk-fresh-late) { border-color: rgba(238,155,0,.45); }
+/* on a phone the badge sits alone under the title: the time goes on its own line inside it, without the separator */
+@media (max-width: 600px) { .source-badge .pk-fresh { flex-basis: 100%; } .source-badge .pk-fresh::before { content: none; } }
