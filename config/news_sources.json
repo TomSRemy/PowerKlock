@@ -1180,7 +1180,8 @@
         "markets",
         "geopolitics"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
@@ -1188,7 +1189,8 @@
         "markets",
         "geopolitics"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:gcaptain.com Hormuz OR tanker OR LNG OR \"Red Sea\"",
@@ -1205,7 +1207,8 @@
         "markets",
         "gas"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:marinelink.com oil OR LNG OR Hormuz OR tanker",
@@ -1213,7 +1216,8 @@
         "markets",
         "geopolitics"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:bairdmaritime.com Hormuz OR tanker OR LNG",
@@ -1221,7 +1225,8 @@
         "markets",
         "geopolitics"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
@@ -1236,7 +1241,8 @@
       "tags": [
         "markets"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:tradingeconomics.com Brent OR \"natural gas\" OR TTF OR \"carbon\"",
@@ -1244,7 +1250,8 @@
         "markets",
         "gas"
       ],
-      "lang": "en"
+      "lang": "en",
+      "require": "\\boil\\b|crude|brent|\\bwti\\b|opec|\\blng\\b|\\bgas\\b|natural gas|pipeline|tanker|hormuz|red sea|houthi|refiner|fuel|diesel|petrol|energy|power|electricit|grid|nuclear|reactor|uranium|coal|carbon|\\bco2\\b|emission|\\bets\\b|solar|wind|renewabl|hydro|battery|storage|hydrogen|\\bttf\\b|\\bnbp\\b|\\blpg\\b|sanction|shipping|strait|pétrole|gaz|énergie|electri"
     },
     {
       "q": "site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
