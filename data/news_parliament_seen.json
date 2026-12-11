@@ -952,28 +952,28 @@
    "amendments": 1789,
    "energy": 0,
    "label": "PLFSS 2027",
-   "read": "2026-12-10"
+   "read": "2026-12-11"
   },
   "https://www.senat.fr/amendements/2026-2027/155/jeu_complet.html": {
    "adopted": 1183,
    "amendments": 6065,
    "energy": 63,
    "label": "PLF 2027",
-   "read": "2026-12-10"
+   "read": "2026-12-11"
   },
   "https://www.senat.fr/amendements/2026-2027/172/jeu_complet.html": {
    "adopted": 40,
    "amendments": 114,
    "energy": 0,
    "label": "PLFG 2026",
-   "read": "2026-12-10"
+   "read": "2026-12-11"
   },
   "https://www.senat.fr/amendements/2026-2027/224/jeu_complet.html": {
    "adopted": 0,
-   "amendments": 1,
+   "amendments": 21,
    "energy": 0,
    "label": "Projet de loi nucléaire",
-   "read": "2026-12-10"
+   "read": "2026-12-11"
   }
  }
 }
