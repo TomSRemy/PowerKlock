@@ -1,54 +1,53 @@
 {
  "daily": {
-  "date": "2026-12-10",
-  "updated": "2026-12-09T23:06:05+00:00",
+  "date": "2026-12-11",
+  "updated": "2026-12-10T23:06:06+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "jltbha3dmemzurnpsvk04oc5",
-    "text": "Macron donne le feu vert à huit nouveaux EPR2 : les coûts de construction seront réduits pour EDF",
-    "text_en": "Macron gives the green light to eight new EPR2: construction costs will be reduced for EDF",
-    "title": "Emmanuel Macron donne le feu vert à huit nouveaux EPR2, et fait plancher EDF sur six autres",
-    "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxPc1lpUWY0RWRqWGdNTXZaU1lieG5uc0htV3JBc2hUQ2VQamkycU1obnJ2UXVncTNjSlZQcnYxVm1oRmRZdDRKRTNyZ1VXWUVCSm5QMVhtX09OQ0dzc1JYTXdqX2s3RjBfU25NR3RBUFVvcTMzTjNPUzQxNzNCSTdidUl0dktxejJINUFaVi1hcmFyVGdrSnBOUkVfejhONllrRjloVDNMa3hOMkwwNFdYRDItMnJfSFFZR1kxb1ItWVRKa2JMbkZhOUhkeTV3ZUVjRHZqNWVJMVVsNWliSXkwWkI3RVFxTkhzdVZQanRkMjQ1WHpGUVVPNHJWYmpHMWUyU1ItTnpueXV1SnY0RDNKT0VDakZxSm9GMDR5QWZXSmRBTDFDUERkOTd6X0NWdGhBSDBlck82UHItTkxCRkdfU2lncnBRbFJjWXVtWmZYVjdZd3NjLTBHa3dMemZuRnpSVk04?oc=5",
+    "id": "antierindustrieldusiecle",
+    "text": "EDF approuve le financement de nouveaux réacteurs nucléaires : cela sécurise l'approvisionnement en électricité pour les années à venir",
+    "text_en": "EDF approves financing for new nuclear reactors: this secures electricity supply for the coming years",
+    "title": "Nucléaire : EDF approuve le financement du « chantier industriel du siècle »",
+    "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3299005647855314/nucleaire-edf-approuve-le-financement-du-chantier-industriel-du-siecle",
     "sources": [
-     "Banque des Territoires",
-     "Watts Else"
+     "La Tribune"
     ]
    },
    {
-    "id": "cenucleairesansprecedent",
-    "text": "La France engage une relance nucléaire sans précédent : les capacités de production d'électricité seront accrues",
-    "text_en": "France launches an unprecedented nuclear relaunch: electricity production capacities will be increased",
-    "title": "Vingt EPR2 en perspective : la France engage une relance nucléaire sans précédent depuis cinquante ans",
-    "link": "https://wattselse.com/veille/article/4858/vingt-epr2-en-perspective-la-france-engage-une-relance-nucleaire-sans-precedent",
+    "id": "fjyz0x3nwjrsm5cazk5zwoc5",
+    "text": "La CRE relève le prix repère du gaz : les coûts de production et les prix à la consommation seront impactés",
+    "text_en": "CRE raises gas reference price: production costs and consumer prices will be affected",
+    "title": "La CRE relève le prix repère du gaz au 1er janvier",
+    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQ3RzMDFfQjV5NlJhUktLOUFleTlpMnJ0QjRJdVlMTjRSMHkxMkx4RUYtMmpDcDg5UFMxTWJPT1hDUktzTUlmNEIyWko5WS1YbUtfQUxrNWI0TkZWdUZuVWlDOFhZa255ekFHVzJvc3VzeHB3Skp1NVpkRmhMQ19zVlRzNldoQl8wbWYya3I2bmZ1Vy1MbjlEUlYtOHY5VlpOQlJoSWlGZEcyU05CVDIxRjAwVFJyZ0x3NWJrSm5Cazk5Zw?oc=5",
     "sources": [
-     "Watts Else"
+     "Connaissance des Énergies"
     ]
    },
    {
-    "id": "0262027155amdtii1086html",
-    "text": "Les crédits de l’action 01 « Politique de l’énergie » sont majorés : les investissements dans les énergies renouvelables seront renforcés",
-    "text_en": "The credits of action 01 'Energy Policy' are increased: investments in renewable energies will be strengthened",
-    "title": "Amendement adopté II-1086 · Majorer les crédits de l’action 01 « Politique de l’énergie » du programme 174 « Énergie",
-    "link": "https://www.senat.fr/amendements/2026-2027/155/Amdt_II-1086.html",
+    "id": "xb0clmzaut6rvbzcfhpdgoc5",
+    "text": "ERG fournira de l'électricité renouvelable à TotalEnergies : cela concrétise la demande croissante d'énergies propres",
+    "text_en": "ERG will supply renewable electricity to TotalEnergies: this materializes the growing demand for clean energy",
+    "title": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies depuis la France",
+    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOczFxQ2dFYS1iTlBOLU9GSFlWSkdzdjFRdmxtaVBTOTV6T3pIVm5iTm9lOGdEd25HY0tsUHJoaGxseXZPckxLems3VTlyVXRTUnd2TDJwRnA3VmJ0bHJjSFc4OWdvRm5GUG1JOFN4MFkwZG1Yd1FMQUU3UzljZ0psTFlWbUxSNzVidEZadXRiUkZydVRYMXB0clMzaUt6RVBzcFhPdg?oc=5",
     "sources": [
-     "Sénat"
+     "energynews.pro"
     ]
    },
    {
-    "id": "stockage25mwdecembre2026",
-    "text": "La CRE soutient le raccordement des sites hybrides de moins de 25 MW : les coûts de raccordement seront réduits pour les producteurs",
-    "text_en": "CRE supports the connection of hybrid sites with less than 25 MW: connection costs will be reduced for producers",
-    "title": "Production et stockage : la CRE soutient le raccordement des sites hybrides de moins de 25 MW",
-    "link": "https://lenergeek.com/2026/12/08/cre-raccordement-hybride-production-stockage-25-mw-decembre-2026/",
+    "id": "ttpscarbonpulsecom580385",
+    "text": "Huit États membres de l'UE demandent une cible « d'énergie propre » incluant le nucléaire : cela pourrait modifier les objectifs climatiques européens",
+    "text_en": "Eight EU member states call for a 'clean energy' target including nuclear: this could change European climate objectives",
+    "title": "Eight EU states call for “clean energy” target covering both renewables and nuclear",
+    "link": "https://carbon-pulse.com/580385/",
     "sources": [
-     "L'EnerGeek"
+     "Carbon Pulse"
     ]
    },
    {
     "id": "ctricite2040decembre2026",
-    "text": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité : les règles de marché seront révisées",
-    "text_en": "CRE will study the effect of heat and cold networks on gas and electricity: market rules will be revised",
+    "text": "La CRE étudie l'effet des réseaux de chaleur et de froid sur le gaz et l'électricité : cela prépare la planification énergétique à long terme",
+    "text_en": "CRE studies the effect of heat and cold networks on gas and electricity: this prepares long-term energy planning",
     "title": "La CRE va étudier l’effet des réseaux de chaleur et de froid sur le gaz et l’électricité",
     "link": "https://lenergeek.com/2026/12/09/cre-reseaux-chaleur-froid-bilan-gaz-electricite-2040-decembre-2026/",
     "sources": [

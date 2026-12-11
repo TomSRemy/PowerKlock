@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-10T19:41:03+00:00",
+ "updated": "2026-12-11T07:41:00+00:00",
  "outlets": [
   {
-   "outlet": "24/7 Wall St.",
-   "site": "247wallst.com",
-   "n": 1,
+   "outlet": "Forbes Middle East",
+   "site": "forbesmiddleeast.com",
+   "n": 2,
    "first_seen": "2026-12-10"
   },
   {
@@ -14,22 +14,22 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "allnews.ch",
-   "site": "allnews.ch",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "ANI News",
    "site": "aninews.in",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "AOL.co.uk",
    "site": "aol.co.uk",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "Association AVEM",
+   "site": "avem.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Atalayar",
@@ -44,20 +44,26 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Belga Share",
-   "site": "belgashare.be",
+   "outlet": "Breizh-info.com",
+   "site": "breizh-info.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "China Daily",
+   "site": "chinadaily.com.cn",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Consultor",
+   "site": "consultor.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Council Live",
    "site": "video.consilium.europa.eu",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Courrier picard",
-   "site": "courrier-picard.fr",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -74,16 +80,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Forbes Middle East",
-   "site": "forbesmiddleeast.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "fr.qz.com",
    "site": "fr.qz.com",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "FranceTransactions.com",
+   "site": "francetransactions.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "FXStreet",
@@ -92,22 +98,10 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Haver Analytics",
-   "site": "haver.com",
+   "outlet": "ITdaily.",
+   "site": "itdaily.fr",
    "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "ID, l'Info Durable",
-   "site": "linfodurable.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Indonesia Business Post",
-   "site": "indonesiabusinesspost.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Kingofgeek",
@@ -116,10 +110,22 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
    "outlet": "l'Agriculteur Normand",
    "site": "agriculteur-normand.com",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "La Lettre",
+   "site": "lalettre.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Le Tribunal du Net",
@@ -128,16 +134,10 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "MCE TV",
-   "site": "mcetv.ouest-france.fr",
+   "outlet": "logos-pres.md",
+   "site": "logos-pres.md",
    "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Merci pour l’info",
-   "site": "mercipourlinfo.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Moomoo",
@@ -146,10 +146,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "safety4sea",
-   "site": "safety4sea.com",
+   "outlet": "Pajhwok Afghan News",
+   "site": "pajhwok.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "POSITIVR",
+   "site": "positivr.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Savoie News",
@@ -164,18 +170,6 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "The Arab Weekly",
-   "site": "thearabweekly.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "www.horizons-journal.fr",
-   "site": "horizons-journal.fr",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
    "outlet": "Афинские Новости",
    "site": "fr.rua.gr",
    "n": 1,
@@ -186,6 +180,12 @@
    "site": "french.news.cn",
    "n": 1,
    "first_seen": "2026-12-10"
+  },
+  {
+   "outlet": "재경일보",
+   "site": "news.jkn.co.kr",
+   "n": 1,
+   "first_seen": "2026-12-11"
   }
  ]
 }

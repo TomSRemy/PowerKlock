@@ -1,17 +1,17 @@
 {
-"run": "2026-12-10",
+"run": "2026-12-11",
 "log": [
 {
 "day": "2026-11-21",
 "zone": "FR",
 "result": "empty",
-"answer": "error: HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)"
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>68da426eea574a65"
 },
 {
 "day": "2026-11-21",
 "zone": "NL",
 "result": "empty",
-"answer": "error: HTTPSConnectionPool(host='web-api.tp.entsoe.eu', port=443): Read timed out. (read timeout=30)"
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>ac3d18ada32f4e76"
 }
 ]
 }
