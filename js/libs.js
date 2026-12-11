@@ -516,6 +516,9 @@ function addFullscreen(canvasId, content) {
     const now = document.getElementById(canvasId) || canvas;
     if (window.Chart && !Chart.getChart(now) && !btn._pkWait) {
       btn._pkWait = true;
+      // inside a folded section (its body folded to no height, the button still reachable): unfold it, which draws the chart
+      const fold = now.closest('.hist-section.collapsed'), fh = fold && fold.querySelector(':scope > .hist-section-header');
+      if (fh) fh.click();
       try { now.scrollIntoView({ block: 'nearest' }); } catch (_) {}
       let n = 0;
       const t = setInterval(() => { const c = document.getElementById(canvasId) || canvas; if (Chart.getChart(c) || ++n >= 20) { clearInterval(t); btn.onclick(); btn._pkWait = false; } }, 200);
