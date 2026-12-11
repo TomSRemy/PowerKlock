@@ -940,7 +940,7 @@
       const top = Math.max(a.r.top, b.r.top), bot = Math.min(a.r.bottom, b.r.bottom);
       if (bot - top > 0.5 * Math.min(a.r.height, b.r.height)) {
         const hi = Math.max(a.want, b.want), m = hi > HEIGHTS.XL ? Math.max(Math.min(a.want, b.want), HEIGHTS.XL) : hi;
-        a.want = Math.max(a.want, m); b.want = Math.max(b.want, m);
+        a.want = Math.max(a.want, m); b.want = Math.max(b.want, m); a.pair = b.pair = true;
       }
     }));
     // first every height, then the measures: a chart shrunk before its neighbour would read the neighbour's old height
@@ -952,11 +952,13 @@
       if (c.style.height) c.style.height = want + 'px';
       return true;
     });
-    set.forEach(({ c, ch, box, want }) => {
+    set.forEach(({ c, ch, box, want, pair }) => {
       // a chart stretched by its card to the height of a tall neighbour (a table beside it): up to XL it keeps
-      // filling its card; beyond, it takes the L height and stops growing
+      // filling its card; beyond, it takes the L height and stops growing. Not when the neighbour is a chart sized in
+      // the same row: its taller header stretches the row for a moment, and cutting this chart to L left 80 to 190 px
+      // of empty card under it (Morning › production, smoke test, 11 Dec. 2026)
       const h = box.getBoundingClientRect().height;
-      if (h > want + 24) {
+      if (h > want + 24 && !pair) {
         const L = HEIGHTS.L + 'px';
         if (h > HEIGHTS.XL) { box.style.flex = '0 0 auto'; box.style.height = L; c.dataset.pkbSized = String(HEIGHTS.L); if (c.style.height) c.style.height = L; }
         else c.dataset.pkbSized = String(Math.round(h));
