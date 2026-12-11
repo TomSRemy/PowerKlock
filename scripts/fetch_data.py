@@ -57,6 +57,19 @@ ZONE_NAMES = {
     'MK':'N. Macedonia','MT':'Malta',
 }
 
+# the zones each section asks for (prefetch() plans the run's requests from the same lists)
+GENMIX_ZONES   = ['FR', 'DE_LU', 'ES', 'BE', 'NL', 'GB', 'PT']
+RENEW_ZONES    = ['FR', 'DE_LU', 'ES', 'GB', 'BE']
+LOAD_ZONES     = ['FR', 'DE_LU', 'ES', 'BE', 'NL', 'IT_NORD', 'PT', 'AT', 'PL']
+FINALIZE_ZONES = ['FR', 'DE_LU', 'ES', 'GB', 'BE']
+XB_PAIRS = {
+    'FR':    ['DE_LU', 'BE', 'ES', 'IT_NORD', 'CH', 'GB'],
+    'DE_LU': ['FR', 'NL', 'BE', 'AT', 'CH', 'CZ', 'PL', 'DK_W'],
+    'BE':    ['FR', 'DE_LU', 'NL', 'GB'],
+    'ES':    ['FR', 'PT'],
+    'GB':    ['FR', 'BE', 'NL'],
+}
+
 def date_str(offset=0):
     d = datetime.utcnow() + timedelta(days=offset)
     return d.strftime('%Y%m%d') + '0000'
@@ -76,10 +89,183 @@ def paris_window(offset=0):
     end = datetime(nxt.year, nxt.month, nxt.day, tzinfo=paris).astimezone(timezone.utc)
     return start.strftime('%Y%m%d%H%M'), end.strftime('%Y%m%d%H%M')
 
-def fetch(params):
-    r = requests.get(BASE, params={'securityToken': TOKEN, **params}, timeout=30)
+# ─────────────────────────────────────────────
+# ENTSO-E REQUESTS: a few at a time, each one sent once per run, one retry
+# ─────────────────────────────────────────────
+# Measured on 7-10 Dec. 2026 (28 runs): about 210 requests a run, one after the other, each taking ~15 s
+# (ENTSO-E's own answer time), so 30 to 70 minutes; about 45 of them asked twice for the same thing (tomorrow's
+# "previous day" = today, generation asked by two sections, each border asked from both sides). Now: the whole
+# run's requests start together on ENTSOE_WORKERS threads (under ENTSO-E's 400 requests/minute per token),
+# each identical request is sent once, and a request that times out or gets a 5xx/429 is tried once more
+# unless ENTSO-E answers nothing but errors. The sections below still read the answers in the same order, so
+# the files and the log lines are the same as before. ENTSOE_WORKERS=1 sends them one by one again.
+import threading, time
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor, Future
+
+WORKERS = max(1, int(os.environ.get('ENTSOE_WORKERS', '8')))
+MAX_PER_MIN = 300                 # ENTSO-E allows 400 a minute per token: keep a margin
+TIMEOUT = (10, 30)                # connect, read (the read limit was already 30 s)
+RETRY_PAUSE = 2.0                 # seconds before the one retry
+RETRY_STATUS = {429, 500, 502, 503, 504, 520, 522, 524, 527, 599}
+
+_cache = {}                       # request key -> Future holding the answer text (or the error)
+_read = set()                     # keys whose answer a section has already read (a second read = reused)
+_cache_lock = threading.Lock()
+_pool = None
+_rate_lock = threading.Lock()
+_next_slot = [0.0]
+_recent = deque(maxlen=10)        # outcome of the last requests (True = answered): all False = ENTSO-E down
+_tls = threading.local()
+_stats = {'sent': 0, 'retried': 0, 'failed': 0, 'reused': 0, 'secs': 0.0}
+_stats_lock = threading.Lock()
+
+
+def _key(params):
+    return tuple(sorted(params.items()))
+
+
+def _wait_turn():
+    """space the requests so the run never passes MAX_PER_MIN, whatever the number of threads"""
+    gap = 60.0 / MAX_PER_MIN
+    with _rate_lock:
+        now = time.monotonic()
+        start = max(now, _next_slot[0])
+        _next_slot[0] = start + gap
+    if start > now:
+        time.sleep(start - now)
+
+
+def _once(params):
+    """one HTTP request to ENTSO-E (replaced in tests)"""
+    s = getattr(_tls, 'session', None)
+    if s is None:
+        s = _tls.session = requests.Session()
+    r = s.get(BASE, params={'securityToken': TOKEN, **params}, timeout=TIMEOUT)
     r.raise_for_status()
     return r.text
+
+
+def _retryable(e):
+    if isinstance(e, (requests.Timeout, requests.ConnectionError)):
+        return True
+    resp = getattr(e, 'response', None)
+    return isinstance(e, requests.HTTPError) and resp is not None and resp.status_code in RETRY_STATUS
+
+
+def _get(params):
+    """the answer to one request: one retry after a timeout, a lost connection, a 5xx or a 429, unless the
+    last answers were all errors (ENTSO-E down: a retry would only double the wait). Raises the last error."""
+    t0 = time.monotonic()
+    for attempt in (1, 2):
+        _wait_turn()
+        try:
+            text = _once(params)
+            with _stats_lock:
+                _recent.append(True)
+                _stats['sent'] += 1
+                _stats['secs'] += time.monotonic() - t0
+            return text
+        except Exception as e:
+            with _stats_lock:
+                _recent.append(False)
+                down = len(_recent) == _recent.maxlen and not any(_recent)
+            if attempt == 1 and _retryable(e) and not down:
+                with _stats_lock:
+                    _stats['retried'] += 1
+                pause = RETRY_PAUSE
+                resp = getattr(e, 'response', None)
+                if resp is not None and resp.status_code == 429:
+                    try:
+                        pause = min(60.0, max(pause, float(resp.headers.get('Retry-After') or 0)))
+                    except ValueError:
+                        pass
+                time.sleep(pause)
+                continue
+            with _stats_lock:
+                _stats['sent'] += 1
+                _stats['failed'] += 1
+                _stats['secs'] += time.monotonic() - t0
+            raise
+
+
+def prefetch(param_list):
+    """start these requests now on the thread pool, in this order; fetch() then reads their answers"""
+    global _pool
+    if WORKERS <= 1:
+        return
+    if _pool is None:
+        _pool = ThreadPoolExecutor(max_workers=WORKERS, thread_name_prefix='entsoe')
+    with _cache_lock:
+        for p in param_list:
+            k = _key(p)
+            if k not in _cache:
+                _cache[k] = _pool.submit(_get, dict(p))
+
+
+def fetch(params):
+    """the answer text of an ENTSO-E request (raises its error, as requests did). The same request asked
+    twice in a run is sent once."""
+    k = _key(params)
+    with _cache_lock:
+        fut = _cache.get(k)
+        mine = fut is None
+        if mine:
+            fut = _cache[k] = Future()
+        again = k in _read
+        _read.add(k)
+    if again:
+        with _stats_lock:
+            _stats['reused'] += 1
+    if not mine:
+        return fut.result()
+    try:
+        fut.set_result(_get(params))
+    except Exception as e:
+        fut.set_exception(e)
+    return fut.result()
+
+
+def fetch_stats():
+    """one log line on the requests of the run (never the token)"""
+    s = dict(_stats)
+    n = s['sent'] or 1
+    return (f"[entsoe] {s['sent']} requests ({WORKERS} at a time), {s['reused']} answers reused, "
+            f"{s['retried']} retried, {s['failed']} failed, {s['secs'] / n:.1f} s each on average")
+
+
+def planned_requests(with_next_day):
+    """every request the run will make, most wanted first (today's and tomorrow's prices); the sections
+    ask for exactly these parameters, so their answers are ready when they read them. Requests that depend
+    on an answer (the A71 forecast fallback, the price gaps of yesterday) are sent when needed."""
+    def a44(eic, a, b):
+        return {'documentType': 'A44', 'in_Domain': eic, 'out_Domain': eic, 'periodStart': a, 'periodEnd': b}
+    out = []
+    d0, d1, dm1 = date_str(0), date_str(1), date_str(-1)
+    out += [a44(eic, d0, d1) for eic in ZONES.values()]
+    if with_next_day:
+        out += [a44(eic, d1, date_str(2)) for eic in ZONES.values()]
+    out += [a44(eic, dm1, d0) for eic in ZONES.values()]
+    t0, t1 = paris_window(0)
+    out += [{'documentType': 'A75', 'processType': 'A16', 'in_Domain': ZONES[c], 'periodStart': t0, 'periodEnd': t1}
+            for c in GENMIX_ZONES + RENEW_ZONES]
+    out += [{'documentType': 'A69', 'processType': 'A01', 'in_Domain': ZONES[c], 'periodStart': t0, 'periodEnd': t1}
+            for c in RENEW_ZONES]
+    for c in LOAD_ZONES:
+        for pt in ('A16', 'A01'):
+            out.append({'documentType': 'A65', 'processType': pt, 'outBiddingZone_Domain': ZONES[c],
+                        'periodStart': t0, 'periodEnd': t1})
+    for a, partners in XB_PAIRS.items():
+        for b in partners:
+            for i, o in ((b, a), (a, b)):
+                out.append({'documentType': 'A11', 'in_Domain': ZONES[i], 'out_Domain': ZONES[o],
+                            'periodStart': t0, 'periodEnd': t1})
+    y_date = (datetime.utcnow() + timedelta(days=-1)).strftime('%Y-%m-%d')
+    if os.path.exists(f'data/history/daily/{y_date}.json'):
+        g0, g1 = paris_window(-1)
+        out += [{'documentType': 'A75', 'processType': 'A16', 'in_Domain': ZONES[c], 'periodStart': g0, 'periodEnd': g1}
+                for c in FINALIZE_ZONES]
+    return out
 
 def _seq_of(ts, ns):
     """classificationSequence_AttributeInstanceComponent.position of a TimeSeries (1 when absent)"""
@@ -489,7 +675,7 @@ def fetch_genmix():
     print("Fetching generation mix...")
     today, tomorrow = paris_window(0)
     result = {}
-    for code in ['FR','DE_LU','ES','BE','NL','GB','PT']:
+    for code in GENMIX_ZONES:
         eic = ZONES.get(code)
         if not eic:
             continue
@@ -569,7 +755,7 @@ def finalize_yesterday():
     # mixes the two alignments.
     paris_file = snap.get('slotTz') == 'Europe/Paris'
     profs, failed = {}, False
-    for code in ['FR', 'DE_LU', 'ES', 'GB', 'BE']:
+    for code in FINALIZE_ZONES:
         eic = ZONES.get(code)
         if not eic or code not in zones:
             continue
@@ -667,7 +853,7 @@ def fetch_renewables():
     today, tomorrow = paris_window(0)
     result = {}
 
-    for code in ['FR','DE_LU','ES','GB','BE']:
+    for code in RENEW_ZONES:
         eic = ZONES.get(code)
         if not eic:
             continue
@@ -910,7 +1096,7 @@ def fetch_load():
     print("Fetching load...")
     today, tomorrow = paris_window(0)
     result = {}
-    for code in ['FR','DE_LU','ES','BE','NL','IT_NORD','PT','AT','PL']:
+    for code in LOAD_ZONES:
         eic = ZONES.get(code)
         if not eic:
             continue
@@ -969,15 +1155,8 @@ def _flow_quantities(xml_text):
 def fetch_crossborder():
     print("Fetching cross-border flows...")
     today, tomorrow = paris_window(0)
-    PAIRS = {
-        'FR':    ['DE_LU','BE','ES','IT_NORD','CH','GB'],
-        'DE_LU': ['FR','NL','BE','AT','CH','CZ','PL','DK_W'],
-        'BE':    ['FR','DE_LU','NL','GB'],
-        'ES':    ['FR','PT'],
-        'GB':    ['FR','BE','NL'],
-    }
     result = {}
-    for from_c, partners in PAIRS.items():
+    for from_c, partners in XB_PAIRS.items():
         flows = []
         from_eic = ZONES.get(from_c)
         if not from_eic:
@@ -1049,6 +1228,7 @@ def keep_missing(path, fresh, hours=6):
 if __name__ == '__main__':
     ts = datetime.utcnow().isoformat() + 'Z'
     print(f"\nPowerDesk fetch — {ts}\n")
+    prefetch(planned_requests(datetime.utcnow().hour >= 11))   # same rule as the D+1 block at the end
 
     prices = fetch_prices()
     write_json('data/prices.json', {'updated': ts, 'zones': prices})
@@ -1285,4 +1465,5 @@ if __name__ == '__main__':
     except Exception as _e:
         print(f"[D+1] skipped: {_e}")
 
+    print(fetch_stats())
     print("\nDone. All data files written.")
