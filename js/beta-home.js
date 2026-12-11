@@ -64,9 +64,24 @@
     return `<div class="pkh-start" role="group" aria-label="${T('Page d’ouverture', 'Start page')}"><span>${T('Ouvrir le site sur', 'Open the site on')}</span>` +
       [['home', T('Accueil', 'Home')], ['today', T('Aujourd’hui', 'Today')], ['dashboards', T('Mes tableaux', 'My dashboards')]].map(([k, l]) =>
         `<button type="button" data-pkh-start="${k}" aria-pressed="${k === v}" class="${k === v ? 'on' : ''}">${l}</button>`).join('') + '</div>'; };
-  let built = false, building = false;
+  // favourite zones (decision D11, js/scope.js PKFav): their spot first, marked ★; a reader with none is asked once, discreetly
+  const favs = () => (window.PKFav ? PKFav.list() : []);
+  let favOpen = false;
+  const askN = () => { let n = +(lsG('pk-fav-prompt-n') || 0);
+    try { if (!sessionStorage.getItem('pk-fav-seen')) { sessionStorage.setItem('pk-fav-seen', '1'); localStorage.setItem('pk-fav-prompt-n', String(++n)); } } catch (_) {}
+    return n; };
+  const favBar = () => {
+    const f = favs();
+    if (!window.PKFav) return '';
+    if (!f.length && !favOpen && (lsG('pk-fav-prompt') === 'off' || askN() > 3)) return '';   // dismissed, or seen on three visits already
+    if (!f.length) return `<div class="pkh-fav pkh-fav-ask" data-pkh-fav><div class="pkh-fav-q"><b>${T('Vos zones', 'Your zones')}</b> ${T('Choisissez 1 à 3 zones : leurs prix passent en premier ici, sur Aujourd’hui, dans les filtres de zone et les alertes.', 'Choose 1 to 3 zones: their prices come first here, on Today, in the zone filters and the alerts.')}</div>`
+      + `<div class="pkh-fav-p"></div><button type="button" class="pkh-fav-x" data-pkh-fav-x>${T('Plus tard', 'Later')}</button></div>`;
+    return `<div class="pkh-fav" data-pkh-fav><button type="button" class="pkh-fav-ed" data-pkh-fav-ed aria-expanded="${favOpen}"><span class="pk-fav-star" aria-hidden="true">★</span>${T('Mes zones', 'My zones')} · ${T('modifier', 'change')}</button>${favOpen ? '<div class="pkh-fav-p"></div>' : ''}</div>`;
+  };
+  const favWire = () => { const p = document.querySelector('#pkh .pkh-fav-p'); if (p && window.PKFav) PKFav.picker(p, favs(), l => { favOpen = true; PKFav.set(l); }); };
+  let built = false, building = false, again = false;
   async function build() {
-    if (building) return; building = true;
+    if (building) { again = true; return; } building = true;
     const today = parisDay(0), tomorrow = parisDay(1), yesterday = parisDay(-1), ym = today.slice(0, 7), Y = today.slice(0, 4);
     const [dT, dTm, dY, mon, nl, fm, com, ppa, m0, bess, goCsv, goA, load, hist, negP, ci] = await Promise.all([
       get('data/history/daily/' + today + '.json'), get('data/history/daily/' + tomorrow + '.json'), get('data/history/daily/' + yesterday + '.json'),
@@ -74,13 +89,16 @@
       get('data/history/ppa_benchmark.json'), get('data/m0.json'), get('data/history/bess_da.json'), getText('data/go_prices.csv'),
       get('data/go_auctions.json'), get('data/load.json'), get('data/newsletter_history.json'), get('data/history/neg_profile.json'), get('data/carbon_insights.json')]);
     const zc = zoneSel(), bz = BZ[zc] || zc;
-    const zDay = d => d && d.zones && (d.zones[bz] || null);
-    const zt = zDay(dT), zy = zDay(dY), ztm = zDay(dTm);
+    const zDay = (d, z = bz) => d && d.zones && (d.zones[z] || null);
+    const ztm = zDay(dTm);
     const zOpt = document.querySelector('#pk-zone option:checked');
     const zName = zc === 'FR' ? 'France' : ((zOpt && zOpt.textContent.trim()) || (() => { try { return new Intl.DisplayNames([EN ? 'en' : 'fr'], { type: 'region' }).of(zc); } catch (_) { return zc; } })());
     const isFR = bz === 'FR';
     const frOnly = isFR ? '' : ' · <span class="pkh-fr">' + T('France', 'France') + '</span>';
     const pct = (a, b) => (a != null && b) ? (a - b) / b * 100 : null;
+    // the favourites' spot first (★), then the zone chosen at the top when it is not one of them
+    const FV = favs(), spotTile = (code, name, fav) => { const a = zDay(dT, code), b = zDay(dY, code); return a ? tile('markets/spot', (fav ? '<span class="pk-fav-star" aria-hidden="true">★</span>' : '') + T('Spot ', 'Spot ') + esc(name), num(a.avg), '€/MWh', chg(pct(a.avg, b && b.avg)) + ' ' + T('vs veille', 'vs day before'), edge(pct(a.avg, b && b.avg))) : ''; };
+    const spots = FV.length ? FV.map(c => spotTile(c, c === 'FR' ? 'France' : PKFav.name(c), true)).join('') + (FV.includes(bz) ? '' : spotTile(bz, zName, false)) : spotTile(bz, zName, false);
 
     // ── the morning point ──
     const brief = (nl && (EN ? nl.brief_en : nl.brief) || '').split(/(?<=\.)\s+/);
@@ -146,9 +164,10 @@
  <div><div class="pkh-top"><div class="kl">${esc(dayLabel)} · ${T('le point du matin', 'the morning point')}</div>${startSeg()}</div>
   <h1 class="pkh-h1">${esc(title)}</h1><p class="pkh-lead">${esc(lead)}</p>
   <div class="pkh-chips">
-   ${zt ? tile('markets/spot', T('Spot ', 'Spot ') + esc(zName), num(zt.avg), '€/MWh', chg(pct(zt.avg, zy && zy.avg)) + ' ' + T('vs veille', 'vs day before'), edge(pct(zt.avg, zy && zy.avg))) : ''}
+   ${spots}
    ${fw(mlab, 'M+1')}${fw(cal('Y+1'), 'Y+1')}${fw(cal('Y+2'), 'Y+2')}
   </div>
+  ${favBar()}
   ${ctx ? link('today', `<div class="kl" style="color:var(--accent)">${T('Le contexte', 'The context')}</div><p>${esc(ctx)}</p>`, 'pkh-ctx') : ''}
   ${link('today', T('Lire le point du matin', 'Read the morning point') + ' ›', 'pkh-more')}
  </div>
@@ -199,6 +218,8 @@
 </div>
 <div class="pkh-foot">${SRCB ? T('Les sources des repères et des tuiles : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources of the benchmarks and tiles: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date') : T('Sources : ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · chaque chiffre porte sa date', 'Sources: ENTSO-E, RTE (ODRÉ), CRE, AGSI, Commerg · every figure carries its date')} · ${link('methodology', T('Méthodologie', 'Methodology'))} · ${link('status', T('État des données', 'Data status'))}</div>`;
     built = true; building = false;
+    favWire();
+    if (again) { again = false; built = false; build(); return; }
     drawWidgets();
   }
 
@@ -256,6 +277,8 @@
       // the label says it is saved for a moment, in place: nothing moves
       const lab = st.parentElement.querySelector('span'); lab.textContent = T('Enregistré sur ce navigateur ✓', 'Saved on this browser ✓'); lab.classList.add('pkh-start-ok');
       clearTimeout(startSeg.t); startSeg.t = setTimeout(() => { lab.textContent = T('Ouvrir le site sur', 'Open the site on'); lab.classList.remove('pkh-start-ok'); }, 2500); return; }
+    if (e.target.closest('[data-pkh-fav-x]')) { try { localStorage.setItem('pk-fav-prompt', 'off'); } catch (_) {} favOpen = false; const b = pg.querySelector('[data-pkh-fav]'); if (b) b.remove(); return; }
+    if (e.target.closest('[data-pkh-fav-ed]')) { favOpen = !favOpen; const b = pg.querySelector('[data-pkh-fav]'); if (b) { b.outerHTML = favBar(); favWire(); } return; }
     if (e.target.closest('[data-pkh-sub]')) { e.preventDefault(); if (window.PKSetup) PKSetup.settings('newsletter'); }
   });
   // drawn when the page is shown, again when the zone changes
@@ -263,5 +286,6 @@
   new MutationObserver(show).observe(pg, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) { built = false; if (pg.classList.contains('active')) build(); } });
   window.addEventListener('load', show);
+  document.addEventListener('pk-fav-change', () => { built = false; if (pg.classList.contains('active')) build(); });
   PKBeta.home = { rebuild: () => { built = false; build(); } };
 })();

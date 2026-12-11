@@ -608,6 +608,7 @@
     document.addEventListener('click', () => close());
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     window.addEventListener('load', () => setTimeout(sync, 50));
+    document.addEventListener('pk-fav-change', () => setTimeout(sync, 0));   // the zone follows the first favourite (js/scope.js)
   }
   // small flags drawn in SVG (emoji flags do not show on Windows)
   function zoneFlag(k) {

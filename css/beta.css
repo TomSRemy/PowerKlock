@@ -328,6 +328,15 @@ a.pkh-rub:hover { border-color: var(--c); }
 .pkh-start button { min-height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text2); font: 500 12px Inter, sans-serif; cursor: pointer; }
 .pkh-start button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
 .pkh-start .pkh-start-ok { color: var(--accent); }
+.pkh-fav { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pkh-fav-ask { padding: 10px 12px; border: 1px dashed var(--border2); border-radius: 8px; background: var(--bg2); }
+.pkh-fav-q { flex: 1 1 260px; font-size: 13px; color: var(--text2); }
+.pkh-fav-q b { color: var(--text); margin-right: 4px; }
+.pkh-fav-p { flex: 1 1 100%; }
+.pkh-fav-ask .pkh-fav-p { flex: 0 1 auto; }
+.pkh-fav-ask .pk-fav-hint { display: none; }
+.pkh-fav-x, .pkh-fav-ed { border: 0; background: none; color: var(--text3); font: 500 12px Inter, sans-serif; cursor: pointer; padding: 4px 2px; min-height: 28px; }
+.pkh-fav-x:hover, .pkh-fav-ed:hover { color: var(--text); }
 
 /* Électricité › Vue d'ensemble, entry of the section: one tile per page (js/beta.js) */
 .pkb-et { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }

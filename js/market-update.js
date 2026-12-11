@@ -538,6 +538,7 @@ if (window.PKW) PKW.register({
     const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
     let d = null, fcast = false;
     const Z = p.zone || 'FR';
+    const zN = window.PKI18n && PKI18n.lang !== 'en' && PKI18n.tr ? PKI18n.tr(_muZoneName(Z)) : _muZoneName(Z);   // « Allemagne » in French
     if (p.day === 'yesterday' || p.day === 'today' || p.day === 'tomorrow') d = { yesterday: _muAdd(t, -1), today: t, tomorrow: _muAdd(t, 1) }[p.day];
     else {
       for (const c of [_muAdd(t, 1), t, _muAdd(t, -1)]) { const j = await _muGet('d' + c, 'history/daily/' + c + '.json'); if (j && j.zones && j.zones[Z] && j.zones[Z].hourly) { d = c; break; } }
@@ -548,7 +549,7 @@ if (window.PKW) PKW.register({
     let q = J && J.zones && J.zones[Z] && J.zones[Z].hourly; const qp = P && P.zones && P.zones[Z] && P.zones[Z].hourly;
     // tomorrow before the auction (about 13:00): France only, the PowerKlock forecast, said as such
     // tomorrow before the auction (about 13:00): no forecast figure, only « published around 13:00 »
-    if (!q) { const _dd = o => new Date(d + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), Object.assign({ timeZone: 'UTC' }, o)); host.innerHTML = `<div class="mu-day mu-day-grey"><div class="mu-day-h"><div><div class="mu-day-t">${_muZoneName(Z)} · <span class="mu-day-dl">${_dd({ weekday: 'long', day: 'numeric', month: 'long' })}</span><span class="mu-day-ds">${_dd({ weekday: 'short', day: 'numeric', month: 'short' })}</span></div></div></div><div class="fuel-note mu-day-why" style="padding:26px 6px;text-align:center"></div></div>`;
+    if (!q) { const _dd = o => new Date(d + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), Object.assign({ timeZone: 'UTC' }, o)); host.innerHTML = `<div class="mu-day mu-day-grey"><div class="mu-day-h"><div><div class="mu-day-t">${zN} · <span class="mu-day-dl">${_dd({ weekday: 'long', day: 'numeric', month: 'long' })}</span><span class="mu-day-ds">${_dd({ weekday: 'short', day: 'numeric', month: 'short' })}</span></div></div></div><div class="fuel-note mu-day-why" style="padding:26px 6px;text-align:center"></div></div>`;
       // three different cases, three messages: not published yet (and how the forecast is doing), late, or a failed load
       const why = host.querySelector('.mu-day-why'), now = new Date(), parisH = +now.toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Europe/Paris' });
       if (d > t) {
@@ -576,7 +577,7 @@ if (window.PKW) PKW.register({
     const dl = new Date(d + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }), n2 = v => T(v.toFixed(2).replace('.', ','), v.toFixed(2));
     // a forecast is drawn as everywhere else on the site (light-blue dashes); the card is not greyed: grey says "not published"
     const fcCol = '#7FC8F8', avgCol = fcast ? '#8A9BAD' : '#7FC8F8';
-    host.innerHTML = `<div class="mu-day"><div class="mu-day-h"><div><div class="mu-day-t">${_muZoneName(Z)} · <span class="mu-day-dl">${dl}</span><span class="mu-day-ds">${new Date(d + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}</span>${fcast ? ' · <span class="mu-day-fc">' + T('prévision', 'forecast') + '</span>' : ''}</div><div class="mu-day-avg">${n2(avg)}<small> €/MWh</small></div></div>
+    host.innerHTML = `<div class="mu-day"><div class="mu-day-h"><div><div class="mu-day-t">${zN} · <span class="mu-day-dl">${dl}</span><span class="mu-day-ds">${new Date(d + 'T12:00:00Z').toLocaleDateString(T('fr-FR', 'en-GB'), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}</span>${fcast ? ' · <span class="mu-day-fc">' + T('prévision', 'forecast') + '</span>' : ''}</div><div class="mu-day-avg">${n2(avg)}<small> €/MWh</small></div></div>
       ${chg == null ? '' : `<span class="mu-day-chg ${chg >= 0 ? 'up' : 'down'}">${chg >= 0 ? '▲' : '▼'} ${chg >= 0 ? '+' : ''}${T(chg.toFixed(1).replace('.', ','), chg.toFixed(1))} %<span class="mu-day-vs"> ${T('vs veille', 'vs previous day')}</span></span>`}</div>
       <div class="mu-day-k"><div class="lo"><b>${T('Min', 'Min')}</b> ${n2(h[lo])} € ${T('à', 'at')} ${lo} h</div>
       <div class="hi"><b>${T('Max', 'Max')}</b> ${n2(h[hi])} € ${T('à', 'at')} ${hi} h</div></div>
@@ -597,9 +598,12 @@ if (window.PKW) PKW.register({
         segment: { borderColor: c => !fcast && (c.p0.parsed.y < 0 || c.p1.parsed.y < 0) ? '#ED6965' : undefined },   // below 0 €: the price line turns red
         pointRadius: h.map((_, i) => i === lo || i === hi ? 5 : 0), pointBackgroundColor: h.map((_, i) => fcast ? fcCol : i === lo ? '#14D3A9' : '#ED6965'), pointBorderColor: '#0a0e13' },
       { label: T('Moyenne', 'Average'), data: h.map(() => Math.round(avg * 100) / 100), borderColor: avgCol, borderDash: [5, 4], borderWidth: 1.2, pointRadius: 0 },
-    ] }, plugins: [bands], options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, pkFcZone: fcast ? { from: 0, label: 'FORECAST · PowerKlock' } : undefined },
+    ] }, plugins: [bands], options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, pkFcZone: fcast ? { from: 0, label: 'FORECAST · PowerKlock' } : undefined,
+        // the time of its latest price next to the source (js/pk-chart-system.js): the day it shows; « latest » must reach tomorrow after 14:30,
+        // a chosen or previous day is never late; a forecast has no time of data
+        pkFresh: fcast ? false : { day: d, rhythm: ['previous', 'yesterday', 'today', 'tomorrow'].includes(p.day) ? 'none' : 'da' } },
       scales: { x: { ticks: { color: '#7A93AB', font: { size: 11 }, maxTicksLimit: 8 }, grid: { color: 'rgba(255,255,255,.04)' }, title: { display: true, text: T('heure (Paris)', 'hour (Paris)'), color: '#7A93AB', font: { size: 11 } } }, y: { ticks: { color: '#7A93AB', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,.04)' }, title: { display: true, text: '€/MWh', color: '#7A93AB', font: { size: 11 } } } } } });
-    dayCh.$muZone = Z; dayCh.canvas.dataset.fsTitle = _muZoneName(Z) + ' · ' + dl + (fcast ? ' · ' + T('prévision', 'forecast') : ''); _muSyncDays(Z);
+    dayCh.$muZone = Z; dayCh.canvas.dataset.fsTitle = zN + ' · ' + dl + (fcast ? ' · ' + T('prévision', 'forecast') : ''); _muSyncDays(Z);
   },
 });
 

@@ -613,17 +613,24 @@
   (function zoneBridge() {
     const IDS = ['spt-zone', 'spt-m-zone', 'cal-country', 'hz-neg', 'hz-spread', 'gms-zone', 'gm-single-zone', 'gm-hist-zone', 'cb-country', 'load-country', 'ma-zone',
       'ren-country', 'imb-zone', 'sprh-zone', 'wx-country', 'hydro-country', 'hdd-country', 'cap-country'];
+    // « Europe » at the top and favourite zones (decision D11): a page's selector opens on the first favourite, unless
+    // the reader chose another on it (a selector changed by hand keeps its choice)
+    const byHand = new WeakSet();
+    document.addEventListener('change', e => { if (e.isTrusted && e.target && IDS.includes(e.target.id)) byHand.add(e.target); }, true);
     const sync = () => {
-      const top = document.getElementById('pk-zone'), v = top && top.value; if (!v || v === 'all') return;
-      const zc = v.toUpperCase(), BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W', GB: 'UK' };
-      const want = [zc, BZ[zc], zc + '_LU'].filter(Boolean);
+      const top = document.getElementById('pk-zone'), v = top && top.value, fav = (!v || v === 'all') && window.PKFav ? PKFav.first() : null;
+      if ((!v || v === 'all') && !fav) return;
+      const zc = fav || v.toUpperCase(), BZ = { DE: 'DE_LU', LU: 'DE_LU', IT: 'IT_NORD', SE: 'SE_3', NO: 'NO_1', DK: 'DK_W', GB: 'UK' };
+      const want = fav ? [fav, fav.split('_')[0], fav === 'SE' ? 'SE_3' : null].filter(Boolean) : [zc, BZ[zc], zc + '_LU'].filter(Boolean);
       const pg = document.querySelector('.page.active'); if (!pg) return;
-      IDS.forEach(id => { const el = pg.querySelector('#' + id); if (!el || el.tagName !== 'SELECT') return;
-        const opt = [...el.options].find(o => want.includes(String(o.value).toUpperCase())); if (!opt || el.value === opt.value) return;
+      IDS.forEach(id => { const el = pg.querySelector('#' + id); if (!el || el.tagName !== 'SELECT' || (fav && byHand.has(el))) return;
+        const opt = fav ? want.map(w => [...el.options].find(o => String(o.value).toUpperCase() === w)).find(Boolean)
+          : [...el.options].find(o => want.includes(String(o.value).toUpperCase())); if (!opt || el.value === opt.value) return;
         el.value = opt.value; el.dispatchEvent(new Event('change', { bubbles: true })); });
     };
     let t = 0; const later = d => { clearTimeout(t); t = setTimeout(sync, d); };
     document.addEventListener('change', e => { if (e.target && /^pk-zone/.test(e.target.id || '')) later(80); });
+    document.addEventListener('pk-fav-change', () => later(80));
     window.addEventListener('hashchange', () => later(1200));
     window.addEventListener('load', () => later(2500));
   })();

@@ -107,19 +107,29 @@
     const [E, tmr, tdy, ydy, neg, pp, fm, cm, fc, cap, bd, ev, ac, gc] = await Promise.all([get('newsletter.json'), get('history/daily/' + paris(1) + '.json'), get('history/daily/' + paris() + '.json'), get('history/daily/' + paris(-1) + '.json'),
       get('neg_forecast.json'), get('rte_pp.json'), get('fr_market.json'), get('commodities.json'), get('history/fr_market_contracts_FR.json'), get('history/fr_capture.json'), get('history/bess_da.json'), get('events.json'), get('auction_calendar.json'), goCsv()]);
     const out = [`<h2 class="pa-h">${T('Aujourd’hui', 'Today')}</h2><div class="pa-date">${dayName(paris(), true)}</div>`];
-    const FR = j => j && j.zones && j.zones.FR && j.zones.FR.avg != null ? j.zones.FR : null;
-    // 1. the France spot: tomorrow against today once published (about 13:00), else today against yesterday; bars = one price per hour
+    // the reader's favourite zones (decision D11, js/scope.js PKFav): the first one leads, the others follow in a short list; none: France
+    const FV = window.PKFav ? PKFav.list() : [], Z0 = FV[0] || 'FR', zN = c => c === 'FR' ? 'France' : PKFav.name(c);
+    const ZA = (j, c) => j && j.zones && j.zones[c] && j.zones[c].avg != null ? j.zones[c] : null, FR = j => ZA(j, Z0);
+    // 1. the spot: tomorrow against today once published (about 13:00), else today against yesterday; bars = one price per hour
     const hasT = !!FR(tmr), D = hasT ? [paris(1), FR(tmr)] : FR(tdy) ? [paris(), FR(tdy)] : null, R = hasT ? FR(tdy) : FR(ydy);
     if (D) {
       const z = D[1], hs = hourly(z.hourly), rh = R ? hourly(R.hourly) : [], v = hs.filter(x => x != null), mn = Math.min(...v), mx = Math.max(...v), lo = [...v].sort((a, b) => a - b)[Math.floor(v.length / 4)];
       const c = R ? z.avg - R.avg : null, d = dirOf(c, R && R.avg), pb = z.peakAvg != null ? z.peakAvg - z.avg : null, sp = spread2(hs), spR = spread2(rh), nh = z.negH != null ? z.negH : z.negHours;
-      const tf = !hasT && neg && neg.days && neg.days[paris(1)] ? avgOf(neg.days[paris(1)].price) : null;
-      out.push(blk(hasT ? T('Spot France · demain', 'France spot · tomorrow') : T('Spot France · aujourd’hui', 'France spot · today'), `<div class="pa-card pa-hero">
+      const tf = Z0 === 'FR' && !hasT && neg && neg.days && neg.days[paris(1)] ? avgOf(neg.days[paris(1)].price) : null;   // the forecast is France's
+      const star = FV.length ? '<b class="pk-fav-star" aria-hidden="true">★</b>' : '';
+      out.push(blk(star + (Z0 === 'FR' ? (hasT ? T('Spot France · demain', 'France spot · tomorrow') : T('Spot France · aujourd’hui', 'France spot · today'))
+        : T('Spot ', '') + esc(zN(Z0)) + T('', ' spot') + (hasT ? T(' · demain', ' · tomorrow') : T(' · aujourd’hui', ' · today'))), `<div class="pa-card pa-hero">
         <div class="pa-hv"><b>${nf(z.avg, 2)}</b><span>€/MWh</span>${c != null ? `<i class="${cls(d)}">${arr(d)} ${sgn(c / R.avg * 100, 1)} %</i>` : ''}${tf != null ? `<span class="pa-chip">${T('demain', 'tomorrow')} ≈ ${nf(tf, 0)} €</span>` : ''}</div>
         ${bars(hs, lo)}<div class="pa-axis"><span>0 h</span><span>↓ ${hs.indexOf(mn)} h · ${nf(mn, 0)}</span><span>↑ ${hs.indexOf(mx)} h · ${nf(mx, 0)}</span><span>24 h</span></div>
         <div class="pa-hk"><div><small>${T('Pointe − base', 'Peak − base')}</small><b>${sgn(pb, 1)}</b></div><div><small>${T('Spread 2 h', '2 h spread')}</small><b class="${spR != null ? cls(dirOf(sp - spR, spR)) : ''}">${nf(sp, 0)}</b></div><div><small>${T('Heures ≤ 0', 'Hours ≤ 0')}</small><b>${nf(nh, nh % 1 ? 2 : 0)} h</b></div></div></div>`,
         'ENTSO-E · ' + esc(dayName(D[0])),
         T('Moyenne publiée du jour de livraison et un prix par heure (barres plates). Variation contre ', 'Published average of the delivery day and one price per hour (flat bars). Change against ') + (hasT ? T('aujourd’hui', 'today') : T('hier', 'yesterday')) + T('. Spread 2 h : moyenne des 2 heures les plus chères moins celle des 2 moins chères, ce que capte une batterie de 2 h sur un cycle. Demain est publié vers 13 h ; avant, la prévision PowerKlock.', '. 2 h spread: mean of the 2 dearest hours minus the 2 cheapest, what a 2 h battery captures on one cycle. Tomorrow comes out about 13:00; before, the PowerKlock forecast.')));
+    }
+    if (FV.length > 1) {
+      const rows = FV.slice(1).map(c => { const a = hasT ? ZA(tmr, c) : ZA(tdy, c), b = hasT ? ZA(tdy, c) : ZA(ydy, c); if (!a) return '';
+        const ch = b ? a.avg - b.avg : null, d = dirOf(ch, b && b.avg);
+        return `<div class="pa-fz"><span><b class="pk-fav-star" aria-hidden="true">★</b>${esc(zN(c))}</span><b>${nf(a.avg, 2)}<em> €/MWh</em></b><i class="${cls(d)}">${ch != null ? arr(d) + ' ' + sgn(ch / b.avg * 100, 1) + ' %' : ''}</i></div>`; }).join('');
+      if (rows) out.push(blk(T('Vos autres zones · ', 'Your other zones · ') + (hasT ? T('demain', 'tomorrow') : T('aujourd’hui', 'today')), `<div class="pa-card pa-fzs">${rows}</div>`, 'ENTSO-E', ''));
     }
     // 2. the morning brief, two lines, unfolded on a tap
     const brief = E && ((en() && E.brief_en) || E.brief);
