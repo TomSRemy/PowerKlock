@@ -33,11 +33,20 @@
     high: { name: () => T('High · bull', 'Haut · bull'), src: () => T('slower battery build-out', 'déploiement des batteries plus lent'), note: () => T('Slower battery build-out and faster solar widen day-ahead spreads.', 'Moins de batteries et plus de solaire élargissent les spreads day-ahead.'), v: [80, 18, 74, 88, 24] },
   };
   const FIELDS = [['afrr-cod', () => T('aFRR at COD (2028)', 'aFRR au COD (2028)'), 20, 120, 1], ['afrr-end', () => T('aFRR in 2037', 'aFRR en 2037'), 3, 40, 1],
-    ['da-cod', () => T('DA + intraday at COD', 'DA + intraday au COD'), 30, 90, 1], ['da-end', () => T('DA + intraday in 2037', 'DA + intraday en 2037'), 40, 110, 1], ['cap-end', () => T('Capacity mechanism 2037', 'Mécanisme de capacité 2037'), 0, 30, 1]];
+    ['da-cod', () => T('DA + intraday at COD', 'DA + intraday au COD'), 30, 90, 1], ['da-end', () => T('DA + intraday in 2037', 'DA + intraday en 2037'), 40, 110, 1], ['cap-end', () => T('Capacity mechanism 2037', 'Mécanisme de capacité 2037'), 0, 30, 0.1]];
   const PFX = { low: 'l', mid: 'm', high: 'h' };
+  // capacity mechanism, new rules (from the 2026-2027 period): certified share of a battery = 0.55 × Kj (RTE parameter
+  // report 2026/2027, table 6; same values as js/beta-bess-stack.js KJKH), paid the auction's clearing price per
+  // certified MW. The 2037 assumption = that share × a clearing-price path in k€ per certified MW: mid 30 (about today's
+  // 28.2 of the 2026-2027 auction), low 20 (more flexibility certified: the flexibility clearing price of 2026-2027 was
+  // 15.0; the old mechanism's guarantees fell from 40.1 for 2024 to 14.3 for 2025 and 3.4 for 2026, RTE registry on
+  // ODRÉ), high 45 (a tighter margin, above the 2024 guarantees). Year 1 starts at today's clearing price × the share.
+  const kc = { '1h': 0.18, '2h': 0.32, '4h': 0.47 };
+  const CAP_PRICE = { low: 20, mid: 30, high: 45 }, CAP_NOW_FALLBACK = 28.18;
+  const capEnd = k => Math.round(kc[S.dur] * CAP_PRICE[k] * 10) / 10;
   // what the market says today, read in live(): FCR price for 1 MW all year (k€/MW/yr), euro 10-year rate (%),
   // day-ahead value of a 2 h battery at COD scaled by the forward curve (k€/MW/yr). null = no data, the fallbacks apply.
-  const LIVE = { fcr: null, fcrN: 0, need: null, r10: null, r10d: '', daCod: null, daSrc: '' };
+  const LIVE = { fcr: null, fcrN: 0, need: null, r10: null, r10d: '', daCod: null, daSrc: '', capNow: null };
   const FCR_FALLBACK = 180, R10_FALLBACK = 3.25;
 
   const ss = t => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
@@ -61,7 +70,7 @@
       '<div><b>' + T('Floor adjusted and payment', 'Floor ajusté et paiement') + '</b><code>Fl = floor<sub>COD</sub> × (1−step)<sup>yr</sup> × (1−deg)<sup>yr</sup></code>' + T('Dev. payment = max(Fl, Fl + share × max(market × capacity − Fl, 0)). Offtaker = (1 − share) × the same upside.', 'Paiement dév. = max(Fl, Fl + part × max(marché × capacité − Fl, 0)). Acheteur = (1 − part) × le même upside.') + '</div>' +
       '</div></details>';
     const scen = ['low', 'mid', 'high'].map(k => '<div class="boa-scen boa-scen-' + k + '"><div class="boa-sec">' + SCEN[k].name() + ' <span class="boa-src">(' + SCEN[k].src() + ')</span></div>' +
-      FIELDS.map(([f, l, mn, mx, st], i) => row('boa-' + PFX[k] + '-' + f, l(), mn, mx, st, SCEN[k].v[i], 'k')).join('') + '<p class="boa-note">' + SCEN[k].note() + '</p>' + (k === 'mid' ? '<p class="boa-note boa-live" id="boa-live"></p>' : '') + '</div>').join('');
+      FIELDS.map(([f, l, mn, mx, st], i) => row('boa-' + PFX[k] + '-' + f, l(), mn, mx, st, f === 'cap-end' ? capEnd(k) : SCEN[k].v[i], 'k', st < 1 ? 1 : 0)).join('') + '<p class="boa-note">' + SCEN[k].note() + '</p>' + (k === 'mid' ? '<p class="boa-note boa-live" id="boa-live"></p>' : '') + '</div>').join('');
     const left = '<div class="boa-card">' +
       '<div class="boa-sec">' + T('Battery', 'Batterie') + '</div>' +
       '<div class="boa-pills" id="boa-dur">' + pill('d', '1h', T('1 h of storage', '1 h de stockage')) + pill('d', '2h', T('2 h of storage', '2 h de stockage'), 1) + pill('d', '4h', T('4 h of storage', '4 h de stockage')) + '</div>' +
@@ -108,7 +117,7 @@
       '<li id="boa-g3"></li>' +
       '<li>' + T('Raise CAPEX by 50 k or the bank margin by one point: debt service rises and the minimum DSCR falls; financing assumptions matter as much as the market.', 'Monter le CAPEX de 50 k ou la marge bancaire d’un point : le service de la dette monte et le DSCR minimum baisse ; les hypothèses de financement pèsent autant que le marché.') + '</li></ol></div>';
     $('boa-out-root').innerHTML = tabs + guide +
-      '<div class="fuel-note">' + T('Measured and updated every day: day-ahead value (ENTSO-E prices, PowerKlock optimisation), Cal forward prices, FCR price (regelleistung.net), euro 10-year rate (ECB). Assumptions, not forecasts: aFRR, mFRR and capacity mechanism trajectories, the path to 2037, intraday (no open feed). Sources of those assumptions: Clean Horizon (aFRR trajectory, 2025), Capstone DC (CAPEX, November 2025).', 'Mesuré et mis à jour chaque jour : valeur day-ahead (prix ENTSO-E, optimisation PowerKlock), prix forward Cal, prix FCR (regelleistung.net), taux 10 ans zone euro (BCE). Hypothèses, pas des prévisions : trajectoires aFRR, mFRR et mécanisme de capacité, chemin jusqu’en 2037, intraday (pas de flux ouvert). Sources de ces hypothèses : Clean Horizon (trajectoire aFRR, 2025), Capstone DC (CAPEX, novembre 2025).') + '</div>';
+      '<div class="fuel-note">' + T('Measured and updated every day: day-ahead value (ENTSO-E prices, PowerKlock optimisation), Cal forward prices, FCR price (regelleistung.net), euro 10-year rate (ECB). Assumptions, not forecasts: aFRR, mFRR and capacity mechanism trajectories, the path to 2037, intraday (no open feed). Sources of those assumptions: Clean Horizon (aFRR trajectory, 2025), Capstone DC (CAPEX, November 2025), RTE (capacity: certified share 0.55 × Kj and the 2026-2027 clearing price, from which the 2037 price path starts).', 'Mesuré et mis à jour chaque jour : valeur day-ahead (prix ENTSO-E, optimisation PowerKlock), prix forward Cal, prix FCR (regelleistung.net), taux 10 ans zone euro (BCE). Hypothèses, pas des prévisions : trajectoires aFRR, mFRR et mécanisme de capacité, chemin jusqu’en 2037, intraday (pas de flux ouvert). Sources de ces hypothèses : Clean Horizon (trajectoire aFRR, 2025), Capstone DC (CAPEX, novembre 2025), RTE (capacité : part certifiée 0,55 × Kj et prix d’équilibre 2026-2027, point de départ du chemin de prix jusqu’en 2037).') + '</div>';
   }
 
   function buildStack(ac, ae, dc, de, ce, n) {
@@ -118,13 +127,14 @@
       // FCR: today's French price × the share sold, then down to 4/9 of it by 2037 (more batteries for a fixed need)
       const f0 = (LIVE.fcr == null ? FCR_FALLBACK : LIVE.fcr) * g('boa-fcrsh') / 100;
       const da = daid * 0.6, id = daid * 0.4, fcr = lerp(f0, f0 * 4 / 9, t), mfrr = lerp(14, 13, t);
-      const cap = ic < 2 ? 0 : lerp(0, ce, ss((ic - 2) / Math.max(BASE - 3, 1)));
+      // capacity: today's clearing price × the certified share in year 1, then to the 2037 assumption, flat after it
+      const cap = lerp(kc[S.dur] * (LIVE.capNow == null ? CAP_NOW_FALLBACK : LIVE.capNow), ce, ts);
       const turpe = ic < 1 ? 0 : 4;
       // years 11 to 15: straight line from the slope of the last modelled years
       const ex = Math.max(i - 9, 0), t8 = ss(7 / (BASE - 1));
       const sa = ((lerp(ac, ae, 1) - lerp(ac, ae, t8)) / 2) * 0.7, sd = ((lerp(dc, de, 1) - lerp(dc, de, t8)) / 2) * 0.4;
       const Af = ex ? Math.max(afrr + ex * sa, 1) : afrr, Fc = ex ? Math.max(fcr - ex * 0.25 * f0 / 9, 0) : fcr, Mf = ex ? Math.max(mfrr - ex * 0.2, 8) : mfrr;
-      const Da = ex ? Math.max(da + ex * sd * 0.6, 18) : da, Id = ex ? Math.max(id + ex * sd * 0.4, 12) : id, Ca = ex ? Math.min(cap + ex, 30) : cap;
+      const Da = ex ? Math.max(da + ex * sd * 0.6, 18) : da, Id = ex ? Math.max(id + ex * sd * 0.4, 12) : id, Ca = cap;
       const o = { afrr: Af, fcr: Fc, mfrr: Mf, da: Da, id: Id, cap: Ca, turpe };
       o.total = Af + Fc + Mf + Da + Id + Ca + turpe;
       return o;
@@ -334,7 +344,7 @@
     });
     root.addEventListener('input', e => { if (e.target.id === 'boa-capex') root.dataset.capexTouched = '1'; }, true);
     $('boa-real').addEventListener('change', e => { S.real = e.target.checked; delete root.dataset.daTouched; live(); });
-    root.addEventListener('input', e => { if (/^boa-[lmh]-da-cod$/.test(e.target.id)) root.dataset.daTouched = '1'; }, true);
+    root.addEventListener('input', e => { if (/^boa-[lmh]-da-cod$/.test(e.target.id)) root.dataset.daTouched = '1'; if (/^boa-[lmh]-cap-end$/.test(e.target.id)) root.dataset.capTouched = '1'; }, true);
     live();
     // a break-even tile applies its value: floor + upside with that floor, or full tolling at that toll
     const apply = (struct, id, v) => {
@@ -403,14 +413,16 @@
       }
       if (msg) $('boa-live').innerHTML = T('<b>From the data:</b> ', '<b>D’après les données :</b> ') + msg + T('; low and high keep their gap. aFRR, mFRR, capacity and the 2037 values remain assumptions.', ' ; bas et haut gardent leur écart. aFRR, mFRR, capacité et valeurs 2037 restent des hypothèses.');
       const de = E && E.zones && E.zones.DE_LU && E.zones.DE_LU.co_afrr30, lv = $('boa-live');
-      if (de != null && lv) lv.innerHTML += T(` <br><b>aFRR, German benchmark:</b> a 2 h battery in Germany earned <b>${Math.round(de)} k€/MW/yr</b> from aFRR capacity over the last 30 days (regelleistung.net, co-optimised with day-ahead and FCR). A benchmark only: the French market is less mature and will not behave like the German one, so the three scenarios’ COD values stay French assumptions (France publishes no aFRR capacity price for batteries yet).`,
-        ` <br><b>aFRR, repère allemand :</b> une batterie 2 h en Allemagne a gagné <b>${Math.round(de)} k€/MW/an</b> en capacité aFRR sur les 30 derniers jours (regelleistung.net, co-optimisé avec day-ahead et FCR). Un repère seulement : le marché français, moins mature, n’aura pas le même comportement que l’allemand ; les valeurs au COD des trois scénarios restent des hypothèses françaises (la France ne publie pas encore de prix de capacité aFRR pour les batteries).`);
+      if (de != null && lv) lv.innerHTML += T(` <br><b>aFRR, German benchmark:</b> a 2 h battery in Germany earned <b>${Math.round(de)} k€/MW/yr</b> from aFRR capacity over the last 30 days (regelleistung.net, co-optimised with day-ahead and FCR). A benchmark only: the French market is less mature and will not behave like the German one, so the three scenarios’ COD values stay French assumptions (France’s own aFRR capacity prices, RTE’s daily auction since 1 Jan. 2026, are in Flexibility › Battery value, market by market).`,
+        ` <br><b>aFRR, repère allemand :</b> une batterie 2 h en Allemagne a gagné <b>${Math.round(de)} k€/MW/an</b> en capacité aFRR sur les 30 derniers jours (regelleistung.net, co-optimisé avec day-ahead et FCR). Un repère seulement : le marché français, moins mature, n’aura pas le même comportement que l’allemand ; les valeurs au COD des trois scénarios restent des hypothèses françaises (les prix de capacité aFRR français, enchère journalière de RTE depuis le 1 janv. 2026, sont dans Flexibilité › Valeur d’une batterie, marché par marché).`);
       // capacity mechanism today: the latest RTE clearing price × the certified share of the battery in the new mechanism
       // (0.55 × Kj: RTE parameter report 2026/2027, table 6; same values as js/beta-bess-stack.js KJKH)
       const ca = R && R.capacity && Object.values(R.capacity.auctions || {}).filter(a => a && a.price > 0).sort((a, b) => String(a.date).localeCompare(String(b.date))).pop();
-      const kc = { '1h': 0.18, '2h': 0.32, '4h': 0.47 }[S.dur];
-      if (ca && kc && lv) lv.innerHTML += T(` <br><b>Capacity, today:</b> a new ${S.dur.replace('h', ' h')} battery is certified ${f2(kc)} MW per MW (0.55 × Kj) and paid the clearing price of ${f1(ca.price / 1000)} k€/MW for ${ca.period}: <b>${f1(kc * ca.price / 1000)} k€/MW/yr</b> (an existing one is capped at 15 k€/MW). Compare with the 2037 capacity assumption below.`,
-        ` <br><b>Capacité, aujourd’hui :</b> une batterie neuve de ${S.dur.replace('h', ' h')} est certifiée ${f2(kc)} MW par MW (0,55 × Kj) et payée au prix d’équilibre de ${f1(ca.price / 1000)} k€/MW pour ${ca.period} : <b>${f1(kc * ca.price / 1000)} k€/MW/an</b> (une batterie existante est plafonnée à 15 k€/MW). À comparer à l’hypothèse de capacité 2037 ci-dessous.`);
+      const kd = kc[S.dur], hh = S.dur.replace('h', ' h');
+      if (ca) LIVE.capNow = ca.price / 1000;
+      if (!root.dataset.capTouched) ['low', 'mid', 'high'].forEach(k => { const el = $('boa-' + PFX[k] + '-cap-end'); if (el) el.value = capEnd(k); });
+      if (ca && kd && lv) lv.innerHTML += T(` <br><b>Capacity, today:</b> a new ${hh} battery is certified ${f2(kd)} MW per MW (0.55 × Kj) and paid the clearing price of ${f1(ca.price / 1000)} k€/MW for ${ca.period}: <b>${f1(kd * ca.price / 1000)} k€/MW/yr</b> (an existing one is capped at 15 k€/MW). <b>In 2037</b>: the same share × a clearing price of ${CAP_PRICE.low} / ${CAP_PRICE.mid} / ${CAP_PRICE.high} k€ per certified MW (low / mid / high: more flexibility certified, about today, a tighter margin) = <b>${f1(capEnd('low'))} / ${f1(capEnd('mid'))} / ${f1(capEnd('high'))} k€/MW/yr</b>, reached step by step from today's value.`,
+        ` <br><b>Capacité, aujourd’hui :</b> une batterie neuve de ${hh} est certifiée ${f2(kd)} MW par MW (0,55 × Kj) et payée au prix d’équilibre de ${f1(ca.price / 1000)} k€/MW pour ${ca.period} : <b>${f1(kd * ca.price / 1000)} k€/MW/an</b> (une batterie existante est plafonnée à 15 k€/MW). <b>En 2037</b> : la même part × un prix d’équilibre de ${CAP_PRICE.low} / ${CAP_PRICE.mid} / ${CAP_PRICE.high} k€ par MW certifié (bas / central / haut : plus de flexibilités certifiées, à peu près aujourd’hui, une marge plus tendue) = <b>${f1(capEnd('low'))} / ${f1(capEnd('mid'))} / ${f1(capEnd('high'))} k€/MW/an</b>, atteints pas à pas depuis la valeur d’aujourd’hui.`);
       const fn = $('boa-fcr-note');
       if (fn) fn.innerHTML = LIVE.fcr == null ? T(`No FCR data loaded: ${FCR_FALLBACK} k€/MW/yr assumed for 1 MW all year.`, `Pas de donnée FCR chargée : ${FCR_FALLBACK} k€/MW/an supposés pour 1 MW toute l’année.`)
         : T(`French FCR price, last ${LIVE.fcrN} days: <b>${f1(LIVE.fcr)} k€/MW/yr</b> for 1 MW all year; the French need is ${LIVE.need || '≈ 600'} MW for the whole market, so a battery sells only a share. Falls to 4/9 of it by 2037.`,
