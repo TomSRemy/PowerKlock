@@ -111,6 +111,8 @@
     'markets/capacity': { page: 'capgc' } });
   // Formation › Vidéos and Fiches (js/beta-learn.js, owner, 8 Dec. 2026)
   if (beta) Object.assign(R, { 'learn/videos': { page: 'learn' }, 'learn/guides': { page: 'learnguides' } });
+  // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, no menu entry
+  if (beta) Object.assign(R, { 'tools/bess-stack': { page: 'pkmk-bess' }, 'tools/load-cost': { page: 'pkmk-load' } });
   // the page an address without a page opens (owner, 10 Dec. 2026): the one the reader chose in Settings › Display or on
   // Home (Accueil, Aujourd'hui or Mes tableaux, kept in this browser), Home by default; the phone app (?app=1, js/app.js)
   // opens on Today; the previous layout on Today. Also read by js/gate.js (an address an account may not open leads here).

@@ -1028,3 +1028,25 @@ html.pk-beta body:has(.sidebar.collapsed.pkb-fly) .sidebar-collapse-btn { left: 
   html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews::-webkit-scrollbar { display: none; }
   html.pk-beta .pr-tabs-sticky.pkm-on > .pk-subviews .tab-btn { flex: none; white-space: nowrap; }
 }
+
+/* ── mockups awaiting the owner's go (js/beta-mockups.js, 11 Dec. 2026): #tools/bess-stack, #tools/load-cost ── */
+.pkmk-page .pkmk-badge { margin-left: 0; vertical-align: 0; color: var(--accent); border-color: var(--accent); }
+.pkmk-page .pkmk-f { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text3); white-space: nowrap; }
+.pkmk-page .pkmk-f input[type=number] { width: 78px; padding: 4px 6px; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text); font: inherit; }
+.pkmk-page .pkmk-warn { margin: 0 0 14px; padding: 8px 12px; font-size: 12px; line-height: 1.55; border: 1px solid var(--border2); border-left: 3px solid var(--warning, #E8C547); border-radius: 6px; color: var(--text2); }
+.pkmk-page .pkmk-warn b { color: var(--text); }
+.pkmk-page .data-table td.num, .pkmk-page .data-table th.num { text-align: right; }
+.pkmk-page .data-table :is(td, th).pkmk-txt { text-align: left; white-space: normal; min-width: min(220px, 42vw); font-family: 'Inter', sans-serif; }
+.pkmk-page .data-table td a { color: var(--accent); text-decoration: none; }
+.pkmk-page .data-table td:first-child { text-align: left; }
+.pkmk-page .pkmk-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+.pkmk-page .pkmk-in .cf-drop { min-height: 132px; }
+.pkmk-page .pkmk-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-content: start; }
+.pkmk-page .pkmk-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text3); min-width: 0; }
+.pkmk-page .pkmk-fields :is(select, input) { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text); font: 500 13px 'Inter', sans-serif; }
+.pkmk-page .pkmk-fields small { color: var(--text3); font-size: 10.5px; line-height: 1.35; }
+.pkmk-page .pkmk-priv { margin: 6px 2px 0; font-size: 11px; color: var(--text3); }
+.pkmk-page .pkmk-priv a { color: var(--accent); }
+.pkmk-page .pkmk-priv b { color: var(--text); font-weight: 600; }
+@media (max-width: 900px) { .pkmk-page .pkmk-in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .pkmk-page .pkmk-fields { grid-template-columns: minmax(0, 1fr); } .pkmk-page .pkmk-f { white-space: normal; } }

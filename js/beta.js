@@ -42,7 +42,8 @@
     else { const sc = document.createElement('script'); sc.src = 'js/beta-ppa-ref.js'; document.body.appendChild(sc); }
     // Électricité › Capacité, and the links between pages used together (6 Dec. 2026)
     // Formation › Vidéos and Fiches (owner, 8 Dec. 2026): js/beta-learn.js
-    ['capacity', 'links', 'learn'].forEach(n => { const u = 'js/beta-' + n + '.js'; if (document.readyState === 'loading') document.write('<script src="' + u + '"><\/script>');
+    // js/beta-mockups.js: the pages of the mockups awaiting the owner's go (their code loads when one is opened)
+    ['capacity', 'links', 'learn', 'mockups'].forEach(n => { const u = 'js/beta-' + n + '.js'; if (document.readyState === 'loading') document.write('<script src="' + u + '"><\/script>');
       else { const sc = document.createElement('script'); sc.src = u; sc.async = false; document.body.appendChild(sc); } });
   }
   // Système › Régions enriched (region and month in the bar), Compare countries linked to it, GO prices by region
