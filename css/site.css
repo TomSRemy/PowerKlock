@@ -5391,12 +5391,16 @@ html:not(.pk-beta) [data-pkb-only] { display: none !important; }
 html .pm-m-s, html .pkf-t-s, html .pkh-st .s { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 /* Capture › projection P10 · P50 · P90: the table was 18 px wider than its card at 1180 and 1280 px (the P90 column
    touched the edge) */
-#cn-proj-table .pp-ptab :is(th, td) { padding-left: 6px; padding-right: 6px; }
+#cn-proj-table .pp-ptab :is(th, td), #pp-proj-table .pp-ptab :is(th, td) { padding-left: 6px; padding-right: 6px; }
 /* Carbon footprint › « What you can do »: a table of sentences, kept at the width of a phone (its lines wrap) instead
    of the 600 px every phone table gets, which cut each sentence at the edge */
 @media (max-width: 768px) { .table-wrap table.pkb-act { min-width: 0 !important; } }
 /* Today › Renewables on a phone: the five tiles were three per row (the rule for 1250 px came after the one for
-   900 px), 100 px each, their text one word or one letter per line; two per row. The period list of the regional
-   capture chart no longer runs past its card (js/morning.js). */
+   900 px), 100 px each, their text one word or one letter per line; two per row. */
 @media (max-width: 700px) { .mrn2-tiles.mrn3-tiles.mrn-rtiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mrn-ao-r { flex-wrap: wrap; } .mrn-ao-r > span { flex: 1 1 6em; } .mrn-ao-r b { margin-left: auto; }
+/* Today on a phone: the capture chart by region is taller, so that each region has room for a name on two lines
+   (js/capture-regions.js); at 300 px the long names lost their first letters at the left edge. Its period list
+   no longer runs past the card. */
+@media (max-width: 700px) { div:has(> #mrn-creg), div:has(> #mrn-cregw) { height: 440px !important; } #mrn-creg, #mrn-cregw { height: 100% !important; }
+  html .mrn3-sel, html .mrn3-sel select { min-width: 0; max-width: 100%; } }

@@ -1430,7 +1430,7 @@ document.addEventListener('click', e => {   // a tile opens its chart full size 
   .mrn-news-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
   @media (max-width:1100px){.mrn-news-cols{grid-template-columns:minmax(0,1fr)}}   /* minmax(0,…): one-line titles must not widen the column past the screen */
   .mrn3-tbl{height:320px;overflow:auto}
-  .mrn3-sel{display:flex;gap:6px;margin-left:auto;margin-right:8px;min-width:0;max-width:100%} .mrn3-sel select{min-width:0;max-width:100%;background:var(--bg3);color:var(--text);border:1px solid var(--border2);border-radius:6px;padding:3px 6px;font-size:12px}
+  .mrn3-sel{display:flex;gap:6px;margin-left:auto;margin-right:8px} .mrn3-sel select{background:var(--bg3);color:var(--text);border:1px solid var(--border2);border-radius:6px;padding:3px 6px;font-size:12px}
   .mrn3-pair>section{margin:0;min-width:0}
   @media (max-width:1100px){.mrn3-pair{grid-template-columns:1fr}}
   .mrn3-row{margin-bottom:12px}

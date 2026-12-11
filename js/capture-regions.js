@@ -62,7 +62,12 @@
     _fuelChart(cid, { type: 'bar', data: { labels: rows.map(x => x.n), datasets: [
       { label: name, data: vals, backgroundColor: rows.map(x => x.fr ? FRC : rgba(.75)), borderColor: rows.map(x => x.fr ? FRC : rgba(1)), borderWidth: 0, borderRadius: 3, barPercentage: .78 }] },
       options: _fuelOpts({ indexAxis: 'y',
-        scales: { x: _fuelAxis('capture rate, %', { min: yMin }), y: { grid: { display: false }, ticks: { color: C_TX2, font: ctx => ({ size: 11, weight: rows[ctx.index] && rows[ctx.index].fr ? '700' : '400' }), autoSkip: false } } },
+        scales: { x: _fuelAxis('capture rate, %', { min: yMin }), y: { grid: { display: false }, ticks: { color: C_TX2, font: ctx => ({ size: 11, weight: rows[ctx.index] && rows[ctx.index].fr ? '700' : '400' }), autoSkip: false,
+          // (layout audit, 10 Dec. 2026) on a phone the long names lost their first letters at the left edge
+          // (« ence-Alpes-Côte d'Azur »): on a narrow chart a long name is written on two lines, cut at a hyphen
+          callback: function (v, i) { const n = rows[i] ? rows[i].n : this.getLabelForValue(v); if (this.chart.width >= 420 || n.length < 17 || this.chart.height / Math.max(1, rows.length) < 27) return n;
+            const cuts = [...n].map((c, k) => (c === '-' || c === ' ' ? k : -1)).filter(k => k > 0); if (!cuts.length) return n;
+            const k = cuts.reduce((a, b) => (Math.abs(b - n.length / 2) < Math.abs(a - n.length / 2) ? b : a)); return [n.slice(0, k + 1).trim(), n.slice(k + 1)]; } } } },
         plugins: { legend: { display: false }, tooltip: { callbacks: {
           // the region and its capture rate, nothing else
           title: items => rows[items[0].dataIndex].n,
