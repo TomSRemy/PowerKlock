@@ -171,6 +171,74 @@ o8 = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 6, 'down': [5.0] * 6}, 2, W,
 check('stack with energy: the fixed split holds a quarter of aFRR each way and stays below the optimum',
       s8 and np.allclose(s8['u'], 0.25) and np.allclose(s8['w'], 0.25) and net(o8) >= net(s8) - 1e-6, s8 and (net(s8), net(o8)))
 
+# ── the realistic stack (real_day / settle_day / stack_zone): plan on forecasts made D-1, paid at the real prices ──
+from datetime import date, timedelta  # noqa: E402
+rng = np.random.default_rng(7)
+D0 = date(2026, 3, 1)
+shape = 60 + 40 * np.sin(np.arange(96) / 96 * 2 * np.pi * 2)
+P, INP = {}, {}
+for i in range(40):
+    d = (D0 + timedelta(days=i)).isoformat()
+    P[d] = shape + rng.normal(0, 35, 96)
+    acts = [{'up': list(np.clip(rng.uniform(-0.1, 0.4, 96), 0, 1)), 'down': list(np.clip(rng.uniform(-0.1, 0.4, 96), 0, 1)),
+             'pu': list(P[d] + rng.uniform(0, 120, 96)), 'pd': list(P[d] - rng.uniform(0, 120, 96))} for _ in range(2)]
+    INP[d] = (list(rng.uniform(20, 120, 6)), {'up': list(rng.uniform(0, 40, 24)), 'down': list(rng.uniform(0, 25, 24))}, acts)
+hist = {'p': P, 'fcr': {d: v[0] for d, v in INP.items()}, 'up': {d: v[1]['up'] for d, v in INP.items()},
+        'down': {d: v[1]['down'] for d, v in INP.items()}, 'act': {d: v[2] for d, v in INP.items()}}
+tot = lambda r: r['da'] + r.get('id', 0) + r['fcr'] + r['up'] + r['down'] + r['en'] - r['wear']   # noqa: E731
+le = cnt = 0
+for d in sorted(P)[10:22]:
+    for h in (1, 2, 4):
+        fb, af, ac = INP[d]
+        r = b.real_day(d, P, INP, h, W, hist=hist)
+        o = b.stack_day(P[d], fb, af, h, W, act=ac)
+        cnt += 1
+        le += r is not None and o is not None and tot(r) <= tot(o) + 1e-6
+check('realistic: never above the ceiling (same day, same battery)', le == cnt, (le, cnt))
+# the forecast is exact when every day is the same: the realistic result is the ceiling
+same = {(D0 + timedelta(days=i)).isoformat(): P['2026-03-12'] for i in range(12)}
+inp_s = {d: INP['2026-03-12'] for d in same}
+hs = {'p': same, 'fcr': {d: v[0] for d, v in inp_s.items()}, 'up': {d: v[1]['up'] for d, v in inp_s.items()},
+      'down': {d: v[1]['down'] for d, v in inp_s.items()}, 'act': {}}
+inp_n = {d: (v[0], v[1], None) for d, v in inp_s.items()}
+r = b.real_day('2026-03-12', same, inp_n, 2, W, hist=hs)
+o = b.stack_day(same['2026-03-12'], *inp_n['2026-03-12'][:2], 2, W)
+check('realistic: with every day alike (exact forecast, no energy), the ceiling', r and abs(tot(r) - tot(o)) < 1e-3 and abs(r['id']) < 1e-6, r and (tot(r), tot(o)))
+# no forecast possible (no history): nothing is offered in the reserves, the day-ahead plan comes from prices alone
+r0 = b.real_day('2026-03-02', P, INP, 2, W, hist={**hist, 'fcr': {}, 'up': {}, 'down': {}, 'act': {}})
+check('realistic: no reserve history, no reserve held', r0 is None or (abs(r0['fcr']) < 1e-9 and abs(r0['up'] + r0['down']) < 1e-9 and abs(r0['en']) < 1e-9), r0)
+# the yearly cycle budget: the cycles used never pass the budget's pro-rata, for the ceiling and the realistic battery
+prm_b = {**b.PARAMS, 'cycles_year': 365 * 0.6}
+z = b.stack_zone(P, INP, prm_b, first='2026-03-09')
+okb = z is not None
+for hk in ('1h', '2h', '4h'):
+    if not okb:
+        break
+    for key in ('cyc', 'rcyc'):
+        run_ = np.cumsum(z[hk][key])
+        # rounding to 0.01 a day; the realistic battery may pass it by what one day's real calls add to the plan
+        okb &= bool(np.all(run_ <= 0.6 * np.arange(1, len(run_) + 1) + 0.02 * np.arange(1, len(run_) + 1) + (2 if key == 'rcyc' else 0)))
+check('cycle budget: cumulated cycles stay within the yearly budget pro-rata', okb, z and {k: (sum(z[k]['cyc']), sum(z[k]['rcyc']), len(z['days'])) for k in ('1h', '2h', '4h')})
+check('cycle budget: a tight budget lowers the ceiling', z and b.stack_zone(P, INP, b.PARAMS, first='2026-03-09')['summary']['2h']['opt']['net'] >= z['summary']['2h']['opt']['net'], None)
+# auxiliaries and the optimiser's fee: net = gross - wear - aux - fee, each lowering it
+z0 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 0.0, 'fee': 0.0}, first='2026-03-09')
+z1 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 3.0, 'fee': 0.0}, first='2026-03-09')
+z2 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 3.0, 'fee': 0.1}, first='2026-03-09')
+ok_af = True
+for hk in ('1h', '2h', '4h'):
+    for side in ('opt', 'real'):
+        a0, a1, a2 = z0['summary'][hk][side], z1['summary'][hk][side], z2['summary'][hk][side]
+        ok_af &= a0['net'] > a1['net'] > a2['net'] and a1['aux'] > 0 and abs(a2['fee'] - round(0.1 * a2['gross'], 1)) <= 0.11 \
+            and abs(a2['net'] - (a2['gross'] - a2['wear'] - a2['aux'] - a2['fee'])) <= 0.25 and a0['gross'] == a2['gross']
+check('auxiliaries and fee: each lowers the net, the gross stays the same', ok_af, z2 and z2['summary']['2h'])
+check('realistic: the zone figure stays below the ceiling', all(z2['summary'][k]['real']['net'] <= z2['summary'][k]['opt']['net'] for k in ('1h', '2h', '4h')), z2 and {k: (z2['summary'][k]['real']['net'], z2['summary'][k]['opt']['net']) for k in ('1h', '2h', '4h')})
+# settlement: a plan whose calls the battery cannot follow takes the bids back (no payment), never a broken state of charge
+plan = b.stack_day(flat, None, {'up': [10.0] * 6, 'down': [0.0] * 6}, 1, W, act=[{'up': [0.0] * 96, 'down': [0.0] * 96, 'pu': [0.0] * 96, 'pd': [0.0] * 96}])
+plan['ul'] = np.zeros_like(plan['ul'])
+plan['ul'][:, 1] = 1.0
+st = b.settle_day(plan, flat, None, {'up': [10.0] * 6, 'down': [0.0] * 6}, [{'up': [1.0] * 96, 'down': [0.0] * 96, 'pu': [200.0] * 96, 'pd': [0.0] * 96}], 1, W)
+check('settlement: calls beyond the stored energy are taken back, the rest paid', st and st['fail'] > 0 and st['en'] > 0 and st['en'] <= 200 * (24 - st['fail']) + 1e-6, st)
+
 # ── capacity mechanism: the certified share of a battery is the same on every page and follows RTE's new rules
 # (0.55 battery coefficient × daily stock coefficient Kj: RTE parameter report 2026/2027, table 6) ──
 import os, re  # noqa: E402,E401
