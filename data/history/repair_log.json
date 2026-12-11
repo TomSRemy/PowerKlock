@@ -1,8 +1,8 @@
 {
- "run": "2026-10-28T05:09:46+00:00",
+ "run": "2026-12-11T21:28:18+00:00",
  "zones": {
   "FR": {
-   "days_read": 2494,
+   "days_read": 2538,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -10,7 +10,7 @@
    ]
   },
   "DE_LU": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -18,15 +18,15 @@
    ]
   },
   "BE": {
-   "days_read": 2494,
-   "days_changed": 1,
+   "days_read": 2539,
+   "days_changed": 0,
    "largest_change": [
-    0.02,
-    "2026-10-25"
+    0,
+    ""
    ]
   },
   "NL": {
-   "days_read": 2494,
+   "days_read": 2538,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -34,35 +34,35 @@
    ]
   },
   "ES": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2539,
+   "days_changed": 1,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-11-29"
    ]
   },
   "PT": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2539,
+   "days_changed": 1,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-11-29"
    ]
   },
   "IT_NORD": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2539,
+   "days_changed": 1,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-11-01"
    ]
   },
   "IT_SICI": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2539,
+   "days_changed": 1,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-11-01"
    ]
   },
   "GB": {
@@ -74,7 +74,7 @@
    ]
   },
   "AT": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -82,7 +82,7 @@
    ]
   },
   "CH": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -90,7 +90,7 @@
    ]
   },
   "CZ": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -98,39 +98,39 @@
    ]
   },
   "SK": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2538,
+   "days_changed": 2,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-12-01"
    ]
   },
   "HU": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2538,
+   "days_changed": 1,
    "largest_change": [
     0,
     ""
    ]
   },
   "RO": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2538,
+   "days_changed": 1,
    "largest_change": [
     0,
     ""
    ]
   },
   "HR": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2538,
+   "days_changed": 1,
    "largest_change": [
     0,
     ""
    ]
   },
   "SI": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -138,31 +138,31 @@
    ]
   },
   "RS": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2539,
+   "days_changed": 4,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-11-14"
    ]
   },
   "GR": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2538,
+   "days_changed": 1,
    "largest_change": [
     0,
     ""
    ]
   },
   "BG": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 1,
    "largest_change": [
-    0.11,
+    0.26,
     "2026-10-25"
    ]
   },
   "DK_W": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -170,7 +170,7 @@
    ]
   },
   "DK_E": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -178,7 +178,7 @@
    ]
   },
   "SE": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -186,15 +186,15 @@
    ]
   },
   "NO_1": {
-   "days_read": 2494,
-   "days_changed": 0,
+   "days_read": 2539,
+   "days_changed": 1,
    "largest_change": [
-    0,
-    ""
+    0.01,
+    "2026-12-10"
    ]
   },
   "FI": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -202,7 +202,7 @@
    ]
   },
   "LT": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 1,
    "largest_change": [
     0,
@@ -210,7 +210,7 @@
    ]
   },
   "LV": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -218,7 +218,7 @@
    ]
   },
   "EE": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -226,7 +226,7 @@
    ]
   },
   "PL": {
-   "days_read": 2494,
+   "days_read": 2539,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -234,7 +234,7 @@
    ]
   },
   "ME": {
-   "days_read": 1281,
+   "days_read": 1326,
    "days_changed": 0,
    "largest_change": [
     0,
@@ -242,8 +242,8 @@
    ]
   },
   "MK": {
-   "days_read": 1267,
-   "days_changed": 0,
+   "days_read": 1312,
+   "days_changed": 4,
    "largest_change": [
     0,
     ""
