@@ -180,7 +180,7 @@
     $('bess-da-kpis').innerHTML =
       _fuelKpi('Perfect schedule, gross', num(L.pf, 0), 'k€/MW/yr', vsY(L.pf, pPf, 0, ' k€') + 'ceiling · no wear cost') +
       _fuelKpi('Perfect schedule, net of wear', num(L.pw, 0), 'k€/MW/yr', vsY(L.pw, pPw, 0, ' k€') + 'wear cost inside the schedule') +
-      _fuelKpi('Without foresight', num(L.nv, 0), 'k€/MW/yr', vsY(L.nv, pNv, 0, ' k€') + 'fixed schedule · floor') +
+      _fuelKpi('Without foresight', num(L.nv, 0), 'k€/MW/yr', vsY(L.nv, pNv, 0, ' k€') + (fr() ? 'programme fixe · plancher · avant usure' : 'fixed schedule · floor · before wear'))   // naive_day (scripts/bess_optim.py) takes no wear cost off: gross, like the ceiling it is compared with +
       _fuelKpi('Gross, per hour', num(perHour, 1), '€/MW/h', vsY(perHour, pPf != null ? pPf * 1000 / 8760 : null, 1, ' €') + 'over 8,760 hours') +
       _fuelKpi('Cycles', num(cyc, 2), 'per day', vsY(cyc, pCy, 2, '') + 'perfect schedule, gross') +
       _fuelKpi('Floor over ceiling', num(L.pf ? L.nv / L.pf * 100 : null, 0), '%', vsY(L.pf ? L.nv / L.pf * 100 : null, pPf && pNv != null ? pNv / pPf * 100 : null, 0, ' pts') + 'what a fixed schedule keeps');
@@ -231,8 +231,9 @@
     const lab = E.price.map((_, i) => String(Math.floor(i / 4)).padStart(2, '0') + ':' + String((i % 4) * 15).padStart(2, '0'));
     const dd = new Date(E.d + 'T12:00:00Z').toLocaleDateString(fr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
     const nf = v => fr() ? Math.round(v).toLocaleString('fr-FR') : Math.round(v).toLocaleString('en-GB');
-    $('bess-day-sub').innerHTML = T(`Le ${dd}, batterie de ${k.replace('h', ' h')} : <b>${nf(x.rev)} €</b> gagnés par MW sur le day-ahead, dont ${nf(x.wear)} € d’usure · programme parfait net d’usure`,
-      `${dd}, ${k.replace('h', ' h')} battery: <b>€${nf(x.rev)}</b> earned per MW on the day-ahead, of which €${nf(x.wear)} wear · perfect schedule net of wear`);
+    // rev is the market revenue of the schedule, wear its cost: the net is what the other figures of the page call « net of wear »
+    $('bess-day-sub').innerHTML = T(`Le ${dd}, batterie de ${k.replace('h', ' h')} : <b>${nf(x.rev - x.wear)} €</b> nets par MW sur le day-ahead (${nf(x.rev)} € de marché − ${nf(x.wear)} € d’usure) · programme parfait`,
+      `${dd}, ${k.replace('h', ' h')} battery: <b>€${nf(x.rev - x.wear)}</b> net per MW on the day-ahead (€${nf(x.rev)} from the market − €${nf(x.wear)} wear) · perfect schedule`);
     _fuelChart('bess-day-canvas', { type: 'bar', data: { labels: lab, datasets: [
       { type: 'line', label: T('Prix day-ahead', 'Day-ahead price'), data: E.price, borderColor: '#E6EDF3', borderWidth: 1.8, pointRadius: 0, tension: 0, yAxisID: 'p', order: 0 },
       { type: 'line', label: T('État de charge', 'State of charge'), data: x.soc.map(v => +(v * 100).toFixed(0)), borderColor: '#5FA8D3', borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0, yAxisID: 'soc', order: 1 },

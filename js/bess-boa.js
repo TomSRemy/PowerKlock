@@ -102,10 +102,10 @@
       '<div id="boa-tab-pnl"><p class="boa-note">' + T('DSCR green ≥ 1.20, amber 1.10 to 1.20, red under 1.10.', 'DSCR vert ≥ 1,20, ambre 1,10 à 1,20, rouge sous 1,10.') + ' <button type="button" class="pk-btn-ghost" id="boa-csv">' + T('Download the P&L (CSV)', 'Télécharger le P&L (CSV)') + '</button></p><div class="table-wrap" style="overflow-x:auto"><table class="data-table boa-table" id="boa-pnl"></table></div></div>' +
       '<div id="boa-tab-compare" hidden><p class="boa-note">' + T('Each structure with its own default terms, mid scenario, current financing. Full tolling is tested on a 7-year debt. Bankable = minimum DSCR ≥ 1.20× every year in the mid scenario.', 'Chaque structure avec ses paramètres par défaut, scénario central, financement actuel. Le tolling complet est testé sur une dette de 7 ans. Finançable = DSCR minimum ≥ 1,20× chaque année dans le scénario central.') + '</p><div class="table-wrap" style="overflow-x:auto"><table class="data-table boa-table" id="boa-cmp"></table></div></div></div>';
     const guide = '<div class="boa-guide"><b>' + T('How to use it', 'Comment s’en servir') + '</b><ol>' +
-      '<li>' + T('Floor + upside by default: a flat floor of 70 k, check the DSCR stays ≥ 1.20× in the mid scenario.', 'Floor + upside par défaut : floor plat de 70 k, vérifier que le DSCR reste ≥ 1,20× en scénario central.') + '</li>' +
+      '<li id="boa-g1"></li>' +
       '<li>' + T('Switch to the low scenario: the year the DSCR dips under 1.20× is where a reopener clause would bite.', 'Passer en scénario bas : l’année où le DSCR passe sous 1,20× est celle où une clause de révision jouerait.') + '</li>' +
-      '<li>' + T('Full tolling at 87 k: the DSCR holds but the offtaker margin shrinks in the late years.', 'Tolling complet à 87 k : le DSCR tient mais la marge de l’acheteur fond en fin de contrat.') + '</li>' +
-      '<li>' + T('Raise CAPEX to 800 k or the bank margin by one point: debt service rises and the minimum DSCR falls; financing assumptions matter as much as the market.', 'Monter le CAPEX à 800 k ou la marge bancaire d’un point : le service de la dette monte et le DSCR minimum baisse ; les hypothèses de financement pèsent autant que le marché.') + '</li></ol></div>';
+      '<li id="boa-g3"></li>' +
+      '<li>' + T('Raise CAPEX by 50 k or the bank margin by one point: debt service rises and the minimum DSCR falls; financing assumptions matter as much as the market.', 'Monter le CAPEX de 50 k ou la marge bancaire d’un point : le service de la dette monte et le DSCR minimum baisse ; les hypothèses de financement pèsent autant que le marché.') + '</li></ol></div>';
     $('boa-out-root').innerHTML = tabs + guide +
       '<div class="fuel-note">' + T('Measured and updated every day: day-ahead value (ENTSO-E prices, PowerKlock optimisation), Cal forward prices, FCR price (regelleistung.net), euro 10-year rate (ECB). Assumptions, not forecasts: aFRR, mFRR and capacity mechanism trajectories, the path to 2037, intraday (no open feed). Sources of those assumptions: Clean Horizon (aFRR trajectory, 2025), Capstone DC (CAPEX, November 2025).', 'Mesuré et mis à jour chaque jour : valeur day-ahead (prix ENTSO-E, optimisation PowerKlock), prix forward Cal, prix FCR (regelleistung.net), taux 10 ans zone euro (BCE). Hypothèses, pas des prévisions : trajectoires aFRR, mFRR et mécanisme de capacité, chemin jusqu’en 2037, intraday (pas de flux ouvert). Sources de ces hypothèses : Clean Horizon (trajectoire aFRR, 2025), Capstone DC (CAPEX, novembre 2025).') + '</div>';
   }
@@ -156,7 +156,7 @@
   function rows(stack, p, ds, s) {
     return stack.slice(0, p.tenor).map((r, i) => {
       const dev = pay(r.total, i, p, s), e = dev - p.opex;
-      return { mkt: r.total, dev, stk: margin(r.total, dev, i, p, s), ebitda: e, dscr: e / ds, fl: s === 'floor' || s === 'partial' ? floorAdj(p, i) : null };
+      return { mkt: r.total, dev, stk: margin(r.total, dev, i, p, s), ebitda: e, dscr: e / ds, fl: s === 'floor' ? floorAdj(p, i) : null };
     });
   }
   const SC = k => T(k, { low: 'bas', mid: 'central', high: 'haut' }[k]);
@@ -223,7 +223,14 @@
     const fMin = bisect(F => minDscr(Object.assign({}, p, { floor: F }), 'floor')), tMin = bisect(t => minDscr(Object.assign({}, p, { toll: t }), 'toll'));
     const capW = stacks.mid.slice(0, n).map((r, i) => Math.pow(1 - p.deg, i)), tMax = stacks.mid.slice(0, n).reduce((a, r, i) => a + r.total * capW[i], 0) / capW.reduce((a, b) => a + b, 0);
     S.be = { fMin, tMin, tMax };
-    setTile('boa-t-fmin', fMin == null ? '–' : f1(fMin) + ' k', fMin == null ? 'bad' : (s === 'floor' || s === 'partial') && p.floor >= fMin ? 'ok' : 'warn');
+    // the guide's two figures, from today's break-evens (mid scenario, this financing)
+    const g1 = $('boa-g1'), g3 = $('boa-g3');
+    if (g1) g1.textContent = fMin == null ? T('Floor + upside: no floor reaches a DSCR of 1.20× every year with this financing; lower the gearing or lengthen the debt.', 'Floor + upside : aucun floor n’atteint un DSCR de 1,20× chaque année avec ce financement ; baisser le gearing ou allonger la dette.')
+      : T(`Floor + upside: the DSCR must stay ≥ 1.20× every year in the mid scenario. With today’s market data and this financing that takes a floor of ${f1(fMin)} k at COD (tile « Lowest bankable floor »: click it to apply).`, `Floor + upside : le DSCR doit rester ≥ 1,20× chaque année en scénario central. Avec les données de marché du jour et ce financement, il faut un floor de ${f1(fMin)} k au COD (tuile « Floor minimum finançable » : cliquer pour l’appliquer).`);
+    if (g3) g3.textContent = tMin == null ? T('Full tolling: no toll reaches a DSCR of 1.20× with this financing.', 'Tolling complet : aucun toll n’atteint un DSCR de 1,20× avec ce financement.')
+      : T(`Full tolling: the bank needs a toll of ${f1(tMin)} k or more, the offtaker keeps a margin below ${f1(tMax)} k. `, `Tolling complet : la banque demande un toll d’au moins ${f1(tMin)} k, l’acheteur garde une marge tant qu’il reste sous ${f1(tMax)} k. `) +
+        (tMin <= tMax ? T('A deal exists between the two; the offtaker margin shrinks in the late years.', 'Un accord existe entre les deux ; la marge de l’acheteur fond en fin de contrat.') : T('No toll suits both with this financing.', 'Aucun toll ne convient aux deux avec ce financement.'));
+    setTile('boa-t-fmin', fMin == null ? '–' : f1(fMin) + ' k', fMin == null ? 'bad' : s === 'floor' && p.floor >= fMin ? 'ok' : 'warn');
     setTile('boa-t-tmin', tMin == null ? '–' : f1(tMin) + ' k', tMin == null ? 'bad' : tMin <= tMax ? 'ok' : 'bad');
     setTile('boa-t-tmax', f1(tMax) + ' k', tMin != null && tMin <= tMax ? 'ok' : 'bad');
 
@@ -238,7 +245,7 @@
       rv.push({ label: T('Market revenue', 'Revenu de marché') + ' (' + SC(k) + ')', data: all[k].map(r => +r.mkt.toFixed(1)), borderColor: COL[k], borderWidth: 1.4, borderDash: [4, 3], pointRadius: 0, tension: 0, fill: false });
       rv.push({ label: T('Developer payment', 'Paiement au développeur') + ' (' + SC(k) + ')', data: all[k].map(r => +r.dev.toFixed(1)), borderColor: COL[k], borderWidth: 2.4, pointRadius: 0, tension: 0, fill: false });
     });
-    if (s === 'floor' || s === 'partial') rv.push({ label: T('Floor adjusted', 'Floor ajusté'), data: Array.from({ length: n }, (_, i) => +floorAdj(p, i).toFixed(1)), borderColor: '#C4A57B', borderWidth: 2, borderDash: [6, 3], pointRadius: 0, tension: 0, fill: false });
+    if (s === 'floor') rv.push({ label: T('Floor adjusted', 'Floor ajusté'), data: Array.from({ length: n }, (_, i) => +floorAdj(p, i).toFixed(1)), borderColor: '#C4A57B', borderWidth: 2, borderDash: [6, 3], pointRadius: 0, tension: 0, fill: false });
     _fuelChart('boa-rev', { type: 'line', data: { labels: years, datasets: rv }, options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis(T('k€/MW/yr', 'k€/MW/an'), { min: 30 }) } }) }, 'bess-boa-revenue');
     _fuelChart('boa-stack', { type: 'bar', data: { labels: years, datasets: SKEYS.map((k, i) => ({ label: SLABELS[i], data: stacks[act].slice(0, n).map(r => +r[k].toFixed(1)), backgroundColor: SCOLORS[i], borderWidth: 0, stack: 's' })) },
       options: _fuelOpts({ plugins: { legend: { display: false } }, scales: { x: Object.assign(_fuelXAxis(), { stacked: true }), y: _fuelAxis(SC(act) + ' · ' + T('k€/MW/yr', 'k€/MW/an'), { stacked: true }) } }) }, 'bess-boa-stack');
@@ -274,7 +281,7 @@
       const ch = k => { const a = yr(M.slice(-12), k), b = yr(M.slice(-24, -12), k); return M.length >= 24 && a != null && b ? (a / b - 1) * 100 : null; };
       const r10 = LIVE.r10 == null ? R10_FALLBACK : LIVE.r10;
       el.innerHTML = _fuelKpi(T('Day-ahead alone, last 12 months', 'Day-ahead seul, 12 derniers mois'), f1(L.pw), T('k€/MW/yr', 'k€/MW/an'), vs(ch('pw'), '%', 'the 12 months before', 'les 12 mois d’avant') + T(hh + ' battery · perfect schedule · net of wear', 'batterie ' + hh + ' · programme parfait · net d’usure')) +
-        _fuelKpi(T('Day-ahead alone, no foresight', 'Day-ahead seul, sans anticipation'), f1(L.nv), T('k€/MW/yr', 'k€/MW/an'), vs(ch('nv'), '%', 'the 12 months before', 'les 12 mois d’avant') + T(hh + ' battery · fixed schedule', 'batterie ' + hh + ' · programme fixe')) +
+        _fuelKpi(T('Day-ahead alone, no foresight', 'Day-ahead seul, sans anticipation'), f1(L.nv), T('k€/MW/yr', 'k€/MW/an'), vs(ch('nv'), '%', 'the 12 months before', 'les 12 mois d’avant') + T(hh + ' battery · fixed schedule · before wear', 'batterie ' + hh + ' · programme fixe · avant usure')) +
         _fuelKpi(T('Mid scenario: DA + intraday at COD', 'Scénario central : DA + intraday au COD'), f1(daMid), T('k€/MW/yr', 'k€/MW/an'), vs(L.pw ? (daMid / L.pw - 1) * 100 : null, '%', 'day-ahead alone, 12 months', 'day-ahead seul, 12 mois') + (LIVE.daSrc || T('from the assumptions above', 'd’après les hypothèses ci-dessus'))) +
         _fuelKpi(T('FCR, 1 MW all year', 'FCR, 1 MW toute l’année'), LIVE.fcr == null ? '–' : f1(LIVE.fcr), T('k€/MW/yr', 'k€/MW/an'), vs(LIVE.fcr != null && L.pw ? (LIVE.fcr / L.pw - 1) * 100 : null, '%', 'day-ahead alone, 12 months', 'day-ahead seul, 12 mois') + T(`France · ${LIVE.fcrN} days`, `France · ${LIVE.fcrN} jours`)) +
         _fuelKpi(T('Debt rate', 'Taux de la dette'), f2(P().rate * 100), '%', vs(P().rate * 100 - r10, 'pts', `ECB 10-year rate (${f2(r10)} %)`, `taux BCE 10 ans (${f2(r10)} %)`) + T('10-year € + margin', '10 ans € + marge'));
@@ -388,7 +395,7 @@
   function defaults() {
     const s = S.struct;
     $('boa-sp').hidden = s === 'merchant';
-    $('r-floor').hidden = $('r-step').hidden = !(s === 'floor' || s === 'partial');
+    $('r-floor').hidden = $('r-step').hidden = s !== 'floor';   // partial tolling has no floor: toll on a share, market on the rest
     $('r-share').hidden = s !== 'floor'; $('r-toll').hidden = !(s === 'toll' || s === 'partial'); $('r-pfrac').hidden = s !== 'partial';
     $('boa-floor').value = 70; $('boa-step').value = 0; $('boa-share').value = 70; $('boa-toll').value = s === 'partial' ? 90 : 87; $('boa-pfrac').value = 60;
   }

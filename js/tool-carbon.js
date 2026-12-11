@@ -483,8 +483,10 @@
     const K = (n, v, u, sub) => `<div class="cf-k"><span class="cf-k-n">${n}</span><span class="cf-k-v">${v}<small>${u}</small></span><span class="cf-k-s">${sub}</span></div>`;
     big.innerHTML = [
       K(_c('Émissions (location-based)', 'Emissions (location-based)'), eL[0], eL[1], `${f1(o.ciHourly)} g/kWh (${convTag()})${timing == null ? '' : ` · <b class="${timing <= 0 ? 'cf-dn' : 'cf-up'}">${timing > 0 ? '+' : ''}${timing.toFixed(1)} %</b> ${_c('vs moyenne France', 'vs French average')}`}`),
-      K(_c('Émissions (market-based)', 'Emissions (market-based)'), eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor') : esc(o.factorRestSrc)),
-      K(_c('Coût de votre profil au spot', 'Your profile on the spot'), Math.abs(o.cost) >= 1000 ? f1(o.cost / 1000) : f0(o.cost), Math.abs(o.cost) >= 1000 ? 'k€' : '€', shape == null ? '' : `<b class="${shape > 0 ? 'cf-up' : 'cf-dn'}">${shape > 0 ? '+' : ''}${shape.toFixed(1)} %</b> ${_c('vs prix base', 'vs baseload')} · ${f2(o.costAvg)} €/MWh`),
+      K(_c('Émissions (market-based)', 'Emissions (market-based)'), eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor')
+        // what is covered by guarantees of origin or a PPA counts 0 g: say it (the card read « residual mix » under 0,00 t)
+        : o.coverage >= 0.999 ? _c('100 % couvert par GO ou PPA (0 g)', '100 % covered by GOs or a PPA (0 g)') : o.coverage > 0 ? _c(`${pc(o.coverage)} couvert par GO ou PPA · le reste : `, `${pc(o.coverage)} covered by GOs or a PPA · the rest: `) + esc(o.factorRestSrc) : esc(o.factorRestSrc)),
+      K(_c('Coût de votre profil au spot', 'Your profile on the spot'), Math.abs(o.cost) >= 1000 ? f1(o.cost / 1000) : f0(o.cost), Math.abs(o.cost) >= 1000 ? 'k€' : '€', shape == null ? '' : (Math.abs(shape) < 0.05 ? `<b>${_c('= prix base', '= baseload')}</b>` : `<b class="${shape > 0 ? 'cf-up' : 'cf-dn'}">${shape > 0 ? '+' : ''}${shape.toFixed(1)} %</b> ${_c('vs prix base', 'vs baseload')}`) + ` · ${f2(o.costAvg)} €/MWh`),
       K(_c('Ce que vous pourriez gagner', 'What you could save'), gain == null ? '–' : Math.abs(gain) >= 1000 ? f1(gain / 1000) : f0(gain), gain != null && Math.abs(gain) >= 1000 ? _c('k€/an', 'k€/yr') : _c('€/an', '€/yr'), _c(`en décalant ${S.settings.flexPct || 10} % de chaque jour vers les heures les moins chères`, `moving ${S.settings.flexPct || 10} % of each day to the cheapest hours`)),
     ].join('');
     // one sentence: volume and when, cost against baseload, carbon against France, the solar hint
@@ -492,8 +494,8 @@
     const when = wd > 1.4 ? _c('surtout en semaine', 'mostly on weekdays') : _c('aussi bien en semaine que le week-end', 'on weekdays and weekends alike');
     const pvA = o.pvAuto, pv = pvA && pvA.prod ? _c(` Un toit solaire de ${f0(o.pvHint)} kWc couvrirait ${pc(pvA.self / o.E)} de vos besoins.`, ` A ${f0(o.pvHint)} kWp solar roof would cover ${pc(pvA.self / o.E)} of your needs.`) : '';
     const yE = o.E / 1000 * yr;
-    $('cf-sentence').innerHTML = _c(`Vous consommez <b>${f0(yE)} MWh par an</b>, ${when} : ${shape == null ? '' : shape > 0 ? 'un peu plus cher que le prix base' : 'moins cher que le prix base'}${timing == null ? '' : ', ' + (timing <= 0 ? 'moins carboné que la moyenne française' : 'plus carboné que la moyenne française')}.${pv}`,
-      `You use <b>${f0(yE)} MWh a year</b>, ${when}: ${shape == null ? '' : shape > 0 ? 'a little dearer than baseload' : 'cheaper than baseload'}${timing == null ? '' : ', ' + (timing <= 0 ? 'cleaner than the French average' : 'more carbon-intensive than the French average')}.${pv}`);
+    $('cf-sentence').innerHTML = _c(`Vous consommez <b>${f0(yE)} MWh par an</b>, ${when} : ${shape == null ? '' : Math.abs(shape) < 0.05 ? 'au prix base' : shape > 0 ? 'un peu plus cher que le prix base' : 'moins cher que le prix base'}${timing == null ? '' : ', ' + (timing <= 0 ? 'moins carboné que la moyenne française' : 'plus carboné que la moyenne française')}.${pv}`,
+      `You use <b>${f0(yE)} MWh a year</b>, ${when}: ${shape == null ? '' : Math.abs(shape) < 0.05 ? 'at the baseload price' : shape > 0 ? 'a little dearer than baseload' : 'cheaper than baseload'}${timing == null ? '' : ', ' + (timing <= 0 ? 'cleaner than the French average' : 'more carbon-intensive than the French average')}.${pv}`);
     try { localStorage.setItem('pk-cf-last', JSON.stringify({ at: new Date().toISOString().slice(0, 10), meta: S.meta, mwh: yE, ciH: o.ciHourly, conv: o.conv, timing, emL: o.emLocation, emM: o.emMarket, costAvg: o.costAvg, shape, gain })); } catch (_) {}
   }
   // the client sheet: the summary as one PowerPoint slide (js/export.js)
@@ -923,6 +925,8 @@
   function wire() {
     const page = $('page-carbonfoot'); if (!page || page.dataset.wired) return;
     page.dataset.wired = '1';
+    // the units beside the fields in the reader's language (kWc and /an in French, kWp and /yr in English)
+    [['cf-acc-yield', 'kWh/kWc/an', 'kWh/kWp/yr'], ['cf-pv-yield', 'kWh/kWc/an', 'kWh/kWp/yr'], ['cf-acc-kwc', 'kWc', 'kWp'], ['cf-pv-kwp', 'kWc', 'kWp']].forEach(([id, f, e]) => { const em = $(id) && $(id).parentNode.querySelector('em'); if (em) { em.setAttribute('translate', 'no'); em.textContent = _c(f, e); } });
     const file = $('cf-file'), drop = $('cf-drop');
     const read = async f => { $('cf-status').textContent = _c('Lecture de ', 'Reading ') + f.name + '…'; try { await load(await readFile(f), f.name); } catch (e) { $('cf-status').textContent = e.message; } };
     file.addEventListener('change', async () => { const f = file.files[0]; if (f) await read(f); file.value = ''; });
