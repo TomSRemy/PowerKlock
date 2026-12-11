@@ -2969,6 +2969,286 @@
     "en": "Little-known Palestinian site."
    },
    "date": "2026-12-10"
+  },
+  "Forbes Middle East": {
+   "level": "press",
+   "why": {
+    "fr": "Déclinaison régionale de Forbes.",
+    "en": "Regional edition of Forbes."
+   },
+   "date": "2026-12-11"
+  },
+  "A&O Shearman": {
+   "level": "commercial",
+   "why": {
+    "fr": "Cabinet d’avocats, publications commerciales.",
+    "en": "Law firm, marketing publications."
+   },
+   "date": "2026-12-11"
+  },
+  "ActuIA": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’actualité sur l’intelligence artificielle.",
+    "en": "AI news site."
+   },
+   "date": "2026-12-11"
+  },
+  "ANI News": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse indienne.",
+    "en": "Indian news agency."
+   },
+   "date": "2026-12-11"
+  },
+  "AOL.co.uk": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail qui reprend des articles d’autres médias.",
+    "en": "Portal republishing other outlets."
+   },
+   "date": "2026-12-11"
+  },
+  "Association AVEM": {
+   "level": "association",
+   "why": {
+    "fr": "Association pour la mobilité électrique.",
+    "en": "Electric mobility association."
+   },
+   "date": "2026-12-11"
+  },
+  "Atalayar": {
+   "level": "press",
+   "why": {
+    "fr": "Média espagnol sur la Méditerranée et le monde arabe.",
+    "en": "Spanish outlet on the Mediterranean and the Arab world."
+   },
+   "date": "2026-12-11"
+  },
+  "Batijournal": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du bâtiment.",
+    "en": "Building trade press."
+   },
+   "date": "2026-12-11"
+  },
+  "Breizh-info.com": {
+   "level": "activist",
+   "why": {
+    "fr": "Site à la ligne politique très marquée.",
+    "en": "Site with a very marked political line."
+   },
+   "date": "2026-12-11"
+  },
+  "China Daily": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien d’État chinois.",
+    "en": "Chinese state daily."
+   },
+   "date": "2026-12-11"
+  },
+  "Consultor": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de conseil aux entreprises.",
+    "en": "Business advice site."
+   },
+   "date": "2026-12-11"
+  },
+  "Council Live": {
+   "level": "official",
+   "why": {
+    "fr": "Vidéos officielles du Conseil de l’UE.",
+    "en": "Official videos of the EU Council."
+   },
+   "date": "2026-12-11"
+  },
+  "Decode39": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’analyse peu connu.",
+    "en": "Little-known analysis site."
+   },
+   "date": "2026-12-11"
+  },
+  "femina.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-11"
+  },
+  "fr.qz.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Copie non officielle d’un média économique.",
+    "en": "Unofficial copy of a business outlet."
+   },
+   "date": "2026-12-11"
+  },
+  "France Routes": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du transport routier.",
+    "en": "Road haulage trade press."
+   },
+   "date": "2026-12-11"
+  },
+  "FranceTransactions.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site d’annonces et de transactions.",
+    "en": "Listings and transactions site."
+   },
+   "date": "2026-12-11"
+  },
+  "FXStreet": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de marché des changes.",
+    "en": "Foreign-exchange market site."
+   },
+   "date": "2026-12-11"
+  },
+  "Indonesia Business Post": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique indonésien.",
+    "en": "Indonesian business outlet."
+   },
+   "date": "2026-12-11"
+  },
+  "ING Think": {
+   "level": "commercial",
+   "why": {
+    "fr": "Notes de recherche d’une banque.",
+    "en": "A bank’s research notes."
+   },
+   "date": "2026-12-11"
+  },
+  "ITdaily.": {
+   "level": "press",
+   "why": {
+    "fr": "Presse informatique professionnelle.",
+    "en": "IT trade press."
+   },
+   "date": "2026-12-11"
+  },
+  "Journal de l'Economie": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site économique peu connu.",
+    "en": "Little-known business site."
+   },
+   "date": "2026-12-11"
+  },
+  "Kingofgeek": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site technologique peu connu.",
+    "en": "Little-known tech site."
+   },
+   "date": "2026-12-11"
+  },
+  "La Lettre": {
+   "level": "press",
+   "why": {
+    "fr": "Lettre d’information politique et économique.",
+    "en": "Political and business newsletter."
+   },
+   "date": "2026-12-11"
+  },
+  "Le Tribunal du Net": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’actualité peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-11"
+  },
+  "logos-pres.md": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site moldave peu connu.",
+    "en": "Little-known Moldovan site."
+   },
+   "date": "2026-12-11"
+  },
+  "Ocean Energy Resources": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle de l’offshore.",
+    "en": "Offshore trade press."
+   },
+   "date": "2026-12-11"
+  },
+  "Pajhwok Afghan News": {
+   "level": "press",
+   "why": {
+    "fr": "Agence de presse afghane.",
+    "en": "Afghan news agency."
+   },
+   "date": "2026-12-11"
+  },
+  "Portugal.fr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site communautaire peu connu.",
+    "en": "Little-known community site."
+   },
+   "date": "2026-12-11"
+  },
+  "POSITIVR": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site de contenus grand public.",
+    "en": "General content site."
+   },
+   "date": "2026-12-11"
+  },
+  "Savoie News": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information locale.",
+    "en": "Local news site."
+   },
+   "date": "2026-12-11"
+  },
+  "STUFF Magazine": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine technologique.",
+    "en": "Tech magazine."
+   },
+   "date": "2026-12-11"
+  },
+  "Афинские Новости": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site grec en russe peu connu.",
+    "en": "Little-known Greek site in Russian."
+   },
+   "date": "2026-12-11"
+  },
+  "新华网": {
+   "level": "state",
+   "why": {
+    "fr": "Agence de presse d’État chinoise (Xinhua).",
+    "en": "Chinese state news agency (Xinhua)."
+   },
+   "date": "2026-12-11"
+  },
+  "재경일보": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site coréen peu connu.",
+    "en": "Little-known Korean site."
+   },
+   "date": "2026-12-11"
   }
  }
 }

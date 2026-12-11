@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T07:41:00+00:00",
+ "updated": "2026-12-11T08:41:11+00:00",
  "outlets": [
   {
    "outlet": "Forbes Middle East",
@@ -8,10 +8,16 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "agefi.com",
-   "site": "agefi.com",
+   "outlet": "A&O Shearman",
+   "site": "aoshearman.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "ActuIA",
+   "site": "actuia.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "ANI News",
@@ -86,6 +92,12 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "France Routes",
+   "site": "franceroutes.fr",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
    "outlet": "FranceTransactions.com",
    "site": "francetransactions.com",
    "n": 1,
@@ -98,26 +110,32 @@
    "first_seen": "2026-12-10"
   },
   {
+   "outlet": "Indonesia Business Post",
+   "site": "indonesiabusinesspost.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "ING Think",
+   "site": "think.ing.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
    "outlet": "ITdaily.",
    "site": "itdaily.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Kingofgeek",
-   "site": "kingofgeek.com",
-   "n": 1,
-   "first_seen": "2026-12-10"
-  },
-  {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "Journal de l'Economie",
+   "site": "journaldeleconomie.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "l'Agriculteur Normand",
-   "site": "agriculteur-normand.com",
+   "outlet": "Kingofgeek",
+   "site": "kingofgeek.com",
    "n": 1,
    "first_seen": "2026-12-10"
   },
@@ -140,14 +158,20 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "Moomoo",
-   "site": "moomoo.com",
+   "outlet": "Ocean Energy Resources",
+   "site": "ocean-energyresources.com",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Pajhwok Afghan News",
    "site": "pajhwok.com",
+   "n": 1,
+   "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Portugal.fr",
+   "site": "portugal.fr",
    "n": 1,
    "first_seen": "2026-12-11"
   },
@@ -164,10 +188,10 @@
    "first_seen": "2026-12-10"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
+   "outlet": "STUFF Magazine",
+   "site": "stuffmagazine.fr",
    "n": 1,
-   "first_seen": "2026-12-10"
+   "first_seen": "2026-12-11"
   },
   {
    "outlet": "Афинские Новости",
