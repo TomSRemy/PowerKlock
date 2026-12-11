@@ -1544,7 +1544,9 @@
 
     host.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:6px">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3);margin-bottom:6px">Δ vs <strong style="color:var(--tx)">${ref}</strong> · positive = ${metric === 'co2' ? 'dirtier (worse)' : 'better than'} ${ref}</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3);margin-bottom:6px" translate="no">${(window.PKI18n && PKI18n.lang === 'en')
+          ? `Δ vs <strong style="color:var(--tx)">${ref}</strong> · positive = ${metric === 'co2' ? `dirtier than ${ref} (worse)` : `better than ${ref}`}`
+          : `Écart vs <strong style="color:var(--tx)">${ref}</strong> · positif = ${metric === 'co2' ? `plus carboné que ${ref} (moins bien)` : `mieux que ${ref}`}`}</div>
         ${sorted.map(s => {
           const pos = s.v >= 0;
           // For CO2 positive means dirtier (red), for others positive means better (green)

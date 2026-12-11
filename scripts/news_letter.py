@@ -739,14 +739,20 @@ def expert_brief(day):
         _dT = _mc.gas_week(tP, p1)
         gas = _dT * _fit["b"] if _fit and _dT is not None else None
         if gas is not None and dFR is not None:
+            # word for word as js/market-brief.js (PKConv.calGasText, then the verdict): « the Cal ends above / below »,
+            # never « France rises more » (wrong when both fall; 11 Dec. 2026)
             if abs(dFR - gas) < 1:
                 r_fr, r_en = "le mouvement français vient du gaz.", "the French move comes from gas."
             elif dFR > gas:
-                r_fr, r_en = "la France monte plus que le gaz seul (nucléaire, demande).", "France rises more than gas alone (nuclear, demand)."
+                r_fr, r_en = "le Cal finit au-dessus (nucléaire, demande).", "the Cal ends above that (nuclear, demand)."
             else:
-                r_fr, r_en = "la France monte moins que le gaz seul (nucléaire et demande détendus).", "France rises less than gas alone (nuclear and demand relaxed)."
-            FR.append(f"Sur le Cal {ys[0]} ({n(p1[-1][1], 0)} €/MWh), le gaz seul pèserait ≈ {sg(gas)} €/MWh sur la semaine : {r_fr}")
-            EN.append(f"On Cal {ys[0]} ({p1[-1][1]:.0f} €/MWh), gas alone would weigh ≈ {sge(gas)} €/MWh on the week: {r_en}")
+                r_fr, r_en = "le Cal finit en dessous (nucléaire et demande détendus).", "the Cal ends below that (nuclear and demand relaxed)."
+            x = _fit["x"]
+            xd = 0 if abs(x) >= 3 else 1
+            FR.append(f"Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF {_fit['year']}) ont ajouté environ {n(x, xd)} €/MWh au Cal {_fit['year']} France : "
+                      f"sur la semaine, le gaz seul pèserait ≈ {sg(gas)} €/MWh sur le Cal {ys[0]} ({n(p1[-1][1], 0)} €/MWh), {r_fr}")
+            EN.append(f"Over the last 12 months, 10 €/MWh more on gas (TTF {_fit['year']}) added about {x:.{xd}f} €/MWh to French Cal {_fit['year']}: "
+                      f"over the week, gas alone would weigh ≈ {sge(gas)} €/MWh on Cal {ys[0]} ({p1[-1][1]:.0f} €/MWh), {r_en}")
         if len(ys) > 1:
             w1, wl = wk(p1), [x for x in (wk(pts(y)) for y in ys[1:]) if x is not None]
             if wl and w1 is not None:
@@ -810,11 +816,11 @@ def expert_brief(day):
             if sig == 0:
                 fr += f" En ligne avec la prévision de l’exploitant ({n(f1)} GW)."; en += f" In line with the operator's forecast ({f1:.1f} GW)."
             elif sig > 0:
-                fr += f" {n(-gap / 1000)} GW sous la prévision de l’exploitant ({n(f1)} GW) : plus de gaz appelé, un soutien aux prix."
-                en += f" {-gap / 1000:.1f} GW below the operator's forecast ({f1:.1f} GW): more gas called, a support for prices."
+                fr += f" {n(-gap / 1000)} GW sous la prévision de l’exploitant ({n(f1)} GW) : plus de gaz appelé, soutient les prix."
+                en += f" {-gap / 1000:.1f} GW below the operator's forecast ({f1:.1f} GW): more gas called, supports prices."
             else:
-                fr += f" {n(gap / 1000)} GW au-dessus de la prévision de l’exploitant ({n(f1)} GW) : moins de gaz appelé, des prix détendus."
-                en += f" {gap / 1000:.1f} GW above the operator's forecast ({f1:.1f} GW): less gas called, softer prices."
+                fr += f" {n(gap / 1000)} GW au-dessus de la prévision de l’exploitant ({n(f1)} GW) : moins de gaz appelé, pèse sur les prix."
+                en += f" {gap / 1000:.1f} GW above the operator's forecast ({f1:.1f} GW): less gas called, weighs on prices."
         FR.append(fr); EN.append(en)
     # gas: TTF against its 60 days, EU storage against a year ago
     ttf, ag = P("ttf"), P("agsi")
@@ -837,6 +843,9 @@ def expert_brief(day):
         if abs(d) >= 0.5:
             FR.append(f"Carbone : {sg(MC.co2_effect(d))} €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à {n(eua[-1][1])} €/t).")
             EN.append(f"Carbon: {sge(MC.co2_effect(d))} €/MWh on a gas plant's cost over the week (EUA at {eua[-1][1]:.1f} €/t).")
+        else:
+            FR.append(f"Carbone : effet quasi nul sur le coût d’une centrale gaz sur la semaine (EUA à {n(eua[-1][1])} €/t).")
+            EN.append(f"Carbon: almost no effect on a gas plant's cost over the week (EUA at {eua[-1][1]:.1f} €/t).")
     return " ".join(FR), " ".join(EN)
 
 
@@ -1013,6 +1022,38 @@ def overlap(a, b, n=5):
     return len(ga & gb) / len(ga) if ga else 0.0
 
 
+def week_moves():
+    """the 7-day price move in % of each market of the notes (oil: Brent, gas: TTF, carbon: EUA, power: the next Cal),
+    as js/market-brief.js reads them for its bubbles"""
+    H = os.path.join(ROOT, "data", "history")
+    try:
+        S = json.load(open(os.path.join(H, "commodities_series.json"))).get("series") or {}
+    except (OSError, ValueError):
+        S = {}
+    try:
+        yrs = (json.load(open(os.path.join(H, "fr_market_calchain.json"))).get("FR") or {}).get("years") or {}
+    except (OSError, ValueError):
+        yrs = {}
+    def wk(pts):
+        pts = [(d, v) for d, v in pts if v is not None]
+        if not pts:
+            return None
+        k = (date.fromisoformat(pts[-1][0]) - timedelta(days=7)).isoformat()
+        b = None
+        for d, v in pts:
+            if d <= k:
+                b = v
+            else:
+                break
+        return (pts[-1][1] / b - 1) * 100 if b else None
+    P = lambda k: [tuple(x[:2]) for x in (S.get(k) or {}).get("points") or []]  # noqa: E731
+    out = {"oil": wk(P("brent")), "gas": wk(P("ttf")), "carbon": wk(P("eua"))}
+    if yrs:
+        y = sorted(yrs)[0]
+        out["power"] = wk(list(zip(yrs[y]["dates"], yrs[y]["values"])))
+    return out
+
+
 def ask_brief(edition, model=None, items=None):
     """« Le point du matin »: the markets with their reasons (our market context of the evening before) and the day's news"""
     try:
@@ -1025,11 +1066,20 @@ def ask_brief(edition, model=None, items=None):
     # rounded as one says them (« vers 245 € », « +3 % »): the text then reads like a note, not a table
     mk = [{"marché": r["label"][0], "valeur": rnd(r.get("value"), 1), "unité": r.get("unit"),
            "variation": (("en hausse de " if r.get("pct", 0) > 0 else "en baisse de " if r.get("pct", 0) < 0 else "stable ") + f'{abs(rnd(r.get("pct"), 0))} %' if isinstance(r.get("pct"), (int, float)) and r.get("show") != "abs" and not r.get("hours")
-                         else f'{rnd(r.get("chg"), 1):+} {"h" if r.get("hours") else "€"}' if isinstance(r.get("chg"), (int, float)) else None)}
+                         else f'{rnd(r.get("chg"), 1):+} {"h" if r.get("hours") else (r.get("unit") or "€/MWh")}' if isinstance(r.get("chg"), (int, float)) else None)}
           for r in edition.get("markets") or []]
     w = edition.get("weather") or {}
     names = {"oil": "pétrole", "gas": "gaz", "power": "électricité", "carbon": "carbone"}
-    trend = {names.get(k, k): {"tendance": v.get("tone"), "texte": v.get("text")} for k, v in (md.get("outlook") or {}).items()} if fresh else {}
+    # as the Expert bubbles (js/market-brief.js look(), 10 Dec. 2026): a note's call against the week's price move (±1 %
+    # over 7 days) gives way to the price, and its text is left out
+    mv7 = week_moves()
+    def follow(k, v):
+        c = mv7.get(k)
+        computed = "flat" if c is None or abs(c) < 1 else "up" if c > 0 else "down"
+        if v.get("tone") and (computed == "flat" or v.get("tone") == computed):
+            return {"tendance": v.get("tone"), "texte": v.get("text")}
+        return {"tendance": computed, "texte": None, "source": "tendance des prix sur 7 jours"}
+    trend = {names.get(k, k): follow(k, v) for k, v in (md.get("outlook") or {}).items()} if fresh else {}
     # the market news of the last 36 h: what moved the prices (gas, power, carbon, geopolitics), the most important first
     now = datetime.fromisoformat(edition["updated"])
     mkt = [i for i in items or [] if {"markets", "gas", "geopolitics", "power", "carbon"} & set(i.get("topics") or [])

@@ -2,8 +2,9 @@
 """Rebuild data/drivers/frames.json, the data of Markets › What drives the price (js/drivers.js).
 
 Output, one object per maturity (spot, m1, q1, cal):
-  w   weekly frames, oldest first: {d: last day of the week (YYYY-MM-DD, delivery day in Paris time for the spot,
-      trading day for the forwards), p: price at the end of the week (€/MWh), r: price a week earlier,
+  w   weekly frames, oldest first, each the 7 days ending on d, counted back from the last date (the same window as
+      the Expert tile and Forward › analyst read): {d: last day of the frame (YYYY-MM-DD, delivery day in Paris time
+      for the spot, trading day for the forwards), p: price on d (€/MWh), r: price 7 days earlier (last day on or before),
       c: {driver: contribution over the week in €/MWh}, x: {driver: level at the end of the week},
       pv (spot only, when present): the drivers of day d that are still provisional (see below)}
   s   daily price series [[date, €/MWh], ...] (spot: day-ahead base average `avg`; forwards: EEX settlement)
@@ -43,8 +44,9 @@ Method (the Method section of the page):
   4. Contribution of a driver over a week = coefficient × change of the driver over that week. The unexplained share
      of a week = price change − sum of the contributions (computed by the page, not stored).
   5. Frames are written for the last 52 weeks (fewer for a contract quoted for less time: M+1 since March 2026).
-     The page reads the maturities side by side, counting the weeks from the end: every maturity therefore stops
-     at the same week, the last one all of them have reached.
+     Each frame covers the 7 days ending on its date, counted back from the maturity's last date (the latest frame
+     is therefore the last 7 days, as on the Expert tile, never a week-to-date). The page reads the maturities side
+     by side, counting the frames from the end.
 
 Sources: the warehouse (Supabase, see the powerklock-sql skill and warehouse/) and the repository's own data files,
 which the warehouse mirrors. The files are read with the rules of warehouse/sync.py (same averages, same days) and
@@ -356,12 +358,28 @@ def ols(y, X):
 
 
 def weekly_frames(dates_sorted, price, drivers_levels, weights, raw_coef, driver_names, de_level, pv=None):
-    """One point per ISO week (last date of each week present in `dates_sorted`); c/x per spec."""
-    by_week = {}
-    for d in dates_sorted:
-        wk = date.fromisoformat(d).isocalendar()[:2]
-        by_week[wk] = d   # last date wins (dates_sorted is ascending)
-    week_ends = [by_week[k] for k in sorted(by_week)]
+    """One point per 7 days, counted back from the last date: frame k ends on the last date of `dates_sorted` on or
+    before last − 7k days, so every frame is the move over the 7 days ending on its date, the same window as the
+    Expert tile and Forward › analyst read (data/history/fr_market_calchain.json, last settlement vs 7 days before).
+    ISO weeks made the latest frame a week-to-date (Tuesday 8 Dec. against Friday 4 Dec.: Cal −1.6 €/MWh) while the
+    other pages read 1 → 8 Dec. (+1.9 €/MWh). For a complete week (Friday to Friday) both give the same figure."""
+    if not dates_sorted:
+        return []
+    last = date.fromisoformat(dates_sorted[-1])
+    first = date.fromisoformat(dates_sorted[0])
+    week_ends, k, j = [], 0, len(dates_sorted) - 1
+    while True:
+        lim = (last - timedelta(days=7 * k)).isoformat()
+        if lim < first.isoformat():
+            break
+        while j >= 0 and dates_sorted[j] > lim:
+            j -= 1
+        if j < 0:
+            break
+        if not week_ends or week_ends[-1] != dates_sorted[j]:
+            week_ends.append(dates_sorted[j])
+        k += 1
+    week_ends.reverse()
     kept = [n for n in driver_names if abs(weights.get(n, 0)) >= 0.01]
     frames = []
     for i in range(1, len(week_ends)):
@@ -431,20 +449,19 @@ def build_forward(S, key):
 
 
 def align_last_week(out):
-    """js/drivers.js pairs the maturities by counting the frames from the end. When one maturity has entered a new
-    week before the others (Monday's spot inputs before Monday's settlements, or the reverse), its extra frame
-    would shift all its weeks by one against the others: every maturity stops at the last week they all have."""
-    week = lambda f: date.fromisoformat(f['d']).isocalendar()[:2]
-    lasts = [week(m['w'][-1]) for m in out.values() if m['w']]
+    """js/drivers.js pairs the maturities by counting the frames from the end. Each maturity's frames are counted back
+    from its own last date (the spot can hold tomorrow's delivery day, the forwards stop at the last settlement), a few
+    days apart at most; a maturity that ran a whole week ahead of another loses the frames the others do not have yet."""
+    lasts = [date.fromisoformat(m['w'][-1]['d']) for m in out.values() if m['w']]
     if not lasts:
         return
-    common = min(lasts)
+    cap = (min(lasts) + timedelta(days=6)).isoformat()
     for m in out.values():
-        m['w'] = [f for f in m['w'] if week(f) <= common]
+        m['w'] = [f for f in m['w'] if f['d'] <= cap]
     sp = out.get('spot')
-    if sp and sp.get('pv'):   # provisional days of a week cut here wait for the forwards
+    if sp and sp.get('pv'):   # provisional days of a frame cut here wait for the forwards
         shown = {f['d'] for f in sp['w']}
-        sp['pv'] = {d: v for d, v in sp['pv'].items() if d <= max(shown)}
+        sp['pv'] = {d: v for d, v in sp['pv'].items() if shown and d <= max(shown)}
         if not sp['pv']:
             del sp['pv']
 
