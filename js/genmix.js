@@ -598,27 +598,27 @@ function _gmOpenRow(zone) {
             <div class="kpi-value">${(st.total/1000).toFixed(2)}<span class="kpi-unit">GW</span></div>
             <div class="kpi-meta">${(st.total).toFixed(0)} MW · average of published slots</div>
           </div>
-          <div class="kpi-card" style="border-left-color:${renC}">
+          <div class="kpi-card" data-good="up" style="border-left-color:${renC}">
             <div class="kpi-label">% Renewable</div>
             <div class="kpi-value" style="color:${renC}">${st.renPct.toFixed(1)}<span class="kpi-unit">%</span></div>
             <div class="kpi-meta">W+S+H+B share</div>
           </div>
-          <div class="kpi-card" style="border-left-color:#14D3A9">
+          <div class="kpi-card" data-good="up" style="border-left-color:#14D3A9">
             <div class="kpi-label">Wind</div>
             <div class="kpi-value">${((mix.wind||0)/1000).toFixed(2)}<span class="kpi-unit">GW</span></div>
             <div class="kpi-meta">${(((mix.wind||0)/st.total)*100).toFixed(1)}% share</div>
           </div>
-          <div class="kpi-card" style="border-left-color:#FBBF24">
+          <div class="kpi-card" data-good="up" style="border-left-color:#FBBF24">
             <div class="kpi-label">Solar</div>
             <div class="kpi-value">${((mix.solar||0)/1000).toFixed(2)}<span class="kpi-unit">GW</span></div>
             <div class="kpi-meta">${(((mix.solar||0)/st.total)*100).toFixed(1)}% share</div>
           </div>
-          <div class="kpi-card" style="border-left-color:#ED6965">
+          <div class="kpi-card" data-good="down" style="border-left-color:#ED6965">
             <div class="kpi-label">Fossil</div>
             <div class="kpi-value" style="color:${st.fosPct > 30 ? '#ED6965' : 'var(--tx)'}">${((mix.fossil||0)/1000).toFixed(2)}<span class="kpi-unit">GW</span></div>
             <div class="kpi-meta">${st.fosPct.toFixed(1)}% share</div>
           </div>
-          <div class="kpi-card" style="border-left-color:${co2C}">
+          <div class="kpi-card" data-good="down" style="border-left-color:${co2C}">
             <div class="kpi-label">CO₂ intensity</div>
             <div class="kpi-value" style="color:${co2C}">${Math.round(st.co2)}<span class="kpi-unit">g/kWh</span></div>
             <div class="kpi-meta">proxy from mix</div>

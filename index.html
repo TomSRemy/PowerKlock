@@ -1788,32 +1788,32 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
 
             <!-- KPI strip · 6 cards · FR ↔ EU symmetry on period aggregates -->
             <div class="kpi-strip" id="gmh-main-kpi-strip" style="grid-template-columns:repeat(6,1fr);margin-bottom:12px">
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">FR avg load</div>
                 <div class="kpi-value" id="gmh-kpi-fr-load">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gmh-kpi-fr-load-meta">period average</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">FR % renewable</div>
                 <div class="kpi-value" id="gmh-kpi-fr-ren">--<span class="kpi-unit">%</span></div>
                 <div class="kpi-meta" id="gmh-kpi-fr-ren-meta">period share</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">FR avg CO₂</div>
                 <div class="kpi-value" id="gmh-kpi-fr-co2">--<span class="kpi-unit">g/kWh</span></div>
                 <div class="kpi-meta" id="gmh-kpi-fr-co2-meta">period weighted avg</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">Panel load</div>
                 <div class="kpi-value" id="gmh-kpi-eu-load">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gmh-kpi-eu-load-meta">sum across zones</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Panel %REN</div>
                 <div class="kpi-value" id="gmh-kpi-eu-ren">--<span class="kpi-unit">%</span></div>
                 <div class="kpi-meta" id="gmh-kpi-eu-ren-meta">weighted avg</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="down">
                 <div class="kpi-label">Panel CO₂</div>
                 <div class="kpi-value" id="gmh-kpi-eu-co2">--<span class="kpi-unit">g/kWh</span></div>
                 <div class="kpi-meta" id="gmh-kpi-eu-co2-meta">weighted avg</div>
@@ -2033,27 +2033,27 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
 
             <!-- KPI strip historical -->
             <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:14px">
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Wind avg</div>
                 <div class="kpi-value" id="gm-hist-kpi-wind">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-wind-meta">period mean</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Wind peak</div>
                 <div class="kpi-value" id="gm-hist-kpi-windmax">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-windmax-meta">period max</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Solar avg</div>
                 <div class="kpi-value" id="gm-hist-kpi-solar">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-solar-meta">period mean</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Solar peak</div>
                 <div class="kpi-value" id="gm-hist-kpi-solarmax">--<span class="kpi-unit">GW</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-solarmax-meta">period max</div>
               </div>
-              <div class="kpi-card kpi-flat">
+              <div class="kpi-card kpi-flat" data-good="up">
                 <div class="kpi-label">Wind capacity factor</div>
                 <div class="kpi-value" id="gm-hist-kpi-cf">--<span class="kpi-unit">%</span></div>
                 <div class="kpi-meta" id="gm-hist-kpi-cf-meta">avg / peak</div>
@@ -2231,17 +2231,17 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
         </div>
         <div class="hist-section-body open" id="hs-body-load-0">
 <div class="kpi-strip" style="grid-template-columns:repeat(5,1fr);margin-bottom:16px">
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">Peak Actual</div>
           <div class="kpi-value" id="load-kpi-peak-actual">--<span class="kpi-unit">GW</span></div>
           <div class="kpi-chg" id="load-kpi-peak-actual-sub">--</div>
         </div>
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">Peak Forecast</div>
           <div class="kpi-value" id="load-kpi-peak-fc">--<span class="kpi-unit">GW</span></div>
           <div class="kpi-chg" id="load-kpi-peak-fc-sub">--</div>
         </div>
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">Avg Actual</div>
           <div class="kpi-value" id="load-kpi-avg">--<span class="kpi-unit">GW</span></div>
           <div class="kpi-chg" id="load-kpi-avg-sub">daily avg</div>
@@ -2251,7 +2251,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <div class="kpi-value" id="load-kpi-dev">--<span class="kpi-unit">%</span></div>
           <div class="kpi-chg" id="load-kpi-dev-sub">fc vs actual</div>
         </div>
-        <div class="kpi-card kpi-flat">
+        <div class="kpi-card kpi-flat" data-good="down">
           <div class="kpi-label">YoY Demand Change</div>
           <div class="kpi-value" id="load-kpi-yoy">--<span class="kpi-unit">%</span></div>
           <div class="kpi-chg" id="load-kpi-yoy-sub">vs same day LY</div>

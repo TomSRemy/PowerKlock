@@ -213,11 +213,11 @@
     const vsReg = k => { const v = rows.map(r => +r[k]).filter(x => isFinite(x)); if (!v.length) return ''; const d = Math.max(...v) - v.reduce((a, b) => a + b, 0) / v.length;
       return `<span>${d >= 0 ? '+' : ''}${f1(d)} pts vs regions' average · </span>`; };
     document.getElementById('reg-kpis').innerHTML =
-      _fuelKpi('Consumption', f1(sum('cons') / 1000), 'GW', 'sum of regions, day average') +
-      _fuelKpi('Wind', f1(sum('wind') / 1000), 'GW', (window.PKI18n && PKI18n.lang !== 'en' ? 'région en tête : ' : 'top region ') + (SHORT[rows.slice().sort((a, b) => b.wind - a.wind)[0].libelle_region] || '')) +
-      _fuelKpi('Solar', f1(sum('solar') / 1000), 'GW', (window.PKI18n && PKI18n.lang !== 'en' ? 'région en tête : ' : 'top region ') + (SHORT[rows.slice().sort((a, b) => b.solar - a.solar)[0].libelle_region] || '')) +
-      _fuelKpi('Best wind load factor', f1(Math.max(...rows.map(r => +r.lf_wind || 0))), '%', vsReg('lf_wind') + (SHORT[rows.slice().sort((a, b) => b.lf_wind - a.lf_wind)[0].libelle_region] || '')) +
-      _fuelKpi('Best solar load factor', f1(Math.max(...rows.map(r => +r.lf_solar || 0))), '%', vsReg('lf_solar') + (SHORT[rows.slice().sort((a, b) => b.lf_solar - a.lf_solar)[0].libelle_region] || ''));
+      _fuelKpi('Consumption', f1(sum('cons') / 1000), 'GW', 'sum of regions, day average', null, 'down') +
+      _fuelKpi('Wind', f1(sum('wind') / 1000), 'GW', (window.PKI18n && PKI18n.lang !== 'en' ? 'région en tête : ' : 'top region ') + (SHORT[rows.slice().sort((a, b) => b.wind - a.wind)[0].libelle_region] || ''), null, 'up') +
+      _fuelKpi('Solar', f1(sum('solar') / 1000), 'GW', (window.PKI18n && PKI18n.lang !== 'en' ? 'région en tête : ' : 'top region ') + (SHORT[rows.slice().sort((a, b) => b.solar - a.solar)[0].libelle_region] || ''), null, 'up') +
+      _fuelKpi('Best wind load factor', f1(Math.max(...rows.map(r => +r.lf_wind || 0))), '%', vsReg('lf_wind') + (SHORT[rows.slice().sort((a, b) => b.lf_wind - a.lf_wind)[0].libelle_region] || ''), null, 'up') +
+      _fuelKpi('Best solar load factor', f1(Math.max(...rows.map(r => +r.lf_solar || 0))), '%', vsReg('lf_solar') + (SHORT[rows.slice().sort((a, b) => b.lf_solar - a.lf_solar)[0].libelle_region] || ''), null, 'up');
     const g = v => v == null ? '–' : (v / 1000).toFixed(2);
     document.getElementById('reg-tbody').innerHTML = rows.map(r =>
       `<tr><td class="l">${r.libelle_region}</td><td>${g(r.cons)}</td><td>${g(r.nuc)}</td><td>${g(r.wind)}</td><td>${f1(r.lf_wind)}%</td><td>${g(r.solar)}</td><td>${f1(r.lf_solar)}%</td>` +

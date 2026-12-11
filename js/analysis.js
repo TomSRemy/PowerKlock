@@ -341,13 +341,13 @@ async function loadRenewables() {
   const pub = (st.solar || st.wind).filter(v => v != null).length;
   const partial = pub < n ? ` · partial day ${pub}/${n} slots` : '';
   kpis.innerHTML =
-    _fuelKpi('Wind avg', g(st.windAvg), 'GW', (wfc != null && st.windAvg != null ? `${_fuelSigned((st.windAvg - wfc) / 1000)} GW ${_fr ? 'vs prévision J-1' : 'vs day-ahead forecast'} · ` : '') + (wp >= 0 ? (_fr ? `pointe ${g(st.wind[wp]).replace('.', ',')} GW à ${lbls[wp]}` : `peak ${g(st.wind[wp])} GW at ${lbls[wp]}`) : '')) +
-    _fuelKpi('Solar avg', g(st.solarAvg), 'GW', sp >= 0 ? (_fr ? `pointe ${g(st.solar[sp]).replace('.', ',')} GW à ${lbls[sp]}` : `peak ${g(st.solar[sp])} GW at ${lbls[sp]}`) : '') +
-    _fuelKpi('Wind + solar share', vrePct == null ? '–' : vrePct.toFixed(1), '%', 'of published generation' + partial) +
+    _fuelKpi('Wind avg', g(st.windAvg), 'GW', (wfc != null && st.windAvg != null ? `${_fuelSigned((st.windAvg - wfc) / 1000)} GW ${_fr ? 'vs prévision J-1' : 'vs day-ahead forecast'} · ` : '') + (wp >= 0 ? (_fr ? `pointe ${g(st.wind[wp]).replace('.', ',')} GW à ${lbls[wp]}` : `peak ${g(st.wind[wp])} GW at ${lbls[wp]}`) : ''), null, 'up') +
+    _fuelKpi('Solar avg', g(st.solarAvg), 'GW', sp >= 0 ? (_fr ? `pointe ${g(st.solar[sp]).replace('.', ',')} GW à ${lbls[sp]}` : `peak ${g(st.solar[sp])} GW at ${lbls[sp]}`) : '', null, 'up') +
+    _fuelKpi('Wind + solar share', vrePct == null ? '–' : vrePct.toFixed(1), '%', 'of published generation' + partial, null, 'up') +
     _fuelKpi('Wind capture', st.wCap == null ? '–' : st.wCap.toFixed(2), '€/MWh', vsBase(st.wCap, st.wCR)) +
     _fuelKpi('Solar capture', st.sCap == null ? '–' : st.sCap.toFixed(2), '€/MWh', vsBase(st.sCap, st.sCR)) +
     _fuelKpi('DA forecast error', wErr == null && sErr == null ? '–' : `${wErr == null ? '–' : wErr.toFixed(1)} / ${sErr == null ? '–' : sErr.toFixed(1)}`, '%',
-      fc ? 'wind / solar · WAPE on published slots' : 'forecast kept for the latest day only');
+      fc ? 'wind / solar · WAPE on published slots' : 'forecast kept for the latest day only', null, 'down');
 }
 
 async function _renHistory() {

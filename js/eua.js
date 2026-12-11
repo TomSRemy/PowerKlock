@@ -138,7 +138,7 @@ async function drawEUA() {
     _fuelKpi('Brent M+1', _fuelFmt(brent && brent.v), '$/bbl', _fuelChg(brent)) +
     _fuelKpi('EU gas storage', _fuelFmt(agsi && agsi.v, 1), '%',
       stoAvg != null ? `${_fuelSigned(agsi.v - stoAvg, 1)} pts vs 5y avg` : _fuelDate(agsi && agsi.d),
-      stoAvg != null ? (agsi.v >= stoAvg ? 'up' : 'down') : null) +
+      stoAvg != null ? (agsi.v >= stoAvg ? 'up' : 'down') : null, 'up') +
     _fuelKpi('Coal→gas switch', _fuelFmt(sw, 1), '€/t',
       sw != null && eua ? (eua.v > sw ? 'EUA above → gas in merit' : 'EUA below → coal in merit') : '',
       sw != null && eua ? (eua.v > sw ? 'up' : 'down') : null);

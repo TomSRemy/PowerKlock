@@ -373,7 +373,7 @@
     const eu = totG ? withCo2.reduce((a, s) => a + s.co2 * s.total, 0) / totG : null;
     const best = withCo2.slice().sort((a, b) => a.co2 - b.co2)[0], worst = withCo2.slice().sort((a, b) => b.co2 - a.co2)[0];
     const pr = list.filter(s => s.price != null).sort((a, b) => b.price - a.price);
-    const k = (lbl, val, sub) => `<div class="kpi-card pm-kpi"><div class="kpi-label">${lbl}</div><div class="kpi-value">${val}</div><div class="kpi-meta">${sub}</div></div>`;
+    const k = (lbl, val, sub, good) => `<div class="kpi-card pm-kpi"${good ? ` data-good="${good}"` : ''}><div class="kpi-label">${lbl}</div><div class="kpi-value">${val}</div><div class="kpi-meta">${sub}</div></div>`;
     const T = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en, nC = n => n + (n === 1 ? T(' pays', ' country') : T(' pays', ' countries'));
     // comparisons from the files already loaded (the day before's prices, the day's own average): the change first in
     // the line, js/kpi-tone.js colours it (rise red, fall green)
@@ -406,10 +406,10 @@
     const vsEu = x => eu != null && x ? sgn(x.co2 - eu, 0) + T(' g vs moyenne Europe · ', ' g vs Europe average · ') : '';
     const prs = pr.map(x => prevP(x)).filter(v => v != null);
     host.innerHTML =
-      (withCo2.length > 1 ? k(T('Moyenne Europe', 'Europe average'), eu == null ? '–' : Math.round(eu) + '<small> g/kWh</small>', vsDay(withCo2) + nC(withCo2.length) + T(', pondéré par la production', ', weighted by generation')) +
-      k(T('Le plus bas carbone', 'Cleanest'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', vsEu(best) + (best ? NAMES[best.c] : '')) +
-      k(T('Le plus carboné', 'Most carbon-intensive'), worst ? flag(worst.c) + ' ' + Math.round(worst.co2) + '<small> g/kWh</small>' : '–', vsEu(worst) + (worst ? NAMES[worst.c] : ''))
-      : k(T('Intensité carbone', 'Carbon intensity'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', (best ? vsDay([best]) : '') + (best ? NAMES[best.c] : ''))) +   // one country in view: one card, not cleanest and dirtiest at once
+      (withCo2.length > 1 ? k(T('Moyenne Europe', 'Europe average'), eu == null ? '–' : Math.round(eu) + '<small> g/kWh</small>', vsDay(withCo2) + nC(withCo2.length) + T(', pondéré par la production', ', weighted by generation'), 'down') +
+      k(T('Le plus bas carbone', 'Cleanest'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', vsEu(best) + (best ? NAMES[best.c] : ''), 'down') +
+      k(T('Le plus carboné', 'Most carbon-intensive'), worst ? flag(worst.c) + ' ' + Math.round(worst.co2) + '<small> g/kWh</small>' : '–', vsEu(worst) + (worst ? NAMES[worst.c] : ''), 'down')
+      : k(T('Intensité carbone', 'Carbon intensity'), best ? flag(best.c) + ' ' + Math.round(best.co2) + '<small> g/kWh</small>' : '–', (best ? vsDay([best]) : '') + (best ? NAMES[best.c] : ''), 'down')) +   // one country in view: one card, not cleanest and dirtiest at once
       k(T('Écart de prix', 'Price range'), pr.length ? Math.round(pr[pr.length - 1].price) + ' → ' + Math.round(pr[0].price) + '<small> €/MWh</small>' : '–',
         (pr.length > 1 && prs.length === pr.length ? vsPrev(rangeOf(pr.map(x => x.price)), rangeOf(prs), T(' € d’écart', ' € range'), 0) : pr.length === 1 ? vsPrev(pr[0].price, prevP(pr[0]), ' €', 0) : '') +
         (pr.length ? flag(pr[pr.length - 1].c) + ' ' + pr[pr.length - 1].c + ' · ' + flag(pr[0].c) + ' ' + pr[0].c : ''));

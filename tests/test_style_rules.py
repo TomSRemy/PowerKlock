@@ -163,6 +163,76 @@ if "id: 'pkFresh'" not in _cs or 'afterUpdate: function (chart, args, opts) { tr
 if '.pk-fresh.pk-fresh-late' not in read('css/site.css'):
     errors.append('css/site.css: a late chart (.pk-fresh-late) has no warning tone')
 
+# 8. Good / bad tone of a physical quantity (owner, D2, 10 Dec. 2026): a key-figure card in GW, MW, %, g/kWh… whose
+# label names a quantity with a known good direction (renewables, wind, solar, nuclear availability, gas in store: up;
+# CO₂, fossil, load, consumption, outages: down) says it with data-good. Read without a browser: the cards written
+# in index.html, the _fuelKpi(…) calls and the literal kpi-card templates of js/ (beta pages excluded). A card whose
+# label matches but has no direction to take (a capacity, an input) goes in D2_NEUTRAL with its reason.
+D2_UNIT = re.compile(r'^\s*(GW|MW|GWh|TWh|%|g/kWh|pts REN)\s*$')
+D2_LABEL = re.compile(r'renewable|\bREN\b|wind|solar|CO₂|CO2|carbon|\bload\b|consumption|demand|nuclear|availab|fossil'
+                      r'|gas storage|filling|outage|forced|fortuit|indisponib|éolien|solaire|renouvelable|consommation', re.I)
+D2_NEUTRAL = {}   # label → why it has no good direction
+
+
+def _d2(where, label, unit, good):
+    if D2_UNIT.match(unit or '') and D2_LABEL.search(label) and label not in D2_NEUTRAL and good not in ('up', 'down'):
+        errors.append(f'{where}: the card « {label} » ({unit}) has no data-good="up|down" (decision D2)')
+
+
+def _call_args(s, i):
+    """The top-level arguments of the call whose '(' is at s[i] (strings and template literals skipped)."""
+    depth, q, args, start, k, stack = 0, None, [], i + 1, i, []
+    while k < len(s):
+        c = s[k]
+        if q:
+            if c == '\\':
+                k += 2
+                continue
+            if q == '`' and s.startswith('${', k):
+                stack.append('`')
+                q, depth, k = None, depth + 1, k + 2
+                continue
+            if c == q:
+                q = None
+        elif c in '\'"`':
+            q = c
+        elif c in '([{':
+            depth += 1
+            stack.append(c)
+        elif c in ')]}':
+            depth -= 1
+            if stack.pop() == '`':
+                q = '`'
+            if depth == 0:
+                args.append(s[start:k])
+                return args
+        elif c == ',' and depth == 1:
+            args.append(s[start:k])
+            start = k + 1
+        k += 1
+    return args
+
+
+_lit = lambda a: ' '.join(re.findall(r"'([^']*)'", a or ''))
+_card_re = re.compile(r'<div class="kpi-card[^"]*"([^>]*)>\s*<div class="kpi-label">([^<$]*)</div>\s*'
+                      r'<div class="kpi-value"[^>]*>[^<]*<span class="kpi-unit">([^<]*)</span>')
+_good = lambda attrs: (re.search(r'data-good="(up|down)"', attrs) or [None, None])[1]
+for _m in _card_re.finditer(_ix):
+    _d2('index.html', _m.group(2).strip(), _m.group(3), _good(_m.group(1)))
+for _f in sorted(_glob.glob('js/*.js') + _glob.glob('js/*/*.js')):
+    if '/beta' in _f or '/vendor/' in _f:
+        continue
+    _s = read(_f)
+    for _m in _card_re.finditer(_s):
+        _d2(_f, _m.group(2).strip(), _m.group(3), _good(_m.group(1)))
+    for _m in re.finditer(r'(?<![\w.])_fuelKpi\(', _s):
+        if _s[max(0, _m.start() - 9):_m.start()] == 'function ':
+            continue
+        _a = [x.strip() for x in _call_args(_s, _m.end() - 1)]
+        if len(_a) < 3:
+            continue
+        _d2(_f, _lit(_a[0]), _lit(_a[2]), _lit(_a[5]) if len(_a) > 5 else None)
+
 if errors:
     print('\n'.join('✗ ' + e for e in errors))
     sys.exit(1)
