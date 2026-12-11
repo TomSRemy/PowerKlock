@@ -120,3 +120,23 @@ jobs:
           git add data/newsletter_sent.json; git commit -q -m "data: newsletter sent $(TZ=Europe/Paris date +%F) ($K)" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done
           echo "::warning::sent marker not pushed: a later try may send again"
+      - name: Alert the owner when 7 O'Klock went out without the morning task's brief
+        # the owner, 11 Dec. 2026: the morning task ran out of quota and the letter left with the fallback text; an e-mail
+        # to the owner only (scripts/notify_failure.py, the Gmail account already used for failure mails)
+        if: steps.ed.outputs.mode == 'daily' && steps.ed.outputs.mail == 'yes' && inputs.preview != true
+        env:
+          GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
+          GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          A=$(python3 -c "import json;print(json.load(open('data/newsletter.json')).get('brief_auto') or '')" 2>/dev/null || echo "")
+          if [ "$A" = "claude" ]; then echo "Brief written by the morning task."; exit 0; fi
+          export SUBJECT="PowerKlock · 7 O'Klock parti sans le point du matin"
+          export BODY="Le point du matin n'a pas été écrit avant l'envoi de 7 h (data/newsletter_brief.json n'était pas daté du jour). Le mail est parti avec le texte de secours ($A).
+
+          Détail du passage : $RUN_URL
+
+          Le texte peut encore être écrit pour le site : la copie de Veille › À la une se reconstruit ensuite sans nouvel envoi.
+
+          — PowerKlock"
+          python scripts/notify_failure.py || true
