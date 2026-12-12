@@ -73,10 +73,14 @@ class Index:
     """articles by distinctive word, to compare a title only with the titles that share one of its words"""
 
     def __init__(self, recs):
-        self.recs, self.by = recs, {}
+        self.recs, self.by = {}, {}
         for k, r in enumerate(recs):
-            for w in r["_tok"]:
-                self.by.setdefault(w, []).append(k)
+            self.add(r, k)
+
+    def add(self, r, k):
+        self.recs[k] = r
+        for w in r["_tok"]:
+            self.by.setdefault(w, []).append(k)
 
     def matches(self, r, hours=STORY_HOURS):
         seen = set()
@@ -108,22 +112,18 @@ def prepare(items, since, until):
 
 
 def stories(recs):
-    """articles → stories (union of same_story pairs within 72 h): a list of lists of indexes"""
-    parent = list(range(len(recs)))
-
-    def root(k):
-        while parent[k] != k:
-            parent[k] = parent[parent[k]]
-            k = parent[k]
-        return k
-    ix = Index(recs)
-    for k, r in enumerate(recs):
-        for j in ix.matches(r):
-            if j != k:
-                parent[root(j)] = root(k)
+    """articles → stories: in publication order, an article joins the first story whose first article tells the same
+    fact (same_story, 72 h), else starts one. No chaining: A~B and B~C do not put C with A (a long chain of loosely
+    related titles made one « story » of 45 articles on 12 Dec. 2026)"""
+    ix = Index([])
     groups = {}
-    for k in range(len(recs)):
-        groups.setdefault(root(k), []).append(k)
+    for k in sorted(range(len(recs)), key=lambda k: recs[k]["_d"]):
+        j = next(ix.matches(recs[k]), None)
+        if j is None:
+            groups[k] = [k]
+            ix.add(recs[k], k)
+        else:
+            groups[j].append(k)
     return list(groups.values())
 
 
