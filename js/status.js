@@ -229,3 +229,77 @@
   const go = () => { const h = document.getElementById('status-gaps'); if (!h) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); render(); } }); io.observe(h); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+// ── Press search: Google News and the alternative (scripts/news_compare.py → data/news_compare.json, every news run) ──
+//    private (the site's admin, public.news_admin): how much of what Google News finds the alternative press search
+//    (GDELT and outlets' feeds) finds too, so the owner can choose config/news_sources.json › press_search. The Veille
+//    pages do not change.
+(function () {
+  const esc = s => String(s == null ? '' : s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+  const fr = () => !window.PKI18n || PKI18n.lang !== 'en';
+  const T = (f, e) => fr() ? f : e;
+  const num = (v, d) => v == null ? '–' : Number(v).toLocaleString(fr() ? 'fr-FR' : 'en-GB', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const signed = (v, d, u) => v == null ? '' : (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), d) + (u || '');
+  const day = s => s ? new Date(s).toLocaleString(fr() ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '–';
+  const TOPIC = { regulation: ['Régulation', 'Regulation'], support: ['Soutien', 'Support'], renewables: ['Renouvelables', 'Renewables'], markets: ['Marchés', 'Markets'],
+    gas: ['Gaz', 'Gas'], deal: ['Transactions', 'Deals'], build: ['Projets', 'Projects'], geopolitics: ['Géopolitique', 'Geopolitics'], carbon: ['Carbone', 'Carbon'],
+    power: ['Électricité', 'Power'], other: ['Autres', 'Other'] };
+  const TRUST = { official: ['officiel', 'official'], press: ['presse', 'press'], state: ['média d’État', 'state media'], activist: ['média engagé', 'activist'],
+    commercial: ['commercial', 'commercial'], association: ['association', 'association'], unverified: ['non vérifiée', 'unverified'] };
+  const L = (m, k) => (m[k] || [k, k])[fr() ? 0 : 1];
+  let admin = null;
+  async function isAdmin() {
+    if (admin != null) return admin;
+    try { const A = window.PKAccount, cl = A && A.user && A.client && A.client(); if (!cl) return false; const { data } = await cl.rpc('is_news_admin'); admin = !!data; } catch (_) { return false; }
+    return admin;
+  }
+  // a KPI with its change since the previous day of the history (pts) and which way is good
+  const kpi = (label, v, prev, good, unit, note) => _fuelKpi(label, num(v, 1), unit || ' %', (v != null && prev != null ? signed(v - prev, 1, ' pts') + T(' vs veille', ' vs previous day') : T('pas encore de veille', 'no previous day yet')) + (note ? ' · ' + note : ''), null, good);
+  const row = (name, x, k1, k2, k3, k4) => `<tr><td class="l">${esc(name)}</td><td>${num(x[k1])}</td><td>${num(x[k2], 1)} %</td><td>${num(x[k3])}</td><td>${num(x[k4], 1)} %</td></tr>`;
+  const misses = (list, gn) => `<table class="status-table"><thead><tr><th>${T('Publié', 'Published')}</th><th class="l">${T('Média', 'Outlet')}</th><th class="l">${T('Titre', 'Title')}</th><th>${T('Articles', 'Articles')}</th></tr></thead><tbody>${(list || []).map(m =>
+    `<tr><td>${day(m.date)}</td><td class="l">${esc(m.source)}<br><span style="color:var(--text3)">${esc(L(TRUST, m.trust))}${m.lang ? ' · ' + esc(m.lang.toUpperCase()) : ''}</span></td>` +
+    `<td class="l" style="white-space:normal">${m.link ? `<a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.title)}</a>` : esc(m.title)}` +
+    `<br><span style="color:var(--text3)">${esc((m.topics || []).map(t => L(TOPIC, t)).join(', '))}${m.query ? ' · « ' + esc(m.query) + ' »' : ''}${gn && m.site_feeds ? ' · ' + T('dans les flux du site', 'in the site’s feeds') : ''}${m.via ? ' · ' + esc(m.via) : ''}</span></td><td>${m.n}</td></tr>`).join('') ||
+    `<tr><td colspan="4" style="color:var(--text3)">${T('Aucun', 'None')}</td></tr>`}</tbody></table>`;
+  async function render() {
+    const sec = document.getElementById('hs-status-press'), host = document.getElementById('status-press');
+    if (!sec || !host) return;
+    if (!(await isAdmin())) { sec.style.display = 'none'; return; }
+    sec.style.display = '';
+    const j = await fetch(DATA_BASE + 'news_compare.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!j || !j.coverage) { host.innerHTML = `<div class="fuel-note">${T('La comparaison n’a pas encore tourné (data/news_compare.json).', 'The comparison has not run yet (data/news_compare.json).')}</div>`; return; }
+    const c = j.coverage, d = j.delay || {}, h = j.history || [];
+    const prev = h.length > 1 ? h[h.length - 2] : null, P = k => prev ? prev[k] : null;
+    const mode = { google: 'Google News', alt: T('l’alternative', 'the alternative'), both: T('les deux', 'both') }[j.press_search] || j.press_search;
+    const gap = d.gdelt_hours != null && d.gn_hours != null ? d.gdelt_hours - d.gn_hours : null;
+    host.innerHTML = `<div class="fuel-note" style="margin-bottom:8px">${T('Le site montre aujourd’hui', 'The site shows')} <b>${esc(mode)}</b> (config/news_sources.json › press_search). ` +
+      T(`Mêmes recherches, 7 derniers jours : ${num(c.gn_stories)} sujets Google News, ${num(c.alt_stories)} sujets de l’alternative (${num(c.alt_gdelt_articles)} articles GDELT, ${num(c.alt_feed_articles)} des flux). Mis à jour ${day(j.updated)}.`,
+        `Same searches, last 7 days: ${num(c.gn_stories)} Google News stories, ${num(c.alt_stories)} stories from the alternative (${num(c.alt_gdelt_articles)} GDELT articles, ${num(c.alt_feed_articles)} from feeds). Updated ${day(j.updated)}.`) + '</div>' +
+      `<div class="kpi-strip fuel-kpis" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:10px">${[
+        kpi(T('Sujets Google News trouvés par l’alternative', 'Google News stories the alternative finds'), c.gn_found_pct, P('gn_found_pct'), 'up'),
+        kpi(T('… ou par les flux du site', '… or the site’s own feeds'), c.gn_found_with_site_pct, P('gn_found_with_site_pct'), 'up'),
+        kpi(T('Sujets de l’alternative absents de Google News', 'Alternative stories not in Google News'), c.alt_only_pct, P('alt_only_pct'), 'up'),
+        _fuelKpi(T('Délai médian de capture, GDELT', 'Median capture delay, GDELT'), num(d.gdelt_hours, 1), ' h', gap != null ? signed(gap, 1, ' h') + T(' vs Google News', ' vs Google News') + ' (' + num(d.gn_hours, 1) + ' h)' : T('pas encore de mesure', 'not measured yet'), null, 'down')].join('')}</div>` +
+      `<div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">${T('Couverture jour après jour', 'Coverage day by day')}</div><div class="fuel-card-sub">%</div></div></div><div style="position:relative;height:240px"><canvas id="status-press-chart" style="width:100%;height:240px"></canvas></div></div>` +
+      `<div class="fuel-grid-2" style="margin-top:12px"><div style="overflow-x:auto"><table class="status-table"><thead><tr><th class="l">${T('Sujet', 'Topic')}</th><th>${T('Sujets GN', 'GN stories')}</th><th>${T('trouvés', 'found')}</th><th>${T('Sujets alt.', 'Alt. stories')}</th><th>${T('alt. seule', 'alt. only')}</th></tr></thead><tbody>` +
+      Object.entries(j.by_topic || {}).map(([k, x]) => row(L(TOPIC, k), x, 'gn_stories', 'gn_found_pct', 'alt_stories', 'alt_only_pct')).join('') +
+      Object.entries(j.by_lang || {}).map(([k, x]) => row(T('Langue ', 'Language ') + k.toUpperCase(), x, 'gn_stories', 'gn_found_pct', 'alt_stories', 'alt_only_pct')).join('') + '</tbody></table></div>' +
+      `<div style="overflow-x:auto"><table class="status-table"><thead><tr><th class="l">${T('Fiabilité du média', 'Outlet trust')}</th><th>${T('Articles GN', 'GN articles')}</th><th>${T('trouvés', 'found')}</th><th>${T('Articles alt.', 'Alt. articles')}</th><th>${T('alt. seule', 'alt. only')}</th></tr></thead><tbody>` +
+      Object.entries(j.by_trust || {}).map(([k, x]) => row(L(TRUST, k), x, 'gn_articles', 'gn_found_pct', 'alt_articles', 'alt_only_pct')).join('') + '</tbody></table>' +
+      `<div class="fuel-note" style="margin-top:6px">${T('Même article (même média, même titre)', 'Same article (same outlet, same title)')} : ${num(c.gn_articles_same_pct, 1)} %${d.alt_minus_gn_hours != null ? T(` · capturé ${signed(d.alt_minus_gn_hours, 1, ' h')} par rapport à Google News (médiane de ${d.pairs})`, ` · captured ${signed(d.alt_minus_gn_hours, 1, ' h')} against Google News (median of ${d.pairs})`) : ''}</div></div></div>` +
+      `<div class="table-header" style="margin-top:12px"><span class="table-title">${T('Les 20 plus gros manques de l’alternative (dans Google News)', 'The alternative’s 20 biggest misses (in Google News)')}</span></div><div style="overflow-x:auto">${misses(j.misses_gn, true)}</div>` +
+      `<div class="table-header" style="margin-top:12px"><span class="table-title">${T('Les 20 sujets que seule l’alternative trouve', 'The 20 stories only the alternative finds')}</span></div><div style="overflow-x:auto">${misses(j.misses_alt, false)}</div>` +
+      `<div class="fuel-note">${T('Sources : Google News (RSS), The GDELT Project (API DOC 2.0, gdeltproject.org), flux RSS des médias · comparaison PowerKlock, mêmes recherches, 7 derniers jours.', 'Sources: Google News (RSS), The GDELT Project (DOC 2.0 API, gdeltproject.org), outlets’ RSS feeds · PowerKlock comparison, same searches, last 7 days.')}</div>` +
+      `<details class="pk-meth"><summary>${T('Méthode et sources', 'Method and sources')}</summary><div class="pk-meth-b"><p>${T(
+        'Chaque heure, les mêmes recherches presse (config/news_sources.json) passent par Google News et par l’alternative : l’API DOC 2.0 de GDELT (mêmes mots, même langue, 7 jours ; titres, liens, média et heure où GDELT a vu l’article ; une requête toutes les 6 secondes au plus, comme GDELT le demande) et les flux RSS des médias que Google News apportait le plus souvent (config/news_alt.json ; titres, liens et description, robots.txt respecté ; un site qui refuse les robots d’IA donne titres et liens seulement, noai). Un sujet = les articles qui disent le même fait (règle news_digest.same_story, 72 h). Un sujet Google News est « trouvé » quand l’alternative a un article du même sujet ; « ou par les flux du site » : ou un des flux que le site lit déjà. Délai : de la publication (GDELT : l’heure où il a vu l’article) à la première capture ici. Les niveaux de fiabilité sont ceux du site ; les titres des médias noai ne vont à aucune étape d’IA. GDELT : usage libre, avec citation de The GDELT Project et un lien vers gdeltproject.org.',
+        'Every hour the same press searches (config/news_sources.json) go through Google News and through the alternative: GDELT’s DOC 2.0 API (same words, same language, 7 days; titles, links, outlet and the time GDELT saw the article; one request every 6 seconds at most, as GDELT asks) and the RSS feeds of the outlets Google News brought most often (config/news_alt.json; titles, links and description, robots.txt respected; a site that refuses AI crawlers gives titles and links only, noai). A story = the articles that report the same fact (rule news_digest.same_story, 72 h). A Google News story is “found” when the alternative has an article of the same story; “or the site’s own feeds”: or one of the feeds the site already reads. Delay: from publication (GDELT: the time it saw the article) to the first capture here. Trust levels are the site’s; noai outlets’ titles go to no AI step. GDELT: free use, citing The GDELT Project with a link to gdeltproject.org.')}</p></div></details>`;
+    if (window._fuelChart && h.length) _fuelChart('status-press-chart', { type: 'line', data: { labels: h.map(x => x.date), datasets: [
+      { label: T('Sujets GN trouvés par l’alternative', 'GN stories found by the alternative'), data: h.map(x => x.gn_found_pct), borderColor: '#7FC8F8', borderWidth: 2, pointRadius: 2, tension: 0 },
+      { label: T('… ou par les flux du site', '… or the site’s feeds'), data: h.map(x => x.gn_found_with_site_pct), borderColor: '#14D3A9', borderWidth: 1.6, pointRadius: 2, tension: 0 },
+      { label: T('Sujets de l’alternative absents de GN', 'Alternative stories not in GN'), data: h.map(x => x.alt_only_pct), borderColor: '#F5C542', borderWidth: 1.6, borderDash: [4, 3], pointRadius: 2, tension: 0 }] },
+      options: _fuelOpts({ scales: { x: _fuelXAxis(), y: _fuelAxis('%', { min: 0, max: 100 }) } }) }, 'press-search-coverage');
+  }
+  window.PKPressCompare = { render };
+  const go = () => { if (window.PK && PK.onPage) PK.onPage('status', () => setTimeout(render, 400)); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
