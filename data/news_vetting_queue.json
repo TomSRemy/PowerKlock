@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T13:59:03+00:00",
+ "updated": "2026-12-12T14:41:08+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -14,8 +14,8 @@
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "Al Arabiya English",
-   "site": "english.alarabiya.net",
+   "outlet": "Buttondown",
+   "site": "buttondown.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -50,8 +50,8 @@
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "La Montagne",
-   "site": "lamontagne.fr",
+   "outlet": "leconseilpatrimoine.fr",
+   "site": "leconseilpatrimoine.fr",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -70,6 +70,12 @@
   {
    "outlet": "remio",
    "site": "remio.ai",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Roya News",
+   "site": "en.royanews.tv",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -100,12 +106,6 @@
   {
    "outlet": "www.lavoixdefrance.fr",
    "site": "lavoixdefrance.fr",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
-  {
-   "outlet": "www.leconseilpatrimoine.fr",
-   "site": "leconseilpatrimoine.fr",
    "n": 1,
    "first_seen": "2026-12-12"
   }
