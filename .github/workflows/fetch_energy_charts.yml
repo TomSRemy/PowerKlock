@@ -48,11 +48,23 @@ jobs:
             # hour-by-hour cannibalisation, last three complete years: once a week (Monday)
             if [ "$(date -u +%u)" = "1" ]; then Y=$(date -u +%Y); python scripts/hourly_cannib.py --years $((Y-3)),$((Y-2)),$((Y-1)) || echo "::warning::hourly cannibalisation not updated"; fi
           fi
+      - name: Grid batteries, injection and charge as published (morning run only)
+        # data/history/bess_fleet/<ZONE>/YYYY-MM.json and data/history/bess_fleet.json (page Flexibilité › Les batteries réelles):
+        # Energy-Charts, RTE éCO2mix (files of fetch_rte.yml) and ENTSO-E B25 where Energy-Charts has nothing
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: |
+          if [ "$(date -u +%H)" -lt 12 ]; then
+            pip install -q requests==2.33.1
+            # once a week (Sunday) the whole history again: a zone that starts publishing is found, late corrections kept
+            if [ "$(date -u +%u)" = "7" ]; then python scripts/fetch_bess_fleet.py --backfill || echo "::warning::battery fleet not updated"
+            else python scripts/fetch_bess_fleet.py || echo "::warning::battery fleet not updated"; fi
+          fi
       - name: Commit and push
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/history/capacity.json data/history/flows data/history/country_capture.json data/history/hourly_cannib.json data/history/genmix_daily data/history/daily data/history/summary.json data/history/monthly
+          git add data/history/capacity.json data/history/flows data/history/country_capture.json data/history/hourly_cannib.json data/history/genmix_daily data/history/daily data/history/summary.json data/history/monthly data/history/bess_fleet data/history/bess_fleet.json
           if git diff --staged --quiet; then echo "No change"; exit 0; fi
           git commit -q -m "data: Energy-Charts capacity and flows $(date -u '+%Y-%m-%d %H:%M UTC')"
           # other bots push to main at the same time (late morning runs pile up): stash anything the scripts left

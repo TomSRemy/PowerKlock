@@ -399,6 +399,35 @@ def main():
                 (warnings if r['wid'] in LIVE_WIDGETS else errors).append(line)
             check_gaps(p, 'catalogue')
 
+        # the mockup « Les batteries réelles » (#markets/bess-fleet, js/beta-bess-fleet.js): outside the menu, so opened by its
+        # address; both charts and the key figures draw, every zone of the selector too, nothing wider than the screen
+        for lang in ('fr', 'en') if part(0) else ():
+            for wd in (1280, 390):
+                mp = b.new_page(viewport={'width': wd, 'height': 900})
+                mp.add_init_script(f"try {{ localStorage.setItem('pk-lang', '{lang}') }} catch (e) {{}}")
+                tag = f'bess-fleet/{lang}/{wd}'
+                mp.on('pageerror', lambda e, t=tag: errors.append(f"[{t}] JS error: {str(e)[:300]}"))
+                mp.goto(f'http://127.0.0.1:{PORT}/index.html#markets/bess-fleet')
+                mp.wait_for_timeout(6000)
+                st = mp.evaluate("""() => { const c = id => !!(window.Chart && Chart.getChart(document.getElementById(id)));
+                    const z = document.getElementById('pkmk-bf-zone');
+                    return { sem: c('pkmk-bf-sem'), fan: c('pkmk-bf-fan'), kpis: document.querySelectorAll('#pkmk-bf-kpis .kpi-card').length,
+                             zones: z ? [...z.options].map(o => o.value) : [], badge: !!document.querySelector('#page-pkmk-fleet .pkmk-badge'),
+                             sw: document.documentElement.scrollWidth }; }""")
+                if not (st['sem'] and st['fan'] and st['kpis'] >= 3):
+                    errors.append(f"[{tag}] charts or key figures not drawn: {st}")
+                if not st['zones'] or st['zones'][0] != 'FR' or not st['badge']:
+                    errors.append(f"[{tag}] France is not the first zone, or no « Maquette » badge: {st['zones'][:3]}")
+                if st['sw'] > wd:
+                    errors.append(f"[{tag}] wider than the screen ({st['sw']}px)")
+                if wd == 1280:
+                    for z in st['zones'][1:]:
+                        mp.select_option('#pkmk-bf-zone', z)
+                        mp.wait_for_timeout(400)
+                        if not mp.evaluate("!!(window.Chart && Chart.getChart(document.getElementById('pkmk-bf-fan')))"):
+                            errors.append(f"[{tag}/{z}] fan chart not drawn")
+                mp.close()
+
         # the public landing page (landing.html, js/landing.js): every figure loads from data/landing.json, no JS
         # error, nothing wider than the screen, in French and in English, on a phone and on a computer
         for lang in ('fr', 'en') if part(1) else ():

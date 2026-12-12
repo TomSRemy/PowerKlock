@@ -1047,6 +1047,7 @@ html.pk-beta body:has(.sidebar.collapsed.pkb-fly) .sidebar-collapse-btn { left: 
 .pkmk-page .data-table :is(td, th).pkmk-txt { text-align: left; white-space: normal; min-width: min(220px, 42vw); font-family: 'Inter', sans-serif; }
 .pkmk-page .data-table td a { color: var(--accent); text-decoration: none; }
 .pkmk-page .data-table td:first-child { text-align: left; }
+.pkmk-page .data-table td.pkbf-t { text-align: left; white-space: normal; font-family: 'Inter', sans-serif; font-size: 12px; }   /* #markets/bess-fleet: the zones covered */
 .pkmk-page .pkmk-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
 .pkmk-page .pkmk-in .cf-drop { min-height: 132px; }
 .pkmk-page .pkmk-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; align-content: start; }
