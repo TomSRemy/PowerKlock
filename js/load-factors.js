@@ -5,7 +5,7 @@
 //     capacity data/history/capacity.json (Energy-Charts installed power, GW at year end):
 //              the year's capacity = mean of the year-end before and the year-end of the year,
 //              so a fleet that grows fast (solar) is not divided by capacity built in December.
-//   French regions: RTE éCO2mix regional consolidated data (ODRÉ), the published load factor
+//   French regions: RTE éCO2mix regional consolidated data (RTE's files, data/history/regions/live.json), the published load factor
 //     (TCH, % of the installed capacity) averaged over each year.
 //   A click on a figure puts it in the converter's "Load factor" box.
 // ════════════════════════════════════════════════════════════════════
@@ -62,16 +62,19 @@
   function regions() {
     if (RP) return RP;
     const last = new Date().getFullYear() - 1, ys = [last - 2, last - 1, last];
-    const url = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-cons-def/records?' + [
-      ['select', 'libelle_region, year(date_heure) as y, avg(tch_eolien) as w, avg(tch_solaire) as s, count(tch_solaire) as n'],
-      ['group_by', 'libelle_region, year(date_heure)'], ['where', `date_heure >= "${ys[0]}-01-01" and date_heure < "${last + 1}-01-01"`], ['limit', '100']]
-      .map(([k, x]) => k + '=' + encodeURIComponent(x)).join('&');
-    return (RP = fetch(url).then(r => r.ok ? r.json() : null).then(j => {
-      if (!j || !j.results) return null;
+    // data/history/regions/live.json (scripts/fetch_fr_regions_monthly.py, RTE's éCO2mix files): monthly means of
+    // RTE's TCH with the number of half-hours behind each; ODRÉ was read here until 12 Dec. 2026 (its robots.txt
+    // forbids scripts on its API). A year counts when nearly complete (16,000 half-hours of 17,520).
+    return (RP = getJSON('history/regions/live.json').then(j => {
+      if (!j || !j.lf) return null;
       const v = {};
-      j.results.forEach(r => { const y = r.y != null ? r.y : r['year(date_heure)']; if (!ys.includes(y) || r.n < 16000) return;
-        const o = v[r.libelle_region] = v[r.libelle_region] || { wind: {}, solar: {} };
-        if (r.w != null) o.wind[y] = r.w; if (r.s != null) o.solar[y] = r.s; });
+      Object.entries(j.lf).forEach(([reg, ms]) => ys.forEach(y => {
+        let w = 0, nw = 0, s = 0, ns = 0;
+        Object.entries(ms).forEach(([ym, x]) => { if (+ym.slice(0, 4) !== y) return; if (x[0] != null) { w += x[0] * x[2]; nw += x[2]; } if (x[1] != null) { s += x[1] * x[3]; ns += x[3]; } });
+        if (ns < 16000) return;
+        const o = v[reg] = v[reg] || { wind: {}, solar: {} };
+        if (nw) o.wind[y] = w / nw; o.solar[y] = s / ns;
+      }));
       return Object.keys(v).length ? { years: ys, v } : null;
     }).catch(() => null));
   }
@@ -82,7 +85,7 @@
   async function table(host, scope, per, use) {
     host.innerHTML = '<div class="fuel-note">' + T('Calcul…', 'Computing…') + '</div>';
     const D = scope === 'region' ? await regions() : await countries();
-    if (!D) { host.innerHTML = '<div class="fuel-note">' + (scope === 'region' ? T('Données régionales RTE (ODRÉ) injoignables.', 'RTE regional data (ODRÉ) not reachable.') : T('Pas de données.', 'No data.')) + '</div>'; return null; }
+    if (!D) { host.innerHTML = '<div class="fuel-note">' + (scope === 'region' ? T('Données régionales RTE indisponibles.', 'RTE regional data not available.') : T('Pas de données.', 'No data.')) + '</div>'; return null; }
     const ys = D.years, perTxt = per === 'last' ? String(ys[ys.length - 1]) : ys[0] + '–' + ys[ys.length - 1];
     const techs = scope === 'region' ? TECH.filter(t => t[0] === 'solar' || t[0] === 'wind') : TECH;
     const rows = scope === 'region' ? Object.keys(D.v).sort((a, b) => a.localeCompare(b, 'fr')).map(r => [r, r]) : ZONES.filter(z => D.v[z[0]]).map(z => [z[0], fr() ? z[2] : z[3]]);
@@ -95,8 +98,8 @@
     return perTxt;
   }
   const NOTE = scope => scope === 'region'
-    ? T('Facteur de charge publié par RTE pour chaque région (production ÷ puissance installée), moyenne des quarts d’heure de l’année, données consolidées (ODRÉ).',
-        'Load factor published by RTE for each region (output ÷ installed capacity), mean of the year’s quarter-hours, consolidated data (ODRÉ).')
+    ? T('Facteur de charge publié par RTE pour chaque région (production ÷ puissance installée), moyenne des quarts d’heure de l’année, données consolidées (fichiers éCO2mix de RTE).',
+        'Load factor published by RTE for each region (output ÷ installed capacity), mean of the year’s quarter-hours, consolidated data (RTE’s éCO2mix files).')
     : T('Production de l’année ÷ puissance installée (moyenne des fins d’année avant et après), Energy-Charts (France, solaire et éolien : RTE). Années complètes seulement. Hydraulique : avec le pompage-turbinage, dont la production dépend des pompages ; fossile : gaz, charbon, lignite, fioul.',
         'The year’s output ÷ installed capacity (mean of the year-ends before and after), Energy-Charts (France, solar and wind: RTE). Full years only. Hydro includes pumped storage, whose output depends on pumping; fossil: gas, hard coal, lignite, oil.');
 
@@ -174,7 +177,7 @@
     const mo = p && new MutationObserver(() => { if (p.classList.contains('active')) page(); }); if (mo) mo.observe(p, { attributes: true, attributeFilter: ['class'] }); }, 300));
 
   // ── dashboard table ──
-  if (window.PKW) PKW.register({ id: 'load-factors', kind: 'html', title: 'Measured load factors', category: 'renewables', page: 'converter', source: 'Energy-Charts · RTE (ODRÉ)', size: { w: 6, h: 6 },
+  if (window.PKW) PKW.register({ id: 'load-factors', kind: 'html', title: 'Measured load factors', category: 'renewables', page: 'converter', source: 'Energy-Charts · RTE éCO2mix', size: { w: 6, h: 6 },
     desc: 'Load factor (output ÷ installed capacity) by country and technology, or of each French region for wind and solar: last full year or 3-year average.',
     params: [{ key: 'scope', label: 'Scope', options: [['country', 'Countries'], ['region', 'French regions']] }, { key: 'per', label: 'Period', options: [['avg3', '3-year average'], ['last', 'Last full year']] }],
     defaults: { scope: 'country', per: 'avg3' },

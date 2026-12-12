@@ -31,6 +31,9 @@ OUT = Path('data/history/calendar_days.json')
 HOLIDAYS_URL = 'https://calendrier.api.gouv.fr/jours-feries/metropole.json'
 VACATIONS_URL = 'https://data.education.gouv.fr/api/explore/v2.0/catalog/datasets/fr-en-calendrier-scolaire/records'
 UA = {'User-Agent': 'PowerKlock (github.com/TomSRemy/PowerKlock)'}
+# data.education.gouv.fr (Opendatasoft) forbids scripts on /api/ and on its download paths in its robots.txt (checked
+# 12 Dec. 2026): the school holidays are no longer read; the periods already stored (published years ahead) are kept.
+VACATIONS_ALLOWED = False
 FIRST = '2016-01-01'
 
 
@@ -75,7 +78,9 @@ def to_paris_date(iso_ts):
 
 
 def main():
-    out = {'holidays': fetch_holidays(), 'vacations': fetch_vacations()}
+    old = json.load(open(OUT)) if OUT.exists() else {}
+    vac = fetch_vacations() if VACATIONS_ALLOWED else old.get('vacations') or {'A': [], 'B': [], 'C': []}
+    out = {'holidays': fetch_holidays(), 'vacations': vac}
     out['updated'] = __import__('datetime').date.today().isoformat()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, 'w') as f:

@@ -376,6 +376,10 @@ def report_from_articles(m, links, limit=6):
     return max(found, key=lambda k: (found[k], -len(k))) if found else None   # the link most outlets give, the shortest on a tie
 
 
+# servers that refuse scripts (HTTP 403 even on robots.txt, checked 12 Dec. 2026): never requested
+REFUSE_SCRIPTS = {"www.iea.org", "www.irena.org"}
+
+
 def report_page(m, when):
     """the publisher's page of the report: the first candidate (this year's, then last year's) that answers"""
     for y in (when.year, when.year - 1):
@@ -384,6 +388,10 @@ def report_page(m, when):
             # which says the page is there; a year's own page must answer 200
             stable = u.startswith("~")
             u = u.lstrip("~").format(y=y, q=(when.month - 1) // 3 + 1)
+            if urlparse(u).hostname in REFUSE_SCRIPTS:
+                # a site whose server refuses scripts is not read (CLAUDE.md, 12 Dec. 2026): its stable page is linked
+                # without asking, a year's own page is not checked
+                _page_ok[u] = stable
             if u not in _page_ok:
                 try:
                     r = requests.get(u, headers=UA, timeout=15, allow_redirects=True)
@@ -1430,42 +1438,6 @@ def openalex_research(now):
     return items
 
 
-def arxiv_research(now):
-    """arXiv (open preprints): economics, systems and finance categories, on power markets"""
-    q = ('(cat:econ.GN OR cat:econ.EM OR cat:eess.SY OR cat:q-fin.GN OR cat:q-fin.ST OR cat:math.OC) AND '
-         '(abs:"electricity market" OR abs:"power market" OR abs:"electricity price" OR abs:"energy storage" OR abs:"power purchase agreement" OR abs:"balancing market")')
-    r = requests.get("https://export.arxiv.org/api/query", headers=UA, timeout=60,
-                     params={"search_query": q, "sortBy": "submittedDate", "sortOrder": "descending", "max_results": 40})
-    r.raise_for_status()
-    ns = {"a": "http://www.w3.org/2005/Atom"}
-    items, since = [], now - timedelta(days=RESEARCH_DAYS)
-    for e in ET.fromstring(r.content).findall("a:entry", ns):
-        d = parse_date(text_of(e.find("a:published", ns)))
-        title = clean(text_of(e.find("a:title", ns)), 220)
-        link = text_of(e.find("a:id", ns))
-        if d and d >= since and title and link and research_ok(title):
-            who = _authors([text_of(a.find("a:name", ns)) for a in e.findall("a:author", ns)])
-            items.append({"title": title, "link": link, "date": d, "snippet": who + " · arXiv (prépublication)", "domain": "arXiv"})
-    return items
-
-
-def hal_research(now):
-    """HAL (French open archive): recent papers and theses on electricity markets"""
-    r = requests.get("https://api.archives-ouvertes.fr/search/", headers=UA, timeout=40,
-                     params={"q": '"marché de l\'électricité" OR "electricity market" OR "prix de l\'électricité" OR "electricity prices" OR "power purchase agreement" OR "stockage d\'électricité"',
-                             "fq": f"producedDate_tdate:[NOW-{RESEARCH_DAYS}DAYS/DAY TO NOW]", "fl": "title_s,uri_s,producedDate_tdate,journalTitle_s,authFullName_s",
-                             "sort": "producedDate_tdate desc", "rows": 30, "wt": "json"})
-    r.raise_for_status()
-    items = []
-    for d in (r.json().get("response") or {}).get("docs") or []:
-        t = (d.get("title_s") or [""])[0]
-        if t and d.get("uri_s") and research_ok(t):
-            who = _authors(d.get("authFullName_s") or [])
-            items.append({"title": clean(t, 220), "link": d["uri_s"], "date": parse_date(d.get("producedDate_tdate")),
-                          "snippet": " · ".join(x for x in (who, d.get("journalTitle_s") or "HAL") if x), "domain": "HAL"})
-    return items
-
-
 def mail_alerts(now, cfg):
     """paper alerts and newsletters received in the team mailbox (config "mail_alerts": sender, link pattern): the title and
     link of each paper they list; the mail itself is neither kept nor shown. Needs GO_GMAIL_USER / GO_GMAIL_APP_PASSWORD."""
@@ -2226,7 +2198,9 @@ def main():
             status.append({"name": f"suivi : {kw}", "kind": "search", "ok": True, "n": n})
         except Exception as e:
             status.append({"name": f"suivi : {kw}", "kind": "search", "ok": False, "error": str(e)[:120]})
-    for name, fn in (("OpenAlex", openalex_research), ("arXiv", arxiv_research), ("HAL", hal_research),
+    # arXiv's export API (robots.txt `Disallow: /`) and HAL's search API (`Disallow: /search/`) forbid scripts (checked
+    # 12 Dec. 2026): not read; OpenAlex, which indexes both archives, stays
+    for name, fn in (("OpenAlex", openalex_research),
                      ("alertes e-mail", lambda t: mail_alerts(t, cfg.get("mail_alerts")))):
         try:
             n = add_items(out, fn(now), {"name": name, "cls": "research", "tags": ["research"]}, now, 25)

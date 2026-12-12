@@ -62,7 +62,7 @@
   // ── key figures: the last 90 days of the registry against the 90 days before ──
   async function kpis() {
     const rows = typeof _gcLoad === 'function' ? await _gcLoad() : null, host = document.getElementById('capgc-kpis'); if (!host) return;
-    if (!rows || !rows.length) { host.innerHTML = '<div class="fuel-note" style="grid-column:1/-1">' + T('Registre de capacité indisponible (ODRÉ n’a pas répondu).', 'Capacity registry not available (ODRÉ did not respond).') + '</div>'; return; }
+    if (!rows || !rows.length) { host.innerHTML = '<div class="fuel-note" style="grid-column:1/-1">' + (typeof GC_STOPPED === 'function' ? GC_STOPPED() : T('Registre de capacité indisponible.', 'Capacity registry not available.')) + '</div>'; return; }
     const last = rows.reduce((m, r) => r.d > m ? r.d : m, ''), day = n => new Date(Date.parse(last) - n * 864e5).toISOString().slice(0, 10);
     const c1 = day(90), c0 = day(180);
     const cur = rows.filter(r => r.d > c1), pre = rows.filter(r => r.d > c0 && r.d <= c1);

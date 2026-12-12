@@ -16,12 +16,17 @@ from datetime import date, datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'history', 'cr_production.json')
+# ODRÉ (odre.opendatasoft.com) forbids scripts on /api/ in its robots.txt (checked 12 Dec. 2026): not read. True only
+# once ODRÉ's robots.txt lets scripts read its API again.
+ODRE_ALLOWED = False
 DS = 'courbes-de-production-mensuelles-eolien-solaire-complement-de-remuneration'
 API = f'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/{DS}/exports/json'
 MONTHS = 40
 
 
 def main():
+    if not ODRE_ALLOWED:
+        sys.exit('CR production not read: ODRÉ (odre.opendatasoft.com) forbids scripts on its API in its robots.txt; not read since 12 Dec. 2026; the curves exist only there; previous file kept')
     t = date.today()
     y, m = t.year, t.month - MONTHS
     while m <= 0:

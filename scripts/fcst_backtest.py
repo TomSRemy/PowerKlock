@@ -50,6 +50,10 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eco2mix_files as E2M   # noqa: E402  RTE's éCO2mix files (ODRÉ's robots.txt forbids scripts on its API)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.environ.get('PK_FC_CACHE', os.path.join(ROOT, '.cache', 'fcst'))
 OUT = os.path.join(ROOT, 'data', 'history', 'fcst_backtest.json')
@@ -91,14 +95,12 @@ def cached(name, fn):
 def truth(region):
     def fetch():
         out = {}
-        spans = [('eco2mix-regional-cons-def', f'{y}-01-01' if y > 2024 else '2024-02-19', f'{y}-12-31') for y in range(2024, int(END[:4]) + 1)]
-        spans.append(('eco2mix-regional-tr', '2026-08-31', END))   # the real-time data start where the definitive ones stop
-        for ds, y0, y1 in spans:
-            w = f'libelle_region="{region}" and date_heure>="{y0}" and date_heure<="{y1}T23:59:59"'
-            url = (f'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/{ds}/exports/json?'
-                   + urllib.parse.urlencode({'select': 'date_heure,tch_solaire,tch_eolien', 'where': w, 'timezone': 'Europe/Paris'}))
-            for r in get(url):
-                k = r['date_heure'][:13]
+        code = E2M.LABEL_TO_CODE[region]
+        spans = [('def', f'{y}-01-01' if y > 2024 else '2024-02-19', f'{y}-12-31') for y in range(2024, int(END[:4]) + 1)]
+        spans.append(('tr', '2026-08-31', END))   # the real-time data start where the definitive ones stop
+        for nature, y0, y1 in spans:
+            for r in E2M.rows('regional', nature, y0, min(y1, END), [code]):
+                k = r['date'] + 'T' + r['heure'][:2]          # Paris hour
                 o = out.setdefault(k, [0, 0, 0, 0])
                 if r.get('tch_solaire') is not None:
                     o[0] += r['tch_solaire']; o[1] += 1
@@ -111,11 +113,8 @@ def truth(region):
 def capacity(region):
     """installed solar and wind MW of the region, last 30 days of RTE real-time data: median of output ÷ load factor"""
     def fetch():
-        d0 = (date.today() - timedelta(days=30)).isoformat()   # today's fleet, whatever END is
-        w = f'libelle_region="{region}" and date_heure>="{d0}"'
-        url = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-tr/exports/json?'
-               + urllib.parse.urlencode({'select': 'solaire,eolien,tch_solaire,tch_eolien', 'where': w}))
-        rows = get(url)
+        d0 = date.today() - timedelta(days=30)   # today's fleet, whatever END is
+        rows = E2M.rows('regional', 'tr', d0, date.today(), [E2M.LABEL_TO_CODE[region]])
         out = {}
         for tech, prod, tch in (('solar', 'solaire', 'tch_solaire'), ('wind', 'eolien', 'tch_eolien')):
             v = [r[prod] / (r[tch] / 100) for r in rows if r.get(prod) is not None and r.get(tch) is not None and r[tch] > 5]

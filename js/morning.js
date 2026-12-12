@@ -1175,7 +1175,7 @@ async function _mrnProd(cid) {
 }
 // drawn again every 5 minutes while it is on screen, and when the page or the phone app comes back: it was drawn once per
 // visit, so a page left open showed the production of the time it was opened (the owner, 5 Dec. 2026). RTE publishes every
-// quarter-hour on ODRÉ; js/fr-rte.js reads today again when its copy is over 5 minutes old. Not while the reader is zoomed in.
+// quarter-hour; the job copies it every hour and js/fr-rte.js reads this month again when its copy is over 5 minutes old. Not while the reader is zoomed in.
 function _mrnProdLive() {
   if (MRN.prodLive) return; MRN.prodLive = true;
   const tick = force => {

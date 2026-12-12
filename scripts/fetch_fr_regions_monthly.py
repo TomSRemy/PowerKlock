@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Monthly figures of each French region (12 mainland regions), kept month by month.
 
-The page Système › Régions reads RTE's regional real-time data straight from ODRÉ, and that
-dataset only holds the months not yet consolidated: once RTE consolidates them they leave it.
+RTE's regional real-time data only hold the months not yet consolidated: once RTE consolidates
+them they leave it.
 data/history/fr_regional_capture.json (scripts/fetch_fr_regions_capture.py) only holds the
 consolidated data (end of August 2026 when this job was written). This job keeps one compact
 file per month, so the months in between are never lost.
 
-Source (ODRÉ, open data of RTE, Etalab licence, free, no key):
-  eco2mix-regional-cons-def   RTE éCO2mix regional, consolidated and final data, 30-min
-  eco2mix-regional-tr         RTE éCO2mix regional, real-time data, 15-min
+Source: RTE éCO2mix regional, the zipped files RTE publishes on eco2mix.rte-france.com (scripts/eco2mix_files.py;
+read from ODRÉ until 12 Dec. 2026, whose robots.txt forbids scripts on its API). The names of ODRÉ's datasets stay
+as the identifiers of the two natures in the files written:
+  eco2mix-regional-cons-def   consolidated and final data, 30-min (half-hour averages stamped at their start)
+  eco2mix-regional-tr         real-time data, 15-min (instantaneous values at the stamp)
 A month is taken from the consolidated dataset when it is complete there, else from the
 real-time one; a month kept from the real-time data is fetched again from the consolidated
 data once RTE has consolidated it.
@@ -17,7 +19,7 @@ Prices: France day-ahead, data/history/daily/<D>.json (zone FR, 96 quarter-hours
 Paris clock of delivery day D, published daily average `avg`).
 
 Calculation, for each region r, month m and technology k (wind, solar):
-  each ODRÉ row (UTC time t, power V in MW, over its step of 15 or 30 min) is placed on its
+  each row (UTC time t, power V in MW, over its step of 15 or 30 min) is placed on its
   Paris delivery day D and quarter-hour slot q = hour*4 + minute//15; its price P is the slot
   price of D (a 30-min row: the mean of its two quarter-hours);
   energy        E = Σ V × step (MWh), every row, prices or not;
@@ -31,58 +33,59 @@ Calculation, for each region r, month m and technology k (wind, solar):
   load factor   mean of RTE's TCH (% of installed capacity) over the month's rows;
   negative share  share of E produced at P < 0.
 Clock changes: rows are keyed by their UTC time and placed on the Paris clock. The 23-hour day has
-no rows in the missing hour (92 quarter-hours). On the 25-hour day RTE's regional datasets publish
-the repeated hour once (checked 25 Oct. 2026 and 26 Oct. 2025: 02:00-02:45 summer time is absent),
+no rows in the missing hour (92 quarter-hours: RTE's files fill it with copies, left out). On the 25-hour day RTE
+publishes the repeated hour once (checked 25 Oct. 2026 and 26 Oct. 2025: 02:00-02:45 summer time is absent),
 so that day counts 96 quarter-hours, as RTE publishes them: nothing is filled in; their slot holds
 the mean price of the repeated hour, as the daily files do. Rows are de-duplicated on (region, UTC time).
 
-Writes data/history/regions/<YYYY-MM>.json (format at the end of build_month).
+Writes data/history/regions/<YYYY-MM>.json (format at the end of build_month), and data/history/regions/live.json
+(write_live) for the page Système › Régions and the load-factor table, which read ODRÉ in the browser until 12 Dec.
+2026: the regions' daily averages of the last LIVE_DAYS days (real-time data) and their monthly load factors (TCH)
+since 2020 (final and consolidated data, then real-time for the months not consolidated yet).
     python scripts/fetch_fr_regions_monthly.py                  # missing months, then the current one
     python scripts/fetch_fr_regions_monthly.py --from 2026-09   # from that month on (backfill)
     python scripts/fetch_fr_regions_monthly.py --month 2026-10 --force
+    python scripts/fetch_fr_regions_monthly.py --lf-backfill        # monthly load factors of live.json again since 2020
 """
 import json
 import os
 import sys
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eco2mix_files as E2M   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DAILY = os.path.join(ROOT, 'data', 'history', 'daily')
 OUT = os.path.join(ROOT, 'data', 'history', 'regions')
 CRE_M0 = os.path.join(ROOT, 'data', 'cre_m0.json')
-API = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/'
 DEF, TR = 'eco2mix-regional-cons-def', 'eco2mix-regional-tr'
 PARIS = ZoneInfo('Europe/Paris')
-UA = {'User-Agent': 'PowerKlock/1.0 (open-data dashboard)'}
-# ODRÉ field → short key, energies in MWh
+# RTE / ODRÉ field → short key, energies in MWh
 FIELDS = {'consommation': 'cons', 'nucleaire': 'nuc', 'thermique': 'therm', 'eolien': 'wind', 'solaire': 'solar',
           'hydraulique': 'hydro', 'pompage': 'pump', 'bioenergies': 'bio', 'ech_physiques': 'exch',
           'stockage_batterie': 'batIn', 'destockage_batterie': 'batOut'}
-SELECT = 'date_heure,code_insee_region,libelle_region,' + ','.join(FIELDS) + ',tch_eolien,tch_solaire'
 TECH = {'wind': 'tch_eolien', 'solar': 'tch_solaire'}
 RECHECK_DAYS = 10      # a month kept from real-time data is fetched again this long after it ends
+LIVE = os.path.join(OUT, 'live.json')
+LIVE_DAYS = 45
+LF_FROM = 2020         # RTE publishes regional load factors (TCH) from 2020 (none in the files of 2013-2019)
+# daily averages of live.json: short key ← RTE / ODRÉ field
+LIVE_FIELDS = {'cons': 'consommation', 'wind': 'eolien', 'solar': 'solaire', 'lf_wind': 'tch_eolien', 'lf_solar': 'tch_solaire',
+               'nuc': 'nucleaire', 'hydro': 'hydraulique', 'thermal': 'thermique', 'bio': 'bioenergies', 'exch': 'ech_physiques'}
 
 
-def get(ds, endpoint, params, timeout=300):
-    url = API + ds + '/' + endpoint + '?' + urllib.parse.urlencode(params)
-    for k in range(5):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
-            body = e.read()[:400].decode('utf-8', 'replace')
-            print(f'  {ds}: HTTP {e.code} {body}', file=sys.stderr, flush=True)
-            if e.code in (400, 404):
-                return None
-        except (urllib.error.URLError, TimeoutError, ValueError, OSError) as e:
-            print(f'  {ds}: {e}', file=sys.stderr, flush=True)
-        time.sleep(10 * (k + 1))
-    raise RuntimeError(f'ODRÉ not reachable ({ds})')
+_rows = {}
+
+
+def month_rows(ds, ym):
+    """RTE éCO2mix regional rows of the Paris month (ODRÉ's field names), nature ds"""
+    if (ds, ym) not in _rows:
+        y, m = map(int, ym.split('-'))
+        last = date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1)
+        _rows[(ds, ym)] = E2M.rows('regional', 'def' if ds == DEF else 'tr', date(y, m, 1), last)
+    return _rows[(ds, ym)]
 
 
 def bounds(ym):
@@ -91,12 +94,6 @@ def bounds(ym):
     a = datetime(y, m, 1, tzinfo=PARIS)
     b = datetime(y + (m == 12), m % 12 + 1, 1, tzinfo=PARIS)
     return a.astimezone(timezone.utc), b.astimezone(timezone.utc)
-
-
-def where(ym, extra=''):
-    a, b = bounds(ym)
-    f = '%Y-%m-%dT%H:%M:%S+00:00'
-    return f'date_heure>="{a.strftime(f)}" and date_heure<"{b.strftime(f)}"' + extra
 
 
 def quarter_count(ym):
@@ -113,10 +110,9 @@ def quarter_count(ym):
 
 
 def coverage(ds, ym):
-    """non-empty consumption rows of the month in a dataset, and their latest time"""
-    j = get(ds, 'records', {'select': 'count(*) as n, max(date_heure) as last', 'where': where(ym, ' and consommation is not null')}, 120)
-    r = (j or {}).get('results') or [{}]
-    return int(r[0].get('n') or 0), r[0].get('last')
+    """non-empty consumption rows of the month in a nature, and their latest time"""
+    t = [r['date_heure'] for r in month_rows(ds, ym) if r.get('consommation') is not None]
+    return len(t), max(t) if t else None
 
 
 def num(v):
@@ -166,9 +162,7 @@ def r2(x, n=2):
 
 
 def build_month(ym, ds):
-    rows = get(ds, 'exports/json', {'select': SELECT, 'where': where(ym)}, 600)
-    if rows is None:
-        raise RuntimeError(f'{ds} {ym}: no answer')
+    rows = month_rows(ds, ym)
     seen = {}
     for r in rows:
         if r.get('date_heure') and r.get('code_insee_region'):
@@ -252,7 +246,7 @@ def build_month(ym, ds):
     full = min((g['n'] for g in reg.values()), default=0) >= 0.99 * expected
     return {
         'month': ym,
-        'source': {'dataset': ds, 'url': API + ds, 'publisher': 'RTE éCO2mix regional (ODRÉ, Etalab licence)',
+        'source': {'dataset': ds, 'url': E2M.BASE, 'publisher': 'RTE éCO2mix regional (files of eco2mix.rte-france.com)',
                    'nature': 'consolidated' if ds == DEF else 'real-time'},
         'prices': 'France day-ahead, data/history/daily (published daily avg for the baseload)',
         'stepMin': step, 'expectedRows': expected, 'through': last, 'complete': bool(full and reg),
@@ -300,6 +294,68 @@ def write(path, d):
     return True
 
 
+def lf_months(rows, acc):
+    """monthly sums of the load factors: acc[label][YYYY-MM] = [Σ wind, n wind, Σ solar, n solar] (Paris months)"""
+    for r in rows:
+        a = acc.setdefault(r['libelle_region'], {}).setdefault(r['date'][:7], [0.0, 0, 0.0, 0])
+        if r.get('tch_eolien') is not None:
+            a[0] += r['tch_eolien']; a[1] += 1
+        if r.get('tch_solaire') is not None:
+            a[2] += r['tch_solaire']; a[3] += 1
+    return acc
+
+
+def write_live(today, backfill=False):
+    """data/history/regions/live.json: {updated, source, days: {D: {region: {cons, wind, …, n}}},
+    lf: {region: {YYYY-MM: [wind %, solar %, n wind, n solar]}}} (n = quarter- or half-hours behind each mean)"""
+    try:
+        old = json.load(open(LIVE))
+    except (OSError, ValueError):
+        old = {}
+    lf = {} if backfill or not old.get('lf') else {reg: dict(m) for reg, m in old['lf'].items()}
+    y0 = LF_FROM if not lf else today.year - 1       # the years before are final: kept as computed
+    # consolidated and final data (the final file of a year wins), then real-time data for the months they lack
+    acc = lf_months(E2M.rows('regional', 'def', date(y0, 1, 1), today), {})
+    tr = E2M.rows('regional', 'tr', today - timedelta(days=400), today)
+    acc_tr = lf_months(tr, {})
+    for reg, ms in acc_tr.items():
+        for ym, a in ms.items():
+            if not (acc.get(reg, {}).get(ym) or [0, 0, 0, 0])[1]:
+                acc.setdefault(reg, {})[ym] = a
+    for reg, ms in acc.items():
+        for ym, (w, nw, s_, ns) in ms.items():
+            if nw or ns:
+                lf.setdefault(reg, {})[ym] = [r2(w / nw) if nw else None, r2(s_ / ns) if ns else None, nw, ns]
+    days = {}
+    first = (today - timedelta(days=LIVE_DAYS)).isoformat()
+    for r in tr:
+        if r['date'] < first:
+            continue
+        o = days.setdefault(r['date'], {}).setdefault(r['libelle_region'], {k: [0.0, 0] for k in LIVE_FIELDS})
+        for k, f in LIVE_FIELDS.items():
+            v = r.get(f)
+            if v is not None:
+                o[k][0] += v; o[k][1] += 1
+    out_days = {}
+    for d, regs in sorted(days.items()):
+        row = {}
+        for reg, o in sorted(regs.items()):
+            if not o['cons'][1]:
+                continue
+            row[reg] = {k: (r2(s_ / n, 1) if n else None) for k, (s_, n) in o.items()}
+            row[reg]['n'] = o['cons'][1]
+        if row:
+            out_days[d] = row
+    d = {'source': E2M.SOURCE + ' (regional: real-time data for the days; final, consolidated then real-time data for the '
+                   'monthly load factors)',
+         'unit': {'days': 'MW daily mean (lf_*: % of installed capacity, RTE TCH)', 'lf': '[wind %, solar %, n wind, n solar]'},
+         'days': out_days, 'lf': {reg: dict(sorted(m.items())) for reg, m in sorted(lf.items())}}
+    w = write(LIVE, d)
+    print(f'live.json: {len(out_days)} days, load factors of {len(lf)} regions '
+          f'({min((min(m) for m in lf.values()), default="-")} → {max((max(m) for m in lf.values()), default="-")})'
+          f'{"" if w else ", unchanged"}', flush=True)
+
+
 def main(argv):
     os.makedirs(OUT, exist_ok=True)
     force = '--force' in argv
@@ -315,9 +371,8 @@ def main(argv):
             if have:
                 start = have[0]
             else:      # first run: from the first month of the real-time data (the consolidated data ends just before)
-                j = get(TR, 'records', {'select': 'min(date_heure) as a', 'where': 'consommation is not null'}, 120)
-                a = ((j or {}).get('results') or [{}])[0].get('a')
-                start = datetime.fromisoformat(a).astimezone(PARIS).strftime('%Y-%m') if a else cur
+                tr = [r['date'] for r in E2M.rows('regional', 'tr', today - timedelta(days=200), today) if r.get('consommation') is not None]
+                start = min(tr)[:7] if tr else cur
         todo = list(months(start, cur))
     changed = 0
     for ym in todo:
@@ -363,6 +418,7 @@ def main(argv):
         print(ym, ds, f"{len(d['regions'])} regions, {d['stepMin']} min, through {d['through']}, complete={d['complete']}, "
               f"{'written' if w else 'unchanged'} ({os.path.getsize(path) // 1024} KB)", flush=True)
     print(f'{changed} file(s) changed', flush=True)
+    write_live(today, backfill='--lf-backfill' in argv)
 
 
 if __name__ == '__main__':

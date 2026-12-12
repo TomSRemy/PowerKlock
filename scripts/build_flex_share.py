@@ -41,10 +41,15 @@ RULES = os.path.join(ROOT, 'config', 'flex_rules.json')
 ODRE = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/'
 REG = 'registre-national-installation-production-stockage-electricite-agrege'
 CRP = 'courbes-de-production-mensuelles-eolien-solaire-complement-de-remuneration'
+# ODRÉ (odre.opendatasoft.com) forbids scripts on /api/ in its robots.txt (checked 12 Dec. 2026): not read. True only
+# once ODRÉ's robots.txt lets scripts read its API again.
+ODRE_ALLOWED = False
 Y0, Y1 = 2018, 2035
 
 
 def get(ds, fmt, **q):
+    if not ODRE_ALLOWED:
+        sys.exit('flex share not rebuilt: ODRÉ (odre.opendatasoft.com) forbids scripts on its API in its robots.txt; not read since 12 Dec. 2026 (register and CR curves exist only there); previous file kept')
     req = urllib.request.Request(f'{ODRE}{ds}/exports/{fmt}?{urllib.parse.urlencode(q)}', headers={'User-Agent': 'PowerKlock data fetch'})
     return urllib.request.urlopen(req, timeout=300).read()
 

@@ -16,35 +16,30 @@ Writes data/history/fr_regional_capture.json
 import json
 import os
 import sys
-import time
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-import requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eco2mix_files as E2M   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = os.path.join(ROOT, 'data', 'history')
 OUT = os.path.join(H, 'fr_regional_capture.json')
-API = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-cons-def/exports/json'
-# the consolidated data stop months back (end of August in December 2026): the real-time regional data carry the year on
-# to yesterday, marked provisional (owner, 8 Dec. 2026: « si tu peux faire un truc mieux par région vas-y »)
-API_TR = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-tr/exports/json'
+# RTE éCO2mix regional, from RTE's files on eco2mix.rte-france.com (scripts/eco2mix_files.py; ODRÉ until 12 Dec. 2026,
+# whose robots.txt forbids scripts on its API). The consolidated data stop months back (end of August in December
+# 2026): the real-time regional data carry the year on to yesterday, marked provisional (owner, 8 Dec. 2026: « si tu
+# peux faire un truc mieux par région vas-y »)
+API, API_TR = 'def', 'tr'
 PARIS = ZoneInfo('Europe/Paris')
 
 
 def fetch_year(y, api=API, since=None):
-    where = f'date_heure>="{y}-01-01T00:00:00+01:00" and date_heure<"{y + 1}-01-01T00:00:00+01:00"'
+    """rows of the Paris year y (consolidated and final, or real time), after `since` (UTC ISO time) when given"""
+    rows = E2M.rows('regional', api, date(y, 1, 1), date(y, 12, 31))
     if since:
-        where += f' and date_heure>"{since}"'
-    for k in range(4):
-        try:
-            r = requests.get(api, params={'select': 'date_heure,code_insee_region,libelle_region,solaire,eolien', 'where': where}, timeout=600)
-            if r.status_code == 200:
-                return r.json()
-        except requests.RequestException:
-            pass
-        time.sleep(15 * (k + 1))
-    return None
+        s = datetime.fromisoformat(since)
+        rows = [r for r in rows if datetime.fromisoformat(r['date_heure']) > s]
+    return rows
 
 
 def num(v):
@@ -88,7 +83,7 @@ def main():
         rows = fetch_year(y) or []
         prov = None   # first day taken from the real-time data, when the consolidated ones stop before yesterday
         if y == this:
-            last = max((r['date_heure'] for r in rows), default=None)
+            last = max((r['date_heure'] for r in rows if r.get('solaire') is not None or r.get('eolien') is not None), default=None)
             tr = fetch_year(y, API_TR, since=last) or []
             tr = [r for r in tr if r.get('solaire') is not None or r.get('eolien') is not None]
             if tr:
@@ -151,7 +146,7 @@ def main():
         old['profile'].setdefault(c, {})[tech] = [[round(s / n) if n else 0 for s, n in row] for row in pa]
     old['updated'] = datetime.now().isoformat(timespec='seconds')
     old['source'] = ('RTE éCO2mix regional consolidated data, then real-time data (provisional) for the recent months '
-                     '(ODRÉ, Etalab licence) × ENTSO-E day-ahead France')
+                     '(RTE files of eco2mix.rte-france.com; ODRÉ until 12 Dec. 2026) × ENTSO-E day-ahead France')
     with open(OUT, 'w') as f:
         json.dump(old, f, separators=(',', ':'))
 

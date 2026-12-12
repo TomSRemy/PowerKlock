@@ -1,27 +1,17 @@
 // ════════════════════════════════════════════════════════════════════
 // France capacity mechanism — bilateral transactions of capacity
-// guarantees (RTE registry on ODRÉ, open licence, CORS-enabled).
+// guarantees (RTE registry on ODRÉ, open licence). Not read since 12 Dec. 2026: ODRÉ's robots.txt forbids scripts on
+// its API and the registry has no other free source (RTE Data Portal keys needed); the pages say so (GC_STOPPED).
 // One guarantee = pugc MW (0.1 MW); prices are converted to €/MW/year.
 // Indexed trades without a fixed price are counted in volumes only.
 // Shown on Électricité › Capacité (js/beta-capacity.js; until 6 Dec. 2026 in the France page's Market tab, js/france.js).
 // ════════════════════════════════════════════════════════════════════
-let _gcRows = null;
 const _gcT = (fr, en) => (window.PKI18n && PKI18n.lang === 'en') ? en : fr;
 const _gcN = (v, d) => v == null || !isFinite(v) ? '–' : Number(v).toLocaleString(_gcT('fr-FR', 'en-GB'), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+const GC_STOPPED = () => _gcT('Registre des garanties de capacité non lu depuis le 12 déc. 2026 : ODRÉ, qui le publie, interdit sa lecture par des scripts. Il reviendra avec l’accès au portail de données de RTE.',
+  'Capacity guarantee registry not read since 12 Dec. 2026: ODRÉ, which publishes it, forbids scripts from reading it. It will come back with access to RTE’s data portal.');
 async function _gcLoad() {
-  if (!_gcRows) {
-    const url = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/registre-garanties-capacite/exports/json' +
-      '?select=date_saisie,type,annee_livraison,quantite,pugc,prix_unitaire_eur_gc,statut&order_by=date_saisie';
-    _gcRows = fetch(url).then(r => r.ok ? r.json() : null).then(rows => {
-      if (!Array.isArray(rows)) return null;
-      const num = v => { if (v == null) return null; const x = parseFloat(String(v).replace(/[\s ]/g, '').replace(',', '.')); return isNaN(x) ? null : x; };
-      return rows.map(r => {
-        const q = num(r.quantite) || 0, unit = num(r.pugc) || 0.1, p = num(r.prix_unitaire_eur_gc);
-        return { d: r.date_saisie, y: String(r.annee_livraison || '').slice(0, 4), mw: q * unit, price: p != null && p > 0 ? p / unit : null, type: r.type };
-      }).filter(r => r.d && r.y && r.mw > 0 && /^Transaction/.test(r.type || ''));
-    }).catch(() => null);
-  }
-  return _gcRows;
+  return null;
 }
 const GC_COLORS = ['#7FC8F8', '#14D3A9', '#FBBF24', '#ED6965', '#C4A57B', '#8D99AE'];
 
@@ -31,7 +21,7 @@ if (window.PKW) PKW.register({
   desc: 'Volume-weighted monthly price (log scale) of bilateral capacity guarantee trades per delivery year (€/MW/year), with traded volume.',
   async draw(cid) {
     const rows = await _gcLoad();
-    if (!rows || !rows.length) { noDataMsg(cid, _gcT('Registre de capacité indisponible (ODRÉ n’a pas répondu)', 'Capacity registry not available (ODRÉ did not respond)'), ''); return null; }
+    if (!rows || !rows.length) { noDataMsg(cid, GC_STOPPED(), ''); return null; }
     const months = [...new Set(rows.map(r => r.d.slice(0, 7)))].sort();
     const years = [...new Set(rows.map(r => r.y))].sort();
     const ds = years.map((y, k) => {

@@ -38,6 +38,9 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'history', 'rte_curtailment.json')
 OUT2 = os.path.join(ROOT, 'data', 'history', 'rte_bilan_figures.json')
+# ODRÉ (odre.opendatasoft.com) forbids scripts on /api/ in its robots.txt (checked 12 Dec. 2026): not read. True only
+# once ODRÉ's robots.txt lets scripts read its API again.
+ODRE_ALLOWED = False
 ODRE = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/consommation-annuelle-brute/exports/json'
 SITE = 'https://analysesetdonnees.rte-france.com'
 NUM = r'(\d+(?:,\d+)?)'
@@ -121,7 +124,13 @@ def figures(text):
 
 
 def consumption():
-    """RTE's gross and weather-corrected consumption per year (ODRÉ), TWh"""
+    """RTE's gross and weather-corrected consumption per year (ODRÉ), TWh. Not read since 12 Dec. 2026: ODRÉ's
+    robots.txt forbids scripts on its API, and RTE's éCO2mix files sum to about 2.3 TWh less a year (a different
+    perimeter, not the same figure), so the years already stored stay and a new year waits for an allowed source
+    (RTE Data Portal keys, or the figure read from the Bilan's report)."""
+    if not ODRE_ALLOWED:
+        print('::notice::RTE yearly consumption not read: ODRÉ (odre.opendatasoft.com) forbids scripts on its API in its robots.txt; not read since 12 Dec. 2026')
+        return {}
     try:
         rows = json.loads(get(ODRE + '?select=annee,consommation_brute_electricite_rte,consommation_corrigee_electricite_rte,statut_rte', 60))
     except Exception as e:
@@ -188,7 +197,7 @@ def main():
             figs.setdefault(y, {}).update(c)
     with open(OUT2, 'w') as f:
         json.dump({'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-                   'source': 'RTE, Bilan électrique (full report, yearly), ' + SITE + '/publications; ODRÉ consommation-annuelle-brute',
+                   'source': 'RTE, Bilan électrique (full report, yearly), ' + SITE + '/publications; ODRÉ consommation-annuelle-brute (read until 12 Dec. 2026)',
                    'years': dict(sorted(figs.items()))}, f, ensure_ascii=False, separators=(',', ':'))
     for b in bad:
         print('::warning::' + b)

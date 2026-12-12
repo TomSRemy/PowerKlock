@@ -8,6 +8,8 @@ from datetime import datetime, timedelta
 from xml.etree import ElementTree as ET
 
 TOKEN = os.environ['ENTSOE_TOKEN']
+# query1.finance.yahoo.com: robots.txt `Disallow: /` (checked 12 Dec. 2026), not read
+YAHOO_ALLOWED = False
 BASE  = 'https://web-api.tp.entsoe.eu/api'
 
 ZONES = {
@@ -1318,8 +1320,12 @@ if __name__ == '__main__':
 
     # Dutch TTF front-month gas (EUR/MWh), daily close from Yahoo Finance (free, no key).
     # Gas trades ~flat intraday, so one value/day is sufficient for the spark spread.
+    # Not read since 12 Dec. 2026: query1.finance.yahoo.com forbids every path to scripts in its robots.txt; the pages
+    # take the gas price of the day from the commodities file (PKC.refsFor) when the daily file has no 'ttf'.
     ttf_eur = None
     try:
+        if not YAHOO_ALLOWED:
+            raise RuntimeError('Yahoo Finance not read (robots.txt forbids scripts)')
         _ttf_r = requests.get(
             'https://query1.finance.yahoo.com/v8/finance/chart/TTF=F',
             params={'interval': '1d', 'range': '5d'},
