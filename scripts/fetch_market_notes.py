@@ -385,13 +385,8 @@ def main():
     open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "market_notes_status.json"), "w").write(json.dumps(st, ensure_ascii=False))
     desk_views(notes)
     print("written")
-    # the week's context in French, centred on France, written from these notes (own words, no source named)
-    try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import market_digest
-        market_digest.run([n for n in notes if n["sections"]])
-    except Exception as e:
-        print("digest failed:", e)
+    # the day's market context (data/market_digest.json) is no longer written from these notes: scripts/market_digest.py
+    # builds it from the morning brief, as its own step of the workflow (the owner, 12 Dec. 2026)
 
 
 if __name__ == "__main__":

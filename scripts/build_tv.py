@@ -255,12 +255,13 @@ for k in range(90, 0, -1):
     norm = [roll7(str(y) + d[4:]) for y in range(2016, 2026) if d[5:] != '02-29']
     norm = [x for x in norm if x]
     loadn.append([d, round(LH[d], 2) if d in LH else None, round(roll7(d), 2) if roll7(d) else None, round(sum(norm) / len(norm), 2) if norm else None])
-# the context (« Pourquoi ce prix › Géopolitique », ticker, outlook): one reading of each subject (the owner, 10 Dec. 2026).
-# The Claude morning brief first (its tone from its main cause, scripts/market_conv.py), the Expert view's AI topics only
-# for a subject the brief does not cover; a brief older than yesterday is not read
-nb_fresh = (NB.get('asof') or '') >= (date.fromisoformat(paris_today) - timedelta(days=1)).isoformat()
+# the context (« Pourquoi ce prix › Géopolitique », ticker, outlook): one writer for the day's analysis (the owner, 12 Dec.
+# 2026), the Claude morning brief, as scripts/market_digest.py hands it on (its topics, each with its tone from the
+# conventions of scripts/market_conv.py); only the markets-and-world subjects (market_conv.merge_topics), and nothing when
+# the digest is not today's or yesterday's
+dg_fresh = (dg.get('asof') or '') >= (date.fromisoformat(paris_today) - timedelta(days=1)).isoformat()
 ctx = [{'t': c['topic'], 'x': c['text'], 'tone': c['tone'], 'src': c['from']}
-       for c in MC.merge_topics(NB.get('daily') if nb_fresh else [], dg.get('context') or [])]
+       for c in MC.merge_topics([c for c in dg.get('context') or [] if c.get('kind') != 'since'] if dg_fresh else [], [])]
 cre = sorted([r for r in J('cre_tenders.json')['rows'] if r.get('result') and r.get('price') and r['tech'] in ('Photovoltaïque sol', 'Éolien terrestre', 'Photovoltaïque bâtiment')], key=lambda r: r['result'])
 cre = [{'d': r['result'], 'tech': r['tech'], 'p': r['price'], 'kept': r['kept_mw'], 'off': r['offered_mw'], 'ao': r['ao'], 'per': r['period']} for r in cre if r['result'] >= '2021-01-01']
 

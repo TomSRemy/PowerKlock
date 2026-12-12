@@ -1,18 +1,22 @@
-"""One reading of the day (the owner, 10 Dec. 2026): the conventions of written market readings (scripts/market_conv.py),
-the Expert view's post-check (scripts/market_digest.py › post_check) and the TV screen's merge of the morning brief with
-the Expert view (scripts/build_tv.py › ctx), without network and without AI.
+"""One writer for the day's market analysis (the owner, 10 and 12 Dec. 2026): the conventions of written market readings
+(scripts/market_conv.py), the day's market context built from the morning brief without AI (scripts/market_digest.py) and
+the TV screen's context (scripts/build_tv.py › ctx), without network.
 
 - the effect sign of each cause, French and English, with « malgré » and a negation (« effacé le retour du froid »);
-- the tone post-check: a tone against its main cause is turned and logged, « flat » and a text with no cause are kept;
-- the week-ahead check (« devrait modérer » is not « up ») and the horizon (« stables sur la semaine »);
-- a digest topic reading the brief's subject the other way is left out while two topics remain;
-- the TV merge: the brief's topics first, the digest's only for a subject the brief does not cover;
-- the gas plant cost TTF / 0.5 + 0.37 x EUA and the nuclear signal against the operator's forecast;
-- the prompt, built offline on the repository's data, carries the brief and the conventions.
+- the tone check of a topic and its arrow (topic_tone: the net effect of its causes, flat when they offset);
+- market_digest on a fixture: the context topics ARE the brief's topics (same order, same words), each with its arrow;
+  no brief of the day, no context; the afternoon line « Depuis ce matin » from the site's files; the week-ahead bubbles
+  from the 7-day price move (±1 %); no network call (the source imports nothing that reaches one, and a build with
+  sockets disabled works);
+- the TV merge: the markets-and-world subjects of the context only;
+- the gas plant cost TTF / 0.5 + 0.37 x EUA and the nuclear signal against the operator's forecast.
 """
 import json
 import os
+import socket
 import sys
+import tempfile
+from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -63,47 +67,82 @@ for tone, text, want, changed in POST:
 check(MC.check_tone("down", "La disponibilité nucléaire progresse de 3 GW. La consommation est élevée en raison du froid.")[1] == "causes of both signs without « malgré »",
       "a topic mixing both signs without « malgré » is flagged")
 
-# ── week ahead: tone follows the sentence, horizon added ──
-check(MC.check_outlook("up", "La reprise des exportations du Golfe devrait modérer les cours du brut")[0] == "down", "« modérer » is down")
-check(MC.check_outlook("up", "Les tensions devraient maintenir les prix du gaz élevés")[0] == "up", "no single direction: tone kept")
-check(MC.add_horizon("Les prix devraient rester stables en raison du nucléaire", "week") == "Les prix devraient rester stables sur la semaine en raison du nucléaire", "horizon after « stables »")
-check(MC.add_horizon("Prices should stay stable.", "week", en=True) == "Prices should stay stable over the week.", "horizon in English")
-check(MC.add_horizon("Le gaz reste stable sur la semaine.", "week") == "Le gaz reste stable sur la semaine.", "a horizon already said is kept")
-check(MC.add_horizon("Les tensions sur les stocks maintiennent le gaz élevé", "week") == "Les tensions sur les stocks maintiennent le gaz élevé", "no direction word: unchanged")
+# ── a topic's arrow: the net effect of its causes ──
+ARROWS = [
+    ("Le spot remonte à 190 €/MWh, avec un vent d'environ 30 % sous sa normale.", "up"),
+    ("Le nucléaire disponible recule nettement, 7,8 GW sous la prévision de l'exploitant.", "up"),
+    ("Le gaz a reculé de 5 % vendredi, à 74 €/MWh.", "down"),
+    ("Malgré le froid, le retour du vent fait baisser les prix.", "down"),
+    ("Le retour du vent compense le froid.", "flat"),
+    ("Le spot est en hausse de 4 % sur vendredi.", "up"),
+    ("Huit réacteurs EPR2 annoncés.", "flat"),
+]
+for text, want in ARROWS:
+    check(MC.topic_tone(text) == want, f"arrow of « {text} »: {MC.topic_tone(text)} (want {want})")
 
-# ── the digest's post-check against the morning brief ──
-logs = []
-brief = {"topics": [{"topic": "Météo", "text": "Les prévisions ont effacé le retour du froid annoncé pour le 13.", "effect_on_prices": "down"},
-                    {"topic": "Gaz et Ormuz", "text": "Le gaz a rebondi après l'attaque d'un méthanier qatari dans le détroit d'Ormuz.", "effect_on_prices": "up"}]}
-ctx = [{"topic": "France", "text": "La consommation est élevée en raison du froid.", "tone": "down"},
-       {"topic": "Golfe", "text": "Les attaques dans le détroit d'Ormuz entretiennent la prime de risque.", "tone": "up"},
-       {"topic": "Norvège", "text": "Des pannes en Norvège réduisent les flux de gaz.", "tone": "up"}]
-look = {"oil": {"tone": "up", "text": "La reprise des exportations devrait modérer le brut", "text_en": "Exports resuming should ease crude"},
-        "power": {"tone": "flat", "text": "Les prix devraient rester stables", "text_en": "Prices should stay stable"}}
-c2, l2 = MD.post_check([dict(x) for x in ctx], json.loads(json.dumps(look)), brief, log=logs.append)
-check([x["topic"] for x in c2] == ["Golfe", "Norvège"], f"the topic against the brief (cold) is left out: {[x['topic'] for x in c2]}")
-check(any("tone down → up" in x for x in logs), f"the France tone is turned and logged: {logs}")
-check(l2["oil"]["tone"] == "down" and l2["power"]["text"].endswith("stables sur la semaine") and l2["power"]["text_en"].endswith("stable over the week"),
-      f"week ahead checked: {l2}")
-c3, _ = MD.post_check([dict(x) for x in ctx[:2]], {}, brief, log=logs.append)
-check(len(c3) == 2, "two topics are never cut to one")
-c4, _ = MD.post_check([{"topic": "France", "text": "Depuis ce matin, le froid revient dans les prévisions et la consommation monte.", "tone": "up"}] + [dict(x) for x in ctx[1:]], {}, brief, log=logs.append)
-check(len(c4) == 3, "an update said « Depuis ce matin » is kept")
+# ── market_digest on a fixture: the brief's topics, the afternoon line, the week ahead from prices, no network ──
+D = date(2026, 12, 12)
+tmp = tempfile.mkdtemp()
+os.makedirs(os.path.join(tmp, "history", "daily"))
+def put(rel, obj):
+    with open(os.path.join(tmp, rel), "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False)
+days = [f"2026-12-{d:02d}" for d in range(1, 13)]
+FX_BRIEF = {"asof": "2026-12-12", "written": "2026-12-12T04:50:00+00:00", "daily": [
+    {"topic": "Spot", "topic_en": "Spot", "text": "Le spot remonte à 190 €/MWh, avec un vent d'environ 30 % sous sa normale.", "text_en": "The spot rises to 190 €/MWh, with wind 30 % below normal."},
+    {"topic": "Nucléaire", "topic_en": "Nuclear", "text": "Le nucléaire disponible recule, à environ 48,9 GW, sous la prévision de l'exploitant.", "text_en": "Available nuclear falls to about 48.9 GW, below the operator's forecast."},
+    {"topic": "Gaz", "topic_en": "Gas", "text": "Le gaz a reculé de 5 % vendredi, à 74 €/MWh.", "text_en": "Gas fell 5 % on Friday, to 74 €/MWh."}]}
+put("newsletter_brief.json", FX_BRIEF)
+put("history/commodities_series.json", {"series": {
+    "ttf": {"points": [[d, 80.0] for d in days[:-1]] + [["2026-12-12", 76.0]]},      # −5 % on the day, −5 % on 7 days
+    "brent": {"points": [[d, 90.0 + 0.1 * i] for i, d in enumerate(days)]},           # +0,8 % on 7 days: steady
+    "eua": {"points": [[d, 80.0 + i] for i, d in enumerate(days)]},                   # +8,6 %: rising
+    "fr_nuc_avail": {"points": [[d, 50000.0] for d in days[:-1]] + [["2026-12-12", 49700.0]]}}})
+put("history/fr_market_calchain.json", {"FR": {"years": {"2027": {"dates": days, "values": [120.0] * 11 + [114.0]}}}})
+put("history/daily/2026-12-12.json", {"zones": {"FR": {"avg": 190.0}}})
+put("history/daily/2026-12-13.json", {"zones": {"FR": {"avg": 171.0}}})
+real_socket, MD.DATA = socket.socket, tmp
+def no_net(*a, **k):
+    raise RuntimeError("network call in market_digest")
+socket.socket = no_net
+try:
+    os.environ["DIGEST_SINCE"] = "0"
+    morning = MD.build(D, prev={})
+    os.environ["DIGEST_SINCE"] = "1"
+    evening = MD.build(D, prev=morning)
+    put("newsletter_brief.json", dict(FX_BRIEF, asof="2026-12-11"))
+    stale = MD.build(D, prev={})
+finally:
+    socket.socket = real_socket
+    del os.environ["DIGEST_SINCE"]
+mc = morning["context"]
+check([(c["topic"], c["topic_en"], c["text"], c["text_en"]) for c in mc] == [(b["topic"], b["topic_en"], b["text"], b["text_en"]) for b in FX_BRIEF["daily"]],
+      f"the context topics are the brief's topics, word for word: {[c['topic'] for c in mc]}")
+check([c["tone"] for c in mc] == ["up", "up", "down"], f"one arrow per topic, from its causes: {[c['tone'] for c in mc]}")
+check(morning["engine"] == "brief" and morning["brief_written"] == FX_BRIEF["written"], "engine « brief »")
+check(not any(c.get("kind") == "since" for c in mc), "no « depuis ce matin » line in the morning")
+ev = evening["context"]
+check(ev[:-1] == mc and ev[-1].get("kind") == "since" and ev[-1]["topic"] == "Depuis ce matin" and ev[-1]["topic_en"] == "Since this morning", f"the afternoon line comes after the brief's topics: {ev[-1]}")
+check("171" in ev[-1]["text"] and "−10\u00a0% sur aujourd'hui" in ev[-1]["text"] and "−5,0\u00a0% sur la veille" in ev[-1]["text"] and "49,7\u00a0GW (+0,8\u00a0GW depuis ce matin)" in ev[-1]["text"],
+      f"tomorrow's day-ahead and the TTF with their moves, nuclear against the brief's 48,9 GW: {ev[-1]['text']}")
+check("Tomorrow's day-ahead 171 €/MWh (−10 % on today)" in ev[-1]["text_en"] and ev[-1]["tone"] == "down", f"the line in English, its tone from the day-ahead: {ev[-1]}")
+check(stale["context"] == [], "a brief from another day: no context")
+ol = morning["outlook"]
+check({k: v["tone"] for k, v in ol.items()} == {"power": "down", "gas": "down", "oil": "flat", "carbon": "up"}, f"week-ahead bubbles from the 7-day move, ±1 %: {ol}")
+check(ol["power"]["text"].startswith("Cal 27 en baisse de 5,0") and "sur la semaine" in ol["power"]["text"] and ol["oil"]["text_en"].startswith("Brent steady over 7 days"),
+      f"week-ahead sentences: {ol['power']['text']} / {ol['oil']['text_en']}")
+src_md = open(os.path.join(ROOT, 'scripts', 'market_digest.py'), encoding='utf-8').read()
+check(not any(w in src_md for w in ("urllib", "requests", "http", "socket", "PROXY", "ANTHROPIC")), "market_digest.py reaches no network and calls no AI")
+fm = open(os.path.join(ROOT, 'scripts', 'fetch_market_notes.py'), encoding='utf-8').read()
+check("market_digest.run" not in fm, "the market notes no longer write the context")
 
-# ── the TV merge ──
-digest = [{"topic": "France", "text": "Le nucléaire progresse.", "tone": "down"},
-          {"topic": "Golfe", "text": "Les attaques dans le détroit d'Ormuz entretiennent la prime de risque.", "tone": "down"},
-          {"topic": "Norvège", "text": "Des pannes en Norvège réduisent les flux de gaz.", "tone": "up"},
-          {"topic": "Carbone", "text": "Le CO₂ monte.", "tone": "up"}]
-day = [{"topic": "Spot", "text": "Le retour du vent fait chuter le spot."},
-       {"topic": "Gaz et Ormuz", "text": "Le gaz a rebondi après l'attaque d'un méthanier qatari dans le détroit d'Ormuz."},
-       {"topic": "Nucléaire", "text": "Huit EPR2 annoncés."}]
-m = MC.merge_topics(day, digest)
-check([(x["topic"], x["from"]) for x in m] == [("Gaz et Ormuz", "brief"), ("Norvège", "digest"), ("Carbone", "digest")],
-      f"brief first, digest only for subjects the brief leaves: {[(x['topic'], x['from']) for x in m]}")
-check(m[0]["tone"] == "up", "the brief's topic takes the tone of its main cause")
-check(not any(x["topic"] == "Golfe" for x in m), "the Gulf read by both: the brief's reading only")
-check(MC.merge_topics([], digest)[0]["topic"] == "Golfe", "no brief: the digest's topics (France left out)")
+# ── the TV merge: the context's markets-and-world subjects ──
+ctx = [{"topic": "Spot", "text": "Le retour du vent fait chuter le spot.", "tone": "down"},
+       {"topic": "Gaz et Ormuz", "text": "Le gaz a rebondi après l'attaque d'un méthanier qatari dans le détroit d'Ormuz.", "tone": "up"},
+       {"topic": "Carbone", "text": "Le CO₂ monte.", "tone": "up"}]
+m = MC.merge_topics(ctx, [])
+check([x["topic"] for x in m] == ["Gaz et Ormuz", "Carbone"], f"the TV keeps the markets-and-world subjects: {[x['topic'] for x in m]}")
+check(m[0]["tone"] == "up", "the TV keeps the context's tone")
 src = open(os.path.join(ROOT, 'scripts', 'build_tv.py'), encoding='utf-8').read()
 check("MC.merge_topics(" in src, "build_tv.py builds the TV context with market_conv.merge_topics")
 tv = open(os.path.join(ROOT, 'tv', 'index.html'), encoding='utf-8').read()
@@ -119,17 +158,7 @@ check(MC.nuclear_signal(52.8, 55.4) == 1 and MC.nuclear_signal(56.0, 54.0) == -1
 import news_letter as NL  # noqa: E402
 check(NL.GAS_EFF == MC.GAS_EFF and NL.GAS_CO2 == MC.GAS_CO2, "PowerBrunch uses the shared convention")
 
-# ── the prompt, offline, on the repository's data ──
-b = json.load(open(os.path.join(ROOT, 'data', 'newsletter_brief.json'), encoding='utf-8'))
-os.environ["DIGEST_DAY"] = b["asof"]
-p = MD.build_payload()
-check(p.get("morning_brief") and len(p["morning_brief"]["topics"]) == len([x for x in b["daily"] if x.get("text")]), "the brief is in the prompt")
-check(isinstance((p.get("since_brief") or {}).get("changed"), list), "what changed since the brief is listed")
-check("Depuis ce matin" in MD.SYSTEM and "TTF / 0,5 + 0,37 × EUA" in MD.SYSTEM and "malgré" in MD.SYSTEM, "the conventions are in the prompt")
-check("gas_plant_cost_eur_mwh" in p["market_figures"] or not p["market_figures"].get("ttf"), "the gas plant cost is given by the convention")
-del os.environ["DIGEST_DAY"]
-
 if errors:
     print('\n'.join('✗ ' + e for e in errors))
     sys.exit(1)
-print(f'✓ market conventions: {len(SIGNS)} effect signs, {len(POST)} tone checks, brief before digest on the TV, prompt built offline')
+print(f'✓ market conventions: {len(SIGNS)} effect signs, {len(POST)} tone checks, {len(ARROWS)} arrows, context = morning brief, no network')

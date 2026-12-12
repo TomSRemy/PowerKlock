@@ -29,13 +29,17 @@ jobs:
           GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}
           GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          DIGEST_MODEL: ${{ vars.DIGEST_MODEL }}
         run: python scripts/fetch_market_notes.py
-      - name: Commit the run status (dates and section names only, no text) and the week's context (own words)
+      # the day's market context: the morning brief's topics, the afternoon's computed « depuis ce matin » line and the
+      # week-ahead trends from prices (no AI, no network), even when the mailbox could not be read
+      - name: Market context from the morning brief
+        if: always()
+        run: python scripts/market_digest.py
+      - name: Commit the run status (dates and section names only, no text) and the market context
+        if: always()
         run: |
           git config user.name "PowerDesk Bot"; git config user.email "bot@powerdesk.local"
-          git add data/market_notes_status.json data/market_digest.json data/history/digest_outlook.json data/desk_views.json
+          git add data/market_notes_status.json data/market_digest.json data/desk_views.json
           git diff --staged --quiet && exit 0
           git commit -q -m "data: market notes status $(date -u '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push && exit 0; git rebase --abort 2>/dev/null || true; sleep 5; done

@@ -1,37 +1,65 @@
 {
- "updated": "2026-12-11T16:32:34+00:00",
- "asof": "2026-12-11",
- "notes": 6,
- "engine": "proxy",
+ "updated": "2026-12-12T09:36:51+00:00",
+ "asof": "2026-12-12",
+ "engine": "brief",
+ "brief_written": "2026-12-12T04:53:38+00:00",
+ "morning": {
+  "nuclear_gw": 48.9
+ },
  "context": [
   {
-   "topic": "France",
-   "topic_en": "France",
-   "text": "La disponibilité du parc nucléaire français est de 51,0 GW, soit 5,7 GW en dessous de la prévision de l'exploitant, ce qui soutient les prix. Le vent est proche de sa normale et les températures sont supérieures d'environ 3 °C aux normales, ce qui fait baisser les prix. Malgré cela, le nucléaire disponible se situe sous la prévision de l'exploitant,.",
-   "text_en": "French nuclear availability is 51.0 GW, 5.7 GW below the operator's forecast, which supports prices. The wind is close to its normal and temperatures are about 3 °C above normal, which lowers prices. However, the available nuclear power is below the operator's forecast,.",
+   "topic": "Spot",
+   "topic_en": "Spot",
+   "text": "Le spot français remonte à 190 €/MWh pour ce samedi, en hausse de 4 % sur vendredi, avec un vent d'environ 30 % sous sa normale. La France cote au même prix que la Belgique une grande partie de la journée, et à peine au-dessus de l'Allemagne, à 188 €/MWh.",
+   "text_en": "The French spot rises to 190 €/MWh for this Saturday, up 4 % on Friday, with wind about 30 % below normal. France trades at the same price as Belgium for much of the day, and barely above Germany, at 188 €/MWh.",
+   "tone": "up"
+  },
+  {
+   "topic": "Nucléaire",
+   "topic_en": "Nuclear",
+   "text": "Le nucléaire disponible recule nettement, à environ 48,9 GW d'après les arrêts déclarés, soit 2,1 GW de moins en un jour et 7,8 GW sous la prévision de l'exploitant. Aucun article n'explique encore ce recul.",
+   "text_en": "Available nuclear falls sharply, to about 48.9 GW according to declared outages, 2.1 GW less in a day and 7.8 GW below the operator's forecast. No article explains this drop yet.",
+   "tone": "up"
+  },
+  {
+   "topic": "Gaz et courbe",
+   "topic_en": "Gas and curve",
+   "text": "Le gaz a reculé de 5 % vendredi, à 74 €/MWh, avec des importations de GNL proches de leurs records. Le coût d'une centrale au gaz descend vers 178 €/MWh, et la prime du spot au-dessus de ce coût reste faible. La courbe suit : le contrat janvier perd 4 % à 185 €/MWh et le Cal 27 2 % à 114 €/MWh.",
+   "text_en": "Gas fell 5 % on Friday, to 74 €/MWh, with LNG imports close to their records. A gas plant's cost drops towards 178 €/MWh, and the spot's premium above that cost stays small. The curve follows: the January contract loses 4 % to 185 €/MWh and Cal 27 2 % to 114 €/MWh.",
+   "tone": "down"
+  },
+  {
+   "topic": "À venir",
+   "topic_en": "Ahead",
+   "text": "Le vent revient dimanche, puis faiblit nettement du 14 au 16 décembre, à environ la moitié de sa normale le 15, avec des températures un peu au-dessus des normales. Avec un parc nucléaire en retrait, ces trois jours sont les plus exposés de la semaine.",
+   "text_en": "Wind returns on Sunday, then weakens markedly from 14 to 16 December, to about half of normal on the 15th, with temperatures slightly above normal. With the nuclear fleet down, these three days are the week's most exposed.",
    "tone": "down"
   }
  ],
  "outlook": {
-  "oil": {
+  "power": {
    "tone": "down",
-   "text": "La reprise des exportations du Golfe modère les cours du brut",
-   "text_en": "The recovery of Gulf exports moderates crude oil prices"
+   "text": "Cal 27 en baisse de 5,4 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "Cal 27 down 5.4 % over 7 days: falling trend over the week",
+   "move_7d_pct": -5.44
   },
   "gas": {
-   "tone": "up",
-   "text": "Les attaques de navires se poursuivent autour d'Ormuz, ce qui pousse les prix du gaz à la hausse sur la semaine",
-   "text_en": "Ship attacks continue around Ormuz, which pushes gas prices up"
+   "tone": "down",
+   "text": "TTF en baisse de 9,2 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "TTF down 9.2 % over 7 days: falling trend over the week",
+   "move_7d_pct": -9.18
   },
-  "power": {
-   "tone": "up",
-   "text": "Le nucléaire disponible se situe sous la prévision de l'exploitant, ce qui pousse les prix à la hausse sur la semaine",
-   "text_en": "Available nuclear power is below the operator's forecast, which pushes prices up"
+  "oil": {
+   "tone": "down",
+   "text": "Brent en baisse de 3,0 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "Brent down 3.0 % over 7 days: falling trend over the week",
+   "move_7d_pct": -2.97
   },
   "carbon": {
-   "tone": "flat",
-   "text": "Le carbone bénéficie d’une demande accrue des énergéticiens, mais les prix restent stables sur la semaine",
-   "text_en": "Carbon benefits from increased demand from energy companies, but prices remain stable over the week"
+   "tone": "down",
+   "text": "EUA en baisse de 3,7 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "EUA down 3.7 % over 7 days: falling trend over the week",
+   "move_7d_pct": -3.66
   }
  }
 }

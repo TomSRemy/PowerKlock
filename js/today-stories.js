@@ -115,10 +115,10 @@
       if (ty) { const tP = ty.dates.map((x, j) => [x, ty.values[j]]), tb = back(tP, 7), tl2 = last(tP); if (tb != null && tl2) sent += ' ' + T(`Le gaz seul pèserait ${B('≈ ' + S(2 * (tl2[1] - tb), 1) + ' €')} sur la semaine.`, `Gas alone would weigh ${B('≈ ' + S(2 * (tl2[1] - tb), 1) + ' €')} on the week.`); }
       fc.push(card('Cal ' + c.y + ' · France', N(l[1], 1), '€/MWh', d == null ? '' : S(d, 1) + ' € ' + T('sur 7 jours', 'over 7 days'), tone(d, 0.3), sent, since(c.pts, 60), null, AX60)); });
     if (fc.length) out.push({ id: 'fwd', name: T('Forwards', 'Forwards'), icon: 'fwd', cards: fc });
-    // why it moves: the market notes' points (France first), one card each, right after the prices
+    // why it moves: the PowerKlock morning brief's topics (and the afternoon's computed « depuis ce matin »), one card each, right after the prices
     const esc = window.PK && PK.esc ? PK.esc : x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const isEn = !((!window.PKI18n || PKI18n.lang !== 'en'));
-    const ctx = (k.ctx || []).filter(c => c && c.text).slice(0, 4);
+    const ctx = (k.ctx || []).filter(c => c && c.text).slice(0, 5);
     if (ctx.length) {
       // the figures a note talks about, so the card says what it explains: France's spot and Cal always, then gas, oil, CO₂, nuclear when named
       const fx = (n, v, u, d, du, inv, sr) => v == null ? null : { n, v: N(v, v >= 100 ? 0 : 1) + ' ' + u, d: d == null ? '' : S(d, 1) + du, t: tone(d, 0.05, inv), sr: (sr || []).filter(x => x != null) };
@@ -138,7 +138,7 @@
         return { kind: 'text', label: T('Pourquoi ça bouge · ', 'Why it moves · ') + top,
           q: tn === 'up' ? T('Ce qui pousse les prix à la hausse', 'What is pushing prices up') : tn === 'down' ? T('Ce qui fait baisser les prix', 'What is pulling prices down') : T('Ce qui fait bouger les prix', 'What is moving prices'),
           figs: pick(c.text + ' ' + (c.text_en || '')), tone: tn, sent: esc(isEn ? (c.text_en || c.text) : c.text),
-          src: T('Rédigé automatiquement à partir des données et de la veille PowerKlock', 'Written automatically from PowerKlock’s data and news watch') + (k.dgAsof ? ' · ' + day(k.dgAsof) : '') }; }) };
+          src: (c.kind === 'since' ? T('Calculé à partir des données du site PowerKlock', 'Computed from PowerKlock’s site data') : T('Point du matin PowerKlock', 'PowerKlock morning brief')) + (k.dgAsof ? ' · ' + day(k.dgAsof) : '') }; }) };
       const ip = out.findIndex(x => x.id === 'price'); out.splice(ip + 1, 0, why);
     }
     // Europe: today's average price, zone by zone, France highlighted (the Europe reel)
@@ -165,9 +165,9 @@
         T(`En moyenne ${B(N(L.cycles_day, 1) + ' ' + T('cycles', 'cycles'))} par jour. Plus l’écart entre heures creuses et heures pleines est grand, plus une batterie gagne.`, `On average ${B(N(L.cycles_day, 1) + ' cycles')} a day. The wider the gap between cheap and dear hours, the more a battery earns.`), [], '#FBBF24'));
       const ie = out.findIndex(x => x.id === 'europe'), at = ie >= 0 ? ie + 1 : out.findIndex(x => x.id === 'price') + 1;
       out.splice(at, 0, { id: 'batt', name: T('Batterie', 'Battery'), icon: 'batt', cards: bc }); }
-    // the week ahead: the market notes' call for each market
+    // the week ahead: the trend of each market's price over 7 days (±1 %, scripts/market_digest.py › outlook)
     const LK = k.look || {}, MK = [['power', T('Électricité', 'Power')], ['gas', T('Gaz', 'Gas')], ['oil', T('Pétrole', 'Oil')], ['carbon', 'CO₂']].filter(([m]) => LK[m] && LK[m].tone);
-    if (MK.length) out.push({ id: 'ahead', name: T('À venir', 'Ahead'), icon: 'ahead', cards: [{ kind: 'list', label: T('La semaine à venir · notes de marché', 'The week ahead · market notes'),
+    if (MK.length) out.push({ id: 'ahead', name: T('À venir', 'Ahead'), icon: 'ahead', cards: [{ kind: 'list', label: T('La semaine à venir · tendance des prix', 'The week ahead · price trend'),
       items: MK.map(([m, n]) => ({ n, tone: LK[m].tone, text: esc(isEn ? (LK[m].text_en || LK[m].text) : LK[m].text) })) }] });
     // three circles, three reels: the day, the week, the month (reel.html?r=jour|semaine|mois), each played whole,
     // one progress segment per scene; a tap moves scene by scene

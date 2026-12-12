@@ -351,7 +351,7 @@ async function _mrnFacts() {
   const [a, b, c, fwd, cs, chain, sum, neg, gos, dg, rted, wxo, fmo] = await Promise.all([_mrnDaily(t), _mrnDaily(tm), _mrnDaily(y), _mrnFwd(), _mrnSeries(), _mrnChain(), (window.pkSummaryFR || _mrnSummary)().catch(() => null), _mrnNeg(), _mrnGoCsv(), _mrnGet('dg', DATA_BASE + 'market_digest.json'), _mrnGet('rted', DATA_BASE + 'history/rte/fr_daily.json').catch(() => null), _mrnGet('wx', DATA_BASE + 'weather_outlook.json').catch(() => null), _mrnGet('fm', DATA_BASE + 'history/fr_forward_monthly.json').catch(() => null)]);
   const S = (cs && cs.series) || {}, P = k => (S[k] || {}).points || [];
   const dgFresh = dg && Date.now() - Date.parse(dg.updated) < 5 * 864e5;
-  const k = { t, tm, y, cs, P, gos, neg, look: dgFresh ? (dg.outlook || {}) : {}, ctx: dgFresh ? (dg.context || []) : [] };   // ctx: the market notes' « what moved », for the stories
+  const k = { t, tm, y, cs, P, gos, neg, look: dgFresh ? (dg.outlook || {}) : {}, ctx: dgFresh ? (dg.context || []) : [] };   // ctx: the morning brief's topics, for the stories
   const fr = j => j && j.zones && j.zones.FR;
   k.today = _mrnHourly(fr(a)); k.tomorrow = _mrnHourly(fr(b)); k.yday = _mrnHourly(fr(c));
   k.todayQ = _mrnQuarter(fr(a)); k.tomorrowQ = _mrnQuarter(fr(b)); k.ydayQ = _mrnQuarter(fr(c));   // the spot chart, by quarter-hour
@@ -1344,7 +1344,7 @@ function _mrnM0Win(t) {
 function _mrnTileDef(id) {
   const k = MRN.k; if (!k || !MRN_WIN[id] || !window.PKTile) return null;
   const W = MRN_WIN[id](k), look = W.look && k.look && k.look[W.look];
-  const chip = look && look.tone ? `<span class="wk-chip ${look.tone === 'up' ? 'wk-up' : look.tone === 'down' ? 'wk-dn' : 'wk-fl'}" title="${_mT('Semaine à venir · notes de marché', 'Week ahead · market notes')}">${look.tone === 'up' ? '↑ ' + _mT('haussier', 'bullish') : look.tone === 'down' ? '↓ ' + _mT('baissier', 'bearish') : '→ ' + _mT('neutre', 'neutral')}</span>` : '';
+  const chip = look && look.tone ? `<span class="wk-chip ${look.tone === 'up' ? 'wk-up' : look.tone === 'down' ? 'wk-dn' : 'wk-fl'}" title="${_mT('Semaine à venir · tendance des prix sur 7 jours', 'Week ahead · price trend over 7 days')}">${look.tone === 'up' ? '↑ ' + _mT('haussier', 'bullish') : look.tone === 'down' ? '↓ ' + _mT('baissier', 'bearish') : '→ ' + _mT('neutre', 'neutral')}</span>` : '';
   let more = '';
   if (id === 'ttf') { const st = _mrnLast(k.P('agsi')), ly = st && _mrnBack(k.P('agsi'), 365); if (st && ly != null) more = _mT(`Stocks de gaz UE ${_mN(st[1], 1)} % contre ${_mN(ly, 1)} % il y a un an.`, `EU gas storage ${_mN(st[1], 1)} % against ${_mN(ly, 1)} % a year ago.`); }
   if (id === 'nuc') { const fc = _mrnLast(k.P('fr_nuc_avail_fc')); if (fc) more = _mT(`Prévision de l’exploitant : ${_mN(fc[1] / 1000, 1)} GW. Moins de nucléaire, c’est plus de gaz appelé et des prix en hausse.`, `Operator forecast: ${_mN(fc[1] / 1000, 1)} GW. Less nuclear means more gas called and firmer prices.`); }

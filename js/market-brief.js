@@ -1,8 +1,8 @@
 // ════════════════════════════════════════════════════════════════════
 // MARKET BRIEF and NEXT 30 DAYS (catalogue widgets, any dashboard)
 //   market-brief  the week in energy markets, in the order of a broker's
-//                 morning note: context (France first, written from the market
-//                 notes and news, data/market_digest.json), oil, gas,
+//                 morning note: context (the PowerKlock morning brief's topics,
+//                 data/market_digest.json), oil, gas,
 //                 carbon, power spot, power forwards — each with its move
 //   next-30-days  what the coming month looks like for French power: the
 //                 month-ahead forward, weather week by week against normal
@@ -67,43 +67,11 @@
   // where the price sits in its 60-day range, in words
   const range = pts => { const s = since(pts, 60).map(p => p[1]); if (s.length < 10) return ''; const v = s[s.length - 1], lo = Math.min(...s), hi = Math.max(...s);
     return v >= hi - 1e-9 ? ', au plus haut sur 60 jours' : v <= lo + 1e-9 ? ', au plus bas sur 60 jours' : (v - lo) / ((hi - lo) || 1) > 0.85 ? ', près du plus haut sur 60 jours' : (v - lo) / ((hi - lo) || 1) < 0.15 ? ', près du plus bas sur 60 jours' : ''; };
-  // the market notes received in the last 10 days (signed-in users only for the e-mailed one; the daily report is public):
-  // per market, the tone of what each said — never their text, only rising / easing / neutral. The daily report's tone is
-  // scored by its fetch job with these same word lists (scripts/fetch_fr_market.py, tone_score: data/fr_market.json
-  // marketInsightsTone), which keeps no text; the e-mailed note is scored here
-  const UPW = /\b(tight\w*|tense|tension\w*|ris(e|es|ing)|higher|increas\w*|support\w*|firm\w*|bullish|pressure\w*|spik\w*|jump\w*|surg\w*|climb\w*|strong\w*|gain\w*|deteriorat\w*|disrupt\w*|risk\w*)\b/gi;
-  // the French notes (Opéra Énergie): the same idea in French
-  const UPF = /(hausse|haussi\w*|tensions?|tendu\w*|progress\w*|rebond\w*|grimp\w*|flamb\w*|bondi\w*|envol\w*|risques?|perturbation\w*|fragil\w*)/gi;
-  const DNW = /\b(eas(e|es|ed|ing)|fall\w*|fell|lower\w*|declin\w*|drop\w*|bearish|weak\w*|loosen\w*|relief|soft\w*|improv\w*|calm\w*|resilient|ample|comfortable|down\w*)\b/gi;
-  const DNF = /(baisse|baissi\w*|recul\w*|repli\w*|détente|détend\w*|chut\w*|accalmie|reflu\w*|excédent\w*|abondan\w*|amélior\w*)/gi;
-  const tone = t => (String(t).match(UPW) || []).length + (String(t).match(UPF) || []).length - (String(t).match(DNW) || []).length - (String(t).match(DNF) || []).length;
-  async function notes() {
-    const out = { ctx: [], brent: [], ttf: [], eua: [], cal: [] }, add = (name, txt) => {
-      const n = String(name).toLowerCase(), k = /context|macro|geopol/.test(n) ? 'ctx' : /oil|brent|pétrole|petrole/.test(n) ? 'brent' : /gas|gaz/.test(n) ? 'ttf' : /co2|co₂|carbon/.test(n) ? 'eua' : /electric|power|lectricit/.test(n) ? 'cal' : null;
-      if (k && txt) out[k].push(tone(txt)); };
-    try { const fm = await get('fr_market.json'), mt = fm && fm.marketInsightsTone, d = (mt && mt.date || '').slice(0, 10);
-      if (mt && d && Date.now() - Date.parse(d) < 10 * 864e5) { if (typeof mt.gas === 'number') out.ttf.push(mt.gas); if (typeof mt.power === 'number') out.cal.push(mt.power); } } catch (_) {}
-    try { const cl = window.PKAccount && PKAccount.user && PKAccount.client && PKAccount.client();
-      if (cl) { // the latest note of each source (ENGIE by e-mail; Opéra Énergie, TotalEnergies, ElCom, Axpo on the web) of the last 10 days
-        const r = await cl.from('market_note').select('source, note_date, sections').order('note_date', { ascending: false }).limit(24), seen = new Set();
-        (r.data || []).forEach(n => { if (seen.has(n.source) || Date.now() - Date.parse(n.note_date) >= 10 * 864e5) return; seen.add(n.source);
-          (n.sections || []).forEach(x => add(x.name, (x.headline || '') + ' ' + (x.points || []).join(' '))); }); } } catch (_) {}
-    return out;
-  }
-  // the right-hand column: what the notes said against what the price did
-  function verdict(tones, move, isCtx) {
-    if (!tones || !tones.length) return '<span class="wk-n">pas de commentaire d’analyste reçu cette semaine</span>';
-    const up = tones.filter(t => t > 0).length, dn = tones.filter(t => t < 0).length;
-    if (isCtx) return `<span class="wk-n">les analystes voient un risque ${up > dn ? '<b class="wk-up">haussier</b>' : dn > up ? '<b class="wk-dn">baissier</b>' : 'équilibré'} pour les prix</span>`;
-    const exp = up && dn ? 'avis partagés' : up ? 'hausse attendue' : dn ? 'baisse attendue' : 'pas de sens annoncé';
-    if ((up && dn) || (!up && !dn) || move == null || Math.abs(move) < 0.5) return `<span class="wk-n">Analystes : ${exp} · prix ${move == null ? '–' : fr(move) + ' % sur 7 jours'}</span>`;
-    const ok = (up > 0) === (move > 0);
-    return `<span class="wk-n"><b class="${ok ? 'wk-ok' : 'wk-ko'}">${ok ? '✓ vu juste' : '✗ raté'}</b> · analystes : ${exp} ; le prix a fait ${fr(move)} % sur 7 jours</span>`;
-  }
-
 
   // ── What moved and why: per market, the trend for the week ahead (bubble + its source), what happened and why, without
-  //    the levels the tiles above already show; then whether the market notes' calls came true (data/history/digest_outlook.json)
+  //    the levels the tiles above already show. The context is the morning brief's (scripts/market_digest.py, no AI there);
+  //    the week-ahead bubbles come from prices alone (±1 % over 7 days). The « vu juste ? » score of the market notes'
+  //    calls was retired with them (12 Dec. 2026): a call read from the price trend scored against the price says nothing
   const css3 = `
   .why3{display:flex;flex-direction:column;font-size:13px;line-height:1.5;color:var(--text2)}
   .why3-r{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid var(--border);align-items:baseline}
@@ -114,6 +82,7 @@
   .why3-b .wk-chip{font-size:10.5px} .why3-src{display:block;font-size:10px;color:var(--text3);margin-top:2px}
   .why3 b{color:var(--text);font-weight:600}
   .why3-line{display:block} .why3-line+.why3-line{margin-top:4px}
+  .why3-since{padding-top:4px;border-top:1px dashed var(--border)} .why3-since .why3-src{display:inline;margin:0 0 0 4px}
   .why4{gap:12px}
   .why4-ctx{border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--bg3, rgba(255,255,255,.02));display:grid;gap:6px;color:var(--text)}
   .why4-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -132,7 +101,6 @@
   .why4-next.none{color:var(--text3);font-style:italic}
   .why4-t > .why3-src{margin-top:2px}
   .why3-next{display:block;font-size:12px;color:var(--text3);margin-top:8px;padding-top:6px;border-top:1px dashed var(--border, rgba(255,255,255,.08))} .why3-next b{color:var(--text2)}
-  .why3-an{margin-top:8px;background:var(--bg3);border-radius:8px;padding:8px 12px;font-size:12.5px} .why3-an .wk-ok{color:var(--accent)} .why3-an .wk-ko{color:#fbbf24}
   @media (max-width:700px){.why3-r{grid-template-columns:1fr;gap:3px}.why3-k{flex-direction:row;align-items:center;flex-wrap:wrap}}`;
   if (!document.getElementById('why3-css')) { const st = document.createElement('style'); st.id = 'why3-css'; st.textContent = css3; document.head.appendChild(st); }
   const isFr = () => !window.PKI18n || PKI18n.lang !== 'en';
@@ -151,30 +119,28 @@
   }
 
   async function brief(host) {
-    const [cs, chain, sum, nt, dg, hist, go, auct] = await Promise.all([get('history/commodities_series.json'), get('history/fr_market_calchain.json'),
-      (window.pkSummaryFR || window.pkSummary) ? (window.pkSummaryFR || window.pkSummary)().catch(() => null) : null, notes(), get('market_digest.json'), get('history/digest_outlook.json'), goCsv(), get('go_auctions.json')]);
+    const [cs, chain, sum, dg, go, auct] = await Promise.all([get('history/commodities_series.json'), get('history/fr_market_calchain.json'),
+      (window.pkSummaryFR || window.pkSummary) ? (window.pkSummaryFR || window.pkSummary)().catch(() => null) : null, get('market_digest.json'), goCsv(), get('go_auctions.json')]);
     const S = cs && cs.series || {}, P = k => (S[k] || {}).points || [];
     await PKConv.calGas();   // how the Cal follows gas (the site's one sentence)
     const fresh = dg && Date.now() - Date.parse(dg.updated) < 5 * 864e5, ctxT = fresh ? (dg.context || []) : [], OL = fresh ? (dg.outlook || {}) : {};
-    const NOTE = T('notes de marché · rédigé automatiquement', 'market notes · written automatically'), PRICE = T('tendance des prix', 'price trend');
+    const BRIEF = T('Point du matin <span translate="no">PowerKlock</span>', '<span translate="no">PowerKlock</span> morning brief'), PRICE = T('tendance des prix', 'price trend');
+    const SINCE = T('calculé à partir des données du site', 'computed from the site’s data');
     const chip = t => `<span class="wk-chip ${t === 'up' ? 'wk-up' : t === 'down' ? 'wk-dn' : 'wk-fl'}">${t === 'up' ? '↑ ' + T('haussier', 'bullish') : t === 'down' ? '↓ ' + T('baissier', 'bearish') : '→ ' + T('neutre', 'neutral')}</span>`;
     const byPrice = c => c == null || Math.abs(c) < 1 ? 'flat' : c > 0 ? 'up' : 'down';
     const txt = o => { if (!o) return ''; const t = String((isFr() ? o.text : (o.text_en || o.text)) || '').replace(/\.?\s*$/, '.'); return esc(t.charAt(0).toUpperCase() + t.slice(1)); };
-    // the bubble: the notes' call for the week ahead when there is one, else the direction prices took over 7 days.
-    // A note's call can go stale (written days ago): when the figure shown next to it has since moved the other
-    // way, trust that computed figure instead of repeating a chip that now contradicts it.
-    const look = (key, tones, move) => { const o = OL[key], computed = byPrice(move);
-      if (o && o.tone && (computed === 'flat' || o.tone === computed)) return [o.tone, NOTE, o];
-      // a note or the notes' words against the week's price move: the bubble follows the price (the owner, 10 Dec. 2026:
-      // gas shown « haussier » while it lost 6 % on the week)
-      if (computed !== 'flat') return [computed, PRICE, null];
-      const up = (tones || []).filter(x => x > 0).length, dn = (tones || []).filter(x => x < 0).length;
-      if (up || dn) return [up > dn ? 'up' : dn > up ? 'down' : 'flat', NOTE, null];
-      return [computed, PRICE, null]; };
+    // the bubble: the direction prices took over 7 days (±1 %), with the week-ahead sentence computed from the same move
+    // (scripts/market_digest.py › outlook); a sentence whose tone no longer matches the price shown is left out
+    const look = (key, move) => { const o = OL[key], computed = byPrice(move);
+      return [computed, PRICE, o && o.tone === computed ? o : null]; };
     const R = [];   // [label, [tone, source, outlook], text]
-    if (ctxT.length) { const u = ctxT.filter(c => c.tone === 'up').length - ctxT.filter(c => c.tone === 'down').length;
-      R.push([T('Contexte', 'Context'), [u > 0 ? 'up' : u < 0 ? 'down' : 'flat', NOTE, null],
-        ctxT.map(c => `<span class="why3-line"><b>${esc(isFr() ? c.topic : (c.topic_en || c.topic))}</b> : ${esc(String((isFr() ? c.text : (c.text_en || c.text)) || '').replace(/\.?\s*$/, '.'))}</span>`).join('')]); }
+    // the morning brief's topics, each with its arrow, then the afternoon's « depuis ce matin » line (computed, said so)
+    const arw = t => `<span class="${t === 'up' ? 'wk-up' : t === 'down' ? 'wk-dn' : 'wk-fl'}">${t === 'up' ? '↑' : t === 'down' ? '↓' : '→'}</span> `;
+    const ctxB = ctxT.filter(c => c.kind !== 'since'), ctxS = ctxT.filter(c => c.kind === 'since');
+    if (ctxB.length) { const u = ctxB.filter(c => c.tone === 'up').length - ctxB.filter(c => c.tone === 'down').length;
+      R.push([T('Contexte', 'Context'), [u > 0 ? 'up' : u < 0 ? 'down' : 'flat', BRIEF, null],
+        ctxT.map(c => `<span class="why3-line${c.kind === 'since' ? ' why3-since' : ''}">${arw(c.tone)}<b>${esc(isFr() ? c.topic : (c.topic_en || c.topic))}</b> : ${esc(String((isFr() ? c.text : (c.text_en || c.text)) || '').replace(/\.?\s*$/, '.'))}${c.kind === 'since' ? ` <span class="why3-src">${SINCE}</span>` : ''}</span>`).join('')]); }
+    else if (ctxS.length) R.push([T('Contexte', 'Context'), [ctxS[0].tone || 'flat', SINCE, null], ctxS.map(c => `<span class="why3-line">${arw(c.tone)}<b>${esc(isFr() ? c.topic : (c.topic_en || c.topic))}</b> : ${esc(isFr() ? c.text : (c.text_en || c.text))}</span>`).join('')]);
     // power: how the Cal follows gas (PKConv.calGasText) and what the week's gas move alone would add (PKConv.gasPart),
     // the two following years, the spot's direction
     const yrs = chain && chain.FR && chain.FR.years, ys = yrs ? Object.keys(yrs).sort().slice(0, 3) : [];
@@ -195,7 +161,7 @@
         parts.push(wd === 'down' ? T(`Le spot recule sur la semaine (${s1(wp, 0)} %)${d3}.`, `Spot eases over the week (${s1(wp, 0)} %)${d3}.`)
           : wd === 'up' ? T(`Le spot monte sur la semaine (${s1(wp, 0)} %)${d3}.`, `Spot rises over the week (${s1(wp, 0)} %)${d3}.`)
           : T(`Le spot reste stable sur la semaine${d3}.`, `Spot holds over the week${d3}.`)); }
-      R.push([T('Électricité', 'Power'), look('power', nt.cal, wk(p1)), parts.join(' '), `${n1(l[1])} €/MWh<small>Cal ${String(ys[0]).slice(2)} · ${s1(wk(p1))} % ${T('sur 7 j', 'on 7 d')}</small>`]);
+      R.push([T('Électricité', 'Power'), look('power', wk(p1)), parts.join(' '), `${n1(l[1])} €/MWh<small>Cal ${String(ys[0]).slice(2)} · ${s1(wk(p1))} % ${T('sur 7 j', 'on 7 d')}</small>`]);
     }
     // French nuclear: available now, against the operator's forecast (THE nuclear signal, PKConv.nuclear: below it supports
     // prices, above it weighs on them; it also sets the bubble), and, named as such, against a week and a year ago
@@ -216,19 +182,19 @@
       const nxt = avg == null ? null : { text: `${Math.abs(avg) < 500 ? 'à cette période, la disponibilité bouge peu d’une semaine à l’autre' : `à cette période, le nucléaire disponible ${avg > 0 ? 'gagne' : 'perd'} en moyenne ${n1(Math.abs(avg) / 1000)} GW en 7 jours (${y0 - chg.length}–${y0 - 1})`}${miss != null && miss > 1000 ? `, et ${n1(miss / 1000)} GW annoncés par l’exploitant ne sont pas encore là : leur retour pèserait sur les prix, leur retard les soutiendrait` : ''}.`,
         text_en: `${Math.abs(avg) < 500 ? 'at this time of year availability moves little from one week to the next' : `at this time of year nuclear availability ${avg > 0 ? 'gains' : 'loses'} ${n1(Math.abs(avg) / 1000)} GW in 7 days on average (${y0 - chg.length}–${y0 - 1})`}${miss != null && miss > 1000 ? `, and ${n1(miss / 1000)} GW announced by the operator are not back yet: their return would weigh on prices, a delay would support them` : ''}.` };
       const sig = ng ? { up: 2, down: -2, flat: 0 }[ng.dir] : (mv == null ? null : -mv);   // the bubble follows the gap to the forecast
-      R.push([T('Nucléaire', 'Nuclear'), ((l2) => [l2[0], l2[1], l2[2] || nxt])(look('nuclear', null, sig)), parts.join(' '), `${gw(nl[1])} GW<small>${T('sur 63', 'of 63')}</small>`]); }
+      R.push([T('Nucléaire', 'Nuclear'), ((l2) => [l2[0], l2[1], l2[2] || nxt])(look('nuclear', sig)), parts.join(' '), `${gw(nl[1])} GW<small>${T('sur 63', 'of 63')}</small>`]); }
     const ttf = P('ttf'), st = last(P('agsi')), ly = st ? back(P('agsi'), 365) : null;
     if (ttf.length) { const ps = pos60(ttf), parts = [];
       if (ps) parts.push(T('TTF ', 'TTF ') + ps + '.');
       if (st && ly != null) parts.push(T(`Stocks UE <b>${s1(st[1] - ly)} pts</b> sur un an`, `EU storage <b>${s1(st[1] - ly)} pts</b> on a year`) + (st[1] < ly ? T(' : moins de marge pour l’hiver, un soutien aux prix.', ': less margin for winter, a support for prices.') : T(' : marge confortable pour l’hiver.', ': comfortable margin for winter.')));
-      R.push([T('Gaz', 'Gas'), look('gas', nt.ttf, wk(ttf)), parts.join(' '), `${n1(last(ttf)[1])} €/MWh<small>TTF · ${s1(wk(ttf))} % ${T('sur 7 j', 'on 7 d')}</small>`]); }
+      R.push([T('Gaz', 'Gas'), look('gas', wk(ttf)), parts.join(' '), `${n1(last(ttf)[1])} €/MWh<small>TTF · ${s1(wk(ttf))} % ${T('sur 7 j', 'on 7 d')}</small>`]); }
     const br = P('brent');
-    if (br.length) { const ps = pos60(br); R.push([T('Pétrole', 'Oil'), look('oil', nt.brent, wk(br)), ps ? 'Brent ' + ps + '.' : '', `Brent ${n1(last(br)[1])} $/b<small>${s1(wk(br))} % ${T('sur 7 j', 'on 7 d')}</small>`]); }
+    if (br.length) { const ps = pos60(br); R.push([T('Pétrole', 'Oil'), look('oil', wk(br)), ps ? 'Brent ' + ps + '.' : '', `Brent ${n1(last(br)[1])} $/b<small>${s1(wk(br))} % ${T('sur 7 j', 'on 7 d')}</small>`]); }
     const eua = P('eua'), coal = P('coal');
     if (eua.length) { const e = last(eua), d = e[1] - (back(eua, 7) || e[1]), parts = [];
       parts.push(T(`EUA : <b>${Math.abs(d) < 0.5 ? T('effet quasi nul', '') : s1(PKConv.co2Cost(d)) + ' €/MWh'}</b>${Math.abs(d) < 0.5 ? '' : ' sur le coût d’une centrale gaz'} sur la semaine.`, `EUA: <b>${Math.abs(d) < 0.5 ? 'almost no effect' : s1(PKConv.co2Cost(d)) + ' €/MWh'}</b>${Math.abs(d) < 0.5 ? '' : ' on a gas plant’s cost'} over the week.`));
       const c = last(coal); if (c) { const ps = pos60(coal); parts.push(T(`Charbon API2 <b>${n1(c[1])} $/t</b> (${s1(wk(coal))} %)`, `Coal API2 <b>${n1(c[1])} $/t</b> (${s1(wk(coal))} %)`) + (ps ? ', ' + ps : '') + '.'); }
-      R.push([T('Carbone, charbon', 'Carbon, coal'), look('carbon', nt.eua, wk(eua)), parts.join(' '), `EUA ${n1(e[1])} €/t<small>${s1(wk(eua))} % ${T('sur 7 j', 'on 7 d')}</small>`]); }
+      R.push([T('Carbone, charbon', 'Carbon, coal'), look('carbon', wk(eua)), parts.join(' '), `EUA ${n1(e[1])} €/t<small>${s1(wk(eua))} % ${T('sur 7 j', 'on 7 d')}</small>`]); }
     const val0 = a => { const bt = a.by_technology || [], v = bt.reduce((x, r) => x + (r.allocated_mwh || 0), 0); return v ? bt.reduce((x, r) => x + (r.allocated_mwh || 0) * (r.price_eur_mwh || 0), 0) / v : null; };
     if (go) {
       const y = new Date().getUTCFullYear(), g = goSeries(go, y + 1), parts = [];
@@ -248,28 +214,13 @@
       if (parts.length) R.push(['GO', [byPrice(c4), PRICE, goNext], parts.map(x => `<span class="why3-line">${x}</span>`).join(''), g.length ? `${n1(g[g.length - 1][1], 3)} €/MWh<small>Cal ${String(y + 1).slice(2)} · ${g.length > 1 ? s1(g[g.length - 1][1] - g[g.length - 2][1], 3) + ' ' + T('sur la sem.', 'on the week') : ''}</small>` : '']);   // one fact per line
     }
     if (!R.length) { host.innerHTML = `<div class="fuel-note">${T('Données de marché indisponibles.', 'Market data not available.')}</div>`; return; }
-    // the notes' record: each day's call against what the price did over the following 7 days (right: up and +1 % or more,
-    // down and −1 % or less, flat and within ±2 %), one call per week
-    let an = '';
-    const H = hist || {}, MK = { oil: P('brent'), gas: ttf, carbon: eua, power: ys.length ? yrs[ys[0]].dates.map((d, i) => [d, yrs[ys[0]].values[i]]) : [] };
-    const after = (pts, d, days) => { const i = pts.findIndex(p => p[0] >= d); if (i < 0) return null; const t0 = new Date(d + 'T12:00:00Z'); t0.setUTCDate(t0.getUTCDate() + days); const k = iso(t0); const j = pts.findIndex(p => p[0] >= k); return j < 0 ? null : (pts[j][1] / pts[i][1] - 1) * 100; };
-    const weeks = {}; Object.keys(H).sort().forEach(d => { const t0 = new Date(d + 'T12:00:00Z'); weeks[t0.getUTCFullYear() + '-' + Math.floor((t0 - Date.UTC(t0.getUTCFullYear(), 0, 1)) / 6048e5)] = d; });
-    let ok = 0, all = 0, lastLine = '';
-    Object.values(weeks).forEach(d => Object.entries(H[d]).forEach(([m, tone]) => { const c = MK[m] && after(MK[m], d, 7); if (c == null) return;
-      const right = tone === 'up' ? c >= 1 : tone === 'down' ? c <= -1 : Math.abs(c) <= 2; all++; if (right) ok++;
-      lastLine = T(`le ${new Date(d + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}, ${{ oil: 'pétrole', gas: 'gaz', power: 'électricité', carbon: 'carbone' }[m]} ${tone === 'up' ? 'en hausse' : tone === 'down' ? 'en baisse' : 'stable'} : <b class="${right ? 'wk-ok' : 'wk-ko'}">${right ? '✓ vu juste' : '✗ raté'}</b> (${s1(c)} %)`,
-        `on ${new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}, ${m} ${tone === 'up' ? 'up' : tone === 'down' ? 'down' : 'flat'}: <b class="${right ? 'wk-ok' : 'wk-ko'}">${right ? '✓ right' : '✗ wrong'}</b> (${s1(c)} %)`); }));
-    const first = Object.keys(H).sort()[0];
-    an = all >= 6 ? T(`<b>Les notes de marché ont-elles vu juste ?</b> ${ok} fois sur ${all} sur ${Object.keys(weeks).length} semaines ; dernier appel jugé : ${lastLine}.`, `<b>Did the market notes get it right?</b> ${ok} times out of ${all} over ${Object.keys(weeks).length} weeks; last call judged: ${lastLine}.`)
-      : first ? T(`<b>Les notes de marché ont-elles vu juste ?</b> Bilan dès que 3 semaines d’appels auront été comparées aux prix (suivi depuis le ${new Date(first + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' })}).`,
-        `<b>Did the market notes get it right?</b> The score shows once 3 weeks of calls can be checked against prices (tracked since ${new Date(first + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}).`) : '';
     // the context in full on top, then one tile per market: name and call, the key figure, today's text, and the week ahead
     // in a box pinned to the bottom of the tile, the same height in every tile (an empty box says there is no call)
     const ctxR = R.filter(r => r[0] === T('Contexte', 'Context')), mk = R.filter(r => r[0] !== T('Contexte', 'Context'));
     const ctx = ctxR.map(([k, [tone, src], text]) => `<div class="why4-ctx"><div class="why4-h"><span class="why4-n">${k}</span>${chip(tone)}<span class="why3-src">${src}</span></div><div>${text}</div></div>`).join('');
     host.innerHTML = `<div class="why3 why4">${ctx}<div class="why4-g">${mk.map(([k, [tone, src, o], text, fig]) => `<div class="why4-t ${tone === 'up' ? 'up' : tone === 'down' ? 'down' : 'flat'}"><div class="why4-h"><span class="why4-n">${k}</span>${chip(tone)}</div>` +
       (fig ? `<div class="why4-v">${fig}</div>` : '') + `<div class="why4-x">${text}</div>` +
-      `<div class="why4-next${o ? '' : ' none'}">${o ? `<b>${T('Semaine à venir', 'Week ahead')}</b> : ${txt(o)}` : `<b>${T('Semaine à venir', 'Week ahead')}</b> : ${T('pas de note cette semaine', 'no call this week')}`}</div><span class="why3-src">${src}</span></div>`).join('')}</div>${an ? `<div class="why3-an">${an}</div>` : ''}</div>`;
+      `<div class="why4-next${o ? '' : ' none'}">${o ? `<b>${T('Semaine à venir', 'Week ahead')}</b> : ${txt(o)}` : `<b>${T('Semaine à venir', 'Week ahead')}</b> : ${T('pas de tendance calculée', 'no trend computed')}`}</div><span class="why3-src">${src}</span></div>`).join('')}</div></div>`;
     // every « week ahead » box the height of the tallest, so they line up at the bottom of all the tiles;
     // and the grid itself picks a fixed column count instead of an organic auto-fit — all the tiles on
     // one row when there's room, else exactly 3 per row, else 1 per row (mobile) — so a row is never

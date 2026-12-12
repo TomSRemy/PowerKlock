@@ -1,13 +1,13 @@
 """The site's conventions for written market readings (the owner, 10 Dec. 2026: one reading of the day, the same
 reasoning everywhere). js/pk-market-conv.js holds the same rules for the pages; this is their Python mirror for the jobs
-that write or check text (scripts/market_digest.py, scripts/news_letter.py, scripts/build_tv.py).
+that write or read text (scripts/market_digest.py, scripts/news_letter.py, scripts/build_tv.py).
 
   gas plant cost   TTF / 0.5 + 0.37 x EUA, in €/MWh (a combined cycle of 50 % efficiency emitting 0.37 t CO2 per MWh)
   effect signs     more nuclear, wind, solar, hydro or imports push French prices DOWN; cold, higher load, dearer gas or
                    CO2 push them UP; a reading mixing both says « malgré » and takes the sign of its main cause
   nuclear signal   available capacity against the operator's forecast: below the forecast supports prices
-  horizon          « stable », « hausse », « baisse » name what they are measured against (« sur la journée »,
-                   « sur la semaine »)
+  topic tone       the arrow of a written topic (the morning brief's, scripts/market_digest.py): the net effect of the
+                   causes it names (topic_tone)
   units            in full (€/MWh, €/t, GW, $/b), never a bare €
 """
 import re
@@ -41,25 +41,6 @@ def nuclear_signal(available, forecast, dead=1.0):
     return 1 if gap > dead else -1 if gap < -dead else 0
 
 
-HAS_HORIZON = re.compile(r"(?i)\b((sur|over|on) (la|une|the|a|this) (journée|semaine|week|day)|cette semaine|this week|aujourd'hui|today|"
-                         r"demain|tomorrow|(sur|over) (\d+|un|une|sept|7|deux|trois) (jours?|days?|semaines?|weeks?|mois|months?)|d'ici)")
-DIRECTION_FR = re.compile(r"(?i)\b(stables?|(en|à la) (hausse|baisse))\b")
-DIRECTION_EN = re.compile(r"(?i)\b(stable|steady|flat|rise|rises|fall|falls|higher|lower)\b")
-HORIZON = {"day": ("sur la journée", "over the day"), "week": ("sur la semaine", "over the week")}
-
-
-def add_horizon(text, horizon, en=False):
-    """« … resteront stables » → « … resteront stables sur la semaine » when no horizon is said (a trailing full stop kept)"""
-    t = str(text or "").strip()
-    if not t:
-        return t
-    words = HORIZON[horizon][1 if en else 0]
-    if HAS_HORIZON.search(t):
-        return t
-    rx = DIRECTION_EN if en else DIRECTION_FR
-    return rx.sub(lambda m: m.group(0) + " " + words, t, count=1)
-
-
 # ── the causes a sentence names, and the way each moves French power prices ──
 # (key, sign, pattern): +1 pushes prices up, -1 pulls them down. French and English; where two overlap, the one that starts
 # first wins, then the nearest direction word. A cause after « malgré » / « despite » (up to the next comma or full stop) is the minor one; a cause after a
@@ -70,7 +51,7 @@ CAUSES = [
     ("nuclear", -1, r"\b(plus|davantage) de (nucl[ée]aire|réacteurs?)"),
     ("nuclear", -1, r"\b(retours?|redémarrages?|reprises?|remise en service) (de|du|des|d')\s?(\w+ )?(réacteurs?|tranches?|nucl[ée]aire)"),
     ("nuclear", -1, r"\bnucl[ée]aire" + _W + r"(remonte|progresse|en hausse|revient|se renforce|de plus|au-dessus de (la )?(sa )?prévision|gagne)"),
-    ("nuclear", +1, r"\bnucl[ée]aire" + _W + r"(sous (la )?(sa )?prévision|en baisse|recule|de moins|baisse(?!r)|perd|manque)"),
+    ("nuclear", +1, r"\bnucl[ée]aire" + _W + r"(sous (la )?(sa )?prévision|en baisse|recule|de moins|baisse(?!r)|perd|manque|en retrait)"),
     ("nuclear", +1, r"\bmoins de (nucl[ée]aire|réacteurs?)"),
     ("nuclear", +1, r"\b(arrêts?|pannes?|grèves?|indisponibilités?|prolongations?)( \w+){0,3} (de |du |des |d')?(\w+ )?(réacteurs?|tranches?|nucl[ée]aire)"),
     ("nuclear", -1, r"\bmore nuclear|\bnuclear" + _W + r"(rises|recovers|returns|up by|above (the )?(operator'?s )?forecast)|\breactors? (return|restart)"),
@@ -78,7 +59,7 @@ CAUSES = [
     # wind
     ("wind", -1, r"\b(retour|regain|hausse|plus|renforcement) d[ue]s? vent|\bvent" + _W + r"(fort|soutenu|revient|au-dessus|supérieur|abondant|se renforce|repasse au-dessus)"),
     ("wind", -1, r"\béolien\w*" + _W + r"(fort|en hausse|abondant|record|au-dessus|progresse)|\bplus d'éolien"),
-    ("wind", +1, r"\b(manque|peu|absence|faiblesse|moins|chute|recul) d[eu]s? vent|\bvent" + _W + r"(faible|absent|sous la normale|recule|retombe|manque|tombe)"),
+    ("wind", +1, r"\b(manque|peu|absence|faiblesse|moins|chute|recul) d[eu]s? vent|\bvent" + _W + r"(faible|faiblit|absent|sous (la |sa )?normale|recule|retombe|manque|tombe)"),
     ("wind", +1, r"\béolien\w*" + _W + r"(faible|en baisse|recule|au plus bas)|\bmoins d'éolien"),
     ("wind", -1, r"\b(more|strong|higher|return of( the)?) wind|\bwind (returns|picks up|above)|\bwindy"),
     ("wind", +1, r"\b(little|low|weak|less|lack of) wind|\bwind (drops|falls|below)|\bcalm weather"),
@@ -239,27 +220,25 @@ def merge_topics(brief, digest, context_only=True):
     return out
 
 
-PROMPT_FR = """Conventions du site (les mêmes partout) :
-- Coût d'une centrale au gaz = TTF / 0,5 + 0,37 × EUA, en €/MWh (rendement 50 %, 0,37 t de CO₂ par MWh). Aucune autre formule.
-- Effet de chaque cause sur les prix français : plus de nucléaire, de vent, de solaire, d'hydraulique ou d'importations → BAISSE ; le froid, une consommation plus forte, un gaz ou un CO₂ plus chers → HAUSSE. Un sujet qui mêle une cause baissière et une cause haussière dit « malgré » et prend le signe net (celui de la cause principale, hors « malgré »).
-- Nucléaire : le signal est le disponible face à la prévision de l'exploitant (sous la prévision, il soutient les prix ; au-dessus, il les détend), pas la variation sur 7 jours seule.
-- « Stable », « hausse », « baisse » disent par rapport à quoi : « sur la journée », « sur la semaine ».
-- Unités complètes : €/MWh, €/t, GW, $/b ; jamais « € » seul pour un prix."""
-
-
 _OUT_DOWN = re.compile(r"(?i)\b(modér\w*|recul\w*|baiss\w*|détend\w*|fléchi\w*|repli\w*|reflu\w*|eas(e|es|ing)|fall\w*|lower|moderat\w*|soften\w*|declin\w*)\b")
-_OUT_UP = re.compile(r"(?i)\b(hausse|haussier|monter|grimp\w*|raffermi\w*|rebond\w*|ris(e|es|ing)|climb\w*|higher|firm\w*|bullish)\b")
-_OUT_FLAT = re.compile(r"(?i)\b(stables?|steady|flat|latéral\w*|sideways)\b")
+_OUT_UP = re.compile(r"(?i)\b(hausse|remont\w*|haussier|monter|grimp\w*|raffermi\w*|rebond\w*|ris(e|es|ing)|climb\w*|higher|firm\w*|bullish)\b")
 
 
-def check_outlook(tone, text):
-    """the week-ahead call of one market: (tone, note). When its sentence says one direction only (« modérer »,
-    « en hausse », « stables ») and the tone says another, the tone follows the sentence"""
+def topic_tone(text):
+    """the tone arrow of a written topic (the morning brief's daily topics, scripts/market_digest.py): the net effect of
+    the causes its text names outside « malgré » (each subject counted once, a subject read both ways counts for
+    nothing; 'flat' when they offset). A topic naming no cause takes the direction its words give a price (« en
+    hausse », « recule ») when they give one only, else 'flat'."""
+    c = [x for x in causes(text) if not x[3]] or causes(text)
+    if c:
+        by = {}
+        for _, key, sign, _ in c:
+            by.setdefault(key, set()).add(sign)
+        net = sum(next(iter(v)) for v in by.values() if len(v) == 1)
+        return "up" if net > 0 else "down" if net < 0 else "flat"
     t = str(text or "")
-    found = [k for k, rx in (("down", _OUT_DOWN), ("up", _OUT_UP), ("flat", _OUT_FLAT)) if rx.search(t)]
-    if len(found) == 1 and found[0] != tone:
-        return found[0], f"outlook tone {tone} → {found[0]}: the sentence says {found[0]}"
-    return tone, None
+    up, dn = bool(_OUT_UP.search(t)), bool(_OUT_DOWN.search(t))
+    return "up" if up and not dn else "down" if dn and not up else "flat"
 
 
 def cal_gas_fit(chain, cs, today=None):

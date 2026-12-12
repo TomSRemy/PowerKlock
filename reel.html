@@ -9,7 +9,7 @@
   The morning reel: a vertical 9:16 animation of the day's main figures, recorded to MP4 every morning at 08:00 Paris
   (scripts/record_reel.py, .github/workflows/reel.yml) and sent by e-mail to be posted on Instagram.
   Reels (?r=): jour (default), batterie, europe, mix. Jour scenes: today's French day-ahead price against yesterday, the day's profile, Cal+1, Monday only the GO and last
-  week's spot, an important event of the day (data/events.json), the market brief (data/market_digest.json).
+  week's spot, an important event of the day (data/events.json), the PowerKlock morning brief's topics (data/market_digest.json).
   French by default, English with #en. No link to the rest of the site (like shared dashboards).
   window.REEL_DONE is set when the last scene ends (the recorder waits for it).
 -->
@@ -384,10 +384,10 @@ svg{width:100%;height:auto;overflow:visible}
   // the first sentence of a point is its gist; three full paragraphs would not fit a 9:16 frame
   const first = s => { const t = String(s || ''), m = t.match(/^.+?[.!?](?=\s+[A-ZÀ-Ý«]|$)/); return m ? m[0] : t; };
   function briefScene(dg) {
-    const items = (dg.context || []).slice(0, 3), GAP = 1900, FIRST = 600;
+    const items = (dg.context || []).filter(c => c.kind !== 'since').slice(0, 3), GAP = 1900, FIRST = 600;
     return { id: 'brief', ms: FIRST + items.length * GAP + 900, html: `<div class="kick">${T('Le point marché', 'Market brief')}</div>
       <div class="brief">${items.map(c => `<div class="${c.tone === 'up' ? 'up' : c.tone === 'down' ? 'down' : ''}"><b>${EN ? c.topic_en : c.topic} ${c.tone === 'up' ? '▲' : c.tone === 'down' ? '▼' : ''}</b>${words(first(EN ? c.text_en : c.text), 150, 55, 'wb')}</div>`).join('')}</div>
-      <div class="sub src2">${T('Rédigé automatiquement à partir des données et de la veille <span translate="no">PowerKlock</span>', 'Written automatically from <span translate="no">PowerKlock</span>’s data and news watch')}</div>`,
+      <div class="sub src2">${T('Point du matin <span translate="no">PowerKlock</span>', '<span translate="no">PowerKlock</span> morning brief')}</div>`,
       play(root) {
         const it = [...root.querySelectorAll('.brief > div')];
         it.forEach(e => e.classList.remove('in', 'dim'));
@@ -815,7 +815,7 @@ svg{width:100%;height:auto;overflow:visible}
     const e = ev && (ev.items || []).find(x => (x.date === today || x.date === addDays(today, -1)) && (x.importance || 0) >= 2);
     if (e) S.push({ id: 'event', html: eventScene(e) });
     const nw = newsScene(news && news.items); if (nw) S.push(nw);
-    if (dg && dg.context && dg.context.length) S.push(briefScene(dg));
+    if (dg && (dg.context || []).some(c => c.kind !== 'since')) S.push(briefScene(dg));
     const only = q.get('s');
     const X = {}; S.forEach(x => { if (x && x.id) X[x.id] = x; });
     // the weekly and monthly scenes read a few more files

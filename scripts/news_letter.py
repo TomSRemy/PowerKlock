@@ -978,41 +978,6 @@ def claude_brief(day, weekly=False):
     return fr, en
 
 
-def brief_from_context(day, abroad=False, weekly=False):
-    """the brief taken from the site's market context (data/market_digest.json, the Expert view), when it is from the
-    day of the edition or the day before: the same text the site shows, numbers rounded as one says them"""
-    try:
-        md = json.load(open(os.path.join(ROOT, "data", "market_digest.json")))
-        if (date.fromisoformat(day) - date.fromisoformat(md["asof"])).days > 1:
-            return "", ""
-    except (OSError, ValueError, KeyError, TypeError):
-        return "", ""
-    def tidy(t, fr):
-        # 47001,18 MW -> 47,0 GW: a capacity is read in GW
-        def big(m):
-            v = float(m.group(1).replace("\u202f", "").replace(" ", "").replace(",", ".") if fr else m.group(1).replace(",", ""))
-            g = {"MW": ("GW", 1e3), "MWh": ("GWh", 1e3), "GWh": ("TWh", 1e3)}.get(m.group(2))
-            if g and v >= 1000:
-                v, unit = v / g[1], g[0]
-            else:
-                unit = m.group(2)
-            t = f"{v:.1f}" if v < 100 else f"{v:,.0f}"
-            return (t.replace(",", "\u202f").replace(".", ",") if fr else t) + " " + unit
-        num = r"(\d[\d\u202f ]{3,}(?:,\d+)?|\d{4,}(?:,\d+)?)" if fr else r"(\d[\d,]{3,}(?:\.\d+)?)"
-        return re.sub(num + r"\s?(MW|GW|MWh|GWh|TWh)\b", big, (t or "").strip())
-    items = [c for c in (md.get("context_week") if weekly else None) or md.get("context") or [] if not abroad or (c.get("topic_en") or c.get("topic") or "").lower() != "france"]
-    # « France : … Norvège : … » inside one paragraph read badly (the owner, 26 Nov. 2026): the daily is one flowing text
-    # without the topic names, as Claude's (each text names its subject); the weekly keeps them, one paragraph per topic
-    # (the mail and the site split the brief on blank lines and set the topic in bold)
-    if not weekly:
-        fr = " ".join(tidy(c.get("text"), True) for c in items if c.get("text"))
-        en = " ".join(tidy(c.get("text_en") or c.get("text"), False) for c in items if c.get("text_en") or c.get("text"))
-        return fr, en
-    fr = "\n\n".join(f"{c.get('topic')} : " * bool(c.get("topic")) + tidy(c.get("text"), True) for c in items if c.get("text"))
-    en = "\n\n".join(f"{c.get('topic_en') or c.get('topic')}: " * bool(c.get("topic_en") or c.get("topic")) + tidy(c.get("text_en") or c.get("text"), False) for c in items if c.get("text_en") or c.get("text"))
-    return fr, en
-
-
 def overlap(a, b, n=5):
     """the share of a's five-word runs that are in b: a text that copies its model or yesterday's"""
     w = lambda t: re.findall(r"\w+", (t or "").lower())  # noqa: E731
@@ -1832,7 +1797,7 @@ def main():
     edition["parliament"] = [] if weekly else claude_parliament(edition["date"], items)
     # the brief Claude wrote this morning (config/market_context_task.md, data/newsletter_brief.json) when it is today's:
     # short and analytical for 7 O'Klock, complete for PowerBrunch (the owner, 25 Nov. 2026); the models below only when
-    # it is missing. The Expert view's context (data/market_digest.json) is not touched.
+    # it is missing (then the Expert view's computed sentences).
     nb = claude_brief(edition["date"], weekly)
     if weekly:
         # PowerBrunch's top (scripts/morning_mail.py › brunch): the week in one sentence and the three things to remember,
@@ -1863,11 +1828,12 @@ def main():
             pass
         print("brief: written by Claude this morning")
     if not edition["brief"]:
-        # then the Expert view's market context of the day (data/market_digest.json), before the free models (the owner, 25 Nov. 2026)
-        cfr, cen = brief_from_context(edition["date"], weekly=weekly)
+        # no morning brief: the Expert view's computed sentences (expert_brief), never the market context of
+        # data/market_digest.json, which is the morning brief itself (one writer for the day's analysis, the owner, 12 Dec. 2026)
+        cfr, cen = expert_brief(edition["date"])
         if cfr:
-            edition["brief"], edition["brief_en"], edition["brief_auto"] = cfr, cen, "context"
-            print("brief: the Expert view's market context")
+            edition["brief"], edition["brief_en"], edition["brief_auto"] = cfr, cen, "expert"
+            print("brief: the Expert view's computed sentences")
     if use_ai and edition["profiles"] and not edition["brief"]:
         # Qwen3 first when it answers, then Llama 4 Scout, the most faithful in the tests of 24 Nov. 2026, and two other free
         # models as a backup when Workers AI refuses one; a text that fails the checks (figures, direction, hollow lines) is
@@ -1881,19 +1847,10 @@ def main():
             except Exception as e:
                 print(f"brief not written, attempt {attempt} ({str(e)[:160]})")
     if not edition["brief"]:
-        # no AI text passed the checks: the brief is the Expert view's market context, as the site shows it (the owner,
-        # 25 Nov. 2026), then the day's prices it leaves out (spot, Cal, gas, carbon), from our figures; the Expert view's
-        # computed text when the context is missing or more than a day old
-        cfr, cen = brief_from_context(edition["date"], weekly=weekly)
-        if cfr:
-            # the tiles of the e-mail give the prices: the context alone, short for the day, complete for the week
-            edition["brief"], edition["brief_en"] = cfr, cen
-        else:
-            edition["brief"], edition["brief_en"] = expert_brief(edition["date"])
-        if not edition["brief"]:
-            edition["brief"], edition["brief_en"] = brief_from_facts(key_facts(edition))
+        # no AI text passed the checks: the day's prices from our figures
+        edition["brief"], edition["brief_en"] = brief_from_facts(key_facts(edition))
         edition["brief_auto"] = True
-        print("brief written from the market context and the day's prices")
+        print("brief written from the day's prices")
     with open(out_path, "w") as f:
         json.dump(edition, f, ensure_ascii=False, indent=1)
     if not weekly:
