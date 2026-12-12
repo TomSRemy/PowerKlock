@@ -87,6 +87,7 @@
   let done = false;
   const run = () => {
     if (done || !pg.classList.contains('active')) return; done = true;
+    if (!(window.PKW && PKW.get && PKW.get('fr-capacity-gc')) && typeof renderCapacityGcStopped === 'function') renderCapacityGcStopped('fr-chart-gc');
     if (window.PKW && PKW.get && PKW.get('fr-capacity-gc')) PKW.draw('fr-capacity-gc', 'fr-chart-gc', {}).then(r => { const s = document.getElementById('capgc-sub'); if (s && r && r.sub) s.textContent = T('Prix moyen du mois pondéré par les volumes, €/MW/an, échelle logarithmique · barres : volume échangé · ', 'Volume-weighted monthly price, €/MW/year, log scale · bars: volume traded · ') + r.sub; });
     if (typeof renderCapacityGcTable === 'function') renderCapacityGcTable('fr-gc-table', true);
     kpis();

@@ -37,7 +37,7 @@
   }
 
   function reg(def) {
-    if (!window.PKW) return;
+    if (!window.PKW || def.stopped) return;      // a chart whose source is no longer read stays out of the catalogue
     PKW.register(Object.assign({ category: 'france', page: 'regions', source: 'RTE éCO2mix', size: { w: 6, h: 5 } }, def));
   }
 
@@ -92,7 +92,7 @@
   const FIL = [['Nucléaire', 'Nuclear', '#7B4B9C'], ['Hydraulique', 'Hydro', '#3FA6B4'], ['Eolien', 'Wind', '#14D3A9'], ['Solaire', 'Solar', '#FBBF24'],
     ['Thermique non renouvelable', 'Fossil thermal', '#ED6965'], ['Bioénergies', 'Bioenergy', '#94D2BD'], ['Stockage non hydraulique', 'Storage (non-hydro)', '#2C7DA0']];
   reg({
-    id: 'fr-reg-cap', title: 'France regions · installed capacity', pageCanvas: 'reg-cap', size: { w: 12, h: 6 },
+    stopped: true, id: 'fr-reg-cap', title: 'France regions · installed capacity', pageCanvas: 'reg-cap', size: { w: 12, h: 6 },
     desc: 'Installed capacity per region and technology from the national registry of installations (GW).',
     async draw(cid) {
       const rows = await regionCapacity();
@@ -135,7 +135,7 @@
   // France daily gas and electricity consumption (GW, daily averages).
   const DEM_PERIOD = { key: 'years', label: 'History', options: [['1', '1 year'], ['3', '3 years'], ['5', '5 years'], ['14', 'Since 2012']] };
   reg({
-    id: 'fr-gas-elec', title: 'France · daily gas and electricity consumption', pageCanvas: 'reg-gas-elec', size: { w: 12, h: 5 },
+    stopped: true, id: 'fr-gas-elec', title: 'France · daily gas and electricity consumption', pageCanvas: 'reg-gas-elec', size: { w: 12, h: 5 },
     desc: 'Daily average consumption in GW: gas (NaTran + Teréga, PCS) and electricity (RTE), consolidated data.',
     params: [DEM_PERIOD], defaults: { years: '3' },
     async draw(cid, p) {
@@ -169,13 +169,9 @@
     });
     if (sel && !sel._wired) { sel._wired = true; sel.addEventListener('change', drawHist); }
     drawHist();
-    PKW.draw('fr-reg-cap', 'reg-cap').then(() => { addFullscreen('reg-cap'); addDownload('reg-cap', 'regional-capacity'); });
-    const yrs = window._regYears || '3';
-    PKW.draw('fr-gas-elec', 'reg-gas-elec', { years: yrs }).then(r => {
-      addFullscreen('reg-gas-elec'); addDownload('reg-gas-elec', 'fr-gas-elec');
-      const s = document.getElementById('reg-gas-elec-sub'); if (s && r) s.textContent = 'Daily averages, GW · ' + r.sub;
-    });
-    PKW.periodButtons('reg-gas-elec', DEM_PERIOD.options.map(o => [o[0], o[0] === '14' ? 'All' : o[0] + 'Y']), yrs, v => { window._regYears = v; PKW.draw('fr-gas-elec', 'reg-gas-elec', { years: v }); });
+    // installed capacity (national registry) and daily gas / electricity consumption: ODRÉ only, not read (STOPPED)
+    noDataMsg('reg-cap', T('Registre national des installations', 'National registry of installations'), STOPPED());
+    noDataMsg('reg-gas-elec', T('Consommation quotidienne de gaz et d’électricité', 'Daily gas and electricity consumption'), STOPPED());
     setTimeout(() => { addFullscreen('reg-lf'); addDownload('reg-lf', 'regional-load-factors'); }, 100);
     const L = lf && lf.L;
     if (!L) { if (upd) upd.textContent = 'Regional éCO2mix not reachable'; return; }

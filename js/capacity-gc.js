@@ -13,9 +13,11 @@ const GC_STOPPED = () => _gcT('Registre des garanties de capacité non lu depuis
 async function _gcLoad() {
   return null;
 }
+function renderCapacityGcStopped(cid) { if (typeof noDataMsg === 'function' && document.getElementById(cid)) noDataMsg(cid, _gcT('Registre des garanties de capacité', 'Capacity guarantee registry'), GC_STOPPED()); }
 const GC_COLORS = ['#7FC8F8', '#14D3A9', '#FBBF24', '#ED6965', '#C4A57B', '#8D99AE'];
 
-if (window.PKW) PKW.register({
+// registered again once the registry can be read (GC_STOPPED): a chart without a source stays out of the catalogue
+if (window.PKW && false) PKW.register({
   id: 'fr-capacity-gc', title: 'France capacity guarantees · OTC prices', category: 'prices', page: 'france', pageCanvas: 'fr-chart-gc',
   source: 'RTE registry (ODRÉ)', size: { w: 12, h: 5 },
   desc: 'Volume-weighted monthly price (log scale) of bilateral capacity guarantee trades per delivery year (€/MW/year), with traded volume.',
@@ -47,7 +49,7 @@ if (window.PKW) PKW.register({
 async function renderCapacityGcTable(hostId, short) {
   const host = document.getElementById(hostId); if (!host) return;
   const rows = await _gcLoad();
-  if (!rows) { host.innerHTML = '<div class="fuel-note">' + _gcT('Registre de capacité indisponible.', 'Capacity registry not available.') + '</div>'; return; }
+  if (!rows) { host.innerHTML = '<div class="fuel-note">' + GC_STOPPED() + '</div>'; return; }
   const last = rows.reduce((m, r) => r.d > m ? r.d : m, '');
   const cut = new Date(Date.parse(last) - 90 * 864e5).toISOString().slice(0, 10);
   const vw = sel => { const p = sel.filter(r => r.price != null), w = p.reduce((s, r) => s + r.mw, 0); return w ? p.reduce((s, r) => s + r.mw * r.price, 0) / w : null; };
