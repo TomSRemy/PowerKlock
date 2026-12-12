@@ -376,6 +376,10 @@ def report_from_articles(m, links, limit=6):
     return max(found, key=lambda k: (found[k], -len(k))) if found else None   # the link most outlets give, the shortest on a tie
 
 
+# servers that refuse scripts (HTTP 403 even on robots.txt, checked 12 Dec. 2026): never requested
+REFUSE_SCRIPTS = {"www.iea.org", "www.irena.org"}
+
+
 def report_page(m, when):
     """the publisher's page of the report: the first candidate (this year's, then last year's) that answers"""
     for y in (when.year, when.year - 1):
@@ -384,6 +388,10 @@ def report_page(m, when):
             # which says the page is there; a year's own page must answer 200
             stable = u.startswith("~")
             u = u.lstrip("~").format(y=y, q=(when.month - 1) // 3 + 1)
+            if urlparse(u).hostname in REFUSE_SCRIPTS:
+                # a server that refuses scripts is not read: its stable page is linked without asking, a year's own
+                # page is not checked
+                _page_ok[u] = stable
             if u not in _page_ok:
                 try:
                     r = requests.get(u, headers=UA, timeout=15, allow_redirects=True)

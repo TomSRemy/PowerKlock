@@ -103,7 +103,8 @@ def main():
         f = OUT / f'{y}.json'
         doc = json.loads(f.read_text()) if f.exists() else {'year': int(y), 'source': 'NESO historic generation mix (open data) · Elexon BMRS market index (APX), £ → € at the day\'s rate',
                                                            'unit': 'MW; p €/MWh', 'days': {}}
-        doc['days'].update(dd)
+        for day, row in dd.items():      # merged key by key: a day keeps the fields read before
+            doc['days'][day] = {**doc['days'].get(day, {}), **row}
         doc['days'] = dict(sorted(doc['days'].items()))
         f.write_text(json.dumps(doc, separators=(',', ':')))
         print(y, len(doc['days']), 'days', flush=True)

@@ -19,7 +19,7 @@ Writes data/history/country_capture.json
 import json
 import sys
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -148,12 +148,21 @@ def uk_year(y):
         r = requests.get('https://api.pvlive.uk/pvlive/api/v4/gsp/0', params={'start': iso(a).replace('Z', ':00Z'), 'end': iso(b).replace('Z', ':00Z'), 'extra_fields': 'installedcapacity_mwp'}, headers=UA, timeout=180)
         for gid, dt, mw, cap in r.json()['data']:
             if mw is not None:
-                solar[dt[:16]] = mw
+                # PV_Live stamps a half-hour at its END (datetime_gmt = end of the settlement period; checked 12 Dec.
+                # 2026: the output's centroid sits at solar noon only read that way): keyed here by its start, like
+                # Elexon's startTime
+                solar[pvlive_start(dt)] = mw
             if cap and (capmw is None or dt[:10] >= '%d-12-01' % y):
                 capmw = cap
     except (requests.RequestException, ValueError, KeyError):
         pass
     return price, solar, wind, load, capmw
+
+
+def pvlive_start(dt):
+    """'2026-06-21T12:30:00Z' (end of the half-hour) → '2026-06-21T12:00' (its start, the key of the prices)"""
+    t = datetime.fromisoformat(dt.replace('Z', '+00:00')) - timedelta(minutes=30)
+    return t.strftime('%Y-%m-%dT%H:%M')
 
 
 def uk_figures(y):

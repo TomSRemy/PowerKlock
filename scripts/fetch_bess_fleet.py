@@ -7,7 +7,7 @@ Sources (free, automatic, scripts allowed):
     Energy-Charts (which republishes the same RTE figures).
   * Belgium and the other zones: Energy-Charts public_power, series « Battery » (discharge) and
     « Battery Consumption » (charge, negative) where published. For Belgium the original publisher is Elia
-    (its own open-data API forbids scripts in its robots.txt, so it is not read).
+    (its open data, CC BY 4.0, is what Energy-Charts republishes).
   * Zones Energy-Charts does not cover: ENTSO-E A75 (actual generation per production type), psrType B25
     « Energy storage » (only with ENTSOE_TOKEN, in GitHub Actions).
 
@@ -233,29 +233,24 @@ def _rte_file(ym):
 
 def rte_days(ym):
     """France days of data/history/rte/<ym>.json that carry the battery fields: {date: rec}.
-    RTE stamps a quarter-hour at its END (the value at 18:45 is 18:30-18:45): Energy-Charts, which republishes the same
-    series, places it one quarter-hour earlier, and the battery output follows the day-ahead price best that way
-    (Oct. 2026: correlation 0.95 with Energy-Charts shifted, 0.80 as stamped). So each value moves back one slot,
-    the last quarter-hour of the day taking the first stamp of the next day."""
+    RTE stamps a real-time battery quarter-hour at its END (the value at 18:45 is 18:30-18:45): Energy-Charts, which
+    republishes the same series, places it one quarter-hour earlier, and the battery output follows the day-ahead price
+    best that way (Oct. 2026: correlation 0.95 with Energy-Charts shifted, 0.80 as stamped). scripts/fetch_rte_eco2mix.py
+    already stores them on the quarter-hour they cover (BATTERY_TR_END, since 12 Dec. 2026): read as they are, never
+    moved a second time. Charge is stored negative: kept as a positive MW."""
     days = _rte_file(ym)
-    y, m = int(ym[:4]), int(ym[5:])
-    nxt = _rte_file(f'{y + (m == 12)}-{m % 12 + 1:02d}')
     out = {}
     for ds, v in days.items():
         dis, chg = v.get('batteryDischarge'), v.get('batteryCharge')
         if not dis or sum(1 for x in dis if x is not None) < 48:
             continue
-        d = date.fromisoformat(ds)
-        tomorrow = days.get((d + timedelta(days=1)).isoformat()) or nxt.get((d + timedelta(days=1)).isoformat()) or {}
 
-        def shift(arr, key, sign=1):
-            first = (tomorrow.get(key) or [None])[0]
-            vals = list(arr[1:96]) + [first]
-            return [None if x is None else round(abs(float(x)) if sign < 0 else float(x), 1) for x in vals]
-        rec = {'r': 15, 'src': 'rte', 'd': shift(dis, 'batteryDischarge')}
+        def vals(arr, sign=1):
+            return [None if x is None else round(abs(float(x)) if sign < 0 else float(x), 1) for x in list(arr[:96])]
+        rec = {'r': 15, 'src': 'rte', 'd': vals(dis)}
         if chg:
-            rec['c'] = shift(chg, 'batteryCharge', -1)
-        out[d] = rec
+            rec['c'] = vals(chg, -1)
+        out[date.fromisoformat(ds)] = rec
     return out
 
 
