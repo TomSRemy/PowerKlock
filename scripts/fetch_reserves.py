@@ -587,12 +587,21 @@ DE_BIDS = (0, 50, 100, 200)          # m, EUR/MWh
 DE_E_DIR = os.path.join(ROOT, 'data', 'history', 'de_afrr_energy')
 
 
-def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None):
+# The battery's own aFRR energy bid (bess_optim.py, realistic stack), the bid price rule of the ISEA RWTH / enspired
+# Battery Revenue Index (methodology › aFRR Energy): upward at the quarter-hour's reference price + 50 % of its absolute
+# value, downward at the reference price − 50 % of its absolute value. ISEA takes the 15:00 intraday auction (IDA1)
+# as the reference; it has no free source, so the day-ahead price of the quarter-hour stands in for it.
+REL_MARGIN = 0.5
+
+
+def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None, rel=REL_MARGIN):
     """German aFRR energy of delivery day d (Paris = Berlin time) from one PICASSO CBMP file, per bid level:
     {'up': [[96 shares], …one list per level], 'pu': [[96 mean prices], …], 'down': […], 'pd': […]} or None.
     da: the day's 96 day-ahead prices (EUR/MWh). share = part of the quarter-hour's 4-second cycles in which a bid
     at day-ahead + m (up) / day-ahead − m (down) is called; price = mean marginal price over those cycles
-    (None when never called). None when the file lacks the columns, a tenth of the day's cycles, or da is not 96 long."""
+    (None when never called). With rel, one more bid priced against the absolute day-ahead price: 'rel' = {'k': rel,
+    'up', 'pu', 'down', 'pd': [96]} for an upward bid at da + rel x |da| and a downward one at da − rel x |da|.
+    None when the file lacks the columns, a tenth of the day's cycles, or da is not 96 long."""
     tz = tz or ZoneInfo('Europe/Paris')
     lines = (text or '').lstrip('\ufeff').splitlines()
     if not lines or not da or len(da) != 96 or any(v is None for v in da):
@@ -606,7 +615,7 @@ def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None):
     t0 = t0.astimezone(timezone.utc)
     L = len(bids)
     cnt = [0] * 96
-    acc = {s: [[[0.0, 0] for _ in range(96)] for _ in range(L)] for s in ('up', 'down')}
+    acc = {s: [[[0.0, 0] for _ in range(96)] for _ in range(L + 1)] for s in ('up', 'down')}
     n = 0
     for ln in lines[1:]:
         c = ln.split(';')
@@ -630,12 +639,23 @@ def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None):
                     a = acc[side][k][i]
                     a[0] += v
                     a[1] += 1
+            if rel is not None and sign * (v - da[i]) >= rel * abs(da[i]):
+                a = acc[side][L][i]
+                a[0] += v
+                a[1] += 1
     if n < 0.9 * (t1 - t0).total_seconds() / CYCLE_S or not all(cnt):
         return None
     out = {}
     for side, pk in (('up', 'pu'), ('down', 'pd')):
-        out[side] = [[round(a[1] / cnt[i], 2) for i, a in enumerate(lv)] for lv in acc[side]]
-        out[pk] = [[round(a[0] / a[1]) if a[1] else None for a in lv] for lv in acc[side]]
+        out[side] = [[round(a[1] / cnt[i], 2) for i, a in enumerate(lv)] for lv in acc[side][:L]]
+        out[pk] = [[round(a[0] / a[1]) if a[1] else None for a in lv] for lv in acc[side][:L]]
+    if rel is not None:
+        r = {'k': rel}
+        for side, pk in (('up', 'pu'), ('down', 'pd')):
+            lv = acc[side][L]
+            r[side] = [round(a[1] / cnt[i], 3) for i, a in enumerate(lv)]
+            r[pk] = [round(a[0] / a[1], 1) if a[1] else None for a in lv]
+        out['rel'] = r
     return out
 
 
@@ -684,7 +704,9 @@ def save_de_energy(days, folder=DE_E_DIR):
         j = {'source': BID_SRC.get(folder, BID_SRC[DE_E_DIR]),
              'unit': 'per delivery day (local time, 96 quarter-hours) and bid level m of `bids` (EUR/MWh): up[m][qh] = share of the '
                      '4-second cycles in which an upward bid at day-ahead + m is called, pu = mean marginal price paid over those '
-                     'cycles (EUR/MWh); down / pd = the same for a downward bid at day-ahead - m (the price the provider pays)',
+                     'cycles (EUR/MWh); down / pd = the same for a downward bid at day-ahead - m (the price the provider pays). '
+                     'rel: the same four series for one bid priced at day-ahead + k x |day-ahead| upward and day-ahead - k x '
+                     '|day-ahead| downward (k = 0.5, the bid price rule of the ISEA RWTH / enspired Battery Revenue Index)',
              'bids': list(DE_BIDS), 'days': dict(sorted(old.items()))}
         tmp = path + '.tmp'
         with open(tmp, 'w') as f:

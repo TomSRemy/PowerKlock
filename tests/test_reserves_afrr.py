@@ -254,6 +254,14 @@ if g:
     check('bids: at day-ahead + 200 only the spike calls it, paid the spike price', sum(g['up'][3]) == 1 and g['up'][3][61] == 1 and g['pu'][3][61] == 15000, sum(g['up'][3]))
     check('bids: a downward bid is called when the price is at or under day-ahead − m, and pays it',
           g['down'][2][:5] == [1, 1, 1, 1, 0] and g['pd'][2][0] == 50 and sum(g['down'][3]) == 0, (g['down'][2][:5], g['pd'][2][:2], sum(g['down'][3])))
+    # the ISEA bid (bess_optim realistic stack): day-ahead + 50 % of |day-ahead| = 300 upward, 100 downward
+    r = g.get('rel') or {}
+    check('bids: the ISEA bid at day-ahead ± 50 % of |day-ahead| is called at 300 up and at 50 down, paid the marginal price',
+          r.get('k') == 0.5 and r['up'][60] == 1 and r['pu'][60] == 300 and r['up'][12] == 0 and r['down'][:5] == [1, 1, 1, 1, 0]
+          and r['pd'][0] == 50, r and (r['up'][10:14], r['down'][:5]))
+    gn = fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 250), date(2026, 12, 7), [-200.0] * 96, cols=('RTE_POS', 'RTE_NEG'))
+    check('bids: a negative day-ahead price takes its absolute value (ISEA): up bid at -100, down bid at -300',
+          gn and gn['rel']['up'][40] == 1 and sum(gn['rel']['down']) == 0, gn and (gn['rel']['up'][40], sum(gn['rel']['down'])))
 check('bids: no day-ahead prices, or a file without the area: nothing', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 300), date(2026, 12, 7), None) is None
       and fr.cbmp_bids('Zeit;RTE_POS;RTE_NEG\n2026-12-06T23:00:00Z;1;1\n', date(2026, 12, 7), [1.0] * 96) is None)
 check('bids: incomplete day refused', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 1, n_missing=3000), date(2026, 12, 7), [1.0] * 96, cols=('RTE_POS', 'RTE_NEG')) is None)
