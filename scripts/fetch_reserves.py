@@ -149,7 +149,7 @@ def fcr_day(d):
 
 
 FR_AREA = '10YFR-RTE------C'
-AFRR_FROM = date(2026, 1, 20)   # the first day of the FCR history: aFRR is filled back to it
+AFRR_FROM = date(2026, 1, 1)    # aFRR energy is filled back to the first day of RTE's daily aFRR capacity auction (the stack's first day)
 TOO_MANY = re.compile(r'number of instances \((\d+)\) exceeds the allowed maximum \((\d+)\)')
 QH = timedelta(minutes=15)
 CALL_BUDGET = 480          # ENTSO-E calls per run for aFRR (the platform allows 400 a minute; we pace well below)
@@ -587,12 +587,21 @@ DE_BIDS = (0, 50, 100, 200)          # m, EUR/MWh
 DE_E_DIR = os.path.join(ROOT, 'data', 'history', 'de_afrr_energy')
 
 
-def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None):
+# The battery's own aFRR energy bid (bess_optim.py, realistic stack), the bid price rule of the ISEA RWTH / enspired
+# Battery Revenue Index (methodology › aFRR Energy): upward at the quarter-hour's reference price + 50 % of its absolute
+# value, downward at the reference price − 50 % of its absolute value. ISEA takes the 15:00 intraday auction (IDA1)
+# as the reference; it has no free source, so the day-ahead price of the quarter-hour stands in for it.
+REL_MARGIN = 0.5
+
+
+def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None, rel=REL_MARGIN):
     """German aFRR energy of delivery day d (Paris = Berlin time) from one PICASSO CBMP file, per bid level:
     {'up': [[96 shares], …one list per level], 'pu': [[96 mean prices], …], 'down': […], 'pd': […]} or None.
     da: the day's 96 day-ahead prices (EUR/MWh). share = part of the quarter-hour's 4-second cycles in which a bid
     at day-ahead + m (up) / day-ahead − m (down) is called; price = mean marginal price over those cycles
-    (None when never called). None when the file lacks the columns, a tenth of the day's cycles, or da is not 96 long."""
+    (None when never called). With rel, one more bid priced against the absolute day-ahead price: 'rel' = {'k': rel,
+    'up', 'pu', 'down', 'pd': [96]} for an upward bid at da + rel x |da| and a downward one at da − rel x |da|.
+    None when the file lacks the columns, a tenth of the day's cycles, or da is not 96 long."""
     tz = tz or ZoneInfo('Europe/Paris')
     lines = (text or '').lstrip('\ufeff').splitlines()
     if not lines or not da or len(da) != 96 or any(v is None for v in da):
@@ -606,7 +615,7 @@ def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None):
     t0 = t0.astimezone(timezone.utc)
     L = len(bids)
     cnt = [0] * 96
-    acc = {s: [[[0.0, 0] for _ in range(96)] for _ in range(L)] for s in ('up', 'down')}
+    acc = {s: [[[0.0, 0] for _ in range(96)] for _ in range(L + 1)] for s in ('up', 'down')}
     n = 0
     for ln in lines[1:]:
         c = ln.split(';')
@@ -630,53 +639,74 @@ def cbmp_bids(text, d, da, cols=DE_COLS, bids=DE_BIDS, tz=None):
                     a = acc[side][k][i]
                     a[0] += v
                     a[1] += 1
+            if rel is not None and sign * (v - da[i]) >= rel * abs(da[i]):
+                a = acc[side][L][i]
+                a[0] += v
+                a[1] += 1
     if n < 0.9 * (t1 - t0).total_seconds() / CYCLE_S or not all(cnt):
         return None
     out = {}
     for side, pk in (('up', 'pu'), ('down', 'pd')):
-        out[side] = [[round(a[1] / cnt[i], 2) for i, a in enumerate(lv)] for lv in acc[side]]
-        out[pk] = [[round(a[0] / a[1]) if a[1] else None for a in lv] for lv in acc[side]]
+        out[side] = [[round(a[1] / cnt[i], 2) for i, a in enumerate(lv)] for lv in acc[side][:L]]
+        out[pk] = [[round(a[0] / a[1]) if a[1] else None for a in lv] for lv in acc[side][:L]]
+    if rel is not None:
+        r = {'k': rel}
+        for side, pk in (('up', 'pu'), ('down', 'pd')):
+            lv = acc[side][L]
+            r[side] = [round(a[1] / cnt[i], 3) for i, a in enumerate(lv)]
+            r[pk] = [round(a[0] / a[1], 1) if a[1] else None for a in lv]
+        out['rel'] = r
     return out
 
 
-def de_day_ahead(d):
-    """the 96 German day-ahead prices of delivery day d from the repository, or None"""
+def de_day_ahead(d, zone='DE_LU'):
+    """the 96 day-ahead prices of delivery day d for a zone (Germany unless told) from the repository, or None"""
     try:
-        return json.load(open(os.path.join(ROOT, 'data', 'history', 'daily', d.isoformat() + '.json')))['zones']['DE_LU']['hourly']
+        return json.load(open(os.path.join(ROOT, 'data', 'history', 'daily', d.isoformat() + '.json')))['zones'][zone]['hourly']
     except (OSError, ValueError, KeyError, TypeError):
         return None
 
 
-def de_energy_held():
-    """the days already in data/history/de_afrr_energy/"""
+# France: the same bid levels against the French day-ahead price, from the RTE area of the same file (since 11 Dec. 2026)
+FR_COLS = ('RTE_POS', 'RTE_NEG')
+FR_B_DIR = os.path.join(ROOT, 'data', 'history', 'fr_afrr_bids')
+BID_SRC = {DE_E_DIR: 'PICASSO aFRR cross-border marginal prices, German area (TransnetBW, api.transnetbw.de/picasso-cbmp) against '
+                     'the German day-ahead price of the quarter-hour (ENTSO-E)',
+           FR_B_DIR: 'PICASSO aFRR cross-border marginal prices, RTE area (TransnetBW, api.transnetbw.de/picasso-cbmp) against '
+                     'the French day-ahead price of the quarter-hour (ENTSO-E)'}
+
+
+def de_energy_held(folder=DE_E_DIR):
+    """the days already in data/history/de_afrr_energy/ (or fr_afrr_bids/)"""
     out = set()
-    for f in os.listdir(DE_E_DIR) if os.path.isdir(DE_E_DIR) else []:
+    for f in os.listdir(folder) if os.path.isdir(folder) else []:
         try:
-            out.update(json.load(open(os.path.join(DE_E_DIR, f))).get('days', {}))
+            out.update(json.load(open(os.path.join(folder, f))).get('days', {}))
         except (OSError, ValueError):
             pass
     return out
 
 
-def save_de_energy(days):
-    """Merge {day: cbmp_bids} into data/history/de_afrr_energy/YYYY-MM.json."""
+def save_de_energy(days, folder=DE_E_DIR):
+    """Merge {day: cbmp_bids} into data/history/de_afrr_energy/YYYY-MM.json (or fr_afrr_bids/)."""
     by_month = {}
     for d, v in days.items():
         by_month.setdefault(d[:7], {})[d] = v
     if by_month:
-        os.makedirs(DE_E_DIR, exist_ok=True)
+        os.makedirs(folder, exist_ok=True)
     for m, dd in by_month.items():
-        path = os.path.join(DE_E_DIR, m + '.json')
+        path = os.path.join(folder, m + '.json')
         try:
             old = json.load(open(path)).get('days', {})
         except (OSError, ValueError):
             old = {}
         old.update(dd)
-        j = {'source': 'PICASSO aFRR cross-border marginal prices, German area (TransnetBW, api.transnetbw.de/picasso-cbmp) against '
-                       'the German day-ahead price of the quarter-hour (ENTSO-E)',
-             'unit': 'per delivery day (Berlin time, 96 quarter-hours) and bid level m of `bids` (EUR/MWh): up[m][qh] = share of the '
+        j = {'source': BID_SRC.get(folder, BID_SRC[DE_E_DIR]),
+             'unit': 'per delivery day (local time, 96 quarter-hours) and bid level m of `bids` (EUR/MWh): up[m][qh] = share of the '
                      '4-second cycles in which an upward bid at day-ahead + m is called, pu = mean marginal price paid over those '
-                     'cycles (EUR/MWh); down / pd = the same for a downward bid at day-ahead - m (the price the provider pays)',
+                     'cycles (EUR/MWh); down / pd = the same for a downward bid at day-ahead - m (the price the provider pays). '
+                     'rel: the same four series for one bid priced at day-ahead + k x |day-ahead| upward and day-ahead - k x '
+                     '|day-ahead| downward (k = 0.5, the bid price rule of the ISEA RWTH / enspired Battery Revenue Index)',
              'bids': list(DE_BIDS), 'days': dict(sorted(old.items()))}
         tmp = path + '.tmp'
         with open(tmp, 'w') as f:
@@ -684,7 +714,7 @@ def save_de_energy(days):
         os.replace(tmp, path)
 
 
-def afrr_energy(days, get=None, pause=1.0, left=None, de=None):
+def afrr_energy(days, get=None, pause=1.0, left=None, de=None, fr=None):
     """{day: summary} and {day: quarter-hours} of French aFRR energy prices (PICASSO cross-border marginal prices of
     the RTE area), one file per Paris delivery day; three failures in a row, or no time left (left() seconds), stop
     the run (the next one resumes)."""
@@ -715,6 +745,14 @@ def afrr_energy(days, get=None, pause=1.0, left=None, de=None):
                 DIAG.append(f'aFRR energy DE {d}: {str(e)[:120]}')
             if g:
                 de[d.isoformat()] = g
+        if fr is not None:                          # the French bid levels, from the RTE area of the same file
+            try:
+                g = cbmp_bids(r.text, d, de_day_ahead(d, 'FR'), cols=FR_COLS)
+            except Exception as e:
+                g = None
+                DIAG.append(f'aFRR energy FR bids {d}: {str(e)[:120]}')
+            if g:
+                fr[d.isoformat()] = g
         if v:
             out[d.isoformat()], qhs[d.isoformat()] = v
         else:
@@ -872,15 +910,19 @@ def main():
     ae = doc['afrr_energy']
     want_e = [paris_today - timedelta(days=i) for i in range(1, (paris_today - AFRR_FROM).days + 1)]
     de_held, de_new = de_energy_held(), {}
-    # a day is asked again while it lacks the French prices, or the German bids when they can be worked out (a day
-    # whose German day-ahead prices are not 96 quarter-hours, the 23-hour day, never can)
-    de_ok = lambda x: len(de_day_ahead(x) or []) == 96   # noqa: E731
-    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae or (x.isoformat() not in de_held and de_ok(x))][:int(arg('--energy-days', 10))]
-    got, qhs = afrr_energy(ask_e, left=None if arg('--energy-days') else left, de=de_new)
+    fr_held, fr_new = de_energy_held(FR_B_DIR), {}
+    # a day is asked again while it lacks the French prices, or the German or French bids when they can be worked out
+    # (a day whose day-ahead prices are not 96 quarter-hours, the 23-hour day, never can)
+    de_ok = lambda x, z='DE_LU': len(de_day_ahead(x, z) or []) == 96   # noqa: E731
+    ask_e = want_e[:3] + [x for x in want_e[3:] if x.isoformat() not in ae or (x.isoformat() not in de_held and de_ok(x))
+                          or (x.isoformat() not in fr_held and de_ok(x, 'FR'))][:int(arg('--energy-days', 10))]
+    got, qhs = afrr_energy(ask_e, left=None if arg('--energy-days') else left, de=de_new, fr=fr_new)
     ae.update(got)
     save_afrr_energy_qh(qhs)
     save_de_energy(de_new)
+    save_de_energy(fr_new, FR_B_DIR)
     DIAG.append(f'aFRR energy DE (PICASSO, bid levels): {len(de_new)} days out of {len(ask_e)} asked')
+    DIAG.append(f'aFRR energy FR (PICASSO, bid levels): {len(fr_new)} days out of {len(ask_e)} asked')
     save(doc)
     last = sorted(fcr)[-365:]
     say(f'FCR {len(fcr)} days, last 365 days {sum(fcr[k] for k in last) / 1000:.1f} kEUR/MW · aFRR capacity {len(af)} days · '

@@ -171,6 +171,105 @@ o8 = b.stack_day(flat, [100.0] * 6, {'up': [10.0] * 6, 'down': [5.0] * 6}, 2, W,
 check('stack with energy: the fixed split holds a quarter of aFRR each way and stays below the optimum',
       s8 and np.allclose(s8['u'], 0.25) and np.allclose(s8['w'], 0.25) and net(o8) >= net(s8) - 1e-6, s8 and (net(s8), net(o8)))
 
+# ── the realistic stack (pub_plan / pub_energy / pub_day / stack_zone): the published method of the benchmark providers ──
+from datetime import date, timedelta  # noqa: E402
+rng = np.random.default_rng(7)
+D0 = date(2026, 3, 1)
+shape = 60 + 40 * np.sin(np.arange(96) / 96 * 2 * np.pi * 2)
+P, INP, REL = {}, {}, {}
+for i in range(40):
+    d = (D0 + timedelta(days=i)).isoformat()
+    P[d] = shape + rng.normal(0, 35, 96)
+    acts = [{'up': list(np.clip(rng.uniform(-0.1, 0.4, 96), 0, 1)), 'down': list(np.clip(rng.uniform(-0.1, 0.4, 96), 0, 1)),
+             'pu': list(P[d] + rng.uniform(0, 120, 96)), 'pd': list(P[d] - rng.uniform(0, 120, 96))} for _ in range(2)]
+    INP[d] = (list(rng.uniform(20, 120, 6)), {'up': list(rng.uniform(0, 40, 24)), 'down': list(rng.uniform(0, 25, 24))}, acts)
+    # the ISEA bid (day-ahead ± 50 % of |day-ahead|) is called less often than the ceiling's lowest bid level
+    REL[d] = {'up': list(np.array(acts[0]['up']) * 0.5), 'down': list(np.array(acts[0]['down']) * 0.5), 'pu': acts[0]['pu'], 'pd': acts[0]['pd']}
+tot = lambda r: r['da'] + r.get('id', 0) + r['fcr'] + r['up'] + r['down'] + r['en']   # noqa: E731
+PF = b.zone_prm('FR')
+ok_rule = {'fcr': True, 'sum': True, 'cyc': True, 'soc': True, 'acc': True, 'pow': True}
+eta = b.PUB['rte'] ** 0.5
+for d in sorted(P)[10:16]:
+    fb, af, ac = INP[d]
+    for h in (1, 2, 4):
+        r = b.pub_day(P[d], fb, af, REL[d], h, W, PF, 'FR', d)
+        pl, en = r['plan'], r['energy']
+        ok_rule['fcr'] &= bool(np.all(pl['f'] <= 0.8 + 1e-6))
+        cap = {1: 1.08, 2: 1.17, 4: 1.28}[h]
+        ok_rule['sum'] &= bool(np.all(pl['U'] + pl['W'] <= cap * (1 - pl['F'] / 0.8) + 1e-6))
+        ok_rule['cyc'] &= r['mwh'] <= 1.5 * h + 1e-6
+        lo = (0.25 * pl['F'] + 1.25 * pl['U']) / eta
+        hi = h - (0.25 * pl['F'] + 1.25 * pl['W']) * eta
+        ok_rule['soc'] &= bool(np.all(en['s'] >= lo - 1e-5) and np.all(en['s'] <= hi + 1e-5)) and abs(en['s'][-1] - h / 2) < 1e-5 and r['fail'] < 1e-6
+        # acceptance: energy only where PICASSO's price reached the bid, never more than that share of the free power
+        net_ = pl['d'] - pl['c']
+        ok_rule['acc'] &= bool(np.all(en['aU'] <= np.array(REL[d]['up']) * np.maximum(0, 1 - pl['F'] - net_) + 1e-6)
+                               and np.all(en['aD'] <= np.array(REL[d]['down']) * np.maximum(0, 1 - pl['F'] + net_) + 1e-6))
+        ok_rule['pow'] &= bool(np.all(net_ + en['xs'] - en['xb'] + pl['F'] + pl['U'] <= 1 + 1e-6)
+                               and np.all(-net_ + en['xb'] - en['xs'] + pl['F'] + pl['W'] <= 1 + 1e-6))
+check('realistic FR: FCR at most 80 % of the power (Modo §5.8, PQ 3.9)', ok_rule['fcr'])
+check('realistic FR: aFRR up + down within 108/117/128 %, falling with FCR (Modo §5.4.2)', ok_rule['sum'])
+check('realistic: at most 1.5 cycles a day, activation and intraday included (Modo §5.5)', ok_rule['cyc'])
+check('realistic FR: state of charge keeps FCR 15 min and aFRR 1.25 h both ways, back to 50 % at midnight', ok_rule['soc'])
+check('realistic: aFRR energy only when PICASSO reaches the ISEA bid, within the share × free power (Modo §5.6)', ok_rule['acc'])
+check('realistic: intraday corrections never eat the capacity held', ok_rule['pow'])
+# acceptance: a bid never called earns no energy, whatever its price
+nocall = {'up': [0.0] * 96, 'down': [0.0] * 96, 'pu': [5000.0] * 96, 'pd': [-5000.0] * 96}
+d = sorted(P)[12]
+r = b.pub_day(P[d], INP[d][0], INP[d][1], nocall, 2, W, PF, 'FR', d)
+check('realistic: a bid PICASSO never reaches is never paid', r and abs(r['en']) < 1e-9 and np.all(r['energy']['aU'] < 1e-12), r and r['en'])
+# no energy bid at all: stage 3 changes nothing, the plan stays as decided
+r = b.pub_day(P[d], INP[d][0], INP[d][1], None, 2, W, PF, 'FR', d)
+check('realistic: without energy bids no intraday trade and no energy', r and abs(r['id']) < 1e-6 and abs(r['en']) < 1e-9, r and (r['id'], r['en']))
+# before 28 Jan. 2026 the French aFRR hold falls from 2 h at :00 to 1.25 h at :45 (Modo §5.4.1)
+check('realistic FR: aFRR hold 2 h → 1.25 h within the hour until 27 Jan. 2026, then 1.25 h',
+      list(b.pub_hold('FR', '2026-01-10')[:4]) == [2.0, 1.75, 1.5, 1.25] and set(b.pub_hold('FR', '2026-02-10')) == {1.25})
+# Germany: the aFRR capacity price is clipped at 50 EUR/MW/h (Modo §5.8), no combined cap, only discharge kept
+PD = b.zone_prm('DE_LU')
+hi_ = b.pub_plan(flat, None, {'up': [400.0] * 6, 'down': [0.0] * 6}, 2, PD, 'DE_LU', '2026-06-01')
+check('realistic DE: aFRR capacity paid at most 50 EUR/MW/h', hi_ and abs(hi_['up'] - 50 * 24 * np.mean(hi_['u'])) < 1e-6 and hi_['up'] <= 50 * 24 + 1e-6, hi_ and hi_['up'])
+dn_ = b.pub_plan(flat, None, {'up': [0.0] * 6, 'down': [10.0] * 6}, 1, PD, 'DE_LU', '2026-06-01')
+check('realistic DE: room kept both ways (PQ conditions 2.7.1): 1 h of downward aFRR always fits above the state of charge',
+      dn_ and bool(np.all(dn_['s'] <= 1 - (0.5 * dn_['F'] + 1.0 * dn_['W']) * eta + 1e-6)) and max(dn_['w']) > 0.5, dn_ and list(dn_['w']))
+# realistic never above the ceiling, day by day here (same battery, ceiling at 1.5 cycles)
+le = cnt = 0
+for d in sorted(P)[10:22]:
+    fb, af, ac = INP[d]
+    for h in (1, 2, 4):
+        r = b.pub_day(P[d], fb, af, REL[d], h, W, PF, 'FR', d)
+        o = b.stack_day(P[d], fb, af, h, 0.0, PF, act=ac, cyc=1.5)
+        cnt += 1
+        le += r is not None and o is not None and tot(r) <= tot(o) + 1e-6
+check('realistic: never above the ceiling (same day, same battery)', le == cnt, (le, cnt))
+# no calibration factor: the code holds no 0.80 or capture rate, and no tuned bid margin
+src_py = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'scripts', 'bess_optim.py'), encoding='utf-8').read()
+check('realistic: no tuned bid margin and no calibration factor in the code', 'ACT_MARGIN' not in src_py and 'calib' not in src_py.lower().replace('no calibration', ''), None)
+# the yearly cycle budget of the ceiling: the cycles used never pass the budget's pro-rata
+prm_b = {**b.PARAMS, 'cycles_year': 365 * 0.6}
+z = b.stack_zone(P, INP, prm_b, first='2026-03-09', rel=REL)
+okb = z is not None
+for hk in ('1h', '2h', '4h'):
+    if not okb:
+        break
+    run_ = np.cumsum(z[hk]['cyc'])
+    okb &= bool(np.all(run_ <= 0.62 * np.arange(1, len(run_) + 1)))
+    okb &= max(z[hk]['rcyc']) <= 1.5 + 0.01
+check('cycle budget: the ceiling within the yearly pro-rata, the realistic battery within 1.5 a day', okb, z and {k: (sum(z[k]['cyc']), max(z[k]['rcyc']), len(z['days'])) for k in ('1h', '2h', '4h')})
+check('cycle budget: a tight budget lowers the ceiling', z and b.stack_zone(P, INP, b.PARAMS, first='2026-03-09', rel=REL)['summary']['2h']['opt']['net'] >= z['summary']['2h']['opt']['net'], None)
+# auxiliaries and the optimiser's fee: net = gross - wear - aux - fee, each lowering it
+z0 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 0.0, 'fee': 0.0}, first='2026-03-09', rel=REL)
+z1 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 3.0, 'fee': 0.0}, first='2026-03-09', rel=REL)
+z2 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 3.0, 'fee': 0.1}, first='2026-03-09', rel=REL)
+ok_af = True
+for hk in ('1h', '2h', '4h'):
+    for side in ('opt', 'real'):
+        a0, a1, a2 = z0['summary'][hk][side], z1['summary'][hk][side], z2['summary'][hk][side]
+        ok_af &= a0['net'] > a1['net'] > a2['net'] and a1['aux'] > 0 and abs(a2['fee'] - round(0.1 * a2['gross'], 1)) <= 0.11 \
+            and abs(a2['net'] - (a2['gross'] - a2['wear'] - a2['aux'] - a2['fee'])) <= 0.25 and a0['gross'] == a2['gross']
+check('auxiliaries and fee: each lowers the net, the gross stays the same', ok_af, z2 and z2['summary']['2h'])
+check('realistic: the zone figure stays below the ceiling', all(z2['summary'][k]['real']['gross'] <= z2['summary'][k]['opt']['gross'] for k in ('1h', '2h', '4h')), z2 and {k: (z2['summary'][k]['real']['gross'], z2['summary'][k]['opt']['gross']) for k in ('1h', '2h', '4h')})
+check('realistic: a day without the ISEA bid is left out', b.stack_zone(P, INP, b.PARAMS, first='2026-03-09', rel={k: v for k, v in REL.items() if k != '2026-03-20'})['n'] == z['n'] - 1, None)
+
 # ── capacity mechanism: the certified share of a battery is the same on every page and follows RTE's new rules
 # (0.55 battery coefficient × daily stock coefficient Kj: RTE parameter report 2026/2027, table 6) ──
 import os, re  # noqa: E402,E401
