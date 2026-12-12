@@ -189,7 +189,8 @@ check(by['gaz-ttf']['trust'] == 'unverified' and by['gaz-ttf'].get('noai') and b
 check(all(k in by['spot'] for k in ('source', 'cls', 'title', 'link', 'snippet', 'date', 'tags', 'countries', 'countries_strict', 'topics', 'first_seen')),
       'the same fields as data/news.json items')
 check(sleeps and all(s >= 5 for s in sleeps), 'GDELT is asked at most once every 5 seconds: %s' % sleeps[:3])
-check(out['gdelt']['asked'] == 3 and set(out['gdelt']['last']) == {s['q'] for s in qs}, 'every search asked, its time kept')
+check(out['gdelt']['answered'] == out['gdelt']['batches'] == 3 and set(out['gdelt']['last']) == {s['q'] for s in qs},
+      'every batch answered, the time of each search kept: %s' % out['gdelt'])
 check(any('gdeltproject.org' in c for c in out['credits']), 'GDELT is credited (its terms)')
 first = by['spot']['first_seen']
 alt.main(now=NOW + timedelta(hours=1), get=run_get, sleep=sleeps.append)
@@ -199,7 +200,230 @@ os.environ['NEWS_ALT_BUDGET'] = '0'
 before = len(calls)
 alt.main(now=NOW + timedelta(hours=2), get=run_get, sleep=sleeps.append)
 check(len(json.loads(alt.OUT.read_text())['items']) == 3, 'out of time: the searches not asked keep their earlier answers')
+
+# ── GDELT in batches: far fewer requests, answers given back to the searches ─────────────────────────────────────────
+MANY = {'searches': [
+    {'q': '"prix négatifs" électricité', 'tags': ['markets']}, {'q': 'TURPE', 'tags': ['regulation']},
+    {'q': 'ARENH nucléaire prix', 'tags': ['markets']}, {'q': '"mécanisme de capacité"', 'tags': ['regulation']},
+    {'q': 'stockage batteries électricité France', 'tags': ['power']},
+    {'q': 'TTF gas prices Europe', 'lang': 'en', 'tags': ['gas']}, {'q': 'Hormuz tanker oil', 'lang': 'en', 'tags': ['geopolitics']},
+    {'q': 'site:ember-energy.org', 'lang': 'en', 'tags': ['power']}, {'q': 'site:pv-magazine.fr', 'tags': ['power']},
+    {'q': 'site:reuters.com Europe power OR gas', 'lang': 'en', 'tags': ['markets']},
+    {'q': 'site:oilprice.com Hormuz OR LNG', 'lang': 'en', 'tags': ['markets']}] +
+    [{'q': f'"Société{i} Énergie"', 'tags': ['regulation']} for i in range(30)]}
+mq = alt.searches(MANY, db=None)
+plan = alt.plan_batches(mq)
+asked_qs = [q for b in plan for q in b['qs']]
+check(sorted(asked_qs) == sorted(s['q'] for s in mq), 'every search is in exactly one batch')
+check(len(plan) <= 10, '41 searches in at most 10 GDELT requests: %d' % len(plan))
+check(all(len(b['query']) <= alt.BATCH_CHARS and b['query'].count(' OR ') < alt.BATCH_TERMS * 2 for b in plan),
+      'each batch within the length and the number of OR terms: %s' % [len(b['query']) for b in plan])
+words_fr = [b for b in plan if 'TURPE' in b['query']][0]
+check(words_fr['query'].endswith('sourcelang:french') and '(' in words_fr['query'] and 'ARENH' in words_fr['query'],
+      'the searches of one language OR-joined by their most telling term, in their language: ' + words_fr['query'])
+check(not any(' (' in b['query'].split(' sourcelang')[0][1:] and 'domain:' not in b['query'] and len(b['qs']) > 1 for b in plan),
+      'no nested OR block (GDELT does not nest them)')
+solo = [b for b in plan if b['qs'] == ['stockage batteries électricité France']]
+check(solo and solo[0]['query'] == 'stockage batteries électricité France sourcelang:french',
+      'a search of common words only is asked alone, all its words together: %s' % solo)
+sites = [b for b in plan if 'domain:ember-energy.org' in b['query']][0]
+check('domain:pv-magazine.fr' in sites['query'] and 'sourcelang' not in sites['query'], 'outlets alone: OR-joined, any language: ' + sites['query'])
+sw = [b for b in plan if 'domain:reuters.com' in b['query']][0]
+check(sw['query'] == '(domain:reuters.com OR domain:oilprice.com) (Europe OR power OR gas OR Hormuz OR LNG)',
+      'outlets with words: their outlets, then their words OR-joined: ' + sw['query'])
+
+by = alt.assign_gdelt([
+    {'title': 'Les prix négatifs de l’électricité battent un record', 'link': 'https://a.fr/1', 'lang': 'fr'},
+    {'title': 'Le TURPE 7 entre en vigueur', 'link': 'https://a.fr/2', 'lang': 'fr'},
+    {'title': 'ARENH : le prix de sortie du dispositif', 'link': 'https://a.fr/3', 'lang': 'fr'},
+    {'title': 'Football : le PSG gagne', 'link': 'https://a.fr/4', 'lang': 'fr'},
+    {'title': 'Oil tanker hit near Hormuz', 'link': 'https://a.com/5', 'lang': 'fr'},
+    {'title': 'European gas: storage at record', 'link': 'https://www.reuters.com/x', 'lang': None},
+    {'title': 'Markets wrap', 'link': 'https://www.reuters.com/y', 'lang': None}], mq, words_fr['qs'] + sw['qs'])
+check([i['link'][-1] for i in by.get('"prix négatifs" électricité', [])] == ['1'] and [i['link'][-1] for i in by.get('TURPE', [])] == ['2'],
+      'each article to the search its title answers: %s' % {k: len(v) for k, v in by.items()})
+check([i['link'][-1] for i in by.get('ARENH nucléaire prix', [])] == ['3'],
+      'a GDELT answer with the anchor in its title and one clause missing goes to its batch search (GDELT read its text)')
+check(not any(i['link'].endswith(('/4', '/5')) for v in by.values() for i in v), 'off-topic, or another language: no search')
+check([i['link'][-1] for i in by.get('site:reuters.com Europe power OR gas', [])] == ['x'], 'an outlet search: the outlet and its words')
+check(alt._timespan(None, NOW) == '7d' and alt._timespan(iso(NOW - timedelta(hours=2, minutes=10)), NOW) == '4h'
+      and alt._timespan(iso(NOW - timedelta(days=9)), NOW) == '7d', 'the batch is asked since its last answer, an hour of margin, 7 days at most')
+
+
+class FakeClock:
+    def __init__(self):
+        self.t = 0.0
+
+    def __call__(self):
+        return self.t
+
+    def sleep(self, s):
+        waits.append(s)
+        self.t += s
+
+
+alt.GKG_RESERVE = 0          # the DOC tests below use the whole budget (the files are tested on their own)
+tmp2 = Path(tempfile.mkdtemp())
+(tmp2 / 'alt.json').write_text(json.dumps({'feeds': []}))
+alt.OUT, alt.ALT_CONFIG, alt.GN_POOL = tmp2 / 'news_alt.json', tmp2 / 'alt.json', tmp2 / 'none.json'
+fn.load_config = lambda: json.loads(json.dumps(MANY))
+alt.outlet_names = lambda prev=None: {}
+script = []
+
+
+class R429(R):
+    def __init__(self, retry=None):
+        super().__init__('Please limit requests to one every 5 seconds or contact …', 429)
+        self.headers = {'Retry-After': str(retry)} if retry else {}
+
+
+def doc_get(url, params=None, headers=None, timeout=None):
+    if 'api.gdeltproject.org' not in url:
+        return R('', 404)
+    nxt = script.pop(0) if script else 'ok'
+    if nxt == 'reset':
+        raise ConnectionResetError(104, 'Connection reset by peer')
+    if nxt == 'ok':
+        doc_calls.append(params)
+        return R(json.dumps({"articles": [{"url": "https://www.lemonde.fr/turpe-%d" % len(doc_calls), "title": "Le TURPE 7 entre en vigueur %d" % len(doc_calls),
+                                           "seendate": "20261212T081500Z", "domain": "lemonde.fr"}]}))
+    return R429(nxt if isinstance(nxt, int) else None)
+
+
+waits, doc_calls = [], []
+script[:] = ['429', '429', 60, '429', 'reset', '429']        # six refusals in a row (one with Retry-After: 60, one connection reset)
+os.environ['NEWS_ALT_BUDGET'] = '100000'
+ck = FakeClock()
+alt.main(now=NOW, get=doc_get, sleep=ck.sleep, clock=ck)
+o = json.loads(alt.OUT.read_text())['gdelt']
+check(o['answered'] == len(plan) and o['rate_limited'] == 6 and o['errors'] == 0, 'refusals and resets do not stop the collector: every batch answered after six (%s)' % {k: o[k] for k in ('answered', 'batches', 'rate_limited')})
+check(waits[:7] == [10.0, 20.0, 60.0, 80.0, 120.0, 120.0, 5.5],
+      'after a refusal: 10 s, twice as long each time (Retry-After when longer), 2 minutes at most, then 5.5 s again: %s' % waits[:7])
+check(all(w >= 5 for w in waits), 'never two requests within 5 seconds: %s' % min(waits))
+check(all(p['maxrecords'] == 250 and p['sort'] == 'DateDesc' and p['timespan'] == '7d' for p in doc_calls), 'maxrecords=250, newest first, 7 days the first time')
+check(len(doc_calls) == len(plan), 'one request a batch: %d for %d searches' % (len(doc_calls), len(mq)))
+
+# rotation: a short budget asks the batches answered longest ago; the others keep their earlier answers
+waits[:] = []
+doc_calls[:] = []
+os.environ['NEWS_ALT_BUDGET'] = '12'
+ck = FakeClock()
+script[:] = []
+before = {i['link'] for i in json.loads(alt.OUT.read_text())['items']}
+alt.main(now=NOW + timedelta(hours=1), get=doc_get, sleep=ck.sleep, clock=ck)
+o2 = json.loads(alt.OUT.read_text())
+check(o2['gdelt']['answered'] == 3, 'within the budget: 3 batches at 5.5 s (%s)' % o2['gdelt']['answered'])
+check(before <= {i['link'] for i in o2['items']}, 'the batches not asked keep their earlier answers')
+check(doc_calls and all(p['timespan'] == '2h' for p in doc_calls), 'asked since their last answer: %s' % [p['timespan'] for p in doc_calls])
+fresh = {q for q, t in o2['gdelt']['last'].items() if t == iso(NOW + timedelta(hours=1))}
+doc_calls[:] = []
+ck = FakeClock()
+alt.main(now=NOW + timedelta(hours=2), get=doc_get, sleep=ck.sleep, clock=ck)
+o3 = json.loads(alt.OUT.read_text())['gdelt']
+check(not fresh & {q for q, t in o3['last'].items() if t == iso(NOW + timedelta(hours=2))},
+      'the next run asks the other batches first (oldest first)')
+# out of budget while refused: it stops, with nothing lost
+script[:] = ['429'] * 50
+ck = FakeClock()
+os.environ['NEWS_ALT_BUDGET'] = '200'
+n_before = len(json.loads(alt.OUT.read_text())['items'])
+alt.main(now=NOW + timedelta(hours=3), get=doc_get, sleep=ck.sleep, clock=ck)
+o4 = json.loads(alt.OUT.read_text())
+check(o4['gdelt']['answered'] == 0 and ck.t <= 200 and len(o4['items']) == n_before, 'refused all run: stops within its budget, earlier answers kept (%s s)' % ck.t)
+
+# a query GDELT finds too long is asked in two halves
+long_calls = []
+
+
+def long_get(url, params=None, headers=None, timeout=None):
+    if 'api.gdeltproject.org' not in url:
+        return R('', 404)
+    long_calls.append(params['query'])
+    if params['query'].count(' OR ') > 8:
+        return R('Your query was too long or too complex.')
+    return R('')
+
+
+script[:] = []
+os.environ['NEWS_ALT_BUDGET'] = '100000'
+ck = FakeClock()
+alt.main(now=NOW + timedelta(hours=4), get=long_get, sleep=ck.sleep, clock=ck)
+o5 = json.loads(alt.OUT.read_text())['gdelt']
+check(o5['answered'] == o5['batches'] > len(plan) and o5['errors'] == 0,
+      'a batch too long for GDELT is split and asked again: %s' % {k: o5[k] for k in ('answered', 'batches', 'errors')})
+check(all(t == iso(NOW + timedelta(hours=4)) for t in o5['last'].values()), 'every search answered after the splits')
+
+# ── GDELT's 15-minute files (GKG): titles from the Extras field ───────────────────────────────────────────────────
+def gkg_line(date, url, title, coll='1', tr=''):
+    f = [''] * 27
+    f[0], f[1], f[2], f[3], f[4], f[25] = date + '-1', date, coll, urlparse_host(url), url, tr
+    f[26] = '<PAGE_LINKS></PAGE_LINKS><PAGE_TITLE>%s</PAGE_TITLE>' % title
+    return '\t'.join(f)
+
+
+def urlparse_host(u):
+    return u.split('/')[2]
+
+
+GKG = '\n'.join([
+    gkg_line('20261212081500', 'https://www.lemonde.fr/a', 'Le TURPE 7 entre en vigueur - Le Monde', tr='srclc:fra;eng:GT-FRA 1.0'),
+    gkg_line('20261212081500', 'https://www.reuters.com/b', 'Europe gas &amp; power: storage at record | Reuters'),
+    gkg_line('20261212081500', 'https://www.reuters.com/c', 'Hormuz tanker oil', coll='2'),
+    gkg_line('20261212081500', 'https://x.com/d', ''), 'short\tline'])
+g = alt.parse_gkg(GKG.encode())
+check([i['link'][-1] for i in g] == ['a', 'b'], 'web pages with a title only: %s' % [i['link'] for i in g])
+check(g[0]['lang'] == 'fr' and g[1]['lang'] == 'en' and g[1]['title'] == 'Europe gas & power: storage at record'
+      and g[0]['title'] == 'Le TURPE 7 entre en vigueur' and g[0]['date'] == datetime(2026, 12, 12, 8, 15, tzinfo=timezone.utc),
+      'title unescaped, outlet removed, language from the translation field, the time of the file: %s' % g)
+check(alt.gkg_latest('1 x http://data.gdeltproject.org/gdeltv2/20261212170000.export.CSV.zip\n2 y http://data.gdeltproject.org/gdeltv2/20261212170000.gkg.csv.zip') == '20261212170000',
+      'the latest file from lastupdate.txt')
+check(alt.gkg_slots('20261212170000', '20261212163000') == ['20261212164500', '20261212170000'], 'only the files not read yet')
+check(len(alt.gkg_slots('20261212170000', None)) == alt.GKG_MAX_FILES and alt.gkg_slots('20261212170000', None)[-1] == '20261212170000',
+      'at most GKG_MAX_FILES files, oldest first')
+import io  # noqa: E402
+import zipfile  # noqa: E402
+zb = io.BytesIO()
+with zipfile.ZipFile(zb, 'w') as zf:
+    zf.writestr('20261212170000.gkg.csv', GKG)
+gkg_urls = []
+
+
+def gkg_get(url, params=None, headers=None, timeout=None):
+    gkg_urls.append(url)
+    if url.endswith('lastupdate.txt'):
+        return R('2487744 abc http://data.gdeltproject.org/gdeltv2/20261212170000.gkg.csv.zip')
+    if url.endswith('lastupdate-translation.txt'):
+        return R('6458907 abc http://data.gdeltproject.org/gdeltv2/20261212164500.translation.gkg.csv.zip')
+    if 'translation.gkg' in url:
+        return R('', 404)
+    if url.endswith('.gkg.csv.zip'):
+        r = R('')
+        r.content = zb.getvalue()
+        return r
+    if 'api.gdeltproject.org' in url:
+        return R('')
+    return R('', 404)
+
+
+items, last, n = alt.read_gkg('en', '20261212163000', gkg_get)
+check(n == 2 and last == '20261212170000' and len(items) == 4 and all(u.startswith('https://') for u in gkg_urls),
+      'the files since the last one read, over https: %s' % gkg_urls)
+_, lt, nt = alt.read_gkg('tr', None, gkg_get, max_files=2)
+check(nt == 0 and lt is None, 'a file not published (404) is passed')
+fn.load_config = lambda: json.loads(json.dumps(MANY))
+alt.OUT.write_text('{}')
+ck = FakeClock()
+alt.main(now=NOW, get=gkg_get, sleep=ck.sleep, clock=ck)
+o6 = json.loads(alt.OUT.read_text())
+gk = [i for i in o6['items'] if i.get('gdelt') == 'gkg']
+check({i['query'] for i in gk} == {'TURPE', 'site:reuters.com Europe power OR gas'} and all(i['via'] == 'gdelt' for i in gk),
+      'GKG articles go to the searches their titles answer: %s' % [(i['title'], i['query']) for i in gk])
+check(o6['gdelt']['gkg_last']['en'] == '20261212170000' and o6['gdelt']['gkg_files'] == alt.GKG_MAX_FILES,
+      'the last file read is kept for the next run: %s' % o6['gdelt']['gkg_last'])
+check(any('GKG' in c for c in o6['credits']), 'the GDELT files are credited')
 alt.outlet_names = alt_names
+fn.load_config = lambda: json.loads(json.dumps(CFG))
+alt.OUT = tmp / 'news_alt.json'
 
 # ── the switch ───────────────────────────────────────────────────────────────────────────────────────────────────────
 check(fn.press_mode({}) == 'google' and fn.press_mode({'press_search': 'ALT'}) == 'alt' and fn.press_mode({'press_search': 'x'}) == 'google',

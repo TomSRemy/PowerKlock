@@ -40,13 +40,13 @@ jobs:
       - name: Install dependencies
         run: pip install requests==2.33.1 "psycopg[binary]==3.3.2" scikit-learn==1.6.1
       # the alternative press search (the owner, 12 Dec. 2026): the same searches without Google News (GDELT DOC API and
-      # outlets' own feeds) → data/news_alt.json, read by no page; it never stops the news (continue-on-error)
+      # GDELT's 15-minute files, outlets' own feeds) → data/news_alt.json, read by no page; it never stops the news (continue-on-error)
       - name: Alternative press search (GDELT, outlets' feeds; measured, not shown)
         continue-on-error: true
         timeout-minutes: 11
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}   # optional: searches added from the site, followed keywords
-          NEWS_ALT_BUDGET: '480'                            # seconds of GDELT requests a run (one every 6 s)
+          NEWS_ALT_BUDGET: '480'                            # seconds for GDELT a run (its files, then its API in batches, one request every 5.5 s)
         run: python scripts/fetch_news_alt.py
       - name: Fetch news feeds
         env:

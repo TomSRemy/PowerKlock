@@ -276,7 +276,7 @@ def main(now=None):
     hist.append(history_line(res, now))
     hist = sorted(hist, key=lambda h: h["date"])[-HISTORY_DAYS:]
     out = {"updated": now.isoformat(timespec="seconds"), "press_search": str(cfg.get("press_search") or "google"),
-           "credits": ["Google News RSS (news.google.com)", "The GDELT Project, https://www.gdeltproject.org/ (DOC 2.0 API)",
+           "credits": ["Google News RSS (news.google.com)", "The GDELT Project, https://www.gdeltproject.org/ (DOC 2.0 API, GKG 15-minute files)",
                        "Outlets' own RSS/Atom feeds (config/news_alt.json)"],
            **res, "history": hist}
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0, separators=(",", ":")) + "\n")
