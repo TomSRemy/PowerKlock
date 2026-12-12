@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T15:30:23+00:00",
+ "updated": "2026-12-12T16:07:30+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -62,6 +62,12 @@
    "first_seen": "2026-12-12"
   },
   {
+   "outlet": "qz.com",
+   "site": "qz.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
    "outlet": "remio",
    "site": "remio.ai",
    "n": 1,
@@ -82,12 +88,6 @@
   {
    "outlet": "Sudinfo",
    "site": "sudinfo.be",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
-  {
-   "outlet": "TodayPress.tv",
-   "site": "todaypress.tv",
    "n": 1,
    "first_seen": "2026-12-12"
   },
