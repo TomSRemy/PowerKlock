@@ -1,113 +1,41 @@
 {
- "updated": "2026-12-12T04:16:30+00:00",
+ "updated": "2026-12-12T05:41:02+00:00",
  "outlets": [
   {
-   "outlet": "Connectionivoirienne",
-   "site": "connectionivoirienne.net",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Effy | Rénovation énergétique",
-   "site": "effy.fr",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Euro Weekly News",
-   "site": "euroweeklynews.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Free Press Journal",
-   "site": "freepressjournal.in",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Gotrade",
-   "site": "heygotrade.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Gulf News",
-   "site": "gulfnews.com",
+   "outlet": "Buttondown",
+   "site": "buttondown.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "HydroNews",
-   "site": "hydronews.it",
+   "outlet": "Gaz-Mobilite.fr",
+   "site": "gaz-mobilite.fr",
    "n": 1,
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "Icade",
-   "site": "icade.fr",
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "PR Newswire",
-   "site": "prnewswire.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "PubAffairs Bruxelles",
-   "site": "pubaffairsbruxelles.eu",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "sofokleous10.gr",
-   "site": "sofokleous10.gr",
+   "outlet": "Maison et Domotique",
+   "site": "maison-et-domotique.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "Telos-eu.",
-   "site": "telos-eu.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "The Common Sense",
-   "site": "thecommonsense.co.za",
+   "outlet": "qz.com",
+   "site": "qz.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "The Dark Side Of The Boom",
-   "site": "thedarksideoftheboom.substack.com",
+   "outlet": "Simply Wall St",
+   "site": "simplywall.st",
    "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Tout Sur Mes Finances",
-   "site": "toutsurmesfinances.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "TradeWinds News",
-   "site": "tradewindsnews.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "Usbek & Rica",
-   "site": "usbeketrica.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "شبكة يافا الإخبارية",
-   "site": "yaffaps.com",
-   "n": 1,
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-12"
   }
  ]
 }
