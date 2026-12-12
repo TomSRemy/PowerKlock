@@ -4,13 +4,21 @@ The alternative press search (the owner, 12 Dec. 2026: « garder Google News pou
 côté ; quand on bascule, Google News reste en challenger pour mesurer notre méthode »). It runs the same press searches
 as scripts/fetch_news.py (config/news_sources.json › searches, and the keywords readers follow) without Google News:
 
-- the GDELT DOC 2.0 API (api.gdeltproject.org, The GDELT Project): the same keyword query, in the search's language,
-  over the last 7 days; titles, links, outlet and the time GDELT first saw the article only. GDELT's terms: « all
-  datasets released by the GDELT Project are available for unlimited and unrestricted use for any academic,
-  commercial, or governmental use of any kind without fee », with a citation and a link to https://www.gdeltproject.org/
-  (credited in data/news_alt.json and on Data status). It asks for one request every 5 seconds at most: one every
-  GDELT_GAP seconds here, within a time budget per run (NEWS_ALT_BUDGET); the searches not asked this run keep their
-  earlier answers and are asked first next time (the oldest first);
+- the GDELT DOC 2.0 API (api.gdeltproject.org, The GDELT Project): titles, links, outlet and the time GDELT first saw
+  the article only. GDELT's terms: « all datasets released by the GDELT Project are available for unlimited and
+  unrestricted use for any academic, commercial, or governmental use of any kind without fee », with a citation and a
+  link to https://www.gdeltproject.org/ (credited in data/news_alt.json and on Data status). GDELT allows one request
+  every 5 seconds per address and answers more with HTTP 429 in plain text (« Please limit requests to one every 5
+  seconds… »); GitHub's runners share their addresses, and 109 searches asked one by one were refused after 6 (12 Dec.
+  2026). So the searches are asked in batches (plan_batches: about 20 requests for 105 searches): by language, each
+  search by its most telling clause, OR-joined, up to 250 articles newest first since the batch was last answered; the
+  answers are given back to the searches here by their titles (assign_gdelt). One request every GDELT_GAP seconds; a
+  refusal waits 10 s, then twice as long each time (or GDELT's Retry-After), 2 minutes at most, until the run's time
+  budget (NEWS_ALT_BUDGET, less GKG_RESERVE for the files) is spent; a connection GDELT closes counts as a refusal;
+  the batches not answered keep their earlier answers and go first next run;
+- GDELT's 15-minute files (data.gdeltproject.org/gdeltv2, GKG 2.0, same terms; static files, no rate limit): the
+  articles GDELT read since the last run, their page title from the file's Extras field; an article answers a search
+  when its title does (English-language outlets; the translated stream, French among others, when it is published);
 - the RSS/Atom feeds outlets publish for that purpose (config/news_alt.json › feeds: the outlets Google News brought
   most often, and energy outlets), read only when the outlet's robots.txt lets this fetcher read the feed and its
   server answers it (a 403 is a refusal: not read); titles, links and the feed's own description only. A feed whose
@@ -22,12 +30,15 @@ search's « require »; vet_sources: blocked outlets left out, trust level, noai
 names it when it was met there (data/news_gn.json, data/news.json), else by its web address.
 
 Out  data/news_alt.json  {"updated", "window_days", "credits", "gdelt": {...}, "outlets": {site: name}, "sources": [...],
-                          "items": [same shape as data/news.json items, plus "via" (gdelt | feed), "lang", "first_seen"]}
+                          "items": [same shape as data/news.json items, plus "via" (gdelt | feed), "gdelt" (doc | gkg),
+                                    "lang", "first_seen"]}
 Not read by any page: scripts/news_compare.py measures it against Google News; config/news_sources.json › press_search
 decides whether the site uses it (fetch_news.py).
     python scripts/fetch_news_alt.py
 """
+import functools
 import json
+import math
 import os
 import re
 import sys
@@ -45,8 +56,15 @@ ALT_CONFIG = Path("config/news_alt.json")
 GN_POOL = Path("data/news_gn.json")
 GDELT_DOC = "https://api.gdeltproject.org/api/v2/doc/doc"
 GDELT_CREDIT = "The GDELT Project, https://www.gdeltproject.org/ (DOC 2.0 API)"
-GDELT_GAP = 6.0            # seconds between two GDELT requests (GDELT asks for 5 at least)
-GDELT_MAX = 75             # articles per search (GDELT's default; at most 250)
+GKG_CREDIT = "The GDELT Project, https://www.gdeltproject.org/ (GKG 2.0 15-minute files, data.gdeltproject.org)"
+GDELT_GAP = 5.5            # seconds between two GDELT requests (GDELT: « one every 5 seconds »)
+GDELT_MAX = 250            # articles a request (GDELT's default 75, at most 250)
+GDELT_BACKOFF = 10.0       # first wait after a refusal (HTTP 429), doubled at each refusal in a row
+GDELT_BACKOFF_MAX = 120.0  # the longest wait between two requests
+GDELT_TRIES = 3            # refusals in a row for one batch before the next batch is tried (it stays first next run)
+BATCH_TERMS = 12           # OR terms in a GDELT batch
+SOLO_SCORE = 40            # a search whose most telling clause scores less is asked alone, all its words together
+BATCH_CHARS = 400          # characters of a batch query (GDELT documents no limit; a query it finds too long is split)
 WINDOW_DAYS = 7
 LANGS = {"fr": "french", "en": "english"}
 AI_BOTS = ("GPTBot", "ClaudeBot", "anthropic-ai", "Claude-Web", "CCBot", "Google-Extended", "PerplexityBot")
@@ -123,13 +141,18 @@ def _term_hit(term, text, link):
         u = urlparse(link or "")
         h = u.netloc.lower().removeprefix("www.")
         return (h == host or h.endswith("." + host)) and (not path or u.path.lstrip("/").lower().startswith(path))
+    rx = _word_rx(v)
+    return rx is not None and rx.search(text) is not None
+
+
+@functools.lru_cache(maxsize=None)
+def _word_rx(v):
     words = v.split()
     if not words:
-        return False
+        return None
     # a word also matches its singular or plural (« navire » for « navires », « batteries » for « batterie »)
     stem = lambda w: w[:-1] if len(w) > 4 and w[-1] in "sx" else w  # noqa: E731
-    rx = r"(?<![a-z0-9])" + r"[\s\-]+".join(re.escape(stem(w)) + r"(?:s|x|es)?" for w in words) + r"(?![a-z0-9])"
-    return re.search(rx, text) is not None
+    return re.compile(r"(?<![a-z0-9])" + r"[\s\-]+".join(re.escape(stem(w)) + r"(?:s|x|es)?" for w in words) + r"(?![a-z0-9])")
 
 
 def query_match(clauses, title, snippet="", link=""):
@@ -176,6 +199,12 @@ def gdelt_query(clauses, lang):
 
 # ── GDELT ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 class RateLimited(Exception):
+    def __init__(self, msg, retry_after=None):
+        super().__init__(msg)
+        self.retry_after = retry_after
+
+
+class QueryTooLong(ValueError):
     pass
 
 
@@ -211,29 +240,312 @@ def parse_gdelt(j):
             continue
         site = (a.get("domain") or urlparse(url).netloc).lower().removeprefix("www.")
         items.append({"title": clean_title(a.get("title") or "", site), "link": url, "date": d, "snippet": "",
-                      "domain": site, "site": site, "extra": {"via": "gdelt"}})
+                      "domain": site, "site": site, "extra": {"via": "gdelt", "gdelt": "doc"}})
     return items
 
 
-def gdelt(clauses, lang, get=None):
-    """one GDELT search over the last 7 days; GDELT answers its errors in plain text (« The specified phrase is too
-    short », « Please limit requests… »)"""
+def _retry_after(r):
+    try:
+        v = (getattr(r, "headers", None) or {}).get("Retry-After")
+        return max(0.0, float(v)) if v not in (None, "") else None
+    except (TypeError, ValueError):
+        return None
+
+
+def gdelt_get(query, timespan, get=None):
+    """one GDELT DOC request (mode ArtList, JSON, newest first, up to GDELT_MAX articles). GDELT answers its errors in
+    plain text: « Please limit requests to one every 5 seconds… » (HTTP 429) is a refusal for the rate, a query GDELT
+    finds too long or too complex is split by the caller, any other text is an error"""
     get = get or fn.requests.get
-    r = get(GDELT_DOC, params=dict(query=gdelt_query(clauses, lang), mode="ArtList", format="json",
-                                   maxrecords=GDELT_MAX, timespan="7d", sort="DateDesc"), headers=fn.UA, timeout=40)
+    try:
+        r = get(GDELT_DOC, params=dict(query=query, mode="ArtList", format="json", maxrecords=GDELT_MAX,
+                                       timespan=timespan, sort="DateDesc"), headers=fn.UA, timeout=40)
+    except (OSError, getattr(fn.requests, "RequestException", OSError)) as e:
+        # GDELT also closes the connection when busy (« Connection reset by peer », 12 Dec. 2026): waited as a refusal
+        raise RateLimited("GDELT: no answer (%s)" % type(e).__name__)
     text = (r.text or "").strip()
     if r.status_code == 429 or text.startswith("Please limit requests"):
-        raise RateLimited("GDELT asks to slow down")
+        raise RateLimited("GDELT asks to slow down", _retry_after(r))
+    if text and not text.startswith("{") and re.search(r"too (long|complex|many)|maximum", text, re.I):
+        raise QueryTooLong("GDELT: " + text[:120])
     r.raise_for_status()
     if not text:
         return []                      # no article: GDELT answers an empty page
     if not text.startswith("{"):
         raise ValueError("GDELT: " + text[:120])
-    items = parse_gdelt(json.loads(text, strict=False))
+    return parse_gdelt(json.loads(text, strict=False))
+
+
+def gdelt(clauses, lang, get=None, timespan="7d"):
+    """one search alone (the batches below are the collector's way; this one is kept for a single search)"""
+    items = gdelt_get(gdelt_query(clauses, lang), timespan, get)
     paths = [a[1] for c in clauses for a in c if a[0] == "site" and "/" in a[1] and not a[2]]
     if paths:                          # site:x.com/path: GDELT keeps the outlet, the path is checked here
         items = [i for i in items if any(_term_hit(("site", p), "", i["link"]) for p in paths)]
     return items
+
+
+# ── the searches in batches: far fewer GDELT requests ─────────────────────────────────────────────────────────────
+# GDELT asks for one request every 5 seconds per address, and GitHub's runners share their addresses: 109 searches
+# asked one by one were refused after 6 (12 Dec. 2026). So the searches of one language and subject are asked together,
+# each by its most telling clause (its « anchor »), OR-joined in one query of at most BATCH_TERMS terms and BATCH_CHARS
+# characters (GDELT does not nest OR blocks, two OR blocks side by side are fine); the answers (up to 250, newest first,
+# since the batch was last answered) are given back to the searches here, with the same reading of the searches as for
+# the feeds.
+GENERIC = {"electricite", "energie", "prix", "price", "prices", "power", "energy", "electricity", "gas", "gaz", "oil",
+           "petrole", "europe", "france", "market", "marche", "reseau", "grid", "rapport", "report", "nucleaire",
+           "nuclear", "renouvelable", "renouvelables", "renewables", "producteurs", "fournisseurs", "solaire", "solar",
+           "wind", "eolien", "navires", "tanker", "arret", "modulation", "batteries", "stockage", "trimestre", "vent",
+           "allemagne", "germany", "spot", "european", "russia", "crude", "maintenance", "outage", "approvisionnement", "sanctions", "russie"}
+
+
+def _gd_term(term):
+    """one term in GDELT's words (None: GDELT would refuse it, fewer than 3 letters)"""
+    kind, v, neg, raw = term
+    if kind == "site":
+        t = "domain:" + v.split("/")[0]
+    elif kind == "phrase":
+        if len(raw) < 3:
+            return None
+        t = '"%s"' % raw.replace('"', "")
+    else:
+        if len(raw) < 3:
+            return None
+        t = raw
+    return ("-" if neg else "") + t
+
+
+def _term_score(term):
+    kind, v, neg, raw = term
+    if kind == "site":
+        return 1000
+    if kind == "phrase" and " " in v:
+        return 100 + len(v)
+    base = len(v) + (40 if raw[:1].isupper() else 0) + (20 if raw.isupper() and len(raw) > 2 else 0)
+    return base - (60 if v in GENERIC else 0)
+
+
+def anchor(s, score=False):
+    """the search's most telling clause, the one GDELT is asked: an outlet (site:), else a phrase, else a name or an
+    acronym, else its longest word; an OR clause is as broad as its broadest term (score=True: (clause, its score))"""
+    best, best_score = None, None
+    for i, alts in enumerate(s["clauses"]):
+        pos = [a for a in alts if not a[2]]
+        if not pos or any(_gd_term(a) is None for a in pos):
+            continue
+        sc = min(_term_score(a) for a in pos) - len(pos)
+        if best_score is None or sc > best_score:
+            best, best_score = i, sc
+    return (best, best_score) if score else best
+
+
+_TOPICS = ("markets", "regulation", "power", "renewables", "gas", "geopolitics", "report", "carbon")
+
+
+def _topic(s):
+    return next((t for t in s["src"].get("tags", []) if t not in ("fr", "watch", "follow")), "other")
+
+
+def _batch_query(terms, extra=None, lang=None):
+    def block(ts):
+        return ts[0] if len(ts) == 1 else "(" + " OR ".join(ts) + ")"
+    q = block(terms)
+    if extra:
+        q += " " + block(extra)
+    if lang:
+        q += " sourcelang:" + LANGS.get(lang, "english")
+    return q
+
+
+def plan_batches(qs, max_terms=None, max_chars=None):
+    """the searches → GDELT batches: by language, then outlets (site:, any language) or words, subject by subject; each batch is
+    {"key", "lang", "query", "qs" (the searches it answers, in their order)}. An outlet search with words asks its
+    outlets with the words of all of them OR-joined (« (domain:a OR domain:b) (gas OR LNG) »): broader, the words are
+    checked here."""
+    max_terms = max_terms or BATCH_TERMS
+    max_chars = max_chars or BATCH_CHARS
+    groups, batches = {}, []
+    for s in qs:
+        a, sc = anchor(s, score=True)
+        if a is None:
+            continue
+        if sc < SOLO_SCORE:            # only common words (« stockage batteries électricité France »): asked alone,
+            batches.append({"lang": s["lang"], "query": gdelt_query(s["clauses"], s["lang"]), "qs": [s["q"]],
+                            "key": s["lang"] + ":solo:" + s["q"]})  # all its words together
+            continue
+        terms = [_gd_term(t) for t in s["clauses"][a] if not t[2]]
+        site = any(t[0] == "site" for t in s["clauses"][a])
+        words = []
+        if site:                       # the outlet's words: all of them, OR-joined (checked here on the answers)
+            words = list(dict.fromkeys(w for i, c in enumerate(s["clauses"]) if i != a
+                                       for w in (_gd_term(t) for t in c if not t[2] and t[0] != "site") if w))
+            gkey = (s["lang"], "site+words") if words else ("any", "site")
+        else:
+            gkey = (s["lang"], "words")
+        groups.setdefault(gkey, []).append((s, terms, words))
+    for k, members in groups.items():  # the searches of one subject side by side (sorted is stable: config order kept)
+        members.sort(key=lambda m: _TOPICS.index(_topic(m[0])) if _topic(m[0]) in _TOPICS else len(_TOPICS))
+    for (lang, topic), members in groups.items():
+        site = topic.startswith("site")
+        cur, terms, words = [], [], []
+
+        def close():
+            if cur:
+                q = _batch_query(terms, words or None, None if site else lang)
+                batches.append({"lang": lang, "query": q, "qs": [m["q"] for m in cur],
+                                "key": lang + ":" + topic + ":" + "|".join(sorted(m["q"] for m in cur))})
+        for s, t, w in members:
+            nt = terms + [x for x in t if x not in terms]
+            nw = words + [x for x in w if x not in words]
+            if cur and (len(nt) > max_terms or len(nw) > max_terms
+                        or len(_batch_query(nt, nw or None, None if site else lang)) > max_chars):
+                close()
+                cur, terms, words = [], [], []
+                nt, nw = list(dict.fromkeys(t)), list(dict.fromkeys(w))
+            cur.append(s)
+            terms, words = nt, nw
+        close()
+    return batches
+
+
+def loose_match(s, title, link, a=None):
+    """a GDELT answer that did not show all of the search's words in its title (GDELT reads the article's text, not
+    only its title): kept for a search of its batch when the title has the search's anchor and misses at most one of
+    its other clauses, and none of its left-out words"""
+    clauses = s["clauses"]
+    a = anchor(s) if a is None else a
+    if a is None or len([c for c in clauses if any(not t[2] for t in c)]) < 2:
+        return False
+    text = fold(title)
+    missing = 0
+    for i, alts in enumerate(clauses):
+        if any(_term_hit(t, text, link) for t in alts if t[2]):
+            return False
+        pos = [t for t in alts if not t[2]]
+        if pos and not any(_term_hit(t, text, link) for t in pos):
+            if i == a:
+                return False
+            missing += 1
+    return missing <= 1
+
+
+def _lang_ok(s, lang):
+    return lang is None or s["lang"] == lang or any(a[0] == "site" for c in s["clauses"] for a in c)
+
+
+def assign_gdelt(items, qs, batch_qs=()):
+    """each GDELT article to the first search it answers (its title, as for the feeds), else to the first search of
+    the batch that brought it that it nearly answers (loose_match)"""
+    by_q = {}
+    batch = [s for s in qs if s["q"] in set(batch_qs)]
+    for it in items:
+        lang = it.get("lang")
+        hit = next((s for s in qs if _lang_ok(s, lang) and query_match(s["clauses"], it["title"], "", it["link"])), None)
+        if hit is None:
+            hit = next((s for s in batch if loose_match(s, it["title"], it["link"])), None)
+        if hit is not None:
+            by_q.setdefault(hit["q"], []).append(it)
+    return by_q
+
+
+def _timespan(last_iso, now):
+    """from the batch's oldest answer to now, with an hour's margin; 7 days at most (the window), an hour at least"""
+    try:
+        since = datetime.fromisoformat(last_iso)
+        hours = math.ceil((now - since).total_seconds() / 3600) + 1
+    except (TypeError, ValueError):
+        hours = WINDOW_DAYS * 24
+    hours = max(1, min(hours, WINDOW_DAYS * 24))
+    return f"{WINDOW_DAYS}d" if hours >= WINDOW_DAYS * 24 else f"{hours}h"
+
+
+# ── GDELT's 15-minute files (GKG) ───────────────────────────────────────────────────────────────────────────────────
+# Static files (data.gdeltproject.org, no rate limit): every 15 minutes the Global Knowledge Graph of the articles
+# GDELT read, one line an article, its page title in the Extras field (<PAGE_TITLE>). About 3 MB zipped, 600 to 1,000
+# articles (English-language outlets); the translated stream (other languages, srclc:fra for French) is read when
+# published. Only the URL, outlet, title and time are kept; an article answers a search when its title does.
+GKG_INDEX = {"en": "https://data.gdeltproject.org/gdeltv2/lastupdate.txt",
+             "tr": "https://data.gdeltproject.org/gdeltv2/lastupdate-translation.txt"}
+GKG_FILE = {"en": "https://data.gdeltproject.org/gdeltv2/{ts}.gkg.csv.zip",
+            "tr": "https://data.gdeltproject.org/gdeltv2/{ts}.translation.gkg.csv.zip"}
+GKG_RESERVE = 90.0                  # seconds of the run's budget kept for the files (the API's batches come first)
+GKG_MAX_FILES = 12                  # 3 hours of files a run at most (the runs are hourly, every 3 hours at weekends)
+_PAGE_TITLE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.S)
+_SRCLC = re.compile(r"srclc:([a-z]{3})")
+ISO3 = {"fra": "fr", "eng": "en", "deu": "de", "spa": "es", "ita": "it", "nld": "nl", "por": "pt"}
+
+
+def gkg_latest(text):
+    """lastupdate.txt → the timestamp of the latest GKG file (YYYYMMDDHHMMSS)"""
+    m = re.search(r"/(\d{14})\.(?:translation\.)?gkg\.csv\.zip", text or "")
+    return m.group(1) if m else None
+
+
+def gkg_slots(latest, since=None, max_files=None):
+    """the files to read, oldest first: those after the last one read, up to the latest, GKG_MAX_FILES at most"""
+    max_files = max_files or GKG_MAX_FILES
+    end = datetime.strptime(latest, "%Y%m%d%H%M%S")
+    out, t = [], end
+    while len(out) < max_files:
+        ts = t.strftime("%Y%m%d%H%M%S")
+        if since and ts <= since:
+            break
+        out.append(ts)
+        t -= timedelta(minutes=15)
+    return out[::-1]
+
+
+def parse_gkg(raw, default_lang="en"):
+    """one GKG file (the CSV, tab-separated, without its zip) → articles with a page title: title, link, outlet, the
+    time of the file (when GDELT read it), language"""
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", "replace")
+    import html
+    items = []
+    for line in raw.split("\n"):
+        f = line.split("\t")
+        if len(f) < 27 or f[2] != "1":           # 1 = a web page (the others: citations, PDFs, …)
+            continue
+        url = f[4].strip()
+        m = _PAGE_TITLE.search(f[26])
+        if not url.startswith(("http://", "https://")) or not m:
+            continue
+        try:
+            d = datetime.strptime(f[1], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        lc = _SRCLC.search(f[25] or "")
+        lang = ISO3.get(lc.group(1), lc.group(1)) if lc else default_lang
+        site = (urlparse(url).netloc or f[3]).lower().removeprefix("www.")
+        title = clean_title(html.unescape(m.group(1)), site)
+        if title:
+            items.append({"title": title, "link": url, "date": d, "snippet": "", "domain": site, "site": site,
+                          "lang": lang, "extra": {"via": "gdelt", "gdelt": "gkg"}})
+    return items
+
+
+def read_gkg(stream, since, get=None, max_files=None):
+    """the GKG files of one stream (« en », « tr ») published since the last one read → (articles, last timestamp,
+    files read); a file not published (404) is passed"""
+    import io
+    import zipfile
+    get = get or fn.requests.get
+    r = get(GKG_INDEX[stream], headers=fn.UA, timeout=20)
+    r.raise_for_status()
+    latest = gkg_latest(r.text)
+    if not latest:
+        raise ValueError("GDELT GKG: no file in " + GKG_INDEX[stream])
+    items, last, n = [], since, 0
+    for ts in gkg_slots(latest, since, max_files):
+        z = get(GKG_FILE[stream].format(ts=ts), headers=fn.UA, timeout=60)
+        if z.status_code == 404:
+            continue
+        z.raise_for_status()
+        with zipfile.ZipFile(io.BytesIO(z.content)) as zf:
+            raw = zf.read(zf.namelist()[0])
+        items += parse_gkg(raw, "en")
+        last, n = ts, n + 1
+    return items, last, n
 
 
 # ── feeds ───────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -390,35 +702,81 @@ def main(now=None, get=None, sleep=time.sleep, clock=time.monotonic):
             status.append({"name": feed["name"], "kind": "feed", "url": feed["url"], "ok": False, "error": str(e)[:120]})
     by_q = assign_feed_items(feed_items, qs)
 
-    # 2. GDELT, the searches asked longest ago first, within the time budget
     last = dict((prev.get("gdelt") or {}).get("last") or {})
-    gd, asked, errors, limited = {}, 0, 0, 0
-    for s in sorted(qs, key=lambda s: last.get(s["q"], "")):
+    gkg_last = dict((prev.get("gdelt") or {}).get("gkg_last") or {})
+    gd, gkg_files, gkg_rows = {}, 0, 0
+    # 2. GDELT's DOC API in batches, those answered longest ago first; one request every GDELT_GAP seconds, a refusal
+    # waits longer each time (or as long as GDELT says), the batches not answered this run go first next run
+    by_q_s = {s["q"]: s for s in qs}
+    queue = sorted(plan_batches(qs), key=lambda b: min(last.get(q, "") for q in b["qs"]))
+    n_batches = len(queue)
+    asked, answered, errors, limited, refused_row, tries, plan = 0, 0, 0, 0, 0, {}, []
+    wait = 0.0
+    while queue:
+        b = queue[0]
+        if clock() - start + wait > budget - GKG_RESERVE:   # time kept for GDELT's files
+            break
+        if wait:
+            sleep(wait)
+        asked += 1
+        try:
+            got = gdelt_get(b["query"], _timespan(min(last.get(q, "") for q in b["qs"]) or None, now), get)
+        except RateLimited as e:
+            limited += 1
+            refused_row += 1
+            tries[b["key"]] = tries.get(b["key"], 0) + 1
+            if tries[b["key"]] >= GDELT_TRIES:         # this batch keeps being refused: the others have their turn
+                queue.append(queue.pop(0))
+                tries[b["key"]] = 0
+            wait = max(e.retry_after or 0, min(GDELT_BACKOFF * 2 ** (refused_row - 1), GDELT_BACKOFF_MAX), GDELT_GAP)
+            continue
+        except QueryTooLong as e:
+            queue.pop(0)
+            if len(b["qs"]) > 1:                     # too long for GDELT: asked in two halves
+                half = len(b["qs"]) // 2
+                n_batches += 1
+                queue[:0] = [dict(h, key=b["key"] + f"/{i}") for i, h in enumerate(
+                    plan_batches([by_q_s[q] for q in part], max_terms=10 ** 6, max_chars=10 ** 6)[0] for part in (b["qs"][:half], b["qs"][half:]))]
+            else:
+                errors += 1
+                status.append({"name": b["query"], "kind": "gdelt", "ok": False, "error": str(e)[:120]})
+            wait = GDELT_GAP
+            continue
+        except Exception as e:
+            queue.pop(0)
+            errors += 1
+            status.append({"name": b["query"], "kind": "gdelt", "ok": False, "error": str(e)[:120]})
+            wait = GDELT_GAP
+            continue
+        queue.pop(0)
+        refused_row, wait = 0, GDELT_GAP
+        answered += 1
+        for it in got:
+            it["lang"] = None if b["query"].count("sourcelang:") == 0 else b["lang"]
+        for q, its in assign_gdelt(got, qs, b["qs"]).items():
+            gd.setdefault(q, []).extend(its)
+        for q in b["qs"]:
+            last[q] = now.isoformat(timespec="seconds")
+        plan.append({"query": b["query"], "searches": len(b["qs"]), "n": len(got), "saturated": len(got) >= GDELT_MAX})
+        status.append({"name": b["query"], "kind": "gdelt", "ok": True, "n": len(got), "searches": len(b["qs"])})
+    if limited:
+        status.append({"name": "GDELT DOC API", "kind": "gdelt", "ok": answered > 0, "error": f"{limited} refusals (rate)"})
+
+    # 3. GDELT's 15-minute files (static, no rate limit): the articles read since the last run, in the time left
+    for stream in ("en", "tr"):
         if clock() - start > budget:
             break
-        if asked:
-            sleep(GDELT_GAP)
-        for attempt in (0, 1):
-            try:
-                gd[s["q"]] = gdelt(s["clauses"], s["lang"], get)
-                last[s["q"]] = now.isoformat(timespec="seconds")
-                status.append({"name": s["q"], "kind": "gdelt", "ok": True, "n": len(gd[s["q"]])})
-                break
-            except RateLimited as e:
-                if attempt == 0:
-                    sleep(GDELT_GAP * 3)
-                    continue
-                limited += 1
-                status.append({"name": s["q"], "kind": "gdelt", "ok": False, "error": str(e)})
-            except Exception as e:
-                errors += 1
-                status.append({"name": s["q"], "kind": "gdelt", "ok": False, "error": str(e)[:120]})
-                break
-        asked += 1
-        if limited >= 3:                  # GDELT keeps refusing: the next run goes on from here
-            break
+        try:
+            got, gkg_last[stream], n = read_gkg(stream, gkg_last.get(stream), get)
+            gkg_files += n
+            gkg_rows += len(got)
+            for q, its in assign_gdelt(got, qs).items():
+                gd.setdefault(q, []).extend(its)
+            status.append({"name": "GDELT GKG " + stream, "kind": "gdelt-gkg", "ok": True, "n": len(got), "files": n})
+        except Exception as e:
+            status.append({"name": "GDELT GKG " + stream, "kind": "gdelt-gkg", "ok": False, "error": str(e)[:120]})
 
-    # 3. the same steps as a Google News article
+    # 4. the same steps as a Google News article
     out = []
     for s in qs:
         got = [i for i in gd.get(s["q"], []) + by_q.get(s["q"], []) if i["date"] and i["date"] >= now - timedelta(days=WINDOW_DAYS)]
@@ -442,12 +800,17 @@ def main(now=None, get=None, sleep=time.sleep, clock=time.monotonic):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
         "updated": now.isoformat(timespec="seconds"), "window_days": WINDOW_DAYS,
-        "credits": [GDELT_CREDIT, "Outlets' own RSS/Atom feeds (config/news_alt.json): titles, links and descriptions"],
-        "gdelt": {"asked": asked, "errors": errors, "rate_limited": limited, "searches": len(qs), "last": last},
+        "credits": [GDELT_CREDIT, GKG_CREDIT, "Outlets' own RSS/Atom feeds (config/news_alt.json): titles, links and descriptions"],
+        "gdelt": {"asked": asked, "answered": answered, "batches": n_batches, "errors": errors, "rate_limited": limited,
+                  "searches": len(qs), "plan": plan, "last": last, "gkg_last": gkg_last, "gkg_files": gkg_files,
+                  "gkg_articles": gkg_rows},
         "outlets": {k: v for k, v in sorted(names.items())},
         "sources": status, "items": items}, ensure_ascii=False, separators=(",", ":")))
-    print(f"Wrote {OUT}: {len(items)} articles ({n_gd} GDELT, {len(items) - n_gd} feeds); GDELT asked {asked} of {len(qs)} searches"
+    n_gkg = sum(1 for r in items if r.get("via") == "gdelt" and r.get("gdelt") == "gkg")
+    print(f"Wrote {OUT}: {len(items)} articles ({n_gd - n_gkg} GDELT DOC, {n_gkg} GDELT files, {len(items) - n_gd} feeds); "
+          f"GDELT DOC answered {answered} of {n_batches} batches ({len(qs)} searches) in {asked} requests"
           + (f", {errors} errors" if errors else "") + (f", {limited} refused (rate)" if limited else "")
+          + f"; GDELT files {gkg_files} read ({gkg_rows} titled articles)"
           + f"; feeds {sum(1 for x in status if x['kind'] == 'feed' and x['ok'])} of {len(alt_cfg.get('feeds', []))} read")
 
 
