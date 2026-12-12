@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:11:15+00:00",
+ "updated": "2026-12-12T16:32:06+00:00",
  "asof": "2026-12-12",
  "engine": "brief",
  "brief_written": "2026-12-12T04:53:38+00:00",
@@ -33,6 +33,14 @@
    "topic_en": "Ahead",
    "text": "Le vent revient dimanche, puis faiblit nettement du 14 au 16 décembre, à environ la moitié de sa normale le 15, avec des températures un peu au-dessus des normales. Avec un parc nucléaire en retrait, ces trois jours sont les plus exposés de la semaine.",
    "text_en": "Wind returns on Sunday, then weakens markedly from 14 to 16 December, to about half of normal on the 15th, with temperatures slightly above normal. With the nuclear fleet down, these three days are the week's most exposed.",
+   "tone": "down"
+  },
+  {
+   "topic": "Depuis ce matin",
+   "topic_en": "Since this morning",
+   "kind": "since",
+   "text": "Day-ahead de demain 157 €/MWh (−18 % sur aujourd'hui) ; TTF 73,6 €/MWh (−0,4 % sur la veille).",
+   "text_en": "Tomorrow's day-ahead 157 €/MWh (−18 % on today); TTF 73.6 €/MWh (−0.4 % on the day before).",
    "tone": "down"
   }
  ],
