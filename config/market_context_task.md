@@ -420,6 +420,18 @@ least 3 useful articles on the French or European power, gas or carbon business 
 `data/news.json`). Propose them in « À valider » as followed sources (a press search `site:<domain>` on those subjects,
 as in `config/news_sources.json`), the energy trade press first. Without an answer the next morning, add them.
 
+## Watch report on the first Monday of each month (the owner, 12 Dec. 2026: the watch shrinks instead of growing)
+On the first Monday of the month, run `python3 scripts/watch_report.py`: for the last 30 days, each search, feed and
+page of `config/news_sources.json` with its items, the items chosen in the editions and its off-topic share, and a
+verdict « à garder » (one item chosen or more), « à surveiller » (none chosen, on-topic) or « à retirer » (none chosen
+and 60 % off-topic or more, or no item in 30 days); then up to 5 « candidats », outlets sorted `press` that brought 3
+on-topic items or more without being followed.
+Put its « à retirer » and its « candidats » in « À valider ». Recommended: remove the « à retirer » (a source marked in
+error at the last run: say so, its feed may only need a new address); add no candidate unless it brought 3 items or
+more worth choosing. Never remove a source the same morning: wait for the owner's answer the next morning, then the
+usual rule of « À valider » applies. Removals go in one commit of `config/news_sources.json` alone (message `News: the
+watch drops <n> sources that brought nothing in a month (Claude)`).
+
 ## Sorting new outlets (the owner, 28 Nov. 2026)
 The press searches bring outlets that no list of `config/news_sources.json` › vetting knows: they show « non vérifiée »
 and stay out of the AI. Each morning, sort them:
