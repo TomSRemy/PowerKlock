@@ -3249,6 +3249,150 @@
     "en": "Little-known Korean site."
    },
    "date": "2026-12-11"
+  },
+  "Connectionivoirienne": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site ivoirien peu connu.",
+    "en": "Little-known Ivorian site."
+   },
+   "date": "2026-12-12"
+  },
+  "Effy | Rénovation énergétique": {
+   "level": "commercial",
+   "why": {
+    "fr": "Entreprise de rénovation énergétique.",
+    "en": "Energy-renovation company."
+   },
+   "date": "2026-12-12"
+  },
+  "Euro Weekly News": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire anglophone en Espagne.",
+    "en": "English-language weekly in Spain."
+   },
+   "date": "2026-12-12"
+  },
+  "Free Press Journal": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien indien.",
+    "en": "Indian daily newspaper."
+   },
+   "date": "2026-12-12"
+  },
+  "Gotrade": {
+   "level": "commercial",
+   "why": {
+    "fr": "Plateforme de courtage en ligne.",
+    "en": "Online brokerage platform."
+   },
+   "date": "2026-12-12"
+  },
+  "Gulf News": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien des Émirats arabes unis.",
+    "en": "UAE daily newspaper."
+   },
+   "date": "2026-12-12"
+  },
+  "HydroNews": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle italienne de l’hydrogène.",
+    "en": "Italian hydrogen trade press."
+   },
+   "date": "2026-12-12"
+  },
+  "Icade": {
+   "level": "commercial",
+   "why": {
+    "fr": "Communication d’une foncière.",
+    "en": "A property company’s communication."
+   },
+   "date": "2026-12-12"
+  },
+  "PR Newswire": {
+   "level": "commercial",
+   "why": {
+    "fr": "Diffuseur de communiqués de presse.",
+    "en": "Press-release distributor."
+   },
+   "date": "2026-12-12"
+  },
+  "PubAffairs Bruxelles": {
+   "level": "association",
+   "why": {
+    "fr": "Réseau d’affaires publiques européennes.",
+    "en": "European public-affairs network."
+   },
+   "date": "2026-12-12"
+  },
+  "sofokleous10.gr": {
+   "level": "press",
+   "why": {
+    "fr": "Site financier grec.",
+    "en": "Greek financial news site."
+   },
+   "date": "2026-12-12"
+  },
+  "Telos-eu.": {
+   "level": "press",
+   "why": {
+    "fr": "Revue en ligne d’analyse économique et politique.",
+    "en": "Online economic and political analysis review."
+   },
+   "date": "2026-12-12"
+  },
+  "The Common Sense": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site sud-africain peu connu.",
+    "en": "Little-known South African site."
+   },
+   "date": "2026-12-12"
+  },
+  "The Dark Side Of The Boom": {
+   "level": "unverified",
+   "why": {
+    "fr": "Lettre personnelle sur Substack.",
+    "en": "Personal Substack newsletter."
+   },
+   "date": "2026-12-12"
+  },
+  "Tout Sur Mes Finances": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de finances personnelles et de comparaison.",
+    "en": "Personal finance and comparison site."
+   },
+   "date": "2026-12-12"
+  },
+  "TradeWinds News": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du transport maritime.",
+    "en": "Shipping trade press."
+   },
+   "date": "2026-12-12"
+  },
+  "Usbek & Rica": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine sur les transitions.",
+    "en": "Magazine on transitions."
+   },
+   "date": "2026-12-12"
+  },
+  "شبكة يافا الإخبارية": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-12"
   }
  }
 }
