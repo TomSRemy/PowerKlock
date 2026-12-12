@@ -256,6 +256,39 @@ for hk in ('1h', '2h', '4h'):
     okb &= max(z[hk]['rcyc']) <= 1.5 + 0.01
 check('cycle budget: the ceiling within the yearly pro-rata, the realistic battery within 1.5 a day', okb, z and {k: (sum(z[k]['cyc']), max(z[k]['rcyc']), len(z['days'])) for k in ('1h', '2h', '4h')})
 check('cycle budget: a tight budget lowers the ceiling', z and b.stack_zone(P, INP, b.PARAMS, first='2026-03-09', rel=REL)['summary']['2h']['opt']['net'] >= z['summary']['2h']['opt']['net'], None)
+# availability: a derate of power and energy (1 MW x A, h x A MWh) scales every market and the energy discharged by A
+# exactly (the programmes are linear and homogeneous), so the summary's « x availability » is the physical derate
+ok_av, worst = True, 0.0
+for zn, prm_ in (('FR', PF), ('DE_LU', b.zone_prm('DE_LU'))):
+    for d in sorted(P)[12:15]:
+        fb, af, ac = INP[d]
+        for h in (1, 2, 4):
+            r1, ra = b.pub_day(P[d], fb, af, REL[d], h, W, prm_, zn, d), b.pub_day(P[d], fb, af, REL[d], h, W, prm_, zn, d, avail=0.97)
+            for key in ('da', 'id', 'fcr', 'up', 'down', 'en', 'mwh'):
+                gap = abs(ra[key] - 0.97 * r1[key])
+                worst = max(worst, gap)
+                ok_av &= gap <= 1e-4 * max(1.0, abs(r1[key]))
+            ok_av &= abs(ra['cyc'] - r1['cyc']) < 1e-6 and ra['fail'] < 1e-6
+check('availability: 97 % of the power and energy earns 97 % of every market and discharges 97 % of the MWh (FR, DE)', ok_av, worst)
+za = b.stack_zone(P, INP, {**b.PARAMS, 'availability': 0.97}, first='2026-03-09', rel=REL)
+z100 = b.stack_zone(P, INP, {**b.PARAMS, 'availability': 1.0}, first='2026-03-09', rel=REL)
+ok_s = all(abs(za['summary'][k][sd]['gross'] - 0.97 * z100['summary'][k][sd]['gross']) <= 0.11
+           and abs(za['summary'][k][sd]['wear'] - 0.97 * z100['summary'][k][sd]['wear']) <= 0.11
+           and za['summary'][k][sd]['aux'] == z100['summary'][k][sd]['aux'] for k in ('1h', '2h', '4h') for sd in ('opt', 'real'))
+check('availability: the summary scales gross and wear by the availability, the auxiliaries run all the time', ok_s and za['summary']['2h']['availability'] == 0.97, None)
+check('availability: 97 % by default, the page offers 95 / 97 / 98 / 100 %', b.PARAMS['availability'] == 0.97
+      and '[95, 97, 98, 100]' in open(os.path.join(os.path.dirname(__file__), '..', 'js', 'beta-bess-stack.js')).read(), None)
+check('index: name, version, date and changelog stamped (bess_optim.INDEX)', b.INDEX['version'] == 'v1' and b.INDEX['changelog'][-1]['v'] == b.INDEX['version']
+      and all(c.get('fr') and c.get('en') and c.get('date') for c in b.INDEX['changelog']), b.INDEX['version'])
+# perfect foresight at step 1, stated: the plan of a day depends on that day's prices only (no forecast rule, owner's
+# choice of 12 Dec. 2026): the same prices give the same plan whatever the days before were
+d1, d0 = sorted(P)[14], sorted(P)[13]
+pa = b.pub_plan(P[d1], INP[d1][0], INP[d1][1], 2, PF, 'FR', d1)
+P_alt = dict(P)
+P_alt[d0] = P[d0] * 3 - 200
+pb = b.pub_plan(P_alt[d1], INP[d1][0], INP[d1][1], 2, PF, 'FR', d1)
+check('index step 1: decided on the day\'s published prices (perfect foresight as in Modo §5.3), no other day used',
+      abs(pa['da'] + pa['fcr'] + pa['up'] + pa['down'] - pb['da'] - pb['fcr'] - pb['up'] - pb['down']) < 1e-9 and 'foresight' in b.INDEX, None)
 # auxiliaries and the optimiser's fee: net = gross - wear - aux - fee, each lowering it
 z0 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 0.0, 'fee': 0.0}, first='2026-03-09', rel=REL)
 z1 = b.stack_zone(P, INP, {**b.PARAMS, 'aux_kw_mwh': 3.0, 'fee': 0.0}, first='2026-03-09', rel=REL)

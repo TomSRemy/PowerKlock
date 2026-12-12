@@ -59,6 +59,13 @@ PARAMS = {
                                # 1.5 a day, integrators' warranties commonly 1 to 2 a day); max_cycles_day stays the daily cap
     'aux_kw_mwh': 3.0,         # auxiliaries (cooling, control) drawn all the time, kW per MWh installed: 2 to 4 kW/MWh for
                                # liquid-cooled containers (PNNL test reports measure them apart); paid at the day-ahead price
+    'availability': 0.97,      # share of the power and energy available for the markets, the default of the index (owner, 12 Dec.
+                               # 2026): measured, 97 % on average for ERCOT batteries in 2023 (Modo Energy, « ERCOT: the cost
+                               # of unavailability », 7 Aug. 2024); guarantees 98 % (Entergy's public O&M agreement template,
+                               # Exhibit G-2) to 99 % (Fluence Smart Service Plans, fleet about 98 % in 2024); Modo's
+                               # methodology §5.9: « modern assets are available ~98 % of the time », with no separate factor.
+                               # Applied as a derate of the power and the energy (pub_plan, pub_energy: avail), which scales
+                               # every revenue and the wear exactly (the programmes are linear); the page offers 95 / 97 / 98 / 100 %
     'fee': 0.10,               # optimiser's share of the gross market revenue: 5 to 15 % commonly quoted (contracts not
                                # public); the page lets the reader change auxiliaries and fee
 }
@@ -764,6 +771,23 @@ def stack_day(p, fcr, afrr, hours, wear, prm=PARAMS, res_h=FCR_H, res_a=AFRR_H, 
 #   (fetch_reserves.py › cbmp_bids, 'rel'). The volume called is at most that share × the power the setpoint can still
 #   move in that direction, net of the day-ahead position and of FCR [MF §5.6 v_max], independent of the aFRR capacity
 #   won [MF §5.6, MD §5.6]; checked against the power limits once with aFRR capacity, once with aFRR energy [MF §5.4].
+# The index's name, version and changelog (bess_stack.json › index; the page shows them in « Méthode et sources »).
+# A new version whenever a rule changes the figures; the history is recomputed with it.
+INDEX = {
+    'name': {'fr': 'Indice de revenu PowerKlock (méthode publiée)', 'en': 'PowerKlock revenue index (published method)'},
+    'version': 'v1', 'date': '2026-12-12',
+    'foresight': 'perfect on day-ahead and capacity (the day\'s published prices, as in Modo\'s method §5.3); aFRR energy in '
+                 '2-hour windows with a centred rolling mean beyond (Modo §5.3.3)',
+    'changelog': [
+        {'v': 'v1', 'date': '2026-12-12',
+         'fr': 'Première version : méthode publiée de Modo (étapes, règles de réserve, cycles), offre d’énergie aFRR de '
+               'l’ISEA, aucun calage ; disponibilité 97 % par défaut (mesurée sur le parc de l’ERCOT ; garanties 98-99 %) ; décisions sur les '
+               'prix publiés du jour (référence haute, pas une prévision).',
+         'en': 'First version: Modo’s published method (steps, reserve rules, cycles), ISEA’s aFRR energy bid, '
+               'no calibration; 97 % availability by default (measured on the ERCOT fleet; guarantees 98-99 %); decisions on the day’s '
+               'published prices (an upper reference, not a forecast).'},
+    ],
+}
 PUB = {
     'rte': 0.85,                    # [CH] 85 % round trip (Modo 88 %); the ceiling's value, so both differ only by market rules
     'cycles_day': 1.5,              # [MF §5.5, MD §9, CH] discharge a day ≤ 1.5 × energy, activation included
@@ -799,9 +823,11 @@ def pub_hold(zone, d, T=96):
     return np.full(T, float(z['afrr_h']))
 
 
-def pub_plan(p, fcr, afrr, hours, prm, zone='FR', d='2026-06-01', pub=PUB):
+def pub_plan(p, fcr, afrr, hours, prm, zone='FR', d='2026-06-01', pub=PUB, avail=1.0):
     """Stage 1, the day-ahead step: MW in FCR per block, aFRR capacity up / down per period, day-ahead programme, all
-    on the day's cleared prices. p: 96 prices; fcr: 6 block prices (EUR/MW per block) or None; afrr: {'up', 'down'}
+    on the day's cleared prices (perfect foresight on day-ahead and capacity, as in Modo's method §5.3: the index is an
+    upper reference of what a battery could capture, not a forecast-based revenue). avail: the share of the power and
+    the energy available (1 MW x avail, hours x avail MWh). p: 96 prices; fcr: 6 block prices (EUR/MW per block) or None; afrr: {'up', 'down'}
     EUR/MW/h, n periods. Returns {da, fcr, up, down, c, d, s, f, u, w (per period), F, U, W (per quarter-hour)} or None."""
     z = PUB_ZONE[zone]
     T, B = len(p), 6
@@ -816,7 +842,8 @@ def pub_plan(p, fcr, afrr, hours, prm, zone='FR', d='2026-06-01', pub=PUB):
     pa, per = T // n, T // B
     au, ad = up * pa * DT, dn * pa * DT
     eta = pub['rte'] ** 0.5
-    e = float(hours)
+    A = float(avail)
+    e = float(hours) * A
     s0 = prm['soc_start'] * e
     gw, gi = prm['grid_withdrawal'], prm['grid_injection']
     hold = pub_hold(zone, d, T)
@@ -849,19 +876,19 @@ def pub_plan(p, fcr, afrr, hours, prm, zone='FR', d='2026-06-01', pub=PUB):
     cap = (z['afrr_sum'] or {}).get(int(hours)) if z['afrr_sum'] else None
     for t in range(T):
         bk, ak = t // per, t // pa
-        row([(T + t, 1.0), (F + bk, 1.0), (U + ak, 1.0)], 1.0)
-        row([(t, 1.0), (F + bk, 1.0), (Wd + ak, 1.0)], 1.0)
+        row([(T + t, 1.0), (F + bk, 1.0), (U + ak, 1.0)], A)
+        row([(t, 1.0), (F + bk, 1.0), (Wd + ak, 1.0)], A)
         row([(2 * T + t, -1.0), (F + bk, z['fcr_h'] / eta), (U + ak, hold[t] / eta)], -prm['soc_min'] * e)
         if z['both']:
             row([(2 * T + t, 1.0), (F + bk, z['fcr_h'] * eta), (Wd + ak, hold[t] * eta)], prm['soc_max'] * e)
         if cap:                                          # u + w ≤ cap × (1 − 2f / 1.6)
-            row([(U + ak, 1.0), (Wd + ak, 1.0), (F + bk, cap * 2 / (2 * pub['fcr_cap']))], cap)
+            row([(U + ak, 1.0), (Wd + ak, 1.0), (F + bk, cap * 2 / (2 * pub['fcr_cap']))], cap * A)
     row([(T + t, DT) for t in range(T)], pub['cycles_day'] * e)
     A_ub = coo_matrix((uv, (ur, uc)), shape=(k, nv)).tocsr()
     zero = (0.0, 0.0)
-    bounds = ([(0, 1.0)] * (2 * T) + [(prm['soc_min'] * e, prm['soc_max'] * e)] * (T - 1) + [(s0, s0)]
-              + [(0, pub['fcr_cap']) if fcr.any() else zero] * B + [(0, 1.0) if au.any() else zero] * n
-              + [(0, 1.0) if ad.any() else zero] * n)
+    bounds = ([(0, A)] * (2 * T) + [(prm['soc_min'] * e, prm['soc_max'] * e)] * (T - 1) + [(s0, s0)]
+              + [(0, pub['fcr_cap'] * A) if fcr.any() else zero] * B + [(0, A) if au.any() else zero] * n
+              + [(0, A) if ad.any() else zero] * n)
     r = linprog(cost, A_ub=A_ub, b_ub=ub, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method='highs')
     if not r.success:
         return None
@@ -870,7 +897,7 @@ def pub_plan(p, fcr, afrr, hours, prm, zone='FR', d='2026-06-01', pub=PUB):
     f, u, w = x[F:F + B], x[U:U + n], x[Wd:Wd + n]
     return {'da': float(np.sum((p - gi) * dd * DT) - np.sum((p + gw) * c * DT)), 'fcr': float(np.dot(fcr, f)),
             'up': float(np.dot(au, u)), 'down': float(np.dot(ad, w)), 'c': c, 'd': dd, 's': x[2 * T:3 * T],
-            'f': f, 'u': u, 'w': w, 'F': np.repeat(f, per), 'U': np.repeat(u, pa), 'W': np.repeat(w, pa), 'hold': hold}
+            'f': f, 'u': u, 'w': w, 'F': np.repeat(f, per), 'U': np.repeat(u, pa), 'W': np.repeat(w, pa), 'hold': hold, 'A': A}
 
 
 def centred(v, k=8):
@@ -891,7 +918,8 @@ def pub_energy(plan, p, rel, hours, prm, zone='FR', pub=PUB):
     z = PUB_ZONE[zone]
     T = len(p)
     eta = pub['rte'] ** 0.5
-    e = float(hours)
+    A = plan.get('A', 1.0)                         # the availability of the plan: power A MW, energy hours x A MWh
+    e = float(hours) * A
     s0 = prm['soc_start'] * e
     gw, gi = prm['grid_withdrawal'], prm['grid_injection']
     c, d, F, U, Wq, hold = plan['c'], plan['d'], plan['F'], plan['U'], plan['W'], plan['hold']
@@ -901,7 +929,7 @@ def pub_energy(plan, p, rel, hours, prm, zone='FR', pub=PUB):
     else:
         rU = rD = pU = pD = np.zeros(T)
     net = d - c
-    vU, vD = np.maximum(0.0, 1 - F - net), np.maximum(0.0, 1 - F + net)          # [MF §5.6] v_max
+    vU, vD = np.maximum(0.0, A - F - net), np.maximum(0.0, A - F + net)          # [MF §5.6] v_max
     # beyond the window: centred 2-hour rolling means (the money per MW called, then the price = money / share)
     fU, fD = centred(rU, pub['roll']), centred(rD, pub['roll'])
     fpU = np.divide(centred(rU * pU, pub['roll']), fU, out=np.zeros(T), where=fU > 1e-9)
@@ -944,10 +972,10 @@ def pub_energy(plan, p, rel, hours, prm, zone='FR', pub=PUB):
         for j, t in enumerate(ts):
             for pairs, rhs in (
                     # power: the capacity held stays deliverable, and the energy bids fit too (parallel checks)
-                    ([(XS + j, 1.0), (XB + j, -1.0)], max(0.0, 1 - F[t] - U[t] - net[t])),
-                    ([(XB + j, 1.0), (XS + j, -1.0)], max(0.0, 1 - F[t] - Wq[t] + net[t])),
-                    ([(XS + j, 1.0), (XB + j, -1.0), (AU + j, 1.0)], max(0.0, 1 - F[t] - net[t])),
-                    ([(XB + j, 1.0), (XS + j, -1.0), (AD + j, 1.0)], max(0.0, 1 - F[t] + net[t])),
+                    ([(XS + j, 1.0), (XB + j, -1.0)], max(0.0, A - F[t] - U[t] - net[t])),
+                    ([(XB + j, 1.0), (XS + j, -1.0)], max(0.0, A - F[t] - Wq[t] + net[t])),
+                    ([(XS + j, 1.0), (XB + j, -1.0), (AU + j, 1.0)], max(0.0, A - F[t] - net[t])),
+                    ([(XB + j, 1.0), (XS + j, -1.0), (AD + j, 1.0)], max(0.0, A - F[t] + net[t])),
                     # state of charge: the hours of activation the capacity held needs, in every step [MF §5.4.1]
                     ([(S + j, -1.0), (SL + j, -1.0)], -lo[t]),
                     ([(S + j, 1.0), (SH + j, -1.0)], hi[t])):
@@ -989,18 +1017,18 @@ def pub_energy(plan, p, rel, hours, prm, zone='FR', pub=PUB):
             's': s, 'slack': slack}
 
 
-def pub_day(p, fcr, afrr, rel, hours, wear, prm, zone='FR', d='2026-06-01', pub=PUB):
+def pub_day(p, fcr, afrr, rel, hours, wear, prm, zone='FR', d='2026-06-01', pub=PUB, avail=1.0):
     """The realistic result of one day by the published method: stage 1 (pub_plan) then stage 3 (pub_energy).
     {da, id, fcr, up, down, en, wear, mwh, cyc, slack} in EUR per MW (gross per market; wear = cost of the MWh
     discharged at prm['wear'], for the net figure only: Modo's dispatch has no degradation cost [MF §5.5]), or None."""
-    pl = pub_plan(p, fcr, afrr, hours, prm, zone, d, pub)
+    pl = pub_plan(p, fcr, afrr, hours, prm, zone, d, pub, avail)
     if pl is None:
         return None
     st = pub_energy(pl, p, rel, hours, prm, zone, pub)
     if st is None:
         return None
     return {'da': pl['da'], 'id': st['id'], 'fcr': pl['fcr'], 'up': pl['up'], 'down': pl['down'], 'en': st['en'],
-            'wear': wear * st['mwh'], 'mwh': st['mwh'], 'cyc': st['mwh'] / hours, 'fail': st['slack'],
+            'wear': wear * st['mwh'], 'mwh': st['mwh'], 'cyc': st['mwh'] / (hours * avail), 'fail': st['slack'],
             'plan': pl, 'energy': st}
 
 
@@ -1148,9 +1176,10 @@ def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM, rules=None, zone='F
     out['window'] = {'first': ds[win[0]], 'last': ds[-1], 'days': nw}
     out['summary'], out['months'] = {}, {}
     aux_day = sum(out['paux'][i] for i in win) / nw
+    A = prm.get('availability', 1.0)       # the derate of the index: the daily figures stay at full availability
     for hk, k in keep.items():
         h = int(hk[:-1])
-        mean = lambda side, key: sum(k[side][key][i] for i in win) / nw    # noqa: E731
+        mean = lambda side, key: A * sum(k[side][key][i] for i in win) / nw    # noqa: E731
         aux = prm['aux_kw_mwh'] / 1000 * h * aux_day                      # EUR per day, the default auxiliaries
         sm = {}
         for side, keys in (('opt', OPT), ('real', REAL)):
@@ -1163,7 +1192,8 @@ def stack_zone(prices, inputs, prm=PARAMS, first=STACK_FROM, rules=None, zone='F
             g['net'] = ann(gross - mean(side, 'wear') - aux - prm['fee'] * gross)
             sm[side] = g
         sm['simple'] = ann(sum(mean('simple', key) for key in SIMP if key != 'wear') - mean('simple', 'wear'))
-        sm['cycles_day'] = round(sum(k['cyc'][i] for i in win) / nw, 2)
+        sm['availability'] = A
+        sm['cycles_day'] = round(sum(k['cyc'][i] for i in win) / nw, 2)          # per MWh available
         sm['cycles_day_real'] = round(sum(k['rcyc'][i] for i in win) / nw, 2)
         sm['fail_mwh_day'] = round(sum(k['fail'][i] for i in win) / nw, 3)
         sm['real_share'] = round(sm['real']['net'] / sm['opt']['net'], 3) if sm['opt']['net'] > 0 else None
@@ -1205,6 +1235,7 @@ def build_stack(prices, prm=PARAMS):
             zones['DE_LU'] = de
     doc = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
            'battery': '1 MW of power; 1 h, 2 h and 4 h of energy',
+           'index': INDEX,
            'params': prm, 'rules': {'fcr_h': FCR_H, 'afrr_h': AFRR_H, 'simple': SIMPLE, 'by_zone': RES_RULES},
            'method': {'pub': PUB, 'zones': {z: {k: v for k, v in r.items() if k != 'afrr_sum'} | ({'afrr_sum': {str(h): x for h, x in r['afrr_sum'].items()}} if r.get('afrr_sum') else {})
                                             for z, r in PUB_ZONE.items()}},
@@ -1212,10 +1243,12 @@ def build_stack(prices, prm=PARAMS):
                    'energy from the PICASSO marginal prices of the zone\'s area per bid level (`bids`: day-ahead price of the quarter-hour '
                    '+/- m EUR/MWh, or never called), when `energy` is true. days = delivery days; paux = EUR for 1 MW drawn all day at '
                    'the day-ahead price + grid fee (auxiliaries: kW per MWh / 1000 x hours x paux). <h>h.opt = the ceiling (perfect '
-                   'foresight), .real = the realistic result, the published method of the benchmark providers (`method`: each rule and '
-                   'its source; id = intraday trades that bring the state of charge back after aFRR activations, at the day-ahead price), .simple = the fixed split of `rules.simple`: EUR per MW per day, GROSS per '
+                   'foresight), .real = the PowerKlock revenue index (`index`: name, version, changelog), the published method of the '
+                   'benchmark providers with the day\'s published prices known at step 1 (`method`: each rule and its source; id = intraday trades that bring the state of charge back after aFRR activations, at the day-ahead price), .simple = the fixed split of `rules.simple`: EUR per MW per day, GROSS per '
                    'market (da with the energy part of the grid fee, fcr, up / down = aFRR capacity, en = aFRR activation energy), '
-                   'wear apart; cyc / rcyc = full cycles of the day (ceiling / realistic). summary = kEUR per MW per year over `window` (mean per day x 365): '
+                   'wear apart, all at FULL availability; cyc / rcyc = full cycles of the day (ceiling / index). summary = kEUR per MW per year over '
+                   '`window` (mean per day x 365) at params.availability (market revenues and wear x availability, the derate '
+                   'of power and energy; auxiliaries run all the time): '
                    'opt / real per market, gross, wear, aux and fee at the defaults of params, net = gross - wear - aux - fee; '
                    'simple = net of wear; afrr_h = the ceiling net of wear with 2 h and 4 h kept per MW of aFRR. months = kEUR per MW '
                    'per month. rules / grid = energy kept per MW of reserve (hours, each direction) and grid fees (EUR/MWh). detail = '
