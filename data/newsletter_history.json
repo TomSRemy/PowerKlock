@@ -1,39 +1,6 @@
 {
  "_about": "links, titles and brief of the last 10 editions of 7 O'Klock (scripts/news_letter.py): never twice the same article",
  "days": {
-  "2026-12-02": {
-   "links": [
-    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNOS1rejhYeVlrZGdYd1lFWUlzQWF6NlBnZU90WVF1VGJ2MlE2M2s3SUpjVTlHRVNyTWVxcU0zeHJBQUJPTXdTQ2VES0Fwdm81ekFBN3RtcmFuRmwxMmRfSC12eWtlWWxCWWpqeTJ0QmROZWVQNW5sYzNUbFNIN1hPSVFqdzBTbXZnZWVF?oc=5",
-    "https://news.google.com/rss/articles/CBMitAFBVV95cUxPQXl6SlZjOGJIS2I5eEpiTFhIYnhRbWZWTXFhLUFDQ0NQeFpiMktTY2JhS3dtWVVJSWU4SXBkUlNVY2pvamJpUmwwR29yMlhNaE1ZRm9UWmpOdlBvM0d5V1VjamdPeHhpbUZWMHpxYy02OXlHSWZGS0QxQWRadklObUZPanpuOFpkcmU5WmdqNUxpeWpjZldiRDNaRmtfR0FJcW1BY3FuRjVMWXNxSlE4X3ZVVU8?oc=5",
-    "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZ0Y0N053aThKaVMyYl9FNE1fWFlLOXAxbzQ0dllDNExyaXA1a2hyc2NRWDNsT1Q0Wmp4RW5mZ1RJLXFLcjdrVUstRUpLTzBIQ2M0MzVDLVlqekpoMno2dE9UZS12QXBRbEZETVo0YkVLYVoxUXR6b1ZhbktBTnpLZ2dvek9rODhIMVpKalhnUWNEZjY5eDMwMHpUZnZpMlVHdmN2Mkc1SlhnVWhkNzRDamJMamhCa0tEUVBaVXowaFJRUkdu?oc=5",
-    "https://wattselse.com/veille/article/4753/entech-realisera-la-batterie-de-135-mwh-de-la-centrale-hybride-de-voltalia-en-gu",
-    "https://wattselse.com/veille/article/4755/faradae-associe-batteries-pilotage-et-strategie-dachat-delectricite",
-    "https://wattselse.com/veille/article/4760/elmy-propose-aux-installateurs-une-offre-dagregation-pour-valoriser-le-surplus-s",
-    "https://wattselse.com/veille/article/4766/fabien-roussel-mise-sur-le-nucleaire-pour-reindustrialiser-la-france",
-    "https://wattselse.com/veille/article/4769/photovoltaique-residentiel-la-part-des-projets-avec-batterie-est-passee-de-47-a",
-    "https://www.actu-environnement.com/ae/news/negawatt-scenario-energetique-renouvelable-2050-48873.php4",
-    "https://www.enerplan.asso.fr/le-plan-daction-national-pour-la-chaleur-solaire-est-bienvenu/",
-    "https://www.enerplan.asso.fr/onduleurs-restrictions-des-financements-europeens/",
-    "https://www.greenunivers.com/2026/12/agrivoltaisme-glhd-supprime-une-partie-de-ses-effectifs-440229/",
-    "https://www.pv-magazine.com/2026/12/01/hsbc-buys-ib-vogts-australian-business-with-4-gw-pipeline/"
-   ],
-   "titles": [
-    "Agrivoltaïsme : GLHD supprime une partie de ses effectifs",
-    "EDF Commerce Ouest change de directeur avec l’arrivée d’Olivier Meyrueis",
-    "Elmy propose aux installateurs une offre d’agrégation pour valoriser le surplus solaire",
-    "Entech réalisera la batterie de 135 MWh de la centrale hybride de Voltalia en Guyane",
-    "Fabien Roussel mise sur le nucléaire pour réindustrialiser la France",
-    "Faradae associe batteries, pilotage et stratégie d’achat d’électricité",
-    "France Nucléaire cède Masci",
-    "HSBC buys ib vogt’s Australian business with 4 GW pipeline",
-    "Le plan d’action national pour la chaleur solaire est bienvenu",
-    "Négawatt présente un nouveau scénario énergétique qui « répare et protège »",
-    "Onduleurs – Restrictions des financements européens",
-    "Photovoltaïque résidentiel : la part des projets avec batterie est passée de 47% à 56,5% depuis janvier",
-    "Qair signe un contrat d’achat d’électricité de dix ans avec Holcim en Pologne"
-   ],
-   "brief": "Le spot français remonte à 251 €/MWh pour ce mercredi, en hausse de 9 % sur la veille, et reste au-dessus de l'Allemagne, à 238 €/MWh. Cette hausse ne vient pas du gaz : le TTF a cédé 2 % à la clôture d'hier, à 84 €/MWh, et près de 10 % en une semaine. Le nucléaire disponible remonte, à environ 48,5 GW d'après les arrêts déclarés, mais il reste 5 GW sous la prévision de l'exploitant. Les prévisions de vent se sont encore dégradées : il tomberait à environ 30 % de la normale du 4 au 6 décembre, puis resterait faible jusqu'au 10, avec des températures légèrement sous les normales. À la clôture d'hier, le contrat janvier cotait 215 €/MWh et le Cal 27 restait stable à 117 €/MWh."
-  },
   "2026-12-03": {
    "links": [
     "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPNU40bndndzNVa2FMYUF4ckpQQ01LY0tSOTdBcEJOS29xdlB3amlKWU1BaFV2c25GTXdyUFNEaEpMYTVJSFd2eWh6aWtGN050d0dtb1o1d3ZyRmRhNDR0emh2QTVlb2VtUXN6UzhBMllRLVJBSkJ0T21zUG5SdmZHRmFzaVk5MUV4OVBRbEttMWlMVGd5RGlfUDBBOTZFMGM5UVMtd3lYZHRxdXNobmYtdGtHQUYzQ1hXWk10cDhWQjR5Q1JTNFFrbVBKMUJlazVGY091UkJn?oc=5",
@@ -417,6 +384,51 @@
     "Too many options"
    ],
    "brief": "Le spot français remonte à 190 €/MWh pour ce samedi, en hausse de 4 % sur vendredi, avec un vent d'environ 30 % sous sa normale. La France cote au même prix que la Belgique une grande partie de la journée, et à peine au-dessus de l'Allemagne, à 188 €/MWh. Le nucléaire disponible recule nettement, à environ 48,9 GW d'après les arrêts déclarés, soit 2,1 GW de moins en un jour et 7,8 GW sous la prévision de l'exploitant. Aucun article n'explique encore ce recul. Le gaz a reculé de 5 % vendredi, à 74 €/MWh, avec des importations de GNL proches de leurs records. Le coût d'une centrale au gaz descend vers 178 €/MWh, et la prime du spot au-dessus de ce coût reste faible. La courbe suit : le contrat janvier perd 4 % à 185 €/MWh et le Cal 27 2 % à 114 €/MWh. Le vent revient dimanche, puis faiblit nettement du 14 au 16 décembre, à environ la moitié de sa normale le 15, avec des températures un peu au-dessus des normales. Avec un parc nucléaire en retrait, ces trois jours sont les plus exposés de la semaine."
+  },
+  "2026-12-13": {
+   "links": [
+    "https://carbon-pulse.com/580817/",
+    "https://carbon-pulse.com/580925/",
+    "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
+    "https://lenergeek.com/2026/12/12/avec-les-deuxiemes-plus-grandes-reserves-mondiales-de-gaz-mais-en-manque-pour-se-chauffer-liran-instaure-un-deuxieme-jour-ferie-en-quatre-jours-pour-economiser-lenergie/",
+    "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPSjVQNFp2enZvN0lXM1JKMURDOVpZOTROY0prZVh2S2s2eGFULXFBcnhwTmt5YzY2MjQtMG9fdlR1cmVRZlRIY2xBMVpTOGtVb0V1QW9NZVI4dHdQSElkT2hKaG1DZTQ4dXprZTNJTHJLQ09kWm80RlZXUmdHZmxwemp3a25nQVVJb1hKRFNGMFpldHc5dzZBMDlsOUVlUHhBM1BmYVhSSmlzT1dyQWxPT2FTSm4xRjhaWEJpTFlkZm5Nd19KT3haOU1lZllSVThKOGI2NTNoZ1ROWHBocldtalM1X3hVbnM?oc=5",
+    "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUGhvanhHLVJ5bVVMV3BBOTFBbUkwcGF5MlB6MGUxUEN0ZkM5V09YRmIxN211enBYYTJpUmNTbTBZOGE0RHBQWF9KSTlGTTJ0cW1BNVlCM2k4NWJFa3RrRFRkdXJ1OFNMa1R5aXNuOG1TeFl1WTEzeWVUSFRORTBvQnRpMTNLb05KeEVITTlQWQ?oc=5",
+    "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZm1fWnJEQWxEc0NnYWdNTjJQTWpuRzJqNVVZVWNPdTZfbU5pVHQ1al9jRDRCQWNscFZua1JRRm9GM1dKT0R4TzhuQnhCcDZIRWJWRHBJYjR2bUxkZ0FLc3B2enVFdTQ0ZDk4b3RTUzBuUk8zYzlLS2ItbTBhZGVxOF9TODdMSmdweTREcm02ejNBazBpN2d6Uw?oc=5",
+    "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQWVVic2NLd0hEalZURzlyeldycGRSdjBMcmVqTlEybkcwUUVXMlptMlhFYUxUUTZFU2lQQmhlVlpYaEt2VnBwU1JYWnJXN3dUbkdTS2E5ZnJQOWpLcl9XN0tEb21Ga1Rmcl9ycm5PTndNRURuSEJLSWRfM2ZTZjJab0JFcWo0N0Z6MWJhSDdscnRJVmJiVHY2M2w2eVkzWUhKLXlvc3h5QjVBaXFwUG84bFZJRU5TZmtZNHRtY3dyNHFQWnhQSWpRdXA0aF9ERGpVaVNaNVpzZmRuckpYdUt5TVVMVDVFM29jQVJDNno0TlB4d1dNVXhkTTRlcDMtNVZmNW45dWlvY3pmVlpYRlNiNW9vYllVdS1LcElJWXEwcnR5UlZfQW4tWW1MS1VzVTBtMlphMnJwZ2xpOEZkYTMtbTJKTQ?oc=5",
+    "https://news.google.com/rss/articles/CBMixAFBVV95cUxOa2dMMmNTcTAwNXlSQUNVaU9Kdk9ZQl85d3NSWGF0dEdNSnUwSzV2eTh0c2RlcXVwcDR1ZEFFNjd5SU5ZQ3lTWnQ2VUVzczUzX3A2a1lvNzh6NTVuMGgtTVR2MVA5S0hyalhTUGNxeHNrYk91WlJwS2RmbEl1Y19zN0FFMUZkVzFPbHVVMVJzdkhCVzk3dG80TFREZ0QtZXVDc2FIVWxRc0dYc3d6MVpBWFlNVjRfYzVrWnRmSWtHZlgwUGJm?oc=5",
+    "https://news.google.com/rss/articles/CBMizgJBVV95cUxNY2lOSW9welRSdjVsVm5CV1pWQ25KcUhFVzh6RHJfSWhFNjJ1eVdkT20tZm1uYWpDblZyeEQzNmQ2LUQ1b3VlNVF5QzVrdHQ2WFVvYUVjb0ZCTDhOTUdtT2RkQmYwSVpySV9BRkhzTVpTN0FrSHA3V0VyY2VFWGxNMkJmQnFma0xKaUtmZTBiZmEtU3U1a0hCWVpwS290UllXc3hCY0lQT18zalo5WnowMl9qVXJxYURxSk5BUVkxdE52OWFHZnowaVUtWkMzdWtta3RyT29DRDIzb0ZFSWRXbnB6ZlNYbjFsMTdaeFN5RTVLZ2RSRjBfUnFLWUFYb3JXQk85Q09XaUs2MWRqV1BOLWhkYWx2NndMY0VLam9hVHU0SVJtanRkWmdZTTNzSFcwTm5zdlJHbTNMWmZpcDdWOUFrNWlZRlBWUlhfNzRR?oc=5",
+    "https://wattselse.com/veille/article/4905/montpellier-la-chaufferie-biomasse-nord-alco-inauguree",
+    "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15790&cHash=d125b8862220e167d49b4aa37d5daecc",
+    "https://www.energy-storage.news/from-macse-to-merchant-how-italian-bess-industry-has-matured-through-the-cold-shower-of-state-backed-auctions/",
+    "https://www.enerzine.com/cinq-projets-pour-preparer-linjection-de-gaz-issu-de-la-gazeification-hydrothermale/202271-2026-12",
+    "https://www.enviscope.com/le-nouveau-panneau-photovoltaique-de-dualsun-plus-resistant-a-la-grele/",
+    "https://www.greenunivers.com/2026/12/budget-le-point-sur-les-tractations-autour-des-enr-electriques-441436/",
+    "https://www.greenunivers.com/2026/12/france-renouvelables-calcule-des-cspe-en-baisse-pour-2026-441414/",
+    "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
+    "https://www.windpowermonthly.com/article/1977480/germany-postpones-next-offshore-wind-auction"
+   ],
+   "titles": [
+    "Apple signs 100MW offshore wind PPA with EnBW in Germany",
+    "Avec les deuxièmes plus grandes réserves mondiales de gaz mais en manque pour se chauffer, l’Iran instaure un deuxième jour férié en quatre jours pour économiser l’énergie",
+    "Budget : le point sur les tractations autour des EnR électriques",
+    "CFTC: Producers extend CCA, narrow RGA net shorts",
+    "Cinq projets pour préparer l’injection de gaz issu de la gazéification hydrothermale",
+    "EEX Press Release - EEX supports Taiwan’s emerging emission trading with auction platform",
+    "Eau, électricité, foncier… Ces nouvelles règles qui entrent en vigueur en France pour les data centers",
+    "En son centre névralgique de R&D lyonnais, Arkema se prépare à équiper les futures générations de batteries",
+    "France Renouvelables calcule des CSPE en baisse pour 2026",
+    "France considers 25 MW grid connections for hybrid solar and storage",
+    "From MACSE to merchant?: How Italian BESS industry has matured through the ‘cold shower’ of state-backed auctions",
+    "Germany postpones next offshore wind auction",
+    "Le nouveau panneau photovoltaïque de Dualsun plus résistant à la grêle",
+    "Montpellier : la chaufferie biomasse Nord Alco inaugurée",
+    "No final Saudi nuclear power deal until Riyadh recognizes Israel, US says",
+    "Siparex lève 315 M€ pour son deuxième fonds dédié au nucléaire français",
+    "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
+    "UN carbon methodology panel weighs insurance, cash reserve as backstops for removal reversals",
+    "Éolien en mer : alors que l’appel d’offres suit son cours, les doutes et les critiques sur le projet du parc à Oléron ressortent lors de la réunion publique à Rochefort"
+   ],
+   "brief": "Spot France à 157 €/MWh pour aujourd’hui (−18 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −2,2 €/MWh sur le Cal 2027 (114 €/MWh), le Cal finit en dessous (nucléaire et demande détendus). Les années 2028 et 2029 suivent. Le spot recule sur la semaine (−17 %). Plus de vent que la normale sur 3 semaines : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 48,9 GW (−1,7 GW sur la semaine, −4,1 GW sur un an). 7,8 GW sous la prévision de l’exploitant (56,7 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 74 €/MWh (−9,2 % sur 7 jours), au plus bas sur 60 jours. Stocks UE −12,8 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −1,2 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 82,2 €/t)."
   }
  }
 }
