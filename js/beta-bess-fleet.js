@@ -100,8 +100,9 @@
       kpi(T('Pointe ÷ moyenne', 'Peak ÷ mean'), nf(s.ratio, 1), '×', p ? chgPct(s.ratio, p.ratio, vs) : '', T('heure la plus forte du profil moyen ÷ moyenne', 'strongest hour of the mean profile ÷ mean'));
     if (ok(s.top4)) h += kpi(T('Injection aux 4 heures les plus chères', 'Injection in the 4 dearest hours'), nf(s.top4, 0), '%', p && ok(p.top4) ? chgPt(s.top4, p.top4, vs, 1, ' pts') : '', T('part de l’énergie injectée chaque jour pendant ses 4 heures day-ahead les plus chères (17 % si l’injection était plate)', 'share of each day’s energy injected in its 4 dearest day-ahead hours (17 % if injection were flat)'));
     if (ok(s.corr)) h += kpi(T('Corrélation avec le prix', 'Correlation with the price'), nf(s.corr, 2), '', p && ok(p.corr) ? chgPt(s.corr, p.corr, vs, 2) : '', T('dans la journée, injection et prix day-ahead · moyenne de ', 'within the day, injection and day-ahead price · mean of ') + s.corrDays + T(' jours', ' days'));
-    if (ok(s.chgMean)) h += kpi(T('Charge moyenne', 'Mean charging'), nf(s.chgMean, s.chgMean < 20 ? 1 : 0), 'MW', p && ok(p.chgMean) ? chgPct(s.chgMean, p.chgMean, vs) : '', nf(s.chgGWh, 0) + T(' GWh soutirés', ' GWh drawn'));
-    if (ok(s.roundTrip)) h += kpi(T('Restitué ÷ soutiré', 'Returned ÷ drawn'), nf(s.roundTrip, 0), '%', p && ok(p.roundTrip) ? chgPt(s.roundTrip, p.roundTrip, vs, 1, ' pts') : '', T('énergie injectée ÷ énergie soutirée sur le semestre (rendement apparent du parc)', 'energy injected ÷ energy drawn over the semester (apparent fleet efficiency)'));
+    const fullChg = ok(s.chgMean) && !s.chgPartial && !(p && p.chgPartial);   // a charge series with holes at the source: no card (said in the coverage line)
+    if (fullChg) h += kpi(T('Charge moyenne', 'Mean charging'), nf(s.chgMean, s.chgMean < 20 ? 1 : 0), 'MW', p && ok(p.chgMean) ? chgPct(s.chgMean, p.chgMean, vs) : '', nf(s.chgGWh, 0) + T(' GWh soutirés', ' GWh drawn'));
+    if (fullChg && ok(s.roundTrip)) h += kpi(T('Restitué ÷ soutiré', 'Returned ÷ drawn'), nf(s.roundTrip, 0), '%', p && ok(p.roundTrip) ? chgPt(s.roundTrip, p.roundTrip, vs, 1, ' pts') : '', T('énergie injectée ÷ énergie soutirée sur le semestre (rendement apparent du parc)', 'energy injected ÷ energy drawn over the semester (apparent fleet efficiency)'));
     $('pkmk-bf-kpis').innerHTML = h;
     const m = $('hs-pkmk-bf-kpi-meta');
     if (m) m.textContent = zName(st.zone) + ' · ' + semName(st.sem) + ' · ' + dmy(s.first) + ' – ' + dmy(s.last) + (p ? T(' · comparé à ', ' · compared with ') + semName(list[i - 1]) : '');
@@ -153,30 +154,34 @@
     $('pkmk-bf-table').innerHTML = th + '<tbody>' + list.map(k => { const s = z.semesters[k];
       return '<tr><td>' + semName(k) + '</td><td class="num">' + s.days + '</td><td class="num">' + nf(s.mean, 1) + '</td><td class="num">' + nf(s.max && s.max.v, 0) + '</td><td class="num">' + nf(s.ratio, 1) +
         '</td><td class="num">' + (ok(s.top4) ? nf(s.top4, 0) + ' %' : '–') + '</td><td class="num">' + nf(s.corr, 2) + '</td>' +
-        (chg ? '<td class="num">' + nf(s.chgMean, 1) + '</td><td class="num">' + (ok(s.roundTrip) ? nf(s.roundTrip, 0) + ' %' : '–') + '</td>' : '') + '</tr>'; }).join('') + '</tbody>';
-    $('pkmk-bf-table-n').textContent = srcLine(z);
+        (chg ? '<td class="num">' + nf(s.chgMean, 1) + (s.chgPartial ? '*' : '') + '</td><td class="num">' + (ok(s.roundTrip) ? nf(s.roundTrip, 0) + ' %' + (s.chgPartial ? '*' : '') : '–') + '</td>' : '') + '</tr>'; }).join('') + '</tbody>';
+    const part = chg && list.some(k => z.semesters[k].chgPartial);
+    $('pkmk-bf-table-n').textContent = srcLine(z) + (part ? T(' * Charge publiée de façon incomplète par la source (jours manquants, ou plus d’énergie restituée que soutirée) : chiffre non représentatif.', ' * Charging published incompletely by the source (missing days, or more energy returned than drawn): figure not representative.') : '');
     const m = $('hs-pkmk-bf-tbl-meta'); if (m) m.textContent = zName(st.zone) + T(' · depuis ', ' · since ') + dmy(z.first);
   }
 
   const SRC_S = k => ({ rte: 'RTE éCO2mix', ec: 'Energy-Charts', entsoe: 'ENTSO-E' }[k] || k);
   function zones() {
     const d = st.data;
-    $('pkmk-bf-zones').innerHTML = '<thead><tr><th>' + T('Zone', 'Zone') + '</th><th>' + T('Source', 'Source') + '</th><th>' + T('Publié par', 'Published by') + '</th><th>' + T('Depuis', 'Since') +
+    $('pkmk-bf-zones').innerHTML = '<thead><tr><th>' + T('Zone', 'Zone') + '</th><th>' + T('Source', 'Source') + '</th><th>' + T('Données d’origine', 'Original data') + '</th><th>' + T('Depuis', 'Since') +
       '</th><th>' + T('Pas', 'Step') + '</th><th>' + T('Mesuré', 'Metered') + '</th></tr></thead><tbody>' +
       d.order.map(k => { const z = d.zones[k];
-        return '<tr><td>' + esc(zName(k)) + '</td><td>' + Object.keys(z.sources).map(s => SRC_S(s) + ' (' + dmy(z.sources[s].first) + ' – ' + dmy(z.sources[s].last) + ')').join('<br>') + '</td><td>' +
-          esc(z.original || T('l’opérateur du réseau', 'the grid operator')) + '</td><td>' + dmy(z.first) + '</td><td>' + steps(z) + '</td><td>' +
+        return '<tr><td>' + esc(zName(k)) + '</td><td class="pkbf-t">' + Object.keys(z.sources).map(s => SRC_S(s) + ' (' + dmy(z.sources[s].first) + ' – ' + dmy(z.sources[s].last) + ')').join('<br>') + '</td><td class="pkbf-t">' +
+          esc(z.original || T('non précisé par la source', 'not stated by the source')) + '</td><td>' + dmy(z.first) + '</td><td class="pkbf-t">' + steps(z, 1) + '</td><td class="pkbf-t">' +
           (z.charge ? T('injection et charge', 'injection and charging') : T('injection seule', 'injection only')) + '</td></tr>'; }).join('') + '</tbody>';
   }
 
   // the steps of the published series, in time order (« 60 min jusqu’au 30 juin 2025 puis 15 min »)
-  const steps = z => { const rf = z.resFrom || {}, rs = z.res.slice().sort((a, b) => String(rf[a] || '').localeCompare(String(rf[b] || '')));
+  const steps = (z, short) => { const rf = z.resFrom || {}, rs = z.res.slice().sort((a, b) => String(rf[a] || '').localeCompare(String(rf[b] || '')));
+    if (short) return rs.join(' → ') + ' min';
     return rs.map((r, k) => r + ' min' + (k < rs.length - 1 && rf[rs[k + 1]] ? T(' jusqu’au ', ' until ') + dmy(rf[rs[k + 1]]) : '')).join(T(' puis ', ' then ')); };
   function coverage() {
     const z = Z(), el = $('pkmk-bf-cov');
     el.innerHTML = '<b>' + T('Maquette', 'Mockup') + '</b> · ' + esc(zName(st.zone)) + T(' : données publiées du ', ': data published from ') + dmy(z.first) + T(' au ', ' to ') + dmy(z.last) +
       ' (' + z.days + T(' jours), ', ' days), ') + (z.charge ? T('injection et charge', 'injection and charging') : T('injection seule : la charge des batteries n’est pas publiée', 'injection only: battery charging is not published')) +
-      T(', pas de ', ', step of ') + steps(z) + '. ' + esc(srcLine(z));
+      T(', pas de ', ', step of ') + steps(z) + '. ' +
+      (z.charge && Z().semesters[st.sem] && Z().semesters[st.sem].chgPartial ? T('La charge est publiée de façon incomplète ce semestre : charge et restitué ÷ soutiré ne sont pas montrés en chiffres clés. ', 'Charging is published incompletely this semester: charging and returned ÷ drawn are not shown as key figures. ') : '') +
+      (!z.priceZone ? T('Pas de prix day-ahead national unique (plusieurs zones de prix) : part aux heures chères et corrélation non calculées. ', 'No single national day-ahead price (several price zones): share in the dear hours and correlation not computed. ') : '') + esc(srcLine(z));
   }
 
   function method() {

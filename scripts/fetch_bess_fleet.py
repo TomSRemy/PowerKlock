@@ -435,7 +435,8 @@ def summarise_zone(zone, days):
     for sem, ds in by_sem.items():
         hour_vals = [[] for _ in range(24)]                     # every published value, by local hour
         e_dis = e_chg = hrs = 0.0
-        has_chg = False
+        p_dis = p_hrs = 0.0                                     # the days that publish the charge too
+        chg_days = 0
         peak = (None, None, None)
         top_e = top_tot = 0.0
         corrs = []
@@ -453,9 +454,11 @@ def summarise_zone(zone, days):
                 hrs += r / 60
                 if peak[0] is None or v > peak[0]:
                     peak = (v, f'{d.isoformat()} {i * r // 60:02d}:{i * r % 60:02d}', r)
-            if chg:
-                has_chg = True
+            if chg and any(v for v in chg if v):
+                chg_days += 1
                 e_chg += sum(v for v in chg if v is not None) * r / 60
+                p_dis += sum(v for v in dis if v is not None) * r / 60
+                p_hrs += sum(1 for v in chg if v is not None) * r / 60
             pr = day_prices(pz, d) if pz else None
             if pr:
                 ph = hours_of(pr, 15)
@@ -488,11 +491,15 @@ def summarise_zone(zone, days):
         if corrs:
             s['corr'] = round(sum(corrs) / len(corrs), 2)
             s['corrDays'] = len(corrs)
-        if has_chg:
-            s['chgMean'] = round(e_chg / hrs, 1) if hrs else None
+        if chg_days:
+            # charge and returned ÷ drawn on the days that publish both; a ratio above 100 % (or charge on less than
+            # 80 % of the days) means the charge series is incomplete at the source: said so, not shown as a yield
+            s['chgDays'] = chg_days
+            s['chgMean'] = round(e_chg / p_hrs, 1) if p_hrs else None
             s['chgGWh'] = round(e_chg / 1000, 1)
             if e_chg > 0:
-                s['roundTrip'] = round(e_dis / e_chg * 100, 1)
+                s['roundTrip'] = round(p_dis / e_chg * 100, 1)
+            s['chgPartial'] = chg_days < 0.8 * len(ds) or (s.get('roundTrip') or 0) > 100
         out[sem] = s
     return out
 
@@ -523,7 +530,7 @@ def build_summary():
         zones[zone] = {
             'fr': fr, 'en': en, 'tz': tz, 'priceZone': pz, 'original': ORIGINAL.get(zone),
             'first': min(days).isoformat(), 'last': max(days).isoformat(), 'days': len(days),
-            'charge': any('c' in r for r in days.values()),
+            'charge': any('c' in r and any(v for v in r['c'] if v) for r in days.values()),
             'sources': {k: {'name': SRC_NAME[k], 'first': v[0].isoformat(), 'last': v[1].isoformat(), 'days': v[2]} for k, v in srcs.items()},
             'res': sorted({r['r'] for r in days.values()}),
             'resFrom': {str(res): min(d for d, r in days.items() if r['r'] == res).isoformat() for res in {r['r'] for r in days.values()}},
