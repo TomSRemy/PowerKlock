@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T11:14:13+00:00",
+ "updated": "2026-12-12T11:31:42+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -10,6 +10,12 @@
   {
    "outlet": "24matins",
    "site": "24matins.fr",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Buttondown",
+   "site": "buttondown.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -44,8 +50,14 @@
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "qz.com",
-   "site": "qz.com",
+   "outlet": "PressTV",
+   "site": "presstv.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "ProtoThema English",
+   "site": "en.protothema.gr",
    "n": 1,
    "first_seen": "2026-12-12"
   },
