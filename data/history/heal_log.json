@@ -5,33 +5,13 @@
 "day": "2026-11-21",
 "zone": "FR",
 "result": "empty",
-"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>81125d97b38c4a67"
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>537a2e5474c74222"
 },
 {
 "day": "2026-11-21",
 "zone": "NL",
 "result": "empty",
-"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>09a05d0e4b0344a8"
-},
-{
-"day": "2026-09-25",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-04-19",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2026-01-21",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
-},
-{
-"day": "2025-11-22",
-"zone": "MK",
-"result": "copy of the next day removed (no document for the day)"
+"answer": "resolutions PT15M \u00b7 <?xml version=\"1.0\" encoding=\"utf-8\"?>   <Publication_MarketDocument xmlns=\"urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3\">     <mRID>feb2ec9dc2b149bb"
 }
 ]
 }
