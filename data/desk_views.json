@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T16:32:17+00:00",
+ "updated": "2026-12-12T10:11:15+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
   {
@@ -24,39 +24,6 @@
    "lean": {
     "oil": "down",
     "gas": "down"
-   }
-  },
-  {
-   "desk": "TotalEnergies",
-   "date": "2026-12-08",
-   "link": "https://www.totalenergies.fr/fileadmin/Digital/Entreprises/Flash_info_hebdo/261208-flash-info-hebdo.pdf",
-   "title": "Point Marché Hebdo du 8 déc. 2026",
-   "headlines": [
-    {
-     "section": "Contexte",
-     "headline": "Les prix du gaz ont baissé dans un contexte de prévisions météorologiques plus clémentes et d’une offre mondiale qui s’améliore."
-    },
-    {
-     "section": "Pétrole",
-     "headline": "Les cours du pétrole ont légèrement reculé sur la semaine, freinés par la production record de brut américain et la quatrième hausse hebdomadaire consécutive des stocks commerciaux aux États-Unis, alimentant les inquiétu"
-    },
-    {
-     "section": "Gaz",
-     "headline": "Le contrat TTF FM est passé de 84,63 €/MWh le novembre à 73,66 €/MWh le 7 décembre, soit une baisse d’environ 13 % sur la semaine glissante, dans un contexte d'offre stable et de températures plus douces."
-    },
-    {
-     "section": "Électricité",
-     "headline": "Le contrat français baseload DA a progressé sur la semaine glissante, passant de 229,64 €/MWh le 30 novembre à 280,25 €/MWh le 7 décembre, soit une hausse de 22,04 % Cette progression s'est notamment accentuée les 2 et 3"
-    },
-    {
-     "section": "Point focus",
-     "headline": "L’économie mondiale s’est montrée plus résiliente que prévu face au choc énergétique de cette année, a déclaré vendredi l’Organisation de coopération et de développement économiques (OCDE), qui a relevé ses prévisions de"
-    }
-   ],
-   "lean": {
-    "oil": "up",
-    "gas": "down",
-    "power": "flat"
    }
   },
   {
