@@ -376,8 +376,9 @@ def report_from_articles(m, links, limit=6):
     return max(found, key=lambda k: (found[k], -len(k))) if found else None   # the link most outlets give, the shortest on a tie
 
 
-# servers that refuse scripts (HTTP 403 even on robots.txt, checked 12 Dec. 2026): never requested
-REFUSE_SCRIPTS = {"www.iea.org", "www.irena.org"}
+# servers that refused scripts (HTTP 403 even on robots.txt, checked 12 Dec. 2026: IEA, IRENA). Asked again on the
+# owner's decision (12 Dec. 2026: block no source); a 403 answer is simply not used. Put a host here to stop asking it
+REFUSE_SCRIPTS = set()
 
 
 def report_page(m, when):

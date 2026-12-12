@@ -9,8 +9,9 @@ from xml.etree import ElementTree as ET
 
 TOKEN = os.environ['ENTSOE_TOKEN']
 # Yahoo Finance (query1.finance.yahoo.com): its terms of service forbid automated access and reuse of its quotes
-# (and its robots.txt says `Disallow: /`, checked 12 Dec. 2026): not read
-YAHOO_ALLOWED = False
+# (robots.txt `Disallow: /`, checked 12 Dec. 2026). Read again on the owner's decision (12 Dec. 2026: block no source;
+# the risk is written in the sources report); set to False to stop it
+YAHOO_ALLOWED = True
 BASE  = 'https://web-api.tp.entsoe.eu/api'
 
 ZONES = {
@@ -1321,7 +1322,7 @@ if __name__ == '__main__':
 
     # Dutch TTF front-month gas (EUR/MWh), daily close from Yahoo Finance (free, no key).
     # Gas trades ~flat intraday, so one value/day is sufficient for the spark spread.
-    # Not read since 12 Dec. 2026: Yahoo's terms forbid automated access (YAHOO_ALLOWED); the pages
+    # Read again since the owner's decision of 12 Dec. 2026 (block no source); YAHOO_ALLOWED stops it. The pages
     # take the gas price of the day from the commodities file (PKC.refsFor) when the daily file has no 'ttf'.
     ttf_eur = None
     try:
