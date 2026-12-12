@@ -742,7 +742,7 @@ def stack_day(p, fcr, afrr, hours, wear, prm=PARAMS, res_h=FCR_H, res_a=AFRR_H, 
             'ul': ul, 'wl': wl}
 
 
-# ── The realistic stack: the published method of the benchmark providers (owner, 12 Dec. 2026) ──
+# ── The PowerKlock BESS Index (ex « realistic » stack): the published method of the benchmark providers (owner, 12 Dec. 2026) ──
 # « appliquer la même méthode que ces entreprises, pas de correction après ». Every rule below is taken from a published
 # methodology or an official market rule, cited where it is used; nothing is tuned on our own results or on anyone's
 # published figures, and no calibration factor is applied afterwards (Modo multiplies its simulation by 0.80 and ISEA by
@@ -774,18 +774,18 @@ def stack_day(p, fcr, afrr, hours, wear, prm=PARAMS, res_h=FCR_H, res_a=AFRR_H, 
 # The index's name, version and changelog (bess_stack.json › index; the page shows them in « Méthode et sources »).
 # A new version whenever a rule changes the figures; the history is recomputed with it.
 INDEX = {
-    'name': {'fr': 'Indice de revenu PowerKlock (méthode publiée)', 'en': 'PowerKlock revenue index (published method)'},
+    'name': {'fr': 'Indice BESS PowerKlock', 'en': 'PowerKlock BESS Index'},
     'version': 'v1', 'date': '2026-12-12',
     'foresight': 'perfect on day-ahead and capacity (the day\'s published prices, as in Modo\'s method §5.3); aFRR energy in '
                  '2-hour windows with a centred rolling mean beyond (Modo §5.3.3)',
     'changelog': [
         {'v': 'v1', 'date': '2026-12-12',
          'fr': 'Première version : méthode publiée de Modo (étapes, règles de réserve, cycles), offre d’énergie aFRR de '
-               'l’ISEA, aucun calage ; disponibilité 97 % par défaut (mesurée sur le parc de l’ERCOT ; garanties 98-99 %) ; décisions sur les '
-               'prix publiés du jour (référence haute, pas une prévision).',
+               'l’ISEA, aucun calage ; disponibilité 97 % par défaut (mesurée sur le parc de l’ERCOT ; garanties 98-99 %) ; day-ahead, FCR et capacité '
+               'aFRR co-optimisés sur les prix publiés du jour (prévision parfaite : référence haute, pas une prévision).',
          'en': 'First version: Modo’s published method (steps, reserve rules, cycles), ISEA’s aFRR energy bid, '
-               'no calibration; 97 % availability by default (measured on the ERCOT fleet; guarantees 98-99 %); decisions on the day’s '
-               'published prices (an upper reference, not a forecast).'},
+               'no calibration; 97 % availability by default (measured on the ERCOT fleet; guarantees 98-99 %); day-ahead, FCR and '
+               'aFRR capacity co-optimised on the day’s published prices (perfect foresight: an upper reference, not a forecast).'},
     ],
 }
 PUB = {
@@ -1243,7 +1243,7 @@ def build_stack(prices, prm=PARAMS):
                    'energy from the PICASSO marginal prices of the zone\'s area per bid level (`bids`: day-ahead price of the quarter-hour '
                    '+/- m EUR/MWh, or never called), when `energy` is true. days = delivery days; paux = EUR for 1 MW drawn all day at '
                    'the day-ahead price + grid fee (auxiliaries: kW per MWh / 1000 x hours x paux). <h>h.opt = the ceiling (perfect '
-                   'foresight), .real = the PowerKlock revenue index (`index`: name, version, changelog), the published method of the '
+                   'foresight), .real = the PowerKlock BESS Index (`index`: name, version, changelog), the published method of the '
                    'benchmark providers with the day\'s published prices known at step 1 (`method`: each rule and its source; id = intraday trades that bring the state of charge back after aFRR activations, at the day-ahead price), .simple = the fixed split of `rules.simple`: EUR per MW per day, GROSS per '
                    'market (da with the energy part of the grid fee, fcr, up / down = aFRR capacity, en = aFRR activation energy), '
                    'wear apart, all at FULL availability; cyc / rcyc = full cycles of the day (ceiling / index). summary = kEUR per MW per year over '
