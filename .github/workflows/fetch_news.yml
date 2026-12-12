@@ -1,6 +1,7 @@
 name: Fetch Energy News
 
-# Public RSS/Atom feeds, the CRE news and deliberation pages, press searches (Google News RSS) and official texts
+# Public RSS/Atom feeds, the CRE news and deliberation pages, press searches (Google News RSS; an alternative, GDELT and
+# outlets' feeds, measured against it: scripts/fetch_news_alt.py, scripts/news_compare.py) and official texts
 # (Journal officiel open data, EUR-Lex)
 # listed in config/news_sources.json → data/news.json (scripts/fetch_news.py).
 # Server-side so the site needs no CORS proxy.
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40         # 30 for the news, 10 for the alternative press search (its own budget: 8 minutes)
     permissions:
       contents: write
     steps:
@@ -38,12 +39,27 @@ jobs:
           python-version: '3.11'
       - name: Install dependencies
         run: pip install requests==2.33.1 "psycopg[binary]==3.3.2" scikit-learn==1.6.1
+      # the alternative press search (the owner, 12 Dec. 2026): the same searches without Google News (GDELT DOC API and
+      # outlets' own feeds) → data/news_alt.json, read by no page; it never stops the news (continue-on-error)
+      - name: Alternative press search (GDELT, outlets' feeds; measured, not shown)
+        continue-on-error: true
+        timeout-minutes: 11
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}   # optional: searches added from the site, followed keywords
+          NEWS_ALT_BUDGET: '480'                            # seconds of GDELT requests a run (one every 6 s)
+        run: python scripts/fetch_news_alt.py
       - name: Fetch news feeds
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}   # optional: sources added from the site
           GO_GMAIL_USER: ${{ secrets.GO_GMAIL_USER }}       # the team mailbox: paper alerts (config "mail_alerts"), titles and links only
           GO_GMAIL_APP_PASSWORD: ${{ secrets.GO_GMAIL_APP_PASSWORD }}
         run: python scripts/fetch_news.py
+      - name: Google News against the alternative (data/news_compare.json, Data status)
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}   # optional: the owner's trust levels
+        run: python scripts/news_compare.py
       - name: Archive (news.article in the warehouse, titles, links, subjects, public summaries)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
@@ -54,7 +70,7 @@ jobs:
         run: |
           git config user.name "PowerDesk Bot"
           git config user.email "bot@powerdesk.local"
-          git add data/news.json data/consultations.json data/agenda.ics; git add data/news_free.json data/news_modo.json data/news_opera.json data/news_aleasoft.json 2>/dev/null || true; git add data/news_groups.json 2>/dev/null || true; git add data/news_prefs.json data/news_vetting_queue.json data/news_parliament_seen.json 2>/dev/null || true
+          git add data/news.json data/consultations.json data/agenda.ics; git add data/news_free.json data/news_modo.json data/news_opera.json data/news_aleasoft.json 2>/dev/null || true; git add data/news_groups.json 2>/dev/null || true; git add data/news_prefs.json data/news_vetting_queue.json data/news_parliament_seen.json 2>/dev/null || true; git add data/news_alt.json data/news_gn.json data/news_compare.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No news changes — skipping commit."
             exit 0

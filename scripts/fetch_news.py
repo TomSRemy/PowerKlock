@@ -976,6 +976,115 @@ def gnews(q, lang="fr"):
     return items
 
 
+# The press searches (the owner, 12 Dec. 2026): Google News for now, an alternative alongside (scripts/fetch_news_alt.py:
+# the GDELT DOC API and outlets' feeds, data/news_alt.json), measured against it each run (scripts/news_compare.py →
+# data/news_compare.json, Data status). config/news_sources.json › press_search chooses what the site shows:
+#   "google" (default): Google News feeds the site; the alternative is only measured;
+#   "alt": the alternative feeds the site; Google News still runs, as a challenger, only for the comparison;
+#   "both": both feed the site (the same article twice is kept once).
+# Every Google News answer (not only the PER_SEARCH articles the site keeps) goes into data/news_gn.json, the last 7
+# days with the time each was first captured: the challenger's side of the comparison. No Google link is kept there.
+PRESS_MODES = ("google", "alt", "both")
+GN_POOL = Path("data/news_gn.json")
+ALT_FILE = Path("data/news_alt.json")
+POOL_DAYS = 7
+
+
+def press_mode(cfg):
+    m = str(cfg.get("press_search") or "google").strip().lower()
+    return m if m in PRESS_MODES else "google"
+
+
+def _search_src(s):
+    return {"name": "Search", "cls": "search", "tags": s.get("tags", []) + ["watch"], "require": s.get("require")}
+
+
+FOLLOW_SRC = {"name": "Search", "cls": "search", "tags": ["watch", "follow"], "require_text": ENERGY_RE}
+
+
+def alt_answers(path=ALT_FILE):
+    """the alternative's articles of each search (data/news_alt.json), as a press search returns them"""
+    try:
+        items = json.loads(path.read_text(encoding="utf-8")).get("items") or []
+    except (OSError, ValueError, AttributeError):
+        return {}
+    by_q = {}
+    for r in items:
+        d = parse_date(r.get("date"))
+        if not (isinstance(r, dict) and r.get("query") and r.get("title") and d):
+            continue
+        it = {"title": r["title"], "link": r.get("link") or "", "date": d, "snippet": r.get("snippet") or "", "domain": r.get("source") or "",
+              "site": r.get("site") or "", "extra": {"via": r.get("via") or "alt"} | ({"noai": True} if r.get("noai") else {})}
+        by_q.setdefault(r["query"], []).append(it)
+    return by_q
+
+
+def gn_pool_write(pool, now, path=GN_POOL, days=POOL_DAYS):
+    """this run's Google News answers with the earlier runs' of the last 7 days, each with the time first captured
+    (an article is one outlet and one title: Google's links change from one answer to the next)"""
+    since = (now - timedelta(days=days)).isoformat(timespec="seconds")
+    key = lambda r: ((r.get("site") or r.get("source") or "").lower(), _fold(r.get("title") or ""))  # noqa: E731
+    try:
+        prev = json.loads(path.read_text(encoding="utf-8")).get("items") or []
+    except (OSError, ValueError, AttributeError):
+        prev = []
+    old = {key(r): r for r in prev if isinstance(r, dict) and str(r.get("date") or "") >= since}
+    out = {}
+    for r in pool:
+        if r["date"] < since:
+            continue
+        rec = {k: r[k] for k in ("title", "source", "site", "date", "query", "lang", "topics", "countries") if r.get(k) not in (None, "")}
+        rec["first_seen"] = (old.pop(key(r), None) or {}).get("first_seen") or now.isoformat(timespec="seconds")
+        out.setdefault(key(r), rec)
+    for k, r in old.items():           # an article Google no longer returns stays its 7 days
+        out.setdefault(k, r)
+    items = sorted(out.values(), key=lambda r: r["date"], reverse=True)
+    path.write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), "window_days": days, "items": items},
+                               ensure_ascii=False, separators=(",", ":")))
+    print(f"  Google News answers of the last {days} days (challenger, data/news_gn.json): {len(items)}")
+
+
+def press_search(out, cfg, now, status, db=None, gn=None, alt_path=ALT_FILE, pool_path=GN_POOL):
+    """the press searches: Google News and/or the alternative, as config/news_sources.json › press_search says"""
+    mode, gn = press_mode(cfg), gn or gnews
+    db = db if db is not None else os.environ.get("SUPABASE_DB_URL")
+    site_gn, site_alt = mode in ("google", "both"), mode in ("alt", "both")
+    alt = alt_answers(alt_path) if site_alt else {}
+    pool = []
+    runs = []
+    for s in cfg.get("searches", []):
+        if re.match(r"^https?://", s["q"]):   # a press search follows a phrase, not a web address (add those as an RSS feed instead)
+            status.append({"name": s["q"], "kind": "search", "ok": False, "error": "not a search phrase (looks like a web address)", "added": bool(s.get("added"))})
+            continue
+        runs.append((s["q"], s.get("lang", "fr"), _search_src(s), s["q"], s["q"], bool(s.get("added"))))
+    # the subjects readers follow (their keywords): one press search each, titles and links only;
+    # in the energy press only: « échelonnement » alone also finds debt reschedulings and harvests
+    have = {x["q"].lower() for x in cfg.get("searches", [])}
+    for kw in followed(db):
+        if kw not in have:
+            runs.append((f'"{kw}" ({ENERGY_Q})', "fr", FOLLOW_SRC, kw, f"suivi : {kw}", None))
+    for q, lang, src, label, name, added in runs:
+        st = {"name": name, "kind": "search"}
+        if added is not None:
+            st["added"] = added
+        n = 0
+        if site_alt:
+            n += add_items(out, alt.get(label, []), src, now, PER_SEARCH, {"query": label})
+        time.sleep(3)
+        try:
+            res = gn(q, lang)
+            add_items(pool, res, src, now, 10 ** 6, {"query": label, "lang": lang})
+            if site_gn:
+                n += add_items(out, res, src, now, PER_SEARCH, {"query": label})
+            status.append(st | {"ok": True, "n": n})
+        except Exception as e:
+            status.append(st | ({"ok": True, "n": n, "note": "Google News: " + str(e)[:100]} if site_alt else {"ok": False, "error": str(e)[:120]}))
+    try:
+        gn_pool_write(pool, now, pool_path)
+    except OSError as e:
+        print("  Google News answers not written:", e)
+
+
 def jorf(days=7):
     """Energy texts of the Journal officiel (DILA open data, Licence Ouverte): the daily archives of the last days."""
     import io
@@ -2203,29 +2312,7 @@ def main():
             status.append({"name": src["name"], "kind": "page" if src.get("reader") else "feed", "url": src["url"], "ok": True, "n": n, "added": bool(src.get("added"))})
         except Exception as e:
             status.append({"name": src["name"], "kind": "page" if src.get("reader") else "feed", "url": src["url"], "ok": False, "error": str(e)[:120], "added": bool(src.get("added"))})
-    for s in cfg.get("searches", []):
-        if re.match(r"^https?://", s["q"]):   # a press search follows a phrase, not a web address (add those as an RSS feed instead)
-            status.append({"name": s["q"], "kind": "search", "ok": False, "error": "not a search phrase (looks like a web address)", "added": bool(s.get("added"))})
-            continue
-        time.sleep(3)
-        try:
-            n = add_items(out, gnews(s["q"], s.get("lang", "fr")), {"name": "Search", "cls": "search", "tags": s.get("tags", []) + ["watch"], "require": s.get("require")}, now, PER_SEARCH, {"query": s["q"]})
-            status.append({"name": s["q"], "kind": "search", "ok": True, "n": n, "added": bool(s.get("added"))})
-        except Exception as e:
-            status.append({"name": s["q"], "kind": "search", "ok": False, "error": str(e)[:120], "added": bool(s.get("added"))})
-    # the subjects readers follow (their keywords): one press search each, titles and links only
-    have = {x["q"].lower() for x in cfg.get("searches", [])}
-    for kw in followed(os.environ.get("SUPABASE_DB_URL")):
-        if kw in have:
-            continue
-        time.sleep(3)
-        try:
-            # in the energy press only: « échelonnement » alone also finds debt reschedulings and harvests
-            n = add_items(out, gnews(f'"{kw}" ({ENERGY_Q})', "fr"), {"name": "Search", "cls": "search", "tags": ["watch", "follow"], "require_text": ENERGY_RE},
-                          now, PER_SEARCH, {"query": kw})
-            status.append({"name": f"suivi : {kw}", "kind": "search", "ok": True, "n": n})
-        except Exception as e:
-            status.append({"name": f"suivi : {kw}", "kind": "search", "ok": False, "error": str(e)[:120]})
+    press_search(out, cfg, now, status)
     for name, fn in (("OpenAlex", openalex_research), ("arXiv", arxiv_research), ("HAL", hal_research),
                      ("alertes e-mail", lambda t: mail_alerts(t, cfg.get("mail_alerts")))):
         try:
