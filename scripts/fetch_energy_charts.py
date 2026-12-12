@@ -99,37 +99,33 @@ def fetch_capacity():
         write_json(os.path.join(OUT, 'capacity.json'), out)
 
 
-# France, solar and wind: the official fleet of RTE (MW at 31 December, every installation connected to the transmission
-# and distribution grids) instead of Energy-Charts, which reads 7–10 % lower since 2022 (it does not follow the fast
-# connection of small rooftop solar). Wind: RTE gives onshore + offshore together; offshore stays Energy-Charts' (a few
-# large parks), onshore = RTE total − offshore. A year RTE has not published yet keeps Energy-Charts' value scaled by
-# RTE ÷ Energy-Charts of the last year both have. Energy-Charts' own figures are kept under 'ec' for the record.
-# RTE's yearly fleet came from ODRÉ (parc-national-annuel-prod-eolien-solaire) until 12 Dec. 2026; ODRÉ's robots.txt
-# forbids scripts on its API, so the RTE years already read (2015-2025, kept in capacity.json: solar = 'Solar AC', wind
-# = onshore + offshore) are reused and a new year waits for an allowed source (RTE Data Portal keys).
-RTE_FLEET_FROM = os.path.join(ROOT, 'data', 'history', 'capacity.json')
+# France, solar and wind: the official fleet of RTE (ODRÉ open data, MW at 31 December, every installation connected
+# to the transmission and distribution grids) instead of Energy-Charts, which reads 7–10 % lower since 2022 (it does not
+# follow the fast connection of small rooftop solar). Wind: RTE gives onshore + offshore together; offshore stays
+# Energy-Charts' (a few large parks), onshore = RTE total − offshore. A year RTE has not published yet keeps
+# Energy-Charts' value scaled by RTE ÷ Energy-Charts of the last year both have. Energy-Charts' own figures are kept
+# under 'ec' for the record; without an answer from ODRÉ, Energy-Charts stays.
+ODRE_PARC = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/parc-national-annuel-prod-eolien-solaire/'
+             'records?limit=100&order_by=annee')
 
 
-def rte_fleet_kept():
-    """{year: (solar MW, wind MW)} of RTE's fleet as capacity.json holds it (years up to src.rteLast)"""
+def rte_fleet_odre():
+    """{year: (solar MW, wind MW)} of RTE's yearly fleet (ODRÉ); None without an answer"""
     try:
-        fr = json.load(open(RTE_FLEET_FROM))['countries']['FR']
-    except (OSError, ValueError, KeyError):
-        return {}
-    last = (fr.get('src') or {}).get('rteLast')
-    t, ys = fr['types'], fr['years']
-    sol, on, off = t.get('Solar AC') or [], t.get('Wind onshore') or [], t.get('Wind offshore') or [0] * len(ys)
-    return {y: (round(sol[i] * 1000), round((on[i] + (off[i] or 0)) * 1000)) for i, y in enumerate(ys)
-            if last and y <= last and i < len(sol) and i < len(on) and sol[i] and on[i]}
+        with urllib.request.urlopen(ODRE_PARC, timeout=60) as r:
+            rows = json.load(r).get('results') or []
+        return {int(x['annee']): (x.get('parc_installe_solaire'), x.get('parc_installe_eolien')) for x in rows if x.get('annee')}
+    except Exception as e:   # noqa: BLE001
+        print('  RTE fleet (ODRÉ): no answer, Energy-Charts kept:', type(e).__name__)
+        return None
 
 
 def rte_france(out, rte=None):
     fr = out['countries'].get('FR')
     if not fr:
         return
-    rte = rte if rte is not None else rte_fleet_kept()
+    rte = rte if rte is not None else rte_fleet_odre()
     if not rte:
-        print('  RTE fleet: none kept, Energy-Charts kept')
         return
     t, ys = fr['types'], fr['years']
     sol, on, off = t.get('Solar AC'), t.get('Wind onshore'), t.get('Wind offshore') or [0] * len(ys)
@@ -151,7 +147,7 @@ def rte_france(out, rte=None):
             on[i] = None if on[i] is None else round(on[i] * kw, 3)
     fr['src'] = {'Solar AC': 'RTE (ODRÉ)', 'Wind onshore': 'RTE (ODRÉ) − Energy-Charts offshore', 'rteLast': lb}
     out['source'] += ' · France solar and wind: RTE, parc national annuel (ODRÉ, Etalab 2.0)'
-    print(f'  France solar and wind: RTE (read from ODRÉ until 12 Dec. 2026), {min(both)}–{lb}; {lb}: solar {sol[i_lb]} GW, onshore wind {on[i_lb]} GW')
+    print(f'  France solar and wind: RTE (ODRÉ), {min(both)}–{lb}; {lb}: solar {sol[i_lb]} GW, onshore wind {on[i_lb]} GW')
 
 
 # ── Cross-border physical flows ───────────────────────────────────────

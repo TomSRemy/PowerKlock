@@ -8,18 +8,23 @@
 // the FR zone's generation arrays are replaced by RTE's (Paris slots),
 // ENTSO-E's are kept under z.entsoe for comparison.
 //
-// Source: data/history/rte/YYYY-MM.json (scripts/fetch_rte_eco2mix.py, RTE's
-// éCO2mix files, consolidated then real-time data, refreshed every hour).
-// Until 12 Dec. 2026 today and the two previous days were read live from
-// ODRÉ, whose robots.txt forbids scripts on its API: no longer.
+// Sources: data/history/rte/YYYY-MM.json (scripts/fetch_rte_eco2mix.py,
+// consolidated then real-time data) and, for today and the two previous
+// days, the live éCO2mix real-time dataset on ODRÉ (CORS, no key).
 // ════════════════════════════════════════════════════════════════════
 (function () {
   'use strict';
   const LIVE_DAYS = 2;
+  const ODRE = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-tr/exports/json';
+  const COLS = { nuclear: 'nucleaire', wind: 'eolien', windOnshore: 'eolien_terrestre', windOffshore: 'eolien_offshore', solar: 'solaire',
+    hydro: 'hydraulique', hydroRoR: 'hydraulique_fil_eau_eclusee', hydroLake: 'hydraulique_lacs', hydroPS: 'hydraulique_step_turbinage',
+    pumping: 'pompage', gas: 'gaz', coal: 'charbon', oil: 'fioul', bio: 'bioenergies', batteryCharge: 'stockage_batterie',
+    batteryDischarge: 'destockage_batterie', load: 'consommation', loadForecastD1: 'prevision_j1', exchanges: 'ech_physiques', co2: 'taux_co2' };
   const months = new Map();   // 'YYYY-MM' → { at, p: Promise<json|null>, empty }
+  const live = new Map();     // 'YYYY-MM-DD' → { at, p: Promise<day|null>, empty }
   const base = () => (typeof DATA_BASE !== 'undefined' && DATA_BASE ? DATA_BASE : 'data/');
-  // every call gives up after 3 s (it answers in well under 1 s when up): when a file hangs, the pages that wait for it (Today) still draw
-  // the rest instead of staying blank (29 Oct. 2026: requests to the live source of the time stayed pending for minutes)
+  // every call gives up after 3 s (it answers in well under 1 s when up): when the live RTE source (ODRÉ) hangs, the pages that wait for it (Today) still draw
+  // the rest instead of staying blank (29 Oct. 2026: its requests stayed pending for minutes)
   const nativeFetch = (u) => { const c = typeof AbortController !== 'undefined' ? new AbortController() : null; const t = c ? setTimeout(() => c.abort(), 3000) : null;
     return window.fetch(u, c ? { signal: c.signal } : undefined).finally(() => { if (t) clearTimeout(t); }); };
 
@@ -27,9 +32,9 @@
   function todayParis() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()); }
 
   // Fresh copies: a page left open (or the phone app brought back) asked again for today got the copy read when it
-  // opened, hours old (the owner, 5 Dec. 2026: « Production France en ce moment » often not up to date). The month files
-  // that can still change (this month, the month of the day before yesterday) are read again after FRESH_MS; an empty
-  // answer after RETRY_MS. Older months stay as read.
+  // opened, hours old (the owner, 5 Dec. 2026: « Production France en ce moment » often not up to date). The days that can
+  // still change (today, the two days before) and this month's file are read again after FRESH_MS; an empty answer
+  // (the new day not published yet, ODRÉ not answering) after RETRY_MS. Older days and months stay as read.
   const FRESH_MS = 5 * 60e3, RETRY_MS = 60e3;
   const stale = (e, mutable) => !e || (mutable && Date.now() - e.at > (e.empty ? RETRY_MS : FRESH_MS));
   const keep = (map, k, p) => { const e = { at: Date.now(), p, empty: false }; map.set(k, e); p.then(v => { if (!v) e.empty = true; }); return p; };
@@ -39,7 +44,30 @@
     if (!stale(e, mutable)) return e.p;
     return keep(months, ym, nativeFetch(base() + 'history/rte/' + ym + '.json').then(r => r.ok ? r.json() : null).catch(() => null));
   }
+  function liveDay(iso) {
+    if (stale(live.get(iso), true)) {
+      const where = `date="${iso}"`;
+      const url = ODRE + '?select=' + ['heure'].concat(Object.values(COLS)).join(',') + '&where=' + encodeURIComponent(where) + '&order_by=date_heure';
+      keep(live, iso, nativeFetch(url).then(r => r.ok ? r.json() : null).then(rows => {
+        if (!Array.isArray(rows) || !rows.length) return null;
+        const day = { ds: 'tr-live', res: 15 };
+        rows.forEach(r => {
+          if (!r.heure) return;
+          const i = +r.heure.slice(0, 2) * 4 + Math.floor(+r.heure.slice(3, 5) / 15);
+          if (i < 0 || i > 95) return;
+          Object.entries(COLS).forEach(([f, c]) => { const v = r[c] == null ? null : +r[c]; if (v != null && !isNaN(v)) { (day[f] = day[f] || new Array(96).fill(null))[i] = v; } });
+        });
+        return day.nuclear && day.nuclear.some(v => v != null) ? day : null;
+      }).catch(() => null));
+    }
+    return live.get(iso).p;
+  }
+
   async function rteDay(iso) {
+    if (iso >= addDays(todayParis(), -LIVE_DAYS)) {
+      const d = await liveDay(iso);
+      if (d) return d;
+    }
     const m = await monthFile(iso.slice(0, 7));
     return m && m.days && m.days[iso] || null;
   }

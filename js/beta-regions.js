@@ -130,10 +130,10 @@
       const F = D.M[S.month], P = D.M[addMonth(S.month, -1)], R = F.regions[S.region], RP = P && P.regions[S.region];
       return { F, P, R, RP, mL: mLabel(F), vs: P ? monthShort(P.month) : '' };
     }
-    const srcLine = (F, P) => T('Source : RTE éCO2mix régional × prix day-ahead France (ENTSO-E), ', 'Source: RTE éCO2mix regional × France day-ahead price (ENTSO-E), ') +
+    const srcLine = (F, P) => T('Source : RTE éCO2mix régional (ODRÉ) × prix day-ahead France (ENTSO-E), ', 'Source: RTE éCO2mix regional (ODRÉ) × France day-ahead price (ENTSO-E), ') +
       F.priceDays + T(' jours avec prix. Variations : contre ', ' days with prices. Changes: against ') + (P ? monthName(P.month) : T('la moyenne des 12 régions', 'the mean of the 12 regions')) + '.';
-    const srcPara = F => T(`<p>Source : RTE éCO2mix régional (fichiers de RTE ; ODRÉ jusqu’au 12 déc. 2026), ${F.source.nature === 'real-time' ? 'données temps réel' : 'données consolidées'} ; prix ENTSO-E ; fichier data/history/regions/${F.month}.json (job mensuel scripts/fetch_fr_regions_monthly.py).</p>`,
-      `<p>Source: RTE éCO2mix regional (RTE’s files; ODRÉ until 12 Dec. 2026), ${F.source.nature === 'real-time' ? 'real-time data' : 'consolidated data'}; ENTSO-E prices; file data/history/regions/${F.month}.json (monthly job scripts/fetch_fr_regions_monthly.py).</p>`);
+    const srcPara = F => T(`<p>Source : RTE éCO2mix régional sur ODRÉ (licence Etalab), ${F.source.nature === 'real-time' ? 'données temps réel' : 'données consolidées'} ; prix ENTSO-E ; fichier data/history/regions/${F.month}.json (job mensuel scripts/fetch_fr_regions_monthly.py).</p>`,
+      `<p>Source: RTE éCO2mix regional on ODRÉ (Etalab licence), ${F.source.nature === 'real-time' ? 'real-time data' : 'consolidated data'}; ENTSO-E prices; file data/history/regions/${F.month}.json (monthly job scripts/fetch_fr_regions_monthly.py).</p>`);
 
     // ── Système › Régions: what is physical (generation, consumption, load factors), the chosen region and month ──
     async function draw() {
@@ -157,7 +157,7 @@
         kpi(T('Facteur de charge éolien', 'Wind load factor'), nf(R.lf.wind, 1), '%', c3, rk(rank(r => r.lf.wind)) + T(' des 12 régions', ' of the 12 regions'), '', 'up') +
         kpi(T('Facteur de charge solaire', 'Solar load factor'), nf(R.lf.solar, 1), '%', c4, rk(rank(r => r.lf.solar)) + T(' des 12 régions', ' of the 12 regions'), '', 'up');
       if (window.PKTone) setTimeout(() => PKTone.run(), 50);
-      $('reg-b-note1').textContent = T('Source : RTE éCO2mix régional. Variations : contre ', 'Source: RTE éCO2mix regional. Changes: against ') + (P ? monthName(P.month) : T('la moyenne des 12 régions', 'the mean of the 12 regions')) + '.';
+      $('reg-b-note1').textContent = T('Source : RTE éCO2mix régional (ODRÉ). Variations : contre ', 'Source: RTE éCO2mix regional (ODRÉ). Changes: against ') + (P ? monthName(P.month) : T('la moyenne des 12 régions', 'the mean of the 12 regions')) + '.';
       $('reg-b-meth1').querySelector('.pk-meth-b').innerHTML = T(
         `<p>Production et consommation : énergie des quarts d’heure RTE éCO2mix régional (MWh = puissance × pas) ÷ heures couvertes, en GW moyens ; production = nucléaire, thermique, hydraulique, éolien, solaire, bioénergies. Facteur de charge : moyenne du taux de charge (TCH) publié par RTE.</p>
          <p>Le prix capté, le taux de capture et l’écart au M0 de chaque région sont dans ENR &amp; PPA › Capture › Par région.</p>`,
@@ -180,7 +180,7 @@
       if (window.PKTone) setTimeout(() => PKTone.run(), 50);
       drawGaps(F, mL);
       // one short source line under the charts (a longer one would be folded into a second « Méthode et sources »)
-      $('reg-c-note1').textContent = T('Source : RTE éCO2mix régional × day-ahead France (ENTSO-E).', 'Source: RTE éCO2mix regional × France day-ahead (ENTSO-E).');
+      $('reg-c-note1').textContent = T('Source : RTE éCO2mix régional (ODRÉ) × day-ahead France (ENTSO-E).', 'Source: RTE éCO2mix regional (ODRÉ) × France day-ahead (ENTSO-E).');
       const miss = F.days.length - F.priceDays;
       $('reg-c-meth1').querySelector('.pk-meth-b').innerHTML = '<p>' + esc(srcLine(F, P)) + '</p>' + T(
         `<p>Prix capté = Σ(production régionale × prix day-ahead France du quart d’heure de livraison, heure de Paris) ÷ Σ production ; national = même calcul sur la somme des 12 régions. La France est une seule zone de prix : l’écart régional vient seulement du profil de production. Taux de capture = prix capté ÷ prix base du mois (moyenne des prix moyens journaliers publiés), la base du reste du site ; en %, l’écart au national est en points de taux.${miss > 0 ? ' ' + miss + ' jour(s) du mois sans prix publié : non comptés.' : ''}</p>
@@ -240,7 +240,7 @@
       if (s) s.textContent = S.m0p === 'month'
         ? mLabel(F) + T(' · €/MWh · M0 local (pas à prix ≥ 0) − M0 national ', ' · €/MWh · local M0 (steps priced ≥ 0) − national M0 ') + nf(F.m0Ref.wind, 1) + ' / ' + nf(F.m0Ref.solar, 1)
         : Y + T(' · €/MWh · écart de taux de capture (prix > 0) × base ', ' · €/MWh · gap in capture rate (prices > 0) × baseload ') + nf(b, 2) + ' €/MWh';
-      $('reg-b-note2').textContent = T('Sources : RTE éCO2mix régional, day-ahead ENTSO-E, M0 de la CRE.', 'Sources: RTE éCO2mix regional, ENTSO-E day-ahead, CRE M0.');
+      $('reg-b-note2').textContent = T('Sources : RTE éCO2mix régional (ODRÉ), day-ahead ENTSO-E, M0 de la CRE.', 'Sources: RTE éCO2mix regional (ODRÉ), ENTSO-E day-ahead, CRE M0.');
       $('reg-b-meth2').querySelector('.pk-meth-b').innerHTML = T('<p>L’écart au M0 par région est un calcul PowerKlock (M0 de la CRE : cre_m0.json).</p>', '<p>The gap to the M0 by region is a PowerKlock calculation (CRE M0: cre_m0.json).</p>') + T(
         `<p>Mois : M0 local = prix capté de la région sur les seuls pas à prix ≥ 0, comme le M0 de la CRE ; on lui retire le M0 national du mois (CRE, ou estimation PowerKlock tant que la CRE n’a pas publié). Données data/history/regions/&lt;mois&gt;.json.</p>
          <p>Année ${Y || ''} : RTE éCO2mix régional consolidé (data/history/fr_regional_capture.json) ; écart = (taux de capture de la région − taux national, production aux pas à prix &gt; 0) × prix base de l’année${b ? ' (' + nf(b, 2) + ' €/MWh, moyenne des bases mensuelles de cre_m0.json pondérée par les jours)' : ''}.</p>
@@ -276,7 +276,7 @@
           : _fuelOpts({ plugins: { legend: _fuelOpts().plugins.legend, tooltip: { callbacks: { title: it => rows[it[0].dataIndex][1].name } } }, scales: { x: Object.assign(_fuelXAxis(), { ticks: tick }), y: _fuelAxis('GW', { beginAtZero: true }) } }) }, 'regions-generation-consumption-' + F.month);
       const s = $('reg-pc-sub'); if (s) s.textContent = mL + T(' · GW moyens · production = nucléaire, thermique, hydraulique, éolien, solaire, bioénergies', ' · mean GW · generation = nuclear, thermal, hydro, wind, solar, bioenergy');
       const t = $('reg-pc-title'); if (t) t.textContent = T('Production et consommation par région · ', 'Generation and consumption by region · ') + mL;
-      $('reg-b-note3').textContent = T('Source : RTE éCO2mix régional (fichiers de RTE), data/history/regions/', 'Source: RTE éCO2mix regional (RTE’s files), data/history/regions/') + F.month + '.json.';
+      $('reg-b-note3').textContent = T('Source : RTE éCO2mix régional (ODRÉ, licence Etalab), data/history/regions/', 'Source: RTE éCO2mix regional (ODRÉ, Etalab licence), data/history/regions/') + F.month + '.json.';
     }
     // the load-factor-by-month chart of the daily board follows the region of the bar
     function syncLf() {

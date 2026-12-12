@@ -150,13 +150,10 @@ _nucReg({
 // in the direction the system is in, MIP when short and MDP when long, plus the alpha component), the system
 // imbalance (MW, negative = short) and the two marginal prices it is taken from.
 // Day-ahead reference: the zone's daily history files (ENTSO-E).
-// Not read since 12 Dec. 2026: Elia's open data portal forbids scripts on its API in its robots.txt (ELIA_ALLOWED); the
-// Belgian choice of the zone menu is greyed out until an allowed source carries the same series.
 const ELIA = 'https://opendata.elia.be/api/explore/v2.1/catalog/datasets/';
-const ELIA_ALLOWED = false;
 const IMB = { day: null, cache: new Map() };
 const _imbT = (fr, en) => (!window.PKI18n || PKI18n.lang !== 'en') ? fr : en;
-const _imbZone = () => { const s = document.getElementById('imb-zone'); return ELIA_ALLOWED && s && s.value === 'BE' ? 'BE' : 'FR'; };
+const _imbZone = () => { const s = document.getElementById('imb-zone'); return s && s.value === 'BE' ? 'BE' : 'FR'; };
 function imbShiftDay(n) {
   const t = pkTodayISO();
   IMB.day = n === 0 ? null : _renAdd(IMB.shown || IMB.day || t, n);
@@ -164,7 +161,6 @@ function imbShiftDay(n) {
   drawImbalance();
 }
 function _eliaRange(ds, fromUTC, toUTC) {
-  if (!ELIA_ALLOWED) return Promise.resolve(null);
   const k = ds + fromUTC + toUTC;
   if (!IMB.cache.has(k)) {
     const where = `datetime>="${fromUTC}" and datetime<"${toUTC}"`;

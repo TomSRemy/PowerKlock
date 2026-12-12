@@ -127,7 +127,7 @@
       W('nuc-season', 6, 5), W('remit-unavail', 6, 5, { period: '3M' }),
       W('hydro-reservoirs', 6, 5, { country: 'FR' }), W('gas-storage-years', 6, 5),
       W('hdd-cum', 6, 5), W('fr-load-normal', 6, 5),
-      W('cb-fr-avg', 12, 5),
+      W('fr-capacity-gc', 6, 5), W('cb-fr-avg', 6, 5),
       W('wx-outlook', 12, 5, { series: 'temp' }),
     ] },
     { id: 'monthly', name: 'Monthly review', desc: 'The last month written out, then the month in charts: spot, production, spreads, M0, capacity against the PPE3, GO, CO₂ and the PPA benchmark. Exports to PowerPoint.', items: [

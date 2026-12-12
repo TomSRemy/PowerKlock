@@ -456,9 +456,6 @@ def rte_spans(first, last, have, recent=10, more=20):
 
 # ── Capacity mechanism: RTE's auctions (Services Portal) and over-the-counter guarantees (RTE registry, ODRÉ) ──
 MECAPA_URL = 'https://www.services-rte.com/api/public/mecapa/globalAuctionResults'
-# ODRÉ (odre.opendatasoft.com) forbids scripts on /api/ in its robots.txt (checked 12 Dec. 2026): not read. True only
-# once ODRÉ's robots.txt lets scripts read its API again.
-ODRE_ALLOWED = False
 GC_URL = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/registre-garanties-capacite/exports/json'
           '?select=date_saisie,type,annee_livraison,quantite,pugc,prix_unitaire_eur_gc')
 
@@ -512,9 +509,6 @@ def capacity(old, year):
             out['auctions'].update(capacity_auctions(r.json(), y))
         except Exception as e:
             DIAG.append(f'capacity auctions {y}: {str(e)[:100]}')
-    if not ODRE_ALLOWED:
-        DIAG.append('capacity guarantees not read: ODRÉ (odre.opendatasoft.com) forbids scripts on its API in its robots.txt; not read since 12 Dec. 2026 (the registry exists only there); last trades kept')
-        return out
     try:
         r = requests.get(GC_URL, timeout=90)
         r.raise_for_status()

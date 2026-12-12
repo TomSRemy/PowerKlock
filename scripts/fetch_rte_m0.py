@@ -25,9 +25,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pk_time import slot_weights   # noqa: E402
 DAILY =os.path.join(ROOT, 'data', 'history', 'daily')
 OUT = os.path.join(ROOT, 'data', 'm0.json')
-# ODRÉ (odre.opendatasoft.com) forbids scripts on /api/ in its robots.txt (checked 12 Dec. 2026): not read. True only
-# once ODRÉ's robots.txt lets scripts read its API again.
-ODRE_ALLOWED = False
 DATASET = 'courbes-de-production-mensuelles-eolien-solaire-complement-de-remuneration'
 URL = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/' + DATASET +
        '/exports/json?select=date,heure,prod_eolienne_mw,prod_solaire_mw&order_by=date,heure')   # date_heure no longer exists (Dec. 2026)
@@ -37,8 +34,6 @@ def load_curves(path=None):
     if path:
         with open(path) as f:
             return json.load(f)
-    if not ODRE_ALLOWED:
-        sys.exit('M0 curves not read: ODRÉ (odre.opendatasoft.com) forbids scripts on its API in its robots.txt; not read since 12 Dec. 2026. The published RTE curves exist only there (needs RTE Data Portal keys); data/m0.json kept')
     req = urllib.request.Request(URL, headers={'User-Agent': 'PowerKlock/1.0'})
     try:
         with urllib.request.urlopen(req, timeout=180) as r:

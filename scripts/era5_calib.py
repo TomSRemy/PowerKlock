@@ -37,19 +37,17 @@ REG = {
 
 
 def actual_monthly(region):
-    """monthly mean load factor of solar and onshore+offshore wind (RTE éCO2mix files, consolidated and definitive data)"""
+    """monthly mean load factor of solar and onshore+offshore wind (RTE, consolidated and definitive data)"""
     def fetch():
         out = {}
-        acc = {}
-        for r in FB.E2M.rows('regional', 'def', f'{Y0}-01-01', f'{Y1}-12-31', [FB.E2M.LABEL_TO_CODE[region]]):
-            o = acc.setdefault(r['date'][:7], [0.0, 0, 0.0, 0])    # Paris month
-            if r.get('tch_solaire') is not None:
-                o[0] += r['tch_solaire']; o[1] += 1
-            if r.get('tch_eolien') is not None:
-                o[2] += r['tch_eolien']; o[3] += 1
-        for ym, (s_, ns, w_, nw) in acc.items():
-            if ns or nw:
-                out[ym] = [s_ / ns / 100 if ns else None, w_ / nw / 100 if nw else None]
+        for ds in ('eco2mix-regional-cons-def',):
+            url = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/' + ds + '/exports/json?' + urllib.parse.urlencode({
+                'select': 'avg(tch_solaire) as s, avg(tch_eolien) as w',
+                'where': f'libelle_region="{region}" and date_heure>="{Y0}-01-01" and date_heure<"{Y1 + 1}-01-01"',
+                'group_by': "date_format(date_heure, 'yyyy-MM') as ym", 'timezone': 'Europe/Paris'}))
+            for r in FB.get(url):
+                if r.get('ym'):
+                    out[r['ym']] = [None if r['s'] is None else r['s'] / 100, None if r['w'] is None else r['w'] / 100]
         if not out:
             raise RuntimeError('no regional load factor returned for ' + region)
         return out

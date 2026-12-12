@@ -1,14 +1,17 @@
-"""Sources the jobs read: allowed hosts only, and each source's timestamp convention (python3 tests/test_sources.py).
+"""Sources the jobs read: allowed by their licence or terms, and each source's timestamp convention
+(python3 tests/test_sources.py).
 
-Rule (CLAUDE.md › Data; owner, 12 Dec. 2026): a site whose robots.txt or server refuses scripts is not read. Every
-request to a host found forbidden on 12 Dec. 2026 sits behind a constant set to False (ODRE_ALLOWED, ELIA_ALLOWED…).
+Rule (CLAUDE.md › Data; owner, 12 Dec. 2026): a source is used when its licence or terms of use allow it (ODRÉ and
+data.education.gouv.fr: Licence Ouverte Etalab 2.0; Elia open data: CC BY 4.0; NESO: NESO Open Data Licence; arXiv
+API terms; HAL public API). A source whose terms forbid automated access (Yahoo Finance) sits behind a constant set
+to False; a server that refuses scripts (IEA, IRENA: HTTP 403) is never requested. No network in this test.
 
 Convention of the site: a value belongs to the interval that STARTS at its slot, on the Paris clock of the delivery
 day. Each source below is fed a synthetic answer and must land on that convention:
-  RTE éCO2mix files     real time: instantaneous values at the stamp, kept on the stamp's slot; batteries: the
-                        quarter-hour ENDING at the stamp, moved back one slot (across midnight too); consolidated:
-                        half-hour averages from the stamp, held over their two quarter-hours; the October hour read
-                        once as winter time, the March missing hour left out of the regional rows
+  RTE éCO2mix (ODRÉ)    real time: instantaneous values at the stamp, kept on the stamp's slot; batteries: the
+                        quarter-hour ENDING at the stamp, moved back one slot (across midnight too), ONCE (the
+                        batteries page reads the stored files as they are); consolidated: half-hour averages from
+                        the stamp, held over their two quarter-hours
   Open-Meteo            radiation and precipitation stamped at the END of their hour (« preceding hour mean »):
                         moved back one hour; temperature and wind (instantaneous) untouched
   PV_Live (GB solar)    half-hours stamped at their END: keyed by their start
@@ -27,8 +30,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 os.environ.setdefault('ENTSOE_TOKEN', 'test')
 
-import eco2mix_files as E2M  # noqa: E402
-
 FAILS = []
 
 
@@ -38,67 +39,41 @@ def check(name, ok, detail=''):
         FAILS.append(name)
 
 
-# ── 1. no request to a host that forbids scripts ────────────────────────────────────────────────────────────────────
+# ── 1. no request to a source whose terms forbid automated access ───────────────────────────────────────────────────
 FORBIDDEN = [  # (host pattern in code, guard that must sit in the same file when the pattern is there)
-    (r'odre\.opendatasoft\.com/api', r'ODRE_ALLOWED = False'),
-    (r'opendata\.elia\.be/api', r'ELIA_ALLOWED = (False|false)'),
-    (r'data\.education\.gouv\.fr/api', r'VACATIONS_ALLOWED = False'),
-    (r'query1\.finance\.yahoo\.com', r'YAHOO_ALLOWED = False|Yahoo Finance not read'),
-    (r'api\.neso\.energy', r'NESO_ALLOWED = False'),
-    (r'export\.arxiv\.org|api\.archives-ouvertes\.fr/search', r'(?!)'),
+    (r'query1\.finance\.yahoo\.com', r'YAHOO_ALLOWED = False'),
 ]
 code_files = [os.path.join(d, f) for d in ('scripts', 'js') for f in os.listdir(os.path.join(ROOT, d))
               if f.endswith(('.py', '.js')) and not f.startswith('vendor')]
+bad = []
 for path in code_files:
     src = open(os.path.join(ROOT, path), encoding='utf-8').read()
     live = '\n'.join(ln for ln in src.splitlines() if not ln.lstrip().startswith(('#', '//')))
     for host, guard in FORBIDDEN:
         if re.search(host, live) and not re.search(guard, src):
-            check(f'{path}: {host} only behind its guard', False, 'a request to a host whose robots.txt forbids scripts')
-check('no unguarded request to ODRÉ, Elia, data.education, Yahoo, NESO, arXiv, HAL', not FAILS)
-for js in ('js/eco2mix.js', 'js/fr-rte.js', 'js/regions.js', 'js/load-factors.js', 'js/capacity-gc.js', 'js/status.js'):
-    src = open(os.path.join(ROOT, js), encoding='utf-8').read()
-    check(f'{js} reads no ODRÉ or Elia API in the browser', not re.search(r'opendatasoft\.com/api|opendata\.elia\.be', src))
+            bad.append(f'{path}: {host}')
+check('Yahoo Finance only behind YAHOO_ALLOWED = False (its terms forbid automated access)', not bad, bad)
+import fetch_news as FN  # noqa: E402
 
-# ── 2. RTE éCO2mix files: parsing ───────────────────────────────────────────────────────────────────────────────────
-HEAD_N = ('Périmètre\tNature\tDate\tHeures\tConsommation\tPrévision J-1\tPrévision J\tNucléaire\tSolaire\t'
-          'Hydraulique - Fil de l\u2019eau + éclusée\tEch. comm. Espagne\t Stockage batterie\tDéstockage batterie\t')
+check('IEA and IRENA (servers that refuse scripts) are never requested', {'www.iea.org', 'www.irena.org'} <= FN.REFUSE_SCRIPTS)
+for name, fn in (('arXiv', 'arxiv_research'), ('HAL', 'hal_research')):
+    check(f'{name} research search is read (API terms allow it)', callable(getattr(FN, fn, None)))
 
-
-def nat_file(nature, rows):
-    lines = [HEAD_N] + ['France\t%s\t%s\t%s\t%s\t' % (nature, d, hm, '\t'.join(map(str, v))) for d, hm, v in rows]
-    return '\n'.join(lines + ['RTE ne pourra être tenu responsable…']).encode('cp1252').decode('cp1252')
-
-
-tr = nat_file('Données temps réel', [('2026-12-11', '00:00', [59673, 59000, 59000, 48668, 0, 3026, -1239, -233, 23]),
-                                     ('2026-12-11', '00:15', [59379, 58250, 58250, 48642, 'ND', 3052, -1300, -5, 74]),
-                                     ('2026-12-11', '23:45', [60000, 60000, 60000, 48000, 0, 3000, -1300, -10, 50]),
-                                     ('2026-12-12', '00:00', [61000, 61000, 61000, 48100, 0, 3000, -1300, -40, 90])])
-R = E2M.parse(tr)
-check('national row keyed like ODRÉ (date, heure, UTC date_heure, fields)',
-      R[0]['date'] == '2026-12-11' and R[0]['heure'] == '00:00' and R[0]['date_heure'] == '2026-12-10T23:00:00+00:00'
-      and R[0]['consommation'] == 59673 and R[0]['prevision_j1'] == 59000 and R[0]['nucleaire'] == 48668
-      and R[0]['hydraulique_fil_eau_eclusee'] == 3026 and R[0]['ech_comm_espagne'] == -1239
-      and R[0]['stockage_batterie'] == -233 and R[0]['destockage_batterie'] == 23, R[0])
-check('ND is a missing value', R[1]['solaire'] is None)
-HEAD_R = 'Périmètre\tNature\tDate\tHeures\tConsommation\tEolien\tTCH Eolien (%)\tTCH Solaire (%)\t'
-reg = '\n'.join([HEAD_R] + ['Bretagne\tDonnées temps réel\t%s\t%s\t2000\t300\t20.5\t0\t' % (d, hm)
-                            for d, hm in (('2026-03-29', '01:45'), ('2026-03-29', '02:00'), ('2026-03-29', '02:45'), ('2026-03-29', '03:00'),
-                                          ('2026-10-25', '02:00'), ('2026-10-25', '03:00'))])
-G = E2M.parse(reg, '53', drop_missing_hour=True)
-hm = [(r['date'], r['heure']) for r in G]
-check('regional: the March hour that does not exist is left out', ('2026-03-29', '02:00') not in hm and ('2026-03-29', '02:45') not in hm
-      and ('2026-03-29', '03:00') in hm, hm)
-oc = [r for r in G if r['date'] == '2026-10-25' and r['heure'] == '02:00'][0]
-check('regional: the October 02:00 published once is winter time (01:00 UTC)', oc['date_heure'] == '2026-10-25T01:00:00+00:00', oc['date_heure'])
-check('regional: label and code like ODRÉ, TCH as a number', G[0]['libelle_region'] == 'Bretagne' and G[0]['code_insee_region'] == '53'
-      and G[0]['tch_eolien'] == 20.5)
-
-# ── 3. RTE éCO2mix: slots of the stored days (batteries moved back, half-hours held) ────────────────────────────────
+# ── 2. RTE éCO2mix (ODRÉ): slots of the stored days (batteries moved back once, half-hours held) ───────────────────
 import fetch_rte_eco2mix as F  # noqa: E402
 
-days = F.build_days(R, 'tr')
-d11 = days['2026-12-11']
+
+def odre(d, hm, **v):
+    """one row as ODRÉ's export gives it (date and heure on the Paris clock, RTE column names)"""
+    return {'date': d, 'heure': hm, **v}
+
+
+R = [odre('2026-11-30', '00:00', consommation=59673, nucleaire=48668, stockage_batterie=-233, destockage_batterie=23),
+     odre('2026-11-30', '00:15', consommation=59379, nucleaire=48642, stockage_batterie=-5, destockage_batterie=74),
+     odre('2026-11-30', '23:45', consommation=60000, nucleaire=48000, stockage_batterie=-10, destockage_batterie=50),
+     odre('2026-12-01', '00:00', consommation=61000, nucleaire=48100, stockage_batterie=-40, destockage_batterie=90)]
+days = F.build_days(R, 'tr', '2026-11')
+d11 = days['2026-11-30']
 check('real time: instantaneous values stay on their stamp', d11['nuclear'][0] == 48668 and d11['nuclear'][1] == 48642 and d11['load'][95] == 60000)
 check('real time: the battery value stamped 00:15 is the quarter-hour 00:00-00:15 (slot 0)',
       d11['batteryDischarge'][0] == 74 and d11['batteryCharge'][0] == -5, (d11['batteryDischarge'][:2], d11['batteryCharge'][:2]))
@@ -106,43 +81,32 @@ check('real time: the battery value stamped 00:00 next day closes the day before
       d11['batteryDischarge'][95] == 90 and d11['batteryCharge'][95] == -40, (d11['batteryDischarge'][94:], d11['batteryCharge'][94:]))
 check('real time: the battery value stamped 23:45 is 23:30-23:45 (slot 94); no 00:30 stamp, no value for slot 1',
       d11['batteryDischarge'][94] == 50 and d11['batteryDischarge'][1] is None, (d11['batteryDischarge'][:2], d11['batteryDischarge'][94:]))
-df = nat_file('Données définitives', [('2025-06-15', '12:00', [50000, 50000, 50000, 40000, 9000, 3000, 0, 0, 0]),
-                                      ('2025-06-15', '12:15', ['', 49000, 49000, '', '', '', '', '', '']),
-                                      ('2025-06-15', '12:30', [51000, 51000, 51000, 41000, 9500, 3100, 0, 0, 0])])
-dd = F.build_days(E2M.parse(df), 'def')['2025-06-15']
+check('real time: the first 00:00 battery value of the rows read (the day before) is left out',
+      '2026-11-29' not in days and d11['batteryDischarge'].count(23) == 0, sorted(days))
+check('real time: a day outside the month (read only for its 00:00 battery value) is not stored', sorted(days) == ['2026-11-30'], sorted(days))
+check('real time: the 00:00 battery value of the next day belongs to the day before, not to its own day',
+      'batteryDischarge' not in F.build_days(R, 'tr')['2026-12-01'])
+DF = [odre('2025-06-15', '12:00', consommation=50000, nucleaire=40000, stockage_batterie=0, destockage_batterie=0),
+      odre('2025-06-15', '12:30', consommation=51000, nucleaire=41000, stockage_batterie=0, destockage_batterie=0)]
+dd = F.build_days(DF, 'def')['2025-06-15']
 check('consolidated: a half-hour average starts at its stamp and is held over its two quarter-hours',
       dd['nuclear'][48] == dd['nuclear'][49] == 40000 and dd['nuclear'][50] == dd['nuclear'][51] == 41000 and dd['res'] == 30, dd['nuclear'][48:52])
-check('consolidated: battery values are not moved (half-hour averages from the stamp)',
-      F.build_days(E2M.parse(df), 'def')['2025-06-15']['batteryDischarge'][48] == 0)
+check('consolidated: battery values are not moved (half-hour averages from the stamp)', dd['batteryDischarge'][48] == 0)
+
+# ── 3. batteries page: reads the stored RTE values as they are (no second shift) ───────────────────────────────────
+import fetch_bess_fleet as BF  # noqa: E402
 
 with tempfile.TemporaryDirectory() as tmp:
-    real_rows, F.E2M_DIR = E2M.rows, os.path.join(tmp, 'e2m')
-    E2M.rows = lambda scope, nature, a, b, regions=None: [r for r in E2M.parse(tr if nature == 'tr' else df)]
+    real_dir, BF.RTE_DIR = BF.RTE_DIR, tmp
     try:
-        F.write_e2m(date(2026, 12, 11))
-        e = json.load(open(os.path.join(tmp, 'e2m', '2026-12-11.json')))
-        check('browser day file: RTE column names, 96 slots on the stamp, real-time dataset',
-              e['dataset'] == 'real-time' and len(e['consommation']) == 96 and e['consommation'][0] == 59673
-              and e['prevision_j'][1] == 58250 and e['ech_comm_espagne'][0] == -1239, {k: e[k][:2] for k in ('consommation', 'prevision_j')})
+        dis = [float(i) for i in range(96)]
+        chg = [-float(i) for i in range(96)]
+        json.dump({'days': {'2026-11-10': {'ds': 'tr', 'batteryDischarge': dis, 'batteryCharge': chg}}}, open(os.path.join(tmp, '2026-11.json'), 'w'))
+        got = BF.rte_days('2026-11')[date(2026, 11, 10)]
+        check('batteries page: RTE values kept on their stored slot (moved once, by fetch_rte_eco2mix)',
+              got['d'][0] == 0 and got['d'][95] == 95 and got['c'][5] == 5, (got['d'][:3], got['c'][:3]))
     finally:
-        E2M.rows = real_rows
-
-# ── 4. RTE éCO2mix regional: browser file ──────────────────────────────────────────────────────────────────────────
-import fetch_fr_regions_monthly as M  # noqa: E402
-
-with tempfile.TemporaryDirectory() as tmp:
-    real_rows, M.LIVE = E2M.rows, os.path.join(tmp, 'live.json')
-    rows_tr = E2M.parse('\n'.join([HEAD_R] + ['Bretagne\tDonnées temps réel\t2026-12-10\t%02d:%02d\t2000\t%d\t%s\t0\t' % (q // 4, q % 4 * 15, 300 + q, 10 + q % 2)
-                                              for q in range(96)]), '53')
-    E2M.rows = lambda scope, nature, a, b, regions=None: rows_tr if nature == 'tr' else []
-    try:
-        M.write_live(date(2026, 12, 11), backfill=True)
-        L = json.load(open(M.LIVE))
-        b = L['days']['2026-12-10']['Bretagne']
-        check('regions file: daily means of the real-time rows, with the count', b['n'] == 96 and b['cons'] == 2000 and b['lf_wind'] == 10.5, b)
-        check('regions file: monthly load factor with its count', L['lf']['Bretagne']['2026-12'] == [10.5, 0.0, 96, 96], L['lf'])
-    finally:
-        E2M.rows = real_rows
+        BF.RTE_DIR = real_dir
 
 # ── 5. Open-Meteo: « preceding hour » series moved to the start of their hour ──────────────────────────────────────
 import fcst_backtest as FB  # noqa: E402
@@ -175,7 +139,7 @@ got = RS.cbmp_day('\n'.join(cyc), date(2026, 12, 10))
 check('PICASSO: the cycle stamped 00:00:00 Paris starts the first quarter-hour', got and got[1]['up'][0] == 100 and got[1]['up'][1] == 101,
       got and got[1]['up'][:3])
 
-# ── 8. RTE fleet kept from the file (ODRÉ no longer read) ──────────────────────────────────────────────────────────
+# ── 8. RTE fleet (ODRÉ, parc national annuel): RTE years replace Energy-Charts ──────────────────────────────────────────────────────────
 import fetch_energy_charts as EC  # noqa: E402
 
 out = {'source': 'x', 'countries': {'FR': {'years': [2024, 2025, 2026], 'types': {'Solar AC': [20.0, 25.0, 28.0], 'Wind onshore': [22.0, 23.0, 24.0],

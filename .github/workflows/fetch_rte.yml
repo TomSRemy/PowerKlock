@@ -1,11 +1,11 @@
 name: Fetch RTE (éCO2mix France, M0 reference prices)
 
-# - éCO2mix national generation, load and exchanges, Paris quarter-hours, from RTE's éCO2mix files
-#   (eco2mix.rte-france.com) → data/history/rte/YYYY-MM.json, fr_daily.json and e2m/<day>.json (the last 60 days,
-#   every column the pages read) (scripts/fetch_rte_eco2mix.py). Read from ODRÉ until 12 Dec. 2026: ODRÉ's robots.txt
-#   forbids scripts on its API, so the browser no longer reads it live either.
-# - wind & solar curves of the complément de rémunération, weighted by the France day-ahead history → data/m0.json
-#   (scripts/fetch_rte_m0.py): published on ODRÉ only, not read since 12 Dec. 2026 (the file is kept).
+# RTE data on ODRÉ (Etalab 2.0):
+# - éCO2mix national generation, load and exchanges, Paris quarter-hours
+#   → data/history/rte/YYYY-MM.json + fr_daily.json (scripts/fetch_rte_eco2mix.py).
+#   The site reads today and the two previous days live from ODRÉ.
+# - wind & solar curves of the complément de rémunération, weighted by the
+#   France day-ahead history → data/m0.json (scripts/fetch_rte_m0.py).
 
 on:
   # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
@@ -50,9 +50,9 @@ jobs:
           done
       - name: Compute M0
         # a failure here must not hold back the éCO2mix data of the steps below (it did on 1-2 Dec. 2026)
-        run: python scripts/fetch_rte_m0.py || echo "::notice::M0 not computed (the CR curves exist only on ODRÉ, not read)"
+        run: python scripts/fetch_rte_m0.py || echo "::warning::M0 not computed (ODRÉ curves not read)"
       - name: Output of the parks under complément de rémunération (ODRÉ, monthly)
-        run: python scripts/fetch_cr_production.py || echo "::notice::CR production not refreshed (ODRÉ only, not read)"
+        run: python scripts/fetch_cr_production.py || echo "::warning::CR production not refreshed"
       - name: CRE renewable tender results
         run: python scripts/fetch_cre_tenders.py || echo "::warning::CRE tenders not refreshed"
       - name: Public cost of the support to renewables (CRE deliberation each July, read once a year)
