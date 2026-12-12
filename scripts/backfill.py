@@ -330,6 +330,9 @@ def fetch_ttf_history(start_date, end_date):
     Returns {date_str: close}. Free, no key. One value per trading day."""
     import calendar
     out = {}
+    # query1.finance.yahoo.com forbids every path to scripts in its robots.txt (checked 12 Dec. 2026): not read
+    print('[ttf] Yahoo Finance not read (robots.txt forbids scripts)')
+    return out
     try:
         p1 = calendar.timegm(start_date.timetuple())
         p2 = calendar.timegm((end_date + timedelta(days=2)).timetuple())

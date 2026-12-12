@@ -22,6 +22,11 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+# api.neso.energy forbids every path to scripts in its robots.txt (`Disallow: /`, checked 12 Dec. 2026): the generation
+# mix is no longer read; the days already stored keep it, new days carry the price only (Elexon, allowed). An allowed
+# equivalent would need Elexon FUELHH (transmission only) + PV_Live (solar) + an embedded-wind estimate: not the same
+# series, so not swapped in silently.
+NESO_ALLOWED = False
 NESO = 'https://api.neso.energy/dataset/88313ae5-94e4-4ddc-a790-593554d8c6b9/resource/f93d1835-75bc-43e5-84ad-12472b180a98/download/df_fuel_ckan.csv'
 ELEXON = 'https://data.elexon.co.uk/bmrs/api/v1/balancing/pricing/market-index'
 OUT = Path('data/history/gb_hourly')
@@ -52,10 +57,10 @@ def fx():
 def main():
     y0 = int(sys.argv[sys.argv.index('--since') + 1]) if '--since' in sys.argv else date.today().year - 1
     acc = {}                                   # utc hour → {key: [sum, n]}
-    r = get(NESO)
-    if r is None:
+    r = get(NESO) if NESO_ALLOWED else None
+    if r is None and NESO_ALLOWED:
         sys.exit('NESO: no answer')
-    for row in csv.DictReader(io.StringIO(r.text)):
+    for row in csv.DictReader(io.StringIO(r.text)) if r is not None else []:
         t = datetime.fromisoformat(row['DATETIME']).replace(tzinfo=timezone.utc)
         if t.year < y0:
             continue
@@ -103,7 +108,8 @@ def main():
         f = OUT / f'{y}.json'
         doc = json.loads(f.read_text()) if f.exists() else {'year': int(y), 'source': 'NESO historic generation mix (open data) · Elexon BMRS market index (APX), £ → € at the day\'s rate',
                                                            'unit': 'MW; p €/MWh', 'days': {}}
-        doc['days'].update(dd)
+        for day, row in dd.items():      # merged key by key: a day keeps the generation read before
+            doc['days'][day] = {**doc['days'].get(day, {}), **row}
         doc['days'] = dict(sorted(doc['days'].items()))
         f.write_text(json.dumps(doc, separators=(',', ':')))
         print(y, len(doc['days']), 'days', flush=True)

@@ -6,7 +6,8 @@ alert (js/alerts.js, scripts/alerts.py):
   freq    grid frequency, Energy-Charts / Fraunhofer ISE (CC BY 4.0), one value per second measured at Freiburg
           (the continental European grid is synchronous, so it is France's frequency too): daily minimum and its time,
           seconds below 49.95 Hz in all, and the longest stretch below 49.95 Hz (from, to)
-  be      Belgian prices of upward balancing energy per minute (Elia open data ods165, no key): the marginal
+  be      (until 12 Dec. 2026: Elia's robots.txt forbids scripts on its API, see ELIA_ALLOWED)
+          Belgian prices of upward balancing energy per minute (Elia open data ods165, no key): the marginal
           incremental price (MIP, the highest price of the upward aFRR and mFRR energy activated in the minute):
           minutes exactly at the €15,000/MWh cap, daily maximum and its time; and the aFRR price alone (r2priceup,
           the common PICASSO price): its maximum and the minutes from 14,999 €/MWh (it nears the cap, not on it)
@@ -99,7 +100,15 @@ def frequency(d):
             'longestMin': round(best / 60, 1), 'longestFrom': hms(best_from) if best_from else None, 'longestTo': hms(best_to) if best_to else None}
 
 
+# Elia's open data portal (opendata.elia.be, Opendatasoft) forbids scripts on /api/ in its robots.txt (checked 12 Dec.
+# 2026): not read since. The days already read keep their Belgian figures; the per-minute marginal price has no other
+# free source (ENTSO-E has Belgium's balancing prices per quarter-hour only, A84, to check with --diag).
+ELIA_ALLOWED = False
+
+
 def elia(d):
+    if not ELIA_ALLOWED:
+        return None
     a, b = bounds(d)
     au, bu = a.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), b.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     rows = None
@@ -416,7 +425,7 @@ def main():
     if not any(v.get('freq') or v.get('be') for v in days.values()):
         sys.exit('no frequency and no Elia price read: ' + '; '.join(DIAG[-5:]))
     json.dump({'updated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-               'source': 'Energy-Charts / Fraunhofer ISE (frequency, CC BY 4.0; TSO forecasts), Elia open data (ods165), ENTSO-E (A84, A85), RTE éCO2mix',
+               'source': 'Energy-Charts / Fraunhofer ISE (frequency, CC BY 4.0; TSO forecasts), Elia open data (ods165, read until 12 Dec. 2026), ENTSO-E (A84, A85), RTE éCO2mix',
                'thresholds': THR, 'cap': CAP, 'diag': DIAG[-10:], 'days': dict(sorted(days.items())[-400:])},
               open(OUT, 'w'), separators=(',', ':'))
 

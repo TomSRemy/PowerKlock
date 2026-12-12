@@ -6,7 +6,7 @@
 //            storage and batteries (15-min, Paris clock).
 //   History: monthly energy by source, this year against the min–max
 //            range of previous years, annual balance.
-// Sources: js/fr-rte.js (archive data/history/rte + live ODRÉ),
+// Sources: js/fr-rte.js (archive data/history/rte, refreshed every hour),
 // data/history/rte/fr_daily.json, js/eco2mix.js (exchanges per border).
 // ════════════════════════════════════════════════════════════════════
 const FRS = { day: null, envSeries: 'nuclear', monthlyView: 'twh' };

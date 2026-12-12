@@ -58,6 +58,21 @@ def js_points():
     return pts
 
 
+# Open-Meteo stamps radiation and precipitation at the END of the hour they cover (« Preceding hour mean / sum »,
+# open-meteo.com/en/docs); temperature and wind are instantaneous. The files key an hour by its start: the value
+# stamped T + 1 h moves to T, the last hour has none (same rule as scripts/fcst_backtest.py, tests/test_sources.py).
+PRECEDING = ('shortwave_radiation', 'precipitation')
+
+
+def hour_start(res):
+    for r in res:
+        h = r.get('hourly') if isinstance(r, dict) else None
+        for k, v in (h or {}).items():
+            if k.startswith(PRECEDING) and isinstance(v, list) and v:
+                h[k] = v[1:] + [None]
+    return res
+
+
 def get(url, params, tries=3):
     q = url + '?' + urllib.parse.urlencode(params, safe=',')
     for k in range(tries):
@@ -67,7 +82,7 @@ def get(url, params, tries=3):
             with urllib.request.urlopen(urllib.request.Request(q, headers={'User-Agent': 'PowerKlock/1.0'}), timeout=60) as r:
                 data = json.load(r)
             time.sleep(1)
-            return data if isinstance(data, list) else [data]
+            return hour_start(data if isinstance(data, list) else [data])
         except urllib.error.HTTPError as e:
             body = ''
             try:

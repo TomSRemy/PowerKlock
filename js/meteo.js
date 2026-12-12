@@ -72,13 +72,24 @@ function _wxFromFile(f, cc, pastDays) {
     return { hourly, daily };
   });
 }
+// Open-Meteo stamps radiation and precipitation at the END of their hour (« Preceding hour mean / sum »); the site keys
+// an hour by its start: the value stamped T + 1 h moves to T (as scripts/fetch_weather.py does for the files). Once per
+// answer (the answers are cached).
+function _wxHourStart(res) {
+  (Array.isArray(res) ? res : [res]).forEach(r => {
+    const h = r && r.hourly; if (!h || h._pkStart) return;
+    Object.keys(h).forEach(k => { if (/^(shortwave_radiation|global_tilted_irradiance|direct_radiation|diffuse_radiation|precipitation)/.test(k) && Array.isArray(h[k])) h[k] = h[k].slice(1).concat([null]); });
+    Object.defineProperty(h, '_pkStart', { value: true });
+  });
+  return res;
+}
 async function _wxForecast(cc, pastDays) {
   const own = _wxFromFile(await _wxFile('forecast_' + cc + '.json'), cc, pastDays);
   if (own) return own;
   return _wxChecked('https://api.open-meteo.com/v1/forecast?' + _wxCoords(cc) +
     '&hourly=temperature_2m,wind_speed_100m,shortwave_radiation,precipitation' +
     '&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,shortwave_radiation_sum' +
-    '&past_days=' + pastDays + '&forecast_days=14&timezone=Europe%2FParis&wind_speed_unit=ms', ['hourly', 'daily']);
+    '&past_days=' + pastDays + '&forecast_days=14&timezone=Europe%2FParis&wind_speed_unit=ms', ['hourly', 'daily']).then(r => r ? _wxHourStart(r) : r);
 }
 // 10-year archive = heavy request for Open-Meteo's quota: keep one copy per
 // country per day in localStorage (best effort, page works without it).

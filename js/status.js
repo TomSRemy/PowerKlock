@@ -72,42 +72,35 @@
       } },
     { id: 'eccap', label: 'Installed capacity', provider: 'Energy-Charts', kind: 'repo', cadence: 'daily (yearly figures)',
       async check() { const j = await getJSON('history/capacity.json'); const d = j && j.updated ? new Date(j.updated) : null; return { at: d, late: d && Date.now() - d > 8 * 24 * H, detail: j ? Object.keys(j.countries || {}).length + ' countries' : '' }; } },
-    { id: 'rte', label: 'France generation (archive)', provider: 'RTE éCO2mix (ODRÉ)', kind: 'repo', cadence: '06:10 and 18:10 UTC',
+    { id: 'rte', label: 'France generation (archive)', provider: 'RTE éCO2mix (files of eco2mix.rte-france.com)', kind: 'repo', cadence: 'every hour',
       async check() {
         const ym = pkTodayISO().slice(0, 7);
         const j = await getJSON('history/rte/' + ym + '.json');
         const d = j && j.updated ? new Date(j.updated) : null;
         const days = j && j.days ? Object.keys(j.days).sort() : [];
-        return { at: d, late: !d || Date.now() - d > 30 * H, detail: days.length ? 'up to ' + days[days.length - 1] + ' · today read live from ODRÉ' : 'no file this month' };
+        return { at: d, late: !d || Date.now() - d > 30 * H, detail: days.length ? 'up to ' + days[days.length - 1] : 'no file this month' };
       } },
     { id: 'wxout', label: 'Weather outlook (5 weeks vs normal)', provider: 'Open-Meteo (GFS ensemble, ERA5)', kind: 'repo', cadence: 'daily 07:30 UTC',
       async check() { const j = await getJSON('weather_outlook.json'); const d = j && j.updated ? new Date(j.updated) : null; return { at: d, late: !d || Date.now() - d > 30 * H, detail: j && j.countries ? Object.keys(j.countries).length + ' countries' : '' }; } },
-    { id: 'm0', label: 'France M0 reference prices (wind, solar)', provider: 'RTE (ODRÉ)', kind: 'repo', cadence: 'daily check, RTE publishes monthly',
+    { id: 'm0', label: 'France M0 reference prices (wind, solar)', provider: 'RTE (ODRÉ, read until 12 Dec. 2026)', kind: 'repo', cadence: 'daily check, RTE publishes monthly',
       async check() {
         const j = await getJSON('m0.json'); const d = j && j.updated ? new Date(j.updated) : null;
         const last = j && j.months && j.months.length ? j.months[j.months.length - 1].month : null;
         const lag = last ? (Date.parse(pkTodayISO().slice(0, 7) + '-01') - Date.parse(last + '-01')) / (24 * H) : 999;
         return { at: d, late: !d || Date.now() - d > 3 * 24 * H || lag > 75, detail: last ? 'latest month ' + last : 'no file' };
       } },
-    { id: 'e2m', label: 'France load & exchanges (real time)', provider: 'RTE éCO2mix', kind: 'live', cadence: 'every 15 min',
+    { id: 'e2m', label: 'France load & exchanges (real time)', provider: 'RTE éCO2mix', kind: 'repo', cadence: 'every hour',
       async check() {
         if (!window.PK_E2M) return { error: true, detail: 'module not loaded' };
         const d = await PK_E2M.day(pkTodayISO());
-        if (!d) return { error: true, detail: 'ODRÉ not reachable' };
+        if (!d) return { error: true, detail: 'no file for today' };
         let i = -1; d.consommation.forEach((v, k) => { if (v != null) i = k; });
         if (i < 0) return { error: true, detail: 'nothing published today' };
         const off = window.pkGenAlign ? pkGenAlign.parisOffset(pkTodayISO()) : 2;
         const at = new Date(Date.parse(pkTodayISO() + 'T00:00:00Z') - off * H + (i + 1) * 15 * 60e3);
         return { at, late: Date.now() - at > 3 * H, detail: (i + 1) + '/96 quarter-hours' };
       } },
-    { id: 'elia', label: 'Belgian imbalance prices', provider: 'Elia open data', kind: 'live', cadence: 'every 15 min',
-      async check() {
-        const j = await fetch('https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods162/records?select=datetime&order_by=datetime%20desc&limit=1').then(r => r.ok ? r.json() : null).catch(() => null);
-        const r = j && j.results && j.results[0];
-        if (!r) return { error: true, detail: 'Elia API not reachable' };
-        const at = new Date(r.datetime);
-        return { at, late: Date.now() - at > 2 * H };
-      } },
+    // Elia (Belgian imbalance prices): not read since 12 Dec. 2026, its open data portal forbids scripts on its API
     { id: 'meteo', label: 'Weather forecast', provider: 'Open-Meteo', kind: 'live', cadence: 'on request',
       async check() {
         if (typeof _wxForecast !== 'function') return { error: true, detail: 'module not loaded' };

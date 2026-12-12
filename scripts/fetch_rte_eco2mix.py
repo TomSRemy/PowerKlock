@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""France generation, load and exchanges from RTE éCO2mix (ODRÉ, Etalab 2.0).
+"""France generation, load and exchanges from RTE éCO2mix (RTE's downloadable files, scripts/eco2mix_files.py).
 
 Writes data/history/rte/YYYY-MM.json:
   {"updated", "source", "fields": [...],
    "days": {"YYYY-MM-DD": {"ds": "def"|"tr", "res": 15|30, "<field>": [96 values or null]}}}
 
 Slots follow the Paris clock of the delivery day (slot = hour * 4 + minute / 15).
-The consolidated dataset (eco2mix-national-cons-def, 2012 → about two months
-ago) has half-hourly values: each one is held over its two quarter-hours.
-The real-time dataset (eco2mix-national-tr, last ~7 weeks) is quarter-hourly.
+The consolidated and final data (2012 → about three months ago) are half-hour
+averages stamped at the start of their half-hour: each one is held over its two
+quarter-hours. The real-time data (the days not consolidated yet) are
+quarter-hourly instantaneous values; their battery columns are the quarter-hour
+ending at the stamp, so they move back one quarter-hour (BATTERY_TR_END).
 Days in the real-time window are replaced by consolidated data once RTE
-publishes it.
+publishes it. Until 12 Dec. 2026 the same data were read from ODRÉ
+(odre.opendatasoft.com), whose robots.txt forbids scripts on its API.
+
+Also writes data/history/rte/e2m/YYYY-MM-DD.json for the last E2M_DAYS days
+(js/eco2mix.js): every éCO2mix column the browser used to read live from ODRÉ
+(day-ahead and intraday load forecasts, commercial exchanges per border…),
+96 quarter-hours on the Paris clock, keyed by RTE's column names.
 
 Usage:
   fetch_rte_eco2mix.py                      # current and previous month
@@ -19,14 +27,21 @@ Usage:
 import argparse
 import json
 import os
+import sys
 import time
-import urllib.parse
-import urllib.request
 from datetime import date, datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import eco2mix_files as E2M   # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, 'data', 'history', 'rte')
-API = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/{}/exports/json'
+E2M_DIR = os.path.join(OUT_DIR, 'e2m')
+E2M_DAYS = 60
+# the columns js/eco2mix.js reads (RTE / ODRÉ names)
+E2M_FIELDS = ['consommation', 'prevision_j1', 'prevision_j', 'ech_physiques', 'ech_comm_angleterre', 'ech_comm_espagne',
+              'ech_comm_italie', 'ech_comm_suisse', 'ech_comm_allemagne_belgique', 'taux_co2', 'nucleaire', 'eolien',
+              'solaire', 'hydraulique', 'gaz', 'charbon', 'fioul', 'bioenergies', 'pompage']
 
 # output field ← RTE column
 FIELDS = {
@@ -54,34 +69,23 @@ FIELDS = {
 DEF_ONLY_MISSING = {'windOnshore', 'windOffshore', 'batteryCharge', 'batteryDischarge'}
 
 
-def fetch(ds, cols, where):
-    url = API.format(ds) + '?' + urllib.parse.urlencode({
-        'select': ','.join(['date', 'heure'] + cols), 'where': where, 'order_by': 'date_heure'})
-    for attempt in range(5):
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'PowerKlock/1.0'})
-            with urllib.request.urlopen(req, timeout=180) as r:
-                return json.load(r)
-        except Exception as e:  # network / 429: back off
-            print('   retry', attempt + 1, e)
-            time.sleep(5 * (attempt + 1))
-    raise RuntimeError('ODRÉ unreachable for ' + ds)
 
 
 def month_rows(ds, ym):
+    """rows of the Paris month and of the first day after it (its 00:00 battery value closes the month)"""
     y, m = map(int, ym.split('-'))
     start = date(y, m, 1)
     end = date(y + (m == 12), m % 12 + 1, 1)
-    # UTC window wide enough for the Paris month; rows are kept by their local date.
-    where = 'date_heure>="{}T00:00:00" and date_heure<"{}T00:00:00"'.format(
-        (start - timedelta(days=1)).isoformat(), (end + timedelta(days=1)).isoformat())
-    cols = [c for f, c in FIELDS.items() if not (ds.endswith('cons-def') and f in DEF_ONLY_MISSING)]
-    rows = fetch(ds, cols, where)
-    return [r for r in rows if (r.get('date') or '').startswith(ym)]
+    rows = E2M.rows('national', 'def' if ds == 'def' else 'tr', start, end)
+    drop = [c for f, c in FIELDS.items() if ds == 'def' and f in DEF_ONLY_MISSING]
+    for r in rows:
+        for c in drop:
+            r.pop(c, None)
+    return rows
 
 
 def num(v):
-    """ODRÉ returns some columns as text (e.g. run-of-river): coerce to a number."""
+    """coerce a cell to a number (text cells, ODRÉ's run-of-river in the past)"""
     if v is None or isinstance(v, (int, float)):
         return v
     try:
@@ -91,7 +95,7 @@ def num(v):
         return None
 
 
-def build_days(rows, ds_tag):
+def build_days(rows, ds_tag, ym=None):
     days = {}
     for r in rows:
         d, hm = r.get('date'), r.get('heure')
@@ -100,16 +104,24 @@ def build_days(rows, ds_tag):
         i = int(hm[:2]) * 4 + int(hm[3:5]) // 15
         if not 0 <= i < 96:
             continue
-        day = days.setdefault(d, {'ds': ds_tag, 'res': 15})
         for f, c in FIELDS.items():
             v = num(r.get(c))
             if v is None:
                 continue
+            dd, j = d, i
+            if ds_tag == 'tr' and c in E2M.BATTERY_TR_END:
+                # the real-time battery value stamped T is the quarter-hour ending at T: slot of T - 15 min
+                j -= 1
+                if j < 0:
+                    dd, j = (date.fromisoformat(d) - timedelta(days=1)).isoformat(), 95
+                    if dd not in days:
+                        continue          # the day before the rows read: built by its own month
+            day = days.setdefault(dd, {'ds': ds_tag, 'res': 15})
             arr = day.setdefault(f, [None] * 96)
             # the last Sunday of October has the hour 02:00-03:00 twice (same "heure"): the two are averaged
             cnt = day.setdefault('_n' + f, [0] * 96)
-            arr[i] = v if arr[i] is None or not cnt[i] else (arr[i] * cnt[i] + v) / (cnt[i] + 1)
-            cnt[i] += 1
+            arr[j] = v if arr[j] is None or not cnt[j] else (arr[j] * cnt[j] + v) / (cnt[j] + 1)
+            cnt[j] += 1
     for day in days.values():
         for k in [k for k in day if k.startswith('_n')]:
             del day[k]
@@ -123,8 +135,9 @@ def build_days(rows, ds_tag):
                     a[i] = a[i - 1]
                 if a is day.get('nuclear'):
                     day['res'] = 30
-    # Drop days without any production value (forecast-only rows of tomorrow).
-    return {d: v for d, v in days.items() if v.get('nuclear') and any(x is not None for x in v['nuclear'])}
+    # Drop days without any production value (forecast-only rows of tomorrow) and days outside the month.
+    return {d: v for d, v in days.items() if v.get('nuclear') and any(x is not None for x in v['nuclear'])
+            and (ym is None or d.startswith(ym))}
 
 
 def write_month(ym, days):
@@ -140,7 +153,7 @@ def write_month(ym, days):
             merged[d] = v
     payload = {
         'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
-        'source': 'RTE éCO2mix via ODRÉ (eco2mix-national-cons-def / eco2mix-national-tr), Etalab 2.0',
+        'source': E2M.SOURCE + ' (consolidated and final data, else real-time data)',
         'slotTz': 'Europe/Paris',
         'fields': list(FIELDS),
         'days': dict(sorted(merged.items())),
@@ -151,6 +164,52 @@ def write_month(ym, days):
     with open(path, 'w') as f:
         json.dump(payload, f, separators=(',', ':'))
     return True
+
+
+def write_e2m(today=None):
+    """data/history/rte/e2m/<D>.json for the last E2M_DAYS Paris days: the columns js/eco2mix.js reads, 96 slots
+    (real-time data, else consolidated half-hours held over their two quarter-hours); older files removed."""
+    today = today or date.today()
+    first = today - timedelta(days=E2M_DAYS - 1)
+    by = {}
+    for nature in ('tr', 'def'):
+        for r in E2M.rows('national', nature, first, today):
+            d, hm = r['date'], r['heure']
+            if (d, nature) not in by and any(by.get((d, n)) for n in ('tr', 'def') if n != nature):
+                continue                       # the day is already read from the real-time data
+            day = by.setdefault((d, nature), {f: [None] * 96 for f in E2M_FIELDS})
+            i = int(hm[:2]) * 4 + int(hm[3:5]) // 15
+            for f in E2M_FIELDS:
+                v = num(r.get(f))
+                if v is not None:
+                    day[f][i] = v
+    os.makedirs(E2M_DIR, exist_ok=True)
+    keep, n = set(), 0
+    for (d, nature), day in sorted(by.items()):
+        if d in keep or not any(v is not None for v in day['consommation']):
+            continue
+        if nature == 'def':
+            for a in day.values():
+                if any(v is not None for v in a[0::2]) and all(v is None for v in a[1::2]):
+                    for i in range(1, 96, 2):
+                        a[i] = a[i - 1]
+        keep.add(d)
+        out = {'date': d, 'source': E2M.SOURCE, 'dataset': 'real-time' if nature == 'tr' else 'consolidated',
+               'slotTz': 'Europe/Paris', **day}
+        path = os.path.join(E2M_DIR, d + '.json')
+        try:
+            with open(path) as f:
+                if json.load(f) == out:
+                    continue
+        except (OSError, ValueError):
+            pass
+        with open(path, 'w') as f:
+            json.dump(out, f, separators=(',', ':'))
+        n += 1
+    for fn in os.listdir(E2M_DIR):
+        if fn.endswith('.json') and fn[:10] < first.isoformat():
+            os.remove(os.path.join(E2M_DIR, fn))
+    print('e2m: %d days kept, %d written' % (len(keep), n))
 
 
 def months_between(a, b):
@@ -237,16 +296,20 @@ def main():
     if not args.frm:
         frm = (today.replace(day=1) - timedelta(days=75)).strftime('%Y-%m')
     for ym in months_between(frm, to):
-        days = build_days(month_rows('eco2mix-national-cons-def', ym), 'def')
+        days = build_days(month_rows('def', ym), 'def', ym)
         tr = {}
         if len(days) < 28:
-            tr = build_days(month_rows('eco2mix-national-tr', ym), 'tr')
+            tr = build_days(month_rows('tr', ym), 'tr', ym)
         for d, v in tr.items():
             days.setdefault(d, v)
         changed = write_month(ym, days)
         print('%s: %d days (%d consolidated)%s' % (ym, len(days), sum(1 for v in days.values() if v['ds'] == 'def'),
                                                     '' if changed else ', unchanged'))
         time.sleep(1)
+    try:
+        write_e2m()
+    except Exception as e:     # the monthly files are written: the browser's recent days wait for the next run
+        print('::warning::e2m day files not written:', e)
     daily_stats()
 
 
