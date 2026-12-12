@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T16:07:30+00:00",
+ "updated": "2026-12-12T16:54:16+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -50,6 +50,12 @@
    "first_seen": "2026-12-12"
   },
   {
+   "outlet": "Lavoixdefrance.fr",
+   "site": "lavoixdefrance.fr",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
    "outlet": "leconseilpatrimoine.fr",
    "site": "leconseilpatrimoine.fr",
    "n": 1,
@@ -92,14 +98,20 @@
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "UzDaily.uz",
-   "site": "uzdaily.uz",
+   "outlet": "TodayPress.tv",
+   "site": "todaypress.tv",
    "n": 1,
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "www.lavoixdefrance.fr",
-   "site": "lavoixdefrance.fr",
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "UzDaily.uz",
+   "site": "uzdaily.uz",
    "n": 1,
    "first_seen": "2026-12-12"
   },
