@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════
-// « Les batteries réelles » (#markets/bess-fleet), Électricité. MOCKUP of 12 Dec. 2026, awaiting the owner's go.
+// « Flotte BESS : dispatch mesuré » (#markets/bess-fleet), Électricité. MOCKUP of 12 Dec. 2026, awaiting the owner's go.
 // Asked by the owner after an analyst's post on Belgian battery injection (Elia data): « si tu trouves les data,
 // j'aimerais bien les avoir sur le site ». How the grid batteries of a zone actually behave, from the metered figures
 // the operators publish: what they inject (discharge) and, where published, what they draw (charge), quarter-hour by

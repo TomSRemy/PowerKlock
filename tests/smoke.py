@@ -399,7 +399,7 @@ def main():
                 (warnings if r['wid'] in LIVE_WIDGETS else errors).append(line)
             check_gaps(p, 'catalogue')
 
-        # the mockup « Les batteries réelles » (#markets/bess-fleet, js/beta-bess-fleet.js): outside the menu, so opened by its
+        # the mockup « Flotte BESS : dispatch mesuré » (#markets/bess-fleet, js/beta-bess-fleet.js): outside the menu, so opened by its
         # address; both charts and the key figures draw, every zone of the selector too, nothing wider than the screen
         for lang in ('fr', 'en') if part(0) else ():
             for wd in (1280, 390):

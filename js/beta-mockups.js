@@ -6,7 +6,7 @@
 //   #tools/bess-stack   Valeur d'une batterie, marché par marché   js/beta-bess-stack.js   (Flexibilité)
 //   #tools/load-cost    Ma courbe de charge                        js/beta-load-cost.js    (Analyses › Calculer)
 //   Awaiting the owner's go (12 Dec. 2026), with the badge « Maquette »:
-//   #markets/bess-fleet Les batteries réelles (injection et charge publiées)   js/beta-bess-fleet.js   (Flexibilité)
+//   #markets/bess-fleet Flotte BESS : dispatch mesuré   js/beta-bess-fleet.js   (Flexibilité)
 // This file only adds the empty pages; the code of a page loads the first time it is opened.
 // ════════════════════════════════════════════════════════════════════
 (function () {
