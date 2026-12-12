@@ -180,6 +180,7 @@
     'renewables/capacity': ['renewables/capture', 'system/generation'],
     'markets/bess': ['tools/bess-stack', 'tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance', 'markets/capacity'],
     'tools/bess-index': ['tools/bess-stack', 'markets/bess', 'tools/boa'],
+    'markets/bess-fleet': ['markets/bess', 'tools/bess-stack', 'tools/bess-index', 'markets/spot/spread'],
     'tools/boa': ['markets/bess', 'markets/spot/spread'],
     'markets/spot/negative': ['renewables/capture', 'markets/bess', 'markets/spot'],
     'markets/spot/spread': ['markets/bess', 'tools/boa', 'markets/spot'],
@@ -229,6 +230,7 @@
   // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, the path of
   // their future section and a header, but no menu entry, no search result and no row in the site map
   const MOCK = [
+    [P('markets/bess-fleet', 'Les batteries réelles', 'Real-world batteries', 'ana', 'Maquette : ce que les batteries du réseau injectent et soutirent vraiment, zone par zone, d’après les données publiées par les gestionnaires de réseau (RTE, Elia, Energy-Charts, ENTSO-E).', 'Mockup: what grid batteries actually inject and draw, zone by zone, from the data the grid operators publish (RTE, Elia, Energy-Charts, ENTSO-E).'), 'flex'],
   ];
   MOCK.forEach(([p, sid]) => { byRoute[p.r] = p; secOf[p.r] = IA.find(s => s.id === sid); });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });
@@ -287,7 +289,7 @@
   const LEGACY_SEC = { 'home': '', 'sitemap': '', 'learn/videos': '', 'learn/guides': '', 'infographics': 'tools', 'analysis/overview': 'tools',
     'fuels/overview': 'markets', 'flex/overview': 'markets', 'markets/capacity': 'markets',
     'renewables/overview': 'renewables', 'renewables/ppa-ref': 'renewables', 'renewables/production': 'renewables',
-    'system/overview': 'power-system', 'system/weather/hydro': 'power-system', 'tools/bess-stack': 'markets', 'tools/load-cost': 'tools' };
+    'system/overview': 'power-system', 'system/weather/hydro': 'power-system', 'tools/bess-stack': 'markets', 'tools/load-cost': 'tools', 'markets/bess-fleet': 'markets' };
   PKBeta.legacySection = r => (Object.prototype.hasOwnProperty.call(LEGACY_SEC, r) ? LEGACY_SEC[r] : null);
   let routeAllowed = () => true;
   PKBeta.limitMenu = ok => {
@@ -404,7 +406,7 @@
   // ── every page: path, header, sister pages, see also ──
   // the page on screen: the address says it; where the address cannot follow (a frame without history), the document does
   const WHERE = Object.assign({ 'infographics': 'infographics', 'markets/go/auctions': 'goprices', 'tools/bess': 'bess',
-    'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap', 'tools/bess-stack': 'pkmk-bess', 'tools/load-cost': 'pkmk-load' }, ROOT);
+    'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap', 'tools/bess-stack': 'pkmk-bess', 'tools/load-cost': 'pkmk-load', 'markets/bess-fleet': 'pkmk-fleet' }, ROOT);
   const activePage = () => document.querySelector('main #page-mydash.active') || document.querySelector('main .page.active');   // a dashboard is shown over the page left behind
   const domKey = () => { const pg = activePage(); if (!pg) return null;
     if (pg.id !== 'page-prices') return pg.id.slice(5);
