@@ -82,8 +82,9 @@ Read it before writing and tell the events it shows, with the mechanism the figu
 - the opposite, France decoupled and far cheaper or dearer than all its neighbours, is an event too;
 - quarter-hours above 500 €/MWh or at zero and below: give their number and hours when they are unusual.
 - imbalance prices (the line « imbalance prices » of the script, ENTSO-E A85): a peak above 1 000 €/MWh or a low under
-  −500 €/MWh is an event (7 Dec. 2026: 8 186 €/MWh at 15:15, 27 quarter-hours above 1 000 €/MWh, the highest of the
-  series and twice April's record, missed by the brief). Say what it means: the price RTE paid for the last balancing
+  −500 €/MWh is an event (7 Dec. 2026: first published at 8 186 €/MWh at 15:15, revised by ENTSO-E to 4 711 €/MWh on 10–12 Dec., still the
+  series' highest; missed by the brief). ENTSO-E revises these prices for several days: give them as provisional
+  (« prix provisoire ») until a week has passed. Say what it means: the price RTE paid for the last balancing
   offers activated (aFRR at the top of its offer curve), with the conditions of that hour (load, wind, exchanges).
 - explain every event with articles, or say none does (the owner, 4 Dec. 2026: « il faut trouver des articles qui
   expliquent ou au moins le dire »): look in `data/news.json` and on the web for articles on that event; put the ones

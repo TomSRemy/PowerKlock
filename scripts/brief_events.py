@@ -239,7 +239,7 @@ def main(days):
 def imbalance(day):
     """the French imbalance prices of the day (data/history/fr_imbalance_price/<YYYY-MM>.json, ENTSO-E A85, 15 min):
     their peak, the quarter-hours above 1 000 €/MWh and the last day with a higher peak since the series starts (Oct.
-    2024). 7 Dec. 2026: 8 186 €/MWh at 15:15, 27 quarter-hours above 1 000 €/MWh, twice the former high, and the
+    2024). 7 Dec. 2026: 8 186 €/MWh at 15:15 as first published (revised to 4 711 €/MWh by ENTSO-E a few days later), and the
     brief missed it (the owner: « on a eu des prix incroyablement hauts, non ? »)"""
     import glob
     peaks = {}
