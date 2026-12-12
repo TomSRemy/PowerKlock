@@ -4,7 +4,8 @@ A scheduled Claude task (claude.ai, the owner's account) writes `data/newsletter
 before the newsletter (07:00). The owner asked for it on 25 Nov. 2026: the free models of the site write vague French and
 wrong causes. It is « Le point du matin » of the newsletter: `daily` for 7 O'Klock, `weekly` for PowerBrunch on Monday
 (scripts/news_letter.py › claude_brief). Since 10 Dec. 2026 the brief is also the site's reference reading of the day:
-the Expert view's « Pourquoi ça bouge » (data/market_digest.json, 07:30 and 17:30) is written from it (« Site conventions » below).
+since 12 Dec. 2026 it is the only written analysis of the site: the Expert view's context, the app's « Pourquoi ça bouge »,
+the TV and the reel show its topics word for word (data/market_digest.json, built without AI by scripts/market_digest.py).
 
 ## The order of the morning, never changed (the owner, 7 Dec. 2026: « règle ce qui n'a pas fonctionné »)
 7 Dec. 2026 the web searches ran after the brief was published, and an article chosen at 05:50 had left the feed at
@@ -32,7 +33,7 @@ the final message.
 
 ## What to read (branch `main` of TomSRemy/PowerKlock)
 - `data/newsletter_brief.json`: yesterday's text (do not repeat it).
-- `data/market_digest.json`: the site's market context and week-ahead calls (a source among others; check it against the figures).
+- `data/market_digest.json`: yesterday's context is your own brief; its week-ahead bubbles are computed from the 7-day price moves.
 - `data/history/daily/<today>.json` and `<yesterday>.json`: spot of every zone (`zones.<Z>.avg`, never the mean of the series).
 - `data/history/summary_fr.json`: French spot by day (`zones.FR`, `d`, `avg`).
 - `data/history/commodities_series.json`: `series.ttf`, `agsi` (EU gas storage %), `eua`, `brent`, `fr_nuc_avail` and
@@ -125,9 +126,8 @@ view shows the same morning. Before writing, read what it shows:
 - its computed sentences, the same as the site's (spot, Cal against gas alone, weather, nuclear, gas, carbon):
   `python3 -I -c "import sys; sys.path.insert(0, 'scripts'); import news_letter as n; print(n.expert_brief('<today>'))"`
   from the repository's root (with a clone; with the GitHub tools only, compute them from the same files);
-- its market context and week-ahead calls in `data/market_digest.json` (`context`, `outlook`: tone up / down / flat),
-  written the evening before: a cause the data no longer support (a cold spell the forecasts erased) is not kept, since
-  the 07:30 run rewrites the context from your brief.
+- its week-ahead bubbles in `data/market_digest.json` (`outlook`: tone up / down / flat, computed from the 7-day move
+  of the next Cal, TTF, Brent and EUA, ±1 %); its `context` is yesterday's brief and the 17:30 « Depuis ce matin » line.
 Then check each sentence of the brief against them: same direction for each market (a market shown rising is not
 « en baisse »), same cause where the Expert view gives one (if it says « nucléaire et demande détendus » on the Cal,
 do not write that demand drives the Cal up). When the figures disagree with an Expert sentence, leave that point out
@@ -136,10 +136,12 @@ rather than contradict it, and say why in your final message so the owner can fi
 7-day averages, and a three-day rise inside it is not a contradiction once the horizon is written.
 
 ## Site conventions (the owner, 10 Dec. 2026: one reading of the day, the same reasoning everywhere)
-The brief's `daily` is the reference reading of the day. scripts/market_digest.py (07:30 and 17:30 Paris) receives its
-text and the cause of each topic and may not contradict them; the 17:30 run departs from them only for what changed
-since the morning (the next day's day-ahead, nuclear, wind, the gas close), and says so: « Depuis ce matin, … ». The TV
-screen shows your topics first. Write so that each topic's cause is plain, with these conventions
+The brief's `daily` is the only written reading of the day (the owner, 12 Dec. 2026: « un seul rédacteur »).
+scripts/market_digest.py (06:30 and 16:30 UTC, every day) copies its topics word for word into the site's context and
+gives each an arrow computed from its text (scripts/market_conv.py › topic_tone: the net effect of the causes, the one
+after « malgré » counting less); in the afternoon it adds a computed « Depuis ce matin » line (next day's day-ahead, TTF,
+nuclear), no AI. So the arrow is right only if the causes are plain: a topic that weighs a down cause against an up one
+writes « malgré » before the minor one (« Le vent revient dimanche, mais faiblit du 14 au 16 malgré la douceur »). Write so that each topic's cause is plain, with these conventions
 (scripts/market_conv.py and js/pk-market-conv.js hold them):
 - gas plant cost = TTF / 0.5 + 0.37 × EUA, in €/MWh; no other formula;
 - effect sign of each cause: more nuclear, wind, solar, hydro or imports → prices down; cold, higher load, dearer gas or
