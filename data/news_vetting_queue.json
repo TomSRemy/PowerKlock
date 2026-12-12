@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T14:41:08+00:00",
+ "updated": "2026-12-12T15:30:23+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -62,12 +62,6 @@
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "qz.com",
-   "site": "qz.com",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
-  {
    "outlet": "remio",
    "site": "remio.ai",
    "n": 1,
@@ -106,6 +100,12 @@
   {
    "outlet": "www.lavoixdefrance.fr",
    "site": "lavoixdefrance.fr",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "جريدة القدس",
+   "site": "alquds.com",
    "n": 1,
    "first_seen": "2026-12-12"
   }
