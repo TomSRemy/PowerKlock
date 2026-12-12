@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-12T08:40:57+00:00",
+ "updated": "2026-12-12T10:07:49+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
    "site": "lequotidien-oran.dz",
    "n": 2,
-   "first_seen": "2026-12-12"
-  },
-  {
-   "outlet": "Buttondown",
-   "site": "buttondown.com",
-   "n": 1,
    "first_seen": "2026-12-12"
   },
   {
@@ -34,6 +28,12 @@
   {
    "outlet": "L'Union",
    "site": "lunion.fr",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
    "n": 1,
    "first_seen": "2026-12-12"
   },
