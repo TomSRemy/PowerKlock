@@ -18,7 +18,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // which charts show which milestones (widget id → tags)
   const WIDGET_TAGS = {
-    'fr-spot-30d': ['spot'], 'fr-spot-monthly': ['spot'], 'fr-de-spread': ['spot'], 'hist-spread': ['spot'], 'spark-daily': ['spot', 'co2'], 'spark-monthly': ['spot', 'co2'],
+    'fr-spot-30d': ['spot'], 'hist-zones': ['spot'], 'fr-spot-monthly': ['spot'], 'fr-de-spread': ['spot'], 'hist-spread': ['spot'], 'spark-daily': ['spot', 'co2'], 'spark-monthly': ['spot', 'co2'],
     'fr-cal-history': ['fwd', 'nuclear'], 'fr-cal-drivers': ['fwd', 'co2'], 'pf-history': ['fwd'], 'fwd-power': ['fwd'], 'ttf-cal-history': ['co2'], 'fwdc-eua': ['co2'], 'fwdc-ttf': ['co2'],
     'eua': ['co2'], 'fuel-eua-ttf': ['co2'], 'ppa-benchmark': ['fwd', 'enr'],
     'cannib-rolling': ['neg', 'enr'], 'cannib-rolling-eur': ['neg', 'enr'], 'hist-neg': ['neg'], 'neg-cost': ['neg'], 'negflex': ['neg'], 'ren-cr': ['neg', 'enr'],

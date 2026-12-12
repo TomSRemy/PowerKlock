@@ -92,6 +92,12 @@ jobs:
         if: steps.check.outputs.run == 'true'
         continue-on-error: true
         run: python scripts/build_neg_profile.py
+      # Computed price records (yearly high or low, dearest quarter-hour in over a year, imbalance price beyond
+      # 3 000 / −1 000 €/MWh, top-5 peak coupling) into the events calendar, yesterday and today (owner, 12 Dec. 2026)
+      - name: Price records into the events calendar
+        if: steps.check.outputs.run == 'true'
+        continue-on-error: true
+        run: python scripts/price_events.py
       # Every figure of the public landing page (landing.html), from the files above
       - name: Build the landing page figures
         if: steps.check.outputs.run == 'true'

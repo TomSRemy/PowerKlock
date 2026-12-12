@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-11",
- "about": "Events that explain the French and European power markets, past and upcoming: regulation, market, gas and geopolitics, nuclear, grid, weather. Each date is checked against its source. kind: reg | marche | gaz | geo | nucleaire | reseau | meteo. importance 1-3: 3 = shown as an explanatory block on the charts first. short: the block text. tags: the charts it concerns.",
+ "updated": "2026-12-12",
+ "about": "Events that explain the French and European power markets, past and upcoming: regulation, market, gas and geopolitics, nuclear, grid, weather. Each date is checked against its source. kind: reg | marche | gaz | geo | nucleaire | reseau | meteo. importance 1-3: 3 = shown as an explanatory block on the charts first. short: the block text. tags: the charts it concerns. auto: true = a price record computed from the site's data by scripts/price_events.py (rule: which threshold), never written by hand; a hand-written event of the same day and kind replaces it.",
  "kinds": {
   "reg": [
    "Réglementation",
@@ -1192,6 +1192,66 @@
    ]
   },
   {
+   "id": "auto-imb_low-2026-02-20",
+   "date": "2026-02-20",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à −1 127 €/MWh à 21 h 45",
+    "Imbalance price at −1,127 €/MWh at 21:45"
+   ],
+   "text": [
+    "Prix de règlement des écarts France sous −1 000 €/MWh. Calcul PowerKlock.",
+    "French imbalance settlement price below −1,000 €/MWh. Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre −1 127 €/MWh",
+    "Imbalance −1,127 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_low",
+   "value": -1127.41
+  },
+  {
+   "id": "auto-qh_high-2026-03-04",
+   "date": "2026-03-04",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "291 €/MWh à 8 h, quart d’heure le plus cher depuis le 20 janv. 2025",
+    "291 €/MWh at 08:00, dearest quarter-hour since 20 Jan. 2025"
+   ],
+   "text": [
+    "Quart d’heure le plus cher du jour en France, le plus cher depuis le 20 janv. 2025 (473 €/MWh à 18 h). Avant le 1er oct. 2025 les prix étaient horaires. Calcul PowerKlock.",
+    "Dearest French quarter-hour of the day, the dearest since 20 Jan. 2025 (473 €/MWh at 18:00). Before 1 Oct. 2025 prices were hourly. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "291 €/MWh à 8 h",
+    "291 €/MWh at 08:00"
+   ],
+   "auto": true,
+   "rule": "qh_high",
+   "value": 291.1
+  },
+  {
    "id": "eu-2040",
    "date": "2026-03-05",
    "scope": "EU",
@@ -1218,6 +1278,127 @@
     "Objectif 2040, ETS2 repoussé",
     "2040 target, ETS2 delayed"
    ]
+  },
+  {
+   "id": "auto-imb_low-2026-03-20",
+   "date": "2026-03-20",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à −1 426 €/MWh à 13 h",
+    "Imbalance price at −1,426 €/MWh at 13:00"
+   ],
+   "text": [
+    "Prix de règlement des écarts France sous −1 000 €/MWh. Calcul PowerKlock.",
+    "French imbalance settlement price below −1,000 €/MWh. Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre −1 426 €/MWh",
+    "Imbalance −1,426 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_low",
+   "value": -1426.49
+  },
+  {
+   "id": "auto-imb_low-2026-03-25",
+   "date": "2026-03-25",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à −1 738 €/MWh à 9 h",
+    "Imbalance price at −1,738 €/MWh at 09:00"
+   ],
+   "text": [
+    "Prix de règlement des écarts France sous −1 000 €/MWh. Calcul PowerKlock.",
+    "French imbalance settlement price below −1,000 €/MWh. Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre −1 738 €/MWh",
+    "Imbalance −1,738 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_low",
+   "value": -1737.74
+  },
+  {
+   "id": "auto-year_low-2026-04-05",
+   "date": "2026-04-05",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot",
+    "neg"
+   ],
+   "title": [
+    "−3,56 €/MWh : moyenne journalière la plus basse de 2026",
+    "−3.56 €/MWh: lowest daily average of 2026"
+   ],
+   "text": [
+    "Prix day-ahead France, moyenne du jour de livraison, la plus basse de 2026 à cette date (précédent plancher 9,56 €/MWh). Calcul PowerKlock.",
+    "French day-ahead price, delivery-day average, the lowest of 2026 so far (previous low 9.56 €/MWh). Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Plancher 2026 : −4 €/MWh",
+    "2026 low: −4 €/MWh"
+   ],
+   "auto": true,
+   "rule": "year_low",
+   "value": -3.56
+  },
+  {
+   "id": "auto-imb_high-2026-04-05",
+   "date": "2026-04-05",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à 4 000 €/MWh à 10 h",
+    "Imbalance price at 4,000 €/MWh at 10:00"
+   ],
+   "text": [
+    "Prix de règlement des écarts France au-dessus de 3 000 €/MWh (2 valeur(s) au quart d’heure). Calcul PowerKlock.",
+    "French imbalance settlement price above 3,000 €/MWh (2 quarter-hour value(s)). Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre 4 000 €/MWh",
+    "Imbalance 4,000 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_high",
+   "value": 4000.3
   },
   {
    "id": "mari",
@@ -1247,6 +1428,67 @@
    ]
   },
   {
+   "id": "auto-imb_high-2026-04-22",
+   "date": "2026-04-22",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à 3 180 €/MWh à 19 h 30",
+    "Imbalance price at 3,180 €/MWh at 19:30"
+   ],
+   "text": [
+    "Prix de règlement des écarts France au-dessus de 3 000 €/MWh (1 valeur(s) au quart d’heure). Calcul PowerKlock.",
+    "French imbalance settlement price above 3,000 €/MWh (1 quarter-hour value(s)). Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre 3 180 €/MWh",
+    "Imbalance 3,180 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_high",
+   "value": 3179.72
+  },
+  {
+   "id": "auto-year_low-2026-04-26",
+   "date": "2026-04-26",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot",
+    "neg"
+   ],
+   "title": [
+    "−40,83 €/MWh : moyenne journalière la plus basse de 2026",
+    "−40.83 €/MWh: lowest daily average of 2026"
+   ],
+   "text": [
+    "Prix day-ahead France, moyenne du jour de livraison, la plus basse de 2026 à cette date (précédent plancher −3,56 €/MWh). Calcul PowerKlock.",
+    "French day-ahead price, delivery-day average, the lowest of 2026 so far (previous low −3.56 €/MWh). Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Plancher 2026 : −41 €/MWh",
+    "2026 low: −41 €/MWh"
+   ],
+   "auto": true,
+   "rule": "year_low",
+   "value": -40.83
+  },
+  {
    "id": "cr-echelonnement",
    "date": "2026-05-01",
    "scope": "FR",
@@ -1273,6 +1515,99 @@
    "short": [
     "Arrêts CR échelonnés",
     "Staggered FiP curtailment"
+   ]
+  },
+  {
+   "id": "auto-imb_high-2026-05-26",
+   "date": "2026-05-26",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à 4 021 €/MWh à 9 h",
+    "Imbalance price at 4,021 €/MWh at 09:00"
+   ],
+   "text": [
+    "Prix de règlement des écarts France au-dessus de 3 000 €/MWh (2 valeur(s) au quart d’heure). Calcul PowerKlock.",
+    "French imbalance settlement price above 3,000 €/MWh (2 quarter-hour value(s)). Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre 4 021 €/MWh",
+    "Imbalance 4,021 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_high",
+   "value": 4020.85
+  },
+  {
+   "id": "auto-imb_high-2026-05-29",
+   "date": "2026-05-29",
+   "scope": "FR",
+   "theme": "equilibrage",
+   "tags": [
+    "balancing"
+   ],
+   "title": [
+    "Prix de déséquilibre à 3 886 €/MWh à 16 h 30",
+    "Imbalance price at 3,886 €/MWh at 16:30"
+   ],
+   "text": [
+    "Prix de règlement des écarts France au-dessus de 3 000 €/MWh (3 valeur(s) au quart d’heure). Calcul PowerKlock.",
+    "French imbalance settlement price above 3,000 €/MWh (3 quarter-hour value(s)). Computed by PowerKlock."
+   ],
+   "source": [
+    "ENTSO-E A85",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Déséquilibre 3 886 €/MWh",
+    "Imbalance 3,886 €/MWh"
+   ],
+   "auto": true,
+   "rule": "imb_high",
+   "value": 3886.22
+  },
+  {
+   "id": "auto-qh_high-2026-06-24",
+   "date": "2026-06-24",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "433 €/MWh à 19 h 45, quart d’heure le plus cher depuis le 20 janv. 2025",
+    "433 €/MWh at 19:45, dearest quarter-hour since 20 Jan. 2025"
+   ],
+   "text": [
+    "Quart d’heure le plus cher du jour en France, le plus cher depuis le 20 janv. 2025 (473 €/MWh à 18 h). Avant le 1er oct. 2025 les prix étaient horaires. Aussi : 157,87 €/MWh : moyenne journalière la plus haute de 2026. Calcul PowerKlock.",
+    "Dearest French quarter-hour of the day, the dearest since 20 Jan. 2025 (473 €/MWh at 18:00). Before 1 Oct. 2025 prices were hourly. Also: 157.87 €/MWh: highest daily average of 2026. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "433 €/MWh à 19 h 45",
+    "433 €/MWh at 19:45"
+   ],
+   "auto": true,
+   "rule": "qh_high",
+   "value": 433.42,
+   "also": [
+    "year_high"
    ]
   },
   {
@@ -1331,6 +1666,126 @@
    ]
   },
   {
+   "id": "auto-qh_high-2026-08-12",
+   "date": "2026-08-12",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "461 €/MWh à 19 h 45, quart d’heure le plus cher depuis le 20 janv. 2025",
+    "461 €/MWh at 19:45, dearest quarter-hour since 20 Jan. 2025"
+   ],
+   "text": [
+    "Quart d’heure le plus cher du jour en France, le plus cher depuis le 20 janv. 2025 (473 €/MWh à 18 h). Avant le 1er oct. 2025 les prix étaient horaires. Calcul PowerKlock.",
+    "Dearest French quarter-hour of the day, the dearest since 20 Jan. 2025 (473 €/MWh at 18:00). Before 1 Oct. 2025 prices were hourly. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "461 €/MWh à 19 h 45",
+    "461 €/MWh at 19:45"
+   ],
+   "auto": true,
+   "rule": "qh_high",
+   "value": 461.17
+  },
+  {
+   "id": "auto-qh_high-2026-08-13",
+   "date": "2026-08-13",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "487 €/MWh à 19 h 45, quart d’heure le plus cher depuis le 16 déc. 2022",
+    "487 €/MWh at 19:45, dearest quarter-hour since 16 Dec. 2022"
+   ],
+   "text": [
+    "Quart d’heure le plus cher du jour en France, le plus cher depuis le 16 déc. 2022 (561 €/MWh à 9 h). Avant le 1er oct. 2025 les prix étaient horaires. Calcul PowerKlock.",
+    "Dearest French quarter-hour of the day, the dearest since 16 Dec. 2022 (561 €/MWh at 09:00). Before 1 Oct. 2025 prices were hourly. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "487 €/MWh à 19 h 45",
+    "487 €/MWh at 19:45"
+   ],
+   "auto": true,
+   "rule": "qh_high",
+   "value": 487.38
+  },
+  {
+   "id": "auto-year_high-2026-08-17",
+   "date": "2026-08-17",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "177,35 €/MWh : moyenne journalière la plus haute de 2026",
+    "177.35 €/MWh: highest daily average of 2026"
+   ],
+   "text": [
+    "Prix day-ahead France, moyenne du jour de livraison, la plus haute de 2026 à cette date (précédent record 157,87 €/MWh). Calcul PowerKlock.",
+    "French day-ahead price, delivery-day average, the highest of 2026 so far (previous high 157.87 €/MWh). Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Record 2026 : 177 €/MWh",
+    "2026 high: 177 €/MWh"
+   ],
+   "auto": true,
+   "rule": "year_high",
+   "value": 177.35
+  },
+  {
+   "id": "auto-year_high-2026-09-14",
+   "date": "2026-09-14",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "216,33 €/MWh : moyenne journalière la plus haute de 2026",
+    "216.33 €/MWh: highest daily average of 2026"
+   ],
+   "text": [
+    "Prix day-ahead France, moyenne du jour de livraison, la plus haute de 2026 à cette date (précédent record 177,35 €/MWh). Calcul PowerKlock.",
+    "French day-ahead price, delivery-day average, the highest of 2026 so far (previous high 177.35 €/MWh). Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Record 2026 : 216 €/MWh",
+    "2026 high: 216 €/MWh"
+   ],
+   "auto": true,
+   "rule": "year_high",
+   "value": 216.33
+  },
+  {
    "id": "hormuz",
    "date": "2026-09-30",
    "kind": "geo",
@@ -1360,6 +1815,36 @@
    ]
   },
   {
+   "id": "auto-year_high-2026-10-28",
+   "date": "2026-10-28",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "252,65 €/MWh : moyenne journalière la plus haute de 2026",
+    "252.65 €/MWh: highest daily average of 2026"
+   ],
+   "text": [
+    "Prix day-ahead France, moyenne du jour de livraison, la plus haute de 2026 à cette date (précédent record 221,77 €/MWh). Calcul PowerKlock.",
+    "French day-ahead price, delivery-day average, the highest of 2026 so far (previous high 221.77 €/MWh). Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Record 2026 : 253 €/MWh",
+    "2026 high: 253 €/MWh"
+   ],
+   "auto": true,
+   "rule": "year_high",
+   "value": 252.65
+  },
+  {
    "id": "decret-2026-997",
    "date": "2026-10-29",
    "scope": "FR",
@@ -1387,6 +1872,36 @@
     "Décret 2026-997 : résiliation, prix négatifs, flex",
     "Decree 2026-997: termination, negative prices, flex"
    ]
+  },
+  {
+   "id": "auto-year_high-2026-10-29",
+   "date": "2026-10-29",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "266,72 €/MWh : moyenne journalière la plus haute de 2026",
+    "266.72 €/MWh: highest daily average of 2026"
+   ],
+   "text": [
+    "Prix day-ahead France, moyenne du jour de livraison, la plus haute de 2026 à cette date (précédent record 252,65 €/MWh). Calcul PowerKlock.",
+    "French day-ahead price, delivery-day average, the highest of 2026 so far (previous high 252.65 €/MWh). Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "Record 2026 : 267 €/MWh",
+    "2026 high: 267 €/MWh"
+   ],
+   "auto": true,
+   "rule": "year_high",
+   "value": 266.72
   },
   {
    "id": "capa-new",
@@ -1444,6 +1959,99 @@
    ]
   },
   {
+   "id": "auto-qh_high-2026-11-09",
+   "date": "2026-11-09",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "624 €/MWh à 17 h 45, quart d’heure le plus cher depuis le 13 déc. 2022",
+    "624 €/MWh at 17:45, dearest quarter-hour since 13 Dec. 2022"
+   ],
+   "text": [
+    "Quart d’heure le plus cher du jour en France, le plus cher depuis le 13 déc. 2022 (665 €/MWh à 17 h). Avant le 1er oct. 2025 les prix étaient horaires. Aussi : 334,12 €/MWh : moyenne journalière la plus haute de 2026. Calcul PowerKlock.",
+    "Dearest French quarter-hour of the day, the dearest since 13 Dec. 2022 (665 €/MWh at 17:00). Before 1 Oct. 2025 prices were hourly. Also: 334.12 €/MWh: highest daily average of 2026. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "624 €/MWh à 17 h 45",
+    "624 €/MWh at 17:45"
+   ],
+   "auto": true,
+   "rule": "qh_high",
+   "value": 624.18,
+   "also": [
+    "year_high"
+   ]
+  },
+  {
+   "id": "auto-coupling-2026-11-20",
+   "date": "2026-11-20",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "251 €/MWh à 17 h 15, France au prix allemand",
+    "251 €/MWh at 17:15, France at the German price"
+   ],
+   "text": [
+    "De 17 h 15 à 24 h la France prend le prix allemand ; le reste du jour elle reste à 84 €/MWh, l’Allemagne 127 €/MWh au-dessus. Couplage de pointe classé 1er depuis 2015. Calcul PowerKlock.",
+    "From 17:15 to 24:00 France takes the German price; the rest of the day it stays at 84 €/MWh, Germany 127 €/MWh above. Peak coupling ranked 1st since 2015. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "France au prix allemand",
+    "France at the German price"
+   ],
+   "auto": true,
+   "rule": "coupling",
+   "value": 250.8
+  },
+  {
+   "id": "auto-coupling-2026-11-22",
+   "date": "2026-11-22",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "238 €/MWh à 19 h, France au prix allemand",
+    "238 €/MWh at 19:00, France at the German price"
+   ],
+   "text": [
+    "De 18 h 30 à 24 h la France prend le prix allemand ; le reste du jour elle reste à 51 €/MWh, l’Allemagne 151 €/MWh au-dessus. Couplage de pointe classé 1er depuis 2015. Calcul PowerKlock.",
+    "From 18:30 to 24:00 France takes the German price; the rest of the day it stays at 51 €/MWh, Germany 151 €/MWh above. Peak coupling ranked 1st since 2015. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "France au prix allemand",
+    "France at the German price"
+   ],
+   "auto": true,
+   "rule": "coupling",
+   "value": 238.01
+  },
+  {
    "id": "neg-5mw",
    "date": "2026-12-01",
    "scope": "FR",
@@ -1469,6 +2077,73 @@
    "short": [
     "Arrêt prix < 0 dès 5 MW",
     "Stop at < 0 € from 5 MW"
+   ]
+  },
+  {
+   "id": "auto-coupling-2026-12-03",
+   "date": "2026-12-03",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "865 €/MWh à 18 h 45, France au prix allemand",
+    "865 €/MWh at 18:45, France at the German price"
+   ],
+   "text": [
+    "De 18 h 45 à 20 h 15 la France prend le prix allemand ; le reste du jour elle reste à 347 €/MWh, l’Allemagne 234 €/MWh au-dessus. Couplage de pointe classé 1er depuis 2015. Aussi : 865 €/MWh à 18 h 45, quart d’heure le plus cher depuis le 30 août 2022 ; 368,28 €/MWh : moyenne journalière la plus haute de 2026. Calcul PowerKlock.",
+    "From 18:45 to 20:15 France takes the German price; the rest of the day it stays at 347 €/MWh, Germany 234 €/MWh above. Peak coupling ranked 1st since 2015. Also: 865 €/MWh at 18:45, dearest quarter-hour since 30 Aug. 2022; 368.28 €/MWh: highest daily average of 2026. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "France au prix allemand",
+    "France at the German price"
+   ],
+   "auto": true,
+   "rule": "coupling",
+   "value": 864.94,
+   "also": [
+    "qh_high",
+    "year_high"
+   ]
+  },
+  {
+   "id": "auto-coupling-2026-12-04",
+   "date": "2026-12-04",
+   "scope": "FR",
+   "theme": "marche",
+   "tags": [
+    "spot"
+   ],
+   "title": [
+    "693 €/MWh à 8 h, France au prix allemand",
+    "693 €/MWh at 08:00, France at the German price"
+   ],
+   "text": [
+    "De 8 h à 9 h 15 la France prend le prix allemand ; le reste du jour elle reste à 398 €/MWh, l’Allemagne 137 €/MWh au-dessus. Couplage de pointe classé 3e depuis 2015. Aussi : 396,55 €/MWh : moyenne journalière la plus haute de 2026. Calcul PowerKlock.",
+    "From 08:00 to 09:15 France takes the German price; the rest of the day it stays at 398 €/MWh, Germany 137 €/MWh above. Peak coupling ranked 3rd since 2015. Also: 396.55 €/MWh: highest daily average of 2026. Computed by PowerKlock."
+   ],
+   "source": [
+    "EPEX day-ahead via ENTSO-E",
+    "https://transparency.entsoe.eu/"
+   ],
+   "kind": "marche",
+   "importance": 1,
+   "short": [
+    "France au prix allemand",
+    "France at the German price"
+   ],
+   "auto": true,
+   "rule": "coupling",
+   "value": 692.68,
+   "also": [
+    "year_high"
    ]
   },
   {
