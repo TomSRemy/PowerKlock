@@ -230,7 +230,7 @@
   // mockups shown to the owner before they become pages (js/beta-mockups.js, 11 Dec. 2026): an address, the path of
   // their future section and a header, but no menu entry, no search result and no row in the site map
   const MOCK = [
-    [P('markets/bess-fleet', 'Les batteries réelles', 'Real-world batteries', 'ana', 'Maquette : ce que les batteries du réseau injectent et soutirent vraiment, zone par zone, d’après les données publiées par les gestionnaires de réseau (RTE, Elia, Energy-Charts, ENTSO-E).', 'Mockup: what grid batteries actually inject and draw, zone by zone, from the data the grid operators publish (RTE, Elia, Energy-Charts, ENTSO-E).'), 'flex'],
+    [P('markets/bess-fleet', 'Flotte BESS : dispatch mesuré', 'BESS fleet: metered dispatch', 'ana', 'Maquette : injection et soutirage mesurés de la flotte BESS par zone (profil horaire, part dans les heures les plus chères, corrélation au day-ahead), d’après RTE, Elia, Energy-Charts et ENTSO-E.', 'Mockup: metered discharge and charge of the BESS fleet by zone (hourly profile, share in the dearest hours, correlation with day-ahead), from RTE, Elia, Energy-Charts and ENTSO-E.'), 'flex'],
   ];
   MOCK.forEach(([p, sid]) => { byRoute[p.r] = p; secOf[p.r] = IA.find(s => s.id === sid); });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });
