@@ -1,21 +1,15 @@
 {
- "updated": "2026-12-12T05:41:02+00:00",
+ "updated": "2026-12-12T05:43:57+00:00",
  "outlets": [
-  {
-   "outlet": "Buttondown",
-   "site": "buttondown.com",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
-  {
-   "outlet": "Gaz-Mobilite.fr",
-   "site": "gaz-mobilite.fr",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
   {
    "outlet": "globaloilshock.com",
    "site": "globaloilshock.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Kurdistan TV",
+   "site": "kurdistantv.net",
    "n": 1,
    "first_seen": "2026-12-12"
   },
