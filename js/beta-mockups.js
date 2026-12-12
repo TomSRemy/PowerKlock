@@ -5,6 +5,8 @@
 //   Both accepted by the owner (11 Dec. 2026), now pages of the menu, loaded here on first opening, without the badge:
 //   #tools/bess-stack   Valeur d'une batterie, marché par marché   js/beta-bess-stack.js   (Flexibilité)
 //   #tools/load-cost    Ma courbe de charge                        js/beta-load-cost.js    (Analyses › Calculer)
+//   Awaiting the owner's go (12 Dec. 2026), with the badge « Maquette »:
+//   #markets/bess-fleet Les batteries réelles (injection et charge publiées)   js/beta-bess-fleet.js   (Flexibilité)
 // This file only adds the empty pages; the code of a page loads the first time it is opened.
 // ════════════════════════════════════════════════════════════════════
 (function () {
@@ -14,7 +16,7 @@
   const EN = !!(window.PKI18n && PKI18n.lang === 'en');
   const T = (fr, en) => (EN ? en : fr);
   PKBeta.mockups = {};   // page id → function that fills the page (set by the mockup's script)
-  const PAGES = { 'pkmk-bess': 'js/beta-bess-stack.js', 'pkmk-load': 'js/beta-load-cost.js' };
+  const PAGES = { 'pkmk-bess': 'js/beta-bess-stack.js', 'pkmk-load': 'js/beta-load-cost.js', 'pkmk-fleet': 'js/beta-bess-fleet.js' };
   const LIVE = { 'pkmk-load': 1, 'pkmk-bess': 1 };   // accepted by the owner (11 Dec. 2026): a page of the menu, no badge
   Object.keys(PAGES).forEach(pid => {
     const pg = document.createElement('div');
