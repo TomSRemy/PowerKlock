@@ -228,8 +228,9 @@ check('realistic FR: aFRR hold 2 h → 1.25 h within the hour until 27 Jan. 2026
 PD = b.zone_prm('DE_LU')
 hi_ = b.pub_plan(flat, None, {'up': [400.0] * 6, 'down': [0.0] * 6}, 2, PD, 'DE_LU', '2026-06-01')
 check('realistic DE: aFRR capacity paid at most 50 EUR/MW/h', hi_ and abs(hi_['up'] - 50 * 24 * np.mean(hi_['u'])) < 1e-6 and hi_['up'] <= 50 * 24 + 1e-6, hi_ and hi_['up'])
-dn_ = b.pub_plan(flat, None, {'up': [0.0] * 6, 'down': [10.0] * 6}, 2, PD, 'DE_LU', '2026-06-01')
-check('realistic DE: downward aFRR needs no room above the state of charge (Modo DE §5.4)', dn_ and np.allclose(dn_['w'], 1.0), dn_ and list(dn_['w']))
+dn_ = b.pub_plan(flat, None, {'up': [0.0] * 6, 'down': [10.0] * 6}, 1, PD, 'DE_LU', '2026-06-01')
+check('realistic DE: room kept both ways (PQ conditions 2.7.1): 1 h of downward aFRR always fits above the state of charge',
+      dn_ and bool(np.all(dn_['s'] <= 1 - (0.5 * dn_['F'] + 1.0 * dn_['W']) * eta + 1e-6)) and max(dn_['w']) > 0.5, dn_ and list(dn_['w']))
 # realistic never above the ceiling, day by day here (same battery, ceiling at 1.5 cycles)
 le = cnt = 0
 for d in sorted(P)[10:22]:

@@ -781,10 +781,13 @@ PUB_ZONE = {
     # each direction ≤ 100 %), falling in a straight line to 0 when FCR reaches 160 % (up + down).
     'FR': {'fcr_h': 0.25, 'afrr_h': 1.25, 'afrr_h_old': (2.0, 1.75, 1.5, 1.25), 'old_until': '2026-01-27',
            'both': True, 'afrr_sum': {1: 1.08, 2: 1.17, 4: 1.28}, 'afrr_clip': None},
-    # [MD §5.4] FCR 30 min, aFRR 60 min, only discharge-direction products constrained; no combined cap on the
-    # representative asset [MD §3]; [MD §5.8] the aFRR capacity price (volume-weighted average of the accepted bids, the
-    # auction is pay-as-bid) is clipped at 50 EUR/MW/h, the bid discipline of a BESS.
-    'DE_LU': {'fcr_h': 0.5, 'afrr_h': 1.0, 'both': False, 'afrr_sum': None, 'afrr_clip': 50.0},
+    # [MD §5.4] FCR 30 min, aFRR 60 min; no combined cap on the representative asset [MD §3]; [MD §5.8] the aFRR
+    # capacity price (volume-weighted average of the accepted bids, the auction is pay-as-bid) is clipped at 50 EUR/MW/h,
+    # the bid discipline of a BESS. Modo keeps energy for discharge-direction products only; the TSOs' prequalification
+    # conditions (regelleistung.net, 5 July 2024, 2.7.1: « in the case of a combined reservation of positive and negative
+    # FRR, operating ranges must be reserved in both directions ») ask for room both ways: the official rule wins where a
+    # methodology is looser (without it a 1 h battery holds downward aFRR it could not deliver, above the ceiling).
+    'DE_LU': {'fcr_h': 0.5, 'afrr_h': 1.0, 'both': True, 'afrr_sum': None, 'afrr_clip': 50.0},
 }
 
 
@@ -905,7 +908,7 @@ def pub_energy(plan, p, rel, hours, prm, zone='FR', pub=PUB):
     fpD = np.divide(centred(rD * pD, pub['roll']), fD, out=np.zeros(T), where=fD > 1e-9)
     fpid = centred(p, pub['roll'])
     lo = prm['soc_min'] * e + (z['fcr_h'] * F + hold * U) / eta
-    hi = prm['soc_max'] * e - ((z['fcr_h'] * F + hold * Wq) * eta if z['both'] else 0.0)
+    hi = prm['soc_max'] * e - ((z['fcr_h'] * F + hold * Wq) * eta if z['both'] else np.zeros(T))
     BIG = 1e4
     aU, aD, xb, xs = np.zeros(T), np.zeros(T), np.zeros(T), np.zeros(T)
     s_prev, used, slack = s0, 0.0, 0.0

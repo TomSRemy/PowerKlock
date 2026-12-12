@@ -2,10 +2,10 @@ name: BESS day-ahead value
 
 # What 1 MW of battery (1 h, 2 h, 4 h) earns on the French day-ahead market, from the prices already in the repository
 # (scripts/bess_optim.py) → data/history/bess_da.json. No outside source: it runs after the price jobs.
-# Also the revenue stack (FCR, aFRR capacity and energy, day-ahead; FR and DE): the realistic result decided the day before on
-# forecasts and the ex-post ceiling → data/history/bess_stack.json, from the reserve prices of fetch_reserves.yml
+# Also the revenue stack (FCR, aFRR capacity and energy, day-ahead; FR and DE): the realistic result by the benchmark
+# providers' published method (Modo steps, ISEA aFRR energy bid) and the ex-post ceiling → data/history/bess_stack.json, from the reserve prices of fetch_reserves.yml
 # (reserves_fr.json, fr_afrr_hours.json, fr_afrr_bids/, de_afrr_energy/).
-# Everything is recomputed each time (about two minutes): the file keeps 120 days of detail and the monthly history.
+# Everything is recomputed each time (about five minutes): the file keeps 120 days of detail and the monthly history.
 
 on:
   # when: workers/scheduler/schedule.json (the PowerKlock scheduler, a Cloudflare Worker, starts it on time)
