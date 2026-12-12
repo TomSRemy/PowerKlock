@@ -307,8 +307,90 @@ def diagnose(day='2026-12-07'):
     print('helper diag:', F.DIAG[-12:])
 
 
+def extract(out_dir, day='2026-12-07', t0='14:00', t1='16:30'):
+    """--extract DIR: every balancing document ENTSO-E gives for France and Germany on one day, kept raw (one XML per
+    request) plus one long CSV of the quarter-hours between t0 and t1 Paris; for the 7 Dec. 2026 film (the owner,
+    12 Dec. 2026). Written to DIR (a workflow artifact), never to the repository's data."""
+    import csv
+    import fetch_fr_imbalance_cost as F
+    os.makedirs(out_dir, exist_ok=True)
+    d = datetime.fromisoformat(day).date()
+    a, b = bounds(d)
+    p0, p1 = a.astimezone(timezone.utc).strftime('%Y%m%d%H%M'), b.astimezone(timezone.utc).strftime('%Y%m%d%H%M')
+    lo = datetime.combine(d, datetime.strptime(t0, '%H:%M').time(), tzinfo=PARIS)
+    hi = datetime.combine(d, datetime.strptime(t1, '%H:%M').time(), tzinfo=PARIS)
+    FR = F.FR
+    DE_BLOCK = '10Y1001A1001A82H'
+    NB = {'BE': '10YBE----------2', 'DE': DE_BLOCK, 'CH': '10YCH-SWISSGRIDZ', 'IT': '10YIT-GRTN-----B', 'ES': '10YES-REE------0', 'GB': '10YGB----------A'}
+    procs = [('A16', 'A96'), ('A16', 'A97'), ('A16', 'A98'), ('A16', None), ('A67', None), ('A68', None), ('A60', None), ('A61', None), ('A51', None), ('A47', None)]
+    asks = []
+    for zone, areas in (('FR', [FR]), ('DE', DE_AREAS + [DE_BLOCK])):
+        for area in areas:
+            for doc in ('A83', 'A84'):
+                for pt, bt in procs:
+                    q = {'documentType': doc, 'processType': pt, 'controlArea_Domain': area}
+                    if bt:
+                        q['businessType'] = bt
+                    asks.append((zone, q))
+            for doc in ('A85', 'A86'):
+                asks.append((zone, {'documentType': doc, 'controlArea_Domain': area}))
+    for code, nb in NB.items():   # exchanged balancing energy (17.1.J), France with each neighbour
+        for doc in ('A88',):
+            asks.append(('FR', {'documentType': doc, 'acquiring_Domain': FR, 'connecting_Domain': nb}))
+            asks.append(('FR', {'documentType': doc, 'acquiring_Domain': nb, 'connecting_Domain': FR}))
+    rows, index = [], []
+    tag = lambda q: '_'.join(str(v)[:16] for k, v in q.items() if k not in ('periodStart', 'periodEnd')).replace('-', '')
+    for zone, q in asks:
+        q = dict(q, periodStart=p0, periodEnd=p1)
+        name = f"{zone}_{tag(q)}"
+        try:
+            x = F.fetch(q) or ''
+            status = 'ok' if '<TimeSeries' in x else 'no data'
+        except Exception as e:   # noqa: BLE001
+            x, status = '', 'error: ' + str(e)[:200]
+        if x:
+            open(os.path.join(out_dir, name + '.xml'), 'w').write(x)
+        n = 0
+        for ts in re.findall(r'<TimeSeries>(.*?)</TimeSeries>', x, re.S):
+            head = {k: (re.search(f'<{k}>([^<]*)</{k}>', ts) or [None, ''])[1] for k in
+                    ('mRID', 'businessType', 'flowDirection.direction', 'quantity_Measure_Unit.name', 'price_Measure_Unit.name',
+                     'currency_Unit.name', 'acquiring_Domain.mRID', 'connecting_Domain.mRID', 'type_MarketAgreement.type', 'mktPSRType.psrType', 'standard_MarketProduct.marketProductType', 'original_MarketProduct.marketProductType')}
+            for per in re.findall(r'<Period>(.*?)</Period>', ts, re.S):
+                st = re.search(r'<start>(.*?)</start>', per)
+                if not st:
+                    continue
+                start = datetime.strptime(st.group(1).strip(), '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
+                step = _iso_step((re.search(r'<resolution>(.*?)</resolution>', per) or [None, ''])[1].strip())
+                for pt in re.findall(r'<Point>(.*?)</Point>', per, re.S):
+                    pos = int(re.search(r'<position>(\d+)</position>', pt).group(1))
+                    t = (start + timedelta(seconds=step * (pos - 1))).astimezone(PARIS)
+                    if not (lo <= t <= hi):
+                        continue
+                    cat = (re.search(r'<imbalance_Price.category>(\w+)<', pt) or [None, ''])[1]
+                    for k, v in re.findall(r'<([\w.]+)>(-?[\d.]+)</\1>', pt):
+                        if k == 'position':
+                            continue
+                        rows.append([zone, q.get('controlArea_Domain') or (q.get('acquiring_Domain', '') + '>' + q.get('connecting_Domain', '')),
+                                     q['documentType'], q.get('processType', ''), q.get('businessType', ''), head['businessType'],
+                                     head['flowDirection.direction'], head['standard_MarketProduct.marketProductType'], head['mRID'],
+                                     t.strftime('%H:%M:%S'), step, k, v, cat, head['quantity_Measure_Unit.name'] or head['price_Measure_Unit.name']])
+                        n += 1
+        index.append([name, status, n])
+        print(f'{name}: {status}, {n} values in the window')
+    with open(os.path.join(out_dir, 'quarter_hours.csv'), 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['zone', 'area', 'document', 'processType_asked', 'businessType_asked', 'businessType', 'direction', 'product', 'series',
+                    'time_paris', 'step_s', 'field', 'value', 'category', 'unit'])
+        w.writerows(rows)
+    with open(os.path.join(out_dir, 'requests.csv'), 'w', newline='') as f:
+        csv.writer(f).writerows([['request', 'status', 'values_in_window']] + index)
+    print(len(rows), 'values written;', sum(1 for i in index if i[1] == 'ok'), 'requests with data of', len(index))
+
+
 def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if '--extract' in sys.argv:
+        return extract(sys.argv[sys.argv.index('--extract') + 1])
     if '--diag' in sys.argv:
         return diagnose()
     old = _load('grid_stress.json') or {'days': {}}
