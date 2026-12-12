@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T23:40:57+00:00",
+ "updated": "2026-12-12T02:41:08+00:00",
  "outlets": [
   {
-   "outlet": "Aaj TV",
-   "site": "aaj.tv",
+   "outlet": "allnews.ch",
+   "site": "allnews.ch",
    "n": 1,
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-12"
   },
   {
    "outlet": "Connectionivoirienne",
@@ -20,6 +20,12 @@
    "first_seen": "2026-12-11"
   },
   {
+   "outlet": "electricitymaps.com",
+   "site": "electricitymaps.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
    "outlet": "Euro Weekly News",
    "site": "euroweeklynews.com",
    "n": 1,
@@ -32,16 +38,22 @@
    "first_seen": "2026-12-11"
   },
   {
+   "outlet": "globaloilshock.com",
+   "site": "globaloilshock.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
    "outlet": "Gotrade",
    "site": "heygotrade.com",
    "n": 1,
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "MarketWatch",
-   "site": "marketwatch.com",
+   "outlet": "Icade",
+   "site": "icade.fr",
    "n": 1,
-   "first_seen": "2026-12-11"
+   "first_seen": "2026-12-12"
   },
   {
    "outlet": "PR Newswire",
@@ -54,6 +66,12 @@
    "site": "pubaffairsbruxelles.eu",
    "n": 1,
    "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "sofokleous10.gr",
+   "site": "sofokleous10.gr",
+   "n": 1,
+   "first_seen": "2026-12-12"
   },
   {
    "outlet": "Telos-eu.",
