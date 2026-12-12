@@ -254,6 +254,14 @@ if g:
     check('bids: at day-ahead + 200 only the spike calls it, paid the spike price', sum(g['up'][3]) == 1 and g['up'][3][61] == 1 and g['pu'][3][61] == 15000, sum(g['up'][3]))
     check('bids: a downward bid is called when the price is at or under day-ahead − m, and pays it',
           g['down'][2][:5] == [1, 1, 1, 1, 0] and g['pd'][2][0] == 50 and sum(g['down'][3]) == 0, (g['down'][2][:5], g['pd'][2][:2], sum(g['down'][3])))
+    # the ISEA bid (bess_optim realistic stack): day-ahead + 50 % of |day-ahead| = 300 upward, 100 downward
+    r = g.get('rel') or {}
+    check('bids: the ISEA bid at day-ahead ± 50 % of |day-ahead| is called at 300 up and at 50 down, paid the marginal price',
+          r.get('k') == 0.5 and r['up'][60] == 1 and r['pu'][60] == 300 and r['up'][12] == 0 and r['down'][:5] == [1, 1, 1, 1, 0]
+          and r['pd'][0] == 50, r and (r['up'][10:14], r['down'][:5]))
+    gn = fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 250), date(2026, 12, 7), [-200.0] * 96, cols=('RTE_POS', 'RTE_NEG'))
+    check('bids: a negative day-ahead price takes its absolute value (ISEA): up bid at -100, down bid at -300',
+          gn and gn['rel']['up'][40] == 1 and sum(gn['rel']['down']) == 0, gn and (gn['rel']['up'][40], sum(gn['rel']['down'])))
 check('bids: no day-ahead prices, or a file without the area: nothing', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 300), date(2026, 12, 7), None) is None
       and fr.cbmp_bids('Zeit;RTE_POS;RTE_NEG\n2026-12-06T23:00:00Z;1;1\n', date(2026, 12, 7), [1.0] * 96) is None)
 check('bids: incomplete day refused', fr.cbmp_bids(cbmp_csv(P0, 24, lambda t: 1, n_missing=3000), date(2026, 12, 7), [1.0] * 96, cols=('RTE_POS', 'RTE_NEG')) is None)
@@ -270,6 +278,23 @@ out, qhs = fr.afrr_energy([date(2026, 12, i) for i in (7, 6, 5, 4, 3)],
                           get=lambda d: Resp(200, cbmp_csv(P0, 24, lambda t: 300)) if d.day == 7 else Resp(503), pause=0)
 check('picasso: the good day kept', list(out) == ['2026-12-07'] and list(qhs) == ['2026-12-07'], out)
 check('picasso: 3 failures then stop', sum('HTTP 503' in x for x in fr.DIAG) == 3, fr.DIAG)
+
+# France: the bid levels of the RTE area come from the same file, against the French day-ahead price of the day
+fr.DIAG.clear()
+_da = fr.de_day_ahead
+fr.de_day_ahead = lambda d, zone='DE_LU': [200.0] * 96 if zone == 'FR' else [250.0] * 96
+de_b, fr_b = {}, {}
+fr.afrr_energy([date(2026, 12, 7)], get=lambda d: Resp(200, cbmp_csv(P0, 24, lambda t: 300)), pause=0, de=de_b, fr=fr_b)
+fr.de_day_ahead = _da
+check('picasso, France: bid levels read on the RTE columns against the French day-ahead price',
+      list(fr_b) == ['2026-12-07'] and fr_b['2026-12-07']['up'][2][40] == 1 and fr_b['2026-12-07']['pu'][2][40] == 300
+      and list(de_b) == ['2026-12-07'] and de_b['2026-12-07']['up'][0][40] == 0, (list(fr_b), list(de_b)))
+import tempfile, json as _json  # noqa: E402,E401
+with tempfile.TemporaryDirectory() as tmp:
+    fr.BID_SRC[tmp] = fr.BID_SRC[fr.FR_B_DIR]
+    fr.save_de_energy(fr_b, tmp)
+    j = _json.load(open(os.path.join(tmp, '2026-12.json')))
+    check('picasso, France: saved by month with its own source line and the bid levels', 'RTE area' in j['source'] and j['bids'] == list(fr.DE_BIDS) and '2026-12-07' in j['days'], j.get('source'))
 
 if errors:
     print('\n'.join('FAIL ' + e for e in errors))
