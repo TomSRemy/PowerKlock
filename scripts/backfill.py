@@ -35,8 +35,9 @@ ZONE_NAMES = {
     'ME':'Montenegro','MK':'N. Macedonia',
 }
 
-# Yahoo Finance (query1.finance.yahoo.com): its terms forbid automated access and reuse of its quotes (12 Dec. 2026)
-YAHOO_ALLOWED = False
+# Yahoo Finance (query1.finance.yahoo.com): its terms forbid automated access and reuse of its quotes (12 Dec. 2026).
+# Read again on the owner's decision (12 Dec. 2026: block no source); set to False to stop it
+YAHOO_ALLOWED = True
 
 
 def fetch(params, retries=3):

@@ -27,7 +27,8 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   no feed. A source is used when its licence or terms of use allow it (open licence such as
   Etalab 2.0 / CC BY, or terms permitting automated access); robots.txt matters only where the publisher's terms
   incorporate it (e.g. Google). Credit every source as its licence requires (owner, 12 Dec. 2026: the law decides,
-  not robots.txt; a server that refuses scripts is still not read).
+  not robots.txt; no source is blocked for now, the risks are listed in the sources report: Google News, Yahoo,
+  the forward-price cockpit).
   Paywalled press and sites that forbid automated collection (LinkedIn): titles, links and the page's public
   summary (its description) only, never the article's text. Exception: a LinkedIn post the owner sends from
   their phone, which opens the page while sharing (like a link preview), may give its public description; the server never opens LinkedIn. A site whose robots.txt

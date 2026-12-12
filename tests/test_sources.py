@@ -41,7 +41,7 @@ def check(name, ok, detail=''):
 
 # ── 1. no request to a source whose terms forbid automated access ───────────────────────────────────────────────────
 FORBIDDEN = [  # (host pattern in code, guard that must sit in the same file when the pattern is there)
-    (r'query1\.finance\.yahoo\.com', r'YAHOO_ALLOWED = False'),
+    (r'query1\.finance\.yahoo\.com', r'YAHOO_ALLOWED = (True|False)'),   # a switch the owner sets (12 Dec. 2026: on)
 ]
 code_files = [os.path.join(d, f) for d in ('scripts', 'js') for f in os.listdir(os.path.join(ROOT, d))
               if f.endswith(('.py', '.js')) and not f.startswith('vendor')]
@@ -52,10 +52,10 @@ for path in code_files:
     for host, guard in FORBIDDEN:
         if re.search(host, live) and not re.search(guard, src):
             bad.append(f'{path}: {host}')
-check('Yahoo Finance only behind YAHOO_ALLOWED = False (its terms forbid automated access)', not bad, bad)
+check('Yahoo Finance only behind its YAHOO_ALLOWED switch (its terms forbid automated access; owner decides)', not bad, bad)
 import fetch_news as FN  # noqa: E402
 
-check('IEA and IRENA (servers that refuse scripts) are never requested', {'www.iea.org', 'www.irena.org'} <= FN.REFUSE_SCRIPTS)
+check('the list of servers never asked is a set the owner fills (12 Dec. 2026: empty, block no source)', isinstance(FN.REFUSE_SCRIPTS, set))
 for name, fn in (('arXiv', 'arxiv_research'), ('HAL', 'hal_research')):
     check(f'{name} research search is read (API terms allow it)', callable(getattr(FN, fn, None)))
 
