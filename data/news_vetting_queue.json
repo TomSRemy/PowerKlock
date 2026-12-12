@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:35:30+00:00",
+ "updated": "2026-12-12T13:59:03+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -14,8 +14,8 @@
    "first_seen": "2026-12-12"
   },
   {
-   "outlet": "Buttondown",
-   "site": "buttondown.com",
+   "outlet": "Al Arabiya English",
+   "site": "english.alarabiya.net",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -28,6 +28,12 @@
   {
    "outlet": "globaloilshock.com",
    "site": "globaloilshock.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Haaretz",
+   "site": "haaretz.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -76,12 +82,6 @@
   {
    "outlet": "Sudinfo",
    "site": "sudinfo.be",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
-  {
-   "outlet": "The Jerusalem Post",
-   "site": "jpost.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
