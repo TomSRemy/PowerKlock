@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-12T02:41:08+00:00",
+ "updated": "2026-12-12T04:16:30+00:00",
  "outlets": [
-  {
-   "outlet": "allnews.ch",
-   "site": "allnews.ch",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
   {
    "outlet": "Connectionivoirienne",
    "site": "connectionivoirienne.net",
@@ -18,12 +12,6 @@
    "site": "effy.fr",
    "n": 1,
    "first_seen": "2026-12-11"
-  },
-  {
-   "outlet": "electricitymaps.com",
-   "site": "electricitymaps.com",
-   "n": 1,
-   "first_seen": "2026-12-12"
   },
   {
    "outlet": "Euro Weekly News",
@@ -38,16 +26,22 @@
    "first_seen": "2026-12-11"
   },
   {
-   "outlet": "globaloilshock.com",
-   "site": "globaloilshock.com",
-   "n": 1,
-   "first_seen": "2026-12-12"
-  },
-  {
    "outlet": "Gotrade",
    "site": "heygotrade.com",
    "n": 1,
    "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "Gulf News",
+   "site": "gulfnews.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "HydroNews",
+   "site": "hydronews.it",
+   "n": 1,
+   "first_seen": "2026-12-12"
   },
   {
    "outlet": "Icade",
@@ -78,6 +72,12 @@
    "site": "telos-eu.com",
    "n": 1,
    "first_seen": "2026-12-11"
+  },
+  {
+   "outlet": "The Common Sense",
+   "site": "thecommonsense.co.za",
+   "n": 1,
+   "first_seen": "2026-12-12"
   },
   {
    "outlet": "The Dark Side Of The Boom",
