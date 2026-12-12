@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T17:43:28+00:00",
+ "updated": "2026-12-12T20:47:12+00:00",
  "outlets": [
   {
    "outlet": "Le Quotidien d'Oran",
@@ -16,6 +16,12 @@
   {
    "outlet": "Buttondown",
    "site": "buttondown.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "electricitymaps.com",
+   "site": "electricitymaps.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -44,6 +50,12 @@
    "first_seen": "2026-12-12"
   },
   {
+   "outlet": "Lavoixdefrance.fr",
+   "site": "lavoixdefrance.fr",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
    "outlet": "leconseilpatrimoine.fr",
    "site": "leconseilpatrimoine.fr",
    "n": 1,
@@ -52,6 +64,12 @@
   {
    "outlet": "Maison et Domotique",
    "site": "maison-et-domotique.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "qz.com",
+   "site": "qz.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -80,6 +98,12 @@
    "first_seen": "2026-12-12"
   },
   {
+   "outlet": "The Star",
+   "site": "thestar.com.my",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
    "outlet": "TodayPress.tv",
    "site": "todaypress.tv",
    "n": 1,
@@ -88,6 +112,12 @@
   {
    "outlet": "UzDaily.uz",
    "site": "uzdaily.uz",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Yeni Safak English",
+   "site": "en.yenisafak.com",
    "n": 1,
    "first_seen": "2026-12-12"
   },
