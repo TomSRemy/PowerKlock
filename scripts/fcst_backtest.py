@@ -66,11 +66,29 @@ REGIONS = {   # name in éCO2mix → (lat min, lat max, lon min, lon max), techs
 }
 
 
+# Open-Meteo stamps radiation (and precipitation) at the END of the hour it covers: « Preceding hour mean »
+# (open-meteo.com/en/docs); temperature and wind are instantaneous at the stamp. The site keys an hour by its START
+# (Paris clock), so the value stamped T + 1 h moves to T; the last hour of an answer has none (tests/test_sources.py).
+OM_PRECEDING = ('shortwave_radiation', 'global_tilted_irradiance', 'direct_radiation', 'diffuse_radiation',
+                'direct_normal_irradiance', 'terrestrial_radiation', 'precipitation', 'rain', 'snowfall')
+
+
+def om_hour_start(res):
+    """Open-Meteo answer(s) with every « preceding hour » hourly series moved to the start of its hour (in place)"""
+    for r in (res if isinstance(res, list) else [res]):
+        h = r.get('hourly') if isinstance(r, dict) else None
+        for k, v in (h or {}).items():
+            if k.startswith(OM_PRECEDING) and isinstance(v, list) and v:
+                h[k] = v[1:] + [None]
+    return res
+
+
 def get(url, tries=6):
     for k in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=180) as r:
-                return json.load(r)
+                j = json.load(r)
+            return om_hour_start(j) if 'open-meteo.com' in url else j
         except Exception:  # noqa: BLE001 — rate limits and timeouts: wait and retry
             if k == tries - 1:
                 raise

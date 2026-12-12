@@ -109,16 +109,23 @@ ODRE_PARC = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/pa
              'records?limit=100&order_by=annee')
 
 
-def rte_france(out):
-    fr = out['countries'].get('FR')
-    if not fr:
-        return
+def rte_fleet_odre():
+    """{year: (solar MW, wind MW)} of RTE's yearly fleet (ODRÉ); None without an answer"""
     try:
         with urllib.request.urlopen(ODRE_PARC, timeout=60) as r:
             rows = json.load(r).get('results') or []
-        rte = {int(x['annee']): (x.get('parc_installe_solaire'), x.get('parc_installe_eolien')) for x in rows if x.get('annee')}
+        return {int(x['annee']): (x.get('parc_installe_solaire'), x.get('parc_installe_eolien')) for x in rows if x.get('annee')}
     except Exception as e:   # noqa: BLE001
         print('  RTE fleet (ODRÉ): no answer, Energy-Charts kept:', type(e).__name__)
+        return None
+
+
+def rte_france(out, rte=None):
+    fr = out['countries'].get('FR')
+    if not fr:
+        return
+    rte = rte if rte is not None else rte_fleet_odre()
+    if not rte:
         return
     t, ys = fr['types'], fr['years']
     sol, on, off = t.get('Solar AC'), t.get('Wind onshore'), t.get('Wind offshore') or [0] * len(ys)

@@ -128,7 +128,11 @@
     sel.value = S.scope;
   }
 
-  async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('weather service ' + r.status); return r.json(); }
+  // Open-Meteo stamps radiation at the END of its hour (« Preceding hour mean »; temperature and wind are instantaneous):
+  // the tool keys an hour by its start, so the value stamped T + 1 h moves to T (tests/test_sources.py)
+  const hourStart = j => { (Array.isArray(j) ? j : [j]).forEach(r => { const h = r && (r.hourly || (r.time && r)); if (!h) return;
+    Object.keys(h).forEach(k => { if (/^(shortwave_radiation|global_tilted_irradiance|direct_radiation|diffuse_radiation)/.test(k) && Array.isArray(h[k])) h[k] = h[k].slice(1).concat([null]); }); }); return j; };
+  async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error('weather service ' + r.status); const j = await r.json(); return /open-meteo\.com/.test(url) ? hourStart(j) : j; }
   // No forecast: Open-Meteo refused (429 = too many requests), was not reached, or answered without the hours. The status
   // line says why, both chart cards say it inside their frame (STYLEGUIDE § 3, never an empty frame), and the figures
   // of an earlier forecast (another park, another hour) are cleared so they are not read as this one.

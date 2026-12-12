@@ -8,6 +8,9 @@ from datetime import datetime, timedelta
 from xml.etree import ElementTree as ET
 
 TOKEN = os.environ['ENTSOE_TOKEN']
+# Yahoo Finance (query1.finance.yahoo.com): its terms of service forbid automated access and reuse of its quotes
+# (and its robots.txt says `Disallow: /`, checked 12 Dec. 2026): not read
+YAHOO_ALLOWED = False
 BASE  = 'https://web-api.tp.entsoe.eu/api'
 
 ZONES = {
@@ -1318,8 +1321,12 @@ if __name__ == '__main__':
 
     # Dutch TTF front-month gas (EUR/MWh), daily close from Yahoo Finance (free, no key).
     # Gas trades ~flat intraday, so one value/day is sufficient for the spark spread.
+    # Not read since 12 Dec. 2026: Yahoo's terms forbid automated access (YAHOO_ALLOWED); the pages
+    # take the gas price of the day from the commodities file (PKC.refsFor) when the daily file has no 'ttf'.
     ttf_eur = None
     try:
+        if not YAHOO_ALLOWED:
+            raise RuntimeError('Yahoo Finance not read (its terms forbid automated access)')
         _ttf_r = requests.get(
             'https://query1.finance.yahoo.com/v8/finance/chart/TTF=F',
             params={'interval': '1d', 'range': '5d'},

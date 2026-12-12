@@ -24,14 +24,21 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
 - **Only useful sources that update automatically**: APIs, open-data portals (ODRÉ, ENTSO-E, RTE Data Portal,
   Energy-Charts, CRE open data, EEX…), or official files republished in the same form every year (parsed by a job
   each year). Official pages republished in the same form (CRE, ministry consultations…) may be read when they have
-  no feed. Paywalled press and sites that forbid automated collection (LinkedIn): titles, links and the page's public
-  summary (its description) only, never the article's text; a site whose robots.txt or server refuses scripts is not read. Exception: a LinkedIn post the owner sends from
+  no feed. A source is used when its licence or terms of use allow it (open licence such as
+  Etalab 2.0 / CC BY, or terms permitting automated access); robots.txt matters only where the publisher's terms
+  incorporate it (e.g. Google). Credit every source as its licence requires (owner, 12 Dec. 2026: the law decides,
+  not robots.txt; a server that refuses scripts is still not read).
+  Paywalled press and sites that forbid automated collection (LinkedIn): titles, links and the page's public
+  summary (its description) only, never the article's text. Exception: a LinkedIn post the owner sends from
   their phone, which opens the page while sharing (like a link preview), may give its public description; the server never opens LinkedIn. A site whose robots.txt
   refuses AI crawlers but lets other readers see its pages (AleaSoft): titles and links only, from its pages or sitemap,
   items marked `noai`, never given to an AI step (brief, newsletter, week's context, Ask, MCP). Press-search outlets get a
   trust level (official, press, state, activist, commercial, association, unverified: `config/news_sources.json` › vetting); every level shows a badge
   (« presse » and « officiel » too, since 4 Dec. 2026), and all but these and association are `noai` too; new outlets are sorted each morning by the brief task
   from name and address only (`data/news_vetting.json`), the owner's choice on the site (`news_vetting`) wins; only off-topic sites, forums and social networks are left out. Free only: no paid API.
+- PowerKlock is **not commercial** for now (owner, 12 Dec. 2026). Open-Meteo's free API is for non-commercial use
+  (CC BY 4.0: « Weather data by Open-Meteo.com » wherever its data is shown): when PowerKlock becomes commercial,
+  Open-Meteo needs its commercial plan or a replacement (MET Norway).
 - Every figure shown is traceable: the source is named under the chart, and Methodology describes the calculation.
 - Dates are **delivery days in Paris time** (`data/history/daily/<D>.json` = prices for delivery day D). A 25-hour
   day keeps 96 quarter-hours in its series: use the published daily average (`avg`), never the mean of the series.

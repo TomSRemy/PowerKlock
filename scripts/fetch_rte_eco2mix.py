@@ -8,7 +8,10 @@ Writes data/history/rte/YYYY-MM.json:
 Slots follow the Paris clock of the delivery day (slot = hour * 4 + minute / 15).
 The consolidated dataset (eco2mix-national-cons-def, 2012 → about two months
 ago) has half-hourly values: each one is held over its two quarter-hours.
-The real-time dataset (eco2mix-national-tr, last ~7 weeks) is quarter-hourly.
+The real-time dataset (eco2mix-national-tr, last ~7 weeks) is quarter-hourly:
+instantaneous values at their stamp, except the battery columns, which are the
+quarter-hour ENDING at the stamp (BATTERY_TR_END): they move back one slot, the
+00:00 value of the next day closing the day before (tests/test_sources.py).
 Days in the real-time window are replaced by consolidated data once RTE
 publishes it.
 
@@ -52,6 +55,10 @@ FIELDS = {
     'co2': 'taux_co2',                      # g/kWh
 }
 DEF_ONLY_MISSING = {'windOnshore', 'windOffshore', 'batteryCharge', 'batteryDischarge'}
+# RTE real-time battery columns: the value stamped T is the quarter-hour ending at T (Energy-Charts / ENTSO-E,
+# Nov.-Dec. 2026: mean gap 12 MW read as ending, 31 MW read as starting, correlation 0.94 vs 0.74). Moved here, once:
+# scripts/fetch_bess_fleet.py reads the stored files as they are.
+BATTERY_TR_END = ('stockage_batterie', 'destockage_batterie')
 
 
 def fetch(ds, cols, where):
@@ -69,6 +76,7 @@ def fetch(ds, cols, where):
 
 
 def month_rows(ds, ym):
+    """rows of the Paris month and of the first day after it (its 00:00 battery value closes the month)"""
     y, m = map(int, ym.split('-'))
     start = date(y, m, 1)
     end = date(y + (m == 12), m % 12 + 1, 1)
@@ -77,7 +85,7 @@ def month_rows(ds, ym):
         (start - timedelta(days=1)).isoformat(), (end + timedelta(days=1)).isoformat())
     cols = [c for f, c in FIELDS.items() if not (ds.endswith('cons-def') and f in DEF_ONLY_MISSING)]
     rows = fetch(ds, cols, where)
-    return [r for r in rows if (r.get('date') or '').startswith(ym)]
+    return [r for r in rows if (r.get('date') or '').startswith(ym) or r.get('date') == end.isoformat()]
 
 
 def num(v):
@@ -91,7 +99,7 @@ def num(v):
         return None
 
 
-def build_days(rows, ds_tag):
+def build_days(rows, ds_tag, ym=None):
     days = {}
     for r in rows:
         d, hm = r.get('date'), r.get('heure')
@@ -100,16 +108,24 @@ def build_days(rows, ds_tag):
         i = int(hm[:2]) * 4 + int(hm[3:5]) // 15
         if not 0 <= i < 96:
             continue
-        day = days.setdefault(d, {'ds': ds_tag, 'res': 15})
         for f, c in FIELDS.items():
             v = num(r.get(c))
             if v is None:
                 continue
+            dd, j = d, i
+            if ds_tag == 'tr' and c in BATTERY_TR_END:
+                # the real-time battery value stamped T is the quarter-hour ending at T: slot of T - 15 min
+                j -= 1
+                if j < 0:
+                    dd, j = (date.fromisoformat(d) - timedelta(days=1)).isoformat(), 95
+                    if dd not in days:
+                        continue          # the day before the rows read: built by its own month
+            day = days.setdefault(dd, {'ds': ds_tag, 'res': 15})
             arr = day.setdefault(f, [None] * 96)
             # the last Sunday of October has the hour 02:00-03:00 twice (same "heure"): the two are averaged
             cnt = day.setdefault('_n' + f, [0] * 96)
-            arr[i] = v if arr[i] is None or not cnt[i] else (arr[i] * cnt[i] + v) / (cnt[i] + 1)
-            cnt[i] += 1
+            arr[j] = v if arr[j] is None or not cnt[j] else (arr[j] * cnt[j] + v) / (cnt[j] + 1)
+            cnt[j] += 1
     for day in days.values():
         for k in [k for k in day if k.startswith('_n')]:
             del day[k]
@@ -123,8 +139,9 @@ def build_days(rows, ds_tag):
                     a[i] = a[i - 1]
                 if a is day.get('nuclear'):
                     day['res'] = 30
-    # Drop days without any production value (forecast-only rows of tomorrow).
-    return {d: v for d, v in days.items() if v.get('nuclear') and any(x is not None for x in v['nuclear'])}
+    # Drop days without any production value (forecast-only rows of tomorrow) and days outside the month.
+    return {d: v for d, v in days.items() if v.get('nuclear') and any(x is not None for x in v['nuclear'])
+            and (ym is None or d.startswith(ym))}
 
 
 def write_month(ym, days):
@@ -237,10 +254,10 @@ def main():
     if not args.frm:
         frm = (today.replace(day=1) - timedelta(days=75)).strftime('%Y-%m')
     for ym in months_between(frm, to):
-        days = build_days(month_rows('eco2mix-national-cons-def', ym), 'def')
+        days = build_days(month_rows('eco2mix-national-cons-def', ym), 'def', ym)
         tr = {}
         if len(days) < 28:
-            tr = build_days(month_rows('eco2mix-national-tr', ym), 'tr')
+            tr = build_days(month_rows('eco2mix-national-tr', ym), 'tr', ym)
         for d, v in tr.items():
             days.setdefault(d, v)
         changed = write_month(ym, days)
