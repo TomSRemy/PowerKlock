@@ -12,7 +12,9 @@ PORT = int(os.environ.get('SMOKE_PORT', '8799')) + 1
 fails = []
 # what the main page did just before a failure (11 Dec. 2026: once in CI, « Execution context was destroyed » during the
 # fr-spiral check, never seen locally): each navigation the page asked for, with Chromium's reason, and its console
-# errors; printed only when the run stops on an exception, so the next occurrence names its cause
+# errors; printed only when the run stops on an exception, so the next occurrence names its cause. That one was not a
+# navigation but the browser's inspector dropping the promise it awaited (12 Dec. 2026, see page_await); the log stays
+# for any other stop
 navlog = []
 
 
@@ -25,6 +27,29 @@ def explain(p):
         navlog.append('new document · ' + str(p.evaluate("(() => { const n = performance.getEntriesByType('navigation')[0] || {}; return [n.type, n.name, document.referrer, document.readyState, history.length]; })()")))
     except Exception as e:
         navlog.append('could not ask the page: ' + str(e)[:200])
+
+
+def page_await(p, expr, timeout_ms=30000):
+    """the value of an async page expression, waited for from here: the page keeps the promise and its outcome, read
+    with short synchronous evaluates. Not p.evaluate(async …): the browser's inspector (Chromium 130 with Playwright
+    1.48) holds the promise it awaits for an evaluate only weakly, and a garbage collection that runs after the promise
+    has settled but before the inspector's own callback answers « Promise was collected », which Playwright rewrites as
+    « Execution context was destroyed, most likely because of a navigation » although nothing navigated. It hit the
+    fr-spiral check on CI (10-12 Dec. 2026, 1 run in 2 to 4): the widget's first drawing reads every hourly price since
+    2019 (tens of MB allocated) and the heap left by the earlier pages makes a collection likely right then. Reproduced
+    locally with a smaller V8 heap (--js-flags=--max-old-space-size=256, 8 browsers in parallel): the page's own trace
+    showed the promise resolved, then the inspector reported it collected. Upstream V8 now holds it strongly."""
+    p.evaluate("""e => { const s = window.__pkAwait = { done: false }, fail = err => { s.err = String((err && err.stack) || err); s.done = true; };
+        let r; try { r = (0, eval)(e); } catch (err) { fail(err); return; }
+        Promise.resolve(r).then(v => { s.v = v; s.done = true; }, fail); }""", expr)
+    for _ in range(max(1, timeout_ms // 100)):
+        s = p.evaluate("(() => { const s = window.__pkAwait; return s && s.done ? { v: s.v === undefined ? null : s.v, err: s.err || null } : null; })()")
+        if s is not None:
+            if s['err']:
+                raise RuntimeError('page expression failed: ' + s['err'][:300])
+            return s['v']
+        p.wait_for_timeout(100)
+    raise TimeoutError(f'page expression still running after {timeout_ms} ms: {expr[:120]}')
 
 
 def check(name, ok, detail=''):
@@ -118,7 +143,7 @@ def main():
         check('lazy page through showPage (search, links): Leaflet and the map drawn', p.evaluate("[!!window.L, !!window.PKMap, document.querySelector('.page.active').id, !!document.querySelector('#page-map .leaflet-container')]") == [True, True, 'page-map', True],
               p.evaluate("[!!window.L, !!window.PKMap, document.querySelector('.page.active').id, !!document.querySelector('#page-map .leaflet-container')]"))
         try:
-            sp = p.evaluate("(async () => { const h = document.createElement('div'); document.body.appendChild(h); await PKW.get('fr-spiral').html(h); const n = h.querySelectorAll('canvas').length; h.remove(); return n; })()")
+            sp = page_await(p, "(async () => { const h = document.createElement('div'); document.body.appendChild(h); await PKW.get('fr-spiral').html(h); const n = h.querySelectorAll('canvas').length; h.remove(); return n; })()")
         except Exception:
             explain(p)
             raise
