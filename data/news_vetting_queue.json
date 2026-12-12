@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-12T05:43:57+00:00",
+ "updated": "2026-12-12T08:40:57+00:00",
  "outlets": [
+  {
+   "outlet": "Le Quotidien d'Oran",
+   "site": "lequotidien-oran.dz",
+   "n": 2,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Buttondown",
+   "site": "buttondown.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "electricitymaps.com",
+   "site": "electricitymaps.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
   {
    "outlet": "globaloilshock.com",
    "site": "globaloilshock.com",
@@ -10,6 +28,12 @@
   {
    "outlet": "Kurdistan TV",
    "site": "kurdistantv.net",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "L'Union",
+   "site": "lunion.fr",
    "n": 1,
    "first_seen": "2026-12-12"
   },
@@ -28,6 +52,36 @@
   {
    "outlet": "Simply Wall St",
    "site": "simplywall.st",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Sudinfo",
+   "site": "sudinfo.be",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "The Jerusalem Post",
+   "site": "jpost.com",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "UzDaily.uz",
+   "site": "uzdaily.uz",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "www.leconseilpatrimoine.fr",
+   "site": "leconseilpatrimoine.fr",
+   "n": 1,
+   "first_seen": "2026-12-12"
+  },
+  {
+   "outlet": "Yakın Doğu Haber",
+   "site": "ydh.com.tr",
    "n": 1,
    "first_seen": "2026-12-12"
   }
