@@ -1,5 +1,7 @@
 {
   "_help": "Sources of the News page (Intelligence › News), read by scripts/fetch_news.py every 3 hours. To add a source: add an entry to 'feeds' (any public RSS / Atom feed: name, url, tags among power, gas, carbon, regulation, markets, fr, assoc, report). To follow a subject across the press: add a phrase to 'searches' (Google News, last 7 days, titles and links only). Pages without a feed can only be added with a dedicated reader (see 'pages').",
+  "press_search": "google",
+  "_press_search_about": "Where the press searches' articles come from (the owner, 12 Dec. 2026): \"google\" (Google News, today), \"alt\" (the alternative: GDELT and outlets' own feeds, scripts/fetch_news_alt.py; Google News keeps running only to measure it, data/news_compare.json, Data status) or \"both\". Change this one line to switch.",
   "feeds": [
     {
       "name": "Ministère de la Transition écologique · Presse",
