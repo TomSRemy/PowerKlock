@@ -48,7 +48,8 @@ jobs:
           DIAG: ${{ inputs.diag }}
           EXTRACT: ${{ inputs.extract }}
         run: |
-          if [ -n "$EXTRACT" ]; then python scripts/fetch_grid_stress.py --extract extract_out; exit 0; fi
+          # the extract also goes to the log, compressed: the owner's session cannot reach the artifact storage (12 Dec. 2026)
+          if [ -n "$EXTRACT" ]; then python scripts/fetch_grid_stress.py --extract extract_out; echo "=== extract tar.gz base64 begin"; tar czf - -C extract_out . | base64 -w 160; echo "=== extract end"; exit 0; fi
           if [ -n "$DIAG" ]; then python scripts/fetch_grid_stress.py --diag; exit 0; fi
           if [ -n "$DAYS" ]; then python scripts/fetch_grid_stress.py --days "$DAYS"; else python scripts/fetch_grid_stress.py; fi
       - name: Extracted documents (artifact, never committed)
