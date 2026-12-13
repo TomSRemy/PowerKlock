@@ -14,7 +14,7 @@ Chaque chiffre est recalculé dans `build_data.py` ; s'il ne retombe pas, le sig
 - Écran : frise 2016-2026, un point par jour, taille selon la durée au-dessus de 1 000 €/MWh ; le 7 décembre (7 h 15) ressort ; repères « 20 juil. 2022 : 6 h » et « 5 janv. 2026 : 1 h 45 ».
 
 **2. Un système déjà tendu**
-- s1 : « Ce jour-là, il fait froid et le vent est faible : la France importe dès 11 h, alors qu'elle exportait les jours précédents. »
+- s1 : « Ce jour-là, il fait froid et le vent est faible : la France importe à partir de midi, alors qu'elle exportait les jours précédents. »
 - Écran : échanges de la France du 1er au 7 décembre (export en dessous, import au-dessus), qui passent du côté import le 7 ; « éolien ≈ 1 GW », « fioul en service dès 8 h ».
 
 **3. L'erreur** (consommation, puis solaire, puis la somme ; un panneau à la fois)
@@ -54,11 +54,16 @@ Chaque chiffre est recalculé dans `build_data.py` ; s'il ne retombe pas, le sig
 **9. Ce que ça coûte**
 - gp1 : « Prenons un parc solaire de 10 MWc en complément de rémunération, sans correction le jour même. La veille, il vend 18 MWh pour {y:6 100 €}. »
 - gp2 : « Il produit 34 % de moins : son manque lui est facturé au prix des écarts, environ {r:7 900 €}. »
-- gp3 : « Sa journée finit dans le rouge, environ {r:− 1 900 €}, soit environ 1 % de son revenu annuel. Cas défavorable : la plupart des parcs sont en obligation d'achat. »
+- gp3 : « Sa journée finit dans le rouge, environ {r:− 1 900 €}, soit environ 0,25 % de son revenu annuel. Cas défavorable : la plupart des parcs sont en obligation d'achat. »
 - Écran : production prévue et réelle, prix des écarts en escalier, compteur ; « calcul illustratif ». Le « 1 % » se recalcule (production annuelle d'un parc de 10 MWc au profil national × prix moyen capté sur 12 mois) ; s'il ne tombe pas près de 1 %, écrire la vraie valeur et me le dire.
 
 **10. À retenir**
 - k1 : « Un système déjà tendu, une erreur de prévision partagée : plus de 7 heures de pénurie. »
-- k2 : « Les voisins ont couvert une bonne part du manque. Il y a quinze jours, pendant la Dunkelflaute allemande, l'interconnexion faisait au contraire monter nos prix. »
+- k2 : « Les voisins ont couvert une bonne part du manque. Quatre jours plus tôt, pendant la Dunkelflaute allemande, nos prix s'étaient alignés sur ceux de l'Allemagne aux heures de pointe, jusqu'à {r:865 €/MWh}. »
 - k3 : « Ont perdu : les acteurs en manque. Ont gagné : ceux en excédent et les moyens flexibles. »
-- Écran : trois énoncés typographiques ; pour k2, deux vignettes « début décembre : prix français alignés sur l'Allemagne » et « 7 décembre : une bonne part du manque couverte par nos voisins » (vérifier sur les prix de la veille FR et DE de la semaine de la Dunkelflaute, film du 3 décembre, que les prix étaient alignés ; sinon reformuler et me le dire). Puis la fin de marque.
+- Écran : trois énoncés typographiques ; pour k2, deux vignettes « 3 décembre : aux heures de pointe, prix français = prix allemand (865 €/MWh) » et « 7 décembre : une bonne part du manque couverte par nos voisins » (légende k2 corrigée le 13 déc. : pas de formulation causale ; vérifié sur les prix de la veille FR et DE_LU au quart d'heure, `data/history/daily`). Puis la fin de marque.
+
+
+## Corrections du 13 déc. (reconstruction v11)
+- s1 : « dès 11 h » → « à partir de midi » : éCO2mix temps réel, les échanges physiques sont encore exportateurs à 11 h (− 798 MW) et restent importateurs à partir de 12 h 00.
+- gp3 : « environ 1 % » → « environ 0,25 % » : − 1 860 € pour un revenu annuel recalculé de ≈ 746 000 € (10 MWc au profil solaire national, déc. 2025 – nov. 2026, prix de la veille).

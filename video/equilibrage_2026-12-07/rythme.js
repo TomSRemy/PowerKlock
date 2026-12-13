@@ -6,9 +6,9 @@
    - un groupe {r:…} / {y:…} prend sa couleur une fois tous ses mots arrivés. */
 (function (root) {
   const R = {
-    CAPTION_CPS: 12.5, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
+    CAPTION_CPS: 15, HOLD: 1.4, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
     COMPLETE_BEFORE: 1.5, FIRST_WORD: 0.25,
-    TITLE: 5.0, ACT_CARD: 2.4, END: 7.5,
+    TITLE: 0, ACT_CARD: 1.0, END: 6.0,
   };
 
   // "{r:4 711 €/MWh}" -> segments [{t, c}] ; plain text length for reading time
@@ -58,25 +58,24 @@
     return glued; // each item = unbreakable unit made of one or more words
   }
 
+  // v11 (plan_v11 : Tom trouvait la v9 trop lente) : mots à 15 car./s dès 0,25 s, puis 1,4 s pour relire ;
+  // l'animation (rapide) peut prolonger la scène ; 2,8 s au minimum
   function sceneDuration({ caption = '', drawnText = '', anim = 0 }) {
-    const c = plain(caption).length / R.CAPTION_CPS;
+    const c = R.FIRST_WORD + plain(caption).length / R.CAPTION_CPS + R.HOLD;
     const d = drawnText.length / R.DRAWN_CPS;
-    const a = anim / R.ANIM_DIV + R.ANIM_ADD;
-    const dur = Math.max(R.MIN, Math.max(c, d, a) + R.MARGIN);
-    const why = c >= d && c >= a ? 'légende' : d >= a ? 'texte dessiné' : 'animation';
+    const a = anim + 0.6;
+    const dur = Math.max(R.MIN, c, a);
+    const why = c >= a ? 'légende' : 'animation';
     return { dur: Math.round(dur * 100) / 100, why, c, d, a };
   }
 
-  // arrival time (s, from scene start) of each word: proportional to characters, done at dur - 1.5 s
   function wordTimes(caption, dur) {
     const units = tokens(caption);
     const words = [];
     units.forEach((u, ui) => u.parts.forEach((p) => words.push({ ...p, unit: ui })));
-    const lens = words.map((w) => w.w.length + (w.sp ? 1 : 0));
-    const total = lens.reduce((a, b) => a + b, 0);
-    const end = Math.max(R.FIRST_WORD + 0.5, dur - R.COMPLETE_BEFORE);
     let acc = 0;
-    words.forEach((w, i) => { w.t = R.FIRST_WORD + (end - R.FIRST_WORD) * (acc / total); acc += lens[i]; });
+    words.forEach((w) => { acc += (w.sp ? 1 : 0); w.t = R.FIRST_WORD + acc / R.CAPTION_CPS; acc += w.w.length; });
+    const end = words.length ? words[words.length - 1].t : 0;
     const groupDone = {};
     words.forEach((w) => { if (w.g >= 0) groupDone[w.g] = Math.max(groupDone[w.g] || 0, w.t); });
     return { units, words, groupDone, end };

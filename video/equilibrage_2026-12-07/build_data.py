@@ -181,12 +181,94 @@ out['franceOutline'] = [[[round(x, 3), round(y, 3)] for x, y in poly[0]] for pol
                         if all(-6 < x < 10 and 41 < y < 52 for x, y in poly[0])]
 # captions, verbatim
 caps = []
-for line in open(os.path.join(HERE, 'legendes_v9.txt'), encoding='utf-8'):
-    line = line.rstrip('\n')
-    if '|' in line:
-        i, txt = line.split('|', 1)
-        caps.append([i, txt])
+import re
+for i, txt in re.findall(r'^- ([a-z]+\d) : « (.*) »$', open(os.path.join(HERE, 'plan_v11.md'), encoding='utf-8').read(), re.M):
+    caps.append([i, txt])
 out['captions'] = caps
 json.dump(out, open(os.path.join(HERE, 'film_data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print(json.dumps(out['chk'], ensure_ascii=False, indent=1))
 print(json.dumps({k: v for k, v in out['park'].items() if not isinstance(v, list)}))
+
+# ---------- v11 additions
+ODRE2 = ('https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/{ds}/exports/json?'
+         'where=date_heure%3E%3D%22{a}%22%20and%20date_heure%3C%22{b}%22&order_by=date_heure'
+         '&select=date_heure,consommation,prevision_j1,prevision_j,eolien,fioul,charbon,hydraulique,ech_physiques')
+ctxr = get('eco_ctx.json', ODRE2.format(ds='eco2mix-national-tr', a='2026-11-30T23%3A00%3A00Z', b='2026-12-07T23%3A00%3A00Z'))
+janr = get('eco_0105.json', ODRE2.format(ds='eco2mix-national-cons-def', a='2026-01-04T23%3A00%3A00Z', b='2026-01-05T23%3A00%3A00Z'))
+def byq(rows):
+    o = {}
+    for x in rows:
+        o[key(dt.datetime.fromisoformat(x['date_heure']).astimezone(P))] = x
+    return o
+CX, JX = byq(ctxr), byq(janr)
+fld = lambda M, d, f: [M.get((d, q), {}).get(f) for q in range(96)]
+v11 = {}
+v11['ech'] = {f'2026-12-0{d}': fld(CX, f'2026-12-0{d}', 'ech_physiques') for d in range(1, 8)}
+e7 = v11['ech'][DAY]
+imp_from = next(q for q in range(40, 96) if all(v is None or v > 0 for v in e7[q:96]))
+v11['importFrom'] = imp_from / 4
+v11['exportPrevDays'] = [round(min(v for v in v11['ech'][d] if v is not None)) for d in sorted(v11['ech']) if d != DAY]
+eol = [v for v in fld(CX, DAY, 'eolien') if v is not None]
+v11['windMean'] = round(st.mean(eol))
+fi = fld(CX, DAY, 'fioul'); v11['fioul8h'] = fi[32]; v11['fioulMax'] = max(v for v in fi if v)
+pj = fld(CX, DAY, 'prevision_j'); v11['consFcJ'] = pj
+v11['errJ15'] = out['cons'][60] - pj[60]
+v11['errJmax'] = max(abs(out['cons'][q] - pj[q]) for q in range(96) if pj[q] and out['cons'][q])
+v11['consGapEvening'] = [out['gapCons'][q] for q in (72, 76, 80)]  # 18 h, 19 h, 20 h
+v11['b3'] = {'cons': out['gapCons'][56], 'solar': -out['gapSolar'][56],
+             'wind': out['gap'][56] - out['gapCons'][56] - out['gapSolar'][56], 'total': out['gap'][56]}
+g14 = [abs(og[d][56]) for d in others if og[d][56] is not None]
+dmax = [max(abs(v) for v in og[d] if v is not None) for d in others]
+v11['times'] = {'vsMax14': round(out['gap'][56] / max(g14), 2), 'vsMedian14': round(out['gap'][56] / st.median(g14), 2),
+                'vsMaxDailyMax': round(out['gap'][56] / max(dmax), 2), 'vsMedianDailyMax': round(out['gap'][56] / st.median(dmax), 2),
+                'meanAbs8to18': out['chk']['times']}
+J = '2026-01-05'
+v11['jan'] = {'cons': fld(JX, J, 'consommation'), 'fc': fld(JX, J, 'prevision_j1'), 'ech': fld(JX, J, 'ech_physiques')}
+def interp(a):
+    a = a[:]; idx = [i for i, v in enumerate(a) if v is not None]
+    for i in range(len(a)):
+        if a[i] is None:
+            lo = max([j for j in idx if j < i], default=None); hi = min([j for j in idx if j > i], default=None)
+            if lo is not None and hi is not None: a[i] = a[lo] + (a[hi] - a[lo]) * (i - lo) / (hi - lo)
+    return a
+v11['jan'] = {k: interp(v) for k, v in v11['jan'].items()}
+jg = [None if a is None or b is None else a - b for a, b in zip(v11['jan']['cons'], v11['jan']['fc'])]
+v11['jan']['gap'] = jg
+v11['janGapMax'] = max(v for v in jg if v is not None)
+v11['janEch13to15'] = [v11['jan']['ech'][q] for q in range(52, 61) if v11['jan']['ech'][q] is not None]
+jimb = imb[J]['short']
+v11['janQh1000'] = sum(1 for x in jimb if x is not None and x >= 1000); v11['janMax'] = max(x for x in jimb if x is not None)
+q7 = [q for q, x in enumerate(imb[DAY]['short']) if x is not None and x >= 1000]
+v11['qh1000'] = len(q7); v11['qh1000From'] = q7[0] / 4; v11['qh1000To'] = (q7[-1] + 1) / 4
+# timeline 2016-2026: repo days since Oct. 2024 + the few days of RTE's 2016-2024 file (reprise, services-rte.com)
+v11['timeline'] = {d: n for d, n in cal.items() if n > 0}
+v11['timelineRTE'] = {'2022-07-20': 24, '2022-09-07': 20, '2022-08-24': 16}
+# annual revenue, 10 MWc national profile, Dec. 2025 - Nov. 2026, day-ahead price
+rev = mwh = 0; nd = 0; d = dt.date(2025, 12, 1)
+while d < dt.date(2026, 12, 1):
+    try:
+        z = hist(f'daily/{d.isoformat()}.json')['zones']['FR']; sl, pp = z.get('solar'), z.get('hourly')
+        if sl and pp:
+            for i, a in enumerate(sl):
+                b = pp[min(len(pp) - 1, int(i * len(pp) / len(sl)))]
+                if a is not None and b is not None:
+                    e = a * K * 24 / len(sl); mwh += e; rev += e * b
+            nd += 1
+    except FileNotFoundError:
+        pass
+    d += dt.timedelta(1)
+net = out['park']['sale'] - out['park']['cumCost'][-1]
+v11['annual'] = {'days': nd, 'mwh': round(mwh), 'revenue': round(rev), 'net': net, 'pct': round(100 * -net / rev, 2)}
+# Dunkelflaute: day-ahead FR vs DE_LU
+v11['dunkel'] = {}
+for d in ('2026-12-03', '2026-12-04'):
+    z = hist(f'daily/{d}.json')['zones']; fr, de = z['FR']['hourly'], z['DE_LU']['hourly']
+    i = max(range(96), key=lambda i: fr[i])
+    v11['dunkel'][d] = {'fr': fr, 'de': de, 'peak': fr[i], 'peakDE': de[i], 'peakAt': i / 4,
+                        'equal': sum(1 for a, b in zip(fr, de) if abs(a - b) < 0.005)}
+v11['reprise'] = {'afrrImportMW': 666, 'emergency1515MW': 2000, 'imbalanceMW': 4287, 'strikeMW': 853,
+                  'tempParis': -1.9, 'mwPerDegree': 2400}
+out['v11'] = v11
+json.dump(out, open(os.path.join(HERE, 'film_data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+print(json.dumps({k: v for k, v in v11.items() if k not in ('ech', 'jan', 'timeline', 'consFcJ', 'dunkel')}, ensure_ascii=False))
+print({d: {k: v for k, v in x.items() if k not in ('fr', 'de')} for d, x in v11['dunkel'].items()})

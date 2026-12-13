@@ -1,0 +1,35 @@
+id     début   durée  fixée par        (légende / texte dessiné / animation, s)
+a1                                0.00  11.38  légende         11.38 / 11.04 / 1.6
+x1                               11.38   9.18  légende         9.18 / 1.56 / 3.6
+acte:Un système déjà tendu       20.56   1.00  
+s1                               21.56  10.38  légende         10.38 / 2.59 / 3.6
+acte:L'erreur                    31.94   1.00  
+b1                               32.94   6.52  légende         6.52 / 5.48 / 3.6
+b2                               39.46   5.85  légende         5.85 / 5.33 / 3.6
+b3                               45.31   9.25  légende         9.25 / 7.7 / 3.6
+acte:Pourquoi                    54.56   1.00  
+w1                               55.56  12.18  légende         12.18 / 6.67 / 8.6
+w2                               67.74  10.25  légende         10.25 / 11.04 / 5.6
+w3                               77.99   9.78  légende         9.78 / 7.19 / 3.6
+acte:Même erreur, deux issues    87.77   1.00  
+m1                               88.77  13.25  légende         13.25 / 3.78 / 3.6
+m2                              102.02   6.58  légende         6.58 / 3.78 / 2.6
+acte:RTE en temps réel          108.60   1.00  
+c1                              109.60   7.38  légende         7.38 / 3.11 / 2.6
+c2                              116.98  11.92  légende         11.92 / 2.81 / 2.6
+e1                              128.90  10.85  légende         10.85 / 4.44 / 2.6
+acte:Le prix                    139.75   1.00  
+p2                              140.75  11.12  légende         11.12 / 13.19 / 3.6
+f1                              151.87  10.72  légende         10.72 / 6.81 / 3.6
+acte:Le réseau a tenu           162.59   1.00  
+q1                              163.59  10.45  légende         10.45 / 4.67 / 6.6
+acte:Ce que ça coûte            174.04   1.00  
+gp1                             175.04  10.58  légende         10.58 / 7.78 / 3.6
+gp2                             185.62   7.65  légende         7.65 / 7.26 / 3.6
+gp3                             193.27  12.25  légende         12.25 / 2.52 / 3.6
+acte:À retenir                  205.52   1.00  
+k1                              206.52   7.38  légende         7.38 / 6.37 / 1.6
+k2                              213.90  14.92  légende         14.92 / 9.41 / 2.6
+k3                              228.82   7.52  légende         7.52 / 6.52 / 1.6
+fin                             236.34   6.00  
+durée totale 242.34 s
