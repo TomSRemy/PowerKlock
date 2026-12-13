@@ -1,9 +1,15 @@
 {
- "updated": "2026-12-13T08:46:53+00:00",
+ "updated": "2026-12-13T11:10:16+00:00",
  "outlets": [
   {
    "outlet": "El Moudjahid",
    "site": "elmoudjahid.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Hürriyet Daily News",
+   "site": "hurriyetdailynews.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
@@ -14,8 +20,14 @@
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "Telecom Review Asia",
-   "site": "telecomreviewasia.com",
+   "outlet": "The Telegraph",
+   "site": "telegraph.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "www.trendingtopics.eu",
+   "site": "trendingtopics.eu",
    "n": 1,
    "first_seen": "2026-12-13"
   }
