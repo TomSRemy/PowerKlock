@@ -1,14 +1,72 @@
 {
  "daily": {
-  "date": "2026-12-11",
-  "updated": "2026-12-11T16:15:23+00:00",
+  "date": "2026-12-14",
+  "updated": "2026-12-13T23:06:02+00:00",
+  "engine": "proxy",
+  "items": [
+   {
+    "id": "alarretdurantpresqueunan",
+    "text": "L'EPR de Flamanville restera à l'arrêt : les producteurs d'électricité devront trouver des alternatives pour compenser la perte de production",
+    "text_en": "The Flamanville EPR will remain shut down: electricity producers will have to find alternatives to compensate for the loss of production",
+    "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
+    "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
+    "sources": [
+     "L'EnerGeek",
+     "Watts Else"
+    ]
+   },
+   {
+    "id": "rdeconomiesrolandlescure",
+    "text": "Roland Lescure vise un milliard d'euros d'économies sur les contrats de soutien aux énergies renouvelables : les fournisseurs d'énergie renouvelable devront adapter leurs stratégies",
+    "text_en": "Roland Lescure aims to save one billion euros on renewable energy support contracts: renewable energy providers will have to adapt their strategies",
+    "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+    "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
+    "sources": [
+     "L'EnerGeek"
+    ]
+   },
+   {
+    "id": "nyndnwejqwqlc4wvbtrueoc5",
+    "text": "Verkor et SIREA s'associent pour développer une offre française de stockage d'électricité : les gestionnaires de réseaux pourront bénéficier de nouvelles solutions de stockage",
+    "text_en": "Verkor and SIREA are partnering to develop a French electricity storage offer: network managers will be able to benefit from new storage solutions",
+    "title": "EnerGaïa : Verkor et SIREA s’associent pour développer une offre française de stockage d’électricité",
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLWJEMDIxcG5oV0pGYUpMRWxfUjJUclgzb1VjZHp5SE5KWmdpRDYwa0JDazVOTnZpTmNWWWFSXzFjZ0hDV3NmM2ZaNE9NNnQ0UWMtS09NNndQeHZNT09yU3ZiUXkxNHlzVTliMTlDTlhpTzR3U1k3Wk01UDY0bVp4T2pGVk1OaHdxVXFUZWswTTRtT1lHZUd5cmdVQVpzTnQxYWEyU2lnbl9MMVlvSmNpZWVYeHNyNDNwejQwQlc4WVBTRUE?oc=5",
+    "sources": [
+     "Tecsol Quotidien"
+    ]
+   },
+   {
+    "id": "lisationbiomethanefrance",
+    "text": "La méthanisation agricole française s'apprête à tourner la page des tarifs d'achat garantis : les producteurs de biométhane devront trouver de nouveaux débouchés",
+    "text_en": "French agricultural methanization is about to turn the page on guaranteed purchase prices: biomethane producers will have to find new outlets",
+    "title": "Méthanisation : Seya enclenche la vitesse supérieure",
+    "link": "https://www.gazdaujourdhui.fr/seya-methanisation-commercialisation-biomethane-france/",
+    "sources": [
+     "Gaz d'aujourd'hui"
+    ]
+   },
+   {
+    "id": "wvinwgwtkvvauhvbll1dwoc5",
+    "text": "La semaine a été tumultueuse pour les marchés de l'électricité en Europe : les acheteurs d'électricité devront être prêts à faire face à des prix volatils",
+    "text_en": "The week has been turbulent for European power markets: electricity buyers will have to be prepared to face volatile prices",
+    "title": "Europe’s Turbulent Week in Power Markets Is a Warning for Winter",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVnBYOFF3S2txcVFiZEd6LW9PN0ZOOXhyOVFOcVpFVnNzQS1QcnhEX1F0QjIxcVFFQUltQm5nUF91R1hmUGg3UF8zS1h0OVBSX1p5ajNPZW14a2JvM1JQQUd6d2hwM3lYSEVVdmNLTXNEOFFPdGpPejZaMzZKaV96MUptSUR6X0tmb2NWYXVIbTdFR3o3Zl9nalZqMDd2bTI4YUJUM3dmTWViNWgwTkVvaUhvbll1dw?oc=5",
+    "sources": [
+     "Bloomberg"
+    ]
+   }
+  ]
+ },
+ "weekly": {
+  "week": "2026-12-14",
+  "updated": "2026-12-13T23:06:02+00:00",
   "engine": "proxy",
   "items": [
    {
     "id": "rlaphase1duprogrammeepr2",
-    "text": "EDF investit dans 6 réacteurs EPR2 : les producteurs d'électricité renouvelable doivent s'adapter",
-    "text_en": "EDF invests in 6 EPR2 reactors: renewable energy producers must adapt",
-    "title": "Le CA d’EDF autorise ce jour à l’unanimité la décision finale d’investissement pour la phase 1 du programme EPR2",
+    "text": "EDF investit dans six réacteurs EPR2 : cela change la production d'électricité nucléaire en France",
+    "text_en": "EDF invests in six EPR2 reactors: this changes nuclear electricity production in France",
+    "title": "Le CA d’EDF autorise à l’unanimité la décision finale d’investissement pour la phase 1 du programme EPR2",
     "link": "https://www.energiesdelamer.eu/2026/12/11/le-ca-dedf-autorise-ce-jour-a-lunanimite-la-decision-finale-dinvestissement-pour-la-phase-1-du-programme-epr2/",
     "sources": [
      "Énergies de la mer",
@@ -17,104 +75,43 @@
     ]
    },
    {
-    "id": "h2vxdmu21ici1gelk4wncoc5",
-    "text": "EDF approuve un plan de 100 milliards d'euros pour 6 réacteurs nucléaires : les coûts de production d'électricité seront impactés",
-    "text_en": "EDF approves a 100 billion euro plan for 6 nuclear reactors: electricity production costs will be impacted",
-    "title": "France's EDF approves €100 billion plan to build six nuclear reactors",
-    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMzM5YnhJOTJ1SGplekxhazhna1NsX3pIZ3pJZDdPeGRZYVFmRHhCd3Ntb21QbmNzcHJqaVhCMFluVFMyLVE2b3VVcEZEVHFuams4aTI3UGE1bDFrVXBHbkNIVnprTlhtR2tFYXVyWVdVTXRpajdGRkZXdFRON2VQN2ZfSG01WE9tQ3FCdld1bF9wYXFiY2ZCU3ZyVXJuLXNfNkFTZndqM2h2VXdmU21ici1Gelk4Wnc?oc=5",
+    "id": "mbreauplushautdepuis2022",
+    "text": "Le prix spot moyen de l'électricité atteint 213 €/MWh : cela change les coûts pour les acheteurs d'électricité",
+    "text_en": "The average spot price of electricity reaches 213 €/MWh: this changes costs for electricity buyers",
+    "title": "Électricité : le prix spot moyen grimpe à 213 €/MWh en novembre, au plus haut depuis 2022",
+    "link": "https://www.lechodusolaire.fr/electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022/?utm_source=rss&utm_medium=rss&utm_campaign=electricite-le-prix-spot-moyen-grimpe-a-213-e-mwh-en-novembre-au-plus-haut-depuis-2022",
     "sources": [
-     "Reuters",
-     "TradingView"
+     "L'Écho du solaire"
     ]
    },
    {
-    "id": "fgznjjiwfzvx0x1thrqqqoc5",
-    "text": "La France lance un appel d'offres pour 640 GWh de biométhane : les fournisseurs de gaz doivent se positionner",
-    "text_en": "France launches a tender for 640 GWh of biomethane: gas suppliers must position themselves",
-    "title": "France opens 640GWh biomethane tender with 15-year contracts",
-    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQX3NZcjlvS0VPVVpFUkhrdTl6VWtidHVMZFF6b29haEljSHp3RUk4bFF4Zmp4c0FwSGgtdmEya00wa2w4b0tvWFFUQ3l5cmdNNWs2VGRXWXBRejRobGhla2xhWHI3YWFqMmI2QTlDM09ZYW1lTFFtVGVaTndFUWUySUN6Z096YlpWcEdTVUJraFgzNjJiWFZVX0x1THRQQQ?oc=5",
-    "sources": [
-     "Bioenergy Insight Magazine"
-    ]
-   },
-   {
-    "id": "xb0clmzaut6rvbzcfhpdgoc5",
-    "text": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies : les contrats d'approvisionnement évoluent",
-    "text_en": "ERG will supply 530 GWh of renewable electricity to TotalEnergies: supply contracts are evolving",
-    "title": "ERG fournira 530 GWh d'électricité renouvelable à TotalEnergies depuis la France",
-    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOczFxQ2dFYS1iTlBOLU9GSFlWSkdzdjFRdmxtaVBTOTV6T3pIVm5iTm9lOGdEd25HY0tsUHJoaGxseXZPckxLems3VTlyVXRTUnd2TDJwRnA3VmJ0bHJjSFc4OWdvRm5GUG1JOFN4MFkwZG1Yd1FMQUU3UzljZ0psTFlWbUxSNzVidEZadXRiUkZydVRYMXB0clMzaUt6RVBzcFhPdg?oc=5",
-    "sources": [
-     "energynews.pro"
-    ]
-   },
-   {
-    "id": "olitainecontinentalehtml",
-    "text": "La CRE publie un modèle de contrat d'accès au réseau pour les installations de production : les règles de raccordement sont fixées",
-    "text_en": "CRE publishes a model contract for access to the grid for production facilities: connection rules are set",
-    "title": "Modèle de Contrat d’Accès et d’Exploitation (CAE) au Réseau public de Distribution d’Enedis pour une Installation de Production de puissance ≤ 36 kVA raccordée en basse tension en France métropolitaine continentale",
-    "link": "https://www.cre.fr/documents/deliberations/modele-de-contrat-dacces-et-dexploitation-cae-au-reseau-public-de-distribution-denedis-pour-une-installation-de-production-de-puissance-36-kva-raccordee-en-basse-tension-en-france-metropolitaine-continentale.html",
-    "sources": [
-     "CRE — Délibérations"
-    ]
-   }
-  ]
- },
- "weekly": {
-  "week": "2026-12-07",
-  "updated": "2026-12-06T23:06:04+00:00",
-  "engine": "proxy",
-  "items": [
-   {
-    "id": "ncasdeprixnegatifsprojet",
-    "text": "Le Sénat refuse la résiliation des contrats d'achat S06 et S10 : les producteurs d'électricité photovoltaïque conservent leurs avantages",
-    "text_en": "The Senate refuses to terminate S06 and S10 purchase contracts: photovoltaic electricity producers retain their benefits",
-    "title": "Solaire : le Sénat a refusé, à l’unanimité, la résiliation des contrats d’achat S06 et S10 et a supprimé la révision des contrats S21 et la baisse des primes versées en cas de prix négatifs (projet de loi de finances…",
-    "link": "https://www.gossement-avocats.com/blog/solaire-le-senat-a-refuse-a-lunanimite-la-resiliation-des-contrats-dachat-s06-et-s10-et-a-supprime-la-revision-des-contrats-s21-et-la-baisse-des-primes-versees-en-cas-de-prix-negatifs-projet/",
-    "sources": [
-     "Gossement Avocats",
-     "Cabinet Gossement AVOCATS"
-    ]
-   },
-   {
-    "id": "oidepermispropositionded",
-    "text": "L'UE accélère les procédures d'octroi de permis pour les réseaux électriques : les projets de production d'énergie renouvelable seront plus rapides",
-    "text_en": "The EU accelerates permit granting procedures for electrical networks: renewable energy production projects will be faster",
-    "title": "Réseaux électriques, stockage d’énergie, production d’énergie renouvelable : accord provisoire du Parlement européen et du Conseil pour accélérer les procédures d’octroi de permis (proposition de directive COM(2025)1007)",
-    "link": "https://www.gossement-avocats.com/blog/reseaux-electriques-stockage-denergie-production-denergie-renouvelable-accord-provisoire-du-parlement-europeen-et-du-conseil-pour-accelerer-les-procedures-doctroi-de-permis-proposition-de-d/",
-    "sources": [
-     "Gossement Avocats",
-     "Cabinet Gossement AVOCATS"
-    ]
-   },
-   {
-    "id": "redffaitdesenvieux440647",
-    "text": "La révision des tarifs de l'éolien en mer est souhaitée par EDF : les coûts de production d'électricité éolienne pourraient baisser",
-    "text_en": "EDF wants to revise offshore wind tariffs: offshore wind electricity production costs could decrease",
-    "title": "Eolien en mer : la révision des tarifs souhaitée par EDF fait des envieux",
-    "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-la-revision-des-tarifs-souhaitee-par-edf-fait-des-envieux-440647/",
-    "sources": [
-     "GreenUnivers"
-    ]
-   },
-   {
-    "id": "fcontractsfor37gwofsolar",
-    "text": "La France veut résilier les contrats de tarif d'achat pour 3,7 GW de solaire : les producteurs d'électricité solaire seront impactés",
-    "text_en": "France wants to terminate 3.7 GW of solar feed-in tariff contracts: solar electricity producers will be affected",
-    "title": "France seeks to terminate feed-in tariff contracts for 3.7 GW of solar",
-    "link": "https://www.pv-magazine.com/2026/12/05/france-seeks-to-terminate-feed-in-tariff-contracts-for-3-7-gw-of-solar/",
+    "id": "forhybridsolarandstorage",
+    "text": "La France envisage des connexions au réseau pour des projets hybrides solaire et stockage : cela change les règles pour les producteurs d'énergie renouvelable",
+    "text_en": "France considers grid connections for hybrid solar and storage projects: this changes rules for renewable energy producers",
+    "title": "France considers 25 MW grid connections for hybrid solar and storage",
+    "link": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
     "sources": [
      "pv magazine"
     ]
    },
    {
-    "id": "rgetiques2050derteentren",
-    "text": "Le Shift réagit aux nouveaux scénarios énergétiques 2050 de RTE : la France doit trouver un équilibre entre nucléaire et renouvelables",
-    "text_en": "The Shift reacts to RTE's new 2050 energy scenarios: France must find a balance between nuclear and renewables",
-    "title": "Réaction du Shift aux nouveaux scénarios “Futurs Énergétiques 2050” de RTE : entre nucléaire et renouvelables, la France ne doit pas choisir",
-    "link": "https://wattselse.com/veille/article/4801/reaction-du-shift-aux-nouveaux-scenarios-futurs-energetiques-2050-de-rte-entre-n",
+    "id": "olitainecontinentalehtml",
+    "text": "La CRE publie un modèle de contrat pour les installations de production d'électricité : cela change les conditions pour les producteurs d'électricité",
+    "text_en": "CRE publishes a contract model for electricity production facilities: this changes conditions for electricity producers",
+    "title": "Modèle de Contrat d’Accès et d’Exploitation (CAE) au Réseau public de Distribution d’Enedis pour une Installation de Production de puissance ≤ 36 kVA raccordée en basse tension en France métropolitaine continentale",
+    "link": "https://www.cre.fr/documents/deliberations/modele-de-contrat-dacces-et-dexploitation-cae-au-reseau-public-de-distribution-denedis-pour-une-installation-de-production-de-puissance-36-kva-raccordee-en-basse-tension-en-france-metropolitaine-continentale.html",
     "sources": [
-     "Watts Else",
-     "The Shift Project"
+     "CRE — Délibérations"
+    ]
+   },
+   {
+    "id": "cme8xblptvmnlqmpqddh3oc5",
+    "text": "La France et l'Italie veulent définir un niveau plancher de stocks de gaz : cela change la sécurité d'approvisionnement en gaz",
+    "text_en": "France and Italy want to define a minimum level of gas stocks: this changes gas supply security",
+    "title": "La France et l’Italie veulent définir un niveau plancher de stocks de gaz afin de faciliter le remplissage en 2027",
+    "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOWExDbWRpaGtwa016eGlIejVWUHVzbDhWLU4xaFhsY0hpcTVEYS0yNGd4d2wzaWIyaV85QWd4MDFJZFFHN0Jnd2IzWE03dW5SZGtNLWlMUjZMZzlncjFJdEtpWGVPdnI4OThPckZXTm8zbUVuVlhMR1d0ZV96QThxYnJIakt3SHlnV0VJZllkckRmSzI1cDNfOWRBMUI1d19WaGxlazkzSDlrOUJzSmVFNnlMSkJDejgwVlk3b2I4cDN4eEJuZWh2Q0wwM0pqVDdaRl9JbExBOTNKdmJNTVJBX0RXWThPQ18zLWRCME8xblpTVmNLQmpqdDh3?oc=5",
+    "sources": [
+     "Contexte"
     ]
    }
   ],
