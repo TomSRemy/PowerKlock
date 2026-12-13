@@ -288,7 +288,7 @@
     const pr = drawFrance(MAPBOX, a);
     txt('Température prévue l\'après-midi (CEPMMT, 14–15 h)', MAPBOX.x + MAPBOX.w / 2, MAPBOX.y - 30, { size: 24, w: 600, col: C.sec, align: 'center', alpha: a });
     txt('prévue la veille → prévue le jour même', MAPBOX.x + MAPBOX.w / 2, MAPBOX.y, { size: 21, col: C.dis, align: 'center', alpha: a });
-    for (const [c, [lo, la]] of Object.entries(D.cities)) { const [x, y] = pr(lo, la); dot(x, y, 5, C.dis); }
+    ctx.save(); ctx.globalAlpha *= a; for (const [c, [lo, la]] of Object.entries(D.cities)) { const [x, y] = pr(lo, la); dot(x, y, 5, C.dis); } ctx.restore();
     const cards = [
       ['Paris', `${nf(D.reprise.tempParis[0], 1)} → ${nf(D.reprise.tempParis[1], 1)} °C`, '− 1,9 °C à Paris, l\'après-midi', 1.6, [40, -90]],
       ['Nantes', '− 2,2 °C', '', 2.6, [-30, 60]],
