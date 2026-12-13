@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T16:30:22+00:00",
+ "updated": "2026-12-13T17:47:16+00:00",
  "outlets": [
   {
    "outlet": "L'Essentiel de l'Éco",
@@ -16,12 +16,6 @@
   {
    "outlet": "El Moudjahid",
    "site": "elmoudjahid.com",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "FinanceFeeds",
-   "site": "financefeeds.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
@@ -58,12 +52,6 @@
   {
    "outlet": "The Telegraph",
    "site": "telegraph.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "Zambia Monitor",
-   "site": "zambiamonitor.com",
    "n": 1,
    "first_seen": "2026-12-13"
   }
