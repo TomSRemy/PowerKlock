@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:47:45+00:00",
+ "updated": "2026-12-13T16:30:22+00:00",
  "outlets": [
   {
    "outlet": "L'Essentiel de l'Éco",
@@ -20,8 +20,20 @@
    "first_seen": "2026-12-13"
   },
   {
+   "outlet": "FinanceFeeds",
+   "site": "financefeeds.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
    "outlet": "Hürriyet Daily News",
    "site": "hurriyetdailynews.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Kurdistan24",
+   "site": "kurdistan24.net",
    "n": 1,
    "first_seen": "2026-12-13"
   },
@@ -38,20 +50,14 @@
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
+   "outlet": "Telecom Review Asia",
+   "site": "telecomreviewasia.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
    "outlet": "The Telegraph",
    "site": "telegraph.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-13"
   },
