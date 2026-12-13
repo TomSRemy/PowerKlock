@@ -1,0 +1,50 @@
+# Texte du film, tour 2 (fil rouge)
+
+Chaque légende répond à la question laissée par la précédente. Entre crochets : ce que montre l'image (le spectateur voit l'image, pas ces crochets).
+
+**Titre** : « Pourquoi l'électricité manquante a-t-elle coûté 4 711 €/MWh le 7 décembre à 15 h 15 ? »
+
+## 1. Le constat
+- c1 [courbe du prix des écarts et du prix fixé la veille ; pic à 15 h 15 ; étiquette « 4 711 €/MWh, prix provisoire »] : « Lundi 7 décembre, 15 h 15 : l'électricité qui manquait aux acteurs du marché s'est payée 4 711 €/MWh. La veille, ce même quart d'heure s'échangeait 333 €/MWh : quatorze fois moins. »
+- c1b [schéma : acheté à l'avance / réellement consommé ; la différence = écart ; flèche vers RTE] : « Fournisseurs, producteurs, industriels achètent et vendent leur électricité à l'avance, quart d'heure par quart d'heure. La différence avec ce qu'ils consomment ou produisent vraiment, c'est leur écart. Celui qui manque le paie à RTE, le gestionnaire du réseau, au prix des écarts ; celui qui a trop est payé. »
+- c2 [zone au-dessus de 1 000 €/MWh grisée sur la courbe] : « Et ce n'est pas un pic isolé : plus de 7 heures au-dessus de 1 000 €/MWh, du jamais vu dans les données publiées par RTE depuis 2016. »
+- c3 [deux vignettes s'annoncent : consommation, solaire] : « Pourquoi tant d'électricité manquante ? La veille, tout le monde s'est engagé sur la base des prévisions. Ce jour-là, elles se sont trompées deux fois. »
+
+## 2. Première erreur : la consommation
+- e1 [consommation prévue la veille / réalisée, écart en rouge, repère à 14 h] : « Première erreur : la consommation. À 14 h, elle dépasse sa prévision de la veille de 7,2 GW, environ un dixième de la consommation française. »
+- e2 [carte des températures ; puis l'écart qui se prolonge le soir] : « Pourquoi ? D'abord le froid : un peu moins d'un degré de moins que prévu en moyenne, jusqu'à 2 °C par endroits. En hiver, chaque degré ajoute environ 2,4 GW (RTE). Le froid explique donc environ un quart de l'écart ; le reste, qui dure encore la nuit tombée, les données publiques ne l'expliquent pas. »
+
+## 3. Deuxième erreur : le solaire
+- s1 [solaire prévu / réalisé, creux en rouge, repère à 14 h] : « Deuxième erreur, au même moment : le solaire. À 14 h, il produit 5,8 GW au lieu des 9,3 GW prévus. »
+- s2 [part du ciel couverte prévue la veille / le jour même ; carte avec icônes] : « Pourquoi ? Les nuages. La veille, les modèles météo annonçaient un ciel à moitié couvert ; le jour même, ils le voient couvert aux trois quarts. »
+
+## 4. Les deux erreurs s'additionnent
+- a1 [les deux aires d'écart s'empilent en une seule, sur la journée] : « Résultat : plus de consommation, moins de production. Les deux erreurs s'additionnent, jusqu'à 10 GW à 14 h. Sur la journée, c'est en moyenne cinq fois l'erreur habituelle de début décembre. »
+- a2 [flèches d'erreurs : un jour ordinaire elles se compensent, le 7 décembre elles s'alignent] : « Et presque tout le monde se trompe dans le même sens. D'habitude, les erreurs des uns et des autres sont petites et dispersées : elles se compensent. Là, c'est la même météo pour tous, prévue avec les mêmes modèles. »
+
+## 5. Pourquoi ce n'est pas corrigé à temps
+- t1 [frise : la veille → le jour même → temps réel] : « Pourquoi ne pas corriger ? Le jour même, les prévisions s'améliorent, sans tout voir : elles se trompent encore de 2 à 3 GW. Et le marché infrajournalier ne trouve de l'électricité que chez ceux qui peuvent encore produire plus ou consommer moins. »
+- t2 [balance qui penche ; bloc « ≈ 4,3 GW » côté réseau] : « Or le réseau doit être équilibré à chaque instant, sinon il risque des coupures : c'est le rôle de RTE. Une partie de l'erreur a été rattrapée, pas tout : à 15 h 15, il manque encore environ 4,3 GW sur le réseau. »
+
+## 6. Comment RTE comble le manque
+- r1 [moyens déjà en service : importations, fioul et charbon allumés ; gaz en grève barré] : « Les moyens bon marché sont déjà pris : la France importe, et même les centrales au fioul et au charbon tournent. Une grève arrête en plus 853 MW de centrales à gaz. »
+- r2 [anneau 4,3 GW : réserves venues de l'étranger, aide d'urgence des voisins, moyens français] : « RTE active donc ses réserves, de la puissance prête à corriger les écarts en quelques minutes. Une bonne part vient de l'étranger : par PICASSO, la plateforme où les gestionnaires européens s'échangent leurs réserves, et par une aide d'urgence demandée directement aux voisins. »
+
+## 7. Le prix
+- p1 [prix de l'énergie de réserve, bande « d'ordinaire », plafond] : « Problème : cette énergie de réserve, d'ordinaire autour de 200 €/MWh, s'envole à 14 458 €/MWh, tout près du plafond européen de 15 000 €/MWh. »
+- p2 [pile d'offres classées par prix ; le besoin avance et le prix grimpe] : « Pourquoi si haut ? Sur PICASSO, les offres sont classées par prix, et la dernière offre appelée fixe le prix pour toutes. Ce jour-là, la demande est forte dans toute la zone reliée à la France, Allemagne comprise, qui paie le même prix : les offres bon marché s'épuisent. »
+- p3 [trois énergies activées : réserve 14 458, offres françaises 857, aide des voisins « prix non publié » ; un curseur glisse vers la moyenne 4 711] : « Et le prix des écarts ? Ce n'est pas 14 458 : c'est la moyenne de toute l'énergie activée par RTE, réserve chère, offres françaises et aide des voisins moins chères, légèrement majorée pour inciter chacun à s'équilibrer. D'où 4 711 €/MWh. »
+
+## 8. Le réseau a tenu
+- f1 [courbe de fréquence et jauge ensemble, seuils] : « Et le risque de coupure ? En début d'après-midi, la fréquence du réseau européen, qui doit rester proche de 50 Hz, descend à 49,889 Hz : un creux net, mais loin de 49,0 Hz, seuil des premières coupures automatiques. Le choc est resté financier. »
+
+## Titre de section : « Et concrètement ? »
+- g1 [production prévue du parc ; vente de la veille] : « Prenons un parc solaire de 10 MWc, c'est-à-dire 10 MW au maximum. La veille, il vend sa production prévue : 18 MWh, pour environ 6 100 €. »
+- g2 [production réelle en dessous ; prix des écarts quart d'heure par quart d'heure ; compteur] : « Le jour même, il produit 34 % de moins : lui aussi est en manque. S'il ne corrige rien, il rachète les 6 MWh manquants au prix des écarts, qui change à chaque quart d'heure : en moyenne 1 300 €/MWh sur ses heures de production, soit environ 7 950 €. »
+- g3 [compteur final] : « Bilan : 6 100 € de vente, 7 950 € d'écarts. Sa journée finit dans le rouge, environ −1 850 €. »
+
+## 9. Ouverture
+- k1 [3 décembre : prix France et Allemagne alignés ; flèche d'export] : « Quatre jours plus tôt, pendant la Dunkelflaute, ces jours de peu de vent et de soleil, la France exportait beaucoup. Les marchés étant reliés, nos prix spot, fixés la veille, se sont alignés sur ceux de l'Allemagne, jusqu'à 865 €/MWh. »
+- k2 [7 décembre : l'anneau, part venue des voisins] : « Le 7 décembre, à l'inverse, nos voisins ont couvert une bonne part du manque français. »
+- k3 [les deux vignettes côte à côte] : « Deux faces de l'interconnexion européenne en moins d'une semaine. »
+- Puis l'animation de clôture du film Dunkelflaute (pic, bille, logo).
