@@ -1,47 +1,39 @@
 {
- "updated": "2026-12-12T16:32:06+00:00",
- "asof": "2026-12-12",
+ "updated": "2026-12-13T06:32:31+00:00",
+ "asof": "2026-12-13",
  "engine": "brief",
- "brief_written": "2026-12-12T04:53:38+00:00",
+ "brief_written": "2026-12-13T04:51:35+00:00",
  "morning": {
-  "nuclear_gw": 48.9
+  "nuclear_gw": 51.14
  },
  "context": [
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "Le spot français remonte à 190 €/MWh pour ce samedi, en hausse de 4 % sur vendredi, avec un vent d'environ 30 % sous sa normale. La France cote au même prix que la Belgique une grande partie de la journée, et à peine au-dessus de l'Allemagne, à 188 €/MWh.",
-   "text_en": "The French spot rises to 190 €/MWh for this Saturday, up 4 % on Friday, with wind about 30 % below normal. France trades at the same price as Belgium for much of the day, and barely above Germany, at 188 €/MWh.",
-   "tone": "up"
+   "text": "Le spot français recule à 157 €/MWh pour ce dimanche, en baisse de 18 % sur samedi, avec un vent environ 30 % au-dessus de sa normale et des températures supérieures de 3 °C aux normales. L'Allemagne cote plus bas, à 146 €/MWh.",
+   "text_en": "The French spot falls to 157 €/MWh for this Sunday, down 18 % on Saturday, with wind about 30 % above normal and temperatures 3 °C above normal. Germany trades lower, at 146 €/MWh.",
+   "tone": "down"
+  },
+  {
+   "topic": "Gaz",
+   "topic_en": "Gas",
+   "text": "Le spot passe ainsi nettement sous le coût d'une centrale au gaz, d'environ 178 €/MWh avec un gaz à 74 €/MWh à la clôture de vendredi.",
+   "text_en": "The spot thus falls well below a gas plant's cost, about 178 €/MWh with gas at 74 €/MWh at Friday's close.",
+   "tone": "flat"
   },
   {
    "topic": "Nucléaire",
    "topic_en": "Nuclear",
-   "text": "Le nucléaire disponible recule nettement, à environ 48,9 GW d'après les arrêts déclarés, soit 2,1 GW de moins en un jour et 7,8 GW sous la prévision de l'exploitant. Aucun article n'explique encore ce recul.",
-   "text_en": "Available nuclear falls sharply, to about 48.9 GW according to declared outages, 2.1 GW less in a day and 7.8 GW below the operator's forecast. No article explains this drop yet.",
-   "tone": "up"
-  },
-  {
-   "topic": "Gaz et courbe",
-   "topic_en": "Gas and curve",
-   "text": "Le gaz a reculé de 5 % vendredi, à 74 €/MWh, avec des importations de GNL proches de leurs records. Le coût d'une centrale au gaz descend vers 178 €/MWh, et la prime du spot au-dessus de ce coût reste faible. La courbe suit : le contrat janvier perd 4 % à 185 €/MWh et le Cal 27 2 % à 114 €/MWh.",
-   "text_en": "Gas fell 5 % on Friday, to 74 €/MWh, with LNG imports close to their records. A gas plant's cost drops towards 178 €/MWh, and the spot's premium above that cost stays small. The curve follows: the January contract loses 4 % to 185 €/MWh and Cal 27 2 % to 114 €/MWh.",
+   "text": "Le nucléaire disponible remonte à environ 51,1 GW d'après les arrêts déclarés, après le creux de samedi, mais reste 5,6 GW sous la prévision de l'exploitant.",
+   "text_en": "Available nuclear rises back to about 51.1 GW according to declared outages, after Saturday's dip, but stays 5.6 GW below the operator's forecast.",
    "tone": "down"
   },
   {
    "topic": "À venir",
    "topic_en": "Ahead",
-   "text": "Le vent revient dimanche, puis faiblit nettement du 14 au 16 décembre, à environ la moitié de sa normale le 15, avec des températures un peu au-dessus des normales. Avec un parc nucléaire en retrait, ces trois jours sont les plus exposés de la semaine.",
-   "text_en": "Wind returns on Sunday, then weakens markedly from 14 to 16 December, to about half of normal on the 15th, with temperatures slightly above normal. With the nuclear fleet down, these three days are the week's most exposed.",
-   "tone": "down"
-  },
-  {
-   "topic": "Depuis ce matin",
-   "topic_en": "Since this morning",
-   "kind": "since",
-   "text": "Day-ahead de demain 157 €/MWh (−18 % sur aujourd'hui) ; TTF 73,6 €/MWh (−0,4 % sur la veille).",
-   "text_en": "Tomorrow's day-ahead 157 €/MWh (−18 % on today); TTF 73.6 €/MWh (−0.4 % on the day before).",
-   "tone": "down"
+   "text": "Le vent tomberait à environ la moitié de sa normale mardi 15 et resterait faible mercredi, malgré une douceur qui dure : ces deux jours sont les plus exposés de la semaine, avant le retour du vent à partir du 18.",
+   "text_en": "Wind would fall to about half of normal on Tuesday 15th and stay weak on Wednesday, despite lasting mild weather: these two days are the week's most exposed, before wind returns from the 18th.",
+   "tone": "flat"
   }
  ],
  "outlook": {
