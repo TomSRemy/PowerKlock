@@ -223,7 +223,8 @@
     c2: 'Source : RTE, éCO2mix ; déclarations REMIT d\'Engie (Combigolfe, Cycofos)',
     e1: 'Source : RTE / PICASSO (réserve secondaire importée), RTE (secours) · valeurs reprises, à confirmer',
     f1: 'Source : RTE via ENTSO-E, prix des écarts (provisoires) ; PICASSO via TransnetBW · 15 h 15',
-    k2: 'Source : ENTSO-E, prix de la veille France et Allemagne, 3 déc. 2026',
+    k2: 'Source : ENTSO-E, prix de la veille France et Allemagne (3 déc.) ; RTE, PICASSO (7 déc., valeurs reprises)',
+    k4: 'Source : ENTSO-E, prix de la veille France et Allemagne (3 déc.) ; RTE, PICASSO (7 déc., valeurs reprises)',
     gp1: 'Calcul illustratif PowerKlock ; l\'écart est payé par le responsable d\'équilibre, en général l\'agrégateur',
     gp2: 'Calcul illustratif PowerKlock ; l\'écart est payé par le responsable d\'équilibre, en général l\'agrégateur',
     gp3: 'Calcul illustratif PowerKlock ; l\'écart est payé par le responsable d\'équilibre, en général l\'agrégateur',
@@ -803,29 +804,47 @@
 
   // À retenir
   function drawK(S, n) {
-    const rows = [
-      { y: 190, t: 'Un système déjà tendu, une erreur partagée', k: 'plus de 7 heures au-dessus de 1 000 €/MWh', kc: C.r },
-      { y: 410, t: 'Les voisins ont couvert une bonne part du manque', k: '', kc: C.y },
-      { y: 630, t: 'Ont perdu : les acteurs en manque', k: 'ont gagné : ceux en excédent et les moyens flexibles', kc: C.y },
-    ];
-    rows.forEach((r, i) => {
-      if (i + 1 > n) return;
-      const a = i + 1 < n ? 0.45 : ease(P(S.lt, 0.1, 0.6));
-      line([[140, r.y - 40], [1780, r.y - 40]], C.grid, 1.5, null, a);
-      txt(String(i + 1), 150, r.y + 60, { size: 110, w: 700, col: C.y, alpha: a });
-      txt(r.t, 270, r.y + 30, { size: 40, w: 600, col: C.txt, alpha: a });
-      if (r.k) txt(r.k, 270, r.y + 86, { size: 30, w: 700, col: r.kc, alpha: a });
-    });
-    if (n === 2) {
-      // two small panels: 3 Dec FR = DE at peak hours ; 7 Dec neighbours
-      const dk = V.dunkel['2026-12-03'];
-      const ts = [S.at('Quatre'), S.at('865') + 0.3];
-      const a = ease(P(S.lt, ts[0], ts[0] + 0.5));
-      const ch = chart({ x: 1380, y: 360, w: 400, h: 110 }, 0, 24, 0, 900);
-      lines(qpts(ch, dk.de, { step: true, upto: lerp(0, 24, a) }), C.sec, 2, null, a);
-      lines(qpts(ch, dk.fr, { step: true, upto: lerp(0, 24, a) }), C.y, 2, null, a);
-      txt('3 décembre : aux heures de pointe, prix français = prix allemand (' + nf(Math.round(dk.peak)) + ' €/MWh)', 270, 496, { size: 26, w: 600, col: C.y, alpha: a });
-      txt('— France  — Allemagne', 1380, 350, { size: 18, col: C.sec, alpha: a, tick: true });
+    // n: 1 = k1, 3 = k3 (typographic rows), 2 = k2 (two vignettes), 4 = k4 (vignettes + closing line)
+    if (n === 1 || n === 3) {
+      const rows = [
+        { y: 250, t: 'Un système déjà tendu, une erreur partagée', k: 'plus de 7 heures au-dessus de 1 000 €/MWh', kc: C.r },
+        { y: 520, t: 'Ont perdu : les acteurs en manque', k: 'ont gagné : ceux en excédent et les moyens flexibles', kc: C.y },
+      ];
+      rows.forEach((r, i) => {
+        if (n === 1 && i) return;
+        const a = n === 3 && i === 0 ? 0.45 : ease(P(S.lt, 0.1, 0.6));
+        line([[140, r.y - 50], [1780, r.y - 50]], C.grid, 1.5, null, a);
+        txt(String(i + 1), 150, r.y + 60, { size: 110, w: 700, col: C.y, alpha: a });
+        txt(r.t, 270, r.y + 30, { size: 40, w: 600, col: C.txt, alpha: a });
+        txt(r.k, 270, r.y + 86, { size: 30, w: 700, col: r.kc, alpha: a });
+      });
+      return;
+    }
+    const dk = V.dunkel['2026-12-03'], R = V.reprise;
+    const a = n === 4 ? 1 : ease(P(S.lt, 0.1, 0.8));
+    const b = n === 4 ? 1 : ease(P(S.lt, S.at('Le 7'), S.at('Le 7') + 0.6));
+    // left vignette: 3 Dec, FR and DE day-ahead
+    txt('3 décembre', 200, 200, { size: 32, w: 700, col: C.txt, alpha: a });
+    const ch = chart({ x: 200, y: 250, w: 680, h: 230 }, 0, 24, 0, 900);
+    lines(qpts(ch, dk.de, { step: true, upto: lerp(0, 24, a) }), C.sec, 2, null, a);
+    lines(qpts(ch, dk.fr, { step: true, upto: lerp(0, 24, a) }), C.y, 2.5, null, a);
+    txt('— France  — Allemagne (prix de la veille)', 200, 520, { size: 20, col: C.sec, alpha: a, tick: true });
+    if (n === 2) txt('jusqu\'à ' + nf(Math.round(dk.peak)) + ' €/MWh', ch.X(0.5), ch.Y(650), { size: 32, w: 700, col: C.r, alpha: ease(P(S.lt, S.at('865'), S.at('865') + 0.5)) });
+    // right vignette: 7 Dec, shortfall covered by neighbours
+    txt('7 décembre, 15 h 15', 1040, 200, { size: 32, w: 700, col: C.txt, alpha: b });
+    const k = 680 / R.imbalanceMW, fr = R.imbalanceMW - R.afrrImportMW - R.emergency1515MW;
+    ctx.save(); ctx.globalAlpha *= b;
+    ctx.fillStyle = '#5b6f86'; ctx.fillRect(1040, 320, fr * k - 3, 90);
+    ctx.fillStyle = C.y; ctx.fillRect(1040 + fr * k, 320, R.afrrImportMW * k - 3, 90);
+    ctx.fillStyle = C.hyd; ctx.fillRect(1040 + (fr + R.afrrImportMW) * k, 320, R.emergency1515MW * k, 90);
+    ctx.restore();
+    txt('manque français ≈ 4,3 GW', 1040, 300, { size: 22, col: C.sec, alpha: b });
+    txt('réserves partagées et secours des voisins :', 1040, 460, { size: 26, w: 600, col: C.txt, alpha: b });
+    txt('plus de la moitié', 1040, 500, { size: 30, w: 700, col: C.hyd, alpha: b });
+    if (n === 4) {
+      const c = ease(P(S.lt, 0.1, 0.7));
+      txt('Deux faces de l\'interconnexion européenne', W / 2, 660, { size: 58, w: 700, col: C.txt, align: 'center', alpha: c });
+      txt('en moins d\'une semaine', W / 2, 735, { size: 58, w: 700, col: C.y, align: 'center', alpha: c });
     }
   }
 
@@ -872,9 +891,9 @@
     txt('7 décembre : quand la prévision décroche · décembre 2026', 300, 80, { size: 18, col: C.dis, tick: true });
   }
   const gapOf = (w, sp) => (!w.sp ? 0 : w.thin ? sp * 0.45 : sp);
-  function layoutCaption(cap, dur) {
+  function layoutCaption(cap, dur, size = 38) {
     const wt = Rythme.wordTimes(cap, dur);
-    const size = 38, maxw = BAND.w - 120, sp = tw(' ', size, 600);
+    const maxw = BAND.w - 120, sp = tw(' ', size, 600);
     const lines_ = [[]]; let cw = 0;
     wt.units.forEach((u, ui) => {
       const words = wt.words.filter((w) => w.unit === ui);
@@ -884,6 +903,7 @@
     });
     // no single short unit alone on the last line
     if (lines_.length > 1 && lines_[lines_.length - 1].length === 1) { const prev = lines_[lines_.length - 2]; if (prev.length > 2) lines_[lines_.length - 1].unshift(prev.pop()); }
+    if (lines_.length > 3 && size > 31) return layoutCaption(cap, dur, 31);
     return { wt, lines: lines_, size, sp };
   }
   const capCache = {};
@@ -891,7 +911,7 @@
     const key = id + dur; const L = capCache[key] || (capCache[key] = layoutCaption(CAP[id], dur));
     rrect(BAND.x, BAND.y, BAND.w, BAND.h, 10, '#0e151c', '#162231');
     ctx.fillStyle = C.y; ctx.fillRect(BAND.x, BAND.y, 6, BAND.h);
-    const lh = 54; const y0 = BAND.y + BAND.h / 2 - (L.lines.length - 1) * lh / 2 + 13;
+    const lh = L.size * 1.4; const y0 = BAND.y + BAND.h / 2 - (L.lines.length - 1) * lh / 2 + 13;
     L.lines.forEach((ln, li) => {
       let x = BAND.x + 50; const y = y0 + li * lh;
       ln.forEach((u, ui) => {
@@ -922,12 +942,12 @@
     c1: { draw: (S) => drawC(S, 1), anim: 2 }, c2: { draw: (S) => drawC(S, 2), anim: 2 }, e1: { draw: (S) => drawC(S, 3), anim: 2 },
     p2: { draw: drawP2, anim: 3 }, f1: { draw: drawF1, anim: 3 }, q1: { draw: (S) => drawQ(S, 1), anim: 6 },
     gp1: { draw: (S) => drawGP(S, 1), anim: 3 }, gp2: { draw: (S) => drawGP(S, 2), anim: 3 }, gp3: { draw: (S) => drawGP(S, 3), anim: 3 },
-    k1: { draw: (S) => drawK(S, 1), anim: 1 }, k2: { draw: (S) => drawK(S, 2), anim: 2 }, k3: { draw: (S) => drawK(S, 3), anim: 1 },
+    k1: { draw: (S) => drawK(S, 1), anim: 1 }, k3: { draw: (S) => drawK(S, 3), anim: 1 }, k2: { draw: (S) => drawK(S, 2), anim: 2 }, k4: { draw: (S) => drawK(S, 4), anim: 1 },
   };
   const ACTS = [
     ['Le constat', ['a1', 'x1']], ['Un système déjà tendu', ['s1']], ['L\'erreur', ['b1', 'b2', 'b3']], ['Pourquoi', ['w1', 'w2', 'w3']],
     ['Même erreur, deux issues', ['m1', 'm2']], ['RTE en temps réel', ['c1', 'c2', 'e1']], ['Le prix', ['p2', 'f1']],
-    ['Le réseau a tenu', ['q1']], ['Ce que ça coûte', ['gp1', 'gp2', 'gp3']], ['À retenir', ['k1', 'k2', 'k3']],
+    ['Le réseau a tenu', ['q1']], ['Ce que ça coûte', ['gp1', 'gp2', 'gp3']], ['À retenir', ['k1', 'k3', 'k2', 'k4']],
   ];
   // measure the text each scene really draws (DA § 2: timing measured on the real scene)
   function measure(id) {

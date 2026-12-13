@@ -1,4 +1,4 @@
-# 7 décembre : quand la prévision décroche (plan v11, validé par Tom le 13 déc. 2026)
+# 7 décembre : quand la prévision décroche (plan v12, modifications validées par Tom le 13 déc. 2026)
 
 Histoire : un système déjà tendu (froid, peu de vent, la France importatrice) prend une erreur de prévision partagée par tous ; la prévision du jour même la voyait, mais trop peu l'ont corrigée à temps ; il en sort plus de 7 heures de pénurie, les réserves les plus chères, une facture lourde pour les acteurs en manque, une forte rémunération pour ceux en excédent et pour la flexibilité.
 
@@ -20,7 +20,7 @@ Chaque chiffre est recalculé dans `build_data.py` ; s'il ne retombe pas, le sig
 **3. L'erreur** (consommation, puis solaire, puis la somme ; un panneau à la fois)
 - b1 : « Puis la consommation dépasse sa prévision de la veille, jusqu'à {r:7 200 MW}. »
 - b2 : « Et le solaire produit {r:5,8 GW} à 14 h, au lieu des 9,3 GW prévus. »
-- b3 : « À 14 h, l'écart total aux prévisions atteint {r:environ 10 GW}, cinq fois plus que les autres jours de début décembre. »
+- b3 : « À 14 h, l'écart total aux prévisions atteint {r:environ 10 GW}, environ cinq fois l'écart moyen des autres jours de début décembre. »
 - Écran b3 : la somme à 14 h, écrite (consommation + 7,2 ; solaire − 3,5 ; éolien ; total ≈ 10,4 GW), avec les valeurs exactes recalculées ; « × 5 » comparé au maximum des autres jours.
 
 **4. Pourquoi**
@@ -59,7 +59,8 @@ Chaque chiffre est recalculé dans `build_data.py` ; s'il ne retombe pas, le sig
 
 **10. À retenir**
 - k1 : « Un système déjà tendu, une erreur de prévision partagée : plus de 7 heures de pénurie. »
-- k2 : « Les voisins ont couvert une bonne part du manque. Quatre jours plus tôt, pendant la Dunkelflaute allemande, nos prix s'étaient alignés sur ceux de l'Allemagne aux heures de pointe, jusqu'à {r:865 €/MWh}. »
+- k2 : « Le 3 décembre, pendant la Dunkelflaute, les prix spot français étaient élevés, tirés vers le haut par le couplage avec nos voisins européens : jusqu'à {r:865 €/MWh}. Le 7 décembre, les réserves partagées en Europe et le secours des voisins ont couvert plus de la moitié du manque français, et aidé le réseau à tenir. »
+- k4 : « Deux faces de l'interconnexion européenne en moins d'une semaine. »
 - k3 : « Ont perdu : les acteurs en manque. Ont gagné : ceux en excédent et les moyens flexibles. »
 - Écran : trois énoncés typographiques ; pour k2, deux vignettes « 3 décembre : aux heures de pointe, prix français = prix allemand (865 €/MWh) » et « 7 décembre : une bonne part du manque couverte par nos voisins » (légende k2 corrigée le 13 déc. : pas de formulation causale ; vérifié sur les prix de la veille FR et DE_LU au quart d'heure, `data/history/daily`). Puis la fin de marque.
 
@@ -67,3 +68,7 @@ Chaque chiffre est recalculé dans `build_data.py` ; s'il ne retombe pas, le sig
 ## Corrections du 13 déc. (reconstruction v11)
 - s1 : « dès 11 h » → « à partir de midi » : éCO2mix temps réel, les échanges physiques sont encore exportateurs à 11 h (− 798 MW) et restent importateurs à partir de 12 h 00.
 - gp3 : « environ 1 % » → « environ 0,25 % » : − 1 860 € pour un revenu annuel recalculé de ≈ 746 000 € (10 MWc au profil solaire national, déc. 2025 – nov. 2026, prix de la veille).
+
+## Changements v12 (13 déc.)
+- k2 remplacée ; nouvelle phrase de clôture k4, typographique, sous les deux vignettes « 3 décembre » / « 7 décembre », juste avant la fin de marque. Ordre de la séquence 10 : k1, k3, k2, k4.
+- b3 : « environ cinq fois l'écart moyen des autres jours » (définition × 4,87).
