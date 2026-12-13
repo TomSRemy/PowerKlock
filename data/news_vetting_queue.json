@@ -1,27 +1,21 @@
 {
- "updated": "2026-12-13T05:47:11+00:00",
+ "updated": "2026-12-13T08:46:53+00:00",
  "outlets": [
   {
-   "outlet": "FinanceFeeds",
-   "site": "financefeeds.com",
+   "outlet": "El Moudjahid",
+   "site": "elmoudjahid.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "Firstpost",
-   "site": "firstpost.com",
+   "outlet": "L'Essentiel de l'Éco",
+   "site": "lessentieldeleco.fr",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "Lavoixdefrance.fr",
-   "site": "lavoixdefrance.fr",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
+   "outlet": "Telecom Review Asia",
+   "site": "telecomreviewasia.com",
    "n": 1,
    "first_seen": "2026-12-13"
   }
