@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-13T11:10:16+00:00",
+ "updated": "2026-12-13T11:26:45+00:00",
  "outlets": [
+  {
+   "outlet": "www.trendingtopics.eu",
+   "site": "trendingtopics.eu",
+   "n": 2,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Courrier picard",
+   "site": "courrier-picard.fr",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
   {
    "outlet": "El Moudjahid",
    "site": "elmoudjahid.com",
@@ -20,14 +32,20 @@
    "first_seen": "2026-12-13"
   },
   {
+   "outlet": "Lavoixdefrance.fr",
+   "site": "lavoixdefrance.fr",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
    "outlet": "The Telegraph",
    "site": "telegraph.co.uk",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "www.trendingtopics.eu",
-   "site": "trendingtopics.eu",
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-13"
   }
