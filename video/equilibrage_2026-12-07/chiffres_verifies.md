@@ -33,3 +33,20 @@ Chaque chiffre affiché doit être recalculé depuis la source indiquée ; s'il 
 | 5 janv. 2026 | consommation jusqu'à 88 GW ; écart à la prévision de la veille ≈ + 4,9 GW à 13 h, + 5,3 GW à 14 h ; la France exporte 1,6 à 2,9 GW de 13 h à 15 h ; 7 quarts d'heure ≥ 1 000 €/MWh | éCO2mix (ODRÉ, eco2mix-national-cons-def ; ech_physiques négatif = export) |
 | Contexte du 7 déc. | France importatrice dès 11 h (≈ 0,8 à 1,6 GW l'après-midi, 5,5 à 7,8 GW le soir) après des exportations de 2 à 8 GW du 1er au 6 déc. ; éolien ≈ 1 GW ; fioul ≈ 1,3 GW dès 8 h ; hydraulique 11,3 GW à 14 h → 15,1 GW à 18 h ; écart de consommation encore + 4,1 à + 4,5 GW de 18 h à 20 h ; prévision RTE du jour même : erreur ≈ 2 GW à 15 h, 3,3 GW au plus ; prix des écarts ≥ 1 000 €/MWh de 10 h 15 à 18 h 45 ; excédent payé 4 241 €/MWh à 15 h 15 | éCO2mix temps réel (relecture experte, à recalculer dans build_data) ; dépôt fr_imbalance_price |
 | aFRR France 15 h 15 | 14 458,14 €/MWh (remplace 14 433, non retrouvé) | dépôt `fr_afrr_energy/2026-12.json` (PICASSO) |
+
+## Vérifications du 13-14 déc. 2026
+Extraits bruts dans `verif/` (téléchargés le 13 déc. vers 23 h 45 UTC).
+
+| Chiffre | Verdict | Source et valeur |
+|---|---|---|
+| Déséquilibre du système à 15 h 15 : ≈ 4,3 GW (− 1 071,72 MWh) | **vérifié** | RTE, API publique `services-rte.com/cms/open_data/v1/imbalances?startDate=07/12/2026` : − 1 071,72 MWh, tendance « HAUSSE », mis à jour le 10 déc. → 4 287 MW (`verif/rte_imbalances_2026-12-07.json`). Le manque n'est pas le plus fort à 15 h 15 : − 1 185 MWh (≈ 4,7 GW) à 14 h 15 ; > 1 000 MWh de 12 h 30 à 15 h 15 par intermittence |
+| Secours des voisins ≈ 2 GW à 15 h 15 | **vérifié** | RTE, `.../balancing_volumes_prices/volumes/table?startDate=07/12/2026`, `tso_mutual_emergency` : 487,5 MWh à 15 h 15 = 1 950 MW ; dès 11 h (650 MW), 3 050 MW de 17 h à 17 h 30 (`verif/rte_volumes_table_2026-12-07.json`) |
+| aFRR activée 1 452 MW à 15 h 15 | **vérifié** | même source, `afrr.rise` 363,11 MWh = 1 452 MW |
+| « Reconstitution des marges » 273 MWh | volume **vérifié**, libellé à confirmer | même source, `activation_non_pc` 273,17 MWh (libellé RTE « activations non PC », pas « reconstitution des marges ») ; prix 857 €/MWh non retrouvé |
+| Autres volumes à la hausse, 15 h 15 | pour info | mFRR 13,25 ; RR 28,25 ; FCR 28,99 ; contre-échanges 25 (hausse) / 200 (baisse) MWh |
+| Prix des écarts 4 711 / 4 241 €/MWh ; k = 5,25 % | **vérifié** | RTE, `.../open_data/v1/price?startDate=07/12/2026` : PRE 4 710,97 (manque) / 4 240,99 (excédent) ; PMP hausse 4 475,98 ; 4 475,98 × 1,0525 = 4 711,0 et × 0,9475 = 4 241,0 (`verif/rte_price_2026-12-07.json`) |
+| 14 433 €/MWh | **origine retrouvée** | RTE, même fichier, PME (prix marginal) hausse 15 h 15 = 14 433 ; PICASSO (moyenne des cycles de 4 s) = 14 458,14 : deux définitions, toutes deux justes |
+| Prix aFRR identique en Allemagne | **vérifié** | dépôt `fr_afrr_bids` / `de_afrr_energy` : 14 458 FR = 14 458 DE à 15 h 15, 14 298 = 14 298 à 15 h 30 ; différents avant et après (`verif/picasso_prix_fr_de_2026-12-07.json`) |
+| PICASSO : 666 MW importés | **non vérifiable ici** | ENTSO-E (transparency.entsoe.eu) et TransnetBW (api.transnetbw.de) refusés par le réseau de cette session ; le champ RTE `xb_balancing` est vide ; l'archive RTE « standard_afrr_data » exige un compte |
+| Grève 853 MW (Combigolfe 425 + Cycofos 428) depuis le 6 déc. 19 h UTC | **vérifié** | ENTSO-E A80 dans le dépôt (`data/history/fr_outages.json`) : COMBIGOLFE CCG 425 MW et CYCOFOS PL1 428 MW indisponibles du 2026-12-06T19:00Z au 12 déc., motif « Strike notice » (`verif/entsoe_A80_greve_fos_2026-12-06.json`). Première déclaration Combigolfe publiée le 6 déc. 16 h 26 UTC, après la fermeture du marché de la veille |
+| Open-Meteo : − 0,7 / − 0,8 °C ; Paris ≈ − 2 °C ; nuages ≈ 50 → ≈ 77 % | **non vérifiable ici** | previous-runs-api.open-meteo.com et api.open-meteo.com répondent HTTP 429 (quota journalier épuisé) le 13 déc. à 23 h 45 UTC (`verif/open-meteo_previous-runs_429.txt`) ; valeurs reprises du tableau ci-dessus. Note : 50 → 77 % = moyenne CEPMMT et Météo-France ; ICON annonçait déjà 73 % la veille |

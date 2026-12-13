@@ -1,0 +1,51 @@
+{
+ "source": "ENTSO-E Transparency Platform, unavailability of generation and production units (A80, A77), France",
+ "extracted_from": "data/history/fr_outages.json",
+ "events": [
+  {
+   "id": "4IILFSg691j0nwEfORYBDg",
+   "rev": 4,
+   "unit": "COMBIGOLFE CCG",
+   "psr": "B04",
+   "fuel": "gas",
+   "type": "planned",
+   "start": "2026-12-06T18:30Z",
+   "end": "2026-12-06T18:59Z",
+   "nominal": 425.0,
+   "avail": 0.0,
+   "unavail": 425.0,
+   "reason": "Awaiting information",
+   "published": "2026-12-06T16:26:30Z"
+  },
+  {
+   "id": "uyLjF-cC14wHIdX1eNH-UA",
+   "rev": 7,
+   "unit": "COMBIGOLFE CCG",
+   "psr": "B04",
+   "fuel": "gas",
+   "type": "planned",
+   "start": "2026-12-06T19:00Z",
+   "end": "2026-12-12T01:00Z",
+   "nominal": 425.0,
+   "avail": 0.0,
+   "unavail": 425.0,
+   "reason": "Strike notice",
+   "published": "2026-12-12T00:52:34Z"
+  },
+  {
+   "id": "OOMn2D0fr8CI3gfKRh3zLg",
+   "rev": 10,
+   "unit": "CYCOFOS PL1",
+   "psr": "B04",
+   "fuel": "gas",
+   "type": "planned",
+   "start": "2026-12-06T19:00Z",
+   "end": "2026-12-12T18:00Z",
+   "nominal": 428.0,
+   "avail": 0.0,
+   "unavail": 428.0,
+   "reason": "Strike notice",
+   "published": "2026-12-12T17:22:34Z"
+  }
+ ]
+}
