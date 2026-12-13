@@ -3393,6 +3393,206 @@
     "en": "Little-known news site."
    },
    "date": "2026-12-12"
+  },
+  "Le Quotidien d'Oran": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien algérien.",
+    "en": "Algerian daily newspaper."
+   },
+   "date": "2026-12-13"
+  },
+  "1News.az": {
+   "level": "state",
+   "why": {
+    "fr": "Média azerbaïdjanais proche du pouvoir.",
+    "en": "Azerbaijani outlet close to the government."
+   },
+   "date": "2026-12-13"
+  },
+  "24matins": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu fiable.",
+    "en": "News site of uncertain reliability."
+   },
+   "date": "2026-12-13"
+  },
+  "Buttondown": {
+   "level": "unverified",
+   "why": {
+    "fr": "Plateforme de lettres d’information personnelles.",
+    "en": "Personal newsletter platform."
+   },
+   "date": "2026-12-13"
+  },
+  "Dawn": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien pakistanais de référence.",
+    "en": "Leading Pakistani daily."
+   },
+   "date": "2026-12-13"
+  },
+  "electricitymaps.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Fournisseur de données sur l’électricité.",
+    "en": "Electricity data provider."
+   },
+   "date": "2026-12-13"
+  },
+  "ENGIE": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site commercial d’un fournisseur d’énergie.",
+    "en": "An energy supplier’s commercial site."
+   },
+   "date": "2026-12-13"
+  },
+  "globaloilshock.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-13"
+  },
+  "Haaretz": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien israélien.",
+    "en": "Israeli daily newspaper."
+   },
+   "date": "2026-12-13"
+  },
+  "Kurdistan TV": {
+   "level": "state",
+   "why": {
+    "fr": "Chaîne liée au pouvoir régional kurde.",
+    "en": "Channel linked to the Kurdish regional government."
+   },
+   "date": "2026-12-13"
+  },
+  "L'Union": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional (Champagne-Ardenne).",
+    "en": "Regional daily (Champagne-Ardenne)."
+   },
+   "date": "2026-12-13"
+  },
+  "Le Journal Toulousain": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire régional.",
+    "en": "Regional weekly."
+   },
+   "date": "2026-12-13"
+  },
+  "leconseilpatrimoine.fr": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de conseil patrimonial.",
+    "en": "Wealth-advice site."
+   },
+   "date": "2026-12-13"
+  },
+  "Maison et Domotique": {
+   "level": "press",
+   "why": {
+    "fr": "Site spécialisé en domotique.",
+    "en": "Home automation news site."
+   },
+   "date": "2026-12-13"
+  },
+  "Qatar Tribune": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien qatari.",
+    "en": "Qatari daily newspaper."
+   },
+   "date": "2026-12-13"
+  },
+  "qz.com": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique (Quartz).",
+    "en": "Business outlet (Quartz)."
+   },
+   "date": "2026-12-13"
+  },
+  "remio": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-13"
+  },
+  "Roya News": {
+   "level": "press",
+   "why": {
+    "fr": "Chaîne d’information jordanienne.",
+    "en": "Jordanian news channel."
+   },
+   "date": "2026-12-13"
+  },
+  "Simply Wall St": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site d’analyse boursière.",
+    "en": "Stock analysis site."
+   },
+   "date": "2026-12-13"
+  },
+  "Sudinfo": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien belge.",
+    "en": "Belgian daily newspaper."
+   },
+   "date": "2026-12-13"
+  },
+  "The Star": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien malaisien.",
+    "en": "Malaysian daily newspaper."
+   },
+   "date": "2026-12-13"
+  },
+  "TodayPress.tv": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site inconnu.",
+    "en": "Unknown site."
+   },
+   "date": "2026-12-13"
+  },
+  "UzDaily.uz": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique ouzbek.",
+    "en": "Uzbek business outlet."
+   },
+   "date": "2026-12-13"
+  },
+  "Yeni Safak English": {
+   "level": "activist",
+   "why": {
+    "fr": "Quotidien turc à la ligne très marquée.",
+    "en": "Turkish daily with a very marked line."
+   },
+   "date": "2026-12-13"
+  },
+  "جريدة القدس": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien palestinien.",
+    "en": "Palestinian daily newspaper."
+   },
+   "date": "2026-12-13"
   }
  }
 }
