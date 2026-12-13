@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:57:43+00:00",
+ "updated": "2026-12-13T14:12:47+00:00",
  "outlets": [
   {
    "outlet": "L'Essentiel de l'Éco",
@@ -26,14 +26,20 @@
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "ProtoThema",
-   "site": "en.protothema.gr",
+   "outlet": "Lavoixdefrance.fr",
+   "site": "lavoixdefrance.fr",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
    "outlet": "Radio-Canada",
    "site": "ici.radio-canada.ca",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Telecom Review Asia",
+   "site": "telecomreviewasia.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
