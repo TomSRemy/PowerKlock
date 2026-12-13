@@ -34,3 +34,26 @@ Heures de Paris, jour de livraison 7 déc. 2026.
 | gp2 | − 34 % | − 34,0 % (11,84 MWh réalisés) | éCO2mix `solaire` ramené à 10 MWc | 1 − réalisé / prévu |
 | gp3 (légende) | ≈ 6 100 € d'écarts | NE RETOMBE PAS : 7 949 € | même calcul, écart × prix des écarts au quart d'heure (manque `short`, excédent `long`) | variantes testées : réalisé Energy-Charts 8 118 € ; net du prix de la veille 5 903 €. Le visuel montre une jauge sans chiffre (le cumul dépasse la vente de la veille) |
 | gp3 (légende) | jour ordinaire ≈ 25 € | NE RETOMBE PAS : médiane − 9 € (13 jours complets, 8 nov.–6 déc.) | idem | non affiché dans le visuel |
+
+## v11 (13 déc. 2026) : chiffres ajoutés, `film_data.json` › `v11`
+
+| Séquence | Chiffre | Valeur recalculée | Source et calcul |
+|---|---|---|---|
+| a1 | × 14 | 14,16 | 4 710,97 / 332,73 |
+| x1 | 7 h 15 ; 5 janv. 2026 : 1 h 45 | 29 et 7 quarts d'heure ≥ 1 000 €/MWh | `fr_imbalance_price` (depuis oct. 2024) |
+| x1 | 20 juil. 2022 : 6 h (et 7 sept. 5 h, 24 août 4 h) ; « depuis 2016 » | valeur reprise, non recalculée | RTE services-rte.com, « Tendance et Prix du Règlement des Ecarts » 2016-2024 (fichiers absents d'ici) |
+| s1 | import à partir de midi ; export jusqu'à 9 GW du 1er au 6 | importateur sans interruption à partir de 12 h 00 (− 798 MW à 11 h) ; − 9 181 MW au plus | éCO2mix temps réel, `ech_physiques` (> 0 = import) |
+| s1 | éolien ≈ 1 GW ; fioul ≈ 1,3 GW dès 8 h | 1 095 MW en moyenne ; 1 066 MW à 8 h, 1 303 au plus | éCO2mix `eolien`, `fioul` |
+| b3 | + 7,2 ; − 3,5 ; éolien 0,3 de plus que prévu ; ≈ 10,4 GW | 7 161 ; 3 469 ; 274 ; 10 356 MW | à 14 h, même méthode qu'en v9 |
+| b3 | × 5 | 4,87 (écart moyen 8 h-18 h / médiane des autres jours) | rapporté au maximum des autres jours : 2,15 à 14 h, 1,94 en maximum journalier : ne retombe pas, d'où la définition affichée |
+| w1 | 2 400 MW par °C | valeur reprise | RTE, Bilan électrique 2020, p. 18-19 |
+| w1 | écart de 4 GW après la nuit tombée | 5 362 / 4 371 / 4 504 MW à 18, 19, 20 h | consommation − prévision de la veille |
+| w1 | nuages, Paris − 1,9 °C | valeur reprise, non recalculée | Open-Meteo : nouvel essai le 13 déc., toujours 429 |
+| w3 | ≈ 2 GW à 15 h | 2 057 MW (3 261 au plus, à 14 h) | éCO2mix, `consommation` − `prevision_j` |
+| m1 | ≈ 5 GW ; la France exporte ; 1 h 45 | écart max 5 817 MW (14 h 30), 4 940 à 14 h ; échanges − 0,2 à − 2,4 GW de 13 h à 15 h ; 7 quarts d'heure | éCO2mix `eco2mix-national-cons-def` ; `fr_imbalance_price/2026-01.json` |
+| c1, c2, e1 | 4,3 GW ; 853 MW ; 0,67 GW importés ; secours ≈ 2 GW ; « plus de la moitié » | valeur reprise, non recalculée | RTE (déséquilibre, secours), PICASSO, REMIT : aucune source ouverte accessible ici ; le secours à 15 h 15 vient du plan v11 |
+| p2 | 14 458 €/MWh | 14 458,14 | `fr_afrr_energy/2026-12.json`, `up[61]` |
+| f1 | 4 711 ; excédent 4 241 €/MWh | 4 710,97 ; 4 240,99 | `fr_imbalance_price`, `short` et `long` à 15 h 15 |
+| gp1-gp3 | 18 MWh, 6 100 € ; ≈ 7 900 € ; ≈ − 1 900 € | 17,95 ; 6 089 ; 7 949 ; − 1 860 | calcul v9 |
+| gp3 | 0,25 % du revenu annuel (≈ 750 000 €) | 0,25 % ; 745 914 € pour 12 603 MWh | 10 MWc au profil solaire national (`daily`, zone FR, `solar`, ramené sur 28,25 GW) × prix de la veille, déc. 2025 – nov. 2026 (364 jours) |
+| k2 | 865 €/MWh, prix français = allemand aux heures de pointe | 864,94 en FR et DE_LU à 18 h 45 le 3 déc. ; 14 quarts d'heure égaux le 3 (28 le 4) | `daily/2026-12-03.json`, zones FR et DE_LU ; égalité au centime (17 et 30 donnés par le coordinateur, avec une tolérance non précisée) |
