@@ -1,0 +1,23 @@
+a1|Lundi 7 décembre, 15 h 15 : les acteurs en manque d'électricité sur leur périmètre paient leurs écarts {r:4 711 €/MWh} (prix provisoire). La veille, le marché avait fixé ce quart d'heure à {y:333 €/MWh} : quatorze fois moins.
+b1|La consommation française dépasse la prévision faite la veille par RTE, jusqu'à {r:7 200 MW} de plus à 16 h : il fait plus froid et plus sombre que prévu.
+t1|Le jour même, les modèles météorologiques revoient la température à la baisse : {r:près de 2 °C} de moins à Paris l'après-midi.
+b2|La production solaire, elle, est plus faible que prévu : {r:5,8 GW} à 14 h, pour 9,3 GW attendus.
+w1|En cause, les nuages : la veille, les principaux modèles, dont ceux du CEPMMT et de Météo-France, annonçaient un ciel à moitié couvert l'après-midi. Le jour même, ils le voient aux trois quarts couvert.
+b3|Au total, l'écart avec les prévisions de la veille atteint {r:environ 10 GW}, cinq fois plus que les autres jours de début décembre.
+w2|Or les acteurs de marché utilisent plus ou moins les mêmes prévisions météorologiques. D'habitude, leurs erreurs se compensent en partie. Ce jour-là, elles vont toutes dans le même sens et {r:s'additionnent}.
+c1|Les acteurs en rattrapent une partie sur le marché du jour même. Reste un déséquilibre d'{r:environ 4,3 GW}, que RTE, garant de l'équilibre du réseau, doit combler en temps réel.
+c2|Pour combler ce manque, il faut des centrales disponibles. Le nucléaire et l'hydraulique tournent déjà, et même les centrales les plus chères, au fioul et au charbon, depuis le matin.
+c3|Et {r:853 MW} de centrales à gaz d'Engie sont à l'arrêt pour grève depuis la veille. Ces centrales peuvent d'ordinaire monter en puissance en quelques dizaines de minutes. Sans elles, il reste surtout les réserves et l'étranger.
+e1|RTE active alors sa réserve secondaire (aFRR), qui répond automatiquement en quelques minutes : jusqu'à 1 450 MW, dont près de la moitié venue de l'étranger par la plateforme européenne PICASSO.
+e2|Il fait aussi appel au secours de ses voisins, jusqu'à 3 GW vers 17 h. Seul jour du mois, à ce jour, où il y recourt.
+p2|Sur PICASSO, cette énergie se paie d'ordinaire autour de 200 €/MWh. À 15 h 15, elle atteint {r:14 433 €/MWh}, tout près du plafond de 15 000 €/MWh.
+f1|Le prix des écarts n'est pas ce prix-là : c'est une moyenne pondérée du prix de l'énergie activée par RTE, légèrement majorée, soit {r:4 711 €/MWh}. C'est ce que paient les acteurs en manque.
+q1|Côté réseau, la fréquence, normalement à 50 Hz, descend à {y:49,889 Hz} et reste 27 minutes sous sa plage normale (49,95 Hz).
+q3|Les délestages automatiques ne commencent qu'à 49,0 Hz : le réseau a tenu. La crise est restée {y:financière}.
+x1|{r:29 quarts d'heure} ce jour-là avec un prix des écarts au-dessus de 1 000 €/MWh. Jamais plus de 7 sur une journée depuis octobre 2024.
+gp1|Prenons un parc solaire de 10 MWc (puissance crête), qui produit comme le solaire national. La veille, sa production prévue, environ 18 MWh, est vendue : environ {y:6 100 €}.
+gp2|Il produit 34 % de moins que prévu. L'énergie manquante est rachetée au prix des écarts, jusqu'à {r:4 711 €/MWh}.
+gp3|Bilan : environ {r:6 100 €} d'écarts, soit toute la vente de la journée. Un jour ordinaire, ces écarts coûtent environ 25 €.
+k1|À retenir : une erreur de prévision météorologique partagée, qui s'additionne au lieu de se compenser.
+k2|Le réseau a tenu, grâce aux réserves, à l'étranger et aux voisins.
+k3|Mais la facture est lourde : jusqu'à {r:4 711 €/MWh} pour les acteurs en manque, {r:14 433 €/MWh} pour l'énergie de réserve secondaire activée.
