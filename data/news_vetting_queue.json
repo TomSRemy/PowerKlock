@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T12:15:36+00:00",
+ "updated": "2026-12-13T12:32:49+00:00",
  "outlets": [
   {
    "outlet": "L'Essentiel de l'Éco",
@@ -20,8 +20,20 @@
    "first_seen": "2026-12-13"
   },
   {
+   "outlet": "FinanceFeeds",
+   "site": "financefeeds.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
    "outlet": "Hürriyet Daily News",
    "site": "hurriyetdailynews.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Lavoixdefrance.fr",
+   "site": "lavoixdefrance.fr",
    "n": 1,
    "first_seen": "2026-12-13"
   },
@@ -34,12 +46,6 @@
   {
    "outlet": "Tasnim",
    "site": "tasnimnews.ir",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "Telecom Review Asia",
-   "site": "telecomreviewasia.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
