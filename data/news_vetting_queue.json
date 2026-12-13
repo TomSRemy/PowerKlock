@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:47:16+00:00",
+ "updated": "2026-12-13T20:47:41+00:00",
  "outlets": [
   {
    "outlet": "L'Essentiel de l'Éco",
@@ -38,14 +38,26 @@
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "Radio-Canada",
-   "site": "ici.radio-canada.ca",
+   "outlet": "RMC Sport",
+   "site": "rmcsport.bfmtv.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Royal Dutch Shell Plc .com",
+   "site": "royaldutchshellplc.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
    "outlet": "Telecom Review Asia",
    "site": "telecomreviewasia.com",
+   "n": 1,
+   "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "The Defense Post",
+   "site": "thedefensepost.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
