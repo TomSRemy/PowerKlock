@@ -182,7 +182,7 @@ out['franceOutline'] = [[[round(x, 3), round(y, 3)] for x, y in poly[0]] for pol
 # captions, verbatim
 caps = []
 import re
-for i, txt in re.findall(r'^- ([a-z]+\d) : « (.*) »$', open(os.path.join(HERE, 'plan_v12.md'), encoding='utf-8').read(), re.M):
+for i, txt in re.findall(r'^- ([a-z]+\d)(?: \([^)]*\))? : « (.*) »$', open(os.path.join(HERE, 'plan_v14.md'), encoding='utf-8').read(), re.M):
     caps.append([i, txt])
 out['captions'] = caps
 json.dump(out, open(os.path.join(HERE, 'film_data.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

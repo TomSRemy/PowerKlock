@@ -8,7 +8,7 @@
   const R = {
     CAPTION_CPS: 15, HOLD: 1.4, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
     COMPLETE_BEFORE: 1.5, FIRST_WORD: 0.25,
-    TITLE: 4.5, BIG: 7.0, ACT_CARD: 1.0, END: 6.0, // v13 : page de titre (question) puis grand chiffre
+    TITLE: 4.0, ACT_CARD: 0, END: 6.0, // v14 : page de titre (question) seule, plus de titres plein écran
   };
 
   // "{r:4 711 €/MWh}" -> segments [{t, c}] ; plain text length for reading time
