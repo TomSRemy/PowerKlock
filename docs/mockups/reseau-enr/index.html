@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le réseau s'allume</title>
+<meta name="claude:search" content="Carte animée de la France sur fond noir : les parcs éoliens et solaires et un schéma du réseau de transport s'allument heure par heure selon l'injection renouvelable modélisée d'une journée réelle. Curseur 24 heures, lecture automatique, modes injection et prix. Maquette de tableau de bord énergie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000810;--panel:#0a0e13;--bd:#1e2d3d;--ink:#DCE4EE;--mut:#8796AA;--y:#FFFD82;--wind:#14D3A9;--sol:#FBBF24;--neg:#5CB2F5;--pos:#ED6965}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(28px,4vw,44px)/1.05 Outfit,Inter,sans-serif;margin:0;color:var(--y)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) auto;height:100vh;min-height:620px}
+.map{position:relative;grid-row:1;grid-column:1;overflow:hidden}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.head{position:absolute;left:20px;top:16px;max-width:520px;pointer-events:none}
+.head p{margin:6px 0 0;color:var(--ink)}
+.head .find{font:600 18px/1.3 Outfit,Inter,sans-serif;color:var(--ink)}
+.tag{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;background:#000810cc}
+.zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;padding:0}
+.lang{position:absolute;right:62px;top:14px}
+.legend{position:absolute;left:20px;bottom:14px;display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);background:#000810cc;padding:6px 10px;border-radius:8px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.grad{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1b2330,var(--y))}
+.gradp{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--neg),#3a4352,var(--pos))}
+.dot{width:8px;height:8px;border-radius:50%}
+.tip{position:absolute;pointer-events:none;background:#0a0e13f2;border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:13px;display:none;max-width:260px}
+.tip b{color:var(--y);font-weight:600}
+aside{grid-row:1 / span 2;grid-column:2;background:var(--panel);border-left:1px solid var(--bd);padding:16px;overflow:auto}
+aside h2{font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin:18px 0 8px}
+.modes{display:flex;flex-wrap:wrap;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:#0e141b;border:1px solid var(--bd);border-left:3px solid var(--mut);border-radius:8px;padding:8px 10px}
+.kpi .l{font-size:12.5px;color:var(--mut)}
+.kpi .v{font:600 22px/1.2 Outfit,Inter,sans-serif}
+.kpi .d{font-size:12.5px}
+.up-good{border-left-color:var(--wind)}.dn-good{border-left-color:var(--pos)}.flat{border-left-color:var(--mut)}
+.c-good{color:var(--wind)}.c-bad{color:var(--pos)}.c-flat{color:var(--mut)}
+.reg{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.reg .bar{height:9px;display:flex;background:#121a24;border-radius:3px;overflow:hidden}
+.reg .bar span{display:block;height:100%}
+.reg .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.time{grid-row:2;grid-column:1;border-top:1px solid var(--bd);background:var(--panel);padding:10px 16px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+#play{width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;border-color:var(--y);color:var(--y);grid-row:1 / span 2}
+#strip{width:100%;height:74px;display:block}
+input[type=range]{width:100%;accent-color:#FFFD82;height:28px;margin:0}
+.hrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
+#hour{font:600 15px Outfit,Inter,sans-serif;color:var(--y)}
+details{margin-top:16px;font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;color:var(--ink);min-height:32px}
+details p{margin:6px 0}
+.src{font-size:12.5px;color:var(--mut);margin-top:10px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto auto;height:auto}
+ aside{grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--bd)}.time{grid-row:2}
+ .head{left:12px;top:10px;right:60px}.head .find{font-size:15px}.legend{left:8px;right:8px;bottom:8px;gap:8px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#c{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="map">
+    <canvas id="c" aria-label="Carte du réseau"></canvas>
+    <div id="load">Chargement…</div>
+    <div class="head">
+      <h1 data-t="title">Le réseau s'allume</h1>
+      <p id="date"></p>
+      <p class="find" id="find"></p>
+      <span class="tag" data-t="label">Injection EnR modélisée, recalée sur éCO2mix régional · schéma du réseau, pas de flux physique</span>
+    </div>
+    <button class="lang" id="lang" aria-label="Language">EN</button>
+    <div class="zoom"><button id="zin" aria-label="Zoom +">+</button><button id="zout" aria-label="Zoom −">−</button><button id="zreset" aria-label="Reset">⟲</button></div>
+    <div class="legend" id="legend"></div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="time">
+    <button id="play" aria-label="Lecture">▶</button>
+    <canvas id="strip" aria-hidden="true"></canvas>
+    <div>
+      <input type="range" id="slider" min="0" max="23" step="1" value="14" aria-label="Heure">
+      <div class="hrow"><span>0 h</span><span id="hour"></span><span>24 h</span></div>
+    </div>
+  </div>
+  <aside>
+    <h2 data-t="mode">Mode</h2>
+    <div class="modes">
+      <button id="m-inj" aria-pressed="true" data-t="inj">Injection</button>
+      <button id="m-sat" disabled data-t="sat" title="">Saturation</button>
+      <button id="m-px" aria-pressed="false" data-t="px">Prix</button>
+    </div>
+    <p class="src" id="satnote" data-t="satnote">Saturation : à venir, avec les capacités d'accueil par poste (S3REnR, Caparéseau).</p>
+    <h2 data-t="now">À cette heure</h2>
+    <div class="kpis" id="kpis"></div>
+    <h2 data-t="regions">Régions (réel éCO2mix, MW)</h2>
+    <div id="regs"></div>
+    <details>
+      <summary data-t="meth">Méthode et sources</summary>
+      <div id="meth"></div>
+    </details>
+  </aside>
+</div>
+<script>
+{
+const T = {
+  fr: {title:"Le réseau s'allume", label:"Injection EnR modélisée, recalée sur éCO2mix régional · schéma du réseau, pas de flux physique", mode:'Mode', inj:'Injection', sat:'Saturation', px:'Prix',
+    satnote:"Saturation : à venir, avec les capacités d'accueil par poste (S3REnR, Caparéseau).", now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
+    wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'vs heure précédente', play:'Lecture', pause:'Pause',
+    lines:'Charge des lignes (MW EnR)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
+    find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
+    date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
+    tipInj:'Injection EnR raccordée', tipTr:'Transit EnR (modèle)', tipRoot:'Vers le poste 400 kV', kv:'kV', unplaced:'position déduite des voisins'},
+  en: {title:'The grid lights up', label:'Modelled renewable injection, recalibrated on RTE regional éCO2mix · schematic grid, not physical flows', mode:'Mode', inj:'Injection', sat:'Saturation', px:'Price',
+    satnote:'Saturation: coming, with the hosting capacity of each substation (S3REnR, Caparéseau).', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
+    wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'vs previous hour', play:'Play', pause:'Pause',
+    lines:'Line load (renewable MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
+    find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
+    date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
+    tipInj:'Renewables connected here', tipTr:'Renewable transit (model)', tipRoot:'Towards 400 kV substation', kv:'kV', unplaced:'position inferred from neighbours'}
+};
+let lang = 'fr';
+const t = k => T[lang][k];
+const $ = id => document.getElementById(id);
+const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maximumFractionDigits:d, minimumFractionDigits:d});
+const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
+const DAY = '2026-04-05';
+
+let G, F, D, R, E = [], N = [], H = 14, mode = 'inj', playing = false;
+let load = [], acc = [], inj = [], view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
+const cv = $('c'), ctx = cv.getContext('2d');
+
+async function getJSON(f) {
+  const r = await fetch(BASE + f);
+  if (!r.ok) throw new Error(f + ' ' + r.status);
+  const txt = await r.text();
+  bytes[f] = txt.length;
+  $('load').textContent = (lang==='fr'?'Chargement… ':'Loading… ') + nf(Object.values(bytes).reduce((a,b)=>a+b,0)/1024) + ' KB';
+  return JSON.parse(txt);
+}
+const bytes = {};
+const t0 = performance.now();
+
+// projection: lon/lat → plane (equirectangular at 46.5°N), fitted to the canvas
+const K = Math.cos(46.5 * Math.PI / 180);
+const BB = [-5.2 * K, -51.2, 8.4 * K, -42.2];
+let fit = {s:1, ox:0, oy:0};
+function refit() {
+  const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
+  const pad = W < 700 ? 12 : 40, top = W < 700 ? 130 : 150;
+  const s = Math.min((W - 2*pad) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
+  fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 40 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
+  cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; cctx = cache.getContext('2d');
+  project(); dirty = true;
+}
+function px(lon, lat) { const s = fit.s * view.k; return [(lon*K) * s + fit.ox*view.k + view.x, (-lat) * s + fit.oy*view.k + view.y]; }
+function project() {
+  N = G.n.map(n => px(n[3], n[4]));
+  dotsP = F.d.map(d => px(d[0], d[1]));
+}
+let dotsP = [], dotUnit = [];
+
+// hourly figures computed once: node injection, transit, line load
+function compute() {
+  const nu = F.u.length, scaleW = F.u.map((u,i)=> u[3] ? D.mw[i][0]/u[3] : 0), scaleS = F.u.map((u,i)=> u[4] ? D.mw[i][1]/u[4] : 0);
+  for (let h = 0; h < 24; h++) {
+    const I = new Float32Array(G.n.length), A = new Float32Array(G.n.length), L = new Float32Array(G.e.length);
+    for (const [n, u, w, s] of G.l) I[n] += w*scaleW[u]*D.lfw[u][h] + s*scaleS[u]*D.lfs[u][h];
+    A.set(I);
+    for (let n = 0; n < G.n.length; n++) { const [p, e] = G.up[n]; if (p >= 0) { L[e] = A[n]; A[p] += A[n]; } }
+    inj.push(I); acc.push(A); load.push(L);
+  }
+  // direction of each tree edge: child → parent
+  E = G.e.map(() => null);
+  G.up.forEach(([p, e], n) => { if (p >= 0) E[e] = [n, p]; });
+  // each park dot lights with the largest unit of its 0.5° cell and technology
+  const best = {};
+  F.u.forEach((u, i) => { for (const [tech, j] of [['w',3],['s',4]]) { const k = u[0]+','+u[1]+tech; if (!best[k] || u[j] > F.u[best[k]][j]) best[k] = i; } });
+  dotUnit = F.d.map(d => best[(Math.round(d[0]*2)/2)+','+(Math.round(d[1]*2)/2)+d[2]] ?? -1);
+}
+const priceH = h => { const q = D.price.qh.slice(h*4, h*4+4); return q.reduce((a,b)=>a+b,0) / q.length; };
+const REF = {400:1000, 225:300, 150:200, 90:90, 63:70, 45:50};
+const WID = {400:2.4, 225:1.5, 150:1.2, 90:0.8, 63:0.7, 45:0.6};
+function mix(a, b, x) { return a.map((v,i)=>Math.round(v + (b[i]-v)*x)); }
+const C0 = [27,35,48], CY = [255,253,130], CN = [92,178,245], CP = [237,105,101], CM = [58,67,82];
+
+function drawStatic() {
+  const c = cctx, h = H, L = load[h], z = Math.sqrt(view.k);
+  c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,Hh);
+  // regions
+  c.lineWidth = 1; c.strokeStyle = '#1c2836'; c.fillStyle = '#05101c';
+  for (const [, rings] of R.r) for (const ring of rings) { c.beginPath(); ring.forEach(([x,y],i)=>{ const p = px(x,y); i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]); }); c.closePath(); c.fill(); c.stroke(); }
+  // parks
+  c.globalCompositeOperation = 'lighter';
+  F.d.forEach((d, i) => {
+    const u = dotUnit[i]; const lf = u < 0 ? 0 : (d[2]==='w' ? D.lfw[u][h] : D.lfs[u][h]);
+    const p = dotsP[i], r = Math.max(0.6, Math.sqrt(d[3]) * 0.32 * z);
+    c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.12+0.6*lf})` : `rgba(251,191,36,${0.1+0.6*lf})`;
+    c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
+  });
+  c.globalCompositeOperation = 'source-over';
+  // dark network
+  c.strokeStyle = 'rgb(27,35,48)';
+  for (const kv of [63,90,150,225,400]) {
+    c.lineWidth = WID[kv] * z; c.beginPath();
+    G.e.forEach(([a,b,k]) => { if (k===kv || (kv===63 && k===45)) { c.moveTo(N[a][0],N[a][1]); c.lineTo(N[b][0],N[b][1]); } });
+    c.stroke();
+  }
+  // lit lines, weakest first
+  const ph = priceH(h), pc = ph < 0 ? mix(CM, CN, Math.min(1, -ph/90)) : mix(CM, CP, Math.min(1, ph/120));
+  const order = [...L.keys()].filter(e => L[e] > 0.5).sort((a,b)=> L[a]/REF[G.e[a][2]] - L[b]/REF[G.e[b][2]]);
+  c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  for (const e of order) {
+    const [a, b, kv] = G.e[e], x = Math.min(1, Math.sqrt(L[e] / REF[kv]));
+    const col = mode === 'px' ? mix(C0, pc, Math.max(.25, x)) : mix(C0, CY, x);
+    c.strokeStyle = `rgba(${col},${0.10*x})`; c.lineWidth = (WID[kv]*4 + 3) * z;
+    c.beginPath(); c.moveTo(N[a][0],N[a][1]); c.lineTo(N[b][0],N[b][1]); c.stroke();
+    c.strokeStyle = `rgba(${col},${0.35+0.65*x})`; c.lineWidth = (WID[kv] + x) * z;
+    c.beginPath(); c.moveTo(N[a][0],N[a][1]); c.lineTo(N[b][0],N[b][1]); c.stroke();
+  }
+  c.globalCompositeOperation = 'source-over';
+  // 400 kV roots
+  c.fillStyle = mode === 'px' ? `rgb(${pc})` : '#FFFD82';
+  G.n.forEach((n, i) => { if (n[2] === 400 && acc[h][i] > 20) { const r = 1.2 + Math.min(4, Math.sqrt(acc[h][i]) / 12); c.globalAlpha = .85; c.beginPath(); c.arc(N[i][0], N[i][1], r*z, 0, 6.283); c.fill(); } });
+  c.globalAlpha = 1;
+  dirty = false;
+}
+
+// particles move from each substation towards its parent, faster and denser with load
+let tt = 0, last = performance.now();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
+  if (dirty) drawStatic();
+  ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
+  if (!reduce) {
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation = 'lighter';
+    const L = load[H], z = Math.sqrt(view.k);
+    ctx.fillStyle = mode === 'px' ? '#cfe6ff' : '#FFFD82';
+    for (let e = 0; e < L.length; e++) {
+      const d = E[e]; if (!d || L[e] < 3) continue;
+      const x = Math.min(1, Math.sqrt(L[e] / REF[G.e[e][2]]));
+      const a = N[d[0]], b = N[d[1]], len = Math.hypot(b[0]-a[0], b[1]-a[1]);
+      if (len < 2) continue;
+      const n = Math.max(1, Math.min(8, Math.round(len / 38))), sp = (18 + 40*x) / len;
+      ctx.globalAlpha = 0.35 + 0.6*x;
+      for (let k = 0; k < n; k++) {
+        const f = (tt * sp + k / n + e * 0.137) % 1;
+        ctx.beginPath(); ctx.arc(a[0] + (b[0]-a[0])*f, a[1] + (b[1]-a[1])*f, (0.7 + 1.1*x) * z, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  requestAnimationFrame(frame);
+}
+
+// side panel, title, strip
+const nat = (k, h) => Object.values(D.regions).reduce((s, r) => s + r[k][h], 0);
+function kpi(label, v, prev, unit, good, dec=0) {
+  const dv = v - prev, rel = Math.abs(prev) > 1e-9 ? Math.abs(dv / prev) : (dv ? 1 : 0);
+  const steady = rel < 0.005, rise = dv > 0;
+  const ok = steady ? 'flat' : ((good === 'up') === rise ? 'good' : 'bad');
+  const cls = steady ? 'flat' : (ok === 'good' ? 'up-good' : 'dn-good');
+  const sgn = dv > 0 ? '+' : (dv < 0 ? '−' : '±');
+  return `<div class="kpi ${cls}"><div class="l">${label}</div><div class="v">${nf(v, dec)} <small>${unit}</small></div><div class="d c-${ok}">${sgn}${nf(Math.abs(dv), dec)} ${unit} ${t('vsh')}</div></div>`;
+}
+function panel() {
+  const h = H, p = Math.max(0, h-1);
+  const w = nat('w', h), s = nat('s', h), pr = priceH(h);
+  $('kpis').innerHTML = kpi(t('wind'), w, nat('w', p), 'MW', 'up') + kpi(t('solar'), s, nat('s', p), 'MW', 'up')
+    + kpi(t('res'), w + s, nat('w', p) + nat('s', p), 'MW', 'up') + kpi(t('price'), pr, priceH(p), '€/MWh', 'down', 1);
+  const regs = Object.values(D.regions).map(r => ({n: r.name, w: r.w[h], s: r.s[h], day: r.w.reduce((a,b)=>a+b,0) + r.s.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.day-a.day);
+  const mx = Math.max(...Object.values(D.regions).map(r => Math.max(...r.w.map((v,i)=>v + r.s[i]))));
+  $('regs').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r.n)}</span><span class="bar"><span style="width:${100*r.w/mx}%;background:var(--wind)"></span><span style="width:${100*r.s/mx}%;background:var(--sol)"></span></span><span class="n">${nf(r.w + r.s)}</span></div>`).join('');
+  $('hour').textContent = `${h} h – ${h+1} h`;
+  $('find').textContent = T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
+  $('slider').value = h;
+  strip();
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function strip() {
+  const sc = $('strip'), r = sc.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  sc.width = r.width * d; sc.height = r.height * d;
+  const c = sc.getContext('2d'); c.setTransform(d,0,0,d,0,0);
+  const w = r.width, hh = r.height, q = D.price.qh, lo = Math.min(-20, ...q), hi = Math.max(20, ...q);
+  const y = v => 6 + (hi - v) / (hi - lo) * (hh - 12), x = i => i / q.length * w;
+  // renewables (actual) as a soft area behind
+  const res = [...Array(24).keys()].map(h => nat('w', h) + nat('s', h)), rm = Math.max(...res);
+  c.fillStyle = 'rgba(20,211,169,.13)'; c.beginPath(); c.moveTo(0, hh);
+  res.forEach((v, h) => { c.lineTo(h/24*w, hh - v/rm*(hh-8)); c.lineTo((h+1)/24*w, hh - v/rm*(hh-8)); }); c.lineTo(w, hh); c.fill();
+  // selected hour
+  c.fillStyle = 'rgba(255,253,130,.14)'; c.fillRect(H/24*w, 0, w/24, hh);
+  // zero line, price in steps (one price per quarter-hour)
+  c.strokeStyle = '#2a3a4c'; c.beginPath(); c.moveTo(0, y(0)); c.lineTo(w, y(0)); c.stroke();
+  for (let i = 0; i < q.length; i++) { c.fillStyle = q[i] < 0 ? 'rgba(92,178,245,.55)' : 'rgba(237,105,101,.35)'; c.fillRect(x(i), Math.min(y(0), y(q[i])), w/q.length + .5, Math.abs(y(q[i]) - y(0))); }
+  c.strokeStyle = '#FFFD82'; c.lineWidth = 1.2; c.beginPath();
+  q.forEach((v, i) => { i ? c.lineTo(x(i), y(v)) : c.moveTo(0, y(v)); c.lineTo(x(i+1), y(v)); }); c.stroke();
+  c.fillStyle = '#8796AA'; c.font = '11px Inter, sans-serif';
+  c.fillText(`${nf(hi)} €`, 4, 12); c.fillText(`${nf(lo)} €`, 4, hh - 3);
+}
+function legend() {
+  $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>` : `<span><i class="grad"></i>${t('lines')}</span>`)
+    + `<span><i class="dot" style="background:var(--wind)"></i>${t('parksW')}</span><span><i class="dot" style="background:var(--sol)"></i>${t('parksS')}</span>`;
+}
+function texts() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+  const dt = new Date(DAY + 'T12:00:00');
+  const ds = dt.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  $('date').textContent = T[lang].date(ds.charAt(0).toUpperCase() + ds.slice(1), nf(D.price.negH, 2), nf(D.price.avg, 1));
+  $('play').setAttribute('aria-label', playing ? t('pause') : t('play'));
+  meth(); legend(); panel();
+}
+function meth() {
+  const kb = Object.entries(bytes).map(([f, b]) => `${esc(f)} ${nf(b/1024)} KB`).join(', ');
+  const ms = nf(loadMs);
+  const fr = `<p><b>Production.</b> Parcs du registre national ODRÉ regroupés en mailles météo de 0,5° × région. Facteur de charge de chaque maille : courbe de puissance éolienne à 100 m et modèle PV (rayonnement, température) de l'outil de prévision PowerKlock, sur la météo Open-Meteo de la journée. Recalage : pour chaque région et chaque heure, coef = réel éCO2mix ÷ somme modèle, aucune maille au-delà de sa puissance (l'excédent est réparti dans la région). Écart maximal somme modèle / réel : ${nf(D.check.worstGapPct, 3)} %.</p>
+    <p><b>Réseau.</b> RTE ne publie plus les coordonnées de ses lignes et postes (sécurité publique). Schéma : topologie RTE (codes de liaison ODRÉ), chaque poste au barycentre des communes des installations qui y sont raccordées (champ « poste source » du registre), les autres postes à la moyenne de leurs voisins, liaisons tracées en droite. Aucun tracé réel.</p>
+    <p><b>Acheminement (V1, heuristique).</b> L'injection de chaque poste suit le plus court chemin vers le poste 400 kV le plus proche ; la charge d'une ligne est la somme des injections qui la traversent. Ce n'est pas un flux physique, et le réseau 400 kV ne porte pas de charge dans cette version.</p>
+    <p><b>Prix.</b> Day-ahead France, quart d'heure, tracé en marches.</p>
+    <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
+    <p><b>Poids.</b> ${kb} ; chargé et calculé en ${ms} ms.</p>`;
+  const en = `<p><b>Generation.</b> Parks from the ODRÉ national registry grouped into 0.5° weather cells × region. Each cell's load factor: the PowerKlock forecast tool's wind power curve at 100 m and PV model (irradiance, temperature), on the day's Open-Meteo weather. Recalibration: for each region and hour, coef = éCO2mix actual ÷ model sum, no cell above its capacity (the excess is spread within the region). Largest gap between model sum and actual: ${nf(D.check.worstGapPct, 3)} %.</p>
+    <p><b>Grid.</b> RTE no longer publishes the coordinates of its lines and substations (public security). Schematic: RTE topology (ODRÉ line codes), each substation at the centroid of the communes of the installations connected to it (the registry's connection substation), the others at the mean of their neighbours, lines drawn straight. No real route.</p>
+    <p><b>Routing (V1 heuristic).</b> Each substation's injection follows the shortest path to the nearest 400 kV substation; a line's load is the sum of the injections crossing it. Not a physical flow, and the 400 kV grid carries no load in this version.</p>
+    <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
+    <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
+    <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
+  $('meth').innerHTML = lang === 'fr' ? fr : en;
+}
+let loadMs = 0;
+
+// interaction
+function setHour(h) { H = (h + 24) % 24; dirty = true; panel(); }
+let timer = null;
+function play(on) {
+  playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
+  clearInterval(timer); if (on) timer = setInterval(() => setHour(H + 1), 1100);
+}
+function setMode(m) { mode = m; $('m-inj').setAttribute('aria-pressed', m === 'inj'); $('m-px').setAttribute('aria-pressed', m === 'px'); legend(); dirty = true; }
+function zoomAt(f, cx, cy) {
+  const k = Math.max(1, Math.min(12, view.k * f)); f = k / view.k;
+  view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k = k;
+  if (k === 1) { view.x = 0; view.y = 0; }
+  project(); dirty = true;
+}
+function bind() {
+  $('slider').addEventListener('input', e => { play(false); setHour(+e.target.value); });
+  $('play').addEventListener('click', () => play(!playing));
+  $('m-inj').addEventListener('click', () => setMode('inj'));
+  $('m-px').addEventListener('click', () => setMode('px'));
+  $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); });
+  $('zin').addEventListener('click', () => zoomAt(1.6, W/2, Hh/2));
+  $('zout').addEventListener('click', () => zoomAt(1/1.6, W/2, Hh/2));
+  $('zreset').addEventListener('click', () => { view = {k:1, x:0, y:0}; project(); dirty = true; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+  cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
+  cv.addEventListener('pointermove', e => {
+    if (drag && view.k > 1) { view.x += e.clientX - drag[0]; view.y += e.clientY - drag[1]; drag = [e.clientX, e.clientY]; project(); dirty = true; return; }
+    hover(e);
+  });
+  cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') setHour(H + 1); else if (e.key === 'ArrowLeft') setHour(H - 1); else if (e.key === ' ') { e.preventDefault(); play(!playing); }
+  });
+  new ResizeObserver(() => { refit(); strip(); }).observe($('c').parentElement);
+}
+function hover(e) {
+  const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  let bi = -1, bd = 100;
+  for (let i = 0; i < N.length; i++) { const d = (N[i][0]-mx)**2 + (N[i][1]-my)**2; if (d < bd && (acc[H][i] > 0.5 || G.n[i][2] >= 225)) { bd = d; bi = i; } }
+  const tip = $('tip');
+  if (bi < 0) { tip.style.display = 'none'; return; }
+  let root = bi; while (G.up[root][0] >= 0) root = G.up[root][0];
+  const n = G.n[bi];
+  tip.innerHTML = `<b></b> · ${n[2]} ${t('kv')}<br>${t('tipInj')} : ${nf(inj[H][bi], 1)} MW<br>${t('tipTr')} : ${nf(acc[H][bi], 1)} MW<br>${t('tipRoot')} : <span class="r"></span>${n[5] ? '' : '<br><i>' + t('unplaced') + '</i>'}`;
+  tip.querySelector('b').textContent = n[1];
+  tip.querySelector('.r').textContent = G.up[bi][0] >= 0 || n[2] === 400 ? G.n[root][1] : '—';
+  tip.style.display = 'block';
+  tip.style.left = Math.min(mx + 14, W - 270) + 'px'; tip.style.top = Math.min(my + 14, Hh - 110) + 'px';
+}
+
+Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json')]).then(([g, f, d, r]) => {
+  G = g; F = f; D = d; R = r;
+  compute(); refit(); bind(); texts();
+  loadMs = performance.now() - t0; meth();
+  $('load').remove();
+  requestAnimationFrame(frame);
+}).catch(err => { $('load').textContent = 'Erreur de chargement : ' + err.message; });
+}
+</script>
+</body>
+</html>
