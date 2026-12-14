@@ -8,5 +8,10 @@
   "spot_wind",
   "gas_storage",
   "eua"
+ ],
+ "2026-12-14": [
+  "nuc_avail",
+  "spot_zones",
+  "cal_gas"
  ]
 }
