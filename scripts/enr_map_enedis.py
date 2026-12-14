@@ -11,7 +11,8 @@ A positive balance means the commune injects towards its primary substation, a n
 The line routes come from Enedis open data (Licence Ouverte 2.0). The output is written OUTSIDE the repository (it is
 several MB and only the published mockup uses it):
 
-    python scripts/enr_map_enedis.py 2026-04-05 86 /path/to/enedis_86.json
+    python scripts/enr_map_enedis.py 2026-04-05 11 /path/to/11.json        (one département)
+    python scripts/enr_map_enedis.py 2026-04-05 all /path/to/enedis/       (all, HTA only but the Aude)
 """
 
 import csv
@@ -54,7 +55,28 @@ def fetch(dataset, dep, fields, cache):
     return out
 
 
-def main(day, dep, out_path):
+def simplify(q, tol=2):
+    """Douglas-Peucker on integer points (1e-4°): drop vertices closer than tol to the chord (2 = about 20 m)"""
+    if len(q) < 3:
+        return q
+    keep, stack = [0, len(q) - 1], [(0, len(q) - 1)]
+    while stack:
+        i, j = stack.pop()
+        (x1, y1), (x2, y2) = q[i], q[j]
+        dx, dy = x2 - x1, y2 - y1
+        n = math.hypot(dx, dy) or 1
+        best, k = -1.0, -1
+        for m in range(i + 1, j):
+            d = abs(dy * (q[m][0] - x1) - dx * (q[m][1] - y1)) / n
+            if d > best:
+                best, k = d, m
+        if best > tol:
+            keep.append(k)
+            stack += [(i, k), (k, j)]
+    return [q[i] for i in sorted(keep)]
+
+
+def main(day, dep, out_path, levels=('hta', 'bt')):
     D = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'day', f'{day}.json')))
     F = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'fleet.json')))
     com = M.centroids('communes-version-simplifiee.geojson')
@@ -62,6 +84,8 @@ def main(day, dep, out_path):
     # line routes, quantised to 1e-4° (about 10 m), delta-encoded per segment
     segs, ccode, cidx, length = [], [], {}, defaultdict(float)
     for kind, sets in LINES.items():
+        if kind not in levels:
+            continue
         for ds in sets:
             for r in fetch(ds, dep, 'code_commune,geometry', f'enedis_{ds}_{dep}.json'):
                 g = json.loads(r['geometry'])
@@ -76,6 +100,7 @@ def main(day, dep, out_path):
                         p = (round(x * 1e4), round(y * 1e4))
                         if not q or p != q[-1]:
                             q.append(p)
+                    q = simplify(q)
                     if len(q) < 2:
                         continue
                     flat = [q[0][0], q[0][1]]
@@ -92,6 +117,9 @@ def main(day, dep, out_path):
             continue
         region = r['code_region']
         annual[r['code_commune']][1 if r['code_categorie_consommation'] == 'ENT' else 0] += float(r['conso_totale_mwh'])
+    if region is None:
+        print(f'{dep}: no Enedis consumption (local distributor), skipped')
+        return None
     q = urllib.parse.urlencode({'where': f'date="{day}"', 'select': ','.join(['code_insee_region', 'date_heure'] + list(FL.ECO.values()))})
     eco = FL.hourly(M.cached(f'eco2mix_full_{day}.json', M.ODRE + 'eco2mix-regional-cons-def/exports/json?' + q), day)
     q = urllib.parse.urlencode({'where': "annee=date'2025'", 'select': 'code_epci,code_regions,e_consototale,centroid'})
@@ -161,12 +189,36 @@ def main(day, dep, out_path):
                       'ci': 'per commune: carbon intensity of its consumption, 24 h, g/kWh (local wind and solar first, the rest from its nearest substation), -1 when Enedis publishes no consumption'},
            'c': ccode, 'len': [[round(length[(c, 'bt')], 1), round(length[(c, 'hta')], 1)] for c in ccode],
            'v': vals, 'ci': cis, 'ref': {k: round(v, 4) for k, v in ref.items()}, 's': segs}
+    xs = [sg[2] for sg in segs] or [0]
+    ys = [sg[3] for sg in segs] or [0]
+    out['bbox'] = [min(xs) / 1e4, min(ys) / 1e4, max(xs) / 1e4, max(ys) / 1e4]     # first points: close enough
+    out['levels'] = list(levels)
     with open(out_path, 'w') as f:
         json.dump(out, f, separators=(',', ':'))
     tot = [sum(mw[(c, k, t)] for (c, k, t) in mw if k == kind) for kind in ('bt', 'hta')]
-    print(f'{len(segs)} segments, {len(ccode)} communes, LV/HTA wind+solar {tot[0]:.0f}/{tot[1]:.0f} MW, '
+    print(f'{dep}: {len(segs)} segments, {len(ccode)} communes, LV/HTA wind+solar {tot[0]:.0f}/{tot[1]:.0f} MW, '
           f'ref {out["ref"]}, {os.path.getsize(out_path) // 1024} KB')
+    return out['bbox']
+
+
+DEPS = [f'{i:02d}' for i in range(1, 96) if i != 20] + ['2A', '2B']
+FULL = {'11'}          # départements with low voltage too (the rest: HTA only, low voltage is too heavy for a page)
+
+
+def all_deps(day, out_dir):
+    """every metropolitan département → out_dir/<dep>.json, and out_dir/index.json (département → bbox)"""
+    os.makedirs(out_dir, exist_ok=True)
+    index = {}
+    for dep in DEPS:
+        bb = main(day, dep, os.path.join(out_dir, f'{dep}.json'), ('hta', 'bt') if dep in FULL else ('hta',))
+        if bb:
+            index[dep] = bb
+        with open(os.path.join(out_dir, 'index.json'), 'w') as f:
+            json.dump(index, f, separators=(',', ':'))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    if sys.argv[2] == 'all':
+        all_deps(sys.argv[1], sys.argv[3])
+    else:
+        main(sys.argv[1], sys.argv[2], sys.argv[3])
