@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T12:40:28+00:00",
+ "updated": "2026-12-14T12:46:59+00:00",
  "outlets": [
   {
    "outlet": "ABB",
@@ -10,6 +10,18 @@
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Batirama",
+   "site": "batirama.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -28,6 +40,12 @@
   {
    "outlet": "La Lettre de l'Expansion",
    "site": "lalettredelexpansion.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -56,8 +74,14 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   }
