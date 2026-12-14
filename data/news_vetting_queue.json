@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:47:51+00:00",
+ "updated": "2026-12-14T15:47:39+00:00",
  "outlets": [
   {
    "outlet": "ABB",
@@ -14,8 +14,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
+   "outlet": "Bourse Direct",
+   "site": "boursedirect.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -26,14 +26,26 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "DHnet",
+   "site": "dhnet.be",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Dordogne Libre",
+   "site": "dordognelibre.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "EnterpriseAM",
    "site": "enterpriseam.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
+   "outlet": "fr.flows.be",
+   "site": "fr.flows.be",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -62,14 +74,26 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Linternaute.com",
+   "site": "linternaute.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "money-tourism.gr",
    "site": "money-tourism.gr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Option Finance",
-   "site": "optionfinance.fr",
+   "outlet": "next.ink",
+   "site": "next.ink",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Orange Actualités",
+   "site": "actu.orange.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
