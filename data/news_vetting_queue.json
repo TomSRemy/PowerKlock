@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-14T12:05:06+00:00",
+ "updated": "2026-12-14T12:23:02+00:00",
  "outlets": [
+  {
+   "outlet": "ABB",
+   "site": "new.abb.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
@@ -8,14 +14,14 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "EnterpriseAM",
-   "site": "enterpriseam.com",
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Invezz",
-   "site": "invezz.com",
+   "outlet": "EnterpriseAM",
+   "site": "enterpriseam.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -38,12 +44,6 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "PressTV",
-   "site": "presstv.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "PULPAPERnews.com",
    "site": "pulpapernews.com",
    "n": 1,
@@ -52,12 +52,6 @@
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-14"
   }
