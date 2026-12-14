@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:47:42+00:00",
+ "updated": "2026-12-14T06:46:00+00:00",
  "outlets": [
   {
    "outlet": "Actual Immo",
@@ -14,8 +14,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Courrier picard",
-   "site": "courrier-picard.fr",
+   "outlet": "EnterpriseAM",
+   "site": "enterpriseam.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -44,20 +44,14 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Proactive financial news",
-   "site": "proactiveinvestors.com",
+   "outlet": "Radio-Canada",
+   "site": "ici.radio-canada.ca",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
