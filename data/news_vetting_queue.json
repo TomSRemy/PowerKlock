@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-14T04:47:04+00:00",
+ "updated": "2026-12-14T05:40:33+00:00",
  "outlets": [
-  {
-   "outlet": "investingLive",
-   "site": "investinglive.com",
-   "n": 2,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "L'Essentiel de l'Éco",
-   "site": "lessentieldeleco.fr",
-   "n": 2,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "www.trendingtopics.eu",
-   "site": "trendingtopics.eu",
-   "n": 2,
-   "first_seen": "2026-12-13"
-  },
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
@@ -26,10 +8,16 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "El Moudjahid",
-   "site": "elmoudjahid.com",
+   "outlet": "bloomingbit",
+   "site": "en.bloomingbit.io",
    "n": 1,
-   "first_seen": "2026-12-13"
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "chinadailyhk",
+   "site": "chinadailyasia.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
   },
   {
    "outlet": "Gaz-Mobilite.fr",
@@ -38,8 +26,20 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Proactive financial news",
-   "site": "proactiveinvestors.com",
+   "outlet": "investingLive",
+   "site": "investinglive.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Invezz",
+   "site": "invezz.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Le Republicain Lorrain",
+   "site": "republicain-lorrain.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -50,32 +50,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "RMC Sport",
-   "site": "rmcsport.bfmtv.com",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "Royal Dutch Shell Plc .com",
-   "site": "royaldutchshellplc.com",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "Telecom Review Asia",
-   "site": "telecomreviewasia.com",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "The Telegraph",
-   "site": "telegraph.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
-   "outlet": "Traces Ecrites News",
-   "site": "tracesecritesnews.fr",
+   "outlet": "SolarQuarter",
+   "site": "solarquarter.com",
    "n": 1,
    "first_seen": "2026-12-14"
   }
