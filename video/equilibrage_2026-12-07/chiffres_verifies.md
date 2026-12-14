@@ -50,3 +50,9 @@ Extraits bruts dans `verif/` (téléchargés le 13 déc. vers 23 h 45 UTC).
 | PICASSO : 666 MW importés | **non vérifiable ici** | ENTSO-E (transparency.entsoe.eu) et TransnetBW (api.transnetbw.de) refusés par le réseau de cette session ; le champ RTE `xb_balancing` est vide ; l'archive RTE « standard_afrr_data » exige un compte |
 | Grève 853 MW (Combigolfe 425 + Cycofos 428) depuis le 6 déc. 19 h UTC | **vérifié** | ENTSO-E A80 dans le dépôt (`data/history/fr_outages.json`) : COMBIGOLFE CCG 425 MW et CYCOFOS PL1 428 MW indisponibles du 2026-12-06T19:00Z au 12 déc., motif « Strike notice » (`verif/entsoe_A80_greve_fos_2026-12-06.json`). Première déclaration Combigolfe publiée le 6 déc. 16 h 26 UTC, après la fermeture du marché de la veille |
 | Open-Meteo : − 0,7 / − 0,8 °C ; Paris ≈ − 2 °C ; nuages ≈ 50 → ≈ 77 % | **non vérifiable ici** | previous-runs-api.open-meteo.com et api.open-meteo.com répondent HTTP 429 (quota journalier épuisé) le 13 déc. à 23 h 45 UTC (`verif/open-meteo_previous-runs_429.txt`) ; valeurs reprises du tableau ci-dessus. Note : 50 → 77 % = moyenne CEPMMT et Météo-France ; ICON annonçait déjà 73 % la veille |
+
+## Coût de l'erreur solaire par MWc (14 déc. 2026)
+| Chiffre | Valeur | Calcul et source |
+|---|---|---|
+| 7 déc. | ≈ 600 €/MWc (598 avec les données au quart d'heure du film ; 622 avec la production horaire) | Σ manque × (prix des écarts en manque − prix de la veille) + excédent × (prix de la veille − prix des écarts en excédent) ; profil solaire national ramené à 1 MWc (puissance installée Energy-Charts) |
+| Jour ordinaire | ≈ 5 €/MWc (médiane de 31 jours, 10 nov. – 12 déc. hors 7 déc. ; moyenne 8 ; maximum 68 le 8 déc.) | prévision solaire de la veille : Energy-Charts public_power_forecast (day-ahead) ; production : data/history/daily ; prix des écarts : data/history/fr_imbalance_price |
