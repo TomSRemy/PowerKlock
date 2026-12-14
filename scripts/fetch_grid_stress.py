@@ -387,8 +387,86 @@ def extract(out_dir, day='2026-12-07', t0='14:00', t1='16:30'):
     print(len(rows), 'values written;', sum(1 for i in index if i[1] == 'ok'), 'requests with data of', len(index))
 
 
+def extract_intraday(out_dir, days=('2026-12-02', '2026-12-06', '2026-12-07')):
+    """--extract-id DIR: day-ahead and intraday-auction prices (ENTSO-E A44: contract types A01 day-ahead, A07
+    intraday, with and without the auction position 1/2/3) for FR, DE-LU and BE, and France's intraday scheduled
+    exchanges (A09) on 7 Dec. 2026, every quarter-hour, kept raw plus one long CSV; for the 7 Dec. film (the owner,
+    14 Dec. 2026). Written to DIR, never to the repository's data. Which parameters ENTSO-E answers is part of the
+    result: each request and its answer are listed in requests.csv."""
+    import csv
+    import fetch_fr_imbalance_cost as F
+    os.makedirs(out_dir, exist_ok=True)
+    Z = {'FR': F.FR, 'DE_LU': '10Y1001A1001A82H', 'BE': '10YBE----------2'}
+    NB = {'BE': '10YBE----------2', 'DE_LU': '10Y1001A1001A82H', 'CH': '10YCH-SWISSGRIDZ', 'IT_NORD': '10Y1001A1001A73I', 'ES': '10YES-REE------0', 'GB': '10YGB----------A'}
+    asks = []
+    for day in days:
+        d = datetime.fromisoformat(day).date()
+        p0, p1 = (x.astimezone(timezone.utc).strftime('%Y%m%d%H%M') for x in bounds(d))
+        for z, eic in Z.items():
+            base = {'documentType': 'A44', 'in_Domain': eic, 'out_Domain': eic, 'periodStart': p0, 'periodEnd': p1}
+            for ct in ('A01', 'A07', None):
+                q = dict(base)
+                if ct:
+                    q['contract_MarketAgreement.type'] = ct
+                asks.append((day, z, q))
+            for pos in ('1', '2', '3'):
+                asks.append((day, z, dict(base, **{'contract_MarketAgreement.type': 'A07', 'classificationSequence_AttributeInstanceComponent.position': pos})))
+        if day == days[-1]:
+            for code, nb in NB.items():
+                for a, b in ((F.FR, nb), (nb, F.FR)):
+                    for ct in ('A07', 'A01', 'A05'):
+                        asks.append((day, 'FR_x_' + code, {'documentType': 'A09', 'in_Domain': b, 'out_Domain': a,
+                                                           'contract_MarketAgreement.type': ct, 'periodStart': p0, 'periodEnd': p1}))
+    short = {'contract_MarketAgreement.type': 'ct', 'classificationSequence_AttributeInstanceComponent.position': 'pos'}
+    rows, index = [], []
+    for day, z, q in asks:
+        name = f"{day}_{z}_" + '_'.join(f"{short.get(k, k[:3])}{v}" for k, v in q.items() if k not in ('periodStart', 'periodEnd', 'in_Domain', 'out_Domain', 'documentType')) + '_' + q['documentType'] + ('_' + q['in_Domain'][:8] + '-' + q['out_Domain'][:8] if q['documentType'] == 'A09' else '')
+        name = name.replace('-', '')
+        try:
+            x = F.fetch(q) or ''
+            status = 'ok' if '<TimeSeries' in x else 'no data'
+        except Exception as e:   # noqa: BLE001
+            x, status = '', 'error: ' + str(e)[:200]
+        if x:
+            open(os.path.join(out_dir, name + '.xml'), 'w').write(x)
+        n = 0
+        for ts in re.findall(r'<TimeSeries>(.*?)</TimeSeries>', x, re.S):
+            head = {k: (re.search(f'<{k}>([^<]*)</{k}>', ts) or [None, ''])[1] for k in
+                    ('mRID', 'auction.type', 'businessType', 'contract_MarketAgreement.type', 'classificationSequence_AttributeInstanceComponent.position',
+                     'in_Domain.mRID', 'out_Domain.mRID', 'currency_Unit.name', 'price_Measure_Unit.name', 'quantity_Measure_Unit.name')}
+            for per in re.findall(r'<Period>(.*?)</Period>', ts, re.S):
+                st = re.search(r'<start>(.*?)</start>', per)
+                if not st:
+                    continue
+                start = datetime.strptime(st.group(1).strip(), '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)
+                step = _iso_step((re.search(r'<resolution>(.*?)</resolution>', per) or [None, ''])[1].strip())
+                for pt in re.findall(r'<Point>(.*?)</Point>', per, re.S):
+                    pos = int(re.search(r'<position>(\d+)</position>', pt).group(1))
+                    t = (start + timedelta(seconds=step * (pos - 1))).astimezone(PARIS)
+                    for k, v in re.findall(r'<([\w.]+)>(-?[\d.]+)</\1>', pt):
+                        if k != 'position':
+                            rows.append([day, z, q['documentType'], q.get('contract_MarketAgreement.type', ''),
+                                         q.get('classificationSequence_AttributeInstanceComponent.position', ''),
+                                         head['contract_MarketAgreement.type'], head['classificationSequence_AttributeInstanceComponent.position'],
+                                         head['auction.type'], head['in_Domain.mRID'], head['out_Domain.mRID'], head['mRID'],
+                                         t.strftime('%Y-%m-%d %H:%M'), step, k, v])
+                            n += 1
+        index.append([name, status, n])
+        print(f'{name}: {status}, {n} values')
+    with open(os.path.join(out_dir, 'prices_and_schedules.csv'), 'w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['day', 'zone', 'document', 'contract_asked', 'position_asked', 'contract', 'position', 'auction_type',
+                    'in_domain', 'out_domain', 'series', 'time_paris', 'step_s', 'field', 'value'])
+        w.writerows(rows)
+    with open(os.path.join(out_dir, 'requests.csv'), 'w', newline='') as f:
+        csv.writer(f).writerows([['request', 'status', 'values']] + index)
+    print(len(rows), 'values written;', sum(1 for i in index if i[1] == 'ok'), 'requests with data of', len(index))
+
+
 def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    if '--extract-id' in sys.argv:
+        return extract_intraday(sys.argv[sys.argv.index('--extract-id') + 1])
     if '--extract' in sys.argv:
         return extract(sys.argv[sys.argv.index('--extract') + 1])
     if '--diag' in sys.argv:
