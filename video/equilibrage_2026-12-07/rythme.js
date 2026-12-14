@@ -6,15 +6,15 @@
    - un groupe {r:…} / {y:…} prend sa couleur une fois tous ses mots arrivés. */
 (function (root) {
   const R = {
-    CAPTION_CPS: 15, HOLD: 1.4, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
+    CAPTION_CPS: 15, HOLD: 1.0, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
     COMPLETE_BEFORE: 1.5, FIRST_WORD: 0.25,
-    TITLE: 4.0, ACT_CARD: 0, END: 6.0, // v14 : page de titre (question) seule, plus de titres plein écran
+    TITLE: 4.0, ACT_CARD: 0, END: 7.0, // v14 : page de titre (question) seule, plus de titres plein écran
   };
 
   // "{r:4 711 €/MWh}" -> segments [{t, c}] ; plain text length for reading time
   function parseCaption(txt) {
     const segs = [];
-    const re = /\{([ry]):([^}]*)\}/g;
+    const re = /\{([ryg]):([^}]*)\}/g;
     let last = 0, m, g = 0;
     while ((m = re.exec(txt))) {
       if (m.index > last) segs.push({ t: txt.slice(last, m.index), c: null, g: -1 });
@@ -76,9 +76,13 @@
     let acc = 0;
     words.forEach((w) => { acc += (w.sp ? 1 : 0); w.t = R.FIRST_WORD + acc / R.CAPTION_CPS; acc += w.w.length; });
     const end = words.length ? words[words.length - 1].t : 0;
+    // v18 (Dunkelflaute style): words become visible one after another, the line is complete in about 1 s (2 s for long lines);
+    // w.t stays the reading time, used to time the chart animations under the caption
+    const total = Math.max(1, acc), reveal = Math.min(2.2, Math.max(1.0, total / 110));
+    let a2 = 0; words.forEach((w) => { a2 += (w.sp ? 1 : 0); w.tv = R.FIRST_WORD + reveal * a2 / total; a2 += w.w.length; });
     const groupDone = {};
     words.forEach((w) => { if (w.g >= 0) groupDone[w.g] = Math.max(groupDone[w.g] || 0, w.t); });
-    return { units, words, groupDone, end };
+    return { units, words, groupDone, end, revealEnd: R.FIRST_WORD + reveal };
   }
 
   // timeline: [{kind:'title'|'act'|'scene'|'end', id, start, dur, act}]
