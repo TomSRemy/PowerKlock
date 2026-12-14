@@ -52,6 +52,10 @@ aside h2{font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin:18px 0 8px}
 .time{grid-row:2;grid-column:1;border-top:1px solid var(--bd);background:var(--panel);padding:10px 16px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
 #play{width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;border-color:var(--y);color:var(--y);grid-row:1 / span 2}
 #strip{width:100%;height:74px;display:block}
+.shead{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:12px;color:var(--mut);margin-bottom:4px}
+.shead b{color:var(--ink);font-weight:600;margin-right:4px}
+.shead>span{display:inline-flex;align-items:center;gap:5px}
+.shead i{display:inline-block;width:12px;height:8px;border-radius:1px}
 input[type=range]{width:100%;accent-color:#FFFD82;height:28px;margin:0}
 .hrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
 #hour{font:600 15px Outfit,Inter,sans-serif;color:var(--y)}
@@ -86,7 +90,15 @@ details p{margin:6px 0}
   </div>
   <div class="time">
     <button id="play" aria-label="Lecture">▶</button>
-    <canvas id="strip" aria-hidden="true"></canvas>
+    <div>
+      <div class="shead"><b data-t="stt">Prix day-ahead (€/MWh) et production éolienne + solaire</b>
+        <span><i style="background:#FFFD82;height:2px"></i><span data-t="slp">prix</span></span>
+        <span><i style="background:rgba(92,178,245,.7)"></i><span data-t="sln">prix négatif</span></span>
+        <span><i style="background:rgba(237,105,101,.55)"></i><span data-t="slpp">prix positif</span></span>
+        <span><i style="background:rgba(20,211,169,.35)"></i><span data-t="slr">éolien + solaire réel (France)</span></span>
+        <span><i style="background:#FFFD82;width:2px;height:10px"></i><span data-t="slh">heure affichée</span></span></div>
+      <canvas id="strip" aria-hidden="true"></canvas>
+    </div>
     <div>
       <input type="range" id="slider" min="0" max="23.99" step="0.01" value="14.5" aria-label="Heure">
       <div class="hrow"><span>0 h</span><span id="hour"></span><span>24 h</span></div>
@@ -138,6 +150,7 @@ const T = {
   fr: {title:"Le réseau s'allume", label:"Flux estimés par un calcul de flux simplifié, recalé sur éCO2mix régional · part EnR par traçage des flux", mode:'Mode', inj:'Flux EnR', ld:'Charge', sat:'Saturation', px:'Prix',
     satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = flux EnR estimé qui y passe à cette heure, rapporté à son pic du jour.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
     occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'flux EnR estimé', ldh:'Lignes les plus chargées (estimation)', ldnote:'Flux total estimé rapporté à une capacité type par tension et par circuit (les capacités réelles ne sont pas publiques, sauf pour les lignes publiées par JAO).', lload:'Charge estimée / capacité type', share:'EnR', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
+    stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
     col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Interconnexions (flux physiques)',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
@@ -147,6 +160,7 @@ const T = {
   en: {title:'The grid lights up', label:'Flows estimated by a simplified power flow, recalibrated on RTE regional éCO2mix · renewable share by flow tracing', mode:'Mode', inj:'Renewable flow', ld:'Loading', sat:'Saturation', px:'Price',
     satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = estimated renewable flow through it at this hour, against its peak of the day.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
     occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'estimated renewable flow', ldh:'Most loaded lines (estimate)', ldnote:'Estimated total flow against a typical rating per voltage and circuit (actual ratings are not public, except for the lines JAO publishes).', lload:'Estimated loading / typical rating', share:'renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
+    stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
     col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Interconnectors (physical flows)',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
