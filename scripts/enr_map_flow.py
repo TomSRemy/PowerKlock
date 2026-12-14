@@ -332,7 +332,7 @@ def main(day):
         CO2['the'][h] /= n
         CO2['bio'][h] /= n
         rte_co2[h] = round(rte_co2[h] / n, 1)
-    out_ci, ci_nat = [], []
+    out_ci, ci_nat, out_cn, load_sum = [], [], [], None
     nat_ech = [sum(eco[r]['ech'][h] for r in M.REGIONS if r in eco) for h in range(24)]
 
     rating = np.array([RATING.get(k, 100) for _, _, k in edges], dtype=float) * circ
@@ -463,6 +463,8 @@ def main(day):
         out_w.append(np.round(100 * ew).astype(int).tolist())
         out_s.append(np.round(100 * es).astype(int).tolist())
         out_ci.append(np.round(ci[src][:E0]).astype(int).tolist())
+        out_cn.append(np.round(ci[:len(nodes)]).astype(int).tolist())     # what consumers at each substation get
+        load_sum = load.copy() if load_sum is None else load_sum + load
         prod = float(np.maximum(gen + other, 0).sum())
         ci_nat.append(round(float(co2.sum()) / prod, 1) if prod else 0)
 
@@ -511,9 +513,11 @@ def main(day):
                        'JAO publication tool, Core flow-based (validation)'] + (['ENTSO-E, production réalisée par groupe (A73)'] if units else []),
            'fields': {'f': 'per hour, per edge: flow MW, + from edge a to edge b', 'w': 'wind share of the flow, %', 's': 'solar share, %',
                       'ci': 'carbon intensity of the flow, g CO2/kWh (traced; imports count as zero, as in éCO2mix)',
+                      'cn': 'per hour, per substation: carbon intensity of the power arriving there (consumers), g/kWh',
+                      'ld': 'mean consumption at each substation over the day, MW',
                       'ciNat': 'national production intensity from the same factors, g/kWh', 'ciRte': 'RTE éCO2mix taux_co2, g/kWh',
                       'r': 'typical rating of the edge (all its circuits), MW, indicative', 'c': 'circuits', 'x': 'per neighbour: substations of the cross-border lines, 24 hourly MW (+ import into France)'},
-           'r': rating[:E0].astype(int).tolist(), 'c': circ[:E0].astype(int).tolist(), 'f': out_f, 'w': out_w, 's': out_s, 'ci': out_ci, 'ciNat': ci_nat, 'ciRte': rte_co2, 'x': xb, 'bal': bal, 'val': val,
+           'r': rating[:E0].astype(int).tolist(), 'c': circ[:E0].astype(int).tolist(), 'f': out_f, 'w': out_w, 's': out_s, 'ci': out_ci, 'cn': out_cn, 'ld': np.round(load_sum[:len(nodes)] / 24).astype(int).tolist(), 'ciNat': ci_nat, 'ciRte': rte_co2, 'x': xb, 'bal': bal, 'val': val,
            'virtualLinks': virtual + radial_virtual, 'backbone': int(bb.sum())}
     p = os.path.join(M.OUT, 'day', f'{day}_flow.json')
     with open(p, 'w') as fh:

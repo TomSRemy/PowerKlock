@@ -118,9 +118,20 @@ def main(day, dep, out_path):
                 continue
             mw[(c, r['tensionraccordement'].lower(), 'w' if r['codefiliere'] == 'EOLIE' else 's')] += float(r['puismaxinstallee'] or 0) / 1000
 
-    vals, dens = [], {'hta': [], 'bt': []}
+    # carbon: each commune draws what local wind and solar do not cover from its nearest supplied substation, at the
+    # intensity the flow tracing gives there (data/enr_map/day/<day>_flow.json, field cn)
+    G = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'grid.json')))
+    FLw = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'day', f'{day}_flow.json')))
+    fed = [i for i, v in enumerate(FLw['ld']) if v > 0]
+
+    def substation(c):
+        lon, lat = com[c][:2]
+        return min(fed, key=lambda i: (G['n'][i][3] - lon) ** 2 * 0.47 + (G['n'][i][4] - lat) ** 2)
+
+    vals, dens, cis = [], {'hta': [], 'bt': []}, []
     for c in ccode:
         row = []
+        prod_c, cons_c = [0.0] * 24, [0.0] * 24
         for k, kind in enumerate(('bt', 'hta')):
             prod = [0.0] * 24
             for tech in ('s', 'w'):
@@ -129,10 +140,15 @@ def main(day, dep, out_path):
                     prod = [p + m * v for p, v in zip(prod, lf(c, tech))]
             cons = annual[c][k]
             net = [prod[h] - cons * shape[h] for h in range(24)]
+            prod_c = [a + b for a, b in zip(prod_c, prod)]
+            cons_c = [a + cons * shape[h] for h, a in enumerate(cons_c)]
             row.append([round(v * 10) for v in net])
             if length[(c, kind)] > 0.5:
                 dens[kind] += [abs(v) / length[(c, kind)] for v in net]
         vals.append(row)
+        n = substation(c) if c in com else None
+        cis.append([round(FLw['cn'][h][n] * max(0.0, cons_c[h] - prod_c[h]) / cons_c[h]) if n is not None and cons_c[h] > 0 else -1
+                    for h in range(24)])
     ref = {k: sorted(v)[int(0.95 * len(v))] if v else 1 for k, v in dens.items()}
 
     out = {'date': day, 'dep': dep,
@@ -141,9 +157,10 @@ def main(day, dep, out_path):
                        'ODRÉ, registre national des installations (Etalab 2.0)', 'RTE, éCO2mix régional'],
            'fields': {'s': '[kind 0 HTA / 1 LV, commune index, x0, y0, dx, dy, …] in 1e-4 degrees',
                       'v': 'per commune: [LV net 24 h, HTA net 24 h], 0.1 MW, + injection',
-                      'len': 'km of line per commune: [LV, HTA]', 'ref': 'MW per km at full brightness (95th percentile)'},
+                      'len': 'km of line per commune: [LV, HTA]', 'ref': 'MW per km at full brightness (95th percentile)',
+                      'ci': 'per commune: carbon intensity of its consumption, 24 h, g/kWh (local wind and solar first, the rest from its nearest substation), -1 when Enedis publishes no consumption'},
            'c': ccode, 'len': [[round(length[(c, 'bt')], 1), round(length[(c, 'hta')], 1)] for c in ccode],
-           'v': vals, 'ref': {k: round(v, 4) for k, v in ref.items()}, 's': segs}
+           'v': vals, 'ci': cis, 'ref': {k: round(v, 4) for k, v in ref.items()}, 's': segs}
     with open(out_path, 'w') as f:
         json.dump(out, f, separators=(',', ':'))
     tot = [sum(mw[(c, k, t)] for (c, k, t) in mw if k == kind) for kind in ('bt', 'hta')]
