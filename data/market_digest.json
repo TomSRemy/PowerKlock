@@ -1,47 +1,39 @@
 {
- "updated": "2026-12-13T16:31:58+00:00",
- "asof": "2026-12-13",
+ "updated": "2026-12-14T06:32:33+00:00",
+ "asof": "2026-12-14",
  "engine": "brief",
- "brief_written": "2026-12-13T04:51:35+00:00",
+ "brief_written": "2026-12-14T04:51:59+00:00",
  "morning": {
-  "nuclear_gw": 51.14
+  "nuclear_gw": 51.8
  },
  "context": [
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "Le spot français recule à 157 €/MWh pour ce dimanche, en baisse de 18 % sur samedi, avec un vent environ 30 % au-dessus de sa normale et des températures supérieures de 3 °C aux normales. L'Allemagne cote plus bas, à 146 €/MWh.",
-   "text_en": "The French spot falls to 157 €/MWh for this Sunday, down 18 % on Saturday, with wind about 30 % above normal and temperatures 3 °C above normal. Germany trades lower, at 146 €/MWh.",
-   "tone": "down"
+   "text": "Le spot français remonte à 191 €/MWh pour ce lundi, en hausse de 22 % sur dimanche, avec un vent environ 25 % sous sa normale. Il reste sous l'Allemagne, à 200 €/MWh.",
+   "text_en": "The French spot rises back to 191 €/MWh for this Monday, up 22 % on Sunday, with wind about 25 % below normal. It stays below Germany, at 200 €/MWh.",
+   "tone": "up"
   },
   {
-   "topic": "Gaz",
-   "topic_en": "Gas",
-   "text": "Le spot passe ainsi nettement sous le coût d'une centrale au gaz, d'environ 178 €/MWh avec un gaz à 74 €/MWh à la clôture de vendredi.",
-   "text_en": "The spot thus falls well below a gas plant's cost, about 178 €/MWh with gas at 74 €/MWh at Friday's close.",
+   "topic": "À venir",
+   "topic_en": "Ahead",
+   "text": "Le vent reviendrait dès mercredi, plus tôt que prévu, et soufflerait environ deux fois plus que la normale du 18 au 20 décembre, malgré un mardi encore peu venté.",
+   "text_en": "Wind would return from Wednesday, earlier than forecast, and blow about twice as hard as normal from 18 to 20 December, despite a still low-wind Tuesday.",
    "tone": "flat"
   },
   {
    "topic": "Nucléaire",
    "topic_en": "Nuclear",
-   "text": "Le nucléaire disponible remonte à environ 51,1 GW d'après les arrêts déclarés, après le creux de samedi, mais reste 5,6 GW sous la prévision de l'exploitant.",
-   "text_en": "Available nuclear rises back to about 51.1 GW according to declared outages, after Saturday's dip, but stays 5.6 GW below the operator's forecast.",
+   "text": "Le nucléaire disponible remonte à environ 51,8 GW d'après les arrêts déclarés, mais reste 4,9 GW sous la prévision de l'exploitant.",
+   "text_en": "Available nuclear rises to about 51.8 GW according to declared outages, but stays 4.9 GW below the operator's forecast.",
    "tone": "down"
   },
   {
-   "topic": "À venir",
-   "topic_en": "Ahead",
-   "text": "Le vent tomberait à environ la moitié de sa normale mardi 15 et resterait faible mercredi, malgré une douceur qui dure : ces deux jours sont les plus exposés de la semaine, avant le retour du vent à partir du 18.",
-   "text_en": "Wind would fall to about half of normal on Tuesday 15th and stay weak on Wednesday, despite lasting mild weather: these two days are the week's most exposed, before wind returns from the 18th.",
+   "topic": "Gaz et courbe",
+   "topic_en": "Gas and curve",
+   "text": "Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver.",
+   "text_en": "Gas stays at 74 €/MWh, near its three-month low, and the January contract trades at 185 €/MWh at Friday's close: the market pays only about 7 €/MWh above a gas plant's cost for the first month of winter.",
    "tone": "flat"
-  },
-  {
-   "topic": "Depuis ce matin",
-   "topic_en": "Since this morning",
-   "kind": "since",
-   "text": "Day-ahead de demain 191 €/MWh (+22 % sur aujourd'hui) ; TTF 73,6 €/MWh (+0,0 % sur la veille).",
-   "text_en": "Tomorrow's day-ahead 191 €/MWh (+22 % on today); TTF 73.6 €/MWh (+0.0 % on the day before).",
-   "tone": "up"
   }
  ],
  "outlook": {
