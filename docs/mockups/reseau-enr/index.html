@@ -19,7 +19,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) auto;height:100vh;min-height:620px}
 .map{position:relative;grid-row:1;grid-column:1;overflow:hidden}
 canvas#c{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.head{position:absolute;left:20px;top:16px;max-width:520px;pointer-events:none}
+.head{position:absolute;left:0;top:0;padding:16px 40px 18px 20px;max-width:580px;pointer-events:none;background:radial-gradient(120% 100% at 0 0,#000810f2 55%,#00081000 100%)}
 .head p{margin:6px 0 0;color:var(--ink)}
 .head .find{font:600 18px/1.3 Outfit,Inter,sans-serif;color:var(--ink)}
 .tag{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;background:#000810cc}
@@ -63,7 +63,7 @@ details p{margin:6px 0}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto auto;height:auto}
  aside{grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--bd)}.time{grid-row:2}
- .head{left:12px;top:10px;right:60px}.head .find{font-size:15px}.legend{left:8px;right:8px;bottom:8px;gap:8px;font-size:12px}}
+ .head{left:0;top:0;right:60px;padding:10px 12px}.head .find{font-size:15px}.legend{left:8px;right:8px;bottom:8px;gap:8px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){#c{transition:none}}
 </style>
 </head>
@@ -177,9 +177,9 @@ let fit = {s:1, ox:0, oy:0};
 function refit() {
   const r = cv.getBoundingClientRect(); dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
   W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
-  const pad = W < 700 ? 12 : 24, top = W < 700 ? 130 : 120;
+  const pad = W < 700 ? 12 : 16, top = W < 700 ? 130 : 44;   // on a wide screen the title sits over the Atlantic and the Channel
   const s = Math.min((W - 2*pad) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
-  fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 40 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
+  fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 90 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
   cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; cctx = cache.getContext('2d');
   project(); dirty = true;
 }
@@ -198,7 +198,8 @@ function project() {
 }
 let S = [];
 function path(c, e) { for (const s of S[e]) { c.moveTo(s.p[0][0], s.p[0][1]); for (let i = 1; i < s.p.length; i++) c.lineTo(s.p[i][0], s.p[i][1]); } }
-function at(s, d) { let i = 1; while (i < s.c.length - 1 && s.c[i] < d) i++; const f = (d - s.c[i-1]) / ((s.c[i] - s.c[i-1]) || 1); return [s.p[i-1][0] + (s.p[i][0]-s.p[i-1][0])*f, s.p[i-1][1] + (s.p[i][1]-s.p[i-1][1])*f]; }
+function bs(c, d) { let lo = 1, hi = c.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < d) lo = m + 1; else hi = m; } return lo; }
+function at(s, d) { const i = bs(s.c, d); const f = (d - s.c[i-1]) / ((s.c[i] - s.c[i-1]) || 1); return [s.p[i-1][0] + (s.p[i][0]-s.p[i-1][0])*f, s.p[i-1][1] + (s.p[i][1]-s.p[i-1][1])*f]; }
 let dotsP = [], dotUnit = [];
 
 // hourly figures computed once: node injection, transit, line load
@@ -236,6 +237,10 @@ const ldCol = x => x < .6 ? mix(LDC[0], LDC[1], x/.6) : x < .9 ? mix(LDC[1], LDC
 const ldx = (h, e) => Math.abs(FL.f[h][e]) / FL.r[e];
 const lit = (mw, kv) => Math.min(1, (mw / REF[kv]) ** 0.6);
 const WID = {400:2.4, 225:1.5, 150:1.2, 90:0.8, 63:0.7, 45:0.6};
+const BW = {400:0.9, 225:0.6, 150:0.5, 90:0.4, 63:0.32, 45:0.3};     // hairline network, by voltage
+// width of a lit line from the MW it carries (square root: a 2 GW line about 3 px, 50 MW under 1 px)
+const mwW = mw => Math.min(3.6, 0.35 + 2.6 * Math.sqrt(mw / 2000));
+const dim = (col, f) => col.map(v => Math.round(v * f));
 function mix(a, b, x) { return a.map((v,i)=>Math.round(v + (b[i]-v)*x)); }
 const C0 = [27,35,48], CY = [255,253,130], CN = [92,178,245], CP = [237,105,101], CM = [58,67,82];
 const TC = {all: CY, w: [20,211,169], s: [251,191,36]};
@@ -261,9 +266,9 @@ function drawStatic() {
   c.lineWidth = 0.6; c.strokeStyle = '#1a2533'; c.fillStyle = '#040d18';
   for (const [, rings] of R.r) for (const ring of rings) { c.beginPath(); ring.forEach(([x,y],i)=>{ const p = px(x,y); i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]); }); c.closePath(); c.fill(); c.stroke(); }
   // dark network
-  c.strokeStyle = '#1f2a39'; c.lineJoin = 'round'; c.lineCap = 'round';
+  c.strokeStyle = '#17243a'; c.lineJoin = 'round'; c.lineCap = 'round';
   for (const kv of [63,90,150,225,400]) {
-    c.lineWidth = WID[kv] * 0.8 * z; c.beginPath();
+    c.lineWidth = BW[kv] * z; c.beginPath();
     G.e.forEach(([a,b,k], e) => { if (k===kv || (kv===63 && k===45)) path(c, e); });
     c.stroke();
   }
@@ -271,8 +276,8 @@ function drawStatic() {
   F.d.forEach((d, i) => {
     if (tech !== 'all' && d[2] !== tech) return;
     const u = dotUnit[i]; const lf = u < 0 ? 0 : (d[2]==='w' ? D.lfw[u][h] : D.lfs[u][h]);
-    const p = dotsP[i], r = Math.max(0.7, Math.sqrt(d[3]) * 0.2 * z);
-    c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.2+0.75*lf})` : `rgba(251,191,36,${0.2+0.75*lf})`;
+    const p = dotsP[i], r = Math.max(0.5, Math.sqrt(d[3]) * 0.12 * z);
+    c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.12+0.5*lf})` : `rgba(251,191,36,${0.1+0.45*lf})`;
     c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
   });
   if (mode === 'sat') { drawSat(c, z); dirty = false; return; }
@@ -280,7 +285,7 @@ function drawStatic() {
     const ord = [...G.e.keys()].filter(e => FL.f[h][e] !== 0).sort((a, b) => ldx(h, a) - ldx(h, b));
     for (const e of ord) {
       const kv = G.e[e][2], x = ldx(h, e);
-      c.strokeStyle = `rgb(${ldCol(x)})`; c.lineWidth = (WID[kv] + 0.8*Math.min(1.5, x)) * z;
+      c.strokeStyle = `rgba(${ldCol(x)},${0.45 + 0.55*Math.min(1, x)})`; c.lineWidth = Math.max(BW[kv], mwW(Math.abs(FL.f[h][e]) / 2)) * z;
       c.beginPath(); path(c, e); c.stroke();
     }
     dirty = false; return;
@@ -290,8 +295,9 @@ function drawStatic() {
   const order = [...L.keys()].filter(e => L[e] > 1).sort((a,b)=> L[a]/REF[G.e[a][2]] - L[b]/REF[G.e[b][2]]);
   for (const e of order) {
     const kv = G.e[e][2], x = lit(L[e], kv);
-    const col = mode === 'px' ? mix(C0, pc, Math.max(.3, x)) : mix(C0, TC[tech], Math.max(.15, x));
-    c.strokeStyle = `rgb(${col})`; c.lineWidth = (WID[kv] + 0.9*x) * z;
+    // the line itself in a deeper shade, so that the moving light on it stands out
+    const col = mode === 'px' ? pc : dim(TC[tech], 0.78);
+    c.strokeStyle = `rgba(${col},${0.25 + 0.65*x})`; c.lineWidth = Math.max(BW[kv], mwW(L[e])) * z;
     c.beginPath(); path(c, e); c.stroke();
   }
   dirty = false;
@@ -307,20 +313,31 @@ function frame(now) {
   if (!reduce) {
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const L = load[H], z = Math.sqrt(view.k);
-    ctx.fillStyle = mode === 'px' ? '#cfe6ff' : mode === 'ld' ? '#ffd9a8' : (tech === 'w' ? '#7ff0d6' : tech === 's' ? '#ffe08a' : '#FFFD82');
+    const pcol = mode === 'px' ? '207,230,255' : mode === 'ld' ? '255,224,170' : TC[tech].join(',');
+    ctx.lineCap = 'round';
     for (let e = 0; e < L.length && mode !== 'sat'; e++) {
       const fv = FL.f[H][e];
+      const mw = mode === 'ld' ? Math.abs(fv) : L[e];
       const x = mode === 'ld' ? Math.min(1, ldx(H, e)) : lit(L[e], G.e[e][2]);
-      if ((mode === 'ld' ? Math.abs(fv) < 5 : L[e] < 3) || x < 0.08) continue;
-      const fwd = (fv >= 0) === FW[e];             // particles go the way the power flows
-      ctx.globalAlpha = 0.3 + 0.6*x;
+      if (mw < 8 || x < 0.1) continue;
+      const fwd = (fv >= 0) === FW[e];             // the light runs the way the power flows
+      const w = Math.max(0.9, mwW(mw) * 0.9) * z, tail = (10 + 22 * x) * z, speed = 35 + 120 * x;   // px, px/s
       S[e].forEach((s, j) => {
-        if (s.len < 2) return;
-        const n = Math.max(1, Math.min(10, Math.round(s.len / 38))), sp = (18 + 40*x) / s.len;
+        if (s.len < 6) return;
+        const n = Math.max(1, Math.round(s.len / (46 - 16 * x)));
         for (let k = 0; k < n; k++) {
-          const u = (tt * sp + k / n + e * 0.137 + j * 0.31) % 1;
-          const q = at(s, (fwd ? u : 1 - u) * s.len);
-          ctx.beginPath(); ctx.arc(q[0], q[1], (0.6 + 0.8*x) * z, 0, 6.283); ctx.fill();
+          const d = (((tt * speed + (k / n) * s.len + e * 7.3 + j * 3.1) % s.len) + s.len) % s.len;
+          const head = fwd ? d : s.len - d, back = fwd ? Math.max(0, head - tail) : Math.min(s.len, head + tail);
+          const q = at(s, head), r = at(s, back);
+          const g = ctx.createLinearGradient(r[0], r[1], q[0], q[1]);
+          g.addColorStop(0, `rgba(${pcol},0)`); g.addColorStop(1, `rgba(${pcol},${0.55 + 0.45 * x})`);
+          ctx.strokeStyle = g; ctx.lineWidth = w;
+          ctx.beginPath(); ctx.moveTo(r[0], r[1]);
+          // follow the route between tail and head
+          const lo = Math.min(head, back), hi = Math.max(head, back);
+          const pts = []; for (let i = bs(s.c, lo); i < s.c.length && s.c[i] < hi; i++) if (s.c[i] > lo) pts.push(s.p[i]);
+          (fwd ? pts : pts.reverse()).forEach(pt => ctx.lineTo(pt[0], pt[1]));
+          ctx.lineTo(q[0], q[1]); ctx.stroke();
         }
       });
     }
