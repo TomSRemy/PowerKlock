@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-13T21:01:32.981342+00:00",
+ "lastUpdate": "2026-12-14T04:48:49.659016+00:00",
  "spot": {
   "value": 190.79,
   "unit": "EUR/MWh",
@@ -119,23 +119,22 @@
  ],
  "forwardCurveDate": "2026-12-11",
  "nuclearCapacity": {
-  "actualMW": 51848.94,
   "forecastMW": 56715
  },
- "nuclearCapacityDate": "2026-12-10",
+ "nuclearCapacityDate": null,
  "generationMix": {
-  "gas": 3.66,
-  "wind": 14.42,
-  "solar": 1.17,
-  "nuclear": 49.13,
-  "hydro": 2.94,
-  "other": 1.65
+  "gas": null,
+  "wind": null,
+  "solar": null,
+  "nuclear": null,
+  "hydro": null,
+  "other": null
  },
- "generationMixDate": "2026-12-10",
+ "generationMixDate": null,
  "marketInsightsTone": {
   "gas": 1,
   "power": 7,
-  "date": "2026-12-13"
+  "date": "2026-12-14"
  },
  "countries": {
   "FR": {
@@ -260,19 +259,18 @@
    ],
    "forwardCurveDate": "2026-12-11",
    "nuclearCapacity": {
-    "actualMW": 51848.94,
     "forecastMW": 56715
    },
-   "nuclearCapacityDate": "2026-12-10",
+   "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 3.66,
-    "wind": 14.42,
-    "solar": 1.17,
-    "nuclear": 49.13,
-    "hydro": 2.94,
-    "other": 1.65
+    "gas": null,
+    "wind": null,
+    "solar": null,
+    "nuclear": null,
+    "hydro": null,
+    "other": null
    },
-   "generationMixDate": "2026-12-10"
+   "generationMixDate": null
   },
   "UK": {
    "label": "United Kingdom",
@@ -398,15 +396,15 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 9.22,
-    "wind": 17.67,
-    "solar": 0.58,
-    "nuclear": 4.06,
-    "hydro": 0.45,
-    "biomass": 2.87,
-    "other": 0.78
+    "gas": null,
+    "wind": null,
+    "solar": null,
+    "nuclear": null,
+    "hydro": null,
+    "biomass": null,
+    "other": null
    },
-   "generationMixDate": "2026-12-10"
+   "generationMixDate": null
   },
   "DE": {
    "label": "Germany",
@@ -532,15 +530,15 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 5.81,
-    "wind": 26.45,
-    "solar": 0.61,
-    "nuclear": 0,
-    "coal": 14.45,
-    "hydro": 0.18,
-    "other": 0.32
+    "gas": null,
+    "wind": null,
+    "solar": null,
+    "nuclear": null,
+    "coal": null,
+    "hydro": null,
+    "other": null
    },
-   "generationMixDate": "2026-12-10"
+   "generationMixDate": null
   },
   "NL": {
    "label": "Netherlands",
@@ -666,14 +664,14 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 3.39,
-    "wind": 4.72,
-    "solar": 0.1,
-    "nuclear": 0.48,
-    "coal": 3.14,
-    "other": 0.16
+    "gas": null,
+    "wind": null,
+    "solar": null,
+    "nuclear": null,
+    "coal": null,
+    "other": null
    },
-   "generationMixDate": "2026-12-10"
+   "generationMixDate": null
   }
  }
 }
