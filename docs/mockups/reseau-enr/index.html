@@ -51,7 +51,8 @@ aside h2{font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin:18px 0 8px}
 .reg .bar span{display:block;height:100%}
 .reg .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
 .time{grid-row:2;grid-column:1;border-top:1px solid var(--bd);background:var(--panel);padding:10px 16px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
-#play{width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;border-color:var(--y);color:var(--y);grid-row:1 / span 2}
+#play{width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;border-color:var(--y);color:var(--y)}
+.pctl{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;gap:6px}.spd{min-width:44px;padding:3px 6px;font-size:12px;border-radius:12px;color:var(--mut)}
 #strip{width:100%;height:74px;display:block}
 .shead{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:12px;color:var(--mut);margin-bottom:4px}
 .shead b{color:var(--ink);font-weight:600;margin-right:4px}
@@ -94,7 +95,7 @@ details p{margin:6px 0}
     <div class="tip" id="tip"></div>
   </div>
   <div class="time">
-    <button id="play" aria-label="Lecture">▶</button>
+    <div class="pctl"><button id="play" aria-label="Lecture">▶</button><button id="speed" class="spd" aria-label="Vitesse">1×</button></div>
     <div>
       <div class="shead"><b data-t="stt">Prix day-ahead (€/MWh) et production éolienne + solaire</b>
         <span><i style="background:#FFFD82;height:2px"></i><span data-t="slp">prix</span></span>
@@ -175,7 +176,7 @@ const T = {
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument selon le solde local de chaque commune, ambre quand elle injecte (solaire, éolien), bleu quand elle consomme. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
     col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Échanges aux frontières (GW) : + import en bleu, − export en ambre',
-    wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
+    spd:'Vitesse de lecture', wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
@@ -188,7 +189,7 @@ const T = {
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up by each commune’s local balance, amber when it injects (solar, wind), blue when it draws. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
     col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Cross-border flows (GW): + import in blue, − export in amber',
-    wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
+    spd:'Playback speed', wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
@@ -201,7 +202,7 @@ const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maxi
 const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
 const DAY = '2026-04-05';
 
-let EIDX = null, EDD = {}, G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, coLocal = false, playing = false;
+let SPD = [0.5, 1, 2, 4], spd = 1, EIDX = null, EDD = {}, G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, coLocal = false, playing = false;
 let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
 let load = LD.all, acc = AC.all, inj = IJ.all, view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
 const cv = $('c'), ctx = cv.getContext('2d');
@@ -543,7 +544,7 @@ let tt = 0, last = performance.now(), lastDraw = 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
-  if (playing) { Hf = (Hf + dt / 2.4) % 24; if (now - lastDraw > 70) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } else stripMark(); } }
+  if (playing) { Hf = (Hf + dt * SPD[spd] / 2.4) % 24; if (now - lastDraw > 70) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } else stripMark(); } }
   if (dirty) { drawStatic(); lastDraw = now; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
@@ -766,6 +767,7 @@ function zoomAt(f, cx, cy) {
 function bind() {
   $('slider').addEventListener('input', e => { play(false); setHour(+e.target.value); });
   $('play').addEventListener('click', () => play(!playing));
+  $('speed').addEventListener('click', () => { spd = (spd + 1) % SPD.length; $('speed').textContent = nf(SPD[spd], SPD[spd] < 1 ? 1 : 0) + '×'; $('speed').setAttribute('aria-label', t('spd') + ' ' + $('speed').textContent); });
   $('m-inj').addEventListener('click', () => setMode('inj'));
   $('m-px').addEventListener('click', () => setMode('px'));
   $('m-ld').addEventListener('click', () => setMode('ld'));
