@@ -18,7 +18,7 @@ const HERE = __dirname;
 const ROOT = path.resolve(HERE, '..', '..');
 const fps = +(args.fps || 15);
 const scale = +(args.scale || (args.frames ? 1 : 0.5));
-const out = path.resolve(HERE, args.out || 'apercu_v18.mp4');
+const out = path.resolve(HERE, args.out || 'apercu_v19.mp4');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.txt': 'text/plain' };
 
 const server = http.createServer((req, res) => {
@@ -47,7 +47,12 @@ const server = http.createServer((req, res) => {
       return `${id.padEnd(30).slice(0, 30)} ${s.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}  ${p ? `${p.why.padEnd(15)} ${p.caption} / ${p.drawn} / ${p.anim}` : ''}`;
     }))
     .concat([`durée totale ${duration.toFixed(2)} s`]);
-  fs.writeFileSync(path.join(HERE, args.rythme || 'rythme_v18.txt'), tab.join('\n') + '\n');
+  const lines = await page.evaluate(() => window.__lines || []);
+  const warn = await page.evaluate(() => window.__capwarn || []);
+  if (warn.length) console.error('captions on more than one row:', warn);
+  tab.push('', 'lignes de légende (id, n°, début, durée, texte)');
+  for (const [id, k, s, d, t] of lines) tab.push(`${(id + '.' + k).padEnd(7)} ${s.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}  ${t}`);
+  fs.writeFileSync(path.join(HERE, args.rythme || 'rythme_v19.txt'), tab.join('\n') + '\n');
   console.log(`durée ${duration.toFixed(1)} s, ${info.length} éléments`);
 
   const grab = async (t, q = 0.82) => {

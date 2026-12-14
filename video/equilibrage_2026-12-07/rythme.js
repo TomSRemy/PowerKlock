@@ -60,8 +60,16 @@
 
   // v11 (plan_v11 : Tom trouvait la v9 trop lente) : mots à 15 car./s dès 0,25 s, puis 1,4 s pour relire ;
   // l'animation (rapide) peut prolonger la scène ; 2,8 s au minimum
-  function sceneDuration({ caption = '', drawnText = '', anim = 0 }) {
-    const c = R.FIRST_WORD + plain(caption).length / R.CAPTION_CPS + R.HOLD;
+  // v19: a caption bullet shown as successive one-row lines; each line gets its full reading time
+  const lineDur = (t) => R.FIRST_WORD + plain(t).length / R.CAPTION_CPS + R.HOLD;
+  function pieces(lines, dur) {
+    let t = 0; const out = lines.map((text) => { const p = { text, start: t, dur: lineDur(text) }; t += p.dur; return p; });
+    if (dur && out.length) out[out.length - 1].dur += Math.max(0, dur - t);
+    out.forEach((p) => { p.wt = wordTimes(p.text, p.dur); });
+    return out;
+  }
+  function sceneDuration({ caption = '', lines = null, drawnText = '', anim = 0 }) {
+    const c = lines ? lines.reduce((a, l) => a + lineDur(l), 0) : R.FIRST_WORD + plain(caption).length / R.CAPTION_CPS + R.HOLD;
     const d = drawnText.length / R.DRAWN_CPS;
     const a = anim + 0.6;
     const dur = Math.max(R.MIN, c, a);
@@ -99,7 +107,7 @@
     return { items: out, duration: Math.round(t * 1000) / 1000 };
   }
 
-  const api = { R, parseCaption, plain, tokens, sceneDuration, wordTimes, timeline };
+  const api = { R, parseCaption, plain, tokens, sceneDuration, wordTimes, timeline, pieces, lineDur };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Rythme = api;
   if (typeof require !== 'undefined' && typeof module !== 'undefined' && require.main === module) {
     // node rythme.js legendes_v9.txt : durée de chaque légende avec la seule lecture (sans le texte dessiné)

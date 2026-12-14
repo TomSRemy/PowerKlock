@@ -1,0 +1,87 @@
+id     début   durée  fixée par        (légende / texte dessiné / animation, s)
+titre                             0.00   5.98  
+c1                                5.98   7.90  légende         7.9 / 5.56 / 3.1
+c2                               13.88   4.58  légende         4.58 / 3.04 / 2.6
+f1                               18.46  10.10  légende         10.1 / 4.96 / 6.6
+v1                               28.56   5.18  légende         5.18 / 1.48 / 3.6
+v2                               33.74   3.60  animation       3.45 / 0 / 3.6
+e1                               37.34   6.45  légende         6.45 / 3.11 / 2.6
+e2                               43.79   9.43  légende         9.43 / 4.81 / 3.6
+s1                               53.22   7.90  légende         7.9 / 2.74 / 3.6
+s2                               61.12   3.60  animation       3.58 / 0.67 / 3.6
+s3                               64.72  14.22  légende         14.22 / 4.96 / 3.6
+a1                               78.94   8.97  légende         8.97 / 3.26 / 4.6
+a2                               87.91   8.43  légende         8.43 / 2.22 / 2.6
+a3                               96.34   5.25  légende         5.25 / 2.37 / 2.6
+r1                              101.59   4.65  légende         4.65 / 1.56 / 3.6
+r2                              106.24   4.85  légende         4.85 / 2.52 / 2.6
+m1                              111.09   7.90  légende         7.9 / 3.56 / 3.6
+m2                              118.99   8.50  légende         8.5 / 6 / 3.6
+m3                              127.49   5.32  légende         5.32 / 0.59 / 2.6
+p1                              132.81  15.88  légende         15.88 / 2.3 / 4.6
+p2                              148.69  16.42  légende         16.42 / 4.37 / 5.6
+q1                              165.11  11.03  légende         11.03 / 5.56 / 3.6
+q2                              176.14  10.23  légende         10.23 / 3.93 / 2.6
+acte                            186.37   1.60  
+g1                              187.97  25.18  légende         25.18 / 6.67 / 6.6
+g2                              213.15  10.17  légende         10.17 / 0.52 / 1.6
+n1                              223.32   5.60  animation       5.58 / 0 / 5.6
+k1                              228.92  14.88  légende         14.88 / 4.67 / 3.6
+k2                              243.80   6.25  légende         6.25 / 3.33 / 3.6
+k3                              250.05   5.78  légende         5.78 / 1.85 / 2.6
+fin                             255.83   7.00  
+durée totale 262.83 s
+
+lignes de légende (id, n°, début, durée, texte)
+titre.1    0.00   5.98  Pourquoi les écarts ont-ils coûté 4 711 €/MWh le 7 décembre à 15 h 15 ?
+c1.1       5.98   3.05  Lundi 7 décembre, 15 h 15 :
+c1.2       9.03   4.85  ceux qui manquent d'électricité la paient 4 711 €/MWh.
+c2.1      13.88   4.58  La veille, ce même quart d'heure valait 333 €/MWh.
+f1.1      18.46   5.52  Le même après-midi, la fréquence du réseau d'Europe continentale
+f1.2      23.98   4.58  reste près d'une demi-heure sous sa plage normale.
+v1.1      28.56   5.18  Que s'est-il passé ? Tout part des prévisions de la veille.
+v2.1      33.74   3.60  Elles se sont trompées deux fois.
+e1.1      37.34   6.45  D'abord la consommation : à 14 h, la France consomme 7,2 GW de plus que prévu.
+e2.1      43.79   5.85  En partie à cause de la météo : plus froid et plus sombre qu'annoncé,
+e2.2      49.64   3.58  on chauffe et on éclaire davantage.
+s1.1      53.22   2.92  Tandis qu'au même moment,
+s1.2      56.14   4.98  les centrales solaires produisent 5,8 GW au lieu de 9,3.
+s2.1      61.12   3.60  La raison : la couverture nuageuse.
+s3.1      64.72   6.38  Les modèles météo européen et français annonçaient un ciel à moitié couvert ;
+s3.2      71.10   4.78  le jour même, ils le voient couvert aux trois quarts,
+s3.3      75.89   3.05  diminuant l'ensoleillement.
+a1.1      78.94   3.92  Les deux erreurs vont dans le même sens,
+a1.2      82.86   5.05  et presque tout le monde utilise les mêmes modèles météo.
+a2.1      87.91   5.78  Les erreurs des acteurs ne se compensent pas, elles s'additionnent :
+a2.2      93.69   2.65  plus de 10 GW à 14 h.
+a3.1      96.34   5.25  En journée, l'écart est cinq fois plus grand que d'habitude.
+r1.1     101.59   4.65  Le jour même, les acteurs en rattrapent une partie.
+r2.1     106.24   4.85  Mais à 15 h 15, il manque encore 4,3 GW sur le réseau.
+m1.1     111.09   2.85  Pour combler ces 4,3 GW,
+m1.2     113.94   5.05  RTE doit aller chercher des moyens de plus en plus chers.
+m2.1     118.99   5.18  Or la France importe déjà, le fioul et le charbon tournent,
+m2.2     124.17   3.32  et 853 MW de gaz sont en grève.
+m3.1     127.49   5.32  RTE doit donc activer les réserves nationales et européennes.
+p1.1     132.81   5.72  Parmi elles, la réserve secondaire, qui réagit en quelques minutes,
+p1.2     138.53   4.18  est mise en commun avec celles des voisins :
+p1.3     142.71   5.98  tous puisent dans la même courbe d'offres, classées par prix croissant.
+p2.1     148.69   6.18  À 15 h 15, la demande de toute la zone épuise les offres les moins chères.
+p2.2     154.87   4.78  Le prix marginal, celui de la dernière offre appelée,
+p2.3     159.66   5.45  s'applique à tous : 14 458 €/MWh, presque le plafond de 15 000.
+q1.1     165.11   4.58  Ce prix se répercute sur ceux qui sont en manque :
+q1.2     169.69   6.45  le prix des écarts est la moyenne de ce que RTE a payé, majorée d'environ 5 %.
+q2.1     176.14   5.12  Tirée par la réserve secondaire, elle atteint 4 711 €/MWh,
+q2.2     181.26   5.12  le plus haut depuis au moins 2016 dans les données de RTE.
+g1.1     187.97   6.38  Pour un agrégateur solaire qui se serait trompé comme la prévision nationale,
+g1.2     194.35   4.65  l'erreur de ce jour-là coûte environ 600 € par MWc,
+g1.3     199.00   6.05  contre environ 5 € par MWc un jour ordinaire de novembre ou de décembre.
+g1.4     205.05   3.65  Ramené à un portefeuille de 100 MWc,
+g1.5     208.70   4.45  cela représente environ 60 000 € en une journée.
+g2.1     213.15   5.58  Corriger ses positions le jour même sur le marché infrajournalier
+g2.2     218.73   4.59  est un véritable enjeu pour les acteurs de marché.
+n1.1     223.32   5.60  La France est reliée à ses voisins : son réseau comme son marché.
+k1.1     228.92   4.32  Ce lien ne joue pas toujours en notre faveur :
+k1.2     233.24   4.38  quatre jours plus tôt, pendant la Dunkelflaute,
+k1.3     237.62   6.18  le couplage européen tirait nos prix spot vers le haut, jusqu'à 865 €/MWh.
+k2.1     243.80   6.25  Le 7 décembre, à l'inverse, nos voisins nous ont aidés à combler le manque.
+k3.1     250.05   5.78  Deux visages de l'interconnexion européenne, en moins d'une semaine.
