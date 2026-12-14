@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-14T15:47:39+00:00",
+ "updated": "2026-12-14T16:32:19+00:00",
  "outlets": [
+  {
+   "outlet": "24 Heure Info",
+   "site": "24heureinfo.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
   {
    "outlet": "ABB",
    "site": "new.abb.com",
@@ -10,6 +16,12 @@
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -62,12 +74,6 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Le Quotidien de La Réunion",
-   "site": "lequotidien.re",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
    "n": 1,
@@ -110,14 +116,14 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "SolarQuarter",
-   "site": "solarquarter.com",
+   "outlet": "Rigzone",
+   "site": "rigzone.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Traces Ecrites News",
-   "site": "tracesecritesnews.fr",
+   "outlet": "SolarQuarter",
+   "site": "solarquarter.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
