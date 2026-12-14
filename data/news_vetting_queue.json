@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-14T09:47:45+00:00",
+ "updated": "2026-12-14T10:47:44+00:00",
  "outlets": [
+  {
+   "outlet": "ABB",
+   "site": "new.abb.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
@@ -38,20 +44,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Le Quotidien de La Réunion",
-   "site": "lequotidien.re",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Mes Allocs",
-   "site": "mes-allocs.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -88,12 +82,6 @@
   {
    "outlet": "UkrMedia News",
    "site": "ukrmedia.news",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "الشروق أونلاين",
-   "site": "echoroukonline.com",
    "n": 1,
    "first_seen": "2026-12-14"
   }
