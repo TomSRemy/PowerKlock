@@ -57,6 +57,8 @@ details{margin-top:16px;font-size:13px;color:var(--mut)}
 details summary{cursor:pointer;color:var(--ink);min-height:32px}
 details p{margin:6px 0}
 .src{font-size:12.5px;color:var(--mut);margin-top:10px}
+.sat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--bd)}
+.sat b{font-weight:500;color:var(--ink)}.sat .r{font-variant-numeric:tabular-nums;font-weight:600}.sat .m{grid-column:1 / -1;color:var(--mut)}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto auto;height:auto}
  aside{grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--bd)}.time{grid-row:2}
@@ -92,10 +94,22 @@ details p{margin:6px 0}
     <h2 data-t="mode">Mode</h2>
     <div class="modes">
       <button id="m-inj" aria-pressed="true" data-t="inj">Injection</button>
-      <button id="m-sat" disabled data-t="sat" title="">Saturation</button>
+      <button id="m-sat" aria-pressed="false" data-t="sat">Saturation</button>
       <button id="m-px" aria-pressed="false" data-t="px">Prix</button>
     </div>
-    <p class="src" id="satnote" data-t="satnote">Saturation : à venir, avec les capacités d'accueil par poste (S3REnR, Caparéseau).</p>
+    <h2 data-t="techh">Filière</h2>
+    <div class="modes">
+      <button id="t-all" aria-pressed="true" data-t="all">Les deux</button>
+      <button id="t-w" aria-pressed="false" data-t="wind">Éolien</button>
+      <button id="t-s" aria-pressed="false" data-t="solar">Solaire</button>
+    </div>
+    <div id="satbox" hidden>
+      <h2 data-t="sath">Ouvrages contraints (RTE, horizon 3–5 ans)</h2>
+      <p class="src" data-t="satnote"></p>
+      <div id="satlist"></div>
+      <h2 data-t="sathr">Énergie EnR non évacuée, printemps (RTE, MWh)</h2>
+      <div id="satreg"></div>
+    </div>
     <h2 data-t="now">À cette heure</h2>
     <div class="kpis" id="kpis"></div>
     <h2 data-t="regions">Régions (réel éCO2mix, MW)</h2>
@@ -110,14 +124,16 @@ details p{margin:6px 0}
 {
 const T = {
   fr: {title:"Le réseau s'allume", label:"Injection EnR modélisée, recalée sur éCO2mix régional · acheminement heuristique, pas de flux physique", mode:'Mode', inj:'Injection', sat:'Saturation', px:'Prix',
-    satnote:"Saturation : à venir, avec les capacités d'accueil par poste (S3REnR, Caparéseau).", now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
+    satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = injection EnR modélisée qui y passe à cette heure, rapportée à son pic du jour : un indicateur du moment, pas un flux réel.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
+    occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'EnR modélisée', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Charge des lignes (MW EnR)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
     tipInj:'Injection EnR raccordée', tipTr:'Transit EnR (modèle)', tipRoot:'Vers le poste 400 kV', kv:'kV', unplaced:'position déduite des voisins', regp:'position estimée d’après le registre'},
   en: {title:'The grid lights up', label:'Modelled renewable injection, recalibrated on RTE regional éCO2mix · heuristic routing, not physical flows', mode:'Mode', inj:'Injection', sat:'Saturation', px:'Price',
-    satnote:'Saturation: coming, with the hosting capacity of each substation (S3REnR, Caparéseau).', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
+    satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = modelled renewable injection crossing it at this hour, against its peak of the day: an indicator of timing, not a real flow.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
+    occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'modelled renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'vs previous hour', play:'Play', pause:'Pause',
     lines:'Line load (renewable MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
@@ -131,8 +147,9 @@ const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maxi
 const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
 const DAY = '2026-04-05';
 
-let G, F, D, R, E = [], N = [], H = 14, mode = 'inj', playing = false;
-let load = [], acc = [], inj = [], view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
+let G, F, D, R, C, E = [], N = [], H = 14, mode = 'inj', tech = 'all', playing = false;
+let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
+let load = LD.all, acc = AC.all, inj = IJ.all, view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
 const cv = $('c'), ctx = cv.getContext('2d');
 
 async function getJSON(f) {
@@ -151,7 +168,7 @@ const K = Math.cos(46.5 * Math.PI / 180);
 const BB = [-5.2 * K, -51.2, 8.4 * K, -42.2];
 let fit = {s:1, ox:0, oy:0};
 function refit() {
-  const r = cv.getBoundingClientRect(); dpr = Math.min(2, window.devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect(); dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
   W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
   const pad = W < 700 ? 12 : 24, top = W < 700 ? 130 : 120;
   const s = Math.min((W - 2*pad) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
@@ -178,13 +195,15 @@ let dotsP = [], dotUnit = [];
 // hourly figures computed once: node injection, transit, line load
 function compute() {
   const nu = F.u.length, scaleW = F.u.map((u,i)=> u[3] ? D.mw[i][0]/u[3] : 0), scaleS = F.u.map((u,i)=> u[4] ? D.mw[i][1]/u[4] : 0);
-  for (let h = 0; h < 24; h++) {
+  for (const k of ['w', 's']) for (let h = 0; h < 24; h++) {
     const I = new Float32Array(G.n.length), A = new Float32Array(G.n.length), L = new Float32Array(G.e.length);
-    for (const [n, u, w, s] of G.l) I[n] += w*scaleW[u]*D.lfw[u][h] + s*scaleS[u]*D.lfs[u][h];
+    for (const [n, u, w, s] of G.l) I[n] += k === 'w' ? w*scaleW[u]*D.lfw[u][h] : s*scaleS[u]*D.lfs[u][h];
     A.set(I);
     for (let n = 0; n < G.n.length; n++) { const [p, e] = G.up[n]; if (p >= 0) { L[e] = A[n]; A[p] += A[n]; } }
-    inj.push(I); acc.push(A); load.push(L);
+    IJ[k].push(I); AC[k].push(A); LD[k].push(L);
   }
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  for (let h = 0; h < 24; h++) { IJ.all.push(add(IJ.w[h], IJ.s[h])); AC.all.push(add(AC.w[h], AC.s[h])); LD.all.push(add(LD.w[h], LD.s[h])); }
   // direction of each tree edge: child → parent
   E = G.e.map(() => null);
   G.up.forEach(([p, e], n) => { if (p >= 0) E[e] = [n, p]; });
@@ -199,45 +218,56 @@ const lit = (mw, kv) => Math.min(1, (mw / REF[kv]) ** 0.6);
 const WID = {400:2.4, 225:1.5, 150:1.2, 90:0.8, 63:0.7, 45:0.6};
 function mix(a, b, x) { return a.map((v,i)=>Math.round(v + (b[i]-v)*x)); }
 const C0 = [27,35,48], CY = [255,253,130], CN = [92,178,245], CP = [237,105,101], CM = [58,67,82];
+const TC = {all: CY, w: [20,211,169], s: [251,191,36]};
+// saturation: RTE's constrained equipment, coloured by how often RTE expects the constraint
+const OCC = [[255,214,140],[249,168,92],[240,120,70],[224,74,62],[200,30,60]];
+// the renewable pressure on a constrained equipment: modelled renewable MW crossing it (a line) or gathered at it
+// (a substation), and the same as a share of its peak of the day: when in the day the constraint is most likely
+const satMW = (k, h) => { const [e, n] = C.c[k]; return e >= 0 ? load[h][e] : (n >= 0 ? acc[h][n] : 0); };
+const satRate = (k, h) => { let pk = 0; for (let j = 0; j < 24; j++) pk = Math.max(pk, satMW(k, j)); return pk > 1 ? satMW(k, h) / pk : 0; };
+function drawSat(c, z) {
+  C.c.forEach((it, k) => {
+    const [e, n, , , cls] = it; if (cls < 0) return;
+    const r = satRate(k, H), col = OCC[cls], a = 0.25 + 0.75 * r, w = 1.2 + Math.min(4, Math.sqrt(it[3]) / 4);
+    if (e >= 0) { c.strokeStyle = `rgba(${col},${a})`; c.lineWidth = w * z; c.beginPath(); path(c, e); c.stroke(); }
+    else if (n >= 0) { c.strokeStyle = `rgba(${col},${a})`; c.lineWidth = 1.6 * z; c.beginPath(); c.arc(N[n][0], N[n][1], (2 + w) * z, 0, 6.283); c.stroke(); }
+  });
+}
 
 function drawStatic() {
   const c = cctx, h = H, L = load[h], z = Math.sqrt(view.k);
   c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,Hh);
   // regions
-  c.lineWidth = 1; c.strokeStyle = '#1c2836'; c.fillStyle = '#05101c';
+  c.lineWidth = 0.6; c.strokeStyle = '#1a2533'; c.fillStyle = '#040d18';
   for (const [, rings] of R.r) for (const ring of rings) { c.beginPath(); ring.forEach(([x,y],i)=>{ const p = px(x,y); i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]); }); c.closePath(); c.fill(); c.stroke(); }
-  // parks
-  c.globalCompositeOperation = 'lighter';
-  F.d.forEach((d, i) => {
-    const u = dotUnit[i]; const lf = u < 0 ? 0 : (d[2]==='w' ? D.lfw[u][h] : D.lfs[u][h]);
-    const p = dotsP[i], r = Math.max(0.6, Math.sqrt(d[3]) * 0.32 * z);
-    c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.12+0.6*lf})` : `rgba(251,191,36,${0.1+0.6*lf})`;
-    c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
-  });
-  c.globalCompositeOperation = 'source-over';
   // dark network
-  c.strokeStyle = 'rgb(27,35,48)';
+  c.strokeStyle = '#1f2a39'; c.lineJoin = 'round'; c.lineCap = 'round';
   for (const kv of [63,90,150,225,400]) {
-    c.lineWidth = WID[kv] * z; c.beginPath();
+    c.lineWidth = WID[kv] * 0.8 * z; c.beginPath();
     G.e.forEach(([a,b,k], e) => { if (k===kv || (kv===63 && k===45)) path(c, e); });
     c.stroke();
   }
+  // parks: one crisp dot per commune and technology, brighter as it produces
+  F.d.forEach((d, i) => {
+    if (tech !== 'all' && d[2] !== tech) return;
+    const u = dotUnit[i]; const lf = u < 0 ? 0 : (d[2]==='w' ? D.lfw[u][h] : D.lfs[u][h]);
+    const p = dotsP[i], r = Math.max(0.7, Math.sqrt(d[3]) * 0.2 * z);
+    c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.2+0.75*lf})` : `rgba(251,191,36,${0.2+0.75*lf})`;
+    c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
+  });
+  if (mode === 'sat') { drawSat(c, z); dirty = false; return; }
   // lit lines, weakest first
   const ph = priceH(h), pc = ph < 0 ? mix(CM, CN, Math.min(1, -ph/90)) : mix(CM, CP, Math.min(1, ph/120));
   const order = [...L.keys()].filter(e => L[e] > 1).sort((a,b)=> L[a]/REF[G.e[a][2]] - L[b]/REF[G.e[b][2]]);
-  c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
   for (const e of order) {
     const kv = G.e[e][2], x = lit(L[e], kv);
-    const col = mode === 'px' ? mix(C0, pc, Math.max(.25, x)) : mix(C0, CY, x);
-    if (x > 0.35) { c.strokeStyle = `rgba(${col},${0.08*x})`; c.lineWidth = (WID[kv]*3 + 2) * z; c.beginPath(); path(c, e); c.stroke(); }
-    c.strokeStyle = `rgba(${col},${0.25+0.75*x})`; c.lineWidth = (WID[kv] + 0.8*x) * z;
+    const col = mode === 'px' ? mix(C0, pc, Math.max(.3, x)) : mix(C0, TC[tech], Math.max(.15, x));
+    c.strokeStyle = `rgb(${col})`; c.lineWidth = (WID[kv] + 0.9*x) * z;
     c.beginPath(); path(c, e); c.stroke();
   }
-  c.globalCompositeOperation = 'source-over';
   // 400 kV roots
-  c.fillStyle = mode === 'px' ? `rgb(${pc})` : '#FFFD82';
-  G.n.forEach((n, i) => { if (n[2] === 400 && acc[h][i] > 20) { const r = 1.2 + Math.min(4, Math.sqrt(acc[h][i]) / 12); c.globalAlpha = .85; c.beginPath(); c.arc(N[i][0], N[i][1], r*z, 0, 6.283); c.fill(); } });
-  c.globalAlpha = 1;
+  c.fillStyle = mode === 'px' ? `rgb(${pc})` : `rgb(${TC[tech]})`;
+  G.n.forEach((n, i) => { if (n[2] === 400 && acc[h][i] > 20) { const r = 1 + Math.min(2.5, Math.sqrt(acc[h][i]) / 18); c.beginPath(); c.arc(N[i][0], N[i][1], r*z, 0, 6.283); c.fill(); } });
   dirty = false;
 }
 
@@ -249,10 +279,10 @@ function frame(now) {
   if (dirty) drawStatic();
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation = 'lighter';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
     const L = load[H], z = Math.sqrt(view.k);
-    ctx.fillStyle = mode === 'px' ? '#cfe6ff' : '#FFFD82';
-    for (let e = 0; e < L.length; e++) {
+    ctx.fillStyle = mode === 'px' ? '#cfe6ff' : (tech === 'w' ? '#7ff0d6' : tech === 's' ? '#ffe08a' : '#FFFD82');
+    for (let e = 0; e < L.length && mode !== 'sat'; e++) {
       if (!E[e] || L[e] < 3) continue;
       const x = lit(L[e], G.e[e][2]);
       if (x < 0.08) continue;
@@ -262,11 +292,11 @@ function frame(now) {
         const n = Math.max(1, Math.min(10, Math.round(s.len / 38))), sp = (18 + 40*x) / s.len;
         for (let k = 0; k < n; k++) {
           const q = at(s, ((tt * sp + k / n + e * 0.137 + j * 0.31) % 1) * s.len);
-          ctx.beginPath(); ctx.arc(q[0], q[1], (0.7 + 1.1*x) * z, 0, 6.283); ctx.fill();
+          ctx.beginPath(); ctx.arc(q[0], q[1], (0.6 + 0.8*x) * z, 0, 6.283); ctx.fill();
         }
       });
     }
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
   }
   requestAnimationFrame(frame);
 }
@@ -292,7 +322,18 @@ function panel() {
   $('hour').textContent = `${h} h – ${h+1} h`;
   $('find').textContent = T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
   $('slider').value = h;
+  if (mode === 'sat') satPanel();
   strip();
+}
+const SEASON = {pr: 3, ete: 4, aut: 5, hiv: 6};
+function satPanel() {
+  const rows = C.c.map((it, k) => ({it, mw: satMW(k, H), r: satRate(k, H)})).filter(x => x.it[4] >= 0 && (x.it[0] >= 0 || x.it[1] >= 0))
+    .sort((a, b) => b.it[4] - a.it[4] || b.r - a.r || b.it[3] - a.it[3]).slice(0, 12);
+  $('satlist').innerHTML = rows.map(({it, mw, r}) => `<div class="sat"><b>${esc(it[2])}</b><span class="r" style="color:rgb(${OCC[it[4]]})">${esc(t('occ')[it[4]])}</span>`
+    + `<span class="m">${t('pmax')} ${nf(it[3])} MW · ${esc(it[5] || '')}${it[7] ? ' · ' + t('day') : ''} · ${t('rate')} ${nf(mw)} MW (${nf(100 * r)} % ${t('peak')})</span></div>`).join('');
+  const regs = [...C.regions].sort((a, b) => b[SEASON.pr] - a[SEASON.pr]);
+  const mx = Math.max(...regs.map(r => r[SEASON.pr])) || 1;
+  $('satreg').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r[0].charAt(0) + r[0].slice(1).toLowerCase())}</span><span class="bar"><span style="width:${100 * r[SEASON.pr] / mx}%;background:rgb(${OCC[3]})"></span></span><span class="n">${nf(r[SEASON.pr])}</span></div>`).join('');
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function strip() {
@@ -316,7 +357,10 @@ function strip() {
   c.fillText(`${nf(hi)} €`, 4, 12); c.fillText(`${nf(lo)} €`, 4, hh - 3);
 }
 function legend() {
-  $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>` : `<span><i class="grad"></i>${t('lines')}</span>`)
+  const tg = tech === 'all' ? 'var(--y)' : tech === 'w' ? 'var(--wind)' : 'var(--sol)';
+  $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>`
+      : mode === 'sat' ? `<span>${t('lsat')} : ${OCC.map((c, i) => `<i class="dot" style="background:rgb(${c});margin-left:6px"></i>${t('occ')[i]}`).join(' ')}</span>`
+      : `<span><i class="grad" style="background:linear-gradient(90deg,#1b2330,${tg})"></i>${t('lines')}</span>`)
     + `<span><i class="dot" style="background:var(--wind)"></i>${t('parksW')}</span><span><i class="dot" style="background:var(--sol)"></i>${t('parksS')}</span>`;
 }
 function texts() {
@@ -335,14 +379,16 @@ function meth() {
   const fr = `<p><b>Production.</b> Parcs du registre national ODRÉ regroupés en mailles météo de 0,5° × région. Facteur de charge de chaque maille : courbe de puissance éolienne à 100 m et modèle PV (rayonnement, température) de l'outil de prévision PowerKlock, sur la météo Open-Meteo de la journée. Recalage : pour chaque région et chaque heure, coef = réel éCO2mix ÷ somme modèle, aucune maille au-delà de sa puissance (l'excédent est réparti dans la région). Écart maximal somme modèle / réel : ${nf(D.check.worstGapPct, 3)} %.</p>
     <p><b>Réseau.</b> Tracés réels des lignes aériennes RTE au 30 juin 2023 (fichier ODRÉ republié par la DDTM de l’Eure sur data.gouv.fr ; RTE ne publie plus ces coordonnées depuis 2025). Chaque poste est placé à l’extrémité commune de ses lignes ; à défaut, au barycentre des communes des installations qui y sont raccordées (champ « poste source » du registre), ou entre ses voisins. Liaisons souterraines tracées en droite.</p>
     <p><b>Acheminement (V1, heuristique).</b> L'injection de chaque poste suit le plus court chemin vers le poste 400 kV le plus proche ; la charge d'une ligne est la somme des injections qui la traversent. Ce n'est pas un flux physique, et le réseau 400 kV ne porte pas de charge dans cette version.</p>
+    <p><b>Saturation.</b> Ouvrages listés par RTE dans ses contraintes résiduelles prospectives (horizon 3 à 5 ans, S3REnR) : dépassement maximal (MW que l’ouvrage ne peut transiter), fréquence et durée attendues, postes qui l’influencent. L’intensité de l’heure rapporte l’injection EnR modélisée qui traverse l’ouvrage à son pic du jour : elle ne compte ni la consommation locale, ni le nucléaire, ni les échanges, ce n’est pas un taux de charge réel.</p>
     <p><b>Prix.</b> Day-ahead France, quart d'heure, tracé en marches.</p>
-    <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
+    <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · contraintes résiduelles RTE (ODRÉ, Etalab 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
     <p><b>Poids.</b> ${kb} ; chargé et calculé en ${ms} ms.</p>`;
   const en = `<p><b>Generation.</b> Parks from the ODRÉ national registry grouped into 0.5° weather cells × region. Each cell's load factor: the PowerKlock forecast tool's wind power curve at 100 m and PV model (irradiance, temperature), on the day's Open-Meteo weather. Recalibration: for each region and hour, coef = éCO2mix actual ÷ model sum, no cell above its capacity (the excess is spread within the region). Largest gap between model sum and actual: ${nf(D.check.worstGapPct, 3)} %.</p>
     <p><b>Grid.</b> Real routes of RTE's overhead lines at 30 June 2023 (the ODRÉ file republished by the DDTM de l’Eure on data.gouv.fr; RTE no longer publishes these coordinates since 2025). Each substation sits at the common end of its lines; failing that, at the centroid of the communes of the installations connected to it (the registry's connection substation), or between its neighbours. Underground links drawn straight.</p>
     <p><b>Routing (V1 heuristic).</b> Each substation's injection follows the shortest path to the nearest 400 kV substation; a line's load is the sum of the injections crossing it. Not a physical flow, and the 400 kV grid carries no load in this version.</p>
+    <p><b>Saturation.</b> Equipment listed by RTE in its prospective residual constraints (3 to 5 years ahead, S3REnR): maximum overload (MW the equipment cannot carry), expected frequency and duration, influencing substations. The hourly brightness compares the modelled renewable injection crossing the equipment with its peak of the day: it leaves out local consumption, nuclear and exchanges, so it is not a real loading rate.</p>
     <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
-    <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
+    <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints (ODRÉ, Etalab 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
     <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
   $('meth').innerHTML = lang === 'fr' ? fr : en;
 }
@@ -355,7 +401,8 @@ function play(on) {
   playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
   clearInterval(timer); if (on) timer = setInterval(() => setHour(H + 1), 1100);
 }
-function setMode(m) { mode = m; $('m-inj').setAttribute('aria-pressed', m === 'inj'); $('m-px').setAttribute('aria-pressed', m === 'px'); legend(); dirty = true; }
+function setMode(m) { mode = m; for (const k of ['inj','sat','px']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; legend(); panel(); dirty = true; }
+function setTech(k) { tech = k; load = LD[k]; acc = AC[k]; inj = IJ[k]; for (const j of ['all','w','s']) $('t-'+j).setAttribute('aria-pressed', j === k); legend(); panel(); dirty = true; }
 function zoomAt(f, cx, cy) {
   const k = Math.max(1, Math.min(12, view.k * f)); f = k / view.k;
   view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k = k;
@@ -367,6 +414,8 @@ function bind() {
   $('play').addEventListener('click', () => play(!playing));
   $('m-inj').addEventListener('click', () => setMode('inj'));
   $('m-px').addEventListener('click', () => setMode('px'));
+  $('m-sat').addEventListener('click', () => setMode('sat'));
+  for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
   $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); });
   $('zin').addEventListener('click', () => zoomAt(1.6, W/2, Hh/2));
   $('zout').addEventListener('click', () => zoomAt(1/1.6, W/2, Hh/2));
@@ -401,8 +450,8 @@ function hover(e) {
   tip.style.left = Math.min(mx + 14, W - 270) + 'px'; tip.style.top = Math.min(my + 14, Hh - 110) + 'px';
 }
 
-Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json')]).then(([g, f, d, r]) => {
-  G = g; F = f; D = d; R = r;
+Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json')]).then(([g, f, d, r, c]) => {
+  G = g; F = f; D = d; R = r; C = c;
   compute(); refit(); bind(); texts();
   loadMs = performance.now() - t0; meth();
   $('load').remove();

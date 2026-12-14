@@ -13,6 +13,7 @@ Static (once or twice a year)                                      python script
   installations connected to it, else between its neighbours; underground links are drawn straight.
   → data/enr_map/fleet.json   units (0.5° weather cell × region) with wind/solar MW, park dots (0.1° bins)
   → data/enr_map/grid.json    substations, lines, the routing tree, unit → substation links
+  → data/enr_map/constraints.json  RTE's prospective residual constraints (S3REnR): equipment, max overload MW, frequency
 
 Weather (Open-Meteo, CC BY 4.0, never from the browser)        python scripts/enr_map_build.py weather 2026-04-05
   3 variables at each occupied cell: wind_speed_100m, shortwave_radiation, temperature_2m. A past day is fetched
@@ -57,7 +58,8 @@ OM_VARS = ('wind_speed_100m', 'shortwave_radiation', 'temperature_2m')
 OM_DAILY_CAP = 3000
 OM_BATCH = 50          # locations per request (each one still counts as a call)
 CELL = 0.5             # weather cell, degrees
-DOT = 0.1              # park dots, degrees
+DOT = 0.1              # (unused since dots are per commune)
+DOT_MIN = 1.0          # park dots: communes with at least 1 MW of a technology (small rooftops stay in the model, not drawn)
 PARIS = ZoneInfo('Europe/Paris')
 REGIONS = {'11': 'Île-de-France', '24': 'Centre-Val de Loire', '27': 'Bourgogne-Franche-Comté', '28': 'Normandie',
            '32': 'Hauts-de-France', '44': 'Grand Est', '52': 'Pays de la Loire', '53': 'Bretagne',
@@ -246,7 +248,7 @@ def static():
         m = (r['datemiseenservice_date'] or '')[:7]
         if m >= '2024-01':
             u[tech + '_dated'][m] = u[tech + '_dated'].get(m, 0.0) + mw
-        dots[(snap(c[0], DOT), snap(c[1], DOT), tech)][0] += mw
+        dots[(round(c[0], 3), round(c[1], 3), tech)][0] += mw   # one dot per commune and technology
         ps = r['postesource']
         if ps in code:
             links[(ps, cell)][0 if tech == 'w' else 1] += mw
@@ -406,8 +408,8 @@ def static():
         'u': [[c[0], c[1], c[2], round(units[c]['w'], 2), round(units[c]['s'], 2)] for c in ulist],
         'dated': 'per unit, MW commissioned by month since 2024 [wind, solar]: the day build takes out the months after the day',
         'udated': [[{m: round(v, 2) for m, v in sorted(units[c]['w_dated'].items())}, {m: round(v, 2) for m, v in sorted(units[c]['s_dated'].items())}] for c in ulist],
-        'dots': ['lon', 'lat', 'tech', 'MW'],
-        'd': [[k[0], k[1], k[2], round(v[0], 2)] for k, v in sorted(dots.items()) if v[0] >= 0.05],
+        'dots': ['lon', 'lat', 'tech', 'MW'], 'dotMin': DOT_MIN,
+        'd': [[k[0], k[1], k[2], round(v[0], 1)] for k, v in sorted(dots.items()) if v[0] >= DOT_MIN],
     })
     # region outlines for the background (mainland, coordinates at 0.01°, repeated points dropped)
     regs = []
@@ -426,6 +428,31 @@ def static():
                 rings.append(ring)
         regs.append([f['properties']['code'], rings])
     write(os.path.join(OUT, 'regions.json'), {'source': 'IGN Admin Express via france-geojson (Licence Ouverte)', 'r': regs})
+
+    # RTE's prospective residual constraints (S3REnR, 3 to 5 years): the lines and transformers where RTE expects
+    # renewable injection to exceed what the equipment carries, with its maximum power, how often, how long, and
+    # the substations that weigh on it (ODRÉ contraintes-region, Etalab 2.0); and the regional energy not evacuated
+    occ = {"Très faible": 0, "Faible": 1, "Moyenne": 2, "Forte": 3, "Très forte": 4}
+    cons, unmatched = [], 0
+    for c in cached('contraintes_region.json', ODRE + 'contraintes-region/exports/json'):
+        o = c['ouvrage'] or ''
+        e = eidx.get(tuple(sorted((o[:5], o[-5:])))) if len(o) > 5 else None
+        nd = idx.get(o) if len(o) == 5 else None
+        if e is None and nd is None:
+            unmatched += 1
+        cls = next((v for k, v in sorted(occ.items(), key=lambda kv: -len(kv[0])) if (c['occurrence'] or '').startswith(k)), -1)
+        infl = [[idx[c[f'poste_{i}']], c[f'pourcentage_{i}']] for i in (1, 2, 3) if c.get(f'poste_{i}') in idx]
+        cons.append([-1 if e is None else e, -1 if nd is None else nd, c['nom_de_l_ouvrage'], c['puissance_max_de_l_ouvrage'],
+                     cls, c['duree'], c['perennite'], int(bool(c['specificite'])), infl, c['region']])
+    regc = cached('contraintes_energies_region.json', ODRE + 'energies-et-puissances-regionales-liees-au-contraintes/exports/json')
+    write(os.path.join(OUT, 'constraints.json'), {
+        'source': 'RTE, contraintes résiduelles prospectives (ODRÉ contraintes-region, energies-et-puissances-regionales-liees-au-contraintes, Etalab 2.0)',
+        'items': ['edge', 'node', 'name', 'maxMW', 'occurrence (0 ≤5/yr … 4 >150/yr)', 'duration', 'permanence', 'daytime', 'influencing [node, %]', 'region'],
+        'c': cons,
+        'regions': [[r['region'], r['puissance_enr_installee'], r['puissance_totale_a_compenser'], r['energie_non_evacuee_moyenne_printemps'],
+                     r['energie_non_evacuee_moyenne_ete'], r['energie_non_evacuee_moyenne_automne'], r['energie_non_evacuee_moyenne_hiver']] for r in regc],
+    })
+    print(f'RTE constraints: {len(cons)}, on a mapped line or substation {len(cons) - unmatched}')
     cells = {(c[0], c[1]) for c in ulist}
     print(f'units (cell × region) {len(ulist)}, occupied weather cells {len(cells)}, park dots {len(dots)}')
     print(f'substations: {len(real)} at their line ends, {len(anchored - set(real))} from the registry, '
