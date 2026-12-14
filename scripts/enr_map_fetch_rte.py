@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""RTE's lines and substations WITH their geometry, as republished on data.gouv.fr (Licence Ouverte), for the
-« Le réseau s'allume » mockup (scripts/enr_map_build.py). ODRÉ's copies lost their coordinates in 2025.
+"""The French transmission grid WITH its routes, for the « Le réseau s'allume » mockup (scripts/enr_map_build.py).
+ODRÉ's RTE lines and substations lost their coordinates in 2025 ("sécurité publique"). Two national sources:
 
-Finds RTE's datasets on the data.gouv.fr API (overhead lines, underground lines, substations), downloads their
-geographic resources as published (zip, GeoJSON, JSON, CSV, at most 80 MB each) and lists what it found.
-Writes data/enr_map/raw_rte/<file> and data/enr_map/raw_rte/index.json
+  rte   the national RTE overhead-lines file still served by data.gouv.fr (resource 9ab44d2c…, Licence Ouverte),
+        downloaded as published (data/enr_map/raw_rte/rte_lignes_aeriennes.<ext>)
+  osm   OpenStreetMap (© OpenStreetMap contributors, ODbL), Overpass API: power lines and substations of 63 to 400 kV
+        in mainland France, compacted to data/enr_map/raw_rte/osm_grid.json
+          {"lines": [[kV, [[lon, lat], …]], …], "subs": [[kV, lon, lat, name], …]}  (coordinates at 0.001°)
+Runs in GitHub Actions (.github/workflows/enr_map_fetch_rte.yml): these hosts are outside the session's network.
     python scripts/enr_map_fetch_rte.py
 """
 import hashlib
@@ -17,67 +20,103 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'enr_map', 'raw_rte')
-API = 'https://www.data.gouv.fr/api/1/'
-QUERIES = ('lignes aériennes RTE', 'lignes souterraines RTE', 'postes électriques RTE', 'réseau RTE lignes postes')
-KNOWN = ['9ab44d2c-3066-4074-ba1c-271002d1401d']   # lignes aériennes RTE (resource id seen in a public download script)
-FORMATS = {'zip', 'geojson', 'json', 'csv', 'shp', 'gpkg'}
-MAX = 80 * 1024 * 1024
+RTE_RESOURCE = 'https://www.data.gouv.fr/api/1/datasets/r/9ab44d2c-3066-4074-ba1c-271002d1401d'
+OVERPASS = ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter')
+KV = (63, 90, 150, 225, 400)
 
 
-def get(url, raw=False):
-    for i in range(4):
+def fetch(url, data=None, timeout=900):
+    for i in range(3):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'PowerKlock'})
-            with urllib.request.urlopen(req, timeout=300) as r:
-                b = r.read()
-            return b if raw else json.loads(b)
+            req = urllib.request.Request(url, data=data, headers={'User-Agent': 'PowerKlock (open-data dashboard)'})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(), r.geturl(), r.headers.get('Content-Type', '')
         except Exception as e:  # noqa: BLE001
-            print('  retry', i + 1, url, e)
-            time.sleep(5 * (i + 1))
-    return None
+            print('  retry', i + 1, url[:90], e)
+            time.sleep(20 * (i + 1))
+    return None, None, None
+
+
+def rte(index):
+    b, final, ctype = fetch(RTE_RESOURCE, timeout=300)
+    if not b:
+        print('RTE file: not downloaded')
+        return
+    ext = os.path.splitext(urllib.parse.urlparse(final).path)[1].lstrip('.').lower() or ('zip' if b[:2] == b'PK' else 'bin')
+    name = f'rte_lignes_aeriennes.{ext}'
+    with open(os.path.join(OUT, name), 'wb') as f:
+        f.write(b)
+    index.append({'file': name, 'source': 'RTE via data.gouv.fr (Licence Ouverte)', 'url': final, 'contentType': ctype,
+                  'bytes': len(b), 'sha256': hashlib.sha256(b).hexdigest()})
+    print(f'RTE file: {final} {ctype} {len(b) / 1e6:.1f} MB')
+
+
+def kv_of(tags):
+    vs = []
+    for v in re.split(r'[;,]', tags.get('voltage', '')):
+        try:
+            vs.append(int(float(v)) // 1000)
+        except ValueError:
+            pass
+    vs = [min(KV, key=lambda k: abs(k - v)) for v in vs if 55 <= v <= 450]
+    return max(vs) if vs else None
+
+
+def osm(index):
+    q = """[out:json][timeout:900][maxsize:1073741824];
+area["ISO3166-1"="FR"][admin_level=2]->.fr;
+(way["power"~"^(line|cable)$"]["voltage"](area.fr);)->.l;
+(way["power"="substation"]["voltage"](area.fr);node["power"="substation"]["voltage"](area.fr);
+ relation["power"="substation"]["voltage"](area.fr);)->.s;
+.l out tags geom;
+.s out tags center;"""
+    raw = None
+    for url in OVERPASS:
+        raw, _, _ = fetch(url, data=urllib.parse.urlencode({'data': q}).encode())
+        if raw:
+            break
+    if not raw:
+        print('OSM: not downloaded')
+        return
+    els = json.loads(raw)['elements']
+    lines, subs = [], []
+    for e in els:
+        tags = e.get('tags', {})
+        kv = kv_of(tags)
+        if not kv:
+            continue
+        if tags.get('power') in ('line', 'cable') and e.get('geometry'):
+            pts = []
+            for p in e['geometry']:
+                pt = [round(p['lon'], 3), round(p['lat'], 3)]
+                if not pts or pts[-1] != pt:
+                    pts.append(pt)
+            if len(pts) > 1 and all(-5.5 < x < 9.8 and 41.2 < y < 51.2 for x, y in pts[:1]):
+                lines.append([kv, pts])
+        elif tags.get('power') == 'substation':
+            c = e.get('center') or ({'lon': e['lon'], 'lat': e['lat']} if 'lon' in e else None)
+            if c:
+                subs.append([kv, round(c['lon'], 4), round(c['lat'], 4), tags.get('name', '')])
+    doc = {'source': '© OpenStreetMap contributors, ODbL (Overpass API)', 'fetched': time.strftime('%Y-%m-%d'),
+           'lines': lines, 'subs': subs}
+    p = os.path.join(OUT, 'osm_grid.json')
+    with open(p, 'w', encoding='utf-8') as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
+    index.append({'file': 'osm_grid.json', 'source': doc['source'], 'bytes': os.path.getsize(p),
+                  'lines': len(lines), 'substations': len(subs), 'rawMB': round(len(raw) / 1e6, 1)})
+    print(f'OSM: {len(raw) / 1e6:.0f} MB raw → {len(lines)} lines, {len(subs)} substations, {os.path.getsize(p) / 1e6:.1f} MB')
+    print('  lines by kV:', {k: sum(1 for x in lines if x[0] == k) for k in KV})
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    found = {}
-    for q in QUERIES:
-        res = get(API + 'datasets/?' + urllib.parse.urlencode({'q': q, 'page_size': 20})) or {}
-        for d in res.get('data', []):
-            org = (d.get('organization') or {}).get('name') or ''
-            if 'RTE' not in org and 'RTE' not in d['title']:
-                continue
-            found[d['id']] = d
-    for rid in KNOWN:   # its dataset, from the resource's metadata (API v2)
-        r = get(f'https://www.data.gouv.fr/api/2/datasets/resources/{rid}/')
-        if isinstance(r, dict) and r.get('dataset_id') and r['dataset_id'] not in found:
-            found[r['dataset_id']] = get(API + f'datasets/{r["dataset_id"]}/')
+    for f in os.listdir(OUT):   # the first run's files (department copies, unrelated sets) are not kept
+        os.remove(os.path.join(OUT, f))
     index = []
-    for d in found.values():
-        if not d:
-            continue
-        org = (d.get('organization') or {}).get('name')
-        print(f'## {d["title"]} | {org} | {d.get("license")} | {d.get("last_modified", "")[:10]}')
-        for r in d.get('resources', []):
-            fmt = (r.get('format') or '').lower()
-            size = r.get('filesize') or 0
-            print(f'   {r["title"]} {fmt} {size} {r.get("last_modified", "")[:10]} {r["url"]}')
-            if fmt not in FORMATS or size > MAX:
-                continue
-            b = get(r['url'], raw=True)
-            if not b or len(b) > MAX:
-                continue
-            name = re.sub(r'[^A-Za-z0-9._-]+', '_', f'{d["slug"][:50]}__{r["title"][:60]}')
-            if not name.lower().endswith('.' + fmt):
-                name += '.' + fmt
-            with open(os.path.join(OUT, name), 'wb') as f:
-                f.write(b)
-            index.append({'file': name, 'dataset': d['title'], 'organization': org, 'license': d.get('license'),
-                          'page': d.get('page'), 'url': r['url'], 'format': fmt, 'bytes': len(b),
-                          'modified': r.get('last_modified'), 'sha256': hashlib.sha256(b).hexdigest()})
-            print(f'     saved {name} ({len(b) / 1e6:.1f} MB)')
+    rte(index)
+    osm(index)
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
-    print(f'{len(index)} files from {len(found)} datasets')
 
 
 if __name__ == '__main__':
