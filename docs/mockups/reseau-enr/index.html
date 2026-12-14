@@ -69,6 +69,10 @@ details p{margin:6px 0}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:62vh auto auto;height:auto}
  aside{grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--bd)}.time{grid-row:2}
  .head{left:0;top:0;right:60px;padding:10px 12px}.head .find{font-size:15px}.legend{left:8px;right:8px;bottom:8px;gap:8px;font-size:12px}}
+@media(max-width:600px){.app{grid-template-rows:76vh auto auto}
+ h1{font-size:24px}.head{padding:8px 10px;right:54px}.head p{font-size:12.5px;margin-top:3px}.head .find{font-size:14px}
+ .tag{font-size:11px;margin-top:5px;padding:1px 6px}.zoom{right:8px;top:8px;gap:4px}.zoom button{width:36px;height:36px}
+ .legend{font-size:11px;gap:4px 10px;padding:4px 8px}.lang{top:132px;right:8px;width:36px;height:36px;padding:0;font-size:12px}.legend i.grad{width:18px!important}.time{padding:8px 10px}.shead{font-size:11px;gap:2px 10px}}
 @media(prefers-reduced-motion:reduce){#c{transition:none}}
 </style>
 </head>
@@ -169,7 +173,7 @@ const T = {
     co2m:'CO₂', co2k:'Intensité carbone', coh:'Lignes les plus carbonées (estimation)', conote:'Intensité carbone de l’électricité que porte chaque ligne, par traçage des flux depuis les centrales (facteurs RTE). Lignes 225 kV et plus portant au moins 100 MW.', lco2:'Intensité carbone du flux (g CO₂/kWh)',
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument selon le solde local de chaque commune, ambre quand elle injecte (solaire, éolien), bleu quand elle consomme. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
-    col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Interconnexions (flux physiques)',
+    col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Interconnexions (flux physiques, GW : + import, − export)',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
@@ -182,7 +186,7 @@ const T = {
     co2m:'CO₂', co2k:'Carbon intensity', coh:'Most carbon-intensive lines (estimate)', conote:'Carbon intensity of the power each line carries, traced from the plants (RTE factors). Lines of 225 kV and above carrying at least 100 MW.', lco2:'Carbon intensity of the flow (g CO₂/kWh)',
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up by each commune’s local balance, amber when it injects (solar, wind), blue when it draws. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
-    col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Interconnectors (physical flows)',
+    col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Interconnectors (physical flows, GW: + import, − export)',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
@@ -219,8 +223,10 @@ let fit = {s:1, ox:0, oy:0};
 function refit() {
   const r = cv.getBoundingClientRect(); dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
   W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
-  const pad = W < 700 ? 12 : 16, top = W < 700 ? 130 : 44;   // on a wide screen the title sits over the Atlantic and the Channel
-  const s = Math.min((W - 2*pad) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
+  const narrow = W < 700, hd = document.querySelector('.head'), lg = $('legend');
+  const pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 16, top = narrow ? (hd ? hd.offsetHeight + 6 : 130) : 44;   // on a wide screen the title sits over the Atlantic and the Channel
+  const side = narrow ? 34 : pad;   // room for the neighbours' labels
+  const s = Math.min((W - 2*side) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
   fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 90 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
   cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; cctx = cache.getContext('2d');
   project(); dirty = true;
@@ -472,9 +478,15 @@ function drawX(c, z) {
     for (const g of x.segs) { c.beginPath(); c.moveTo(g.p[0][0], g.p[0][1]); c.lineTo(g.p[1][0], g.p[1][1]); c.stroke(); }
     c.setLineDash([]);
     c.font = `${Math.round(11 * Math.min(1.3, z))}px Inter, sans-serif`; c.textAlign = x.u[0] < -0.2 ? 'right' : x.u[0] > 0.2 ? 'left' : 'center'; c.textBaseline = x.u[1] > 0.5 ? 'top' : x.u[1] < -0.5 ? 'bottom' : 'middle';
-    c.fillStyle = '#A9B6C6'; c.fillText(t('CTRY')[x.k], x.lab[0], x.lab[1] - (x.u[1] > 0.5 ? 0 : 7));
+    const narrow = W < 700, ISO = {Belgium:'BE', Germany:'DE', Switzerland:'CH', Italy:'IT', Spain:'ES', 'United Kingdom':'GB'};
+    const name = narrow ? ISO[x.k] : t('CTRY')[x.k], val = narrow ? `${mw >= 0 ? '+' : '−'}${nf(Math.abs(mw)/1000, 1)}` : `${t(mw >= 0 ? 'ximp' : 'xexp')} ${nf(Math.abs(mw)/1000, 1)} GW`;
+    c.font = `${narrow ? 10 : Math.round(11 * Math.min(1.3, z))}px Inter, sans-serif`;
+    const tw = Math.max(c.measureText(name).width, c.measureText(val).width);
+    let lx = x.lab[0];
+    if (c.textAlign === 'left') lx = Math.min(lx, W - tw - 3); else if (c.textAlign === 'right') lx = Math.max(lx, tw + 3); else lx = Math.min(Math.max(lx, tw / 2 + 3), W - tw / 2 - 3);
+    c.fillStyle = '#A9B6C6'; c.fillText(name, lx, x.lab[1] - (x.u[1] > 0.5 ? 0 : 7));
     c.fillStyle = mw >= 0 ? '#5CB2F5' : '#E8C66A';
-    c.fillText(`${t(mw >= 0 ? 'ximp' : 'xexp')} ${nf(Math.abs(mw)/1000, 1)} GW`, x.lab[0], x.lab[1] + (x.u[1] > 0.5 ? 14 : 7));
+    c.fillText(val, lx, x.lab[1] + (x.u[1] > 0.5 ? 13 : 6));
   }
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';
 }
@@ -714,11 +726,11 @@ function bind() {
   $('cv-l').addEventListener('click', () => setCoView(false)); $('cv-p').addEventListener('click', () => setCoView(true));
   for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
   $('c-2').addEventListener('click', () => setCol(true)); $('c-1').addEventListener('click', () => setCol(false));
-  $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); });
+  $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); refit(); });
   $('zin').addEventListener('click', () => zoomAt(1.6, W/2, Hh/2));
   $('zout').addEventListener('click', () => zoomAt(1/1.6, W/2, Hh/2));
   $('zreset').addEventListener('click', () => { view = {k:1, x:0, y:0}; project(); dirty = true; legend(); });
-  $('edzoom').addEventListener('click', () => { zoomAude(); legend(); });
+  $('edzoom').addEventListener('click', () => { zoomAude(); legend(); if (W < 700) cv.scrollIntoView({behavior: 'smooth', block: 'start'}); });
   cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
   let drag = null;
   cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
@@ -751,7 +763,7 @@ function hover(e) {
 
 Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json'), getJSON(`day/${DAY}_flow.json`), getJSON('enedis/index.json').catch(() => null)]).then(([g, f, d, r, c, fl, ed]) => {
   G = g; F = f; D = d; R = r; C = c; FL = fl; EIDX = ed; $('edbox').hidden = !EIDX;
-  compute(); state(); refit(); bind(); texts();
+  compute(); state(); refit(); bind(); texts(); refit();
   loadMs = performance.now() - t0; meth();
   $('load').remove();
   requestAnimationFrame(frame);
