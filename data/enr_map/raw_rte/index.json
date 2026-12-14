@@ -1,0 +1,38 @@
+[
+ {
+  "file": "vegetation-dans-les-postes-de-transport-electrique__vegetation.geojson",
+  "dataset": "Végétation dans les postes de transport électriques RTE France",
+  "organization": "Infos-Réseaux.com",
+  "license": "odc-odbl",
+  "page": "https://www.data.gouv.fr/datasets/vegetation-dans-les-postes-de-transport-electriques-rte-france",
+  "url": "https://static.data.gouv.fr/resources/vegetation-dans-les-postes-de-transport-electriques-rte-france/20200408-000139/grass.geojson",
+  "format": "geojson",
+  "bytes": 751477,
+  "modified": "2020-04-08T00:02:08.439000+00:00",
+  "sha256": "72eda9d612d134e6e8436adf27c92ea3c5a48480d37fecac4189ac47d33f65ad"
+ },
+ {
+  "file": "nombre-de-postes-electriques-rte-par-region-et-par__postes-electriques-region-tension.csv",
+  "dataset": "Nombre de postes électriques RTE par région et par niveau de tension",
+  "organization": "Open Data Réseaux Énergies",
+  "license": "lov2",
+  "page": "https://www.data.gouv.fr/datasets/nombre-de-postes-electriques-rte-par-region-et-par-niveau-de-tension",
+  "url": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/postes-electriques-region-tension/exports/csv?use_labels=true",
+  "format": "csv",
+  "bytes": 34232,
+  "modified": "2026-02-24T20:56:05+00:00",
+  "sha256": "d667b94e75c6bbccd515288892a13bd78c715c353c937ac65720bcb14f299901"
+ },
+ {
+  "file": "nombre-de-postes-electriques-rte-par-region-et-par__postes-electriques-region-tension.json",
+  "dataset": "Nombre de postes électriques RTE par région et par niveau de tension",
+  "organization": "Open Data Réseaux Énergies",
+  "license": "lov2",
+  "page": "https://www.data.gouv.fr/datasets/nombre-de-postes-electriques-rte-par-region-et-par-niveau-de-tension",
+  "url": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/postes-electriques-region-tension/exports/json",
+  "format": "json",
+  "bytes": 119457,
+  "modified": "2026-02-24T20:56:05+00:00",
+  "sha256": "e28441b910017ea78351b00d982b1a392d38abd0e70338e9d1e7a5a9dc37d589"
+ }
+]
