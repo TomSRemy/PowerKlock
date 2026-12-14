@@ -48,7 +48,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fcst_backtest as FB  # noqa: E402  (wind_lf, solar_lf: the forecast tool's physics)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'data', 'enr_map')
+OUT = os.environ.get('PK_ENR_OUT', os.path.join(ROOT, 'data', 'enr_map'))   # the year build writes its days elsewhere
 CACHE = os.environ.get('PK_ENR_CACHE', os.path.join(ROOT, '.cache', 'enr_map'))
 ODRE = 'https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/'
 GEO = 'https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/'
@@ -520,16 +520,29 @@ def actuals(day):
             continue
         for k, f in (('w', 'eolien'), ('s', 'solaire')):
             v = r.get(f)
-            if v not in (None, ''):
+            if v not in (None, '', '-', 'ND'):
                 a = acc[r['code_insee_region']][k][t.hour]
                 a[0] += max(0.0, float(v))
                 a[1] += 1
-    return {r: {k: [a[0] / a[1] if a[1] else 0.0 for a in v[k]] for k in v} for r, v in acc.items()}
+    return {r: {k: fill_gaps(v[k]) for k in v} for r, v in acc.items()}
+
+
+def fill_gaps(pairs):
+    """[sum, count] per hour → hourly means; an hour with no row (the missing hour of the spring clock change) takes
+    the mean of its neighbours."""
+    v = [a[0] / a[1] if a[1] else None for a in pairs]
+    for h, x in enumerate(v):
+        if x is None:
+            nb = [y for y in (v[h - 1] if h else None, v[h + 1] if h < len(v) - 1 else None) if y is not None]
+            v[h] = sum(nb) / len(nb) if nb else 0.0
+    return v
 
 
 def build_day(day):
     fleet = json.load(open(os.path.join(OUT, 'fleet.json')))
-    wx = json.load(open(os.path.join(OUT, 'weather', f'{day}.json')))['cells']
+    wp = os.path.join(OUT, 'weather', f'{day}.json')
+    # without weather for the day (the 2026 year view), each region's actual output is spread by installed MW
+    wx = json.load(open(wp))['cells'] if os.path.exists(wp) else None
     act = actuals(day)
     units = fleet['u']
     # the fleet on that day: MW commissioned after it is taken out
@@ -540,6 +553,9 @@ def build_day(day):
         mw.append((max(0.0, w), max(0.0, s)))
     model = []
     for u in units:
+        if wx is None:
+            model.append(([1.0] * 24, [1.0] * 24))
+            continue
         ws, ghi, t2 = wx[f'{u[0]},{u[1]}']
         # hour h covers h..h+1: wind at h and h+1 averaged, radiation is the preceding-hour mean labelled h+1
         lw = [FB.wind_lf((ws[h] + ws[h + 1]) / 2) or 0.0 for h in range(24)]
@@ -598,7 +614,7 @@ def build_day(day):
     doc = {
         'date': day, 'tz': 'Europe/Paris',
         'label': 'injection EnR modélisée, recalée sur éCO2mix régional',
-        'sources': ['RTE éCO2mix régional (ODRÉ, Etalab 2.0)', 'Weather data by Open-Meteo.com (CC BY 4.0)',
+        'sources': ['RTE éCO2mix régional (ODRÉ, Etalab 2.0)'] + (['Weather data by Open-Meteo.com (CC BY 4.0)'] if wx else []) + [
                     'ODRÉ registre national des installations (Etalab 2.0)', 'Prix day-ahead France: PowerKlock (EPEX SPOT via Energy-Charts)'],
         'mw': [[round(a, 2), round(b, 2)] for a, b in mw],
         'lfw': [[round(v, 5) for v in r] for r in lf['w']],

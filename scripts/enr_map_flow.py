@@ -62,11 +62,20 @@ def hourly(rows, day):
             continue
         for k, f in ECO.items():
             v = r.get(f)
-            if v not in (None, ''):
+            if v not in (None, '', '-', 'ND'):
                 a = acc[r['code_insee_region']][k][t.hour]
                 a[0] += float(v)
                 a[1] += 1
-    return {reg: {k: [s / n if n else 0.0 for s, n in v] for k, v in d.items()} for reg, d in acc.items()}
+    return {reg: {k: M.fill_gaps(v) for k, v in d.items()} for reg, d in acc.items()}
+
+
+def eco_rows(name, kind, q, day):
+    """éCO2mix rows for one day: consolidated data where published, else the real-time dataset (recent months)"""
+    rows = M.cached(f'{name}_{day}.json', M.ODRE + f'eco2mix-{kind}-cons-def/exports/json?' + q)
+    if not any(r.get('date_heure', '')[:10] in (day, (datetime.fromisoformat(day) - timedelta(days=1)).date().isoformat()) and
+               r.get('consommation') not in (None, '') for r in rows):
+        rows = M.cached(f'{name}_tr_{day}.json', M.ODRE + f'eco2mix-{kind}-tr/exports/json?' + q)
+    return rows
 
 
 def norm(s):
@@ -199,7 +208,7 @@ def main(day):
 
     # ── data ──
     q = urllib.parse.urlencode({'where': f'date="{day}"', 'select': ','.join(['code_insee_region', 'date_heure'] + list(ECO.values()))})
-    eco = hourly(M.cached(f'eco2mix_full_{day}.json', M.ODRE + 'eco2mix-regional-cons-def/exports/json?' + q), day)
+    eco = hourly(eco_rows('eco2mix_full', 'regional', q, day), day)
     q = urllib.parse.urlencode({'where': "annee=date'2025'", 'select': 'code_epci,code_regions,e_consototale,centroid'})
     epci = [x for x in M.cached('conso_epci_2025.json', M.ODRE + 'conso-epci-annuelle/exports/json?' + q)
             if x.get('centroid') and x.get('e_consototale') and x.get('code_regions') in M.REGIONS]
@@ -315,13 +324,13 @@ def main(day):
     # carbon: RTE's éCO2mix factors (g/kWh: gas 429, coal 986, oil 777, waste 494, others 0), the national hourly mix of
     # thermal (gas, coal, oil) and of bioenergy (waste share) applied to each region's thermal and bioenergy output
     q = urllib.parse.urlencode({'where': f'date="{day}"'})
-    nat = [r for r in M.cached(f'eco2mix_nat_{day}.json', M.ODRE + 'eco2mix-national-cons-def/exports/json?' + q)
+    nat = [r for r in eco_rows('eco2mix_nat', 'national', q, day)
            if r.get('gaz') not in (None, '') and datetime.fromisoformat(r['date_heure']).astimezone(M.PARIS).date().isoformat() == day]
     CO2 = {'the': [0.0] * 24, 'bio': [0.0] * 24}
     rte_co2, nat_n = [0.0] * 24, [0] * 24
     for r in nat:
         h = datetime.fromisoformat(r['date_heure']).astimezone(M.PARIS).hour
-        g = lambda k: float(r.get(k) or 0)  # noqa: E731
+        g = lambda k: float(r.get(k) if r.get(k) not in (None, '', '-', 'ND') else 0)  # noqa: E731
         th = g('gaz') + g('charbon') + g('fioul')
         CO2['the'][h] += (g('gaz') * 429 + g('charbon') * 986 + g('fioul') * 777) / th if th else 429
         CO2['bio'][h] += g('bioenergies_dechets') * 494 / g('bioenergies') if g('bioenergies') else 0
