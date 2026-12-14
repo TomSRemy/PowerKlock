@@ -27,6 +27,8 @@
   const logo = new Image();
   logo.src = '../../assets/logo-header-beta.png';
   await new Promise((ok) => { logo.onload = ok; logo.onerror = ok; });
+  const vig = new Image(); vig.src = 'vignette_equilibrage.png';
+  await new Promise((ok) => { vig.onload = ok; vig.onerror = ok; });
   await Promise.all(['400', '600', '700'].map((w) => document.fonts.load(`${w} 40px Outfit`)));
   await document.fonts.ready;
   const CAP = Object.fromEntries(D.captions);
@@ -170,11 +172,11 @@
   function grid2(ch, yt, fy, xt, fx, o = {}) {
     const { box, X, Y } = ch; const a = o.alpha ?? 1;
     ctx.save(); ctx.globalAlpha *= a; ctx.lineWidth = 1;
-    for (const v of yt) { const y = Y(v); ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(box.x, y); ctx.lineTo(box.x + box.w, y); ctx.stroke(); txt(fy(v), box.x - 14, y, { size: 26, col: C.dis, align: 'right', base: 'middle', tick: true }); }
+    for (const v of yt) { const y = Y(v); ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(box.x, y); ctx.lineTo(box.x + box.w, y); ctx.stroke(); txt(fy(v), box.x - 14, y, { size: 30, col: C.dis, align: 'right', base: 'middle', tick: true }); }
     if (o.vlines) for (const v of xt) { const x = X(v); ctx.strokeStyle = rgba(C.grid, 0.7); ctx.beginPath(); ctx.moveTo(x, box.y); ctx.lineTo(x, box.y + box.h); ctx.stroke(); }
     ctx.strokeStyle = C.axis; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(box.x, box.y + box.h); ctx.lineTo(box.x + box.w, box.y + box.h); ctx.stroke();
-    if (fx) for (const v of xt) txt(fx(v), X(v), box.y + box.h + 36, { size: 26, col: C.dis, align: 'center', tick: true });
-    if (o.unit) txt(o.unit, box.x - 14, box.y - 20, { size: 26, col: C.sec, align: 'right', w: 600, tick: true });
+    if (fx) for (const v of xt) txt(fx(v), X(v), box.y + box.h + 38, { size: 30, col: C.dis, align: 'center', tick: true });
+    if (o.unit) txt(o.unit, box.x - 14, box.y - 20, { size: 30, col: C.sec, align: 'right', w: 600, tick: true });
     ctx.restore();
   }
   function pill(s, x, y, col, o = {}) {
@@ -255,12 +257,12 @@
   // ================= v15 (texte/texte_final.md): one idea per screen, annotations on the chart, ≥ 26 px =================
   const FW = { x: 210, y: 185, w: 1610, h: 540 };            // full-width chart (no side column)
   const HRS = [0, 3, 6, 9, 12, 15, 18, 21, 24];
-  const hAxis = (ch, xs, y) => { for (const v of xs) txt(hh(v), ch.X(v), y ?? ch.box.y + ch.box.h + 36, { size: 26, col: C.dis, align: 'center', tick: true }); };
+  const hAxis = (ch, xs, y) => { for (const v of xs) txt(hh(v), ch.X(v), y ?? ch.box.y + ch.box.h + 38, { size: 30, col: C.dis, align: 'center', tick: true }); };
   const g1 = (v) => nf(Math.abs(v) / 1000, 1);
   const lerpBox = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w: lerp(a.w, b.w, u), h: lerp(a.h, b.h, u) });
   const V15 = D.v15, MET = D.meteo;
   const avg = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
-  function panelTitle(box, items, a = 1) { let x = box.x; for (const [s, col, w] of items) x += txt(s, x, box.y - 16, { size: 26, w: w || 600, col, alpha: a, tick: true }) + 14; }
+  function panelTitle(box, items, a = 1) { let x = box.x; for (const [s, col, w] of items) x += txt(s, x, box.y - 16, { size: 30, w: w || 600, col, alpha: a, tick: true }) + 14; }
 
   // ---------- title page
   function drawTitle(lt, dur) {
@@ -1357,6 +1359,364 @@
     }
   }
 
+  // ================= v20 (texte/texte_v20.md): one whole sentence per caption (up to two lines);
+  // bubbles joined to the exact point by a thin leader made of vertical / horizontal segments only (never diagonal), ≤ 3 per screen =================
+  const B20 = 36;
+  function callout(s, px, py, bx, by, col, o = {}) {
+    const a = o.alpha ?? 1; if (a <= 0.002) return null;
+    const size = o.size || B20, ls = Array.isArray(s) ? s : [s], pad = 16, lh = size * 1.25;
+    const w = Math.max(...ls.map((l) => tw(l, size, 700))) + 2 * pad, h = ls.length === 1 ? size * 1.55 : ls.length * lh + size * 0.6;
+    const x0 = o.align === 'right' ? bx - w : o.align === 'left' ? bx : bx - w / 2, x1 = x0 + w, y0 = by - h / 2, y1 = by + h / 2;
+    if (px != null) {
+      const pts = px >= x0 + 12 && px <= x1 - 12 ? [[px, py], [px, py > by ? y1 : y0]] : [[px, py], [px, by], [px < x0 ? x0 : x1, by]];
+      line(pts, col, 2, null, a * 0.95); ctx.save(); ctx.globalAlpha *= a; dot(px, py, 7, col, 12); ctx.restore();
+    }
+    ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.roundRect(x0, y0, w, h, ls.length === 1 ? h / 2 : 14);
+    ctx.fillStyle = rgba(C.bg, 0.94); ctx.fill(); ctx.fillStyle = rgba(col, 0.16); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    ls.forEach((l, i) => txt(l, o.center ? (x0 + x1) / 2 : x0 + pad, by - (ls.length - 1) * lh / 2 + i * lh + 1, { size, w: 700, col: o.tc || col, base: 'middle', align: o.center ? 'center' : 'left', alpha: a }));
+    return { x0, x1, y0, y1 };
+  }
+  const lab = (s, x, y, col, o = {}) => txt(s, x, y, { size: o.size || 30, w: 700, col, align: o.align || 'left', base: 'middle', alpha: o.alpha ?? 1, knock: o.knock ?? true });
+  const H6 = [0, 6, 12, 18, 24];
+  // c1 / c2: imbalance price and day-before spot price, in steps
+  const CB20 = { x: 230, y: 240, w: 1590, h: 440 };
+  function drawC20(S, phase) {
+    const ch = chart(CB20, 0, 24, 0, 6000);
+    grid2(ch, [0, 2000, 4000, 6000], (v) => nf(v), H6, hh, { unit: '€/MWh' });
+    const tr = phase === 1 ? lerp(0, 24, PR(S, 0.15, BEND(S))) : 24;
+    const x0 = ch.X(V.qh1000From), x1 = ch.X(V.qh1000To), kz = phase === 1 ? (tr > 19 ? ON(S, BEND(S) + 0.2, 0.6) : 0) : 1;
+    if (kz) { ctx.save(); ctx.fillStyle = rgba(C.r, 0.14 * kz); ctx.fillRect(x0, ch.box.y, x1 - x0, ch.box.h); ctx.restore();
+      line([[x0, ch.box.y + 14], [x0, ch.box.y], [x1, ch.box.y], [x1, ch.box.y + 14]], C.r, 2.5, null, kz);
+      txt('Plus de 7 h au-dessus de 1 000 €/MWh', x0, ch.box.y - 18, { size: 32, w: 700, col: C.r, alpha: kz }); }
+    line([[ch.box.x, ch.Y(1000)], [ch.box.x + ch.box.w, ch.Y(1000)]], C.r, 1.5, [6, 6], 0.6);
+    const da = qpts(ch, D.da, { step: true, upto: tr }), im = qpts(ch, V15.priceShort, { step: true, upto: tr });
+    areaS(ch, da, C.sec, 0.16); areaS(ch, im, C.r, 0.5); lines(da, C.txt, 2.5); lines(im, C.r, 3);
+    legend(ch.box.x + 30, ch.box.y + 50, [['prix des écarts', C.r], ['prix spot fixé la veille', C.txt, null, 1]], { size: 30 });
+    const xp = ch.X(15.375), yp = ch.Y(D.chk.imb1515), yd = ch.Y(D.chk.da1515);
+    const k1 = phase === 1 ? (tr > 15.5 ? ON(S, S.at('4 711') - 0.8) : 0) : 1;
+    callout('Prix des écarts, 15 h 15 : 4 711 €/MWh', xp, yp, xp, ch.box.y + 32, C.r, { alpha: k1 });
+    if (phase === 2) {
+      const k2 = ON(S, S.at('333') - 0.6), k3 = ON(S, S.at('333') + 0.3);
+      if (k3) { arrow(xp, yd - 12, xp, yp + 12, C.y, 3, 16, k3); lab('× 14', xp - 22, (yp + yd) / 2, C.y, { size: 44, align: 'right', alpha: k3 }); }
+      callout('Prix spot fixé la veille : 333 €/MWh', xp, yd, xp, 788, C.txt, { alpha: k2 });
+    }
+  }
+  // f1: frequency curve and dial together
+  const DIAL20 = { x: 1560, y: 430, r: 225, v0: 49.0, v1: 50.2 };
+  const dA20 = (v) => (150 + 240 * (v - DIAL20.v0) / (DIAL20.v1 - DIAL20.v0)) * Math.PI / 180;
+  function drawF20(S) {
+    const box = { x: 210, y: 200, w: 980, h: 500 }, ch = chart(box, 0, 18000, 49.8, 50.1);
+    grid2(ch, [49.8, 49.9, 50, 50.1], (v) => nf(v, 1), [0, 7200, 14400], (s) => hh(12 + s / 3600), { vlines: 1, unit: 'Hz' });
+    ctx.save(); ctx.fillStyle = rgba(C.g, 0.14); ctx.fillRect(box.x, ch.Y(50.05), box.w, ch.Y(49.95) - ch.Y(50.05)); ctx.restore();
+    const cur = lerp(0, 18000, PR(S, 0.2, Math.min(S.dur * 0.6, 4.5)));
+    const hs = (t) => { const [a, b, c] = t.split(':').map(Number); return (a - 12) * 3600 + b * 60 + c; };
+    const s0 = hs(D.chk.freqLongestFrom), s1 = hs(D.chk.freqLongestTo);
+    if (cur > s0) { ctx.save(); ctx.fillStyle = rgba(C.r, 0.22); ctx.fillRect(ch.X(s0), box.y, ch.X(Math.min(cur, s1)) - ch.X(s0), box.h); ctx.restore(); }
+    const n = FBINS.length, top = [], bot = [];
+    for (let i = 0; i < n; i++) { const s = (i + 0.5) / n * 18000; if (s > cur) break; const b = FBINS[i]; if (!b) continue; top.push([ch.X(s), ch.Y(50 + b[1] / 1000)]); bot.push([ch.X(s), ch.Y(50 + b[0] / 1000)]); }
+    if (bot.length > 1) { poly([...top, ...bot.slice().reverse()], C.txt, 0.9); line(bot, C.txt, 1.5); }
+    const vCur = 50 + (FM[Math.min(17999, Math.floor(cur))] ?? 0) / 1000;
+    if (cur < 17990) line([[ch.X(cur), box.y], [ch.X(cur), box.y + box.h]], C.y, 1.5, [6, 6], 0.8);
+    lab('Plage normale', box.x + box.w - 12, ch.Y(50.05) - 22, C.g, { align: 'right', alpha: ON(S, 0.4) });
+    const ka = cur > s1 ? ON(S, Math.max(S.at('près d\'une') - 0.4, 0.2)) : 0;
+    if (ka) { const yb = ch.Y(50.075), xa = ch.X(s0), xb = ch.X(s1);
+      line([[xa, yb + 12], [xa, yb], [xb, yb], [xb, yb + 12]], C.r, 2.5, null, ka); lab('27 min sous la plage', (xa + xb) / 2, yb - 24, C.r, { align: 'center', alpha: ka }); }
+    if (cur >= FMIN_S + 600) { const x = ch.X(FMIN_S), y = ch.Y(D.chk.freqMin); callout('Creux : 49,889 Hz à 14 h 52', x, y, x, ch.Y(49.835), C.y, { alpha: ON(S, Math.max(0.3, S.dur * 0.45)) }); }
+    const D_ = DIAL20, ri = D_.r - 46;
+    const band = (v0, v1, col, al) => { ctx.save(); ctx.beginPath(); ctx.arc(D_.x, D_.y, D_.r, dA20(v0), dA20(v1)); ctx.arc(D_.x, D_.y, ri, dA20(v1), dA20(v0), true); ctx.closePath(); ctx.fillStyle = rgba(col, al); ctx.fill(); ctx.restore(); };
+    band(49.0, 50.2, '#16212c', 1); band(49.0, 49.8, C.r, 0.45); band(49.8, 49.95, C.orange, 0.4); band(49.95, 50.05, C.g, 0.6);
+    for (const v of [49.4, 49.8, 50.2]) { const a = dA20(v), c = Math.cos(a), s = Math.sin(a); line([[D_.x + c * (D_.r + 4), D_.y + s * (D_.r + 4)], [D_.x + c * (D_.r + 16), D_.y + s * (D_.r + 16)]], C.dis, 2); txt(nf(v, 1), D_.x + c * (D_.r + 50), D_.y + s * (D_.r + 50), { size: 30, col: C.dis, align: 'center', base: 'middle', tick: true }); }
+    const an = dA20(vCur);
+    line([[D_.x, D_.y], [D_.x + Math.cos(an) * (D_.r - 20), D_.y + Math.sin(an) * (D_.r - 20)]], C.y, 6); dot(D_.x, D_.y, 14, C.y, 16);
+    const kc = ON(S, 0.8), a49 = dA20(49.0), ex = D_.x + Math.cos(a49) * (D_.r + 16), ey = D_.y + Math.sin(a49) * (D_.r + 16);
+    line([[D_.x + Math.cos(a49) * (ri - 4), D_.y + Math.sin(a49) * (ri - 4)], [ex, ey], [ex, D_.y + D_.r + 40]], C.r, 4, null, kc);
+    lab('Coupures à 49,0 Hz', ex, D_.y + D_.r + 66, C.r, { align: 'center', alpha: kc });
+  }
+  // v1: two vignettes, consumption and solar; the day-before forecast first, then what happened
+  function drawV20(S) {
+    const k1 = ON(S, 0.1, 0.6), k2 = ON(S, 0.4, 0.6);
+    const trF = lerp(0, 24, PR(S, 0.4, Math.max(1.6, S.at('prévisions') + 0.6))), trR = lerp(0, 24, PR(S, S.at('qui se') - 0.3, Math.max(S.at('qui se') + 1.0, S.dur - 0.8)));
+    drawCard(CARDS[0], 'Consommation', k1); ctx.save(); ctx.globalAlpha *= k1; vigPanel('c', cardBox(CARDS[0]), trF, trR); ctx.restore();
+    drawCard(CARDS[1], 'Solaire', k2); ctx.save(); ctx.globalAlpha *= k2; vigPanel('s', cardBox(CARDS[1]), trF, trR); ctx.restore();
+    for (const c of CARDS) legend(c.x + 40, c.y + 112, [['prévu la veille', C.sec, [9, 7]], ...(trR > 0 ? [['réalisé', C.txt]] : [])], { size: 30, alpha: k1 });
+  }
+  // e1: consumption (grows out of the vignette)
+  function consPanel20(box, tr, small) {
+    const ch = chart(box, 0, 24, 40000, 92000);
+    grid2(ch, small ? [50000, 70000] : [40000, 50000, 60000, 70000, 80000, 90000], (v) => nf(v / 1000) + ' GW', HRS, null, { vlines: 1 });
+    if (!small) panelTitle(box, [['Consommation', C.txt], ['— réalisée', C.txt, 400], ['- - prévue la veille', C.sec, 400]]);
+    const real = qpts(ch, D.cons, { upto: tr }); areaS(ch, real, C.txt, 0.08);
+    fillBetween(ch, D.cons, D.consFc, tr, C.r, 0.55, 9); lines(qpts(ch, D.consFc, { upto: tr }), C.sec, 2.5, [9, 7]); lines(real, C.txt, 3);
+    return ch;
+  }
+  function consAnn(ch, a) {
+    if (a <= 0.002) return; const x = ch.X(14), yr = ch.Y(D.cons[56]), yf = ch.Y(D.consFc[56]);
+    line([[x, yf], [x, yr]], C.r, 3, null, a); ctx.save(); ctx.globalAlpha *= a; dot(x, yf, 7, C.sec, 8); ctx.restore();
+    callout('14 h : + 7,2 GW par rapport à la prévision', x, yr, x + 70, ch.box.y + 40, C.r, { align: 'right', alpha: a });
+  }
+  function drawE20(S) {
+    const u = ease(P(S.lt, 0, 0.9)), box = lerpBox(cardBox(CARDS[0]), FW, u), sv = 1 - ease(P(S.lt, 0, 0.4));
+    if (u < 1) { drawCard(CARDS[1], 'Solaire', sv); ctx.save(); ctx.globalAlpha *= sv; vigPanel('s', cardBox(CARDS[1]), 24, 24); ctx.restore(); drawCard(CARDS[0], 'Consommation', 1 - u); }
+    const ch = consPanel20(box, 24, u < 0.6); if (u >= 0.6) hAxis(ch, HRS, undefined); else hAxis(ch, [0, 12, 24]);
+    if (u >= 1) consAnn(ch, ON(S, S.at('7,2') - 0.6));
+  }
+  // t1 / t2 / t3: consumption on the left, temperature map on the right (day-before forecast, then same-day forecast)
+  function drawT20(S, phase) {
+    const u = phase === 1 ? ease(P(S.lt, 0, 0.9)) : 1, box = lerpBox(FW, TB, u);
+    const ch = consPanel20(box, 24, false); hAxis(ch, u < 0.5 ? HRS : H6);
+    if (phase === 1) consAnn(ch, 1 - ease(P(S.lt, 0, 0.3)));
+    const a = phase === 1 ? ON(S, 0.5, 0.7) : 1, pr = drawFrance(TMAP, a, C.wind);
+    const names = Object.keys(D.cities), ds = names.map(tempDelta), m = phase === 1 ? ease(P(S.lt, S.at('plus froid') - 0.6, S.at('plus froid') + 0.6)) : 1;
+    names.forEach((c, i) => { const [x, y] = pr(...D.cities[c]), t = clamp(-ds[i] / 2.2) * m; ctx.save(); ctx.globalAlpha *= a;
+      dot(x, y, 12 + 14 * t, `rgba(${Math.round(lerp(150, 60, t))},${Math.round(lerp(165, 140, t))},${Math.round(lerp(185, 246, t))},0.9)`); ctx.restore(); });
+    const kc = phase === 3 ? ON(S, S.at('En moyenne') - 0.2) : 0;
+    txt(m < 0.5 ? 'Températures, prévision de la veille' : 'Températures, prévision du jour même', TMAP.x + TMAP.w / 2, TMAP.y + TMAP.h + 40, { size: 30, w: 600, col: m < 0.5 ? C.sec : C.txt, align: 'center', alpha: a * (1 - kc) });
+    const [px, py] = pr(...D.cities.Paris);
+    callout('Paris : − 1,9 °C', px, py, px, py - 90, C.wind, { tc: C.txt, alpha: phase === 1 ? ON(S, S.at('plus froid') + 0.3) : 1 });
+    callout('Moyenne France : − 0,8 °C ≈ + 2 GW', null, null, TMAP.x + TMAP.w / 2, TMAP.y + TMAP.h + 28, C.wind, { tc: C.txt, alpha: kc });
+  }
+  // s1: solar
+  function solarPanel20(box, tr, small) {
+    const ch = chart(box, 0, 24, 0, 12500);
+    grid2(ch, [0, 3000, 6000, 9000, 12000], (v) => nf(v / 1000) + ' GW', HRS, null, { vlines: 1 });
+    panelTitle(box, small ? [['Solaire', C.sol], ['— réalisé', C.sol, 400], ['- - prévu', rgba(C.sol, 0.75), 400]] : [['Solaire', C.sol], ['— réalisé', C.sol, 400], ['- - prévu la veille', rgba(C.sol, 0.75), 400]]);
+    const real = qpts(ch, D.solar, { upto: tr }); areaS(ch, real, C.sol, 0.45);
+    fillBetween(ch, D.solarFc, D.solar, tr, C.r, 0.55, 6); lines(qpts(ch, D.solarFc, { upto: tr }), C.sol, 2.5, [9, 7], 0.8); lines(real, C.sol, 3);
+    return ch;
+  }
+  function drawS20(S) {
+    const ch = solarPanel20(FW, lerp(0, 24, PR(S, 0.15, BEND(S) * 0.8)), false); hAxis(ch, HRS);
+    const a = ON(S, S.at('5,8') - 0.6); if (!a) return;
+    const x = ch.X(14), y = ch.Y(D.chk.solar14), yf = ch.Y(D.chk.solarFc14);
+    line([[x, y], [x, yf]], C.r, 3, null, a); ctx.save(); ctx.globalAlpha *= a; dot(x, y, 7, C.r, 10); ctx.restore();
+    callout('14 h : 5,8 GW produits, 9,3 GW prévus', x, yf, x, ch.box.y + 45, C.r, { alpha: a });
+  }
+  // n1 / n2: solar on the left (as for consumption), sky map on the right: suns (day before), then clouds (same day)
+  const SKY = { x: 1130, y: 240, w: 700, h: 520 };
+  function drawN20(S, phase) {
+    const u = phase === 1 ? ease(P(S.lt, 0, 0.9)) : 1, box = lerpBox(FW, TB, u);
+    const ch = solarPanel20(box, 24, u > 0.5); hAxis(ch, u < 0.5 ? HRS : H6);
+    const a = phase === 1 ? ON(S, 0.5, 0.7) : 1, pr = drawFrance(SKY, a, '#c9d6e3');
+    let m;
+    if (phase === 1) m = ease(P(S.lt, S.at('des nuages') - 0.3, S.at('des nuages') + 0.9));
+    else m = 1 - ease(P(S.lt, S.at('annonçaient') - 0.6, S.at('annonçaient') + 0.2)) * (1 - ease(P(S.lt, S.at('le jour') - 0.2, S.at('le jour') + 0.8)));
+    for (const c of Object.keys(D.cities)) {
+      const [x, y] = pr(...D.cities[c]);
+      const mv = (key) => avg(['ecmwf_ifs025', 'meteofrance_seamless'].map((mm) => MET.models[mm][c][key][14]));
+      const c0 = Math.min(mv('cloud_cover_previous_day1'), 39), c1 = Math.max(mv('cloud_cover'), 71), a0 = phase === 1 ? ON(S, 0.6) : 1;
+      wIcon(x, y, c0, (1 - m) * a0, 1.1); wIcon(x, y, c1, m * a0, 1.1);
+    }
+    txt(m < 0.5 ? 'Ciel à 14 h, prévu la veille' : 'Ciel à 14 h, le jour même', SKY.x + SKY.w / 2, SKY.y + SKY.h + 40, { size: 30, w: 600, col: m < 0.5 ? C.sec : C.txt, align: 'center', alpha: a });
+    if (phase === 2) callout(['Ciel couvert : 50 % prévu la veille,', '77 % le jour même'], null, null, SKY.x + SKY.w / 2, SKY.y - 62, C.txt, { size: 32, center: 1, alpha: ON(S, S.at('trois quarts') - 0.4) });
+  }
+  // a1 / a2 / a3: the two red areas stack; then the ordinary-day bar
+  function drawA20(S, phase) {
+    const u3 = phase === 3 ? ease(P(S.lt, 0.1, 0.9)) : 0, box = lerpBox(AB, AB3, u3);
+    const trC = phase === 1 ? lerp(0, 24, PR(S, 0.1, 1.9)) : 24, trS = phase === 1 ? lerp(0, 24, PR(S, 1.6, Math.max(3.2, S.at('même sens') + 0.4))) : 24;
+    const ch = gap18(box, trC, trS);
+    const k1 = phase === 1 ? ON(S, 1.6) : 1, k2 = phase === 1 ? ON(S, Math.max(3.0, S.at('même sens') - 0.2)) : 1;
+    lab('Consommation', ch.X(16.6), ch.Y(3900), C.txt, { size: 32, align: 'center', alpha: k1, knock: false }); lab('+ 7,2 GW', ch.X(16.6), ch.Y(2700), C.txt, { size: 32, align: 'center', alpha: k1, knock: false });
+    lab('Solaire', ch.X(12.7), ch.Y(8000), C.txt, { size: 30, align: 'center', alpha: k2, knock: false }); lab('− 3,5 GW', ch.X(12.7), ch.Y(6900), C.txt, { size: 30, align: 'center', alpha: k2, knock: false });
+    const k3 = phase === 1 ? 0 : phase === 2 ? ON(S, S.at('plus de 10') - 0.5) : 1;
+    callout('Plus de 10 GW d\'écart à 14 h', ch.X(14), ch.Y(stackPos[56]), ch.X(14), ch.box.y + 40, C.txt, { alpha: k3 });
+    if (phase === 3) {
+      const kb = ease(P(S.lt, 0.8, 1.4)), base = AB.y + AB.h, hT = 400, hO = hT * D.chk.othersMedian / D.chk.gapMeanAbs8to18;
+      ctx.save(); ctx.globalAlpha *= kb;
+      ctx.fillStyle = vgrad(base - hT, base, C.r, 0.95, 0.45); ctx.fillRect(1450, base - hT * kb, 120, hT * kb);
+      ctx.fillStyle = vgrad(base - hO, base, '#dfe8f1', 1, 0.7); ctx.fillRect(1680, base - hO, 120, hO);
+      ctx.restore(); rrect(1680, base - hO, 120, hO, 2, null, rgba(C.txt, kb));
+      line([[1420, base], [1830, base]], C.axis, 2, null, kb);
+      txt('7 décembre', 1510, base + 40, { size: 30, w: 700, col: C.r, align: 'center', alpha: kb });
+      txt('Un jour ordinaire', 1740, base + 40, { size: 30, w: 700, col: C.txt, align: 'center', alpha: kb });
+      line([[1580, base - hT], [1740, base - hT], [1740, base - hO - 14]], C.y, 2.5, [7, 6], kb); arrow(1740, base - hT + 40, 1740, base - hO - 6, C.y, 3, 14, kb);
+      lab('× 5', 1660, base - hT - 40, C.y, { size: 48, align: 'center', alpha: ON(S, S.at('cinq fois') - 0.3) });
+    }
+  }
+  // r1 – r4: a bar of more than 10 GW; what is caught up the same day fades; 4,3 GW are left; fuel, coal on, gas on strike
+  function pastille(ls, x, y, col, lit, a) {
+    if (a <= 0.002) return 0; const size = 32, lh = 40, w = Math.max(...ls.map((l) => tw(l, size, 700))) + 92, h = ls.length * lh + 34;
+    ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.roundRect(x, y - h / 2, w, h, 18); ctx.fillStyle = lit ? rgba(col, 0.16) : '#141c25'; ctx.fill();
+    ctx.strokeStyle = lit ? col : '#3a4a5c'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.globalAlpha *= a; dot(x + 38, y, 14, lit ? col : '#4a5a6c', lit ? 22 : 0);
+    if (!lit) { ctx.strokeStyle = C.r; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + 24, y + 14); ctx.lineTo(x + 52, y - 14); ctx.stroke(); } ctx.restore();
+    ls.forEach((l, i) => txt(l, x + 70, y - (ls.length - 1) * lh / 2 + i * lh + 1, { size, w: 700, col: lit ? C.txt : C.dis, base: 'middle', alpha: a }));
+    return w;
+  }
+  function drawR20(S, phase) {
+    const x0 = 230, y = 320, h = 150, L = 1400, tot = V.b3.total, px = L / tot, fc = V.b3.cons / tot;
+    const wK = 4300 * px, wE = 3000 * px, xI = x0 + wK, xE = x0 + L - wE;
+    const kE = phase === 1 ? ON(S, S.at('une partie') - 0.3, 0.8) : 1, kI = phase === 1 ? 0 : phase === 2 ? ON(S, S.at('comblée') - 0.4, 0.8) : 1;
+    const bar = (xa, xb, k) => { // red (consumption) and orange (solar) parts of [xa, xb], faded by k
+      const xs = x0 + L * fc; ctx.save(); ctx.globalAlpha *= 1 - k;
+      if (xa < xs) { ctx.fillStyle = vgrad(y, y + h, C.r, 0.95, 0.6); ctx.fillRect(xa, y, Math.min(xb, xs) - xa, h); }
+      if (xb > xs) { ctx.fillStyle = vgrad(y, y + h, C.orange, 0.95, 0.6); ctx.fillRect(Math.max(xa, xs), y, xb - Math.max(xa, xs), h); } ctx.restore();
+      if (k > 0.01) { ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = rgba('#5b6f86', 0.22); ctx.fillRect(xa + 3, y, xb - xa - 6, h); ctx.setLineDash([10, 8]); ctx.strokeStyle = '#7A93AB'; ctx.lineWidth = 2.5; ctx.strokeRect(xa + 3, y, xb - xa - 6, h); ctx.restore(); }
+    };
+    const kR = phase >= 3 ? ON(S, 0.3) : 0;
+    ctx.save(); if (kR) { ctx.shadowColor = C.r; ctx.shadowBlur = 30 * kR; } ctx.fillStyle = vgrad(y, y + h, C.r, 1, lerp(0.6, 0.85, kR)); ctx.fillRect(x0, y, wK, h); ctx.restore();
+    bar(xI, xE, kI); bar(xE, x0 + L, kE);
+    if (kE > 0.5) lab('exportations', (xE + x0 + L) / 2, y + h / 2, C.sec, { align: 'center', alpha: kE, knock: false });
+    if (kI > 0.5) lab('infrajournalier', (xI + xE) / 2, y + h / 2, C.sec, { align: 'center', alpha: kI, knock: false });
+    callout('Exportations prévues la veille → réalisées : − 3 GW à 14 h', (xE + x0 + L) / 2, y, 1830, y - 70, C.wind, { size: 32, align: 'right', tc: C.txt, alpha: kE });
+    const kL = phase === 3 ? ON(S, Math.max(0.3, S.at('déficit') - 0.5)) : phase === 4 ? 1 : 0;
+    lab('Écart aux prévisions de la veille, 14 h : plus de 10 GW', x0, y + h + 50, C.txt, { size: 32, alpha: 1 - kL, knock: false });
+    if (kL) { line([[x0, y + h + 14], [x0, y + h + 30], [x0 + wK, y + h + 30], [x0 + wK, y + h + 14]], C.r, 3, null, kL);
+      txt('Reste à combler à 15 h 15 : 4,3 GW', x0, y + h + 110, { size: 56, w: 700, col: C.r, alpha: kL }); }
+    if (phase === 4) {
+      const kp = ON(S, S.at('le fioul') - 0.3), kg = ON(S, S.at('853') - 0.4), yp = 700;
+      let x = x0 + pastille(['Fioul'], x0, yp, C.orange, true, kp) + 30;
+      x += pastille(['Charbon'], x, yp, C.orange, true, kp) + 30;
+      pastille(['Gaz en grève : Combigolfe et Cycofos', '(Engie, Fos-sur-Mer), 853 MW'], x, yp, C.gas, false, kg);
+    }
+  }
+  // m1: ladder of means as a staircase (illustrative), cheapest to most expensive; demand moves right until the reserves light up
+  const STEPS = [
+    { n: 'Nucléaire', c: C.nuc, w: 290, h: 70, ic: 'nuc' }, { n: 'Hydraulique', c: C.hyd, w: 230, h: 130, ic: 'hyd' },
+    { n: 'Gaz', c: C.gas, w: 280, h: 200, ic: 'gas', off: 0.32 }, { n: 'Charbon', c: C.orange, w: 180, h: 275, ic: 'coal' },
+    { n: 'Fioul', c: C.r, w: 180, h: 350, ic: 'oil' }, { n: 'Réserves', c: C.y, w: 250, h: 450, ic: 'res' },
+  ];
+  function picto(k, x, y, s, col) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s / 50, s / 50); ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath();
+    if (k === 'nuc') { ctx.moveTo(-16, 22); ctx.quadraticCurveTo(-8, 0, -13, -18); ctx.lineTo(13, -18); ctx.quadraticCurveTo(8, 0, 16, 22); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.arc(-4, -25, 6, 0, 7); ctx.arc(8, -27, 5, 0, 7); ctx.fill(); }
+    else if (k === 'hyd') { ctx.moveTo(0, -24); ctx.bezierCurveTo(14, -6, 18, 4, 18, 9); ctx.arc(0, 9, 18, 0, Math.PI); ctx.bezierCurveTo(-18, 4, -14, -6, 0, -24); ctx.fill(); }
+    else if (k === 'gas') { ctx.moveTo(0, -24); ctx.bezierCurveTo(16, -6, 18, 8, 12, 18); ctx.quadraticCurveTo(0, 26, -12, 18); ctx.bezierCurveTo(-18, 8, -10, -2, -4, -8); ctx.quadraticCurveTo(0, 0, 4, -6); ctx.quadraticCurveTo(4, -14, 0, -24); ctx.fill(); }
+    else if (k === 'coal') { ctx.moveTo(-22, 20); ctx.lineTo(-16, 2); ctx.lineTo(-4, -4); ctx.lineTo(4, -16); ctx.lineTo(16, -8); ctx.lineTo(22, 8); ctx.lineTo(16, 20); ctx.closePath(); ctx.fill(); }
+    else if (k === 'oil') { ctx.roundRect(-15, -22, 30, 44, 5); ctx.fill(); ctx.fillStyle = C.bg; ctx.fillRect(-15, -9, 30, 4); ctx.fillRect(-15, 6, 30, 4); }
+    else if (k === 'res') { ctx.moveTo(6, -26); ctx.lineTo(-14, 4); ctx.lineTo(-1, 4); ctx.lineTo(-6, 26); ctx.lineTo(14, -6); ctx.lineTo(1, -6); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  function drawM20(S) {
+    const bx = 260, by = 700, k = ON(S, 0.1, 0.5);
+    txt('Moyens de production, du moins cher au plus cher (schéma illustratif)', bx, 160, { size: 30, w: 700, col: C.txt, alpha: k });
+    line([[bx - 10, by], [1640, by]], C.axis, 2, null, k); arrow(bx - 10, by, bx - 10, 270, C.dis, 2.5, 14, k);
+    txt('coût', bx - 24, 300, { size: 28, col: C.sec, align: 'right', alpha: k });
+    const xs = []; let x = bx; for (const s of STEPS) { xs.push(x); x += s.w; }
+    const t0 = 0.6, t1 = Math.max(t0 + 1.5, S.at('réserves') + 0.3);
+    const xd = lerp(xs[4] + 40, xs[5] + STEPS[5].w * 0.55, ease(P(S.lt, Math.max(t0, S.at('de plus') - 0.3), t1)));
+    STEPS.forEach((s, i) => {
+      const x0 = xs[i], sk = ON(S, 0.1 + i * 0.12, 0.4), res = i === 5, lit = res ? ease(clamp((xd - x0 - 20) / 40)) : 1;
+      const col = res ? (lit > 0.01 ? C.y : '#3a4a5c') : s.c, wOn = s.off ? s.w * (1 - s.off) : s.w;
+      ctx.save(); ctx.globalAlpha *= sk; if (res && lit) { ctx.shadowColor = C.y; ctx.shadowBlur = 40 * lit; }
+      ctx.fillStyle = vgrad(by - s.h, by, res ? (lit > 0.5 ? C.y : '#3a4a5c') : col, res ? 0.35 + 0.6 * lit : 0.9, res ? 0.25 + 0.4 * lit : 0.45); ctx.fillRect(x0 + 4, by - s.h, wOn - 8, s.h); ctx.restore();
+      if (s.off) { const xo = x0 + wOn; ctx.save(); ctx.globalAlpha *= sk; ctx.fillStyle = '#1f2a36'; ctx.fillRect(xo, by - s.h, s.w * s.off - 4, s.h); ctx.strokeStyle = '#4a5a6c'; ctx.lineWidth = 2; ctx.setLineDash([8, 6]); ctx.strokeRect(xo, by - s.h, s.w * s.off - 4, s.h);
+        ctx.setLineDash([]); ctx.strokeStyle = rgba(C.r, 0.8); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xo + 6, by - 6); ctx.lineTo(xo + s.w * s.off - 10, by - s.h + 6); ctx.stroke(); ctx.restore();
+        txt('en grève', xo + (s.w * s.off - 4) / 2, by - s.h - 20, { size: 26, w: 700, col: C.dis, align: 'center', alpha: sk }); }
+      ctx.save(); ctx.globalAlpha *= sk; picto(s.ic, x0 + wOn / 2, by - s.h + Math.min(52, s.h / 2), Math.min(70, s.h - 12), res && lit < 0.5 ? '#6b7d90' : C.bg); ctx.restore();
+      txt(s.n, x0 + s.w / 2, by + 42, { size: 30, w: 700, col: res && lit < 0.5 ? C.dis : res ? C.y : C.txt, align: 'center', alpha: sk });
+    });
+    const kd = ON(S, t0, 0.5);
+    line([[xd, by + 10], [xd, 250]], xd > xs[5] + 20 ? C.bg : C.txt, 3, [10, 7], kd); lab('demande', xd, 226, C.txt, { align: 'center', alpha: kd });
+  }
+  // p1 – p3: real price of the secondary reserve (PICASSO), France
+  const PB20 = { x: 230, y: 250, w: 1590, h: 450 };
+  function drawP20(S, phase) {
+    const ch = chart(PB20, 10, 17, 100, 40000, { log: true });
+    grid2(ch, [100, 200, 1000, 5000, 15000], (v) => nf(v), [10, 11, 12, 13, 14, 15, 16, 17], hh, { unit: '€/MWh', vlines: 1 });
+    txt('Prix de l\'énergie de la réserve secondaire, France (PICASSO)', PB20.x, 196, { size: 30, w: 700, col: C.y });
+    const ko = phase === 1 ? ON(S, 0.6) : 1;
+    line([[ch.box.x, ch.Y(200)], [ch.box.x + ch.box.w, ch.Y(200)]], C.g, 2.5, null, ko);
+    lab('D\'ordinaire : environ 200 €/MWh', ch.box.x + ch.box.w - 8, ch.Y(200) - 24, C.g, { align: 'right', alpha: ko });
+    const tr = phase === 1 ? lerp(10, 15.0, PR(S, 0.2, Math.min(S.dur * 0.7, 5))) : phase === 2 ? lerp(15.0, 17, PR(S, 0.2, Math.max(1.6, S.at('épuise') + 0.3))) : 17;
+    const segs = qpts(ch, D.afrr, { step: true, upto: tr, from: 10, to: 17 }); areaS(ch, segs, C.y, 0.4); lines(segs, C.y, 3);
+    const x = ch.X(15.375), y = ch.Y(D.chk.afrr1515);
+    if (tr > 15.4) dot(x, y, 9, C.r, 16);
+    const kc = phase === 3 ? ON(S, S.at('presque') - 0.4) : 0;
+    line([[ch.box.x, ch.Y(15000)], [ch.box.x + ch.box.w, ch.Y(15000)]], C.r, 2.5, [10, 8], kc);
+    lab('Plafond : 15 000 €/MWh', ch.box.x + 12, ch.Y(15000) + 30, C.r, { alpha: kc });
+    callout('15 h 15 : 14 458 €/MWh, prix marginal', x, y, x, 262, C.r, { alpha: phase === 3 ? ON(S, S.at('Le prix marginal') - 0.3) : 0 });
+  }
+  // q1 – q3: one bar in three steps (4 476 → + 5 % → 4 711), paid by suppliers and producers who are short
+  function drawQ20(S, phase) {
+    const ax = { x: 260, w: 1000, y: 520 }, X = (v) => ax.x + v / 5000 * ax.w, pmp = 4476, imb = 4711, yb0 = ax.y - 90;
+    const k = phase === 1 ? ON(S, 0.1, 0.5) : 1;
+    txt('15 h 15, le 7 décembre', ax.x, 200, { size: 30, w: 700, col: C.sec, alpha: k });
+    line([[ax.x, ax.y], [ax.x + ax.w, ax.y]], C.axis, 3, null, k);
+    for (const v of [0, 1000, 2000, 3000, 4000, 5000]) txt(nf(v), X(v), ax.y + 44, { size: 30, col: C.dis, align: 'center', tick: true, alpha: k });
+    txt('€/MWh', ax.x + ax.w + 60, ax.y + 44, { size: 30, col: C.dis, tick: true, alpha: k });
+    const g = phase === 1 ? 0 : phase === 2 ? ease(P(S.lt, 0.2, 1.4)) : 1;
+    const m = phase === 1 ? 0 : phase === 2 ? ease(P(S.lt, S.at('majorée') - 0.3, S.at('majorée') + 0.7)) : 1;
+    if (g) { ctx.save(); ctx.fillStyle = vgrad(yb0, ax.y, C.sec, 0.95, 0.5); ctx.fillRect(ax.x, yb0, X(pmp * g) - ax.x, ax.y - yb0); ctx.restore(); }
+    if (m) { ctx.save(); ctx.fillStyle = vgrad(yb0, ax.y, C.r, 0.95, 0.5); ctx.fillRect(X(pmp), yb0, (X(imb) - X(pmp)) * m, ax.y - yb0); ctx.restore(); }
+    const kf = phase === 3 ? ON(S, S.at('4 711') - 0.5) : 0;
+    callout('Ce que RTE a payé en moyenne : 4 476 €/MWh', X(pmp), ax.y, X(pmp) + 60, 650, C.sec, { align: 'right', tc: C.txt, alpha: phase === 1 ? 0 : phase === 2 ? ON(S, 0.9) : 1 });
+    lab('+ 5 %', (X(pmp) + X(imb)) / 2, yb0 - 40, C.r, { size: 36, align: 'center', alpha: m * (1 - kf) });
+    callout('Prix des écarts : 4 711 €/MWh', X(imb), yb0, X(imb) + 60, 300, C.r, { align: 'right', alpha: kf });
+    const kb = phase === 1 ? ON(S, S.at('en manque') - 0.4) : 1, bxx = 1340, ym = (yb0 + ax.y) / 2;
+    if (kf) arrow(X(imb) + 8, ym, bxx - 6, ym, C.r, 3, 16, kf);
+    callout(['Payé par les fournisseurs', 'et producteurs en manque'], null, null, bxx, ym, C.r, { size: 34, align: 'left', tc: C.txt, alpha: kb });
+  }
+  // g1 – g4: national solar profile per MWc; shortfall bought at the imbalance price instead of the day-before price
+  const GT20 = { x: 210, y: 250, w: 1080, h: 280 }, GP20 = { x: 210, y: 610, w: 1080, h: 120 };
+  function drawG20(S, phase) {
+    const tc = phase === 1 ? lerp(7, 19, PR(S, 0.4, Math.max(2.5, S.at('600') + 0.2))) : 19;
+    const top = chart(GT20, 7, 19, 0, 40), bot = chart(GP20, 7, 19, 0, 5000);
+    grid2(top, [0, 20, 40], (v) => nf(v) + ' %', [7, 9, 11, 13, 15, 17, 19], null, { vlines: 1 });
+    panelTitle(GT20, [['Solaire, en % de la puissance installée', C.sol], ['- - prévu', rgba(C.sol, 0.85), 400], ['— réalisé', C.sol, 400]]);
+    const fcK = PK.fc.map((v) => v * 10), rlK = PK.real.map((v) => v * 10);
+    lines(qpts(top, fcK, { upto: 19, from: 7, to: 19 }), C.sol, 2.5, [8, 7], 0.9);
+    const rl = qpts(top, rlK, { upto: tc, from: 7, to: 19 }); areaS(top, rl, C.sol, 0.4); fillBetween(top, fcK, rlK, tc, C.r, 0.6, 7); lines(rl, C.sol, 3);
+    grid2(bot, [0, 5000], (v) => nf(v), [7, 10, 13, 16, 19], hh, { vlines: 1 });
+    panelTitle(GP20, [['Prix des écarts (€/MWh)', C.r]]);
+    const ps = qpts(bot, PSH, { step: true, upto: tc, from: 7, to: 19 }); areaS(bot, ps, C.r, 0.45); lines(ps, C.r, 2.5);
+    if (tc < 19) line([[top.X(tc), GT20.y], [top.X(tc), GP20.y + GP20.h]], C.txt, 1.5, [5, 6], 0.5);
+    const v = COST[Math.min(95, Math.floor(tc * 4))], done = tc >= 19 - 1e-6, cx = 1575;
+    txt(done ? '≈ 600 €' : nf(Math.round(v / 10) * 10) + ' €', cx, 250, { size: 80, w: 700, col: C.r, align: 'center' });
+    txt('par MWc', cx, 296, { size: 32, w: 600, col: C.sec, align: 'center' });
+    const base = 730, H_ = 280, hr = H_ * clamp(v / 600), ho = 12;
+    ctx.save(); ctx.fillStyle = vgrad(base - H_, base, C.r, 0.95, 0.55); ctx.fillRect(1360, base - hr, 120, hr); ctx.restore();
+    line([[1330, base], [1830, base]], C.axis, 2);
+    const ko = phase === 1 ? 0 : phase === 2 ? ON(S, S.at('environ 5') - 0.4) : 1;
+    ctx.save(); ctx.globalAlpha *= ko; ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 14; ctx.fillStyle = '#f2f6fa'; ctx.fillRect(1650, base - ho, 120, ho); ctx.restore();
+    callout(['Coût de l\'erreur le 7 décembre :', '600 € par MWc'], 1420, base - H_, 1830, 385, C.r, { size: 30, align: 'right', tc: C.txt, alpha: done ? (phase === 1 ? ON(S, S.at('600') - 0.2) : 1) : 0 });
+    callout(['Un jour ordinaire :', '5 € par MWc'], 1710, base - ho, 1830, 600, C.txt, { size: 30, align: 'right', alpha: ko });
+  }
+  // k1: 3 December, spot prices France and Germany; France exports to its neighbours
+  const KMAP = { x: 1250, y: 150, w: 590, h: 620 };
+  function mapArrows(box, a, ks, out, col, lw) { // arrows from France to its neighbours (out) or from the neighbours to France
+    const pr = euProj(box, 1); ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip(); drawEurope(pr);
+    const [fx, fy] = pr(...FRC);
+    NB.forEach(([, lo, la], i) => { const k = ks[i]; if (k <= 0.01) return; const [x, y] = pr(lo, la);
+      if (out) arrow(lerp(fx, x, 0.25), lerp(fy, y, 0.25), lerp(fx, x, lerp(0.25, 0.92, k)), lerp(fy, y, lerp(0.25, 0.92, k)), col, lw, 20 + lw);
+      else arrow(lerp(x, fx, 0.0), lerp(y, fy, 0.0), lerp(x, fx, lerp(0.05, 0.72, k)), lerp(y, fy, lerp(0.05, 0.72, k)), col, lw, 20 + lw); });
+    ctx.restore(); return pr;
+  }
+  function drawK1v20(S) {
+    const box = { x: 210, y: 270, w: 1000, h: 430 }, tr = lerp(0, 24, PR(S, 0.2, 3.2)), ch = chart(box, 0, 24, 0, 1500);
+    grid2(ch, [0, 500, 1000, 1500], (v) => nf(v), H6, hh, { vlines: 1 });
+    panelTitle(box, [['3 décembre, prix spot (€/MWh) :', C.txt], ['France', C.y, 400], ['- - Allemagne', C.wind, 400]]);
+    const fr = qpts(ch, DK.fr, { step: true, upto: tr }); areaS(ch, fr, C.y, 0.3);
+    lines(qpts(ch, DK.de, { step: true, upto: tr }), C.wind, 2.5, [7, 5]); lines(fr, C.y, 3);
+    const ke = ON(S, S.at('exportait') - 0.5, 1.2);
+    mapArrows(KMAP, ON(S, 0.3, 0.6), NB.map((_, i) => ease(P(S.lt, S.at('exportait') - 0.5 + i * 0.12, S.at('exportait') + 0.6 + i * 0.12))), true, C.y, 7);
+    txt('la France exporte', KMAP.x + KMAP.w / 2, KMAP.y + KMAP.h + 10, { size: 30, w: 700, col: C.y, align: 'center', alpha: ke });
+    const x = ch.X(DK.peakAt + 0.125), y = ch.Y(DK.peak);
+    callout(['18 h 45 : France = Allemagne = 865 €/MWh ;', 'la France exporte près de 6 GW'], x, y, x + 60, 340, C.y, { size: 32, align: 'right', tc: C.txt, alpha: tr >= 19 ? ON(S, S.at('865') - 0.6) : 0 });
+  }
+  // k2 / k3: 7 December, net imports through the day; arrows from the neighbours to France grow through the evening
+  const ECH7 = V.ech['2026-12-07'];
+  function drawK2v20(S, phase) {
+    const box = { x: 210, y: 270, w: 1000, h: 430 }, ch = chart(box, 0, 24, -4000, 13000);
+    grid2(ch, [-4000, 0, 4000, 8000], (v) => nf(v / 1000) + ' GW', H6, hh, { vlines: 1 });
+    panelTitle(box, [['7 décembre, solde des échanges de la France', C.txt], ['importations +', C.g, 400]]);
+    line([[box.x, ch.Y(0)], [box.x + box.w, ch.Y(0)]], C.sec, 2);
+    const tr = phase === 1 ? lerp(0, 15.25, PR(S, 0.2, Math.min(S.dur * 0.6, 5))) : lerp(15.25, 24, PR(S, 0.2, Math.max(2, S.at('10 GW') - 0.2)));
+    const segs = qpts(ch, ECH7, { upto: Math.min(tr, 23.75) }); areaS(ch, segs, C.g, 0.3, ch.Y(0)); lines(segs, C.g, 3);
+    if (tr < 23.9) { const xc = ch.X(tr); line([[xc, box.y], [xc, box.y + box.h]], C.txt, 1.5, [5, 6], 0.6); }
+    const imp = Math.max(0, valAt(ECH7, Math.min(tr, 23.74)) || 0) / 1000;
+    mapArrows(KMAP, 1, NB.map(() => clamp((imp - 0.3) / 3)), false, C.g, 3 + imp * 1.1);
+    txt(imp > 0.3 ? 'la France importe' : 'échanges proches de l\'équilibre', KMAP.x + KMAP.w / 2, KMAP.y + KMAP.h + 10, { size: 30, w: 700, col: imp > 0.3 ? C.g : C.sec, align: 'center' });
+    if (phase === 2) { const x = ch.X(23.75), y = ch.Y(9416);
+      callout('Importations le soir : jusqu\'à 10 GW', x, y, x + 40, 292, C.g, { align: 'right', tc: C.txt, alpha: tr >= 23.7 ? ON(S, S.at('10 GW') - 0.6) : 0 }); }
+  }
+  // k4: the two days side by side
+  function drawK4v20(S) {
+    const u = ON(S, 0, 0.8), v = ON(S, 0.4, 0.8);
+    drawCard(CARDS[0], '3 décembre : la France exporte', u); drawCard(CARDS[1], '7 décembre : la France importe', v);
+    const b = (c) => ({ x: c.x + 30, y: c.y + 90, w: c.w - 60, h: c.h - 110 });
+    mapArrows(b(CARDS[0]), u, NB.map(() => 1), true, C.y, 7);
+    mapArrows(b(CARDS[1]), v, NB.map(() => 1), false, C.g, 7);
+  }
+
   // ---------- end (Dunkelflaute ending)
   function priceTrace(box, upto, col, alpha, lw = 3) { const ch = chart(box, 0, 24, 0, 5000); lines(qpts(ch, V15.priceShort, { step: true, upto }), col, lw, null, alpha); return ch; }
   // v18: as in the Dunkelflaute film: the price trace draws itself with the ball, the ball glows on the peak,
@@ -1365,8 +1725,8 @@
     const box = { x: 0, y: 330, w: W, h: 560 }, draw = ease(P(lt, 0, 2.4));
     const ch = priceTrace(box, lerp(0, 24, draw), C.y, 0.45, 2.5);
     const peakX = ch.X(15.375) + 6, peakY = ch.Y(D.chk.imb1515);
-    const lw = 620, lh = lw * (logo.naturalHeight || 80) / (logo.naturalWidth || 481), ks = lw / (logo.naturalWidth || 481);
-    const lx = W / 2 - lw / 2, ly = 520, dx = lx + 286.5 * ks, dy = ly + 69 * ks, dr = 5.5 * ks;
+    const lw = 860, lh = lw * (logo.naturalHeight || 80) / (logo.naturalWidth || 481), ks = lw / (logo.naturalWidth || 481);
+    const lx = W / 2 - lw / 2, ly = 470, dx = lx + 286.5 * ks, dy = ly + 69 * ks, dr = 5.5 * ks;
     let bx, by, glow = 26, r = 9;
     if (lt < 2.4) { const h = lerp(0, 24, draw); bx = ch.X(h); by = ch.Y(V15.priceShort[Math.min(95, Math.floor(h * 4))] ?? 0) - 9; if (h > 15.5) { bx = peakX; by = peakY - 9; } }
     else if (lt < 3.0) { bx = peakX; by = peakY - 9; glow = 26 + 50 * Math.sin(Math.PI * P(lt, 2.4, 3.0)); }
@@ -1381,10 +1741,10 @@
     }
     const a = ease(P(lt, 4.0, 4.9));
     if (a && logo.naturalWidth) {
-      ctx.save(); ctx.globalAlpha = a * 0.85; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.roundRect(lx - 40, ly - 30, lw + 80, lh + 110, 20); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.globalAlpha = a * 0.85; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.roundRect(lx - 40, ly - 30, lw + 80, lh + 130, 20); ctx.fill(); ctx.restore();
       ctx.save(); ctx.globalAlpha = a; ctx.drawImage(logo, lx, ly, lw, lh); ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(dx, dy, dr + 3, 0, 7); ctx.fill(); ctx.restore();
-      const tx = lx + 120 * ks, w1 = txt('Les marchés de l\'électricité, ', tx, ly + lh + 50, { size: 34, col: C.txt, alpha: a });
-      txt('en clair.', tx + w1, ly + lh + 50, { size: 34, w: 700, col: C.y, alpha: a });
+      const t1 = 'Les marchés de l\'électricité, ', w1 = tw(t1, 44, 400), w2 = tw('en clair.', 44, 700), tx = W / 2 - (w1 + w2) / 2;
+      txt(t1, tx, ly + lh + 70, { size: 44, col: C.txt, alpha: a }); txt('en clair.', tx + w1, ly + lh + 70, { size: 44, w: 700, col: C.y, alpha: a });
     }
     dot(bx, by, r, C.y, glow);
   }
@@ -1398,28 +1758,48 @@
   const gapOf = (w, sp) => (!w.sp ? 0 : w.thin ? sp * 0.45 : sp);
   // v18 (Dunkelflaute style): one caption at a time, words fade in one after another (line complete in about 1 s),
   // keywords in colour, underlined once the line is complete; the line fades out before the next one
-  function layoutAt(wt, size) {
-    const maxw = BAND.w - 110, sp = tw(' ', size, 600), lines_ = [[]]; let cw = 0;
-    wt.units.forEach((u, ui) => {
-      const words = wt.words.filter((w) => w.unit === ui);
-      const uw = words.reduce((a, w, i) => a + tw(w.w, size, 600) + (i ? gapOf(w, sp) : 0), 0);
-      if (cw && cw + sp + uw > maxw) { lines_.push([]); cw = 0; }
-      lines_[lines_.length - 1].push({ words, uw }); cw += (cw ? sp : 0) + uw;
-    });
-    if (lines_.length > 1 && lines_[lines_.length - 1].length === 1) { const prev = lines_[lines_.length - 2]; if (prev.length > 2) lines_[lines_.length - 1].unshift(prev.pop()); }
-    const lh = size * 1.34, y0 = BAND.y + BAND.h / 2 - (lines_.length - 1) * lh / 2 + size * 0.36, rows = [];
-    lines_.forEach((ln, li) => {
+  // v20: one whole sentence per caption, on one or two lines; the break goes after a comma, colon or semicolon,
+  // else before a clause word (qui, et, mais…), never inside a bold group; the font shrinks only when needed
+  const CONN = new Set(['qui', 'que', 'et', 'mais', 'donc', 'alors', 'via', 'pour', 'puis', 'car', 'dont', 'sur', 'dans', 'avec', 'jusqu\'à', 'payés', 'ce', 'c\'est', 'cela', 'alors', 'tout', 'présents', 'presque', 'le', 'la', 'les']);
+  const STRONG = new Set(['qui', 'que', 'reste', 'mais', 'donc', 'alors', 'via', 'pour', 'puis', 'car', 'dont', 'jusqu\'à', 'payés', 'cela', 'présents', 'presque']);
+  const CAPMAX = BAND.w - 110;
+  function layoutAt(wt) {
+    const units = wt.units.map((u, ui) => wt.words.filter((w) => w.unit === ui)), n = units.length;
+    let pick = null;
+    const DANGLE = /^(alors|de|du|des|le|la|les|un|une|à|au|aux|en|sa|son|ses|leur|leurs|d'|l'|qu'|ce|cette|ces|nos|notre|plus|sur|par|pour|et|que|qui)$/i;
+    const PREP = new Set(['sous', 'sur', 'dans', 'avec', 'à', 'au', 'en', 'depuis', 'pendant', 'vers']);
+    for (const size of [52, 50, 48, 46, 44, 42, 40, 38]) {
+      const sp = tw(' ', size, 600), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, 600) + (i ? gapOf(w, sp) : 0), 0));
+      const span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
+      const szPen = (52 - size) * 3 + (size < 42 ? 200 : 0);
+      if (span(0, n) <= CAPMAX) { const c = { size, cut: n, score: 0, tot: szPen }; if (!pick || c.tot < pick.tot) pick = c; continue; }
+      for (let k = 1; k < n; k++) {
+        const w1 = span(0, k), w2 = span(k, n); if (w1 > CAPMAX || w2 > CAPMAX) continue;
+        const lw = units[k - 1][units[k - 1].length - 1], fw = units[k][0], f = fw.w.toLowerCase();
+        const nx = (units[k][1] || (units[k + 1] || [])[0] || { w: '' }).w.toLowerCase();
+        let sc = /[,:;.?!]$/.test(lw.w) ? 0 : f === 'et' ? (/^(que|qu'|il|elle|ils|on)/.test(nx) ? 5 : 45) : STRONG.has(f) ? 12 : PREP.has(f) ? 30 : CONN.has(f) ? 40 : 70;
+        if (DANGLE.test(lw.w)) sc += 300;
+        if (lw.g >= 0 && lw.g === fw.g) sc += 500;
+        sc += Math.abs(w1 - w2) / CAPMAX * 25;
+        const c = { size, cut: k, score: sc, tot: sc + szPen };
+        if (!pick || c.tot < pick.tot) pick = c;
+      }
+    }
+    const size = pick.size, sp = tw(' ', size, 600), groups = [units.slice(0, pick.cut), units.slice(pick.cut)].filter((g) => g.length);
+    const lh = size * 1.3, y0 = BAND.y + BAND.h / 2 - (groups.length - 1) * lh / 2 + size * 0.36, rows = [];
+    groups.forEach((ln, li) => {
       let x = BAND.x + 54; const row = { y: y0 + li * lh, words: [], spans: {} };
-      ln.forEach((u, ui) => { if (ui) x += sp; u.words.forEach((w, wi) => { if (wi) x += gapOf(w, sp); const ww = tw(w.w, size, 600); row.words.push({ ...w, x, ww });
-        if (w.g >= 0) { const s = row.spans[w.g] || (row.spans[w.g] = { x0: x, x1: x + ww, c: w.c }); s.x1 = x + ww; } x += ww; }); });
+      ln.forEach((ws, ui) => { if (ui) x += sp; ws.forEach((w, wi) => { if (wi) x += gapOf(w, sp); const ww = tw(w.w, size, 600); row.words.push({ ...w, x, ww });
+        if (w.g >= 0) { const s_ = row.spans[w.g] || (row.spans[w.g] = { x0: x, x1: x + ww, c: w.c }); s_.x1 = x + ww; } x += ww; }); });
       rows.push(row);
     });
-    return { size, rows, lh, n: lines_.length, revealEnd: wt.revealEnd };
+    return { size, rows, lh, n: groups.length, score: pick.score, revealEnd: wt.revealEnd };
   }
-  const CAPWARN = [];
+  const CAPWARN = [], CAPROWS = {};
   function layoutCaption(cap, dur) {
-    const L = layoutAt(Rythme.wordTimes(cap, dur), 40);
-    if (L.n > 1) CAPWARN.push(cap);
+    const L = layoutAt(Rythme.wordTimes(cap, dur));
+    CAPROWS[cap] = L.size + ' px | ' + L.rows.map((r) => r.words.map((w) => (w.sp && r.words.indexOf(w) ? ' ' : '') + w.w).join('')).join(' / ');
+    if (L.score >= 70 || L.size < 42) CAPWARN.push(cap + ' [' + L.size + ' px, ' + Math.round(L.score) + ']');
     return L;
   }
   const capCache = {};
@@ -1443,44 +1823,45 @@
 
   // ---------- plan
   const SCENES = {
-    c1: { draw: (S) => drawC18(S, 1), anim: 2.5 }, c2: { draw: (S) => drawC18(S, 2), anim: 2, morph: 1 },
-    f1: { draw: drawF18, anim: 6 },
-    v1: { draw: (S) => drawV18(S, 1), anim: 3 }, v2: { draw: (S) => drawV18(S, 2), anim: 3, morph: 1 },
-    e1: { draw: drawE18, anim: 2, morph: 1 }, e2: { draw: drawE2v18, anim: 3, morph: 1 },
-    s1: { draw: drawS18, anim: 3 }, s2: { draw: (S) => drawS2v18(S, 1), anim: 3 }, s3: { draw: (S) => drawS2v18(S, 2), anim: 3, morph: 1 },
-    a1: { draw: (S) => drawA18(S, 1), anim: 4 }, a2: { draw: (S) => drawA18(S, 2), anim: 2, morph: 1 }, a3: { draw: (S) => drawA18(S, 3), anim: 2, morph: 1 },
-    r1: { draw: (S) => drawR18(S, 1), anim: 3 }, r2: { draw: (S) => drawR18(S, 2), anim: 2, morph: 1 },
-    m1: { draw: (S) => drawM18(S, 1), anim: 3 }, m2: { draw: (S) => drawM18(S, 2), anim: 3, morph: 1 }, m3: { draw: (S) => drawM18(S, 3), anim: 2, morph: 1 },
-    p1: { draw: (S) => drawP18(S, 1), anim: 4 }, p2: { draw: (S) => drawP18(S, 2), anim: 5, morph: 1 },
-    q1: { draw: (S) => drawQ18(S, 1), anim: 3 }, q2: { draw: (S) => drawQ18(S, 2), anim: 2, morph: 1 },
-    g1: { draw: (S) => drawG18(S, 1), anim: 6 }, g2: { draw: (S) => drawG18(S, 2), anim: 1, morph: 1 },
-    n1: { draw: drawN18, anim: 5 }, k1: { draw: drawK1v18, anim: 3 }, k2: { draw: drawK2v18, anim: 3 }, k3: { draw: drawK3v18, anim: 2 },
+    c1: { draw: (S) => drawC20(S, 1), anim: 3 }, c2: { draw: (S) => drawC20(S, 2), anim: 2, morph: 1 },
+    f1: { draw: drawF20, anim: 5 }, v1: { draw: drawV20, anim: 4 },
+    e1: { draw: drawE20, anim: 2, morph: 1 },
+    t1: { draw: (S) => drawT20(S, 1), anim: 3, morph: 1 }, t2: { draw: (S) => drawT20(S, 2), anim: 1, morph: 1 }, t3: { draw: (S) => drawT20(S, 3), anim: 1, morph: 1 },
+    s1: { draw: drawS20, anim: 3 }, n1: { draw: (S) => drawN20(S, 1), anim: 3, morph: 1 }, n2: { draw: (S) => drawN20(S, 2), anim: 2, morph: 1 },
+    a1: { draw: (S) => drawA20(S, 1), anim: 4 }, a2: { draw: (S) => drawA20(S, 2), anim: 2, morph: 1 }, a3: { draw: (S) => drawA20(S, 3), anim: 2, morph: 1 },
+    r1: { draw: (S) => drawR20(S, 1), anim: 3 }, r2: { draw: (S) => drawR20(S, 2), anim: 2, morph: 1 }, r3: { draw: (S) => drawR20(S, 3), anim: 1, morph: 1 }, r4: { draw: (S) => drawR20(S, 4), anim: 2, morph: 1 },
+    m1: { draw: drawM20, anim: 4 },
+    p1: { draw: (S) => drawP20(S, 1), anim: 4 }, p2: { draw: (S) => drawP20(S, 2), anim: 2, morph: 1 }, p3: { draw: (S) => drawP20(S, 3), anim: 2, morph: 1 },
+    q1: { draw: (S) => drawQ20(S, 1), anim: 2 }, q2: { draw: (S) => drawQ20(S, 2), anim: 2, morph: 1 }, q3: { draw: (S) => drawQ20(S, 3), anim: 2, morph: 1 },
+    g1: { draw: (S) => drawG20(S, 1), anim: 5 }, g2: { draw: (S) => drawG20(S, 2), anim: 1, morph: 1 }, g3: { draw: (S) => drawG20(S, 3), anim: 0, morph: 1 }, g4: { draw: (S) => drawG20(S, 4), anim: 0, morph: 1 },
+    u1: { draw: drawN18, anim: 5 }, k1: { draw: drawK1v20, anim: 4 }, k2: { draw: (S) => drawK2v20(S, 1), anim: 5 }, k3: { draw: (S) => drawK2v20(S, 2), anim: 3, morph: 1 }, k4: { draw: drawK4v20, anim: 2 },
   };
   const SRC = {
-    c1: 'Source : RTE (prix des écarts, provisoires) et ENTSO-E (prix spot de la veille) · 7 déc. 2026',
+    c1: 'Sources : RTE (prix des écarts, provisoires) ; ENTSO-E (prix spot fixé la veille) · 7 déc. 2026',
     f1: 'Source : Energy-Charts / Fraunhofer ISE, fréquence du réseau d\'Europe continentale mesurée à Fribourg (Allemagne)',
-    v1: 'Source : RTE éCO2mix (consommation, solaire), Energy-Charts / ENTSO-E (solaire prévu la veille)',
-    e1: 'Source : RTE, éCO2mix (ODRÉ) · consommation réalisée et prévue la veille, au quart d\'heure',
-    e2: 'Weather data by Open-Meteo.com (CEPMMT, prévisions de la veille et du jour même, 14–15 h) · RTE éCO2mix',
-    s1: 'Source : RTE éCO2mix (réalisé), Energy-Charts / ENTSO-E (prévu la veille) · solaire France',
-    s2: 'Weather data by Open-Meteo.com · modèles CEPMMT et Météo-France, moyenne de 9 villes',
-    a1: 'Source : calcul PowerKlock (RTE éCO2mix, Energy-Charts) · écarts aux prévisions de la veille ; jour ordinaire : médiane 1er–12 déc.',
-    r1: 'Ordres de grandeur · calcul PowerKlock (écart aux prévisions de la veille, RTE, Energy-Charts) ; RTE, déséquilibre du système à 15 h 15 · bases différentes',
-    m1: 'Schéma illustratif · sources : RTE éCO2mix ; ENTSO-E, indisponibilités (grève gaz)',
+    v1: 'Sources : RTE éCO2mix (consommation, solaire) ; Energy-Charts / ENTSO-E (solaire prévu la veille)',
+    e1: 'Source : RTE éCO2mix (ODRÉ) · consommation réalisée et prévue la veille, au quart d\'heure',
+    t1: 'Weather data by Open-Meteo.com (CEPMMT, prévisions de la veille et du jour même, 14–15 h) · RTE : environ 2 400 MW par °C en hiver',
+    s1: 'Sources : RTE éCO2mix (réalisé) ; Energy-Charts / ENTSO-E (prévu la veille) · solaire France',
+    n1: 'Weather data by Open-Meteo.com (CEPMMT et Météo-France, 9 villes, 14 h) · RTE éCO2mix ; Energy-Charts / ENTSO-E',
+    a1: 'Calcul PowerKlock (RTE éCO2mix, Energy-Charts) · écarts aux prévisions de la veille ; jour ordinaire : médiane 1er–12 déc.',
+    r1: 'Ordres de grandeur ; échanges programmés ENTSO-E ; déclarations REMIT d\'Engie',
+    m1: 'Schéma illustratif',
     p1: 'Source : PICASSO (plateforme européenne de la réserve secondaire), via TransnetBW · France · échelle logarithmique',
     q1: 'Source : RTE, prix des écarts et prix moyen pondéré (provisoires), 15 h 15 ; historique depuis 2016',
-    g1: 'Calcul PowerKlock : profil solaire national, manque racheté au prix des écarts au lieu du prix de la veille, sans correction le jour même.',
-    n1: 'Carte : frontières simplifiées · liaisons : schéma illustratif',
-    k1: 'Source : ENTSO-E, prix spot France et Allemagne, 3 déc. 2026',
-    k2: 'Source : RTE, aide d\'urgence entre gestionnaires de réseau (7 déc.) · flèches : schéma illustratif',
-    k3: 'Sources : ENTSO-E, RTE',
+    g1: 'Calcul PowerKlock : profil solaire national, manque racheté au prix des écarts au lieu du prix de la veille, sans correction le jour même',
+    u1: 'Carte : frontières simplifiées · liaisons : schéma illustratif',
+    k1: 'Sources : ENTSO-E (prix) ; RTE éCO2mix (échanges physiques) · flèches : schéma illustratif',
+    k2: 'Source : RTE éCO2mix (échanges physiques, 7 déc. 2026) · flèches : schéma illustratif',
+    k4: 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif',
   };
-  for (const [id, from] of [['c2', 'c1'], ['v2', 'v1'], ['s3', 's2'], ['a2', 'a1'], ['a3', 'a1'], ['r2', 'r1'], ['m2', 'm1'], ['m3', 'm1'], ['q2', 'q1'], ['g2', 'g1'], ['p2', 'p1']]) SRC[id] = SRC[from];
+  for (const [id, from] of [['c2', 'c1'], ['t2', 't1'], ['t3', 't1'], ['n2', 'n1'], ['a2', 'a1'], ['a3', 'a1'], ['r2', 'r1'], ['r3', 'r1'], ['r4', 'r1'], ['p2', 'p1'], ['p3', 'p1'], ['q2', 'q1'], ['q3', 'q1'], ['g2', 'g1'], ['g3', 'g1'], ['g4', 'g1'], ['k3', 'k2']]) SRC[id] = SRC[from];
   const ACTS = [
-    ['Le constat', ['c1', 'c2', 'f1', 'v1', 'v2']], ['Les deux erreurs', ['e1', 'e2', 's1', 's2', 's3']], ['L\'effet', ['a1', 'a2', 'a3', 'r1', 'r2']],
-    ['Le prix', ['m1', 'm2', 'm3', 'p1', 'p2', 'q1', 'q2']], ['Et concrètement ?', ['g1', 'g2'], 'card'], ['Et nos voisins ?', ['n1', 'k1', 'k2', 'k3']],
+    ['Le constat', ['c1', 'c2', 'f1', 'v1']], ['Les deux erreurs', ['e1', 't1', 't2', 't3', 's1', 'n1', 'n2']], ['L\'effet', ['a1', 'a2', 'a3', 'r1', 'r2', 'r3', 'r4']],
+    ['Le prix', ['m1', 'p1', 'p2', 'p3', 'q1', 'q2', 'q3']], ['Et concrètement ?', ['g1', 'g2', 'g3', 'g4']], ['Et nos voisins ?', ['u1', 'k1', 'k2', 'k3', 'k4']],
   ];
-  const plan = [{ kind: 'title', id: 'titre', dur: Rythme.sceneDuration({ lines: D.captionLines.titre }).dur, act: '7 décembre 2026', caption: CAP.titre, lines: D.captionLines.titre }];
+  const TITLE_HOLD = 2.5;
+  const plan = [{ kind: 'title', id: 'titre', dur: TITLE_HOLD + Rythme.sceneDuration({ lines: D.captionLines.titre }).dur, act: '7 décembre 2026', caption: CAP.titre, lines: D.captionLines.titre }];
   function measure(id) {
     MEASURE = []; ctx.save(); SCENES[id].draw({ lt: 999, dur: 1000, at: () => 0, id }); ctx.restore();
     const s = MEASURE.slice(); MEASURE = null; ctx.clearRect(0, 0, cv.width, cv.height); return s;
@@ -1515,9 +1896,11 @@
     if (it.kind === 'end') { drawEnd(lt, it.dur); return; }
     drawHeader(it.act);
     if (it.kind === 'title') {
-      rrect(TALL.x, TALL.y, TALL.w, TALL.h, 12, C.panel, '#151f2a');
-      ctx.save(); ctx.beginPath(); ctx.rect(TALL.x, TALL.y, TALL.w, TALL.h - 44); ctx.clip(); drift(TALL, t);
-      ctx.globalAlpha = 1 - ease(P(lt, it.dur - 0.4, it.dur)); drawTitle(lt, it.dur); ctx.restore(); return;
+      ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+      const z = 1 + 0.02 * P(lt, 0, it.dur); ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.globalAlpha = 1 - ease(P(lt, it.dur - 0.4, it.dur));
+      if (vig.naturalWidth) ctx.drawImage(vig, -W / 2, -H / 2, W, H); ctx.restore();
+      if (lt >= TITLE_HOLD) { ctx.save(); ctx.globalAlpha = ease(P(lt, TITLE_HOLD, TITLE_HOLD + 0.3)); drawCaption(it.id, lt - TITLE_HOLD, it.dur - TITLE_HOLD); ctx.restore(); }
+      return;
     }
     if (it.kind === 'act') {
       const a = ease(P(lt, 0, 0.35)) * (1 - ease(P(lt, it.dur - 0.35, it.dur)));
@@ -1535,16 +1918,16 @@
     ctx.restore();
     const sa = cross ? u : 1;
     const sameSrc = pv && SRC[pv.id] === SRC[it.id], s1 = ease(P(lt, 0, 0.3)), s2 = ease(P(lt, 0.3, 0.6));
-    if (pv && pv.kind === 'scene' && !sameSrc) txt(SRC[pv.id] || '', PANEL.x + 30, PANEL.y + PANEL.h - 16, { size: 22, col: C.dis, tick: true, small: 1, alpha: 1 - s1 });
-    txt(SRC[it.id] || '', PANEL.x + 30, PANEL.y + PANEL.h - 16, { size: 22, col: C.dis, tick: true, small: 1, alpha: sameSrc ? 1 : (pv && pv.kind === 'scene' ? s2 : ease(P(lt, 0, 0.35))) });
+    if (pv && pv.kind === 'scene' && !sameSrc) txt(SRC[pv.id] || '', PANEL.x + 30, PANEL.y + PANEL.h - 16, { size: 24, col: C.dis, tick: true, small: 1, alpha: 1 - s1 });
+    txt(SRC[it.id] || '', PANEL.x + 30, PANEL.y + PANEL.h - 16, { size: 24, col: C.dis, tick: true, small: 1, alpha: sameSrc ? 1 : (pv && pv.kind === 'scene' ? s2 : ease(P(lt, 0, 0.35))) });
     drawCaption(it.id, lt, it.dur);
   }
 
   // ---------- capture API / playback
   window.__duration = TL.duration;
-  for (const it of TL.items) if (it.lines) Rythme.pieces(it.lines, it.dur).forEach((p) => { if (it.kind === 'scene') layoutCaption(p.text, p.dur); });
-  window.__capwarn = CAPWARN;
-  window.__lines = TL.items.filter((it) => it.lines).flatMap((it) => Rythme.pieces(it.lines, it.dur).map((p, k) => [it.id, k + 1, it.start + p.start, p.dur, Rythme.plain(p.text)]));
+  for (const it of TL.items) if (it.lines) Rythme.pieces(it.lines, it.dur).forEach((p) => layoutCaption(p.text, p.dur));
+  window.__capwarn = CAPWARN; window.__caprows = CAPROWS;
+  window.__lines = TL.items.filter((it) => it.lines).flatMap((it) => Rythme.pieces(it.lines, it.kind === 'title' ? it.dur - TITLE_HOLD : it.dur).map((p, k) => [it.id, k + 1, it.start + p.start + (it.kind === 'title' ? TITLE_HOLD : 0), p.dur, Rythme.plain(p.text)]));
   window.__info = TL.items.map((x) => [x.id, x.start, x.dur]);
   window.__pacing = TL.items.filter((x) => x.pacing).map((x) => ({ id: x.id, dur: x.dur, why: x.pacing.why, caption: +x.pacing.c.toFixed(2), drawn: +x.pacing.d.toFixed(2), anim: +x.pacing.a.toFixed(2), drawnText: x.drawnText }));
   window.__seek = (t) => { render(clamp(t, 0, TL.duration - 1e-3)); return true; };

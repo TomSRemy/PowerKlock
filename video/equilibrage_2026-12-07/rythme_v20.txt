@@ -1,0 +1,75 @@
+id     début   durée  fixée par        (légende / texte dessiné / animation, s)
+titre                             0.00   8.48  
+c1                                8.48   8.58  légende         8.58 / 5.56 / 3.6
+c2                               17.06   6.38  légende         6.38 / 3.04 / 2.6
+f1                               23.44   8.92  légende         8.92 / 6 / 5.6
+v1                               32.36   7.32  légende         7.32 / 1.48 / 4.6
+e1                               39.68   6.45  légende         6.45 / 3.11 / 2.6
+t1                               46.13   9.12  légende         9.12 / 3.93 / 3.6
+t2                               55.25   6.05  légende         6.05 / 0 / 1.6
+t3                               61.30   8.78  légende         8.78 / 2.52 / 1.6
+s1                               70.08   7.45  légende         7.45 / 2.74 / 3.6
+n1                               77.53   4.92  légende         4.92 / 1.85 / 3.6
+n2                               82.45   9.98  légende         9.98 / 4 / 2.6
+a1                               92.43   9.32  légende         9.32 / 2.81 / 4.6
+a2                              101.75   6.92  légende         6.92 / 2.07 / 2.6
+a3                              108.67   5.25  légende         5.25 / 2.37 / 2.6
+r1                              113.92   9.92  légende         9.92 / 9.41 / 3.6
+r2                              123.84   7.32  légende         7.32 / 1.11 / 2.6
+r3                              131.16   9.05  légende         9.05 / 2.52 / 1.6
+r4                              140.21   9.12  légende         9.12 / 5.85 / 2.6
+m1                              149.33   9.32  légende         9.32 / 9.33 / 4.6
+p1                              158.65   7.52  légende         7.52 / 6.81 / 4.6
+p2                              166.17   6.18  légende         6.18 / 0 / 2.6
+p3                              172.35   9.18  légende         9.18 / 4.44 / 2.6
+q1                              181.53   8.32  légende         8.32 / 5.41 / 2.6
+q2                              189.85   9.05  légende         9.05 / 3.56 / 2.6
+q3                              198.90   8.72  légende         8.72 / 2.15 / 2.6
+g1                              207.62   9.85  légende         9.85 / 4.59 / 5.6
+g2                              217.47   5.78  légende         5.78 / 2.3 / 1.6
+g3                              223.25   6.92  légende         6.92 / 0 / 0.6
+g4                              230.17  11.52  légende         11.52 / 0 / 0.6
+u1                              241.69   5.60  animation       5.58 / 0 / 5.6
+k1                              247.29  11.65  légende         11.65 / 6.74 / 4.6
+k2                              258.94  12.65  légende         12.65 / 1.26 / 5.6
+k3                              271.59   7.58  légende         7.58 / 2.67 / 3.6
+k4                              279.17   6.72  légende         6.72 / 4.52 / 2.6
+fin                             285.89   7.00  
+durée totale 292.89 s
+
+lignes de légende (id, n°, début, durée, texte)
+titre.1    2.50   5.98  Pourquoi les écarts ont-ils coûté 4 711 €/MWh le 7 décembre à 15 h 15 ?
+c1.1       8.48   8.58  Lundi 7 décembre, à 15 h 15, les fournisseurs et producteurs qui manquent d'électricité la paient 4 711 €/MWh.
+c2.1      17.06   6.38  La veille, sur le marché spot, ce même quart d'heure s'était vendu 333 €/MWh.
+f1.1      23.44   8.92  Le même après-midi, la fréquence du réseau d'Europe continentale reste près d'une demi-heure sous sa plage normale.
+v1.1      32.36   7.32  Que s'est-il passé ? Tout part des prévisions de la veille, qui se sont trompées deux fois.
+e1.1      39.68   6.45  D'abord la consommation : à 14 h, la France consomme 7,2 GW de plus que prévu.
+t1.1      46.13   9.12  En partie à cause de la météo : il fait plus froid et plus sombre qu'annoncé, donc on chauffe et on éclaire davantage.
+t2.1      55.25   6.05  En hiver, chaque degré en moins ajoute environ 2 400 MW de consommation.
+t3.1      61.30   8.78  En moyenne sur la France, il fait près d'1 °C de moins que prévu : environ 2 GW, une partie seulement de l'écart.
+s1.1      70.08   7.45  Ensuite le solaire : au même moment, les centrales solaires produisent 5,8 GW au lieu de 9,3.
+n1.1      77.53   4.92  La raison : des nuages bas, présents tout l'après-midi.
+n2.1      82.45   9.98  Les modèles météo européen et français annonçaient un ciel à moitié couvert ; le jour même, ils le voient couvert aux trois quarts.
+a1.1      92.43   9.32  Les deux erreurs vont dans le même sens, et la plupart des fournisseurs et producteurs utilisent les mêmes modèles météo.
+a2.1     101.75   6.92  Leurs erreurs ne se compensent donc pas, elles s'additionnent : plus de 10 GW à 14 h.
+a3.1     108.67   5.25  En journée, l'écart est cinq fois plus grand que d'habitude.
+r1.1     113.92   9.92  Le jour même, les fournisseurs et producteurs en rattrapent une partie : la France exporte environ 3 GW de moins que prévu à 14 h.
+r2.1     123.84   7.32  Une autre partie est comblée au fil de l'après-midi, sur le marché infrajournalier continu.
+r3.1     131.16   9.05  Mais le marché reste en déficit de production : la demande d'achat dépasse largement l'offre, et les prix s'envolent.
+r4.1     140.21   9.12  À 15 h 15, il manque encore 4,3 GW, alors que le fioul et le charbon tournent déjà et que 853 MW de gaz sont en grève.
+m1.1     149.33   9.32  Pour combler ces 4,3 GW, RTE doit appeler des moyens de plus en plus chers, jusqu'aux réserves nationales et européennes.
+p1.1     158.65   7.52  Parmi elles, la réserve secondaire, commune avec nos voisins européens, est largement activée.
+p2.1     166.17   6.18  À 15 h 15, la demande de toute la zone épuise les offres les moins chères.
+p3.1     172.35   9.18  Le prix marginal, celui de la dernière offre appelée, s'applique à toutes : 14 458 €/MWh, presque le plafond de 15 000.
+q1.1     181.53   8.32  Cette réserve très chère, ce sont les fournisseurs et producteurs en manque qui la paient, via les écarts.
+q2.1     189.85   9.05  Le prix des écarts est la moyenne de ce que RTE a payé pour maintenir le réseau à l'équilibre, majorée d'environ 5 %.
+q3.1     198.90   8.72  Tiré par la réserve secondaire, il atteint 4 711 €/MWh, le plus haut des données publiées, qui remontent à 2016.
+g1.1     207.62   9.85  Pour un agrégateur solaire qui se serait trompé comme la prévision nationale, l'erreur de ce jour-là coûte environ 600 € par MWc.
+g2.1     217.47   5.78  Un jour ordinaire d'hiver, la même erreur coûte environ 5 € par MWc.
+g3.1     223.25   6.92  Ramené à un portefeuille de 100 MWc, cela représente environ 60 000 € en une journée.
+g4.1     230.17  11.52  C'est une bonne illustration de l'importance, pour les producteurs et agrégateurs, de corriger leurs positions le jour même sur le marché infrajournalier.
+u1.1     241.69   5.60  La France est reliée à ses voisins : son réseau comme son marché.
+k1.1     247.29  11.65  Quatre jours plus tôt, pendant la Dunkelflaute, la France exportait près de 6 GW et voyait ses prix spot alignés sur le prix allemand : 865 €/MWh à 18 h 45.
+k2.1     258.94  12.65  Le 7 décembre, ce sont nos voisins qui aident la France à couvrir son déficit de production, via les mécanismes de réserve européens, payés jusqu'à 14 458 €/MWh à 15 h 15.
+k3.1     271.59   7.58  Le soir, la consommation reste haute et le solaire a disparu : la France importe jusqu'à 10 GW.
+k4.1     279.17   6.72  En moins d'une semaine, nous avons vu deux visages de l'interconnexion européenne.
