@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "about": "Events that explain the French and European power markets, past and upcoming: regulation, market, gas and geopolitics, nuclear, grid, weather. Each date is checked against its source. kind: reg | marche | gaz | geo | nucleaire | reseau | meteo. importance 1-3: 3 = shown as an explanatory block on the charts first. short: the block text. tags: the charts it concerns. auto: true = a price record computed from the site's data by scripts/price_events.py (rule: which threshold), never written by hand; a hand-written event of the same day and kind replaces it.",
  "kinds": {
   "reg": [
@@ -2172,6 +2172,33 @@
    "short": [
     "Écarts à 4 711 €/MWh",
     "Imbalance at €4,711/MWh"
+   ]
+  },
+  {
+   "id": "penly-epr2",
+   "date": "2026-12-08",
+   "scope": "FR",
+   "theme": "nucleaire",
+   "tags": [
+    "nuclear"
+   ],
+   "title": [
+    "Décret de création des deux EPR2 de Penly",
+    "Creation decree for the two Penly EPR2 reactors"
+   ],
+   "text": [
+    "Décret n° 2026-1131 du 7 décembre 2026 (JO du 8 décembre) : EDF est autorisée à créer Penly 3 et Penly 4 (Seine-Maritime), deux réacteurs EPR2 de 4 590 MW thermiques chacun, premiers de la relance nucléaire. Le décret laisse 20 ans pour le premier chargement de combustible ; la mise en service reste soumise à l’ASNR et le financement n’est pas tranché.",
+    "Decree 2026-1131 of 7 December 2026 (Official Journal of 8 December): EDF is authorised to build Penly 3 and Penly 4 (Seine-Maritime), two EPR2 reactors of 4,590 MW thermal each, the first of the nuclear relaunch. The decree allows 20 years for the first fuel loading; start-up still needs ASNR approval and financing is not settled."
+   ],
+   "source": [
+    "L’EnerGeek",
+    "https://lenergeek.com/2026/12/08/penly-epr2-decret-creation-2026-1131/"
+   ],
+   "kind": "reg",
+   "importance": 1,
+   "short": [
+    "EPR2 Penly autorisés",
+    "Penly EPR2 authorised"
    ]
   },
   {
