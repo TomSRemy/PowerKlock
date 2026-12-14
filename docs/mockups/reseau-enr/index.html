@@ -111,6 +111,7 @@ details p{margin:6px 0}
       <button id="m-ld" aria-pressed="false" data-t="ld">Charge</button>
       <button id="m-sat" aria-pressed="false" data-t="sat">Saturation</button>
       <button id="m-px" aria-pressed="false" data-t="px">Prix</button>
+      <button id="m-co2" aria-pressed="false" data-t="co2m">CO₂</button>
     </div>
     <h2 data-t="techh">Filière</h2>
     <div class="modes">
@@ -129,10 +130,20 @@ details p{margin:6px 0}
       <h2 data-t="sathr">Énergie EnR non évacuée, printemps (RTE, MWh)</h2>
       <div id="satreg"></div>
     </div>
+    <div id="cobox" hidden>
+      <h2 data-t="coh">Lignes les plus carbonées (estimation)</h2>
+      <p class="src" data-t="conote"></p>
+      <div id="colist"></div>
+    </div>
     <div id="ldbox" hidden>
       <h2 data-t="ldh">Lignes les plus chargées (estimation)</h2>
       <p class="src" data-t="ldnote"></p>
       <div id="ldlist"></div>
+    </div>
+    <div id="edbox" hidden>
+      <h2 data-t="edh">Essai réseau Enedis : Aude</h2>
+      <p class="src" data-t="ednote"></p>
+      <button id="edzoom" data-t="edzoom">Zoomer sur l'Aude</button>
     </div>
     <h2 data-t="now">À cette heure</h2>
     <div class="kpis" id="kpis"></div>
@@ -150,6 +161,8 @@ const T = {
   fr: {title:"Le réseau s'allume", label:"Flux estimés par un calcul de flux simplifié, recalé sur éCO2mix régional · part EnR par traçage des flux", mode:'Mode', inj:'Flux EnR', ld:'Charge', sat:'Saturation', px:'Prix',
     satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = flux EnR estimé qui y passe à cette heure, rapporté à son pic du jour.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
     occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'flux EnR estimé', ldh:'Lignes les plus chargées (estimation)', ldnote:'Flux total estimé rapporté à une capacité type par tension et par circuit (les capacités réelles ne sont pas publiques, sauf pour les lignes publiées par JAO).', lload:'Charge estimée / capacité type', share:'EnR', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
+    co2m:'CO₂', co2k:'Intensité carbone', coh:'Lignes les plus carbonées (estimation)', conote:'Intensité carbone de l’électricité que porte chaque ligne, par traçage des flux depuis les centrales (facteurs RTE). Lignes 225 kV et plus portant au moins 100 MW.', lco2:'Intensité carbone du flux (g CO₂/kWh)',
+    edh:'Essai réseau Enedis : Aude', edzoom:'Zoomer sur l’Aude', ednote:'Lignes HTA et basse tension d’Enedis, allumées par le solde local de chaque commune : ambre quand elle injecte (solaire, éolien), bleu quand elle consomme. Illustration, pas un calcul de flux. Basse tension visible en zoomant davantage.', ledi:'Enedis : commune qui injecte', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
     col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Interconnexions (flux physiques)',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
@@ -160,6 +173,8 @@ const T = {
   en: {title:'The grid lights up', label:'Flows estimated by a simplified power flow, recalibrated on RTE regional éCO2mix · renewable share by flow tracing', mode:'Mode', inj:'Renewable flow', ld:'Loading', sat:'Saturation', px:'Price',
     satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = estimated renewable flow through it at this hour, against its peak of the day.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
     occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'estimated renewable flow', ldh:'Most loaded lines (estimate)', ldnote:'Estimated total flow against a typical rating per voltage and circuit (actual ratings are not public, except for the lines JAO publishes).', lload:'Estimated loading / typical rating', share:'renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
+    co2m:'CO₂', co2k:'Carbon intensity', coh:'Most carbon-intensive lines (estimate)', conote:'Carbon intensity of the power each line carries, traced from the plants (RTE factors). Lines of 225 kV and above carrying at least 100 MW.', lco2:'Carbon intensity of the flow (g CO₂/kWh)',
+    edh:'Enedis grid trial: Aude', edzoom:'Zoom to the Aude', ednote:'Enedis medium and low-voltage lines, lit by each commune’s local balance: amber when it injects (solar, wind), blue when it draws. An illustration, not a power flow. Low voltage shows as you zoom further in.', ledi:'Enedis: commune injecting', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
     col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Interconnectors (physical flows)',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
@@ -175,7 +190,7 @@ const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maxi
 const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
 const DAY = '2026-04-05';
 
-let G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, playing = false;
+let ED = null, EDS = [], G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, playing = false;
 let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
 let load = LD.all, acc = AC.all, inj = IJ.all, view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
 const cv = $('c'), ctx = cv.getContext('2d');
@@ -216,6 +231,15 @@ function project() {
   });
   // does the drawing of each edge start at its end a (then a positive flow, a → b, runs forward)?
   if (FL) xstubs();
+  if (ED) EDS = ED.s.map(sg => {
+    const n = (sg.length - 2) / 2, P = new Float32Array(n * 2); let x = sg[2], y = sg[3], a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    for (let i = 0; i < n; i++) {
+      if (i) { x += sg[2 + 2*i]; y += sg[3 + 2*i]; }
+      const q = px(x / 1e4, y / 1e4); P[2*i] = q[0]; P[2*i+1] = q[1];
+      a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]);
+    }
+    return {k: sg[0], ci: sg[1], P, box: [a, b, c, d]};
+  });
   FW = G.e.map(([a, b], e) => { const p = S[e][0].p[0]; return Math.hypot(p[0]-N[a][0], p[1]-N[a][1]) <= Math.hypot(p[0]-N[b][0], p[1]-N[b][1]); });
 }
 let S = [];
@@ -256,6 +280,9 @@ const REF = {400:1500, 225:350, 150:220, 90:110, 63:80, 45:60};   // indicative 
 let TH = [];
 const LDC = [[40,52,68],[255,253,130],[249,168,92],[224,74,62]];   // loading: low, ~60 %, ~90 %, over the typical rating
 const ldCol = x => x < .6 ? mix(LDC[0], LDC[1], x/.6) : x < .9 ? mix(LDC[1], LDC[2], (x-.6)/.3) : mix(LDC[2], LDC[3], Math.min(1, (x-.9)/.3));
+// carbon intensity, g/kWh: low (good) in muted blue, then yellow, orange, red (rise = bad)
+const COS = [[0,[47,95,138]],[15,[92,178,245]],[60,[255,253,130]],[200,[249,168,92]],[450,[224,74,62]]];
+function ciCol(v) { for (let i = 1; i < COS.length; i++) if (v <= COS[i][0]) return mix(COS[i-1][1], COS[i][1], (v - COS[i-1][0]) / (COS[i][0] - COS[i-1][0])); return COS[COS.length-1][1]; }
 const ldx = (h, e) => Math.abs(cur.f[e]) / FL.r[e];
 // continuous time: every hourly series is blended between the two hours around Hf
 function blend(arr, hf) { const h0 = Math.floor(hf) % 24, h1 = (h0 + 1) % 24, a = hf - Math.floor(hf), A = arr[h0], B = arr[h1], o = new Float32Array(A.length); for (let i = 0; i < A.length; i++) o[i] = A[i] + (B[i] - A[i]) * a; return o; }
@@ -263,7 +290,7 @@ let cur = null;   // the blended state drawn now
 function state() {
   const f = blend(FL.f, Hf), lw = blend(LD.w, Hf), ls = blend(LD.s, Hf);
   const L = tech === 'w' ? lw : tech === 's' ? ls : lw.map((v, e) => v + ls[e]);
-  cur = {f, lw, ls, L, x: Object.fromEntries(Object.entries(FL.x).map(([k, v]) => { const h0 = Math.floor(Hf) % 24, a = Hf - Math.floor(Hf); return [k, v.mw[h0] + (v.mw[(h0+1)%24] - v.mw[h0]) * a]; }))};
+  cur = {f, lw, ls, L, ci: blend(FL.ci, Hf), x: Object.fromEntries(Object.entries(FL.x).map(([k, v]) => { const h0 = Math.floor(Hf) % 24, a = Hf - Math.floor(Hf); return [k, v.mw[h0] + (v.mw[(h0+1)%24] - v.mw[h0]) * a]; }))};
 }
 // colour of a renewable flow: one colour per technology filter, or wind teal → solar amber by the solar share of the line
 function rcol(e) { if (tech !== 'all' || !two) return TC[tech]; const w = cur.lw[e], s = cur.ls[e]; return mix(TC.w, TC.s, s / ((w + s) || 1)); }
@@ -312,7 +339,17 @@ function drawStatic() {
     c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.12+0.5*lf})` : `rgba(251,191,36,${0.1+0.45*lf})`;
     c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
   });
+  drawED(c, z);
   if (mode === 'sat') { drawSat(c, z); dirty = false; return; }
+  if (mode === 'co2') {
+    const ord = [...G.e.keys()].filter(e => Math.abs(cur.f[e]) > 1).sort((a, b) => cur.ci[a] - cur.ci[b]);
+    for (const e of ord) {
+      const kv = G.e[e][2], x = Math.min(1, ldx(h, e));
+      c.strokeStyle = `rgba(${ciCol(cur.ci[e])},${0.35 + 0.6*x})`; c.lineWidth = Math.max(BW[kv], mwW(Math.abs(cur.f[e]) / 2)) * z;
+      c.beginPath(); path(c, e); c.stroke();
+    }
+    drawX(c, z); dirty = false; return;
+  }
   if (mode === 'ld') {
     const ord = [...G.e.keys()].filter(e => cur.f[e] !== 0).sort((a, b) => ldx(h, a) - ldx(h, b));
     for (const e of ord) {
@@ -334,6 +371,38 @@ function drawStatic() {
   }
   drawX(c, z);
   dirty = false;
+}
+// Enedis trial: distribution lines lit by each commune's local balance (illustration), drawn only when zoomed in
+const EDI = [251,191,36], EDC = [92,178,245];
+function drawED(c, z) {
+  if (!ED || view.k < 2.2 || mode === 'sat') return;
+  const h0 = Math.floor(Hf) % 24, h1 = (h0 + 1) % 24, a = Hf - Math.floor(Hf), showBT = view.k >= 4;
+  const lvl = ED.v.map((v, ci) => [0, 1].map(k => {
+    const net = (v[k][h0] + (v[k][h1] - v[k][h0]) * a) / 10, len = ED.len[ci][k] || 1;
+    const x = Math.min(1, ((Math.abs(net) / len) / ED.ref[k ? 'hta' : 'bt']) ** 0.6);
+    return net >= 0 ? x : -x;
+  }));
+  const B = new Map();
+  for (const sg of EDS) {
+    if (sg.k === 1 && !showBT) continue;
+    const bx = sg.box; if (bx[2] < 0 || bx[0] > W || bx[3] < 0 || bx[1] > Hh) continue;
+    const x = lvl[sg.ci][sg.k === 0 ? 1 : 0], q = Math.round(Math.abs(x) * 6), key = sg.k * 100 + (x >= 0 ? 10 : 0) + q;
+    if (!B.has(key)) B.set(key, []); B.get(key).push(sg.P);
+  }
+  for (const [key, list] of B) {
+    const k = Math.floor(key / 100), inj = (key % 100) >= 10, q = key % 10, x = q / 6;
+    c.strokeStyle = q === 0 ? '#121c2a' : `rgba(${dim(inj ? EDI : EDC, 0.85)},${0.18 + 0.7 * x})`;
+    c.lineWidth = (k === 0 ? 0.55 : 0.3) * Math.sqrt(z);
+    c.beginPath();
+    for (const P of list) { c.moveTo(P[0], P[1]); for (let i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i+1]); }
+    c.stroke();
+  }
+}
+function zoomAude() {
+  const p0 = px(1.68, 43.46), p1 = px(3.25, 42.65), k0 = view.k;
+  const base = p => [(p[0] - view.x) / k0, (p[1] - view.y) / k0];
+  const b0 = base(p0), b1 = base(p1), k = Math.min(12, 0.85 * Math.min(W / (b1[0] - b0[0]), Hh / (b1[1] - b0[1])));
+  view = {k, x: W / 2 - (b0[0] + b1[0]) / 2 * k, y: Hh / 2 - (b0[1] + b1[1]) / 2 * k}; project(); dirty = true;
 }
 // interconnectors: a short stub from each border substation towards the neighbour, width by MW, label with the hourly flow
 const XDIR = {Belgium: [0.7, -1], Germany: [1, -0.15], Switzerland: [1, 0.15], Italy: [1, 0.45], Spain: [0, 1], 'United Kingdom': [0, -1]};
@@ -378,12 +447,12 @@ function frame(now) {
   if (!reduce) {
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const L = cur.L, z = Math.sqrt(view.k);
-    const pc0 = mode === 'px' ? '207,230,255' : mode === 'ld' ? '255,224,170' : null;
+    const pc0 = mode === 'px' ? '207,230,255' : mode === 'ld' ? '255,224,170' : null, co = mode === 'co2';
     ctx.lineCap = 'round';
     for (let e = 0; e < L.length && mode !== 'sat'; e++) {
-      const fv = cur.f[e], pcol = pc0 || rcol(e).join(',');
-      const mw = mode === 'ld' ? Math.abs(fv) : L[e];
-      const x = mode === 'ld' ? Math.min(1, ldx(H, e)) : lit(L[e], G.e[e][2]);
+      const fv = cur.f[e], pcol = pc0 || (co ? ciCol(cur.ci[e] + 25).join(',') : rcol(e).join(','));
+      const mw = mode === 'ld' || co ? Math.abs(fv) : L[e];
+      const x = mode === 'ld' || co ? Math.min(1, ldx(H, e)) : lit(L[e], G.e[e][2]);
       if (mw < 8 || x < 0.1) continue;
       const fwd = (fv >= 0) === FW[e];             // the light runs the way the power flows
       const w = Math.max(0.9, mwW(mw) * 0.9) * z, tail = (10 + 22 * x) * z, speed = 35 + 120 * x;   // px, px/s
@@ -435,7 +504,8 @@ function panel() {
   const h = H, p = Math.max(0, h-1);
   const w = nat('w', h), s = nat('s', h), pr = priceH(h);
   $('kpis').innerHTML = `<span class="h">${t('vsh')}</span>` + kpi(t('wind'), w, nat('w', p), 'MW', 'up') + kpi(t('solar'), s, nat('s', p), 'MW', 'up')
-    + kpi(t('res'), w + s, nat('w', p) + nat('s', p), 'MW', 'up') + kpi(t('price'), pr, priceH(p), '€/MWh', 'down', 1);
+    + kpi(t('res'), w + s, nat('w', p) + nat('s', p), 'MW', 'up') + kpi(t('price'), pr, priceH(p), '€/MWh', 'down', 1)
+    + kpi(t('co2k'), FL.ciRte[h], FL.ciRte[p], 'g/kWh', 'down', 1);
   const regs = Object.values(D.regions).map(r => ({n: r.name, w: r.w[h], s: r.s[h], day: r.w.reduce((a,b)=>a+b,0) + r.s.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.day-a.day);
   const mx = Math.max(...Object.values(D.regions).map(r => Math.max(...r.w.map((v,i)=>v + r.s[i]))));
   $('regs').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r.n)}</span><span class="bar"><span style="width:${100*r.w/mx}%;background:var(--wind)"></span><span style="width:${100*r.s/mx}%;background:var(--sol)"></span></span><span class="n">${nf(r.w + r.s)}</span></div>`).join('');
@@ -444,6 +514,7 @@ function panel() {
   if (!playing) $('slider').value = Hf;
   if (mode === 'sat') satPanel();
   if (mode === 'ld') ldPanel();
+  if (mode === 'co2') coPanel();
   strip();
 }
 const SEASON = {pr: 3, ete: 4, aut: 5, hiv: 6};
@@ -462,6 +533,14 @@ function ldPanel() {
     const [a, b, kv] = G.e[e], f = cur.f[e], [o, d] = f >= 0 ? [a, b] : [b, a], x = ldx(h, e), sh = FL.w[h][e] + FL.s[h][e];
     return `<div class="sat"><b>${esc(G.n[o][1])} → ${esc(G.n[d][1])}</b><span class="r" style="color:rgb(${ldCol(x)})">${nf(100 * x)} %</span>`
       + `<span class="m">${kv} ${t('kv')} · ${nf(Math.abs(f))} MW · ${t('share')} ${nf(sh)} %${FL.c[e] > 1 ? ' · ' + FL.c[e] + ' circuits' : ''}</span></div>`;
+  }).join('');
+}
+function coPanel() {
+  const rows = [...G.e.keys()].filter(e => G.e[e][2] >= 225 && Math.abs(cur.f[e]) >= 100).sort((a, b) => cur.ci[b] - cur.ci[a]).slice(0, 10);
+  $('colist').innerHTML = rows.map(e => {
+    const [a, b, kv] = G.e[e], f = cur.f[e], [o, d] = f >= 0 ? [a, b] : [b, a];
+    return `<div class="sat"><b>${esc(G.n[o][1])} → ${esc(G.n[d][1])}</b><span class="r" style="color:rgb(${ciCol(cur.ci[e])})">${nf(cur.ci[e])} g</span>`
+      + `<span class="m">${kv} ${t('kv')} · ${nf(Math.abs(f))} MW</span></div>`;
   }).join('');
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -490,10 +569,12 @@ function legend() {
   const tg = tech === 'all' ? 'var(--y)' : tech === 'w' ? 'var(--wind)' : 'var(--sol)';
   $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>`
       : mode === 'ld' ? `<span>${t('lload')} : ${[[0.2,'20 %'],[0.6,'60 %'],[0.9,'90 %'],[1.2,'> 100 %']].map(([x, l]) => `<i class="dot" style="background:rgb(${ldCol(x)});margin-left:6px"></i>${l}`).join(' ')}</span>`
+      : mode === 'co2' ? `<span>${t('lco2')} : ${[[0,'0'],[15,'15'],[60,'60'],[200,'200'],[450,'≥ 450']].map(([v, l]) => `<i class="dot" style="background:rgb(${ciCol(v)});margin-left:6px"></i>${l}`).join(' ')}</span>`
       : mode === 'sat' ? `<span>${t('lsat')} : ${OCC.map((c, i) => `<i class="dot" style="background:rgb(${c});margin-left:6px"></i>${t('occ')[i]}`).join(' ')}</span>`
       : tech === 'all' && two ? `<span><i class="grad" style="background:linear-gradient(90deg,var(--wind),var(--sol))"></i>${t('lmix')}</span>`
       : `<span><i class="grad" style="background:linear-gradient(90deg,#1b2330,${tg})"></i>${t('lines')}</span>`)
     + (mode === 'sat' ? '' : `<span><i class="grad" style="background:rgb(${XC})"></i>${t('lx')}</span>`)
+    + (ED && view.k >= 2.2 && mode !== 'sat' ? `<span><i class="grad" style="background:rgb(${EDI})"></i>${t('ledi')}</span><span><i class="grad" style="background:rgb(${EDC})"></i>${t('ledc')}</span>` : '')
     + `<span><i class="dot" style="background:var(--wind)"></i>${t('parksW')}</span><span><i class="dot" style="background:var(--sol)"></i>${t('parksS')}</span>`;
 }
 function texts() {
@@ -513,21 +594,25 @@ function meth() {
     <p><b>Réseau.</b> Tracés réels des lignes aériennes RTE au 30 juin 2023 (fichier ODRÉ republié par la DDTM de l’Eure sur data.gouv.fr ; RTE ne publie plus ces coordonnées depuis 2025). Chaque poste est placé à l’extrémité commune de ses lignes ; à défaut, au barycentre des communes des installations qui y sont raccordées (champ « poste source » du registre), ou entre ses voisins. Liaisons souterraines tracées en droite.</p>
     <p><b>Flux.</b> Pour chaque heure, chaque poste reçoit ce qui y est produit et consommé : éolien et solaire (modèle ci-dessus) ; nucléaire, hydraulique, thermique, bioénergies, batteries et pompage d’après éCO2mix régional, répartis entre les centrales de la région au prorata de la production réelle de chaque groupe (ENTSO-E) ou, à défaut, de leur puissance (registre) ; consommation régionale éCO2mix répartie selon la consommation 2025 de chaque intercommunalité (Agence ORE) sur ses postes les plus proches ; échanges physiques aux frontières (Energy-Charts) recalés sur le solde national RTE. Chaque région équilibre ainsi exactement son échange physique publié par RTE. Le réseau 400/225/150 kV est maillé : calcul de flux en courant continu, réactance tirée de la longueur réelle des lignes et d’une valeur type par tension, ${FL.c.reduce((a, b) => a + (b > 1), 0)} lignes à plusieurs circuits. Le 63/90 kV, exploité en antenne par RTE, rejoint son poste 225 kV par le plus court chemin. La part éolienne et solaire de chaque flux vient d’un traçage des flux (partage proportionnel). ${nf(FL.virtualLinks)} liaisons absentes des fichiers publiés sont remplacées par des liaisons virtuelles non tracées.</p>
     <p><b>Validation.</b> ${valText()}</p>
+    <p><b>CO₂.</b> Facteurs d’émission directs d’éCO2mix (g CO₂/kWh) : gaz 429, charbon 986, fioul 777, déchets 494, autres filières 0. Le thermique et les bioénergies régionaux prennent le mix national de l’heure (gaz, charbon, fioul ; part des déchets). L’intensité de chaque flux vient du même traçage que la part EnR ; les importations comptent pour zéro, comme dans éCO2mix (production en France). Contrôle : intensité nationale recalculée ${nf(Math.max(...FL.ciNat.map((v, h) => Math.abs(v - FL.ciRte[h]))), 1)} g/kWh au plus de celle publiée par RTE.</p>
     <p><b>Limites.</b> Ni la configuration réelle du réseau (lignes ouvertes, transformateurs déphaseurs), ni les capacités réelles des lignes ne sont publiques : la charge est rapportée à une capacité type par tension et par circuit. Réseau aérien de juin 2023. Ce sont des flux estimés, pas des flux mesurés.</p>
     <p><b>Saturation.</b> Ouvrages listés par RTE dans ses contraintes résiduelles prospectives (horizon 3 à 5 ans, S3REnR) : dépassement maximal (MW que l’ouvrage ne peut transiter), fréquence et durée attendues, postes qui l’influencent. L’intensité de l’heure rapporte l’injection EnR modélisée qui traverse l’ouvrage à son pic du jour : elle ne compte ni la consommation locale, ni le nucléaire, ni les échanges, ce n’est pas un taux de charge réel.</p>
     <p><b>Lecture.</b> Le temps est continu : chaque grandeur est interpolée linéairement entre deux heures publiées. En « deux couleurs », une ligne passe du vert (éolien) à l’ambre (solaire) selon la part solaire de l’EnR qu’elle porte. Interconnexions : solde physique horaire par pays (Energy-Charts, recalé sur le solde RTE), réparti à parts égales entre les postes frontière.</p>
+    ${ED ? `<p><b>Essai Enedis (Aude).</b> Lignes HTA et basse tension d’Enedis (open data, Licence Ouverte 2.0). Pour chaque commune et chaque heure, solde local par niveau de tension : solaire et éolien raccordés en BT ou en HTA (registre ODRÉ) × facteur de charge du jour de leur maille météo, moins la consommation 2025 de la commune (Enedis : résidentiel et petits professionnels en BT, entreprises en HTA) mise au profil horaire de la consommation régionale éCO2mix. Intensité = solde ÷ longueur de ligne de la commune. Ce n’est pas un calcul de flux : il n’y a ni topologie ni rattachement aux départs HTA.</p>` : ''}
     <p><b>Prix.</b> Day-ahead France, quart d'heure, tracé en marches.</p>
-    <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · contraintes résiduelles RTE, consommation par EPCI Agence ORE (ODRÉ, Etalab 2.0) · production par groupe ENTSO-E · flux transfrontaliers Energy-Charts · flux de référence Core, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
+    <p><b>Sources.</b> RTE éCO2mix régional et national, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · contraintes résiduelles RTE, consommation par EPCI Agence ORE (ODRÉ, Etalab 2.0) · production par groupe ENTSO-E · flux transfrontaliers Energy-Charts · flux de référence Core, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
     <p><b>Poids.</b> ${kb} ; chargé et calculé en ${ms} ms.</p>`;
   const en = `<p><b>Generation.</b> Parks from the ODRÉ national registry grouped into 0.5° weather cells × region. Each cell's load factor: the PowerKlock forecast tool's wind power curve at 100 m and PV model (irradiance, temperature), on the day's Open-Meteo weather. Recalibration: for each region and hour, coef = éCO2mix actual ÷ model sum, no cell above its capacity (the excess is spread within the region). Largest gap between model sum and actual: ${nf(D.check.worstGapPct, 3)} %.</p>
     <p><b>Grid.</b> Real routes of RTE's overhead lines at 30 June 2023 (the ODRÉ file republished by the DDTM de l’Eure on data.gouv.fr; RTE no longer publishes these coordinates since 2025). Each substation sits at the common end of its lines; failing that, at the centroid of the communes of the installations connected to it (the registry's connection substation), or between its neighbours. Underground links drawn straight.</p>
     <p><b>Flows.</b> For each hour, each substation gets what is produced and consumed there: wind and solar (model above); nuclear, hydro, thermal, bioenergy, batteries and pumping from regional éCO2mix, shared between the region's plants by each unit's actual output (ENTSO-E) or, failing that, their capacity (registry); regional éCO2mix consumption shared by the 2025 consumption of each intercommunality (Agence ORE) over its nearest substations; cross-border physical flows (Energy-Charts) rescaled to RTE's national balance. Each region thus balances exactly to the physical exchange RTE publishes for it. The 400/225/150 kV grid is meshed: DC power flow, reactance from each line's real length and a typical value per voltage, ${FL.c.reduce((a, b) => a + (b > 1), 0)} lines with several circuits. The 63/90 kV grid, run radially by RTE, reaches its 225 kV substation by the shortest path. The wind and solar share of each flow comes from flow tracing (proportional sharing). ${nf(FL.virtualLinks)} links missing from the published files are replaced by undrawn virtual links.</p>
     <p><b>Validation.</b> ${valText()}</p>
+    <p><b>CO₂.</b> éCO2mix direct emission factors (g CO₂/kWh): gas 429, coal 986, oil 777, waste 494, other sources 0. Regional thermal and bioenergy take the hour’s national mix (gas, coal, oil; waste share). Each flow’s intensity comes from the same tracing as the renewable share; imports count as zero, as in éCO2mix (production in France). Check: national intensity recomputed within ${nf(Math.max(...FL.ciNat.map((v, h) => Math.abs(v - FL.ciRte[h]))), 1)} g/kWh of RTE’s published figure.</p>
     <p><b>Limits.</b> Neither the grid's actual configuration (open lines, phase shifters) nor actual line ratings are public: loading is against a typical rating per voltage and circuit. Overhead grid of June 2023. These are estimated flows, not measured ones.</p>
     <p><b>Saturation.</b> Equipment listed by RTE in its prospective residual constraints (3 to 5 years ahead, S3REnR): maximum overload (MW the equipment cannot carry), expected frequency and duration, influencing substations. The hourly brightness compares the modelled renewable injection crossing the equipment with its peak of the day: it leaves out local consumption, nuclear and exchanges, so it is not a real loading rate.</p>
     <p><b>Reading.</b> Time is continuous: each quantity is interpolated linearly between two published hours. In « two colours », a line shades from green (wind) to amber (solar) by the solar share of the renewable power it carries. Interconnectors: hourly physical balance per country (Energy-Charts, rescaled to RTE's balance), shared equally between the border substations.</p>
+    ${ED ? `<p><b>Enedis trial (Aude).</b> Enedis medium and low-voltage lines (open data, Licence Ouverte 2.0). For each commune and hour, the local balance per voltage level: solar and wind connected in LV or HTA (ODRÉ registry) × the day’s load factor of their weather cell, minus the commune’s 2025 consumption (Enedis: residential and small business on LV, companies on HTA) on the hourly shape of regional éCO2mix consumption. Brightness = balance ÷ the commune’s line length. This is not a power flow: there is no topology and no link to HTA feeders.</p>` : ''}
     <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
-    <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints, Agence ORE consumption per intercommunality (ODRÉ, Etalab 2.0) · ENTSO-E generation per unit · Energy-Charts cross-border flows · Core reference flows, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
+    <p><b>Sources.</b> RTE regional and national éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints, Agence ORE consumption per intercommunality (ODRÉ, Etalab 2.0) · ENTSO-E generation per unit · Energy-Charts cross-border flows · Core reference flows, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
     <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
   $('meth').innerHTML = lang === 'fr' ? fr : en;
 }
@@ -558,14 +643,14 @@ function play(on) {
   playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
   
 }
-function setMode(m) { mode = m; for (const k of ['inj','ld','sat','px']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; $('ldbox').hidden = m !== 'ld'; legend(); panel(); dirty = true; }
+function setMode(m) { mode = m; for (const k of ['inj','ld','sat','px','co2']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; $('ldbox').hidden = m !== 'ld'; $('cobox').hidden = m !== 'co2'; legend(); panel(); dirty = true; }
 function setTech(k) { tech = k; load = LD[k]; acc = AC[k]; inj = IJ[k]; for (const j of ['all','w','s']) $('t-'+j).setAttribute('aria-pressed', j === k); $('colbox').hidden = k !== 'all'; state(); legend(); panel(); dirty = true; }
 function setCol(on) { two = on; $('c-2').setAttribute('aria-pressed', on); $('c-1').setAttribute('aria-pressed', !on); legend(); dirty = true; }
 function zoomAt(f, cx, cy) {
   const k = Math.max(1, Math.min(12, view.k * f)); f = k / view.k;
   view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k = k;
   if (k === 1) { view.x = 0; view.y = 0; }
-  project(); dirty = true;
+  project(); dirty = true; legend();
 }
 function bind() {
   $('slider').addEventListener('input', e => { play(false); setHour(+e.target.value); });
@@ -574,12 +659,14 @@ function bind() {
   $('m-px').addEventListener('click', () => setMode('px'));
   $('m-ld').addEventListener('click', () => setMode('ld'));
   $('m-sat').addEventListener('click', () => setMode('sat'));
+  $('m-co2').addEventListener('click', () => setMode('co2'));
   for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
   $('c-2').addEventListener('click', () => setCol(true)); $('c-1').addEventListener('click', () => setCol(false));
   $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); });
   $('zin').addEventListener('click', () => zoomAt(1.6, W/2, Hh/2));
   $('zout').addEventListener('click', () => zoomAt(1/1.6, W/2, Hh/2));
-  $('zreset').addEventListener('click', () => { view = {k:1, x:0, y:0}; project(); dirty = true; });
+  $('zreset').addEventListener('click', () => { view = {k:1, x:0, y:0}; project(); dirty = true; legend(); });
+  $('edzoom').addEventListener('click', () => { zoomAude(); legend(); });
   cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
   let drag = null;
   cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
@@ -610,8 +697,8 @@ function hover(e) {
   tip.style.left = Math.min(mx + 14, W - 270) + 'px'; tip.style.top = Math.min(my + 14, Hh - 110) + 'px';
 }
 
-Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json'), getJSON(`day/${DAY}_flow.json`)]).then(([g, f, d, r, c, fl]) => {
-  G = g; F = f; D = d; R = r; C = c; FL = fl;
+Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json'), getJSON(`day/${DAY}_flow.json`), getJSON('enedis_11.json').catch(() => null)]).then(([g, f, d, r, c, fl, ed]) => {
+  G = g; F = f; D = d; R = r; C = c; FL = fl; ED = ed; $('edbox').hidden = !ED;
   compute(); state(); refit(); bind(); texts();
   loadMs = performance.now() - t0; meth();
   $('load').remove();

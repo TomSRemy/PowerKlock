@@ -312,6 +312,27 @@ def main(day):
         if c['name'] in BORDER:
             v = [x if x is not None else 0.0 for x in c['data']]
             bord[c['name']] = [1000 * sum(v[4 * h:4 * h + 4]) / 4 for h in range(24)]
+    # carbon: RTE's éCO2mix factors (g/kWh: gas 429, coal 986, oil 777, waste 494, others 0), the national hourly mix of
+    # thermal (gas, coal, oil) and of bioenergy (waste share) applied to each region's thermal and bioenergy output
+    q = urllib.parse.urlencode({'where': f'date="{day}"'})
+    nat = [r for r in M.cached(f'eco2mix_nat_{day}.json', M.ODRE + 'eco2mix-national-cons-def/exports/json?' + q)
+           if r.get('gaz') not in (None, '') and datetime.fromisoformat(r['date_heure']).astimezone(M.PARIS).date().isoformat() == day]
+    CO2 = {'the': [0.0] * 24, 'bio': [0.0] * 24}
+    rte_co2, nat_n = [0.0] * 24, [0] * 24
+    for r in nat:
+        h = datetime.fromisoformat(r['date_heure']).astimezone(M.PARIS).hour
+        g = lambda k: float(r.get(k) or 0)  # noqa: E731
+        th = g('gaz') + g('charbon') + g('fioul')
+        CO2['the'][h] += (g('gaz') * 429 + g('charbon') * 986 + g('fioul') * 777) / th if th else 429
+        CO2['bio'][h] += g('bioenergies_dechets') * 494 / g('bioenergies') if g('bioenergies') else 0
+        rte_co2[h] += g('taux_co2')
+        nat_n[h] += 1
+    for h in range(24):
+        n = max(1, nat_n[h])
+        CO2['the'][h] /= n
+        CO2['bio'][h] /= n
+        rte_co2[h] = round(rte_co2[h] / n, 1)
+    out_ci, ci_nat = [], []
     nat_ech = [sum(eco[r]['ech'][h] for r in M.REGIONS if r in eco) for h in range(24)]
 
     rating = np.array([RATING.get(k, 100) for _, _, k in edges], dtype=float) * circ
@@ -326,6 +347,7 @@ def main(day):
     for h in range(24):
         gen = W[h] + S[h]
         other = np.zeros(N)
+        co2 = np.zeros(N)              # MW × g/kWh injected at each substation
         load = np.zeros(N)
         rep = defaultdict(float)
         for r in M.REGIONS:
@@ -360,6 +382,8 @@ def main(day):
                 vec = v * kk / kk.sum()
                 if v > 0:
                     other += vec
+                    if t in CO2:
+                        co2 += vec * CO2[t][h]
                 else:
                     load -= vec
             # wind and solar already in gen; the region must balance to RTE's published exchange
@@ -404,7 +428,7 @@ def main(day):
         # flow tracing (proportional sharing) in topological order of the flows (they form no loop)
         g_in = np.maximum(gen + other + np.maximum(border, 0), 0)
         sw, ss = np.zeros(N), np.zeros(N)
-        fin, inw, ins = np.zeros(N), np.zeros(N), np.zeros(N)
+        fin, inw, ins, inc, ci = np.zeros(N), np.zeros(N), np.zeros(N), np.zeros(N), np.zeros(N)
         outs = defaultdict(list)
         indeg = np.zeros(N, dtype=int)
         for i, (a, b, v) in enumerate(zip(dsrc, ddst, dval)):
@@ -420,11 +444,13 @@ def main(day):
             if tot > 1e-6:
                 sw[n] = min(1.0, (W[h, n] + inw[n]) / tot)
                 ss[n] = min(1.0, (S[h, n] + ins[n]) / tot)
+                ci[n] = (co2[n] + inc[n]) / tot             # imports count as zero, as in éCO2mix (production in France)
             for i in outs[n]:
                 b, v = ddst[i], dval[i]
                 fin[b] += v
                 inw[b] += v * sw[n]
                 ins[b] += v * ss[n]
+                inc[b] += v * ci[n]
                 indeg[b] -= 1
                 if indeg[b] == 0:
                     queue.append(b)
@@ -436,6 +462,9 @@ def main(day):
         out_f.append(np.round(f[:E0]).astype(int).tolist())
         out_w.append(np.round(100 * ew).astype(int).tolist())
         out_s.append(np.round(100 * es).astype(int).tolist())
+        out_ci.append(np.round(ci[src][:E0]).astype(int).tolist())
+        prod = float(np.maximum(gen + other, 0).sum())
+        ci_nat.append(round(float(co2.sum()) / prod, 1) if prod else 0)
 
     # ── validation: JAO Core reference flows of RTE's published 400 kV lines ──
     val = []
@@ -467,6 +496,7 @@ def main(day):
             val.append({'line': nm, 'a': a, 'b': b, 'model': [round(m) for m in mod], 'jao': jr, 'fmax': next((x[1] for x in v if x), None)})
     # summary
     print(f'virtual links {virtual} backbone, {radial_virtual} feeders; worst loading {worst:.2f}× typical rating')
+    print('carbon g/kWh, model vs RTE:', list(zip(ci_nat, rte_co2))[::4])
     for b in bal[10:14]:
         print(b)
     for v in val:
@@ -480,8 +510,10 @@ def main(day):
                        'RTE lignes aériennes au 30 juin 2023 (DDTM de l’Eure, data.gouv.fr, Licence Ouverte)',
                        'JAO publication tool, Core flow-based (validation)'] + (['ENTSO-E, production réalisée par groupe (A73)'] if units else []),
            'fields': {'f': 'per hour, per edge: flow MW, + from edge a to edge b', 'w': 'wind share of the flow, %', 's': 'solar share, %',
+                      'ci': 'carbon intensity of the flow, g CO2/kWh (traced; imports count as zero, as in éCO2mix)',
+                      'ciNat': 'national production intensity from the same factors, g/kWh', 'ciRte': 'RTE éCO2mix taux_co2, g/kWh',
                       'r': 'typical rating of the edge (all its circuits), MW, indicative', 'c': 'circuits', 'x': 'per neighbour: substations of the cross-border lines, 24 hourly MW (+ import into France)'},
-           'r': rating[:E0].astype(int).tolist(), 'c': circ[:E0].astype(int).tolist(), 'f': out_f, 'w': out_w, 's': out_s, 'x': xb, 'bal': bal, 'val': val,
+           'r': rating[:E0].astype(int).tolist(), 'c': circ[:E0].astype(int).tolist(), 'f': out_f, 'w': out_w, 's': out_s, 'ci': out_ci, 'ciNat': ci_nat, 'ciRte': rte_co2, 'x': xb, 'bal': bal, 'val': val,
            'virtualLinks': virtual + radial_virtual, 'backbone': int(bb.sum())}
     p = os.path.join(M.OUT, 'day', f'{day}_flow.json')
     with open(p, 'w') as fh:

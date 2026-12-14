@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Grid map mockup, Enedis trial: the distribution grid (HTA and LV lines) of one département, lit by local activity.
+
+Illustration, not a power flow. For each commune and hour, the local balance on each voltage level:
+  - LV (BT): small solar connected in LV (national registry, ODRÉ) × the day's recalibrated solar load factor of its
+    weather cell, minus residential and small business consumption (Enedis 2025 consumption per commune, shaped by the
+    region's hourly éCO2mix consumption of the day);
+  - HTA: solar and wind connected in HTA (registry) × their load factors, minus large-customer consumption (Enedis).
+A positive balance means the commune injects towards its primary substation, a negative one that it draws.
+
+The line routes come from Enedis open data (Licence Ouverte 2.0). The output is written OUTSIDE the repository (it is
+several MB and only the published mockup uses it):
+
+    python scripts/enr_map_enedis.py 2026-04-05 86 /path/to/enedis_86.json
+"""
+
+import csv
+import json
+import math
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from collections import defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import enr_map_build as M  # noqa: E402
+import enr_map_flow as FL  # noqa: E402
+
+ENEDIS = 'https://opendata.enedis.fr/data-fair/api/v1/datasets/'
+LINES = {'hta': ['7p9-paqaf6cckipnjiubcncw', 'dld8womlmzxpcox425-7yhma'],     # HTA overhead, underground
+         'bt': ['hxx7-ja0txok7ipb5tgsz4kv', 't8t1f6gz4u4jupflxkob-yj2']}       # LV overhead, underground
+CONSO = 'j75xc8cglfk5cp800y9uwqx9'                                            # consumption per commune and sector
+
+
+def fetch(dataset, dep, fields, cache):
+    p = os.path.join(M.CACHE, cache)
+    if os.path.exists(p):
+        return json.load(open(p))
+    url, out = ENEDIS + dataset + '/lines?' + urllib.parse.urlencode({'size': 5000, 'qs': f'code_departement:{dep}', 'select': fields}), []
+    while url:
+        for attempt in range(4):
+            try:
+                j = json.load(urllib.request.urlopen(url, timeout=120))
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+                time.sleep(3)
+        out += j['results']
+        url = j.get('next') if j['results'] else None
+    json.dump(out, open(p, 'w'))
+    return out
+
+
+def main(day, dep, out_path):
+    D = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'day', f'{day}.json')))
+    F = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'fleet.json')))
+    com = M.centroids('communes-version-simplifiee.geojson')
+
+    # line routes, quantised to 1e-4° (about 10 m), delta-encoded per segment
+    segs, ccode, cidx, length = [], [], {}, defaultdict(float)
+    for kind, sets in LINES.items():
+        for ds in sets:
+            for r in fetch(ds, dep, 'code_commune,geometry', f'enedis_{ds}_{dep}.json'):
+                g = json.loads(r['geometry'])
+                parts = g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]
+                c = r.get('code_commune') or ''
+                if c not in cidx:
+                    cidx[c] = len(ccode)
+                    ccode.append(c)
+                for pts in parts:
+                    q = []
+                    for x, y in pts:
+                        p = (round(x * 1e4), round(y * 1e4))
+                        if not q or p != q[-1]:
+                            q.append(p)
+                    if len(q) < 2:
+                        continue
+                    flat = [q[0][0], q[0][1]]
+                    for a, b in zip(q, q[1:]):
+                        flat += [b[0] - a[0], b[1] - a[1]]
+                        length[(c, kind)] += math.hypot((b[0] - a[0]) * 0.69, b[1] - a[1]) * 11.1e-3   # km
+                    segs.append([0 if kind == 'hta' else 1, cidx[c]] + flat)
+
+    # consumption: Enedis 2025 per commune, LV (residential + small business) and HTA (large customers)
+    region = None
+    annual = defaultdict(lambda: [0.0, 0.0])
+    for r in fetch(CONSO, dep, 'annee,code_commune,code_categorie_consommation,conso_totale_mwh,code_region', f'enedis_conso_{dep}.json'):
+        if str(r.get('annee')) != '2025' or r.get('conso_totale_mwh') in (None, ''):
+            continue
+        region = r['code_region']
+        annual[r['code_commune']][1 if r['code_categorie_consommation'] == 'ENT' else 0] += float(r['conso_totale_mwh'])
+    q = urllib.parse.urlencode({'where': f'date="{day}"', 'select': ','.join(['code_insee_region', 'date_heure'] + list(FL.ECO.values()))})
+    eco = FL.hourly(M.cached(f'eco2mix_full_{day}.json', M.ODRE + 'eco2mix-regional-cons-def/exports/json?' + q), day)
+    q = urllib.parse.urlencode({'where': "annee=date'2025'", 'select': 'code_epci,code_regions,e_consototale,centroid'})
+    reg_annual = sum(x['e_consototale'] for x in M.cached('conso_epci_2025.json', M.ODRE + 'conso-epci-annuelle/exports/json?' + q)
+                     if x.get('code_regions') == region and x.get('e_consototale'))
+    shape = [eco[region]['cons'][h] / reg_annual for h in range(24)]          # MW per MWh of annual consumption
+
+    # local wind and solar (registry), on the load factor of the nearest weather cell of the region
+    units = [i for i, u in enumerate(F['u']) if u[2] == region]
+
+    def lf(c, tech):
+        lon, lat = com[c][:2]
+        j = 3 if tech == 'w' else 4
+        ok = [i for i in units if F['u'][i][j] > 0] or units
+        i = min(ok, key=lambda i: (F['u'][i][0] - lon) ** 2 * 0.47 + (F['u'][i][1] - lat) ** 2)
+        scale = D['mw'][i][0 if tech == 'w' else 1] / F['u'][i][j] if F['u'][i][j] else 0
+        return [scale * v for v in (D['lfw'] if tech == 'w' else D['lfs'])[i]]
+
+    mw = defaultdict(float)
+    with open(os.path.join(M.CACHE, 'registre.csv'), encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f, delimiter=';'):
+            c = r['codeinseecommune']
+            if not c.startswith(dep) or r['codefiliere'] not in ('SOLAI', 'EOLIE') or r['tensionraccordement'] not in ('BT', 'HTA'):
+                continue
+            mw[(c, r['tensionraccordement'].lower(), 'w' if r['codefiliere'] == 'EOLIE' else 's')] += float(r['puismaxinstallee'] or 0) / 1000
+
+    vals, dens = [], {'hta': [], 'bt': []}
+    for c in ccode:
+        row = []
+        for k, kind in enumerate(('bt', 'hta')):
+            prod = [0.0] * 24
+            for tech in ('s', 'w'):
+                m = mw.get((c, kind, tech), 0)
+                if m and c in com:
+                    prod = [p + m * v for p, v in zip(prod, lf(c, tech))]
+            cons = annual[c][k]
+            net = [prod[h] - cons * shape[h] for h in range(24)]
+            row.append([round(v * 10) for v in net])
+            if length[(c, kind)] > 0.5:
+                dens[kind] += [abs(v) / length[(c, kind)] for v in net]
+        vals.append(row)
+    ref = {k: sorted(v)[int(0.95 * len(v))] if v else 1 for k, v in dens.items()}
+
+    out = {'date': day, 'dep': dep,
+           'label': 'Activité locale illustrative (production et consommation par commune), pas un calcul de flux',
+           'sources': ['Enedis, lignes HTA et BT, consommation 2025 par commune (Licence Ouverte 2.0)',
+                       'ODRÉ, registre national des installations (Etalab 2.0)', 'RTE, éCO2mix régional'],
+           'fields': {'s': '[kind 0 HTA / 1 LV, commune index, x0, y0, dx, dy, …] in 1e-4 degrees',
+                      'v': 'per commune: [LV net 24 h, HTA net 24 h], 0.1 MW, + injection',
+                      'len': 'km of line per commune: [LV, HTA]', 'ref': 'MW per km at full brightness (95th percentile)'},
+           'c': ccode, 'len': [[round(length[(c, 'bt')], 1), round(length[(c, 'hta')], 1)] for c in ccode],
+           'v': vals, 'ref': {k: round(v, 4) for k, v in ref.items()}, 's': segs}
+    with open(out_path, 'w') as f:
+        json.dump(out, f, separators=(',', ':'))
+    tot = [sum(mw[(c, k, t)] for (c, k, t) in mw if k == kind) for kind in ('bt', 'hta')]
+    print(f'{len(segs)} segments, {len(ccode)} communes, LV/HTA wind+solar {tot[0]:.0f}/{tot[1]:.0f} MW, '
+          f'ref {out["ref"]}, {os.path.getsize(out_path) // 1024} KB')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2], sys.argv[3])
