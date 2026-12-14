@@ -94,7 +94,8 @@ details p{margin:6px 0}
   <aside>
     <h2 data-t="mode">Mode</h2>
     <div class="modes">
-      <button id="m-inj" aria-pressed="true" data-t="inj">Injection</button>
+      <button id="m-inj" aria-pressed="true" data-t="inj">Flux EnR</button>
+      <button id="m-ld" aria-pressed="false" data-t="ld">Charge</button>
       <button id="m-sat" aria-pressed="false" data-t="sat">Saturation</button>
       <button id="m-px" aria-pressed="false" data-t="px">Prix</button>
     </div>
@@ -111,6 +112,11 @@ details p{margin:6px 0}
       <h2 data-t="sathr">Énergie EnR non évacuée, printemps (RTE, MWh)</h2>
       <div id="satreg"></div>
     </div>
+    <div id="ldbox" hidden>
+      <h2 data-t="ldh">Lignes les plus chargées (estimation)</h2>
+      <p class="src" data-t="ldnote"></p>
+      <div id="ldlist"></div>
+    </div>
     <h2 data-t="now">À cette heure</h2>
     <div class="kpis" id="kpis"></div>
     <h2 data-t="regions">Régions (réel éCO2mix, MW)</h2>
@@ -124,22 +130,22 @@ details p{margin:6px 0}
 <script>
 {
 const T = {
-  fr: {title:"Le réseau s'allume", label:"Injection EnR modélisée, recalée sur éCO2mix régional · acheminement heuristique, pas de flux physique", mode:'Mode', inj:'Injection', sat:'Saturation', px:'Prix',
-    satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = injection EnR modélisée qui y passe à cette heure, rapportée à son pic du jour : un indicateur du moment, pas un flux réel.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
-    occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'EnR modélisée', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
+  fr: {title:"Le réseau s'allume", label:"Flux estimés par un calcul de flux simplifié, recalé sur éCO2mix régional · part EnR par traçage des flux", mode:'Mode', inj:'Flux EnR', ld:'Charge', sat:'Saturation', px:'Prix',
+    satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = flux EnR estimé qui y passe à cette heure, rapporté à son pic du jour.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
+    occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'flux EnR estimé', ldh:'Lignes les plus chargées (estimation)', ldnote:'Flux total estimé rapporté à une capacité type par tension et par circuit (les capacités réelles ne sont pas publiques, sauf pour les lignes publiées par JAO).', lload:'Charge estimée / capacité type', share:'EnR', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
-    lines:'Charge des lignes (MW EnR)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
+    lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
-    tipInj:'Injection EnR raccordée', tipTr:'Transit EnR (modèle)', tipRoot:'Vers le poste 400 kV', kv:'kV', unplaced:'position déduite des voisins', regp:'position estimée d’après le registre'},
-  en: {title:'The grid lights up', label:'Modelled renewable injection, recalibrated on RTE regional éCO2mix · heuristic routing, not physical flows', mode:'Mode', inj:'Injection', sat:'Saturation', px:'Price',
-    satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = modelled renewable injection crossing it at this hour, against its peak of the day: an indicator of timing, not a real flow.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
-    occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'modelled renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
+    tipInj:'Injection EnR raccordée', tipTr:'Flux traversant (estimé)', tipRoot:'dont EnR', kv:'kV', unplaced:'position déduite des voisins', regp:'position estimée d’après le registre'},
+  en: {title:'The grid lights up', label:'Flows estimated by a simplified power flow, recalibrated on RTE regional éCO2mix · renewable share by flow tracing', mode:'Mode', inj:'Renewable flow', ld:'Loading', sat:'Saturation', px:'Price',
+    satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = estimated renewable flow through it at this hour, against its peak of the day.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
+    occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'estimated renewable flow', ldh:'Most loaded lines (estimate)', ldnote:'Estimated total flow against a typical rating per voltage and circuit (actual ratings are not public, except for the lines JAO publishes).', lload:'Estimated loading / typical rating', share:'renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
-    lines:'Line load (renewable MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
+    lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
-    tipInj:'Renewables connected here', tipTr:'Renewable transit (model)', tipRoot:'Towards 400 kV substation', kv:'kV', unplaced:'position inferred from neighbours', regp:'position estimated from the registry'}
+    tipInj:'Renewables connected here', tipTr:'Flow through (estimate)', tipRoot:'of which renewables', kv:'kV', unplaced:'position inferred from neighbours', regp:'position estimated from the registry'}
 };
 let lang = 'fr';
 const t = k => T[lang][k];
@@ -148,7 +154,7 @@ const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maxi
 const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
 const DAY = '2026-04-05';
 
-let G, F, D, R, C, E = [], N = [], H = 14, mode = 'inj', tech = 'all', playing = false;
+let G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, mode = 'inj', tech = 'all', playing = false;
 let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
 let load = LD.all, acc = AC.all, inj = IJ.all, view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
 const cv = $('c'), ctx = cv.getContext('2d');
@@ -187,6 +193,8 @@ function project() {
                                : [E[e] && E[e][0] === b ? [N[b], N[a]] : [N[a], N[b]]];
     return secs.map(p => { const c = [0]; for (let i = 1; i < p.length; i++) c.push(c[i-1] + Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1])); return {p, c, len: c[c.length-1]}; });
   });
+  // does the drawing of each edge start at its end a (then a positive flow, a → b, runs forward)?
+  FW = G.e.map(([a, b], e) => { const p = S[e][0].p[0]; return Math.hypot(p[0]-N[a][0], p[1]-N[a][1]) <= Math.hypot(p[0]-N[b][0], p[1]-N[b][1]); });
 }
 let S = [];
 function path(c, e) { for (const s of S[e]) { c.moveTo(s.p[0][0], s.p[0][1]); for (let i = 1; i < s.p.length; i++) c.lineTo(s.p[i][0], s.p[i][1]); } }
@@ -196,25 +204,36 @@ let dotsP = [], dotUnit = [];
 // hourly figures computed once: node injection, transit, line load
 function compute() {
   const nu = F.u.length, scaleW = F.u.map((u,i)=> u[3] ? D.mw[i][0]/u[3] : 0), scaleS = F.u.map((u,i)=> u[4] ? D.mw[i][1]/u[4] : 0);
+  // renewables connected at each substation (the day's recalibrated model)
   for (const k of ['w', 's']) for (let h = 0; h < 24; h++) {
-    const I = new Float32Array(G.n.length), A = new Float32Array(G.n.length), L = new Float32Array(G.e.length);
+    const I = new Float32Array(G.n.length);
     for (const [n, u, w, s] of G.l) I[n] += k === 'w' ? w*scaleW[u]*D.lfw[u][h] : s*scaleS[u]*D.lfs[u][h];
-    A.set(I);
-    for (let n = 0; n < G.n.length; n++) { const [p, e] = G.up[n]; if (p >= 0) { L[e] = A[n]; A[p] += A[n]; } }
-    IJ[k].push(I); AC[k].push(A); LD[k].push(L);
+    IJ[k].push(I);
   }
-  const add = (a, b) => a.map((v, i) => v + b[i]);
-  for (let h = 0; h < 24; h++) { IJ.all.push(add(IJ.w[h], IJ.s[h])); AC.all.push(add(AC.w[h], AC.s[h])); LD.all.push(add(LD.w[h], LD.s[h])); }
-  // direction of each tree edge: child → parent
-  E = G.e.map(() => null);
-  G.up.forEach(([p, e], n) => { if (p >= 0) E[e] = [n, p]; });
+  for (let h = 0; h < 24; h++) IJ.all.push(IJ.w[h].map((v, i) => v + IJ.s[h][i]));
+  // estimated flows (scripts/enr_map_flow.py): renewable MW carried by each line, and the flow through each substation
+  for (let h = 0; h < 24; h++) {
+    const f = FL.f[h], w = FL.w[h], s = FL.s[h];
+    const lw = f.map((v, e) => Math.abs(v) * w[e] / 100), ls = f.map((v, e) => Math.abs(v) * s[e] / 100);
+    LD.w.push(lw); LD.s.push(ls); LD.all.push(lw.map((v, e) => v + ls[e]));
+    for (const k of ['all', 'w', 's']) {
+      const A = new Float32Array(G.n.length), L = LD[k][h];
+      G.e.forEach(([a, b], e) => { A[a] += L[e] / 2; A[b] += L[e] / 2; });
+      AC[k].push(A);
+    }
+  }
+  TH = G.n.map(() => 0);
   // each park dot lights with the largest unit of its 0.5° cell and technology
   const best = {};
   F.u.forEach((u, i) => { for (const [tech, j] of [['w',3],['s',4]]) { const k = u[0]+','+u[1]+tech; if (!best[k] || u[j] > F.u[best[k]][j]) best[k] = i; } });
   dotUnit = F.d.map(d => best[(Math.round(d[0]*2)/2)+','+(Math.round(d[1]*2)/2)+d[2]] ?? -1);
 }
 const priceH = h => { const q = D.price.qh.slice(h*4, h*4+4); return q.reduce((a,b)=>a+b,0) / q.length; };
-const REF = {400:1200, 225:350, 150:220, 90:110, 63:80, 45:60};   // indicative MW at full brightness, by voltage
+const REF = {400:1500, 225:350, 150:220, 90:110, 63:80, 45:60};   // indicative MW at full brightness, by voltage
+let TH = [];
+const LDC = [[40,52,68],[255,253,130],[249,168,92],[224,74,62]];   // loading: low, ~60 %, ~90 %, over the typical rating
+const ldCol = x => x < .6 ? mix(LDC[0], LDC[1], x/.6) : x < .9 ? mix(LDC[1], LDC[2], (x-.6)/.3) : mix(LDC[2], LDC[3], Math.min(1, (x-.9)/.3));
+const ldx = (h, e) => Math.abs(FL.f[h][e]) / FL.r[e];
 const lit = (mw, kv) => Math.min(1, (mw / REF[kv]) ** 0.6);
 const WID = {400:2.4, 225:1.5, 150:1.2, 90:0.8, 63:0.7, 45:0.6};
 function mix(a, b, x) { return a.map((v,i)=>Math.round(v + (b[i]-v)*x)); }
@@ -257,6 +276,15 @@ function drawStatic() {
     c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
   });
   if (mode === 'sat') { drawSat(c, z); dirty = false; return; }
+  if (mode === 'ld') {
+    const ord = [...G.e.keys()].filter(e => FL.f[h][e] !== 0).sort((a, b) => ldx(h, a) - ldx(h, b));
+    for (const e of ord) {
+      const kv = G.e[e][2], x = ldx(h, e);
+      c.strokeStyle = `rgb(${ldCol(x)})`; c.lineWidth = (WID[kv] + 0.8*Math.min(1.5, x)) * z;
+      c.beginPath(); path(c, e); c.stroke();
+    }
+    dirty = false; return;
+  }
   // lit lines, weakest first
   const ph = priceH(h), pc = ph < 0 ? mix(CM, CN, Math.min(1, -ph/90)) : mix(CM, CP, Math.min(1, ph/120));
   const order = [...L.keys()].filter(e => L[e] > 1).sort((a,b)=> L[a]/REF[G.e[a][2]] - L[b]/REF[G.e[b][2]]);
@@ -266,9 +294,6 @@ function drawStatic() {
     c.strokeStyle = `rgb(${col})`; c.lineWidth = (WID[kv] + 0.9*x) * z;
     c.beginPath(); path(c, e); c.stroke();
   }
-  // 400 kV roots
-  c.fillStyle = mode === 'px' ? `rgb(${pc})` : `rgb(${TC[tech]})`;
-  G.n.forEach((n, i) => { if (n[2] === 400 && acc[h][i] > 20) { const r = 1 + Math.min(2.5, Math.sqrt(acc[h][i]) / 18); c.beginPath(); c.arc(N[i][0], N[i][1], r*z, 0, 6.283); c.fill(); } });
   dirty = false;
 }
 
@@ -282,17 +307,19 @@ function frame(now) {
   if (!reduce) {
     ctx.setTransform(dpr,0,0,dpr,0,0);
     const L = load[H], z = Math.sqrt(view.k);
-    ctx.fillStyle = mode === 'px' ? '#cfe6ff' : (tech === 'w' ? '#7ff0d6' : tech === 's' ? '#ffe08a' : '#FFFD82');
+    ctx.fillStyle = mode === 'px' ? '#cfe6ff' : mode === 'ld' ? '#ffd9a8' : (tech === 'w' ? '#7ff0d6' : tech === 's' ? '#ffe08a' : '#FFFD82');
     for (let e = 0; e < L.length && mode !== 'sat'; e++) {
-      if (!E[e] || L[e] < 3) continue;
-      const x = lit(L[e], G.e[e][2]);
-      if (x < 0.08) continue;
+      const fv = FL.f[H][e];
+      const x = mode === 'ld' ? Math.min(1, ldx(H, e)) : lit(L[e], G.e[e][2]);
+      if ((mode === 'ld' ? Math.abs(fv) < 5 : L[e] < 3) || x < 0.08) continue;
+      const fwd = (fv >= 0) === FW[e];             // particles go the way the power flows
       ctx.globalAlpha = 0.3 + 0.6*x;
       S[e].forEach((s, j) => {
         if (s.len < 2) return;
         const n = Math.max(1, Math.min(10, Math.round(s.len / 38))), sp = (18 + 40*x) / s.len;
         for (let k = 0; k < n; k++) {
-          const q = at(s, ((tt * sp + k / n + e * 0.137 + j * 0.31) % 1) * s.len);
+          const u = (tt * sp + k / n + e * 0.137 + j * 0.31) % 1;
+          const q = at(s, (fwd ? u : 1 - u) * s.len);
           ctx.beginPath(); ctx.arc(q[0], q[1], (0.6 + 0.8*x) * z, 0, 6.283); ctx.fill();
         }
       });
@@ -323,6 +350,7 @@ function panel() {
   $('find').textContent = T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
   $('slider').value = h;
   if (mode === 'sat') satPanel();
+  if (mode === 'ld') ldPanel();
   strip();
 }
 const SEASON = {pr: 3, ete: 4, aut: 5, hiv: 6};
@@ -334,6 +362,14 @@ function satPanel() {
   const regs = [...C.regions].sort((a, b) => b[SEASON.pr] - a[SEASON.pr]);
   const mx = Math.max(...regs.map(r => r[SEASON.pr])) || 1;
   $('satreg').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r[0].charAt(0) + r[0].slice(1).toLowerCase())}</span><span class="bar"><span style="width:${100 * r[SEASON.pr] / mx}%;background:rgb(${OCC[3]})"></span></span><span class="n">${nf(r[SEASON.pr])}</span></div>`).join('');
+}
+function ldPanel() {
+  const h = H, rows = [...G.e.keys()].filter(e => G.e[e][2] >= 225).sort((a, b) => ldx(h, b) - ldx(h, a)).slice(0, 10);
+  $('ldlist').innerHTML = rows.map(e => {
+    const [a, b, kv] = G.e[e], f = FL.f[h][e], [o, d] = f >= 0 ? [a, b] : [b, a], x = ldx(h, e), sh = FL.w[h][e] + FL.s[h][e];
+    return `<div class="sat"><b>${esc(G.n[o][1])} → ${esc(G.n[d][1])}</b><span class="r" style="color:rgb(${ldCol(x)})">${nf(100 * x)} %</span>`
+      + `<span class="m">${kv} ${t('kv')} · ${nf(Math.abs(f))} MW · ${t('share')} ${nf(sh)} %${FL.c[e] > 1 ? ' · ' + FL.c[e] + ' circuits' : ''}</span></div>`;
+  }).join('');
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function strip() {
@@ -359,6 +395,7 @@ function strip() {
 function legend() {
   const tg = tech === 'all' ? 'var(--y)' : tech === 'w' ? 'var(--wind)' : 'var(--sol)';
   $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>`
+      : mode === 'ld' ? `<span>${t('lload')} : ${[[0.2,'20 %'],[0.6,'60 %'],[0.9,'90 %'],[1.2,'> 100 %']].map(([x, l]) => `<i class="dot" style="background:rgb(${ldCol(x)});margin-left:6px"></i>${l}`).join(' ')}</span>`
       : mode === 'sat' ? `<span>${t('lsat')} : ${OCC.map((c, i) => `<i class="dot" style="background:rgb(${c});margin-left:6px"></i>${t('occ')[i]}`).join(' ')}</span>`
       : `<span><i class="grad" style="background:linear-gradient(90deg,#1b2330,${tg})"></i>${t('lines')}</span>`)
     + `<span><i class="dot" style="background:var(--wind)"></i>${t('parksW')}</span><span><i class="dot" style="background:var(--sol)"></i>${t('parksS')}</span>`;
@@ -378,21 +415,43 @@ function meth() {
   const ms = nf(loadMs);
   const fr = `<p><b>Production.</b> Parcs du registre national ODRÉ regroupés en mailles météo de 0,5° × région. Facteur de charge de chaque maille : courbe de puissance éolienne à 100 m et modèle PV (rayonnement, température) de l'outil de prévision PowerKlock, sur la météo Open-Meteo de la journée. Recalage : pour chaque région et chaque heure, coef = réel éCO2mix ÷ somme modèle, aucune maille au-delà de sa puissance (l'excédent est réparti dans la région). Écart maximal somme modèle / réel : ${nf(D.check.worstGapPct, 3)} %.</p>
     <p><b>Réseau.</b> Tracés réels des lignes aériennes RTE au 30 juin 2023 (fichier ODRÉ republié par la DDTM de l’Eure sur data.gouv.fr ; RTE ne publie plus ces coordonnées depuis 2025). Chaque poste est placé à l’extrémité commune de ses lignes ; à défaut, au barycentre des communes des installations qui y sont raccordées (champ « poste source » du registre), ou entre ses voisins. Liaisons souterraines tracées en droite.</p>
-    <p><b>Acheminement (V1, heuristique).</b> L'injection de chaque poste suit le plus court chemin vers le poste 400 kV le plus proche ; la charge d'une ligne est la somme des injections qui la traversent. Ce n'est pas un flux physique, et le réseau 400 kV ne porte pas de charge dans cette version.</p>
+    <p><b>Flux.</b> Pour chaque heure, chaque poste reçoit ce qui y est produit et consommé : éolien et solaire (modèle ci-dessus) ; nucléaire, hydraulique, thermique, bioénergies, batteries et pompage d’après éCO2mix régional, répartis entre les centrales de la région au prorata de la production réelle de chaque groupe (ENTSO-E) ou, à défaut, de leur puissance (registre) ; consommation régionale éCO2mix répartie selon la consommation 2025 de chaque intercommunalité (Agence ORE) sur ses postes les plus proches ; échanges physiques aux frontières (Energy-Charts) recalés sur le solde national RTE. Chaque région équilibre ainsi exactement son échange physique publié par RTE. Le réseau 400/225/150 kV est maillé : calcul de flux en courant continu, réactance tirée de la longueur réelle des lignes et d’une valeur type par tension, ${FL.c.reduce((a, b) => a + (b > 1), 0)} lignes à plusieurs circuits. Le 63/90 kV, exploité en antenne par RTE, rejoint son poste 225 kV par le plus court chemin. La part éolienne et solaire de chaque flux vient d’un traçage des flux (partage proportionnel). ${nf(FL.virtualLinks)} liaisons absentes des fichiers publiés sont remplacées par des liaisons virtuelles non tracées.</p>
+    <p><b>Validation.</b> ${valText()}</p>
+    <p><b>Limites.</b> Ni la configuration réelle du réseau (lignes ouvertes, transformateurs déphaseurs), ni les capacités réelles des lignes ne sont publiques : la charge est rapportée à une capacité type par tension et par circuit. Réseau aérien de juin 2023. Ce sont des flux estimés, pas des flux mesurés.</p>
     <p><b>Saturation.</b> Ouvrages listés par RTE dans ses contraintes résiduelles prospectives (horizon 3 à 5 ans, S3REnR) : dépassement maximal (MW que l’ouvrage ne peut transiter), fréquence et durée attendues, postes qui l’influencent. L’intensité de l’heure rapporte l’injection EnR modélisée qui traverse l’ouvrage à son pic du jour : elle ne compte ni la consommation locale, ni le nucléaire, ni les échanges, ce n’est pas un taux de charge réel.</p>
     <p><b>Prix.</b> Day-ahead France, quart d'heure, tracé en marches.</p>
-    <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · contraintes résiduelles RTE (ODRÉ, Etalab 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
+    <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · contraintes résiduelles RTE, consommation par EPCI Agence ORE (ODRÉ, Etalab 2.0) · production par groupe ENTSO-E · flux transfrontaliers Energy-Charts · flux de référence Core, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
     <p><b>Poids.</b> ${kb} ; chargé et calculé en ${ms} ms.</p>`;
   const en = `<p><b>Generation.</b> Parks from the ODRÉ national registry grouped into 0.5° weather cells × region. Each cell's load factor: the PowerKlock forecast tool's wind power curve at 100 m and PV model (irradiance, temperature), on the day's Open-Meteo weather. Recalibration: for each region and hour, coef = éCO2mix actual ÷ model sum, no cell above its capacity (the excess is spread within the region). Largest gap between model sum and actual: ${nf(D.check.worstGapPct, 3)} %.</p>
     <p><b>Grid.</b> Real routes of RTE's overhead lines at 30 June 2023 (the ODRÉ file republished by the DDTM de l’Eure on data.gouv.fr; RTE no longer publishes these coordinates since 2025). Each substation sits at the common end of its lines; failing that, at the centroid of the communes of the installations connected to it (the registry's connection substation), or between its neighbours. Underground links drawn straight.</p>
-    <p><b>Routing (V1 heuristic).</b> Each substation's injection follows the shortest path to the nearest 400 kV substation; a line's load is the sum of the injections crossing it. Not a physical flow, and the 400 kV grid carries no load in this version.</p>
+    <p><b>Flows.</b> For each hour, each substation gets what is produced and consumed there: wind and solar (model above); nuclear, hydro, thermal, bioenergy, batteries and pumping from regional éCO2mix, shared between the region's plants by each unit's actual output (ENTSO-E) or, failing that, their capacity (registry); regional éCO2mix consumption shared by the 2025 consumption of each intercommunality (Agence ORE) over its nearest substations; cross-border physical flows (Energy-Charts) rescaled to RTE's national balance. Each region thus balances exactly to the physical exchange RTE publishes for it. The 400/225/150 kV grid is meshed: DC power flow, reactance from each line's real length and a typical value per voltage, ${FL.c.reduce((a, b) => a + (b > 1), 0)} lines with several circuits. The 63/90 kV grid, run radially by RTE, reaches its 225 kV substation by the shortest path. The wind and solar share of each flow comes from flow tracing (proportional sharing). ${nf(FL.virtualLinks)} links missing from the published files are replaced by undrawn virtual links.</p>
+    <p><b>Validation.</b> ${valText()}</p>
+    <p><b>Limits.</b> Neither the grid's actual configuration (open lines, phase shifters) nor actual line ratings are public: loading is against a typical rating per voltage and circuit. Overhead grid of June 2023. These are estimated flows, not measured ones.</p>
     <p><b>Saturation.</b> Equipment listed by RTE in its prospective residual constraints (3 to 5 years ahead, S3REnR): maximum overload (MW the equipment cannot carry), expected frequency and duration, influencing substations. The hourly brightness compares the modelled renewable injection crossing the equipment with its peak of the day: it leaves out local consumption, nuclear and exchanges, so it is not a real loading rate.</p>
     <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
-    <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints (ODRÉ, Etalab 2.0) · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
+    <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints, Agence ORE consumption per intercommunality (ODRÉ, Etalab 2.0) · ENTSO-E generation per unit · Energy-Charts cross-border flows · Core reference flows, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
     <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
   $('meth').innerHTML = lang === 'fr' ? fr : en;
 }
 let loadMs = 0;
+// validation against the hourly reference flows RTE declares in Core flow-based market coupling (JAO), per circuit
+function valText() {
+  const seen = new Set(), out = [];
+  for (const v of FL.val) {
+    if (!v.model) continue;
+    const key = v.a + v.b + v.jao.join();
+    if (seen.has(key)) continue; seen.add(key);
+    const pr = v.model.map((m, h) => [m, v.jao[h]]).filter(([, j]) => j !== null);
+    if (pr.length < 12) continue;
+    const sg = pr.filter(([m, j]) => (m >= 0) === (j >= 0)).length / pr.length;
+    const mm = pr.reduce((a, [m]) => a + Math.abs(m), 0) / pr.length, mj = pr.reduce((a, [, j]) => a + Math.abs(j), 0) / pr.length;
+    out.push(`${v.line.replace(/^L 400kV N0 \d /, '').toLowerCase()} : ${lang === 'fr' ? 'sens juste' : 'right direction'} ${nf(100 * sg)} %, ${nf(mm)} MW ${lang === 'fr' ? 'estimés contre' : 'estimated against'} ${nf(mj)} MW`);
+  }
+  return (lang === 'fr' ? 'Flux de référence déclarés par RTE dans le couplage Core (JAO, prévision de la veille), par circuit, en moyenne sur la journée : '
+                        : 'Reference flows RTE declares in Core coupling (JAO, day-before forecast), per circuit, day average: ') + out.join(' ; ') + '.'
+       + (lang === 'fr' ? ' Bon accord sur l’axe Ain-Jura, flux surestimés en Champagne et dans le Nord, où JAO publie de faibles transits.'
+                        : ' Good agreement on the Ain-Jura axis, flows overestimated in Champagne and the North, where JAO shows small transits.');
+}
 
 // interaction
 function setHour(h) { H = (h + 24) % 24; dirty = true; panel(); }
@@ -401,7 +460,7 @@ function play(on) {
   playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
   clearInterval(timer); if (on) timer = setInterval(() => setHour(H + 1), 1100);
 }
-function setMode(m) { mode = m; for (const k of ['inj','sat','px']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; legend(); panel(); dirty = true; }
+function setMode(m) { mode = m; for (const k of ['inj','ld','sat','px']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; $('ldbox').hidden = m !== 'ld'; legend(); panel(); dirty = true; }
 function setTech(k) { tech = k; load = LD[k]; acc = AC[k]; inj = IJ[k]; for (const j of ['all','w','s']) $('t-'+j).setAttribute('aria-pressed', j === k); legend(); panel(); dirty = true; }
 function zoomAt(f, cx, cy) {
   const k = Math.max(1, Math.min(12, view.k * f)); f = k / view.k;
@@ -414,6 +473,7 @@ function bind() {
   $('play').addEventListener('click', () => play(!playing));
   $('m-inj').addEventListener('click', () => setMode('inj'));
   $('m-px').addEventListener('click', () => setMode('px'));
+  $('m-ld').addEventListener('click', () => setMode('ld'));
   $('m-sat').addEventListener('click', () => setMode('sat'));
   for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
   $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); });
@@ -438,20 +498,20 @@ function bind() {
 function hover(e) {
   const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
   let bi = -1, bd = 100;
-  for (let i = 0; i < N.length; i++) { const d = (N[i][0]-mx)**2 + (N[i][1]-my)**2; if (d < bd && (acc[H][i] > 0.5 || G.n[i][2] >= 225)) { bd = d; bi = i; } }
+  for (let i = 0; i < N.length; i++) { const d = (N[i][0]-mx)**2 + (N[i][1]-my)**2; if (d < bd && (inj[H][i] > 0.5 || G.n[i][2] >= 225)) { bd = d; bi = i; } }
   const tip = $('tip');
   if (bi < 0) { tip.style.display = 'none'; return; }
-  let root = bi; while (G.up[root][0] >= 0) root = G.up[root][0];
   const n = G.n[bi];
-  tip.innerHTML = `<b></b> · ${n[2]} ${t('kv')}<br>${t('tipInj')} : ${nf(inj[H][bi], 1)} MW<br>${t('tipTr')} : ${nf(acc[H][bi], 1)} MW<br>${t('tipRoot')} : <span class="r"></span>${n[5] === 2 ? '' : '<br><i>' + t(n[5] ? 'regp' : 'unplaced') + '</i>'}`;
+  let thr = 0, thrR = 0;
+  G.e.forEach(([a, b], e) => { if (a === bi || b === bi) { thr += Math.abs(FL.f[H][e]) / 2; thrR += LD.all[H][e] / 2; } });
+  tip.innerHTML = `<b></b> · ${n[2]} ${t('kv')}<br>${t('tipInj')} : ${nf(inj[H][bi], 1)} MW<br>${t('tipTr')} : ${nf(thr)} MW, ${t('tipRoot')} ${nf(thrR)} MW${n[5] === 2 ? '' : '<br><i>' + t(n[5] ? 'regp' : 'unplaced') + '</i>'}`;
   tip.querySelector('b').textContent = n[1];
-  tip.querySelector('.r').textContent = G.up[bi][0] >= 0 || n[2] === 400 ? G.n[root][1] : '—';
   tip.style.display = 'block';
   tip.style.left = Math.min(mx + 14, W - 270) + 'px'; tip.style.top = Math.min(my + 14, Hh - 110) + 'px';
 }
 
-Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json')]).then(([g, f, d, r, c]) => {
-  G = g; F = f; D = d; R = r; C = c;
+Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json'), getJSON(`day/${DAY}_flow.json`)]).then(([g, f, d, r, c, fl]) => {
+  G = g; F = f; D = d; R = r; C = c; FL = fl;
   compute(); refit(); bind(); texts();
   loadMs = performance.now() - t0; meth();
   $('load').remove();
