@@ -62,50 +62,76 @@ def kv_of(tags):
     return max(vs) if vs else None
 
 
-def osm(index):
-    q = """[out:json][timeout:900][maxsize:1073741824];
-area["ISO3166-1"="FR"][admin_level=2]->.fr;
-(way["power"~"^(line|cable)$"]["voltage"](area.fr);)->.l;
-(way["power"="substation"]["voltage"](area.fr);node["power"="substation"]["voltage"](area.fr);
- relation["power"="substation"]["voltage"](area.fr);)->.s;
-.l out tags geom;
-.s out tags center;"""
-    raw = None
+TILES = [(41.2, -5.5, 44.6, 0.5), (41.2, 0.5, 44.6, 4.5), (41.2, 4.5, 44.6, 9.8), (44.6, -5.5, 47.9, 0.5),
+         (44.6, 0.5, 47.9, 4.5), (44.6, 4.5, 47.9, 9.8), (47.9, -5.5, 51.2, 0.5), (47.9, 0.5, 51.2, 4.5),
+         (47.9, 4.5, 51.2, 9.8)]
+
+
+def overpass(q):
     for url in OVERPASS:
-        raw, _, _ = fetch(url, data=urllib.parse.urlencode({'data': q}).encode())
-        if raw:
-            break
-    if not raw:
-        print('OSM: not downloaded')
-        return
-    els = json.loads(raw)['elements']
-    lines, subs = [], []
-    for e in els:
-        tags = e.get('tags', {})
-        kv = kv_of(tags)
-        if not kv:
+        raw, _, _ = fetch(url, data=urllib.parse.urlencode({'data': q}).encode(), timeout=400)
+        try:
+            return json.loads(raw)['elements']
+        except Exception:  # noqa: BLE001  (an HTML error page instead of data)
+            print('  no data from', url, (raw or b'')[:120])
+    return None
+
+
+def osm(index):
+    """by tile (a France-wide query times out); lines kept once, by OSM id; only ways inside France are asked for"""
+    lines, subs, seen, failed = {}, {}, set(), []
+    for t in TILES:
+        bb = ','.join(str(v) for v in t)
+        q = f"""[out:json][timeout:360];
+area["ISO3166-1"="FR"][admin_level=2]->.fr;
+(way["power"~"^(line|cable)$"]["voltage"~"(63|90|150|225|400)[0-9]{{3}}"]({bb})(area.fr);)->.l;
+(way["power"="substation"]["voltage"]({bb})(area.fr);node["power"="substation"]["voltage"]({bb})(area.fr););
+out tags geom;"""
+        els = overpass(q)
+        if els is None:
+            failed.append(bb)
             continue
-        if tags.get('power') in ('line', 'cable') and e.get('geometry'):
-            pts = []
-            for p in e['geometry']:
-                pt = [round(p['lon'], 3), round(p['lat'], 3)]
-                if not pts or pts[-1] != pt:
-                    pts.append(pt)
-            if len(pts) > 1 and all(-5.5 < x < 9.8 and 41.2 < y < 51.2 for x, y in pts[:1]):
-                lines.append([kv, pts])
-        elif tags.get('power') == 'substation':
-            c = e.get('center') or ({'lon': e['lon'], 'lat': e['lat']} if 'lon' in e else None)
-            if c:
-                subs.append([kv, round(c['lon'], 4), round(c['lat'], 4), tags.get('name', '')])
+        n0 = len(lines)
+        for e in els:
+            key = (e['type'], e['id'])
+            if key in seen:
+                continue
+            seen.add(key)
+            tags = e.get('tags', {})
+            kv = kv_of(tags)
+            if not kv:
+                continue
+            if tags.get('power') in ('line', 'cable') and e.get('geometry'):
+                pts = []
+                for p in e['geometry']:
+                    pt = [round(p['lon'], 3), round(p['lat'], 3)]
+                    if not pts or pts[-1] != pt:
+                        pts.append(pt)
+                if len(pts) > 1:
+                    lines[key] = [kv, pts]
+            elif tags.get('power') == 'substation':
+                if 'lon' in e:
+                    c = (e['lon'], e['lat'])
+                elif e.get('geometry'):
+                    g = e['geometry']
+                    c = (sum(p['lon'] for p in g) / len(g), sum(p['lat'] for p in g) / len(g))
+                else:
+                    continue
+                subs[key] = [kv, round(c[0], 4), round(c[1], 4), tags.get('name', '')]
+        print(f'  tile {bb}: {len(els)} elements, {len(lines) - n0} new lines')
+        time.sleep(10)
+    if not lines:
+        print('OSM: nothing downloaded')
+        return
     doc = {'source': '© OpenStreetMap contributors, ODbL (Overpass API)', 'fetched': time.strftime('%Y-%m-%d'),
-           'lines': lines, 'subs': subs}
+           'failedTiles': failed, 'lines': list(lines.values()), 'subs': list(subs.values())}
     p = os.path.join(OUT, 'osm_grid.json')
     with open(p, 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
     index.append({'file': 'osm_grid.json', 'source': doc['source'], 'bytes': os.path.getsize(p),
-                  'lines': len(lines), 'substations': len(subs), 'rawMB': round(len(raw) / 1e6, 1)})
-    print(f'OSM: {len(raw) / 1e6:.0f} MB raw → {len(lines)} lines, {len(subs)} substations, {os.path.getsize(p) / 1e6:.1f} MB')
-    print('  lines by kV:', {k: sum(1 for x in lines if x[0] == k) for k in KV})
+                  'lines': len(lines), 'substations': len(subs), 'failedTiles': failed})
+    print(f'OSM: {len(lines)} lines, {len(subs)} substations, {os.path.getsize(p) / 1e6:.1f} MB, failed tiles {failed}')
+    print('  lines by kV:', {k: sum(1 for x in lines.values() if x[0] == k) for k in KV})
 
 
 def main():
@@ -113,8 +139,11 @@ def main():
     for f in os.listdir(OUT):   # the first run's files (department copies, unrelated sets) are not kept
         os.remove(os.path.join(OUT, f))
     index = []
-    rte(index)
-    osm(index)
+    for step in (rte, osm):   # one failing source does not lose the other
+        try:
+            step(index)
+        except Exception as e:  # noqa: BLE001
+            print(f'{step.__name__}: failed: {e}')
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         json.dump(index, f, ensure_ascii=False, indent=1)
 
