@@ -152,6 +152,7 @@ details p{margin:6px 0}
     </div>
     <div id="edbox" hidden>
       <h2 data-t="edh">Essai réseau Enedis : Aude</h2>
+      <div class="modes"><button id="ed-1" aria-pressed="true" data-t="edshow">Affiché</button><button id="ed-0" aria-pressed="false" data-t="edhide">Masqué</button></div>
       <p class="src" data-t="ednote"></p>
       <button id="edzoom" data-t="edzoom">Zoomer sur l'Aude</button>
     </div>
@@ -176,7 +177,7 @@ const T = {
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument selon le solde local de chaque commune, ambre quand elle injecte (solaire, éolien), bleu quand elle consomme. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
     col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Échanges aux frontières (GW) : + import en bleu, − export en ambre',
-    spd:'Vitesse de lecture', wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
+    spd:'Vitesse de lecture', edshow:'Affiché', edhide:'Masqué', wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
@@ -189,7 +190,7 @@ const T = {
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up by each commune’s local balance, amber when it injects (solar, wind), blue when it draws. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
     col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Cross-border flows (GW): + import in blue, − export in amber',
-    spd:'Playback speed', wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
+    spd:'Playback speed', edshow:'Shown', edhide:'Hidden', wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
@@ -402,7 +403,8 @@ function edProject(d) {
     return {k: sg[0], ci: sg[1], P, box: [a, b, c, e]};
   });
 }
-const edOn = () => EIDX && view.k >= 2.2 && mode !== 'sat';
+let edShow = true;
+const edOn = () => EIDX && edShow && view.k >= 2.2 && mode !== 'sat';
 function lonlat(sx, sy) { const s = fit.s * view.k; return [(sx - view.x - fit.ox * view.k) / (K * s), -(sy - view.y - fit.oy * view.k) / s]; }
 function edVisible() {
   const [w, n] = lonlat(0, 0), [e, so] = lonlat(W, Hh), m = 0.6;   // the index holds the first point of each line: keep a margin
@@ -775,6 +777,8 @@ function bind() {
   $('m-co2').addEventListener('click', () => setMode('co2'));
   $('cv-l').addEventListener('click', () => setCoView(false)); $('cv-p').addEventListener('click', () => setCoView(true));
   for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
+  const setEd = on => { edShow = on; $('ed-1').setAttribute('aria-pressed', on); $('ed-0').setAttribute('aria-pressed', !on); legend(); dirty = true; };
+  $('ed-1').addEventListener('click', () => setEd(true)); $('ed-0').addEventListener('click', () => setEd(false));
   $('c-2').addEventListener('click', () => setCol(true)); $('c-1').addEventListener('click', () => setCol(false));
   $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); refit(); });
   $('zin').addEventListener('click', () => zoomAt(1.6, W/2, Hh/2));
