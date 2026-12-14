@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-13T23:06:28+00:00",
+ "updated": "2026-12-14T06:01:11+00:00",
  "engine": "proxy",
  "monday": true,
  "weekly": false,
@@ -416,15 +416,16 @@
    ]
   },
   {
-   "title": "France considers 25 MW grid connections for hybrid solar and storage",
-   "link": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
-   "source": "pv magazine",
-   "date": "2026-12-12T07:00:00+00:00",
+   "title": "Pourquoi Arkema mise sur la R&D en France pour gagner la guerre des batteries",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOa2hFZHFRMWJHUzhadlRwVm9DTUp3blYwZFQ5a0w5ODdXQmJYbWtfWVFxS2JYZk80RkRRU1hueGh2bWkzamluVVNBZmRHckRLeVk1YWpONU5uR1VZWmVqM3ZQakFuR3hfYkt6M0hrdGRuU1QxNHhrYzM1T2J4ZGY0S2lMMmI4SUJmX3dUM2NMWkV0VVpIQlhuMzAyQmQ5Y3VmYXg4S2QyamZpenFNSlNoUnczbXpZUUZJdC1LVXVtVFF4bG5renJhQmNvVnJ5NTdiWGM4NXhoNHM3bkZlWUloTF8xdw?oc=5",
+   "source": "Les Echos",
+   "date": "2026-12-14T05:30:09+00:00",
    "n": 1,
    "tags": [
+    "fr",
     "power",
-    "regulation",
-    "renewables"
+    "watch",
+    "geopolitics"
    ]
   }
  ],
@@ -450,39 +451,41 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE émet un avis favorable sur le projet d'arrêté modifiant l'arrêté S24",
-   "headline_en": "The CRE issues a favorable opinion on the draft decree amending the S24 decree",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "esnoninterconnecteeshtml",
-     "title": "La CRE émet un avis favorable sur le projet d’arrêté modifiant l’arrêté S24 fixant les conditions de soutien des projets PV Bâtiment de puissance inférieure à 500 kWc en zones non interconnectées",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-emet-un-avis-favorable-sur-le-projet-darrete-modifiant-larrete-s24-fixant-les-conditions-de-soutien-des-projets-pv-batiment-de-puissance-inferieure-a-500-kwc-en-zones-non-interconnectees.html",
+     "id": "rdeconomiesrolandlescure",
+     "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+     "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
      "tags": [
       "fr",
-      "regulation",
+      "power",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "CRE"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE émet un avis favorable sur le projet d'arrêté modifiant l'arrêté S24. Le projet vise à adapter les cibles de développement sur les différents territoires visés par l'arrêté.",
-     "what_en": "The CRE issues a favorable opinion on the draft decree amending the S24 decree. The project aims to adapt the development targets for the different territories covered by the decree.",
+     "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
+     "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "corsecretarif9kwcs242026",
-     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
-     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
+     "id": "alarretdurantpresqueunan",
+     "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
+     "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "renewables"
+      "regulation"
      ],
+     "section": "nuclear_grid",
      "sources": [
       "L'EnerGeek",
       "Watts Else"
@@ -490,30 +493,28 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE propose un tarif distinct jusqu'à 9 kWc pour les installations solaires en Corse et outre-mer.",
-     "what_en": "The CRE proposes a distinct tariff up to 9 kWc for solar installations in Corsica and overseas.",
+     "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
+     "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rdesenrelectriques441436",
-     "title": "Budget : le point sur les tractations autour des EnR électriques",
-     "link": "https://www.greenunivers.com/2026/12/budget-le-point-sur-les-tractations-autour-des-enr-electriques-441436/",
+     "id": "eprotocole12decembre2026",
+     "title": "Nucléaire belge, l’État et Engie laissent passer l’échéance sans accord",
+     "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
      "tags": [
       "fr",
-      "power",
-      "deal",
-      "regulation",
-      "renewables"
+      "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "GreenUnivers"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gouvernement prépare la réintroduction des contrats solaires S6, S10 et S21 dans le budget.",
-     "what_en": "The government is preparing to reintroduce solar contracts S6, S10 and S21 in the budget.",
+     "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
+     "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set.",
      "for_you": null,
      "for_you_en": null
     },
@@ -527,100 +528,182 @@
       "renewables",
       "fr"
      ],
+     "section": "regulation",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE soutient une proposition pour augmenter le seuil de connexion pour les projets solaires et de stockage hybrides à 25 MW.",
-     "what_en": "The CRE supports a proposal to increase the connection threshold for hybrid solar and storage projects to 25 MW.",
+     "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
+     "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "njwz2xpoezkytmtbtjktqoc5",
-     "title": "Éolien en mer : alors que l’appel d’offres suit son cours, les doutes et les critiques sur le projet du parc à Oléron ressortent lors de la réunion publique à Rochefort",
-     "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQWVVic2NLd0hEalZURzlyeldycGRSdjBMcmVqTlEybkcwUUVXMlptMlhFYUxUUTZFU2lQQmhlVlpYaEt2VnBwU1JYWnJXN3dUbkdTS2E5ZnJQOWpLcl9XN0tEb21Ga1Rmcl9ycm5PTndNRURuSEJLSWRfM2ZTZjJab0JFcWo0N0Z6MWJhSDdscnRJVmJiVHY2M2w2eVkzWUhKLXlvc3h5QjVBaXFwUG84bFZJRU5TZmtZNHRtY3dyNHFQWnhQSWpRdXA0aF9ERGpVaVNaNVpzZmRuckpYdUt5TVVMVDVFM29jQVJDNno0TlB4d1dNVXhkTTRlcDMtNVZmNW45dWlvY3pmVlpYRlNiNW9vYllVdS1LcElJWXEwcnR5UlZfQW4tWW1MS1VzVTBtMlphMnJwZ2xpOEZkYTMtbTJKTQ?oc=5",
+     "id": "ariffsandconnectionrules",
+     "title": "EU reforms electricity grid tariffs and connection rules",
+     "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
+     "tags": [
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
+     "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "solairedanslattentedu493",
+     "title": "Budget : inquiète pour son avenir, la filière solaire dans l'attente du 49.3",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
+     "tags": [
+      "fr",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
+     "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "corsecretarif9kwcs242026",
+     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
+     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek",
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
+     "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "dcurtailmentcompensation",
+     "title": "EU court confirms wind curtailment compensation",
+     "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS",
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
+     "what_en": "Compensation must account for revenue lost under corporate power purchase agreements.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "p4t2luqjjntxpeshvpvhmoc5",
+     "title": "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
      "tags": [
       "fr",
       "regulation",
       "watch",
-      "renewables"
+      "power"
      ],
+     "section": "supply",
      "sources": [
-      "Sud Ouest"
+      "L'Energeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
+     "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rageindraftstrategicplan",
-     "title": "New York Power Authority targets 2.8GW of new battery storage in draft strategic plan",
-     "link": "https://www.energy-storage.news/new-york-power-authority-targets-2-8gw-of-new-battery-storage-in-draft-strategic-plan/",
+     "id": "2renewableenergyprojects",
+     "title": "Spain allocates €581 million to 722 renewable energy projects",
+     "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
      "tags": [
       "power",
-      "regulation",
       "renewables"
      ],
+     "section": "projects",
      "sources": [
-      "Energy-Storage.news"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La New York Power Authority prévoit 2,8 GW de stockage de batterie dans son plan stratégique.",
-     "what_en": "The New York Power Authority targets 2.8 GW of new battery storage in its draft strategic plan.",
+     "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
+     "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "tazvdznlzc053ajzhbmnvoc5",
-     "title": "Nucléaire, gaz, hydroélectricité... Le baromètre de l’énergie en France",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JYd1ctSXZXYm1oSjBEc3pMazhyVVVaX0N6a2Rnb1h4cU9rTGV1Y05IMW03eHdJYlZYQ1EtSXdvZVRzQ1FlOFJ1ajEtWWdNODZoemtLXzh4bXRxc0dxM2ZQUEdDWUJMUTBob0lpbi0xVV85ZnZfTk03RURoMVYtMy1NSWV1S1B5UmY3TXE2YlFaNDdKWXdGTXdFNDhMN0VoNjJiU1FqcmNmMXJ5cjk4OE9ZSGwwWnBEYUNrVURIVFI4ZnJTazVDZnlzc053ajZhbmNV?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "report",
-      "power",
-      "renewables",
-      "fr"
-     ],
-     "sources": [
-      "L'Usine Nouvelle"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un baromètre présente les différents modes de production d'énergie en France.",
-     "what_en": "An energy barometer presents different energy production modes in France.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ttpscarbonpulsecom580925",
-     "title": "CFTC: Producers extend CCA, narrow RGA net shorts",
-     "link": "https://carbon-pulse.com/580925/",
+     "id": "ttpscarbonpulsecom580707",
+     "title": "Euro Markets: EUAs drift amid end-of-year housekeeping, with focus on Brussels negotiations",
+     "link": "https://carbon-pulse.com/580707/",
      "tags": [
       "carbon",
-      "regulation",
-      "report"
+      "markets"
      ],
+     "section": "markets",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les producteurs ont étendu leur CCA et réduit leur RGA net.",
-     "what_en": "Producers extended their CCA and narrowed their RGA net shorts.",
+     "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
+     "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "manyoptionsgaslngtrading",
+     "title": "Too many options",
+     "link": "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+     "tags": [
+      "gas",
+      "markets",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Flux"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
+     "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared.",
      "for_you": null,
      "for_you_en": null
     }
@@ -648,51 +731,133 @@
     "markets",
     "post"
    ],
-   "headline": "L'Allemagne reporte l'appel d'offres pour l'éolien offshore à août 2027",
-   "headline_en": "Germany postpones offshore wind tender to August 2027",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "rdesenrelectriques441436",
-     "title": "Budget : le point sur les tractations autour des EnR électriques",
-     "link": "https://www.greenunivers.com/2026/12/budget-le-point-sur-les-tractations-autour-des-enr-electriques-441436/",
+     "id": "rdeconomiesrolandlescure",
+     "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+     "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
      "tags": [
       "fr",
       "power",
-      "deal",
-      "regulation",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gouvernement prépare la réintroduction des contrats solaires S6, S10 et S21 dans le budget.",
-     "what_en": "The government is preparing to reintroduce solar contracts S6, S10 and S21 in the budget.",
+     "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
+     "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "esnoninterconnecteeshtml",
-     "title": "La CRE émet un avis favorable sur le projet d’arrêté modifiant l’arrêté S24 fixant les conditions de soutien des projets PV Bâtiment de puissance inférieure à 500 kWc en zones non interconnectées",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-emet-un-avis-favorable-sur-le-projet-darrete-modifiant-larrete-s24-fixant-les-conditions-de-soutien-des-projets-pv-batiment-de-puissance-inferieure-a-500-kwc-en-zones-non-interconnectees.html",
+     "id": "alarretdurantpresqueunan",
+     "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
+     "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
      "tags": [
       "fr",
-      "regulation",
-      "renewables"
+      "power",
+      "regulation"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "CRE"
+      "L'EnerGeek",
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'ajustement des conditions de soutien pour les projets PV favorise la transition énergétique",
-     "what_en": "Adjusting support conditions for PV projects promotes energy transition",
+     "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
+     "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "eprotocole12decembre2026",
+     "title": "Nucléaire belge, l’État et Engie laissent passer l’échéance sans accord",
+     "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
+     "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "forhybridsolarandstorage",
+     "title": "France considers 25 MW grid connections for hybrid solar and storage",
+     "link": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
+     "tags": [
+      "power",
+      "regulation",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
+     "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ariffsandconnectionrules",
+     "title": "EU reforms electricity grid tariffs and connection rules",
+     "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
+     "tags": [
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
+     "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "solairedanslattentedu493",
+     "title": "Budget : inquiète pour son avenir, la filière solaire dans l'attente du 49.3",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
+     "tags": [
+      "fr",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
+     "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
      "id": "corsecretarif9kwcs242026",
@@ -704,6 +869,7 @@
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
       "L'EnerGeek",
       "Watts Else"
@@ -711,51 +877,113 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE propose un tarif distinct pour les installations solaires jusqu'à 9 kWc.",
-     "what_en": "The CRE proposes a distinct tariff for solar installations up to 9 kWc.",
+     "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
+     "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "leolienoffshoreaaout2027",
-     "title": "La loi n’est pas prête – L’Allemagne reporte l’appel d’offres pour l’éolien offshore à août 2027",
-     "link": "https://www.energiesdelamer.eu/2026/12/11/la-loi-nest-pas-prete-lallemagne-reporte-lappel-doffres-pour-leolien-offshore-a-aout-2027/",
+     "id": "dcurtailmentcompensation",
+     "title": "EU court confirms wind curtailment compensation",
+     "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
      "tags": [
-      "fr",
+      "power",
       "renewables",
-      "regulation"
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Énergies de la mer"
+      "reNEWS",
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "11/12/2026 – energiesdelamer.eu. L’Allemagne est en train de modifier sa législation sur l’éolien en mer, et son adoption n’est désormais pas prévue avant janvier, selon l’Association allemande de l’énergie éolienne […]",
-     "what_en": null,
+     "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
+     "what_en": "Compensation must account for revenue lost under corporate power purchase agreements.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "iomassenordalcoinauguree",
-     "title": "Montpellier : la chaufferie biomasse Nord Alco inaugurée",
-     "link": "https://wattselse.com/veille/article/4905/montpellier-la-chaufferie-biomasse-nord-alco-inauguree",
+     "id": "p4t2luqjjntxpeshvpvhmoc5",
+     "title": "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
      "tags": [
       "fr",
-      "power",
       "regulation",
-      "build",
-      "gas",
+      "watch",
+      "power"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
+     "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "2renewableenergyprojects",
+     "title": "Spain allocates €581 million to 722 renewable energy projects",
+     "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
+     "tags": [
+      "power",
       "renewables"
      ],
+     "section": "projects",
      "sources": [
-      "Watts Else"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le raccordement d’un réseau de chaleur biomasse peut réduire le recours au gaz et au fuel et stabiliser le prix local, mais l’effet dépend de la part renouvelable mesurée, de la qualité de l’approvisionnement en bois et du rythme réel des…",
-     "what_en": null,
+     "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
+     "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580707",
+     "title": "Euro Markets: EUAs drift amid end-of-year housekeeping, with focus on Brussels negotiations",
+     "link": "https://carbon-pulse.com/580707/",
+     "tags": [
+      "carbon",
+      "markets"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
+     "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "manyoptionsgaslngtrading",
+     "title": "Too many options",
+     "link": "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+     "tags": [
+      "gas",
+      "markets",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Flux"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
+     "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared.",
      "for_you": null,
      "for_you_en": null
     }
@@ -783,19 +1011,41 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE propose un tarif distinct pour les petites installations solaires",
-   "headline_en": "The CRE proposes a distinct tariff for small solar installations",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "corsecretarif9kwcs242026",
-     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
-     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
+     "id": "rdeconomiesrolandlescure",
+     "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+     "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
+     "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alarretdurantpresqueunan",
+     "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
+     "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "section": "nuclear_grid",
      "sources": [
       "L'EnerGeek",
       "Watts Else"
@@ -803,50 +1053,28 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE propose un tarif distinct pour les petites installations solaires en Corse et outre-mer jusqu’à 9 kWc.",
-     "what_en": "The CRE proposes a distinct tariff for small solar installations in Corsica and overseas up to 9 kWc.",
+     "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
+     "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "esnoninterconnecteeshtml",
-     "title": "La CRE émet un avis favorable sur le projet d’arrêté modifiant l’arrêté S24 fixant les conditions de soutien des projets PV Bâtiment de puissance inférieure à 500 kWc en zones non interconnectées",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-emet-un-avis-favorable-sur-le-projet-darrete-modifiant-larrete-s24-fixant-les-conditions-de-soutien-des-projets-pv-batiment-de-puissance-inferieure-a-500-kwc-en-zones-non-interconnectees.html",
+     "id": "eprotocole12decembre2026",
+     "title": "Nucléaire belge, l’État et Engie laissent passer l’échéance sans accord",
+     "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
      "tags": [
       "fr",
-      "regulation",
-      "renewables"
+      "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "CRE"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'ajustement des conditions de soutien pour les projets PV favorise la transition énergétique",
-     "what_en": "Adjusting support conditions for PV projects promotes energy transition",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "peenbaissepour2026441414",
-     "title": "France Renouvelables calcule des CSPE en baisse pour 2026",
-     "link": "https://www.greenunivers.com/2026/12/france-renouvelables-calcule-des-cspe-en-baisse-pour-2026-441414/",
-     "tags": [
-      "fr",
-      "power",
-      "markets",
-      "renewables"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Il n’a échappé à personne que les prix de l’électricité pour 2027 ont beaucoup augmenté dans l’Hexagone. L’association professionnelle France Renouvelables saute sur l’occasion, pour diffuser L’article France Renouvelables calcule des CSPE…",
-     "what_en": null,
+     "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
+     "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set.",
      "for_you": null,
      "for_you_en": null
     },
@@ -860,111 +1088,184 @@
       "renewables",
       "fr"
      ],
+     "section": "regulation",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE approuve une proposition pour augmenter le seuil de connexion pour les projets hybrides solaires et de stockage.",
-     "what_en": "The CRE approves a proposal to increase the connection threshold for hybrid solar and storage projects.",
+     "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
+     "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "vicedusolaireresidentiel",
-     "title": "TSUN à EnerGaïa 2026 : le stockage AC au service du solaire résidentiel",
-     "link": "https://www.lechodusolaire.fr/tsun-a-energaia-2026-le-stockage-ac-au-service-du-solaire-residentiel/?utm_source=rss&utm_medium=rss&utm_campaign=tsun-a-energaia-2026-le-stockage-ac-au-service-du-solaire-residentiel",
+     "id": "ariffsandconnectionrules",
+     "title": "EU reforms electricity grid tariffs and connection rules",
+     "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
+     "tags": [
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
+     "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "solairedanslattentedu493",
+     "title": "Budget : inquiète pour son avenir, la filière solaire dans l'attente du 49.3",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
+     "tags": [
+      "fr",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
+     "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "corsecretarif9kwcs242026",
+     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
+     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
      "tags": [
       "fr",
       "power",
       "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "L'Écho du solaire",
+      "L'EnerGeek",
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "TSUN présente ses micro-onduleurs haute puissance et sa gamme PowerTrunk de stockage résidentiel à couplage AC.",
-     "what_en": "TSUN presents its high-power micro-inverters and PowerTrunk residential storage range with AC coupling.",
+     "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
+     "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "osdanslhyfehydrogenevert",
-     "title": "Hydrogène vert : Messer investit 21 millions d’euros dans les actifs de Lhyfe",
-     "link": "https://www.gazdaujourdhui.fr/messer-investit-21-millions-euros-dans-lhyfe-hydrogene-vert/",
+     "id": "dcurtailmentcompensation",
+     "title": "EU court confirms wind curtailment compensation",
+     "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS",
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
+     "what_en": "Compensation must account for revenue lost under corporate power purchase agreements.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "p4t2luqjjntxpeshvpvhmoc5",
+     "title": "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
      "tags": [
       "fr",
-      "power",
       "regulation",
-      "deal",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "Gaz d'aujourd'hui",
-      "H2 Mobile"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Cette première rotation de capital teste un modèle où Lhyfe conserve l’exploitation des actifs tout en partageant leur financement avec un partenaire industriel ; elle allège la trésorerie sans prouver la montée en régime industrielle.…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ydrothermale202271202612",
-     "title": "Cinq projets pour préparer l’injection de gaz issu de la gazéification hydrothermale",
-     "link": "https://www.enerzine.com/cinq-projets-pour-preparer-linjection-de-gaz-issu-de-la-gazeification-hydrothermale/202271-2026-12",
-     "tags": [
-      "fr",
-      "power",
-      "gas",
-      "renewables",
-      "markets",
-      "watch"
-     ],
-     "sources": [
-      "Enerzine",
-      "Gaz-Mobilite.fr"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "En France, cinq projets retenus doivent préparer l’injection dans les réseaux du gaz renouvelable et bas-carbone produit par gazéification hydrothermale à partir de résidus organiques humides. Les travaux porteront notamment sur la…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tazvdznlzc053ajzhbmnvoc5",
-     "title": "Nucléaire, gaz, hydroélectricité... Le baromètre de l’énergie en France",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JYd1ctSXZXYm1oSjBEc3pMazhyVVVaX0N6a2Rnb1h4cU9rTGV1Y05IMW03eHdJYlZYQ1EtSXdvZVRzQ1FlOFJ1ajEtWWdNODZoemtLXzh4bXRxc0dxM2ZQUEdDWUJMUTBob0lpbi0xVV85ZnZfTk03RURoMVYtMy1NSWV1S1B5UmY3TXE2YlFaNDdKWXdGTXdFNDhMN0VoNjJiU1FqcmNmMXJ5cjk4OE9ZSGwwWnBEYUNrVURIVFI4ZnJTazVDZnlzc053ajZhbmNV?oc=5",
-     "tags": [
-      "markets",
-      "gas",
       "watch",
-      "report",
-      "power",
-      "renewables",
-      "fr"
+      "power"
      ],
+     "section": "supply",
      "sources": [
-      "L'Usine Nouvelle"
+      "L'Energeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un baromètre présente les différents modes de production d'énergie en France.",
-     "what_en": "An energy barometer presents different energy production modes in France.",
+     "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
+     "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "2renewableenergyprojects",
+     "title": "Spain allocates €581 million to 722 renewable energy projects",
+     "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
+     "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580707",
+     "title": "Euro Markets: EUAs drift amid end-of-year housekeeping, with focus on Brussels negotiations",
+     "link": "https://carbon-pulse.com/580707/",
+     "tags": [
+      "carbon",
+      "markets"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
+     "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "manyoptionsgaslngtrading",
+     "title": "Too many options",
+     "link": "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+     "tags": [
+      "gas",
+      "markets",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Flux"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
+     "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -990,42 +1291,41 @@
     "agenda",
     "post"
    ],
-   "headline": "L'Iran instaure un jour férié pour économiser l'énergie",
-   "headline_en": "Iran introduces a holiday to save energy",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "tockagecompterendu441218",
-     "title": "Financer un data center avec solaire + stockage [Compte rendu]",
-     "link": "https://www.greenunivers.com/2026/12/financer-un-data-center-avec-solaire-stockage-compte-rendu-441218/",
+     "id": "rdeconomiesrolandlescure",
+     "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+     "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
      "tags": [
       "fr",
       "power",
-      "deal",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Greensolver présente un retour d'expérience sur le financement d'un centre de données avec solaire et stockage",
-     "what_en": "Greensolver presents a case study on financing a data center with solar and storage",
+     "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
+     "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rspoureconomiserlenergie",
-     "title": "Avec les deuxièmes plus grandes réserves mondiales de gaz mais en manque pour se chauffer, l’Iran instaure un deuxième jour férié en quatre jours pour économiser l’énergie",
-     "link": "https://lenergeek.com/2026/12/12/avec-les-deuxiemes-plus-grandes-reserves-mondiales-de-gaz-mais-en-manque-pour-se-chauffer-liran-instaure-un-deuxieme-jour-ferie-en-quatre-jours-pour-economiser-lenergie/",
+     "id": "alarretdurantpresqueunan",
+     "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
+     "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "geopolitics",
-      "deal",
-      "gas"
+      "regulation"
      ],
+     "section": "nuclear_grid",
      "sources": [
       "L'EnerGeek",
       "Watts Else"
@@ -1033,140 +1333,217 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le cas montre qu’un pays doté des deuxièmes réserves mondiales de gaz peut manquer de combustible pour se chauffer et produire son électricité : la contrainte porte sur la chaîne d’extraction, d’investissement et de financement, pas sur la…",
-     "what_en": null,
+     "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
+     "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nrpmtnlb05keevittlqwqoc5",
-     "title": "Apple signs 100MW offshore wind PPA with EnBW in Germany",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPUGhvanhHLVJ5bVVMV3BBOTFBbUkwcGF5MlB6MGUxUEN0ZkM5V09YRmIxN211enBYYTJpUmNTbTBZOGE0RHBQWF9KSTlGTTJ0cW1BNVlCM2k4NWJFa3RrRFRkdXJ1OFNMa1R5aXNuOG1TeFl1WTEzeWVUSFRORTBvQnRpMTNLb05KeEVITTlQWQ?oc=5",
-     "tags": [
-      "markets",
-      "watch",
-      "renewables",
-      "deal"
-     ],
-     "sources": [
-      "BeBeez International",
-      "ad-hoc-news.de"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un contrat d'achat d'électricité éolienne offshore est signé.",
-     "what_en": "An offshore wind power purchase agreement is signed.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ju0znnfbhnfemu3rumtsqoc5",
-     "title": "Près de Rethel, la première batterie de stockage de l’électricité des Ardennes en construction",
-     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOVnJ1M2lIWlViLUFRR1BDd3V6amt1R3l5S0R3dXlqcG5ySG9ZUW82SHNpZExSZ3liSkIyQktKLS1XNkt5WkJ2UklzajB5Ni1uZ3FwR1RZNkU0M2tyMG5CR3R6WDI4T0l5VDFuQXRtT29PaFoxUW1vX3puaUlublZjb1RBcnJaM09xeUtzdVlZTU5zNlI2S1R6dlh5UTU0WHd4cHhiT3A1bGt3bHFGVXNRXzhkYks3RkgyWjU0ZnNfbHNFemU3RUMtSQ?oc=5",
+     "id": "eprotocole12decembre2026",
+     "title": "Nucléaire belge, l’État et Engie laissent passer l’échéance sans accord",
+     "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
      "tags": [
       "fr",
-      "power",
-      "watch"
-     ],
-     "sources": [
-      "L'Union"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "osdanslhyfehydrogenevert",
-     "title": "Hydrogène vert : Messer investit 21 millions d’euros dans les actifs de Lhyfe",
-     "link": "https://www.gazdaujourdhui.fr/messer-investit-21-millions-euros-dans-lhyfe-hydrogene-vert/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "deal",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "Gaz d'aujourd'hui",
-      "H2 Mobile"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Cette première rotation de capital teste un modèle où Lhyfe conserve l’exploitation des actifs tout en partageant leur financement avec un partenaire industriel ; elle allège la trésorerie sans prouver la montée en régime industrielle.…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "trecm02ejnbazbpn2d6uwoc5",
-     "title": "Siparex lève 315 M€ pour son deuxième fonds dédié au nucléaire français",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZm1fWnJEQWxEc0NnYWdNTjJQTWpuRzJqNVVZVWNPdTZfbU5pVHQ1al9jRDRCQWNscFZua1JRRm9GM1dKT0R4TzhuQnhCcDZIRWJWRHBJYjR2bUxkZ0FLc3B2enVFdTQ0ZDk4b3RTUzBuUk8zYzlLS2ItbTBhZGVxOF9TODdMSmdweTREcm02ejNBazBpN2d6Uw?oc=5",
-     "tags": [
-      "watch",
-      "follow",
-      "deal",
-      "power",
-      "fr"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "52n2fhc2trzkd6czv6uveoc5",
-     "title": "Uniper, Flower ink deal for 96 MW of BESS capacity in Germany",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPY2JXTHlQa1lNTEN2R2JWYnM1YjZBVDRHSXBqSDF1MlAwT1pBOWlUU3l1ZllRVldIMmJjaUZCVU0tTzlRXy0wRTJzR0h0LVNYLXVSbWN4S3hFUzRfME8yTGJqb2FVVlE3Y0QwN0dxZmVsRUhubTUybDZpY283OUhxU0p4Q2ZicEZNYjRHV0pYdWlOMG52N2FHc2tRZkd6czV6UVE?oc=5",
-     "tags": [
-      "renewables",
-      "watch",
-      "deal",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Renewables Now"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un accord pour une capacité de stockage d'énergie est conclu.",
-     "what_en": "An agreement for energy storage capacity is reached.",
+     "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
+     "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "0twhdepotentieltechnique",
-     "title": "Électrification et chaleur fatale : 120 TWh de potentiel technique",
-     "link": "https://wattselse.com/veille/article/4898/electrification-et-chaleur-fatale-120-twh-de-potentiel-technique",
+     "id": "forhybridsolarandstorage",
+     "title": "France considers 25 MW grid connections for hybrid solar and storage",
+     "link": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
+     "tags": [
+      "power",
+      "regulation",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
+     "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ariffsandconnectionrules",
+     "title": "EU reforms electricity grid tariffs and connection rules",
+     "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
+     "tags": [
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
+     "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "solairedanslattentedu493",
+     "title": "Budget : inquiète pour son avenir, la filière solaire dans l'attente du 49.3",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
+     "tags": [
+      "fr",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
+     "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "corsecretarif9kwcs242026",
+     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
+     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "deal"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
+      "L'EnerGeek",
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'ADEME estime à plus de 120 TWh les potentiels techniques de substitution aux fossiles dans l'industrie",
-     "what_en": "ADEME estimates more than 120 TWh of technical potential for substituting fossil fuels in industry",
+     "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
+     "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "dcurtailmentcompensation",
+     "title": "EU court confirms wind curtailment compensation",
+     "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS",
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
+     "what_en": "Compensation must account for revenue lost under corporate power purchase agreements.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "p4t2luqjjntxpeshvpvhmoc5",
+     "title": "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch",
+      "power"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
+     "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "2renewableenergyprojects",
+     "title": "Spain allocates €581 million to 722 renewable energy projects",
+     "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
+     "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580707",
+     "title": "Euro Markets: EUAs drift amid end-of-year housekeeping, with focus on Brussels negotiations",
+     "link": "https://carbon-pulse.com/580707/",
+     "tags": [
+      "carbon",
+      "markets"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
+     "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "manyoptionsgaslngtrading",
+     "title": "Too many options",
+     "link": "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+     "tags": [
+      "gas",
+      "markets",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Flux"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
+     "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1194,9 +1571,31 @@
     "agenda",
     "post"
    ],
-   "headline": "L'EPR de Flamanville restera à l'arrêt presque un an",
-   "headline_en": "Flamanville EPR to remain offline for almost a year",
+   "headline": null,
+   "headline_en": null,
    "stories": [
+    {
+     "id": "rdeconomiesrolandlescure",
+     "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+     "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
+     "tags": [
+      "fr",
+      "power",
+      "support",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
+     "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted.",
+     "for_you": null,
+     "for_you_en": null
+    },
     {
      "id": "alarretdurantpresqueunan",
      "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
@@ -1206,6 +1605,7 @@
       "power",
       "regulation"
      ],
+     "section": "nuclear_grid",
      "sources": [
       "L'EnerGeek",
       "Watts Else"
@@ -1213,8 +1613,196 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'EPR de Flamanville restera à l'arrêt durant presque un an. Les trois unités du site ont des arrêts de natures différentes.",
-     "what_en": "Flamanville EPR to remain offline for almost a year. The three units on the site have different types of outages.",
+     "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
+     "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "eprotocole12decembre2026",
+     "title": "Nucléaire belge, l’État et Engie laissent passer l’échéance sans accord",
+     "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
+     "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "forhybridsolarandstorage",
+     "title": "France considers 25 MW grid connections for hybrid solar and storage",
+     "link": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
+     "tags": [
+      "power",
+      "regulation",
+      "renewables",
+      "fr"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
+     "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ariffsandconnectionrules",
+     "title": "EU reforms electricity grid tariffs and connection rules",
+     "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
+     "tags": [
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
+     "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "solairedanslattentedu493",
+     "title": "Budget : inquiète pour son avenir, la filière solaire dans l'attente du 49.3",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
+     "tags": [
+      "fr",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "La Tribune"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
+     "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "corsecretarif9kwcs242026",
+     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
+     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek",
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
+     "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "dcurtailmentcompensation",
+     "title": "EU court confirms wind curtailment compensation",
+     "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "reNEWS",
+      "Recharge News"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
+     "what_en": "Compensation must account for revenue lost under corporate power purchase agreements.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "p4t2luqjjntxpeshvpvhmoc5",
+     "title": "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch",
+      "power"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
+     "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "2renewableenergyprojects",
+     "title": "Spain allocates €581 million to 722 renewable energy projects",
+     "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
+     "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580707",
+     "title": "Euro Markets: EUAs drift amid end-of-year housekeeping, with focus on Brussels negotiations",
+     "link": "https://carbon-pulse.com/580707/",
+     "tags": [
+      "carbon",
+      "markets"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
+     "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1227,141 +1815,17 @@
       "markets",
       "geopolitics"
      ],
+     "section": "markets",
      "sources": [
       "Energy Flux"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les fonds ont investi dans des options TTF après le début de la guerre US-Iran.",
-     "what_en": "Funds invested in TTF options after the start of the US-Iran war.",
+     "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
+     "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared.",
      "for_you": null,
      "for_you_en": null
-    },
-    {
-     "id": "misesurlessmrcespetitsre",
-     "title": "Pour décarboner son réseau de chaleur, la Finlande mise sur les SMR, ces petits réacteurs nucléaires que la France veut également développer",
-     "link": "https://wattselse.com/veille/article/4912/pour-decarboner-son-reseau-de-chaleur-la-finlande-mise-sur-les-smr-ces-petits-re",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "gas"
-     ],
-     "sources": [
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le chauffage urbain est un usage où l'électricité seule ne suffit pas : la chaleur nucléaire y entre en concurrence directe avec le gaz et la biomasse, ce qui déplace le débat SMR de la production électrique vers la décarbonation des…",
-     "what_en": null,
-     "for_you": "SMR pour le réseau de chaleur d'Helsinki avant 2040",
-     "for_you_en": "SMR for Helsinki's heating network before 2040"
-    },
-    {
-     "id": "tazvdznlzc053ajzhbmnvoc5",
-     "title": "Nucléaire, gaz, hydroélectricité... Le baromètre de l’énergie en France",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JYd1ctSXZXYm1oSjBEc3pMazhyVVVaX0N6a2Rnb1h4cU9rTGV1Y05IMW03eHdJYlZYQ1EtSXdvZVRzQ1FlOFJ1ajEtWWdNODZoemtLXzh4bXRxc0dxM2ZQUEdDWUJMUTBob0lpbi0xVV85ZnZfTk03RURoMVYtMy1NSWV1S1B5UmY3TXE2YlFaNDdKWXdGTXdFNDhMN0VoNjJiU1FqcmNmMXJ5cjk4OE9ZSGwwWnBEYUNrVURIVFI4ZnJTazVDZnlzc053ajZhbmNV?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "report",
-      "power",
-      "renewables",
-      "fr"
-     ],
-     "sources": [
-      "L'Usine Nouvelle"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un baromètre présente les différents modes de production d'énergie en France.",
-     "what_en": "An energy barometer presents different energy production modes in France.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ttpscarbonpulsecom580817",
-     "title": "UN carbon methodology panel weighs insurance, cash reserve as backstops for removal reversals",
-     "link": "https://carbon-pulse.com/580817/",
-     "tags": [
-      "carbon",
-      "markets"
-     ],
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un panel d'experts de l'ONU étudie des options pour couvrir les revers des retraits de carbone.",
-     "what_en": "A UN expert panel is exploring options to cover reversals of carbon removals.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "werofstatebackedauctions",
-     "title": "From MACSE to merchant?: How Italian BESS industry has matured through the ‘cold shower’ of state-backed auctions",
-     "link": "https://www.energy-storage.news/from-macse-to-merchant-how-italian-bess-industry-has-matured-through-the-cold-shower-of-state-backed-auctions/",
-     "tags": [
-      "power",
-      "markets"
-     ],
-     "sources": [
-      "Energy-Storage.news"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le secteur des BESS en Italie a mûri à travers les enchères étatiques.",
-     "what_en": "Italy's BESS sector has matured through state-backed auctions.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2220e167d49b4aa37d5daecc",
-     "title": "EEX Press Release - EEX supports Taiwan’s emerging emission trading with auction platform",
-     "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15790&cHash=d125b8862220e167d49b4aa37d5daecc",
-     "tags": [
-      "markets",
-      "carbon"
-     ],
-     "sources": [
-      "EEX"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "EEX a conçu une plateforme d'enchères pour le marché du carbone de Taiwan.",
-     "what_en": "EEX has designed an auction platform for Taiwan's carbon market.",
-     "for_you": "Première enchère simulée prévue pour Q1 2027",
-     "for_you_en": "First simulated auction scheduled for Q1 2027"
-    },
-    {
-     "id": "utyczhhq3pkve03c1c4qqoc5",
-     "title": "Fitch lifts oil and gas price forecasts after Iran conflict",
-     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbkZISzRKUzZPRmg4WFdnaXdzeWhCYnRjWlpBWlhNNTVQTVJyYU9YOUJGMDlqdkM5N3VodndIdTV2YjJ3enZQOTFCVlhzSFcwWWkwTE5jMFlKZGRRYXJTbEZ1cEw2UElFTmQwb3ExTTZiemJzX1FHOGM5a3g4VkZUbUtyczhHQ3pKVE03c1c4QQ?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "geopolitics"
-     ],
-     "sources": [
-      "UzDaily.uz"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'augmentation des prix du pétrole et du gaz peut avoir un impact sur la production d'électricité",
-     "what_en": "The increase in oil and gas prices may impact electricity production",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
     }
    ],
    "ai": true
@@ -1387,19 +1851,41 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE propose un tarif distinct pour les petites installations solaires",
-   "headline_en": "CRE proposes distinct tariff for small solar installations",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "corsecretarif9kwcs242026",
-     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
-     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
+     "id": "rdeconomiesrolandlescure",
+     "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
+     "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
      "tags": [
       "fr",
       "power",
-      "regulation",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
+     "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "alarretdurantpresqueunan",
+     "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
+     "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation"
+     ],
+     "section": "nuclear_grid",
      "sources": [
       "L'EnerGeek",
       "Watts Else"
@@ -1407,28 +1893,28 @@
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE propose un tarif distinct pour les petites installations solaires de Corse et outre-mer jusqu’à 9 kWc.",
-     "what_en": "CRE proposes distinct tariff for small solar installations in Corsica and overseas up to 9 kWc.",
+     "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
+     "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nyndnwejqwqlc4wvbtrueoc5",
-     "title": "EnerGaïa : Verkor et SIREA s’associent pour développer une offre française de stockage d’électricité",
-     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLWJEMDIxcG5oV0pGYUpMRWxfUjJUclgzb1VjZHp5SE5KWmdpRDYwa0JDazVOTnZpTmNWWWFSXzFjZ0hDV3NmM2ZaNE9NNnQ0UWMtS09NNndQeHZNT09yU3ZiUXkxNHlzVTliMTlDTlhpTzR3U1k3Wk01UDY0bVp4T2pGVk1OaHdxVXFUZWswTTRtT1lHZUd5cmdVQVpzTnQxYWEyU2lnbl9MMVlvSmNpZWVYeHNyNDNwejQwQlc4WVBTRUE?oc=5",
+     "id": "eprotocole12decembre2026",
+     "title": "Nucléaire belge, l’État et Engie laissent passer l’échéance sans accord",
+     "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
      "tags": [
       "fr",
-      "power",
-      "watch"
+      "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Tecsol Quotidien"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
+     "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1442,128 +1928,184 @@
       "renewables",
       "fr"
      ],
+     "section": "regulation",
      "sources": [
       "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La France envisage des connexions au réseau de 25 MW pour les projets solaires et de stockage hybrides.",
-     "what_en": "France considers 25 MW grid connections for hybrid solar and storage projects.",
+     "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
+     "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "3p0rxnoc09fwtdqdvrxdwoc5",
-     "title": "Comment un foyer français a réduit sa facture d’électricité de 26 % grâce au stockage intelligent de Zendure",
-     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTWtDZlE2R1JaQmxTblJMMFNqaGhPWXhLSF9iT1RVMEtXbTVZTGU1Z2NocS1nb2lFNTJXdDdaNFdUWEY0OFFhZ3AyNzFTOEFVTVR4d3N1Znd3Ql8tenJ0ZVRnSXgwMHNPa1NOVGJRT2pXVHRZbk5BQTAybXBCNUFlbkdIVlEtanJtMTFpaEhCOGwwYWtfcnQwV0UtOWNhV3hlSkdlam04TWt4RWk2OXBzRy1WN3NZUEhsWjFrdlFNUGVVOVhIbHZtdmFVR3p0RXNoc09fWTdqdVRXdw?oc=5",
+     "id": "ariffsandconnectionrules",
+     "title": "EU reforms electricity grid tariffs and connection rules",
+     "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
      "tags": [
-      "fr",
-      "power",
-      "watch"
+      "power"
      ],
+     "section": "regulation",
      "sources": [
-      "STUFF Magazine"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
+     "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ydrothermale202271202612",
-     "title": "Cinq projets pour préparer l’injection de gaz issu de la gazéification hydrothermale",
-     "link": "https://www.enerzine.com/cinq-projets-pour-preparer-linjection-de-gaz-issu-de-la-gazeification-hydrothermale/202271-2026-12",
+     "id": "solairedanslattentedu493",
+     "title": "Budget : inquiète pour son avenir, la filière solaire dans l'attente du 49.3",
+     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
      "tags": [
       "fr",
-      "power",
-      "gas",
-      "renewables",
-      "markets",
-      "watch"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Enerzine",
-      "Gaz-Mobilite.fr"
+      "La Tribune"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Cinq projets préparent l’injection de gaz issu de la gazéification hydrothermale dans les réseaux.",
-     "what_en": "Five projects prepare for injection of gas from hydrothermal gasification into networks.",
+     "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
+     "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "misesurlessmrcespetitsre",
-     "title": "Pour décarboner son réseau de chaleur, la Finlande mise sur les SMR, ces petits réacteurs nucléaires que la France veut également développer",
-     "link": "https://wattselse.com/veille/article/4912/pour-decarboner-son-reseau-de-chaleur-la-finlande-mise-sur-les-smr-ces-petits-re",
+     "id": "corsecretarif9kwcs242026",
+     "title": "Solaire en Corse et outre-mer, la CRE veut un tarif distinct jusqu’à 9 kWc",
+     "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "gas"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
+      "L'EnerGeek",
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le chauffage urbain est un usage où l'électricité seule ne suffit pas : la chaleur nucléaire y entre en concurrence directe avec le gaz et la biomasse, ce qui déplace le débat SMR de la production électrique vers la décarbonation des…",
-     "what_en": null,
+     "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
+     "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rdesenrelectriques441436",
-     "title": "Budget : le point sur les tractations autour des EnR électriques",
-     "link": "https://www.greenunivers.com/2026/12/budget-le-point-sur-les-tractations-autour-des-enr-electriques-441436/",
+     "id": "dcurtailmentcompensation",
+     "title": "EU court confirms wind curtailment compensation",
+     "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
      "tags": [
-      "fr",
-      "power",
-      "deal",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le gouvernement prépare la réintroduction des contrats solaires S6, S10 et S21 dans le budget.",
-     "what_en": "Government prepares reintroduction of solar contracts S6, S10 and S21 in budget.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tazvdznlzc053ajzhbmnvoc5",
-     "title": "Nucléaire, gaz, hydroélectricité... Le baromètre de l’énergie en France",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQS3JYd1ctSXZXYm1oSjBEc3pMazhyVVVaX0N6a2Rnb1h4cU9rTGV1Y05IMW03eHdJYlZYQ1EtSXdvZVRzQ1FlOFJ1ajEtWWdNODZoemtLXzh4bXRxc0dxM2ZQUEdDWUJMUTBob0lpbi0xVV85ZnZfTk03RURoMVYtMy1NSWV1S1B5UmY3TXE2YlFaNDdKWXdGTXdFNDhMN0VoNjJiU1FqcmNmMXJ5cjk4OE9ZSGwwWnBEYUNrVURIVFI4ZnJTazVDZnlzc053ajZhbmNV?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch",
-      "report",
       "power",
       "renewables",
-      "fr"
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "L'Usine Nouvelle"
+      "reNEWS",
+      "Recharge News"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un baromètre présente les différents modes de production d'énergie en France.",
-     "what_en": "An energy barometer presents different energy production modes in France.",
+     "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
+     "what_en": "Compensation must account for revenue lost under corporate power purchase agreements.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "p4t2luqjjntxpeshvpvhmoc5",
+     "title": "Petits producteurs d’électricité : le contrat d’injection d’Enedis change au 1er janvier",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch",
+      "power"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
+     "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "2renewableenergyprojects",
+     "title": "Spain allocates €581 million to 722 renewable energy projects",
+     "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
+     "tags": [
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
+     "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom580707",
+     "title": "Euro Markets: EUAs drift amid end-of-year housekeeping, with focus on Brussels negotiations",
+     "link": "https://carbon-pulse.com/580707/",
+     "tags": [
+      "carbon",
+      "markets"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
+     "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "manyoptionsgaslngtrading",
+     "title": "Too many options",
+     "link": "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+     "tags": [
+      "gas",
+      "markets",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "Energy Flux"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
+     "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1605,9 +2147,9 @@
   }
  ],
  "pinned": null,
- "brief": "Spot France à 191 €/MWh pour aujourd’hui (+22 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −2,2 €/MWh sur le Cal 2027 (114 €/MWh), le Cal finit en dessous (nucléaire et demande détendus). Les années 2028 et 2029 suivent. Le spot recule sur la semaine (−24 %). Plus de vent que la normale sur 2 semaines : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 50,7 GW (−0,2 GW sur la semaine, −2,3 GW sur un an). 6,0 GW sous la prévision de l’exploitant (56,7 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 74 €/MWh (−9,2 % sur 7 jours), au plus bas sur 60 jours. Stocks UE −12,7 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −0,8 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 82,0 €/t).",
- "brief_en": "France spot at 191 €/MWh for today (+22 % on the day before). Over the last 12 months, 10 €/MWh more on gas (TTF 2027) added about 10 €/MWh to French Cal 2027: over the week, gas alone would weigh ≈ −2.2 €/MWh on Cal 2027 (114 €/MWh), the Cal ends below that (nuclear and demand relaxed). 2028 and 2029 follow. Spot eases over the week (−24 %). Windier than normal in 2 weeks: lower prices, more negative hours at midday. Nuclear available 50.7 GW (−0.2 GW on the week, −2.3 GW on a year). 6.0 GW below the operator's forecast (56.7 GW): more gas called, supports prices. TTF gas at 74 €/MWh (−9.2 % on 7 days), at a 60-day low. EU storage −12.7 pts on a year: less margin for winter, a support for prices. Carbon: −0.8 €/MWh on a gas plant's cost over the week (EUA at 82.0 €/t).",
+ "brief": "Le spot français remonte à 191 €/MWh pour ce lundi, en hausse de 22 % sur dimanche, avec un vent environ 25 % sous sa normale. Il reste sous l'Allemagne, à 200 €/MWh. Le vent reviendrait dès mercredi, plus tôt que prévu, et soufflerait environ deux fois plus que la normale du 18 au 20 décembre, malgré un mardi encore peu venté. Le nucléaire disponible remonte à environ 51,8 GW d'après les arrêts déclarés, mais reste 4,9 GW sous la prévision de l'exploitant. Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver.",
+ "brief_en": "The French spot rises back to 191 €/MWh for this Monday, up 22 % on Sunday, with wind about 25 % below normal. It stays below Germany, at 200 €/MWh. Wind would return from Wednesday, earlier than forecast, and blow about twice as hard as normal from 18 to 20 December, despite a still low-wind Tuesday. Available nuclear rises to about 51.8 GW according to declared outages, but stays 4.9 GW below the operator's forecast. Gas stays at 74 €/MWh, near its three-month low, and the January contract trades at 185 €/MWh at Friday's close: the market pays only about 7 €/MWh above a gas plant's cost for the first month of winter.",
  "brief_links": [],
  "parliament": [],
- "brief_auto": "expert"
+ "brief_auto": "claude"
 }
