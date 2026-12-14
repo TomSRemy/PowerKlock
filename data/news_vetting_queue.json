@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:47:38+00:00",
+ "updated": "2026-12-14T17:47:07+00:00",
  "outlets": [
   {
    "outlet": "24 Heure Info",
@@ -68,6 +68,12 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Invezz",
+   "site": "invezz.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "Journal du Luxe",
    "site": "journalduluxe.fr",
    "n": 1,
@@ -110,12 +116,6 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Orange Actualités",
-   "site": "actu.orange.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "PricePedia",
    "site": "pricepedia.it",
    "n": 1,
@@ -128,8 +128,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Rigzone",
-   "site": "rigzone.com",
+   "outlet": "Rhône FM",
+   "site": "rhonefm.ch",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -140,8 +140,20 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "USA Herald",
    "site": "usaherald.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Yahoo Life France",
+   "site": "fr.style.yahoo.com",
    "n": 1,
    "first_seen": "2026-12-14"
   }
