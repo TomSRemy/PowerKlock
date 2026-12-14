@@ -14,6 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-u
 h1{font:700 clamp(28px,4vw,44px)/1.05 Outfit,Inter,sans-serif;margin:0;color:var(--y)}
 button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+[hidden]{display:none!important}
 button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
 button:disabled{opacity:.45;cursor:not-allowed}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) auto;height:100vh;min-height:620px}
@@ -87,7 +88,7 @@ details p{margin:6px 0}
     <button id="play" aria-label="Lecture">▶</button>
     <canvas id="strip" aria-hidden="true"></canvas>
     <div>
-      <input type="range" id="slider" min="0" max="23" step="1" value="14" aria-label="Heure">
+      <input type="range" id="slider" min="0" max="23.99" step="0.01" value="14.5" aria-label="Heure">
       <div class="hrow"><span>0 h</span><span id="hour"></span><span>24 h</span></div>
     </div>
   </div>
@@ -104,6 +105,10 @@ details p{margin:6px 0}
       <button id="t-all" aria-pressed="true" data-t="all">Les deux</button>
       <button id="t-w" aria-pressed="false" data-t="wind">Éolien</button>
       <button id="t-s" aria-pressed="false" data-t="solar">Solaire</button>
+    </div>
+    <div class="modes" id="colbox">
+      <button id="c-2" aria-pressed="true" data-t="col2">Deux couleurs</button>
+      <button id="c-1" aria-pressed="false" data-t="col1">Une couleur</button>
     </div>
     <div id="satbox" hidden>
       <h2 data-t="sath">Ouvrages contraints (RTE, horizon 3–5 ans)</h2>
@@ -133,6 +138,7 @@ const T = {
   fr: {title:"Le réseau s'allume", label:"Flux estimés par un calcul de flux simplifié, recalé sur éCO2mix régional · part EnR par traçage des flux", mode:'Mode', inj:'Flux EnR', ld:'Charge', sat:'Saturation', px:'Prix',
     satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = flux EnR estimé qui y passe à cette heure, rapporté à son pic du jour.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
     occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'flux EnR estimé', ldh:'Lignes les plus chargées (estimation)', ldnote:'Flux total estimé rapporté à une capacité type par tension et par circuit (les capacités réelles ne sont pas publiques, sauf pour les lignes publiées par JAO).', lload:'Charge estimée / capacité type', share:'EnR', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
+    col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Interconnexions (flux physiques)',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
@@ -141,6 +147,7 @@ const T = {
   en: {title:'The grid lights up', label:'Flows estimated by a simplified power flow, recalibrated on RTE regional éCO2mix · renewable share by flow tracing', mode:'Mode', inj:'Renewable flow', ld:'Loading', sat:'Saturation', px:'Price',
     satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = estimated renewable flow through it at this hour, against its peak of the day.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
     occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'estimated renewable flow', ldh:'Most loaded lines (estimate)', ldnote:'Estimated total flow against a typical rating per voltage and circuit (actual ratings are not public, except for the lines JAO publishes).', lload:'Estimated loading / typical rating', share:'renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
+    col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Interconnectors (physical flows)',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
@@ -154,7 +161,7 @@ const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maxi
 const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
 const DAY = '2026-04-05';
 
-let G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, mode = 'inj', tech = 'all', playing = false;
+let G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, playing = false;
 let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
 let load = LD.all, acc = AC.all, inj = IJ.all, view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
 const cv = $('c'), ctx = cv.getContext('2d');
@@ -194,6 +201,7 @@ function project() {
     return secs.map(p => { const c = [0]; for (let i = 1; i < p.length; i++) c.push(c[i-1] + Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1])); return {p, c, len: c[c.length-1]}; });
   });
   // does the drawing of each edge start at its end a (then a positive flow, a → b, runs forward)?
+  if (FL) xstubs();
   FW = G.e.map(([a, b], e) => { const p = S[e][0].p[0]; return Math.hypot(p[0]-N[a][0], p[1]-N[a][1]) <= Math.hypot(p[0]-N[b][0], p[1]-N[b][1]); });
 }
 let S = [];
@@ -234,7 +242,17 @@ const REF = {400:1500, 225:350, 150:220, 90:110, 63:80, 45:60};   // indicative 
 let TH = [];
 const LDC = [[40,52,68],[255,253,130],[249,168,92],[224,74,62]];   // loading: low, ~60 %, ~90 %, over the typical rating
 const ldCol = x => x < .6 ? mix(LDC[0], LDC[1], x/.6) : x < .9 ? mix(LDC[1], LDC[2], (x-.6)/.3) : mix(LDC[2], LDC[3], Math.min(1, (x-.9)/.3));
-const ldx = (h, e) => Math.abs(FL.f[h][e]) / FL.r[e];
+const ldx = (h, e) => Math.abs(cur.f[e]) / FL.r[e];
+// continuous time: every hourly series is blended between the two hours around Hf
+function blend(arr, hf) { const h0 = Math.floor(hf) % 24, h1 = (h0 + 1) % 24, a = hf - Math.floor(hf), A = arr[h0], B = arr[h1], o = new Float32Array(A.length); for (let i = 0; i < A.length; i++) o[i] = A[i] + (B[i] - A[i]) * a; return o; }
+let cur = null;   // the blended state drawn now
+function state() {
+  const f = blend(FL.f, Hf), lw = blend(LD.w, Hf), ls = blend(LD.s, Hf);
+  const L = tech === 'w' ? lw : tech === 's' ? ls : lw.map((v, e) => v + ls[e]);
+  cur = {f, lw, ls, L, x: Object.fromEntries(Object.entries(FL.x).map(([k, v]) => { const h0 = Math.floor(Hf) % 24, a = Hf - Math.floor(Hf); return [k, v.mw[h0] + (v.mw[(h0+1)%24] - v.mw[h0]) * a]; }))};
+}
+// colour of a renewable flow: one colour per technology filter, or wind teal → solar amber by the solar share of the line
+function rcol(e) { if (tech !== 'all' || !two) return TC[tech]; const w = cur.lw[e], s = cur.ls[e]; return mix(TC.w, TC.s, s / ((w + s) || 1)); }
 const lit = (mw, kv) => Math.min(1, (mw / REF[kv]) ** 0.6);
 const WID = {400:2.4, 225:1.5, 150:1.2, 90:0.8, 63:0.7, 45:0.6};
 const BW = {400:0.9, 225:0.6, 150:0.5, 90:0.4, 63:0.32, 45:0.3};     // hairline network, by voltage
@@ -260,7 +278,7 @@ function drawSat(c, z) {
 }
 
 function drawStatic() {
-  const c = cctx, h = H, L = load[h], z = Math.sqrt(view.k);
+  state(); const c = cctx, h = H, L = cur.L, z = Math.sqrt(view.k), a = Hf - Math.floor(Hf), h1 = (h + 1) % 24;
   c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,Hh);
   // regions
   c.lineWidth = 0.6; c.strokeStyle = '#1a2533'; c.fillStyle = '#040d18';
@@ -275,48 +293,81 @@ function drawStatic() {
   // parks: one crisp dot per commune and technology, brighter as it produces
   F.d.forEach((d, i) => {
     if (tech !== 'all' && d[2] !== tech) return;
-    const u = dotUnit[i]; const lf = u < 0 ? 0 : (d[2]==='w' ? D.lfw[u][h] : D.lfs[u][h]);
+    const u = dotUnit[i], q = d[2]==='w' ? D.lfw[u] : D.lfs[u]; const lf = u < 0 ? 0 : q[h] + (q[h1] - q[h]) * a;
     const p = dotsP[i], r = Math.max(0.5, Math.sqrt(d[3]) * 0.12 * z);
     c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.12+0.5*lf})` : `rgba(251,191,36,${0.1+0.45*lf})`;
     c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
   });
   if (mode === 'sat') { drawSat(c, z); dirty = false; return; }
   if (mode === 'ld') {
-    const ord = [...G.e.keys()].filter(e => FL.f[h][e] !== 0).sort((a, b) => ldx(h, a) - ldx(h, b));
+    const ord = [...G.e.keys()].filter(e => cur.f[e] !== 0).sort((a, b) => ldx(h, a) - ldx(h, b));
     for (const e of ord) {
       const kv = G.e[e][2], x = ldx(h, e);
-      c.strokeStyle = `rgba(${ldCol(x)},${0.45 + 0.55*Math.min(1, x)})`; c.lineWidth = Math.max(BW[kv], mwW(Math.abs(FL.f[h][e]) / 2)) * z;
+      c.strokeStyle = `rgba(${ldCol(x)},${0.45 + 0.55*Math.min(1, x)})`; c.lineWidth = Math.max(BW[kv], mwW(Math.abs(cur.f[e]) / 2)) * z;
       c.beginPath(); path(c, e); c.stroke();
     }
-    dirty = false; return;
+    drawX(c, z); dirty = false; return;
   }
   // lit lines, weakest first
-  const ph = priceH(h), pc = ph < 0 ? mix(CM, CN, Math.min(1, -ph/90)) : mix(CM, CP, Math.min(1, ph/120));
+  const ph = priceH(h) + (priceH(h1) - priceH(h)) * a, pc = ph < 0 ? mix(CM, CN, Math.min(1, -ph/90)) : mix(CM, CP, Math.min(1, ph/120));
   const order = [...L.keys()].filter(e => L[e] > 1).sort((a,b)=> L[a]/REF[G.e[a][2]] - L[b]/REF[G.e[b][2]]);
   for (const e of order) {
     const kv = G.e[e][2], x = lit(L[e], kv);
     // the line itself in a deeper shade, so that the moving light on it stands out
-    const col = mode === 'px' ? pc : dim(TC[tech], 0.78);
+    const col = mode === 'px' ? pc : dim(rcol(e), 0.78);
     c.strokeStyle = `rgba(${col},${0.25 + 0.65*x})`; c.lineWidth = Math.max(BW[kv], mwW(L[e])) * z;
     c.beginPath(); path(c, e); c.stroke();
   }
+  drawX(c, z);
   dirty = false;
+}
+// interconnectors: a short stub from each border substation towards the neighbour, width by MW, label with the hourly flow
+const XDIR = {Belgium: [0.7, -1], Germany: [1, -0.15], Switzerland: [1, 0.15], Italy: [1, 0.45], Spain: [0, 1], 'United Kingdom': [0, -1]};
+// labels beside the stubs, away from the title and the legend: Spain to the west of its westernmost line
+const XLAB = {Spain: 'w', 'United Kingdom': 'e'};
+let XS = [];
+function xstubs() {
+  const z = Math.sqrt(view.k);
+  XS = Object.entries(FL.x).map(([k, v]) => {
+    const d = XDIR[k], l = Math.hypot(d[0], d[1]), u = [d[0]/l, d[1]/l], L = 34 * z;
+    const segs = v.n.map(n => { const p = N[n], q = [p[0] + u[0]*L, p[1] + u[1]*L]; return {p: [p, q], c: [0, L], len: L}; });
+    const cx = segs.reduce((s, g) => s + g.p[1][0], 0) / segs.length, cy = segs.reduce((s, g) => s + g.p[1][1], 0) / segs.length;
+    if (XLAB[k] === 'w') { const g = segs.reduce((m, g) => g.p[1][0] < m.p[1][0] ? g : m); return {k, segs, lab: [g.p[1][0] - 8, g.p[1][1] - 26], u: [-1, 0]}; }
+    if (XLAB[k] === 'e') return {k, segs, lab: [cx + 10, cy - 22], u: [1, 0]};
+    return {k, segs, lab: [cx + u[0]*10*z, cy + u[1]*10*z], u};
+  });
+}
+const XC = [150, 170, 196];
+function drawX(c, z) {
+  if (mode === 'sat') return;
+  for (const x of XS) {
+    const mw = cur.x[x.k], w = Math.max(0.6, mwW(Math.abs(mw) / x.segs.length)) * z;
+    c.strokeStyle = `rgba(${XC},${0.35 + 0.4 * Math.min(1, Math.abs(mw) / 3000)})`; c.lineWidth = w; c.setLineDash([2*z, 3*z]);
+    for (const g of x.segs) { c.beginPath(); c.moveTo(g.p[0][0], g.p[0][1]); c.lineTo(g.p[1][0], g.p[1][1]); c.stroke(); }
+    c.setLineDash([]);
+    c.font = `${Math.round(11 * Math.min(1.3, z))}px Inter, sans-serif`; c.textAlign = x.u[0] < -0.2 ? 'right' : x.u[0] > 0.2 ? 'left' : 'center'; c.textBaseline = x.u[1] > 0.5 ? 'top' : x.u[1] < -0.5 ? 'bottom' : 'middle';
+    c.fillStyle = '#A9B6C6'; c.fillText(t('CTRY')[x.k], x.lab[0], x.lab[1] - (x.u[1] > 0.5 ? 0 : 7));
+    c.fillStyle = mw >= 0 ? '#5CB2F5' : '#E8C66A';
+    c.fillText(`${t(mw >= 0 ? 'ximp' : 'xexp')} ${nf(Math.abs(mw)/1000, 1)} GW`, x.lab[0], x.lab[1] + (x.u[1] > 0.5 ? 14 : 7));
+  }
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
 }
 
 // particles move from each substation towards its parent, faster and denser with load
-let tt = 0, last = performance.now();
+let tt = 0, last = performance.now(), lastDraw = 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
-  if (dirty) drawStatic();
+  if (playing) { Hf = (Hf + dt / 2.4) % 24; if (now - lastDraw > 70) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } else stripMark(); } }
+  if (dirty) { drawStatic(); lastDraw = now; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const L = load[H], z = Math.sqrt(view.k);
-    const pcol = mode === 'px' ? '207,230,255' : mode === 'ld' ? '255,224,170' : TC[tech].join(',');
+    const L = cur.L, z = Math.sqrt(view.k);
+    const pc0 = mode === 'px' ? '207,230,255' : mode === 'ld' ? '255,224,170' : null;
     ctx.lineCap = 'round';
     for (let e = 0; e < L.length && mode !== 'sat'; e++) {
-      const fv = FL.f[H][e];
+      const fv = cur.f[e], pcol = pc0 || rcol(e).join(',');
       const mw = mode === 'ld' ? Math.abs(fv) : L[e];
       const x = mode === 'ld' ? Math.min(1, ldx(H, e)) : lit(L[e], G.e[e][2]);
       if (mw < 8 || x < 0.1) continue;
@@ -340,6 +391,17 @@ function frame(now) {
           ctx.lineTo(q[0], q[1]); ctx.stroke();
         }
       });
+    }
+    // interconnectors: light runs in for an import, out for an export
+    if (mode !== 'sat') for (const x of XS) {
+      const mw = cur.x[x.k], k = Math.min(1, Math.abs(mw) / 3000); if (Math.abs(mw) < 50) continue;
+      const w = Math.max(0.9, mwW(Math.abs(mw) / x.segs.length)) * z, sp = 30 + 60 * k;
+      for (const g of x.segs) for (let j = 0; j < 2; j++) {
+        const d = ((tt * sp + j * g.len / 2) % g.len), head = mw < 0 ? d : g.len - d, back = mw < 0 ? Math.max(0, head - 12*z) : Math.min(g.len, head + 12*z);
+        const q = at(g, head), r = at(g, back), gr = ctx.createLinearGradient(r[0], r[1], q[0], q[1]);
+        gr.addColorStop(0, `rgba(${XC},0)`); gr.addColorStop(1, `rgba(220,228,238,${0.5 + 0.4*k})`);
+        ctx.strokeStyle = gr; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(r[0], r[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+      }
     }
     ctx.globalAlpha = 1;
   }
@@ -365,7 +427,7 @@ function panel() {
   $('regs').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r.n)}</span><span class="bar"><span style="width:${100*r.w/mx}%;background:var(--wind)"></span><span style="width:${100*r.s/mx}%;background:var(--sol)"></span></span><span class="n">${nf(r.w + r.s)}</span></div>`).join('');
   $('hour').textContent = `${h} h – ${h+1} h`;
   $('find').textContent = T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
-  $('slider').value = h;
+  if (!playing) $('slider').value = Hf;
   if (mode === 'sat') satPanel();
   if (mode === 'ld') ldPanel();
   strip();
@@ -383,7 +445,7 @@ function satPanel() {
 function ldPanel() {
   const h = H, rows = [...G.e.keys()].filter(e => G.e[e][2] >= 225).sort((a, b) => ldx(h, b) - ldx(h, a)).slice(0, 10);
   $('ldlist').innerHTML = rows.map(e => {
-    const [a, b, kv] = G.e[e], f = FL.f[h][e], [o, d] = f >= 0 ? [a, b] : [b, a], x = ldx(h, e), sh = FL.w[h][e] + FL.s[h][e];
+    const [a, b, kv] = G.e[e], f = cur.f[e], [o, d] = f >= 0 ? [a, b] : [b, a], x = ldx(h, e), sh = FL.w[h][e] + FL.s[h][e];
     return `<div class="sat"><b>${esc(G.n[o][1])} → ${esc(G.n[d][1])}</b><span class="r" style="color:rgb(${ldCol(x)})">${nf(100 * x)} %</span>`
       + `<span class="m">${kv} ${t('kv')} · ${nf(Math.abs(f))} MW · ${t('share')} ${nf(sh)} %${FL.c[e] > 1 ? ' · ' + FL.c[e] + ' circuits' : ''}</span></div>`;
   }).join('');
@@ -401,6 +463,7 @@ function strip() {
   res.forEach((v, h) => { c.lineTo(h/24*w, hh - v/rm*(hh-8)); c.lineTo((h+1)/24*w, hh - v/rm*(hh-8)); }); c.lineTo(w, hh); c.fill();
   // selected hour
   c.fillStyle = 'rgba(255,253,130,.14)'; c.fillRect(H/24*w, 0, w/24, hh);
+  c.fillStyle = '#FFFD82'; c.fillRect(Hf/24*w - 0.75, 0, 1.5, hh);
   // zero line, price in steps (one price per quarter-hour)
   c.strokeStyle = '#2a3a4c'; c.beginPath(); c.moveTo(0, y(0)); c.lineTo(w, y(0)); c.stroke();
   for (let i = 0; i < q.length; i++) { c.fillStyle = q[i] < 0 ? 'rgba(92,178,245,.55)' : 'rgba(237,105,101,.35)'; c.fillRect(x(i), Math.min(y(0), y(q[i])), w/q.length + .5, Math.abs(y(q[i]) - y(0))); }
@@ -414,7 +477,9 @@ function legend() {
   $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>`
       : mode === 'ld' ? `<span>${t('lload')} : ${[[0.2,'20 %'],[0.6,'60 %'],[0.9,'90 %'],[1.2,'> 100 %']].map(([x, l]) => `<i class="dot" style="background:rgb(${ldCol(x)});margin-left:6px"></i>${l}`).join(' ')}</span>`
       : mode === 'sat' ? `<span>${t('lsat')} : ${OCC.map((c, i) => `<i class="dot" style="background:rgb(${c});margin-left:6px"></i>${t('occ')[i]}`).join(' ')}</span>`
+      : tech === 'all' && two ? `<span><i class="grad" style="background:linear-gradient(90deg,var(--wind),var(--sol))"></i>${t('lmix')}</span>`
       : `<span><i class="grad" style="background:linear-gradient(90deg,#1b2330,${tg})"></i>${t('lines')}</span>`)
+    + (mode === 'sat' ? '' : `<span><i class="grad" style="background:rgb(${XC})"></i>${t('lx')}</span>`)
     + `<span><i class="dot" style="background:var(--wind)"></i>${t('parksW')}</span><span><i class="dot" style="background:var(--sol)"></i>${t('parksS')}</span>`;
 }
 function texts() {
@@ -436,6 +501,7 @@ function meth() {
     <p><b>Validation.</b> ${valText()}</p>
     <p><b>Limites.</b> Ni la configuration réelle du réseau (lignes ouvertes, transformateurs déphaseurs), ni les capacités réelles des lignes ne sont publiques : la charge est rapportée à une capacité type par tension et par circuit. Réseau aérien de juin 2023. Ce sont des flux estimés, pas des flux mesurés.</p>
     <p><b>Saturation.</b> Ouvrages listés par RTE dans ses contraintes résiduelles prospectives (horizon 3 à 5 ans, S3REnR) : dépassement maximal (MW que l’ouvrage ne peut transiter), fréquence et durée attendues, postes qui l’influencent. L’intensité de l’heure rapporte l’injection EnR modélisée qui traverse l’ouvrage à son pic du jour : elle ne compte ni la consommation locale, ni le nucléaire, ni les échanges, ce n’est pas un taux de charge réel.</p>
+    <p><b>Lecture.</b> Le temps est continu : chaque grandeur est interpolée linéairement entre deux heures publiées. En « deux couleurs », une ligne passe du vert (éolien) à l’ambre (solaire) selon la part solaire de l’EnR qu’elle porte. Interconnexions : solde physique horaire par pays (Energy-Charts, recalé sur le solde RTE), réparti à parts égales entre les postes frontière.</p>
     <p><b>Prix.</b> Day-ahead France, quart d'heure, tracé en marches.</p>
     <p><b>Sources.</b> RTE éCO2mix régional, registre national des installations, postes et lignes RTE (ODRÉ, Etalab 2.0) · tracés des lignes aériennes RTE via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · contraintes résiduelles RTE, consommation par EPCI Agence ORE (ODRÉ, Etalab 2.0) · production par groupe ENTSO-E · flux transfrontaliers Energy-Charts · flux de référence Core, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · contours IGN Admin Express (Licence Ouverte) · prix EPEX SPOT via Energy-Charts.</p>
     <p><b>Poids.</b> ${kb} ; chargé et calculé en ${ms} ms.</p>`;
@@ -445,6 +511,7 @@ function meth() {
     <p><b>Validation.</b> ${valText()}</p>
     <p><b>Limits.</b> Neither the grid's actual configuration (open lines, phase shifters) nor actual line ratings are public: loading is against a typical rating per voltage and circuit. Overhead grid of June 2023. These are estimated flows, not measured ones.</p>
     <p><b>Saturation.</b> Equipment listed by RTE in its prospective residual constraints (3 to 5 years ahead, S3REnR): maximum overload (MW the equipment cannot carry), expected frequency and duration, influencing substations. The hourly brightness compares the modelled renewable injection crossing the equipment with its peak of the day: it leaves out local consumption, nuclear and exchanges, so it is not a real loading rate.</p>
+    <p><b>Reading.</b> Time is continuous: each quantity is interpolated linearly between two published hours. In « two colours », a line shades from green (wind) to amber (solar) by the solar share of the renewable power it carries. Interconnectors: hourly physical balance per country (Energy-Charts, rescaled to RTE's balance), shared equally between the border substations.</p>
     <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
     <p><b>Sources.</b> RTE regional éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints, Agence ORE consumption per intercommunality (ODRÉ, Etalab 2.0) · ENTSO-E generation per unit · Energy-Charts cross-border flows · Core reference flows, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
     <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
@@ -471,14 +538,15 @@ function valText() {
 }
 
 // interaction
-function setHour(h) { H = (h + 24) % 24; dirty = true; panel(); }
-let timer = null;
+function setHour(h) { Hf = ((h % 24) + 24) % 24; H = Math.floor(Hf); state(); dirty = true; panel(); }
+function stripMark() { $('slider').value = Hf; strip(); }
 function play(on) {
   playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
-  clearInterval(timer); if (on) timer = setInterval(() => setHour(H + 1), 1100);
+  
 }
 function setMode(m) { mode = m; for (const k of ['inj','ld','sat','px']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; $('ldbox').hidden = m !== 'ld'; legend(); panel(); dirty = true; }
-function setTech(k) { tech = k; load = LD[k]; acc = AC[k]; inj = IJ[k]; for (const j of ['all','w','s']) $('t-'+j).setAttribute('aria-pressed', j === k); legend(); panel(); dirty = true; }
+function setTech(k) { tech = k; load = LD[k]; acc = AC[k]; inj = IJ[k]; for (const j of ['all','w','s']) $('t-'+j).setAttribute('aria-pressed', j === k); $('colbox').hidden = k !== 'all'; state(); legend(); panel(); dirty = true; }
+function setCol(on) { two = on; $('c-2').setAttribute('aria-pressed', on); $('c-1').setAttribute('aria-pressed', !on); legend(); dirty = true; }
 function zoomAt(f, cx, cy) {
   const k = Math.max(1, Math.min(12, view.k * f)); f = k / view.k;
   view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k = k;
@@ -493,6 +561,7 @@ function bind() {
   $('m-ld').addEventListener('click', () => setMode('ld'));
   $('m-sat').addEventListener('click', () => setMode('sat'));
   for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
+  $('c-2').addEventListener('click', () => setCol(true)); $('c-1').addEventListener('click', () => setCol(false));
   $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); });
   $('zin').addEventListener('click', () => zoomAt(1.6, W/2, Hh/2));
   $('zout').addEventListener('click', () => zoomAt(1/1.6, W/2, Hh/2));
@@ -508,7 +577,7 @@ function bind() {
   cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
-    if (e.key === 'ArrowRight') setHour(H + 1); else if (e.key === 'ArrowLeft') setHour(H - 1); else if (e.key === ' ') { e.preventDefault(); play(!playing); }
+    if (e.key === 'ArrowRight') setHour(H + 1.5); else if (e.key === 'ArrowLeft') setHour(H - 0.5); else if (e.key === ' ') { e.preventDefault(); play(!playing); }
   });
   new ResizeObserver(() => { refit(); strip(); }).observe($('c').parentElement);
 }
@@ -520,7 +589,7 @@ function hover(e) {
   if (bi < 0) { tip.style.display = 'none'; return; }
   const n = G.n[bi];
   let thr = 0, thrR = 0;
-  G.e.forEach(([a, b], e) => { if (a === bi || b === bi) { thr += Math.abs(FL.f[H][e]) / 2; thrR += LD.all[H][e] / 2; } });
+  G.e.forEach(([a, b], e) => { if (a === bi || b === bi) { thr += Math.abs(cur.f[e]) / 2; thrR += (cur.lw[e] + cur.ls[e]) / 2; } });
   tip.innerHTML = `<b></b> · ${n[2]} ${t('kv')}<br>${t('tipInj')} : ${nf(inj[H][bi], 1)} MW<br>${t('tipTr')} : ${nf(thr)} MW, ${t('tipRoot')} ${nf(thrR)} MW${n[5] === 2 ? '' : '<br><i>' + t(n[5] ? 'regp' : 'unplaced') + '</i>'}`;
   tip.querySelector('b').textContent = n[1];
   tip.style.display = 'block';
@@ -529,7 +598,7 @@ function hover(e) {
 
 Promise.all([getJSON('grid.json'), getJSON('fleet.json'), getJSON(`day/${DAY}.json`), getJSON('regions.json'), getJSON('constraints.json'), getJSON(`day/${DAY}_flow.json`)]).then(([g, f, d, r, c, fl]) => {
   G = g; F = f; D = d; R = r; C = c; FL = fl;
-  compute(); refit(); bind(); texts();
+  compute(); state(); refit(); bind(); texts();
   loadMs = performance.now() - t0; meth();
   $('load').remove();
   requestAnimationFrame(frame);

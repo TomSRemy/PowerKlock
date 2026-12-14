@@ -322,6 +322,7 @@ def main(day):
             if deg[n] == 1 and cap[n] > 0:
                 rating[e] = max(rating[e], 1.1 * cap[n])
     out_f, out_w, out_s, bal, worst = [], [], [], [], 0.0
+    xb = {c: {'n': [idx[x] for x in codes if x in idx], 'mw': []} for c, codes in BORDER.items()}
     for h in range(24):
         gen = W[h] + S[h]
         other = np.zeros(N)
@@ -370,6 +371,7 @@ def main(day):
             ii = [idx[x] for x in codes if x in idx]
             for i in ii:
                 border[i] += v / len(ii)
+            xb[c]['mw'].append(round(v))
         rep['border'] = float(border.sum())
         P = gen + other - load + border
         bal.append({'h': h, 'wind': round(float(W[h].sum())), 'solar': round(float(S[h].sum())),
@@ -478,8 +480,8 @@ def main(day):
                        'RTE lignes aériennes au 30 juin 2023 (DDTM de l’Eure, data.gouv.fr, Licence Ouverte)',
                        'JAO publication tool, Core flow-based (validation)'] + (['ENTSO-E, production réalisée par groupe (A73)'] if units else []),
            'fields': {'f': 'per hour, per edge: flow MW, + from edge a to edge b', 'w': 'wind share of the flow, %', 's': 'solar share, %',
-                      'r': 'typical rating of the edge (all its circuits), MW, indicative', 'c': 'circuits'},
-           'r': rating[:E0].astype(int).tolist(), 'c': circ[:E0].astype(int).tolist(), 'f': out_f, 'w': out_w, 's': out_s, 'bal': bal, 'val': val,
+                      'r': 'typical rating of the edge (all its circuits), MW, indicative', 'c': 'circuits', 'x': 'per neighbour: substations of the cross-border lines, 24 hourly MW (+ import into France)'},
+           'r': rating[:E0].astype(int).tolist(), 'c': circ[:E0].astype(int).tolist(), 'f': out_f, 'w': out_w, 's': out_s, 'x': xb, 'bal': bal, 'val': val,
            'virtualLinks': virtual + radial_virtual, 'backbone': int(bb.sum())}
     p = os.path.join(M.OUT, 'day', f'{day}_flow.json')
     with open(p, 'w') as fh:
