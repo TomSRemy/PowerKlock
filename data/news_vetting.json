@@ -3593,6 +3593,94 @@
     "en": "Palestinian daily newspaper."
    },
    "date": "2026-12-13"
+  },
+  "L'Essentiel de l'Éco": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’actualité économique.",
+    "en": "Business news site."
+   },
+   "date": "2026-12-14"
+  },
+  "www.trendingtopics.eu": {
+   "level": "press",
+   "why": {
+    "fr": "Média tech et start-up européen.",
+    "en": "European tech and start-up outlet."
+   },
+   "date": "2026-12-14"
+  },
+  "El Moudjahid": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien d’État algérien.",
+    "en": "Algerian state daily."
+   },
+   "date": "2026-12-14"
+  },
+  "Hürriyet Daily News": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien turc anglophone.",
+    "en": "Turkish English-language daily."
+   },
+   "date": "2026-12-14"
+  },
+  "Kurdistan24": {
+   "level": "state",
+   "why": {
+    "fr": "Chaîne liée au pouvoir régional kurde.",
+    "en": "Channel linked to the Kurdish regional government."
+   },
+   "date": "2026-12-14"
+  },
+  "Lavoixdefrance.fr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-14"
+  },
+  "RMC Sport": {
+   "level": "press",
+   "why": {
+    "fr": "Média sportif, hors sujet.",
+    "en": "Sports outlet, off-topic."
+   },
+   "date": "2026-12-14"
+  },
+  "Royal Dutch Shell Plc .com": {
+   "level": "activist",
+   "why": {
+    "fr": "Site militant hostile à Shell.",
+    "en": "Activist site hostile to Shell."
+   },
+   "date": "2026-12-14"
+  },
+  "Telecom Review Asia": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle des télécoms.",
+    "en": "Telecom trade press."
+   },
+   "date": "2026-12-14"
+  },
+  "The Defense Post": {
+   "level": "press",
+   "why": {
+    "fr": "Média spécialisé défense.",
+    "en": "Defence news outlet."
+   },
+   "date": "2026-12-14"
+  },
+  "The Telegraph": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien britannique.",
+    "en": "British daily newspaper."
+   },
+   "date": "2026-12-14"
   }
  }
 }
