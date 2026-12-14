@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-14T07:58:20+00:00",
+"updated":"2026-12-14T08:58:02+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,23 +7,23 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-07T07:58:20+00:00",
-"to":"2026-12-14T07:58:20+00:00",
+"from":"2026-12-07T08:58:02+00:00",
+"to":"2026-12-14T08:58:02+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":1661,
-"alt_stories":54,
-"gn_articles":2262,
-"alt_articles":78,
+"gn_stories":1666,
+"alt_stories":57,
+"gn_articles":2287,
+"alt_articles":82,
 "gn_found_pct":5.3,
-"gn_found_with_site_pct":9.0,
-"alt_only_pct":5.6,
-"gn_articles_same_pct":2.2,
-"alt_gdelt_articles":25,
-"alt_feed_articles":53
+"gn_found_with_site_pct":8.7,
+"alt_only_pct":7.0,
+"gn_articles_same_pct":2.3,
+"alt_gdelt_articles":26,
+"alt_feed_articles":56
 },
 "by_topic":{
 "build":{
@@ -33,26 +33,26 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":28,
-"gn_found_pct":3.6,
+"gn_stories":29,
+"gn_found_pct":3.4,
 "alt_stories":1,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":91,
-"gn_found_pct":3.3,
-"alt_stories":4,
-"alt_only_pct":25.0
+"gn_stories":90,
+"gn_found_pct":4.4,
+"alt_stories":5,
+"alt_only_pct":20.0
 },
 "gas":{
-"gn_stories":255,
-"gn_found_pct":4.3,
-"alt_stories":7,
+"gn_stories":257,
+"gn_found_pct":5.8,
+"alt_stories":9,
 "alt_only_pct":0.0
 },
 "geopolitics":{
-"gn_stories":294,
-"gn_found_pct":14.6,
+"gn_stories":295,
+"gn_found_pct":14.9,
 "alt_stories":11,
 "alt_only_pct":0.0
 },
@@ -63,14 +63,14 @@
 "alt_only_pct":null
 },
 "other":{
-"gn_stories":611,
+"gn_stories":613,
 "gn_found_pct":3.6,
 "alt_stories":22,
 "alt_only_pct":9.1
 },
 "power":{
-"gn_stories":265,
-"gn_found_pct":3.0,
+"gn_stories":267,
+"gn_found_pct":2.6,
 "alt_stories":5,
 "alt_only_pct":0.0
 },
@@ -81,10 +81,10 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":253,
-"gn_found_pct":2.8,
-"alt_stories":8,
-"alt_only_pct":0.0
+"gn_stories":254,
+"gn_found_pct":2.0,
+"alt_stories":9,
+"alt_only_pct":11.1
 },
 "support":{
 "gn_stories":6,
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1070,
+"gn_stories":1071,
 "gn_found_pct":6.1,
-"alt_stories":32,
-"alt_only_pct":6.2
+"alt_stories":33,
+"alt_only_pct":6.1
 },
 "fr":{
-"gn_stories":591,
+"gn_stories":595,
 "gn_found_pct":3.9,
-"alt_stories":22,
-"alt_only_pct":4.5
+"alt_stories":24,
+"alt_only_pct":8.3
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1447,
-"alt_articles":60,
-"gn_found_pct":7.9,
-"alt_only_pct":5.0
+"gn_articles":1458,
+"alt_articles":63,
+"gn_found_pct":8.3,
+"alt_only_pct":6.3
 },
 "association":{
 "gn_articles":12,
@@ -127,15 +127,15 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":103,
+"gn_articles":104,
 "alt_articles":4,
-"gn_found_pct":33.0,
+"gn_found_pct":34.6,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":349,
+"gn_articles":356,
 "alt_articles":0,
-"gn_found_pct":2.6,
+"gn_found_pct":4.5,
 "alt_only_pct":null
 },
 "activist":{
@@ -145,90 +145,27 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":330,
-"alt_articles":14,
-"gn_found_pct":20.6,
+"gn_articles":336,
+"alt_articles":15,
+"gn_found_pct":22.3,
 "alt_only_pct":0.0
 }
 },
 "delay":{
-"gn_hours":1.6,
+"gn_hours":1.3,
 "gdelt_hours":0.9,
-"feed_hours":1.3,
+"feed_hours":1.1,
 "alt_minus_gn_hours":-0.1,
-"pairs":16
+"pairs":18
 },
 "misses_gn":[
 {
-"title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
-"source":"20 Minutes",
-"date":"2026-12-10T10:18:00+00:00",
-"n":13,
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":12,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"gas"
-],
-"outlets":[
-"20 Minutes",
-"Europe 1",
-"L'Alsace",
-"La Montagne",
-"Le Berry Républicain",
-"Le Monde.fr"
-],
-"site_feeds":true
-},
-{
-"title":"Iran says 3 oil tankers struck mines in the Strait of Hormuz, and other Mideast news",
-"source":"AP News",
-"date":"2026-12-07T21:39:00+00:00",
-"n":13,
-"trust":"press",
-"query":"Hormuz tanker oil",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"AP News",
-"Anadolu Ajansı",
-"Caspian Post",
-"Inquirer.net",
-"United News of Bangladesh",
-"WANA News Agency"
-],
-"site_feeds":false
-},
-{
-"title":"Emmanuel Macron donne un coup de fouet au nouveau programme nucléaire, Assystem bien placé pour en profiter",
-"source":"Les Echos",
-"date":"2026-12-10T14:48:43+00:00",
-"n":8,
-"trust":"press",
-"query":"site:lesechos.fr électricité OR énergie OR EDF OR renouvelables OR nucléaire",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"100 transitions",
-"Banque des Territoires",
-"Boursier.com",
-"Connaissance des Énergies",
-"Contexte",
-"Les Echos"
-],
-"site_feeds":true
-},
-{
-"title":"Le prix repère du gaz en France va augmenter de 3,9 % au 1er janvier",
-"source":"Connaissance des Énergies",
-"date":"2026-12-10T09:30:00+00:00",
-"n":8,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
 "lang":"fr",
 "topics":[
 "regulation",
@@ -241,35 +178,100 @@
 "Connaissance des Énergies",
 "Jean-Marc Morandini",
 "L'Indépendant",
-"Le Figaro"
+"La Montagne"
 ],
-"site_feeds":false
+"site_feeds":true
 },
 {
-"title":"Engie cède 30 % de Storengy France, valorisé à 4,9 milliards d'euros, à la Caisse des dépôts",
-"source":"Le Figaro",
-"date":"2026-12-14T07:47:15+00:00",
-"n":7,
+"title":"Emmanuel Macron donne un coup de fouet au nouveau programme nucléaire, Assystem bien placé pour en profiter",
+"source":"Les Echos",
+"date":"2026-12-10T14:48:43+00:00",
+"n":9,
 "trust":"press",
-"query":"NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
+"query":"site:lesechos.fr électricité OR énergie OR EDF OR renouvelables OR nucléaire",
 "lang":"fr",
 "topics":[
-"deal"
+"power"
 ],
 "outlets":[
-"ABC Bourse",
+"100 transitions",
+"Banque des Territoires",
 "Boursier.com",
-"Idéal Investisseur",
-"Le Figaro",
-"Les Echos",
-"Newsroom Engie"
+"Connaissance des Énergies",
+"Contexte",
+"Génération NT"
+],
+"site_feeds":true
+},
+{
+"title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
+"source":"20 Minutes",
+"date":"2026-12-10T10:18:00+00:00",
+"n":9,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"gas"
+],
+"outlets":[
+"20 Minutes",
+"Europe 1",
+"L'Alsace",
+"Le Monde.fr",
+"Le Parisien",
+"Libération"
+],
+"site_feeds":true
+},
+{
+"title":"Iran reports tanker fires in eastern Hormuz as army says ship hit mine",
+"source":"IntelliNews",
+"date":"2026-12-10T07:30:03+00:00",
+"n":9,
+"trust":"press",
+"query":"Hormuz tanker oil",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"ABNA English",
+"Anadolu Ajansı",
+"Antigua News",
+"IntelliNews",
+"Middle East Eye",
+"The Times of Israel"
 ],
 "site_feeds":false
 },
 {
-"title":"Transport, Telecommunications and Energy Council (Energy), 10 December 2026",
+"title":"Qatari LNG Tanker Ablaze After Strike in Strait of Hormuz",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-08T09:15:00+00:00",
+"n":8,
+"trust":"press",
+"query":"Hormuz tanker oil",
+"lang":"en",
+"topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"CNBC",
+"Crude Oil Prices Today | OilPrice.com",
+"Investing.com",
+"Quantum Commodity Intelligence",
+"Trading Economics",
+"gCaptain"
+],
+"site_feeds":false
+},
+{
+"title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
 "source":"Council, European Union",
-"date":"2026-12-11T09:34:00+00:00",
+"date":"2026-12-11T03:41:46+00:00",
 "n":7,
 "trust":"press",
 "query":"site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
@@ -296,39 +298,16 @@
 "Bloomberg",
 "Bloomberg.com",
 "Business Recorder",
-"NDTV Profit",
 "UkrMedia News",
-"houseofsaud.com"
+"houseofsaud.com",
+"شفق نيوز"
 ],
 "site_feeds":false
 },
 {
-"title":"Qatari LNG Tanker Ablaze After Strike in Strait of Hormuz",
-"source":"Crude Oil Prices Today | OilPrice.com",
-"date":"2026-12-08T09:15:00+00:00",
-"n":7,
-"trust":"press",
-"query":"Hormuz tanker oil",
-"lang":"en",
-"topics":[
-"markets",
-"gas",
-"geopolitics"
-],
-"outlets":[
-"CNBC",
-"Crude Oil Prices Today | OilPrice.com",
-"Investing.com",
-"Quantum Commodity Intelligence",
-"Trading Economics",
-"gCaptain"
-],
-"site_feeds":false
-},
-{
-"title":"Six Tankers Attacked in Four Days as U.S. Disables Blockade Runner and Loses F-16 Near Hormuz",
-"source":"gCaptain",
-"date":"2026-12-07T16:24:41+00:00",
+"title":"Iran says 3 oil tankers struck mines in the Strait of Hormuz, and other Mideast news",
+"source":"AP News",
+"date":"2026-12-07T21:39:00+00:00",
 "n":7,
 "trust":"press",
 "query":"Hormuz tanker oil",
@@ -337,12 +316,54 @@
 "geopolitics"
 ],
 "outlets":[
-"Anadolu Ajansı",
-"Arab News",
-"FinanceFeeds",
+"AP News",
+"Inquirer.net",
 "Tasnim",
-"WANA News Agency",
-"gCaptain"
+"Yahoo! Finance Canada",
+"Yeni Safak English",
+"شفق نيوز"
+],
+"site_feeds":false
+},
+{
+"title":"TotalEnergies ups stake in renewables IPP Casa dos Ventos",
+"source":"Renewables Now",
+"date":"2026-12-14T08:43:56+00:00",
+"n":6,
+"trust":"press",
+"query":"site:renewablesnow.com France OR French",
+"lang":"en",
+"topics":[
+"renewables",
+"deal"
+],
+"outlets":[
+"ABC Bourse",
+"Boursier.com",
+"Investir Les Echos",
+"Option Finance",
+"Renewables Now"
+],
+"site_feeds":true
+},
+{
+"title":"Oil rebounds from four-month lows on fear of more Houthi attacks",
+"source":"CNBC",
+"date":"2026-12-14T05:07:00+00:00",
+"n":6,
+"trust":"press",
+"query":"site:cnbc.com oil OR gas OR Hormuz OR OPEC OR LNG",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"BigGo Finance",
+"Business Recorder",
+"CNBC",
+"Energy Connects",
+"Gulf Business",
+"Reuters"
 ],
 "site_feeds":false
 },
@@ -365,28 +386,6 @@
 "Marine News Magazine",
 "Nation Thailand",
 "Reuters"
-],
-"site_feeds":false
-},
-{
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
-"n":6,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Capital.fr",
-"Charente Libre",
-"FranceTransactions.com",
-"La Provence",
-"MCE TV",
-"Yahoo Actualités"
 ],
 "site_feeds":false
 },
@@ -432,22 +431,23 @@
 "site_feeds":false
 },
 {
-"title":"Crude oil futures decline to their lowest level since August | Gulf Times",
-"source":"Gulf Times",
-"date":"2026-12-11T21:00:00+00:00",
+"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
+"source":"The Economic Times",
+"date":"2026-12-12T04:42:23+00:00",
 "n":5,
 "trust":"press",
-"query":"TTF gas prices Europe",
+"query":"Brent crude oil prices",
 "lang":"en",
 "topics":[
 "markets",
 "geopolitics"
 ],
 "outlets":[
+"FinanceFeeds",
 "Gulf Times",
 "The Economic Times",
-"UkrMedia News",
-"www.thenationalnews.com"
+"The Guardian",
+"The Independent"
 ],
 "site_feeds":false
 },
@@ -497,22 +497,23 @@
 "site_feeds":false
 },
 {
-"title":"Iran reports tanker fires in eastern Hormuz as army says ship hit mine",
-"source":"IntelliNews",
-"date":"2026-12-10T07:30:03+00:00",
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
 "n":5,
 "trust":"press",
-"query":"Hormuz tanker oil",
-"lang":"en",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
 "topics":[
-"geopolitics"
+"markets",
+"gas"
 ],
 "outlets":[
-"ABNA English",
-"Antigua News",
-"IntelliNews",
-"Middle East Eye",
-"The Times of Israel"
+"Capital.fr",
+"Charente Libre",
+"FranceTransactions.com",
+"La Provence",
+"MCE TV"
 ],
 "site_feeds":false
 },
@@ -558,26 +559,43 @@
 "site_feeds":false
 },
 {
-"title":"Oil rebounds from four-month lows on fear of more Houthi attacks",
-"source":"Reuters",
-"date":"2026-12-14T04:27:40+00:00",
+"title":"Les stocks de gaz de la Belgique à un niveau exceptionnellement bas",
+"source":"L'Echo",
+"date":"2026-12-14T05:13:51+00:00",
 "n":4,
 "trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
+"query":"NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
+"lang":"fr",
 "topics":[
-"geopolitics"
+"gas"
 ],
 "outlets":[
-"BigGo Finance",
-"Business Recorder",
-"Gulf Business",
-"Reuters"
+"7sur7.be",
+"L'Echo",
+"Le Soir",
+"Sudinfo"
 ],
 "site_feeds":false
 }
 ],
 "misses_alt":[
+{
+"title":"GreenYellow entame deux nouveaux projets de solarisation aux Açores",
+"source":"pv magazine France",
+"date":"2026-12-14T08:00:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:pv-magazine.fr",
+"lang":"fr",
+"topics":[
+"renewables"
+],
+"outlets":[
+"pv magazine France"
+],
+"link":"https://www.pv-magazine.fr/2026/12/14/greenyellow-entame-deux-nouveaux-projets-de-solarisation-aux-acores/",
+"via":"feed"
+},
 {
 "title":"BP agrees to sell North Sea business to Serica Energy for up to €3.34bn",
 "source":"Euronews.com",
@@ -652,12 +670,12 @@
 {
 "date":"2026-12-14",
 "gn_found_pct":5.3,
-"gn_found_with_site_pct":9.0,
-"alt_only_pct":5.6,
-"gn_stories":1661,
-"alt_stories":54,
+"gn_found_with_site_pct":8.7,
+"alt_only_pct":7.0,
+"gn_stories":1666,
+"alt_stories":57,
 "gdelt_hours":0.9,
-"gn_hours":1.6
+"gn_hours":1.3
 }
 ]
 }

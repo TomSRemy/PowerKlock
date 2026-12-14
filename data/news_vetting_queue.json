@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T07:47:15+00:00",
+ "updated": "2026-12-14T08:46:55+00:00",
  "outlets": [
   {
    "outlet": "Actual Immo",
@@ -62,12 +62,6 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Option Finance",
-   "site": "optionfinance.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
    "n": 1,
@@ -80,8 +74,20 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "Traces Ecrites News",
    "site": "tracesecritesnews.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-14"
   }
