@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:40:33+00:00",
+ "updated": "2026-12-14T05:47:42+00:00",
  "outlets": [
   {
    "outlet": "Actual Immo",
@@ -8,14 +8,14 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "bloomingbit",
-   "site": "en.bloomingbit.io",
+   "outlet": "chinadailyhk",
+   "site": "chinadailyasia.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "chinadailyhk",
-   "site": "chinadailyasia.com",
+   "outlet": "Courrier picard",
+   "site": "courrier-picard.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -44,14 +44,26 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Radio-Canada",
-   "site": "ici.radio-canada.ca",
+   "outlet": "Proactive financial news",
+   "site": "proactiveinvestors.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "The National",
+   "site": "thenationalnews.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   }
