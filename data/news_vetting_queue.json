@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-13T20:47:41+00:00",
+ "updated": "2026-12-14T04:47:04+00:00",
  "outlets": [
+  {
+   "outlet": "investingLive",
+   "site": "investinglive.com",
+   "n": 2,
+   "first_seen": "2026-12-14"
+  },
   {
    "outlet": "L'Essentiel de l'Éco",
    "site": "lessentieldeleco.fr",
@@ -14,28 +20,34 @@
    "first_seen": "2026-12-13"
   },
   {
+   "outlet": "Actual Immo",
+   "site": "actual-immo.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "El Moudjahid",
    "site": "elmoudjahid.com",
    "n": 1,
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "Hürriyet Daily News",
-   "site": "hurriyetdailynews.com",
+   "outlet": "Gaz-Mobilite.fr",
+   "site": "gaz-mobilite.fr",
    "n": 1,
-   "first_seen": "2026-12-13"
+   "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Kurdistan24",
-   "site": "kurdistan24.net",
+   "outlet": "Proactive financial news",
+   "site": "proactiveinvestors.com",
    "n": 1,
-   "first_seen": "2026-12-13"
+   "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Lavoixdefrance.fr",
-   "site": "lavoixdefrance.fr",
+   "outlet": "Radio-Canada",
+   "site": "ici.radio-canada.ca",
    "n": 1,
-   "first_seen": "2026-12-13"
+   "first_seen": "2026-12-14"
   },
   {
    "outlet": "RMC Sport",
@@ -56,16 +68,16 @@
    "first_seen": "2026-12-13"
   },
   {
-   "outlet": "The Defense Post",
-   "site": "thedefensepost.com",
-   "n": 1,
-   "first_seen": "2026-12-13"
-  },
-  {
    "outlet": "The Telegraph",
    "site": "telegraph.co.uk",
    "n": 1,
    "first_seen": "2026-12-13"
+  },
+  {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
   }
  ]
 }
