@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T13:59:08+00:00",
+ "updated": "2026-12-14T14:16:09+00:00",
  "outlets": [
   {
    "outlet": "ABB",
@@ -10,18 +10,6 @@
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Brussels Signal",
-   "site": "brusselssignal.eu",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -46,12 +34,6 @@
   {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "le-periscope.info",
-   "site": "le-periscope.info",
    "n": 1,
    "first_seen": "2026-12-14"
   },
