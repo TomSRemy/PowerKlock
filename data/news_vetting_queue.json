@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:47:44+00:00",
+ "updated": "2026-12-14T11:31:38+00:00",
  "outlets": [
   {
    "outlet": "ABB",
@@ -14,8 +14,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Batirama",
-   "site": "batirama.com",
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -26,32 +26,20 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Gulf Business",
-   "site": "gulfbusiness.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Invezz",
-   "site": "invezz.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "Journal du Luxe",
    "site": "journalduluxe.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Le Republicain Lorrain",
-   "site": "republicain-lorrain.fr",
+   "outlet": "La Lettre de l'Expansion",
+   "site": "lalettredelexpansion.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Open Magazine",
-   "site": "openthemagazine.com",
+   "outlet": "Le Republicain Lorrain",
+   "site": "republicain-lorrain.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -64,18 +52,6 @@
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Traces Ecrites News",
-   "site": "tracesecritesnews.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
