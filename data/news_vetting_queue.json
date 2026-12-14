@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:46:00+00:00",
+ "updated": "2026-12-14T07:47:15+00:00",
  "outlets": [
   {
    "outlet": "Actual Immo",
@@ -8,8 +8,14 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "chinadailyhk",
-   "site": "chinadailyasia.com",
+   "outlet": "Batirama",
+   "site": "batirama.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Courrier picard",
+   "site": "courrier-picard.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -20,14 +26,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Gaz-Mobilite.fr",
-   "site": "gaz-mobilite.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "investingLive",
-   "site": "investinglive.com",
+   "outlet": "Gulf Business",
+   "site": "gulfbusiness.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -38,20 +38,44 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Radio-Canada",
-   "site": "ici.radio-canada.ca",
+   "outlet": "Mes Allocs",
+   "site": "mes-allocs.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Open Magazine",
+   "site": "openthemagazine.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Option Finance",
+   "site": "optionfinance.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
