@@ -6,11 +6,11 @@ Static (once or twice a year)                                      python script
   ODRÉ national registry (Etalab 2.0): every wind and solar installation of mainland France with its MW,
   commune and connection substation (`postesource`: the RTE substation code for 99 % of the MW).
   Commune and département centroids: IGN Admin Express via france-geojson (Licence Ouverte).
-  ODRÉ RTE substations and overhead/underground lines (Etalab 2.0): since 2025 RTE publishes them WITHOUT
-  coordinates ("pour des raisons de sécurité publique"). The network is therefore a SCHEMATIC: the topology is
-  RTE's (line code = substation A + circuit + substation B), each substation sits at the MW-weighted centroid of
-  the communes of the installations connected to it, the others at the mean of their neighbours (seeded at their
-  département's centroid), and lines are straight between them. No real line route is shown.
+  ODRÉ RTE substations and overhead/underground lines (Etalab 2.0): since 2025 without coordinates ("sécurité
+  publique"). The routes come from the national overhead-lines file of 30 June 2023 (ODRÉ's, republished by the DDTM
+  de l'Eure on data.gouv.fr, Licence Ouverte 2.0). Topology = RTE line codes (substation A + circuit + substation B);
+  a substation sits at the common end of its lines, else at the MW-weighted centroid of the communes of the
+  installations connected to it, else between its neighbours; underground links are drawn straight.
   → data/enr_map/fleet.json   units (0.5° weather cell × region) with wind/solar MW, park dots (0.1° bins)
   → data/enr_map/grid.json    substations, lines, the routing tree, unit → substation links
 
@@ -120,6 +120,99 @@ def snap(v, step):
     return round(round(v / step) * step, 4)
 
 
+# ── RTE overhead lines with their routes: the national file of 30 June 2023 (ODRÉ's, before the coordinates were
+# withdrawn), republished by the DDTM de l'Eure on data.gouv.fr / géo-IDE, Licence Ouverte 2.0. ESRI shapefile in
+# Lambert 93, read here without a GIS library.
+RTE_LINES = 'https://www.data.gouv.fr/api/1/datasets/r/9ab44d2c-3066-4074-ba1c-271002d1401d'
+
+
+def read_shp(b):
+    """polylines of an ESRI .shp: [[(x, y), …] per part] per record"""
+    import struct
+    out, i = [], 100
+    while i + 8 <= len(b):
+        n = struct.unpack('>i', b[i + 4:i + 8])[0] * 2
+        c = b[i + 8:i + 8 + n]
+        i += 8 + n
+        if struct.unpack('<i', c[:4])[0] != 3:
+            out.append([])
+            continue
+        nparts, npts = struct.unpack('<2i', c[36:44])
+        parts = list(struct.unpack(f'<{nparts}i', c[44:44 + 4 * nparts])) + [npts]
+        xy = struct.unpack(f'<{2 * npts}d', c[44 + 4 * nparts:44 + 4 * nparts + 16 * npts])
+        out.append([[(xy[2 * k], xy[2 * k + 1]) for k in range(parts[j], parts[j + 1])] for j in range(nparts)])
+    return out
+
+
+def read_dbf(b, enc='utf-8'):
+    import struct
+    nrec, hlen, rlen = struct.unpack('<IHH', b[4:12])
+    fields, o = [], 32
+    while b[o] != 0x0D:
+        fields.append((b[o:o + 11].split(b'\0')[0].decode(), b[o + 16]))
+        o += 32
+    rows = []
+    for r in range(nrec):
+        rec, pos, row = b[hlen + r * rlen:hlen + (r + 1) * rlen], 1, {}
+        for name, ln in fields:
+            row[name] = rec[pos:pos + ln].decode(enc, 'replace').strip()
+            pos += ln
+        rows.append(row)
+    return rows
+
+
+def l93(x, y):
+    """Lambert 93 → (lon, lat), WGS84 (RGF93), inverse conic conformal projection"""
+    n, c, xs, ys, e = 0.7256077650532670, 11754255.426096, 700000.0, 12655612.049876, 0.0818191910428158
+    dx, dy = x - xs, y - ys
+    lon = 3.0 + math.degrees(math.atan(-dx / dy) / n)
+    lat_iso = -1 / n * math.log(math.hypot(dx, dy) / c)
+    phi = 2 * math.atan(math.exp(lat_iso)) - math.pi / 2
+    for _ in range(8):
+        es = e * math.sin(phi)
+        phi = 2 * math.atan(((1 + es) / (1 - es)) ** (e / 2) * math.exp(lat_iso)) - math.pi / 2
+    return lon, math.degrees(phi)
+
+
+def simplify(pts, tol):
+    """Douglas-Peucker in degrees (lon scaled by cos 46.5°)"""
+    if len(pts) < 3:
+        return pts
+    k = 0.688
+    keep, stack = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (x1, y1), (x2, y2) = pts[a], pts[b]
+        dx, dy = (x2 - x1) * k, y2 - y1
+        L = math.hypot(dx, dy) or 1e-12
+        best, bi = 0.0, -1
+        for i in range(a + 1, b):
+            d = abs(dy * (pts[i][0] - x1) * k - dx * (pts[i][1] - y1)) / L
+            if d > best:
+                best, bi = d, i
+        if best > tol:
+            keep.add(bi)
+            stack += [(a, bi), (bi, b)]
+    return [pts[i] for i in sorted(keep)]
+
+
+def rte_lines():
+    """[(code_ligne, kV, [(lon, lat), …]), …] for the sections in service"""
+    import zipfile
+    z = zipfile.ZipFile(io.BytesIO(cached('rte_lignes_aeriennes.zip', RTE_LINES, raw=True)))
+    shp = next(n for n in z.namelist() if n.lower().endswith('.shp'))
+    geo, rows = read_shp(z.read(shp)), read_dbf(z.read(shp[:-4] + '.dbf'))
+    out = []
+    for g, r in zip(geo, rows):
+        kv = KV.get(r.get('tension'))
+        if not kv or not g or r.get('etat') != 'EN EXPLOITATION':
+            continue
+        for part in g:
+            pts = simplify([l93(x, y) for x, y in part], 0.0015)
+            out.append((r['code_ligne'], kv, [(round(a, 4), round(b, 4)) for a, b in pts]))
+    return out
+
+
 # ───────────────────────────────────────── static ─────────────────────────────────────────
 def static():
     com = centroids('communes-version-simplifiee.geojson')
@@ -189,16 +282,46 @@ def static():
         links[(n, cell)][0 if tech == 'w' else 1] += mw
         skipped[f'{tech}: no substation in the registry, nearest one used'] += mw
 
-    # the graph: line code = A(5) + circuit + B(5)
+    # the graph: line code = A(5) + circuit + B(5); overhead sections with their real route, underground ones straight
+    secs = rte_lines()
     edges = {}
-    for ln in lines:
-        kv = KV.get(ln['tension'])
-        cl = ln['code_ligne'] or ''
+    for cl, kv, tension, etat in [(s[0], s[1], None, '') for s in secs] + [(ln['code_ligne'] or '', KV.get(ln['tension']), 1, ln.get('etat') or '') for ln in lines]:
         a, b = cl[:5], cl[-5:]
-        if not kv or a == b or a not in code or b not in code or (ln.get('etat') or '').upper().startswith('HORS'):
+        if not kv or a == b or a not in code or b not in code or etat.upper().startswith('HORS'):
             continue
         k = tuple(sorted((a, b)))
         edges[k] = max(edges.get(k, 0), kv)
+    # substations at the ends of their lines: for each line code, the ends of its chain of sections (points met once);
+    # a substation is the end shared by most of its lines (ties: nearest to the registry estimate); a substation with
+    # one line takes the end of that line away from the other substation
+    ends = defaultdict(lambda: defaultdict(int))
+    for cl, _, pts in secs:
+        for q in (pts[0], pts[-1]):
+            ends[cl][(round(q[0], 3), round(q[1], 3))] += 1
+    cand = defaultdict(lambda: defaultdict(set))
+    for cl, pts in ends.items():
+        for q, c in pts.items():
+            if c % 2:
+                for p in {cl[:5], cl[-5:]} & code.keys():
+                    cand[p][q].add(cl)
+    real = {}
+    for p, qs in cand.items():
+        top = max(len(v) for v in qs.values())
+        if top >= 2:
+            best = [q for q, v in qs.items() if len(v) == top]
+            real[p] = min(best, key=lambda q: km(q, pos[p])) if p in pos else best[0]
+    for p, qs in cand.items():
+        if p in real:
+            continue
+        other = [real[c[-5:] if c[:5] == p else c[:5]] for v in qs.values() for c in v if (c[-5:] if c[:5] == p else c[:5]) in real]
+        if other:
+            real[p] = max(qs, key=lambda q: min(km(q, o) for o in other))
+        elif p in pos:
+            real[p] = min(qs, key=lambda q: km(q, pos[p]))
+    moved = [km(real[p], pos[p]) for p in real if p in pos]
+    print(f'substations at line ends: {len(real)}; registry estimate vs line end, median {sorted(moved)[len(moved) // 2]:.1f} km' if moved else '')
+    pos.update(real)
+    anchored |= set(real)
     nb = defaultdict(set)
     for a, b in edges:
         nb[a].add(b)
@@ -243,16 +366,34 @@ def static():
     uidx = {u: i for i, u in enumerate(ulist)}
     link_out = [[idx[ps], uidx[cell], round(v[0], 2), round(v[1], 2)] for (ps, cell), v in links.items() if ps in idx]
     routed = sum(v[0] + v[1] for (ps, _), v in links.items() if ps in idx and ps in dist)
+    # each edge's real route: its overhead sections, turned to run child → parent on the routing tree (the way the
+    # particles move); coordinates in thousandths of a degree, flattened [x, y, x, y, …]
+    child = {eidx[tuple(sorted((n, p)))]: n for n, p in parent.items() if p and n in idx}
+    geo = defaultdict(list)
+    for cl, _, pts in secs:
+        k = tuple(sorted((cl[:5], cl[-5:])))
+        if k not in eidx:
+            continue
+        e = eidx[k]
+        c = child.get(e)
+        if c is not None and km(pts[0], pos[c]) > km(pts[-1], pos[c]):
+            pts = pts[::-1]
+        geo[e].append([v for q in pts for v in (round(q[0] * 1000), round(q[1] * 1000))])
+    ng = sum(1 for e in range(len(elist)) if geo.get(e))
+    print(f'edges with their real route: {ng} / {len(elist)} (the others, mostly underground, drawn straight)')
     total = sum(u['w'] + u['s'] for u in units.values())
 
     write(os.path.join(OUT, 'grid.json'), {
-        'note': 'SCHEMATIC network: RTE topology (ODRÉ line codes), substations placed from the registry, straight lines. '
-                'RTE no longer publishes coordinates (public security). Not real routes, not physical flows.',
-        'source': 'ODRÉ: RTE substations and lines, national registry of installations (Etalab 2.0); IGN Admin Express via france-geojson',
-        'nodes': ['code', 'name', 'kV', 'lon', 'lat', 'anchored'],
-        'n': [[n, code[n]['nom_poste'], kv_of[n], round(pos[n][0], 4), round(pos[n][1], 4), int(n in anchored)] for n in nlist],
+        'note': 'RTE overhead lines with their routes (30 June 2023); substations at the ends of their lines, else from the '
+                'registry, else between their neighbours; underground links drawn straight. Routing is a heuristic, not physical flows.',
+        'source': 'RTE overhead lines (ODRÉ 30 June 2023, republished by DDTM de l’Eure on data.gouv.fr, Licence Ouverte 2.0); '
+                  'ODRÉ RTE substations and lines, national registry of installations (Etalab 2.0); IGN Admin Express via france-geojson',
+        'nodes': ['code', 'name', 'kV', 'lon', 'lat', 'placed (2 line ends, 1 registry, 0 neighbours)'],
+        'n': [[n, code[n]['nom_poste'], kv_of[n], round(pos[n][0], 4), round(pos[n][1], 4), 2 if n in real else int(n in anchored)] for n in nlist],
         'edges': ['a', 'b', 'kV'],
         'e': [[idx[a], idx[b], edges[(a, b)]] for a, b in elist],
+        'geo': 'per edge, its sections as flat [lon×1000, lat×1000, …], child → parent on the tree; [] = drawn straight',
+        'g': [geo.get(e, []) for e in range(len(elist))],
         'tree': 'per node [parent node, edge to parent], -1 at a 400 kV root or an islanded node; nodes listed children first',
         'up': up,
         'links': ['node', 'unit', 'windMW', 'solarMW'],
@@ -287,7 +428,8 @@ def static():
     write(os.path.join(OUT, 'regions.json'), {'source': 'IGN Admin Express via france-geojson (Licence Ouverte)', 'r': regs})
     cells = {(c[0], c[1]) for c in ulist}
     print(f'units (cell × region) {len(ulist)}, occupied weather cells {len(cells)}, park dots {len(dots)}')
-    print(f'substations: {len(anchored)} placed from the registry, {len(nodes) - len(anchored)} from their neighbours; '
+    print(f'substations: {len(real)} at their line ends, {len(anchored - set(real))} from the registry, '
+          f'{len(nodes - anchored)} from their neighbours; '
           f'edges {len(elist)}; reached from a 400 kV substation {len(dist)} / {len(nodes)}')
     print(f'MW mainland {total:.0f}, routed to a 400 kV substation {routed:.0f} ({routed / total:.1%})')
     for k, v in skipped.items():
