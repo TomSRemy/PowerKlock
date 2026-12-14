@@ -11,19 +11,19 @@
 :root{color-scheme:dark;--bg:#000810;--panel:#0a0e13;--bd:#1e2d3d;--ink:#DCE4EE;--mut:#8796AA;--y:#FFFD82;--wind:#14D3A9;--sol:#FBBF24;--neg:#5CB2F5;--pos:#ED6965}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1{font:700 clamp(28px,4vw,44px)/1.05 Outfit,Inter,sans-serif;margin:0;color:var(--y)}
+h1{font:700 clamp(24px,2.6vw,34px)/1.05 Outfit,Inter,sans-serif;margin:0;color:var(--y)}
 button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:8px;min-height:40px;padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 [hidden]{display:none!important}
 button[aria-pressed=true]{border-color:var(--y);color:var(--y)}
 button:disabled{opacity:.45;cursor:not-allowed}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr) auto;height:100vh;min-height:620px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,24vw,320px);grid-template-rows:minmax(0,1fr) auto;height:100vh;min-height:620px}
 .map{position:relative;grid-row:1;grid-column:1;overflow:hidden}
 canvas#c{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
-.head{position:absolute;left:0;top:0;padding:16px 40px 18px 20px;max-width:580px;pointer-events:none;background:radial-gradient(120% 100% at 0 0,#000810f2 55%,#00081000 100%)}
+.head{position:absolute;left:0;top:0;padding:12px 30px 14px 16px;max-width:430px;font-size:13px;pointer-events:none;background:radial-gradient(120% 100% at 0 0,#000810f2 55%,#00081000 100%)}
 .head p{margin:6px 0 0;color:var(--ink)}
-.head .find{font:600 18px/1.3 Outfit,Inter,sans-serif;color:var(--ink)}
-.tag{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;background:#000810cc}
+.head .find{font:600 15px/1.3 Outfit,Inter,sans-serif;color:var(--ink)}
+.tag{display:inline-block;margin-top:6px;font-size:11px;color:var(--mut);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;background:#000810cc}
 .zoom{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:40px;padding:0}
 .lang{position:absolute;right:62px;top:14px}
@@ -53,7 +53,7 @@ aside h2{font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin:18px 0 8px}
 .time{grid-row:2;grid-column:1;border-top:1px solid var(--bd);background:var(--panel);padding:10px 16px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
 #play{width:48px;height:48px;border-radius:50%;padding:0;font-size:18px;border-color:var(--y);color:var(--y)}
 .pctl{grid-row:1 / span 2;display:flex;flex-direction:column;align-items:center;gap:6px}.spd{min-width:44px;padding:3px 6px;font-size:12px;border-radius:12px;color:var(--mut)}
-#strip{width:100%;height:74px;display:block}
+#strip{width:100%;height:58px;display:block}
 .shead{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;font-size:12px;color:var(--mut);margin-bottom:4px}
 .shead b{color:var(--ink);font-weight:600;margin-right:4px}
 .shead>span{display:inline-flex;align-items:center;gap:5px}
@@ -224,18 +224,22 @@ const K = Math.cos(46.5 * Math.PI / 180);
 const BB = [-5.2 * K, -51.2, 8.4 * K, -42.2];
 let fit = {s:1, ox:0, oy:0};
 function refit() {
-  const r = cv.getBoundingClientRect(); dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+  const r = cv.getBoundingClientRect(); dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));   // a standard screen draws at 1x: four times fewer pixels
   W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
   const narrow = W < 700, hd = document.querySelector('.head'), lg = $('legend');
-  const pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 52, top = narrow ? (hd ? hd.offsetHeight + 6 : 130) : 44;   // on a wide screen the title sits over the Atlantic and the Channel
-  const side = narrow ? 34 : pad;   // room for the neighbours' labels
-  const s = Math.min((W - 2*side) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
-  fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 110 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
+  const pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 48, top = narrow || W < 820 ? (hd ? hd.offsetHeight + (narrow ? 6 : 40) : 130) : 48;   // a mid-size canvas has no room beside the title: the map starts below it
+  const side = narrow ? 34 : 70;   // room for the neighbours' arrows and labels
+  const s = Math.min((W - 2*side) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1])), mw = s*(BB[2]-BB[0]);
+  // the map takes the centre; on a wide screen it slides right only as far as needed to clear the title block over the Atlantic
+  let ox = (W - mw)/2;
+  if (!narrow && hd) ox = Math.min(Math.max(ox, Math.min(hd.offsetWidth * 0.55, W - side - mw)), W - side - mw);
+  fit = {s, ox: ox - s*BB[0], oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
   cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; cctx = cache.getContext('2d');
-  project(); dirty = true;
+  project(); baseDirty = dirty = true;
 }
 function px(lon, lat) { const s = fit.s * view.k; return [(lon*K) * s + fit.ox*view.k + view.x, (-lat) * s + fit.oy*view.k + view.y]; }
 function project() {
+  baseDirty = true; edGen++;
   N = G.n.map(n => px(n[3], n[4]));
   dotsP = F.d.map(d => px(d[0], d[1]));
   // each edge's sections on screen, with cumulative lengths (particles walk along them); straight when no route
@@ -327,7 +331,17 @@ function drawSat(c, z) {
 
 function drawStatic() {
   state(); const c = cctx, h = H, L = cur.L, z = Math.sqrt(view.k), a = Hf - Math.floor(Hf), h1 = (h + 1) % 24;
-  c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,Hh);
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cache.width,cache.height);
+  if (baseDirty) drawBase();
+  c.drawImage(base, 0, 0); c.setTransform(dpr,0,0,dpr,0,0);
+  drawLive(c, h, L, z, a, h1);
+}
+// what does not change with the hour (regions, dark network): drawn once per view
+let base, baseDirty = true;
+function drawBase() {
+  if (!base || base.width !== cache.width || base.height !== cache.height) { base = document.createElement('canvas'); base.width = cache.width; base.height = cache.height; }
+  const c = base.getContext('2d'), z = Math.sqrt(view.k);
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,base.width,base.height); c.setTransform(dpr,0,0,dpr,0,0);
   // regions
   c.lineWidth = 0.6; c.strokeStyle = '#1a2533'; c.fillStyle = '#040d18';
   for (const [, rings] of R.r) for (const ring of rings) { c.beginPath(); ring.forEach(([x,y],i)=>{ const p = px(x,y); i ? c.lineTo(p[0],p[1]) : c.moveTo(p[0],p[1]); }); c.closePath(); c.fill(); c.stroke(); }
@@ -338,6 +352,9 @@ function drawStatic() {
     G.e.forEach(([a,b,k], e) => { if (k===kv || (kv===63 && k===45)) path(c, e); });
     c.stroke();
   }
+  baseDirty = false;
+}
+function drawLive(c, h, L, z, a, h1) {
   // parks: one crisp dot per commune and technology, brighter as it produces
   F.d.forEach((d, i) => {
     if (tech !== 'all' && d[2] !== tech) return;
@@ -346,7 +363,7 @@ function drawStatic() {
     c.fillStyle = d[2]==='w' ? `rgba(20,211,169,${0.12+0.5*lf})` : `rgba(251,191,36,${0.1+0.45*lf})`;
     c.beginPath(); c.arc(p[0], p[1], r, 0, 6.283); c.fill();
   });
-  drawED(c, z);
+  drawEDL(c, z);
   if (mode === 'sat') { drawSat(c, z); dirty = false; return; }
   if (mode === 'co2' && coLocal) {
     // substations that supply consumers, coloured by the intensity of what arrives there; big ones under small ones
@@ -402,6 +419,15 @@ function edProject(d) {
     }
     return {k: sg[0], ci: sg[1], P, box: [a, b, c, e]};
   });
+  // one path per commune and voltage, built once per view: a frame then only picks colours and strokes
+  const G2 = new Map();
+  for (const sg of d.segs) {
+    const key = sg.ci * 2 + sg.k; let g = G2.get(key);
+    if (!g) { g = {ci: sg.ci, k: sg.k, path: new Path2D(), box: [1e9, 1e9, -1e9, -1e9]}; G2.set(key, g); }
+    const P = sg.P; g.path.moveTo(P[0], P[1]); for (let i = 2; i < P.length; i += 2) g.path.lineTo(P[i], P[i+1]);
+    g.box = [Math.min(g.box[0], sg.box[0]), Math.min(g.box[1], sg.box[1]), Math.max(g.box[2], sg.box[2]), Math.max(g.box[3], sg.box[3])];
+  }
+  d.groups = [...G2.values()];
 }
 let edShow = true;
 const edOn = () => EIDX && edShow && view.k >= 2.2 && mode !== 'sat';
@@ -420,10 +446,30 @@ function edLoad() {
     }).catch(() => {});
   }
 }
-function drawED(c, z) {
+// the Enedis layer is costly: draw each whole hour once into its own canvas, then cross-fade two hours
+let EDL = new Map(), edGen = 0;
+function drawEDL(c, z) {
   if (!edOn()) return;
   edLoad();
-  const h0 = Math.floor(Hf) % 24, h1 = (h0 + 1) % 24, a = Hf - Math.floor(Hf), showBT = view.k >= 4, co = mode === 'co2';
+  const loaded = Object.values(EDD).filter(d => d.groups).length, h0 = Math.floor(Hf) % 24, h1 = (h0 + 1) % 24, a = Hf - Math.floor(Hf);
+  const tag = [edGen, loaded, mode, coLocal, view.k >= 4].join('|');
+  const layer = h => {
+    const key = tag + '|' + h;
+    if (!EDL.has(key)) {
+      if (EDL.size > 4) EDL.delete(EDL.keys().next().value);
+      const cv2 = document.createElement('canvas'); cv2.width = cache.width; cv2.height = cache.height;
+      const c2 = cv2.getContext('2d'); c2.setTransform(dpr,0,0,dpr,0,0); c2.lineCap = 'round'; c2.lineJoin = 'round';
+      drawED(c2, z, h); EDL.set(key, cv2);
+    }
+    return EDL.get(key);
+  };
+  const l0 = layer(h0), l1 = a > 0.02 ? layer(h1) : null;
+  c.save(); c.setTransform(1,0,0,1,0,0); c.drawImage(l0, 0, 0);
+  if (l1) { c.globalAlpha = a; c.drawImage(l1, 0, 0); }
+  c.restore();
+}
+function drawED(c, z, hh) {
+  const h0 = hh, h1 = (h0 + 1) % 24, a = 0, showBT = view.k >= 4, co = mode === 'co2';
   const B = new Map();
   for (const d of Object.values(EDD)) {
     if (!d.data) continue;
@@ -434,11 +480,11 @@ function drawED(c, z) {
       return net >= 0 ? x : -x;
     }));
     const cic = co ? ED.ci.map(v => v[h0] < 0 ? -1 : v[h0] + (v[h1] - v[h0]) * a) : null;
-    for (const sg of d.segs) {
+    for (const sg of d.groups || []) {
       if (sg.k === 1 && !showBT) continue;
       const bx = sg.box; if (bx[2] < 0 || bx[0] > W || bx[3] < 0 || bx[1] > Hh) continue;
       const x = lvl[sg.ci][sg.k === 0 ? 1 : 0], q = co ? (cic[sg.ci] < 0 ? 99 : Math.min(98, Math.round(cic[sg.ci]))) : Math.round(Math.abs(x) * 6), key = co ? 1000 + sg.k * 100 + q : sg.k * 100 + (x >= 0 ? 10 : 0) + q;
-      if (!B.has(key)) B.set(key, []); B.get(key).push(sg.P);
+      if (!B.has(key)) B.set(key, []); B.get(key).push(sg.path);
     }
   }
   for (const [key, list] of B) {
@@ -446,9 +492,7 @@ function drawED(c, z) {
     c.strokeStyle = key >= 1000 ? (key % 100 === 99 ? '#121c2a' : `rgba(${ciCol(key % 100)},0.75)`)
                   : q === 0 ? '#121c2a' : `rgba(${dim(inj ? EDI : EDC, 0.85)},${0.18 + 0.7 * x})`;
     c.lineWidth = (k === 0 ? 0.55 : 0.3) * Math.sqrt(z);
-    c.beginPath();
-    for (const P of list) { c.moveTo(P[0], P[1]); for (let i = 2; i < P.length; i += 2) c.lineTo(P[i], P[i+1]); }
-    c.stroke();
+    for (const path of list) c.stroke(path);
   }
 }
 function zoomAude() {
