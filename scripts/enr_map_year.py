@@ -9,7 +9,8 @@ No weather and no per-unit data: each region's éCO2mix output is spread over it
 
 OUT_DIR/year_<Y>.json   per day: date, national figures, per region wind / solar, per neighbour flow (small)
 OUT_DIR/year_<Y>_frames.json  base64, per day, uint8 / int8 arrays (see 'layout' in the JSON): flows, shares, carbon, unit load factors
-OUT_DIR/days/<D>.json and <D>_flow.json for the days in KEEP (hourly detail)
+OUT_DIR/hours/<D>.json   each day hour by hour, packed (see pack_hours)
+OUT_DIR/keep/<D>.json and <D>_flow.json for the days in KEEP (full hourly files)
 """
 import base64
 import json
@@ -17,11 +18,35 @@ import math
 import os
 import shutil
 import sys
+import zlib
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEEP = set()   # days whose hourly files are kept (filled from argv)
+HFMAX = 8000   # MW, top of the log scale of hourly flows
+
+
+def q8(v, lo, hi):
+    return max(0, min(255, round((v - lo) / (hi - lo) * 255)))
+
+
+def pack_hours(D, F):
+    """One day hour by hour, packed: each array is written element by element across the 24 hours (compresses well),
+    then deflated. Order: f (int8, log scale to HFMAX), w, s (uint8 %), ci, cn (uint8 g/kWh), lfw, lfs (uint8 load factor)."""
+    L = math.log1p(HFMAX)
+    fq = lambda v: round(math.copysign(math.log1p(min(abs(v), HFMAX)) / L * 127, v)) & 0xFF  # noqa: E731
+    def blk(rows, fn):
+        return bytes(fn(rows[h][i]) for i in range(len(rows[0])) for h in range(24))
+    tr = lambda m: [[m[u][h] for u in range(len(m))] for h in range(24)]  # noqa: E731
+    b = (blk(F['f'], fq) + blk(F['w'], lambda v: q8(v, 0, 100)) + blk(F['s'], lambda v: q8(v, 0, 100))
+         + blk(F['ci'], lambda v: min(255, round(v))) + blk(F['cn'], lambda v: min(255, round(v)))
+         + blk(tr(D['lfw']), lambda v: q8(v, 0, 1)) + blk(tr(D['lfs']), lambda v: q8(v, 0, 1)))
+    return {'date': D['date'], 'fmax': HFMAX, 'price': D['price'], 'check': D['check'],
+            'regions': {rc: {'w': [round(v) for v in r['w']], 's': [round(v) for v in r['s']]} for rc, r in D['regions'].items()},
+            'x': {k: [round(v) for v in x['mw']] for k, x in F['x'].items()},
+            'ciRte': F['ciRte'], 'ciNat': F['ciNat'],
+            'z': base64.b64encode(zlib.compress(b, 9)).decode()}
 
 
 def work(args):
@@ -58,6 +83,9 @@ def work(args):
         'x': {k: round(sum(v['mw']) / 24) for k, v in F['x'].items()},
         'ld': F['ld'],
     }
+    os.makedirs(os.path.join(out, 'hours'), exist_ok=True)
+    with open(os.path.join(out, 'hours', f'{day}.json'), 'w') as fh:
+        json.dump(pack_hours(D, F), fh, separators=(',', ':'))
     if day in KEEP:
         os.makedirs(os.path.join(out, 'keep'), exist_ok=True)
         for suf in ('', '_flow'):
@@ -65,10 +93,6 @@ def work(args):
     for suf in ('', '_flow'):
         os.remove(os.path.join(out, 'day', f'{day}{suf}.json'))
     return day, rec, None
-
-
-def q8(v, lo, hi):
-    return max(0, min(255, round((v - lo) / (hi - lo) * 255)))
 
 
 def main(year, out, workers=4):

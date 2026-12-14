@@ -203,7 +203,7 @@ const T = {
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     findY:(d,g,p,n)=>`${d.charAt(0).toUpperCase() + d.slice(1)} : ${g} GW d’éolien et de solaire en moyenne, prix moyen ${p} €/MWh, ${n} h négatives`,
     dateY:(n,h,a)=>`2026, ${n} jours, moyennes de chaque jour · ${h} h de prix négatifs, moyenne ${a} €/MWh`,
-    nowY:'Ce jour-là (moyenne)', slhY:'jour affiché', ymeth:'<b>Année 2026.</b> Même chaîne que la journée, calculée heure par heure pour chaque jour de 2026, puis moyennée sur le jour : une image par jour. Pour l’année, l’éolien et le solaire régionaux d’éCO2mix sont répartis entre les parcs au prorata de leur puissance (sans météo), et les autres filières au prorata de la puissance de chaque centrale (sans production par groupe). Données éCO2mix consolidées jusqu’au 31 août, temps réel ensuite. Flux d’une ligne : moyenne signée du jour ; part EnR et intensité carbone pondérées par le flux.', pday:'5 avril 2026', pyear:'Année 2026', vsd:'Écart à la veille', sday:'Jour', shour:'Heure',
+    nowY:'Ce jour-là (moyenne)', slhY:'jour affiché', ymeth:'<b>Année 2026.</b> Même chaîne que la journée, calculée heure par heure pour chaque jour de 2026, puis moyennée sur le jour : une image par jour. Pour l’année, l’éolien et le solaire régionaux d’éCO2mix sont répartis entre les parcs au prorata de leur puissance (sans météo), et les autres filières au prorata de la puissance de chaque centrale (sans production par groupe). Données éCO2mix consolidées jusqu’au 31 août, temps réel ensuite. Flux d’une ligne : moyenne signée du jour ; part EnR et intensité carbone pondérées par le flux.', pday:'5 avril 2026', pdh:d=>`${d} heure par heure`, hmeth:'<b>Jour choisi dans l’année.</b> Même chaîne que le 5 avril, heure par heure, mais l’éolien et le solaire régionaux d’éCO2mix sont répartis entre les parcs au prorata de leur puissance (sans météo), et les autres filières au prorata de la puissance de chaque centrale (sans production par groupe). Les paragraphes ci-dessous décrivent la version complète du 5 avril. Réseau Enedis : 5 avril seulement.', novalt:'Comparaison aux flux JAO calculée pour le 5 avril seulement.', pyear:'Année 2026', vsd:'Écart à la veille', sday:'Jour', shour:'Heure',
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
     tipInj:'Injection EnR raccordée', tipTr:'Flux traversant (estimé)', tipRoot:'dont EnR', kv:'kV', unplaced:'position déduite des voisins', regp:'position estimée d’après le registre'},
   en: {title:'The grid lights up', label:'Flows estimated by a simplified power flow, recalibrated on RTE regional éCO2mix · renewable share by flow tracing', mode:'Mode', inj:'Renewable flow', ld:'Loading', sat:'Saturation', px:'Price',
@@ -219,7 +219,7 @@ const T = {
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
     findY:(d,g,p,n)=>`${d}: ${g} GW of wind and solar on average, average price ${p} €/MWh, ${n} negative hours`,
     dateY:(n,h,a)=>`2026, ${n} days, daily means · ${h} h of negative prices, average ${a} €/MWh`,
-    nowY:'That day (mean)', slhY:'day shown', ymeth:'<b>Year 2026.</b> The same chain as the single day, computed hour by hour for each day of 2026, then averaged over the day: one frame per day. For the year, regional éCO2mix wind and solar are shared between parks by installed capacity (no weather), and the other sources by each plant’s capacity (no per-unit output). Consolidated éCO2mix data until 31 August, real-time after. A line’s flow: signed mean of the day; renewable share and carbon intensity weighted by flow.', pday:'5 April 2026', pyear:'Year 2026', vsd:'Change on the day before', sday:'Day', shour:'Hour',
+    nowY:'That day (mean)', slhY:'day shown', ymeth:'<b>Year 2026.</b> The same chain as the single day, computed hour by hour for each day of 2026, then averaged over the day: one frame per day. For the year, regional éCO2mix wind and solar are shared between parks by installed capacity (no weather), and the other sources by each plant’s capacity (no per-unit output). Consolidated éCO2mix data until 31 August, real-time after. A line’s flow: signed mean of the day; renewable share and carbon intensity weighted by flow.', pday:'5 April 2026', pdh:d=>`${d} hour by hour`, hmeth:'<b>Day picked from the year.</b> The same chain as 5 April, hour by hour, but regional éCO2mix wind and solar are shared between parks by installed capacity (no weather), and the other sources by each plant’s capacity (no per-unit output). The paragraphs below describe the full 5 April version. Enedis grid: 5 April only.', novalt:'Comparison with JAO flows computed for 5 April only.', pyear:'Year 2026', vsd:'Change on the day before', sday:'Day', shour:'Hour',
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
     tipInj:'Renewables connected here', tipTr:'Flow through (estimate)', tipRoot:'of which renewables', kv:'kV', unplaced:'position inferred from neighbours', regp:'position estimated from the registry'}
 };
@@ -228,7 +228,8 @@ const t = k => T[lang][k];
 const $ = id => document.getElementById(id);
 const nf = (v, d=0) => v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-GB', {maximumFractionDigits:d, minimumFractionDigits:d});
 const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_map/' : 'data/enr_map/';
-const DAY = '2026-04-05';
+const DAY0 = '2026-04-05';   // the day with weather and per-unit data; any other day comes from the year chain
+let DAY = DAY0;
 
 let NF = 24, YR = false, DAYST = null, YDOC = null, SPD = [0.5, 1, 2, 4], spd = 1, EIDX = null, EDD = {}, G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, coLocal = false, playing = false;
 let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
@@ -462,7 +463,7 @@ function edProject(d) {
   d.groups = [...G2.values()];
 }
 let edShow = true, edView = 'n';
-const edOn = () => !YR && EIDX && edShow && view.k >= 2.2 && mode !== 'sat';
+const edOn = () => !YR && DAY === DAY0 && EIDX && edShow && view.k >= 2.2 && mode !== 'sat';
 function lonlat(sx, sy) { const s = fit.s * view.k; return [(sx - view.x - fit.ox * view.k) / (K * s), -(sy - view.y - fit.oy * view.k) / s]; }
 function edVisible() {
   const [w, n] = lonlat(0, 0), [e, so] = lonlat(W, Hh), m = 0.6;   // the index holds the first point of each line: keep a margin
@@ -695,6 +696,7 @@ function panel() {
   const regs = Object.values(D.regions).map(r => ({n: r.name, w: r.w[h], s: r.s[h], day: r.w.reduce((a,b)=>a+b,0) + r.s.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.day-a.day);
   const mx = Math.max(...Object.values(D.regions).map(r => Math.max(...r.w.map((v,i)=>v + r.s[i]))));
   $('regs').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r.n)}</span><span class="bar"><span style="width:${100*r.w/mx}%;background:var(--wind)"></span><span style="width:${100*r.s/mx}%;background:var(--sol)"></span></span><span class="n">${nf(r.w + r.s)}</span></div>`).join('');
+  if (YR) $('pd-d').textContent = T[lang].pdh(fdate(YDOC.days[h], {day:'numeric', month:'short'}));
   $('hour').textContent = YR ? fdate(YDOC.days[h], {day:'numeric', month:'long'}) : `${h} h – ${h+1} h`;
   $('find').textContent = YR ? T[lang].findY(fdate(YDOC.days[h], {weekday:'long', day:'numeric', month:'long'}), nf((w + s)/1000, 1), nf(pr, 1), nf(YDOC.kpi[h].neg, 2)) : T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
   if (!playing) $('slider').value = Hf;
@@ -773,6 +775,7 @@ function legend() {
 function texts() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+  $('pd-d').textContent = YR ? T[lang].pdh(fdate(YDOC.days[H], {day:'numeric', month:'short'})) : fdate(DAY, {day:'numeric', month:'long', year:'numeric'});
   if (YR) { document.querySelector('[data-t=now]').textContent = t('nowY'); document.querySelector('[data-t=slh]').textContent = t('slhY'); }
   $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
   const ds = fdate(DAY, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
@@ -810,11 +813,12 @@ function meth() {
     <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
     <p><b>Sources.</b> RTE regional and national éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints, Agence ORE consumption per intercommunality (ODRÉ, Etalab 2.0) · ENTSO-E generation per unit · Energy-Charts cross-border flows · Core reference flows, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
     <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
-  $('meth').innerHTML = (YR ? `<p>${t('ymeth')}</p>` : '') + (lang === 'fr' ? fr : en);
+  $('meth').innerHTML = (YR ? `<p>${t('ymeth')}</p>` : DAY !== DAY0 ? `<p>${t('hmeth')}</p>` : '') + (lang === 'fr' ? fr : en);
 }
 let loadMs = 0;
 // validation against the hourly reference flows RTE declares in Core flow-based market coupling (JAO), per circuit
 function valText() {
+  if (!FL.val.length) return t('novalt');
   const seen = new Set(), out = [];
   for (const v of FL.val) {
     if (!v.model) continue;
@@ -874,20 +878,47 @@ async function loadYear() {
     FL: {...DAYST.FL, f, w, s: sh, ci, cn, ld: Y.ld, ciRte: co, ciNat: co, x: Object.fromEntries(Object.keys(DAYST.FL.x).map(k => [k, {...DAYST.FL.x[k], mw: Y.x.map(x => x[k] ?? 0)}]))},
   };
 }
+// one day hour by hour from the year chain: hours/<D>.json, deflated, each array element by element across 24 hours
+const HRS = {};
+async function loadHours(day) {
+  if (HRS[day]) return HRS[day];
+  const j = await getJSON(`hours/${day}.json`);
+  const raw = Uint8Array.from(atob(j.z), c => c.charCodeAt(0));
+  const buf = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  const E = DAYST.FL.r.length, NN = G.n.length, U = F.u.length, L = Math.log1p(j.fmax);
+  let o = 0;
+  const take = (n, fn) => { const out = [...Array(24)].map(() => new Float32Array(n)); for (let i = 0; i < n; i++) for (let h = 0; h < 24; h++) out[h][i] = fn(buf[o + i * 24 + h]); o += n * 24; return out; };
+  const f = take(E, b => { const q = b > 127 ? b - 256 : b; return Math.sign(q) * Math.expm1(Math.abs(q) / 127 * L); });
+  const w = take(E, b => b / 2.55), sh = take(E, b => b / 2.55), ci = take(E, b => b), cn = take(NN, b => b);
+  const tw = take(U, b => b / 255), ts = take(U, b => b / 255);
+  const lfw = [...Array(U)].map((_, u) => tw.map(r => r[u])), lfs = [...Array(U)].map((_, u) => ts.map(r => r[u]));
+  const regions = {}; for (const rc of Object.keys(DAYST.D.regions)) regions[rc] = {name: DAYST.D.regions[rc].name, ...j.regions[rc]};
+  return HRS[day] = {
+    D: {...DAYST.D, date: day, mw: YDOC.mw, lfw, lfs, regions, price: j.price, check: j.check},
+    FL: {...DAYST.FL, f, w, s: sh, ci, cn, ld: YDOC.ld, ciRte: j.ciRte, ciNat: j.ciNat, val: [],
+         x: Object.fromEntries(Object.keys(DAYST.FL.x).map(k => [k, {...DAYST.FL.x[k], mw: j.x[k] || Array(24).fill(0)}]))},
+  };
+}
 let YST = null;
 async function setPeriod(y) {
-  if (y === YR) return;
+  if (y === YR) { if (!y) return; }
   play(false);
   if (!DAYST) DAYST = {D, FL, Hf};
+  let day = DAY;
+  if (!y && YR) {
+    day = YDOC.days[H];
+    if (day !== DAY0) { $('pd-d').textContent = '…'; try { await loadHours(day); } catch (err) { $('find').textContent = err.message; return; } }
+  }
   if (y && !YST) { $('pd-y').textContent = '…'; try { YST = await loadYear(); } catch (err) { $('pd-y').textContent = t('pyear'); $('find').textContent = err.message; return; } }
-  YR = y; NF = y ? YDOC.days.length : 24;
-  ({D, FL} = y ? YST : DAYST);
+  if (y && YR) return;
+  YR = y; NF = y ? YDOC.days.length : 24; if (!y) DAY = day;
+  ({D, FL} = y ? YST : DAY === DAY0 ? DAYST : HRS[DAY]);
   $('pd-d').setAttribute('aria-pressed', !y); $('pd-y').setAttribute('aria-pressed', y);
   $('slider').max = NF - 0.01; $('slider').step = y ? 0.05 : 0.01;
-  EDL.clear(); edGen++; $('edbox').hidden = y || !EIDX;
-  compute(); Hf = y ? Math.max(0, YDOC.days.indexOf(DAY)) : 14.5; H = Math.floor(Hf); state();
+  EDL.clear(); edGen++; $('edbox').hidden = YR || DAY !== DAY0 || !EIDX;
+  compute(); Hf = y ? Math.max(0, YDOC.days.indexOf(DAY)) : 12.5; H = Math.floor(Hf); state();
   texts(); dirty = true;
-  if (y) play(true);
+  play(true);
 }
 function bind() {
   $('pd-d').addEventListener('click', () => setPeriod(false));
