@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:47:07+00:00",
+ "updated": "2026-12-14T18:45:43+00:00",
  "outlets": [
   {
    "outlet": "24 Heure Info",
@@ -10,12 +10,6 @@
   {
    "outlet": "ABB",
    "site": "new.abb.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Actual Immo",
-   "site": "actual-immo.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -68,12 +62,6 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Invezz",
-   "site": "invezz.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "Journal du Luxe",
    "site": "journalduluxe.fr",
    "n": 1,
@@ -112,6 +100,12 @@
   {
    "outlet": "next.ink",
    "site": "next.ink",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Pleine Vie",
+   "site": "pleinevie.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
