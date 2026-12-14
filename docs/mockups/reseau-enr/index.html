@@ -75,6 +75,23 @@ details p{margin:6px 0}
  h1{font-size:24px}.head{padding:8px 10px;right:54px}.head p{font-size:12.5px;margin-top:3px}.head .find{font-size:14px}
  .tag{font-size:11px;margin-top:5px;padding:1px 6px}.zoom{right:8px;top:8px;gap:4px}.zoom button{width:36px;height:36px}
  .legend{font-size:11px;gap:4px 10px;padding:4px 8px}.lang{top:132px;right:8px;width:36px;height:36px;padding:0;font-size:12px}.legend i.grad{width:18px!important}.time{padding:8px 10px}.shead{font-size:11px;gap:2px 10px}}
+/* desktop: the map fills the window, the controls float around it */
+@media(min-width:901px){
+ .app{display:block;position:relative;height:100vh;min-height:620px}
+ .map{position:absolute;inset:0}
+ .glass{background:rgba(10,14,19,.84);border:1px solid var(--bd);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 30px #0008}
+ aside{position:absolute;top:12px;right:12px;bottom:12px;width:300px;padding:12px 14px}
+ aside h2:first-of-type{margin-top:4px}
+ .time{position:absolute;left:12px;right:324px;bottom:12px;padding:8px 14px 8px}
+ .zoom{right:326px}.lang{right:374px}
+ .app.nopanel aside{display:none}.app.nopanel .time{right:12px}.app.nopanel .zoom{right:14px}.app.nopanel .lang{right:62px}
+ aside .pnl{display:inline-flex}
+}
+.pnl{display:none;align-items:center;gap:6px;min-height:30px;padding:0 10px;font-size:12px;color:var(--mut)}
+.pnlhead{display:flex;justify-content:space-between;align-items:center}
+#pnlopen{position:absolute;top:14px;right:62px}
+.app:not(.nopanel) #pnlopen{display:none!important}
+@media(min-width:901px){.app.nopanel #pnlopen{display:inline-flex}.app.nopanel .lang{right:62px;top:62px}}
 @media(prefers-reduced-motion:reduce){#c{transition:none}}
 </style>
 </head>
@@ -90,11 +107,12 @@ details p{margin:6px 0}
       <span class="tag" data-t="label">Injection EnR modélisée, recalée sur éCO2mix régional · acheminement heuristique, pas de flux physique</span>
     </div>
     <button class="lang" id="lang" aria-label="Language">EN</button>
+    <button class="pnl" id="pnlopen" data-t="pnlshow">‹ Panneau</button>
     <div class="zoom"><button id="zin" aria-label="Zoom +">+</button><button id="zout" aria-label="Zoom −">−</button><button id="zreset" aria-label="Reset">⟲</button></div>
     <div class="legend" id="legend"></div>
     <div class="tip" id="tip"></div>
   </div>
-  <div class="time">
+  <div class="time glass">
     <div class="pctl"><button id="play" aria-label="Lecture">▶</button><button id="speed" class="spd" aria-label="Vitesse">1×</button></div>
     <div>
       <div class="shead"><b data-t="stt">Prix day-ahead (€/MWh) et production éolienne + solaire</b>
@@ -110,8 +128,8 @@ details p{margin:6px 0}
       <div class="hrow"><span>0 h</span><span id="hour"></span><span>24 h</span></div>
     </div>
   </div>
-  <aside>
-    <h2 data-t="mode">Mode</h2>
+  <aside class="glass">
+    <div class="pnlhead"><h2 data-t="mode">Mode</h2><button class="pnl" id="pnlclose" data-t="pnlhide">Masquer ›</button></div>
     <div class="modes">
       <button id="m-inj" aria-pressed="true" data-t="inj">Flux EnR</button>
       <button id="m-ld" aria-pressed="false" data-t="ld">Charge</button>
@@ -177,7 +195,7 @@ const T = {
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument selon le solde local de chaque commune, ambre quand elle injecte (solaire, éolien), bleu quand elle consomme. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
     col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Échanges aux frontières (GW) : + import en bleu, − export en ambre',
-    spd:'Vitesse de lecture', edshow:'Affiché', edhide:'Masqué', wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
+    pnlhide:'Masquer ›', pnlshow:'‹ Panneau', spd:'Vitesse de lecture', edshow:'Affiché', edhide:'Masqué', wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
@@ -190,7 +208,7 @@ const T = {
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up by each commune’s local balance, amber when it injects (solar, wind), blue when it draws. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
     col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Cross-border flows (GW): + import in blue, − export in amber',
-    spd:'Playback speed', edshow:'Shown', edhide:'Hidden', wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
+    pnlhide:'Hide ›', pnlshow:'‹ Panel', spd:'Playback speed', edshow:'Shown', edhide:'Hidden', wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
@@ -226,13 +244,17 @@ let fit = {s:1, ox:0, oy:0};
 function refit() {
   const r = cv.getBoundingClientRect(); dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));   // a standard screen draws at 1x: four times fewer pixels
   W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
-  const narrow = W < 700, hd = document.querySelector('.head'), lg = $('legend');
-  const pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 48, top = narrow || W < 820 ? (hd ? hd.offsetHeight + (narrow ? 6 : 40) : 130) : 48;   // a mid-size canvas has no room beside the title: the map starts below it
+  const narrow = W < 700, hd = document.querySelector('.head'), lg = $('legend'), over = window.innerWidth > 900;
+  // free area: the panel on the right and the time bar at the bottom float over the canvas
+  const asd = document.querySelector('aside'), tb = document.querySelector('.time');
+  const R0 = over && asd && asd.offsetParent ? asd.offsetWidth + 24 : 0, B0 = over && tb ? tb.offsetHeight + 24 : 0;
+  if (lg) lg.style.bottom = over ? (B0 + 2) + 'px' : '';
+  const FWd = W - R0, pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 48 + B0, top = narrow || FWd < 820 ? (hd ? hd.offsetHeight + (narrow ? 6 : 40) : 130) : 48;   // a mid-size canvas has no room beside the title: the map starts below it
   const side = narrow ? 34 : 70;   // room for the neighbours' arrows and labels
-  const s = Math.min((W - 2*side) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1])), mw = s*(BB[2]-BB[0]);
+  const s = Math.min((FWd - 2*side) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1])), mw = s*(BB[2]-BB[0]);
   // the map takes the centre; on a wide screen it slides right only as far as needed to clear the title block over the Atlantic
-  let ox = (W - mw)/2;
-  if (!narrow && hd) ox = Math.min(Math.max(ox, Math.min(hd.offsetWidth * 0.55, W - side - mw)), W - side - mw);
+  let ox = (FWd - mw)/2;
+  if (!narrow && hd) ox = Math.min(Math.max(ox, Math.min(hd.offsetWidth * 0.55, FWd - side - mw)), FWd - side - mw);
   fit = {s, ox: ox - s*BB[0], oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
   cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; cctx = cache.getContext('2d');
   project(); baseDirty = dirty = true;
@@ -529,7 +551,7 @@ function pill(c, x, y, w, h) { const r = h / 2; c.beginPath(); c.moveTo(x + r, y
 let XOB = [];
 function xObstacles() {   // title block and legend, in canvas pixels
   const r = cv.getBoundingClientRect();
-  XOB = ['.head h1', '.head', '#legend'].map(q => document.querySelector(q)).filter(Boolean).map(e => {
+  XOB = ['.head h1', '.head', '#legend', ...(window.innerWidth > 900 ? ['aside', '.time', '.zoom', '#lang'] : [])].map(q => document.querySelector(q)).filter(Boolean).map(e => {
     const b = e.getBoundingClientRect(); return [b.left - r.left, b.top - r.top, b.right - r.left, b.bottom - r.top];
   }).filter(o => o[2] > 0 && o[3] > 0);
 }
@@ -822,6 +844,8 @@ function bind() {
   $('cv-l').addEventListener('click', () => setCoView(false)); $('cv-p').addEventListener('click', () => setCoView(true));
   for (const k of ['all','w','s']) $('t-'+k).addEventListener('click', () => setTech(k));
   const setEd = on => { edShow = on; $('ed-1').setAttribute('aria-pressed', on); $('ed-0').setAttribute('aria-pressed', !on); legend(); dirty = true; };
+  const setPnl = on => { document.querySelector('.app').classList.toggle('nopanel', !on); refit(); xstubs(); dirty = true; };
+  $('pnlclose').addEventListener('click', () => setPnl(false)); $('pnlopen').addEventListener('click', () => setPnl(true));
   $('ed-1').addEventListener('click', () => setEd(true)); $('ed-0').addEventListener('click', () => setEd(false));
   $('c-2').addEventListener('click', () => setCol(true)); $('c-1').addEventListener('click', () => setCol(false));
   $('lang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; texts(); refit(); });
