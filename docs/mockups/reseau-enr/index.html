@@ -29,6 +29,7 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-acti
 .lang{position:absolute;right:62px;top:14px}
 .legend{position:absolute;left:20px;bottom:14px;display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);background:#000810cc;padding:6px 10px;border-radius:8px}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+@media(min-width:701px){.legend{flex-direction:column;gap:5px;font-size:12px;max-width:250px}}
 .grad{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,#1b2330,var(--y))}
 .gradp{width:70px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--neg),#3a4352,var(--pos))}
 .dot{width:8px;height:8px;border-radius:50%}
@@ -173,7 +174,7 @@ const T = {
     co2m:'CO₂', co2k:'Intensité carbone', coh:'Lignes les plus carbonées (estimation)', conote:'Intensité carbone de l’électricité que porte chaque ligne, par traçage des flux depuis les centrales (facteurs RTE). Lignes 225 kV et plus portant au moins 100 MW.', lco2:'Intensité carbone du flux (g CO₂/kWh)',
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument selon le solde local de chaque commune, ambre quand elle injecte (solaire, éolien), bleu quand elle consomme. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
-    col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Interconnexions (flux physiques, GW : + import, − export)',
+    col2:'Deux couleurs', col1:'Une couleur', xh:'Interconnexions', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgique', Germany:'Allemagne', Switzerland:'Suisse', Italy:'Italie', Spain:'Espagne', 'United Kingdom':'Royaume-Uni'}, lmix:'Lignes : part éolienne → solaire', lx:'Échanges aux frontières (GW) : + import en bleu, − export en ambre',
     wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
@@ -186,7 +187,7 @@ const T = {
     co2m:'CO₂', co2k:'Carbon intensity', coh:'Most carbon-intensive lines (estimate)', conote:'Carbon intensity of the power each line carries, traced from the plants (RTE factors). Lines of 225 kV and above carrying at least 100 MW.', lco2:'Carbon intensity of the flow (g CO₂/kWh)',
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up by each commune’s local balance, amber when it injects (solar, wind), blue when it draws. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
-    col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Interconnectors (physical flows, GW: + import, − export)',
+    col2:'Two colours', col1:'One colour', xh:'Interconnectors', ximp:'import', xexp:'export', CTRY:{Belgium:'Belgium', Germany:'Germany', Switzerland:'Switzerland', Italy:'Italy', Spain:'Spain', 'United Kingdom':'United Kingdom'}, lmix:'Lines: wind → solar share', lx:'Cross-border flows (GW): + import in blue, − export in amber',
     wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
@@ -224,10 +225,10 @@ function refit() {
   const r = cv.getBoundingClientRect(); dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
   W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr;
   const narrow = W < 700, hd = document.querySelector('.head'), lg = $('legend');
-  const pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 16, top = narrow ? (hd ? hd.offsetHeight + 6 : 130) : 44;   // on a wide screen the title sits over the Atlantic and the Channel
+  const pad = narrow ? Math.max(12, (lg ? lg.offsetHeight : 0) + 12) : 52, top = narrow ? (hd ? hd.offsetHeight + 6 : 130) : 44;   // on a wide screen the title sits over the Atlantic and the Channel
   const side = narrow ? 34 : pad;   // room for the neighbours' labels
   const s = Math.min((W - 2*side) / (BB[2]-BB[0]), (Hh - pad - top) / (BB[3]-BB[1]));
-  fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 90 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
+  fit = {s, ox: (W - s*(BB[2]-BB[0]))/2 - s*BB[0] + (W > 900 ? 110 : 0), oy: top + (Hh - top - pad - s*(BB[3]-BB[1]))/2 - s*BB[1]};
   cache = document.createElement('canvas'); cache.width = cv.width; cache.height = cv.height; cctx = cache.getContext('2d');
   project(); dirty = true;
 }
@@ -453,40 +454,86 @@ function zoomAude() {
   const b0 = base(p0), b1 = base(p1), k = Math.min(12, 0.85 * Math.min(W / (b1[0] - b0[0]), Hh / (b1[1] - b0[1])));
   view = {k, x: W / 2 - (b0[0] + b1[0]) / 2 * k, y: Hh / 2 - (b0[1] + b1[1]) / 2 * k}; project(); dirty = true;
 }
-// interconnectors: a short stub from each border substation towards the neighbour, width by MW, label with the hourly flow
-const XDIR = {Belgium: [0.7, -1], Germany: [1, -0.15], Switzerland: [1, 0.15], Italy: [1, 0.45], Spain: [0, 1], 'United Kingdom': [0, -1]};
-// labels beside the stubs, away from the title and the legend: Spain to the west of its westernmost line
-const XLAB = {Spain: 'w', 'United Kingdom': 'e'};
+// interconnectors: one fine curve per neighbour, from its border substations outwards, ending in a small label
+const XDIR = {Belgium: [[0.55, -1], 'n'], Germany: [[1, -0.1], 'e'], Switzerland: [[1, 0.1], 'e'], Italy: [[1, 0.5], 'e'], Spain: [[-0.2, 1], 'w'], 'United Kingdom': [[-0.2, -1], 'n']};
+const ISO = {Belgium:'BE', Germany:'DE', Switzerland:'CH', Italy:'IT', Spain:'ES', 'United Kingdom':'GB'};
 let XS = [];
 function xstubs() {
-  const z = Math.sqrt(view.k);
+  const zz = Math.min(Math.sqrt(view.k), 1.6);
   XS = Object.entries(FL.x).map(([k, v]) => {
-    const d = XDIR[k], l = Math.hypot(d[0], d[1]), u = [d[0]/l, d[1]/l], L = 34 * z;
-    const segs = v.n.map(n => { const p = N[n], q = [p[0] + u[0]*L, p[1] + u[1]*L]; return {p: [p, q], c: [0, L], len: L}; });
-    const cx = segs.reduce((s, g) => s + g.p[1][0], 0) / segs.length, cy = segs.reduce((s, g) => s + g.p[1][1], 0) / segs.length;
-    if (XLAB[k] === 'w') { const g = segs.reduce((m, g) => g.p[1][0] < m.p[1][0] ? g : m); return {k, segs, lab: [g.p[1][0] - 8, g.p[1][1] - 26], u: [-1, 0]}; }
-    if (XLAB[k] === 'e') return {k, segs, lab: [cx + 10, cy - 22], u: [1, 0]};
-    return {k, segs, lab: [cx + u[0]*10*z, cy + u[1]*10*z], u};
+    const [d, side] = XDIR[k], l = Math.hypot(d[0], d[1]), u = [d[0]/l, d[1]/l], L = (W < 700 ? 28 : 40) * zz;
+    const C0 = v.n.reduce((s, n) => [s[0] + N[n][0] / v.n.length, s[1] + N[n][1] / v.n.length], [0, 0]);
+    // the arrow starts just outside France: walk outwards until no substation is near
+    let A = C0;
+    for (let st = 0; st < 14; st++) {
+      const P = [C0[0] + u[0]*st*3, C0[1] + u[1]*st*3];
+      A = P; if (!N.some(q => Math.abs(q[0]-P[0]) < 9 && Math.abs(q[1]-P[1]) < 9)) break;
+    }
+    A = [A[0] + u[0]*3, A[1] + u[1]*3];
+    // a soft arc, bending clockwise, sampled so the flow can run along it
+    const B = [A[0] + u[0]*L, A[1] + u[1]*L], Q = [A[0] + u[0]*L*0.5 - u[1]*L*0.32, A[1] + u[1]*L*0.5 + u[0]*L*0.32];
+    const pts = []; for (let i = 0; i <= 24; i++) { const t_ = i / 24, m = 1 - t_; pts.push([m*m*A[0] + 2*m*t_*Q[0] + t_*t_*B[0], m*m*A[1] + 2*m*t_*Q[1] + t_*t_*B[1]]); }
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    return {k, side, u, A, B, segs: [{p: pts, c: cum, len: cum[cum.length-1]}]};
   });
 }
 const XC = [150, 170, 196];
+function pill(c, x, y, w, h) { const r = h / 2; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+let XOB = [];
+function xObstacles() {   // title block and legend, in canvas pixels
+  const r = cv.getBoundingClientRect();
+  XOB = ['.head h1', '.head', '#legend'].map(q => document.querySelector(q)).filter(Boolean).map(e => {
+    const b = e.getBoundingClientRect(); return [b.left - r.left, b.top - r.top, b.right - r.left, b.bottom - r.top];
+  }).filter(o => o[2] > 0 && o[3] > 0);
+}
 function drawX(c, z) {
   if (mode === 'sat') return;
+  xObstacles(); const placed = [];
+  const narrow = W < 700;
   for (const x of XS) {
-    const mw = cur.x[x.k], w = Math.max(0.6, mwW(Math.abs(mw) / x.segs.length)) * z;
-    c.strokeStyle = `rgba(${XC},${0.35 + 0.4 * Math.min(1, Math.abs(mw) / 3000)})`; c.lineWidth = w; c.setLineDash([2*z, 3*z]);
-    for (const g of x.segs) { c.beginPath(); c.moveTo(g.p[0][0], g.p[0][1]); c.lineTo(g.p[1][0], g.p[1][1]); c.stroke(); }
-    c.setLineDash([]);
-    c.font = `${Math.round(11 * Math.min(1.3, z))}px Inter, sans-serif`; c.textAlign = x.u[0] < -0.2 ? 'right' : x.u[0] > 0.2 ? 'left' : 'center'; c.textBaseline = x.u[1] > 0.5 ? 'top' : x.u[1] < -0.5 ? 'bottom' : 'middle';
-    const narrow = W < 700, ISO = {Belgium:'BE', Germany:'DE', Switzerland:'CH', Italy:'IT', Spain:'ES', 'United Kingdom':'GB'};
-    const name = narrow ? ISO[x.k] : t('CTRY')[x.k], val = narrow ? `${mw >= 0 ? '+' : '−'}${nf(Math.abs(mw)/1000, 1)}` : `${t(mw >= 0 ? 'ximp' : 'xexp')} ${nf(Math.abs(mw)/1000, 1)} GW`;
-    c.font = `${narrow ? 10 : Math.round(11 * Math.min(1.3, z))}px Inter, sans-serif`;
-    const tw = Math.max(c.measureText(name).width, c.measureText(val).width);
-    let lx = x.lab[0];
-    if (c.textAlign === 'left') lx = Math.min(lx, W - tw - 3); else if (c.textAlign === 'right') lx = Math.max(lx, tw + 3); else lx = Math.min(Math.max(lx, tw / 2 + 3), W - tw / 2 - 3);
-    c.fillStyle = '#A9B6C6'; c.fillText(name, lx, x.lab[1] - (x.u[1] > 0.5 ? 0 : 7));
-    c.fillStyle = mw >= 0 ? '#5CB2F5' : '#E8C66A';
-    c.fillText(val, lx, x.lab[1] + (x.u[1] > 0.5 ? 13 : 6));
+    const mw = cur.x[x.k], k = Math.min(1, Math.abs(mw) / 3000), w = Math.max(0.8, mwW(Math.abs(mw))) * Math.min(z, 1.5);
+    // a tapered arc, fine where the flow leaves, fuller where it arrives, closed by a slim open chevron
+    const imp = mw >= 0, col = imp ? '92,178,245' : '232,198,106', a = 0.5 + 0.45 * k;
+    const P = imp ? [...x.segs[0].p].reverse() : x.segs[0].p, n = P.length - 1, wMax = Math.max(1.4, w * 1.25);
+    const L_ = [], R_ = [];
+    for (let i = 0; i <= n; i++) {
+      const p0 = P[Math.max(0, i - 1)], p1 = P[Math.min(n, i + 1)], dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1;
+      const hw = (0.15 + 0.85 * Math.pow(i / n, 0.8)) * wMax / 2;
+      L_.push([P[i][0] - dy/l*hw, P[i][1] + dx/l*hw]); R_.push([P[i][0] + dy/l*hw, P[i][1] - dx/l*hw]);
+    }
+    const g = c.createLinearGradient(P[0][0], P[0][1], P[n][0], P[n][1]);
+    g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.35, `rgba(${col},${a * 0.45})`); g.addColorStop(1, `rgba(${col},${a})`);
+    c.fillStyle = g; c.beginPath(); c.moveTo(L_[0][0], L_[0][1]);
+    for (const q of L_) c.lineTo(q[0], q[1]); for (let i = n; i >= 0; i--) c.lineTo(R_[i][0], R_[i][1]); c.closePath(); c.fill();
+    const tp = P[n], pv = P[n - 2], dl = Math.hypot(tp[0]-pv[0], tp[1]-pv[1]) || 1, dv = [(tp[0]-pv[0])/dl, (tp[1]-pv[1])/dl], hs = 4 + wMax * 0.9;
+    c.strokeStyle = `rgba(${col},${Math.min(1, a + 0.1)})`; c.lineWidth = Math.max(1, wMax * 0.55); c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(tp[0] - dv[0]*hs - dv[1]*hs*0.62, tp[1] - dv[1]*hs + dv[0]*hs*0.62); c.lineTo(tp[0], tp[1]);
+    c.lineTo(tp[0] - dv[0]*hs + dv[1]*hs*0.62, tp[1] - dv[1]*hs - dv[0]*hs*0.62); c.stroke();
+    // label: country and hourly balance (+ import, − export)
+    const name = narrow ? ISO[x.k] : t('CTRY')[x.k], val = `${mw >= 0 ? '+' : '−'}${nf(Math.abs(mw)/1000, 1)}${narrow ? '' : ' GW'}`;
+    c.font = `500 ${narrow ? 10 : 11}px Inter, sans-serif`; const nw = c.measureText(name).width;
+    c.font = `600 ${narrow ? 10 : 11}px Inter, sans-serif`; const vw = c.measureText(val).width;
+    const pw = nw + vw + 16, ph = narrow ? 16 : 18;
+    const sd = narrow && x.side === 'e' ? 'n' : x.side;   // on a phone the east labels sit above their arrow
+    // candidate spots around the arrow's outer end: preferred side first; the first one clear of the title, the legend and other labels wins
+    const B = x.B, cand = {e: [B[0] + 7, B[1] - ph / 2], w: [B[0] - 7 - pw, B[1] - ph / 2], n: [B[0] - pw / 2, B[1] - 7 - ph], s: [B[0] - pw / 2, B[1] + 7]};
+    const order = [sd, ...['n', 'e', 'w', 's'].filter(o => o !== sd)];
+    const self = [Math.min(x.A[0], B[0]) - 3, Math.min(x.A[1], B[1]) - 3, Math.max(x.A[0], B[0]) + 3, Math.max(x.A[1], B[1]) + 3];   // its own arrow
+    const hit = (X, Y) => [...XOB, ...placed, self].some(o => X < o[2] + 3 && X + pw > o[0] - 3 && Y < o[3] + 3 && Y + ph > o[1] - 3);
+    const fit = ([X, Y]) => [Math.min(Math.max(X, 2), W - pw - 2), Math.min(Math.max(Y, 2), Hh - ph - 2)];
+    let [px0, py0] = fit(cand[sd]);
+    for (const o of order) { const [X, Y] = fit(cand[o]); if (!hit(X, Y)) { px0 = X; py0 = Y; break; } }
+    for (const q of placed) if (px0 < q[2] && px0 + pw > q[0] && py0 < q[3] + 3 && py0 + ph + 3 > q[1]) py0 = q[3] + 4;   // stack, never overlap
+    placed.push([px0, py0, px0 + pw, py0 + ph]);
+    const ax = Math.min(Math.max(x.B[0], px0), px0 + pw), ay = Math.min(Math.max(x.B[1], py0), py0 + ph);
+    if (Math.hypot(ax - x.B[0], ay - x.B[1]) > 12) {   // label moved away: a fine leader back to the end of the curve
+      c.strokeStyle = `rgba(${XC},0.35)`; c.lineWidth = 0.8; c.beginPath(); c.moveTo(x.B[0], x.B[1]); c.lineTo(ax, ay); c.stroke();
+    }
+    c.fillStyle = 'rgba(10,14,19,0.88)'; c.strokeStyle = '#26364a'; pill(c, px0, py0, pw, ph); c.fill(); c.stroke();
+    c.textBaseline = 'middle'; c.textAlign = 'left';
+    c.font = `500 ${narrow ? 10 : 11}px Inter, sans-serif`; c.fillStyle = '#A9B6C6'; c.fillText(name, px0 + 6, py0 + ph / 2 + 0.5);
+    c.font = `600 ${narrow ? 10 : 11}px Inter, sans-serif`; c.fillStyle = mw >= 0 ? '#5CB2F5' : '#E8C66A'; c.fillText(val, px0 + 10 + nw, py0 + ph / 2 + 0.5);
   }
   c.textAlign = 'left'; c.textBaseline = 'alphabetic';
 }
@@ -537,8 +584,9 @@ function frame(now) {
       for (const g of x.segs) for (let j = 0; j < 2; j++) {
         const d = ((tt * sp + j * g.len / 2) % g.len), head = mw < 0 ? d : g.len - d, back = mw < 0 ? Math.max(0, head - 12*z) : Math.min(g.len, head + 12*z);
         const q = at(g, head), r = at(g, back), gr = ctx.createLinearGradient(r[0], r[1], q[0], q[1]);
-        gr.addColorStop(0, `rgba(${XC},0)`); gr.addColorStop(1, `rgba(220,228,238,${0.5 + 0.4*k})`);
-        ctx.strokeStyle = gr; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(r[0], r[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+        const xc = mw >= 0 ? '92,178,245' : '232,198,106';   // same colour as its arrow, a touch brighter at the head
+        gr.addColorStop(0, `rgba(${xc},0)`); gr.addColorStop(0.7, `rgba(${xc},${0.55 + 0.35*k})`); gr.addColorStop(1, `rgba(255,246,214,${0.6 + 0.3*k})`);
+        ctx.strokeStyle = gr; ctx.lineWidth = w * 0.8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r[0], r[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
       }
     }
     ctx.globalAlpha = 1;
@@ -635,7 +683,7 @@ function legend() {
       : mode === 'sat' ? `<span>${t('lsat')} : ${OCC.map((c, i) => `<i class="dot" style="background:rgb(${c});margin-left:6px"></i>${t('occ')[i]}`).join(' ')}</span>`
       : tech === 'all' && two ? `<span><i class="grad" style="background:linear-gradient(90deg,var(--wind),var(--sol))"></i>${t('lmix')}</span>`
       : `<span><i class="grad" style="background:linear-gradient(90deg,#1b2330,${tg})"></i>${t('lines')}</span>`)
-    + (mode === 'sat' ? '' : `<span><i class="grad" style="background:rgb(${XC})"></i>${t('lx')}</span>`)
+    + (mode === 'sat' ? '' : `<span><i style="color:#5CB2F5;font-style:normal">→</i><i style="color:#E8C66A;font-style:normal">←</i>${t('lx')}</span>`)
     + (edOn() && mode !== 'co2' ? `<span><i class="grad" style="background:rgb(${EDI})"></i>${t('ledi')}</span><span><i class="grad" style="background:rgb(${EDC})"></i>${t('ledc')}</span>` : '')
     + `<span><i class="dot" style="background:var(--wind)"></i>${t('parksW')}</span><span><i class="dot" style="background:var(--sol)"></i>${t('parksS')}</span>`;
 }
