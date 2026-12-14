@@ -43,7 +43,7 @@ Référence de style : le film Dunkelflaute (`assets/formation/dunkelflaute_2026
 - Chaque chiffre est tracé dans le fichier de sources de la vidéo.
 
 ## 5. Méthode
-- Trame écrite d'abord, puis planche par légende, puis aperçu vidéo léger (basse qualité, sans musique), puis version finale.
+- Trame écrite d'abord, puis planche par légende, puis aperçu vidéo léger (basse qualité), puis version finale. Pas de musique, ni dans l'aperçu ni dans la version finale (Tom, 14 déc. 2026).
 - Les versions intermédiaires restent légères : pas de finition avant que la trame soit validée.
 - Les remarques sont regroupées pour un seul rendu.
 - Tout le travail vidéo est enregistré et poussé sur la branche `video/equilibrage` (ou une branche vidéo dédiée), jamais seulement sur la machine.
