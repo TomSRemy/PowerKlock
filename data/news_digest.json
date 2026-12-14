@@ -1,58 +1,60 @@
 {
  "daily": {
-  "date": "2026-12-14",
-  "updated": "2026-12-13T23:06:02+00:00",
+  "date": "2026-12-15",
+  "updated": "2026-12-14T23:06:04+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "alarretdurantpresqueunan",
-    "text": "L'EPR de Flamanville restera à l'arrêt : les producteurs d'électricité devront trouver des alternatives pour compenser la perte de production",
-    "text_en": "The Flamanville EPR will remain shut down: electricity producers will have to find alternatives to compensate for the loss of production",
-    "title": "Nucléaire : l’EPR de Flamanville restera à l’arrêt durant presque un an",
-    "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
+    "id": "artieduprojetdeloidefina",
+    "text": "Le gouvernement rétablit la mesure de résiliation des contrats d’achat photovoltaïques : les producteurs d'énergie renouvelable doivent réviser leurs contrats",
+    "text_en": "The government reinstates the measure to cancel photovoltaic purchase contracts: renewable energy producers must revise their contracts",
+    "title": "PLF 2027 : le Gouvernement rétablit la mesure de résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et engage sa responsabilité sur la seconde partie du projet de loi de finances pour 2027",
+    "link": "https://www.gossement-avocats.com/blog/plf-2027-le-gouvernement-retablit-la-mesure-de-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-engage-sa-responsabilite-sur-la-seconde-partie-du-projet-de-loi-de-fina/",
     "sources": [
-     "L'EnerGeek",
+     "Gossement Avocats",
+     "Cabinet Gossement AVOCATS"
+    ]
+   },
+   {
+    "id": "osaretenircettesemaine39",
+    "text": "Le calendrier du programme EPR2 dépend de l'accord européen sur les aides d'Etat : les délais de construction des centrales nucléaires sont incertains",
+    "text_en": "The EPR2 program schedule depends on the European agreement on state aid: the construction deadlines for nuclear power plants are uncertain",
+    "title": "Quatre infos à retenir cette semaine",
+    "link": "https://www.gazdaujourdhui.fr/quatre-infos-a-retenir-cette-semaine-39/",
+    "sources": [
+     "Gaz d'aujourd'hui",
      "Watts Else"
     ]
    },
    {
-    "id": "rdeconomiesrolandlescure",
-    "text": "Roland Lescure vise un milliard d'euros d'économies sur les contrats de soutien aux énergies renouvelables : les fournisseurs d'énergie renouvelable devront adapter leurs stratégies",
-    "text_en": "Roland Lescure aims to save one billion euros on renewable energy support contracts: renewable energy providers will have to adapt their strategies",
-    "title": "Contrats d’énergies renouvelables : Roland Lescure vise un milliard d’euros d’économies",
-    "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
+    "id": "heritaudelamarches441640",
+    "text": "L'électricité baisse en 2027 : les acheteurs d'électricité pourraient bénéficier de prix plus bas",
+    "text_en": "Electricity prices drop in 2027: electricity buyers could benefit from lower prices",
+    "title": "L’électricité baisse en 2027, renchérit au-delà [Marchés]",
+    "link": "https://www.greenunivers.com/2026/12/lelectricite-baisse-en-2027-rencherit-au-dela-marches-441640/",
     "sources": [
-     "L'EnerGeek"
+     "GreenUnivers"
     ]
    },
    {
-    "id": "nyndnwejqwqlc4wvbtrueoc5",
-    "text": "Verkor et SIREA s'associent pour développer une offre française de stockage d'électricité : les gestionnaires de réseaux pourront bénéficier de nouvelles solutions de stockage",
-    "text_en": "Verkor and SIREA are partnering to develop a French electricity storage offer: network managers will be able to benefit from new storage solutions",
-    "title": "EnerGaïa : Verkor et SIREA s’associent pour développer une offre française de stockage d’électricité",
-    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOLWJEMDIxcG5oV0pGYUpMRWxfUjJUclgzb1VjZHp5SE5KWmdpRDYwa0JDazVOTnZpTmNWWWFSXzFjZ0hDV3NmM2ZaNE9NNnQ0UWMtS09NNndQeHZNT09yU3ZiUXkxNHlzVTliMTlDTlhpTzR3U1k3Wk01UDY0bVp4T2pGVk1OaHdxVXFUZWswTTRtT1lHZUd5cmdVQVpzTnQxYWEyU2lnbl9MMVlvSmNpZWVYeHNyNDNwejQwQlc4WVBTRUE?oc=5",
+    "id": "mepoursesbatteries441578",
+    "text": "NW souscrit un emprunt de 225 M€ pour ses batteries : les investissements dans les batteries sont en hausse",
+    "text_en": "NW subscribes to a €225m loan for its batteries: battery investments are on the rise",
+    "title": "NW souscrit un emprunt de 225 M€ pour ses batteries",
+    "link": "https://www.greenunivers.com/2026/12/nw-souscrit-un-emprunt-de-225-me-pour-ses-batteries-441578/",
     "sources": [
-     "Tecsol Quotidien"
+     "GreenUnivers"
     ]
    },
    {
-    "id": "lisationbiomethanefrance",
-    "text": "La méthanisation agricole française s'apprête à tourner la page des tarifs d'achat garantis : les producteurs de biométhane devront trouver de nouveaux débouchés",
-    "text_en": "French agricultural methanization is about to turn the page on guaranteed purchase prices: biomethane producers will have to find new outlets",
-    "title": "Méthanisation : Seya enclenche la vitesse supérieure",
-    "link": "https://www.gazdaujourdhui.fr/seya-methanisation-commercialisation-biomethane-france/",
+    "id": "liditedelenquetepublique",
+    "text": "La prorogation des autorisations d'urbanisme pour les ouvrages d'énergie renouvelable est subordonnée à la validité de l'enquête publique : les projets d'énergie renouvelable doivent respecter les règles d'urbanisme",
+    "text_en": "The extension of urban planning permits for renewable energy facilities is subject to the validity of the public inquiry: renewable energy projects must comply with urban planning rules",
+    "title": "Urbanisme : la prorogation de droit commun des autorisations d’urbanisme des ouvrages d’énergie renouvelable est formellement subordonnée à la validité de l’enquête publique",
+    "link": "https://www.gossement-avocats.com/blog/urbanisme-la-prorogation-de-droit-commun-des-autorisations-durbanisme-des-ouvrages-denergie-renouvelable-est-formellement-subordonnee-a-la-validite-de-lenquete-publique/",
     "sources": [
-     "Gaz d'aujourd'hui"
-    ]
-   },
-   {
-    "id": "wvinwgwtkvvauhvbll1dwoc5",
-    "text": "La semaine a été tumultueuse pour les marchés de l'électricité en Europe : les acheteurs d'électricité devront être prêts à faire face à des prix volatils",
-    "text_en": "The week has been turbulent for European power markets: electricity buyers will have to be prepared to face volatile prices",
-    "title": "Europe’s Turbulent Week in Power Markets Is a Warning for Winter",
-    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVnBYOFF3S2txcVFiZEd6LW9PN0ZOOXhyOVFOcVpFVnNzQS1QcnhEX1F0QjIxcVFFQUltQm5nUF91R1hmUGg3UF8zS1h0OVBSX1p5ajNPZW14a2JvM1JQQUd6d2hwM3lYSEVVdmNLTXNEOFFPdGpPejZaMzZKaV96MUptSUR6X0tmb2NWYXVIbTdFR3o3Zl9nalZqMDd2bTI4YUJUM3dmTWViNWgwTkVvaUhvbll1dw?oc=5",
-    "sources": [
-     "Bloomberg"
+     "Gossement Avocats",
+     "Cabinet Gossement AVOCATS"
     ]
    }
   ]

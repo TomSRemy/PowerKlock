@@ -1,15 +1,51 @@
 {
- "updated": "2026-12-14T06:46:00+00:00",
+ "updated": "2026-12-14T19:47:49+00:00",
  "outlets": [
   {
-   "outlet": "Actual Immo",
-   "site": "actual-immo.fr",
+   "outlet": "24 Heure Info",
+   "site": "24heureinfo.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "chinadailyhk",
-   "site": "chinadailyasia.com",
+   "outlet": "ABB",
+   "site": "new.abb.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Angers Villactu",
+   "site": "angers.villactu.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Bourse Direct",
+   "site": "boursedirect.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Brussels Signal",
+   "site": "brusselssignal.eu",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "DHnet",
+   "site": "dhnet.be",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Dordogne Libre",
+   "site": "dordognelibre.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -20,14 +56,8 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Gaz-Mobilite.fr",
-   "site": "gaz-mobilite.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "investingLive",
-   "site": "investinglive.com",
+   "outlet": "fr.flows.be",
+   "site": "fr.flows.be",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -38,14 +68,74 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Journal du Luxe",
+   "site": "journalduluxe.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "La Lettre de l'Expansion",
+   "site": "lalettredelexpansion.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Radio-Canada",
-   "site": "ici.radio-canada.ca",
+   "outlet": "le-periscope.info",
+   "site": "le-periscope.info",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Linternaute.com",
+   "site": "linternaute.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Middle East Online",
+   "site": "middle-east-online.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "money-tourism.gr",
+   "site": "money-tourism.gr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "next.ink",
+   "site": "next.ink",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Pleine Vie",
+   "site": "pleinevie.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "PricePedia",
+   "site": "pricepedia.it",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Rhône FM",
+   "site": "rhonefm.ch",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -56,8 +146,26 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "The National",
+   "site": "thenationalnews.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "Traces Ecrites News",
    "site": "tracesecritesnews.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "USA Herald",
+   "site": "usaherald.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Yahoo Life France",
+   "site": "fr.style.yahoo.com",
    "n": 1,
    "first_seen": "2026-12-14"
   }

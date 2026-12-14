@@ -1,39 +1,6 @@
 {
  "_about": "links, titles and brief of the last 10 editions of 7 O'Klock (scripts/news_letter.py): never twice the same article",
  "days": {
-  "2026-12-04": {
-   "links": [
-    "https://hydrogeneurope.eu/dutch-e300m-state-aid-scheme-for-renewable-h2-gets-eu-approval/",
-    "https://lenergeek.com/2026/12/03/gaz-renouvelables-grdf-greenalp-renforcements-2027-2028/",
-    "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeUx6NE1zaWRxR0FxY3JpRTk3QkJGNzZqdkZOa3NHNVVqS2ZiQ2NxSFRoM25wUUhCRm5RbHZUY0hPeEpOMVhWY2tnTGFXVTM4QXZ5dVdzQnpkS2hGY2NhV29DY0pzTnRMTElLSUN4YlNETktObFpiOEFlZmdicjU5VFppbW04UXpxVTNIbDcwLWg1WE1LWTl6blJNQlhQZ3A4d0RiOFpnQmdMd2UzNlhhVERhRGNfVmhXb1hoeEJjVVQ5YVpxdkVKNURkVWFXZ2FPRjVRZUp2TdIB5AFBVV95cUxOaW51bGdNN0QxRV9UWUpkenl1eWlGZ2Y1RGNxWHRGcEZ4Q3F1UE5pN1ZkUjJGcU1pbzYxZ1ZoRkJnY3pnNVlIZTBoYmZsdVNZODdkNGt0NmFVSnlYcEVjNVgxVWVYR2xZZW9DbDZiaUFySmZFZVJsNVYyVHBqbEhSX3NMQzNQNHVkc2JmcGxlY2E1U1dpR2g2T1NiajIyRElhZnNIMnpIOW5GejQtb2FzREJfeVBQQkdxaC1zWTJ3MkZ5Yk5BX1VSYTFhTllzNmwtU2pacjdVcWtyQUJ0REZVbWt4Vk4?oc=5",
-    "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNRFJhdE9yWkxuZkZobzEzN1A3NEp5V3phcDNMSWREREI5R1lpdi1WQ2JuYmxIQXdYdmpOUExFbUgzZGQzeE9saWFYbWtncnowRzN4bmRtZVkxeldNZXdWNWtERjhxXzV6UFA1NlZraGZQVFZ0RlZXbkw2NHl0eXhadHp5UFpIeWZNV1VyeGJ6RHhCRi0yS1pBMW5sTWxwNnktQjF1VkVZZExKVklaeGRfTUw3ZUV2S1BwZDc5aHZ3blQ2amMxZDh2U05aSG83N29zeWtfQTQ2Mjd5Xy05eGpVajJ6NUlTdw?oc=5",
-    "https://news.google.com/rss/articles/CBMijAFBVV95cUxPdHFENGV5a2ExY3kySnVuTjNqNmc2alpBYmlFbGZKdG8weVdyOXQ3VEFfWm1JNnBsT3ppOHN6WEs3WGdOZzFIYnBTSWdmU0lMS0N4V1N6SGxpU3JMTjFJa1Z6SlF4c1hlWDF0TWpLQVZUNER3a3lMNUY5RnQ5bkdhdGN2clJVUTdjR3J1Tg?oc=5",
-    "https://news.google.com/rss/articles/CBMikwFBVV95cUxPUk5tU0FtbGhkdUZaS2RJaG1HVnBzWTlIRVJHVFExUExObDVGbDJPY3o5N2Z1cVo4VzJpNWtxendQMEpLYjJqdmFJZzZPd2pBWGdaME9pSnU0dHBKWHJiTm1rV3Bxc3VsODFIMzF6MlVGdV9Oakc1cElnLUdXa250d3hKVWZlVFpKcmlJbHZkaGxwZlE?oc=5",
-    "https://news.google.com/rss/articles/CBMimAFBVV95cUxObUJQTFZaa0RlaWtCUjRBM1l1Y1RqMS1VbldGOXJDS2w2Y1RVbWhSTGZ5UkFMSzRobHRzODZXWnNaUHI4VEFZclBkdjlzdW5hMHJhUHRYWnRnWjNWQm5sNTF1MVp4dzFBQWZ5SHhwVmd4bE5qa2RwdnNwQWhUNEstRGhwQkJ6NUxTRXNBNzhCZ3ozNUxyZDZ3QQ?oc=5",
-    "https://news.google.com/rss/articles/CBMingFBVV95cUxPenlXa3BPcGFpYm5kaWxhU1N4VHViNEVxQXhNYmh5T2RESWo5QTZyTFprdjZCX1c4cEswUG9QZUlQZVZXaTFfWnZQbHdTS3I1T0NQOURfWWtQZHpoNDlGQlFJSE95Z29oalVTclVleEo4VUFDTjZLNnluVzBzWVRnTG5sZWkwWGU3MXJ1alVQSlVXd3FsVWRDbjhkSm9RUQ?oc=5",
-    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPeDRfbERhbjJhdHpWVUlDbFlfVzV6NFRXOHcydS11ZTZxWmxNZUY4SEZhUk5RUUc1TW9TRExqb2kyRkpxNXFLbUtWaFpRb0xIdmplLUJiVktKcE5IZk1jSVVhZ2g2WE9xTWtLSzFNSXVSNjhid1hSQ29rR0k3NklraXpJX3NDTGxzSWhCMjZUNFZ5ekZZRXM1ZmhsbS0wZWJEb0wxQUhfX0U?oc=5",
-    "https://wattselse.com/veille/article/4804/la-vallee-de-la-chimie-fer-de-lance-de-la-reconquete-industrielle-en-auvergne-rh",
-    "https://www.actu-environnement.com/ae/news/resilience-energetique-commission-europeenne-fusion-nucleaire-48884.php4",
-    "https://www.greenunivers.com/2026/12/je-ne-vois-pas-pourquoi-on-devrait-sinterdire-des-financements-prives-dans-les-reseaux-marc-ferracci-440505/",
-    "https://www.lemonde.fr/les-decodeurs/article/2026/12/04/sur-quelles-sources-d-energie-la-france-pourra-t-elle-s-appuyer-demain-les-graphiques-pour-comprendre-le-debat_6818188_4355770.html"
-   ],
-   "titles": [
-    "Appel de Saint-Martin : 34 acteurs unis contre les reculs du Gouvernement",
-    "Contrat S21 : la CRE se penche sur l'efficacité économique du soutien au photovoltaïque",
-    "Cézac. Un convoi de transformateurs de RTE tombe en panne, plusieurs routes départementales fermées à la circulation",
-    "Dutch €300m state aid scheme for renewable H2 gets EU approval",
-    "Face aux crises, l'Europe veut renforcer sa résilience énergétique",
-    "French yard to build longliner with wind-assist propulsion for Reunimer subsidiary",
-    "Gaz renouvelables : où GRDF et GreenAlp vont-ils renforcer leurs réseaux ?",
-    "La Vallée de la chimie, fer de lance de la reconquête industrielle en Auvergne-Rhône-Alpes",
-    "Major shipowners await safer conditions to transit Hormuz",
-    "Statkraft signe un PPA éolien d'environ 345 MW avec RWE et KKR",
-    "Sur quelles sources d’énergie la France pourra-t-elle s’appuyer demain ? Les graphiques pour comprendre le débat",
-    "Wave of Qatari LNG contract terminations “unlikely”",
-    "« Je ne vois pas pourquoi on devrait s’interdire des financements privés dans les réseaux » [Marc Ferracci]"
-   ],
-   "brief": "Le spot français monte encore, à 397 €/MWh pour ce vendredi (+8 %), alors que l'Allemagne recule à 491 €/MWh et les Pays-Bas à 476 €/MWh. La France reste moins chère que ses voisins du nord. Le gaz a effacé sa hausse de la veille : à la clôture d'hier, le TTF a cédé 6 %, à 83 €/MWh, avec davantage de cargaisons de GNL orientées vers l'Europe. Le contrat janvier a suivi, à 215 €/MWh (−6 %), et le Cal 27 recule à 121 €/MWh. La pression reste du côté du vent : il tomberait à environ 12 % de la normale samedi. Le froid s'installerait ensuite à partir du 7 décembre, avec des températures plus de 3 °C sous les normales le 8. Le nucléaire disponible, à environ 49,7 GW d'après les arrêts déclarés, reste près de 5 GW sous la prévision de l'exploitant."
-  },
   "2026-12-05": {
    "links": [
     "https://lenergeek.com/2026/12/04/cre-collecte-photovoltaique-300-kwc-eureca-2026/",
@@ -437,6 +404,59 @@
     "Too many options"
    ],
    "brief": "Le spot français remonte à 191 €/MWh pour ce lundi, en hausse de 22 % sur dimanche, avec un vent environ 25 % sous sa normale. Il reste sous l'Allemagne, à 200 €/MWh. Le vent reviendrait dès mercredi, plus tôt que prévu, et soufflerait environ deux fois plus que la normale du 18 au 20 décembre, malgré un mardi encore peu venté. Le nucléaire disponible remonte à environ 51,8 GW d'après les arrêts déclarés, mais reste 4,9 GW sous la prévision de l'exploitant. Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver."
+  },
+  "2026-12-15": {
+   "links": [
+    "https://carbon-pulse.com/581249/",
+    "https://lenergeek.com/2026/12/14/batteries-stationnaires-notices-numeriques-papier-pe-cons-52-26/",
+    "https://lenergeek.com/2026/12/14/engie-storengy-france-caisse-des-depots-stockage-gaz-14-decembre-2026/",
+    "https://lenergeek.com/2026/12/14/west-fusion-record-energie-injectee-decembre-2026/",
+    "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUTJGSWtfZUJhVHVselVTeVRkZzlNRm9ESzBmajFaZXhzaUlVbllScmFmakdxb1FkeVhyVXYta2FyRkhsWnpxMzJ5dFFOUmo2VWE2RGJoR29WdWNjak52YjdmeEpFZTZ6YzFYbFNuOTdOZ0lyWnhEWTVITVlqcWxlNk9uS1hJZWVmSVVNcHZKbWVzbDNHdnBWYTNwLUNaUkdHNlhvQS1RbXNyd1E3Z1RzSXpQdFhScDh5YlNKdUlhOEpfV3VfQ0xDVXg1V2ItdDBwcUd6ZXp2MVRtcEgzVkpJSmU3SE5aMEtORHBZ?oc=5",
+    "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcEQ2QTB2eVlDY1ZqNVZ5SUVTU0hwLVFwZWY2Mld6MC1PT2RqMXYwV0xVTG9PeFJ6Q3ZIYWZqbWZnQjAzWmtkZTdHVU5NMW1STEpHSGxmXzVfaTFXaFR6UzdJTEJERkdQNzljdW1DcFg2RzJ6YVRqNlNrQy1pNkZtMHFBWkM2dF9H?oc=5",
+    "https://news.google.com/rss/articles/CBMijgJBVV95cUxPRFVDUUh1cXdGOEpramZtY0tacGM0QjFYZUtZZ3hMRm9zaWFCaktDNm50M0NNM0lBd0R5OTByQTRZWDBrRGxNdXdRT0wxTlhNejNCYmp1WFQ2YXdaLTA2X1dDTkk1bTNQTE5Ld3lWdkw5Wm5uU3I5bnRWOVI1djZzLUQ3UmE5eDdvclZXekZaTUh0N3QxcXdqWGRscnNqSmt3LWs0RDduVGNRcE0wQ3JodF9FRHZ6QTlLdDFDWVBlb1ZpN0F2QWtkY3hWVTFmTXZPVF9OdW1IWjhqUk9pNExEdENEVlFnenZudnU2Vmp0RjJRQ204czRNbjF3MXBwRmE3UnpaYUU4M1BQalp6cWc?oc=5",
+    "https://news.google.com/rss/articles/CBMiowFBVV95cUxPejctZkZSZ2JUYkpWdkdlZUI4VllpTlRlSkhPYVI2UDd0MHYyMjNMMnYzOE9LeW9zNUMxa2FOckxrT254UGRSbDF2U1RtMzdTdGVPUG55eGZHNWotWFhUazhSSW9ILWV4aFJSY2o4aG1WeFFMWFhTNVpZUWd5ZmFwMkNZTS1hajlVemNmWTU5cElXbTNGRkRDZ1d3Vl9IY1YtNXRz?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxPLUd4V2g5MzJaQUJ0U2F2bHNVNXZrQjRmVjNwbjVYRDQxTExBVE9VUXhFY2daZTJYUVctT25qYXFNQzdwem5CUnR4NnhGZkxRc0NzdnAxTldGMi1TZ01jbXZ4Rm40ZVJKSHE4LTVmRHdaWDZyOWRseVYzX2w1Z1ljeU81dU9kWlRSdzZ0NEVRc0dHNlZ0eFo5YVJWLVZBNmplSE1vUHFKLXMxanh5NXY2NjlwMWc?oc=5",
+    "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcm5JWnU2TGs5UHVFRnFqV3lJcWxxVHJzR29Ja3BzUTBpV2hCYUpVTkZ0REVwY1BXQmNoVF9vVE5uZ0dIdXZRREFCNDItM1FMRUJGTGlfTVdJLVRTazBMN0tQUkFuNWhCWjhhRm5icUZ2cFI1NFNVeDV3VXh5cFRTYklfSzdhRWdZcXAtSzdjbnZvMjllSl9aU2lLWEF4SVlodGJXYkZ2SGZfWjBGR2xpUkJKc2FFSTAzTzI0aWZxYw?oc=5",
+    "https://www.energiesdelamer.eu/2026/12/14/optimisme-pour-leolien-en-mer-lappel-doffres-neerlandais-pour-un-projet-offshore-de-2-gw-attire-de-nombreuses-candidatures/",
+    "https://www.enviscope.com/photovoltaique-une-cellule-en-perovskite-performante-plus-longtemps/",
+    "https://www.gazdaujourdhui.fr/quatre-infos-a-retenir-cette-semaine-39/",
+    "https://www.gossement-avocats.com/blog/urbanisme-la-prorogation-de-droit-commun-des-autorisations-durbanisme-des-ouvrages-denergie-renouvelable-est-formellement-subordonnee-a-la-validite-de-lenquete-publique/",
+    "https://www.greenunivers.com/2026/12/engie-vend-30-de-storengy-pour-financer-son-reseau-electrique-britannique-441561/",
+    "https://www.greenunivers.com/2026/12/lechelonnement-des-arrets-des-centrales-au-menu-du-cse-441515/",
+    "https://www.greenunivers.com/2026/12/lelectricite-baisse-en-2027-rencherit-au-dela-marches-441640/",
+    "https://www.greenunivers.com/2026/12/nw-souscrit-un-emprunt-de-225-me-pour-ses-batteries-441578/",
+    "https://www.latribune.fr/article/idees/13071213356978/opinion-contrat-delectricite-attendre-une-baisse-des-prix-nest-pas-une-strategie",
+    "https://www.pv-magazine.com/2026/12/14/portugal-raises-2030-renewable-energy-target-to-49/",
+    "https://www.pv-tech.org/european-energy-secures-us195-million-for-323mw-danish-solar-plus-storage-portfolio/",
+    "https://www.renews.biz/onshore-wind/full-circle-lands-french-wind-om-deal/",
+    "https://www.world-nuclear-news.org/articles/nuclear-agreement-still-pending-as-belgian-government-collapses"
+   ],
+   "titles": [
+    "Batteries stationnaires, l’UE maintient le papier pour les consignes de sécurité des particuliers",
+    "Du changement pour le prix du gaz",
+    "Engie prévoit de céder 30 % de Storengy France à la Caisse des Dépôts",
+    "Engie vend 30% de Storengy pour financer son réseau électrique britannique",
+    "European Energy secures US$195 million for 323MW Danish solar-plus-storage portfolio",
+    "Full Circle lands French wind O&M deal",
+    "Fusion nucléaire : les 39 minutes de WEST mettent son refroidissement à l’épreuve",
+    "Harmony Energies met en service un nouveau BESS de 100 MW / 200 MWh en France",
+    "La nouvelle batterie solaire Fox Avocado S28 arrive en France !",
+    "Les actualités à suivre : stratégie bas-carbone, batteries, communication intra-matière, défense quantique, solaire français",
+    "L’échelonnement des arrêts des centrales au menu du CSE",
+    "L’électricité baisse en 2027, renchérit au-delà [Marchés]",
+    "NW souscrit un emprunt de 225 M€ pour ses batteries",
+    "Nuclear agreement still pending as Belgian government collapses",
+    "OPINION. « Contrat d'électricité : attendre une baisse des prix n'est pas une stratégie »",
+    "Optimisme pour l’éolien en mer : l’appel d’offres néerlandais pour un projet offshore de 2 GW attire de nombreuses candidatures",
+    "Photovoltaïque : une cellule en pérovskite performante plus longtemps",
+    "Portugal raises 2030 renewable energy target to 49%",
+    "Prix du gaz : 12 € de plus en moyenne sur la facture dès janvier 2027, êtes-vous concerné ?",
+    "Projet de loi nucléaire : le gouvernement veut revenir sur certaines dispositions adoptées en commission",
+    "Quatre infos à retenir cette semaine",
+    "Urbanisme : la prorogation de droit commun des autorisations d’urbanisme des ouvrages d’énergie renouvelable est formellement subordonnée à la validité de l’enquête publique",
+    "“Politics got in the way” of ETS reform deal, EU presidency says"
+   ],
+   "brief": "Spot France à 170 €/MWh pour aujourd’hui (−11 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −0,9 €/MWh sur le Cal 2027 (111 €/MWh), le Cal finit en dessous (nucléaire et demande détendus). Les années 2028 et 2029 suivent. Le spot recule sur la semaine (−32 %). Plus de vent que la normale sur 4 semaines : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 51,7 GW (+0,6 GW sur la semaine, −2,3 GW sur un an). 5,0 GW sous la prévision de l’exploitant (56,7 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 70 €/MWh (−9,1 % sur 7 jours), au plus bas sur 60 jours. Stocks UE −12,7 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −0,8 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 82,0 €/t)."
   }
  }
 }

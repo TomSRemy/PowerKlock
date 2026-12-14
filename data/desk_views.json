@@ -1,7 +1,41 @@
 {
- "updated": "2026-12-14T06:32:33+00:00",
+ "updated": "2026-12-14T16:32:02+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
+  {
+   "desk": "Opéra Énergie",
+   "date": "2026-12-14",
+   "link": "https://opera-energie.com/media/notes-analyse-prix-electricite-gaz-14-decembre-2026/",
+   "title": "Une détente à court terme, des incertitudes durables",
+   "headlines": [
+    {
+     "section": "Contexte",
+     "headline": "Une détente à court terme, des incertitudes durables"
+    },
+    {
+     "section": "Marché de l’électricité",
+     "headline": "Des évolutions contrastées selon les échéances"
+    },
+    {
+     "section": "Marché du gaz",
+     "headline": "L’afflux de GNL rassure les marchés européens"
+    },
+    {
+     "section": "Marché du carbone",
+     "headline": "Le carbone dans l’attente du vote européen 85"
+    },
+    {
+     "section": "Marché du pétrole",
+     "headline": "Le baril en net retrait malgré les contraintes maritimes"
+    }
+   ],
+   "lean": {
+    "power": "up",
+    "gas": "flat",
+    "co2": "flat",
+    "oil": "down"
+   }
+  },
   {
    "desk": "ENGIE",
    "date": "2026-12-10",
@@ -103,40 +137,6 @@
    ],
    "lean": {
     "gas": "down"
-   }
-  },
-  {
-   "desk": "Opéra Énergie",
-   "date": "2026-12-07",
-   "link": "https://opera-energie.com/media/notes-analyse-prix-electricite-gaz-07-decembre-2026/",
-   "title": "Un début d’hiver qui met les marchés à l’épreuve",
-   "headlines": [
-    {
-     "section": "Contexte",
-     "headline": "Un début d’hiver qui met les marchés à l’épreuve"
-    },
-    {
-     "section": "Marché de l’électricité",
-     "headline": "Des conditions de production moins favorables"
-    },
-    {
-     "section": "Marché du gaz",
-     "headline": "Les stocks européens fondent à l’approche de l’hiver"
-    },
-    {
-     "section": "Marché du carbone",
-     "headline": "Le carbone bénéficie d’une demande accrue des énergéticiens"
-    },
-    {
-     "section": "Marché du pétrole",
-     "headline": "La reprise des exportations du Golfe modère les cours du brut"
-    }
-   ],
-   "lean": {
-    "power": "flat",
-    "gas": "up",
-    "co2": "flat",
-    "oil": "flat"
    }
   }
  ]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T06:32:33+00:00",
+ "updated": "2026-12-14T16:32:02+00:00",
  "asof": "2026-12-14",
  "engine": "brief",
  "brief_written": "2026-12-14T04:51:59+00:00",
@@ -34,6 +34,14 @@
    "text": "Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver.",
    "text_en": "Gas stays at 74 €/MWh, near its three-month low, and the January contract trades at 185 €/MWh at Friday's close: the market pays only about 7 €/MWh above a gas plant's cost for the first month of winter.",
    "tone": "flat"
+  },
+  {
+   "topic": "Depuis ce matin",
+   "topic_en": "Since this morning",
+   "kind": "since",
+   "text": "Day-ahead de demain 170 €/MWh (−11 % sur aujourd'hui).",
+   "text_en": "Tomorrow's day-ahead 170 €/MWh (−11 % on today).",
+   "tone": "down"
   }
  ],
  "outlook": {
@@ -51,9 +59,9 @@
   },
   "oil": {
    "tone": "down",
-   "text": "Brent en baisse de 3,0 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "Brent down 3.0 % over 7 days: falling trend over the week",
-   "move_7d_pct": -2.97
+   "text": "Brent en baisse de 7,5 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "Brent down 7.5 % over 7 days: falling trend over the week",
+   "move_7d_pct": -7.49
   },
   "carbon": {
    "tone": "down",
