@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T13:18:45+00:00",
+ "updated": "2026-12-14T13:47:00+00:00",
  "outlets": [
   {
    "outlet": "ABB",
@@ -16,6 +16,18 @@
   {
    "outlet": "APAC Media",
    "site": "apacnewsnetwork.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Batirama",
+   "site": "batirama.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Brussels Signal",
+   "site": "brusselssignal.eu",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -44,6 +56,18 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "PressTV",
+   "site": "presstv.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "PricePedia",
+   "site": "pricepedia.it",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "PULPAPERnews.com",
    "site": "pulpapernews.com",
    "n": 1,
@@ -52,6 +76,18 @@
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   }
