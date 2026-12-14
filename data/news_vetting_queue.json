@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T08:46:55+00:00",
+ "updated": "2026-12-14T09:47:45+00:00",
  "outlets": [
   {
    "outlet": "Actual Immo",
@@ -10,12 +10,6 @@
   {
    "outlet": "Batirama",
    "site": "batirama.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Courrier picard",
-   "site": "courrier-picard.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -34,6 +28,12 @@
   {
    "outlet": "Invezz",
    "site": "invezz.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Journal du Luxe",
+   "site": "journalduluxe.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -62,6 +62,12 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "PULPAPERnews.com",
+   "site": "pulpapernews.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
    "n": 1,
@@ -74,12 +80,6 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Tasnim",
-   "site": "tasnimnews.ir",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "Traces Ecrites News",
    "site": "tracesecritesnews.fr",
    "n": 1,
@@ -88,6 +88,12 @@
   {
    "outlet": "UkrMedia News",
    "site": "ukrmedia.news",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "الشروق أونلاين",
+   "site": "echoroukonline.com",
    "n": 1,
    "first_seen": "2026-12-14"
   }
