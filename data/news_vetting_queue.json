@@ -1,21 +1,9 @@
 {
- "updated": "2026-12-14T11:47:23+00:00",
+ "updated": "2026-12-14T12:05:06+00:00",
  "outlets": [
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -46,6 +34,12 @@
   {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "PressTV",
+   "site": "presstv.co.uk",
    "n": 1,
    "first_seen": "2026-12-14"
   },
