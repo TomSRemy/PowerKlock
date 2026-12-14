@@ -158,9 +158,10 @@ def main(day, dep, out_path, levels=('hta', 'bt')):
         lon, lat = com[c][:2]
         return min(fed, key=lambda i: (G['n'][i][3] - lon) ** 2 * 0.47 + (G['n'][i][4] - lat) ** 2)
 
-    vals, dens, cis = [], {'hta': [], 'bt': []}, []
+    vals, pvals, dens, cis = [], [], {'hta': [], 'bt': []}, []
+    densp, densc = {'hta': [], 'bt': []}, {'hta': [], 'bt': []}
     for c in ccode:
-        row = []
+        row, prow = [], []
         prod_c, cons_c = [0.0] * 24, [0.0] * 24
         for k, kind in enumerate(('bt', 'hta')):
             prod = [0.0] * 24
@@ -173,13 +174,19 @@ def main(day, dep, out_path, levels=('hta', 'bt')):
             prod_c = [a + b for a, b in zip(prod_c, prod)]
             cons_c = [a + cons * shape[h] for h, a in enumerate(cons_c)]
             row.append([round(v * 10) for v in net])
+            prow.append([round(v * 10) for v in prod])
             if length[(c, kind)] > 0.5:
                 dens[kind] += [abs(v) / length[(c, kind)] for v in net]
+                densp[kind] += [v / length[(c, kind)] for v in prod if v > 0]
+                densc[kind] += [cons * shape[h] / length[(c, kind)] for h in range(24)]
         vals.append(row)
+        pvals.append(prow)
         n = substation(c) if c in com else None
         cis.append([round(FLw['cn'][h][n] * max(0.0, cons_c[h] - prod_c[h]) / cons_c[h]) if n is not None and cons_c[h] > 0 else -1
                     for h in range(24)])
-    ref = {k: sorted(v)[int(0.95 * len(v))] if v else 1 for k, v in dens.items()}
+    def p95(d):
+        return {k: round(sorted(v)[int(0.95 * len(v))], 4) if v else 1 for k, v in d.items()}
+    ref, refp, refc = p95(dens), p95(densp), p95(densc)
 
     out = {'date': day, 'dep': dep,
            'label': 'Activité locale illustrative (production et consommation par commune), pas un calcul de flux',
@@ -187,10 +194,12 @@ def main(day, dep, out_path, levels=('hta', 'bt')):
                        'ODRÉ, registre national des installations (Etalab 2.0)', 'RTE, éCO2mix régional'],
            'fields': {'s': '[kind 0 HTA / 1 LV, commune index, x0, y0, dx, dy, …] in 1e-4 degrees',
                       'v': 'per commune: [LV net 24 h, HTA net 24 h], 0.1 MW, + injection',
+                      'p': 'per commune: [LV production 24 h, HTA production 24 h] (wind and solar connected to Enedis), 0.1 MW; consumption = p − v',
+                      'refp': 'production MW per km at full brightness', 'refc': 'consumption MW per km at full brightness',
                       'len': 'km of line per commune: [LV, HTA]', 'ref': 'MW per km at full brightness (95th percentile)',
                       'ci': 'per commune: carbon intensity of its consumption, 24 h, g/kWh (local wind and solar first, the rest from its nearest substation), -1 when Enedis publishes no consumption'},
            'c': ccode, 'len': [[round(length[(c, 'bt')], 1), round(length[(c, 'hta')], 1)] for c in ccode],
-           'v': vals, 'ci': cis, 'ref': {k: round(v, 4) for k, v in ref.items()}, 's': segs}
+           'v': vals, 'p': pvals, 'ci': cis, 'ref': ref, 'refp': refp, 'refc': refc, 's': segs}
     xs = [sg[2] for sg in segs] or [0]
     ys = [sg[3] for sg in segs] or [0]
     out['bbox'] = [min(xs) / 1e4, min(ys) / 1e4, max(xs) / 1e4, max(ys) / 1e4]     # first points: close enough
