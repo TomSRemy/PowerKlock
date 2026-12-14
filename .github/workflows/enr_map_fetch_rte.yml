@@ -1,0 +1,32 @@
+name: ENR map, RTE grid files (one-off)
+
+# One-off for the « Le réseau s'allume » mockup: downloads RTE's lines and substations with their geometry from
+# data.gouv.fr (scripts/enr_map_fetch_rte.py) and commits them to the branch that triggered it. Not scheduled.
+
+on:
+  push:
+    branches: ['claude/magical-franklin-754ixq']
+    paths: ['.github/workflows/enr_map_fetch_rte.yml', 'scripts/enr_map_fetch_rte.py']
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch
+        run: python scripts/enr_map_fetch_rte.py
+      - name: Commit and push
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add -A data/enr_map/raw_rte
+          if git diff --staged --quiet; then echo "No change"; exit 0; fi
+          git commit -q -m "data: RTE lines and substations from data.gouv.fr (ENR map mockup)"
+          git push origin HEAD:${GITHUB_REF_NAME}
