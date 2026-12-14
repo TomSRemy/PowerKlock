@@ -286,6 +286,23 @@ first): add yesterday's, drop the oldest.
   geopolitical topic without an effect on prices is left out.
 - Same text in English in `topic_en` / `text_en`.
 
+Less repetitive (the owner, 14 Dec. 2026: « les briefs du matin sont un peu répétitifs »). From 10 to 14 Dec. every
+brief opened on « Le spot français… », ran the same four topics (spot, gas, curve, ahead) at 130 to 195 words, and
+repeated « coût d'une centrale au gaz », « sous la prévision de l'exploitant » and « d'après les arrêts déclarés » five
+times in five days, with no news topic at all. From now on:
+- Open on the day's most important change, whatever it is (a decision, an outage, a geopolitical event, a forecast that
+  turned, a record). Open on the spot only when it moves more than 15 % or sets a record; never the same first three
+  words as the day before.
+- A standing figure is written only when it changed: nuclear only if it moved by 1 GW or more since the last brief or
+  crossed the operator's forecast; the gas plant cost only if gas moved 3 % or more; the curve only if January or the
+  Cal moved 3 % or more. Otherwise it is left to the Expert view and the tiles, which show it every day.
+- At least one topic from the news when the feed has a decision, an outage, a deal or a geopolitical fact that touches
+  prices or the French power business (EDF's six EPR2, the S21 vote, a tender): the brief is a market note, not only a
+  price report.
+- 2 or 3 topics, 80 to 110 words in French; a fourth only on a day with a record.
+- A wording used in the last five briefs is not reused word for word: say it another way or leave it out (« d'après
+  les arrêts déclarés » once a week is enough; then « environ 51,8 GW »).
+
 Not the same text every day (the owner, 25 Nov. 2026):
 - Read `history` first (the daily only; the weekly may repeat, see above). Do not repeat an idea already written in the last days unless it changed (a new level, a
   reversal, a date that moved): then say what changed (« le vent revient plus tôt que prévu », « EDF repousse… »).
