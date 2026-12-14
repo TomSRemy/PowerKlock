@@ -48,3 +48,10 @@ Référence de style : le film Dunkelflaute (`assets/formation/dunkelflaute_2026
 - Les remarques sont regroupées pour un seul rendu.
 - Tout le travail vidéo est enregistré et poussé sur la branche `video/equilibrage` (ou une branche vidéo dédiée), jamais seulement sur la machine.
 - Chaque vidéo a son carrousel : une slide par séquence (PDF pour LinkedIn, images 1080 × 1350).
+
+## Bulles et graphiques (demandes de Tom, 14 déc. 2026)
+- Chaque bulle est reliée par un trait fin au point exact de la courbe qu'elle commente, avec un petit point sur la courbe.
+- Traits droits uniquement, horizontaux ou verticaux : jamais en biais ni en diagonale (ça fait du bruit). Placer la bulle à l'aplomb ou à la hauteur du point.
+- Textes des bulles, axes et bandeau lisibles sur téléphone ; trois bulles au plus par écran.
+- Une infographie soignée plutôt qu'un tableau de bord : chaque visuel doit être beau et utile.
+- Fin : identique au film Dunkelflaute (courbe pleine largeur, bille avec halo au sommet du pic, logo grand et centré dont la bille devient le point).
