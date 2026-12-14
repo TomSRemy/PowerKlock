@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-14T11:47:31+00:00",
+ "updated": "2026-12-14T11:47:23+00:00",
  "outlets": [
-  {
-   "outlet": "ABB",
-   "site": "new.abb.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
@@ -20,8 +14,20 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "EnterpriseAM",
    "site": "enterpriseam.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Invezz",
+   "site": "invezz.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
