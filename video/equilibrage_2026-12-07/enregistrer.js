@@ -18,7 +18,7 @@ const HERE = __dirname;
 const ROOT = path.resolve(HERE, '..', '..');
 const fps = +(args.fps || 15);
 const scale = +(args.scale || (args.frames ? 1 : 0.5));
-const out = path.resolve(HERE, args.out || 'apercu_v15.mp4');
+const out = path.resolve(HERE, args.out || 'apercu_v16.mp4');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.txt': 'text/plain' };
 
 const server = http.createServer((req, res) => {
@@ -47,7 +47,7 @@ const server = http.createServer((req, res) => {
       return `${id.padEnd(30).slice(0, 30)} ${s.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}  ${p ? `${p.why.padEnd(15)} ${p.caption} / ${p.drawn} / ${p.anim}` : ''}`;
     }))
     .concat([`durée totale ${duration.toFixed(2)} s`]);
-  fs.writeFileSync(path.join(HERE, 'rythme_v15.txt'), tab.join('\n') + '\n');
+  fs.writeFileSync(path.join(HERE, 'rythme_v16.txt'), tab.join('\n') + '\n');
   console.log(`durée ${duration.toFixed(1)} s, ${info.length} éléments`);
 
   const grab = async (t, q = 0.82) => {
