@@ -477,6 +477,13 @@ def group_major(out):
 ENERGY_Q = "énergie OR électricité OR électrique OR photovoltaïque OR solaire OR éolien OR CRE OR gaz OR tarif OR raccordement"
 ENERGY_OUTLET = r"green|watt|power|renew|environ|[ée]nergi|energy|solar|solaire|wind|[ée]olien|\bgaz\b|[ée]lectri|smartgrid|montel|contexte"
 ENERGY_RE = r"[ée]nergi|[ée]lectri|photovolta|solaire|[ée]olien|\bcre\b|\bgaz\b|tarif|raccordement|\brte\b|enedis|nucl[ée]aire|hydro|batter|stockage|ppa\b|\bppe\b|biom[ée]thane|r[ée]seau"
+# what makes a followed keyword's article off-topic even with an energy word in it (the owner, 14 Dec. 2026: a bank card's
+# « tarifs » and electric cars' crash tests reached the newsletter through the followed « Crédit Agricole »): bank
+# products, cars and consumer tech; and the generic words alone (tarif, réseau, stockage, électrique) no longer suffice
+ENERGY_STRICT_RE = (r"[ée]nergie|[ée]lectricit[ée]|photovolta|solaire|[ée]olien|\bcre\b|\bgaz\b|tarifs? (d.achat|r[ée]glement|de l.[ée]lectricit|du gaz|bleu|d.utilisation)|turpe|"
+                    r"raccordement|\brte\b|enedis|nucl[ée]aire|hydro[ée]lectri|stockage (d.[ée]nergie|d.[ée]lectricit|par batteries)|"
+                    r"\bppa\b|\bppe\b|biom[ée]thane|r[ée]seau ([ée]lectrique|de transport|de distribution|de chaleur)|centrale")
+OFF_TOPIC_RE = r"carte (bancaire|mastercard|visa)|\bcr[ée]dit (immobilier|conso)|livret|\bsuv\b|voiture|crash.test|euro ncap|berline|smartphone|assurance (auto|habitation)"
 
 def load_prefs():
     try:
@@ -1008,7 +1015,7 @@ def _search_src(s):
     return {"name": "Search", "cls": "search", "tags": s.get("tags", []) + ["watch"], "require": s.get("require")}
 
 
-FOLLOW_SRC = {"name": "Search", "cls": "search", "tags": ["watch", "follow"], "require_text": ENERGY_RE}
+FOLLOW_SRC = {"name": "Search", "cls": "search", "tags": ["watch", "follow"], "require_text": ENERGY_STRICT_RE, "reject_text": OFF_TOPIC_RE}
 
 
 def alt_answers(path=ALT_FILE):
@@ -1706,6 +1713,8 @@ def add_items(out, items, src, now, limit, extra=None):
             continue
         # a followed keyword: the outlet or the article must be about energy (its title, extract or the outlet's name)
         if src.get("require_text") and not (re.search(src["require_text"], blob) or re.search(ENERGY_OUTLET, (it.get("domain") or "").lower())):
+            continue
+        if src.get("reject_text") and re.search(src["reject_text"], blob):
             continue
         found = [t for t, rx in KEYWORDS.items() if re.search(rx, blob)]
         tags = list(dict.fromkeys(src.get("tags", []) + found))
