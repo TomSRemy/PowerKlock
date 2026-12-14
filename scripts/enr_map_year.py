@@ -8,9 +8,10 @@ No weather and no per-unit data: each region's éCO2mix output is spread over it
     python scripts/enr_map_year.py 2026 OUT_DIR [workers]
 
 OUT_DIR/year_<Y>.json   per day: date, national figures, per region wind / solar, per neighbour flow (small)
-OUT_DIR/year_<Y>.bin    per day, uint8 / int8 arrays (see 'layout' in the JSON): flows, shares, carbon, unit load factors
+OUT_DIR/year_<Y>_frames.json  base64, per day, uint8 / int8 arrays (see 'layout' in the JSON): flows, shares, carbon, unit load factors
 OUT_DIR/days/<D>.json and <D>_flow.json for the days in KEEP (hourly detail)
 """
+import base64
 import json
 import math
 import os
@@ -111,8 +112,8 @@ def main(year, out, workers=4):
         buf += bytes(min(255, round(v)) for v in r['cn'])
         buf += bytes(q8(v, 0, 1) for v in r['lfw'])
         buf += bytes(q8(v, 0, 1) for v in r['lfs'])
-    with open(os.path.join(out, f'year_{year}.bin'), 'wb') as fh:
-        fh.write(buf)
+    with open(os.path.join(out, f'year_{year}_frames.json'), 'w') as fh:   # base64 in JSON: artifact hosting serves .json, not .bin
+        json.dump({'b64': base64.b64encode(bytes(buf)).decode()}, fh)
     ld = [sum(recs[x]['ld'][i] for x in good) / len(good) for i in range(N)]
     doc = {
         'year': year, 'days': good, 'missing': errs,
