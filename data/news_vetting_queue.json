@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T16:32:19+00:00",
+ "updated": "2026-12-14T16:47:38+00:00",
  "outlets": [
   {
    "outlet": "24 Heure Info",
@@ -16,6 +16,12 @@
   {
    "outlet": "Actual Immo",
    "site": "actual-immo.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Angers Villactu",
+   "site": "angers.villactu.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -82,6 +88,12 @@
   {
    "outlet": "Linternaute.com",
    "site": "linternaute.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Middle East Online",
+   "site": "middle-east-online.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
