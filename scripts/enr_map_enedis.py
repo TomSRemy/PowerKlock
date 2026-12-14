@@ -89,6 +89,8 @@ def main(day, dep, out_path, levels=('hta', 'bt')):
         for ds in sets:
             for r in fetch(ds, dep, 'code_commune,geometry', f'enedis_{ds}_{dep}.json'):
                 g = json.loads(r['geometry'])
+                if g['type'] not in ('LineString', 'MultiLineString'):
+                    continue
                 parts = g['coordinates'] if g['type'] == 'MultiLineString' else [g['coordinates']]
                 c = r.get('code_commune') or ''
                 if c not in cidx:
@@ -209,7 +211,11 @@ def all_deps(day, out_dir):
     """every metropolitan département → out_dir/<dep>.json, and out_dir/index.json (département → bbox)"""
     os.makedirs(out_dir, exist_ok=True)
     index = {}
+    if os.path.exists(os.path.join(out_dir, 'index.json')):
+        index = json.load(open(os.path.join(out_dir, 'index.json')))
     for dep in DEPS:
+        if dep in index:
+            continue        # done in an earlier run
         bb = main(day, dep, os.path.join(out_dir, f'{dep}.json'), ('hta', 'bt') if dep in FULL else ('hta',))
         if bb:
             index[dep] = bb
