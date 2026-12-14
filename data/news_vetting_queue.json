@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:16:09+00:00",
+ "updated": "2026-12-14T14:47:51+00:00",
  "outlets": [
   {
    "outlet": "ABB",
@@ -14,8 +14,26 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Brussels Signal",
+   "site": "brusselssignal.eu",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "EnterpriseAM",
    "site": "enterpriseam.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -32,8 +50,26 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Le Quotidien de La Réunion",
+   "site": "lequotidien.re",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
    "outlet": "Le Republicain Lorrain",
    "site": "republicain-lorrain.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "money-tourism.gr",
+   "site": "money-tourism.gr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Option Finance",
+   "site": "optionfinance.fr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -52,6 +88,18 @@
   {
    "outlet": "SolarQuarter",
    "site": "solarquarter.com",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
+   "n": 1,
+   "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "USA Herald",
+   "site": "usaherald.com",
    "n": 1,
    "first_seen": "2026-12-14"
   }
