@@ -56,3 +56,4 @@ Référence de style : le film Dunkelflaute (`assets/formation/dunkelflaute_2026
 - Une infographie soignée plutôt qu'un tableau de bord : chaque visuel doit être beau et utile.
 - Fin : identique au film Dunkelflaute (courbe pleine largeur, bille avec halo au sommet du pic, logo grand et centré dont la bille devient le point).
 - Jamais de sujets flous (« ceux qui », « tout le monde ») : nommer qui (« les fournisseurs et producteurs en manque »). Demandé cinq fois par Tom.
+- Légendes : jusqu'à deux lignes à l'écran ; une phrase entière par légende quand elle tient en deux lignes ; ne jamais couper une phrase au milieu d'un groupe de mots (Tom, 14 déc. 2026). Remplace la règle « une seule ligne courte à la fois ».
