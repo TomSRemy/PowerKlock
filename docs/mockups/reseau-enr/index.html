@@ -36,12 +36,13 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-acti
 aside{grid-row:1 / span 2;grid-column:2;background:var(--panel);border-left:1px solid var(--bd);padding:16px;overflow:auto}
 aside h2{font:600 13px/1.3 Inter,sans-serif;color:var(--mut);margin:18px 0 8px}
 .modes{display:flex;flex-wrap:wrap;gap:6px}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.kpi{background:#0e141b;border:1px solid var(--bd);border-left:3px solid var(--mut);border-radius:8px;padding:8px 10px}
-.kpi .l{font-size:12.5px;color:var(--mut)}
-.kpi .v{font:600 22px/1.2 Outfit,Inter,sans-serif}
-.kpi .d{font-size:12.5px}
-.up-good{border-left-color:var(--wind)}.dn-good{border-left-color:var(--pos)}.flat{border-left-color:var(--mut)}
+.kpis{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 12px;align-items:baseline;font-variant-numeric:tabular-nums}
+.kpis>span{padding:5px 0;border-bottom:1px solid var(--bd)}
+.kpis .l{font-size:13px;color:var(--mut)}
+.kpis .v{font:600 16px/1.3 Outfit,Inter,sans-serif;text-align:right}
+.kpis .v small{font:400 12px Inter,sans-serif;color:var(--mut)}
+.kpis .d{font-size:12.5px;text-align:right}
+.kpis .h{grid-column:1 / -1;font-size:12px;color:var(--mut);border:0;padding:0 0 2px}
 .c-good{color:var(--wind)}.c-bad{color:var(--pos)}.c-flat{color:var(--mut)}
 .reg{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:6px;align-items:center;font-size:13px;margin:3px 0}
 .reg .bar{height:9px;display:flex;background:#121a24;border-radius:3px;overflow:hidden}
@@ -126,7 +127,7 @@ const T = {
   fr: {title:"Le réseau s'allume", label:"Injection EnR modélisée, recalée sur éCO2mix régional · acheminement heuristique, pas de flux physique", mode:'Mode', inj:'Injection', sat:'Saturation', px:'Prix',
     satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = injection EnR modélisée qui y passe à cette heure, rapportée à son pic du jour : un indicateur du moment, pas un flux réel.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
     occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'EnR modélisée', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
-    wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'vs heure précédente', play:'Lecture', pause:'Pause',
+    wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Charge des lignes (MW EnR)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
@@ -134,7 +135,7 @@ const T = {
   en: {title:'The grid lights up', label:'Modelled renewable injection, recalibrated on RTE regional éCO2mix · heuristic routing, not physical flows', mode:'Mode', inj:'Injection', sat:'Saturation', px:'Price',
     satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = modelled renewable injection crossing it at this hour, against its peak of the day: an indicator of timing, not a real flow.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
     occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'modelled renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
-    wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'vs previous hour', play:'Play', pause:'Pause',
+    wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Line load (renewable MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
@@ -307,14 +308,13 @@ function kpi(label, v, prev, unit, good, dec=0) {
   const dv = v - prev, rel = Math.abs(prev) > 1e-9 ? Math.abs(dv / prev) : (dv ? 1 : 0);
   const steady = rel < 0.005, rise = dv > 0;
   const ok = steady ? 'flat' : ((good === 'up') === rise ? 'good' : 'bad');
-  const cls = steady ? 'flat' : (ok === 'good' ? 'up-good' : 'dn-good');
   const sgn = dv > 0 ? '+' : (dv < 0 ? '−' : '±');
-  return `<div class="kpi ${cls}"><div class="l">${label}</div><div class="v">${nf(v, dec)} <small>${unit}</small></div><div class="d c-${ok}">${sgn}${nf(Math.abs(dv), dec)} ${unit} ${t('vsh')}</div></div>`;
+  return `<span class="l">${label}</span><span class="v">${nf(v, dec)} <small>${unit}</small></span><span class="d c-${ok}">${sgn}${nf(Math.abs(dv), dec)}</span>`;
 }
 function panel() {
   const h = H, p = Math.max(0, h-1);
   const w = nat('w', h), s = nat('s', h), pr = priceH(h);
-  $('kpis').innerHTML = kpi(t('wind'), w, nat('w', p), 'MW', 'up') + kpi(t('solar'), s, nat('s', p), 'MW', 'up')
+  $('kpis').innerHTML = `<span class="h">${t('vsh')}</span>` + kpi(t('wind'), w, nat('w', p), 'MW', 'up') + kpi(t('solar'), s, nat('s', p), 'MW', 'up')
     + kpi(t('res'), w + s, nat('w', p) + nat('s', p), 'MW', 'up') + kpi(t('price'), pr, priceH(p), '€/MWh', 'down', 1);
   const regs = Object.values(D.regions).map(r => ({n: r.name, w: r.w[h], s: r.s[h], day: r.w.reduce((a,b)=>a+b,0) + r.s.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.day-a.day);
   const mx = Math.max(...Object.values(D.regions).map(r => Math.max(...r.w.map((v,i)=>v + r.s[i]))));
