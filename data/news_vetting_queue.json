@@ -1,167 +1,17 @@
 {
- "updated": "2026-12-15T04:45:49+00:00",
+ "updated": "2026-12-15T05:21:33+00:00",
  "outlets": [
   {
-   "outlet": "Marine Link",
-   "site": "marinelink.com",
-   "n": 7,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "24 Heure Info",
-   "site": "24heureinfo.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "ABB",
-   "site": "new.abb.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Angers Villactu",
-   "site": "angers.villactu.fr",
+   "outlet": "APAC Media",
+   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Bourse Direct",
-   "site": "boursedirect.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Brussels Signal",
-   "site": "brusselssignal.eu",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "DHnet",
-   "site": "dhnet.be",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "EADaily",
-   "site": "eadaily.com",
+   "outlet": "Modern Ghana",
+   "site": "modernghana.com",
    "n": 1,
    "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "EnterpriseAM",
-   "site": "enterpriseam.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "FBC News",
-   "site": "fbcnews.com.fj",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Flows",
-   "site": "fr.flows.be",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Interesting Engineering",
-   "site": "interestingengineering.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "investingLive",
-   "site": "investinglive.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Journal du Luxe",
-   "site": "journalduluxe.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "La Lettre de l'Expansion",
-   "site": "lalettredelexpansion.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Le Republicain Lorrain",
-   "site": "republicain-lorrain.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "le-periscope.info",
-   "site": "le-periscope.info",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Linternaute.com",
-   "site": "linternaute.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Mes Allocs",
-   "site": "mes-allocs.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "money-tourism.gr",
-   "site": "money-tourism.gr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "NDTV Profit",
-   "site": "ndtvprofit.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Pleine Vie",
-   "site": "pleinevie.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "SolarQuarter",
-   "site": "solarquarter.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "The Maritime Executive",
-   "site": "maritime-executive.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Traces Ecrites News",
-   "site": "tracesecritesnews.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Yahoo Life France",
-   "site": "fr.style.yahoo.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
   }
  ]
 }
