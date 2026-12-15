@@ -1,7 +1,30 @@
 {
- "updated": "2026-12-15T06:32:12+00:00",
+ "updated": "2026-12-15T16:32:06+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
+  {
+   "desk": "ElCom",
+   "date": "2026-12-15",
+   "link": "https://www.elcom.admin.ch/dam/fr/sd-web/7X5csI61u09p/Rapport%20de%20march%C3%A9%20du%2015-12-2026.pdf",
+   "title": "Rapport de marché du 15 déc. 2026",
+   "headlines": [
+    {
+     "section": "Spot",
+     "headline": "Nach den Preisspitzen der vergangenen Woche zeigten sich am Spotmarkt am Montag nochmals deutliche Preisspitzen."
+    },
+    {
+     "section": "Équilibrage",
+     "headline": "In der Regelzone zeigten sich auch die Prognoseabweichungen am Montag in Form von stärkerer und anhaltender Unausgeglichenheit und hohen SRE Aktivierungen."
+    },
+    {
+     "section": "Marché à terme",
+     "headline": "Am Terminmarkt fielen die Preise vor allem bei den kurzfristigen Produkten deutlich."
+    }
+   ],
+   "lean": {
+    "power": "down"
+   }
+  },
   {
    "desk": "Opéra Énergie",
    "date": "2026-12-14",
@@ -91,29 +114,6 @@
     "oil": "up",
     "gas": "down",
     "power": "flat"
-   }
-  },
-  {
-   "desk": "ElCom",
-   "date": "2026-12-08",
-   "link": "https://www.elcom.admin.ch/dam/fr/sd-web/QdJ28QM1bMrP/Rapport%20de%20march%C3%A9%20du%2008-12-2026.pdf",
-   "title": "Rapport de marché du 8 déc. 2026",
-   "headlines": [
-    {
-     "section": "Spot",
-     "headline": "Vergangene Woche stiegen die durchschnittlichen Spotpreise nochmals an."
-    },
-    {
-     "section": "Équilibrage",
-     "headline": "Insgesamt nahmen die Nettoimporte der Schweiz dadurch in Die Regelzone zeigte vergangene Woche keine grossen Unausgeglichenheiten."
-    },
-    {
-     "section": "Marché à terme",
-     "headline": "Am Terminmarkt gaben insbesondere die Preise für die Lieferperioden im Winter nach."
-    }
-   ],
-   "lean": {
-    "power": "up"
    }
   },
   {

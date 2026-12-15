@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T06:32:12+00:00",
+ "updated": "2026-12-15T16:32:07+00:00",
  "asof": "2026-12-15",
  "engine": "brief",
  "brief_written": "2026-12-15T04:51:53+00:00",
@@ -27,6 +27,14 @@
    "text": "Le spot de ce mardi recule à 170 €/MWh, au niveau du coût d'une centrale au gaz, malgré un vent encore 30 % sous sa normale. Le vent revient dès mercredi et soufflerait près de deux fois plus que la normale jeudi et vendredi.",
    "text_en": "This Tuesday's spot falls to 170 €/MWh, at a gas plant's cost, despite wind still 30 % below normal. Wind returns from Wednesday and would blow nearly twice as hard as normal on Thursday and Friday.",
    "tone": "down"
+  },
+  {
+   "topic": "Depuis ce matin",
+   "topic_en": "Since this morning",
+   "kind": "since",
+   "text": "Day-ahead de demain 158 €/MWh (−7 % sur aujourd'hui).",
+   "text_en": "Tomorrow's day-ahead 158 €/MWh (−7 % on today).",
+   "tone": "down"
   }
  ],
  "outlook": {
@@ -50,9 +58,9 @@
   },
   "carbon": {
    "tone": "down",
-   "text": "EUA en baisse de 2,4 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "EUA down 2.4 % over 7 days: falling trend over the week",
-   "move_7d_pct": -2.42
+   "text": "EUA en baisse de 3,7 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "EUA down 3.7 % over 7 days: falling trend over the week",
+   "move_7d_pct": -3.74
   }
  }
 }
