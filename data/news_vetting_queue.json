@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:47:35+00:00",
+ "updated": "2026-12-15T12:47:37+00:00",
  "outlets": [
   {
    "outlet": "www.prudencia.media",
@@ -8,8 +8,20 @@
    "first_seen": "2026-12-15"
   },
   {
+   "outlet": "ABC Bourse",
+   "site": "abcbourse.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "Business in Cameroon",
    "site": "businessincameroon.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Data Center Dynamics",
+   "site": "datacenterdynamics.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -20,8 +32,20 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "ETF Stream",
-   "site": "etfstream.com",
+   "outlet": "eurotopics.net",
+   "site": "eurotopics.net",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "fr.flows.be",
+   "site": "fr.flows.be",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Invezz",
+   "site": "invezz.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -32,8 +56,14 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "PressTV",
-   "site": "presstv.co.uk",
+   "outlet": "Modes et travaux",
+   "site": "modesettravaux.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "PrimeXBT",
+   "site": "primexbt.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -46,12 +76,6 @@
   {
    "outlet": "The Buzz - Electric Vehicle News",
    "site": "thebuzzevnews.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Trending Now Sustainable Construction",
-   "site": "sustainableconstruction-now.com",
    "n": 1,
    "first_seen": "2026-12-15"
   }
