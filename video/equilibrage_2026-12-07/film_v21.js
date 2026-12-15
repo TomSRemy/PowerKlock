@@ -467,10 +467,11 @@
       head([['7 décembre, 15 h 15', C.txt], ['en €/MWh', C.sec, 500]]);
       line([[ax.x, ax.y], [ax.x + ax.w, ax.y]], C.axis, 2);
       for (const v of [0, 1000, 2000, 3000, 4000, 5000]) txt(nf(v), X(v), ax.y + 38, { size: TICK, col: C.dis, align: 'center' });
-      const g = E(st(3, 0.2, 0.7)), m = E(st(4, 0.1, 0.4)), kf = E(st(4, 0.45, 0.6));
+      const g = E(st(3, 0.02, 0.5)), m = E(st(4, 0.1, 0.4)), kf = E(st(4, 0.45, 0.6));
+      txt('Prix des écarts = prix moyen pondéré des activations × 1,05 environ', ax.x, yb0 - 150, { size: 30, w: 600, col: C.sec, alpha: E(st(3, 0, 0.2)) });
       ctx.fillStyle = vgrad(yb0, ax.y, C.sec, 0.95, 0.55); ctx.beginPath(); ctx.roundRect(ax.x, yb0, X(pmp * g) - ax.x, ax.y - yb0, [6, 0, 0, 6]); ctx.fill();
       withA(m, () => { ctx.fillStyle = vgrad(yb0, ax.y, C.r, 1, 0.7); ctx.fillRect(X(pmp), yb0, (X(imb) - X(pmp)) * m, ax.y - yb0); });
-      bubble('Moyenne de ce que RTE a payé : 4 476 €/MWh', X(pmp), ax.y, X(pmp) + 40, ax.y + 110, C.sec, { align: 'right', tc: C.txt, alpha: E(st(3, 0.7, 0.85)) });
+      bubble('Moyenne de ce que RTE a payé : 4 476 €/MWh', X(pmp), ax.y, X(pmp) + 40, ax.y + 110, C.sec, { align: 'right', tc: C.txt, alpha: E(st(3, 0.45, 0.6)) });
       txt('+ 5 %', X(imb) + 20, (yb0 + ax.y) / 2, { size: 38, w: 700, col: C.r, base: 'middle', alpha: m });
       bubble('Prix des écarts : 4 711 €/MWh', X(imb), yb0, X(imb) + 40, yb0 - 110, C.r, { align: 'right', alpha: kf, size: 30 });
       const kb = E(st(3, 0.45, 0.65)), bx = 1450, by = (yb0 + ax.y) / 2;
@@ -578,8 +579,8 @@
     { match: /additionnent/i, draw: drawS4, n: 3, anim: [4.5, 3, 4.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
     { match: /réponse du marché|jour même/i, draw: drawS5, n: 3, anim: [4, 3, 4.5], src: ['Ordres de grandeur · Sources : RTE (déséquilibre du système, éCO2mix) ; ENTSO-E (échanges prévus, indisponibilités déclarées)'] },
     { match: /4 711/, draw: drawS6, n: 5, anim: [6.5, 4, 4, 3.5, 3.5], src: ['Schéma illustratif : ordre des moyens du moins cher au plus cher, largeurs et hauteurs indicatives', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
-    { match: /impact|concrètement/i, draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
-    { match: /interconnexion|voisins/i, draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Source : RTE éCO2mix (échanges physiques, 7 décembre 2026) · flèches : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
+    { match: /coût|impact|concrètement/i, draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
+    { match: /couplage|interconnexion|voisins/i, draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Source : RTE éCO2mix (échanges physiques, 7 décembre 2026) · flèches : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
     { match: /retenir/i, draw: drawS9, n: 2, anim: [3.5, 3.5], src: ['Calcul PowerKlock (coût des écarts) ; plateforme européenne PICASSO (prix de la réserve secondaire en France)'] },
   ];
   SECS.forEach((s) => { s.src = Array.from({ length: s.n }, (_, i) => { let j = i; while (j > 0 && !s.src[j]) j--; return s.src[j] || s.src[0]; }); });

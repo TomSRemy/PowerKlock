@@ -15,7 +15,7 @@
    "title": "Erreur 1 · le solaire",
    "captions": [
     {
-     "text": "Première erreur, sur la prévision de production solaire : à 14 h, le solaire produit {s:5,8 GW} au lieu des {s:9,3 GW} prévus.",
+     "text": "À 14 h, le solaire produit {s:5,8 GW} au lieu des {s:9,3 GW} prévus la veille.",
      "screens": [
       1,
       2
@@ -34,7 +34,7 @@
    "title": "Erreur 2 · la consommation",
    "captions": [
     {
-     "text": "Deuxième erreur, sur la prévision de consommation : à 14 h, la consommation dépasse de {y:7,2 GW} ce que RTE prévoyait la veille.",
+     "text": "Au même moment, la consommation dépasse de {y:7,2 GW} ce que RTE prévoyait la veille.",
      "screens": [
       1,
       3
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "title": "L'impact",
+   "title": "Le coût d'une erreur",
    "captions": [
     {
      "text": "Mais concrètement, quel est l'impact ? Prenons un agrégateur solaire calé sur la prévision nationale de la veille.",
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "title": "L'interconnexion européenne",
+   "title": "Le couplage européen",
    "captions": [
     {
      "text": "Reste une question : d'où est venue l'électricité qui manquait ?",
