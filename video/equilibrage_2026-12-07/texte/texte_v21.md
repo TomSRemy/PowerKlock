@@ -6,7 +6,7 @@ Chaque ligne est une légende : une phrase entière, affichée seule, sur une li
 *Visuel : cadre « Le décryptage » comme l'ouverture Dunkelflaute (pas la vignette) ; puis grande carte « 4 711 €/MWh » avec tuiles (depuis 2016 ; spot de la veille 333 €/MWh ; 27 min sous la plage de fréquence) ; puis courbe prix des écarts et prix spot ; puis courbe de fréquence.*
 - 7 décembre, 15 h 15 : le prix des écarts atteint **4 711 €/MWh**, du jamais vu en France depuis au moins 2016.
 - Achetée la veille sur le marché spot, cette électricité valait 333 €/MWh : quatorze fois moins.
-- La différence, ce sont les fournisseurs et producteurs qui se sont trompés dans leurs prévisions qui la paient.
+- La différence, ce sont les responsables d'équilibre en écart négatif qui la paient.
 - Au même moment, la fréquence du réseau européen reste près d'une demi-heure sous sa plage normale.
 - Que s'est-il passé ? Pour le comprendre, il faut remonter à la veille.
 
@@ -26,7 +26,7 @@ Chaque ligne est une légende : une phrase entière, affichée seule, sur une li
 ## Les erreurs s'additionnent
 *Visuel : les deux écarts s'empilent ; « plus de 10 GW à 14 h » ; barres « 7 décembre » et « un jour ordinaire » (× 5).*
 - On consomme plus que prévu et on produit moins : les deux erreurs vont dans le même sens.
-- Et comme la plupart des fournisseurs et producteurs utilisent les mêmes modèles météo, leurs erreurs ne se compensent pas.
+- Et comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo, leurs erreurs ne se compensent pas.
 - À 14 h, il manque **plus de 10 GW**, cinq fois plus qu'un jour ordinaire.
 
 ## Le jour même
@@ -40,12 +40,12 @@ Chaque ligne est une légende : une phrase entière, affichée seule, sur une li
 - Pour combler ce manque, RTE appelle des moyens de plus en plus chers, jusqu'à ses réserves.
 - La réserve secondaire, partagée avec nos voisins européens, est largement activée.
 - D'ordinaire autour de 200 €/MWh, son prix atteint **14 458 €/MWh**, presque le plafond de 15 000.
-- Ce coût retombe sur les fournisseurs et producteurs en manque, via le prix des écarts.
+- Ce coût retombe sur les responsables d'équilibre en écart négatif, via le prix des écarts.
 - Il vaut la moyenne de ce que RTE a payé, majorée d'environ 5 % : d'où les **4 711 €/MWh**.
 
 ## Et concrètement ?
 *Visuel : solaire d'un parc prévu et réel, manque ; compteur jusqu'à 600 € par MWc ; barre bien visible « un jour ordinaire : 5 € par MWc ».*
-- Prenons un agrégateur solaire qui se serait trompé comme la prévision nationale.
+- Prenons un agrégateur solaire calé sur la prévision nationale de la veille.
 - Ce jour-là, son erreur lui coûte environ **600 € par MWc**, contre 5 € un jour ordinaire d'hiver.
 - Sur un portefeuille de 100 MWc, cela fait environ **60 000 €** en une seule journée.
 - C'est une bonne illustration de l'importance, pour les producteurs et agrégateurs, de corriger leurs positions le jour même.

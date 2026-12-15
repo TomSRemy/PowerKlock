@@ -247,7 +247,7 @@
     const n = E(st(0, 0.02, 0.22));
     txt('Lundi 7 décembre 2026 · 15 h 15 · France', W / 2, 222, { size: 36, col: C.dis, align: 'center', alpha: E(st(0, 0, 0.15)) });
     txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n });
-    txt('prix des écarts, payé par les fournisseurs et producteurs en manque, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
+    txt('prix des écarts payé par les responsables d\'équilibre en écart négatif, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
     tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'quatorze fois moins', E(st(1, 0.12, 0.4)));
@@ -474,8 +474,8 @@
       bubble('Prix des écarts : 4 711 €/MWh', X(imb), yb0, X(imb) + 40, yb0 - 110, C.r, { align: 'right', alpha: kf, size: 30 });
       const kb = E(st(3, 0.45, 0.65)), bx = 1450, by = (yb0 + ax.y) / 2;
       withA(kb, () => { rrect(bx, by - 78, 330, 156, 10, C.tile); ctx.fillStyle = C.y; ctx.fillRect(bx, by - 78, 4, 156);
-        txt('PAYÉ PAR', bx + 28, by - 34, { size: 22, w: 600, col: C.sec, ls: 0.5 }); txt('les fournisseurs', bx + 28, by + 4, { size: 28, w: 700 });
-        txt('et producteurs', bx + 28, by + 38, { size: 28, w: 700 }); txt('en manque', bx + 28, by + 72, { size: 28, w: 700 }); });
+        txt('PAYÉ PAR', bx + 28, by - 34, { size: 22, w: 600, col: C.sec, ls: 0.5 }); txt('les responsables', bx + 28, by + 4, { size: 28, w: 700 });
+        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en écart négatif', bx + 28, by + 72, { size: 28, w: 700 }); });
     });
   }
 

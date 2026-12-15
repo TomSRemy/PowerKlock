@@ -3,7 +3,7 @@
 ## Le décryptage
 - 7 décembre, 15 h 15 : le prix des écarts atteint **4 711 €/MWh**, du jamais vu en France depuis au moins 2016.
 - La veille, sur le marché spot, ce quart d'heure valait **333 €/MWh**.
-- La différence, ce sont les fournisseurs et producteurs qui se sont trompés qui la paient.
+- La différence, ce sont les responsables d'équilibre en écart négatif qui la paient.
 - Au même moment, la fréquence du réseau reste **près d'une demi-heure** sous sa plage normale.
 - Que s'est-il passé ? Remontons à la veille.
 
@@ -20,7 +20,7 @@
 
 ## Les erreurs s'additionnent
 - Les deux erreurs vont **dans le même sens**.
-- Et la plupart des fournisseurs et producteurs utilisent **les mêmes modèles météo**.
+- Et la plupart des responsables d'équilibre utilisent **les mêmes modèles météo**.
 - À 14 h, il manque **plus de 10 GW**, cinq fois plus que d'habitude.
 
 ## Le jour même
@@ -33,11 +33,11 @@
 - RTE appelle alors ses moyens les plus chers : **ses réserves**.
 - La réserve secondaire, partagée avec nos voisins, est très sollicitée.
 - Son prix passe d'environ 200 € à **14 458 €/MWh**.
-- Ce coût est refacturé aux fournisseurs et producteurs en manque.
+- Ce coût est facturé aux responsables d'équilibre en écart négatif.
 - Moyenne payée par RTE, plus 5 % : **4 711 €/MWh**.
 
 ## Et concrètement ?
-- Prenons un agrégateur solaire qui s'est trompé comme la prévision nationale.
+- Prenons un agrégateur solaire calé sur la prévision nationale de la veille.
 - Son erreur lui coûte **600 € par MWc**, contre 5 € un jour ordinaire.
 - Pour 100 MWc : **60 000 €** en une journée.
 - D'où l'importance de **corriger ses positions le jour même**.
