@@ -6,7 +6,7 @@
    - un groupe {r:…} / {y:…} prend sa couleur une fois tous ses mots arrivés. */
 (function (root) {
   const R = {
-    CAPTION_CPS: 19, HOLD: 0.6, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
+    CAPTION_CPS: 19, HOLD: 1.2, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
     COMPLETE_BEFORE: 1.5, FIRST_WORD: 0.25,
     TITLE: 4.0, ACT_CARD: 0, END: 7.0, // v14 : page de titre (question) seule, plus de titres plein écran
   };
@@ -86,8 +86,9 @@
     const end = words.length ? words[words.length - 1].t : 0;
     // v18 (Dunkelflaute style): words become visible one after another, the line is complete in about 1 s (2 s for long lines);
     // w.t stays the reading time, used to time the chart animations under the caption
-    const total = Math.max(1, acc), reveal = Math.min(2.2, Math.max(1.0, total / 110));
-    let a2 = 0; words.forEach((w) => { a2 += (w.sp ? 1 : 0); w.tv = R.FIRST_WORD + reveal * a2 / total; a2 += w.w.length; });
+    // v21 (Tom, 15 Dec.): each word arrives at reading pace, so the caption is never complete long before the change (no dead time)
+    words.forEach((w) => { w.tv = w.t; });
+    const reveal = end - R.FIRST_WORD;
     const groupDone = {};
     words.forEach((w) => { if (w.g >= 0) groupDone[w.g] = Math.max(groupDone[w.g] || 0, w.t); });
     return { units, words, groupDone, end, revealEnd: R.FIRST_WORD + reveal };
