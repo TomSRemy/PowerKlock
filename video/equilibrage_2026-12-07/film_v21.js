@@ -247,7 +247,7 @@
     const n = E(st(0, 0.02, 0.22));
     txt('Lundi 7 décembre 2026 · 15 h 15 · France', W / 2, 222, { size: 36, col: C.dis, align: 'center', alpha: E(st(0, 0, 0.15)) });
     txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n });
-    txt('prix des écarts payé par les responsables d\'équilibre en écart négatif, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
+    txt('prix des écarts payé par les responsables d\'équilibre en déficit, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
     tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'quatorze fois moins', E(st(1, 0.12, 0.4)));
@@ -335,10 +335,11 @@
     bubble('Prévu : 9,3 GW', x, ch.Y(fc[56]), x + 90, ch.Y(fc[56]), C.sol, { align: 'left', alpha: E(st(2, 0.2, 0.4)), tc: C.txt });
     bubble('Produit : 5,8 GW', x, ch.Y(re[56]), x, ch.Y(2.2), C.sol, { alpha: E(st(2, 0.45, 0.65)), size: 28 });
     // carte du ciel : prévu la veille puis le jour même
-    const am = E(st(0, 0.1, 0.35)), m = E(st(1, 0.15, 0.5)), pr = drawFrance(RMAP, am, '#c9d6e3');
-    txt('Ciel à 14 h', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
-    for (const c of Object.keys(D.cities)) { const [cx, cy] = pr(...D.cities[c]);
-      wIcon(cx, cy, cloudAt(c, 'cloud_cover_previous_day1'), (1 - m) * am, 1.15); wIcon(cx, cy, cloudAt(c, 'cloud_cover'), m * am, 1.15); }
+    const am = E(st(0, 0.1, 0.35)), m = E(st(2, 0.05, 0.45)), pr = drawFrance(RMAP, am, '#c9d6e3');
+    txt('Nuages à 14 h, en % du ciel', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
+    for (const c of Object.keys(D.cities)) { const [cx, cy] = pr(...D.cities[c]), v = lerp(cloudAt(c, 'cloud_cover_previous_day1'), cloudAt(c, 'cloud_cover'), m), t = clamp(v / 100);
+      dot(cx, cy, 10 + 16 * t, rgba('#c9d6e3', 0.25 + 0.6 * t), 0, am);
+      txt(nf(Math.round(v)) + ' %', cx, cy - 22 - 16 * t, { size: 22, w: 600, col: C.txt, align: 'center', alpha: am }); }
     const yy = RMAP.y + RMAP.h + 56, cx = RMAP.x + RMAP.w / 2;
     withA(am, () => {
       txt('prévu la veille', cx - 150, yy - 44, { size: 24, col: m < 0.5 ? C.txt : C.dis, align: 'center' });
@@ -346,7 +347,7 @@
       withA(m, () => { arrow(cx - 60, yy - 12, cx + 40, yy - 12, C.dis, 2.5, 12);
         txt('le jour même', cx + 150, yy - 44, { size: 24, col: C.txt, align: 'center' });
         txt('77 %', cx + 150, yy + 6, { size: 50, w: 700, col: C.txt, align: 'center' }); });
-      txt('de ciel couvert', cx, yy + 44, { size: 22, col: C.dis, align: 'center' });
+      txt('de nuages en moyenne', cx, yy + 44, { size: 22, col: C.dis, align: 'center' });
     });
   }
 
@@ -475,7 +476,7 @@
       const kb = E(st(3, 0.45, 0.65)), bx = 1450, by = (yb0 + ax.y) / 2;
       withA(kb, () => { rrect(bx, by - 78, 330, 156, 10, C.tile); ctx.fillStyle = C.y; ctx.fillRect(bx, by - 78, 4, 156);
         txt('PAYÉ PAR', bx + 28, by - 34, { size: 22, w: 600, col: C.sec, ls: 0.5 }); txt('les responsables', bx + 28, by + 4, { size: 28, w: 700 });
-        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en écart négatif', bx + 28, by + 72, { size: 28, w: 700 }); });
+        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en déficit', bx + 28, by + 72, { size: 28, w: 700 }); });
     });
   }
 
@@ -505,7 +506,7 @@
       const hb = hm * clamp(v / 600); ctx.fillStyle = vgrad(base - hm, base, C.y, 0.95, 0.5); ctx.beginPath(); ctx.roundRect(1265, base - hb, 130, hb, [6, 6, 0, 0]); ctx.fill();
       txt('7 décembre', 1330, base + 34, { size: 24, w: 600, align: 'center' }); txt('≈ 600 € par MWc', 1330, base + 66, { size: 24, col: C.y, w: 600, align: 'center', alpha: done ? 1 : 0 });
       withA(ko, () => { ctx.save(); ctx.shadowColor = '#ffffff'; ctx.shadowBlur = 18; ctx.fillStyle = '#f2f6fa'; ctx.beginPath(); ctx.roundRect(1575, base - 10, 130, 10, [4, 4, 0, 0]); ctx.fill(); ctx.restore();
-        txt('jour ordinaire d\'hiver', 1640, base + 34, { size: 24, w: 600, col: C.sec, align: 'center' }); txt('≈ 5 € par MWc', 1640, base + 66, { size: 24, w: 600, align: 'center' }); });
+        txt('jour ordinaire', 1640, base + 34, { size: 24, w: 600, col: C.sec, align: 'center' }); txt('≈ 5 € par MWc', 1640, base + 66, { size: 24, w: 600, align: 'center' }); });
     });
   }
 
@@ -515,7 +516,7 @@
   function drawS8(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const mv = E(st(2, 0, 0.3)), a4 = E(st(4, 0.1, 0.3)), box = lerpBox(MAPB, KMAP, mv);
-    const fx3 = E(st(2, 0.3, 0.75)) * (1 - E(st(3, 0, 0.15))), fx7 = E(st(3, 0.3, 0.8));
+    const fx7 = E(st(2, 0.3, 0.8)) * (1 - E(st(3, 0, 0.15))), fx3 = E(st(3, 0.3, 0.75)); // écran 3 : 7 décembre ; écran 4 : 3 décembre
     withA(1 - E(st(4, 0, 0.1)), () => {
       const pr = euProj(box, E(st(0, 0.02, 0.9)));
       clipMap(mv > 0 ? box : { x: PANEL.x, y: PANEL.y, w: PANEL.w, h: PANEL.h - 44 }, () => {
@@ -524,21 +525,21 @@
         NB.forEach(([, lo, la], i) => { const kk = E(st(1, 0.05 + i * 0.12, 0.3 + i * 0.12)); if (kk <= 0) return; const [x, y] = pr(lo, la);
           line([[fx, fy], [lerp(fx, x, kk), lerp(fy, y, kk)]], C.blue, 4, null, 0.9 * lk); if (kk > 0.98) dot(x, y, 8, C.blue, 14, lk); });
         dot(fx, fy, 10, C.blue, 16, E(st(1, 0, 0.1)) * lk);
-        mapArrows(pr, NB.map((_, i) => E(P(fx3, i * 0.08, 0.6 + i * 0.08))), true, C.blue, 6, fx3 > 0 ? 1 - E(st(3, 0, 0.15)) : 0);
-        mapArrows(pr, NB.map((_, i) => E(P(fx7, i * 0.08, 0.6 + i * 0.08))), false, C.g, 6);
+        mapArrows(pr, NB.map((_, i) => E(P(fx7, i * 0.08, 0.6 + i * 0.08))), false, C.g, 6, fx7 > 0 ? 1 - E(st(3, 0, 0.15)) : 0);
+        mapArrows(pr, NB.map((_, i) => E(P(fx3, i * 0.08, 0.6 + i * 0.08))), true, C.blue, 6);
       });
       const ly = KMAP.y + KMAP.h + 40, lx = KMAP.x + KMAP.w / 2;
-      txt('3 décembre : la France exporte près de 6 GW', lx, ly, { size: 26, w: 600, col: C.blue, align: 'center', alpha: fx3 * (1 - E(st(3, 0, 0.12))) });
-      txt('7 décembre : ses voisins aident la France', lx, ly, { size: 26, w: 600, col: C.g, align: 'center', alpha: E(st(3, 0.3, 0.5)) });
+      txt('3 décembre : la France exporte près de 6 GW', lx, ly, { size: 26, w: 600, col: C.blue, align: 'center', alpha: E(st(3, 0.3, 0.5)) });
+      txt('7 décembre : ses voisins aident la France', lx, ly, { size: 26, w: 600, col: C.g, align: 'center', alpha: fx7 * (1 - E(st(3, 0, 0.12))) });
       // à gauche : prix spot du 3 décembre, puis solde des échanges du 7 décembre
-      const cb = { x: 190, y: 250, w: 880, h: 440 }, c3 = E(st(2, 0.2, 0.35)) * (1 - E(st(3, 0, 0.1))), c7 = E(st(3, 0.1, 0.26));
-      withA(c3, () => { const ch = chart(cb, 0, 24, 0, 1250), tr = lerp(0, 24, st(2, 0.25, 0.75));
+      const cb = { x: 190, y: 250, w: 880, h: 440 }, c7 = E(st(2, 0.2, 0.35)) * (1 - E(st(3, 0, 0.1))), c3 = E(st(3, 0.1, 0.26));
+      withA(c3, () => { const ch = chart(cb, 0, 24, 0, 1250), tr = lerp(0, 24, st(3, 0.25, 0.75));
         head([['3 décembre, prix spot en €/MWh', C.txt], ['— France', C.txt, 500], ['- - Allemagne', C.wind, 500]]);
         axes(ch, [0, 250, 500, 750, 1000], (v) => nf(v), H6, hh);
         const fr = qpts(ch, DK.fr, { step: true, upto: tr }); area(ch, fr, C.txt, 0.16, 0.01); lines(fr, C.txt, 3); lines(qpts(ch, DK.de, { step: true, upto: tr }), C.wind, 2.5, [7, 6]);
         const x = ch.X(DK.peakAt + 0.125), y = ch.Y(DK.peak);
-        bubble('18 h 45 : 865 €/MWh, en France comme en Allemagne', x, y, x + 60, ch.Y(1150), C.txt, { align: 'right', alpha: E(st(2, 0.78, 0.9)) }); });
-      withA(c7, () => { const ch = chart(cb, 0, 24, -4000, 10000), tr = lerp(0, 23.75, st(3, 0.15, 0.8));
+        bubble('18 h 45 : 865 €/MWh, en France comme en Allemagne', x, y, x + 60, ch.Y(1150), C.txt, { align: 'right', alpha: E(st(3, 0.78, 0.9)) }); });
+      withA(c7, () => { const ch = chart(cb, 0, 24, -4000, 10000), tr = lerp(0, 23.75, st(2, 0.15, 0.8));
         head([['7 décembre, échanges de la France avec ses voisins', C.txt], ['importations +', C.g, 500]]);
         axes(ch, [-4000, 0, 4000, 8000], (v) => gw(v / 1000), H6, hh);
         line([[cb.x, ch.Y(0)], [cb.x + cb.w, ch.Y(0)]], C.sec, 1.8);
@@ -552,17 +553,34 @@
     });
   }
 
+  // ================= 9 · Ce qu'il faut en retenir =================
+  function drawS9(k) {
+    const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
+    const cards = [
+      { x: 190, a: E(st(0, 0.05, 0.4)), t: 'Agir sur tous les marchés', big: '≈ 60 000 €', col: C.r, l1: 'coût des écarts en une journée, pour 100 MWc', l2: 'sans reprise de position le jour même' },
+      { x: 990, a: E(st(1, 0.05, 0.4)), t: 'Valoriser sa flexibilité', big: '14 458 €/MWh', col: C.g, l1: 'prix de la réserve secondaire à 15 h 15', l2: 'quand la flexibilité est la plus rare' },
+    ];
+    for (const c of cards) withA(c.a, () => { ctx.save(); ctx.translate(0, 18 * (1 - c.a));
+      rrect(c.x, 250, 740, 440, 12, '#0f161e', C.edge, 1.5);
+      ctx.fillStyle = c.col; ctx.fillRect(c.x, 250, 6, 440);
+      txt(c.t, c.x + 370, 330, { size: 36, w: 700, col: C.txt, align: 'center' });
+      txt(c.big, c.x + 370, 480, { size: 96, w: 700, col: c.col, align: 'center' });
+      txt(c.l1, c.x + 370, 560, { size: 26, col: C.sec, align: 'center' });
+      txt(c.l2, c.x + 370, 600, { size: 26, col: C.dis, align: 'center' }); ctx.restore(); });
+  }
+
   // ---------- sections : écrans, durée d'animation de chaque écran (s), ligne de source par écran
   const S_RTE = 'Sources : RTE (prix des écarts, provisoire) ; ENTSO-E (prix spot fixé la veille)';
   const SECS = [
-    { draw: drawS1, n: 5, anim: [4, 2.5, 4.5, 4.5, 2.5], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, S_RTE + ' · 7 décembre 2026', 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
-    { draw: drawS2, n: 4, anim: [3, 3.5, 2.5, 4], src: ['Source : RTE éCO2mix, consommation prévue la veille et réalisée, 7 décembre 2026', null, null, 'Sources : RTE éCO2mix ; Weather data by Open-Meteo.com (modèle CEPMMT) ; RTE : environ 2 400 MW par °C en hiver'] },
-    { draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
-    { draw: drawS4, n: 3, anim: [4.5, 3, 4.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
-    { draw: drawS5, n: 3, anim: [4, 3, 4.5], src: ['Ordres de grandeur · Sources : RTE (déséquilibre du système, éCO2mix) ; ENTSO-E (échanges prévus, indisponibilités déclarées)'] },
-    { draw: drawS6, n: 5, anim: [6.5, 4, 4, 3.5, 3.5], src: ['Schéma illustratif : ordre des moyens du moins cher au plus cher, largeurs et hauteurs indicatives', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
-    { draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
-    { draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Source : RTE éCO2mix (échanges physiques, 7 décembre 2026) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
+    { match: /décryptage/i, draw: drawS1, n: 5, anim: [4, 2.5, 4.5, 4.5, 2.5], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, S_RTE + ' · 7 décembre 2026', 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
+    { match: /consommation/i, draw: drawS2, n: 4, anim: [3, 3.5, 2.5, 4], src: ['Source : RTE éCO2mix, consommation prévue la veille et réalisée, 7 décembre 2026', null, null, 'Sources : RTE éCO2mix ; Weather data by Open-Meteo.com (modèle CEPMMT) ; RTE : environ 2 400 MW par °C en hiver'] },
+    { match: /^Erreur.*solaire/i, draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
+    { match: /additionnent/i, draw: drawS4, n: 3, anim: [4.5, 3, 4.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
+    { match: /réponse du marché|jour même/i, draw: drawS5, n: 3, anim: [4, 3, 4.5], src: ['Ordres de grandeur · Sources : RTE (déséquilibre du système, éCO2mix) ; ENTSO-E (échanges prévus, indisponibilités déclarées)'] },
+    { match: /4 711/, draw: drawS6, n: 5, anim: [6.5, 4, 4, 3.5, 3.5], src: ['Schéma illustratif : ordre des moyens du moins cher au plus cher, largeurs et hauteurs indicatives', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
+    { match: /impact|concrètement/i, draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
+    { match: /interconnexion|voisins/i, draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Source : RTE éCO2mix (échanges physiques, 7 décembre 2026) · flèches : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
+    { match: /retenir/i, draw: drawS9, n: 2, anim: [3.5, 3.5], src: ['Calcul PowerKlock (coût des écarts) ; plateforme européenne PICASSO (prix de la réserve secondaire en France)'] },
   ];
   SECS.forEach((s) => { s.src = Array.from({ length: s.n }, (_, i) => { let j = i; while (j > 0 && !s.src[j]) j--; return s.src[j] || s.src[0]; }); });
 
@@ -570,7 +588,7 @@
   const INTRO = 5.0, ENDDUR = 8.0, XF = 0.7;
   const items = [{ kind: 'intro', id: 'titre', sec: 0, dur: INTRO }];
   CAPS.sections.forEach((sec, si) => {
-    const def = SECS[si]; if (!def) return; const M = sec.captions.length, N = def.n;
+    const di = SECS.findIndex((d) => d.match.test(sec.title)), def = SECS[di]; if (!def) { console.warn('section sans écrans', sec.title); return; } const M = sec.captions.length, N = def.n;
     let done = 0; // écrans déjà montrés dans la section
     sec.captions.forEach((cap, j) => {
       const text = typeof cap === 'string' ? cap : cap.text; let k0, k1;
@@ -580,7 +598,7 @@
       if (!cap.screens) { k0 = Math.min(k0, done); if (j === M - 1) k1 = N; if (k1 < k0) k1 = k0; }
       done = Math.max(done, k1);
       const anim = def.anim.slice(k0, k1).reduce((a, b) => a + b, 0), p = Rythme.sceneDuration({ caption: text, anim });
-      items.push({ kind: 'scene', id: `s${si + 1}.${j + 1}`, sec: si, title: sec.title, text, k0, k1, dur: p.dur, pacing: p });
+      items.push({ kind: 'scene', id: `s${si + 1}.${j + 1}`, sec: di, title: sec.title, text, k0, k1, dur: p.dur, pacing: p });
     });
   });
   items.push({ kind: 'end', id: 'fin', dur: ENDDUR });
