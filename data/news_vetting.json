@@ -3681,6 +3681,222 @@
     "en": "British daily newspaper."
    },
    "date": "2026-12-14"
+  },
+  "Marine Link": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle maritime.",
+    "en": "Maritime trade press."
+   },
+   "date": "2026-12-15"
+  },
+  "24 Heure Info": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-15"
+  },
+  "ABB": {
+   "level": "commercial",
+   "why": {
+    "fr": "Communication d’un industriel.",
+    "en": "An industrial group’s communication."
+   },
+   "date": "2026-12-15"
+  },
+  "Angers Villactu": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information locale.",
+    "en": "Local news site."
+   },
+   "date": "2026-12-15"
+  },
+  "Bourse Direct": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-15"
+  },
+  "Brussels Signal": {
+   "level": "activist",
+   "why": {
+    "fr": "Média à la ligne politique très marquée.",
+    "en": "Outlet with a very marked political line."
+   },
+   "date": "2026-12-15"
+  },
+  "DHnet": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien belge.",
+    "en": "Belgian daily newspaper."
+   },
+   "date": "2026-12-15"
+  },
+  "EADaily": {
+   "level": "state",
+   "why": {
+    "fr": "Agence russe proche du pouvoir.",
+    "en": "Russian agency close to the government."
+   },
+   "date": "2026-12-15"
+  },
+  "EnterpriseAM": {
+   "level": "press",
+   "why": {
+    "fr": "Lettre économique égyptienne.",
+    "en": "Egyptian business newsletter."
+   },
+   "date": "2026-12-15"
+  },
+  "FBC News": {
+   "level": "state",
+   "why": {
+    "fr": "Média public fidjien.",
+    "en": "Fijian public broadcaster."
+   },
+   "date": "2026-12-15"
+  },
+  "Flows": {
+   "level": "press",
+   "why": {
+    "fr": "Média belge de la logistique.",
+    "en": "Belgian logistics outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "Interesting Engineering": {
+   "level": "press",
+   "why": {
+    "fr": "Média technologique.",
+    "en": "Technology outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "investingLive": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de marché pour investisseurs.",
+    "en": "Market site for investors."
+   },
+   "date": "2026-12-15"
+  },
+  "Journal du Luxe": {
+   "level": "press",
+   "why": {
+    "fr": "Média du secteur du luxe.",
+    "en": "Luxury-industry outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "La Lettre de l'Expansion": {
+   "level": "press",
+   "why": {
+    "fr": "Lettre d’information économique.",
+    "en": "Business newsletter."
+   },
+   "date": "2026-12-15"
+  },
+  "Le Republicain Lorrain": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional (Lorraine).",
+    "en": "Regional daily (Lorraine)."
+   },
+   "date": "2026-12-15"
+  },
+  "le-periscope.info": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-15"
+  },
+  "Linternaute.com": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information grand public.",
+    "en": "General-interest news site."
+   },
+   "date": "2026-12-15"
+  },
+  "Mes Allocs": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de démarches et d’aides sociales.",
+    "en": "Benefits and procedures site."
+   },
+   "date": "2026-12-15"
+  },
+  "money-tourism.gr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site grec peu connu.",
+    "en": "Little-known Greek site."
+   },
+   "date": "2026-12-15"
+  },
+  "NDTV Profit": {
+   "level": "press",
+   "why": {
+    "fr": "Chaîne économique indienne.",
+    "en": "Indian business channel."
+   },
+   "date": "2026-12-15"
+  },
+  "Pleine Vie": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-15"
+  },
+  "SolarQuarter": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du solaire.",
+    "en": "Solar trade press."
+   },
+   "date": "2026-12-15"
+  },
+  "The Maritime Executive": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle maritime.",
+    "en": "Maritime trade press."
+   },
+   "date": "2026-12-15"
+  },
+  "The National": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien d’État émirien.",
+    "en": "Emirati state-owned daily."
+   },
+   "date": "2026-12-15"
+  },
+  "Traces Ecrites News": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique de l’océan Indien.",
+    "en": "Indian Ocean business outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "Yahoo Life France": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail qui reprend des contenus.",
+    "en": "Portal republishing content."
+   },
+   "date": "2026-12-15"
   }
  }
 }
