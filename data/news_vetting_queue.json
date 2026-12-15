@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:47:37+00:00",
+ "updated": "2026-12-15T13:47:24+00:00",
  "outlets": [
   {
    "outlet": "www.prudencia.media",
@@ -14,14 +14,26 @@
    "first_seen": "2026-12-15"
   },
   {
+   "outlet": "Actual Immo",
+   "site": "actual-immo.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Belga Share",
+   "site": "belgashare.be",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "Business in Cameroon",
    "site": "businessincameroon.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Data Center Dynamics",
-   "site": "datacenterdynamics.com",
+   "outlet": "Economies.com",
+   "site": "economies.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -68,14 +80,20 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
+   "outlet": "The Buzz - Electric Vehicle News",
+   "site": "thebuzzevnews.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "The Buzz - Electric Vehicle News",
-   "site": "thebuzzevnews.com",
+   "outlet": "وكالة صدى نيوز",
+   "site": "sadanews.ps",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "アラブニュース",
+   "site": "arabnews.jp",
    "n": 1,
    "first_seen": "2026-12-15"
   }
