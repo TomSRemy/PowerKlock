@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-15T05:57:26+00:00",
+"updated":"2026-12-15T06:58:09+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,23 +7,23 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-08T05:57:26+00:00",
-"to":"2026-12-15T05:57:26+00:00",
+"from":"2026-12-08T06:58:09+00:00",
+"to":"2026-12-15T06:58:09+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":1918,
-"alt_stories":90,
-"gn_articles":2730,
-"alt_articles":149,
-"gn_found_pct":7.0,
-"gn_found_with_site_pct":10.3,
-"alt_only_pct":8.9,
+"gn_stories":1934,
+"alt_stories":94,
+"gn_articles":2754,
+"alt_articles":153,
+"gn_found_pct":7.2,
+"gn_found_with_site_pct":10.2,
+"alt_only_pct":9.6,
 "gn_articles_same_pct":3.6,
-"alt_gdelt_articles":73,
-"alt_feed_articles":76
+"alt_gdelt_articles":76,
+"alt_feed_articles":77
 },
 "by_topic":{
 "build":{
@@ -33,27 +33,27 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":37,
-"gn_found_pct":2.7,
+"gn_stories":35,
+"gn_found_pct":2.9,
 "alt_stories":1,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":118,
-"gn_found_pct":7.6,
+"gn_stories":122,
+"gn_found_pct":7.4,
 "alt_stories":9,
 "alt_only_pct":11.1
 },
 "gas":{
-"gn_stories":283,
-"gn_found_pct":7.8,
+"gn_stories":285,
+"gn_found_pct":7.4,
 "alt_stories":13,
 "alt_only_pct":0.0
 },
 "geopolitics":{
-"gn_stories":332,
-"gn_found_pct":19.3,
-"alt_stories":18,
+"gn_stories":334,
+"gn_found_pct":19.8,
+"alt_stories":20,
 "alt_only_pct":0.0
 },
 "markets":{
@@ -63,28 +63,28 @@
 "alt_only_pct":null
 },
 "other":{
-"gn_stories":701,
-"gn_found_pct":5.0,
-"alt_stories":34,
-"alt_only_pct":17.6
+"gn_stories":709,
+"gn_found_pct":5.1,
+"alt_stories":35,
+"alt_only_pct":20.0
 },
 "power":{
-"gn_stories":316,
+"gn_stories":318,
 "gn_found_pct":3.5,
 "alt_stories":10,
 "alt_only_pct":10.0
 },
 "regulation":{
 "gn_stories":65,
-"gn_found_pct":7.7,
-"alt_stories":5,
+"gn_found_pct":6.2,
+"alt_stories":4,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":286,
-"gn_found_pct":3.8,
-"alt_stories":16,
-"alt_only_pct":6.2
+"gn_stories":291,
+"gn_found_pct":4.1,
+"alt_stories":18,
+"alt_only_pct":5.6
 },
 "support":{
 "gn_stories":8,
@@ -95,13 +95,13 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1218,
-"gn_found_pct":8.5,
-"alt_stories":61,
-"alt_only_pct":11.5
+"gn_stories":1228,
+"gn_found_pct":8.8,
+"alt_stories":65,
+"alt_only_pct":12.3
 },
 "fr":{
-"gn_stories":700,
+"gn_stories":706,
 "gn_found_pct":4.4,
 "alt_stories":29,
 "alt_only_pct":3.4
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1755,
-"alt_articles":103,
-"gn_found_pct":12.1,
-"alt_only_pct":9.7
+"gn_articles":1766,
+"alt_articles":107,
+"gn_found_pct":12.2,
+"alt_only_pct":10.3
 },
 "association":{
 "gn_articles":14,
@@ -133,9 +133,9 @@
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":431,
+"gn_articles":434,
 "alt_articles":1,
-"gn_found_pct":7.9,
+"gn_found_pct":8.3,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,7 +145,7 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":378,
+"gn_articles":388,
 "alt_articles":36,
 "gn_found_pct":30.2,
 "alt_only_pct":0.0
@@ -153,17 +153,17 @@
 },
 "delay":{
 "gn_hours":1.8,
-"gdelt_hours":0.9,
+"gdelt_hours":0.7,
 "feed_hours":0.7,
 "alt_minus_gn_hours":-0.1,
-"pairs":63
+"pairs":65
 },
 "misses_gn":[
 {
 "title":"Mingyang — The Recharge Index",
 "source":"Recharge News",
 "date":"2026-12-14T09:34:23+00:00",
-"n":14,
+"n":15,
 "trust":"press",
 "query":"site:rechargenews.com",
 "lang":"en",
@@ -177,7 +177,7 @@
 "title":"Emmanuel Macron donne un coup de fouet au nouveau programme nucléaire, Assystem bien placé pour en profiter",
 "source":"Les Echos",
 "date":"2026-12-10T14:48:43+00:00",
-"n":12,
+"n":14,
 "trust":"press",
 "query":"site:lesechos.fr électricité OR énergie OR EDF OR renouvelables OR nucléaire",
 "lang":"fr",
@@ -190,30 +190,7 @@
 "Banque des Territoires",
 "Boursier.com",
 "Contexte",
-"Les Echos"
-],
-"site_feeds":true
-},
-{
-"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
-"source":"Yahoo Actualités",
-"date":"2026-12-10T13:21:00+00:00",
-"n":11,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Econostrum.info",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"La Montagne",
-"Le Berry Républicain"
+"Génération NT"
 ],
 "site_feeds":true
 },
@@ -260,10 +237,55 @@
 "site_feeds":true
 },
 {
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":9,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"BFM",
+"Connaissance des Énergies",
+"Econostrum.info",
+"Jean-Marc Morandini",
+"L'Indépendant",
+"Le Figaro"
+],
+"site_feeds":false
+},
+{
+"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:00+00:00",
+"n":8,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"renewables",
+"deal"
+],
+"outlets":[
+"ABC Bourse",
+"Bourse Direct",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Option Finance"
+],
+"site_feeds":true
+},
+{
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
 "source":"Qatar Tribune",
 "date":"2026-12-13T00:53:10+00:00",
-"n":7,
+"n":8,
 "trust":"press",
 "query":"TTF gas prices Europe",
 "lang":"en",
@@ -282,6 +304,29 @@
 "site_feeds":false
 },
 {
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
+"n":8,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"Bourse Inside",
+"Capital.fr",
+"Charente Libre",
+"FranceTransactions.com",
+"La Montagne",
+"La Provence"
+],
+"site_feeds":true
+},
+{
 "title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
 "source":"Council, European Union",
 "date":"2026-12-11T03:41:46+00:00",
@@ -297,24 +342,28 @@
 "site_feeds":false
 },
 {
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":6,
+"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
+"source":"energynews.pro",
+"date":"2026-12-11T02:01:54+00:00",
+"n":7,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"query":"PPA électricité",
 "lang":"fr",
 "topics":[
-"deal"
+"support",
+"renewables",
+"markets",
+"build",
+"power"
 ],
 "outlets":[
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Option Finance",
-"Reuters"
+"Boursorama",
+"Renewables Now",
+"Reuters",
+"TradingView",
+"energynews.pro"
 ],
-"site_feeds":true
+"site_feeds":false
 },
 {
 "title":"Crude oil futures decline to their lowest level since August | Gulf Times",
@@ -355,6 +404,26 @@
 "Le Soir",
 "Zonebourse Suisse",
 "Афинские Новости"
+],
+"site_feeds":false
+},
+{
+"title":"Infinity Power reaches commercial close on 1 GW of S African solar",
+"source":"Renewables Now",
+"date":"2026-12-11T13:28:48+00:00",
+"n":6,
+"trust":"press",
+"query":"site:renewablesnow.com France OR French",
+"lang":"en",
+"topics":[
+"renewables"
+],
+"outlets":[
+"Egypt Oil & Gas",
+"Energy Monitor",
+"Renewables Now",
+"Securities.io",
+"energynews.pro"
 ],
 "site_feeds":false
 },
@@ -400,49 +469,24 @@
 "site_feeds":false
 },
 {
-"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
-"source":"energynews.pro",
-"date":"2026-12-11T02:01:54+00:00",
-"n":6,
-"trust":"press",
-"query":"PPA électricité",
-"lang":"fr",
-"topics":[
-"support",
-"renewables",
-"markets",
-"build",
-"power"
-],
-"outlets":[
-"Boursorama",
-"Renewables Now",
-"Reuters",
-"TradingView",
-"energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:00+00:00",
+"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
+"source":"Reuters",
+"date":"2026-12-14T15:01:53+00:00",
 "n":5,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
+"query":"Brent crude oil prices",
+"lang":"en",
 "topics":[
-"renewables",
-"deal"
+"geopolitics"
 ],
 "outlets":[
-"ABC Bourse",
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Renewables Now"
+"Business Recorder",
+"CNBC",
+"Inspenet",
+"Reuters",
+"Yahoo Finance"
 ],
-"site_feeds":true
+"site_feeds":false
 },
 {
 "title":"Les stocks de gaz de la Belgique à un niveau exceptionnellement bas",
@@ -523,46 +567,6 @@
 "Savoie News"
 ],
 "site_feeds":true
-},
-{
-"title":"Infinity Power reaches commercial close on 1 GW of S African solar",
-"source":"Renewables Now",
-"date":"2026-12-11T13:28:48+00:00",
-"n":5,
-"trust":"press",
-"query":"site:renewablesnow.com France OR French",
-"lang":"en",
-"topics":[
-"renewables"
-],
-"outlets":[
-"Egypt Oil & Gas",
-"Energy Monitor",
-"Renewables Now",
-"energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
-"n":5,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Capital.fr",
-"Charente Libre",
-"FranceTransactions.com",
-"La Provence",
-"MCE TV"
-],
-"site_feeds":false
 }
 ],
 "misses_alt":[
@@ -579,6 +583,21 @@
 "Euronews.com"
 ],
 "link":"https://es.euronews.com/2026/12/14/bp-acuerda-vender-su-negocio-del-mar-del-norte-a-serica-energy-por-hasta-3600-millones",
+"via":"gdelt"
+},
+{
+"title":"The Recharge Index: Who is actually building the energy transition?",
+"source":"Recharge News",
+"date":"2026-12-15T06:41:01+00:00",
+"n":1,
+"trust":"press",
+"query":"site:rechargenews.com",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Recharge News"
+],
+"link":"https://www.rechargenews.com/opinion/the-recharge-index-who-is-actually-building-the-energy-transition-/2-1-2087771",
 "via":"gdelt"
 },
 {
@@ -725,12 +744,12 @@
 },
 {
 "date":"2026-12-15",
-"gn_found_pct":7.0,
-"gn_found_with_site_pct":10.3,
-"alt_only_pct":8.9,
-"gn_stories":1918,
-"alt_stories":90,
-"gdelt_hours":0.9,
+"gn_found_pct":7.2,
+"gn_found_with_site_pct":10.2,
+"alt_only_pct":9.6,
+"gn_stories":1934,
+"alt_stories":94,
+"gdelt_hours":0.7,
 "gn_hours":1.8
 }
 ]
