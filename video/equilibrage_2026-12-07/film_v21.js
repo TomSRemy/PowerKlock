@@ -312,7 +312,7 @@
       for (const c of Object.keys(D.cities)) { const [cx, cy] = pr(...D.cities[c]), d = cityTemp(c), t = clamp(Math.abs(d) / 2.2);
         dot(cx, cy, (9 + 13 * t) * kd, d < 0 ? rgba(C.wind, 0.5 + 0.45 * t) : rgba(C.sol, 0.75), 0, am); }
       const [px, py] = pr(...D.cities.Paris);
-      bubble('Paris : − 1,9 °C', px, py, px + 120, py - 92, C.wind, { tc: C.txt, alpha: E(st(3, 0.5, 0.65)) });
+      bubble('Paris : − 1,9 °C', px, py, px - 36, py - 96, C.wind, { align: 'right', tc: C.txt, alpha: E(st(3, 0.5, 0.65)) });
       const ky = E(st(3, 0.68, 0.84)), yy = RMAP.y + RMAP.h + 84;
       withA(ky, () => { rich([['Moyenne France : − 0,8 °C', C.wind, 600], ['  ≈ + 2 GW', C.txt, 700]], RMAP.x + RMAP.w / 2 - (tw('Moyenne France : − 0,8 °C', 30, 600) + tw('  ≈ + 2 GW', 30, 700)) / 2, yy, { size: 30 }); });
       withA(am, () => { dot(RMAP.x + 60, RMAP.y + RMAP.h + 16, 8, C.wind); txt('plus froid que prévu', RMAP.x + 78, RMAP.y + RMAP.h + 24, { size: 22, col: C.dis });
@@ -335,7 +335,7 @@
     bubble('Prévu : 9,3 GW', x, ch.Y(fc[56]), x + 90, ch.Y(fc[56]), C.sol, { align: 'left', alpha: E(st(2, 0.2, 0.4)), tc: C.txt });
     bubble('Produit : 5,8 GW', x, ch.Y(re[56]), x, ch.Y(2.2), C.sol, { alpha: E(st(2, 0.45, 0.65)), size: 28 });
     // carte du ciel : prévu la veille puis le jour même
-    const am = E(st(0, 0.1, 0.35)), m = E(st(1, 0.1, 0.6)), pr = drawFrance(RMAP, am, '#c9d6e3');
+    const am = E(st(0, 0.1, 0.35)), m = E(st(1, 0.15, 0.5)), pr = drawFrance(RMAP, am, '#c9d6e3');
     txt('Ciel à 14 h', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
     for (const c of Object.keys(D.cities)) { const [cx, cy] = pr(...D.cities[c]);
       wIcon(cx, cy, cloudAt(c, 'cloud_cover_previous_day1'), (1 - m) * am, 1.15); wIcon(cx, cy, cloudAt(c, 'cloud_cover'), m * am, 1.15); }
@@ -345,7 +345,7 @@
       txt('50 %', cx - 150, yy + 6, { size: 50, w: 700, col: m < 0.5 ? C.txt : C.dis, align: 'center' });
       withA(m, () => { arrow(cx - 60, yy - 12, cx + 40, yy - 12, C.dis, 2.5, 12);
         txt('le jour même', cx + 150, yy - 44, { size: 24, col: C.txt, align: 'center' });
-        txt(nf(Math.round(lerp(50, 77, m))) + ' %', cx + 150, yy + 6, { size: 50, w: 700, col: C.txt, align: 'center' }); });
+        txt('77 %', cx + 150, yy + 6, { size: 50, w: 700, col: C.txt, align: 'center' }); });
       txt('de ciel couvert', cx, yy + 44, { size: 22, col: C.dis, align: 'center' });
     });
   }
@@ -571,10 +571,14 @@
   const items = [{ kind: 'intro', id: 'titre', sec: 0, dur: INTRO }];
   CAPS.sections.forEach((sec, si) => {
     const def = SECS[si]; if (!def) return; const M = sec.captions.length, N = def.n;
-    sec.captions.forEach((text, j) => {
-      let k0, k1;
-      if (M >= N) { const i = Math.floor(j * N / M), first = j === 0 || Math.floor((j - 1) * N / M) !== i; k0 = first ? i : i + 1; k1 = i + 1; }
+    let done = 0; // écrans déjà montrés dans la section
+    sec.captions.forEach((cap, j) => {
+      const text = typeof cap === 'string' ? cap : cap.text; let k0, k1;
+      if (cap.screens) { k1 = clamp(cap.screens[1], 1, N); k0 = Math.min(clamp(cap.screens[0] - 1, 0, N - 1), done); if (k1 <= done) k0 = k1; }
+      else if (M >= N) { const i = Math.floor(j * N / M), first = j === 0 || Math.floor((j - 1) * N / M) !== i; k0 = first ? i : i + 1; k1 = i + 1; }
       else { k0 = Math.floor(j * N / M); k1 = Math.floor((j + 1) * N / M); }
+      if (!cap.screens) { k0 = Math.min(k0, done); if (j === M - 1) k1 = N; if (k1 < k0) k1 = k0; }
+      done = Math.max(done, k1);
       const anim = def.anim.slice(k0, k1).reduce((a, b) => a + b, 0), p = Rythme.sceneDuration({ caption: text, anim });
       items.push({ kind: 'scene', id: `s${si + 1}.${j + 1}`, sec: si, title: sec.title, text, k0, k1, dur: p.dur, pacing: p });
     });

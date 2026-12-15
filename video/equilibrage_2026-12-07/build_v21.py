@@ -4,7 +4,13 @@
 Reads the « ## section » headings and the « - caption » bullets, word for word. **bold** becomes {c:…} where c is the
 highlight colour: r red (imbalance price, electricity shortfall), p pink (consumption), s solar yellow, b blue (exchanges),
 y brand yellow (everything else). film_v21.js maps the captions of each section onto the screens of that section
-(one caption per screen when the counts match, otherwise spread evenly) and sizes each caption from its length (rythme.js)."""
+(one caption per screen when the counts match, otherwise spread evenly) and sizes each caption from its length (rythme.js).
+A bullet may start with « [3] » or « [2-3] » to choose its screen(s) in the section; the tag is not shown.
+Screens: Le décryptage 1 card + tile 2016, 2 tile spot, 3 imbalance and spot prices, 4 frequency, 5 card with the three tiles ·
+Erreur 1: 1 forecast, 2 actual, 3 gap at 14 h, 4 temperature map · Erreur 2: 1 forecast + sky forecast, 2 actual + real sky, 3 figures ·
+Les erreurs s'additionnent: 1 stacked gaps, 2 one red area, 3 « plus de 10 GW » + bars · Le jour même: 1 exports, 2 intraday, 3 4,3 GW + plants ·
+Pourquoi 4 711 €: 1 staircase, 2 reserve price up to 15 h, 3 its peak, 4 bar 4 476, 5 + 5 % = 4 711 · Et concrètement: 1 park, 2 600 € counter,
+3 60 000 €, 4 corrected position · Et nos voisins: 1 map zooms out, 2 links, 3 3 Dec, 4 7 Dec, 5 both days."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join('texte', 'texte_v21.md')
@@ -24,11 +30,13 @@ for ln in open(os.path.join(HERE, src), encoding='utf-8'):
     if ln.startswith('## '): sections.append({'title': ln[3:].strip(), 'captions': []})
     elif ln.startswith('- ') and sections:
         sec = sections[-1]
-        text = re.sub(r'\*\*(.+?)\*\*', lambda m: '{%s:%s}' % (colour(m.group(1), sec['title']), m.group(1)), ln[2:].strip())
-        sec['captions'].append(text)
+        raw = ln[2:].strip(); tag = re.match(r'^\[(\d+)(?:-(\d+))?\]\s*', raw)
+        if tag: raw = raw[tag.end():]
+        text = re.sub(r'\*\*(.+?)\*\*', lambda m: '{%s:%s}' % (colour(m.group(1), sec['title']), m.group(1)), raw)
+        sec['captions'].append({'text': text, 'screens': [int(tag.group(1)), int(tag.group(2) or tag.group(1))]} if tag else text)
 out = {'source': src, 'sections': sections}
 json.dump(out, open(os.path.join(HERE, 'captions_v21.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 n = sum(len(s['captions']) for s in sections)
 print(len(sections), 'sections,', n, 'captions, longest',
-      max(len(re.sub(r'\{[a-z]:([^}]*)\}', r'\1', t)) for s in sections for t in s['captions']), 'chars')
+      max(len(re.sub(r'\{[a-z]:([^}]*)\}', r'\1', t)) for s in sections for t in (c if isinstance(c, str) else c['text'] for c in s['captions'])), 'chars')
 for s in sections: print(' ', len(s['captions']), s['title'])
