@@ -662,8 +662,12 @@
     const L = it.L, alpha = 1 - E(P(lt, it.dur - 0.32, it.dur - 0.04)), ul = E(P(lt, L.revealEnd + 0.1, L.revealEnd + 0.6));
     ctx.save(); ctx.textBaseline = 'alphabetic';
     for (const row of L.rows) {
-      for (const w of row.words) { const a = E(P(lt, w.tv, w.tv + 0.38)) * alpha; if (a <= 0.003) continue; ctx.globalAlpha = a; ctx.font = F(w.c ? 600 : 500, L.size);
-        ctx.fillStyle = w.c ? CAPCOL[w.c] || C.y : C.txt; ctx.fillText(w.w, w.x, row.y + (1 - E(P(lt, w.tv, w.tv + 0.38))) * 5); }
+      for (const w of row.words) { // smooth, constant reveal: each character fades in at reading pace (Tom, 15 Dec.)
+        if (lt < w.tv - 0.2) continue; ctx.font = F(w.c ? 600 : 500, L.size); ctx.fillStyle = w.c ? CAPCOL[w.c] || C.y : C.txt;
+        const cps = Rythme.R.CAPTION_CPS, FADE = 0.6;
+        if (lt >= w.tv + w.w.length / cps + FADE) { ctx.globalAlpha = alpha; ctx.fillText(w.w, w.x, row.y); continue; }
+        for (let i = 0; i < w.w.length; i++) { const a = clamp((lt - (w.tv + i / cps) + 0.15) / FADE) * alpha; if (a <= 0.003) break;
+          ctx.globalAlpha = a; ctx.fillText(w.w[i], w.x + ctx.measureText(w.w.slice(0, i)).width, row.y); } }
       if (ul > 0) for (const sp of Object.values(row.spans)) { ctx.globalAlpha = alpha; ctx.fillStyle = CAPCOL[sp.c] || C.y; ctx.fillRect(sp.x0, row.y + 9, (sp.x1 - sp.x0) * ul, 3); }
     }
     ctx.restore();
