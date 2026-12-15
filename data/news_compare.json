@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-15T05:33:14+00:00",
+"updated":"2026-12-15T05:57:26+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,22 +7,22 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-08T05:33:14+00:00",
-"to":"2026-12-15T05:33:14+00:00",
+"from":"2026-12-08T05:57:26+00:00",
+"to":"2026-12-15T05:57:26+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":1917,
+"gn_stories":1918,
 "alt_stories":90,
-"gn_articles":2723,
-"alt_articles":148,
-"gn_found_pct":7.3,
-"gn_found_with_site_pct":10.5,
-"alt_only_pct":7.8,
+"gn_articles":2730,
+"alt_articles":149,
+"gn_found_pct":7.0,
+"gn_found_with_site_pct":10.3,
+"alt_only_pct":8.9,
 "gn_articles_same_pct":3.6,
-"alt_gdelt_articles":72,
+"alt_gdelt_articles":73,
 "alt_feed_articles":76
 },
 "by_topic":{
@@ -39,20 +39,20 @@
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":120,
-"gn_found_pct":7.5,
+"gn_stories":118,
+"gn_found_pct":7.6,
 "alt_stories":9,
 "alt_only_pct":11.1
 },
 "gas":{
-"gn_stories":282,
+"gn_stories":283,
 "gn_found_pct":7.8,
 "alt_stories":13,
 "alt_only_pct":0.0
 },
 "geopolitics":{
-"gn_stories":338,
-"gn_found_pct":20.1,
+"gn_stories":332,
+"gn_found_pct":19.3,
 "alt_stories":18,
 "alt_only_pct":0.0
 },
@@ -63,14 +63,14 @@
 "alt_only_pct":null
 },
 "other":{
-"gn_stories":698,
-"gn_found_pct":5.2,
+"gn_stories":701,
+"gn_found_pct":5.0,
 "alt_stories":34,
-"alt_only_pct":14.7
+"alt_only_pct":17.6
 },
 "power":{
-"gn_stories":313,
-"gn_found_pct":3.8,
+"gn_stories":316,
+"gn_found_pct":3.5,
 "alt_stories":10,
 "alt_only_pct":10.0
 },
@@ -81,8 +81,8 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":284,
-"gn_found_pct":3.9,
+"gn_stories":286,
+"gn_found_pct":3.8,
 "alt_stories":16,
 "alt_only_pct":6.2
 },
@@ -95,13 +95,13 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1220,
-"gn_found_pct":8.9,
+"gn_stories":1218,
+"gn_found_pct":8.5,
 "alt_stories":61,
-"alt_only_pct":9.8
+"alt_only_pct":11.5
 },
 "fr":{
-"gn_stories":697,
+"gn_stories":700,
 "gn_found_pct":4.4,
 "alt_stories":29,
 "alt_only_pct":3.4
@@ -115,9 +115,9 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1751,
+"gn_articles":1755,
 "alt_articles":103,
-"gn_found_pct":11.9,
+"gn_found_pct":12.1,
 "alt_only_pct":9.7
 },
 "association":{
@@ -129,24 +129,24 @@
 "state":{
 "gn_articles":128,
 "alt_articles":9,
-"gn_found_pct":46.9,
+"gn_found_pct":47.7,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":428,
+"gn_articles":431,
 "alt_articles":1,
-"gn_found_pct":7.5,
+"gn_found_pct":7.9,
 "alt_only_pct":0.0
 },
 "activist":{
-"gn_articles":20,
+"gn_articles":19,
 "alt_articles":0,
-"gn_found_pct":75.0,
+"gn_found_pct":73.7,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":377,
-"alt_articles":35,
+"gn_articles":378,
+"alt_articles":36,
 "gn_found_pct":30.2,
 "alt_only_pct":0.0
 }
@@ -174,10 +174,31 @@
 "site_feeds":false
 },
 {
+"title":"Emmanuel Macron donne un coup de fouet au nouveau programme nucléaire, Assystem bien placé pour en profiter",
+"source":"Les Echos",
+"date":"2026-12-10T14:48:43+00:00",
+"n":12,
+"trust":"press",
+"query":"site:lesechos.fr électricité OR énergie OR EDF OR renouvelables OR nucléaire",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"100 transitions",
+"Actu.fr",
+"Banque des Territoires",
+"Boursier.com",
+"Contexte",
+"Les Echos"
+],
+"site_feeds":true
+},
+{
 "title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
 "source":"Yahoo Actualités",
 "date":"2026-12-10T13:21:00+00:00",
-"n":13,
+"n":11,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -187,12 +208,12 @@
 "gas"
 ],
 "outlets":[
-"Actu.fr",
 "BFM",
-"Connaissance des Énergies",
 "Econostrum.info",
 "Jean-Marc Morandini",
-"L'Indépendant"
+"L'Indépendant",
+"La Montagne",
+"Le Berry Républicain"
 ],
 "site_feeds":true
 },
@@ -200,7 +221,7 @@
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":11,
+"n":10,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -218,24 +239,23 @@
 "site_feeds":true
 },
 {
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":8,
+"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
+"source":"Contexte",
+"date":"2026-12-11T07:03:09+00:00",
+"n":9,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"query":"site:contexte.com énergie",
 "lang":"fr",
 "topics":[
-"renewables",
-"deal"
+"power"
 ],
 "outlets":[
-"ABC Bourse",
+"Actu.fr",
 "Boursier.com",
 "Connaissance des Énergies",
-"Les Echos",
-"Option Finance",
-"Renewables Now"
+"Contexte",
+"JeChange",
+"L'Usine Nouvelle"
 ],
 "site_feeds":true
 },
@@ -243,7 +263,7 @@
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
 "source":"Qatar Tribune",
 "date":"2026-12-13T00:53:10+00:00",
-"n":8,
+"n":7,
 "trust":"press",
 "query":"TTF gas prices Europe",
 "lang":"en",
@@ -262,46 +282,6 @@
 "site_feeds":false
 },
 {
-"title":"Emmanuel Macron donne un coup de fouet au nouveau programme nucléaire, Assystem bien placé pour en profiter",
-"source":"Les Echos",
-"date":"2026-12-10T14:48:43+00:00",
-"n":8,
-"trust":"press",
-"query":"site:lesechos.fr électricité OR énergie OR EDF OR renouvelables OR nucléaire",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"100 transitions",
-"Actu.fr",
-"Boulevard Voltaire",
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos"
-],
-"site_feeds":true
-},
-{
-"title":"À la centrale nucléaire de Chinon, deux nouveaux EPR2 mais pas de mini réacteur privé : Newcleo renonce au projet",
-"source":"Actu.fr",
-"date":"2026-12-11T09:18:17+00:00",
-"n":7,
-"trust":"press",
-"query":"site:actu.fr électricité OR énergie OR gaz OR nucléaire OR éolien OR solaire OR EDF",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Actu.fr",
-"Connaissance des Énergies",
-"Génération NT",
-"Réseau Sortir du nucléaire"
-],
-"site_feeds":true
-},
-{
 "title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
 "source":"Council, European Union",
 "date":"2026-12-11T03:41:46+00:00",
@@ -317,28 +297,24 @@
 "site_feeds":false
 },
 {
-"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
-"source":"energynews.pro",
-"date":"2026-12-11T02:01:54+00:00",
-"n":7,
+"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:58+00:00",
+"n":6,
 "trust":"press",
-"query":"PPA électricité",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
 "lang":"fr",
 "topics":[
-"support",
-"renewables",
-"markets",
-"build",
-"power"
+"deal"
 ],
 "outlets":[
-"Boursorama",
-"Renewables Now",
-"Reuters",
-"TradingView",
-"energynews.pro"
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Option Finance",
+"Reuters"
 ],
-"site_feeds":false
+"site_feeds":true
 },
 {
 "title":"Crude oil futures decline to their lowest level since August | Gulf Times",
@@ -424,24 +400,49 @@
 "site_feeds":false
 },
 {
-"title":"Crude oil price today: Brent edges lower despite OPEC’s higher demand outlook",
-"source":"BusinessLine",
-"date":"2026-12-15T04:33:49+00:00",
-"n":5,
+"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
+"source":"energynews.pro",
+"date":"2026-12-11T02:01:54+00:00",
+"n":6,
 "trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
+"query":"PPA électricité",
+"lang":"fr",
 "topics":[
-"geopolitics"
+"support",
+"renewables",
+"markets",
+"build",
+"power"
 ],
 "outlets":[
-"BusinessLine",
-"CNBC",
-"FXEmpire",
-"Invezz",
-"The Economic Times"
+"Boursorama",
+"Renewables Now",
+"Reuters",
+"TradingView",
+"energynews.pro"
 ],
 "site_feeds":false
+},
+{
+"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:00+00:00",
+"n":5,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"renewables",
+"deal"
+],
+"outlets":[
+"ABC Bourse",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Renewables Now"
+],
+"site_feeds":true
 },
 {
 "title":"Les stocks de gaz de la Belgique à un niveau exceptionnellement bas",
@@ -543,26 +544,43 @@
 "site_feeds":false
 },
 {
-"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
-"source":"Contexte",
-"date":"2026-12-11T07:03:09+00:00",
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
 "n":5,
 "trust":"press",
-"query":"site:contexte.com énergie",
+"query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
 "topics":[
-"power"
+"markets",
+"gas"
 ],
 "outlets":[
-"Actu.fr",
-"Connaissance des Énergies",
-"Contexte",
-"JeChange"
+"Capital.fr",
+"Charente Libre",
+"FranceTransactions.com",
+"La Provence",
+"MCE TV"
 ],
-"site_feeds":true
+"site_feeds":false
 }
 ],
 "misses_alt":[
+{
+"title":"BP acuerda vender su negocio en el mar del Norte a Serica Energy",
+"source":"Euronews.com",
+"date":"2026-12-14T11:00:00+00:00",
+"n":3,
+"trust":"press",
+"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Euronews.com"
+],
+"link":"https://es.euronews.com/2026/12/14/bp-acuerda-vender-su-negocio-del-mar-del-norte-a-serica-energy-por-hasta-3600-millones",
+"via":"gdelt"
+},
 {
 "title":"Trump Eyes Restart of U.S. Oil Shipments to China as High Tanker Rates Pose Hurdle",
 "source":"gCaptain",
@@ -707,10 +725,10 @@
 },
 {
 "date":"2026-12-15",
-"gn_found_pct":7.3,
-"gn_found_with_site_pct":10.5,
-"alt_only_pct":7.8,
-"gn_stories":1917,
+"gn_found_pct":7.0,
+"gn_found_with_site_pct":10.3,
+"alt_only_pct":8.9,
+"gn_stories":1918,
 "alt_stories":90,
 "gdelt_hours":0.9,
 "gn_hours":1.8
