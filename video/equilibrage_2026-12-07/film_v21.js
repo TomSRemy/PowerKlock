@@ -16,7 +16,7 @@
   // ---------- palette (DA § 1 + film Dunkelflaute) : rouge = prix des écarts et manque d'électricité, rien d'autre
   const C = {
     bg: '#0a0e13', panel: '#0d1319', edge: '#17212c', tile: '#1a232e', grid: '#1a2633', axis: '#2a3b4f', txt: '#FFFFFF', sec: '#B8C9D9',
-    dis: '#7A93AB', tdis: '#4A6280', y: '#FFFD82', g: '#14D3A9', r: 'rgb(237,105,101)', gap: '#9FB3C8',
+    dis: '#7A93AB', tdis: '#4A6280', y: '#FFFD82', g: '#14D3A9', r: 'rgb(237,105,101)', gap: '#FFAA4C',
     nuc: 'rgb(167,139,250)', hyd: 'rgb(76,141,246)', gas: 'rgb(226,163,59)', wind: 'rgb(127,200,248)',
     sol: 'rgb(245,196,81)', cons: 'rgb(240,123,165)', blue: 'rgb(76,141,246)', coal: 'rgb(159,176,195)', oil: 'rgb(217,138,92)',
   };
