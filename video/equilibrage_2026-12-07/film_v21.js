@@ -255,7 +255,7 @@
   }
   function drawS1(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const aCard = 1 - E(st(2, 0, 0.1)) + E(st(4, 0.1, 0.24)), aP = E(st(2, 0.1, 0.24)) * (1 - E(st(3, 0, 0.1))), aF = E(st(3, 0.1, 0.24)) * (1 - E(st(4, 0, 0.1)));
+    const aCard = (k < 3 ? 1 : 1 - E(st(3, 0, 0.1))) + E(st(4, 0.1, 0.24)), aP = 0 /* price chart dropped (Tom, 15 Dec.) */, aF = E(st(3, 0.1, 0.24)) * (1 - E(st(4, 0, 0.1)));
     withA(aCard, () => drawCard(k));
     withA(aP, () => {
       const box = { x: 190, y: 235, w: 1540, h: 440 }, ch = chart(box, 0, 24, -250, 5000), tr = lerp(0, 24, st(2, 0.12, 0.72));
@@ -573,7 +573,7 @@
   // ---------- sections : écrans, durée d'animation de chaque écran (s), ligne de source par écran
   const S_RTE = 'Sources : RTE (prix des écarts, provisoire) ; ENTSO-E (prix spot fixé la veille)';
   const SECS = [
-    { match: /décryptage/i, draw: drawS1, n: 5, anim: [3, 2, 3.5, 3.5, 2], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, S_RTE + ' · 7 décembre 2026', 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
+    { match: /décryptage/i, draw: (k) => drawS1(k > 2 ? k + 1 : k), n: 4, anim: [3, 2, 3.5, 2], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
     { match: /consommation/i, draw: drawS2, n: 4, anim: [3, 3.5, 2.5, 4], src: ['Source : RTE éCO2mix, consommation prévue la veille et réalisée, 7 décembre 2026', null, null, 'Sources : RTE éCO2mix ; Weather data by Open-Meteo.com (modèle CEPMMT) ; RTE : environ 2 400 MW par °C en hiver'] },
     { match: /^Erreur.*solaire/i, draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
     { match: /additionnent/i, draw: drawS4, n: 3, anim: [4.5, 3, 4.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
@@ -617,21 +617,24 @@
     txt('Décryptage · décembre 2026', 372, 102, { size: 21, col: C.dis });
   }
   const gapOf = (w, sp) => (!w.sp ? 0 : w.thin ? sp * 0.45 : sp);
-  const CAPX = BAR.x + 57, CAPMAX = BAR.w - 57 - 48;
+  const CAPX = BAR.x + 57, CAPMAX = BAR.w - 57 - 48, CAPSIZE = 38;
   const CONN = new Set(['qui', 'que', 'et', 'mais', 'donc', 'alors', 'via', 'pour', 'puis', 'car', 'dont', 'sur', 'dans', 'avec', 'où', 'soit', 'contre', 'sous', 'comme', 'presque', 'cinq', 'quatorze', 'du', 'par']);
   const STRONG = new Set(['qui', 'que', 'mais', 'donc', 'alors', 'via', 'pour', 'puis', 'car', 'dont', 'où', 'soit', 'contre', 'presque', 'sous']);
   const DANGLE = /^(de|du|des|le|la|les|un|une|à|au|aux|en|sa|son|ses|leur|leurs|d'|l'|qu'|ce|cette|ces|nos|notre|plus|sur|par|pour|et|que|qui|il|elle|on|se|ne|a|est|sont|près|environ)$/i;
   // une ligne quand la phrase tient (42 px, comme le film Dunkelflaute, jusqu'à 36 px) ; sinon deux lignes, coupées à une pause naturelle
-  function layoutCaption(text, dur) {
+  function layoutCaption(text0, dur) { // « | » in the text = line break chosen by hand (Tom, 15 Dec.: no odd breaks)
+    const brk = text0.includes(' | ') ? Rythme.plain(text0.split(' | ')[0]).replace(/\s/g, '').length : null, text = text0.replace(' | ', ' ');
     const wt = Rythme.wordTimes(text, dur), units = wt.units.map((u, ui) => wt.words.filter((w) => w.unit === ui)), n = units.length;
     const wOf = (w) => (w.c ? 600 : 500);
     let pick = null;
-    for (const size of [42, 40, 38, 36]) {
+    if (brk != null) { let acc = 0, c = 0; while (c < n && acc < brk) { acc += units[c].reduce((a, w) => a + w.w.length, 0); c++; } for (const size of [CAPSIZE, 36, 34, 32]) { const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0)), span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
+        pick = { size, cut: c, score: size === CAPSIZE ? 0 : 90 }; if (span(0, c) <= CAPMAX && span(c, n) <= CAPMAX) break; } }
+    if (!pick) for (const size of [CAPSIZE]) {
       const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0));
       const span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
       if (span(0, n) <= CAPMAX) { pick = { size, cut: n, score: 0 }; break; }
     }
-    if (!pick) for (const size of [40, 38, 36, 34]) {
+    if (!pick) for (const size of [CAPSIZE, 36, 34]) {
       const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0));
       const span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
       for (let c = 1; c < n; c++) {
@@ -741,7 +744,7 @@
   window.__duration = DURATION;
   window.__info = items.map((x) => [x.id, x.start, x.dur]);
   window.__pacing = items.filter((x) => x.pacing).map((x) => ({ id: x.id, why: x.pacing.why, caption: +x.pacing.c.toFixed(2), drawn: 0, anim: +x.pacing.a.toFixed(2) }));
-  window.__lines = items.filter((x) => x.kind === 'scene').map((x) => [x.id, 1, x.start, x.dur, Rythme.plain(x.text), x.title, x.L.size, x.L.plainRows, `écran ${x.k0 === x.k1 ? x.k1 : x.k0 + 1}${x.k1 - x.k0 > 1 ? '–' + x.k1 : ''}${x.k0 === x.k1 ? ' (suite)' : ''}`]);
+  window.__lines = items.filter((x) => x.kind === 'scene').map((x) => [x.id, 1, x.start, x.dur, Rythme.plain(x.text.replace(' | ', ' ')), x.title, x.L.size, x.L.plainRows, `écran ${x.k0 === x.k1 ? x.k1 : x.k0 + 1}${x.k1 - x.k0 > 1 ? '–' + x.k1 : ''}${x.k0 === x.k1 ? ' (suite)' : ''}`]);
   window.__capwarn = items.filter((x) => x.kind === 'scene' && x.L.score >= 80).map((x) => `${x.id} [${x.L.size} px, ${Math.round(x.L.score)}] ${x.L.plainRows.join(' / ')}`);
   window.__seek = (t) => { render(clamp(t, 0, DURATION - 1e-3)); return true; };
   window.__ready = true;

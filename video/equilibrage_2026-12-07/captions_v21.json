@@ -4,11 +4,41 @@
   {
    "title": "Le décryptage",
    "captions": [
-    "Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint {r:4 711 €/MWh}, du jamais vu en France depuis au moins 2016.",
-    "La veille, ce même quart d'heure s'était échangé {y:333 €/MWh} sur le marché spot.",
-    "Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher que s'il avait acheté la veille.",
-    "Au même moment, la fréquence du réseau européen reste 27 minutes d'affilée sous sa plage normale, l'épisode le plus long depuis au moins 2022.",
-    "À l'origine de cette journée, il y a une double erreur de prévision, faite la veille."
+    {
+     "text": "Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint {r:4 711 €/MWh}, | du jamais vu en France depuis au moins 2016.",
+     "screens": [
+      1,
+      1
+     ]
+    },
+    {
+     "text": "La veille, ce même quart d'heure s'était échangé {y:333 €/MWh} sur le marché spot.",
+     "screens": [
+      2,
+      2
+     ]
+    },
+    {
+     "text": "Un responsable d'équilibre en déficit a donc payé son écart | quatorze fois plus cher que s'il avait acheté la veille.",
+     "screens": [
+      2,
+      2
+     ]
+    },
+    {
+     "text": "Au même moment, la fréquence du réseau européen reste 27 minutes d'affilée sous sa plage normale, | l'épisode le plus long depuis au moins 2022.",
+     "screens": [
+      3,
+      3
+     ]
+    },
+    {
+     "text": "À l'origine de cette journée, il y a | une double erreur de prévision, faite la veille.",
+     "screens": [
+      4,
+      4
+     ]
+    }
    ]
   },
   {
@@ -22,7 +52,7 @@
      ]
     },
     {
-     "text": "Les modèles annonçaient un ciel nuageux à 50 %, mais les nuages persistent toute la journée et atteignent 77 %.",
+     "text": "Les modèles annonçaient un ciel nuageux à 50 %, | mais les nuages persistent toute la journée et atteignent 77 %.",
      "screens": [
       3,
       3
@@ -41,14 +71,14 @@
      ]
     },
     {
-     "text": "Il fait plus froid qu'annoncé, près d'un degré de moins, et chaque degré en moins ajoute environ {y:2 400 MW} de consommation en hiver.",
+     "text": "Il fait plus froid qu'annoncé, près d'un degré de moins, | et chaque degré en moins ajoute environ {y:2 400 MW} de consommation en hiver.",
      "screens": [
       4,
       4
      ]
     },
     {
-     "text": "Ces mêmes nuages augmentent aussi l'éclairage et réduisent l'autoconsommation solaire.",
+     "text": "Ces mêmes nuages augmentent aussi l'éclairage | et réduisent l'autoconsommation solaire.",
      "screens": [
       4,
       4
@@ -60,14 +90,21 @@
    "title": "Les erreurs s'additionnent",
    "captions": [
     {
-     "text": "Les deux erreurs jouent dans le même sens et, comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo, ils se trompent en majorité dans le même sens.",
+     "text": "Les deux erreurs jouent dans le même sens et, | comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo,",
      "screens": [
       1,
+      1
+     ]
+    },
+    {
+     "text": "ils se trompent en majorité dans le même sens.",
+     "screens": [
+      2,
       2
      ]
     },
     {
-     "text": "À 14 h, l'écart cumulé dépasse {y:10 GW}. Entre 8 h et 18 h, il est en moyenne cinq fois plus grand que les autres jours de début décembre.",
+     "text": "À 14 h, l'écart cumulé dépasse {y:10 GW}. | Entre 8 h et 18 h, il est en moyenne cinq fois plus grand que les autres jours de début décembre.",
      "screens": [
       3,
       3
@@ -78,30 +115,55 @@
   {
    "title": "La réponse du marché",
    "captions": [
-    "Le jour même, une partie du manque est couverte en infrajournalier, notamment en exportant moins vers les pays voisins : à 14 h, 1,3 GW au lieu des 4,3 GW prévus la veille.",
-    "Le marché reste pourtant acheteur, car la demande dépasse largement l'offre.",
-    "À 15 h 15, il manque encore {r:4,3 GW}, alors que le fioul et le charbon sont déjà appelés et que {y:853 MW} de centrales à cycle combiné gaz sont en grève."
+    {
+     "text": "Le jour même, une partie du manque est couverte en infrajournalier, | notamment en exportant moins vers les pays voisins :",
+     "screens": [
+      1,
+      1
+     ]
+    },
+    {
+     "text": "à 14 h, 1,3 GW au lieu des 4,3 GW prévus la veille.",
+     "screens": [
+      1,
+      1
+     ]
+    },
+    {
+     "text": "Le marché reste pourtant acheteur, car la demande dépasse largement l'offre.",
+     "screens": [
+      2,
+      2
+     ]
+    },
+    {
+     "text": "À 15 h 15, il manque encore {r:4,3 GW}, alors que le fioul et le charbon sont déjà appelés | et que {y:853 MW} de centrales à cycle combiné gaz sont en grève.",
+     "screens": [
+      3,
+      3
+     ]
+    }
    ]
   },
   {
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE active les réserves : la réserve secondaire, mutualisée sur la plateforme européenne, est massivement sollicitée.",
+     "text": "Pour combler ce manque, RTE active les réserves : | la réserve secondaire, mutualisée sur la plateforme européenne, est massivement sollicitée.",
      "screens": [
       1,
       2
      ]
     },
     {
-     "text": "Son prix marginal passe d'environ 200 €/MWh à {y:14 458 €/MWh}, tout près du plafond de 15 000.",
+     "text": "Son prix marginal passe d'environ 200 €/MWh à {y:14 458 €/MWh}, | tout près du plafond de 15 000.",
      "screens": [
       3,
       3
      ]
     },
     {
-     "text": "Le prix de règlement des écarts en découle : c'est le prix moyen pondéré des activations, majoré d'environ 5 %, soit {r:4 711 €/MWh}.",
+     "text": "Le prix de règlement des écarts en découle : | c'est le prix moyen pondéré des activations, majoré d'environ 5 %, soit {r:4 711 €/MWh}.",
      "screens": [
       4,
       5
@@ -113,21 +175,21 @@
    "title": "Le coût d'une erreur",
    "captions": [
     {
-     "text": "Mais concrètement, quel est l'impact ? Prenons un agrégateur solaire calé sur la prévision nationale de la veille.",
+     "text": "Mais concrètement, quel est l'impact ? | Prenons un agrégateur solaire calé sur la prévision nationale de la veille.",
      "screens": [
       1,
       1
      ]
     },
     {
-     "text": "Ce jour-là, son écart lui coûte environ {y:600 €/MWc}, contre 5 €/MWc un jour ordinaire de ces dernières semaines.",
+     "text": "Ce jour-là, son écart lui coûte environ {y:600 €/MWc}, | contre 5 €/MWc un jour ordinaire de ces dernières semaines.",
      "screens": [
       2,
       2
      ]
     },
     {
-     "text": "Sur un portefeuille de 100 MWc, cela représente environ {y:60 000 €}, l'équivalent de {y:quatre mois} d'écarts ordinaires en une seule journée.",
+     "text": "Sur un portefeuille de 100 MWc, cela représente environ {y:60 000 €}, | l'équivalent de {y:quatre mois} d'écarts ordinaires en une seule journée.",
      "screens": [
       3,
       3
@@ -138,8 +200,27 @@
   {
    "title": "Ce qu'il faut en retenir",
    "captions": [
-    "Pour un agrégateur, une telle journée rappelle l'importance d'être actif sur tous les marchés, de la veille au temps réel, pour limiter ses pertes.",
-    "À l'inverse, un acteur disposant de flexibilité a pu gagner beaucoup d'argent : il répondait au besoin d'équilibrage du système, payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était la plus rare."
+    {
+     "text": "Pour un agrégateur, une telle journée rappelle l'importance d'être actif sur tous les marchés, | de la veille au temps réel, pour limiter ses pertes.",
+     "screens": [
+      1,
+      1
+     ]
+    },
+    {
+     "text": "À l'inverse, un acteur disposant de flexibilité a pu gagner beaucoup d'argent :",
+     "screens": [
+      2,
+      2
+     ]
+    },
+    {
+     "text": "il répondait au besoin d'équilibrage du système, | payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était la plus rare.",
+     "screens": [
+      2,
+      2
+     ]
+    }
    ]
   },
   {
@@ -153,21 +234,21 @@
      ]
     },
     {
-     "text": "Le 7 décembre, une partie du déficit français a été couverte par les réserves européennes.",
+     "text": "Le 7 décembre, une partie du déficit français a été couverte | par les réserves européennes.",
      "screens": [
       3,
       3
      ]
     },
     {
-     "text": "Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur celui de l'Allemagne, {y:865 €/MWh}.",
+     "text": "Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : | la France exportait 6 GW, avec un prix spot aligné sur celui de l'Allemagne, {y:865 €/MWh}.",
      "screens": [
       4,
       4
      ]
     },
     {
-     "text": "En moins d'une semaine, nous avons vu {b:deux visages de l'interconnexion européenne}.",
+     "text": "En moins d'une semaine, nous avons vu | {b:deux visages de l'interconnexion européenne}.",
      "screens": [
       5,
       5
