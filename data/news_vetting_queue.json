@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-15T09:45:39+00:00",
+ "updated": "2026-12-15T10:47:35+00:00",
  "outlets": [
   {
-   "outlet": "ABC Bourse",
-   "site": "abcbourse.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Belga Share",
-   "site": "belgashare.be",
-   "n": 1,
+   "outlet": "www.prudencia.media",
+   "site": "prudencia.media",
+   "n": 2,
    "first_seen": "2026-12-15"
   },
   {
@@ -38,8 +32,8 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Responsible Statecraft",
-   "site": "responsiblestatecraft.org",
+   "outlet": "PressTV",
+   "site": "presstv.co.uk",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -56,8 +50,8 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "www.prudencia.media",
-   "site": "prudencia.media",
+   "outlet": "Trending Now Sustainable Construction",
+   "site": "sustainableconstruction-now.com",
    "n": 1,
    "first_seen": "2026-12-15"
   }
