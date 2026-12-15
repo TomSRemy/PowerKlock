@@ -15,7 +15,7 @@ Référence de style : le film Dunkelflaute (`assets/formation/dunkelflaute_2026
 ## 2. Rythme (pas de temps mort)
 - Texte progressif : chaque mot de la légende arrive au moment où on le lirait ; le surlignage d'un groupe passe une fois ses mots arrivés. Pas de petit mot seul en dernière ligne ; ? ! : ; collés au mot précédent par une espace fine.
 - La légende est complète environ 1,5 s avant le changement, pour pouvoir la relire.
-- Durée d'une légende = la plus longue de : lecture de la légende à 12,5 caractères/s ; lecture du texte dessiné dans le visuel à 13,5 caractères/s ; animation / 1,1 + 1,15 s. Plus 0,6 s de marge, 2,8 s au minimum.
+- Durée d'une légende = la plus longue de : lecture de la légende à 19 caractères/s pour un public du métier (Tom, 15 déc. 2026 ; 12,5 avant) ; lecture du texte dessiné dans le visuel à 13,5 caractères/s ; animation / 1,1 + 1,15 s. Plus 0,6 s de marge, 2,8 s au minimum.
 - L'animation se déroule à vitesse régulière sur toute la fenêtre de lecture et finit juste avant le changement : un graphique se construit pendant qu'on lit, il n'apparaît pas d'un coup pour rester figé. Ce qui resterait figé passe en douceur.
 - Jamais d'écran figé : lent zoom continu et légère dérive sur toute la durée du film.
 - Titre d'ouverture : environ 5 s. Le chiffre clé d'ouverture reste au moins 6 s à l'écran.

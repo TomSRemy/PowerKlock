@@ -1,87 +1,87 @@
 id     début   durée  fixée par        (légende / texte dessiné / animation, s)
-titre                             0.00   5.00  
-s1.1                              5.00   9.52  légende         9.52 / 0 / 4.6
-s1.2                             14.52   6.45  légende         6.45 / 0 / 3.1
-s1.3                             20.97   8.98  légende         8.98 / 0 / 5.1
-s1.4                             29.95  10.72  légende         10.72 / 0 / 5.1
-s1.5                             40.67   6.92  légende         6.92 / 0 / 3.1
-s2.1                             47.59   7.60  animation       5.92 / 0 / 7.6
-s2.2                             55.19   8.65  légende         8.65 / 0 / 3.6
-s3.1                             63.84   9.60  animation       6.65 / 0 / 9.6
-s3.2                             73.44   9.98  légende         9.98 / 0 / 4.6
-s3.3                             83.42   6.98  légende         6.98 / 0 / 0.6
-s4.1                             90.40  12.78  légende         12.78 / 0 / 8.1
-s4.2                            103.18  10.25  légende         10.25 / 0 / 5.1
-s5.1                            113.43  12.72  légende         12.72 / 0 / 4.6
-s5.2                            126.15   6.32  légende         6.32 / 0 / 3.6
-s5.3                            132.47  11.12  légende         11.12 / 0 / 5.1
-s6.1                            143.59  11.10  animation       10.65 / 0 / 11.1
-s6.2                            154.69   7.32  légende         7.32 / 0 / 4.6
-s6.3                            162.01   9.85  légende         9.85 / 0 / 7.6
-s7.1                            171.86   8.85  légende         8.85 / 0 / 5.1
-s7.2                            180.71   8.58  légende         8.58 / 0 / 5.6
-s7.3                            189.29  10.25  légende         10.25 / 0 / 3.6
-s8.1                            199.54  11.05  légende         11.05 / 0 / 4.1
-s8.2                            210.59  16.38  légende         16.38 / 0 / 4.1
-s9.1                            226.97   8.60  animation       5.52 / 0 / 8.6
-s9.2                            235.57   7.25  légende         7.25 / 0 / 5.6
-s9.3                            242.82  11.58  légende         11.58 / 0 / 5.6
-s9.4                            254.40   6.72  légende         6.72 / 0 / 4.6
-fin                             261.12   8.00  
-durée totale 269.12 s
+titre                             0.00   4.00  
+s1.1                              4.00   7.38  légende         7.38 / 0 / 3.6
+s1.2                             11.38   4.96  légende         4.96 / 0 / 2.6
+s1.3                             16.34   6.96  légende         6.96 / 0 / 4.1
+s1.4                             23.30   8.32  légende         8.32 / 0 / 4.1
+s1.5                             31.62   5.32  légende         5.32 / 0 / 2.6
+s2.1                             36.94   7.60  animation       4.53 / 0 / 7.6
+s2.2                             44.54   6.69  légende         6.69 / 0 / 3.6
+s3.1                             51.23   9.60  animation       5.11 / 0 / 9.6
+s3.2                             60.83   7.74  légende         7.74 / 0 / 4.6
+s3.3                             68.57   5.38  légende         5.38 / 0 / 0.6
+s4.1                             73.95   9.96  légende         9.96 / 0 / 8.1
+s4.2                             83.91   7.96  légende         7.96 / 0 / 5.1
+s5.1                             91.87   9.90  légende         9.9 / 0 / 4.6
+s5.2                            101.77   4.85  légende         4.85 / 0 / 3.6
+s5.3                            106.62   8.64  légende         8.64 / 0 / 5.1
+s6.1                            115.26  11.10  animation       8.27 / 0 / 11.1
+s6.2                            126.36   5.64  légende         5.64 / 0 / 4.6
+s6.3                            132.00   7.64  légende         7.64 / 0 / 7.6
+s7.1                            139.64   6.85  légende         6.85 / 0 / 5.1
+s7.2                            146.49   6.64  légende         6.64 / 0 / 5.6
+s7.3                            153.13   7.96  légende         7.96 / 0 / 3.6
+s8.1                            161.09   8.59  légende         8.59 / 0 / 4.1
+s8.2                            169.68  12.80  légende         12.8 / 0 / 4.1
+s9.1                            182.48   8.60  animation       4.22 / 0 / 8.6
+s9.2                            191.08   5.60  animation       5.59 / 0 / 5.6
+s9.3                            196.68   9.01  légende         9.01 / 0 / 5.6
+s9.4                            205.69   5.17  légende         5.17 / 0 / 4.6
+fin                             210.86   8.00  
+durée totale 218.86 s
 
 lignes de légende (id, n°, début, durée, texte)
-s1.1       5.00   9.52  Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint 4 711 €/MWh, du jamais vu en France depuis au moins 2016.
+s1.1       4.00   7.38  Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint 4 711 €/MWh, du jamais vu en France depuis au moins 2016.
           [Le décryptage · écran 1 · 40 px · Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint 4 711 €/MWh, / du jamais vu en France depuis au moins 2016.]
-s1.2      14.52   6.45  La veille, ce même quart d'heure s'était échangé 333 €/MWh sur le marché spot.
+s1.2      11.38   4.96  La veille, ce même quart d'heure s'était échangé 333 €/MWh sur le marché spot.
           [Le décryptage · écran 2 · 42 px · La veille, ce même quart d'heure s'était échangé 333 €/MWh sur le marché spot.]
-s1.3      20.97   8.98  Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher que s'il avait acheté la veille.
+s1.3      16.34   6.96  Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher que s'il avait acheté la veille.
           [Le décryptage · écran 3 · 36 px · Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher que s'il avait acheté la veille.]
-s1.4      29.95  10.72  Au même moment, la fréquence du réseau européen reste 27 minutes d'affilée sous sa plage normale, l'épisode le plus long depuis au moins 2022.
+s1.4      23.30   8.32  Au même moment, la fréquence du réseau européen reste 27 minutes d'affilée sous sa plage normale, l'épisode le plus long depuis au moins 2022.
           [Le décryptage · écran 4 · 40 px · Au même moment, la fréquence du réseau européen reste 27 minutes d'affilée / sous sa plage normale, l'épisode le plus long depuis au moins 2022.]
-s1.5      40.67   6.92  À l'origine de cette journée, il y a une double erreur de prévision, faite la veille.
+s1.5      31.62   5.32  À l'origine de cette journée, il y a une double erreur de prévision, faite la veille.
           [Le décryptage · écran 5 · 42 px · À l'origine de cette journée, il y a une double erreur de prévision, faite la veille.]
-s2.1      47.59   7.60  À 14 h, le solaire produit 5,8 GW au lieu des 9,3 GW prévus la veille.
+s2.1      36.94   7.60  À 14 h, le solaire produit 5,8 GW au lieu des 9,3 GW prévus la veille.
           [Erreur 1 · le solaire · écran 1–2 · 42 px · À 14 h, le solaire produit 5,8 GW au lieu des 9,3 GW prévus la veille.]
-s2.2      55.19   8.65  Les modèles annonçaient un ciel nuageux à 50 %, mais les nuages persistent toute la journée et atteignent 77 %.
+s2.2      44.54   6.69  Les modèles annonçaient un ciel nuageux à 50 %, mais les nuages persistent toute la journée et atteignent 77 %.
           [Erreur 1 · le solaire · écran 3 · 36 px · Les modèles annonçaient un ciel nuageux à 50 %, mais les nuages persistent toute la journée et atteignent 77 %.]
-s3.1      63.84   9.60  Au même moment, la consommation dépasse de 7,2 GW ce que RTE prévoyait la veille.
+s3.1      51.23   9.60  Au même moment, la consommation dépasse de 7,2 GW ce que RTE prévoyait la veille.
           [Erreur 2 · la consommation · écran 1–3 · 42 px · Au même moment, la consommation dépasse de 7,2 GW ce que RTE prévoyait la veille.]
-s3.2      73.44   9.98  Il fait plus froid qu'annoncé, près d'un degré de moins, et chaque degré en moins ajoute environ 2 400 MW de consommation en hiver.
+s3.2      60.83   7.74  Il fait plus froid qu'annoncé, près d'un degré de moins, et chaque degré en moins ajoute environ 2 400 MW de consommation en hiver.
           [Erreur 2 · la consommation · écran 4 · 40 px · Il fait plus froid qu'annoncé, près d'un degré de moins, / et chaque degré en moins ajoute environ 2 400 MW de consommation en hiver.]
-s3.3      83.42   6.98  Ces mêmes nuages augmentent aussi l'éclairage et réduisent l'autoconsommation solaire.
+s3.3      68.57   5.38  Ces mêmes nuages augmentent aussi l'éclairage et réduisent l'autoconsommation solaire.
           [Erreur 2 · la consommation · écran 4 (suite) · 42 px · Ces mêmes nuages augmentent aussi l'éclairage et réduisent l'autoconsommation solaire.]
-s4.1      90.40  12.78  Les deux erreurs jouent dans le même sens et, comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo, ils se trompent en majorité dans le même sens.
+s4.1      73.95   9.96  Les deux erreurs jouent dans le même sens et, comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo, ils se trompent en majorité dans le même sens.
           [Les erreurs s'additionnent · écran 1–2 · 40 px · Les deux erreurs jouent dans le même sens et, comme la plupart des responsables d'équilibre / utilisent les mêmes modèles météo, ils se trompent en majorité dans le même sens.]
-s4.2     103.18  10.25  À 14 h, l'écart cumulé dépasse 10 GW. Entre 8 h et 18 h, il est en moyenne cinq fois plus grand que les autres jours de début décembre.
+s4.2      83.91   7.96  À 14 h, l'écart cumulé dépasse 10 GW. Entre 8 h et 18 h, il est en moyenne cinq fois plus grand que les autres jours de début décembre.
           [Les erreurs s'additionnent · écran 3 · 40 px · À 14 h, l'écart cumulé dépasse 10 GW. Entre 8 h et 18 h, / il est en moyenne cinq fois plus grand que les autres jours de début décembre.]
-s5.1     113.43  12.72  Le jour même, une partie du manque est couverte en infrajournalier, notamment en exportant moins vers les pays voisins : à 14 h, 1,3 GW au lieu des 4,3 GW prévus la veille.
+s5.1      91.87   9.90  Le jour même, une partie du manque est couverte en infrajournalier, notamment en exportant moins vers les pays voisins : à 14 h, 1,3 GW au lieu des 4,3 GW prévus la veille.
           [La réponse du marché · écran 1 · 38 px · Le jour même, une partie du manque est couverte en infrajournalier, / notamment en exportant moins vers les pays voisins : à 14 h, 1,3 GW au lieu des 4,3 GW prévus la veille.]
-s5.2     126.15   6.32  Le marché reste pourtant acheteur, car la demande dépasse largement l'offre.
+s5.2     101.77   4.85  Le marché reste pourtant acheteur, car la demande dépasse largement l'offre.
           [La réponse du marché · écran 2 · 42 px · Le marché reste pourtant acheteur, car la demande dépasse largement l'offre.]
-s5.3     132.47  11.12  À 15 h 15, il manque encore 4,3 GW, alors que le fioul et le charbon sont déjà appelés et que 853 MW de centrales à cycle combiné gaz sont en grève.
+s5.3     106.62   8.64  À 15 h 15, il manque encore 4,3 GW, alors que le fioul et le charbon sont déjà appelés et que 853 MW de centrales à cycle combiné gaz sont en grève.
           [La réponse du marché · écran 3 · 40 px · À 15 h 15, il manque encore 4,3 GW, alors que le fioul et le charbon sont déjà appelés / et que 853 MW de centrales à cycle combiné gaz sont en grève.]
-s6.1     143.59  11.10  Pour combler ce manque, RTE active les réserves : la réserve secondaire, mutualisée sur la plateforme européenne, est massivement sollicitée.
+s6.1     115.26  11.10  Pour combler ce manque, RTE active les réserves : la réserve secondaire, mutualisée sur la plateforme européenne, est massivement sollicitée.
           [Pourquoi 4 711 € ? · écran 1–2 · 40 px · Pour combler ce manque, RTE active les réserves : la réserve secondaire, / mutualisée sur la plateforme européenne, est massivement sollicitée.]
-s6.2     154.69   7.32  Son prix marginal passe d'environ 200 €/MWh à 14 458 €/MWh, tout près du plafond de 15 000.
+s6.2     126.36   5.64  Son prix marginal passe d'environ 200 €/MWh à 14 458 €/MWh, tout près du plafond de 15 000.
           [Pourquoi 4 711 € ? · écran 3 · 40 px · Son prix marginal passe d'environ 200 €/MWh à 14 458 €/MWh, tout près du plafond de 15 000.]
-s6.3     162.01   9.85  Le prix de règlement des écarts en découle : c'est le prix moyen pondéré des activations, majoré d'environ 5 %, soit 4 711 €/MWh.
+s6.3     132.00   7.64  Le prix de règlement des écarts en découle : c'est le prix moyen pondéré des activations, majoré d'environ 5 %, soit 4 711 €/MWh.
           [Pourquoi 4 711 € ? · écran 4–5 · 40 px · Le prix de règlement des écarts en découle : / c'est le prix moyen pondéré des activations, majoré d'environ 5 %, soit 4 711 €/MWh.]
-s7.1     171.86   8.85  Mais concrètement, quel est l'impact ? Prenons un agrégateur solaire calé sur la prévision nationale de la veille.
+s7.1     139.64   6.85  Mais concrètement, quel est l'impact ? Prenons un agrégateur solaire calé sur la prévision nationale de la veille.
           [Le coût d'une erreur · écran 1 · 36 px · Mais concrètement, quel est l'impact ? Prenons un agrégateur solaire calé sur la prévision nationale de la veille.]
-s7.2     180.71   8.58  Ce jour-là, son écart lui coûte environ 600 €/MWc, contre 5 €/MWc un jour ordinaire de ces dernières semaines.
+s7.2     146.49   6.64  Ce jour-là, son écart lui coûte environ 600 €/MWc, contre 5 €/MWc un jour ordinaire de ces dernières semaines.
           [Le coût d'une erreur · écran 2 · 40 px · Ce jour-là, son écart lui coûte environ 600 €/MWc, / contre 5 €/MWc un jour ordinaire de ces dernières semaines.]
-s7.3     189.29  10.25  Sur un portefeuille de 100 MWc, cela représente environ 60 000 €, l'équivalent de quatre mois d'écarts ordinaires en une seule journée.
+s7.3     153.13   7.96  Sur un portefeuille de 100 MWc, cela représente environ 60 000 €, l'équivalent de quatre mois d'écarts ordinaires en une seule journée.
           [Le coût d'une erreur · écran 3 · 40 px · Sur un portefeuille de 100 MWc, cela représente environ 60 000 €, / l'équivalent de quatre mois d'écarts ordinaires en une seule journée.]
-s8.1     199.54  11.05  Pour un agrégateur, une telle journée rappelle l'importance d'être actif sur tous les marchés, de la veille au temps réel, pour limiter ses pertes.
+s8.1     161.09   8.59  Pour un agrégateur, une telle journée rappelle l'importance d'être actif sur tous les marchés, de la veille au temps réel, pour limiter ses pertes.
           [Ce qu'il faut en retenir · écran 1 · 40 px · Pour un agrégateur, une telle journée rappelle l'importance d'être actif sur tous les marchés, / de la veille au temps réel, pour limiter ses pertes.]
-s8.2     210.59  16.38  À l'inverse, un acteur disposant de flexibilité a pu gagner beaucoup d'argent : il répondait au besoin d'équilibrage du système, payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était la plus rare.
+s8.2     169.68  12.80  À l'inverse, un acteur disposant de flexibilité a pu gagner beaucoup d'argent : il répondait au besoin d'équilibrage du système, payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était la plus rare.
           [Ce qu'il faut en retenir · écran 2 · 34 px · À l'inverse, un acteur disposant de flexibilité a pu gagner beaucoup d'argent : il répondait au besoin d'équilibrage / du système, payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était la plus rare.]
-s9.1     226.97   8.60  Reste une question : d'où est venue l'électricité qui manquait ?
+s9.1     182.48   8.60  Reste une question : d'où est venue l'électricité qui manquait ?
           [Le couplage européen · écran 1–2 · 42 px · Reste une question : d'où est venue l'électricité qui manquait ?]
-s9.2     235.57   7.25  Le 7 décembre, une partie du déficit français a été couverte par les réserves européennes.
+s9.2     191.08   5.60  Le 7 décembre, une partie du déficit français a été couverte par les réserves européennes.
           [Le couplage européen · écran 3 · 42 px · Le 7 décembre, une partie du déficit français a été couverte par les réserves européennes.]
-s9.3     242.82  11.58  Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur celui de l'Allemagne, 865 €/MWh.
+s9.3     196.68   9.01  Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur celui de l'Allemagne, 865 €/MWh.
           [Le couplage européen · écran 4 · 40 px · Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : / la France exportait 6 GW, avec un prix spot aligné sur celui de l'Allemagne, 865 €/MWh.]
-s9.4     254.40   6.72  En moins d'une semaine, nous avons vu deux visages de l'interconnexion européenne.
+s9.4     205.69   5.17  En moins d'une semaine, nous avons vu deux visages de l'interconnexion européenne.
           [Le couplage européen · écran 5 · 42 px · En moins d'une semaine, nous avons vu deux visages de l'interconnexion européenne.]

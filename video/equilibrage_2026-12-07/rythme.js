@@ -6,7 +6,7 @@
    - un groupe {r:…} / {y:…} prend sa couleur une fois tous ses mots arrivés. */
 (function (root) {
   const R = {
-    CAPTION_CPS: 15, HOLD: 1.0, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
+    CAPTION_CPS: 19, HOLD: 0.6, DRAWN_CPS: 13.5, ANIM_DIV: 1.1, ANIM_ADD: 1.15, MARGIN: 0.6, MIN: 2.8,
     COMPLETE_BEFORE: 1.5, FIRST_WORD: 0.25,
     TITLE: 4.0, ACT_CARD: 0, END: 7.0, // v14 : page de titre (question) seule, plus de titres plein écran
   };

@@ -573,7 +573,7 @@
   // ---------- sections : écrans, durée d'animation de chaque écran (s), ligne de source par écran
   const S_RTE = 'Sources : RTE (prix des écarts, provisoire) ; ENTSO-E (prix spot fixé la veille)';
   const SECS = [
-    { match: /décryptage/i, draw: drawS1, n: 5, anim: [4, 2.5, 4.5, 4.5, 2.5], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, S_RTE + ' · 7 décembre 2026', 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
+    { match: /décryptage/i, draw: drawS1, n: 5, anim: [3, 2, 3.5, 3.5, 2], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, S_RTE + ' · 7 décembre 2026', 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
     { match: /consommation/i, draw: drawS2, n: 4, anim: [3, 3.5, 2.5, 4], src: ['Source : RTE éCO2mix, consommation prévue la veille et réalisée, 7 décembre 2026', null, null, 'Sources : RTE éCO2mix ; Weather data by Open-Meteo.com (modèle CEPMMT) ; RTE : environ 2 400 MW par °C en hiver'] },
     { match: /^Erreur.*solaire/i, draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
     { match: /additionnent/i, draw: drawS4, n: 3, anim: [4.5, 3, 4.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
@@ -586,7 +586,7 @@
   SECS.forEach((s) => { s.src = Array.from({ length: s.n }, (_, i) => { let j = i; while (j > 0 && !s.src[j]) j--; return s.src[j] || s.src[0]; }); });
 
   // ---------- déroulé : chaque légende couvre un écran de sa section (ou plusieurs, ou partage un écran, si les nombres diffèrent)
-  const INTRO = 5.0, ENDDUR = 8.0, XF = 0.7;
+  const INTRO = 4.0, ENDDUR = 8.0, XF = 0.7;
   const items = [{ kind: 'intro', id: 'titre', sec: 0, dur: INTRO }];
   CAPS.sections.forEach((sec, si) => {
     const di = SECS.findIndex((d) => d.match.test(sec.title)), def = SECS[di]; if (!def) { console.warn('section sans écrans', sec.title); return; } const M = sec.captions.length, N = def.n;
