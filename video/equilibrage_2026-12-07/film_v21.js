@@ -672,7 +672,10 @@
         if (lt >= w.tv + w.w.length / cps + FADE) { ctx.globalAlpha = alpha; ctx.fillText(w.w, w.x, row.y); continue; }
         for (let i = 0; i < w.w.length; i++) { const a = clamp((lt - (w.tv + i / cps) + 0.15) / FADE) * alpha; if (a <= 0.003) break;
           ctx.globalAlpha = a; ctx.fillText(w.w[i], w.x + ctx.measureText(w.w.slice(0, i)).width, row.y); } }
-      if (ul > 0) for (const sp of Object.values(row.spans)) { ctx.globalAlpha = alpha; ctx.fillStyle = CAPCOL[sp.c] || C.y; ctx.fillRect(sp.x0, row.y + 9, (sp.x1 - sp.x0) * ul, 3); }
+      { const cps = Rythme.R.CAPTION_CPS; // underline drawn as the highlighted words are written, not at the end (Tom, 15 Dec.)
+        row.words.forEach((w, wi) => { if (!w.c || w.g < 0) return; const f = clamp((lt - w.tv + 0.15) / (w.w.length / cps + 0.3)); if (f <= 0) return;
+          const nx = row.words[wi + 1], end = nx && nx.g === w.g && lt >= nx.tv - 0.15 ? nx.x : w.x + w.ww * f;
+          ctx.globalAlpha = alpha; ctx.fillStyle = CAPCOL[w.c] || C.y; ctx.fillRect(w.x, row.y + 9, end - w.x, 3); }); }
     }
     ctx.restore();
   }
@@ -719,8 +722,8 @@
     const grow = pv && pv.kind === 'intro' ? E(P(lt, 0, 0.5)) : 1, pb = lerpBox(TALL, PANEL, grow);
     rrect(pb.x, pb.y, pb.w, pb.h, 6, C.panel, C.edge, 1.5);
     ctx.save(); ctx.beginPath(); ctx.rect(PANEL.x + 2, PANEL.y + 2, PANEL.w - 4, PANEL.h - 46); ctx.clip(); drift(PANEL, t);
-    if (newSec && pv && pv.kind === 'scene' && u < 1) withA(1 - E(P(lt, 0, XF * 0.5)), () => { ctx.translate(0, -14 * E(P(lt, 0, XF * 0.5))); SECS[pv.sec].draw(pv.k1); });
-    ctx.save(); if (newSec) { ctx.globalAlpha *= E(P(lt, XF * 0.4, XF)); ctx.translate(0, 14 * (1 - E(P(lt, XF * 0.4, XF)))); } def.draw(k); ctx.restore();
+    if (newSec && pv && pv.kind === 'scene' && u < 1) withA(1 - E(P(lt, 0, XF * 0.6)), () => { ctx.translate(0, -14 * E(P(lt, 0, XF * 0.6))); SECS[pv.sec].draw(pv.k1); });
+    ctx.save(); if (newSec) { ctx.globalAlpha *= E(P(lt, XF * 0.25, XF)); ctx.translate(0, 14 * (1 - E(P(lt, XF * 0.25, XF)))); } def.draw(k); ctx.restore();
     ctx.restore();
     // ligne de source : une ligne, sous le visuel
     const sNow = def.src[clamp(Math.ceil(k - 1e-6) - 1, 0, def.n - 1)], sPrev = pv && pv.kind === 'scene' ? SECS[pv.sec].src[Math.min(SECS[pv.sec].n - 1, pv.k1 - 1)] : null;

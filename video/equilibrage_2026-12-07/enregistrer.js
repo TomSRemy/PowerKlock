@@ -81,7 +81,7 @@ const server = http.createServer((req, res) => {
       '-c:v', 'libx264', '-preset', 'medium', '-crf', String(args.crf || 30), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.ceil(duration * fps);
     for (let i = 0; i < n; i++) {
-      const buf = await grab(i / fps, 0.85);
+      const buf = await grab(i / fps, +(args.q || 0.85));
       if (!ff.stdin.write(buf)) await new Promise((ok) => ff.stdin.once('drain', ok));
       if (i % (fps * 20) === 0) process.stdout.write(`\r${(i / fps).toFixed(0)} / ${duration.toFixed(0)} s`);
     }
