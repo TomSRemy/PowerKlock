@@ -333,6 +333,26 @@ def tile_label(t):
     return t[:22]
 
 
+def winter_block(E, f):
+    """« Les repères de l'hiver » under the brief (the owner, 14 Dec. 2026): five small cards computed by
+    scripts/news_letter.py › winter_marks, the bar red when the figure pushes prices up, green when it eases them, grey
+    when neutral; three cards a row, as the price tiles; absent when the edition has none"""
+    W = [w for w in E.get('winter') or [] if w.get('value')]
+    if not W:
+        return ''
+    col = {'up': '#ED6965', 'down': '#14D3A9'}
+    cells = [f'<td width="33%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
+             f'<td bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col.get(w.get("tone"), "#6B7B8C")};border-radius:4px;padding:8px 8px 8px 11px;vertical-align:top">'
+             f'<div style="{f};font-size:11px;line-height:15px;color:#9FB0C0;text-transform:uppercase;letter-spacing:.4px">{esc(w["label"])}</div>'
+             f'<div style="{f};font-size:17px;line-height:22px;font-weight:700;color:#FFFFFF;margin:2px 0 2px;white-space:nowrap;font-variant-numeric:tabular-nums">{esc(w["value"])}</div>'
+             f'<div style="{f};font-size:11.5px;line-height:15px;color:#C9D5E0">{esc(w.get("sub") or "")}</div>'
+             '</td></tr></table></td>' for w in W]
+    rows = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
+    return (f'<p style="{f};margin:16px 0 4px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
+            f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{rows}</table>'
+            f'<p style="{f};font-size:11px;color:#8A8A8A;margin:4px 0 0">Calculés chaque matin · ENTSO-E, GIE AGSI+, EDF, ICE, Open-Meteo · rouge : pousse les prix à la hausse, vert : à la baisse.</p>')
+
+
 def journal(today, E, ed, wk, mine):
     """7 O'Klock and PowerBrunch « façon journal » (approved 19 Nov. 2026), a black band at the top and the stories on white (24 Nov.), the price tiles, the lead
     story with its chart, the figure of the day (or the week's chart on Monday), the other stories, in brief, the days
@@ -414,6 +434,7 @@ def journal(today, E, ed, wk, mine):
             + (f'<p style="{f};margin:14px 0 0;font-size:15.5px;line-height:1.6;color:#121212"><b style="{green}">Le point du matin.</b> {brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
                + (f'<p style="{f};margin:6px 0 0;font-size:12.5px;color:#6B6B6B">À lire : ' + ' · '.join(f'<a href="{esc(x["link"])}" style="color:#6B6B6B">{esc(x["source"])}</a>' for x in E.get('brief_links') or []) + '</p>' if E.get('brief_links') else '')
                if E.get('brief') else '')
+            + winter_block(E, f)
             + '</td></tr>')
     body = []
     # ── PowerBrunch: the week's chart first ──

@@ -1241,6 +1241,70 @@ def _close_on(points, day):
     return p[-1] if p else None
 
 
+
+def winter_marks(today):
+    """« Les repères de l'hiver » (the owner, 14 Dec. 2026: « un rappel, une petite infographie des points importants du
+    moment »): the standing figures the brief no longer repeats every day, computed from the site's files each morning.
+    tone: "up" when the figure pushes prices up (red), "down" when it eases them (green), None when neutral."""
+    import statistics
+    from datetime import date as _d
+    out = []
+    H2 = os.path.join(ROOT, "data", "history")
+    try:
+        cs = json.load(open(os.path.join(H2, "commodities_series.json")))["series"]
+    except (OSError, ValueError, KeyError):
+        cs = {}
+    pts = lambda k: [p for p in ((cs.get(k) or {}).get("points") or []) if p[1] is not None and p[0] <= today.isoformat()]  # noqa: E731
+    fr = lambda v, d=1: f"{v:,.{d}f}".replace(",", " ").replace(".", ",")  # noqa: E731
+    av, fc = pts("fr_nuc_avail"), pts("fr_nuc_avail_fc")
+    if av and fc:
+        a, f_ = av[-1][1] / 1000, fc[-1][1] / 1000
+        gap = f_ - a
+        out.append({"label": "Nucléaire", "label_en": "Nuclear", "value": f"{fr(a)} GW",
+                    "sub": f"{fr(abs(gap))} GW {'sous' if gap > 0 else 'au-dessus de'} la prévision de l’exploitant",
+                    "sub_en": f"{abs(gap):.1f} GW {'below' if gap > 0 else 'above'} the operator's forecast",
+                    "tone": "up" if gap >= 1 else "down" if gap <= -1 else None})
+    ag = pts("agsi")
+    if ag:
+        last = ag[-1]; by = dict(ag); ly = by.get(str(int(last[0][:4]) - 1) + last[0][4:])
+        out.append({"label": "Stocks de gaz UE", "label_en": "EU gas storage", "value": f"{fr(last[1])} %",
+                    "sub": f"{fr(ly)} % il y a un an" if ly else "", "sub_en": f"{ly:.1f} % a year ago" if ly else "",
+                    "tone": ("up" if last[1] < ly - 2 else "down" if last[1] > ly + 2 else None) if ly else None})
+    try:
+        hw = json.load(open(os.path.join(H2, "hydro_reservoirs.json")))["countries"]["FR"]["weeks"]
+        mx = max(v for _, v in hw); d0, v0 = hw[-1]; dd = _d.fromisoformat(d0)
+        same = [v for d, v in hw if d[:4] != d0[:4] and abs((_d.fromisoformat(d).replace(year=dd.year) - dd).days) <= 3][-10:]
+        if same:
+            pc, nm = v0 / mx * 100, statistics.mean(same) / mx * 100
+            out.append({"label": "Barrages France", "label_en": "French reservoirs", "value": f"{pc:.0f} %",
+                        "sub": f"{nm:.0f} % en moyenne à cette date", "sub_en": f"{nm:.0f} % on average at this date",
+                        "tone": "up" if pc < nm - 5 else "down" if pc > nm + 5 else None})
+    except (OSError, ValueError, KeyError, IndexError):
+        pass
+    tt, eu = pts("ttf"), pts("eua")
+    if tt and eu:
+        cost = tt[-1][1] / 0.5 + 0.37 * eu[-1][1]
+        spot = None
+        try:
+            spot = json.load(open(os.path.join(H2, "daily", today.isoformat() + ".json")))["zones"]["FR"]["avg"]
+        except (OSError, ValueError, KeyError):
+            pass
+        out.append({"label": "Coût centrale gaz", "label_en": "Gas plant cost", "value": f"{cost:.0f} €/MWh",
+                    "sub": f"spot du jour {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0,5 + 0,37 × CO₂",
+                    "sub_en": f"today's spot {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0.5 + 0.37 × CO₂", "tone": None})
+    try:
+        w = json.load(open(os.path.join(ROOT, "data", "weather_outlook.json")))["countries"]["FR"]["series"]["wind"]
+        end = (today + timedelta(days=6)).isoformat()
+        v = [(a / b - 1) * 100 for d, a, b in zip(w["days"], w["mean"], w["normal"]) if today.isoformat() <= d <= end and a is not None and b]
+        if len(v) >= 5:
+            m = sum(v) / len(v)
+            out.append({"label": "Vent, 7 jours", "label_en": "Wind, 7 days", "value": f"{m:+.0f} %".replace("-", "−"),
+                        "sub": "vs normale, prévision", "sub_en": "vs normal, forecast",
+                        "tone": "down" if m >= 10 else "up" if m <= -10 else None})
+    except (OSError, ValueError, KeyError):
+        pass
+    return out
+
 def week_figures(today):
     """the week's figures (Monday to Sunday before the edition) against the week before: spot by zone (average of the
     published daily averages), forwards and commodities (the last close of each week)"""
@@ -1793,6 +1857,11 @@ def main():
         print(f"{pid}: {len(out)} stories, AI text for {len(by)}")
     edition["brief"] = edition["brief_en"] = None
     edition["brief_links"] = []
+    try:
+        edition["winter"] = winter_marks(today)
+    except Exception as e:   # a figure missing never stops the edition
+        print(f"  winter marks: {e}")
+        edition["winter"] = []
     # « Au Parlement »: 7 O'Klock only, when the morning task chose adopted amendments (scripts/morning_mail.py › journal)
     edition["parliament"] = [] if weekly else claude_parliament(edition["date"], items)
     # the brief Claude wrote this morning (config/market_context_task.md, data/newsletter_brief.json) when it is today's:
