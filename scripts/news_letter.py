@@ -1242,6 +1242,29 @@ def _close_on(points, day):
 
 
 
+def norway_mark(today, path=None):
+    """« Norvège » card of the winter marks (owner, 15 Dec. 2026): Norwegian pipeline gas into the EU (ENTSOG physical
+    flows, scripts/fetch_norway_gas.py), the last complete gas day in million m³/d, its 7-day mean against the same 7
+    days a year earlier. Red when the week is 5 % or more below last year (less gas: prices up), green when 5 % or
+    more above. Gassco's outage messages are not read, so no outage count. Absent when the file is missing or older
+    than 5 days."""
+    try:
+        L = json.load(open(path or os.path.join(ROOT, "data", "history", "norway_gas.json")))["latest"]
+        if (today - date.fromisoformat(L["date"])).days > 5:
+            return []
+        v, a7, p = L["mcm"], L["avg7_mcm"], L.get("vs_ly_pct")
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    fr = lambda x: f"{x:.0f}"  # noqa: E731
+    sub = f"moy. 7 j {fr(a7)}" if a7 is not None else ""
+    sub_en = f"7-day avg {fr(a7)}" if a7 is not None else ""
+    if p is not None:
+        sub += f" · {p:+.0f} % sur un an".replace("-", "−")
+        sub_en += f" · {p:+.0f} % on a year".replace("-", "−")
+    return [{"label": "Norvège", "label_en": "Norway", "value": f"{fr(v)} Mm³/j", "value_en": f"{fr(v)} mcm/d",
+             "sub": sub, "sub_en": sub_en,
+             "tone": ("up" if p <= -5 else "down" if p >= 5 else None) if p is not None else None}]
+
 def winter_marks(today):
     """« Les repères de l'hiver » (the owner, 14 Dec. 2026: « un rappel, une petite infographie des points importants du
     moment »): the standing figures the brief no longer repeats every day, computed from the site's files each morning.
@@ -1270,8 +1293,9 @@ def winter_marks(today):
         out.append({"label": "Stocks de gaz UE", "label_en": "EU gas storage", "value": f"{fr(last[1])} %",
                     "sub": f"{fr(ly)} % il y a un an" if ly else "", "sub_en": f"{ly:.1f} % a year ago" if ly else "",
                     "tone": ("up" if last[1] < ly - 2 else "down" if last[1] > ly + 2 else None) if ly else None})
+    out += norway_mark(today)
     try:
-        hw = json.load(open(os.path.join(H2, "hydro_reservoirs.json")))["countries"]["FR"]["weeks"]
+        hw =json.load(open(os.path.join(H2, "hydro_reservoirs.json")))["countries"]["FR"]["weeks"]
         mx = max(v for _, v in hw); d0, v0 = hw[-1]; dd = _d.fromisoformat(d0)
         same = [v for d, v in hw if d[:4] != d0[:4] and abs((_d.fromisoformat(d).replace(year=dd.year) - dd).days) <= 3][-10:]
         if same:

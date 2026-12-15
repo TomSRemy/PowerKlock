@@ -56,7 +56,7 @@ jobs:
         run: pip install -q numpy==2.2.6 scipy==1.15.3 pyyaml==6.0.2 && python tests/test_calculations.py && python tests/test_prices_dst.py && python tests/test_monthly_daily.py && python tests/test_fetch_requests.py && python tests/test_bess_optim.py && python tests/test_genmix_years.py && python tests/test_fwd_same_value.py && python tests/test_scheduler.py && python tests/test_site_worker.py && python tests/test_news_sources.py && python tests/test_news_repeats.py && python tests/test_news_countries.py && python tests/test_news_groups.py && python tests/test_reserves_afrr.py && python tests/test_auction_calendar.py && python tests/test_price_events.py && python tests/test_watch_report.py && python tests/test_news_alt.py && python tests/test_sources.py
       - name: Newsletter rules
         # what is never a story, repeats, « À retenir », the brief's checks, units, the spot tile (scikit-learn and matplotlib as in morning_mail.yml)
-        run: pip install -q scikit-learn==1.6.1 matplotlib==3.9.2 && python tests/test_newsletter.py && python tests/test_market_conv.py
+        run: pip install -q scikit-learn==1.6.1 matplotlib==3.9.2 && python tests/test_newsletter.py && python tests/test_market_conv.py && python tests/test_norway_gas.py
       - name: Site logic
         run: python tests/test_site_logic.py && python tests/test_beta_parity.py && python tests/test_ppa_frozen.py && python tests/test_consistency.py && python tests/test_style_rules.py
       - name: Phone app (data/app.json draws the same Today and Grid as the site's files)

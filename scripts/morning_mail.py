@@ -334,7 +334,7 @@ def tile_label(t):
 
 
 def winter_block(E, f):
-    """« Les repères de l'hiver » under the brief (the owner, 14 Dec. 2026): five small cards computed by
+    """« Les repères de l'hiver » under the brief (the owner, 14 Dec. 2026): six small cards (two full rows) computed by
     scripts/news_letter.py › winter_marks, the bar red when the figure pushes prices up, green when it eases them, grey
     when neutral; three cards a row, as the price tiles; absent when the edition has none"""
     W = [w for w in E.get('winter') or [] if w.get('value')]
@@ -350,7 +350,7 @@ def winter_block(E, f):
     rows = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
     return (f'<p style="{f};margin:16px 0 4px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
             f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{rows}</table>'
-            f'<p style="{f};font-size:11px;color:#8A8A8A;margin:4px 0 0">Calculés chaque matin · ENTSO-E, GIE AGSI+, EDF, ICE, Open-Meteo · rouge : pousse les prix à la hausse, vert : à la baisse.</p>')
+            f'<p style="{f};font-size:11px;color:#8A8A8A;margin:4px 0 0">Calculés chaque matin · ENTSO-E, GIE AGSI+, ENTSOG TP (transparency.entsog.eu), EDF, ICE, Open-Meteo · rouge : pousse les prix à la hausse, vert : à la baisse.</p>')
 
 
 def journal(today, E, ed, wk, mine):
