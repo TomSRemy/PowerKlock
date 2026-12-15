@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-14T19:47:49+00:00",
+ "updated": "2026-12-15T04:14:10+00:00",
  "outlets": [
+  {
+   "outlet": "Marine Link",
+   "site": "marinelink.com",
+   "n": 7,
+   "first_seen": "2026-12-15"
+  },
   {
    "outlet": "24 Heure Info",
    "site": "24heureinfo.com",
@@ -10,18 +16,6 @@
   {
    "outlet": "ABB",
    "site": "new.abb.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Angers Villactu",
-   "site": "angers.villactu.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -44,28 +38,34 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Dordogne Libre",
-   "site": "dordognelibre.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "EnterpriseAM",
    "site": "enterpriseam.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "fr.flows.be",
-   "site": "fr.flows.be",
+   "outlet": "FBC News",
+   "site": "fbcnews.com.fj",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Invezz",
-   "site": "invezz.com",
+   "outlet": "Flows",
+   "site": "fr.flows.be",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Interesting Engineering",
+   "site": "interestingengineering.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "investingLive",
+   "site": "investinglive.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
   },
   {
    "outlet": "Journal du Luxe",
@@ -98,44 +98,20 @@
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "Middle East Online",
-   "site": "middle-east-online.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
    "outlet": "money-tourism.gr",
    "site": "money-tourism.gr",
    "n": 1,
    "first_seen": "2026-12-14"
   },
   {
-   "outlet": "next.ink",
-   "site": "next.ink",
+   "outlet": "NDTV Profit",
+   "site": "ndtvprofit.com",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-15"
   },
   {
    "outlet": "Pleine Vie",
    "site": "pleinevie.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "PricePedia",
-   "site": "pricepedia.it",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Rhône FM",
-   "site": "rhonefm.ch",
    "n": 1,
    "first_seen": "2026-12-14"
   },
@@ -146,20 +122,14 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "The Maritime Executive",
+   "site": "maritime-executive.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "The National",
    "site": "thenationalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Traces Ecrites News",
-   "site": "tracesecritesnews.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "USA Herald",
-   "site": "usaherald.com",
    "n": 1,
    "first_seen": "2026-12-14"
   },
