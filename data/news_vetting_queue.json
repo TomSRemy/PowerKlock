@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:47:37+00:00",
+ "updated": "2026-12-15T15:47:37+00:00",
  "outlets": [
   {
    "outlet": "www.prudencia.media",
@@ -50,12 +50,6 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
    "outlet": "Invezz",
    "site": "invezz.com",
    "n": 1,
@@ -68,26 +62,20 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Modes et travaux",
-   "site": "modesettravaux.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
    "outlet": "Objectif Gard",
    "site": "objectifsud.fr",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "The Buzz - Electric Vehicle News",
-   "site": "thebuzzevnews.com",
+   "outlet": "PrimeXBT",
+   "site": "primexbt.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "المتداول العربي",
-   "site": "arabictrader.com",
+   "outlet": "The Buzz - Electric Vehicle News",
+   "site": "thebuzzevnews.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },

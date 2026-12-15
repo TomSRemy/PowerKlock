@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-15T14:58:45+00:00",
+"updated":"2026-12-15T16:00:20+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,84 +7,84 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-08T14:58:45+00:00",
-"to":"2026-12-15T14:58:45+00:00",
+"from":"2026-12-08T16:00:20+00:00",
+"to":"2026-12-15T16:00:20+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2026,
-"alt_stories":104,
-"gn_articles":2913,
-"alt_articles":173,
-"gn_found_pct":7.9,
-"gn_found_with_site_pct":11.6,
-"alt_only_pct":10.6,
+"gn_stories":2042,
+"alt_stories":105,
+"gn_articles":2940,
+"alt_articles":175,
+"gn_found_pct":7.7,
+"gn_found_with_site_pct":11.3,
+"alt_only_pct":10.5,
 "gn_articles_same_pct":4.0,
 "alt_gdelt_articles":85,
-"alt_feed_articles":88
+"alt_feed_articles":90
 },
 "by_topic":{
 "build":{
-"gn_stories":24,
-"gn_found_pct":8.3,
-"alt_stories":3,
+"gn_stories":26,
+"gn_found_pct":11.5,
+"alt_stories":4,
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":30,
-"gn_found_pct":6.7,
+"gn_stories":31,
+"gn_found_pct":6.5,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":134,
-"gn_found_pct":6.7,
+"gn_stories":133,
+"gn_found_pct":7.5,
 "alt_stories":9,
 "alt_only_pct":11.1
 },
 "gas":{
-"gn_stories":287,
-"gn_found_pct":9.1,
+"gn_stories":295,
+"gn_found_pct":9.8,
 "alt_stories":17,
 "alt_only_pct":0.0
 },
 "geopolitics":{
-"gn_stories":340,
-"gn_found_pct":22.6,
+"gn_stories":337,
+"gn_found_pct":22.0,
 "alt_stories":25,
 "alt_only_pct":4.0
 },
 "markets":{
-"gn_stories":121,
+"gn_stories":127,
 "gn_found_pct":0.8,
 "alt_stories":0,
 "alt_only_pct":null
 },
 "other":{
-"gn_stories":770,
-"gn_found_pct":5.1,
-"alt_stories":34,
-"alt_only_pct":20.6
+"gn_stories":780,
+"gn_found_pct":4.6,
+"alt_stories":33,
+"alt_only_pct":21.2
 },
 "power":{
-"gn_stories":313,
-"gn_found_pct":4.2,
-"alt_stories":12,
-"alt_only_pct":16.7
+"gn_stories":316,
+"gn_found_pct":4.4,
+"alt_stories":13,
+"alt_only_pct":15.4
 },
 "regulation":{
-"gn_stories":67,
-"gn_found_pct":9.0,
-"alt_stories":5,
+"gn_stories":66,
+"gn_found_pct":10.6,
+"alt_stories":6,
 "alt_only_pct":0.0
 },
 "renewables":{
 "gn_stories":304,
 "gn_found_pct":5.6,
-"alt_stories":22,
-"alt_only_pct":4.5
+"alt_stories":24,
+"alt_only_pct":4.2
 },
 "support":{
 "gn_stories":7,
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1333,
-"gn_found_pct":9.6,
+"gn_stories":1344,
+"gn_found_pct":9.2,
 "alt_stories":74,
 "alt_only_pct":12.2
 },
 "fr":{
-"gn_stories":693,
-"gn_found_pct":4.8,
-"alt_stories":30,
-"alt_only_pct":6.7
+"gn_stories":698,
+"gn_found_pct":5.0,
+"alt_stories":31,
+"alt_only_pct":6.5
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1809,
-"alt_articles":123,
-"gn_found_pct":14.1,
-"alt_only_pct":9.8
+"gn_articles":1826,
+"alt_articles":125,
+"gn_found_pct":14.2,
+"alt_only_pct":9.6
 },
 "association":{
 "gn_articles":14,
@@ -127,15 +127,15 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":134,
+"gn_articles":135,
 "alt_articles":10,
-"gn_found_pct":50.0,
+"gn_found_pct":51.1,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":512,
+"gn_articles":520,
 "alt_articles":1,
-"gn_found_pct":8.2,
+"gn_found_pct":7.7,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,9 +145,9 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":420,
+"gn_articles":421,
 "alt_articles":39,
-"gn_found_pct":30.7,
+"gn_found_pct":30.9,
 "alt_only_pct":2.6
 }
 },
@@ -156,14 +156,28 @@
 "gdelt_hours":0.7,
 "feed_hours":0.7,
 "alt_minus_gn_hours":-0.1,
-"pairs":84
+"pairs":86
 },
 "misses_gn":[
+{
+"title":"Mingyang — The Recharge Index",
+"source":"Recharge News",
+"date":"2026-12-14T09:34:23+00:00",
+"n":15,
+"trust":"press",
+"query":"site:rechargenews.com",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Recharge News"
+],
+"site_feeds":false
+},
 {
 "title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
 "source":"Contexte",
 "date":"2026-12-11T07:03:09+00:00",
-"n":16,
+"n":14,
 "trust":"press",
 "query":"site:contexte.com énergie",
 "lang":"fr",
@@ -181,40 +195,25 @@
 "site_feeds":true
 },
 {
-"title":"Mingyang — The Recharge Index",
-"source":"Recharge News",
-"date":"2026-12-14T09:34:23+00:00",
-"n":15,
-"trust":"press",
-"query":"site:rechargenews.com",
-"lang":"en",
-"topics":[],
-"outlets":[
-"Recharge News"
-],
-"site_feeds":false
-},
-{
 "title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
 "source":"Yahoo Actualités",
 "date":"2026-12-10T13:21:00+00:00",
-"n":14,
+"n":13,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
 "topics":[
 "regulation",
 "markets",
-"gas",
-"power"
+"gas"
 ],
 "outlets":[
+"Actu.fr",
 "BFM",
-"Breizh-info.com",
-"Choisir.com",
+"Connaissance des Énergies",
 "Econostrum.info",
-"JeChange",
-"Jean-Marc Morandini"
+"Jean-Marc Morandini",
+"L'Indépendant"
 ],
 "site_feeds":true
 },
@@ -222,7 +221,7 @@
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":9,
+"n":11,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -232,12 +231,55 @@
 "outlets":[
 "20 Minutes",
 "Europe 1",
+"L'Alsace",
 "Le Monde.fr",
 "Le Parisien",
-"Libération",
-"TradingView"
+"Libération"
 ],
 "site_feeds":true
+},
+{
+"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:58+00:00",
+"n":9,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"renewables",
+"deal"
+],
+"outlets":[
+"ABC Bourse",
+"Bourse Direct",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Option Finance"
+],
+"site_feeds":true
+},
+{
+"title":"European stocks edge higher as oil rebounds from four-month lows",
+"source":"Euronews.com",
+"date":"2026-12-14T09:26:28+00:00",
+"n":8,
+"trust":"press",
+"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"BigGo Finance",
+"Business Recorder",
+"CNBC",
+"Euronews.com",
+"Hindustan Times",
+"MarketWatch"
+],
+"site_feeds":false
 },
 {
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
@@ -283,73 +325,6 @@
 "The Independent"
 ],
 "site_feeds":false
-},
-{
-"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
-"source":"energynews.pro",
-"date":"2026-12-11T02:01:54+00:00",
-"n":8,
-"trust":"press",
-"query":"PPA électricité",
-"lang":"fr",
-"topics":[
-"support",
-"renewables",
-"markets",
-"build",
-"power"
-],
-"outlets":[
-"Boursorama",
-"Renewables Now",
-"Reuters",
-"Sumitomo Corporation",
-"TradingView",
-"energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"European stocks edge higher as oil rebounds from four-month lows",
-"source":"Euronews.com",
-"date":"2026-12-14T09:26:28+00:00",
-"n":7,
-"trust":"press",
-"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"BigGo Finance",
-"Business Recorder",
-"CNBC",
-"Euronews.com",
-"Hindustan Times",
-"Reuters"
-],
-"site_feeds":false
-},
-{
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":7,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"deal"
-],
-"outlets":[
-"Bourse Direct",
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Option Finance",
-"Reuters"
-],
-"site_feeds":true
 },
 {
 "title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
@@ -448,25 +423,26 @@
 "site_feeds":false
 },
 {
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
+"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
+"source":"energynews.pro",
+"date":"2026-12-11T02:01:54+00:00",
 "n":6,
 "trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
+"query":"PPA électricité",
 "lang":"fr",
 "topics":[
-"regulation",
+"support",
+"renewables",
 "markets",
-"gas"
+"build",
+"power"
 ],
 "outlets":[
-"Bourse Inside",
-"Capital.fr",
-"Charente Libre",
-"FranceTransactions.com",
-"La Provence",
-"MCE TV"
+"Boursorama",
+"Renewables Now",
+"Reuters",
+"TradingView",
+"energynews.pro"
 ],
 "site_feeds":false
 },
@@ -488,27 +464,6 @@
 "grafa.com"
 ],
 "site_feeds":false
-},
-{
-"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:00+00:00",
-"n":5,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"renewables",
-"deal"
-],
-"outlets":[
-"ABC Bourse",
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Renewables Now"
-],
-"site_feeds":true
 },
 {
 "title":"Les stocks de gaz de la Belgique à un niveau exceptionnellement bas",
@@ -567,6 +522,47 @@
 "outlets":[
 "IndexBox",
 "Maison et Domotique"
+],
+"site_feeds":false
+},
+{
+"title":"Pourquoi le gestionnaire du réseau de transport d’électricité RTE emploie une trancheuse pour enfouir une ligne de 63.000 volts dans l’est de la Lorraine",
+"source":"Le Moniteur",
+"date":"2026-12-11T14:50:15+00:00",
+"n":5,
+"trust":"press",
+"query":"RTE électricité réseau",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Construction BTP",
+"Le Journal des Entreprises",
+"Le Moniteur",
+"Les Smartgrids",
+"Savoie News"
+],
+"site_feeds":true
+},
+{
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
+"n":5,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"markets",
+"gas"
+],
+"outlets":[
+"Capital.fr",
+"Charente Libre",
+"FranceTransactions.com",
+"La Provence",
+"MCE TV"
 ],
 "site_feeds":false
 }
@@ -782,11 +778,11 @@
 },
 {
 "date":"2026-12-15",
-"gn_found_pct":7.9,
-"gn_found_with_site_pct":11.6,
-"alt_only_pct":10.6,
-"gn_stories":2026,
-"alt_stories":104,
+"gn_found_pct":7.7,
+"gn_found_with_site_pct":11.3,
+"alt_only_pct":10.5,
+"gn_stories":2042,
+"alt_stories":105,
 "gdelt_hours":0.7,
 "gn_hours":1.5
 }
