@@ -1,30 +1,24 @@
 {
- "asof": "2026-12-14",
- "written": "2026-12-14T04:51:59+00:00",
+ "asof": "2026-12-15",
+ "written": "2026-12-15T04:51:53+00:00",
  "daily": [
+  {
+   "topic": "Budget",
+   "topic_en": "Budget",
+   "text": "Le gouvernement a engagé lundi sa responsabilité sur la première partie du budget 2027. Le texte retenu résilie les anciens contrats solaires S06-S10, mais épargne les contrats S21, que le Sénat avait protégés.",
+   "text_en": "The government invoked its responsibility on Monday on the first part of the 2027 budget. The text kept terminates the old S06-S10 solar contracts, but spares the S21 contracts, which the Senate had protected."
+  },
+  {
+   "topic": "Combustibles",
+   "topic_en": "Fuels",
+   "text": "Sur les marchés, la baisse des combustibles s'accélère. Le Brent a perdu 6 % vendredi, à 85 $/b, son plus bas depuis août, avec les espoirs de désescalade au Moyen-Orient et la perspective d'un excédent de pétrole en 2027. Le gaz a cédé 5 % lundi, à 70 €/MWh, et le contrat janvier 6 %, à 173 €/MWh.",
+   "text_en": "On the markets, the fall in fuels gathers pace. Brent lost 6 % on Friday, to 85 $/b, its lowest since August, on hopes of de-escalation in the Middle East and the prospect of an oil surplus in 2027. Gas lost 5 % on Monday, to 70 €/MWh, and the January contract 6 %, to 173 €/MWh."
+  },
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "Le spot français remonte à 191 €/MWh pour ce lundi, en hausse de 22 % sur dimanche, avec un vent environ 25 % sous sa normale. Il reste sous l'Allemagne, à 200 €/MWh.",
-   "text_en": "The French spot rises back to 191 €/MWh for this Monday, up 22 % on Sunday, with wind about 25 % below normal. It stays below Germany, at 200 €/MWh."
-  },
-  {
-   "topic": "À venir",
-   "topic_en": "Ahead",
-   "text": "Le vent reviendrait dès mercredi, plus tôt que prévu, et soufflerait environ deux fois plus que la normale du 18 au 20 décembre, malgré un mardi encore peu venté.",
-   "text_en": "Wind would return from Wednesday, earlier than forecast, and blow about twice as hard as normal from 18 to 20 December, despite a still low-wind Tuesday."
-  },
-  {
-   "topic": "Nucléaire",
-   "topic_en": "Nuclear",
-   "text": "Le nucléaire disponible remonte à environ 51,8 GW d'après les arrêts déclarés, mais reste 4,9 GW sous la prévision de l'exploitant.",
-   "text_en": "Available nuclear rises to about 51.8 GW according to declared outages, but stays 4.9 GW below the operator's forecast."
-  },
-  {
-   "topic": "Gaz et courbe",
-   "topic_en": "Gas and curve",
-   "text": "Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver.",
-   "text_en": "Gas stays at 74 €/MWh, near its three-month low, and the January contract trades at 185 €/MWh at Friday's close: the market pays only about 7 €/MWh above a gas plant's cost for the first month of winter."
+   "text": "Le spot de ce mardi recule à 170 €/MWh, au niveau du coût d'une centrale au gaz, malgré un vent encore 30 % sous sa normale. Le vent revient dès mercredi et soufflerait près de deux fois plus que la normale jeudi et vendredi.",
+   "text_en": "This Tuesday's spot falls to 170 €/MWh, at a gas plant's cost, despite wind still 30 % below normal. Wind returns from Wednesday and would blow nearly twice as hard as normal on Thursday and Friday."
   }
  ],
  "weekly": [
@@ -60,6 +54,35 @@
   }
  ],
  "history": [
+  {
+   "asof": "2026-12-14",
+   "daily": [
+    {
+     "topic": "Spot",
+     "topic_en": "Spot",
+     "text": "Le spot français remonte à 191 €/MWh pour ce lundi, en hausse de 22 % sur dimanche, avec un vent environ 25 % sous sa normale. Il reste sous l'Allemagne, à 200 €/MWh.",
+     "text_en": "The French spot rises back to 191 €/MWh for this Monday, up 22 % on Sunday, with wind about 25 % below normal. It stays below Germany, at 200 €/MWh."
+    },
+    {
+     "topic": "À venir",
+     "topic_en": "Ahead",
+     "text": "Le vent reviendrait dès mercredi, plus tôt que prévu, et soufflerait environ deux fois plus que la normale du 18 au 20 décembre, malgré un mardi encore peu venté.",
+     "text_en": "Wind would return from Wednesday, earlier than forecast, and blow about twice as hard as normal from 18 to 20 December, despite a still low-wind Tuesday."
+    },
+    {
+     "topic": "Nucléaire",
+     "topic_en": "Nuclear",
+     "text": "Le nucléaire disponible remonte à environ 51,8 GW d'après les arrêts déclarés, mais reste 4,9 GW sous la prévision de l'exploitant.",
+     "text_en": "Available nuclear rises to about 51.8 GW according to declared outages, but stays 4.9 GW below the operator's forecast."
+    },
+    {
+     "topic": "Gaz et courbe",
+     "topic_en": "Gas and curve",
+     "text": "Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver.",
+     "text_en": "Gas stays at 74 €/MWh, near its three-month low, and the January contract trades at 185 €/MWh at Friday's close: the market pays only about 7 €/MWh above a gas plant's cost for the first month of winter."
+    }
+   ]
+  },
   {
    "asof": "2026-12-13",
    "daily": [
@@ -326,115 +349,68 @@
      "text_en": "Brent also fell on Friday, to 92 $/b, despite new Iranian claims of tankers hit by mines in the Strait of Hormuz. The risk remains for gas: an attack on LNG carriers would cut LNG deliveries to Europe and lift gas, and therefore power on the days gas plants set the price."
     }
    ]
-  },
-  {
-   "asof": "2026-12-04",
-   "daily": [
-    {
-     "topic": "Spot",
-     "topic_en": "Spot",
-     "text": "Le spot français atteint 397 €/MWh pour ce vendredi (+8 %), son plus haut de l'année, au lendemain du précédent record (368 €/MWh, avec un quart d'heure à 865 €/MWh). La cause reste la même : le vent est presque absent en France comme dans le nord de l'Europe. L'Allemagne recule à 491 €/MWh et les Pays-Bas à 476 €/MWh, et la France reste moins chère que ses voisins du nord.",
-     "text_en": "The French spot reaches 397 €/MWh for this Friday (+8%), its highest of the year, the day after the previous record (368 €/MWh, with one quarter-hour at 865 €/MWh). The cause is unchanged: wind is almost absent in France as in northern Europe. Germany eases to 491 €/MWh and the Netherlands to 476 €/MWh, and France stays cheaper than its northern neighbours."
-    },
-    {
-     "topic": "Le pic de jeudi soir",
-     "topic_en": "Thursday evening's peak",
-     "text": "Le pic de jeudi soir vient du couplage avec l'Allemagne. De 18 h 45 à 20 h, la France a pris le prix allemand et belge, de 865 à 650 €/MWh, alors qu'elle restait entre 230 et 470 €/MWh hors de la pointe. À 18 h 45, la consommation atteignait 68 GW et les filières pilotables tournaient à leur maximum : 46,5 GW de nucléaire, 15,9 GW d'hydraulique, 7,6 GW de gaz, pour 1,6 GW d'éolien. Les exportations sont tombées de 9 GW à 5,8 GW. Les lignes vers l'Allemagne n'étaient plus saturées et les deux prix se sont rejoints. Le même couplage revient ce vendredi, à 8 h (693 €/MWh) et en soirée. Aucun article n'explique encore ce mécanisme : Montel et Bloomberg attribuent la hausse européenne au vent absent et au froid.",
-     "text_en": "Thursday evening's peak comes from coupling with Germany. From 18:45 to 20:00, France took the German and Belgian price, from 865 to 650 €/MWh, while it stayed between 230 and 470 €/MWh outside the peak. At 18:45, load reached 68 GW and dispatchable sources ran at their maximum: 46.5 GW of nuclear, 15.9 GW of hydro, 7.6 GW of gas, with 1.6 GW of wind. Exports fell from 9 GW to 5.8 GW. The lines to Germany were no longer congested and the two prices met. The same coupling returns this Friday, at 08:00 (693 €/MWh) and in the evening. No article explains this mechanism yet: Montel and Bloomberg put the European rise down to absent wind and the cold."
-    },
-    {
-     "topic": "Gaz et courbe",
-     "topic_en": "Gas and curve",
-     "text": "Le gaz a effacé sa hausse de la veille : à la clôture d'hier, le TTF a cédé 6 %, à 83 €/MWh, avec davantage de cargaisons de GNL orientées vers l'Europe. Le contrat janvier a suivi, à 215 €/MWh (−6 %), et le Cal 27 recule à 121 €/MWh.",
-     "text_en": "Gas gave back the previous day's rise: at yesterday's close, TTF lost 6% to 83 €/MWh, with more LNG cargoes heading for Europe. January followed, at 215 €/MWh (−6%), and Cal 27 eased to 121 €/MWh."
-    },
-    {
-     "topic": "Vent et froid",
-     "topic_en": "Wind and cold",
-     "text": "La pression reste du côté du vent : il tomberait à environ 12 % de la normale samedi. Le froid s'installerait ensuite à partir du 7 décembre, avec des températures plus de 3 °C sous les normales le 8.",
-     "text_en": "The pressure stays on the wind side: it would fall to about 12% of normal on Saturday. The cold would then settle in from 7 December, with temperatures more than 3°C below normal on the 8th."
-    },
-    {
-     "topic": "Nucléaire",
-     "topic_en": "Nuclear",
-     "text": "Le nucléaire disponible, à environ 49,7 GW d'après les arrêts déclarés, reste près de 5 GW sous la prévision de l'exploitant.",
-     "text_en": "Available nuclear, at about 49.7 GW according to the declared outages, stays nearly 5 GW below the operator's forecast."
-    }
-   ]
   }
  ],
  "articles": [
   {
-   "link": "https://lenergeek.com/2026/12/13/contrats-energies-renouvelables-1-milliard-economies-roland-lescure/",
+   "link": "https://www.greenunivers.com/2026/12/budget-matignon-epargne-les-contrats-s21-resilie-les-s6-s10-rehausse-le-fonds-chaleur-441648/",
    "section": "regulation",
-   "what": "Dans un entretien publié le 12 décembre, le ministre fixe cet objectif sur les contrats de soutien aux énergies renouvelables, au moment où le budget doit être adopté.",
-   "what_en": "In an interview published on 12 December, the minister sets this target on renewable support contracts, as the budget is about to be adopted."
+   "what": "Le Premier ministre a engagé la responsabilité du gouvernement le 14 décembre, en début d'après-midi, sur la partie « recettes » du budget 2027.",
+   "what_en": "The Prime Minister invoked the government's responsibility on 14 December, early afternoon, on the « revenue » part of the 2027 budget."
   },
   {
-   "link": "https://lenergeek.com/2026/12/13/nucleaire-lepr-de-flamanville-restera-a-larret-durant-presque-un-an/",
-   "section": "nuclear_grid",
-   "what": "Les trois unités du site ont des arrêts différents : intervention courte pour le n° 2, visite partielle pour le n° 1 et près d'un an d'arrêt pour l'EPR.",
-   "what_en": "The site's three units have different outages: a short intervention for unit 2, a partial inspection for unit 1 and nearly a year off for the EPR."
-  },
-  {
-   "link": "https://lenergeek.com/2026/12/12/engie-belgique-nucleaire-absence-protocole-12-decembre-2026/",
-   "section": "nuclear_grid",
-   "what": "L'État belge, Engie et Electrabel prolongent leur lettre d'intention jusqu'au 30 juin 2027, sans nouvelle date fixée.",
-   "what_en": "The Belgian State, Engie and Electrabel extend their letter of intent to 30 June 2027, with no new date set."
-  },
-  {
-   "link": "https://www.pv-magazine.com/2026/12/12/france-considers-25-mw-grid-connections-for-hybrid-solar-and-storage/",
-   "section": "regulation",
-   "what": "La CRE soutient le relèvement du seuil de raccordement des projets hybrides solaire et stockage sur le réseau de distribution moyenne tension.",
-   "what_en": "The CRE backs raising the connection threshold for hybrid solar and storage projects on the medium-voltage distribution grid."
-  },
-  {
-   "link": "https://www.pv-magazine.com/2026/12/11/eu-reforms-electricity-grid-tariffs-and-connection-rules/",
-   "section": "regulation",
-   "what": "Les ministres de l'Énergie autorisent des tarifs ciblés pour les grands consommateurs et donnent la priorité à certains projets pour le raccordement.",
-   "what_en": "Energy ministers allow targeted tariffs for large consumers and give priority to some projects for grid connection."
-  },
-  {
-   "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/3940185366563214/budget-inquiete-pour-son-avenir-la-filiere-solaire-dans-lattente-du-49-3",
-   "section": "regulation",
-   "what": "Rejetée par le Sénat, la résiliation des plus anciens contrats solaires pourrait revenir dans la version finale du budget, adoptée par 49.3.",
-   "what_en": "Rejected by the Senate, the termination of the oldest solar contracts could return in the budget's final version, passed with article 49.3."
-  },
-  {
-   "link": "https://lenergeek.com/2026/12/11/solaire-outre-mer-corse-cre-tarif-9-kwc-s24-2026/",
-   "section": "regulation",
-   "what": "Le seuil de la première tranche passerait de 36 à 9 kWc, ce qui change directement le soutien aux petites toitures.",
-   "what_en": "The first band's threshold would fall from 36 to 9 kWp, which directly changes support for small rooftops."
-  },
-  {
-   "link": "https://www.renews.biz/onshore-wind/eu-court-confirms-wind-curtailment-compensation/",
-   "section": "regulation",
-   "what": "Les compensations doivent tenir compte des revenus perdus au titre des contrats d'achat d'électricité conclus avec des entreprises.",
-   "what_en": "Compensation must account for revenue lost under corporate power purchase agreements."
-  },
-  {
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQak9BSGxzNy1GV0QwSV9Jd3RiY3pEQklPOXF4d1J2VS1xZjVDc1pMS2RmbGwzODdBSXNMZW9KRVRtNlRud1ozS1pLMVpJWlptSmc0Rl9BRTNuREdpWWFKWlVrOUdUc0s4aWJidmk0UlRTeDZKTXp4T2luQjJNTXpESHVpVHM?oc=5",
-   "section": "supply",
-   "what": "Les installations de 36 kVA au plus passent au nouveau contrat dès le 1er janvier 2027, y compris celles déjà raccordées.",
-   "what_en": "Installations of up to 36 kVA move to the new contract from 1 January 2027, including those already connected."
-  },
-  {
-   "link": "https://www.pv-magazine.com/2026/12/12/spain-allocates-e581-million-to-722-renewable-energy-projects/",
-   "section": "projects",
-   "what": "Le programme RENOINN finance 722 projets renouvelables et de stockage, pour plus de 1 500 MW de production.",
-   "what_en": "The RENOINN programme funds 722 renewable and storage projects, for more than 1,500 MW of generation."
-  },
-  {
-   "link": "https://carbon-pulse.com/580707/",
+   "link": "https://www.greenunivers.com/2026/12/lelectricite-baisse-en-2027-rencherit-au-dela-marches-441640/",
    "section": "markets",
-   "what": "Les quotas ont effacé l'essentiel d'une baisse de 2,1 % vendredi, mais finissent la semaine en recul de 2,4 %.",
-   "what_en": "Allowances erased most of a 2.1 % drop on Friday, but end the week 2.4 % lower."
+   "what": "Le contrat pour livraison en 2027 baisse avec les livraisons de GNL, quand les échéances suivantes montent.",
+   "what_en": "The contract for 2027 delivery falls with LNG deliveries, while the later years rise."
   },
   {
-   "link": "https://www.energyflux.news/ttf-too-many-options-gas-lng-trading/",
+   "link": "https://www.greenunivers.com/2026/12/engie-vend-30-de-storengy-pour-financer-son-reseau-electrique-britannique-441561/",
+   "section": "deals",
+   "what": "La Caisse des Dépôts entre au capital du premier opérateur français de stockage souterrain de gaz, une opération évoquée dès septembre.",
+   "what_en": "The Caisse des Dépôts takes a stake in France's leading underground gas storage operator, a deal first mentioned in September."
+  },
+  {
+   "link": "https://www.actu-environnement.com/ae/news/reforme-ets-minorite-blocage-negociation-48926.php4",
    "section": "markets",
-   "what": "Selon les données de l'ICE, les fonds se sont massivement positionnés sur les options TTF après le début de la guerre entre les États-Unis et l'Iran, avec une volatilité record.",
-   "what_en": "According to ICE data, funds piled into TTF options after the start of the US-Iran war, as volatility soared."
+   "what": "Faute d'accord au conseil des ministres de l'Environnement du 11 décembre, la révision du marché du carbone est reportée.",
+   "what_en": "With no agreement at the environment ministers' meeting of 11 December, the carbon market revision is postponed."
+  },
+  {
+   "link": "https://www.world-nuclear-news.org/articles/nuclear-agreement-still-pending-as-belgian-government-collapses",
+   "section": "nuclear_grid",
+   "what": "Les discussions sur un rachat par l'État des sept réacteurs belges sont suspendues après la démission du gouvernement.",
+   "what_en": "Talks on a state purchase of Belgium's seven reactors are on hold after the government's resignation."
+  },
+  {
+   "link": "https://www.greenunivers.com/2026/12/nw-souscrit-un-emprunt-de-225-me-pour-ses-batteries-441578/",
+   "section": "deals",
+   "what": "Le financement est apporté par le groupe Crédit Agricole et par BPCE Energéco.",
+   "what_en": "The financing comes from the Crédit Agricole group and BPCE Energéco."
+  },
+  {
+   "link": "https://lenergeek.com/2026/12/14/cyberattaque-energie-royaume-uni-russie-resilience/",
+   "section": "nuclear_grid",
+   "what": "Le Royaume-Uni a révélé le 14 décembre une cyberattaque contre son secteur énergétique, survenue six mois plus tôt.",
+   "what_en": "The UK revealed on 14 December a cyberattack on its energy sector, six months earlier."
+  },
+  {
+   "link": "https://www.pv-magazine.com/2026/12/14/portugal-raises-2030-renewable-energy-target-to-49/",
+   "section": "regulation",
+   "what": "L'objectif porte sur la consommation finale brute d'énergie en 2030 et transpose la directive européenne sur les renouvelables.",
+   "what_en": "The target covers gross final energy consumption in 2030 and transposes the EU renewables directive."
+  },
+  {
+   "link": "https://www.gossement-avocats.com/blog/urbanisme-la-prorogation-de-droit-commun-des-autorisations-durbanisme-des-ouvrages-denergie-renouvelable-est-formellement-subordonnee-a-la-validite-de-lenquete-publique/",
+   "section": "regulation",
+   "what": "Le décret n° 2026-1171 du 11 décembre 2026, publié au Journal officiel, modifie plusieurs règles des autorisations d'urbanisme.",
+   "what_en": "Decree no. 2026-1171 of 11 December 2026, published in the Journal officiel, changes several planning permit rules."
+  },
+  {
+   "link": "https://www.energyflux.news/spain-new-government-old-gas-problem/",
+   "section": "markets",
+   "what": "L'Espagne a montré en septembre qu'elle pouvait se passer du GNL russe. Janvier dira si elle le peut en hiver, avec des arrivées par gazoduc limitées.",
+   "what_en": "Spain showed in September it could do without Russian LNG. January will show whether it can in winter, with limited pipeline inflows."
   }
  ],
  "articles_week": [
@@ -535,7 +511,9 @@
    "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038."
   }
  ],
- "links": [],
+ "links": [
+  "https://www.greenunivers.com/2026/12/budget-matignon-epargne-les-contrats-s21-resilie-les-s6-s10-rehausse-le-fonds-chaleur-441648/"
+ ],
  "week_title": "Le vent a ramené le spot vers le coût du gaz, avant une fin d'année venteuse",
  "week_text": "Le spot français a reculé de 24 % sur la semaine, à 218 €/MWh en moyenne, et sa prime au-dessus du coût d'une centrale au gaz est passée de 92 à 40 €/MWh.",
  "week_keys": [
