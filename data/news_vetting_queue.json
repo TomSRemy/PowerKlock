@@ -1,15 +1,21 @@
 {
- "updated": "2026-12-15T06:47:39+00:00",
+ "updated": "2026-12-15T07:47:39+00:00",
  "outlets": [
   {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
+   "outlet": "Belga Share",
+   "site": "belgashare.be",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Belga Share",
-   "site": "belgashare.be",
+   "outlet": "ePressi",
+   "site": "epressi.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "ETF Stream",
+   "site": "etfstream.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -26,8 +32,8 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Punch Newspapers",
-   "site": "punchng.com",
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-15"
   },
