@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T15:47:37+00:00",
+ "updated": "2026-12-15T16:47:42+00:00",
  "outlets": [
   {
    "outlet": "www.prudencia.media",
@@ -62,20 +62,14 @@
    "first_seen": "2026-12-15"
   },
   {
+   "outlet": "Modes et travaux",
+   "site": "modesettravaux.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "Objectif Gard",
    "site": "objectifsud.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "PrimeXBT",
-   "site": "primexbt.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "The Buzz - Electric Vehicle News",
-   "site": "thebuzzevnews.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
