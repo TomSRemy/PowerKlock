@@ -1,9 +1,21 @@
 {
- "updated": "2026-12-15T08:47:23+00:00",
+ "updated": "2026-12-15T09:45:39+00:00",
  "outlets": [
+  {
+   "outlet": "ABC Bourse",
+   "site": "abcbourse.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
   {
    "outlet": "Belga Share",
    "site": "belgashare.be",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Business in Cameroon",
+   "site": "businessincameroon.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -26,8 +38,26 @@
    "first_seen": "2026-12-15"
   },
   {
+   "outlet": "Responsible Statecraft",
+   "site": "responsiblestatecraft.org",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Sud Radio",
+   "site": "sudradio.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "The Buzz - Electric Vehicle News",
    "site": "thebuzzevnews.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "www.prudencia.media",
+   "site": "prudencia.media",
    "n": 1,
    "first_seen": "2026-12-15"
   }
