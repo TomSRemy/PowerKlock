@@ -19,7 +19,7 @@
      ]
     },
     {
-     "text": "Un responsable d'équilibre en déficit a donc payé son écart | quatorze fois plus cher que s'il avait acheté la veille.",
+     "text": "Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher | que s'il avait acheté la veille.",
      "screens": [
       2,
       2
@@ -33,7 +33,7 @@
      ]
     },
     {
-     "text": "À l'origine de cette journée, il y a | une double erreur de prévision, faite la veille.",
+     "text": "À l'origine de cette journée, il y a une double erreur de prévision, faite la veille.",
      "screens": [
       4,
       4
@@ -78,7 +78,7 @@
      ]
     },
     {
-     "text": "Ces mêmes nuages augmentent aussi l'éclairage | et réduisent l'autoconsommation solaire.",
+     "text": "Ces mêmes nuages augmentent aussi l'éclairage et réduisent l'autoconsommation solaire.",
      "screens": [
       4,
       4
@@ -90,7 +90,7 @@
    "title": "Les erreurs s'additionnent",
    "captions": [
     {
-     "text": "Les deux erreurs jouent dans le même sens et, | comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo,",
+     "text": "Les deux erreurs jouent dans le même sens | et, comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo,",
      "screens": [
       1,
       1
@@ -156,7 +156,7 @@
      ]
     },
     {
-     "text": "Son prix marginal passe d'environ 200 €/MWh à {y:14 458 €/MWh}, | tout près du plafond de 15 000.",
+     "text": "Son prix marginal passe d'environ 200 €/MWh à {y:14 458 €/MWh}, tout près du plafond de 15 000.",
      "screens": [
       3,
       3
@@ -234,7 +234,7 @@
      ]
     },
     {
-     "text": "Le 7 décembre, une partie du déficit français a été couverte | par les réserves européennes.",
+     "text": "Le 7 décembre, une partie du déficit français a été couverte par les réserves européennes.",
      "screens": [
       3,
       3
@@ -248,7 +248,7 @@
      ]
     },
     {
-     "text": "En moins d'une semaine, nous avons vu | {b:deux visages de l'interconnexion européenne}.",
+     "text": "En moins d'une semaine, nous avons vu {b:deux visages de l'interconnexion européenne}.",
      "screens": [
       5,
       5
