@@ -244,9 +244,9 @@
   }
   function drawCard(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const n = E(st(0, 0.02, 0.4));
+    const n = E(st(0, 0.02, 0.22));
     txt('Lundi 7 décembre 2026 · 15 h 15 · France', W / 2, 222, { size: 36, col: C.dis, align: 'center', alpha: E(st(0, 0, 0.15)) });
-    txt(nf(Math.round(lerp(4600, 4711, n))) + ' €/MWh', W / 2, 392, { size: 170, w: 700, col: C.r, align: 'center', alpha: E(st(0, 0.02, 0.2)) });
+    txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n });
     txt('prix des écarts, payé par les fournisseurs et producteurs en manque, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
