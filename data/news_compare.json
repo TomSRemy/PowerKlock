@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-15T17:58:10+00:00",
+"updated":"2026-12-15T18:57:27+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,23 +7,23 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-08T17:58:10+00:00",
-"to":"2026-12-15T17:58:10+00:00",
+"from":"2026-12-08T18:57:27+00:00",
+"to":"2026-12-15T18:57:27+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2082,
-"alt_stories":112,
-"gn_articles":2969,
-"alt_articles":183,
-"gn_found_pct":8.5,
-"gn_found_with_site_pct":12.4,
-"alt_only_pct":9.8,
-"gn_articles_same_pct":4.2,
-"alt_gdelt_articles":88,
-"alt_feed_articles":95
+"gn_stories":2087,
+"alt_stories":117,
+"gn_articles":2981,
+"alt_articles":188,
+"gn_found_pct":8.7,
+"gn_found_with_site_pct":12.7,
+"alt_only_pct":9.4,
+"gn_articles_same_pct":4.3,
+"alt_gdelt_articles":89,
+"alt_feed_articles":99
 },
 "by_topic":{
 "build":{
@@ -33,56 +33,56 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":28,
-"gn_found_pct":7.1,
+"gn_stories":29,
+"gn_found_pct":6.9,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
 "gn_stories":134,
-"gn_found_pct":8.2,
+"gn_found_pct":6.7,
 "alt_stories":9,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":301,
-"gn_found_pct":11.0,
-"alt_stories":19,
-"alt_only_pct":5.3
+"gn_stories":299,
+"gn_found_pct":11.4,
+"alt_stories":21,
+"alt_only_pct":4.8
 },
 "geopolitics":{
-"gn_stories":352,
-"gn_found_pct":24.4,
+"gn_stories":347,
+"gn_found_pct":24.5,
 "alt_stories":26,
 "alt_only_pct":3.8
 },
 "markets":{
 "gn_stories":127,
-"gn_found_pct":1.6,
-"alt_stories":0,
-"alt_only_pct":null
+"gn_found_pct":3.1,
+"alt_stories":2,
+"alt_only_pct":50.0
 },
 "other":{
-"gn_stories":793,
-"gn_found_pct":5.3,
-"alt_stories":36,
-"alt_only_pct":16.7
+"gn_stories":798,
+"gn_found_pct":5.4,
+"alt_stories":38,
+"alt_only_pct":15.8
 },
 "power":{
-"gn_stories":320,
-"gn_found_pct":4.4,
-"alt_stories":14,
-"alt_only_pct":21.4
+"gn_stories":327,
+"gn_found_pct":4.6,
+"alt_stories":15,
+"alt_only_pct":20.0
 },
 "regulation":{
-"gn_stories":64,
-"gn_found_pct":10.9,
+"gn_stories":66,
+"gn_found_pct":10.6,
 "alt_stories":6,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":310,
-"gn_found_pct":6.1,
+"gn_stories":312,
+"gn_found_pct":7.1,
 "alt_stories":25,
 "alt_only_pct":4.0
 },
@@ -95,14 +95,14 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1370,
-"gn_found_pct":10.2,
-"alt_stories":79,
-"alt_only_pct":10.1
+"gn_stories":1375,
+"gn_found_pct":10.5,
+"alt_stories":84,
+"alt_only_pct":9.5
 },
 "fr":{
 "gn_stories":712,
-"gn_found_pct":5.2,
+"gn_found_pct":5.1,
 "alt_stories":33,
 "alt_only_pct":9.1
 }
@@ -115,13 +115,13 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1847,
-"alt_articles":132,
-"gn_found_pct":14.7,
-"alt_only_pct":9.8
+"gn_articles":1854,
+"alt_articles":137,
+"gn_found_pct":14.8,
+"alt_only_pct":9.5
 },
 "association":{
-"gn_articles":12,
+"gn_articles":13,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
@@ -129,23 +129,23 @@
 "state":{
 "gn_articles":134,
 "alt_articles":10,
-"gn_found_pct":50.0,
+"gn_found_pct":49.3,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":526,
+"gn_articles":524,
 "alt_articles":1,
-"gn_found_pct":8.6,
+"gn_found_pct":9.4,
 "alt_only_pct":0.0
 },
 "activist":{
 "gn_articles":21,
 "alt_articles":0,
-"gn_found_pct":61.9,
+"gn_found_pct":66.7,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":423,
+"gn_articles":429,
 "alt_articles":40,
 "gn_found_pct":31.7,
 "alt_only_pct":2.5
@@ -156,7 +156,7 @@
 "gdelt_hours":0.7,
 "feed_hours":0.7,
 "alt_minus_gn_hours":-0.1,
-"pairs":93
+"pairs":97
 },
 "misses_gn":[
 {
@@ -174,33 +174,10 @@
 "site_feeds":false
 },
 {
-"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
-"source":"Yahoo Actualités",
-"date":"2026-12-10T13:21:00+00:00",
-"n":11,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Econostrum.info",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"La Montagne",
-"Le Berry Républicain"
-],
-"site_feeds":true
-},
-{
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":10,
+"n":14,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -211,9 +188,9 @@
 "20 Minutes",
 "Europe 1",
 "L'Alsace",
-"Le Monde.fr",
-"Le Parisien",
-"Libération"
+"La Montagne",
+"Le Berry Républicain",
+"Le Monde.fr"
 ],
 "site_feeds":true
 },
@@ -265,6 +242,29 @@
 "site_feeds":false
 },
 {
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
+"n":8,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"Bourse Inside",
+"Capital.fr",
+"Charente Libre",
+"Econostrum.info",
+"FranceTransactions.com",
+"La Provence"
+],
+"site_feeds":false
+},
+{
 "title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
 "source":"Connaissance des Énergies",
 "date":"2026-12-14T09:17:58+00:00",
@@ -286,46 +286,27 @@
 "site_feeds":true
 },
 {
-"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
-"source":"Haaretz",
-"date":"2026-12-12T06:55:00+00:00",
+"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
+"source":"The Economic Times",
+"date":"2026-12-12T04:42:23+00:00",
 "n":7,
 "trust":"press",
 "query":"Brent crude oil prices",
 "lang":"en",
 "topics":[
+"markets",
+"gas",
 "geopolitics"
 ],
 "outlets":[
 "Business Standard",
 "HDFC Sky",
-"Haaretz",
 "The Economic Times",
 "The Guardian",
-"The Independent"
+"The Independent",
+"TradingPedia"
 ],
 "site_feeds":false
-},
-{
-"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
-"source":"Contexte",
-"date":"2026-12-11T07:03:09+00:00",
-"n":7,
-"trust":"press",
-"query":"site:contexte.com énergie",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Bloomberg.com",
-"Connaissance des Énergies",
-"Contexte",
-"L'Usine Nouvelle",
-"Reuters",
-"TradingView"
-],
-"site_feeds":true
 },
 {
 "title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
@@ -339,44 +320,6 @@
 "outlets":[
 "Council of EU - Newsroom",
 "Council, European Union"
-],
-"site_feeds":false
-},
-{
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
-"n":7,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
-"lang":"en",
-"topics":[
-"markets"
-],
-"outlets":[
-"TradingView"
-],
-"noai":true,
-"site_feeds":false
-},
-{
-"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
-"source":"Reuters",
-"date":"2026-12-14T15:01:53+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Recorder",
-"CNBC",
-"Crude Oil Prices Today | OilPrice.com",
-"Inspenet",
-"Reuters",
-"Yahoo Finance"
 ],
 "site_feeds":false
 },
@@ -419,6 +362,66 @@
 "Yahoo Finance France",
 "Zonebourse",
 "energynews.pro"
+],
+"site_feeds":false
+},
+{
+"title":"Mauvaise nouvelle pour des millions de Français : le prix du gaz va augmenter de 3,9% au 1er janvier 2027",
+"source":"L'Indépendant",
+"date":"2026-12-10T09:03:00+00:00",
+"n":6,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"BFM",
+"Jean-Marc Morandini",
+"L'Indépendant",
+"Le Figaro",
+"Ouest-France",
+"ici.fr"
+],
+"site_feeds":false
+},
+{
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
+"n":6,
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"lang":"en",
+"topics":[
+"markets"
+],
+"outlets":[
+"TradingView"
+],
+"noai":true,
+"site_feeds":false
+},
+{
+"title":"Oil prices near 4-month low as glut concerns outweigh Hormuz",
+"source":"Transport Topics",
+"date":"2026-12-14T13:08:35+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"Energy Connects",
+"Trading Economics",
+"TradingView",
+"Transport Topics",
+"grafa.com"
 ],
 "site_feeds":false
 },
@@ -524,25 +527,23 @@
 "site_feeds":true
 },
 {
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
+"title":"EDF Approves $79 Billion French Reactors in Boon for Builders",
+"source":"Bloomberg.com",
+"date":"2026-12-10T17:19:41+00:00",
 "n":5,
 "trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
+"query":"site:bloomberg.com Europe power OR gas OR electricity OR EDF OR carbon",
+"lang":"en",
 "topics":[
-"markets",
-"gas"
+"power"
 ],
 "outlets":[
-"Capital.fr",
-"Charente Libre",
-"FranceTransactions.com",
-"La Provence",
-"MCE TV"
+"Bloomberg.com",
+"L'Usine Nouvelle",
+"Reuters",
+"TradingView"
 ],
-"site_feeds":false
+"site_feeds":true
 },
 {
 "title":"Nouvelle mauvaise surprise pour les ménages : le prix du gaz augmente encore au 1er janvier, voici qui paiera 12 euros de plus par mois",
@@ -568,20 +569,21 @@
 ],
 "misses_alt":[
 {
-"title":"Toxic gas stalls rescue of 50 miners trapped in India coal mine",
-"source":"Al Jazeera",
-"date":"2026-12-15T17:10:22+00:00",
+"title":"Mild Weather and U.S. LNG Send European Gas Prices Tumbling",
+"source":"OilPrice.com",
+"date":"2026-12-15T18:00:00+00:00",
 "n":1,
 "trust":"press",
-"query":"site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
+"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
 "lang":"en",
 "topics":[
+"markets",
 "gas"
 ],
 "outlets":[
-"Al Jazeera"
+"OilPrice.com"
 ],
-"link":"https://www.aljazeera.com/video/newsfeed/2026/12/15/toxic-gas-stalls-rescue-of-50-miners-trapped-in-india-coal-mine?traffic_source=rss",
+"link":"https://oilprice.com/Energy/Natural-Gas/Mild-Weather-and-US-LNG-Send-European-Gas-Prices-Tumbling.html",
 "via":"feed",
 "noai":true
 },
@@ -780,11 +782,11 @@
 },
 {
 "date":"2026-12-15",
-"gn_found_pct":8.5,
-"gn_found_with_site_pct":12.4,
-"alt_only_pct":9.8,
-"gn_stories":2082,
-"alt_stories":112,
+"gn_found_pct":8.7,
+"gn_found_with_site_pct":12.7,
+"alt_only_pct":9.4,
+"gn_stories":2087,
+"alt_stories":117,
 "gdelt_hours":0.7,
 "gn_hours":1.5
 }
