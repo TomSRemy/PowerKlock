@@ -15,7 +15,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join('texte', 'texte_v21.md')
 RULES = [  # first match wins; tested on the bold words, then the section title gives the default
-    (r'4 711|il manque|manque|plus de 10 GW|4,3 GW|déficit', 'r'),
+    (r'4 711|4,3 GW', 'r'),  # red only for the imbalance price and the shortfall left at 15 h 15 (Tom, 15 Dec.)
     (r'GW de plus|consomm', 'p'),
     (r'5,8 GW|9,3|solaire|nuage', 's'),
     (r'GW de moins|export|import|interconnexion|voisin', 'b'),

@@ -16,7 +16,7 @@
   // ---------- palette (DA § 1 + film Dunkelflaute) : rouge = prix des écarts et manque d'électricité, rien d'autre
   const C = {
     bg: '#0a0e13', panel: '#0d1319', edge: '#17212c', tile: '#1a232e', grid: '#1a2633', axis: '#2a3b4f', txt: '#FFFFFF', sec: '#B8C9D9',
-    dis: '#7A93AB', tdis: '#4A6280', y: '#FFFD82', g: '#14D3A9', r: 'rgb(237,105,101)',
+    dis: '#7A93AB', tdis: '#4A6280', y: '#FFFD82', g: '#14D3A9', r: 'rgb(237,105,101)', gap: '#9FB3C8',
     nuc: 'rgb(167,139,250)', hyd: 'rgb(76,141,246)', gas: 'rgb(226,163,59)', wind: 'rgb(127,200,248)',
     sol: 'rgb(245,196,81)', cons: 'rgb(240,123,165)', blue: 'rgb(76,141,246)', coal: 'rgb(159,176,195)', oil: 'rgb(217,138,92)',
   };
@@ -358,20 +358,20 @@
     const gc = (h) => Math.max(0, valAt(D.gapCons, h)) / 1000, gs = (h) => Math.max(0, valAt(D.gapSolar, h)) / 1000, tot = (h) => Math.max(0, valAt(D.gap, h)) / 1000;
     const top = (h) => lerp(gc(h) + gs(h), tot(h), mr);
     withA(1 - mr, () => head([['Écarts aux prévisions de la veille', C.txt], ['■ consommation en plus', C.cons, 500], ['■ solaire en moins', C.sol, 500]]));
-    withA(mr, () => head([['Électricité manquante par rapport aux prévisions de la veille', C.r]]));
+    withA(mr, () => head([['Électricité manquante par rapport aux prévisions de la veille', C.gap]]));
     axes(ch, [0, 3, 6, 9, 12], gw, m2 > 0.5 ? H6 : H3, hh);
     const t1 = lerp(0, 23.75, st(0, 0.05, 0.5)), t2 = lerp(0, 23.75, st(0, 0.45, 0.9));
     band(ch, () => 0, gc, 0, t1, rgba(C.cons, 0.62), 1 - mr); band(ch, gc, (h) => gc(h) + gs(h), 0, t2, rgba(C.sol, 0.7), 1 - mr);
     if (mr > 0) { ctx.save(); ctx.globalAlpha *= mr; const pts = []; for (let h = 0; h <= 23.75; h += 1 / 8) pts.push([ch.X(h), ch.Y(top(h))]);
-      area(ch, [pts], C.r, 0.6, 0.12); line(pts, C.r, 3); ctx.restore(); }
+      area(ch, [pts], C.gap, 0.6, 0.12); line(pts, C.gap, 3); ctx.restore(); }
     const x = ch.X(14), kb = E(st(2, 0.3, 0.5));
-    bubble('14 h : plus de 10 GW', x, ch.Y(D.gap[56] / 1000), x, ch.Y(11.95), C.r, { alpha: kb, size: 28 });
+    bubble('14 h : plus de 10 GW', x, ch.Y(D.gap[56] / 1000), x, ch.Y(11.95), C.gap, { alpha: kb, size: 28 });
     // deux barres : le 7 décembre et un jour ordinaire (écart moyen de 8 h à 18 h)
     const ab = E(st(2, 0.35, 0.55)), base = 705, hm = 360, r = D.chk.gapMeanAbs8to18 / D.chk.othersMedian, g1 = E(st(2, 0.45, 0.75)), g2 = E(st(2, 0.6, 0.85));
     withA(ab, () => {
       txt('Écart moyen aux prévisions,', 1530, 240, { size: 24, col: C.sec, align: 'center' }); txt('de 8 h à 18 h', 1530, 272, { size: 24, col: C.sec, align: 'center' });
       line([[1330, base], [1730, base]], C.axis, 2);
-      ctx.fillStyle = vgrad(base - hm, base, C.r, 0.95, 0.55); ctx.beginPath(); ctx.roundRect(1370, base - hm * g1, 130, hm * g1, [6, 6, 0, 0]); ctx.fill();
+      ctx.fillStyle = vgrad(base - hm, base, C.gap, 0.95, 0.55); ctx.beginPath(); ctx.roundRect(1370, base - hm * g1, 130, hm * g1, [6, 6, 0, 0]); ctx.fill();
       ctx.fillStyle = vgrad(base - hm / r, base, C.sec, 0.9, 0.5); ctx.beginPath(); ctx.roundRect(1560, base - hm / r * g2, 130, hm / r * g2, [6, 6, 0, 0]); ctx.fill();
       txt('7 décembre', 1435, base + 36, { size: 24, w: 600, align: 'center' }); txt('jour ordinaire', 1625, base + 36, { size: 24, w: 600, col: C.sec, align: 'center' });
       txt('× 5', 1625, base - hm / r - 40, { size: 64, w: 700, align: 'center', alpha: E(st(2, 0.8, 0.92)) });
@@ -391,15 +391,15 @@
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const x0 = 200, L = 1520, y = 320, h = 140, tot = V.b3.total, px = L / tot, wK = D.reprise.imbalanceSystemMW * px, wE = 3000 * px, xI = x0 + wK, xE = x0 + L - wE;
     const grow = E(st(0, 0.02, 0.3)), kE = E(st(0, 0.45, 0.75)), kI = E(st(1, 0.15, 0.6)), kR = E(st(2, 0.05, 0.35));
-    head([['Électricité manquante par rapport aux prévisions de la veille', C.r]]);
+    head([['Électricité manquante par rapport aux prévisions de la veille', C.gap]]);
     txt('À 14 h : plus de 10 GW', x0, y - 30, { size: 30, w: 600, alpha: grow * (1 - kR * 0.6) });
     const seg = (xa, xb, kk, col, label) => { // part rattrapée : le rouge laisse place à un contour de la couleur de ce qui l'a comblée
-      withA(1 - kk, () => { ctx.fillStyle = vgrad(y, y + h, C.r, 0.95, 0.6); ctx.fillRect(xa, y, xb - xa, h); });
+      withA(1 - kk, () => { ctx.fillStyle = vgrad(y, y + h, C.gap, 0.95, 0.6); ctx.fillRect(xa, y, xb - xa, h); });
       withA(kk, () => { ctx.fillStyle = rgba(col, 0.13); ctx.beginPath(); ctx.roundRect(xa + 4, y, xb - xa - 8, h, 6); ctx.fill(); ctx.strokeStyle = rgba(col, 0.9); ctx.lineWidth = 2; ctx.setLineDash([9, 7]); ctx.stroke(); ctx.setLineDash([]);
         label.forEach((l, i) => txt(l, (xa + xb) / 2, y + h / 2 - (label.length - 1) * 17 + i * 34, { size: i ? 24 : 26, w: i ? 500 : 700, col: i ? C.sec : col, align: 'center', base: 'middle' })); });
     };
     ctx.save(); ctx.beginPath(); ctx.rect(x0, y - 40, L * grow, h + 80); ctx.clip();
-    ctx.save(); if (kR) { ctx.shadowColor = C.r; ctx.shadowBlur = 34 * kR; } ctx.fillStyle = vgrad(y, y + h, C.r, 0.95, lerp(0.6, 0.85, kR)); ctx.beginPath(); ctx.roundRect(x0, y, wK, h, [6, 0, 0, 6]); ctx.fill(); ctx.restore();
+    ctx.save(); if (kR) { ctx.shadowColor = C.r; ctx.shadowBlur = 34 * kR; } ctx.fillStyle = vgrad(y, y + h, kR > 0.02 ? C.r : C.gap, 0.95, lerp(0.6, 0.85, kR)); ctx.beginPath(); ctx.roundRect(x0, y, wK, h, [6, 0, 0, 6]); ctx.fill(); ctx.restore();
     seg(xI, xE, kI, C.txt, ['marché infrajournalier', 'achats le jour même']); seg(xE, x0 + L, kE, C.blue, ['− 3 GW d\'exportations', 'à 14 h']);
     ctx.restore();
     withA(kR, () => { line([[x0, y + h + 14], [x0, y + h + 28], [x0 + wK, y + h + 28], [x0 + wK, y + h + 14]], C.r, 2.5);
@@ -487,11 +487,11 @@
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const box = { x: 190, y: 245, w: 900, h: 450 }, ch = chart(box, 7, 19, 0, 40), fc = PK.fc.map((v) => v * 10), re = PK.real.map((v) => v * 10);
     const fix = E(st(3, 0.15, 0.7)), fcc = (h) => lerp(valAt(fc, h), valAt(re, h), fix);
-    head([['Production d\'un parc solaire, en % de sa puissance', C.sol], ['- - prévue', C.sec, 500], ['— réalisée', C.txt, 500], ['■ manque', C.r, 500]]);
+    head([['Production d\'un parc solaire, en % de sa puissance', C.sol], ['- - prévue', C.sec, 500], ['— réalisée', C.txt, 500], ['■ manque', C.gap, 500]]);
     axes(ch, [0, 10, 20, 30, 40], (v) => nf(v) + ' %', [7, 9, 11, 13, 15, 17, 19], hh);
     const trF = lerp(7, 19, st(0, 0.03, 0.4)), trR = lerp(7, 19, st(0, 0.35, 0.85));
     if (trR > 7) { const rs = qpts(ch, re, { upto: trR, from: 7, to: 19 }); area(ch, rs, C.sol, 0.4, 0.04);
-      band(ch, (h) => valAt(re, h), (h) => Math.max(fcc(h), valAt(re, h)), 7, trR, rgba(C.r, 0.6)); lines(rs, C.sol, 3.5); }
+      band(ch, (h) => valAt(re, h), (h) => Math.max(fcc(h), valAt(re, h)), 7, trR, rgba(C.gap, 0.55)); lines(rs, C.sol, 3.5); }
     { const pts = []; for (let h = 7; h <= trF + 1e-6; h += 1 / 8) pts.push([ch.X(h), ch.Y(fcc(h))]); line(pts, fix > 0.05 ? C.g : C.sol, 2.5, [9, 7], 0.95); }
     withA(E(st(3, 0.5, 0.75)), () => { txt('position corrigée le jour même', box.x + 24, box.y + 34, { size: 26, w: 600, col: C.g }); txt('schéma illustratif', box.x + 24, box.y + 66, { size: 22, col: C.dis }); });
     // compteur et barres, par MWc
@@ -557,7 +557,7 @@
   function drawS9(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const cards = [
-      { x: 190, a: E(st(0, 0.05, 0.4)), t: 'Agir sur tous les marchés', big: '≈ 60 000 €', col: C.r, l1: 'coût des écarts en une journée, pour 100 MWc', l2: 'sans reprise de position le jour même' },
+      { x: 190, a: E(st(0, 0.05, 0.4)), t: 'Agir sur tous les marchés', big: '≈ 60 000 €', col: C.y, l1: 'coût des écarts en une journée, pour 100 MWc', l2: 'sans reprise de position le jour même' },
       { x: 990, a: E(st(1, 0.05, 0.4)), t: 'Valoriser sa flexibilité', big: '14 458 €/MWh', col: C.g, l1: 'prix de la réserve secondaire à 15 h 15', l2: 'quand la flexibilité est la plus rare' },
     ];
     for (const c of cards) withA(c.a, () => { ctx.save(); ctx.translate(0, 18 * (1 - c.a));
