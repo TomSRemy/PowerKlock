@@ -249,7 +249,7 @@
     txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n });
     txt('prix des écarts, payé par les fournisseurs et producteurs en manque, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
-    tile(x0, y, tw_, h, 'DEPUIS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
+    tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
     tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'quatorze fois moins', E(st(1, 0.12, 0.4)));
     tile(x0 + 2 * (tw_ + g), y, tw_, h, 'FRÉQUENCE DU RÉSEAU EUROPÉEN', '27 min', 'sous sa plage normale', E(st(4, 0.25, 0.5)));
   }

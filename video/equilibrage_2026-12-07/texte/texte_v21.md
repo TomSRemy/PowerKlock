@@ -4,7 +4,7 @@ Chaque ligne est une légende : une phrase entière, affichée seule, sur une li
 
 ## Le décryptage
 *Visuel : cadre « Le décryptage » comme l'ouverture Dunkelflaute (pas la vignette) ; puis grande carte « 4 711 €/MWh » avec tuiles (depuis 2016 ; spot de la veille 333 €/MWh ; 27 min sous la plage de fréquence) ; puis courbe prix des écarts et prix spot ; puis courbe de fréquence.*
-- 7 décembre, 15 h 15 : le prix des écarts atteint **4 711 €/MWh**, du jamais vu en France depuis 2016.
+- 7 décembre, 15 h 15 : le prix des écarts atteint **4 711 €/MWh**, du jamais vu en France depuis au moins 2016.
 - Achetée la veille sur le marché spot, cette électricité valait 333 €/MWh : quatorze fois moins.
 - La différence, ce sont les fournisseurs et producteurs qui se sont trompés dans leurs prévisions qui la paient.
 - Au même moment, la fréquence du réseau européen reste près d'une demi-heure sous sa plage normale.
