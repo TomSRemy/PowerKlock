@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T14:03:03+00:00",
+ "updated": "2026-12-15T14:47:37+00:00",
  "outlets": [
   {
    "outlet": "www.prudencia.media",
@@ -20,14 +20,14 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Belga Share",
-   "site": "belgashare.be",
+   "outlet": "Business in Cameroon",
+   "site": "businessincameroon.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "Business in Cameroon",
-   "site": "businessincameroon.com",
+   "outlet": "EnBW",
+   "site": "enbw.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -50,6 +50,12 @@
    "first_seen": "2026-12-15"
   },
   {
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "Invezz",
    "site": "invezz.com",
    "n": 1,
@@ -68,8 +74,8 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "PrimeXBT",
-   "site": "primexbt.com",
+   "outlet": "Objectif Gard",
+   "site": "objectifsud.fr",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -88,12 +94,6 @@
   {
    "outlet": "وكالة صدى نيوز",
    "site": "sadanews.ps",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "アラブニュース",
-   "site": "arabnews.jp",
    "n": 1,
    "first_seen": "2026-12-15"
   }
