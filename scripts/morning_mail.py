@@ -334,23 +334,36 @@ def tile_label(t):
 
 
 def winter_block(E, f):
-    """« Les repères de l'hiver » under the brief (the owner, 14 Dec. 2026): six small cards (two full rows) computed by
-    scripts/news_letter.py › winter_marks, the bar red when the figure pushes prices up, green when it eases them, grey
-    when neutral; three cards a row, as the price tiles; absent when the edition has none"""
-    W = [w for w in E.get('winter') or [] if w.get('value')]
-    if not W:
+    """« Les repères de l'hiver » under the brief (the owner, 15 Dec. 2026: « ligne mais pas tuiles », « plus dense pour
+    les traits », « un truc qui marche bien sur portable »): one line per figure (name at left, value and its point of
+    comparison at right), a thick bar under it, its fill the current level and a white mark the reference (the
+    operator's forecast, last year, the average, the normal); the bar red when the figure pushes prices up, green when
+    it eases them, grey when neutral. Figures without a gauge (the gas plant cost) are one sentence under the bars.
+    Computed by scripts/news_letter.py › winter_marks; absent when the edition has none."""
+    W = [w for w in E.get('winter') or [] if w.get('line')]
+    S = [w['sentence'] for w in E.get('winter') or [] if w.get('sentence')]
+    if not W and not S:
         return ''
     col = {'up': '#ED6965', 'down': '#14D3A9'}
-    cells = [f'<td width="33%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
-             f'<td bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col.get(w.get("tone"), "#6B7B8C")};border-radius:4px;padding:8px 8px 8px 11px;vertical-align:top">'
-             f'<div style="{f};font-size:11px;line-height:15px;color:#9FB0C0;text-transform:uppercase;letter-spacing:.4px">{esc(w["label"])}</div>'
-             f'<div style="{f};font-size:17px;line-height:22px;font-weight:700;color:#FFFFFF;margin:2px 0 2px;white-space:nowrap;font-variant-numeric:tabular-nums">{esc(w["value"])}</div>'
-             f'<div style="{f};font-size:11.5px;line-height:15px;color:#C9D5E0">{esc(w.get("sub") or "")}</div>'
-             '</td></tr></table></td>' for w in W]
-    rows = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
-    return (f'<p style="{f};margin:16px 0 4px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{rows}</table>'
-            f'<p style="{f};font-size:11px;color:#8A8A8A;margin:4px 0 0">Calculés chaque matin · ENTSO-E, GIE AGSI+, ENTSOG TP (transparency.entsog.eu), EDF, ICE, Open-Meteo · rouge : pousse les prix à la hausse, vert : à la baisse.</p>')
+
+    def bar(l, c):
+        mx = l.get('max') or 100
+        a, r = max(0, min(100, l['val'] / mx * 100)), max(0, min(100, l['ref'] / mx * 100))
+        cell = lambda w, bg, mark=False: '' if w <= 0.2 else (f'<td width="{w:.1f}%" bgcolor="{bg}" style="height:12px;padding:0;background:{bg};'  # noqa: E731
+                                                            f'{"border-left:3px solid #FFFFFF;" if mark else ""}font-size:0;line-height:0">&nbsp;</td>')
+        s_ = (cell(a, c) + cell(r - a, '#26313C') + cell(100 - r, '#26313C', True)) if r >= a else (cell(r, c) + cell(a - r, c, True) + cell(100 - a, '#26313C'))
+        return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:3px 0 2px"><tr>{s_}</tr></table>'
+    rows = ''.join(
+        f'<tr><td style="padding:5px 0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
+        f'<td style="{f};font-size:13px;line-height:17px;color:#C9D5E0">{esc(w["label"])}</td>'
+        f'<td align="right" style="{f};font-size:13px;line-height:17px;white-space:nowrap"><b style="color:#FFFFFF">{esc(w["line"]["value"])}</b>'
+        f' <span style="color:#8FA1B3;font-size:11.5px">· {esc(w["line"]["cmp"])}</span></td></tr></table>'
+        + bar(w['line'], col.get(w.get('tone'), '#8FA1B3')) + '</td></tr>' for w in W)
+    return (f'<p style="{f};margin:14px 0 2px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
+            + (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{rows}</table>' if rows else '')
+            + ''.join(f'<p style="{f};margin:6px 0 0;font-size:13px;line-height:1.5;color:#C9D5E0">{esc(x)}</p>' for x in S)
+            + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:3px 0 0">Trait blanc : repère. Rouge : pousse les prix à la hausse, vert : à la baisse. '
+            f'ENTSO-E, GIE AGSI+, ENTSOG TP (transparency.entsog.eu), EDF, ICE, Open-Meteo.</p>')
 
 
 def journal(today, E, ed, wk, mine):

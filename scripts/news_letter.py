@@ -1261,8 +1261,11 @@ def norway_mark(today, path=None):
     if p is not None:
         sub += f" · {p:+.0f} % sur un an".replace("-", "−")
         sub_en += f" · {p:+.0f} % on a year".replace("-", "−")
+    ly = a7 / (1 + p / 100) if (a7 is not None and p is not None) else None
     return [{"label": "Norvège", "label_en": "Norway", "value": f"{fr(v)} Mm³/j", "value_en": f"{fr(v)} mcm/d",
              "sub": sub, "sub_en": sub_en,
+             "line": {"value": f"{fr(a7)} Mm³/j", "cmp": f"il y a un an {fr(ly)}", "cmp_en": f"a year ago {fr(ly)}",
+                      "val": a7, "ref": ly, "max": max(350, a7 * 1.2, ly * 1.2)} if ly else None,
              "tone": ("up" if p <= -5 else "down" if p >= 5 else None) if p is not None else None}]
 
 def winter_marks(today):
@@ -1286,12 +1289,14 @@ def winter_marks(today):
         out.append({"label": "Nucléaire", "label_en": "Nuclear", "value": f"{fr(a)} GW",
                     "sub": f"{fr(abs(gap))} GW {'sous' if gap > 0 else 'au-dessus de'} la prévision de l’exploitant",
                     "sub_en": f"{abs(gap):.1f} GW {'below' if gap > 0 else 'above'} the operator's forecast",
+                    "line": {"value": f"{fr(a)} GW", "cmp": f"prévu {fr(f_)}", "cmp_en": f"forecast {f_:.1f}", "val": a, "ref": f_, "max": 63},
                     "tone": "up" if gap >= 1 else "down" if gap <= -1 else None})
     ag = pts("agsi")
     if ag:
         last = ag[-1]; by = dict(ag); ly = by.get(str(int(last[0][:4]) - 1) + last[0][4:])
         out.append({"label": "Stocks de gaz UE", "label_en": "EU gas storage", "value": f"{fr(last[1])} %",
                     "sub": f"{fr(ly)} % il y a un an" if ly else "", "sub_en": f"{ly:.1f} % a year ago" if ly else "",
+                    "line": {"value": f"{fr(last[1])} %", "cmp": f"il y a un an {fr(ly)}", "cmp_en": f"a year ago {ly:.1f}", "val": last[1], "ref": ly, "max": 100} if ly else None,
                     "tone": ("up" if last[1] < ly - 2 else "down" if last[1] > ly + 2 else None) if ly else None})
     out += norway_mark(today)
     try:
@@ -1302,6 +1307,7 @@ def winter_marks(today):
             pc, nm = v0 / mx * 100, statistics.mean(same) / mx * 100
             out.append({"label": "Barrages France", "label_en": "French reservoirs", "value": f"{pc:.0f} %",
                         "sub": f"{nm:.0f} % en moyenne à cette date", "sub_en": f"{nm:.0f} % on average at this date",
+                        "line": {"value": f"{pc:.0f} %", "cmp": f"moyenne {nm:.0f}", "cmp_en": f"average {nm:.0f}", "val": pc, "ref": nm, "max": 100},
                         "tone": "up" if pc < nm - 5 else "down" if pc > nm + 5 else None})
     except (OSError, ValueError, KeyError, IndexError):
         pass
@@ -1315,7 +1321,8 @@ def winter_marks(today):
             pass
         out.append({"label": "Coût centrale gaz", "label_en": "Gas plant cost", "value": f"{cost:.0f} €/MWh",
                     "sub": f"spot du jour {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0,5 + 0,37 × CO₂",
-                    "sub_en": f"today's spot {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0.5 + 0.37 × CO₂", "tone": None})
+                    "sub_en": f"today's spot {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0.5 + 0.37 × CO₂", "tone": None,
+                    "sentence": (f"Coût d’une centrale au gaz : {cost:.0f} €/MWh, " + (("au niveau du spot du jour" if abs(spot - cost) < 5 else "sous le spot du jour" if cost < spot else "au-dessus du spot du jour") + f" ({spot:.0f} €/MWh)." if spot is not None else "gaz ÷ 0,5 + 0,37 × CO₂."))})
     try:
         w = json.load(open(os.path.join(ROOT, "data", "weather_outlook.json")))["countries"]["FR"]["series"]["wind"]
         end = (today + timedelta(days=6)).isoformat()
@@ -1324,6 +1331,7 @@ def winter_marks(today):
             m = sum(v) / len(v)
             out.append({"label": "Vent, 7 jours", "label_en": "Wind, 7 days", "value": f"{m:+.0f} %".replace("-", "−"),
                         "sub": "vs normale, prévision", "sub_en": "vs normal, forecast",
+                        "line": {"value": f"{100 + m:.0f} %", "cmp": "normale 100", "cmp_en": "normal 100", "val": 100 + m, "ref": 100, "max": 200},
                         "tone": "down" if m >= 10 else "up" if m <= -10 else None})
     except (OSError, ValueError, KeyError):
         pass
