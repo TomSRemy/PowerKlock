@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T07:47:39+00:00",
+ "updated": "2026-12-15T08:47:23+00:00",
  "outlets": [
   {
    "outlet": "Belga Share",
@@ -22,18 +22,6 @@
   {
    "outlet": "magazine GEO",
    "site": "geo.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Modern Ghana",
-   "site": "modernghana.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Sud Radio",
-   "site": "sudradio.fr",
    "n": 1,
    "first_seen": "2026-12-15"
   },
