@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:47:25+00:00",
+ "updated": "2026-12-15T19:47:39+00:00",
  "outlets": [
   {
    "outlet": "ABC Bourse",
@@ -40,12 +40,6 @@
   {
    "outlet": "eurotopics.net",
    "site": "eurotopics.net",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Invezz",
-   "site": "invezz.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
