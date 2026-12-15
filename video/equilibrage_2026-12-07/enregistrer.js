@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Enregistre film.html en vidéo (Playwright + Chromium déjà installés, ffmpeg).
-   Aperçu léger par défaut : 960 × 540, 15 i/s, sans musique -> apercu_v9.mp4
-     node enregistrer.js [--fps 15] [--scale 0.5] [--out apercu_v9.mp4] [--crf 30]
+   Aperçu léger par défaut : 960 × 540, 15 i/s, sans musique -> apercu_v21.mp4
+     node enregistrer.js [--fps 15] [--scale 0.5] [--out apercu_v21.mp4] [--crf 30] [--page film_v21.html]
+   (versions précédentes : --page film.html --out apercu_v20.mp4 --rythme rythme_v20.txt)
    Quelques images seulement (contrôle) :
      node enregistrer.js --frames 12.5,40,a1+3,q1+9 --dir /tmp/images [--scale 1]
    Écrit aussi rythme_v9.txt (durée de chaque scène et ce qui la fixe). */
@@ -18,7 +19,7 @@ const HERE = __dirname;
 const ROOT = path.resolve(HERE, '..', '..');
 const fps = +(args.fps || 15);
 const scale = +(args.scale || (args.frames ? 1 : 0.5));
-const out = path.resolve(HERE, args.out || 'apercu_v20.mp4');
+const out = path.resolve(HERE, args.out || 'apercu_v21.mp4');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.txt': 'text/plain' };
 
 const server = http.createServer((req, res) => {
@@ -35,7 +36,7 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage({ viewport: { width: Math.round(1920 * scale), height: Math.round(1080 * scale) } });
   page.on('pageerror', (e) => console.error('page error:', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.error('console:', m.text()); });
-  const rel = path.relative(ROOT, path.join(HERE, 'film.html')).split(path.sep).join('/');
+  const rel = path.relative(ROOT, path.join(HERE, args.page || 'film_v21.html')).split(path.sep).join('/');
   await page.goto(`http://127.0.0.1:${port}/${rel}?capture=1&scale=${scale}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 60000 });
   const duration = await page.evaluate(() => window.__duration);
@@ -51,8 +52,11 @@ const server = http.createServer((req, res) => {
   const warn = await page.evaluate(() => window.__capwarn || []);
   if (warn.length) console.error('captions on more than one row:', warn);
   tab.push('', 'lignes de légende (id, n°, début, durée, texte)');
-  for (const [id, k, s, d, t] of lines) tab.push(`${(id + '.' + k).padEnd(7)} ${s.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}  ${t}`);
-  fs.writeFileSync(path.join(HERE, args.rythme || 'rythme_v20.txt'), tab.join('\n') + '\n');
+  for (const [id, k, s, d, t, sec, size, rows, screen] of lines) {
+    if (sec === undefined) tab.push(`${(id + '.' + k).padEnd(7)} ${s.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}  ${t}`);
+    else tab.push(`${id.padEnd(7)} ${s.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}  ${t}`, `          [${sec} · ${screen} · ${size} px · ${rows.join(' / ')}]`);
+  }
+  fs.writeFileSync(path.resolve(HERE, args.rythme || 'rythme_v21.txt'), tab.join('\n') + '\n');
   console.log(`durée ${duration.toFixed(1)} s, ${info.length} éléments`);
 
   const grab = async (t, q = 0.82) => {
@@ -67,7 +71,7 @@ const server = http.createServer((req, res) => {
       let t = parseFloat(spec);
       const m = spec.match(/^([^+]+)\+([\d.]+)$/);
       if (m && isNaN(+m[1])) { const it = info.find((x) => x[0] === m[1]); t = it[1] + +m[2]; }
-      if (/^[a-z]+\d*$/.test(spec)) { const it = info.find((x) => x[0] === spec); t = it[1] + it[2] - 0.5; }
+      if (/^[a-z]+\d*(\.\d+)?$/.test(spec)) { const it = info.find((x) => x[0] === spec); t = it[1] + it[2] - 0.5; }
       const f = path.join(dir, `f_${spec.replace(/[^\w.+-]/g, '_')}.jpg`);
       fs.writeFileSync(f, await grab(t, 0.9));
       console.log(f, t.toFixed(2));

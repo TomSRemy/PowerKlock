@@ -1,0 +1,77 @@
+{
+ "source": "texte/texte_v21.md",
+ "sections": [
+  {
+   "title": "Le décryptage",
+   "captions": [
+    "7 décembre, 15 h 15 : le prix des écarts atteint {r:4 711 €/MWh}, du jamais vu en France depuis 2016.",
+    "Achetée la veille sur le marché spot, cette électricité valait 333 €/MWh : quatorze fois moins.",
+    "La différence, ce sont les fournisseurs et producteurs qui se sont trompés dans leurs prévisions qui la paient.",
+    "Au même moment, la fréquence du réseau européen reste près d'une demi-heure sous sa plage normale.",
+    "Que s'est-il passé ? Pour le comprendre, il faut remonter à la veille."
+   ]
+  },
+  {
+   "title": "Erreur 1 · la consommation",
+   "captions": [
+    "La veille, les prévisions annoncent un lundi d'hiver ordinaire.",
+    "Mais le jour venu, il fait plus froid et plus sombre que prévu : on chauffe et on éclaire davantage.",
+    "À 14 h, la France consomme {p:7,2 GW de plus} que prévu.",
+    "Le froid n'explique qu'une partie de l'écart : près d'1 °C de moins en moyenne, soit environ 2 GW."
+   ]
+  },
+  {
+   "title": "Erreur 2 · le solaire",
+   "captions": [
+    "Au même moment, une seconde erreur s'ajoute.",
+    "Les modèles météo annonçaient un ciel à moitié couvert : il l'est aux trois quarts, sous des nuages bas qui ne se dissipent pas.",
+    "Les panneaux solaires produisent {s:5,8 GW au lieu de 9,3}."
+   ]
+  },
+  {
+   "title": "Les erreurs s'additionnent",
+   "captions": [
+    "On consomme plus que prévu et on produit moins : les deux erreurs vont dans le même sens.",
+    "Et comme la plupart des fournisseurs et producteurs utilisent les mêmes modèles météo, leurs erreurs ne se compensent pas.",
+    "À 14 h, il manque {r:plus de 10 GW}, cinq fois plus qu'un jour ordinaire."
+   ]
+  },
+  {
+   "title": "Le jour même",
+   "captions": [
+    "Le jour même, une partie du manque est rattrapée : la France exporte environ {b:3 GW de moins} que prévu.",
+    "Une autre partie s'achète sur le marché infrajournalier, où la demande d'achat dépasse largement l'offre.",
+    "À 15 h 15, il manque encore {r:4,3 GW}, alors que le fioul et le charbon tournent déjà et que 853 MW de gaz sont en grève."
+   ]
+  },
+  {
+   "title": "Pourquoi 4 711 € ?",
+   "captions": [
+    "Pour combler ce manque, RTE appelle des moyens de plus en plus chers, jusqu'à ses réserves.",
+    "La réserve secondaire, partagée avec nos voisins européens, est largement activée.",
+    "D'ordinaire autour de 200 €/MWh, son prix atteint {y:14 458 €/MWh}, presque le plafond de 15 000.",
+    "Ce coût retombe sur les fournisseurs et producteurs en manque, via le prix des écarts.",
+    "Il vaut la moyenne de ce que RTE a payé, majorée d'environ 5 % : d'où les {r:4 711 €/MWh}."
+   ]
+  },
+  {
+   "title": "Et concrètement ?",
+   "captions": [
+    "Prenons un agrégateur solaire qui se serait trompé comme la prévision nationale.",
+    "Ce jour-là, son erreur lui coûte environ {y:600 € par MWc}, contre 5 € un jour ordinaire d'hiver.",
+    "Sur un portefeuille de 100 MWc, cela fait environ {y:60 000 €} en une seule journée.",
+    "C'est une bonne illustration de l'importance, pour les producteurs et agrégateurs, de corriger leurs positions le jour même."
+   ]
+  },
+  {
+   "title": "Et nos voisins ?",
+   "captions": [
+    "Ce jour-là, la France n'a pas affronté seule son manque d'électricité.",
+    "Elle est reliée à ses voisins, par son réseau comme par son marché.",
+    "Quatre jours plus tôt, pendant la Dunkelflaute, la France exportait près de 6 GW et voyait ses prix spot alignés sur le prix allemand : 865 €/MWh.",
+    "Le 7 décembre, ce sont nos voisins qui l'aident à couvrir son déficit de production, via les réserves européennes.",
+    "En moins d'une semaine, nous avons vu {b:deux visages de l'interconnexion européenne}."
+   ]
+  }
+ ]
+}

@@ -14,7 +14,7 @@
   // "{r:4 711 €/MWh}" -> segments [{t, c}] ; plain text length for reading time
   function parseCaption(txt) {
     const segs = [];
-    const re = /\{([ryg]):([^}]*)\}/g;
+    const re = /\{([a-z]):([^}]*)\}/g;
     let last = 0, m, g = 0;
     while ((m = re.exec(txt))) {
       if (m.index > last) segs.push({ t: txt.slice(last, m.index), c: null, g: -1 });

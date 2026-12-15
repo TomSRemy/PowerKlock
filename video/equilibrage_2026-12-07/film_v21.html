@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 décembre : quand la prévision décroche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0e13; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; max-width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; }
+  #ui { position: fixed; left: 12px; bottom: 8px; color: #7A93AB; font: 13px Outfit, sans-serif; }
+  .capture #ui { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui">espace : pause · ← → : 5 s · touches 0–9 : aller à 0–90 %</div>
+<script src="rythme.js"></script>
+<script src="film_v21.js"></script>
+</body>
+</html>
