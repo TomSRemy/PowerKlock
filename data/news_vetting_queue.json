@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:47:24+00:00",
+ "updated": "2026-12-15T14:03:03+00:00",
  "outlets": [
   {
    "outlet": "www.prudencia.media",
@@ -28,12 +28,6 @@
   {
    "outlet": "Business in Cameroon",
    "site": "businessincameroon.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Economies.com",
-   "site": "economies.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
@@ -82,6 +76,12 @@
   {
    "outlet": "The Buzz - Electric Vehicle News",
    "site": "thebuzzevnews.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "المتداول العربي",
+   "site": "arabictrader.com",
    "n": 1,
    "first_seen": "2026-12-15"
   },
