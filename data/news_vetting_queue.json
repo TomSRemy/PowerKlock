@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T04:14:10+00:00",
+ "updated": "2026-12-15T04:45:49+00:00",
  "outlets": [
   {
    "outlet": "Marine Link",
@@ -20,6 +20,12 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Angers Villactu",
+   "site": "angers.villactu.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "Bourse Direct",
    "site": "boursedirect.fr",
    "n": 1,
@@ -36,6 +42,12 @@
    "site": "dhnet.be",
    "n": 1,
    "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "EADaily",
+   "site": "eadaily.com",
+   "n": 1,
+   "first_seen": "2026-12-15"
   },
   {
    "outlet": "EnterpriseAM",
@@ -98,6 +110,12 @@
    "first_seen": "2026-12-14"
   },
   {
+   "outlet": "Mes Allocs",
+   "site": "mes-allocs.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
+  },
+  {
    "outlet": "money-tourism.gr",
    "site": "money-tourism.gr",
    "n": 1,
@@ -132,6 +150,12 @@
    "site": "thenationalnews.com",
    "n": 1,
    "first_seen": "2026-12-14"
+  },
+  {
+   "outlet": "Traces Ecrites News",
+   "site": "tracesecritesnews.fr",
+   "n": 1,
+   "first_seen": "2026-12-15"
   },
   {
    "outlet": "Yahoo Life France",
