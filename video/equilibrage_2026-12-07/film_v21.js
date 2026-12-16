@@ -168,6 +168,8 @@
     else if (k === 'gas') { ctx.moveTo(0, -15); ctx.bezierCurveTo(10, -5, 12, 4, 8, 11); ctx.quadraticCurveTo(0, 17, -8, 11); ctx.bezierCurveTo(-12, 5, -7, -1, -3, -5); ctx.quadraticCurveTo(0, 0, 2, -4); ctx.quadraticCurveTo(3, -9, 0, -15); ctx.closePath(); ctx.stroke(); }
     else if (k === 'coal') { ctx.moveTo(-13, 10); ctx.lineTo(-10, -2); ctx.lineTo(-2, -11); ctx.lineTo(8, -8); ctx.lineTo(13, 2); ctx.lineTo(9, 11); ctx.closePath(); ctx.moveTo(-10, -2); ctx.lineTo(0, 1); ctx.lineTo(8, -8); ctx.moveTo(0, 1); ctx.lineTo(2, 11); ctx.stroke(); }
     else if (k === 'oil') { ctx.roundRect(-9, -13, 18, 26, 3); ctx.moveTo(-9, -5); ctx.lineTo(9, -5); ctx.moveTo(-9, 5); ctx.lineTo(9, 5); ctx.stroke(); }
+    else if (k === 'xb') { ctx.moveTo(-15, -6); ctx.lineTo(9, -6); ctx.moveTo(4, -11); ctx.lineTo(9, -6); ctx.lineTo(4, -1); ctx.moveTo(15, 6); ctx.lineTo(-9, 6); ctx.moveTo(-4, 1); ctx.lineTo(-9, 6); ctx.lineTo(-4, 11); ctx.stroke(); }
+    else if (k === 'adj') { for (const [xx, yy] of [[-8, -6], [4, 0], [-2, 7]]) { ctx.moveTo(-14, yy); ctx.lineTo(14, yy); } ctx.stroke(); for (const [xx, yy] of [[-6, -7], [6, 0], [-1, 7]]) { ctx.beginPath(); ctx.arc(xx, yy, 3.6, 0, 7); ctx.fill(); } }
     else if (k === 'res') { ctx.moveTo(4, -16); ctx.lineTo(-9, 3); ctx.lineTo(-1, 3); ctx.lineTo(-4, 16); ctx.lineTo(9, -4); ctx.lineTo(1, -4); ctx.closePath(); ctx.fill(); }
   }
   function badge(k, x, y, r, col, a = 1, lit = 1) {
@@ -480,21 +482,36 @@
   const R6span = () => { if (!R6) { const i1 = items.find((x) => x.id === 's6.1'), i2 = items.find((x) => x.id === 's6.2'); let lt = 0; while (lt < i1.dur && kAt(i1, lt) < 1.15) lt += 0.02;
       R6 = { a: i1.start + lt, b: i2.start + 0.6 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
   // alternative to the merit-order stairs: what RTE actually activated upwards at 15 h 15 (RTE, énergies d'équilibrage activées)
-  const USE_ACT = false; // alternative shown to Tom, waiting for his choice
+  const USE_ACT = true;
   function drawActivated(p) {
-    head([['Ce que RTE active à 15 h 15 pour équilibrer le réseau', C.txt], ['en MW', C.sec, 500]]);
-    const rows = [
-      { n: 'Secours des réseaux voisins', mw: 1950, col: C.blue, pr: 'prix convenu entre gestionnaires, non publié' },
-      { n: 'Réserve secondaire', mw: 1452, col: C.y, pr: '14 458 €/MWh, tout près du plafond' },
-      { n: 'Offres d\'ajustement manuelles', mw: 166, col: C.sec, pr: 'réserves rapide et complémentaire' } ];
-    const x0 = 640, wmax = 900, y0 = 300, dy = 130;
-    rows.forEach((r, i) => { const a = E(P(p, 0.05 + i * 0.18, 0.3 + i * 0.18)), y = y0 + i * dy, w = wmax * r.mw / 2000 * a;
-      txt(r.n, x0 - 30, y + 30, { size: 32, w: 600, col: C.txt, align: 'right', alpha: a, base: 'middle' });
-      ctx.fillStyle = vgrad(y, y + 60, r.col, 0.95, 0.6); ctx.beginPath(); ctx.roundRect(x0, y, Math.max(2, w), 60, [0, 6, 6, 0]); ctx.fill();
-      txt(nf(Math.round(r.mw * a)) + ' MW', x0 + w + 20, y + 30, { size: 34, w: 700, col: r.col, base: 'middle', alpha: a });
-      txt(r.pr, x0, y + 92, { size: 24, col: C.sec, alpha: E(P(p, 0.2 + i * 0.18, 0.4 + i * 0.18)) }); });
-    txt('Le manque à combler : 4,3 GW', x0, y0 - 50, { size: 26, w: 600, col: C.r, alpha: E(P(p, 0, 0.15)) });
+    // RTE, 7 déc. 15 h 15 : déséquilibre 1 071,72 MWh = 4 287 MW ; secours GRT 487,5 MWh = 1 950 MW ; réserve secondaire 363,11 MWh = 1 452 MW ; le reste, net (885 MW)
+    head([['D\'où vient l\'énergie qui comble le manque, à 15 h 15', C.txt]]);
+    const segs = [
+      { n: 'Secours des réseaux voisins', mw: 1950, col: C.blue, ic: 'xb', pr: 'prix convenu entre gestionnaires, non publié' },
+      { n: 'Réserve secondaire', mw: 1452, col: C.y, ic: 'res', pr: '14 458 €/MWh, tout près du plafond' },
+      { n: 'Autres moyens d\'ajustement', mw: 885, col: '#8fa3b8', ic: 'adj', pr: 'offres d\'ajustement, réserve primaire, frontières' } ];
+    const tot = 4287, cx = 560, cy = 470, R = 210, lw = 64;
+    // ring
+    ctx.save(); ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = '#1a2531'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+    let a0 = -Math.PI / 2; const gap = 0.025;
+    segs.forEach((g, i) => { const f = g.mw / tot, k = E(P(p, 0.08 + i * 0.22, 0.34 + i * 0.22)); g.k = k; if (k > 0) {
+        ctx.strokeStyle = g.col; ctx.shadowColor = g.col; ctx.shadowBlur = 18 * k; ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gap, a0 + gap + (f * 2 * Math.PI - 2 * gap) * k); ctx.stroke(); ctx.shadowBlur = 0;
+        const am = a0 + f * Math.PI; withA(E(P(k, 0.6, 1)), () => txt(Math.round(100 * f) + ' %', cx + Math.cos(am) * (R + lw / 2 + 36), cy + Math.sin(am) * (R + lw / 2 + 36), { size: 30, w: 700, col: g.col, align: 'center', base: 'middle' })); }
+      a0 += f * 2 * Math.PI; });
+    ctx.restore();
+    const kc = E(P(p, 0, 0.12));
+    txt('À combler', cx, cy - 62, { size: 28, w: 600, col: C.sec, align: 'center', alpha: kc });
+    txt('4,3 GW', cx, cy + 4, { size: 84, w: 700, col: C.r, align: 'center', base: 'middle', alpha: kc });
+    txt('lundi 7 décembre, 15 h 15', cx, cy + 66, { size: 24, col: C.sec, align: 'center', alpha: kc });
+    // cards
+    segs.forEach((g, i) => { const x = 1000, y = 200 + i * 182, w = 720, h = 160, k = g.k;
+      withA(k, () => { rrect(x + 30 * (1 - k), y, w, h, 12, '#111a23', rgba(g.col, 0.55), 1.5); ctx.fillStyle = g.col; ctx.fillRect(x + 30 * (1 - k), y, 5, h);
+        const xx = x + 30 * (1 - k); badge(g.ic, xx + 62, y + h / 2, 34, g.col, 1, 1);
+        txt(g.n, xx + 124, y + 44, { size: 30, w: 700, col: C.txt });
+        txt(nf(Math.round(g.mw * E(P(k, 0.2, 1)))) + ' MW', xx + 124, y + 92, { size: 40, w: 700, col: g.col });
+        txt(g.pr, xx + 124, y + 134, { size: 23, col: C.sec }); }); });
   }
+
   function drawS6(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const aS = 1 - E(st(1, 0, 0.1)), aP = E(st(1, 0.1, 0.24)) * (1 - E(st(3, 0, 0.1))), aB = E(st(3, 0.1, 0.24));
@@ -645,7 +662,7 @@
     { match: /^Erreur.*solaire/i, draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
     { match: /additionnent/i, draw: drawS4, n: 4, anim: [4.5, 2, 2.5, 3.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
     { match: /réponse du marché|jour même/i, draw: drawS5, n: 3, anim: [4, 3, 4.5], src: ['Ordres de grandeur · Sources : RTE (déséquilibre du système, éCO2mix) ; ENTSO-E (échanges prévus, indisponibilités déclarées)'] },
-    { match: /4 711/, draw: drawS6, n: 5, anim: [6.5, 4, 4, 3.5, 3.5], src: ['Schéma illustratif : ordre des moyens du moins cher au plus cher, largeurs et hauteurs indicatives', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
+    { match: /4 711/, draw: drawS6, n: 5, anim: [9.5, 4, 4, 3.5, 3.5], src: ['Source : RTE, énergies d\'équilibrage activées et déséquilibre du système, 7 décembre 2026, 15 h 15 (« autres » : solde net)', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
     { match: /coût|impact|concrètement/i, draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
     { match: /couplage|interconnexion|voisins/i, draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Sources : RTE éCO2mix (échanges physiques, 7 décembre 2026) ; RTE (secours entre gestionnaires de réseau) · flèches : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
     { match: /retenir/i, draw: drawS9, n: 2, anim: [3.5, 3.5], src: ['Calcul PowerKlock (coût des écarts) ; plateforme européenne PICASSO (prix de la réserve secondaire en France)'] },
