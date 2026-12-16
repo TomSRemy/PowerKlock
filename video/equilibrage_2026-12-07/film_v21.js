@@ -258,14 +258,21 @@
     const aCard = E(st(4, 0.05, 0.2)), aP = 1 - E(st(3, 0, 0.1)) /* price chart opens the film, card shown once at the end (Tom, 16 Dec.) */, aF = E(st(3, 0.1, 0.24)) * (1 - E(st(4, 0, 0.1)));
     withA(aCard, () => drawCard((k - 4) * 1.6));
     withA(aP, () => {
-      const box = { x: 190, y: 235, w: 1540, h: 440 }, ch = chart(box, 0, 24, -250, 5000), tr = lerp(0, 24, st(2, 0.12, 0.72));
+      const box = { x: 190, y: 235, w: 1540, h: 440 }, ch = chart(box, 0, 24, -250, 5000), tr = lerp(0, 24, st(0, 0.08, 0.62));
       head([['Prix, en €/MWh', C.txt], ['— prix des écarts', C.r, 500], ['— prix spot fixé la veille', C.txt, 500]]);
       axes(ch, [0, 1000, 2000, 3000, 4000, 5000], (v) => nf(v), H6, hh);
       const im = qpts(ch, D.imbShort, { step: true, upto: tr }), da = qpts(ch, D.da, { step: true, upto: tr });
-      area(ch, im, C.r, 0.4, 0.04); lines(im, C.r, 3); lines(da, C.txt, 2.5);
-      const x = ch.X(15.375), b1 = E(st(2, 0.74, 0.84)), b2 = E(st(2, 0.84, 0.94));
-      bubble('15 h 15 : 4 711 €/MWh', x, ch.Y(D.chk.imb1515), x - 70, ch.Y(D.chk.imb1515), C.r, { align: 'right', alpha: b1 });
-      bubble('Prix spot fixé la veille : 333 €/MWh', x, ch.Y(D.chk.da1515), x, box.y + box.h + 84, C.txt, { alpha: b2 });
+      // each element appears with the words that name it (Tom, 16 Dec.)
+      const kd = E(st(1, 0.02, 0.3));
+      area(ch, im, C.r, 0.4 - 0.15 * kd, 0.04); lines(im, C.r, 3, null, 1 - 0.35 * kd); lines(da, C.txt, 2.5 + 2 * kd, null, 0.5 + 0.5 * kd);
+      const x = ch.X(15.375), yI = ch.Y(D.chk.imb1515), yS = ch.Y(D.chk.da1515);
+      bubble('15 h 15 : 4 711 €/MWh', x, yI, x - 70, yI, C.r, { align: 'right', alpha: E(st(0, 0.64, 0.76)) });
+      txt('le plus haut depuis au moins 2016', x - 70, yI + 54, { size: 24, w: 500, col: C.sec, align: 'right', alpha: E(st(0, 0.82, 0.95)) });
+      bubble('Prix spot fixé la veille : 333 €/MWh', x, yS, x, box.y + box.h + 84, C.txt, { alpha: E(st(1, 0.25, 0.45)) });
+      const kx = E(st(2, 0.1, 0.5)); // × 14 : the gap between the two prices, drawn from the spot up to the peak
+      if (kx > 0) { const xb = x - 46, yt = lerp(yS, yI, kx); line([[x - 8, yS], [xb, yS], [xb, yt]], C.y, 3, null, 1); if (kx > 0.98) line([[xb, yI + 30], [xb, yI]], C.y, 3);
+        txt('× 14', xb - 22, (yS + yI) / 2 + 40, { size: 64, w: 700, col: C.y, align: 'right', base: 'middle', alpha: E(st(2, 0.4, 0.6)) });
+        txt('payé par un responsable d\'équilibre en déficit', xb - 22, (yS + yI) / 2 + 92, { size: 24, col: C.sec, align: 'right', alpha: E(st(2, 0.55, 0.75)) }); }
     });
     withA(aF, () => {
       const box = { x: 190, y: 235, w: 1540, h: 470 }, ch = chart(box, 0, 18000, -150, 100), tr = st(3, 0.12, 0.7) * 18000;
@@ -279,6 +286,7 @@
       FBINS.forEach((b, i) => { const s = (i + 0.5) * 18000 / FBINS.length; if (!b || s > tr) return; const x = ch.X(s); ctx.moveTo(x, ch.Y(b[1]) - 1); ctx.lineTo(x, ch.Y(b[0]) + 1); }); ctx.stroke(); ctx.restore();
       const xm = ch.X((s0 + s1) / 2);
       bubble('27 min sous la plage normale', xm, ch.Y(-50), xm, ch.Y(78), C.y, { alpha: kb });
+      txt('épisode le plus long depuis au moins 2022', xm, ch.Y(78) - 44, { size: 24, w: 500, col: C.y, align: 'center', alpha: E(st(3, 0.6, 0.75)) });
       bubble('Creux : 49,889 Hz à 14 h 52', ch.X(FMIN_S), ch.Y(FM[FMIN_S]), ch.X(FMIN_S) + 150, ch.Y(FM[FMIN_S]), C.sec, { align: 'left', tc: C.txt, alpha: E(st(3, 0.82, 0.92)) });
     });
   }
@@ -567,7 +575,7 @@
   // ---------- sections : écrans, durée d'animation de chaque écran (s), ligne de source par écran
   const S_RTE = 'Sources : RTE (prix des écarts, provisoire) ; ENTSO-E (prix spot fixé la veille)';
   const SECS = [
-    { match: /décryptage/i, draw: (k) => drawS1(k < 1 ? 2 + 0.85 * k : k < 2 ? 2.85 + 0.15 * (k - 1) : k + 1), n: 4, anim: [4.5, 2.5, 3.5, 3.5], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
+    { match: /décryptage/i, draw: drawS1, n: 5, anim: [4.5, 2.5, 2.5, 3.5, 3.5], src: [S_RTE, S_RTE, S_RTE, 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
     { match: /consommation/i, draw: drawS2, n: 4, anim: [3, 3.5, 2.5, 4], src: ['Source : RTE éCO2mix, consommation prévue la veille et réalisée, 7 décembre 2026', null, null, 'Sources : RTE éCO2mix ; Weather data by Open-Meteo.com (modèle CEPMMT) ; RTE : environ 2 400 MW par °C en hiver'] },
     { match: /^Erreur.*solaire/i, draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
     { match: /additionnent/i, draw: drawS4, n: 4, anim: [4.5, 2, 2.5, 3.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },

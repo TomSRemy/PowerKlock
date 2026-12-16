@@ -2,7 +2,7 @@ id     début   durée  fixée par        (légende / texte dessiné / animation
 titre                             0.00   4.00  
 s1.1                              4.00   8.08  légende         8.08 / 0 / 5.1
 s1.2                             12.08   5.56  légende         5.56 / 0 / 3.1
-s1.3                             17.64   7.66  légende         7.66 / 0 / 0.6
+s1.3                             17.64   7.66  légende         7.66 / 0 / 3.1
 s1.4                             25.30   9.19  légende         9.19 / 0 / 4.1
 s1.5                             34.49   6.19  légende         6.19 / 0 / 4.1
 s2.1                             40.68   7.60  animation       6.03 / 0 / 7.6
@@ -39,11 +39,11 @@ s1.1       4.00   8.08  Le 7 décembre à 15 h 15, le prix de règlement des éc
 s1.2      12.08   5.56  La veille, ce même quart d'heure s'était échangé 333 €/MWh sur le marché spot.
           [Le décryptage · écran 2 · 38 px · La veille, ce même quart d'heure s'était échangé 333 €/MWh sur le marché spot.]
 s1.3      17.64   7.66  Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher que s'il avait acheté la veille.
-          [Le décryptage · écran 2 (suite) · 38 px · Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher / que s'il avait acheté la veille.]
+          [Le décryptage · écran 3 · 38 px · Un responsable d'équilibre en déficit a donc payé son écart quatorze fois plus cher / que s'il avait acheté la veille.]
 s1.4      25.30   9.19  Au même moment, la fréquence du réseau européen est restée 27 minutes d'affilée sous sa plage normale, l'épisode le plus long depuis au moins 2022.
-          [Le décryptage · écran 3 · 38 px · Au même moment, la fréquence du réseau européen est restée 27 minutes d'affilée / sous sa plage normale, l'épisode le plus long depuis au moins 2022.]
+          [Le décryptage · écran 4 · 38 px · Au même moment, la fréquence du réseau européen est restée 27 minutes d'affilée / sous sa plage normale, l'épisode le plus long depuis au moins 2022.]
 s1.5      34.49   6.19  Comment en est-on arrivé là ? Tout part d'une double erreur de prévision, faite la veille.
-          [Le décryptage · écran 4 · 38 px · Comment en est-on arrivé là ? Tout part d'une double erreur de prévision, faite la veille.]
+          [Le décryptage · écran 5 · 38 px · Comment en est-on arrivé là ? Tout part d'une double erreur de prévision, faite la veille.]
 s2.1      40.68   7.60  À 14 h, les panneaux solaires ne produisent que 5,8 GW, contre 9,3 GW prévus la veille.
           [Erreur 1 · le solaire · écran 1–2 · 38 px · À 14 h, les panneaux solaires ne produisent que 5,8 GW, contre 9,3 GW prévus la veille.]
 s2.2      48.28   7.82  En cause, le ciel : les modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à 77 %.

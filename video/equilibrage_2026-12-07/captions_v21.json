@@ -21,22 +21,22 @@
     {
      "text": "Un responsable d'équilibre en déficit a donc payé son écart {y:quatorze fois plus cher} | que s'il avait acheté la veille.",
      "screens": [
-      2,
-      2
-     ]
-    },
-    {
-     "text": "Au même moment, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous sa plage normale, l'épisode le plus long depuis au moins 2022.",
-     "screens": [
       3,
       3
      ]
     },
     {
-     "text": "Comment en est-on arrivé là ? Tout part d'{y:une double erreur de prévision}, faite la veille.",
+     "text": "Au même moment, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous sa plage normale, l'épisode le plus long depuis au moins 2022.",
      "screens": [
       4,
       4
+     ]
+    },
+    {
+     "text": "Comment en est-on arrivé là ? Tout part d'{y:une double erreur de prévision}, faite la veille.",
+     "screens": [
+      5,
+      5
      ]
     }
    ]
