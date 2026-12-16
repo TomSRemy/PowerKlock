@@ -507,10 +507,10 @@
   }
   // reserve-price chart: from the moment it shows (caption 1) to 60 % of caption 2, at constant speed
   let R6 = null;
-  const R6span = () => { if (!R6) { const i2 = items.find((x) => x.id === 's6.3'); R6 = { a: i2.start + 0.6, b: i2.start + 0.55 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
+  const R6span = () => { if (!R6) { const i2 = items.find((x) => x.id === 's6.3'); R6 = { a: i2.start + 1.6, b: i2.start + 0.55 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
   // alternative to the merit-order stairs: what RTE actually activated upwards at 15 h 15 (RTE, énergies d'équilibrage activées)
   const USE_ACT = true;
-  function drawActivated(p) {
+  function drawActivated(p, hideRes = 0) {
     // RTE, 7 déc. 15 h 15 : déséquilibre 1 071,72 MWh = 4 287 MW ; secours GRT 487,5 MWh = 1 950 MW ; réserve secondaire 363,11 MWh = 1 452 MW ; le reste, net (885 MW)
     head([['D\'où vient l\'énergie qui comble le manque, à 15 h 15', C.txt]]);
     const segs = [
@@ -535,7 +535,7 @@
     txt('lundi 7 décembre, 15 h 15', cx, cy + 66, { size: 24, col: C.sec, align: 'center', alpha: kc });
     // cards
     segs.forEach((g, i) => { const x = 1000, y = 200 + i * 182, w = 720, h = 160, k = g.k;
-      const fo = focOf(i); withA(k * dimOf(i), () => { if (fo > 0) { ctx.save(); ctx.shadowColor = g.col; ctx.shadowBlur = 34 * fo; rrect(x - 6 * fo, y - 6 * fo, w + 12 * fo, h + 12 * fo, 10, null, rgba(g.col, 0.9 * fo), 3); ctx.restore(); } card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, 0.55), accent: g.col });
+      const fo = focOf(i); withA(k * dimOf(i) * (i === 1 ? 1 - hideRes : 1), () => { if (fo > 0) { ctx.save(); ctx.shadowColor = g.col; ctx.shadowBlur = 34 * fo; rrect(x - 6 * fo, y - 6 * fo, w + 12 * fo, h + 12 * fo, 10, null, rgba(g.col, 0.9 * fo), 3); ctx.restore(); } card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, 0.55), accent: g.col });
         const xx = x + 30 * (1 - k); badge(g.ic, xx + 62, y + h / 2, 34, g.col, 1, 1);
         txt(g.n, xx + 124, y + 44, { size: 30, w: 700, col: C.txt });
         txt(nf(Math.round(g.mw * E(P(k, 0.2, 1)))) + ' MW', xx + 124, y + 92, { size: 40, w: 700, col: g.col });
@@ -544,8 +544,13 @@
 
   function drawS6(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const aS = 1 - E(st(1, 0, 0.1)), aP = E(st(1, 0.1, 0.24)) * (1 - E(st(3, 0, 0.1))), aB = E(st(3, 0.1, 0.24));
-    withA(aS, () => (USE_ACT ? drawActivated(clamp(k)) : drawStairs(clamp(k))));
+    // ring -> reserve price: the reserve card rises and becomes the chart's title, then the chart opens under it (Tom, 16 Dec.)
+    const tr = st(1, 0, 0.26), aS = 1 - E(st(1, 0, 0.12)), aP = E(st(1, 0.2, 0.34)) * (1 - E(st(3, 0, 0.1))), aB = E(st(3, 0.1, 0.24));
+    withA(aS, () => (USE_ACT ? drawActivated(clamp(k), tr > 0 ? 1 : 0) : drawStairs(clamp(k))));
+    if (USE_ACT && tr > 0 && tr < 1) { const m = E(tr), x = lerp(1000, 128, m), y = lerp(382, 154, m), w = lerp(720, 840, m), h = lerp(160, 54, m), fa = 1 - E(P(tr, 0.8, 1));
+      withA(fa, () => { card(x, y, w, h, { stroke: rgba(C.y, 0.8), accent: C.y, lift: 1 - m });
+        txt('Réserve secondaire', x + lerp(124, 24, m), y + lerp(44, 39, m), { size: lerp(30, 28, m), w: 700, col: C.txt, alpha: 1 - E(P(tr, 0.5, 0.7)) });
+        withA(1 - E(P(tr, 0, 0.4)), () => { txt('1 452 MW', x + 124, y + 92, { size: 40, w: 700, col: C.y }); txt('14 458 €/MWh, tout près du plafond', x + 124, y + 134, { size: 23, col: C.sec }); }); }); }
     withA(aP, () => { // prix réel de l'énergie de la réserve secondaire (PICASSO), France, échelle logarithmique
       const box = { x: 190, y: 270, w: 1540, h: 420 }, ch = chart(box, 10, 17, 100, 40000, { log: true });
       head([['Prix de l\'énergie de la réserve secondaire en France, en €/MWh', C.txt]]);
