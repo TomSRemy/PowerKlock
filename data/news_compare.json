@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-16T10:55:51+00:00",
+"updated":"2026-12-16T11:59:43+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,23 +7,23 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-09T10:55:51+00:00",
-"to":"2026-12-16T10:55:51+00:00",
+"from":"2026-12-09T11:59:43+00:00",
+"to":"2026-12-16T11:59:43+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2154,
-"alt_stories":132,
-"gn_articles":3097,
-"alt_articles":207,
+"gn_stories":2160,
+"alt_stories":135,
+"gn_articles":3119,
+"alt_articles":213,
 "gn_found_pct":9.8,
-"gn_found_with_site_pct":13.7,
-"alt_only_pct":10.6,
+"gn_found_with_site_pct":13.8,
+"alt_only_pct":11.9,
 "gn_articles_same_pct":4.7,
-"alt_gdelt_articles":91,
-"alt_feed_articles":116
+"alt_gdelt_articles":96,
+"alt_feed_articles":117
 },
 "by_topic":{
 "build":{
@@ -33,44 +33,44 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":29,
-"gn_found_pct":6.9,
+"gn_stories":30,
+"gn_found_pct":6.7,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":132,
-"gn_found_pct":9.1,
+"gn_stories":131,
+"gn_found_pct":9.2,
 "alt_stories":10,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":306,
-"gn_found_pct":12.1,
-"alt_stories":24,
-"alt_only_pct":4.2
+"gn_stories":307,
+"gn_found_pct":12.4,
+"alt_stories":25,
+"alt_only_pct":8.0
 },
 "geopolitics":{
-"gn_stories":338,
-"gn_found_pct":29.6,
-"alt_stories":31,
-"alt_only_pct":9.7
+"gn_stories":336,
+"gn_found_pct":28.9,
+"alt_stories":32,
+"alt_only_pct":9.4
 },
 "markets":{
-"gn_stories":127,
+"gn_stories":128,
 "gn_found_pct":3.9,
-"alt_stories":2,
-"alt_only_pct":50.0
+"alt_stories":3,
+"alt_only_pct":66.7
 },
 "other":{
-"gn_stories":847,
-"gn_found_pct":5.4,
-"alt_stories":40,
-"alt_only_pct":17.5
+"gn_stories":854,
+"gn_found_pct":5.7,
+"alt_stories":41,
+"alt_only_pct":19.5
 },
 "power":{
 "gn_stories":334,
-"gn_found_pct":4.2,
+"gn_found_pct":3.9,
 "alt_stories":16,
 "alt_only_pct":18.8
 },
@@ -81,8 +81,8 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":324,
-"gn_found_pct":9.3,
+"gn_stories":327,
+"gn_found_pct":8.9,
 "alt_stories":30,
 "alt_only_pct":6.7
 },
@@ -95,30 +95,30 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1404,
-"gn_found_pct":12.3,
-"alt_stories":98,
-"alt_only_pct":12.2
+"gn_stories":1407,
+"gn_found_pct":12.4,
+"alt_stories":101,
+"alt_only_pct":13.9
 },
 "fr":{
-"gn_stories":750,
-"gn_found_pct":5.2,
+"gn_stories":753,
+"gn_found_pct":5.0,
 "alt_stories":34,
 "alt_only_pct":5.9
 }
 },
 "by_trust":{
 "official":{
-"gn_articles":6,
+"gn_articles":5,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1908,
-"alt_articles":155,
-"gn_found_pct":16.7,
-"alt_only_pct":10.3
+"gn_articles":1920,
+"alt_articles":160,
+"gn_found_pct":16.6,
+"alt_only_pct":10.6
 },
 "association":{
 "gn_articles":16,
@@ -127,36 +127,36 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":138,
+"gn_articles":139,
 "alt_articles":10,
-"gn_found_pct":52.2,
+"gn_found_pct":51.8,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":560,
+"gn_articles":567,
 "alt_articles":3,
-"gn_found_pct":10.7,
+"gn_found_pct":9.9,
 "alt_only_pct":0.0
 },
 "activist":{
-"gn_articles":20,
+"gn_articles":21,
 "alt_articles":0,
-"gn_found_pct":65.0,
+"gn_found_pct":66.7,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":449,
-"alt_articles":39,
-"gn_found_pct":33.0,
-"alt_only_pct":2.6
+"gn_articles":451,
+"alt_articles":40,
+"gn_found_pct":32.8,
+"alt_only_pct":2.5
 }
 },
 "delay":{
-"gn_hours":1.6,
+"gn_hours":1.7,
 "gdelt_hours":0.7,
-"feed_hours":0.7,
+"feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":114
+"pairs":117
 },
 "misses_gn":[
 {
@@ -177,7 +177,7 @@
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":14,
+"n":11,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -188,17 +188,104 @@
 "20 Minutes",
 "Europe 1",
 "L'Alsace",
-"La Montagne",
-"Le Berry Républicain",
-"Le Monde.fr"
+"Le Monde.fr",
+"Le Parisien",
+"Libération"
 ],
 "site_feeds":true
+},
+{
+"title":"Oil prices fall to four-month low as demand worries outweigh shipping threats",
+"source":"Reuters",
+"date":"2026-12-15T20:27:43+00:00",
+"n":10,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"Energy Connects",
+"Euronext Markets: Real-time Stock Market Data | live",
+"Reuters",
+"Trading Economics",
+"TradingView"
+],
+"site_feeds":false
+},
+{
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
+"n":9,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"markets",
+"gas"
+],
+"outlets":[
+"Capital.fr",
+"Charente Libre",
+"Econostrum.info",
+"FranceTransactions.com",
+"La Montagne",
+"La Provence"
+],
+"site_feeds":true
+},
+{
+"title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
+"source":"Offshore Magazine",
+"date":"2026-12-16T01:16:43+00:00",
+"n":8,
+"trust":"press",
+"query":"site:offshore-mag.com gas OR LNG OR wind",
+"lang":"en",
+"topics":[
+"deal"
+],
+"outlets":[
+"Bourse Direct",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Offshore Magazine",
+"Option Finance"
+],
+"site_feeds":true
+},
+{
+"title":"Le prix repère du gaz en France va augmenter de 3,9 % au 1er janvier",
+"source":"Connaissance des Énergies",
+"date":"2026-12-10T09:30:00+00:00",
+"n":8,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"Actu.fr",
+"BFM",
+"Connaissance des Énergies",
+"Jean-Marc Morandini",
+"L'Indépendant",
+"Le Figaro"
+],
+"site_feeds":false
 },
 {
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
 "source":"Qatar Tribune",
 "date":"2026-12-13T00:53:10+00:00",
-"n":8,
+"n":7,
 "trust":"press",
 "query":"TTF gas prices Europe",
 "lang":"en",
@@ -215,71 +302,6 @@
 "Qatar Tribune"
 ],
 "site_feeds":false
-},
-{
-"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
-"source":"Haaretz",
-"date":"2026-12-12T06:55:00+00:00",
-"n":8,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"markets",
-"gas",
-"geopolitics"
-],
-"outlets":[
-"Business Standard",
-"HDFC Sky",
-"Haaretz",
-"The Economic Times",
-"The Guardian",
-"The Independent"
-],
-"site_feeds":false
-},
-{
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":7,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"deal"
-],
-"outlets":[
-"Bourse Direct",
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Option Finance",
-"Reuters"
-],
-"site_feeds":true
-},
-{
-"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
-"source":"Contexte",
-"date":"2026-12-11T07:03:09+00:00",
-"n":7,
-"trust":"press",
-"query":"site:contexte.com énergie",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Bloomberg.com",
-"Connaissance des Énergies",
-"Contexte",
-"L'Usine Nouvelle",
-"Reuters",
-"TradingView"
-],
-"site_feeds":true
 },
 {
 "title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
@@ -315,31 +337,28 @@
 "Boursorama",
 "Renewables Now",
 "Reuters",
-"Sumitomo Corporation",
 "TradingView",
 "energynews.pro"
 ],
 "site_feeds":false
 },
 {
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
-"n":7,
+"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
+"source":"The Economic Times",
+"date":"2026-12-12T04:42:23+00:00",
+"n":6,
 "trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
+"query":"Brent crude oil prices",
+"lang":"en",
 "topics":[
-"markets",
-"gas"
+"geopolitics"
 ],
 "outlets":[
-"Capital.fr",
-"Charente Libre",
-"Econostrum.info",
-"FranceTransactions.com",
-"La Provence",
-"MCE TV"
+"Business Standard",
+"HDFC Sky",
+"The Economic Times",
+"The Guardian",
+"The Independent"
 ],
 "site_feeds":false
 },
@@ -385,6 +404,26 @@
 "site_feeds":false
 },
 {
+"title":"À la centrale nucléaire de Chinon, deux nouveaux EPR2 mais pas de mini réacteur privé : Newcleo renonce au projet",
+"source":"Actu.fr",
+"date":"2026-12-11T09:18:17+00:00",
+"n":6,
+"trust":"press",
+"query":"site:actu.fr électricité OR énergie OR gaz OR nucléaire OR éolien OR solaire OR EDF",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Actu.fr",
+"Boursier.com",
+"Connaissance des Énergies",
+"Contexte",
+"Les Echos"
+],
+"site_feeds":true
+},
+{
 "title":"Energy Vault obtient l'accord de raccordement pour sa batterie australienne de Stoney Creek",
 "source":"energynews.pro",
 "date":"2026-12-11T09:02:01+00:00",
@@ -403,29 +442,6 @@
 "Yahoo Finance France",
 "Zonebourse",
 "energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"Mauvaise nouvelle pour des millions de Français : le prix du gaz va augmenter de 3,9% au 1er janvier 2027",
-"source":"L'Indépendant",
-"date":"2026-12-10T09:03:00+00:00",
-"n":6,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"Le Figaro",
-"Ouest-France",
-"ici.fr"
 ],
 "site_feeds":false
 },
@@ -526,50 +542,45 @@
 "site_feeds":false
 },
 {
-"title":"Tanker Profit Boom Fails to Fuel Green Shipping Transition, Executive Says",
-"source":"Marine Link",
-"date":"2026-12-10T09:56:25+00:00",
+"title":"EDF Approves $79 Billion French Reactors in Boon for Builders",
+"source":"Bloomberg.com",
+"date":"2026-12-10T17:19:41+00:00",
 "n":5,
 "trust":"press",
-"query":"site:marinelink.com oil OR LNG OR Hormuz OR tanker",
+"query":"site:bloomberg.com Europe power OR gas OR electricity OR EDF OR carbon",
 "lang":"en",
 "topics":[
-"build"
+"power"
 ],
 "outlets":[
-"Marine Link",
-"Ship & Bunker",
-"gCaptain"
-],
-"site_feeds":false
-},
-{
-"title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
-"source":"Investing.com India",
-"date":"2026-12-15T13:47:30+00:00",
-"n":5,
-"trust":"commercial",
-"query":"\"guarantees of origin\" market",
-"lang":"en",
-"topics":[
-"deal"
-],
-"outlets":[
-"01net",
-"Investing.com France",
-"Investing.com India",
-"Investing.com UK",
+"Bloomberg.com",
+"L'Usine Nouvelle",
+"Reuters",
 "TradingView"
 ],
-"noai":true,
-"site_feeds":false
+"site_feeds":true
 }
 ],
 "misses_alt":[
 {
+"title":"BP acuerda vender su negocio en el mar del Norte a Serica Energy",
+"source":"Euronews",
+"date":"2026-12-14T11:00:00+00:00",
+"n":3,
+"trust":"press",
+"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Euronews"
+],
+"link":"https://es.euronews.com/2026/12/14/bp-acuerda-vender-su-negocio-del-mar-del-norte-a-serica-energy-por-hasta-3600-millones",
+"via":"gdelt"
+},
+{
 "title":"1. Goldman Sachs Predicts Global Energy Investment Boom After Hormuz Crisis",
-"source":"OilPrice.com",
-"date":"2026-12-16T10:20:00+00:00",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-16T11:00:00+00:00",
 "n":1,
 "trust":"press",
 "query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
@@ -578,9 +589,27 @@
 "geopolitics"
 ],
 "outlets":[
-"OilPrice.com"
+"Crude Oil Prices Today | OilPrice.com"
 ],
 "link":"https://oilprice.com/Latest-Energy-News/World-News/1-Goldman-Sachs-Predicts-Global-Energy-Investment-Boom-After-Hormuz-Crisis.html",
+"via":"gdelt"
+},
+{
+"title":"EU households could face record gas bills in 2027 even as wholesale prices ease",
+"source":"Euronews.com",
+"date":"2026-12-16T10:48:46+00:00",
+"n":1,
+"trust":"press",
+"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"lang":"en",
+"topics":[
+"markets",
+"gas"
+],
+"outlets":[
+"Euronews.com"
+],
+"link":"https://www.euronews.com/2026/12/16/eu-households-could-face-record-gas-bills-in-2027-even-as-wholesale-prices-ease",
 "via":"feed",
 "noai":true
 },
@@ -692,7 +721,7 @@
 },
 {
 "title":"Portugal generates more than 75% of electricity from renewables with wind power leading the way",
-"source":"Euronews.com",
+"source":"Euronews",
 "date":"2026-12-14T15:30:00+00:00",
 "n":1,
 "trust":"press",
@@ -703,14 +732,14 @@
 "power"
 ],
 "outlets":[
-"Euronews.com"
+"Euronews"
 ],
 "link":"https://www.euronews.com/2026/12/14/portugal-generates-over-75-of-november-electricity-from-renewable-sources",
 "via":"gdelt"
 },
 {
 "title":"BP, Kuzey Denizi işini Serica Energy'ye satışı için anlaştı: Değer 3,34 milyar avroya kadar",
-"source":"Euronews.com",
+"source":"Euronews",
 "date":"2026-12-14T12:30:00+00:00",
 "n":1,
 "trust":"press",
@@ -718,14 +747,14 @@
 "lang":"en",
 "topics":[],
 "outlets":[
-"Euronews.com"
+"Euronews"
 ],
 "link":"https://tr.euronews.com/2026/12/14/bp-kuzey-denizi-isini-serica-energyye-satisi-icin-anlasti-deger-334-milyar-avroya-kadar",
 "via":"gdelt"
 },
 {
 "title":"BP verkauft Nordsee-Geschäft an Serica Energy für bis zu 3,34 Mrd. €",
-"source":"Euronews.com",
+"source":"Euronews",
 "date":"2026-12-14T11:15:00+00:00",
 "n":1,
 "trust":"press",
@@ -733,14 +762,14 @@
 "lang":"en",
 "topics":[],
 "outlets":[
-"Euronews.com"
+"Euronews"
 ],
 "link":"https://de.euronews.com/2026/12/14/bp-verkauft-nordsee-geschaft-an-serica-energy-fur-bis-zu-334-mrd",
 "via":"gdelt"
 },
 {
 "title":"Η BP πουλάει τις δραστηριότητες στη Βόρεια Θάλασσα στη Serica Energy έναντι 3,34 δις",
-"source":"Euronews.com",
+"source":"Euronews",
 "date":"2026-12-14T10:00:00+00:00",
 "n":1,
 "trust":"press",
@@ -748,14 +777,14 @@
 "lang":"en",
 "topics":[],
 "outlets":[
-"Euronews.com"
+"Euronews"
 ],
 "link":"https://gr.euronews.com/2026/12/14/bp-agrees-to-sell-north-sea-business-to-serica-energy-for-up-to-334bn",
 "via":"gdelt"
 },
 {
 "title":"BP согласилась продать бизнес на Северном море Serica Energy за $3,6 млрд",
-"source":"Euronews.com",
+"source":"Euronews",
 "date":"2026-12-14T09:15:00+00:00",
 "n":1,
 "trust":"press",
@@ -763,7 +792,7 @@
 "lang":"en",
 "topics":[],
 "outlets":[
-"Euronews.com"
+"Euronews"
 ],
 "link":"https://ru.euronews.com/2026/12/14/bp-agrees-to-sell-north-sea-business-to-serica-energy-for-up-to-334bn",
 "via":"gdelt"
@@ -844,12 +873,12 @@
 {
 "date":"2026-12-16",
 "gn_found_pct":9.8,
-"gn_found_with_site_pct":13.7,
-"alt_only_pct":10.6,
-"gn_stories":2154,
-"alt_stories":132,
+"gn_found_with_site_pct":13.8,
+"alt_only_pct":11.9,
+"gn_stories":2160,
+"alt_stories":135,
 "gdelt_hours":0.7,
-"gn_hours":1.6
+"gn_hours":1.7
 }
 ]
 }

@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-16T10:46:00+00:00",
+ "updated": "2026-12-16T11:47:14+00:00",
  "outlets": [
   {
    "outlet": "Newsquawk",
    "site": "newsquawk.com",
    "n": 2,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "01net",
-   "site": "01net.it",
-   "n": 1,
    "first_seen": "2026-12-16"
   },
   {
@@ -50,6 +44,18 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "kalkine.ca",
+   "site": "kalkine.ca",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "news.brgbuildingsolutions.com",
    "site": "news.brgbuildingsolutions.com",
    "n": 1,
@@ -58,12 +64,6 @@
   {
    "outlet": "NucNet",
    "site": "nucnet.org",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "PressTV",
-   "site": "presstv.co.uk",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -88,6 +88,12 @@
   {
    "outlet": "Tchadinfos",
    "site": "tchadinfos.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Telecompaper",
+   "site": "telecompaper.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
