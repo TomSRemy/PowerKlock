@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T06:32:37+00:00",
+ "updated": "2026-12-16T16:32:09+00:00",
  "asof": "2026-12-16",
  "engine": "brief",
  "brief_written": "2026-12-16T04:52:08+00:00",
@@ -27,6 +27,14 @@
    "text": "Le dossier des contrats solaires S06-S10 n'est pas clos : après leur résiliation dans le budget, des députés de la majorité veulent saisir le Conseil constitutionnel.",
    "text_en": "The S06-S10 solar contracts case is not closed: after their termination in the budget, majority MPs want to refer it to the Constitutional Council.",
    "tone": "flat"
+  },
+  {
+   "topic": "Depuis ce matin",
+   "topic_en": "Since this morning",
+   "kind": "since",
+   "text": "Day-ahead de demain 176 €/MWh (+11 % sur aujourd'hui) ; nucléaire disponible 50,5 GW (−0,7 GW depuis ce matin).",
+   "text_en": "Tomorrow's day-ahead 176 €/MWh (+11 % on today); nuclear available 50.5 GW (−0.7 GW since this morning).",
+   "tone": "up"
   }
  ],
  "outlook": {
