@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-16T16:47:07+00:00",
+ "updated": "2026-12-16T17:47:44+00:00",
  "outlets": [
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
   {
    "outlet": "BusinessGreen",
    "site": "businessgreen.com",
@@ -20,26 +26,20 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "FinanceFeeds",
+   "site": "financefeeds.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "HorizonActu.fr",
    "site": "horizonactu.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Maison & Travaux",
-   "site": "maison-travaux.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "mediacongo.net",
    "site": "mediacongo.net",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "mesinfos",
-   "site": "mesinfos.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -56,20 +56,8 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "NucNet",
-   "site": "nucnet.org",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "Philenews",
    "site": "en.philenews.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "PressTV",
-   "site": "presstv.co.uk",
    "n": 1,
    "first_seen": "2026-12-16"
   },
