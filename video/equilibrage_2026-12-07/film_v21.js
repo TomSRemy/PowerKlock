@@ -730,7 +730,7 @@
       if (!cap.screens) { k0 = Math.min(k0, done); if (j === M - 1) k1 = N; if (k1 < k0) k1 = k0; }
       done = Math.max(done, k1);
       const anim = 0.6 * def.anim.slice(k0, k1).reduce((a, b) => a + b, 0), p = Rythme.sceneDuration({ caption: text, anim }); // the text sets the pace, the screens fit inside it (Tom, 16 Dec.)
-      items.push({ kind: 'scene', id: `s${si + 1}.${j + 1}`, sec: di, title: sec.title, text, k0, k1, dur: p.dur, pacing: p });
+      const extra = (cap && cap.extra) || 0; items.push({ kind: 'scene', id: `s${si + 1}.${j + 1}`, sec: di, title: sec.title, text, k0, k1, dur: Math.round((p.dur + extra) * 100) / 100, pacing: p, extra });
     });
   });
   items.push({ kind: 'end', id: 'fin', dur: ENDDUR });
@@ -759,7 +759,7 @@
     const wt = Rythme.wordTimes(text, dur), units = wt.units.map((u, ui) => wt.words.filter((w) => w.unit === ui)), n = units.length;
     const wOf = (w) => (w.c ? 600 : 500);
     let pick = null;
-    if (brk != null && !fitsOne(text)) { let acc = 0, c = 0; while (c < n && acc < brk) { acc += units[c].reduce((a, w) => a + w.w.length, 0); c++; } for (const size of [CAPSIZE, 36, 34, 32]) { const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0)), span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
+    if (false) { let acc = 0, c = 0; while (c < n && acc < brk) { acc += units[c].reduce((a, w) => a + w.w.length, 0); c++; } for (const size of [CAPSIZE, 36, 34, 32]) { const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0)), span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
         pick = { size, cut: c, score: size === CAPSIZE ? 0 : 90 }; if (span(0, c) <= CAPMAX && span(c, n) <= CAPMAX) break; } }
     if (!pick) for (const size of [CAPSIZE]) {
       const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0));
@@ -769,16 +769,9 @@
     if (!pick) for (const size of [CAPSIZE, 36, 34]) {
       const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0));
       const span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
-      for (let c = 1; c < n; c++) {
-        const w1 = span(0, c), w2 = span(c, n); if (w1 > CAPMAX || w2 > CAPMAX) continue;
-        const lw = units[c - 1][units[c - 1].length - 1], fw = units[c][0], f = fw.w.toLowerCase().replace(/[.,;:!?]/g, '');
-        // a line ends where a sentence or clause ends (. ? ! : ;); otherwise the first line is filled like ordinary text (Tom, 16 Dec.: no break mid-sentence)
-        let sc = /[:;.?!]$/.test(lw.w) || units[c - 1].some((w) => w.thin) ? Math.abs(w1 - w2) / CAPMAX * 20 : /,$/.test(lw.w) ? 50 + Math.abs(w1 - w2) / CAPMAX * 40 + (Math.min(w1, w2) < 0.4 * Math.max(w1, w2) ? 200 : 0) : (STRONG.has(f) || CONN.has(f)) ? 70 + Math.abs(w1 - w2) / CAPMAX * 40 + (Math.min(w1, w2) < 0.3 * Math.max(w1, w2) ? 200 : 0) : 100 + (CAPMAX - w1) / CAPMAX * 100 + (w2 < 0.3 * CAPMAX ? 120 : 0);
-        if (DANGLE.test(lw.w)) sc += 300;
-        if (lw.g >= 0 && lw.g === fw.g) sc += 500;
-        sc += (40 - size) * 4;
-        if (!pick || sc < pick.score) pick = { size, cut: c, score: sc };
-      }
+      // like a book (Tom, 16 Dec.): fill the first line to the end, then go to the next line
+      let c = n - 1; while (c > 1 && span(0, c) > CAPMAX) c--;
+      if (span(0, c) <= CAPMAX && span(c, n) <= CAPMAX) pick = { size, cut: c, score: (40 - size) * 4 };
       if (pick) break;
     }
     if (!pick) pick = { size: 30, cut: Math.ceil(n / 2), score: 999 };

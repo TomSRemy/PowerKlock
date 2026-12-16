@@ -30,10 +30,11 @@ for ln in open(os.path.join(HERE, src), encoding='utf-8'):
     if ln.startswith('## '): sections.append({'title': ln[3:].strip(), 'captions': []})
     elif ln.startswith('- ') and sections:
         sec = sections[-1]
-        raw = ln[2:].strip(); tag = re.match(r'^\[(\d+)(?:-(\d+))?\]\s*', raw)
+        raw = ln[2:].strip(); tag = re.match(r'^\[(\d+)(?:-(\d+))?(?:\s*\+([\d.]+))?\]\s*', raw)
         if tag: raw = raw[tag.end():]
         text = re.sub(r'\*\*(.+?)\*\*', lambda m: '{%s:%s}' % (colour(m.group(1), sec['title']), m.group(1)), raw)
-        sec['captions'].append({'text': text, 'screens': [int(tag.group(1)), int(tag.group(2) or tag.group(1))]} if tag else text)
+        text = text.replace(' | ', ' ')
+        sec['captions'].append({'text': text, 'screens': [int(tag.group(1)), int(tag.group(2) or tag.group(1))], 'extra': float(tag.group(3) or 0)} if tag else text)
 out = {'source': src, 'sections': sections}
 json.dump(out, open(os.path.join(HERE, 'captions_v21.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 n = sum(len(s['captions']) for s in sections)
