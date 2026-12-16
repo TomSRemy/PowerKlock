@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:47:14+00:00",
+ "updated": "2026-12-16T12:16:22+00:00",
  "outlets": [
   {
    "outlet": "Newsquawk",
@@ -50,8 +50,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
+   "outlet": "mediacongo.net",
+   "site": "mediacongo.net",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Mon Auto Neuve",
+   "site": "monautoneuve.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -86,8 +92,20 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "Tchadinfos",
    "site": "tchadinfos.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Techerati",
+   "site": "techerati.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -98,20 +116,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Zawya",
-   "site": "zawya.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "Министерство иностранных дел Российской Федерации",
    "site": "mid.ru",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "УкрАгроКонсалт",
+   "site": "ukragroconsult.com",
    "n": 1,
    "first_seen": "2026-12-16"
   }
