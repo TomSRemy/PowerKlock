@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-16T09:47:48+00:00",
+ "updated": "2026-12-16T10:46:00+00:00",
  "outlets": [
   {
-   "outlet": "Maison & Travaux",
-   "site": "maison-travaux.fr",
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
    "n": 2,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
    "first_seen": "2026-12-16"
   },
   {
@@ -16,6 +22,12 @@
   {
    "outlet": "echoduberry.fr",
    "site": "echoduberry.fr",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Enlit World",
+   "site": "enlit.world",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -44,14 +56,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "NucNet",
+   "site": "nucnet.org",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "NucNet",
-   "site": "nucnet.org",
+   "outlet": "PressTV",
+   "site": "presstv.co.uk",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -70,12 +82,6 @@
   {
    "outlet": "SecretNews",
    "site": "secretnews.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Shipping Telegraph",
-   "site": "shippingtelegraph.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
