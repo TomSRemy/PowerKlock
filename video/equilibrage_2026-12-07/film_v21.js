@@ -280,11 +280,11 @@
     const n = E(st(0, 0.02, 0.22));
     txt('Lundi 7 décembre 2026 · 15 h 15 · France', W / 2, 222, { size: 36, col: C.dis, align: 'center', alpha: E(st(0, 0, 0.15)) });
     ctx.save(); shadow(rgba(C.r, 0.4), 30); txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n }); ctx.restore();
-    txt('prix des écarts payé par les responsables d\'équilibre en position courte, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
+    txt('prix des écarts payé par les responsables d\'équilibre en écart négatif, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Inédit', 'en France', E(st(0, 0.5, 0.72)));
     tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'même quart d\'heure', E(st(0, 0.62, 0.84)));
-    tile(x0 + 2 * (tw_ + g), y, tw_, h, 'FRÉQUENCE DU RÉSEAU EUROPÉEN', '27 min', 'sous sa plage normale', E(st(0, 0.74, 0.96)));
+    tile(x0 + 2 * (tw_ + g), y, tw_, h, 'FRÉQUENCE DU RÉSEAU EUROPÉEN', '27 min', 'sous 49,95 Hz', E(st(0, 0.74, 0.96)));
   }
   function drawS1(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
@@ -307,20 +307,20 @@
       const kx = E(cj(2, 1.0, -0.3)); // × 14 : the gap between the two prices, drawn from the spot up to the peak
       if (kx > 0) { const xb = x - 46, yt = lerp(yS, yI, kx); line([[x - 8, yS], [xb, yS], [xb, yt]], C.y, 3, null, 1); if (kx > 0.98) line([[xb, yI + 30], [xb, yI]], C.y, 3);
         txt('× 14', xb - 22, (yS + yI) / 2 - 66, { size: 64, w: 700, col: C.y, align: 'right', base: 'middle', alpha: E(cj(2, 0.6, 0.2)) });
-        txt('payé par un responsable d\'équilibre en position courte', xb - 22, (yS + yI) / 2 - 14, { size: 24, col: C.sec, align: 'right', alpha: E(fj(2, 0.7, 0.85)) }); }
+        txt('payé par un responsable d\'équilibre en écart négatif', xb - 22, (yS + yI) / 2 - 14, { size: 24, col: C.sec, align: 'right', alpha: E(fj(2, 0.7, 0.85)) }); }
     });
     withA(aF, () => {
       const box = { x: 190, y: 235, w: 1540, h: 470 }, ch = chart(box, 0, 18000, -150, 100), tr = st(3, 0.12, 0.7) * 18000;
       head([['Fréquence du réseau d\'Europe continentale, en Hz', C.txt]]);
       band(ch, () => -50, () => 50, 0, 18000, rgba(C.g, 0.09));
       axes(ch, [-150, -100, -50, 0, 50, 100], (v) => nf(50 + v / 1000, 2), [0, 3600, 7200, 10800, 14400, 18000], (s) => hh(12 + s / 3600));
-      txt('plage normale', box.x + box.w - 12, ch.Y(50) + 30, { size: 24, w: 600, col: C.g, align: 'right' });
+      txt('49,95 à 50,05 Hz', box.x + box.w - 12, ch.Y(50) + 30, { size: 24, w: 600, col: C.g, align: 'right' });
       const [s0, s1] = D.freqLongest, kb = E(st(3, 0.7, 0.8));
       withA(kb, () => { ctx.fillStyle = rgba(C.y, 0.13); ctx.fillRect(ch.X(s0), ch.Y(-50), ch.X(s1) - ch.X(s0), ch.Y(-150) - ch.Y(-50)); });
       ctx.save(); ctx.strokeStyle = C.sec; ctx.lineWidth = 2; ctx.beginPath();
       FBINS.forEach((b, i) => { const s = (i + 0.5) * 18000 / FBINS.length; if (!b || s > tr) return; const x = ch.X(s); ctx.moveTo(x, ch.Y(b[1]) - 1); ctx.lineTo(x, ch.Y(b[0]) + 1); }); ctx.stroke(); ctx.restore();
       const xm = ch.X((s0 + s1) / 2);
-      bubble('27 min sous la plage normale', xm, ch.Y(-50), xm, ch.Y(78), C.y, { alpha: kb });
+      bubble('27 min sous 49,95 Hz', xm, ch.Y(-50), xm, ch.Y(78), C.y, { alpha: kb });
       txt('épisode le plus long depuis au moins 2022', xm, ch.Y(78) - 44, { size: 24, w: 500, col: C.y, align: 'center', alpha: E(st(3, 0.6, 0.75)) });
       bubble('Creux : 49,889 Hz à 14 h 52', ch.X(FMIN_S), ch.Y(FM[FMIN_S]), ch.X(FMIN_S) + 150, ch.Y(FM[FMIN_S]), C.sec, { align: 'left', tc: C.txt, alpha: E(st(3, 0.82, 0.92)) });
     });
@@ -571,7 +571,7 @@
       const kb = E(st(3, 0.45, 0.65)), bx = 1450, by = (yb0 + ax.y) / 2;
       withA(kb, () => { card(bx, by - 78, 330, 156, { r: 10, fill: C.tile, stroke: null, accent: C.y, aw: 4 });
         txt('PAYÉ PAR', bx + 28, by - 34, { size: 22, w: 600, col: C.sec, ls: 0.5 }); txt('les responsables', bx + 28, by + 4, { size: 28, w: 700 });
-        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en position courte', bx + 28, by + 72, { size: 28, w: 700 }); });
+        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en écart négatif', bx + 28, by + 72, { size: 28, w: 700 }); });
     });
   }
 
