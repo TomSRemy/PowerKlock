@@ -1,81 +1,27 @@
 {
- "updated": "2026-12-16T04:47:14+00:00",
+ "updated": "2026-12-16T05:41:47+00:00",
  "outlets": [
   {
-   "outlet": "ABC Bourse",
-   "site": "abcbourse.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Action agricole Picarde",
-   "site": "action-agricole-picarde.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Actual Immo",
-   "site": "actual-immo.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Business in Cameroon",
-   "site": "businessincameroon.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "EnBW",
-   "site": "enbw.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "ePressi",
-   "site": "epressi.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "eurotopics.net",
-   "site": "eurotopics.net",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "IraqiNews",
-   "site": "iraqinews.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "magazine GEO",
-   "site": "geo.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Modes et travaux",
-   "site": "modesettravaux.fr",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "NucNet",
-   "site": "nucnet.org",
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Objectif Gard",
-   "site": "objectifsud.fr",
+   "outlet": "Institute for Energy Economics and Financial Analysis (IEEFA)",
+   "site": "ieefa.org",
    "n": 1,
-   "first_seen": "2026-12-15"
+   "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Oninvest",
-   "site": "en.oninvest.com",
+   "outlet": "Kotak Neo",
+   "site": "kotakneo.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "NucNet",
+   "site": "nucnet.org",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -98,40 +44,16 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Seeking Alpha",
-   "site": "seekingalpha.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
    "outlet": "Tchadinfos",
    "site": "tchadinfos.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Tunisie Numérique",
-   "site": "tunisienumerique.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
-   "outlet": "Ynetnews",
-   "site": "ynetnews.com",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
    "outlet": "ZeGreenWeb",
    "site": "zegreenweb.com",
    "n": 1,
    "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "وكالة صدى نيوز",
-   "site": "sadanews.ps",
-   "n": 1,
-   "first_seen": "2026-12-15"
   }
  ]
 }
