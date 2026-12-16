@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-16T12:46:04+00:00",
+ "updated": "2026-12-16T13:47:36+00:00",
  "outlets": [
-  {
-   "outlet": "Maison & Travaux",
-   "site": "maison-travaux.fr",
-   "n": 2,
-   "first_seen": "2026-12-16"
-  },
   {
    "outlet": "01net",
    "site": "01net.it",
@@ -52,12 +46,6 @@
   {
    "outlet": "kalkine.ca",
    "site": "kalkine.ca",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "mediacongo.net",
-   "site": "mediacongo.net",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -124,12 +112,6 @@
   {
    "outlet": "Telecompaper",
    "site": "telecompaper.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "UkrMedia News",
-   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-16"
   },

@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-16T12:59:00+00:00",
+"updated":"2026-12-16T13:59:36+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,22 +7,22 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-09T12:59:00+00:00",
-"to":"2026-12-16T12:59:00+00:00",
+"from":"2026-12-09T13:59:36+00:00",
+"to":"2026-12-16T13:59:36+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2158,
-"alt_stories":136,
-"gn_articles":3127,
-"alt_articles":215,
-"gn_found_pct":9.8,
-"gn_found_with_site_pct":13.9,
-"alt_only_pct":11.8,
+"gn_stories":2142,
+"alt_stories":137,
+"gn_articles":3125,
+"alt_articles":216,
+"gn_found_pct":9.7,
+"gn_found_with_site_pct":13.8,
+"alt_only_pct":11.7,
 "gn_articles_same_pct":4.7,
-"alt_gdelt_articles":97,
+"alt_gdelt_articles":98,
 "alt_feed_articles":118
 },
 "by_topic":{
@@ -33,44 +33,44 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":30,
-"gn_found_pct":6.7,
+"gn_stories":26,
+"gn_found_pct":7.7,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":129,
-"gn_found_pct":9.3,
-"alt_stories":10,
+"gn_stories":130,
+"gn_found_pct":10.0,
+"alt_stories":9,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":307,
-"gn_found_pct":12.7,
-"alt_stories":27,
-"alt_only_pct":11.1
+"gn_stories":308,
+"gn_found_pct":12.0,
+"alt_stories":28,
+"alt_only_pct":10.7
 },
 "geopolitics":{
-"gn_stories":338,
-"gn_found_pct":29.0,
+"gn_stories":329,
+"gn_found_pct":28.6,
 "alt_stories":33,
-"alt_only_pct":12.1
+"alt_only_pct":9.1
 },
 "markets":{
 "gn_stories":127,
-"gn_found_pct":4.7,
+"gn_found_pct":5.5,
 "alt_stories":3,
 "alt_only_pct":66.7
 },
 "other":{
-"gn_stories":858,
-"gn_found_pct":5.8,
+"gn_stories":852,
+"gn_found_pct":5.9,
 "alt_stories":40,
 "alt_only_pct":17.5
 },
 "power":{
-"gn_stories":334,
-"gn_found_pct":4.5,
+"gn_stories":333,
+"gn_found_pct":3.9,
 "alt_stories":16,
 "alt_only_pct":18.8
 },
@@ -81,10 +81,10 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":320,
-"gn_found_pct":8.8,
-"alt_stories":30,
-"alt_only_pct":6.7
+"gn_stories":322,
+"gn_found_pct":8.7,
+"alt_stories":31,
+"alt_only_pct":9.7
 },
 "support":{
 "gn_stories":7,
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1404,
-"gn_found_pct":12.4,
+"gn_stories":1389,
+"gn_found_pct":12.3,
 "alt_stories":103,
-"alt_only_pct":13.6
+"alt_only_pct":12.6
 },
 "fr":{
-"gn_stories":754,
-"gn_found_pct":5.0,
-"alt_stories":33,
-"alt_only_pct":6.1
+"gn_stories":753,
+"gn_found_pct":4.9,
+"alt_stories":34,
+"alt_only_pct":8.8
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1923,
-"alt_articles":161,
-"gn_found_pct":16.4,
-"alt_only_pct":11.2
+"gn_articles":1930,
+"alt_articles":162,
+"gn_found_pct":16.9,
+"alt_only_pct":11.1
 },
 "association":{
 "gn_articles":16,
@@ -133,9 +133,9 @@
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":565,
+"gn_articles":560,
 "alt_articles":3,
-"gn_found_pct":11.3,
+"gn_found_pct":10.7,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,9 +145,9 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":457,
+"gn_articles":453,
 "alt_articles":41,
-"gn_found_pct":32.8,
+"gn_found_pct":33.1,
 "alt_only_pct":2.4
 }
 },
@@ -156,7 +156,7 @@
 "gdelt_hours":0.7,
 "feed_hours":0.7,
 "alt_minus_gn_hours":-0.1,
-"pairs":117
+"pairs":118
 },
 "misses_gn":[
 {
@@ -177,7 +177,7 @@
 "title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
 "source":"Yahoo Actualités",
 "date":"2026-12-10T13:21:00+00:00",
-"n":10,
+"n":12,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -188,13 +188,34 @@
 ],
 "outlets":[
 "BFM",
+"Connaissance des Énergies",
 "Econostrum.info",
 "Jean-Marc Morandini",
 "L'Indépendant",
-"La Montagne",
-"Le Berry Républicain"
+"La Montagne"
 ],
 "site_feeds":true
+},
+{
+"title":"Oil prices fall to four-month low as demand worries outweigh shipping threats",
+"source":"Reuters",
+"date":"2026-12-15T20:27:43+00:00",
+"n":11,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"Energy Connects",
+"Euronext Markets: Real-time Stock Market Data | live",
+"Reuters",
+"Trading Economics",
+"TradingView"
+],
+"site_feeds":false
 },
 {
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
@@ -218,23 +239,22 @@
 "site_feeds":true
 },
 {
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":9,
+"title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
+"source":"Offshore Magazine",
+"date":"2026-12-16T01:16:43+00:00",
+"n":8,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
+"query":"site:offshore-mag.com gas OR LNG OR wind",
+"lang":"en",
 "topics":[
-"renewables",
 "deal"
 ],
 "outlets":[
-"ABC Bourse",
 "Bourse Direct",
 "Boursier.com",
 "Connaissance des Énergies",
 "Les Echos",
+"Offshore Magazine",
 "Option Finance"
 ],
 "site_feeds":true
@@ -287,27 +307,6 @@
 "site_feeds":false
 },
 {
-"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
-"source":"Haaretz",
-"date":"2026-12-12T06:55:00+00:00",
-"n":7,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Standard",
-"HDFC Sky",
-"Haaretz",
-"The Economic Times",
-"The Guardian",
-"The Independent"
-],
-"site_feeds":false
-},
-{
 "title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
 "source":"Contexte",
 "date":"2026-12-11T07:03:09+00:00",
@@ -329,20 +328,57 @@
 "site_feeds":true
 },
 {
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
-"n":7,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
-"lang":"en",
+"title":"Il doit piloter l’arrivée du nouveau nucléaire : qui est Olivier Lamarre, remplaçant de Cédric Lewandoski à la tête des centrales nucléaires et thermiques d’EDF ?",
+"source":"L'Usine Nouvelle",
+"date":"2026-12-16T13:46:09+00:00",
+"n":6,
+"trust":"press",
+"query":"site:usinenouvelle.com électricité OR énergie OR renouvelables OR nucléaire OR batteries",
+"lang":"fr",
 "topics":[
-"markets"
+"power"
 ],
 "outlets":[
+"Boursier.com",
+"Contexte",
+"L'Usine Nouvelle",
+"Les Echos",
 "TradingView"
 ],
-"noai":true,
+"site_feeds":true
+},
+{
+"title":"Current price of oil as of December 16, 2026",
+"source":"Fortune",
+"date":"2026-12-16T12:00:00+00:00",
+"n":6,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Fortune"
+],
+"site_feeds":false
+},
+{
+"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
+"source":"The Economic Times",
+"date":"2026-12-12T04:42:23+00:00",
+"n":6,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"Business Standard",
+"HDFC Sky",
+"The Economic Times",
+"The Guardian",
+"The Independent"
+],
 "site_feeds":false
 },
 {
@@ -409,76 +445,47 @@
 "site_feeds":false
 },
 {
-"title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
-"source":"Council, European Union",
-"date":"2026-12-11T03:41:46+00:00",
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
 "n":6,
-"trust":"press",
-"query":"site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
-"topics":[],
-"outlets":[
-"Council, European Union"
+"topics":[
+"markets"
 ],
+"outlets":[
+"TradingView"
+],
+"noai":true,
 "site_feeds":false
 },
 {
-"title":"Current price of oil as of Dec. 16, 2026",
-"source":"Fortune",
-"date":"2026-12-16T12:00:00+00:00",
+"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:00+00:00",
 "n":5,
 "trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[],
-"outlets":[
-"Fortune"
-],
-"site_feeds":false
-},
-{
-"title":"Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
-"source":"Contexte",
-"date":"2026-12-16T07:06:31+00:00",
-"n":5,
-"trust":"press",
-"query":"site:contexte.com énergie",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
 "lang":"fr",
 "topics":[
-"power"
+"renewables",
+"deal"
 ],
 "outlets":[
+"ABC Bourse",
 "Boursier.com",
-"Contexte",
+"Connaissance des Énergies",
 "Les Echos",
-"TradingView"
+"Renewables Now"
 ],
 "site_feeds":true
 },
 {
-"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
-"source":"Reuters",
-"date":"2026-12-14T15:01:53+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Recorder",
-"CNBC",
-"Inspenet",
-"Reuters",
-"Yahoo Finance"
-],
-"site_feeds":false
-},
-{
-"title":"Les stocks de gaz de la Belgique à un niveau exceptionnellement bas",
-"source":"L'Echo",
-"date":"2026-12-14T05:13:51+00:00",
+"title":"Les stocks de gaz à un niveau exceptionnellement bas",
+"source":"7sur7.be",
+"date":"2026-12-12T07:29:41+00:00",
 "n":5,
 "trust":"press",
 "query":"NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
@@ -491,6 +498,20 @@
 "L'Echo",
 "Le Soir",
 "Sudinfo"
+],
+"site_feeds":false
+},
+{
+"title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
+"source":"Council, European Union",
+"date":"2026-12-11T03:41:46+00:00",
+"n":5,
+"trust":"press",
+"query":"site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Council, European Union"
 ],
 "site_feeds":false
 },
@@ -516,27 +537,6 @@
 "site_feeds":false
 },
 {
-"title":"Nouvelle mauvaise surprise pour les ménages : le prix du gaz augmente encore au 1er janvier, voici qui paiera 12 euros de plus par mois",
-"source":"Midi Libre",
-"date":"2026-12-10T10:02:00+00:00",
-"n":5,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Actu.fr",
-"Commission de régulation de l'énergie | CRE",
-"Connaissance des Énergies",
-"Midi Libre",
-"www.prudencia.media"
-],
-"site_feeds":true
-},
-{
 "title":"Tanker Profit Boom Fails to Fuel Green Shipping Transition, Executive Says",
 "source":"Marine Link",
 "date":"2026-12-10T09:56:25+00:00",
@@ -556,6 +556,23 @@
 }
 ],
 "misses_alt":[
+{
+"title":"Deux nouveaux padels solaires signés SeeYouSun",
+"source":"pv magazine France",
+"date":"2026-12-16T13:00:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:pv-magazine.fr",
+"lang":"fr",
+"topics":[
+"renewables"
+],
+"outlets":[
+"pv magazine France"
+],
+"link":"https://www.pv-magazine.fr/2026/12/16/deux-nouveaux-padels-solaires-signes-seeyousun/",
+"via":"feed"
+},
 {
 "title":"Qatar recupera su producción de gas licuado, mientras un segundo metanero es alcanzado en el estrecho de Ormuz",
 "source":"Euronews",
@@ -590,24 +607,6 @@
 "Euronews.com"
 ],
 "link":"https://www.euronews.com/2026/12/16/eu-households-could-face-record-gas-bills-in-2027-even-as-wholesale-prices-ease",
-"via":"feed",
-"noai":true
-},
-{
-"title":"Goldman Sachs Predicts Global Energy Investment Boom After Hormuz Crisis",
-"source":"OilPrice.com",
-"date":"2026-12-16T10:20:00+00:00",
-"n":1,
-"trust":"press",
-"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"OilPrice.com"
-],
-"link":"https://oilprice.com/Latest-Energy-News/World-News/1-Goldman-Sachs-Predicts-Global-Energy-Investment-Boom-After-Hormuz-Crisis.html",
 "via":"feed",
 "noai":true
 },
@@ -870,11 +869,11 @@
 },
 {
 "date":"2026-12-16",
-"gn_found_pct":9.8,
-"gn_found_with_site_pct":13.9,
-"alt_only_pct":11.8,
-"gn_stories":2158,
-"alt_stories":136,
+"gn_found_pct":9.7,
+"gn_found_with_site_pct":13.8,
+"alt_only_pct":11.7,
+"gn_stories":2142,
+"alt_stories":137,
 "gdelt_hours":0.7,
 "gn_hours":1.6
 }
