@@ -269,6 +269,7 @@ def load_daily(conn, paths):
     """paths: daily files to (re)load. Returns rows written."""
     rows = 0
     batch_p, batch_g, batch_l = [], [], []
+    priced = {}   # day -> zones with a price in the file
     for path in paths:
         ds = os.path.basename(path)[:10]
         d = date.fromisoformat(ds)
@@ -276,6 +277,7 @@ def load_daily(conn, paths):
         if not j or not isinstance(j.get('zones'), dict):
             continue
         zones = {c: z for c, z in j['zones'].items() if isinstance(z, dict)}
+        priced[d] = []
         prev = read_json(os.path.join(DATA, 'history', 'daily', (d - timedelta(days=1)).isoformat() + '.json')) or {}
         pzs = prev.get('zones') if isinstance(prev.get('zones'), dict) else {}
         aligned = j.get('slotTz') == 'Europe/Paris'
@@ -284,6 +286,7 @@ def load_daily(conn, paths):
             pr = price_row(code, d, z, 'flat_zero_feed' if code in flagged else None)
             if pr:
                 batch_p.append(pr)
+                priced[d].append(code)
             pz = pzs.get(code) if isinstance(pzs, dict) else None
             batch_g.extend(generation_rows(code, d, z, pz, aligned))
             lr = load_row(code, d, z, pz, aligned)
@@ -293,7 +296,26 @@ def load_daily(conn, paths):
             rows += flush_daily(conn, batch_p, batch_g, batch_l)
             batch_p, batch_g, batch_l = [], [], []
     rows += flush_daily(conn, batch_p, batch_g, batch_l)
+    rows += drop_stale_prices(conn, priced)
     return rows
+
+
+def drop_stale_prices(conn, priced):
+    """The warehouse mirrors the daily files: a zone whose price was taken out of a day's file (a wrong day
+    removed by scripts/heal_price_gaps.py, e.g. 21 Nov. 2026 holding the 22nd's prices) leaves the warehouse too,
+    a hole rather than a wrong day. Only days whose file has at least one priced zone are touched."""
+    days = [(d, zs) for d, zs in priced.items() if zs]
+    if not days:
+        return 0
+    n = 0
+    with conn.cursor() as cur:
+        for d, zs in days:
+            cur.execute("delete from market.da_price_day where delivery_date = %s and not (zone = any(%s))", (d, zs))
+            if cur.rowcount:
+                log(f'  {d}: {cur.rowcount} price rows no longer in the file removed')
+                n += cur.rowcount
+    conn.commit()
+    return n
 
 
 def flush_daily(conn, bp, bg, bl):
@@ -333,7 +355,18 @@ def load_commodities(conn):
             for p in s.get('points') or []:
                 if isinstance(p, (list, tuple)) and len(p) >= 2 and num(p[1]) is not None:
                     pts[(key, p[0])] = num(p[1])
+    # gas calendar-year contracts (calYears: {"ttf": {"2027": {"dates", "values"}}}), stored next to the power
+    # calendar contracts, same licence and access rules (market.forward_contract_close, 034_mcp_sql.sql)
+    cal = []
+    for gas, years in ((read_json(os.path.join(DATA, 'history', 'commodities_series.json')) or {}).get('calYears') or {}).items():
+        for yr, s in (years or {}).items():
+            for d, v in zip((s or {}).get('dates') or [], (s or {}).get('values') or []):
+                if num(v) is not None:
+                    cal.append((gas.upper(), 'Cal' + str(yr), d, num(v), 'EUR'))
     with conn.cursor() as cur:
+        if cal:
+            cur.executemany("""insert into market.forward_contract_close (market, contract, trade_date, value, currency) values (%s,%s,%s,%s,%s)
+                on conflict (market, contract, trade_date) do update set value = excluded.value, currency = excluded.currency""", cal)
         cur.executemany("""insert into market.commodity (key, name, unit, contract) values (%s,%s,%s,%s)
             on conflict (key) do update set name = excluded.name, unit = excluded.unit, contract = excluded.contract""",
                         [(k,) + v for k, v in meta.items()])
@@ -341,7 +374,7 @@ def load_commodities(conn):
             on conflict (key, trade_date) do update set value = excluded.value""",
                         [(k, d, v) for (k, d), v in pts.items()])
     conn.commit()
-    return len(meta) + len(pts)
+    return len(meta) + len(pts) + len(cal)
 
 
 def load_forwards(conn):
@@ -412,6 +445,33 @@ def load_flows(conn, paths):
         with conn.cursor() as cur:
             cur.executemany("""insert into market.crossborder_flow_day (country, neighbour, delivery_date, mw) values (%s,%s,%s,%s)
                 on conflict (country, neighbour, delivery_date) do update set mw = excluded.mw""", batch)
+        conn.commit()
+        rows += len(batch)
+    return rows
+
+
+def load_bess_fleet(conn, paths):
+    """grid batteries per zone (data/history/bess_fleet/<ZONE>/YYYY-MM.json, scripts/fetch_bess_fleet.py)"""
+    rows = 0
+    for path in paths:
+        m = read_json(path) or {}
+        zone = m.get('zone') or os.path.basename(os.path.dirname(path))
+        batch = []
+        for ds, v in (m.get('days') or {}).items():
+            if not isinstance(v, dict):
+                continue
+            arr = lambda k: [num(x) for x in v[k]] if isinstance(v.get(k), list) and any(x is not None for x in v[k]) else None
+            dis, ch = arr('d'), arr('c')
+            if dis is None and ch is None:
+                continue
+            batch.append((zone, ds, v.get('r') or 15, dis, ch, v.get('src') or 'ec'))
+        if not batch:
+            continue
+        with conn.cursor() as cur:
+            ensure_zones(cur, {zone})
+            cur.executemany("""insert into market.bess_fleet_day (zone, delivery_date, resolution_min, discharge_mw, charge_mw, source)
+                values (%s,%s,%s,%s,%s,%s) on conflict (zone, delivery_date) do update set resolution_min = excluded.resolution_min,
+                discharge_mw = excluded.discharge_mw, charge_mw = excluded.charge_mw, source = excluded.source, loaded_at = now()""", batch)
         conn.commit()
         rows += len(batch)
     return rows
@@ -707,6 +767,13 @@ def main():
             if ftodo:
                 n = load_flows(conn, ftodo); log(f'load_flows: {n} rows from {len(ftodo)} files'); rows += n
                 mark_loaded(conn, ftodo); files_read += len(ftodo)
+
+            # grid batteries per zone (monthly files)
+            bess = sorted(glob.glob(os.path.join(DATA, 'history', 'bess_fleet', '*', '*.json')))
+            btodo = changed(conn, bess, args.full)
+            if btodo:
+                n = load_bess_fleet(conn, btodo); log(f'load_bess_fleet: {n} days from {len(btodo)} files'); rows += n
+                mark_loaded(conn, btodo); files_read += len(btodo)
 
             # France national generation (RTE éCO2mix monthly files)
             e2m = sorted(glob.glob(os.path.join(DATA, 'history', 'rte', '[0-9]*.json')))

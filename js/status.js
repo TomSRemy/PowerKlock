@@ -190,7 +190,7 @@
 (function () {
   const esc = PK.esc;   // js/pk-core.js
   const when = s => s ? new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' }) : '–';
-  const NAME = { prices: 'Day-ahead prices', generation: 'France production by source', rte: 'RTE éCO2mix', commodities: 'Fuels and carbon', forwards: 'Power forwards', drivers: 'What drives the price', cr: 'Parks under CR (ODRÉ)', activation: 'Activation prices', pricecheck: 'Prices vs second source', gencheck: 'France production vs second source', mktcheck: 'Brent, EUR/USD vs second source', storage: 'Storage' };
+  const NAME = { prices: 'Day-ahead prices', generation: 'France production by source', rte: 'RTE éCO2mix', commodities: 'Fuels and carbon', forwards: 'Power forwards', drivers: 'What drives the price', cr: 'Parks under CR (ODRÉ)', activation: 'Activation prices', pricecheck: 'Prices vs second source', flows: 'Cross-border flows', batteries: 'Grid batteries', gencheck: 'France production vs second source', mktcheck: 'Brent, EUR/USD vs second source', storage: 'Storage' };
   // the job (scripts/check_data_gaps.py) writes each line in English (what, repair) and in French (what_fr, repair_fr);
   // a line written before it did (still in "Filled in the last 30 days") is rewritten here, the frequent ones
   const FRW = [[/^(\d{4}-\d{2}-\d{2}): no day-ahead file$/, '$1 : pas de fichier day-ahead'],

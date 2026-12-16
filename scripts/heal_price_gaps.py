@@ -7,12 +7,21 @@ prices (21 Nov 2026: France and six other zones not yet published for the day, t
 day): it is asked again; when ENTSO-E still has no document for the day, those prices are removed, a hole
 rather than a wrong day.
 
+When ENTSO-E still has nothing for a day at least three days old, the prices come from Energy-Charts (Fraunhofer
+ISE, CC BY 4.0, which republishes the same EPEX / Nord Pool auction results; scripts/verify_prices.py compares the
+two sources every day): 21 Nov. 2026 France and the Netherlands stayed empty for weeks, ENTSO-E answering with
+the 22nd only. A zone priced the next day but not this day counts as a hole too, not only the main zones.
+
     ENTSOE_TOKEN=… python scripts/heal_price_gaps.py [--days 400]
 """
 import json, os, sys, time
 from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import enrich_summary as es
+from verify_prices import EC, ec_prices
+from datetime import datetime
+from zoneinfo import ZoneInfo
+PARIS = ZoneInfo('Europe/Paris')
 
 LOG = []
 KEY = ['FR', 'DE_LU', 'BE', 'NL', 'ES', 'PT', 'IT_NORD', 'CH', 'AT', 'GB']
@@ -26,11 +35,36 @@ def series(z):
     return h if h and len({v for v in h if v is not None}) > 4 else None
 
 
+def ec_day(z, d):
+    """96 quarter-hours of delivery day d (Paris clock) from Energy-Charts, or None when it does not cover the day"""
+    if z not in EC:
+        return None
+    j = ec_prices(EC[z], (d - timedelta(days=1)).isoformat(), (d + timedelta(days=1)).isoformat())
+    if not j or not j.get('unix_seconds'):
+        return None
+    ts, pr = j['unix_seconds'], j.get('price') or []
+    step = min((b - a for a, b in zip(ts, ts[1:]) if b > a), default=900) // 60
+    acc = {}
+    for t, v in zip(ts, pr):
+        if v is None:
+            continue
+        loc = datetime.fromtimestamp(t, PARIS)
+        if loc.date() != d:
+            continue
+        first = (loc.hour * 60 + loc.minute) // 15
+        for k in range(first, first + max(1, step // 15)):
+            if k < 96:
+                s, n = acc.get(k, (0.0, 0)); acc[k] = (s + float(v), n + 1)
+    slots = [round(acc[k][0] / acc[k][1], 4) if k in acc else None for k in range(96)]
+    return slots if sum(v is not None for v in slots) >= 88 else None
+
+
 def main():
     days = int(sys.argv[sys.argv.index('--days') + 1]) if '--days' in sys.argv else 400
     token = os.environ.get('ENTSOE_TOKEN')
     if not token:
         sys.exit('ENTSOE_TOKEN missing')
+    ec_calls = 0
     healed, calls, CAP = 0, 0, 120   # at most 120 requests a run, one every 0.3 s: far under ENTSO-E's 400 a minute; a big hole is filled over a few runs
     fn = os.path.join(DAILY, date.today().isoformat() + '.json')
     nxt = {z: series(v) for z, v in ((json.load(open(fn)).get('zones') or {}) if os.path.exists(fn) else {}).items()}   # the next day's quarter-hours, as stored (today's for yesterday)
@@ -43,8 +77,9 @@ def main():
         snap = json.load(open(fp))
         zones = snap.setdefault('zones', {})
         after, nxt = nxt, {z: series(v) for z, v in zones.items()}
-        holes = [z for z in KEY if not (isinstance(zones.get(z), dict) and zones[z].get('avg') is not None)
-                 and (z != 'GB' or 'GB' in zones)]   # GB only when the file ever had it (not published since Brexit)
+        priced = lambda z: isinstance(zones.get(z), dict) and zones[z].get('avg') is not None
+        holes = [z for z in KEY if not priced(z) and (z != 'GB' or 'GB' in zones)]   # GB only when the file ever had it (not published since Brexit)
+        holes += [z for z in sorted(after) if after[z] and z not in KEY and not priced(z) and z in EC]   # priced the next day, not this one
         copies = [z for z, v in zones.items() if series(v) and series(v) == after.get(z)]
         if not holes and not copies:
             continue
@@ -63,6 +98,13 @@ def main():
                 continue
             if z in copies and h is None:   # ENTSO-E not reached: asked again at the next run
                 continue
+            if z in holes and k >= 3 and ec_calls < 10:   # ENTSO-E has nothing for a settled day: the second source (10 a run)
+                ec_calls += 1; time.sleep(1)
+                h = ec_day(z, d)
+                if h and h != after.get(z):
+                    got[z] = h
+                    LOG.append({'day': d.isoformat(), 'zone': z, 'result': 'filled from Energy-Charts (ENTSO-E has no document for the day)', 'points': len(h)})
+                    continue
             if z in copies:   # ENTSO-E has nothing for this day: the next day's prices go, the day stays a hole
                 for key in PRICE_KEYS:
                     zones[z].pop(key, None)

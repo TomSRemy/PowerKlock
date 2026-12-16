@@ -18,6 +18,9 @@ Checks (each issue has a stable id, so it is followed run after run):
   cr          ODRÉ output of the parks under complément de rémunération: months up to M-2
   activation  mFRR activation prices, last 60 days
   pricecheck  days whose day-ahead average differs from Energy-Charts by more than 0.5 €/MWh
+  flows       cross-border physical flows (Energy-Charts month files), last 400 days: day missing or under half
+              of the 12 countries (1-15 Oct. 2026 were never fetched and nothing said so)
+  batteries   grid batteries (bess_fleet month files) of France, last 60 days: day missing
   storage     data folder over 0.8 GB, R2 bucket over 8 of its 10 free GB
 
 Repairs: prices and generation are fetched again by scripts/heal_price_gaps.py and the retry
@@ -60,6 +63,8 @@ REPAIR_FR = {
     'flagged: move history to R2': 'signalé : déplacer l’historique vers R2',
     'flagged: clean old files': 'signalé : supprimer les anciens fichiers',
     'auto: the daily job refetches 14 days': 'auto : la tâche quotidienne relit 14 jours',
+    'auto: the Energy-Charts job fetches missing days again': 'auto : la tâche Energy-Charts relit les jours manquants',
+    'auto: the battery job (weekly full history)': 'auto : la tâche des batteries (historique complet chaque semaine)',
 }
 FIELD_FR = {'nuclear': 'nucléaire', 'wind': 'éolien', 'solar': 'solaire', 'hydro': 'hydraulique', 'gas': 'gaz', 'load': 'consommation'}
 MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
@@ -335,6 +340,51 @@ def _check_activation(add):
                 add('activation', d, f'{d}: no mFRR activation price', 'auto: the daily job refetches 14 days', f'{fr_day(d)} : pas de prix d’activation mFRR')
 
 
+def _runs(days):
+    """consecutive dates grouped: [(first, last), …]"""
+    out = []
+    for d in sorted(days):
+        if out and d == out[-1][1] + timedelta(days=1):
+            out[-1][1] = d
+        else:
+            out.append([d, d])
+    return out
+
+
+def _check_flows(add):
+    """cross-border physical flows, last 400 days (one issue per run of missing days)"""
+    cache, miss = {}, []
+    for k in range(2, 401):   # yesterday is still being completed by the day's runs
+        d = TODAY - timedelta(days=k)
+        if d < date(2020, 1, 1):
+            break
+        ym = d.strftime('%Y-%m')
+        if ym not in cache:
+            cache[ym] = (load(f'data/history/flows/{ym}.json') or {}).get('days') or {}
+        if len(cache[ym].get(d.isoformat()) or {}) < 6:
+            miss.append(d)
+    for a, b in _runs(miss):
+        span, span_fr = (a.isoformat(), fr_day(a)) if a == b else (f'{a.isoformat()} → {b.isoformat()}', f'{fr_day(a)} → {fr_day(b)}')
+        add('flows', a.isoformat(), f'{span}: no cross-border flows', 'auto: the Energy-Charts job fetches missing days again',
+            f'{span_fr} : pas d’échanges transfrontaliers')
+
+
+def _check_batteries(add):
+    """France grid batteries, last 60 days (the weekly backfill of scripts/fetch_bess_fleet.py fills them)"""
+    cache, miss = {}, []
+    for k in range(2, 61):
+        d = TODAY - timedelta(days=k)
+        ym = d.strftime('%Y-%m')
+        if ym not in cache:
+            cache[ym] = (load(f'data/history/bess_fleet/FR/{ym}.json') or {}).get('days') or {}
+        if not cache[ym].get(d.isoformat()):
+            miss.append(d)
+    for a, b in _runs(miss):
+        span, span_fr = (a.isoformat(), fr_day(a)) if a == b else (f'{a.isoformat()} → {b.isoformat()}', f'{fr_day(a)} → {fr_day(b)}')
+        add('batteries', a.isoformat(), f'{span}: no France battery data', 'auto: the battery job (weekly full history)',
+            f'{span_fr} : pas de données batteries France')
+
+
 def checks():
     """every hole and disagreement, one function per kind of data (same order as before the split)"""
     out = []
@@ -342,7 +392,8 @@ def checks():
     add = lambda dataset, key, what, repair, what_fr: out.append({'id': f'{dataset}:{key}', 'dataset': dataset, 'what': what, 'repair': repair,
                                                                   'what_fr': what_fr, 'repair_fr': REPAIR_FR.get(repair)})
     for check in (_check_daily_files, _check_rte, _check_commodities, _check_forwards, _check_drivers, _check_cr,
-                  _check_price_second_source, _check_market_second_sources, _check_storage, _check_activation):
+                  _check_price_second_source, _check_market_second_sources, _check_storage, _check_activation,
+                  _check_flows, _check_batteries):
         check(add)
     return out
 

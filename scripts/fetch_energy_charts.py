@@ -17,7 +17,7 @@ Writes
                                     10 days are kept
 
 Usage
-  python scripts/fetch_energy_charts.py                    # capacity + flows of the last 3 days
+  python scripts/fetch_energy_charts.py                    # capacity + flows of the last 3 days, then the missing days of the last 400
   python scripts/fetch_energy_charts.py --from 2020-01-01 --to 2026-10-18   # flow history
   python scripts/fetch_energy_charts.py --capacity-only
   python scripts/fetch_energy_charts.py --map              # map files for yesterday and today + today's flows
@@ -151,6 +151,43 @@ def rte_france(out, rte=None):
 
 
 # ── Cross-border physical flows ───────────────────────────────────────
+FLOW_HEAL_DAYS = 400   # the history the holes check watches (scripts/check_data_gaps.py)
+
+
+def missing_flow_days(today, days=FLOW_HEAL_DAYS):
+    """days of the last `days` (before the 3 the daily run fetches anyway) missing from the month files, or
+    holding fewer than half of the countries: 1-15 Oct. 2026 were never fetched (the source started on 18 Oct.
+    and the history stopped at the end of September), and nothing looked for it"""
+    out, cache = [], {}
+    first = date(2020, 1, 1)
+    for k in range(4, days + 1):
+        d = today - timedelta(days=k)
+        if d < first:
+            break
+        ym = d.strftime('%Y-%m')
+        if ym not in cache:
+            p = month_path(ym)
+            cache[ym] = (json.load(open(p)).get('days') or {}) if os.path.exists(p) else {}
+        if len(cache[ym].get(d.isoformat()) or {}) < len(COUNTRIES) / 2:
+            out.append(d)
+    return sorted(out)
+
+
+def heal_flows(today, cap=31):
+    """fetch again the missing flow days (at most `cap` a run, in runs of consecutive days)"""
+    miss = missing_flow_days(today)[:cap]
+    if not miss:
+        return
+    print(f'Cross-border flows: {len(miss)} missing days fetched again, {miss[0]} → {miss[-1]}')
+    a = b = miss[0]
+    for d in miss[1:] + [None]:
+        if d is not None and d == b + timedelta(days=1):
+            b = d; continue
+        fetch_flows(a, b)
+        if d is not None:
+            a = b = d
+
+
 def month_path(ym):
     return os.path.join(OUT, 'flows', ym + '.json')
 
@@ -333,6 +370,8 @@ def main():
         d_to = date.fromisoformat(args.d_to) if args.d_to else today
         print(f'Cross-border flows {d_from} → {d_to}')
         fetch_flows(d_from, d_to)
+        if not args.d_from:
+            heal_flows(today)
 
 
 if __name__ == '__main__':
