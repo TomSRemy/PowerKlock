@@ -26,7 +26,7 @@
      ]
     },
     {
-     "text": "Ce déséquilibre se lit aussi sur la fréquence du réseau européen : elle est restée {y:27 minutes d'affilée} sous 49,95 Hz, | l'épisode le plus long depuis au moins 2022.",
+     "text": "Signe d'un manque de production, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous 49,95 Hz, | l'épisode le plus long depuis au moins 2022.",
      "screens": [
       4,
       4
@@ -71,7 +71,7 @@
      ]
     },
     {
-     "text": "D'abord parce qu'il fait près d'un degré de moins qu'annoncé. | En hiver, chaque degré en moins ajoute environ {p:2 400 MW} de consommation.",
+     "text": "D'abord parce qu'il fait plus froid qu'annoncé. | En hiver, chaque degré en moins ajoute environ {p:2 400 MW} de consommation.",
      "screens": [
       4,
       4
@@ -97,7 +97,7 @@
      ]
     },
     {
-     "text": "Et comme leurs prévisions s'appuient sur les mêmes grands modèles météo, les responsables d'équilibre se trompent en majorité {y:dans le même sens}.",
+     "text": "Et comme leurs prévisions s'appuient sur les mêmes grands modèles météo, | les responsables d'équilibre se trompent {y:dans le même sens} : le système entier est en manque.",
      "screens": [
       2,
       2
@@ -231,7 +231,7 @@
    ]
   },
   {
-   "title": "L'interconnexion européenne",
+   "title": "L'Europe, un marché commun",
    "captions": [
     {
      "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis en lui fournissant {y:de l'énergie d'équilibrage}.",
@@ -255,7 +255,7 @@
      ]
     },
     {
-     "text": "En moins d'une semaine, nous avons vu {b:deux visages de l'interconnexion européenne}.",
+     "text": "En moins d'une semaine, nous avons vu {y:deux visages de la mise en commun européenne}.",
      "screens": [
       5,
       5
