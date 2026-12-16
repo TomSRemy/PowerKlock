@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T13:47:36+00:00",
+ "updated": "2026-12-16T14:47:21+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -26,6 +26,12 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Finimize",
+   "site": "finimize.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "HorizonActu.fr",
    "site": "horizonactu.fr",
    "n": 1,
@@ -38,26 +44,26 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Institute for Energy Economics and Financial Analysis (IEEFA)",
-   "site": "ieefa.org",
+   "outlet": "İlke Haber Ajansı",
+   "site": "ilkha.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "kalkine.ca",
-   "site": "kalkine.ca",
+   "outlet": "mediacongo.net",
+   "site": "mediacongo.net",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "mesinfos",
+   "site": "mesinfos.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
    "outlet": "Mon Auto Neuve",
    "site": "monautoneuve.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "news.brgbuildingsolutions.com",
-   "site": "news.brgbuildingsolutions.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -70,6 +76,12 @@
   {
    "outlet": "NucNet",
    "site": "nucnet.org",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Philenews",
+   "site": "en.philenews.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -88,12 +100,6 @@
   {
    "outlet": "SecretNews",
    "site": "secretnews.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Tasnim",
-   "site": "tasnimnews.ir",
    "n": 1,
    "first_seen": "2026-12-16"
   },
