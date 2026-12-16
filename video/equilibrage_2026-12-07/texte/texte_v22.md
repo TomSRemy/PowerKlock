@@ -44,7 +44,7 @@
 - [2] Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était **la plus rare**.
 
 ## L'Europe, un marché commun
-- [1-2] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis en lui fournissant **de l'énergie d'équilibrage**.
-- [3] Leurs gestionnaires de réseau lui envoient jusqu'à **3 GW de secours**, | un niveau inédit depuis au moins 2020.
+- [1-2] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en important moins d'électricité française, puis en lui fournissant **de l'énergie d'équilibrage**.
+- [3] Les contrats de secours entre gestionnaires de réseau lui fournissent jusqu'à **3 GW**, | un niveau inédit depuis au moins 2020.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
 - [5] En moins d'une semaine, nous avons vu **deux visages de la mise en commun européenne**.
