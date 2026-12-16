@@ -5,7 +5,7 @@
    "title": "Le décryptage",
    "captions": [
     {
-     "text": "Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint {r:4 711 €/MWh} en France, | un niveau inédit depuis au moins 2016.",
+     "text": "Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint {r:4 711 €/MWh} en France, un niveau inédit depuis au moins 2016.",
      "screens": [
       1,
       1
@@ -19,14 +19,14 @@
      ]
     },
     {
-     "text": "Un responsable d'équilibre en écart négatif a donc payé son écart {y:quatorze fois plus cher} | que s'il avait acheté cette électricité la veille.",
+     "text": "Un responsable d'équilibre en écart négatif a donc payé son écart {y:quatorze fois plus cher} que s'il avait acheté cette électricité la veille.",
      "screens": [
       3,
       3
      ]
     },
     {
-     "text": "Signe d'un manque de production, la fréquence du réseau européen | est restée {y:27 minutes d'affilée} sous 49,95 Hz, l'épisode le plus long depuis au moins 2022.",
+     "text": "Signe d'un manque de production, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous 49,95 Hz, l'épisode le plus long depuis au moins 2022.",
      "screens": [
       4,
       4
@@ -52,7 +52,7 @@
      ]
     },
     {
-     "text": "Les principaux modèles météo annonçaient une couverture nuageuse de 50 %, | mais les nuages bas ont persisté : {y:77 %} entre 11 h et 16 h.",
+     "text": "Les principaux modèles météo annonçaient une couverture nuageuse de 50 %, mais les nuages bas ont persisté : {y:77 %} entre 11 h et 16 h.",
      "screens": [
       3,
       3
@@ -104,7 +104,7 @@
      ]
     },
     {
-     "text": "L'écart cumulé dépasse {y:10 GW} à 14 h et, de 8 h à 18 h, | il est en moyenne {y:cinq fois} plus grand que les autres jours de début décembre.",
+     "text": "L'écart cumulé dépasse {y:10 GW} à 14 h et, de 8 h à 18 h, il est en moyenne {y:cinq fois} plus grand que les autres jours de début décembre.",
      "screens": [
       3,
       4
@@ -149,7 +149,7 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE active ses réserves, dont {y:la réserve secondaire}, mutualisée en Europe : | son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000.",
+     "text": "Pour combler ce manque, RTE sollicite massivement {y:la réserve secondaire}, mutualisée sur une plateforme européenne : | son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
      "screens": [
       1,
       3
@@ -208,7 +208,7 @@
      ]
     },
     {
-     "text": "Cette flexibilité répondait au besoin d'équilibrage du système | et était payée au prix de l'infrajournalier, des réserves ou des écarts, quand elle était {y:la plus rare}.",
+     "text": "Cette flexibilité répondait au besoin d'équilibrage du système et était payée au prix de l'infrajournalier, des réserves ou des écarts, quand elle était {y:la plus rare}.",
      "screens": [
       2,
       2
@@ -227,7 +227,7 @@
      ]
     },
     {
-     "text": "Une grande partie passe par les contrats de secours entre gestionnaires de réseau : jusqu'à {y:3 GW}, | un niveau inédit depuis au moins 2020.",
+     "text": "Une grande partie passe par les contrats de secours entre gestionnaires de réseau : jusqu'à {y:3 GW}, un niveau inédit depuis au moins 2020.",
      "screens": [
       3,
       3

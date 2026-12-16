@@ -771,13 +771,14 @@
       for (let c = 1; c < n; c++) {
         const w1 = span(0, c), w2 = span(c, n); if (w1 > CAPMAX || w2 > CAPMAX) continue;
         const lw = units[c - 1][units[c - 1].length - 1], fw = units[c][0], f = fw.w.toLowerCase().replace(/[.,;:!?]/g, '');
-        let sc = /[:;.?!]$/.test(lw.w) || units[c - 1].some((w) => w.thin) ? 0 : /,$/.test(lw.w) ? 4 : STRONG.has(f) ? 14 : CONN.has(f) ? 34 : 80;
+        // a line ends where a sentence or clause ends (. ? ! : ;); otherwise the first line is filled like ordinary text (Tom, 16 Dec.: no break mid-sentence)
+        let sc = /[:;.?!]$/.test(lw.w) || units[c - 1].some((w) => w.thin) ? Math.abs(w1 - w2) / CAPMAX * 20 : /,$/.test(lw.w) ? 50 + Math.abs(w1 - w2) / CAPMAX * 40 + (Math.min(w1, w2) < 0.4 * Math.max(w1, w2) ? 200 : 0) : (STRONG.has(f) || CONN.has(f)) ? 70 + Math.abs(w1 - w2) / CAPMAX * 40 + (Math.min(w1, w2) < 0.3 * Math.max(w1, w2) ? 200 : 0) : 100 + (CAPMAX - w1) / CAPMAX * 100 + (w2 < 0.3 * CAPMAX ? 120 : 0);
         if (DANGLE.test(lw.w)) sc += 300;
         if (lw.g >= 0 && lw.g === fw.g) sc += 500;
-        sc += Math.abs(w1 - w2) / CAPMAX * 60 + (Math.min(w1, w2) < 0.45 * Math.max(w1, w2) ? 200 : 0) + (40 - size) * 4; // lines of similar length (Tom, 16 Dec.)
+        sc += (40 - size) * 4;
         if (!pick || sc < pick.score) pick = { size, cut: c, score: sc };
       }
-      if (pick && pick.score < 40) break;
+      if (pick) break;
     }
     if (!pick) pick = { size: 30, cut: Math.ceil(n / 2), score: 999 };
     const size = pick.size, sp = tw(' ', size, 500), groups = [units.slice(0, pick.cut), units.slice(pick.cut)].filter((g) => g.length);
