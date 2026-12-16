@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16T08:47:52+00:00",
+ "updated": "2026-12-16T09:47:48+00:00",
  "outlets": [
   {
-   "outlet": "01net",
-   "site": "01net.it",
-   "n": 1,
+   "outlet": "Maison & Travaux",
+   "site": "maison-travaux.fr",
+   "n": 2,
    "first_seen": "2026-12-16"
   },
   {
@@ -38,12 +38,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Kotak Neo",
-   "site": "kotakneo.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "news.brgbuildingsolutions.com",
    "site": "news.brgbuildingsolutions.com",
    "n": 1,
@@ -70,6 +64,12 @@
   {
    "outlet": "Saur Energy",
    "site": "saurenergy.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "SecretNews",
+   "site": "secretnews.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
