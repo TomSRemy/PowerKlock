@@ -1,24 +1,24 @@
 {
- "asof": "2026-12-15",
- "written": "2026-12-15T04:51:53+00:00",
+ "asof": "2026-12-16",
+ "written": "2026-12-16T04:52:08+00:00",
  "daily": [
   {
-   "topic": "Budget",
-   "topic_en": "Budget",
-   "text": "Le gouvernement a engagé lundi sa responsabilité sur la première partie du budget 2027. Le texte retenu résilie les anciens contrats solaires S06-S10, mais épargne les contrats S21, que le Sénat avait protégés.",
-   "text_en": "The government invoked its responsibility on Monday on the first part of the 2027 budget. The text kept terminates the old S06-S10 solar contracts, but spares the S21 contracts, which the Senate had protected."
-  },
-  {
-   "topic": "Combustibles",
-   "topic_en": "Fuels",
-   "text": "Sur les marchés, la baisse des combustibles s'accélère. Le Brent a perdu 6 % vendredi, à 85 $/b, son plus bas depuis août, avec les espoirs de désescalade au Moyen-Orient et la perspective d'un excédent de pétrole en 2027. Le gaz a cédé 5 % lundi, à 70 €/MWh, et le contrat janvier 6 %, à 173 €/MWh.",
-   "text_en": "On the markets, the fall in fuels gathers pace. Brent lost 6 % on Friday, to 85 $/b, its lowest since August, on hopes of de-escalation in the Middle East and the prospect of an oil surplus in 2027. Gas lost 5 % on Monday, to 70 €/MWh, and the January contract 6 %, to 173 €/MWh."
+   "topic": "Noël",
+   "topic_en": "Christmas",
+   "text": "Les prévisions annoncent un Noël plus froid : les températures repasseraient sous les normales du 23 au 28 décembre, jusqu'à 2 °C en dessous, malgré un vent encore fort vendredi et samedi. Le contrat janvier a regagné 5 % mardi, à 182 €/MWh.",
+   "text_en": "Forecasts point to a colder Christmas: temperatures would fall below normal from 23 to 28 December, by up to 2 °C, despite still strong wind on Friday and Saturday. The January contract regained 5 % on Tuesday, to 182 €/MWh."
   },
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "Le spot de ce mardi recule à 170 €/MWh, au niveau du coût d'une centrale au gaz, malgré un vent encore 30 % sous sa normale. Le vent revient dès mercredi et soufflerait près de deux fois plus que la normale jeudi et vendredi.",
-   "text_en": "This Tuesday's spot falls to 170 €/MWh, at a gas plant's cost, despite wind still 30 % below normal. Wind returns from Wednesday and would blow nearly twice as hard as normal on Thursday and Friday."
+   "text": "D'ici là, le vent pèse sur le spot, à 158 €/MWh pour ce mercredi (−7 %), au-dessus de l'Allemagne, à 151 €/MWh.",
+   "text_en": "Until then, wind weighs on the spot, at 158 €/MWh for this Wednesday (−7 %), above Germany, at 151 €/MWh."
+  },
+  {
+   "topic": "Contrats solaires",
+   "topic_en": "Solar contracts",
+   "text": "Le dossier des contrats solaires S06-S10 n'est pas clos : après leur résiliation dans le budget, des députés de la majorité veulent saisir le Conseil constitutionnel.",
+   "text_en": "The S06-S10 solar contracts case is not closed: after their termination in the budget, majority MPs want to refer it to the Constitutional Council."
   }
  ],
  "weekly": [
@@ -54,6 +54,29 @@
   }
  ],
  "history": [
+  {
+   "asof": "2026-12-15",
+   "daily": [
+    {
+     "topic": "Budget",
+     "topic_en": "Budget",
+     "text": "Le gouvernement a engagé lundi sa responsabilité sur la première partie du budget 2027. Le texte retenu résilie les anciens contrats solaires S06-S10, mais épargne les contrats S21, que le Sénat avait protégés.",
+     "text_en": "The government invoked its responsibility on Monday on the first part of the 2027 budget. The text kept terminates the old S06-S10 solar contracts, but spares the S21 contracts, which the Senate had protected."
+    },
+    {
+     "topic": "Combustibles",
+     "topic_en": "Fuels",
+     "text": "Sur les marchés, la baisse des combustibles s'accélère. Le Brent a perdu 6 % vendredi, à 85 $/b, son plus bas depuis août, avec les espoirs de désescalade au Moyen-Orient et la perspective d'un excédent de pétrole en 2027. Le gaz a cédé 5 % lundi, à 70 €/MWh, et le contrat janvier 6 %, à 173 €/MWh.",
+     "text_en": "On the markets, the fall in fuels gathers pace. Brent lost 6 % on Friday, to 85 $/b, its lowest since August, on hopes of de-escalation in the Middle East and the prospect of an oil surplus in 2027. Gas lost 5 % on Monday, to 70 €/MWh, and the January contract 6 %, to 173 €/MWh."
+    },
+    {
+     "topic": "Spot",
+     "topic_en": "Spot",
+     "text": "Le spot de ce mardi recule à 170 €/MWh, au niveau du coût d'une centrale au gaz, malgré un vent encore 30 % sous sa normale. Le vent revient dès mercredi et soufflerait près de deux fois plus que la normale jeudi et vendredi.",
+     "text_en": "This Tuesday's spot falls to 170 €/MWh, at a gas plant's cost, despite wind still 30 % below normal. Wind returns from Wednesday and would blow nearly twice as hard as normal on Thursday and Friday."
+    }
+   ]
+  },
   {
    "asof": "2026-12-14",
    "daily": [
@@ -320,97 +343,80 @@
      "text_en": "These events come as gas is close to its lowest in two months, at 81 €/MWh: Monday's opening will show whether the market prices them in."
     }
    ]
-  },
-  {
-   "asof": "2026-12-05",
-   "daily": [
-    {
-     "topic": "Spot",
-     "topic_en": "Spot",
-     "text": "Le spot français redescend à 263 €/MWh pour ce samedi, en baisse de 34 % sur vendredi : la consommation prévue recule d'environ 3 GW en moyenne avec le week-end, alors que le vent reste à un quart de son niveau habituel. La France cote désormais au niveau de ses voisins, avec 272 €/MWh en Allemagne et 266 €/MWh en Belgique.",
-     "text_en": "The French spot falls back to 263 €/MWh for this Saturday, down 34% on Friday: forecast demand drops by about 3 GW on average with the weekend, while wind stays at a quarter of its usual level. France now trades level with its neighbours, at 272 €/MWh in Germany and 266 €/MWh in Belgium."
-    },
-    {
-     "topic": "Froid et vent",
-     "topic_en": "Cold and wind",
-     "text": "Cette détente devrait être courte. Le froid s'installe dès lundi, avec des températures près de 3 °C sous les normales du 7 au 9 décembre, et le vent tomberait mardi à moins d'un cinquième de la normale. Il ne retrouverait des niveaux proches de l'habitude qu'à partir du 10.",
-     "text_en": "This easing should be short. The cold sets in from Monday, with temperatures nearly 3°C below normal from 7 to 9 December, and wind would drop on Tuesday to less than a fifth of normal. It would only get back close to usual levels from the 10th."
-    },
-    {
-     "topic": "Courbe et gaz",
-     "topic_en": "Curve and gas",
-     "text": "La courbe a déjà intégré une partie de la détente : à la clôture de vendredi, le contrat janvier a cédé 4 %, à 206 €/MWh, et le Cal 27 reste à 121 €/MWh. Le gaz a reculé à 81 €/MWh, alors que les stocks européens, à 63 % au 2 décembre, se vident au rythme le plus rapide depuis 2016.",
-     "text_en": "The curve has already priced part of the easing: at Friday's close, January lost 4% to 206 €/MWh and Cal 27 stays at 121 €/MWh. Gas fell to 81 €/MWh, while European storage, at 63% on 2 December, is emptying at its fastest pace since 2016."
-    },
-    {
-     "topic": "Ormuz",
-     "topic_en": "Hormuz",
-     "text": "Le Brent a lui aussi reculé vendredi, à 92 $/b, malgré de nouvelles annonces iraniennes de pétroliers touchés par des mines dans le détroit d'Ormuz. Le risque reste entier pour le gaz : une attaque contre des méthaniers réduirait les livraisons de GNL vers l'Europe et ferait monter le gaz, donc l'électricité les jours où les centrales au gaz fixent le prix.",
-     "text_en": "Brent also fell on Friday, to 92 $/b, despite new Iranian claims of tankers hit by mines in the Strait of Hormuz. The risk remains for gas: an attack on LNG carriers would cut LNG deliveries to Europe and lift gas, and therefore power on the days gas plants set the price."
-    }
-   ]
   }
  ],
  "articles": [
   {
-   "link": "https://www.greenunivers.com/2026/12/budget-matignon-epargne-les-contrats-s21-resilie-les-s6-s10-rehausse-le-fonds-chaleur-441648/",
+   "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
    "section": "regulation",
-   "what": "Le Premier ministre a engagé la responsabilité du gouvernement le 14 décembre, en début d'après-midi, sur la partie « recettes » du budget 2027.",
-   "what_en": "The Prime Minister invoked the government's responsibility on 14 December, early afternoon, on the « revenue » part of the 2027 budget."
+   "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
+   "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3."
   },
   {
-   "link": "https://www.greenunivers.com/2026/12/lelectricite-baisse-en-2027-rencherit-au-dela-marches-441640/",
+   "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
    "section": "markets",
-   "what": "Le contrat pour livraison en 2027 baisse avec les livraisons de GNL, quand les échéances suivantes montent.",
-   "what_en": "The contract for 2027 delivery falls with LNG deliveries, while the later years rise."
+   "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
+   "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January."
   },
   {
-   "link": "https://www.greenunivers.com/2026/12/engie-vend-30-de-storengy-pour-financer-son-reseau-electrique-britannique-441561/",
-   "section": "deals",
-   "what": "La Caisse des Dépôts entre au capital du premier opérateur français de stockage souterrain de gaz, une opération évoquée dès septembre.",
-   "what_en": "The Caisse des Dépôts takes a stake in France's leading underground gas storage operator, a deal first mentioned in September."
+   "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
+   "section": "regulation",
+   "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
+   "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025."
   },
   {
-   "link": "https://www.actu-environnement.com/ae/news/reforme-ets-minorite-blocage-negociation-48926.php4",
+   "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
+   "section": "regulation",
+   "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
+   "what_en": "The Heat Fund's budget is kept at about €500m, the government says."
+  },
+  {
+   "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
    "section": "markets",
-   "what": "Faute d'accord au conseil des ministres de l'Environnement du 11 décembre, la révision du marché du carbone est reportée.",
-   "what_en": "With no agreement at the environment ministers' meeting of 11 December, the carbon market revision is postponed."
+   "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
+   "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries."
   },
   {
-   "link": "https://www.world-nuclear-news.org/articles/nuclear-agreement-still-pending-as-belgian-government-collapses",
+   "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
    "section": "nuclear_grid",
-   "what": "Les discussions sur un rachat par l'État des sept réacteurs belges sont suspendues après la démission du gouvernement.",
-   "what_en": "Talks on a state purchase of Belgium's seven reactors are on hold after the government's resignation."
+   "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
+   "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun."
   },
   {
-   "link": "https://www.greenunivers.com/2026/12/nw-souscrit-un-emprunt-de-225-me-pour-ses-batteries-441578/",
-   "section": "deals",
-   "what": "Le financement est apporté par le groupe Crédit Agricole et par BPCE Energéco.",
-   "what_en": "The financing comes from the Crédit Agricole group and BPCE Energéco."
-  },
-  {
-   "link": "https://lenergeek.com/2026/12/14/cyberattaque-energie-royaume-uni-russie-resilience/",
+   "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
    "section": "nuclear_grid",
-   "what": "Le Royaume-Uni a révélé le 14 décembre une cyberattaque contre son secteur énergétique, survenue six mois plus tôt.",
-   "what_en": "The UK revealed on 14 December a cyberattack on its energy sector, six months earlier."
+   "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
+   "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW."
   },
   {
-   "link": "https://www.pv-magazine.com/2026/12/14/portugal-raises-2030-renewable-energy-target-to-49/",
+   "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
+   "section": "projects",
+   "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
+   "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027."
+  },
+  {
+   "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
    "section": "regulation",
-   "what": "L'objectif porte sur la consommation finale brute d'énergie en 2030 et transpose la directive européenne sur les renouvelables.",
-   "what_en": "The target covers gross final energy consumption in 2030 and transposes the EU renewables directive."
+   "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
+   "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes."
   },
   {
-   "link": "https://www.gossement-avocats.com/blog/urbanisme-la-prorogation-de-droit-commun-des-autorisations-durbanisme-des-ouvrages-denergie-renouvelable-est-formellement-subordonnee-a-la-validite-de-lenquete-publique/",
+   "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
+   "section": "deals",
+   "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
+   "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption."
+  },
+  {
+   "link": "https://carbon-pulse.com/581787/",
    "section": "regulation",
-   "what": "Le décret n° 2026-1171 du 11 décembre 2026, publié au Journal officiel, modifie plusieurs règles des autorisations d'urbanisme.",
-   "what_en": "Decree no. 2026-1171 of 11 December 2026, published in the Journal officiel, changes several planning permit rules."
+   "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
+   "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects."
   },
   {
-   "link": "https://www.energyflux.news/spain-new-government-old-gas-problem/",
-   "section": "markets",
-   "what": "L'Espagne a montré en septembre qu'elle pouvait se passer du GNL russe. Janvier dira si elle le peut en hiver, avec des arrivées par gazoduc limitées.",
-   "what_en": "Spain showed in September it could do without Russian LNG. January will show whether it can in winter, with limited pipeline inflows."
+   "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
+   "section": "nuclear_grid",
+   "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
+   "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies."
   }
  ],
  "articles_week": [
@@ -511,9 +517,7 @@
    "what_en": "Up to 53.8 GW of offshore wind will be connected to the mainland by 2038."
   }
  ],
- "links": [
-  "https://www.greenunivers.com/2026/12/budget-matignon-epargne-les-contrats-s21-resilie-les-s6-s10-rehausse-le-fonds-chaleur-441648/"
- ],
+ "links": [],
  "week_title": "Le vent a ramené le spot vers le coût du gaz, avant une fin d'année venteuse",
  "week_text": "Le spot français a reculé de 24 % sur la semaine, à 218 €/MWh en moyenne, et sa prime au-dessus du coût d'une centrale au gaz est passée de 92 à 40 €/MWh.",
  "week_keys": [
