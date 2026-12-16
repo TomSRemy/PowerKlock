@@ -28,11 +28,11 @@ s8.1                            184.58   9.19  légende         9.19 / 0 / 2.7
 s8.2                            193.77   6.40  légende         6.4 / 0 / 2.7
 s8.3                            200.17   9.82  légende         9.82 / 0 / 0.6
 s9.1                            209.99   9.71  légende         9.71 / 0 / 5.4
-s9.2                            219.70   7.98  légende         7.98 / 0 / 3.6
-s9.3                            227.68   9.40  légende         9.4 / 0 / 3.6
-s9.4                            237.08   5.82  légende         5.82 / 0 / 3
-fin                             242.90   8.00  
-durée totale 250.90 s
+s9.2                            219.70   8.92  légende         8.92 / 0 / 3.6
+s9.3                            228.62   9.40  légende         9.4 / 0 / 3.6
+s9.4                            238.02   5.82  légende         5.82 / 0 / 3
+fin                             243.84   8.00  
+durée totale 251.84 s
 
 lignes de légende (id, n°, début, durée, texte)
 s1.1       4.00   8.29  Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint 4 711 €/MWh en France, un niveau inédit depuis au moins 2016.
@@ -91,9 +91,9 @@ s8.3     200.17   9.82  Il répondait au besoin d'équilibrage du système, pay�
           [Ce qu'il faut en retenir · écran 2 (suite) · 38 px · Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, / des réserves ou des écarts, au moment où la flexibilité était la plus rare.]
 s9.1     209.99   9.71  Ce jour-là, nos voisins ont donc aidé la France deux fois : en important moins d'électricité française, puis en lui fournissant de l'énergie d'équilibrage.
           [L'Europe, un marché commun · écran 1–2 · 38 px · Ce jour-là, nos voisins ont donc aidé la France deux fois : / en important moins d'électricité française, puis en lui fournissant de l'énergie d'équilibrage.]
-s9.2     219.70   7.98  Les contrats de secours entre gestionnaires de réseau lui fournissent jusqu'à 3 GW, un niveau inédit depuis au moins 2020.
-          [L'Europe, un marché commun · écran 3 · 38 px · Les contrats de secours entre gestionnaires de réseau lui fournissent jusqu'à 3 GW, / un niveau inédit depuis au moins 2020.]
-s9.3     227.68   9.40  Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, 865 €/MWh.
+s9.2     219.70   8.92  Les contrats de secours entre gestionnaires de réseau fournissent également à la France jusqu'à 3 GW, un niveau inédit depuis au moins 2020.
+          [L'Europe, un marché commun · écran 3 · 38 px · Les contrats de secours entre gestionnaires de réseau fournissent également à la France jusqu'à 3 GW, / un niveau inédit depuis au moins 2020.]
+s9.3     228.62   9.40  Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, 865 €/MWh.
           [L'Europe, un marché commun · écran 4 · 38 px · Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : / la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, 865 €/MWh.]
-s9.4     237.08   5.82  En moins d'une semaine, nous avons vu deux visages de la mise en commun européenne.
+s9.4     238.02   5.82  En moins d'une semaine, nous avons vu deux visages de la mise en commun européenne.
           [L'Europe, un marché commun · écran 5 · 38 px · En moins d'une semaine, nous avons vu deux visages de la mise en commun européenne.]

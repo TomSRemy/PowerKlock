@@ -45,6 +45,6 @@
 
 ## L'Europe, un marché commun
 - [1-2] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en important moins d'électricité française, puis en lui fournissant **de l'énergie d'équilibrage**.
-- [3] Les contrats de secours entre gestionnaires de réseau lui fournissent jusqu'à **3 GW**, | un niveau inédit depuis au moins 2020.
+- [3] Les contrats de secours entre gestionnaires de réseau fournissent également à la France jusqu'à **3 GW**, | un niveau inédit depuis au moins 2020.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
 - [5] En moins d'une semaine, nous avons vu **deux visages de la mise en commun européenne**.
