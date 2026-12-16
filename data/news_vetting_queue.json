@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T07:47:42+00:00",
+ "updated": "2026-12-16T08:47:52+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -8,8 +8,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Business Wire",
-   "site": "businesswire.com",
+   "outlet": "BusinessGreen",
+   "site": "businessgreen.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "echoduberry.fr",
+   "site": "echoduberry.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -38,8 +44,8 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Maison & Travaux",
-   "site": "maison-travaux.fr",
+   "outlet": "news.brgbuildingsolutions.com",
+   "site": "news.brgbuildingsolutions.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -56,8 +62,8 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Rigzone",
-   "site": "rigzone.com",
+   "outlet": "Review Energy",
+   "site": "review-energy.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -68,8 +74,32 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Shipping Telegraph",
+   "site": "shippingtelegraph.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "Tchadinfos",
    "site": "tchadinfos.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Zawya",
+   "site": "zawya.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Министерство иностранных дел Российской Федерации",
+   "site": "mid.ru",
    "n": 1,
    "first_seen": "2026-12-16"
   }

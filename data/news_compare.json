@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-16T07:59:51+00:00",
+"updated":"2026-12-16T08:58:11+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,19 +7,19 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-09T07:59:51+00:00",
-"to":"2026-12-16T07:59:51+00:00",
+"from":"2026-12-09T08:58:11+00:00",
+"to":"2026-12-16T08:58:11+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2122,
+"gn_stories":2130,
 "alt_stories":128,
-"gn_articles":3064,
+"gn_articles":3076,
 "alt_articles":202,
-"gn_found_pct":9.5,
-"gn_found_with_site_pct":13.0,
+"gn_found_pct":9.7,
+"gn_found_with_site_pct":13.3,
 "alt_only_pct":9.4,
 "gn_articles_same_pct":4.6,
 "alt_gdelt_articles":91,
@@ -33,43 +33,43 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":29,
-"gn_found_pct":6.9,
+"gn_stories":31,
+"gn_found_pct":6.5,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":133,
-"gn_found_pct":8.3,
+"gn_stories":134,
+"gn_found_pct":9.0,
 "alt_stories":9,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":300,
-"gn_found_pct":12.0,
+"gn_stories":302,
+"gn_found_pct":12.6,
 "alt_stories":24,
 "alt_only_pct":4.2
 },
 "geopolitics":{
-"gn_stories":335,
-"gn_found_pct":27.8,
+"gn_stories":336,
+"gn_found_pct":28.3,
 "alt_stories":31,
 "alt_only_pct":6.5
 },
 "markets":{
-"gn_stories":125,
+"gn_stories":126,
 "gn_found_pct":5.6,
 "alt_stories":2,
 "alt_only_pct":50.0
 },
 "other":{
-"gn_stories":827,
-"gn_found_pct":5.8,
+"gn_stories":831,
+"gn_found_pct":6.0,
 "alt_stories":40,
 "alt_only_pct":17.5
 },
 "power":{
-"gn_stories":327,
+"gn_stories":326,
 "gn_found_pct":5.2,
 "alt_stories":15,
 "alt_only_pct":13.3
@@ -81,8 +81,8 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":323,
-"gn_found_pct":8.0,
+"gn_stories":325,
+"gn_found_pct":7.4,
 "alt_stories":27,
 "alt_only_pct":3.7
 },
@@ -95,14 +95,14 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1391,
-"gn_found_pct":11.9,
+"gn_stories":1397,
+"gn_found_pct":12.0,
 "alt_stories":95,
 "alt_only_pct":10.5
 },
 "fr":{
-"gn_stories":731,
-"gn_found_pct":5.1,
+"gn_stories":733,
+"gn_found_pct":5.2,
 "alt_stories":33,
 "alt_only_pct":6.1
 }
@@ -115,27 +115,27 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1906,
+"gn_articles":1908,
 "alt_articles":150,
-"gn_found_pct":15.9,
+"gn_found_pct":16.2,
 "alt_only_pct":9.3
 },
 "association":{
-"gn_articles":17,
+"gn_articles":16,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":137,
+"gn_articles":140,
 "alt_articles":10,
-"gn_found_pct":51.8,
+"gn_found_pct":52.9,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":546,
+"gn_articles":544,
 "alt_articles":3,
-"gn_found_pct":10.6,
+"gn_found_pct":10.5,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,7 +145,7 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":432,
+"gn_articles":442,
 "alt_articles":39,
 "gn_found_pct":32.4,
 "alt_only_pct":2.6
@@ -174,10 +174,33 @@
 "site_feeds":false
 },
 {
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":11,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"BFM",
+"Econostrum.info",
+"Jean-Marc Morandini",
+"L'Indépendant",
+"La Montagne",
+"Le Berry Républicain"
+],
+"site_feeds":true
+},
+{
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":13,
+"n":10,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -188,34 +211,11 @@
 "20 Minutes",
 "Europe 1",
 "L'Alsace",
-"La Montagne",
-"Le Berry Républicain",
-"Le Monde.fr"
+"Le Monde.fr",
+"Le Parisien",
+"Libération"
 ],
 "site_feeds":true
-},
-{
-"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
-"source":"Yahoo Actualités",
-"date":"2026-12-10T13:21:00+00:00",
-"n":9,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"Actu.fr",
-"BFM",
-"Econostrum.info",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"Le Figaro"
-],
-"site_feeds":false
 },
 {
 "title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
@@ -242,7 +242,7 @@
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
 "source":"Qatar Tribune",
 "date":"2026-12-13T00:53:10+00:00",
-"n":7,
+"n":8,
 "trust":"press",
 "query":"TTF gas prices Europe",
 "lang":"en",
@@ -257,6 +257,27 @@
 "Marine News Magazine",
 "Nation Thailand",
 "Qatar Tribune"
+],
+"site_feeds":false
+},
+{
+"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
+"source":"Haaretz",
+"date":"2026-12-12T06:55:00+00:00",
+"n":7,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"Business Standard",
+"HDFC Sky",
+"Haaretz",
+"The Economic Times",
+"The Guardian",
+"The Independent"
 ],
 "site_feeds":false
 },
@@ -318,26 +339,6 @@
 "Sumitomo Corporation",
 "TradingView",
 "energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
-"source":"The Economic Times",
-"date":"2026-12-12T04:42:23+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Standard",
-"HDFC Sky",
-"The Economic Times",
-"The Guardian",
-"The Independent"
 ],
 "site_feeds":false
 },
@@ -803,10 +804,10 @@
 },
 {
 "date":"2026-12-16",
-"gn_found_pct":9.5,
-"gn_found_with_site_pct":13.0,
+"gn_found_pct":9.7,
+"gn_found_with_site_pct":13.3,
 "alt_only_pct":9.4,
-"gn_stories":2122,
+"gn_stories":2130,
 "alt_stories":128,
 "gdelt_hours":0.7,
 "gn_hours":1.7
