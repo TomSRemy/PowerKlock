@@ -151,7 +151,12 @@
       if (gas != null && dFR != null) parts.push(PKConv.calGasText() + T(` : sur la semaine, le gaz seul pèserait <b>≈ ${s1(gas)} €/MWh</b> sur le Cal ${ys[0]}, `, `: over the week, gas alone would weigh <b>≈ ${s1(gas)} €/MWh</b> on Cal ${ys[0]}, `) +
         (Math.abs(dFR - gas) < 1 ? T('le mouvement français vient du gaz.', 'the French move comes from gas.') : dFR - gas > 0 ? T('le Cal finit au-dessus (nucléaire, demande).', 'the Cal ends above that (nuclear, demand).') : T('le Cal finit en dessous (nucléaire et demande détendus).', 'the Cal ends below that (nuclear and demand relaxed).')));
       if (ys.length > 1) { const w1 = wk(p1), wl = ys.slice(1).map(y => wk(pts(y))).filter(v => v != null);
-        if (wl.length && w1 != null) parts.push(Math.max(...wl.map(Math.abs)) < Math.abs(w1) / 2 ? T(`Les années ${ys.slice(1).join(' et ')} bougent beaucoup moins.`, `${ys.slice(1).join(' and ')} move much less.`) : T(`Les années ${ys.slice(1).join(' et ')} suivent.`, `${ys.slice(1).join(' and ')} follow.`)); }
+        // later years moving the other way (the owner, 16 Dec. 2026: « les tensions ont l'air de se transmettre aux
+        // années suivantes » while Cal 27 fell with gas): said first, with their moves
+        const opp = wl.length && w1 != null && Math.abs(w1) >= 1 && wl.every(v => Math.sign(v) === -Math.sign(w1) && Math.abs(v) >= 1);
+        if (opp) parts.push(T(`Les années ${ys.slice(1).join(' et ')} ${w1 < 0 ? 'montent' : 'baissent'} au contraire (${wl.map(v => s1(v) + ' %').join(' et ')} sur 7 j) : la tension se reporte sur le terme plus lointain.`,
+          `${ys.slice(1).join(' and ')} move the other way (${wl.map(v => s1(v) + ' %').join(' and ')} on 7 d): the tension shifts to the later years.`));
+        else if (wl.length && w1 != null) parts.push(Math.max(...wl.map(Math.abs)) < Math.abs(w1) / 2 ? T(`Les années ${ys.slice(1).join(' et ')} bougent beaucoup moins.`, `${ys.slice(1).join(' and ')} move much less.`) : T(`Les années ${ys.slice(1).join(' et ')} suivent.`, `${ys.slice(1).join(' and ')} follow.`)); }
       const sp = ((sum && sum.zones && sum.zones.FR) || []).filter(r => r.avg != null), a7 = sp.slice(-7), b7 = sp.slice(-14, -7);
       if (a7.length && b7.length) { const m = a7.reduce((x, r) => x + r.avg, 0) / a7.length, mb = b7.reduce((x, r) => x + r.avg, 0) / b7.length;
         // the week (7-day average against the 7 days before: ±5 %), then the last three days when they move hard (±25 %),

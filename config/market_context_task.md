@@ -300,6 +300,10 @@ times in five days, with no news topic at all. From now on:
   prices or the French power business (EDF's six EPR2, the S21 vote, a tender): the brief is a market note, not only a
   price report.
 - 2 or 3 topics, 80 to 110 words in French; a fourth only on a day with a record.
+- The whole curve, not only Cal+1 (the owner, 16 Dec. 2026: « tu dis pas que les tensions ont l'air de se transmettre aux
+  années suivantes »): compare Cal+1, Cal+2 and Cal+3 over the week and since the start of the month; when the later
+  years move the other way (Cal 27 −3 % while Cal 28 +11 % and Cal 29 +8 % since 1 Dec. 2026), say it: the near curve
+  follows gas, the tension moves to the later years.
 - A wording used in the last five briefs is not reused word for word: say it another way or leave it out (« d'après
   les arrêts déclarés » once a week is enough; then « environ 51,8 GW »).
 

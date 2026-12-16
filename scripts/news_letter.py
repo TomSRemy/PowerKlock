@@ -755,7 +755,12 @@ def expert_brief(day):
                       f"over the week, gas alone would weigh ≈ {sge(gas)} €/MWh on Cal {ys[0]} ({p1[-1][1]:.0f} €/MWh), {r_en}")
         if len(ys) > 1:
             w1, wl = wk(p1), [x for x in (wk(pts(y)) for y in ys[1:]) if x is not None]
-            if wl and w1 is not None:
+            opp = wl and w1 is not None and abs(w1) >= 1 and all((x > 0) != (w1 > 0) and abs(x) >= 1 for x in wl)
+            if opp:   # the same rule as js/market-brief.js: later years moving the other way (16 Dec. 2026)
+                mv = " et ".join(f"{sg(x, 1)} %" for x in wl)
+                FR.append(f"Les années {' et '.join(ys[1:])} {'montent' if w1 < 0 else 'baissent'} au contraire ({mv} sur 7 j) : la tension se reporte sur le terme plus lointain.")
+                EN.append(f"{' and '.join(ys[1:])} move the other way ({' and '.join(f'{x:+.1f} %' for x in wl)} on 7 d): the tension shifts to the later years.")
+            elif wl and w1 is not None:
                 if max(abs(x) for x in wl) < abs(w1) / 2:
                     FR.append(f"Les années {' et '.join(ys[1:])} bougent beaucoup moins."); EN.append(f"{' and '.join(ys[1:])} move much less.")
                 else:
