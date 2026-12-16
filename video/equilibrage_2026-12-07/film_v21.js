@@ -370,7 +370,7 @@
       const [px, py] = pr(...D.cities.Paris);
       bubble('Paris : − 1,9 °C', px, py, px - 36, py - 96, C.wind, { align: 'right', tc: C.txt, alpha: E(st(3, 0.5, 0.65)) * (1 - kL) });
       const ky = E(st(3, 0.68, 0.84)), yy = RMAP.y + RMAP.h + 84;
-      withA(ky, () => { rich([['Moyenne France : − 0,8 °C', C.wind, 600], ['  ≈ + 2 GW', C.txt, 700]], RMAP.x + RMAP.w / 2 - (tw('Moyenne France : − 0,8 °C', 30, 600) + tw('  ≈ + 2 GW', 30, 700)) / 2, yy, { size: 30 }); });
+      withA(ky, () => { const cx = RMAP.x + RMAP.w / 2; rich([['Moyenne France : − 0,8 °C', C.wind, 600]], cx - tw('Moyenne France : − 0,8 °C', 30, 600) / 2, yy - 18, { size: 30 }); rich([['≈ + 2 GW de consommation', C.txt, 700]], cx - tw('≈ + 2 GW de consommation', 26, 700) / 2, yy + 20, { size: 26 }); });
       withA(am, () => { dot(RMAP.x + 60, RMAP.y + RMAP.h + 16, 8, C.wind); txt('plus froid que prévu', RMAP.x + 78, RMAP.y + RMAP.h + 24, { size: 22, col: C.dis });
         dot(RMAP.x + 330, RMAP.y + RMAP.h + 16, 8, C.sol); txt('plus doux', RMAP.x + 348, RMAP.y + RMAP.h + 24, { size: 22, col: C.dis }); });
     }

@@ -9,11 +9,11 @@
 
 ## Erreur 1 · le solaire
 - [1-2] À 14 h, les panneaux solaires ne produisent que **5,8 GW**, contre 9,3 GW prévus la veille.
-- [3] En cause, le ciel : les principaux modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à **77 %**.
+- [3] Les principaux modèles météo annonçaient 50 % de nuages, | mais les nuages bas ne se sont pas levés : **77 %** du ciel entre 11 h et 16 h.
 
 ## Erreur 2 · la consommation
 - [1-3] Au même moment, la consommation dépasse de **7,2 GW** la prévision de la veille.
-- [4] D'abord parce qu'il fait près d'un degré de moins qu'annoncé : en hiver, chaque degré en moins ajoute environ **2 400 MW** de consommation.
+- [4] D'abord parce qu'il fait près d'un degré de moins qu'annoncé. | En hiver, chaque degré en moins ajoute environ **2 400 MW** de consommation.
 - [4] Ensuite parce que le ciel couvert, déjà en cause pour le solaire, augmente **l'éclairage** et réduit l'autoconsommation solaire.
 
 ## Les erreurs s'additionnent

@@ -52,7 +52,7 @@
      ]
     },
     {
-     "text": "En cause, le ciel : les principaux modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à {y:77 %}.",
+     "text": "Les principaux modèles météo annonçaient 50 % de nuages, | mais les nuages bas ne se sont pas levés : {y:77 %} du ciel entre 11 h et 16 h.",
      "screens": [
       3,
       3
@@ -71,7 +71,7 @@
      ]
     },
     {
-     "text": "D'abord parce qu'il fait près d'un degré de moins qu'annoncé : en hiver, chaque degré en moins ajoute environ {p:2 400 MW} de consommation.",
+     "text": "D'abord parce qu'il fait près d'un degré de moins qu'annoncé. | En hiver, chaque degré en moins ajoute environ {p:2 400 MW} de consommation.",
      "screens": [
       4,
       4
