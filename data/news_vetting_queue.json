@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-16T06:47:24+00:00",
+ "updated": "2026-12-16T07:47:42+00:00",
  "outlets": [
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Business Wire",
+   "site": "businesswire.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
   {
    "outlet": "HorizonActu.fr",
    "site": "horizonactu.fr",
@@ -32,6 +44,12 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "NucNet",
    "site": "nucnet.org",
    "n": 1,
@@ -44,12 +62,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "République Togolaise",
-   "site": "republicoftogo.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "Saur Energy",
    "site": "saurenergy.com",
    "n": 1,
@@ -58,12 +70,6 @@
   {
    "outlet": "Tchadinfos",
    "site": "tchadinfos.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "ZeGreenWeb",
-   "site": "zegreenweb.com",
    "n": 1,
    "first_seen": "2026-12-16"
   }
