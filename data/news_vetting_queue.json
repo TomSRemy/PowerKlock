@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16T17:47:44+00:00",
+ "updated": "2026-12-16T18:47:31+00:00",
  "outlets": [
   {
-   "outlet": "01net",
-   "site": "01net.it",
-   "n": 1,
+   "outlet": "Maison & Travaux",
+   "site": "maison-travaux.fr",
+   "n": 2,
    "first_seen": "2026-12-16"
   },
   {
@@ -38,6 +38,12 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Internazionale",
+   "site": "internazionale.it",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "mediacongo.net",
    "site": "mediacongo.net",
    "n": 1,
@@ -46,12 +52,6 @@
   {
    "outlet": "Mon Auto Neuve",
    "site": "monautoneuve.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -86,14 +86,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Techerati",
-   "site": "techerati.com",
+   "outlet": "Telecompaper",
+   "site": "telecompaper.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Telecompaper",
-   "site": "telecompaper.com",
+   "outlet": "The Jerusalem Post",
+   "site": "jpost.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
