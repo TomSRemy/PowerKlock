@@ -1312,13 +1312,14 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   let paused = false;
   // page 7: the explainer film of the 7 Dec. imbalance price peak (before it, the 3 Dec. Dunkelflaute), shown during one week only, at every turn. It lasts as long as the film;
   // the ticker fades to the film's briefs and back (never cut); a film that does not load or play moves on to the next page.
-  const FILM = { from: '2026-12-16', to: '2026-12-22', src: '../assets/formation/equilibrage_2026-12-07.mp4?v=1', ms: 239600 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
+  const FILM = { from: '2026-12-16', to: '2026-12-22', src: '../assets/formation/equilibrage_2026-12-07.mp4?v=3', ms: 246800 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
   const filmDay = () => { const d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }); return d >= FILM.from && d <= FILM.to; };   // shown every turn from 16 to 22 December, Paris dates
   const PD = () => pg === 6 ? FILM.ms + 1500 : DUR;
   const VTK = [['RECORD', 'Prix des écarts le plus haut depuis au moins 2016 : 4 711 €/MWh (provisoire), lundi 7 décembre à 15h15.'], ['LA VEILLE', 'Ce même quart d’heure s’était échangé 333 €/MWh sur le marché spot : quatorze fois moins.'],
     ['SOLAIRE', 'À 14h, le solaire a produit 5,8 GW pour 9,3 GW prévus la veille : les nuages bas ont persisté.'], ['CONSOMMATION', 'À 14h, la consommation dépassait de 7,2 GW la prévision de la veille.'],
     ['RÉSERVE', 'Le prix de l’énergie de la réserve secondaire a atteint 14 458 €/MWh à 15h15, contre environ 200 €/MWh d’ordinaire.'], ['MANQUE', 'À 15h15, il manquait encore 4,3 GW sur le réseau français.'],
-    ['GRÈVE', 'Ce jour-là, 853 MW de centrales au gaz étaient en grève.']];
+    ['GRÈVE', 'Ce jour-là, 853 MW de centrales au gaz étaient en grève.'],
+    ['SECOURS', 'Les réseaux voisins ont envoyé jusqu’à 3 050 MW de secours à la France, vers 17h : un niveau inédit depuis au moins 2020.']];
   const vid = $('vfr'); vid.addEventListener('ended', () => { if (pg === 6) go(pg + 1); }); vid.addEventListener('error', () => { if (pg === 6) go(pg + 1); });
   function film(on) { $('stage').classList.toggle('filmon', on);
     if (on) {
