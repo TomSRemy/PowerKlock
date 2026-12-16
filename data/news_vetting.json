@@ -3897,6 +3897,142 @@
     "en": "Portal republishing content."
    },
    "date": "2026-12-15"
+  },
+  "ABC Bourse": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier.",
+    "en": "Stock-market site."
+   },
+   "date": "2026-12-16"
+  },
+  "Action agricole Picarde": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire agricole régional.",
+    "en": "Regional farming weekly."
+   },
+   "date": "2026-12-16"
+  },
+  "Actual Immo": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site immobilier.",
+    "en": "Real-estate site."
+   },
+   "date": "2026-12-16"
+  },
+  "Business in Cameroon": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique camerounais.",
+    "en": "Cameroonian business outlet."
+   },
+   "date": "2026-12-16"
+  },
+  "EnBW": {
+   "level": "commercial",
+   "why": {
+    "fr": "Communication d’un énergéticien allemand.",
+    "en": "A German utility’s communication."
+   },
+   "date": "2026-12-16"
+  },
+  "ePressi": {
+   "level": "commercial",
+   "why": {
+    "fr": "Diffuseur de communiqués de presse.",
+    "en": "Press-release distributor."
+   },
+   "date": "2026-12-16"
+  },
+  "eurotopics.net": {
+   "level": "press",
+   "why": {
+    "fr": "Revue de presse européenne de la bpb (agence publique allemande).",
+    "en": "European press review by Germany’s bpb."
+   },
+   "date": "2026-12-16"
+  },
+  "IraqiNews": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information irakien peu connu.",
+    "en": "Little-known Iraqi news site."
+   },
+   "date": "2026-12-16"
+  },
+  "magazine GEO": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-16"
+  },
+  "Modes et travaux": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-16"
+  },
+  "Objectif Gard": {
+   "level": "press",
+   "why": {
+    "fr": "Média local.",
+    "en": "Local news outlet."
+   },
+   "date": "2026-12-16"
+  },
+  "Seeking Alpha": {
+   "level": "commercial",
+   "why": {
+    "fr": "Plateforme d’analyses boursières.",
+    "en": "Stock analysis platform."
+   },
+   "date": "2026-12-16"
+  },
+  "tmgm.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-16"
+  },
+  "Tunisie Numérique": {
+   "level": "press",
+   "why": {
+    "fr": "Média tunisien en ligne.",
+    "en": "Tunisian online outlet."
+   },
+   "date": "2026-12-16"
+  },
+  "www.prudencia.media": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-16"
+  },
+  "Ynetnews": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information israélien.",
+    "en": "Israeli news site."
+   },
+   "date": "2026-12-16"
+  },
+  "وكالة صدى نيوز": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-16"
   }
  }
 }
