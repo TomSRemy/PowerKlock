@@ -29,8 +29,8 @@
 - [3] À 15 h 15, il manque encore **4,3 GW** sur le réseau, et les marges sont minces : | le fioul et le charbon tournent déjà, et 853 MW de centrales au gaz sont en grève.
 
 ## Pourquoi 4 711 € ?
-- [1-2] Pour combler ce manque, RTE se tourne vers les réserves : | **la réserve secondaire**, mutualisée sur une plateforme européenne, et le secours mutuel des réseaux voisins.
-- [3] Très sollicitée, le prix de son énergie atteint **14 458 €/MWh** à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.
+- [1-2] Pour combler ce manque, RTE active ses réserves d'équilibrage, | en particulier **la réserve secondaire**, mutualisée sur une plateforme européenne.
+- [3] Très sollicitée, son prix marginal atteint **14 458 €/MWh** à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.
 - [4-5] Or le prix de règlement des écarts découle de ces activations : | c'est leur prix moyen pondéré, majoré d'environ 5 %, soit **4 711 €/MWh**.
 
 ## Le coût d'une erreur
@@ -44,6 +44,6 @@
 - [2] Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était **la plus rare**.
 
 ## Le couplage européen
-- [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers **les réserves européennes et le secours mutuel**.
+- [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers **les réserves d'équilibrage européennes**.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
 - [5] En moins d'une semaine, nous avons vu **deux visages de l'interconnexion européenne**.

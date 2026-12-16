@@ -156,14 +156,14 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE se tourne vers les réserves : | {y:la réserve secondaire}, mutualisée sur une plateforme européenne, et le secours mutuel des réseaux voisins.",
+     "text": "Pour combler ce manque, RTE active ses réserves d'équilibrage, | en particulier {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
      "screens": [
       1,
       2
      ]
     },
     {
-     "text": "Très sollicitée, le prix de son énergie atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
+     "text": "Très sollicitée, son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
      "screens": [
       3,
       3
@@ -234,7 +234,7 @@
    "title": "Le couplage européen",
    "captions": [
     {
-     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves européennes et le secours mutuel}.",
+     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves d'équilibrage européennes}.",
      "screens": [
       1,
       3
