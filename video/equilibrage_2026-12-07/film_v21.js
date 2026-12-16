@@ -753,7 +753,7 @@
   const STRONG = new Set(['qui', 'que', 'mais', 'donc', 'alors', 'via', 'pour', 'puis', 'car', 'dont', 'où', 'soit', 'contre', 'presque', 'sous']);
   const DANGLE = /^(de|du|des|le|la|les|un|une|à|au|aux|en|sa|son|ses|leur|leurs|d'|l'|qu'|ce|cette|ces|nos|notre|plus|sur|par|pour|et|que|qui|il|elle|on|se|ne|a|est|sont|près|environ)$/i;
   // une ligne quand la phrase tient (42 px, comme le film Dunkelflaute, jusqu'à 36 px) ; sinon deux lignes, coupées à une pause naturelle
-  function fitsOne(text) { const wt = Rythme.wordTimes(text, 10); return [CAPSIZE, 36, 34].some((size) => { const sp = tw(' ', size, 500); let x = 0; wt.words.forEach((w, i) => { if (i) x += gapOf(w, sp); x += tw(w.w, size, w.c ? 600 : 500); }); return x <= CAPMAX; }); }
+  function fitsOne(text) { const wt = Rythme.wordTimes(text, 10); return [CAPSIZE].some((size) => { const sp = tw(' ', size, 500); let x = 0; wt.words.forEach((w, i) => { if (i) x += gapOf(w, sp); x += tw(w.w, size, w.c ? 600 : 500); }); return x <= CAPMAX; }); }
   function layoutCaption(text0, dur) { // « | » in the text = line break chosen by hand (Tom, 15 Dec.: no odd breaks)
     const brk = text0.includes(' | ') ? Rythme.plain(text0.split(' | ')[0]).replace(/\s/g, '').length : null, text = text0.replace(' | ', ' ');
     const wt = Rythme.wordTimes(text, dur), units = wt.units.map((u, ui) => wt.words.filter((w) => w.unit === ui)), n = units.length;
@@ -761,7 +761,7 @@
     let pick = null;
     if (brk != null && !fitsOne(text)) { let acc = 0, c = 0; while (c < n && acc < brk) { acc += units[c].reduce((a, w) => a + w.w.length, 0); c++; } for (const size of [CAPSIZE, 36, 34, 32]) { const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0)), span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
         pick = { size, cut: c, score: size === CAPSIZE ? 0 : 90 }; if (span(0, c) <= CAPMAX && span(c, n) <= CAPMAX) break; } }
-    if (!pick) for (const size of [CAPSIZE, 36, 34]) {
+    if (!pick) for (const size of [CAPSIZE]) {
       const sp = tw(' ', size, 500), wid = units.map((ws) => ws.reduce((a, w, i) => a + tw(w.w, size, wOf(w)) + (i ? gapOf(w, sp) : 0), 0));
       const span = (a, b) => wid.slice(a, b).reduce((x, y) => x + y, 0) + sp * (b - a - 1);
       if (span(0, n) <= CAPMAX) { pick = { size, cut: n, score: 0 }; break; }
@@ -783,16 +783,14 @@
     }
     if (!pick) pick = { size: 30, cut: Math.ceil(n / 2), score: 999 };
     const size = pick.size, sp = tw(' ', size, 500), groups = [units.slice(0, pick.cut), units.slice(pick.cut)].filter((g) => g.length);
-    const y0 = BAR.y + BAR.h / 2 + size * 0.34, rows = [], GAP = 0.5;
+    const lh = size * 1.3, y0 = BAR.y + BAR.h / 2 - (groups.length - 1) * lh / 2 + size * 0.34, rows = [];
     groups.forEach((ln, li) => {
-      let x = CAPX; const row = { y: y0, words: [], spans: {} };
-      if (li) ln.forEach((ws) => ws.forEach((w) => { w.tv += GAP; }));
+      let x = CAPX; const row = { y: y0 + li * lh, words: [], spans: {} };
       ln.forEach((ws, ui) => { if (ui) x += sp; ws.forEach((w, wi) => { if (wi) x += gapOf(w, sp); const ww = tw(w.w, size, wOf(w)); row.words.push({ ...w, x, ww });
         if (w.g >= 0) { const s_ = row.spans[w.g] || (row.spans[w.g] = { x0: x, x1: x + ww, c: w.c }); s_.x1 = x + ww; } x += ww; }); });
       rows.push(row);
     });
-    rows.forEach((r, i) => { const nx = rows[i + 1]; r.out = nx ? nx.words[0].tv - 0.12 : null; });
-    return { size, rows, score: pick.score, revealEnd: wt.revealEnd + (rows.length > 1 ? GAP : 0), plainRows: rows.map((r) => r.words.map((w, i) => (w.sp && i ? ' ' : '') + w.w).join('')) };
+    return { size, rows, score: pick.score, revealEnd: wt.revealEnd, plainRows: rows.map((r) => r.words.map((w, i) => (w.sp && i ? ' ' : '') + w.w).join('')) };
   }
   for (const it of items) if (it.kind === 'scene') it.L = layoutCaption(it.text, it.dur);
   function panel(b) { // cadre du visuel : un peu de lumière en haut, plus sombre vers le bas
