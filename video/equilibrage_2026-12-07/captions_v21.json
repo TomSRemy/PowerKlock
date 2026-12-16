@@ -166,7 +166,7 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE sollicite massivement {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
+     "text": "Pour combler ce manque, RTE fait appel aux contrats de secours avec les gestionnaires de réseau voisins : jusqu'à {y:3 GW}. Cela représente plus d'un quart de tout le secours reçu depuis 2020.",
      "screens": [
       1,
       1
@@ -174,7 +174,7 @@
      "extra": 1.0
     },
     {
-     "text": "RTE fait aussi appel aux contrats de secours avec les gestionnaires de réseau voisins : jusqu'à {y:3 GW}. Cela représente plus d'un quart de tout le secours reçu depuis 2020.",
+     "text": "Il sollicite aussi massivement {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
      "screens": [
       1,
       1
@@ -182,7 +182,7 @@
      "extra": 1.0
     },
     {
-     "text": "Le prix marginal de la réserve secondaire atteint alors {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
+     "text": "Son prix marginal atteint alors {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
      "screens": [
       2,
       3

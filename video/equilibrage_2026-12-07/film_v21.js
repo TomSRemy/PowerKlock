@@ -518,9 +518,10 @@
       { n: 'Réserve secondaire', mw: 1452, col: C.y, ic: 'res', pr: '14 458 €/MWh, tout près du plafond' },
       { n: 'Autres moyens d\'ajustement', mw: 885, col: '#8fa3b8', ic: 'adj', pr: 'mécanisme d\'ajustement, réserve primaire, frontières' } ];
     const tot = 4287, cx = 560, cy = 470, R = 210, lw = 64;
-    const fIdx = NOW.j === 1 ? 0 : 1, fOn = NOW.j === 1 ? 1 : NOW.j === 0 ? E(P(NOW.lt / NOW.dur, 0.55, 0.75)) : 0, fSw = NOW.j === 1 ? E(P(NOW.lt, 0.2, 1.0)) : 1;
-    const dimOf = (i) => { const foc = NOW.j === 1 ? (i === 0 ? fSw : (i === 1 ? 1 - fSw : 0)) : (i === fIdx ? 1 : 0); return 1 - 0.6 * fOn * (1 - foc); };
-    const focOf = (i) => (NOW.j === 1 ? (i === 0 ? fSw : i === 1 ? 1 - fSw : 0) : i === fIdx ? fOn : 0);
+    // focus follows the captions: the emergency help first, then the secondary reserve (Tom, 16 Dec.)
+    const fOn = NOW.j === 1 ? 1 : NOW.j === 0 ? E(P(NOW.lt / NOW.dur, 0.55, 0.75)) : 0, fSw = NOW.j === 1 ? E(P(NOW.lt, 0.2, 1.0)) : 0;
+    const focOf = (i) => (NOW.j === 1 ? (i === 1 ? fSw : i === 0 ? 1 - fSw : 0) : NOW.j === 0 && i === 0 ? fOn : 0);
+    const dimOf = (i) => 1 - 0.6 * fOn * (1 - focOf(i));
     // ring
     ctx.save(); ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = '#1a2531'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
     let a0 = -Math.PI / 2; const gap = 0.025;
