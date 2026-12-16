@@ -24,7 +24,7 @@
 
 ## La réponse du marché
 - [1] Le jour même, les responsables d'équilibre cherchent à racheter leur manque **sur le marché infrajournalier**.
-- [1] Une partie leur vient de l'étranger : ses exportations commerciales tombent à **1,3 GW** à 14 h, au lieu des 4,3 GW prévus la veille.
+- [1] Une partie leur vient de l'étranger : les exportations commerciales de la France tombent à **1,3 GW** à 14 h, au lieu des 4,3 GW prévus la veille.
 - [2] Mais le marché reste acheteur : **les offres à la vente ne suffisent pas**.
 - [3] À 15 h 15, il manque encore **4,3 GW** sur le réseau, et les marges sont minces : | le fioul et le charbon tournent déjà, et 853 MW de centrales au gaz sont en grève.
 
@@ -43,7 +43,7 @@
 - [2] À l'inverse, un acteur disposant de flexibilité a pu **tirer profit du marché** pour la valoriser.
 - [2] Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était **la plus rare**.
 
-## Le couplage européen
+## L'interconnexion européenne
 - [1-2] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis en lui fournissant **de l'énergie d'équilibrage**.
 - [3] Leurs gestionnaires de réseau lui envoient jusqu'à **3 GW de secours**, | un niveau inédit depuis au moins 2020.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.

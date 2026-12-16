@@ -130,7 +130,7 @@
      ]
     },
     {
-     "text": "Une partie leur vient de l'étranger : ses exportations commerciales tombent à {b:1,3 GW} à 14 h, au lieu des 4,3 GW prévus la veille.",
+     "text": "Une partie leur vient de l'étranger : les exportations commerciales de la France tombent à {b:1,3 GW} à 14 h, au lieu des 4,3 GW prévus la veille.",
      "screens": [
       1,
       1
@@ -231,7 +231,7 @@
    ]
   },
   {
-   "title": "Le couplage européen",
+   "title": "L'interconnexion européenne",
    "captions": [
     {
      "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis en lui fournissant {y:de l'énergie d'équilibrage}.",

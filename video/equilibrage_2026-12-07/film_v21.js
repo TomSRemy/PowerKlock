@@ -515,9 +515,9 @@
     // RTE, 7 déc. 15 h 15 : déséquilibre 1 071,72 MWh = 4 287 MW ; secours GRT 487,5 MWh = 1 950 MW ; réserve secondaire 363,11 MWh = 1 452 MW ; le reste, net (885 MW)
     head([['D\'où vient l\'énergie qui comble le manque, à 15 h 15', C.txt]]);
     const segs = [
-      { n: 'Secours des réseaux voisins', mw: 1950, col: C.blue, ic: 'xb', pr: 'prix convenu entre gestionnaires, non publié' },
+      { n: 'Secours des réseaux voisins', mw: 1950, col: C.blue, ic: 'xb', pr: 'au prix fixé par les contrats de secours' },
       { n: 'Réserve secondaire', mw: 1452, col: C.y, ic: 'res', pr: '14 458 €/MWh, tout près du plafond' },
-      { n: 'Autres moyens d\'ajustement', mw: 885, col: '#8fa3b8', ic: 'adj', pr: 'offres d\'ajustement, réserve primaire, frontières' } ];
+      { n: 'Autres moyens d\'ajustement', mw: 885, col: '#8fa3b8', ic: 'adj', pr: 'mécanisme d\'ajustement, réserve primaire, frontières' } ];
     const tot = 4287, cx = 560, cy = 470, R = 210, lw = 64;
     // ring
     ctx.save(); ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = '#1a2531'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
