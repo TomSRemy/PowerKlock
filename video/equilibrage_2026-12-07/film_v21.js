@@ -507,8 +507,7 @@
   }
   // reserve-price chart: from the moment it shows (caption 1) to 60 % of caption 2, at constant speed
   let R6 = null;
-  const R6span = () => { if (!R6) { const i1 = items.find((x) => x.id === 's6.1'), i2 = items.find((x) => x.id === 's6.2'); let lt = 0; while (lt < i1.dur && kAt(i1, lt) < 1.15) lt += 0.02;
-      R6 = { a: i1.start + lt, b: i2.start + 0.6 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
+  const R6span = () => { if (!R6) { const i2 = items.find((x) => x.id === 's6.2'); R6 = { a: i2.start + 0.6, b: i2.start + 0.55 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
   // alternative to the merit-order stairs: what RTE actually activated upwards at 15 h 15 (RTE, énergies d'équilibrage activées)
   const USE_ACT = true;
   function drawActivated(p) {

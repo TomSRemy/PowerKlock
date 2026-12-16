@@ -169,14 +169,14 @@
      "text": "Pour combler ce manque, RTE sollicite massivement {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
      "screens": [
       1,
-      2
+      1
      ],
      "extra": 2.0
     },
     {
      "text": "Son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
      "screens": [
-      3,
+      2,
       3
      ],
      "extra": 3.0
