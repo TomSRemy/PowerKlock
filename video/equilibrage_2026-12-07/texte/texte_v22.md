@@ -28,7 +28,8 @@
 - [3] À 15 h 15, il manque encore **4,3 GW** sur le réseau, et les marges sont minces : | le fioul et le charbon tournent déjà, et 853 MW de centrales au gaz sont en grève.
 
 ## Pourquoi 4 711 € ?
-- [1-3] Pour combler ce manque, RTE sollicite massivement **la réserve secondaire**, mutualisée sur une plateforme européenne : | son prix marginal atteint **14 458 €/MWh** à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.
+- [1-2] Pour combler ce manque, RTE sollicite massivement **la réserve secondaire**, mutualisée sur une plateforme européenne.
+- [3] Son prix marginal atteint **14 458 €/MWh** à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.
 - [4-5] Or le prix de règlement des écarts découle de ces activations : | c'est leur prix moyen pondéré, majoré d'environ 5 %, soit **4 711 €/MWh**.
 
 ## Le coût d'une erreur

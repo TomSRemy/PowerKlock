@@ -149,9 +149,16 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE sollicite massivement {y:la réserve secondaire}, mutualisée sur une plateforme européenne : | son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
+     "text": "Pour combler ce manque, RTE sollicite massivement {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
      "screens": [
       1,
+      2
+     ]
+    },
+    {
+     "text": "Son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
+     "screens": [
+      3,
       3
      ]
     },
