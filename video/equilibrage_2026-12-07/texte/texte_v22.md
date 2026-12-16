@@ -4,12 +4,12 @@
 - [1] Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint **4 711 €/MWh** en France, | du jamais vu depuis au moins 2016.
 - [2] La veille, ce même quart d'heure s'était échangé **333 €/MWh** sur le marché spot.
 - [3] Un responsable d'équilibre en déficit a donc payé son écart **quatorze fois plus cher** | que s'il avait acheté la veille.
-- [4] Au même moment, la fréquence du réseau européen est restée **27 minutes d'affilée** sous sa plage normale, l'épisode le plus long depuis au moins 2022.
+- [4] Peu avant, la fréquence du réseau européen est restée **27 minutes d'affilée** sous sa plage normale, l'épisode le plus long depuis au moins 2022.
 - [5] Comment en est-on arrivé là ? Tout part d'**une double erreur de prévision**, faite la veille.
 
 ## Erreur 1 · le solaire
 - [1-2] À 14 h, les panneaux solaires ne produisent que **5,8 GW**, contre 9,3 GW prévus la veille.
-- [3] En cause, le ciel : les modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à **77 %**.
+- [3] En cause, le ciel : les principaux modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à **77 %**.
 
 ## Erreur 2 · la consommation
 - [1-3] Au même moment, la consommation dépasse de **7,2 GW** la prévision de la veille.
@@ -18,19 +18,19 @@
 
 ## Les erreurs s'additionnent
 - [1] Les deux erreurs vont dans le même sens : moins de production, plus de consommation.
-- [2] Et comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo, ils se trompent en majorité **dans le même sens**.
+- [2] Et comme leurs prévisions s'appuient sur les mêmes grands modèles météo, les responsables d'équilibre se trompent en majorité **dans le même sens**.
 - [3] À 14 h, l'écart cumulé dépasse **10 GW**.
 - [4] De 8 h à 18 h, il est en moyenne **cinq fois** plus grand que les autres jours de début décembre.
 
 ## La réponse du marché
 - [1] Le jour même, les responsables d'équilibre cherchent à racheter leur manque **sur le marché infrajournalier**.
-- [1] Une partie leur vient de l'étranger : la France exporte moins que prévu vers ses voisins, **1,3 GW** à 14 h au lieu de 4,3 GW.
-- [2] Mais le marché reste acheteur : **la demande dépasse largement l'offre**.
+- [1] Une partie leur vient de l'étranger : ses exportations commerciales tombent à **1,3 GW** à 14 h, au lieu des 4,3 GW prévus la veille.
+- [2] Mais le marché reste acheteur : **les offres à la vente ne suffisent pas**.
 - [3] À 15 h 15, il manque encore **4,3 GW** sur le réseau, et les marges sont minces : | le fioul et le charbon tournent déjà, et 853 MW de centrales au gaz sont en grève.
 
 ## Pourquoi 4 711 € ?
-- [1-2] Pour combler ce manque, RTE se tourne vers les réserves, | en particulier **la réserve secondaire**, mutualisée sur une plateforme européenne.
-- [3] Très sollicitée, son prix marginal atteint **14 458 €/MWh** à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.
+- [1-2] Pour combler ce manque, RTE se tourne vers les réserves, | en particulier **la réserve secondaire**, mutualisée sur une plateforme européenne, et le secours des voisins.
+- [3] Très sollicitée, le prix de son énergie atteint **14 458 €/MWh** à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.
 - [4-5] Or le prix de règlement des écarts découle de ces activations : | c'est leur prix moyen pondéré, majoré d'environ 5 %, soit **4 711 €/MWh**.
 
 ## Le coût d'une erreur
@@ -41,9 +41,9 @@
 ## Ce qu'il faut en retenir
 - [1] Pour un agrégateur, une telle journée rappelle l'importance **d'être actif sur tous les marchés**, de la veille au temps réel, pour limiter ses pertes.
 - [2] À l'inverse, un acteur disposant de flexibilité a pu **tirer profit du marché** pour la valoriser.
-- [2] Il répondait au besoin d'équilibrage du système, payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était **la plus rare**.
+- [2] Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était **la plus rare**.
 
 ## Le couplage européen
-- [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers **les réserves européennes**.
+- [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers **les réserves et le secours européens**.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
 - [5] En moins d'une semaine, nous avons vu **deux visages de l'interconnexion européenne**.

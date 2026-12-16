@@ -26,7 +26,7 @@
      ]
     },
     {
-     "text": "Au même moment, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous sa plage normale, l'épisode le plus long depuis au moins 2022.",
+     "text": "Peu avant, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous sa plage normale, l'épisode le plus long depuis au moins 2022.",
      "screens": [
       4,
       4
@@ -52,7 +52,7 @@
      ]
     },
     {
-     "text": "En cause, le ciel : les modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à {y:77 %}.",
+     "text": "En cause, le ciel : les principaux modèles annonçaient 50 % de nuages, mais la couverture persiste toute la journée et monte à {y:77 %}.",
      "screens": [
       3,
       3
@@ -97,7 +97,7 @@
      ]
     },
     {
-     "text": "Et comme la plupart des responsables d'équilibre utilisent les mêmes modèles météo, ils se trompent en majorité {y:dans le même sens}.",
+     "text": "Et comme leurs prévisions s'appuient sur les mêmes grands modèles météo, les responsables d'équilibre se trompent en majorité {y:dans le même sens}.",
      "screens": [
       2,
       2
@@ -130,14 +130,14 @@
      ]
     },
     {
-     "text": "Une partie leur vient de l'étranger : la France exporte moins que prévu vers ses voisins, {b:1,3 GW} à 14 h au lieu de 4,3 GW.",
+     "text": "Une partie leur vient de l'étranger : ses exportations commerciales tombent à {b:1,3 GW} à 14 h, au lieu des 4,3 GW prévus la veille.",
      "screens": [
       1,
       1
      ]
     },
     {
-     "text": "Mais le marché reste acheteur : {y:la demande dépasse largement l'offre}.",
+     "text": "Mais le marché reste acheteur : {y:les offres à la vente ne suffisent pas}.",
      "screens": [
       2,
       2
@@ -156,14 +156,14 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE se tourne vers les réserves, | en particulier {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
+     "text": "Pour combler ce manque, RTE se tourne vers les réserves, | en particulier {y:la réserve secondaire}, mutualisée sur une plateforme européenne, et le secours des voisins.",
      "screens": [
       1,
       2
      ]
     },
     {
-     "text": "Très sollicitée, son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
+     "text": "Très sollicitée, le prix de son énergie atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
      "screens": [
       3,
       3
@@ -222,7 +222,7 @@
      ]
     },
     {
-     "text": "Il répondait au besoin d'équilibrage du système, payé au prix des réserves et de l'infrajournalier, au moment où la flexibilité était {y:la plus rare}.",
+     "text": "Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était {y:la plus rare}.",
      "screens": [
       2,
       2
@@ -234,7 +234,7 @@
    "title": "Le couplage européen",
    "captions": [
     {
-     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves européennes}.",
+     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves et le secours européens}.",
      "screens": [
       1,
       3

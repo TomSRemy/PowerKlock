@@ -365,7 +365,7 @@
     bubble('Produit : 5,8 GW', x, yR, x, ch.Y(2.2), C.sol, { alpha: E(cj(0, 0.6)), size: 28 });
     // carte du ciel : prévu la veille puis le jour même
     const am = E(st(0, 0.1, 0.35)), m = fj(1, 0.08, 0.85), pr = drawFrance(RMAP, am, '#c9d6e3'); let ci = 0;
-    txt('Nuages à 14 h, en % du ciel', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
+    txt('Nuages de 11 h à 16 h, en % du ciel', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
     for (const c of Object.keys(D.cities)) { const mc = E(P(m, ci * 0.06, 0.45 + ci++ * 0.06)), [cx, cy] = pr(...D.cities[c]), v = lerp(cloudAt(c, 'cloud_cover_previous_day1'), cloudAt(c, 'cloud_cover'), mc), t = clamp(v / 100);
       dot(cx, cy, 10 + 16 * t, rgba('#c9d6e3', 0.25 + 0.6 * t), 0, am);
       txt(nf(Math.round(v)) + ' %', cx, cy - 22 - 16 * t, { size: 22, w: 600, col: C.txt, align: 'center', alpha: am }); }
@@ -432,7 +432,7 @@
     };
     ctx.save(); ctx.beginPath(); ctx.rect(x0, y - 40, L * grow, h + 80); ctx.clip();
     ctx.save(); if (kR) { ctx.shadowColor = C.r; ctx.shadowBlur = 34 * kR; } ctx.fillStyle = vgrad(y, y + h, kR > 0.02 ? C.r : C.gap, 0.95, lerp(0.6, 0.85, kR)); ctx.beginPath(); ctx.roundRect(x0, y, wK, h, [6, 0, 0, 6]); ctx.fill(); ctx.restore();
-    seg(xI, xE, kI, C.txt, ['marché infrajournalier', 'achats le jour même']); seg(xE, x0 + L, kE, C.blue, ['exportations à 14 h', nf(lerp(4.3, 1.3, kE), 1) + ' GW au lieu de 4,3']);
+    seg(xI, xE, kI, C.txt, ['marché infrajournalier', 'achats le jour même']); seg(xE, x0 + L, kE, C.blue, ['exportations commerciales, 14 h', nf(lerp(4.3, 1.3, kE), 1) + ' GW au lieu de 4,3']);
     ctx.restore();
     if (kB > 0 && kR < 1) withA(kB * (1 - kR), () => { // caption 3: buyers outnumber sellers on what is left
       const cx = x0 + wK / 2, cy = y + h / 2; txt('demande d\'achat', cx - 20, cy - 16, { size: 26, w: 700, col: C.txt, align: 'right' });
