@@ -1,10 +1,16 @@
 {
- "updated": "2026-12-16T12:16:22+00:00",
+ "updated": "2026-12-16T12:46:04+00:00",
  "outlets": [
   {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
+   "outlet": "Maison & Travaux",
+   "site": "maison-travaux.fr",
    "n": 2,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
    "first_seen": "2026-12-16"
   },
   {
@@ -68,6 +74,12 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "NucNet",
    "site": "nucnet.org",
    "n": 1,
@@ -116,14 +128,14 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Министерство иностранных дел Российской Федерации",
-   "site": "mid.ru",
+   "outlet": "UkrMedia News",
+   "site": "ukrmedia.news",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "УкрАгроКонсалт",
-   "site": "ukragroconsult.com",
+   "outlet": "Министерство иностранных дел Российской Федерации",
+   "site": "mid.ru",
    "n": 1,
    "first_seen": "2026-12-16"
   }
