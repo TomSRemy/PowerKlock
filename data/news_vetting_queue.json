@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:47:31+00:00",
+ "updated": "2026-12-16T19:47:17+00:00",
  "outlets": [
   {
    "outlet": "Maison & Travaux",
@@ -26,12 +26,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "FinanceFeeds",
-   "site": "financefeeds.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "HorizonActu.fr",
    "site": "horizonactu.fr",
    "n": 1,
@@ -40,12 +34,6 @@
   {
    "outlet": "Internazionale",
    "site": "internazionale.it",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "mediacongo.net",
-   "site": "mediacongo.net",
    "n": 1,
    "first_seen": "2026-12-16"
   },
