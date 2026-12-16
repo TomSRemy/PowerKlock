@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-16T04:59:22+00:00",
+"updated":"2026-12-16T05:58:07+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,51 +7,51 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-09T04:59:22+00:00",
-"to":"2026-12-16T04:59:22+00:00",
+"from":"2026-12-09T05:58:07+00:00",
+"to":"2026-12-16T05:58:07+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2119,
-"alt_stories":127,
-"gn_articles":3051,
-"alt_articles":201,
-"gn_found_pct":9.2,
-"gn_found_with_site_pct":12.6,
-"alt_only_pct":8.7,
+"gn_stories":2120,
+"alt_stories":128,
+"gn_articles":3055,
+"alt_articles":202,
+"gn_found_pct":9.4,
+"gn_found_with_site_pct":12.9,
+"alt_only_pct":8.6,
 "gn_articles_same_pct":4.6,
 "alt_gdelt_articles":91,
-"alt_feed_articles":110
+"alt_feed_articles":111
 },
 "by_topic":{
 "build":{
-"gn_stories":27,
-"gn_found_pct":11.1,
+"gn_stories":26,
+"gn_found_pct":11.5,
 "alt_stories":4,
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":29,
-"gn_found_pct":6.9,
+"gn_stories":28,
+"gn_found_pct":7.1,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":133,
-"gn_found_pct":8.3,
+"gn_stories":134,
+"gn_found_pct":9.0,
 "alt_stories":9,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":300,
-"gn_found_pct":12.3,
+"gn_stories":299,
+"gn_found_pct":11.7,
 "alt_stories":23,
 "alt_only_pct":4.3
 },
 "geopolitics":{
-"gn_stories":335,
+"gn_stories":338,
 "gn_found_pct":26.3,
 "alt_stories":31,
 "alt_only_pct":3.2
@@ -63,14 +63,14 @@
 "alt_only_pct":50.0
 },
 "other":{
-"gn_stories":820,
-"gn_found_pct":5.6,
-"alt_stories":40,
-"alt_only_pct":17.5
+"gn_stories":823,
+"gn_found_pct":6.1,
+"alt_stories":41,
+"alt_only_pct":17.1
 },
 "power":{
-"gn_stories":331,
-"gn_found_pct":5.1,
+"gn_stories":328,
+"gn_found_pct":5.2,
 "alt_stories":15,
 "alt_only_pct":13.3
 },
@@ -81,8 +81,8 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":324,
-"gn_found_pct":7.4,
+"gn_stories":323,
+"gn_found_pct":7.7,
 "alt_stories":26,
 "alt_only_pct":3.8
 },
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1383,
-"gn_found_pct":11.3,
+"gn_stories":1387,
+"gn_found_pct":11.5,
 "alt_stories":94,
 "alt_only_pct":9.6
 },
 "fr":{
-"gn_stories":736,
-"gn_found_pct":5.2,
-"alt_stories":33,
-"alt_only_pct":6.1
+"gn_stories":733,
+"gn_found_pct":5.3,
+"alt_stories":34,
+"alt_only_pct":5.9
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1900,
-"alt_articles":148,
-"gn_found_pct":15.7,
-"alt_only_pct":8.8
+"gn_articles":1908,
+"alt_articles":149,
+"gn_found_pct":16.2,
+"alt_only_pct":8.7
 },
 "association":{
 "gn_articles":17,
@@ -129,13 +129,13 @@
 "state":{
 "gn_articles":134,
 "alt_articles":10,
-"gn_found_pct":51.5,
+"gn_found_pct":50.0,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":533,
-"alt_articles":1,
-"gn_found_pct":9.8,
+"gn_articles":545,
+"alt_articles":3,
+"gn_found_pct":10.6,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,10 +145,10 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":441,
-"alt_articles":42,
-"gn_found_pct":31.7,
-"alt_only_pct":2.4
+"gn_articles":425,
+"alt_articles":40,
+"gn_found_pct":32.2,
+"alt_only_pct":2.5
 }
 },
 "delay":{
@@ -156,7 +156,7 @@
 "gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":108
+"pairs":109
 },
 "misses_gn":[
 {
@@ -177,7 +177,7 @@
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":13,
+"n":11,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -188,9 +188,32 @@
 "20 Minutes",
 "Europe 1",
 "L'Alsace",
+"Le Monde.fr",
+"Le Parisien",
+"Libération"
+],
+"site_feeds":true
+},
+{
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":10,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"BFM",
+"Econostrum.info",
+"Jean-Marc Morandini",
+"L'Indépendant",
 "La Montagne",
-"Le Berry Républicain",
-"Le Monde.fr"
+"Le Berry Républicain"
 ],
 "site_feeds":true
 },
@@ -239,37 +262,16 @@
 "site_feeds":false
 },
 {
-"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
-"source":"Yahoo Actualités",
-"date":"2026-12-10T13:21:00+00:00",
-"n":8,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Econostrum.info",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"Le Figaro",
-"Ouest-France"
-],
-"site_feeds":false
-},
-{
 "title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
 "source":"Haaretz",
 "date":"2026-12-12T06:55:00+00:00",
-"n":7,
+"n":8,
 "trust":"press",
 "query":"Brent crude oil prices",
 "lang":"en",
 "topics":[
+"markets",
+"gas",
 "geopolitics"
 ],
 "outlets":[
@@ -279,6 +281,31 @@
 "The Economic Times",
 "The Guardian",
 "The Independent"
+],
+"site_feeds":false
+},
+{
+"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
+"source":"energynews.pro",
+"date":"2026-12-11T02:01:54+00:00",
+"n":8,
+"trust":"press",
+"query":"PPA électricité",
+"lang":"fr",
+"topics":[
+"support",
+"renewables",
+"markets",
+"build",
+"power"
+],
+"outlets":[
+"Boursorama",
+"Renewables Now",
+"Reuters",
+"Sumitomo Corporation",
+"TradingView",
+"energynews.pro"
 ],
 "site_feeds":false
 },
@@ -295,6 +322,23 @@
 "Council of EU - Newsroom",
 "Council, European Union"
 ],
+"site_feeds":false
+},
+{
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
+"n":7,
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"lang":"en",
+"topics":[
+"markets"
+],
+"outlets":[
+"TradingView"
+],
+"noai":true,
 "site_feeds":false
 },
 {
@@ -357,50 +401,6 @@
 "Yahoo Finance France",
 "Zonebourse",
 "energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"Google soutient la rénovation de centrales hydroélectriques anciennes de TEPCO au Japon",
-"source":"energynews.pro",
-"date":"2026-12-11T02:01:54+00:00",
-"n":6,
-"trust":"press",
-"query":"PPA électricité",
-"lang":"fr",
-"topics":[
-"support",
-"renewables",
-"markets",
-"build",
-"power"
-],
-"outlets":[
-"Boursorama",
-"Renewables Now",
-"Reuters",
-"TradingView",
-"energynews.pro"
-],
-"site_feeds":false
-},
-{
-"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
-"source":"Reuters",
-"date":"2026-12-14T15:01:53+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Recorder",
-"CNBC",
-"Inspenet",
-"Reuters",
-"Yahoo Finance"
 ],
 "site_feeds":false
 },
@@ -541,21 +541,23 @@
 "site_feeds":false
 },
 {
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
-"n":5,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
+"source":"Offshore Magazine",
+"date":"2026-12-16T01:08:50+00:00",
+"n":4,
+"trust":"press",
+"query":"site:offshore-mag.com gas OR LNG OR wind",
 "lang":"en",
 "topics":[
-"markets"
+"deal"
 ],
 "outlets":[
-"TradingView"
+"Boursier.com",
+"Les Echos",
+"Offshore Magazine",
+"Reuters"
 ],
-"noai":true,
-"site_feeds":false
+"site_feeds":true
 }
 ],
 "misses_alt":[
@@ -782,11 +784,11 @@
 },
 {
 "date":"2026-12-16",
-"gn_found_pct":9.2,
-"gn_found_with_site_pct":12.6,
-"alt_only_pct":8.7,
-"gn_stories":2119,
-"alt_stories":127,
+"gn_found_pct":9.4,
+"gn_found_with_site_pct":12.9,
+"alt_only_pct":8.6,
+"gn_stories":2120,
+"alt_stories":128,
 "gdelt_hours":0.7,
 "gn_hours":1.8
 }
