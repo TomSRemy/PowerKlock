@@ -33,7 +33,7 @@
      ]
     },
     {
-     "text": "Comment en est-on arrivé là ? Tout part d'{y:une double erreur de prévision}, faite la veille.",
+     "text": "Comment en est-on arrivé là ? Tout part d'{y:une double erreur de prévision}.",
      "screens": [
       5,
       5
@@ -78,7 +78,7 @@
      ]
     },
     {
-     "text": "Ensuite parce que le ciel couvert, déjà en cause pour la production, augmente {p:l'éclairage} et réduit l'autoconsommation solaire.",
+     "text": "Ensuite parce que le ciel couvert, déjà en cause pour la production, accroît {p:les besoins en éclairage} et réduit l'autoconsommation solaire.",
      "screens": [
       4,
       4
@@ -104,16 +104,9 @@
      ]
     },
     {
-     "text": "À 14 h, l'écart cumulé dépasse {y:10 GW}.",
+     "text": "L'écart cumulé dépasse {y:10 GW} à 14 h et, de 8 h à 18 h, | il est en moyenne {y:cinq fois} plus grand que les autres jours de début décembre.",
      "screens": [
       3,
-      3
-     ]
-    },
-    {
-     "text": "De 8 h à 18 h, il est en moyenne {y:cinq fois} plus grand que les autres jours de début décembre.",
-     "screens": [
-      4,
       4
      ]
     }
@@ -156,16 +149,9 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE active ses réserves d'équilibrage, | en particulier {y:la réserve secondaire}, mutualisée sur une plateforme européenne.",
+     "text": "Pour combler ce manque, RTE active ses réserves, dont {y:la réserve secondaire}, mutualisée en Europe : | son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000.",
      "screens": [
       1,
-      2
-     ]
-    },
-    {
-     "text": "La réserve secondaire est très sollicitée : son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
-     "screens": [
-      3,
       3
      ]
     },
@@ -208,7 +194,7 @@
    "title": "Ce qu'il faut en retenir",
    "captions": [
     {
-     "text": "Pour un agrégateur, une telle journée rappelle l'importance {y:d'être actif sur tous les marchés}, de la veille au temps réel, pour limiter ses pertes.",
+     "text": "Pour un agrégateur, une telle journée rappelle l'importance {y:d'être actif sur tous les marchés}, pour corriger ses positions jusqu'au temps réel.",
      "screens": [
       1,
       1
