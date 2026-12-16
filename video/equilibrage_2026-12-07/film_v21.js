@@ -479,10 +479,26 @@
   let R6 = null;
   const R6span = () => { if (!R6) { const i1 = items.find((x) => x.id === 's6.1'), i2 = items.find((x) => x.id === 's6.2'); let lt = 0; while (lt < i1.dur && kAt(i1, lt) < 1.15) lt += 0.02;
       R6 = { a: i1.start + lt, b: i2.start + 0.6 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
+  // alternative to the merit-order stairs: what RTE actually activated upwards at 15 h 15 (RTE, énergies d'équilibrage activées)
+  const USE_ACT = false; // alternative shown to Tom, waiting for his choice
+  function drawActivated(p) {
+    head([['Ce que RTE active à 15 h 15 pour équilibrer le réseau', C.txt], ['en MW', C.sec, 500]]);
+    const rows = [
+      { n: 'Secours des réseaux voisins', mw: 1950, col: C.blue, pr: 'prix convenu entre gestionnaires, non publié' },
+      { n: 'Réserve secondaire', mw: 1452, col: C.y, pr: '14 458 €/MWh, tout près du plafond' },
+      { n: 'Offres d\'ajustement manuelles', mw: 166, col: C.sec, pr: 'réserves rapide et complémentaire' } ];
+    const x0 = 640, wmax = 900, y0 = 300, dy = 130;
+    rows.forEach((r, i) => { const a = E(P(p, 0.05 + i * 0.18, 0.3 + i * 0.18)), y = y0 + i * dy, w = wmax * r.mw / 2000 * a;
+      txt(r.n, x0 - 30, y + 30, { size: 32, w: 600, col: C.txt, align: 'right', alpha: a, base: 'middle' });
+      ctx.fillStyle = vgrad(y, y + 60, r.col, 0.95, 0.6); ctx.beginPath(); ctx.roundRect(x0, y, Math.max(2, w), 60, [0, 6, 6, 0]); ctx.fill();
+      txt(nf(Math.round(r.mw * a)) + ' MW', x0 + w + 20, y + 30, { size: 34, w: 700, col: r.col, base: 'middle', alpha: a });
+      txt(r.pr, x0, y + 92, { size: 24, col: C.sec, alpha: E(P(p, 0.2 + i * 0.18, 0.4 + i * 0.18)) }); });
+    txt('Le manque à combler : 4,3 GW', x0, y0 - 50, { size: 26, w: 600, col: C.r, alpha: E(P(p, 0, 0.15)) });
+  }
   function drawS6(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const aS = 1 - E(st(1, 0, 0.1)), aP = E(st(1, 0.1, 0.24)) * (1 - E(st(3, 0, 0.1))), aB = E(st(3, 0.1, 0.24));
-    withA(aS, () => drawStairs(clamp(k)));
+    withA(aS, () => (USE_ACT ? drawActivated(clamp(k)) : drawStairs(clamp(k))));
     withA(aP, () => { // prix réel de l'énergie de la réserve secondaire (PICASSO), France, échelle logarithmique
       const box = { x: 190, y: 270, w: 1540, h: 420 }, ch = chart(box, 10, 17, 100, 40000, { log: true });
       head([['Prix de l\'énergie de la réserve secondaire en France, en €/MWh', C.txt]]);
