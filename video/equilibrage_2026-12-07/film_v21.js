@@ -250,14 +250,13 @@
     txt('prix des écarts payé par les responsables d\'équilibre en déficit, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
-    tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'même quart d\'heure', E(st(1, 0.12, 0.4)));
-    tile(x0 + 2 * (tw_ + g), y, tw_, h, 'ÉCART PAYÉ PAR RAPPORT AU SPOT', '× 14', 'pour un responsable d\'équilibre en déficit', E(st(1, 0.55, 0.8)) * (1 - E(st(4, 0.05, 0.25)))); // three tiles on screen (Tom, 15 Dec.)
-    tile(x0 + 2 * (tw_ + g), y, tw_, h, 'FRÉQUENCE DU RÉSEAU EUROPÉEN', '27 min', 'sous sa plage normale', E(st(4, 0.25, 0.5)));
+    tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'même quart d\'heure', E(st(0, 0.62, 0.84)));
+    tile(x0 + 2 * (tw_ + g), y, tw_, h, 'FRÉQUENCE DU RÉSEAU EUROPÉEN', '27 min', 'sous sa plage normale', E(st(0, 0.74, 0.96)));
   }
   function drawS1(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const aCard = (k < 3 ? 1 : 1 - E(st(3, 0, 0.1))) + E(st(4, 0.1, 0.24)), aP = 0 /* price chart dropped (Tom, 15 Dec.) */, aF = E(st(3, 0.1, 0.24)) * (1 - E(st(4, 0, 0.1)));
-    withA(aCard, () => drawCard(k));
+    const aCard = E(st(4, 0.05, 0.2)), aP = 1 - E(st(3, 0, 0.1)) /* price chart opens the film, card shown once at the end (Tom, 16 Dec.) */, aF = E(st(3, 0.1, 0.24)) * (1 - E(st(4, 0, 0.1)));
+    withA(aCard, () => drawCard((k - 4) * 1.6));
     withA(aP, () => {
       const box = { x: 190, y: 235, w: 1540, h: 440 }, ch = chart(box, 0, 24, -250, 5000), tr = lerp(0, 24, st(2, 0.12, 0.72));
       head([['Prix, en €/MWh', C.txt], ['— prix des écarts', C.r, 500], ['— prix spot fixé la veille', C.txt, 500]]);
@@ -355,28 +354,22 @@
   // ================= 4 · Les erreurs s'additionnent =================
   function drawS4(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const SB = { x: 190, y: 235, w: 1020, h: 470 }, m2 = E(st(2, 0, 0.3)), box = lerpBox(FWB, SB, m2), ch = chart(box, 0, 24, 0, 12), mr = E(st(1, 0.1, 0.6));
-    const gc = (h) => Math.max(0, valAt(D.gapCons, h)) / 1000, gs = (h) => Math.max(0, valAt(D.gapSolar, h)) / 1000, tot = (h) => Math.max(0, valAt(D.gap, h)) / 1000;
-    const top = (h) => lerp(gc(h) + gs(h), tot(h), mr);
-    withA(1 - mr, () => head([['Écarts aux prévisions de la veille', C.txt], ['■ consommation en plus', C.cons, 500], ['■ solaire en moins', C.sol, 500]]));
-    withA(mr, () => head([['Électricité manquante par rapport aux prévisions de la veille', C.gap]]));
-    axes(ch, [0, 3, 6, 9, 12], gw, m2 > 0.5 ? H6 : H3, hh);
-    const t1 = lerp(0, 23.75, st(0, 0.05, 0.5)), t2 = lerp(0, 23.75, st(0, 0.45, 0.9));
-    band(ch, () => 0, gc, 0, t1, rgba(C.cons, 0.62), 1 - mr); band(ch, gc, (h) => gc(h) + gs(h), 0, t2, rgba(C.sol, 0.7), 1 - mr);
-    if (mr > 0) { ctx.save(); ctx.globalAlpha *= mr; const pts = []; for (let h = 0; h <= 23.75; h += 1 / 8) pts.push([ch.X(h), ch.Y(top(h))]);
-      area(ch, [pts], C.gap, 0.6, 0.12); line(pts, C.gap, 3); ctx.restore(); }
-    const x = ch.X(14), kb = E(st(2, 0.3, 0.5));
-    bubble('14 h : plus de 10 GW', x, ch.Y(D.gap[56] / 1000), x, ch.Y(11.95), C.gap, { alpha: kb, size: 28 });
-    // deux barres : le 7 décembre et un jour ordinaire (écart moyen de 8 h à 18 h)
-    const ab = E(st(2, 0.35, 0.55)), base = 705, hm = 360, r = D.chk.gapMeanAbs8to18 / D.chk.othersMedian, g1 = E(st(2, 0.45, 0.75)), g2 = E(st(2, 0.6, 0.85));
-    withA(ab, () => {
-      txt('Écart moyen aux prévisions,', 1530, 240, { size: 24, col: C.sec, align: 'center' }); txt('de 8 h à 18 h', 1530, 272, { size: 24, col: C.sec, align: 'center' });
-      line([[1330, base], [1730, base]], C.axis, 2);
-      ctx.fillStyle = vgrad(base - hm, base, C.gap, 0.95, 0.55); ctx.beginPath(); ctx.roundRect(1370, base - hm * g1, 130, hm * g1, [6, 6, 0, 0]); ctx.fill();
-      ctx.fillStyle = vgrad(base - hm / r, base, C.sec, 0.9, 0.5); ctx.beginPath(); ctx.roundRect(1560, base - hm / r * g2, 130, hm / r * g2, [6, 6, 0, 0]); ctx.fill();
-      txt('7 décembre', 1435, base + 36, { size: 24, w: 600, align: 'center' }); txt('jour ordinaire', 1625, base + 36, { size: 24, w: 600, col: C.sec, align: 'center' });
-      txt('× 5', 1625, base - hm / r - 40, { size: 64, w: 700, align: 'center', alpha: E(st(2, 0.8, 0.92)) });
-    });
+    const ch = chart(FWB, 0, 24, 0, 12);
+    const gc = (h) => Math.max(0, valAt(D.gapCons, h)) / 1000, gs = (h) => Math.max(0, valAt(D.gapSolar, h)) / 1000;
+    head([['Écart aux prévisions de la veille', C.txt], ['■ consommation en plus', C.cons, 500], ['■ solaire en moins', C.sol, 500]]);
+    axes(ch, [0, 3, 6, 9, 12], gw, H3, hh);
+    const t1 = lerp(0, 23.75, st(0, 0.05, 0.55)), t2 = lerp(0, 23.75, st(0, 0.4, 0.9));
+    band(ch, () => 0, gc, 0, t1, rgba(C.cons, 0.62)); band(ch, gc, (h) => gc(h) + gs(h), 0, t2, rgba(C.sol, 0.72));
+    lines(qpts(ch, D.gap.map((v) => (v == null ? null : v / 1000)), { upto: t2 }), C.txt, 3); // total gap, white line as in v18 (Tom, 16 Dec.)
+    // « dans le même sens » : the two layers pulse together
+    const pu = Math.sin(Math.PI * st(1, 0.05, 0.6));
+    if (pu > 0.01) { band(ch, () => 0, (h) => gc(h) + gs(h), 8, 18, rgba(C.txt, 0.10 * pu)); txt('↑ consommation  +  ↑ manque de solaire', ch.X(13), ch.Y(11.2), { size: 28, w: 600, col: C.txt, align: 'center', alpha: pu }); }
+    const x = ch.X(14), y = ch.Y((gc(14) + gs(14))), kb = E(st(2, 0.1, 0.3));
+    bubble('≈ ' + nf(D.chk.gap14 / 1000, 1) + ' GW à 14 h', x, y, ch.X(17.6), y, C.y, { alpha: kb, align: 'left', size: 30 });
+    const md = E(st(3, 0.05, 0.3)), tm = lerp(0, 23.75, st(3, 0.05, 0.6));
+    lines(qpts(ch, D.gapOthersMedianAbs.map((v) => (v == null ? null : v / 1000)), { upto: tm }), C.txt, 2.5, [8, 7], md * 0.85);
+    bubble('× ' + nf(Math.round(D.chk.times)) + ' l\'erreur habituelle', null, null, ch.X(4.5), ch.Y(5), C.sec, { alpha: E(st(3, 0.5, 0.7)), size: 30, tc: C.txt });
+    txt('- - erreur habituelle (médiane des autres jours, 1er–12 déc.)', FWB.x + FWB.w, FWB.y - 4, { size: 22, col: C.sec, align: 'right', alpha: md });
   }
 
   // ================= 5 · Le jour même =================
@@ -574,10 +567,10 @@
   // ---------- sections : écrans, durée d'animation de chaque écran (s), ligne de source par écran
   const S_RTE = 'Sources : RTE (prix des écarts, provisoire) ; ENTSO-E (prix spot fixé la veille)';
   const SECS = [
-    { match: /décryptage/i, draw: (k) => drawS1(k > 2 ? k + 1 : k), n: 4, anim: [3, 2, 3.5, 2], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
+    { match: /décryptage/i, draw: (k) => drawS1(k < 1 ? 2 + 0.85 * k : k < 2 ? 2.85 + 0.15 * (k - 1) : k + 1), n: 4, anim: [4.5, 2.5, 3.5, 3.5], src: [S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)', S_RTE, 'Source : Energy-Charts / Fraunhofer ISE, fréquence mesurée à Fribourg (Allemagne), 7 décembre 2026', S_RTE + ' ; fréquence mesurée à Fribourg (Energy-Charts)'] },
     { match: /consommation/i, draw: drawS2, n: 4, anim: [3, 3.5, 2.5, 4], src: ['Source : RTE éCO2mix, consommation prévue la veille et réalisée, 7 décembre 2026', null, null, 'Sources : RTE éCO2mix ; Weather data by Open-Meteo.com (modèle CEPMMT) ; RTE : environ 2 400 MW par °C en hiver'] },
     { match: /^Erreur.*solaire/i, draw: drawS3, n: 3, anim: [3, 4, 3], src: ['Sources : RTE éCO2mix (réalisé) ; Energy-Charts (prévu la veille) ; ciel : Weather data by Open-Meteo.com (CEPMMT, Météo-France)'] },
-    { match: /additionnent/i, draw: drawS4, n: 3, anim: [4.5, 3, 4.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
+    { match: /additionnent/i, draw: drawS4, n: 4, anim: [4.5, 2, 2.5, 3.5], src: ['Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts : écarts aux prévisions de la veille', null, 'Calcul PowerKlock d\'après RTE éCO2mix et Energy-Charts ; jour ordinaire : médiane des autres jours de début décembre'] },
     { match: /réponse du marché|jour même/i, draw: drawS5, n: 3, anim: [4, 3, 4.5], src: ['Ordres de grandeur · Sources : RTE (déséquilibre du système, éCO2mix) ; ENTSO-E (échanges prévus, indisponibilités déclarées)'] },
     { match: /4 711/, draw: drawS6, n: 5, anim: [6.5, 4, 4, 3.5, 3.5], src: ['Schéma illustratif : ordre des moyens du moins cher au plus cher, largeurs et hauteurs indicatives', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
     { match: /coût|impact|concrètement/i, draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
@@ -644,7 +637,7 @@
         let sc = /[:;.?!]$/.test(lw.w) || units[c - 1].some((w) => w.thin) ? 0 : /,$/.test(lw.w) ? 4 : STRONG.has(f) ? 14 : CONN.has(f) ? 34 : 80;
         if (DANGLE.test(lw.w)) sc += 300;
         if (lw.g >= 0 && lw.g === fw.g) sc += 500;
-        sc += Math.abs(w1 - w2) / CAPMAX * 22 + (40 - size) * 4;
+        sc += Math.abs(w1 - w2) / CAPMAX * 60 + (Math.min(w1, w2) < 0.45 * Math.max(w1, w2) ? 200 : 0) + (40 - size) * 4; // lines of similar length (Tom, 16 Dec.)
         if (!pick || sc < pick.score) pick = { size, cut: c, score: sc };
       }
       if (pick && pick.score < 40) break;

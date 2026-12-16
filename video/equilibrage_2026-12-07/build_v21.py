@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 src = sys.argv[1] if len(sys.argv) > 1 else os.path.join('texte', 'texte_v21.md')
 RULES = [  # first match wins; tested on the bold words, then the section title gives the default
     (r'4 711|4,3 GW', 'r'),  # red only for the imbalance price and the shortfall left at 15 h 15 (Tom, 15 Dec.)
-    (r'GW de plus|consomm', 'p'),
+    (r'GW de plus|consomm|7,2 GW|2 400 MW|éclairage', 'p'),
     (r'5,8 GW|9,3|solaire|nuage', 's'),
-    (r'GW de moins|export|import|interconnexion|voisin', 'b'),
+    (r'GW de moins|1,3 GW|export|import|interconnexion|voisin', 'b'),
 ]
 def colour(bold, section):
     for rx, c in RULES:
