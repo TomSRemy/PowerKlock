@@ -1312,7 +1312,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
   let paused = false;
   // page 7: the explainer film of the 7 Dec. imbalance price peak (before it, the 3 Dec. Dunkelflaute), shown during one week only, at every turn. It lasts as long as the film;
   // the ticker fades to the film's briefs and back (never cut); a film that does not load or play moves on to the next page.
-  const FILM = { from: '2026-12-16', to: '2026-12-22', src: '../assets/formation/equilibrage_2026-12-07.mp4?v=4', ms: 246900 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
+  const FILM = { from: '2026-12-16', to: '2026-12-22', src: '../assets/formation/equilibrage_2026-12-07.mp4?v=5', ms: 257800 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
   const filmDay = () => { const d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }); return d >= FILM.from && d <= FILM.to; };   // shown every turn from 16 to 22 December, Paris dates
   const PD = () => pg === 6 ? FILM.ms + 1500 : DUR;
   const VTK = [['RECORD', 'Prix des écarts le plus haut depuis au moins 2016 : 4 711 €/MWh (provisoire), lundi 7 décembre à 15h15.'], ['LA VEILLE', 'Ce même quart d’heure s’était échangé 333 €/MWh sur le marché spot : quatorze fois moins.'],
