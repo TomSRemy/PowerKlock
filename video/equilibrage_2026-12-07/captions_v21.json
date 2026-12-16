@@ -12,21 +12,21 @@
      ]
     },
     {
-     "text": "La veille, ce même quart d'heure s'était échangé {y:333 €/MWh} sur le marché spot.",
+     "text": "La veille, l'électricité de ce même quart d'heure s'était échangée à {y:333 €/MWh} sur le marché spot.",
      "screens": [
       2,
       2
      ]
     },
     {
-     "text": "Un responsable d'équilibre en écart négatif a donc payé son écart {y:quatorze fois plus cher} | que s'il avait acheté la veille.",
+     "text": "Un responsable d'équilibre en écart négatif a donc payé son écart {y:quatorze fois plus cher} | que s'il avait acheté cette électricité la veille.",
      "screens": [
       3,
       3
      ]
     },
     {
-     "text": "Signe d'un manque de production, la fréquence du réseau européen est restée {y:27 minutes d'affilée} sous 49,95 Hz, | l'épisode le plus long depuis au moins 2022.",
+     "text": "Signe d'un manque de production, la fréquence du réseau européen | est restée {y:27 minutes d'affilée} sous 49,95 Hz, l'épisode le plus long depuis au moins 2022.",
      "screens": [
       4,
       4
@@ -52,7 +52,7 @@
      ]
     },
     {
-     "text": "Les principaux modèles météo annonçaient 50 % de nuages, | mais les nuages bas ne se sont pas levés : {y:77 %} du ciel entre 11 h et 16 h.",
+     "text": "Les principaux modèles météo annonçaient une couverture nuageuse de 50 %, | mais les nuages bas ont persisté : {y:77 %} entre 11 h et 16 h.",
      "screens": [
       3,
       3
@@ -78,7 +78,7 @@
      ]
     },
     {
-     "text": "Ensuite parce que le ciel couvert, déjà en cause pour le solaire, augmente {p:l'éclairage} et réduit l'autoconsommation solaire.",
+     "text": "Ensuite parce que le ciel couvert, déjà en cause pour la production, augmente {p:l'éclairage} et réduit l'autoconsommation solaire.",
      "screens": [
       4,
       4
@@ -97,7 +97,7 @@
      ]
     },
     {
-     "text": "Et comme leurs prévisions s'appuient sur les mêmes grands modèles météo, | les responsables d'équilibre se trompent {y:dans le même sens} : le système entier est en manque.",
+     "text": "La plupart des responsables d'équilibre s'appuient sur les mêmes grands modèles météo : | ils se trompent donc {y:dans le même sens}, et le système entier est en manque.",
      "screens": [
       2,
       2
@@ -163,7 +163,7 @@
      ]
     },
     {
-     "text": "Très sollicitée, son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
+     "text": "La réserve secondaire est très sollicitée : son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, | contre environ 200 €/MWh d'ordinaire, tout près du plafond de 15 000.",
      "screens": [
       3,
       3
@@ -222,7 +222,7 @@
      ]
     },
     {
-     "text": "Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était {y:la plus rare}.",
+     "text": "Cette flexibilité répondait au besoin d'équilibrage du système | et était payée au prix de l'infrajournalier, des réserves ou des écarts, quand elle était {y:la plus rare}.",
      "screens": [
       2,
       2
