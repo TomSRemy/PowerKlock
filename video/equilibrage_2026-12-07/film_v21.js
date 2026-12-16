@@ -475,6 +475,10 @@
       txt('coût du dernier moyen appelé', bx - 4, yTop - 14, { size: 24, w: 600, col: C.txt });
     });
   }
+  // reserve-price chart: from the moment it shows (caption 1) to 60 % of caption 2, at constant speed
+  let R6 = null;
+  const R6span = () => { if (!R6) { const i1 = items.find((x) => x.id === 's6.1'), i2 = items.find((x) => x.id === 's6.2'); let lt = 0; while (lt < i1.dur && kAt(i1, lt) < 1.15) lt += 0.02;
+      R6 = { a: i1.start + lt, b: i2.start + 0.6 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
   function drawS6(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const aS = 1 - E(st(1, 0, 0.1)), aP = E(st(1, 0.1, 0.24)) * (1 - E(st(3, 0, 0.1))), aB = E(st(3, 0.1, 0.24));
@@ -484,12 +488,12 @@
       head([['Prix de l\'énergie de la réserve secondaire en France, en €/MWh', C.txt]]);
       axes(ch, [100, 200, 1000, 5000, 15000], (v) => nf(v), [10, 11, 12, 13, 14, 15, 16, 17], hh);
       refLine(ch, 200, C.sec, 'd\'ordinaire : environ 200 €/MWh', E(st(1, 0.3, 0.5)));
-      const tr = k < 2 ? lerp(10, 15, st(1, 0.2, 0.9)) : lerp(15, 17, fj(1, 0.05, 0.6));
+      const tr = lerp(10, 17, R6span()); // one steady climb, no stop (Tom, 16 Dec.)
       const segs = qpts(ch, D.afrr, { step: true, upto: tr, from: 10, to: 17 }); area(ch, segs, C.txt, 0.22, 0.02); lines(segs, C.txt, 3); tip(segs, C.y, tr > 10 && tr < 17);
       refLine(ch, 15000, C.y, 'plafond : 15 000 €/MWh', E(st(2, 0.5, 0.65)));
       const x = ch.X(15.375), y = ch.Y(D.chk.afrr1515);
-      const kc = E(fj(1, 0.08, 0.4)); if (kc > 0) dot(x, y, 6 + 4 * breathe(), C.y, 18 + 10 * breathe());
-      bubble('15 h 15 : ' + nf(Math.round(lerp(200, 14458, kc))) + ' €/MWh', x, y, x, 228, C.y, { alpha: E(st(2, 0.3, 0.45)), size: 28 });
+      const kc = E(clamp((tr - 15.3) / 0.35)); if (kc > 0) dot(x, y, 6 + 4 * breathe(), C.y, 18 + 10 * breathe());
+      bubble('15 h 15 : 14 458 €/MWh', x, y, x, 228, C.y, { alpha: kc, size: 28 });
     });
     withA(aB, () => { // ce que RTE a payé en moyenne, majoré de 5 % = prix des écarts
       const ax = { x: 250, w: 1050, y: 560 }, X = (v) => ax.x + v / 5000 * ax.w, pmp = 4476, imb = 4711, yb0 = ax.y - 120;
