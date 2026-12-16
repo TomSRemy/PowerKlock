@@ -156,7 +156,7 @@
    "title": "Pourquoi 4 711 € ?",
    "captions": [
     {
-     "text": "Pour combler ce manque, RTE se tourne vers les réserves, | en particulier {y:la réserve secondaire}, mutualisée sur une plateforme européenne, et le secours des voisins.",
+     "text": "Pour combler ce manque, RTE se tourne vers les réserves : | {y:la réserve secondaire}, mutualisée sur une plateforme européenne, et le secours mutuel des réseaux voisins.",
      "screens": [
       1,
       2
@@ -234,7 +234,7 @@
    "title": "Le couplage européen",
    "captions": [
     {
-     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves et le secours européens}.",
+     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves européennes et le secours mutuel}.",
      "screens": [
       1,
       3
