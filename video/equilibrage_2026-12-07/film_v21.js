@@ -518,11 +518,14 @@
       { n: 'Réserve secondaire', mw: 1452, col: C.y, ic: 'res', pr: '14 458 €/MWh, tout près du plafond' },
       { n: 'Autres moyens d\'ajustement', mw: 885, col: '#8fa3b8', ic: 'adj', pr: 'mécanisme d\'ajustement, réserve primaire, frontières' } ];
     const tot = 4287, cx = 560, cy = 470, R = 210, lw = 64;
+    const fIdx = NOW.j === 1 ? 0 : 1, fOn = NOW.j === 1 ? 1 : NOW.j === 0 ? E(P(NOW.lt / NOW.dur, 0.55, 0.75)) : 0, fSw = NOW.j === 1 ? E(P(NOW.lt, 0.2, 1.0)) : 1;
+    const dimOf = (i) => { const foc = NOW.j === 1 ? (i === 0 ? fSw : (i === 1 ? 1 - fSw : 0)) : (i === fIdx ? 1 : 0); return 1 - 0.6 * fOn * (1 - foc); };
+    const focOf = (i) => (NOW.j === 1 ? (i === 0 ? fSw : i === 1 ? 1 - fSw : 0) : i === fIdx ? fOn : 0);
     // ring
     ctx.save(); ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = '#1a2531'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
     let a0 = -Math.PI / 2; const gap = 0.025;
     segs.forEach((g, i) => { const f = g.mw / tot, k = E(P(p, 0.08 + i * 0.22, 0.34 + i * 0.22)); g.k = k; if (k > 0) {
-        ctx.strokeStyle = g.col; ctx.shadowColor = g.col; ctx.shadowBlur = 18 * k; ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gap, a0 + gap + (f * 2 * Math.PI - 2 * gap) * k); ctx.stroke(); ctx.shadowBlur = 0;
+        const fo = focOf(i); ctx.globalAlpha = dimOf(i); ctx.lineWidth = lw + 14 * fo; ctx.strokeStyle = g.col; ctx.shadowColor = g.col; ctx.shadowBlur = 18 * k + 30 * fo; ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gap, a0 + gap + (f * 2 * Math.PI - 2 * gap) * k); ctx.stroke(); ctx.shadowBlur = 0; ctx.lineWidth = lw; ctx.globalAlpha = 1;
         const am = a0 + f * Math.PI; withA(E(P(k, 0.6, 1)), () => txt(Math.round(100 * f) + ' %', cx + Math.cos(am) * (R + lw / 2 + 36), cy + Math.sin(am) * (R + lw / 2 + 36), { size: 30, w: 700, col: g.col, align: 'center', base: 'middle' })); }
       a0 += f * 2 * Math.PI; });
     ctx.restore();
@@ -532,7 +535,7 @@
     txt('lundi 7 décembre, 15 h 15', cx, cy + 66, { size: 24, col: C.sec, align: 'center', alpha: kc });
     // cards
     segs.forEach((g, i) => { const x = 1000, y = 200 + i * 182, w = 720, h = 160, k = g.k;
-      withA(k, () => { card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, 0.55), accent: g.col });
+      const fo = focOf(i); withA(k * dimOf(i), () => { if (fo > 0) { ctx.save(); ctx.shadowColor = g.col; ctx.shadowBlur = 34 * fo; rrect(x - 6 * fo, y - 6 * fo, w + 12 * fo, h + 12 * fo, 10, null, rgba(g.col, 0.9 * fo), 3); ctx.restore(); } card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, 0.55), accent: g.col });
         const xx = x + 30 * (1 - k); badge(g.ic, xx + 62, y + h / 2, 34, g.col, 1, 1);
         txt(g.n, xx + 124, y + 44, { size: 30, w: 700, col: C.txt });
         txt(nf(Math.round(g.mw * E(P(k, 0.2, 1)))) + ' MW', xx + 124, y + 92, { size: 40, w: 700, col: g.col });
