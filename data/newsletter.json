@@ -1,6 +1,6 @@
 {
- "date": "2026-12-16",
- "updated": "2026-12-16T06:01:07+00:00",
+ "date": "2026-12-17",
+ "updated": "2026-12-16T23:06:17+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -10,32 +10,32 @@
     "Spot France aujourd'hui",
     "France spot today"
    ],
-   "value": 158.32,
+   "value": 175.7,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "pct",
    "hours": false,
-   "chg": -12.0,
-   "pct": -7.0,
-   "d": "2026-12-16",
-   "ref_d": "2026-12-15"
+   "chg": 17.38,
+   "pct": 11.0,
+   "d": "2026-12-17",
+   "ref_d": "2026-12-16"
   },
   {
    "label": [
     "Pointe − base aujourd'hui",
     "Peak − base today"
    ],
-   "value": 13.77,
+   "value": 25.64,
    "unit": "€/MWh",
    "page": "markets/spot",
    "src": "ENTSO-E",
    "show": "abs",
    "hours": false,
-   "chg": -0.97,
+   "chg": 11.87,
    "pct": null,
-   "d": "2026-12-16",
-   "ref_d": "2026-12-15"
+   "d": "2026-12-17",
+   "ref_d": "2026-12-16"
   },
   {
    "label": [
@@ -50,40 +50,40 @@
    "hours": true,
    "chg": 0,
    "pct": null,
-   "d": "2026-12-16",
-   "ref_d": "2026-12-15"
+   "d": "2026-12-17",
+   "ref_d": "2026-12-16"
   },
   {
    "label": [
     "Cal 27 France",
     "Cal 27 France"
    ],
-   "value": 113.33,
+   "value": 108.83,
    "unit": "€/MWh",
    "page": "markets/forwards",
    "src": "EEX",
    "show": "pct",
    "hours": false,
-   "chg": 1.87,
-   "pct": 1.7,
-   "d": "2026-12-15",
-   "ref_d": "2026-12-14"
+   "chg": -4.5,
+   "pct": -4.0,
+   "d": "2026-12-16",
+   "ref_d": "2026-12-15"
   },
   {
    "label": [
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 69.42,
+   "value": 65.52,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": 0.79,
-   "pct": 1.2,
-   "d": "2026-12-15",
-   "ref_d": "2026-12-14"
+   "chg": -3.9,
+   "pct": -5.6,
+   "d": "2026-12-16",
+   "ref_d": "2026-12-15"
   },
   {
    "label": [
@@ -103,6 +103,31 @@
   }
  ],
  "official": [
+  {
+   "title": "Evaluation nationale des besoins en flexibilité - Barrières à l’entrée pour l’intégration des flexibilités dans le marché de l’électricité",
+   "link": "https://www.cre.fr/documents/rapports-et-etudes/evaluation-nationale-des-besoins-en-flexibilite-barrieres-a-lentree-pour-lintegration-des-flexibilites-dans-le-marche-de-lelectricite.html",
+   "source": "CRE — Rapports et études",
+   "date": "2026-12-16T10:06:55+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "report",
+    "markets",
+    "power"
+   ]
+  },
+  {
+   "title": "Approbation du rapport 2026 d’évaluation des besoins de flexibilité et d’examen du potentiel des ressources flexibles décarbonées pour la France à l’horizon 2030 - 2035",
+   "link": "https://www.cre.fr/documents/deliberations/approbation-du-rapport-2026-devaluation-des-besoins-de-flexibilite-et-dexamen-du-potentiel-des-ressources-flexibles-decarbonees-pour-la-france-a-lhorizon-2030-2035.html",
+   "source": "CRE — Délibérations",
+   "date": "2026-12-16T09:56:49+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official"
+   ]
+  },
   {
    "title": "Arrêté du 8 décembre 2026 modifiant l'arrêté du 22 mai 2026 autorisant la société GASCOGNE ENERGIES à exercer l'activité d'achat d'électricité pour revente aux clients finals et aux gestionnaires de réseaux pour leurs…",
    "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260196",
@@ -150,96 +175,65 @@
     "regulation",
     "official"
    ]
-  },
-  {
-   "title": "Décision n° 41-38-26 du 8 décembre 2026 du comité de règlement des différends et des sanctions de la Commission de régulation de l'énergie sur la demande de mesures conservatoires qui oppose M. W. à la société EDF et au…",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055261101",
-   "source": "Journal officiel",
-   "date": "2026-12-16T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "geopolitics",
-    "power"
-   ]
-  },
-  {
-   "title": "Octroi d’une dérogation à Elax Energie dans le cadre du dispositif d’expérimentation réglementaire prévu par la loi relative à l’énergie et au climat",
-   "link": "https://www.cre.fr/documents/deliberations/octroi-dune-derogation-a-elax-energie-dans-le-cadre-du-dispositif-dexperimentation-reglementaire-prevu-par-la-loi-relative-a-lenergie-et-au-climat.html",
-   "source": "CRE — Délibérations",
-   "date": "2026-12-15T14:54:26+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official"
-   ]
   }
  ],
  "pubs": [
   {
-   "title": "Blue carbon credits offer viable funding model for major US coastal protection project",
-   "link": "https://carbon-pulse.com/581062/",
-   "source": "Carbon Pulse",
-   "date": "2026-12-15T23:07:01+00:00",
+   "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+   "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+   "source": "GreenUnivers",
+   "date": "2026-12-16T16:03:59+00:00",
    "tags": [
-    "carbon",
-    "report"
+    "fr",
+    "power",
+    "report",
+    "renewables"
    ]
   },
   {
-   "title": "Coastal reclamation threatens endangered species, releases emissions equal to 800 mln barrels of oil -study",
-   "link": "https://carbon-pulse.com/581986/",
-   "source": "Carbon Pulse",
-   "date": "2026-12-15T15:58:42+00:00",
-   "tags": [
-    "carbon",
-    "report"
-   ]
-  },
-  {
-   "title": "EEX Customer Information - EEX Natural Gas End of Year and 2027 Trading Information",
-   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15800&cHash=6553b5eabf8666127d334cd22e6514c5",
+   "title": "EEX Press Release - EEX publishes revised 2027 calendar for EU ETS2 auctions",
+   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15788&cHash=2b1b682a796d18fb5d54b4dac852aa8e",
    "source": "EEX",
-   "date": "2026-12-15T12:00:00+00:00",
+   "date": "2026-12-16T12:00:00+00:00",
    "tags": [
     "markets",
-    "gas"
+    "carbon"
    ]
   },
   {
-   "title": "Don't expect an oil glut in 2027: Energy Outlook Advisors",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQc2NQWkVaLWQxNm83amp6SWxBcUc5a3BBTlJ2WVBhQlV3eGxGZXhOQi16MGgtcy1aeHNJVGI2WGhDTFpEX1Awd0ZIWXJHVF9DQndBWXRMcElNTmZKRkRVeGpsWlNaNDBlZGhzWTJTemhSbkhFekQ3Tmd4M0h3NElBQ3hBRlN2cDJaZGlwS3ljdEtudXV0RE5RSEtMV3VCR0U?oc=5",
-   "source": "CNBC",
-   "date": "2026-12-15T08:01:37+00:00",
+   "title": "Au viaduc de Garabit, la préfecture du Cantal, RTE et Saint-Flour Communauté conjuguent modernisation du réseau électrique et valorisation du patrimoine",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5RTGtTbUE2Zkh5NXBQRDF3Rk1wSFBCSGloUkI0N21vaEtrNDhnUnczRFljZTNCbGJ3empUcUJXNWl6VUFuY0R6bmNuOWhTaGNEM3NvM1hINFhTSWYwdVZPZjlxQ0p6enJBNGhGeUhpTlZkRUxf?oc=5",
+   "source": "RTE France",
+   "date": "2026-12-16T12:00:00+00:00",
    "tags": [
-    "markets",
-    "geopolitics",
+    "fr",
+    "power",
+    "watch"
+   ]
+  },
+  {
+   "title": "EEX Customer Information - Revised 2027 calendar EU ETS2 auctions",
+   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15787&cHash=a832fedf9556e1fb79b9e778164f2850",
+   "source": "EEX",
+   "date": "2026-12-16T12:00:00+00:00",
+   "tags": [
+    "markets"
+   ]
+  },
+  {
+   "title": "A year of upheaval: geopolitics and the global energy outlook for 2027",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNWV4R00xamRHLUR5dFhNSmpidE1yQzNIY3VTWFpZZHVVZlk5VDBnamgwQldqYWRzT0Mza3JENmFFbFZGdkVzYVpBVDZ2dk5ucFBpaUZPS0tvX1lXYzFHM3prNWlrZ3JELVdWaG9vOU5Rd3BVVjYySFpxZXlBV0loTS1PUzBxTExJSDJRbUlwRmlaZHBzdXFPbzNDYkZ1SGM4V3hwQjh2RTVoeGpEendn?oc=5",
+   "source": "World Pipelines",
+   "date": "2026-12-16T10:47:40+00:00",
+   "tags": [
+    "gas",
     "watch",
-    "report"
-   ]
-  },
-  {
-   "title": "AI model predicts direction of Chinese carbon price moves nearly 60% of time -study",
-   "link": "https://carbon-pulse.com/581723/",
-   "source": "Carbon Pulse",
-   "date": "2026-12-15T04:15:55+00:00",
-   "tags": [
-    "carbon",
-    "markets",
+    "geopolitics",
     "report"
    ]
   }
  ],
  "cons": [
-  {
-   "title": "Projet d’arrêté portant création du programme « Maison électrique » dans le cadre du dispositif des certificats d’économies d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3503.html",
-   "source": "Ministère · Énergies et climat",
-   "deadline": "2026-12-16",
-   "opened": "2026-11-25",
-   "theme": "cee"
-  },
   {
    "title": "Projet d’arrêté modifiant les critères d’éligibilité de la bonification associée de la fiche d’opération standardisée TRA-EQ-130",
    "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-modifiant-les-criteres-d-a3513.html",
@@ -279,6 +273,14 @@
    "deadline": "2026-12-24",
    "opened": "2026-12-03",
    "theme": "cee"
+  },
+  {
+   "title": "Projet d’arrêté prolongeant des bonifications dans le cadre du dispositif des certificats d’économie d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-prolongeant-des-bonifications-dans-a3516.html",
+   "source": "Ministère · Énergies et climat",
+   "deadline": "2026-12-24",
+   "opened": "2026-12-03",
+   "theme": "cee"
   }
  ],
  "agenda": [],
@@ -288,111 +290,113 @@
   "weekly": false,
   "items": [
    {
-    "text": "La CRE demande de justifier les nouvelles interconnexions : les coûts et bénéfices des liaisons seront évalués",
-    "text_en": "The CRE requests justification for new interconnections: the costs and benefits of the connections will be evaluated",
-    "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-    "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
+    "text": "La CRE prend une décision sur la demande de mesures conservatoires : cela impacte les règles de fonctionnement pour les acteurs du marché",
+    "text_en": "The CRE makes a decision on the request for conservatory measures: this impacts the operating rules for market players",
+    "title": "Décision n° 41-38-26 du 8 décembre 2026 du comité de règlement des différends et des sanctions de la Commission de régulation de l'énergie sur la demande de mesures conservatoires qui oppose M. W. à la société EDF et au…",
+    "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055261101",
+    "sources": [
+     "Journal officiel"
+    ]
+   },
+   {
+    "text": "La CRE élargit l'offre de capacités garanties de stockage de gaz : cela modifie les conditions pour les fournisseurs de gaz",
+    "text_en": "The CRE expands the offer of guaranteed gas storage capacities: this changes the conditions for gas suppliers",
+    "title": "Stockage du gaz : la CRE élargit l’offre de capacités garanties à partir d’avril",
+    "link": "https://lenergeek.com/2026/12/16/stockage-gaz-cre-capacites-garanties-avril-2027/",
     "sources": [
      "L'EnerGeek"
     ]
    },
    {
-    "text": "NW obtient un financement pour déployer des batteries de stockage : les capacités de stockage d'énergie seront renforcées",
-    "text_en": "NW obtains funding to deploy storage batteries: energy storage capacities will be strengthened",
-    "title": "NW obtient plus de 225 M€ pour déployer 400 batteries de stockage en France et en Finlande",
-    "link": "https://www.lechodusolaire.fr/nw-obtient-plus-de-225-me-pour-deployer-400-batteries-de-stockage-en-france-et-en-finlande/?utm_source=rss&utm_medium=rss&utm_campaign=nw-obtient-plus-de-225-me-pour-deployer-400-batteries-de-stockage-en-france-et-en-finlande",
+    "text": "Des investisseurs acquièrent une participation majoritaire dans Hexagon : cela change la structure de propriété pour les acteurs du marché",
+    "text_en": "Investors acquire a majority stake in Hexagon: this changes the ownership structure for market players",
+    "title": "Investors acquire majority stake in Hexagon",
+    "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
     "sources": [
-     "L'Écho du solaire"
-    ]
-   },
-   {
-    "text": "Les terminaux français alimentent les pays voisins en gaz : le rôle de transit de la France est renforcé",
-    "text_en": "French terminals supply neighboring countries with gas: France's transit role is strengthened",
-    "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-    "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
-    "sources": [
-     "L'EnerGeek"
+     "reNEWS"
     ]
    }
   ]
  },
  "top": [
   {
-   "title": "En Gironde, une batterie solaire à l’essai avec des restrictions de charge sur le réseau",
-   "link": "https://lenergeek.com/2026/12/16/batterie-solaire-gironde-cre-durancialis-raccordement/",
-   "source": "L'EnerGeek",
-   "date": "2026-12-16T03:52:56+00:00",
+   "title": "Gaz et électricité : la France au cœur des échanges européens",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOWDRWWE04Qy1OLVRIdF80N1p0dEVtUlgyQjNWYVRhdWw2dmlyRnp2R2hnUk5QMXRXanlNRTNGekFBM1RBU3VnNDNfeE9NZEtYSDFuc2tqYXg5aE53U2hIU0VOZ3RTZ3ZFbmZLdmJvYk81Snpnd0xJN2dmejFMNmhGN1dWcFlHMFln?oc=5",
+   "source": "Gaz d'aujourd'hui",
+   "date": "2026-12-16T09:41:20+00:00",
    "n": 1,
    "tags": [
     "fr",
-    "power",
-    "build",
     "regulation",
-    "renewables"
-   ]
-  },
-  {
-   "title": "NW obtient plus de 225 M€ pour déployer 400 batteries de stockage en France et en Finlande",
-   "link": "https://www.lechodusolaire.fr/nw-obtient-plus-de-225-me-pour-deployer-400-batteries-de-stockage-en-france-et-en-finlande/?utm_source=rss&utm_medium=rss&utm_campaign=nw-obtient-plus-de-225-me-pour-deployer-400-batteries-de-stockage-en-france-et-en-finlande",
-   "source": "L'Écho du solaire",
-   "date": "2026-12-15T09:22:38+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "renewables",
-    "power",
-    "deal"
-   ]
-  },
-  {
-   "title": "EDF autorise Framatome à construire une forge d’un milliard d’euros",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbnJJUUlzdmR0WlpLVmtCb1ljV0J2OEMwS3p2VE5aeVgzd2hJbTgtNXdGcUJQWFluN0lBNVJELTQ0dmxBRkVMV0xMb3Q0WGxmQW9PaktUTlFxeTdNMjBHc1Q3Y3N6UjVEODBzZHo0NEFnaU5mQzVjV0FKN3VQS01mbGJvQTJZb2s1UU5sYU9FSHpTb2ZVSlRZSjU1TGxTVFU1cnJrdWNSTkI5ODVDc0pXajA3RU1UNVVZa0dtRUh2aEhDeDJWNW9YcVlNdVlHck1HZEE?oc=5",
-   "source": "Connaissance des Énergies",
-   "date": "2026-12-15T20:45:49+00:00",
-   "n": 1,
-   "tags": [
-    "markets",
-    "fr",
     "watch",
-    "build",
+    "gas",
     "power"
    ]
   },
   {
-   "title": "France gaz veut faire des gaz renouvelables un pilier de la souveraineté énergétique française",
-   "link": "https://www.gazdaujourdhui.fr/la-filiere-gaziere-veut-faire-des-gaz-renouvelables-un-pilier-de-la-souverainete-energetique-francaise/",
-   "source": "Gaz d'aujourd'hui",
-   "date": "2026-12-15T07:29:00+00:00",
+   "title": "Mais jusqu’où va monter le prix du gaz l’an prochain pour les ménages français ?",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ERW0wem9lbUtHajZrTWZvc1JEMUxVd2JDRlFiZzVaWE1YWG1wUmR1aFdnUlFSdERoUHp6LVFLNVBZakc4Rlh0cDBaaWlXTDRDSkY5Z2Yta2lteHVUM2xDN3NKVEZIc0FEZFo5UW5jZWlSS2hLdS04Wg?oc=5",
+   "source": "Yahoo Actualités",
+   "date": "2026-12-16T06:32:37+00:00",
    "n": 1,
    "tags": [
     "fr",
+    "regulation",
+    "watch",
     "gas",
-    "renewables"
+    "markets"
    ]
   },
   {
-   "title": "Les 50 sites les plus émetteurs : moins de CO2, mais surtout moins de production",
-   "link": "https://www.actu-environnement.com/ae/news/emissions-carbone-industrie-france-decarbonation-48928.php4",
-   "source": "Actu-Environnement",
-   "date": "2026-12-15T14:23:47+00:00",
+   "title": "La Russie affirme que son missile nucléaire Sarmat, le plus puissant de sa gamme, dispose d'une puissance suffisante pour détruire une zone de la taille de la France",
+   "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPaG9yeHcwaDFuZVlsRnBKS3NQbkZPZUppcF9wWUUwQ1JJYlRyNUpyZDhjVFNmeVhibzJxY21pbGlQeHRxUUtvWFZ3NkhoQXFOaUJJVXk5ZnhKdEd6NnZUQnAtQy1oSGpGcXZhUlQyUDJkRVBSTEdDemY3b29TM1RYRVBtQ3pwVk9pa0ZPUWJJb245NEd5QmlnZHNiZjNQTEk3TmtOT1RIQnRBVGh3bHRYbDd2OFRqcWM4Rmh2bElZVFBvWldfc0lXcVFhRHllSGpJTk1KdENOdzJ3dzdPQ21jZ2JHSkdwODBCMmMxdDVkVXFBWUF2b2d1SXBmWENvNkRkVThtc3o2RS05eGlHUkhYLV9IdC1ieFE?oc=5",
+   "source": "Business AM",
+   "date": "2026-12-16T12:17:00+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
+    "power",
+    "watch",
+    "geopolitics"
+   ]
+  },
+  {
+   "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
+   "source": "Contexte",
+   "date": "2026-12-16T07:06:31+00:00",
+   "n": 2,
+   "tags": [
+    "regulation",
+    "watch",
+    "power",
+    "fr",
+    "markets"
+   ]
+  },
+  {
+   "title": "Stockage du gaz : la CRE élargit l’offre de capacités garanties à partir d’avril",
+   "link": "https://lenergeek.com/2026/12/16/stockage-gaz-cre-capacites-garanties-avril-2027/",
+   "source": "L'EnerGeek",
+   "date": "2026-12-16T02:56:12+00:00",
    "n": 1,
    "tags": [
     "fr",
     "power",
     "gas",
-    "carbon"
-   ]
-  },
-  {
-   "title": "EDF served improvement notice after carbon dioxide leak",
-   "link": "https://www.energylivenews.com/2026/12/15/edf-served-improvement-notice-after-carbon-dioxide-leak/",
-   "source": "Energy Live News",
-   "date": "2026-12-15T08:00:00+00:00",
-   "n": 1,
-   "tags": [
-    "power",
-    "carbon",
     "regulation"
+   ]
+  },
+  {
+   "title": "Investors acquire majority stake in Hexagon",
+   "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+   "source": "reNEWS",
+   "date": "2026-12-16T15:53:32+00:00",
+   "n": 1,
+   "tags": [
+    "power",
+    "renewables",
+    "deal"
    ]
   }
  ],
@@ -418,264 +422,182 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
+   "headline_en": "The Senate adopts the nuclear bill",
    "stories": [
     {
-     "id": "eilconstitutionnel441788",
-     "title": "Contrats solaires résiliés : Ensemble pour la République veut saisir le Conseil constitutionnel",
-     "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
      "tags": [
       "fr",
       "power",
       "regulation",
+      "markets"
+     ],
+     "sources": [
+      "Enerzine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Sénat adopte le projet de loi sur le nucléaire. Le texte vise à appliquer les mesures d’accélération aux futures installations de l’aval du cycle.",
+     "what_en": "The Senate adopts the nuclear bill. The text aims to apply acceleration measures to future facilities in the cycle's downstream.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l’électricité dont la consommation est décalée. L’essai est plafonné à 5 000 sites et 100 MW.",
+     "what_en": "The CRE authorizes Elax Energie to test a new way of measuring electricity whose consumption is shifted. The test is limited to 5,000 sites and 100 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "co2voitures203548939php4",
+     "title": "Le Parlement européen abaisse l'objectif carbone de 2035 et mise sur les flottes d'entreprise",
+     "link": "https://www.actu-environnement.com/ae/news/parlement-europeen-normes-co2-voitures-2035-48939.php4",
+     "tags": [
+      "fr",
+      "power",
+      "carbon",
+      "regulation"
+     ],
+     "sources": [
+      "Actu-Environnement"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Parlement européen arrête sa position sur les normes d'émissions de CO2 des voitures et camionnettes neuves.",
+     "what_en": "The European Parliament adopts its position on CO2 emission standards for new cars and vans.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "lectriquea2030et2035html",
+     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
+     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
+     "tags": [
+      "fr",
+      "regulation",
+      "power"
+     ],
+     "sources": [
+      "CRE"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
+     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "quesgazieresfranceeurope",
+     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
+     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation",
+      "power",
       "renewables"
      ],
-     "section": "regulation",
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La recomposition des approvisionnements gaziers européens depuis 2022, le redressement de la production nucléaire française et l’accélération du développement des énergies renouvelables ont profondément modifié les flux énergétiques aux…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "gonthecommissionproposal",
+     "title": "Energy Security Regulation: Briefing on the Commission Proposal",
+     "link": "https://energystorageeurope.eu/energy-security-regulation-briefing-on-the-commission-proposal/",
+     "tags": [
+      "regulation",
+      "power",
+      "assoc",
+      "gas"
+     ],
+     "sources": [
+      "EASE (storage)"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La Commission européenne publie sa proposition pour un règlement sur la sécurité énergétique dans les secteurs de l'électricité et du gaz.",
+     "what_en": "The European Commission publishes its proposal for a regulation on energy security in the electricity and gas sectors.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembreobservatoire441910",
+     "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+     "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+     "tags": [
+      "fr",
+      "power",
+      "report",
+      "renewables"
+     ],
      "sources": [
       "GreenUnivers"
      ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des revenus des batteries françaises se poursuit en novembre, car avec une moindre production solaire les prix L’article Les revenus des batteries baissent encore en novembre [Observatoire] est apparu en premier sur GreenUnivers .",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "l1uzzir3iwdk9osdflogcoc5",
+     "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
+     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
+     "tags": [
+      "regulation",
+      "watch",
+      "power",
+      "fr",
+      "markets"
+     ],
+     "sources": [
+      "Contexte",
+      "Boursier.com"
+     ],
      "free": [
       {
-       "source": "Ouest-France",
-       "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNT0ZwcURVZTZRSWoyZFpRTlZZQzBoaE14TTR4RWdxc04xbnkxSjRYMVpzbW51elRlbm1IN0lqbDdoUENEWDFIeFUtSVppdF9hY3lQVmVzTm1ObGRPbnR5N0JOVG1VYzJhX281dUh5WFpBVjdaWnlsTDJxaFdacFQ5NDNKdUJkcE1IR3pjbUhhY0UtekxwSGNzZUh0N1FFalVIWVdYTHQzQUdzZVpRM0oyUF90Qkh3OTd5S2RXaWVSSktZLTQ4OTM2ZTBBT1l5YnVjeW5MZTgzME5XYUNhRGxoOVNwUVJjNHQwYUJiNTlxZjZKNXJCYURzYXloZUJlaE5lRWJwVUlrSG8yWFB2VEFUQ1VXZk9QMWgxcEV3YjZBZ3BWTTNzaHc?oc=5"
-      },
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFIZVVsMmdCa1JndDNNblBsMEhjWUd6SGM1THdIbExpeVVKRlR3SHFVQnJzVDJyRTAxQ0IxcFpFVUtKTzBSYnhlV0gtMlRSSG44UGk2QUNMU04wcS1nU3BCU01EbVBmbk4wQ2NpcFFBZTVINHBWMGtPbVZxaE83MFBSNHI1X2NsZExzOXA5YlJfSlJWdk1jMHBOc2lZb3BWME9oaFgxUHgxUUp1aGc?oc=5"
-      },
-      {
-       "source": "lanouvellerepublique.fr",
-       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQ2xyZlM5TEVIQUVnNmJUUHNuY3NraGR0SXBHdG16c294Y0xicEJjYjN6VVFuMjhQcTNtVzJxM25xZHdKTnhEN2xDdmZrMUlyNU5NQWFaUDcxU3cyVzJsU3BDMW80TWRURlJQdGg5ekN3Yk13ODd6NG9EN0pBV1YxemZvQ3VqMHJPWFBMVDZmaUFxQ1NoY3FzU0Rlb2dSMXIxemZqR1RmdFRBblBpN195cmtvYWx2cm1SblFiUmpaWE85NW9OYWZQOWNzUGJkVG5iZ2hFOFhKZ01lWUVjOW83bC1fcG1JbU5LRUhibjFFQ0M0WERmZllIZ2Vwcy10OXBrTURZ?oc=5"
+       "source": "Boursier.com",
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYWplekhZVE9TRFpVanZNd094LW5QRmJ1Q3Jna3k1M2l1YmNtbFAzMzBFVi04RW5YT2NDZ0pNWk13OWh1dDhFUEZ3UzduTlR3RFgzaTRCOGVoTUV2ODZqZ2QtbXg0OUQ4b2drNU5KSU14a2NlOUphU3hSSTZWUmg5eEFqLVVrT3ZlanJUZE8zXzlIWG5lUjNCejN1eHNQMkZ2d29NZXktXzlacVhhcmR6TDA0cmdNeTZtc3ZBLVVkRmVjV1pmNnBoWUVrQ1NLbUItSkFvajhuZWR4TkRKbm9CYzllcWhscGdQY0J1OTdEbUMzZDk5T1lBVWJWOXduSlU?oc=5"
       }
      ],
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-     "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "imijanvier15decembre2026",
-     "title": "Gaz : l’Union européenne se dit prête pour l’hiver et refait le point en janvier",
-     "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-     "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "itefrancerapport20242025",
-     "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "section": "regulation",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-     "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tclarifiesonbudget441827",
-     "title": "Fonds chaleur : le gouvernement clarifie son budget",
-     "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-     "what_en": "The Heat Fund's budget is kept at about €500m, the government says.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sitfrancerapport20242025",
-     "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "gas",
-      "regulation"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-     "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2encheresreplicre2026235",
-     "title": "Électricité sous la Manche, une seconde chance pour les enchères interrompues",
-     "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-     "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "spowerexportcapacitytouk",
-     "title": "Norwegian operator reduces power export capacity to UK",
-     "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
-     "tags": [
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "Energy Live News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-     "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "olarpv2026miss2030target",
-     "title": "Europe to add record 69.2GW of solar PV in 2026, but to miss 2030 target by 5%",
-     "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "PV Tech"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-     "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ntsforrenewablesauctions",
-     "title": "European Parliament moves to strengthen EU content requirements for renewables auctions",
-     "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-     "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tacenterseuropeens441783",
-     "title": "Voltalis et Nvidia s’attaquent à la flexibilité des data centers européens",
-     "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
-     "tags": [
-      "fr",
-      "power",
-      "geopolitics"
-     ],
-     "section": "deals",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-     "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom581787",
-     "title": "Germany pledges almost €5 bln to support industrial projects decarbonise",
-     "link": "https://carbon-pulse.com/581787/",
-     "tags": [
-      "carbon"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-     "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "drealarelancedunucleaire",
-     "title": "Uranium : Orano intensifie ses explorations pour répondre à la relance du nucléaire",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-     "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -703,266 +625,114 @@
     "markets",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
+   "headline_en": "The Senate adopts the nuclear bill",
    "stories": [
     {
-     "id": "eilconstitutionnel441788",
-     "title": "Contrats solaires résiliés : Ensemble pour la République veut saisir le Conseil constitutionnel",
-     "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "renewables"
+      "markets"
      ],
-     "section": "regulation",
      "sources": [
-      "GreenUnivers"
-     ],
-     "free": [
-      {
-       "source": "Ouest-France",
-       "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNT0ZwcURVZTZRSWoyZFpRTlZZQzBoaE14TTR4RWdxc04xbnkxSjRYMVpzbW51elRlbm1IN0lqbDdoUENEWDFIeFUtSVppdF9hY3lQVmVzTm1ObGRPbnR5N0JOVG1VYzJhX281dUh5WFpBVjdaWnlsTDJxaFdacFQ5NDNKdUJkcE1IR3pjbUhhY0UtekxwSGNzZUh0N1FFalVIWVdYTHQzQUdzZVpRM0oyUF90Qkh3OTd5S2RXaWVSSktZLTQ4OTM2ZTBBT1l5YnVjeW5MZTgzME5XYUNhRGxoOVNwUVJjNHQwYUJiNTlxZjZKNXJCYURzYXloZUJlaE5lRWJwVUlrSG8yWFB2VEFUQ1VXZk9QMWgxcEV3YjZBZ3BWTTNzaHc?oc=5"
-      },
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFIZVVsMmdCa1JndDNNblBsMEhjWUd6SGM1THdIbExpeVVKRlR3SHFVQnJzVDJyRTAxQ0IxcFpFVUtKTzBSYnhlV0gtMlRSSG44UGk2QUNMU04wcS1nU3BCU01EbVBmbk4wQ2NpcFFBZTVINHBWMGtPbVZxaE83MFBSNHI1X2NsZExzOXA5YlJfSlJWdk1jMHBOc2lZb3BWME9oaFgxUHgxUUp1aGc?oc=5"
-      },
-      {
-       "source": "lanouvellerepublique.fr",
-       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQ2xyZlM5TEVIQUVnNmJUUHNuY3NraGR0SXBHdG16c294Y0xicEJjYjN6VVFuMjhQcTNtVzJxM25xZHdKTnhEN2xDdmZrMUlyNU5NQWFaUDcxU3cyVzJsU3BDMW80TWRURlJQdGg5ekN3Yk13ODd6NG9EN0pBV1YxemZvQ3VqMHJPWFBMVDZmaUFxQ1NoY3FzU0Rlb2dSMXIxemZqR1RmdFRBblBpN195cmtvYWx2cm1SblFiUmpaWE85NW9OYWZQOWNzUGJkVG5iZ2hFOFhKZ01lWUVjOW83bC1fcG1JbU5LRUhibjFFQ0M0WERmZllIZ2Vwcy10OXBrTURZ?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-     "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "imijanvier15decembre2026",
-     "title": "Gaz : l’Union européenne se dit prête pour l’hiver et refait le point en janvier",
-     "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
+      "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-     "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January.",
+     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "itefrancerapport20242025",
-     "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
      "tags": [
       "fr",
       "power",
+      "build",
       "regulation"
      ],
-     "section": "regulation",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-     "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025.",
-     "for_you": null,
-     "for_you_en": null
+     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l'électricité.",
+     "what_en": "The CRE authorizes Elax Energie to test a new way of measuring electricity.",
+     "for_you": "Essai plafonné à 5 000 sites et 100 MW",
+     "for_you_en": "Test limited to 5,000 sites and 100 MW"
     },
     {
-     "id": "tclarifiesonbudget441827",
-     "title": "Fonds chaleur : le gouvernement clarifie son budget",
-     "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
+     "id": "co2voitures203548939php4",
+     "title": "Le Parlement européen abaisse l'objectif carbone de 2035 et mise sur les flottes d'entreprise",
+     "link": "https://www.actu-environnement.com/ae/news/parlement-europeen-normes-co2-voitures-2035-48939.php4",
      "tags": [
       "fr",
-      "power"
+      "power",
+      "carbon",
+      "regulation"
      ],
-     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "Actu-Environnement"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-     "what_en": "The Heat Fund's budget is kept at about €500m, the government says.",
+     "what": "Le Parlement européen a arrêté mardi 15 décembre sa position sur deux volets du paquet automobile présenté par la Commission en décembre 2025 : la révision des normes d'émissions de CO2 des voitures e...",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "sitfrancerapport20242025",
-     "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
+     "id": "lectriquea2030et2035html",
+     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
+     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
      "tags": [
       "fr",
-      "power",
+      "regulation",
+      "power"
+     ],
+     "sources": [
+      "CRE"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
+     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "quesgazieresfranceeurope",
+     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
+     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
+     "tags": [
+      "fr",
       "gas",
-      "regulation"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-     "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2encheresreplicre2026235",
-     "title": "Électricité sous la Manche, une seconde chance pour les enchères interrompues",
-     "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-     "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "spowerexportcapacitytouk",
-     "title": "Norwegian operator reduces power export capacity to UK",
-     "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
-     "tags": [
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "Energy Live News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-     "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "olarpv2026miss2030target",
-     "title": "Europe to add record 69.2GW of solar PV in 2026, but to miss 2030 target by 5%",
-     "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
-     "tags": [
+      "regulation",
       "power",
       "renewables"
      ],
-     "section": "projects",
      "sources": [
-      "PV Tech"
+      "Gaz d'aujourd'hui"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-     "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ntsforrenewablesauctions",
-     "title": "European Parliament moves to strengthen EU content requirements for renewables auctions",
-     "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-     "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tacenterseuropeens441783",
-     "title": "Voltalis et Nvidia s’attaquent à la flexibilité des data centers européens",
-     "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
-     "tags": [
-      "fr",
-      "power",
-      "geopolitics"
-     ],
-     "section": "deals",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-     "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom581787",
-     "title": "Germany pledges almost €5 bln to support industrial projects decarbonise",
-     "link": "https://carbon-pulse.com/581787/",
-     "tags": [
-      "carbon"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-     "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "drealarelancedunucleaire",
-     "title": "Uranium : Orano intensifie ses explorations pour répondre à la relance du nucléaire",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-     "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies.",
-     "for_you": null,
-     "for_you_en": null
+     "what": "La recomposition des approvisionnements gaziers européens depuis 2022, le redressement de la production nucléaire française et l’accélération du développement des énergies renouvelables ont profondément modifié les flux énergétiques aux…",
+     "what_en": null,
+     "for_you": "Contribution à la sécurité d'approvisionnement",
+     "for_you_en": "Contribution to security of supply"
     }
    ],
    "ai": true
@@ -988,264 +758,179 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "La CRE interroge la pertinence économique des infrastructures françaises",
+   "headline_en": "CRE questions the economic relevance of French infrastructure",
    "stories": [
     {
-     "id": "eilconstitutionnel441788",
-     "title": "Contrats solaires résiliés : Ensemble pour la République veut saisir le Conseil constitutionnel",
-     "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
+     "id": "f96yzlrb1d6mmdldfhmuqoc5",
+     "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemN0ZG5TT1ZLWHBweWFTajI1LTgtU1NZWFFFQXdFWEVTU1VKcS1FYmVBSkgzc3BKa2l4WnlXQ25idjZreGN1aGZtZng3b2RmSlhtQk5OWF83cHJuTGtBZS1CN1F3MHhnYjZsU3J3aDk2a3MxakxIUlRGLWtyYzZVTXFJeXpseWk0Rk51ZmhaVThjSFlWQmpsdGhMNF96Yzlrb1d6MmdldFhMUQ?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "renewables"
+     ],
+     "sources": [
+      "BeBeez International",
+      "Techerati"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Telehouse Europe signe un PPA avec RWE pour son data center de Londres.",
+     "what_en": "Telehouse Europe signs PPA with RWE for London data center.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "quesgazieresfranceeurope",
+     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
+     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation",
+      "power",
+      "renewables"
+     ],
+     "sources": [
+      "Gaz d'aujourd'hui"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE souligne l'importance des interconnexions électriques et gazières pour la sécurité d'approvisionnement.",
+     "what_en": "CRE highlights importance of electrical and gas interconnections for supply security.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l'électricité décalée.",
+     "what_en": "CRE authorizes Elax Energie to test new way of measuring shifted electricity.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "markets"
+     ],
+     "sources": [
+      "Enerzine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "3ue5jaugzruvkyvjowlnaoc5",
+     "title": "Spot à Piquer LED RGB 30cm Solaire IP65 Gris 12W",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT2JleHpYZ3JlckxSZGpMbGZYRVUtd0J0cE9BRWc2RUxuZ0dWTG9nZVdfYUxDREtGS1pkS3lINXM5OFBIMl91aW5PYk0xY2VuMmpCNXVNUm1TSWlsejBMbnlZQkJRNm5hbGZ4eHFrd3ZsMjVqbmpNNGo5QUg5c2F1aWVEQ2Z3UE5JaUgzRUVKYVJoWlNa?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "markets",
+      "renewables"
+     ],
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un produit d'éclairage LED solaire est présenté",
+     "what_en": "A solar LED lighting product is presented",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "vembreobservatoire441910",
+     "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+     "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+     "tags": [
+      "fr",
+      "power",
+      "report",
+      "renewables"
+     ],
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des revenus des batteries françaises se poursuit en novembre, car avec une moindre production solaire les prix L’article Les revenus des batteries baissent encore en novembre [Observatoire] est apparu en premier sur GreenUnivers .",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "lectriquea2030et2035html",
+     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
+     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
+     "tags": [
+      "fr",
+      "regulation",
+      "power"
+     ],
+     "sources": [
+      "CRE"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
+     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "vug5wvzb3nezkrzuztw1boc5",
+     "title": "Deux nouveaux padels solaires signés SeeYouSun",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ3BTdVhaaDF6bDhCVjhhRTlJSWoxUDlNTmhrUG1NZHZwZW1TQzBzSm9jb2UyNWpiWUZyZ3Izb1BwMHZEbkRMTDB4ZW9YUlJVZFFJa0ZobVJCT1lEUjZuUVlmbFpTYUc3ZHZMZEhZUFZMUUxHN0hGS2k3MkZJSmlVUG5WVzB3NEZKRzUzTW1B?oc=5",
      "tags": [
       "fr",
       "power",
       "regulation",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "GreenUnivers"
-     ],
-     "free": [
-      {
-       "source": "Ouest-France",
-       "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNT0ZwcURVZTZRSWoyZFpRTlZZQzBoaE14TTR4RWdxc04xbnkxSjRYMVpzbW51elRlbm1IN0lqbDdoUENEWDFIeFUtSVppdF9hY3lQVmVzTm1ObGRPbnR5N0JOVG1VYzJhX281dUh5WFpBVjdaWnlsTDJxaFdacFQ5NDNKdUJkcE1IR3pjbUhhY0UtekxwSGNzZUh0N1FFalVIWVdYTHQzQUdzZVpRM0oyUF90Qkh3OTd5S2RXaWVSSktZLTQ4OTM2ZTBBT1l5YnVjeW5MZTgzME5XYUNhRGxoOVNwUVJjNHQwYUJiNTlxZjZKNXJCYURzYXloZUJlaE5lRWJwVUlrSG8yWFB2VEFUQ1VXZk9QMWgxcEV3YjZBZ3BWTTNzaHc?oc=5"
-      },
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFIZVVsMmdCa1JndDNNblBsMEhjWUd6SGM1THdIbExpeVVKRlR3SHFVQnJzVDJyRTAxQ0IxcFpFVUtKTzBSYnhlV0gtMlRSSG44UGk2QUNMU04wcS1nU3BCU01EbVBmbk4wQ2NpcFFBZTVINHBWMGtPbVZxaE83MFBSNHI1X2NsZExzOXA5YlJfSlJWdk1jMHBOc2lZb3BWME9oaFgxUHgxUUp1aGc?oc=5"
-      },
-      {
-       "source": "lanouvellerepublique.fr",
-       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQ2xyZlM5TEVIQUVnNmJUUHNuY3NraGR0SXBHdG16c294Y0xicEJjYjN6VVFuMjhQcTNtVzJxM25xZHdKTnhEN2xDdmZrMUlyNU5NQWFaUDcxU3cyVzJsU3BDMW80TWRURlJQdGg5ekN3Yk13ODd6NG9EN0pBV1YxemZvQ3VqMHJPWFBMVDZmaUFxQ1NoY3FzU0Rlb2dSMXIxemZqR1RmdFRBblBpN195cmtvYWx2cm1SblFiUmpaWE85NW9OYWZQOWNzUGJkVG5iZ2hFOFhKZ01lWUVjOW83bC1fcG1JbU5LRUhibjFFQ0M0WERmZllIZ2Vwcy10OXBrTURZ?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-     "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "imijanvier15decembre2026",
-     "title": "Gaz : l’Union européenne se dit prête pour l’hiver et refait le point en janvier",
-     "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
+      "pv magazine France",
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-     "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "itefrancerapport20242025",
-     "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "section": "regulation",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-     "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tclarifiesonbudget441827",
-     "title": "Fonds chaleur : le gouvernement clarifie son budget",
-     "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-     "what_en": "The Heat Fund's budget is kept at about €500m, the government says.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sitfrancerapport20242025",
-     "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "gas",
-      "regulation"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-     "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2encheresreplicre2026235",
-     "title": "Électricité sous la Manche, une seconde chance pour les enchères interrompues",
-     "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-     "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "spowerexportcapacitytouk",
-     "title": "Norwegian operator reduces power export capacity to UK",
-     "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
-     "tags": [
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "Energy Live News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-     "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "olarpv2026miss2030target",
-     "title": "Europe to add record 69.2GW of solar PV in 2026, but to miss 2030 target by 5%",
-     "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "PV Tech"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-     "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ntsforrenewablesauctions",
-     "title": "European Parliament moves to strengthen EU content requirements for renewables auctions",
-     "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-     "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tacenterseuropeens441783",
-     "title": "Voltalis et Nvidia s’attaquent à la flexibilité des data centers européens",
-     "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
-     "tags": [
-      "fr",
-      "power",
-      "geopolitics"
-     ],
-     "section": "deals",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-     "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom581787",
-     "title": "Germany pledges almost €5 bln to support industrial projects decarbonise",
-     "link": "https://carbon-pulse.com/581787/",
-     "tags": [
-      "carbon"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-     "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "drealarelancedunucleaire",
-     "title": "Uranium : Orano intensifie ses explorations pour répondre à la relance du nucléaire",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-     "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies.",
+     "what": "SeeYouSun développe deux complexes de padel avec centrales photovoltaïques.",
+     "what_en": "SeeYouSun develops two padel complexes with photovoltaic power plants.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1273,266 +958,178 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
+   "headline_en": "The Senate adopts the nuclear bill",
    "stories": [
     {
-     "id": "eilconstitutionnel441788",
-     "title": "Contrats solaires résiliés : Ensemble pour la République veut saisir le Conseil constitutionnel",
-     "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
+     "id": "millionwalmartcommitment",
+     "title": "US ROUNDUP: DOE HECO loan, FPL inaugurates 800MWh BESS, Base Power’s US$500 million Walmart commitment",
+     "link": "https://www.energy-storage.news/us-roundup-doe-heco-loan-fpl-inaugurates-800mwh-bess-base-powers-us500-million-walmart-commitment/",
      "tags": [
-      "fr",
       "power",
-      "regulation",
+      "deal",
+      "build"
+     ],
+     "sources": [
+      "Energy-Storage.news"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "This edition of news in brief spans the US energy storage market from large-scale to residential, but the common theme is perhaps utility participation.",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "f96yzlrb1d6mmdldfhmuqoc5",
+     "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemN0ZG5TT1ZLWHBweWFTajI1LTgtU1NZWFFFQXdFWEVTU1VKcS1FYmVBSkgzc3BKa2l4WnlXQ25idjZreGN1aGZtZng3b2RmSlhtQk5OWF83cHJuTGtBZS1CN1F3MHhnYjZsU3J3aDk2a3MxakxIUlRGLWtyYzZVTXFJeXpseWk0Rk51ZmhaVThjSFlWQmpsdGhMNF96Yzlrb1d6MmdldFhMUQ?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "GreenUnivers"
-     ],
-     "free": [
-      {
-       "source": "Ouest-France",
-       "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNT0ZwcURVZTZRSWoyZFpRTlZZQzBoaE14TTR4RWdxc04xbnkxSjRYMVpzbW51elRlbm1IN0lqbDdoUENEWDFIeFUtSVppdF9hY3lQVmVzTm1ObGRPbnR5N0JOVG1VYzJhX281dUh5WFpBVjdaWnlsTDJxaFdacFQ5NDNKdUJkcE1IR3pjbUhhY0UtekxwSGNzZUh0N1FFalVIWVdYTHQzQUdzZVpRM0oyUF90Qkh3OTd5S2RXaWVSSktZLTQ4OTM2ZTBBT1l5YnVjeW5MZTgzME5XYUNhRGxoOVNwUVJjNHQwYUJiNTlxZjZKNXJCYURzYXloZUJlaE5lRWJwVUlrSG8yWFB2VEFUQ1VXZk9QMWgxcEV3YjZBZ3BWTTNzaHc?oc=5"
-      },
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFIZVVsMmdCa1JndDNNblBsMEhjWUd6SGM1THdIbExpeVVKRlR3SHFVQnJzVDJyRTAxQ0IxcFpFVUtKTzBSYnhlV0gtMlRSSG44UGk2QUNMU04wcS1nU3BCU01EbVBmbk4wQ2NpcFFBZTVINHBWMGtPbVZxaE83MFBSNHI1X2NsZExzOXA5YlJfSlJWdk1jMHBOc2lZb3BWME9oaFgxUHgxUUp1aGc?oc=5"
-      },
-      {
-       "source": "lanouvellerepublique.fr",
-       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQ2xyZlM5TEVIQUVnNmJUUHNuY3NraGR0SXBHdG16c294Y0xicEJjYjN6VVFuMjhQcTNtVzJxM25xZHdKTnhEN2xDdmZrMUlyNU5NQWFaUDcxU3cyVzJsU3BDMW80TWRURlJQdGg5ekN3Yk13ODd6NG9EN0pBV1YxemZvQ3VqMHJPWFBMVDZmaUFxQ1NoY3FzU0Rlb2dSMXIxemZqR1RmdFRBblBpN195cmtvYWx2cm1SblFiUmpaWE85NW9OYWZQOWNzUGJkVG5iZ2hFOFhKZ01lWUVjOW83bC1fcG1JbU5LRUhibjFFQ0M0WERmZllIZ2Vwcy10OXBrTURZ?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-     "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "imijanvier15decembre2026",
-     "title": "Gaz : l’Union européenne se dit prête pour l’hiver et refait le point en janvier",
-     "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
+      "BeBeez International",
+      "Techerati"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-     "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January.",
+     "what": "Un fournisseur signe un contrat d'approvisionnement à long terme pour un data center.",
+     "what_en": "A supplier signs a long-term power purchase agreement for a data center.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     },
     {
-     "id": "itefrancerapport20242025",
-     "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
+     "id": "ttpscarbonpulsecom582452",
+     "title": "Singapore voluntary market exchange, UK trading platform approved for merger",
+     "link": "https://carbon-pulse.com/582452/",
      "tags": [
-      "fr",
-      "power",
-      "regulation"
+      "carbon",
+      "deal",
+      "build",
+      "markets"
      ],
-     "section": "regulation",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-     "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tclarifiesonbudget441827",
-     "title": "Fonds chaleur : le gouvernement clarifie son budget",
-     "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-     "what_en": "The Heat Fund's budget is kept at about €500m, the government says.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sitfrancerapport20242025",
-     "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "gas",
-      "regulation"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-     "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2encheresreplicre2026235",
-     "title": "Électricité sous la Manche, une seconde chance pour les enchères interrompues",
-     "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-     "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "spowerexportcapacitytouk",
-     "title": "Norwegian operator reduces power export capacity to UK",
-     "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
-     "tags": [
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "Energy Live News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-     "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "olarpv2026miss2030target",
-     "title": "Europe to add record 69.2GW of solar PV in 2026, but to miss 2030 target by 5%",
-     "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "PV Tech"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-     "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ntsforrenewablesauctions",
-     "title": "European Parliament moves to strengthen EU content requirements for renewables auctions",
-     "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-     "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tacenterseuropeens441783",
-     "title": "Voltalis et Nvidia s’attaquent à la flexibilité des data centers européens",
-     "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
-     "tags": [
-      "fr",
-      "power",
-      "geopolitics"
-     ],
-     "section": "deals",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-     "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom581787",
-     "title": "Germany pledges almost €5 bln to support industrial projects decarbonise",
-     "link": "https://carbon-pulse.com/581787/",
-     "tags": [
-      "carbon"
-     ],
-     "section": "regulation",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-     "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects.",
+     "what": "Un échange de marché volontaire et une plateforme de trading sont approuvés pour fusionner",
+     "what_en": "A voluntary market exchange and a trading platform are approved to merge",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "drealarelancedunucleaire",
-     "title": "Uranium : Orano intensifie ses explorations pour répondre à la relance du nucléaire",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
+     "id": "nejonquieressaintvincent",
+     "title": "Participation de l’UFE à l’enquête publique portant sur la déclaration d’utilité publique (DUP) du projet de création d’une ligne aérienne de 400 kV entre Feuillane et Jonquières-Saint-Vincent",
+     "link": "https://ufe-electricite.fr/ufe-enquete-publique-ligne-400-kv-feuillane-jonquieres-saint-vincent/",
      "tags": [
       "fr",
-      "power"
+      "power",
+      "assoc",
+      "deal"
      ],
-     "section": "nuclear_grid",
      "sources": [
-      "La Tribune"
+      "UFE"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-     "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies.",
+     "what": "L’Union Française de l’Électricité (UFE) est l’association professionnelle du secteur de l’électricité. Elle représente les entreprises de l’ensemble de la chaîne de valeur du secteur électrique français : producteurs, gestionnaires de…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
+    },
+    {
+     "id": "taxn0tnhvntnkwdvbs3vnoc5",
+     "title": "Le nouveau tokamak de Princeton à la recherche d'un modèle économique pour la fusion nucléaire",
+     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNdUZpUUZIMkJwQlFGdHhuVTFKajJhUGJlcjlWQTFJSGFrOXBTWjc2cjA5OS1RSVBVR1ZGSnVHNWd6VmlfWHBDXzNRUTJINnJ3akxXSVZxbnRsTkxwcEhHeVhHeGcycGxYQ0l3alU5X1pLX0JvYkUtdGJrOFozV29vaVA3M2FoeGtQbl90QnA4eERuQThVeVE0NnB5eFFVdlNmUWtieTVoWG1JejlvdXU2elVka1JQcnY4bVdsQW1XT3hRR3diM2ZUQzZvVzJ1NFpvTGRiMElVQVFLMUljQUlXQkZqSUd0V0ZfcG9taXN0TnhVNTNkWDVBS3Vn?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch",
+      "deal"
+     ],
+     "sources": [
+      "Les Echos"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l'électricité",
+     "what_en": "CRE authorizes Elax Energie to test new way of measuring electricity",
+     "for_you": "Essai plafonné à 5 000 sites et 100 MW",
+     "for_you_en": "Trial capped at 5,000 sites and 100 MW"
+    },
+    {
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "markets"
+     ],
+     "sources": [
+      "Enerzine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ms5s1nszurhwjhlclzwsqoc5",
+     "title": "Qair délivre les premiers mégawatts alimentés par batterie dans le réseau mauricien pendant la période de pointe du soir",
+     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNTHJCZThqaEt3WEpMNm5CY0FHS3NTLVp6M0ozN0trSDdJcDZrd0JLOXRySTg0dVZoVm5DWGtOSWY4ZkxjczRVaWpaZGxWN2RWdzlENUg1SExfZ2oxc21OUkdianlaS2FTLTFmZTh4UXN3czNQWFdvZDlvYlJDVm5PaGxHeVhSTzhoNHVET29WaVh4Z1RtamszeU1aeXJGSHNfUnB3SjVXRGkwb252cGdrcks5Mk55alBBR2VpTFVMcXJSeGZzQ0NZdFJQYlIyQXdXQk9aNms5S1NSZURHWjhLclZwSQ?oc=5",
+     "tags": [
+      "markets",
+      "fr",
+      "watch",
+      "power"
+     ],
+     "sources": [
+      "Tecsol Quotidien"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Un fournisseur fournit de l'électricité à partir de batteries pendant les heures de pointe.",
+     "what_en": "A supplier provides electricity from batteries during peak hours.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
@@ -1558,264 +1155,183 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
+   "headline_en": "The Senate adopts the nuclear law project",
    "stories": [
     {
-     "id": "eilconstitutionnel441788",
-     "title": "Contrats solaires résiliés : Ensemble pour la République veut saisir le Conseil constitutionnel",
-     "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "renewables"
+      "markets"
      ],
-     "section": "regulation",
      "sources": [
-      "GreenUnivers"
+      "Enerzine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "l1uzzir3iwdk9osdflogcoc5",
+     "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
+     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
+     "tags": [
+      "regulation",
+      "watch",
+      "power",
+      "fr",
+      "markets"
+     ],
+     "sources": [
+      "Contexte",
+      "Boursier.com"
      ],
      "free": [
       {
-       "source": "Ouest-France",
-       "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNT0ZwcURVZTZRSWoyZFpRTlZZQzBoaE14TTR4RWdxc04xbnkxSjRYMVpzbW51elRlbm1IN0lqbDdoUENEWDFIeFUtSVppdF9hY3lQVmVzTm1ObGRPbnR5N0JOVG1VYzJhX281dUh5WFpBVjdaWnlsTDJxaFdacFQ5NDNKdUJkcE1IR3pjbUhhY0UtekxwSGNzZUh0N1FFalVIWVdYTHQzQUdzZVpRM0oyUF90Qkh3OTd5S2RXaWVSSktZLTQ4OTM2ZTBBT1l5YnVjeW5MZTgzME5XYUNhRGxoOVNwUVJjNHQwYUJiNTlxZjZKNXJCYURzYXloZUJlaE5lRWJwVUlrSG8yWFB2VEFUQ1VXZk9QMWgxcEV3YjZBZ3BWTTNzaHc?oc=5"
-      },
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFIZVVsMmdCa1JndDNNblBsMEhjWUd6SGM1THdIbExpeVVKRlR3SHFVQnJzVDJyRTAxQ0IxcFpFVUtKTzBSYnhlV0gtMlRSSG44UGk2QUNMU04wcS1nU3BCU01EbVBmbk4wQ2NpcFFBZTVINHBWMGtPbVZxaE83MFBSNHI1X2NsZExzOXA5YlJfSlJWdk1jMHBOc2lZb3BWME9oaFgxUHgxUUp1aGc?oc=5"
-      },
-      {
-       "source": "lanouvellerepublique.fr",
-       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQ2xyZlM5TEVIQUVnNmJUUHNuY3NraGR0SXBHdG16c294Y0xicEJjYjN6VVFuMjhQcTNtVzJxM25xZHdKTnhEN2xDdmZrMUlyNU5NQWFaUDcxU3cyVzJsU3BDMW80TWRURlJQdGg5ekN3Yk13ODd6NG9EN0pBV1YxemZvQ3VqMHJPWFBMVDZmaUFxQ1NoY3FzU0Rlb2dSMXIxemZqR1RmdFRBblBpN195cmtvYWx2cm1SblFiUmpaWE85NW9OYWZQOWNzUGJkVG5iZ2hFOFhKZ01lWUVjOW83bC1fcG1JbU5LRUhibjFFQ0M0WERmZllIZ2Vwcy10OXBrTURZ?oc=5"
+       "source": "Boursier.com",
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYWplekhZVE9TRFpVanZNd094LW5QRmJ1Q3Jna3k1M2l1YmNtbFAzMzBFVi04RW5YT2NDZ0pNWk13OWh1dDhFUEZ3UzduTlR3RFgzaTRCOGVoTUV2ODZqZ2QtbXg0OUQ4b2drNU5KSU14a2NlOUphU3hSSTZWUmg5eEFqLVVrT3ZlanJUZE8zXzlIWG5lUjNCejN1eHNQMkZ2d29NZXktXzlacVhhcmR6TDA0cmdNeTZtc3ZBLVVkRmVjV1pmNnBoWUVrQ1NLbUItSkFvajhuZWR4TkRKbm9CYzllcWhscGdQY0J1OTdEbUMzZDk5T1lBVWJWOXduSlU?oc=5"
       }
      ],
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-     "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3.",
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "imijanvier15decembre2026",
-     "title": "Gaz : l’Union européenne se dit prête pour l’hiver et refait le point en janvier",
-     "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
+     "id": "05eglhukhylv9idc1iefeoc5",
+     "title": "La Russie affirme que son missile nucléaire Sarmat, le plus puissant de sa gamme, dispose d'une puissance suffisante pour détruire une zone de la taille de la France",
+     "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPaG9yeHcwaDFuZVlsRnBKS3NQbkZPZUppcF9wWUUwQ1JJYlRyNUpyZDhjVFNmeVhibzJxY21pbGlQeHRxUUtvWFZ3NkhoQXFOaUJJVXk5ZnhKdEd6NnZUQnAtQy1oSGpGcXZhUlQyUDJkRVBSTEdDemY3b29TM1RYRVBtQ3pwVk9pa0ZPUWJJb245NEd5QmlnZHNiZjNQTEk3TmtOT1RIQnRBVGh3bHRYbDd2OFRqcWM4Rmh2bElZVFBvWldfc0lXcVFhRHllSGpJTk1KdENOdzJ3dzdPQ21jZ2JHSkdwODBCMmMxdDVkVXFBWUF2b2d1SXBmWENvNkRkVThtc3o2RS05eGlHUkhYLV9IdC1ieFE?oc=5",
      "tags": [
-      "fr",
+      "markets",
       "power",
-      "gas"
+      "watch",
+      "geopolitics",
+      "fr"
      ],
-     "section": "markets",
      "sources": [
-      "L'EnerGeek"
+      "Business AM"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-     "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January.",
+     "what": "Un missile nucléaire russe peut détruire une grande zone.",
+     "what_en": "A Russian nuclear missile can destroy a large area.",
      "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     },
     {
-     "id": "itefrancerapport20242025",
-     "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "section": "regulation",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-     "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tclarifiesonbudget441827",
-     "title": "Fonds chaleur : le gouvernement clarifie son budget",
-     "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-     "what_en": "The Heat Fund's budget is kept at about €500m, the government says.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sitfrancerapport20242025",
-     "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "gas",
-      "regulation"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-     "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "2encheresreplicre2026235",
-     "title": "Électricité sous la Manche, une seconde chance pour les enchères interrompues",
-     "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-     "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "spowerexportcapacitytouk",
-     "title": "Norwegian operator reduces power export capacity to UK",
-     "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
-     "tags": [
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "Energy Live News"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-     "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "olarpv2026miss2030target",
-     "title": "Europe to add record 69.2GW of solar PV in 2026, but to miss 2030 target by 5%",
-     "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "projects",
-     "sources": [
-      "PV Tech"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-     "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ntsforrenewablesauctions",
-     "title": "European Parliament moves to strengthen EU content requirements for renewables auctions",
-     "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
-     "tags": [
-      "power",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-     "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tacenterseuropeens441783",
-     "title": "Voltalis et Nvidia s’attaquent à la flexibilité des data centers européens",
-     "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
+     "id": "estdevenueultrapolitique",
+     "title": "Bilan 2026 : l’année où l’énergie est devenue ultrapolitique",
+     "link": "https://www.revolution-energetique.com/actus/bilan-2026-lannee-ou-lenergie-est-devenue-ultrapolitique/",
      "tags": [
       "fr",
       "power",
       "geopolitics"
      ],
-     "section": "deals",
      "sources": [
-      "GreenUnivers"
+      "Révolution Énergétique"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-     "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption.",
+     "what": "Guerre en Iran, flambée des prix, programme nucléaire, plan d’électrification : 2026 a conforté la nature politique de l’énergie. Des décisions engageantes, prises par un […] L’article Bilan 2026 : l’année où l’énergie est devenue…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom581787",
-     "title": "Germany pledges almost €5 bln to support industrial projects decarbonise",
-     "link": "https://carbon-pulse.com/581787/",
+     "id": "ir1zsnmjurjbzszhtugtboc5",
+     "title": "Prix de l'énergie - Le prix du gaz européen passe sous 70 euros le MWh",
+     "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZEhBbjh4am42ak8zVE1LXzJKdkZZNGN4RzliTFRfZENRQVdldEl2TGFBTUh2a2VISXNmUUQxLXdxQUJ1ZlU3Q1RCdW56SjZ1ZHFQQlpqYVhEM3FHcmRNa1F1SmNpeGJjclJrcVBQNWcydmN4WEdkR29jMnExSG1oYkhFQTF5S0tmdWE4Y3Y2YUN2NXlmSVhnUXZzTnJZQzBRS29yLWNPekdabTY2SHZXVTZxMElQc09yV05GQXVpR3FVQU50STduZ0o2bHZfd1ZFR01iR1ZSNmJuRjBZSzhTUGtB?oc=5",
      "tags": [
-      "carbon"
+      "markets",
+      "gas",
+      "watch"
      ],
-     "section": "regulation",
+     "sources": [
+      "La Libre.be",
+      "RTBF"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom582532",
+     "title": "Germany’s 2026 energy emissions fall due to high oil prices, finds preliminary data",
+     "link": "https://carbon-pulse.com/582532/",
+     "tags": [
+      "carbon",
+      "geopolitics",
+      "gas",
+      "markets"
+     ],
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-     "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects.",
+     "what": "La consommation d'énergie en Allemagne a baissé de plus de 3% en 2026",
+     "what_en": "Germany's energy consumption fell by more than 3% in 2026",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "drealarelancedunucleaire",
-     "title": "Uranium : Orano intensifie ses explorations pour répondre à la relance du nucléaire",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
+     "id": "oupling20algorithms3ca3e",
+     "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
      "tags": [
-      "fr",
-      "power"
+      "regulation",
+      "markets",
+      "power",
+      "build"
      ],
-     "section": "nuclear_grid",
      "sources": [
-      "La Tribune"
+      "ACER"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-     "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies.",
+     "what": "ACER modifie la méthodologie pour les algorithmes de couplage des marchés de l'électricité",
+     "what_en": "ACER amends methodology for EU electricity market coupling algorithms",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fo5uw5jzwlss2hlds04wgoc5",
+     "title": "Mais jusqu’où va monter le prix du gaz l’an prochain pour les ménages français ?",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ERW0wem9lbUtHajZrTWZvc1JEMUxVd2JDRlFiZzVaWE1YWG1wUmR1aFdnUlFSdERoUHp6LVFLNVBZakc4Rlh0cDBaaWlXTDRDSkY5Z2Yta2lteHVUM2xDN3NKVEZIc0FEZFo5UW5jZWlSS2hLdS04Wg?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch",
+      "gas",
+      "markets"
+     ],
+     "sources": [
+      "Yahoo Actualités"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     }
@@ -1843,276 +1359,197 @@
     "agenda",
     "post"
    ],
-   "headline": null,
-   "headline_en": null,
+   "headline": "La facture de gaz pourrait augmenter de 221 euros en 2027",
+   "headline_en": "Gas bill could increase by 221 euros in 2027",
    "stories": [
     {
-     "id": "eilconstitutionnel441788",
-     "title": "Contrats solaires résiliés : Ensemble pour la République veut saisir le Conseil constitutionnel",
-     "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": [
-      {
-       "source": "Ouest-France",
-       "link": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNT0ZwcURVZTZRSWoyZFpRTlZZQzBoaE14TTR4RWdxc04xbnkxSjRYMVpzbW51elRlbm1IN0lqbDdoUENEWDFIeFUtSVppdF9hY3lQVmVzTm1ObGRPbnR5N0JOVG1VYzJhX281dUh5WFpBVjdaWnlsTDJxaFdacFQ5NDNKdUJkcE1IR3pjbUhhY0UtekxwSGNzZUh0N1FFalVIWVdYTHQzQUdzZVpRM0oyUF90Qkh3OTd5S2RXaWVSSktZLTQ4OTM2ZTBBT1l5YnVjeW5MZTgzME5XYUNhRGxoOVNwUVJjNHQwYUJiNTlxZjZKNXJCYURzYXloZUJlaE5lRWJwVUlrSG8yWFB2VEFUQ1VXZk9QMWgxcEV3YjZBZ3BWTTNzaHc?oc=5"
-      },
-      {
-       "source": "lejdd.fr",
-       "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVVFIZVVsMmdCa1JndDNNblBsMEhjWUd6SGM1THdIbExpeVVKRlR3SHFVQnJzVDJyRTAxQ0IxcFpFVUtKTzBSYnhlV0gtMlRSSG44UGk2QUNMU04wcS1nU3BCU01EbVBmbk4wQ2NpcFFBZTVINHBWMGtPbVZxaE83MFBSNHI1X2NsZExzOXA5YlJfSlJWdk1jMHBOc2lZb3BWME9oaFgxUHgxUUp1aGc?oc=5"
-      },
-      {
-       "source": "lanouvellerepublique.fr",
-       "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPQ2xyZlM5TEVIQUVnNmJUUHNuY3NraGR0SXBHdG16c294Y0xicEJjYjN6VVFuMjhQcTNtVzJxM25xZHdKTnhEN2xDdmZrMUlyNU5NQWFaUDcxU3cyVzJsU3BDMW80TWRURlJQdGg5ekN3Yk13ODd6NG9EN0pBV1YxemZvQ3VqMHJPWFBMVDZmaUFxQ1NoY3FzU0Rlb2dSMXIxemZqR1RmdFRBblBpN195cmtvYWx2cm1SblFiUmpaWE85NW9OYWZQOWNzUGJkVG5iZ2hFOFhKZ01lWUVjOW83bC1fcG1JbU5LRUhibjFFQ0M0WERmZllIZ2Vwcy10OXBrTURZ?oc=5"
-      }
-     ],
-     "report_link": null,
-     "report_name": null,
-     "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-     "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "imijanvier15decembre2026",
-     "title": "Gaz : l’Union européenne se dit prête pour l’hiver et refait le point en janvier",
-     "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
-     "tags": [
-      "fr",
-      "power",
-      "gas"
-     ],
-     "section": "markets",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-     "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "itefrancerapport20242025",
-     "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "section": "regulation",
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-     "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tclarifiesonbudget441827",
-     "title": "Fonds chaleur : le gouvernement clarifie son budget",
-     "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "regulation",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-     "what_en": "The Heat Fund's budget is kept at about €500m, the government says.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "sitfrancerapport20242025",
-     "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-     "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
      "tags": [
       "fr",
       "power",
       "gas",
-      "regulation"
+      "markets"
      ],
-     "section": "markets",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-     "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries.",
+     "what": "La facture de gaz pourrait augmenter de 221 euros en 2027 pour un ménage européen consommant 10 000 kWh.",
+     "what_en": "The gas bill could increase by 221 euros in 2027 for a European household consuming 10,000 kWh.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "2encheresreplicre2026235",
-     "title": "Électricité sous la Manche, une seconde chance pour les enchères interrompues",
-     "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
+     "id": "nejonquieressaintvincent",
+     "title": "Participation de l’UFE à l’enquête publique portant sur la déclaration d’utilité publique (DUP) du projet de création d’une ligne aérienne de 400 kV entre Feuillane et Jonquières-Saint-Vincent",
+     "link": "https://ufe-electricite.fr/ufe-enquete-publique-ligne-400-kv-feuillane-jonquieres-saint-vincent/",
      "tags": [
       "fr",
-      "power"
+      "power",
+      "assoc",
+      "deal"
      ],
-     "section": "nuclear_grid",
      "sources": [
-      "L'EnerGeek"
+      "UFE"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-     "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun.",
+     "what": "L’Union Française de l’Électricité (UFE) est l’association professionnelle du secteur de l’électricité. Elle représente les entreprises de l’ensemble de la chaîne de valeur du secteur électrique français : producteurs, gestionnaires de…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "spowerexportcapacitytouk",
-     "title": "Norwegian operator reduces power export capacity to UK",
-     "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
      "tags": [
-      "power"
+      "fr",
+      "power",
+      "regulation",
+      "markets"
      ],
-     "section": "nuclear_grid",
      "sources": [
-      "Energy Live News"
+      "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-     "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW.",
+     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "olarpv2026miss2030target",
-     "title": "Europe to add record 69.2GW of solar PV in 2026, but to miss 2030 target by 5%",
-     "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
+     "id": "lectriquea2030et2035html",
+     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
+     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
      "tags": [
+      "fr",
+      "regulation",
+      "power"
+     ],
+     "sources": [
+      "CRE"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
+     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "rsgpsbm95adjey1k2bk9roc5",
+     "title": "EDF Tempo : bonne nouvelle pour 900 000 foyers, cette nouvelle règle va soulager leur facture d'électricité pendant les fêtes",
+     "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPaG84MzVYZW9pVkVELW5PQ3RHYlpWcGZKWWxuWVptOFRWNDFET2lVaDNHckNvYjJldTI4ZmU5MWZmZVZiYmI3d0NQRFNBTnZ2WUZTVXFpbEFWbmJ3QjJ6OEVzemFoNUhZU3pobFFkejg5MXhVQVE3TWhWY1MwakJWVUVWVzNMaFhMWnA2SEpNcFZDWGQydFVnWEFVa3pkaC1CTDdSQktpUnZUTDFoYlF1cDVGYW0zdVlXWmd0bnRDdGxaV3BxaEF2UV95R1Y4RXhKM0lKZlNaQ0pHVnFNaXhwNHdkdUxEdXNpU3VfWmNueDdwdm40VVBrSGpSbm95aDJEY1k2bk9R?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch",
+      "power"
+     ],
+     "sources": [
+      "Modes et travaux"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Une nouvelle règle d'EDF Tempo va réduire les coûts d'électricité pour certains foyers pendant les périodes de forte consommation.",
+     "what_en": "A new EDF Tempo rule will reduce electricity costs for some households during peak consumption periods.",
+     "for_you": null,
+     "for_you_en": null,
+     "ctx": true
+    },
+    {
+     "id": "l1uzzir3iwdk9osdflogcoc5",
+     "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
+     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
+     "tags": [
+      "regulation",
+      "watch",
+      "power",
+      "fr",
+      "markets"
+     ],
+     "sources": [
+      "Contexte",
+      "Boursier.com"
+     ],
+     "free": [
+      {
+       "source": "Boursier.com",
+       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYWplekhZVE9TRFpVanZNd094LW5QRmJ1Q3Jna3k1M2l1YmNtbFAzMzBFVi04RW5YT2NDZ0pNWk13OWh1dDhFUEZ3UzduTlR3RFgzaTRCOGVoTUV2ODZqZ2QtbXg0OUQ4b2drNU5KSU14a2NlOUphU3hSSTZWUmg5eEFqLVVrT3ZlanJUZE8zXzlIWG5lUjNCejN1eHNQMkZ2d29NZXktXzlacVhhcmR6TDA0cmdNeTZtc3ZBLVVkRmVjV1pmNnBoWUVrQ1NLbUItSkFvajhuZWR4TkRKbm9CYzllcWhscGdQY0J1OTdEbUMzZDk5T1lBVWJWOXduSlU?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": null,
+     "what_en": null,
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "quesgazieresfranceeurope",
+     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
+     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
+     "tags": [
+      "fr",
+      "gas",
+      "regulation",
       "power",
       "renewables"
      ],
-     "section": "projects",
      "sources": [
-      "PV Tech"
+      "Gaz d'aujourd'hui"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-     "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027.",
+     "what": "La recomposition des approvisionnements gaziers européens depuis 2022, le redressement de la production nucléaire française et l’accélération du développement des énergies renouvelables ont profondément modifié les flux énergétiques aux…",
+     "what_en": null,
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ntsforrenewablesauctions",
-     "title": "European Parliament moves to strengthen EU content requirements for renewables auctions",
-     "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
+     "id": "f96yzlrb1d6mmdldfhmuqoc5",
+     "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemN0ZG5TT1ZLWHBweWFTajI1LTgtU1NZWFFFQXdFWEVTU1VKcS1FYmVBSkgzc3BKa2l4WnlXQ25idjZreGN1aGZtZng3b2RmSlhtQk5OWF83cHJuTGtBZS1CN1F3MHhnYjZsU3J3aDk2a3MxakxIUlRGLWtyYzZVTXFJeXpseWk0Rk51ZmhaVThjSFlWQmpsdGhMNF96Yzlrb1d6MmdldFhMUQ?oc=5",
      "tags": [
-      "power",
+      "markets",
+      "fr",
+      "watch",
       "renewables"
      ],
-     "section": "regulation",
      "sources": [
-      "pv magazine"
+      "BeBeez International",
+      "Techerati"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-     "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes.",
+     "what": "Un fournisseur signe un contrat d'approvisionnement à long terme pour un data center.",
+     "what_en": "A supplier signs a long-term power purchase agreement for a data center.",
      "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tacenterseuropeens441783",
-     "title": "Voltalis et Nvidia s’attaquent à la flexibilité des data centers européens",
-     "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
-     "tags": [
-      "fr",
-      "power",
-      "geopolitics"
-     ],
-     "section": "deals",
-     "sources": [
-      "GreenUnivers"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-     "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ttpscarbonpulsecom581787",
-     "title": "Germany pledges almost €5 bln to support industrial projects decarbonise",
-     "link": "https://carbon-pulse.com/581787/",
-     "tags": [
-      "carbon"
-     ],
-     "section": "regulation",
-     "sources": [
-      "Carbon Pulse"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-     "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "drealarelancedunucleaire",
-     "title": "Uranium : Orano intensifie ses explorations pour répondre à la relance du nucléaire",
-     "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "section": "nuclear_grid",
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-     "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies.",
-     "for_you": null,
-     "for_you_en": null
+     "for_you_en": null,
+     "ctx": true
     }
    ],
    "ai": true
   }
  },
  "figure": {
-  "value": "−10,9 %",
+  "value": "−12,3 %",
   "dir": "dn",
-  "text": "Gaz TTF recule de 10,9 % en une semaine, à 70,24 €/MWh.",
-  "text_en": "TTF gas falls 10.9 % in a week, to 70.24 €/MWh.",
+  "text": "Gaz TTF recule de 12,3 % en une semaine, à 66,81 €/MWh.",
+  "text_en": "TTF gas falls 12.3 % in a week, to 66.81 €/MWh.",
   "src": "ICE Endex",
   "page": "markets/fuels"
  },
@@ -2123,18 +1560,11 @@
    "Cloudy"
   ],
   "sub": [
-   "prix en baisse",
-   "prices down"
+   "prix en hausse",
+   "prices up"
   ]
  },
  "week_ahead": [
-  {
-   "date": "2026-12-16",
-   "kind": "cons",
-   "title": "Projet d’arrêté portant création du programme « Maison électrique » dans le cadre du dispositif des certificats d’économies d’énergie",
-   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3503.html",
-   "source": "Ministère · Énergies et climat"
-  },
   {
    "date": "2026-12-21",
    "kind": "cons",
@@ -2162,24 +1592,38 @@
    "title": "Projet Feuillane-Jonquières : l’enquête publique se poursuit jusqu’au 23 décembre",
    "link": "https://www.rte-france.com/actualites/2026-12-08-feuillane-jonquieres-enquete-publique-poursuit",
    "source": "RTE"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "cons",
+   "title": "Projet d’arrêté portant création du programme « Adapt’Santé » du dispositif des certificats d’économies d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portant-creation-du-programme-a3517.html",
+   "source": "Ministère · Énergies et climat"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "cons",
+   "title": "Projet d’arrêté prolongeant des bonifications dans le cadre du dispositif des certificats d’économie d’énergie",
+   "link": "https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-prolongeant-des-bonifications-dans-a3516.html",
+   "source": "Ministère · Énergies et climat"
   }
  ],
  "pinned": null,
- "brief": "Les prévisions annoncent un Noël plus froid : les températures repasseraient sous les normales du 23 au 28 décembre, jusqu'à 2 °C en dessous, malgré un vent encore fort vendredi et samedi. Le contrat janvier a regagné 5 % mardi, à 182 €/MWh. D'ici là, le vent pèse sur le spot, à 158 €/MWh pour ce mercredi (−7 %), au-dessus de l'Allemagne, à 151 €/MWh. Le dossier des contrats solaires S06-S10 n'est pas clos : après leur résiliation dans le budget, des députés de la majorité veulent saisir le Conseil constitutionnel.",
- "brief_en": "Forecasts point to a colder Christmas: temperatures would fall below normal from 23 to 28 December, by up to 2 °C, despite still strong wind on Friday and Saturday. The January contract regained 5 % on Tuesday, to 182 €/MWh. Until then, wind weighs on the spot, at 158 €/MWh for this Wednesday (−7 %), above Germany, at 151 €/MWh. The S06-S10 solar contracts case is not closed: after their termination in the budget, majority MPs want to refer it to the Constitutional Council.",
+ "brief": "Spot France à 176 €/MWh pour aujourd’hui (+11 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −5,1 €/MWh sur le Cal 2027 (109 €/MWh), le Cal finit en dessous (nucléaire et demande détendus). Les années 2028 et 2029 bougent beaucoup moins. Le spot recule sur la semaine (−41 %). Plus de vent que la normale sur 3 semaines : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 50,5 GW (−1,5 GW sur la semaine, −2,6 GW sur un an). 6,2 GW sous la prévision de l’exploitant (56,7 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 67 €/MWh (−12,3 % sur 7 jours), au plus bas sur 60 jours. Stocks UE −12,5 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −0,4 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 83,7 €/t).",
+ "brief_en": "France spot at 176 €/MWh for today (+11 % on the day before). Over the last 12 months, 10 €/MWh more on gas (TTF 2027) added about 10 €/MWh to French Cal 2027: over the week, gas alone would weigh ≈ −5.1 €/MWh on Cal 2027 (109 €/MWh), the Cal ends below that (nuclear and demand relaxed). 2028 and 2029 move much less. Spot eases over the week (−41 %). Windier than normal in 3 weeks: lower prices, more negative hours at midday. Nuclear available 50.5 GW (−1.5 GW on the week, −2.6 GW on a year). 6.2 GW below the operator's forecast (56.7 GW): more gas called, supports prices. TTF gas at 67 €/MWh (−12.3 % on 7 days), at a 60-day low. EU storage −12.5 pts on a year: less margin for winter, a support for prices. Carbon: −0.4 €/MWh on a gas plant's cost over the week (EUA at 83.7 €/t).",
  "brief_links": [],
  "winter": [
   {
    "label": "Nucléaire",
    "label_en": "Nuclear",
-   "value": "51,2 GW",
-   "sub": "5,5 GW sous la prévision de l’exploitant",
-   "sub_en": "5.5 GW below the operator's forecast",
+   "value": "50,5 GW",
+   "sub": "6,2 GW sous la prévision de l’exploitant",
+   "sub_en": "6.2 GW below the operator's forecast",
    "line": {
-    "value": "51,2 GW",
+    "value": "50,5 GW",
     "cmp": "prévu 56,7",
     "cmp_en": "forecast 56.7",
-    "val": 51.20377,
+    "val": 50.48227,
     "ref": 56.715,
     "max": 63
    },
@@ -2188,15 +1632,15 @@
   {
    "label": "Stocks de gaz UE",
    "label_en": "EU gas storage",
-   "value": "57,2 %",
-   "sub": "69,7 % il y a un an",
-   "sub_en": "69.7 % a year ago",
+   "value": "56,8 %",
+   "sub": "69,2 % il y a un an",
+   "sub_en": "69.2 % a year ago",
    "line": {
-    "value": "57,2 %",
-    "cmp": "il y a un an 69,7",
-    "cmp_en": "a year ago 69.7",
-    "val": 57.16,
-    "ref": 69.73,
+    "value": "56,8 %",
+    "cmp": "il y a un an 69,2",
+    "cmp_en": "a year ago 69.2",
+    "val": 56.75,
+    "ref": 69.25,
     "max": 100
    },
    "tone": "up"
@@ -2204,16 +1648,16 @@
   {
    "label": "Norvège",
    "label_en": "Norway",
-   "value": "256 Mm³/j",
-   "value_en": "256 mcm/d",
-   "sub": "moy. 7 j 252 · +3 % sur un an",
-   "sub_en": "7-day avg 252 · +3 % on a year",
+   "value": "249 Mm³/j",
+   "value_en": "249 mcm/d",
+   "sub": "moy. 7 j 252 · +5 % sur un an",
+   "sub_en": "7-day avg 252 · +5 % on a year",
    "line": {
     "value": "252 Mm³/j",
-    "cmp": "il y a un an 244",
-    "cmp_en": "a year ago 244",
-    "val": 251.7,
-    "ref": 243.8953488372093,
+    "cmp": "il y a un an 240",
+    "cmp_en": "a year ago 240",
+    "val": 251.8,
+    "ref": 240.49665711556833,
     "max": 350
    },
    "tone": null
@@ -2221,15 +1665,15 @@
   {
    "label": "Barrages France",
    "label_en": "French reservoirs",
-   "value": "47 %",
-   "sub": "76 % en moyenne à cette date",
-   "sub_en": "76 % on average at this date",
+   "value": "45 %",
+   "sub": "73 % en moyenne à cette date",
+   "sub_en": "73 % on average at this date",
    "line": {
-    "value": "47 %",
-    "cmp": "moyenne 76",
-    "cmp_en": "average 76",
-    "val": 47.18504006361861,
-    "ref": 76.3270916379779,
+    "value": "45 %",
+    "cmp": "moyenne 73",
+    "cmp_en": "average 73",
+    "val": 44.8670061504701,
+    "ref": 72.873922912766,
     "max": 100
    },
    "tone": "up"
@@ -2237,23 +1681,23 @@
   {
    "label": "Coût centrale gaz",
    "label_en": "Gas plant cost",
-   "value": "171 €/MWh",
-   "sub": "spot du jour 158 €/MWh",
-   "sub_en": "today's spot 158 €/MWh",
+   "value": "165 €/MWh",
+   "sub": "spot du jour 176 €/MWh",
+   "sub_en": "today's spot 176 €/MWh",
    "tone": null,
-   "sentence": "Coût d’une centrale au gaz : 171 €/MWh, au-dessus du spot du jour (158 €/MWh)."
+   "sentence": "Coût d’une centrale au gaz : 165 €/MWh, sous le spot du jour (176 €/MWh)."
   },
   {
    "label": "Vent, 7 jours",
    "label_en": "Wind, 7 days",
-   "value": "+45 %",
+   "value": "+40 %",
    "sub": "vs normale, prévision",
    "sub_en": "vs normal, forecast",
    "line": {
-    "value": "145 %",
+    "value": "140 %",
     "cmp": "normale 100",
     "cmp_en": "normal 100",
-    "val": 145.08181273979613,
+    "val": 140.26186097242766,
     "ref": 100,
     "max": 200
    },
@@ -2261,5 +1705,5 @@
   }
  ],
  "parliament": [],
- "brief_auto": "claude"
+ "brief_auto": "expert"
 }

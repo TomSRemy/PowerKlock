@@ -1,60 +1,59 @@
 {
  "daily": {
-  "date": "2026-12-16",
-  "updated": "2026-12-15T23:06:03+00:00",
+  "date": "2026-12-17",
+  "updated": "2026-12-16T23:06:03+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "artieduprojetdeloidefina",
-    "text": "Le Gouvernement rétablit la mesure de résiliation des contrats d’achat photovoltaïques : les producteurs d'énergie solaire doivent adapter leurs stratégies",
-    "text_en": "The Government reinstates the measure to cancel photovoltaic purchase contracts: solar energy producers must adapt their strategies",
-    "title": "PLF 2027 : le Gouvernement rétablit la mesure de résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et engage sa responsabilité sur la seconde partie du projet de loi de finances pour 2027",
-    "link": "https://www.gossement-avocats.com/blog/plf-2027-le-gouvernement-retablit-la-mesure-de-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-engage-sa-responsabilite-sur-la-seconde-partie-du-projet-de-loi-de-fina/",
+    "id": "rfidjorftext000055261101",
+    "text": "La CRE prend une décision sur la demande de mesures conservatoires : cela impacte les règles de fonctionnement pour les acteurs du marché",
+    "text_en": "The CRE makes a decision on the request for conservatory measures: this impacts the operating rules for market players",
+    "title": "Décision n° 41-38-26 du 8 décembre 2026 du comité de règlement des différends et des sanctions de la Commission de régulation de l'énergie sur la demande de mesures conservatoires qui oppose M. W. à la société EDF et au…",
+    "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055261101",
+    "sources": [
+     "Journal officiel"
+    ]
+   },
+   {
+    "id": "0etlafindutarifnuldaccis",
+    "text": "Le projet de loi de finances inclut la résiliation des contrats d'achat photovoltaïques : cela change les conditions pour les producteurs d'énergie renouvelable",
+    "text_en": "The budget bill includes the cancellation of photovoltaic purchase contracts: this changes the conditions for renewable energy producers",
+    "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+    "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
     "sources": [
      "Gossement Avocats",
-     "Cabinet Gossement AVOCATS",
-     "Contexte",
-     "pv magazine France"
+     "Réussir",
+     "Contexte"
     ]
    },
    {
-    "id": "itefrancerapport20242025",
-    "text": "La CRE demande de justifier les nouvelles interconnexions : les coûts et bénéfices des liaisons seront évalués",
-    "text_en": "The CRE requests justification for new interconnections: the costs and benefits of the connections will be evaluated",
-    "title": "Électricité : pourquoi la CRE veut mieux justifier les nouvelles interconnexions",
-    "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
+    "id": "acitesgarantiesavril2027",
+    "text": "La CRE élargit l'offre de capacités garanties de stockage de gaz : cela modifie les conditions pour les fournisseurs de gaz",
+    "text_en": "The CRE expands the offer of guaranteed gas storage capacities: this changes the conditions for gas suppliers",
+    "title": "Stockage du gaz : la CRE élargit l’offre de capacités garanties à partir d’avril",
+    "link": "https://lenergeek.com/2026/12/16/stockage-gaz-cre-capacites-garanties-avril-2027/",
     "sources": [
      "L'EnerGeek"
     ]
    },
    {
-    "id": "heritaudelamarches441640",
-    "text": "L’électricité baisse en 2027 : les acheteurs d'électricité pourraient bénéficier de prix plus bas",
-    "text_en": "Electricity prices drop in 2027: electricity buyers could benefit from lower prices",
-    "title": "L’électricité baisse en 2027, renchérit au-delà [Marchés]",
-    "link": "https://www.greenunivers.com/2026/12/lelectricite-baisse-en-2027-rencherit-au-dela-marches-441640/",
-    "sources": [
-     "GreenUnivers"
-    ]
-   },
-   {
-    "id": "kageenfranceetenfinlande",
-    "text": "NW obtient un financement pour déployer des batteries de stockage : les capacités de stockage d'énergie seront renforcées",
-    "text_en": "NW obtains funding to deploy storage batteries: energy storage capacities will be strengthened",
-    "title": "NW obtient plus de 225 M€ pour déployer 400 batteries de stockage en France et en Finlande",
-    "link": "https://www.lechodusolaire.fr/nw-obtient-plus-de-225-me-pour-deployer-400-batteries-de-stockage-en-france-et-en-finlande/?utm_source=rss&utm_medium=rss&utm_campaign=nw-obtient-plus-de-225-me-pour-deployer-400-batteries-de-stockage-en-france-et-en-finlande",
-    "sources": [
-     "L'Écho du solaire"
-    ]
-   },
-   {
-    "id": "sitfrancerapport20242025",
-    "text": "Les terminaux français alimentent les pays voisins en gaz : le rôle de transit de la France est renforcé",
-    "text_en": "French terminals supply neighboring countries with gas: France's transit role is strengthened",
-    "title": "Gaz en Europe, les terminaux français alimentent aussi les pays voisins",
-    "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
+    "id": "edurancialisraccordement",
+    "text": "La CRE autorise un raccordement dérogatoire pour une batterie solaire : cela fixe les règles pour les projets de stockage d'énergie",
+    "text_en": "The CRE authorizes a derogatory connection for a solar battery: this sets the rules for energy storage projects",
+    "title": "En Gironde, une batterie solaire à l’essai avec des restrictions de charge sur le réseau",
+    "link": "https://lenergeek.com/2026/12/16/batterie-solaire-gironde-cre-durancialis-raccordement/",
     "sources": [
      "L'EnerGeek"
+    ]
+   },
+   {
+    "id": "remajoritystakeinhexagon",
+    "text": "Des investisseurs acquièrent une participation majoritaire dans Hexagon : cela change la structure de propriété pour les acteurs du marché",
+    "text_en": "Investors acquire a majority stake in Hexagon: this changes the ownership structure for market players",
+    "title": "Investors acquire majority stake in Hexagon",
+    "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+    "sources": [
+     "reNEWS"
     ]
    }
   ]
