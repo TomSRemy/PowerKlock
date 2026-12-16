@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T14:47:21+00:00",
+ "updated": "2026-12-16T15:45:52+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -26,12 +26,6 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Finimize",
-   "site": "finimize.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
    "outlet": "HorizonActu.fr",
    "site": "horizonactu.fr",
    "n": 1,
@@ -40,12 +34,6 @@
   {
    "outlet": "Infomédiaire",
    "site": "infomediaire.net",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "İlke Haber Ajansı",
-   "site": "ilkha.com",
    "n": 1,
    "first_seen": "2026-12-16"
   },
@@ -104,6 +92,12 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "Tasnim",
+   "site": "tasnimnews.ir",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "Tchadinfos",
    "site": "tchadinfos.com",
    "n": 1,
@@ -118,6 +112,12 @@
   {
    "outlet": "Telecompaper",
    "site": "telecompaper.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Zepros BÂTIMENT",
+   "site": "bati.zepros.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
