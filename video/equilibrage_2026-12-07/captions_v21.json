@@ -171,7 +171,15 @@
       1,
       1
      ],
-     "extra": 2.0
+     "extra": 1.0
+    },
+    {
+     "text": "RTE fait aussi appel aux contrats de secours avec les gestionnaires de réseau voisins : jusqu'à {y:3 GW}. Cela représente plus d'un quart de tout le secours reçu depuis 2020.",
+     "screens": [
+      1,
+      1
+     ],
+     "extra": 1.0
     },
     {
      "text": "Son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
@@ -256,14 +264,6 @@
      "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : en important moins d'électricité française, puis en lui fournissant {y:de l'énergie d'équilibrage}.",
      "screens": [
       1,
-      2
-     ],
-     "extra": 0.0
-    },
-    {
-     "text": "Une grande partie passe par les contrats de secours entre gestionnaires de réseau : jusqu'à {y:3 GW}. Cela représente plus d'un quart de tout le secours reçu depuis 2020.",
-     "screens": [
-      3,
       3
      ],
      "extra": 0.0
