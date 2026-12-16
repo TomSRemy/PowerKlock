@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-15T20:00:40+00:00",
+"updated":"2026-12-16T04:59:22+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,82 +7,82 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-08T20:00:40+00:00",
-"to":"2026-12-15T20:00:40+00:00",
+"from":"2026-12-09T04:59:22+00:00",
+"to":"2026-12-16T04:59:22+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2091,
-"alt_stories":119,
-"gn_articles":2997,
-"alt_articles":191,
-"gn_found_pct":8.7,
+"gn_stories":2119,
+"alt_stories":127,
+"gn_articles":3051,
+"alt_articles":201,
+"gn_found_pct":9.2,
 "gn_found_with_site_pct":12.6,
-"alt_only_pct":10.1,
-"gn_articles_same_pct":4.4,
-"alt_gdelt_articles":92,
-"alt_feed_articles":99
+"alt_only_pct":8.7,
+"gn_articles_same_pct":4.6,
+"alt_gdelt_articles":91,
+"alt_feed_articles":110
 },
 "by_topic":{
 "build":{
-"gn_stories":26,
-"gn_found_pct":11.5,
+"gn_stories":27,
+"gn_found_pct":11.1,
 "alt_stories":4,
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":30,
-"gn_found_pct":6.7,
+"gn_stories":29,
+"gn_found_pct":6.9,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":135,
-"gn_found_pct":7.4,
+"gn_stories":133,
+"gn_found_pct":8.3,
 "alt_stories":9,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":299,
-"gn_found_pct":11.0,
-"alt_stories":21,
-"alt_only_pct":4.8
+"gn_stories":300,
+"gn_found_pct":12.3,
+"alt_stories":23,
+"alt_only_pct":4.3
 },
 "geopolitics":{
-"gn_stories":340,
-"gn_found_pct":24.7,
-"alt_stories":25,
-"alt_only_pct":4.0
+"gn_stories":335,
+"gn_found_pct":26.3,
+"alt_stories":31,
+"alt_only_pct":3.2
 },
 "markets":{
 "gn_stories":128,
-"gn_found_pct":3.1,
+"gn_found_pct":4.7,
 "alt_stories":2,
 "alt_only_pct":50.0
 },
 "other":{
-"gn_stories":809,
+"gn_stories":820,
 "gn_found_pct":5.6,
 "alt_stories":40,
 "alt_only_pct":17.5
 },
 "power":{
-"gn_stories":324,
-"gn_found_pct":4.3,
+"gn_stories":331,
+"gn_found_pct":5.1,
 "alt_stories":15,
-"alt_only_pct":20.0
+"alt_only_pct":13.3
 },
 "regulation":{
-"gn_stories":65,
-"gn_found_pct":10.8,
+"gn_stories":69,
+"gn_found_pct":10.1,
 "alt_stories":6,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":313,
-"gn_found_pct":7.0,
+"gn_stories":324,
+"gn_found_pct":7.4,
 "alt_stories":26,
 "alt_only_pct":3.8
 },
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1375,
-"gn_found_pct":10.5,
-"alt_stories":86,
-"alt_only_pct":10.5
+"gn_stories":1383,
+"gn_found_pct":11.3,
+"alt_stories":94,
+"alt_only_pct":9.6
 },
 "fr":{
-"gn_stories":716,
-"gn_found_pct":5.0,
+"gn_stories":736,
+"gn_found_pct":5.2,
 "alt_stories":33,
-"alt_only_pct":9.1
+"alt_only_pct":6.1
 }
 },
 "by_trust":{
@@ -115,13 +115,13 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1864,
-"alt_articles":140,
-"gn_found_pct":15.1,
-"alt_only_pct":9.3
+"gn_articles":1900,
+"alt_articles":148,
+"gn_found_pct":15.7,
+"alt_only_pct":8.8
 },
 "association":{
-"gn_articles":14,
+"gn_articles":17,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
@@ -129,34 +129,34 @@
 "state":{
 "gn_articles":134,
 "alt_articles":10,
-"gn_found_pct":50.7,
+"gn_found_pct":51.5,
 "alt_only_pct":0.0
 },
 "commercial":{
-"gn_articles":529,
+"gn_articles":533,
 "alt_articles":1,
-"gn_found_pct":9.1,
+"gn_found_pct":9.8,
 "alt_only_pct":0.0
 },
 "activist":{
-"gn_articles":21,
+"gn_articles":20,
 "alt_articles":0,
-"gn_found_pct":66.7,
+"gn_found_pct":65.0,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":429,
-"alt_articles":40,
-"gn_found_pct":31.2,
-"alt_only_pct":2.5
+"gn_articles":441,
+"alt_articles":42,
+"gn_found_pct":31.7,
+"alt_only_pct":2.4
 }
 },
 "delay":{
-"gn_hours":1.6,
+"gn_hours":1.8,
 "gdelt_hours":0.7,
-"feed_hours":0.7,
+"feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":100
+"pairs":108
 },
 "misses_gn":[
 {
@@ -174,33 +174,10 @@
 "site_feeds":false
 },
 {
-"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
-"source":"Yahoo Actualités",
-"date":"2026-12-10T13:21:00+00:00",
-"n":11,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Econostrum.info",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"La Montagne",
-"Le Berry Républicain"
-],
-"site_feeds":true
-},
-{
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":11,
+"n":13,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -211,9 +188,9 @@
 "20 Minutes",
 "Europe 1",
 "L'Alsace",
-"Le Monde.fr",
-"Le Parisien",
-"Libération"
+"La Montagne",
+"Le Berry Républicain",
+"Le Monde.fr"
 ],
 "site_feeds":true
 },
@@ -262,6 +239,29 @@
 "site_feeds":false
 },
 {
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":8,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"BFM",
+"Econostrum.info",
+"Jean-Marc Morandini",
+"L'Indépendant",
+"Le Figaro",
+"Ouest-France"
+],
+"site_feeds":false
+},
+{
 "title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
 "source":"Haaretz",
 "date":"2026-12-12T06:55:00+00:00",
@@ -298,26 +298,6 @@
 "site_feeds":false
 },
 {
-"title":"Oil prices fall to four-month low as demand worries outweigh shipping threats",
-"source":"Reuters",
-"date":"2026-12-15T18:09:52+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Energy Connects",
-"Reuters",
-"Trading Economics",
-"Transport Topics",
-"grafa.com"
-],
-"site_feeds":false
-},
-{
 "title":"Crude oil futures decline to their lowest level since August | Gulf Times",
 "source":"Gulf Times",
 "date":"2026-12-11T21:00:00+00:00",
@@ -334,6 +314,27 @@
 "The Economic Times",
 "UkrMedia News",
 "www.thenationalnews.com"
+],
+"site_feeds":false
+},
+{
+"title":"\"Nous ne laisserons pas la Russie arborer fièrement son drapeau\": les pays de l'Union Européenne ciblent les athlètes russes avec de nouvelles sanctions",
+"source":"RMC Sport",
+"date":"2026-12-11T17:21:11+00:00",
+"n":6,
+"trust":"press",
+"query":"sanctions Russie énergie gaz OR pétrole",
+"lang":"fr",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"BFM",
+"Demócrata",
+"La Presse de Tunisie",
+"Le Soir",
+"RMC Sport",
+"franceinfo"
 ],
 "site_feeds":false
 },
@@ -384,20 +385,23 @@
 "site_feeds":false
 },
 {
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
-"n":6,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
+"source":"Reuters",
+"date":"2026-12-14T15:01:53+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
 "lang":"en",
 "topics":[
-"markets"
+"geopolitics"
 ],
 "outlets":[
-"TradingView"
+"Business Recorder",
+"CNBC",
+"Inspenet",
+"Reuters",
+"Yahoo Finance"
 ],
-"noai":true,
 "site_feeds":false
 },
 {
@@ -420,27 +424,6 @@
 "site_feeds":false
 },
 {
-"title":"Oil prices fall as fears of wider war ease",
-"source":"Hürriyet Daily News",
-"date":"2026-12-13T04:13:07+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"markets",
-"geopolitics"
-],
-"outlets":[
-"BigGo Finance",
-"Crude Oil Prices Today | OilPrice.com",
-"EnergyNow",
-"EnergyNow.com",
-"Hürriyet Daily News"
-],
-"site_feeds":false
-},
-{
 "title":"Énergaïa 2026 : Fox ESS dévoile l’Avocado S28, une batterie évolutive de 2,6 à 15,8 kWh",
 "source":"Maison et Domotique",
 "date":"2026-12-12T05:11:27+00:00",
@@ -457,6 +440,42 @@
 "outlets":[
 "IndexBox",
 "Maison et Domotique"
+],
+"site_feeds":false
+},
+{
+"title":"IEA Tempers Forecast of 2027 Oil Glut as Supply Dips",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-11T13:30:00+00:00",
+"n":5,
+"trust":"press",
+"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Crude Oil Prices Today | OilPrice.com",
+"TradingView",
+"Yahoo Finance"
+],
+"site_feeds":false
+},
+{
+"title":"Oil Prices Plunge as Potential Middle East De-escalation Eases Global Supply Fears",
+"source":"EnergyNow.com",
+"date":"2026-12-11T11:27:00+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"EnergyNow",
+"EnergyNow.com",
+"Kurdistan24",
+"Yahoo Finance",
+"سانا"
 ],
 "site_feeds":false
 },
@@ -501,75 +520,60 @@
 "site_feeds":false
 },
 {
-"title":"Nouvelle mauvaise surprise pour les ménages : le prix du gaz augmente encore au 1er janvier, voici qui paiera 12 euros de plus par mois",
-"source":"Midi Libre",
-"date":"2026-12-10T10:02:00+00:00",
+"title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
+"source":"Investing.com India",
+"date":"2026-12-15T13:47:30+00:00",
 "n":5,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Actu.fr",
-"Commission de régulation de l'énergie | CRE",
-"Connaissance des Énergies",
-"Midi Libre",
-"www.prudencia.media"
-],
-"site_feeds":true
-},
-{
-"title":"Current price of oil as of December 15, 2026",
-"source":"Fortune",
-"date":"2026-12-15T15:31:55+00:00",
-"n":4,
-"trust":"press",
-"query":"Brent crude oil prices",
+"trust":"commercial",
+"query":"\"guarantees of origin\" market",
 "lang":"en",
-"topics":[],
-"outlets":[
-"Fortune"
+"topics":[
+"deal"
 ],
+"outlets":[
+"01net",
+"Investing.com France",
+"Investing.com India",
+"Investing.com UK",
+"TradingView"
+],
+"noai":true,
 "site_feeds":false
 },
 {
-"title":"EU solar installations set to hit 69GW",
-"source":"reNEWS",
-"date":"2026-12-15T09:13:15+00:00",
-"n":4,
-"trust":"press",
-"query":"\"SolarPower Europe\"",
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
+"n":5,
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
 "topics":[
-"renewables"
+"markets"
 ],
 "outlets":[
-"BusinessGreen",
-"Traders Union",
-"Trending Now Sustainable Construction",
-"reNEWS"
+"TradingView"
 ],
-"site_feeds":true
+"noai":true,
+"site_feeds":false
 }
 ],
 "misses_alt":[
 {
-"title":"BP acuerda vender su negocio en el mar del Norte a Serica Energy",
-"source":"Euronews.com",
-"date":"2026-12-14T11:00:00+00:00",
-"n":3,
+"title":"Indian shares likely to open subdued; lower crude oil prices to support",
+"source":"Business Recorder",
+"date":"2026-12-16T02:58:49+00:00",
+"n":1,
 "trust":"press",
-"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"query":"site:brecorder.com oil prices OR Brent OR LNG",
 "lang":"en",
 "topics":[],
 "outlets":[
-"Euronews.com"
+"Business Recorder"
 ],
-"link":"https://es.euronews.com/2026/12/14/bp-acuerda-vender-su-negocio-del-mar-del-norte-a-serica-energy-por-hasta-3600-millones",
-"via":"gdelt"
+"link":"https://www.brecorder.com/news/40453877/indian-shares-likely-to-open-subdued-lower-crude-oil-prices-to-support",
+"via":"feed",
+"noai":true
 },
 {
 "title":"Mild Weather and U.S. LNG Send European Gas Prices Tumbling",
@@ -606,23 +610,6 @@
 ],
 "link":"https://www.ici.fr/nouvelle-aquitaine/correze-19/trois-lacs-correziens-interdits-d-acces-edf-hydro-produit-malgre-un-niveau-d-eau-tres-bas-1742095",
 "via":"gdelt"
-},
-{
-"title":"Stockage par batteries : PowerUp aide à limiter les pertes",
-"source":"pv magazine France",
-"date":"2026-12-15T14:00:00+00:00",
-"n":1,
-"trust":"press",
-"query":"site:pv-magazine.fr",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"pv magazine France"
-],
-"link":"https://www.pv-magazine.fr/2026/12/15/stockage-par-batteries-powerup-aide-a-limiter-les-pertes/",
-"via":"feed"
 },
 {
 "title":"OPEC says it is working to guarantee stability for oil producers and buyers",
@@ -792,6 +779,16 @@
 "alt_stories":119,
 "gdelt_hours":0.7,
 "gn_hours":1.6
+},
+{
+"date":"2026-12-16",
+"gn_found_pct":9.2,
+"gn_found_with_site_pct":12.6,
+"alt_only_pct":8.7,
+"gn_stories":2119,
+"alt_stories":127,
+"gdelt_hours":0.7,
+"gn_hours":1.8
 }
 ]
 }

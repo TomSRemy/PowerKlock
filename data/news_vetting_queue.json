@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:47:39+00:00",
+ "updated": "2026-12-16T04:47:14+00:00",
  "outlets": [
   {
    "outlet": "ABC Bourse",
@@ -62,10 +62,40 @@
    "first_seen": "2026-12-15"
   },
   {
+   "outlet": "NucNet",
+   "site": "nucnet.org",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
    "outlet": "Objectif Gard",
    "site": "objectifsud.fr",
    "n": 1,
    "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "Oninvest",
+   "site": "en.oninvest.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Rigzone",
+   "site": "rigzone.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "République Togolaise",
+   "site": "republicoftogo.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Saur Energy",
+   "site": "saurenergy.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
   },
   {
    "outlet": "Seeking Alpha",
@@ -74,10 +104,10 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "tmgm.com",
-   "site": "tmgm.com",
+   "outlet": "Tchadinfos",
+   "site": "tchadinfos.com",
    "n": 1,
-   "first_seen": "2026-12-15"
+   "first_seen": "2026-12-16"
   },
   {
    "outlet": "Tunisie Numérique",
@@ -86,16 +116,16 @@
    "first_seen": "2026-12-15"
   },
   {
-   "outlet": "www.prudencia.media",
-   "site": "prudencia.media",
-   "n": 1,
-   "first_seen": "2026-12-15"
-  },
-  {
    "outlet": "Ynetnews",
    "site": "ynetnews.com",
    "n": 1,
    "first_seen": "2026-12-15"
+  },
+  {
+   "outlet": "ZeGreenWeb",
+   "site": "zegreenweb.com",
+   "n": 1,
+   "first_seen": "2026-12-16"
   },
   {
    "outlet": "وكالة صدى نيوز",
