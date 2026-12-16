@@ -30,7 +30,7 @@
 ## Pourquoi 4 711 € ?
 - [1 +1] Pour combler ce manque, RTE sollicite massivement **la réserve secondaire**, mutualisée sur une plateforme européenne.
 - [1 +1] RTE fait aussi appel aux contrats de secours avec les gestionnaires de réseau voisins : jusqu'à **3 GW**. Cela représente plus d'un quart de tout le secours reçu depuis 2020.
-- [2-3 +3] Son prix marginal atteint **14 458 €/MWh** à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.
+- [2-3 +3] Le prix marginal de la réserve secondaire atteint alors **14 458 €/MWh** à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.
 - [4-5 +3] Or le prix de règlement des écarts découle de ces activations : c'est leur prix moyen pondéré, majoré d'environ 5 %, soit **4 711 €/MWh**.
 
 ## Le coût d'une erreur
@@ -46,4 +46,4 @@
 ## L'Europe, un marché commun
 - [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : en important moins d'électricité française, puis en lui fournissant **de l'énergie d'équilibrage**.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
-- [5] En moins d'une semaine, nous avons vu **deux visages de la mise en commun européenne**.
+- [5] En moins d'une semaine, la mise en commun européenne a joué **dans les deux sens** : le 3, la France aidait ses voisins ; le 7, ses voisins l'aidaient.

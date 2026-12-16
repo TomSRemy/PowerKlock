@@ -182,7 +182,7 @@
      "extra": 1.0
     },
     {
-     "text": "Son prix marginal atteint {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
+     "text": "Le prix marginal de la réserve secondaire atteint alors {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
      "screens": [
       2,
       3
@@ -277,7 +277,7 @@
      "extra": 0.0
     },
     {
-     "text": "En moins d'une semaine, nous avons vu {y:deux visages de la mise en commun européenne}.",
+     "text": "En moins d'une semaine, la mise en commun européenne a joué {y:dans les deux sens} : le 3, la France aidait ses voisins ; le 7, ses voisins l'aidaient.",
      "screens": [
       5,
       5
