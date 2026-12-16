@@ -46,4 +46,4 @@
 ## L'Europe, un marché commun
 - [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : en important moins d'électricité française, puis en lui fournissant **de l'énergie d'équilibrage**.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
-- [5] En moins d'une semaine, la mise en commun européenne a joué **dans les deux sens** : le 3, la France aidait ses voisins ; le 7, ses voisins l'aidaient.
+- [5] En moins d'une semaine, la mise en commun européenne a joué **dans les deux sens** : le 3, la France exportait vers ses voisins ; le 7, elle importait.
