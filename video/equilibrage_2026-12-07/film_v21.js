@@ -11,7 +11,8 @@
   const cv = document.getElementById('c');
   cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
   if (CAPTURE) document.documentElement.classList.add('capture');
-  const ctx = cv.getContext('2d');
+  const mainCtx = cv.getContext('2d'); let ctx = mainCtx;
+  const layerCv = document.createElement('canvas'); layerCv.width = cv.width; layerCv.height = cv.height; const layerCtx = layerCv.getContext('2d');
 
   // ---------- palette (DA § 1 + film Dunkelflaute) : rouge = prix des écarts et manque d'électricité, rien d'autre
   const C = {
@@ -88,6 +89,18 @@
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
   }
   function vgrad(y0, y1, col, a0, a1) { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, rgba(col, a0)); g.addColorStop(1, rgba(col, a1)); return g; }
+  // ombre douce (les ombres du canevas ne suivent pas l'échelle : on les multiplie par SCALE)
+  const shadow = (col, blur, dy = 0) => { ctx.shadowColor = col; ctx.shadowBlur = blur * SCALE; ctx.shadowOffsetY = dy * SCALE; };
+  // carte : même style partout (ombre portée, léger dégradé, filet, barre de couleur à gauche prise dans l'arrondi)
+  function card(x, y, w, h, o = {}) {
+    const { r = 12, fill = '#111a23', stroke = C.edge, accent = null, aw = 5, lw = 1.5, dash = null, lift = 1 } = o;
+    ctx.save(); if (lift) shadow('rgba(0,0,0,0.5)', 26 * lift, 10 * lift); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.clip();
+    const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, 'rgba(255,255,255,0.045)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    if (accent) { ctx.fillStyle = accent; ctx.fillRect(x, y, aw, h); }
+    ctx.restore();
+    if (stroke) { ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.strokeStyle = stroke; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.stroke(); ctx.restore(); }
+  }
   const withA = (a, fn) => { if (a <= 0.003) return; ctx.save(); ctx.globalAlpha *= a; fn(); ctx.restore(); };
   const lerpBox = (a, b, u) => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), w: lerp(a.w, b.w, u), h: lerp(a.h, b.h, u) });
 
@@ -104,7 +117,7 @@
     withA(a, () => {
       for (const v of yt) { const y = Y(v); line([[box.x, y], [box.x + box.w, y]], C.grid, 1.5); txt(fy(v), box.x - 16, y, { size: TICK, col: C.dis, align: 'right', base: 'middle' }); }
       line([[box.x, box.y + box.h], [box.x + box.w, box.y + box.h]], C.axis, 2);
-      if (xt) for (const v of xt) txt(fx(v), X(v), box.y + box.h + 36, { size: TICK, col: C.dis, align: 'center' });
+      if (xt) for (const v of xt) { line([[X(v), box.y + box.h], [X(v), box.y + box.h + 7]], C.axis, 2); txt(fx(v), X(v), box.y + box.h + 38, { size: TICK, col: C.dis, align: 'center' }); }
     });
   }
   const hh = (v) => `${Math.floor(v)} h`;
@@ -123,7 +136,7 @@
     }
     return segs.filter((s) => s.length > 1);
   }
-  const lines = (segs, col, lw, dash, alpha) => segs.forEach((s) => line(s, col, lw, dash, alpha));
+  const lines = (segs, col, lw, dash, alpha = 1) => segs.forEach((s) => { if (!dash && lw >= 3) line(s, col, lw + 7, null, alpha * 0.1); line(s, col, lw, dash, alpha); });
   const tip = (segs, col, live) => { if (!live || !segs.length) return; const s = segs[segs.length - 1], p = s[s.length - 1]; dot(p[0], p[1], 7, col, 20); }; // glowing head of a curve being drawn
   const valAt = (arr, h) => { const q = Math.min(95, Math.floor(h * 4)), u = h * 4 - q; return arr[q + 1] == null ? arr[q] : lerp(arr[q], arr[q + 1], u); };
   function area(ch, segs, col, a0 = 0.35, a1 = 0.02, baseY = null) {
@@ -140,15 +153,15 @@
   // bulle : un point sur le point exact + un trait fin vertical / horizontal (un seul angle droit au plus, jamais en biais)
   function bubble(s, px, py, bx, by, col, o = {}) {
     const a = o.alpha ?? 1; if (a <= 0.003) return null;
-    const size = o.size || 26, ls = Array.isArray(s) ? s : [s], pad = 16, lh = size * 1.28;
-    const w = Math.max(...ls.map((l) => tw(l, size, 600))) + 2 * pad, h = ls.length * lh + 16;
+    const size = o.size || 26, ls = Array.isArray(s) ? s : [s], pad = 18, lh = size * 1.28;
+    const w = Math.max(...ls.map((l) => tw(l, size, 600))) + 2 * pad, h = ls.length * lh + 18;
     const x0 = o.align === 'right' ? bx - w : o.align === 'left' ? bx : bx - w / 2, x1 = x0 + w, y0 = by - h / 2, y1 = by + h / 2;
     if (px != null) {
       const pts = px >= x0 + 10 && px <= x1 - 10 ? [[px, py], [px, py > by ? y1 : y0]]
         : py >= y0 + 6 && py <= y1 - 6 ? [[px, py], [px < x0 ? x0 : x1, py]] : [[px, py], [px, by], [px < x0 ? x0 : x1, by]];
       line(pts, col, 1.5, null, a * 0.85); mark(px, py, col, a);
     }
-    withA(a, () => { rrect(x0, y0, w, h, 8, '#16202b', rgba(col, 0.6), 1.5);
+    withA(a, () => { card(x0, y0, w, h, { r: 10, fill: '#16202b', stroke: rgba(col, 0.6), lift: 0.6 });
       ls.forEach((l, i) => txt(l, x0 + pad, by - (ls.length - 1) * lh / 2 + i * lh + 1, { size, w: 600, col: o.tc || col, base: 'middle' })); });
     return { x0, x1, y0, y1 };
   }
@@ -198,8 +211,8 @@
     const pr = frProj(box);
     withA(alpha, () => { for (const ring of D.franceOutline) {
       ctx.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = pr(lo, la); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath();
-      ctx.fillStyle = '#141e29'; ctx.fill(); if (tint) { ctx.fillStyle = vgrad(box.y, box.y + box.h, tint, 0.2, 0.05); ctx.fill(); }
-      ctx.strokeStyle = '#33485f'; ctx.lineWidth = 2; ctx.stroke(); } });
+      ctx.save(); shadow('rgba(0,0,0,0.55)', 30, 12); ctx.fillStyle = '#141e29'; ctx.fill(); ctx.restore(); if (tint) { ctx.fillStyle = vgrad(box.y, box.y + box.h, tint, 0.24, 0.05); ctx.fill(); }
+      ctx.strokeStyle = '#3d556e'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke(); } });
     return pr;
   }
   const EUV = { lon0: -11, lon1: 21, lat0: 35.5, lat1: 59 }, FRC = [2.4, 46.7];
@@ -215,7 +228,8 @@
       for (const pg of polys) { const ring = pg[0]; if (fr && ring[0][1] < 40) continue;
         ctx.beginPath(); ring.forEach(([lo, la], i) => { const [x, y] = pr(lo, la); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.closePath();
         ctx.fillStyle = fr ? '#1b2836' : '#131c26'; ctx.fill(); if (fr) { ctx.fillStyle = rgba(C.blue, 0.16); ctx.fill(); }
-        ctx.strokeStyle = fr ? rgba(C.txt, 0.75) : '#2a3d52'; ctx.lineWidth = fr ? 2.2 : 1.3; ctx.stroke(); } } });
+        ctx.lineJoin = 'round'; ctx.strokeStyle = fr ? rgba(C.txt, 0.75) : '#2a3d52'; ctx.lineWidth = fr ? 2.2 : 1.3;
+        if (fr) { ctx.save(); shadow(rgba(C.blue, 0.55), 26); ctx.stroke(); ctx.restore(); } else ctx.stroke(); } } });
   }
   // flèches de la France vers ses voisins (out) ou des voisins vers la France ; ks : avancement par voisin
   function mapArrows(pr, ks, out, col, lw = 6, a = 1) {
@@ -237,7 +251,18 @@
   const RMAP = { x: 1190, y: 215, w: 560, h: 470 };  // carte à droite
   const H6 = [0, 6, 12, 18, 24], H3 = [0, 3, 6, 9, 12, 15, 18, 21, 24];
   const gw = (v) => nf(v) + ' GW';
-  const head = (items, y = 190, x = 150, a = 1) => rich(items.map(([s, c, w]) => [s + '   ', c, w]), x, y, { size: 28, alpha: a });
+  // titre du graphique et sa légende : « — », « - - » et « ■ » en tête d'un libellé deviennent un trait, des tirets ou un carré dessinés
+  function swatch(kind, x, y, col, a = 1) {
+    if (kind === '■') { withA(a, () => rrect(x, y - 19, 20, 20, 4, col)); return 30; }
+    line([[x, y - 9], [x + 36, y - 9]], col, 3.5, kind === '-' ? [8, 6] : null, a); return 46;
+  }
+  function head(items, y = 190, x = 150, a = 1) {
+    let xx = x;
+    for (const [s0, c, w, sc] of items) { let s = s0; const m = s0.match(/^(— |- - |■ )(.*)$/);
+      if (m) { xx += swatch(m[1][0], xx, y, sc || c, a); s = m[2]; }
+      xx += txt(s, xx, y, { size: 28, col: c, w: w || 600, alpha: a }) + 30; }
+    return xx;
+  }
 
   // ================= 1 · Le décryptage : carte du grand chiffre, tuiles, prix des écarts et prix spot, fréquence =================
   const FM = D.freqMilli;
@@ -245,7 +270,7 @@
     for (let s = Math.floor(i * 18000 / n); s < Math.floor((i + 1) * 18000 / n); s++) { const v = FM[s]; if (v != null) { if (v < mn) mn = v; if (v > mx) mx = v; } } out.push(mn > 1e8 ? null : [mn, mx]); } return out; })();
   const minAt = D.chk.freqMinAt.split(':').map(Number), FMIN_S = (minAt[0] - 12) * 3600 + minAt[1] * 60 + minAt[2];
   function tile(x, y, w, h, label, value, sub, a) {
-    withA(a, () => { ctx.save(); ctx.translate(0, (1 - a) * 14); rrect(x, y, w, h, 8, C.tile); ctx.fillStyle = C.y; ctx.fillRect(x, y, 4, h);
+    withA(a, () => { ctx.save(); ctx.translate(0, (1 - a) * 14); card(x, y, w, h, { r: 10, fill: C.tile, stroke: null, accent: C.y, aw: 4 });
       txt(label, x + 32, y + 52, { size: 24, w: 600, col: C.sec, ls: 0.5 });
       txt(value, x + 32, y + 116, { size: fit(value, 50, 700, w - 60), w: 700 });
       if (sub) txt(sub, x + 32, y + 160, { size: 26, col: C.sec }); ctx.restore(); });
@@ -254,7 +279,7 @@
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const n = E(st(0, 0.02, 0.22));
     txt('Lundi 7 décembre 2026 · 15 h 15 · France', W / 2, 222, { size: 36, col: C.dis, align: 'center', alpha: E(st(0, 0, 0.15)) });
-    txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n });
+    ctx.save(); shadow(rgba(C.r, 0.4), 30); txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n }); ctx.restore();
     txt('prix des écarts payé par les responsables d\'équilibre en déficit, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Inédit', 'en France', E(st(0, 0.5, 0.72)));
@@ -281,8 +306,8 @@
       bubble('Prix spot fixé la veille : 333 €/MWh', x, yS, x, box.y + box.h + 84, C.txt, { alpha: E(cj(1, 0.6)) });
       const kx = E(cj(2, 1.0, -0.3)); // × 14 : the gap between the two prices, drawn from the spot up to the peak
       if (kx > 0) { const xb = x - 46, yt = lerp(yS, yI, kx); line([[x - 8, yS], [xb, yS], [xb, yt]], C.y, 3, null, 1); if (kx > 0.98) line([[xb, yI + 30], [xb, yI]], C.y, 3);
-        txt('× 14', xb - 22, (yS + yI) / 2 + 40, { size: 64, w: 700, col: C.y, align: 'right', base: 'middle', alpha: E(cj(2, 0.6, 0.2)) });
-        txt('payé par un responsable d\'équilibre en déficit', xb - 22, (yS + yI) / 2 + 92, { size: 24, col: C.sec, align: 'right', alpha: E(fj(2, 0.7, 0.85)) }); }
+        txt('× 14', xb - 22, (yS + yI) / 2 - 66, { size: 64, w: 700, col: C.y, align: 'right', base: 'middle', alpha: E(cj(2, 0.6, 0.2)) });
+        txt('payé par un responsable d\'équilibre en déficit', xb - 22, (yS + yI) / 2 - 14, { size: 24, col: C.sec, align: 'right', alpha: E(fj(2, 0.7, 0.85)) }); }
     });
     withA(aF, () => {
       const box = { x: 190, y: 235, w: 1540, h: 470 }, ch = chart(box, 0, 18000, -150, 100), tr = st(3, 0.12, 0.7) * 18000;
@@ -317,7 +342,7 @@
   function drawS2(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const m = E(st(3, 0, 0.3)), box = lerpBox(FWB, LB, m);
-    head([['Consommation de la France', C.cons], ['- - prévue la veille', C.sec, 500], ...(k > 1 ? [['— réalisée', C.txt, 500]] : [])]);
+    head([['Consommation de la France', C.cons], ['- - prévue la veille', C.sec, 500, C.cons], ...(k > 1 ? [['— réalisée', C.txt, 500, C.cons]] : [])]);
     const ch = consChart(box, lerp(0, 24, st(0, 0.05, 0.8)), lerp(0, 24, st(1, 0.05, 0.85)), 1, m > 0.5 ? H6 : H3);
     const x = ch.X(14), yr = ch.Y(D.cons[56] / 1000), yf = ch.Y(D.consFc[56] / 1000), kb = E(cj(0, 0.6)), kl = E(cj(0, 0.9, -0.2));
     if (kl > 0) { line([[x, yf], [x, lerp(yf, yr, kl)]], C.txt, 3); dot(x, yf, 6, C.txt, 0, 1); }
@@ -325,21 +350,23 @@
     // carte des températures
     const am = E(st(3, 0.2, 0.45));
     if (am > 0) {
-      const pr = drawFrance(RMAP, am, C.wind), kd = E(st(3, 0.3, 0.6));
+      const kL = E(fj(2, 0.12, 0.3)), kA = E(fj(2, 0.62, 0.78)), aM = am * (1 - kL);
+      const pr = drawFrance(RMAP, aM, C.wind), kd = E(st(3, 0.3, 0.6));
       txt('Température à 14 h : écart à la prévision de la veille', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
       for (const c of Object.keys(D.cities)) { const [cx, cy] = pr(...D.cities[c]), d = cityTemp(c), t = clamp(Math.abs(d) / 2.2);
-        dot(cx, cy, (9 + 13 * t) * kd, d < 0 ? rgba(C.wind, 0.5 + 0.45 * t) : rgba(C.sol, 0.75), 0, am); }
-      const kL = E(fj(2, 0.12, 0.3)), kA = E(fj(2, 0.62, 0.78));
-      if (kL > 0) withA(kL, () => { const bx = RMAP.x + RMAP.w * 0.3, by = RMAP.y + RMAP.h * 0.42;
-        rrect(RMAP.x + 10, RMAP.y + 40, RMAP.w - 20, RMAP.h - 70, 14, 'rgba(13,19,25,0.86)', C.edge, 1.5);
+        dot(cx, cy, (9 + 13 * t) * kd + 7, d < 0 ? rgba(C.wind, 0.14) : rgba(C.sol, 0.14), 0, aM * kd); dot(cx, cy, (9 + 13 * t) * kd, d < 0 ? rgba(C.wind, 0.5 + 0.45 * t) : rgba(C.sol, 0.75), 0, aM); }
+      if (kL > 0) withA(kL, () => { const bx = RMAP.x + RMAP.w * 0.27, by = RMAP.y + RMAP.h * 0.42;
+        card(RMAP.x + 10, RMAP.y + 40, RMAP.w - 20, RMAP.h - 70, { r: 14, fill: 'rgba(15,22,30,0.92)' });
         // bulb: more lighting under a dark sky
         const kRay = E(fj(2, 0.1, 0.6)); for (let r = 0; r < 8; r++) { const a = r * Math.PI / 4, r0 = 42, r1 = 42 + 34 * kRay; line([[bx + r0 * Math.cos(a), by + r0 * Math.sin(a)], [bx + r1 * Math.cos(a), by + r1 * Math.sin(a)]], C.y, 4, null, kRay); }
-        dot(bx, by, 34, rgba(C.y, 0.25 + 0.2 * breathe()), 40); dot(bx, by, 30, C.y, 0); ctx.fillStyle = '#9aa7b4'; ctx.fillRect(bx - 14, by + 28, 28, 22);
-        txt('éclairage', bx, by + 96, { size: 30, w: 700, col: C.txt, align: 'center' }); txt('+', bx, by - 60, { size: 56, w: 700, col: C.cons, align: 'center' });
-        withA(kA, () => { const hx = RMAP.x + RMAP.w * 0.72, hy = by + 20; // house with rooftop panels producing less
-          ctx.fillStyle = '#5b6875'; ctx.beginPath(); ctx.moveTo(hx - 54, hy); ctx.lineTo(hx, hy - 46); ctx.lineTo(hx + 54, hy); ctx.closePath(); ctx.fill(); ctx.fillRect(hx - 44, hy, 88, 50);
+        dot(bx, by, 34, rgba(C.y, 0.25 + 0.2 * breathe()), 40); dot(bx, by, 30, C.y, 0); ctx.fillStyle = '#9aa7b4'; ctx.beginPath(); ctx.roundRect(bx - 14, by + 28, 28, 22, [0, 0, 6, 6]); ctx.fill();
+        txt('éclairage', bx, by + 96, { size: 28, w: 700, col: C.txt, align: 'center' }); txt('+', bx, by - 60, { size: 56, w: 700, col: C.cons, align: 'center' });
+        withA(kA, () => { const hx = RMAP.x + RMAP.w * 0.71, hy = by + 20; // house with rooftop panels producing less
+          ctx.fillStyle = '#313e4d'; ctx.beginPath(); ctx.roundRect(hx - 44, hy - 2, 88, 54, [0, 0, 6, 6]); ctx.fill();
+          ctx.fillStyle = '#44546a'; ctx.beginPath(); ctx.moveTo(hx - 56, hy + 2); ctx.lineTo(hx, hy - 46); ctx.lineTo(hx + 56, hy + 2); ctx.closePath(); ctx.fill();
+          line([[hx - 58, hy + 3], [hx, hy - 47], [hx + 58, hy + 3]], '#9fb0c3', 5);
           ctx.fillStyle = rgba(C.sol, lerp(0.95, 0.22, E(fj(2, 0.72, 0.97)))); ctx.beginPath(); ctx.moveTo(hx - 42, hy - 4); ctx.lineTo(hx - 4, hy - 38); ctx.lineTo(hx + 6, hy - 30); ctx.lineTo(hx - 30, hy + 2); ctx.closePath(); ctx.fill();
-          txt('autoconsommation', hx, hy + 76, { size: 30, w: 700, col: C.txt, align: 'center' }); txt('−', hx, hy - 80, { size: 56, w: 700, col: C.sol, align: 'center' }); }); });
+          txt('autoconsommation', hx, hy + 76, { size: 28, w: 700, col: C.txt, align: 'center' }); txt('−', hx, hy - 80, { size: 56, w: 700, col: C.sol, align: 'center' }); }); });
       const [px, py] = pr(...D.cities.Paris);
       bubble('Paris : − 1,9 °C', px, py, px - 36, py - 96, C.wind, { align: 'right', tc: C.txt, alpha: E(st(3, 0.5, 0.65)) * (1 - kL) });
       const ky = E(st(3, 0.68, 0.84)), yy = RMAP.y + RMAP.h + 84;
@@ -354,7 +381,7 @@
   function drawS3(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const ch = chart(LB, 6, 20, 0, 12), GW = (arr) => arr.map((v) => (v == null ? null : v / 1000)), fc = GW(D.solarFc), re = GW(D.solar);
-    head([['Production solaire de la France', C.sol], ['- - prévue la veille', C.sec, 500], ...(k > 1 ? [['— réalisée', C.txt, 500]] : [])]);
+    head([['Production solaire de la France', C.sol], ['- - prévue la veille', C.sec, 500, C.sol], ...(k > 1 ? [['— réalisée', C.txt, 500, C.sol]] : [])]);
     axes(ch, [0, 3, 6, 9, 12], gw, [6, 8, 10, 12, 14, 16, 18, 20], hh);
     const trF = lerp(6, 20, st(0, 0.05, 0.75)), trR = lerp(6, 20, st(1, 0.1, 0.85));
     if (trR > 6) { const rs = qpts(ch, re, { upto: trR, from: 6, to: 20 }); area(ch, rs, C.sol, 0.4, 0.04);
@@ -369,8 +396,10 @@
     const am = E(st(0, 0.1, 0.35)), m = fj(1, 0.08, 0.85), pr = drawFrance(RMAP, am, '#c9d6e3'); let ci = 0;
     txt('Nuages de 11 h à 16 h, en % du ciel', RMAP.x + RMAP.w / 2, 190, { size: 26, w: 600, col: C.sec, align: 'center', alpha: am });
     for (const c of Object.keys(D.cities)) { const mc = E(P(m, ci * 0.06, 0.45 + ci++ * 0.06)), [cx, cy] = pr(...D.cities[c]), v = lerp(cloudAt(c, 'cloud_cover_previous_day1'), cloudAt(c, 'cloud_cover'), mc), t = clamp(v / 100);
-      dot(cx, cy, 10 + 16 * t, rgba('#c9d6e3', 0.25 + 0.6 * t), 0, am);
-      txt(nf(Math.round(v)) + ' %', cx, cy - 22 - 16 * t, { size: 22, w: 600, col: C.txt, align: 'center', alpha: am }); }
+      const r = 9 + 13 * t, lp = { Lille: 'r', Marseille: 'r', Toulouse: 'b' }[c], lb = nf(Math.round(v)) + ' %'; // étiquettes placées pour ne jamais se toucher ni toucher le titre
+      dot(cx, cy, r + 7, rgba('#c9d6e3', 0.1), 0, am); dot(cx, cy, r, rgba('#c9d6e3', 0.25 + 0.6 * t), 0, am);
+      if (lp === 'r') txt(lb, cx + r + 12, cy + 1, { size: 22, w: 600, col: C.txt, base: 'middle', alpha: am });
+      else txt(lb, cx, lp === 'b' ? cy + r + 28 : cy - r - 11, { size: 22, w: 600, col: C.txt, align: 'center', alpha: am }); }
     const yy = RMAP.y + RMAP.h + 56, cx = RMAP.x + RMAP.w / 2;
     withA(am, () => {
       txt('prévu la veille', cx - 150, yy - 44, { size: 24, col: m < 0.5 ? C.txt : C.dis, align: 'center' });
@@ -390,7 +419,7 @@
     head([['Écart aux prévisions de la veille', C.txt], ['■ consommation en plus', C.cons, 500], ['■ solaire en moins', C.sol, 500]]);
     axes(ch, [0, 3, 6, 9, 12], gw, H3, hh);
     const t1 = lerp(0, 23.75, st(0, 0.05, 0.55)), t2 = lerp(0, 23.75, st(0, 0.4, 0.9));
-    band(ch, () => 0, gc, 0, t1, rgba(C.cons, 0.62)); band(ch, gc, (h) => gc(h) + gs(h), 0, t2, rgba(C.sol, 0.72));
+    band(ch, () => 0, gc, 0, t1, vgrad(FWB.y + 60, FWB.y + FWB.h, C.cons, 0.8, 0.4)); band(ch, gc, (h) => gc(h) + gs(h), 0, t2, vgrad(FWB.y, FWB.y + FWB.h, C.sol, 0.88, 0.5));
     lines(qpts(ch, D.gap.map((v) => (v == null ? null : v / 1000)), { upto: t2 }), C.txt, 3); // total gap, white line as in v18 (Tom, 16 Dec.)
     // « dans le même sens » : the two layers pulse together
     const pu = Math.sin(Math.PI * st(1, 0.05, 0.6));
@@ -402,21 +431,20 @@
     const md = E(st(3, 0.05, 0.3)), tm = lerp(0, 23.75, st(3, 0.05, 0.6));
     lines(qpts(ch, D.gapOthersMedianAbs.map((v) => (v == null ? null : v / 1000)), { upto: tm }), C.txt, 2.5, [8, 7], md * 0.85);
     bubble('× ' + nf(Math.round(D.chk.times)) + ' l\'erreur habituelle', null, null, ch.X(4.5), ch.Y(5), C.sec, { alpha: E(st(3, 0.5, 0.7)), size: 30, tc: C.txt });
-    txt('- - erreur habituelle (médiane des autres jours, 1er–12 déc.)', FWB.x + FWB.w, FWB.y - 4, { size: 22, col: C.sec, align: 'right', alpha: md });
+    { const lb = 'erreur habituelle (médiane des autres jours, 1er–12 déc.)', lx = FWB.x + FWB.w - tw(lb, 22); swatch('-', lx - 48, FWB.y + 3, C.txt, md * 0.85); txt(lb, FWB.x + FWB.w, FWB.y - 4, { size: 22, col: C.sec, align: 'right', alpha: md }); }
   }
 
   // ================= 5 · Le jour même =================
   function pastille(ic, l1, l2, x, y, w, col, lit, a) {
     withA(a, () => { ctx.save(); ctx.translate(0, (1 - a) * 12);
-      ctx.beginPath(); ctx.roundRect(x, y, w, 112, 14); ctx.fillStyle = lit ? '#16202b' : '#10171f'; ctx.fill();
-      ctx.strokeStyle = lit ? rgba(col, 0.75) : C.tdis; ctx.lineWidth = 2; if (!lit) ctx.setLineDash([8, 7]); ctx.stroke(); ctx.setLineDash([]);
+      card(x, y, w, 112, { r: 14, fill: lit ? '#16202b' : '#10171f', stroke: lit ? rgba(col, 0.75) : C.tdis, lw: 2, dash: lit ? null : [8, 7], lift: lit ? 0.7 : 0 });
       badge(ic, x + 60, y + 56, 34, lit ? col : C.dis, 1, lit ? 1 : 0.3);
       txt(l1, x + 112, y + 50, { size: 28, w: 700, col: lit ? C.txt : C.sec }); txt(l2, x + 112, y + 86, { size: 24, col: lit ? col : C.dis, w: 500 });
       if (lit) dot(x + w - 30, y + 30, 6, C.g, 12); ctx.restore(); });
   }
   function drawS5(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const x0 = 200, L = 1520, y = 320, h = 140, tot = V.b3.total, px = L / tot, wK = D.reprise.imbalanceSystemMW * px, wE = 3000 * px, xI = x0 + wK, xE = x0 + L - wE;
+    const x0 = 200, L = 1520, y = lerp(392, 320, E(fj(3, 0, 0.22))) /* the bar sits mid-screen, then makes room for what comes under it */, h = 140, tot = V.b3.total, px = L / tot, wK = D.reprise.imbalanceSystemMW * px, wE = 3000 * px, xI = x0 + wK, xE = x0 + L - wE;
     const grow = E(fj(0, 0.02, 0.65)), kI = E(cj(0, 1.0)), kE = E(fj(1, 0.3, 0.85)), kB = E(fj(2, 0.2, 0.45)), kR = E(fj(3, 0.0, 0.2));
     head([['Électricité manquante par rapport aux prévisions de la veille', C.gap]]);
     txt('À 14 h : plus de 10 GW', x0, y - 30, { size: 30, w: 600, alpha: grow * (1 - kR * 0.6) });
@@ -431,7 +459,7 @@
     ctx.restore();
     if (kB > 0 && kR < 1) withA(kB * (1 - kR), () => { // caption 3: buyers outnumber sellers on what is left
       const cx = x0 + wK / 2, cy = y + h / 2; txt('demande d\'achat', cx - 20, cy - 16, { size: 26, w: 700, col: C.txt, align: 'right' });
-      ctx.fillStyle = C.txt; ctx.fillRect(cx, cy - 32, 180 * E(P(kB, 0.2, 1)) * (0.92 + 0.08 * breathe()), 22); txt('offre', cx - 20, cy + 26, { size: 26, w: 700, col: C.txt, align: 'right' }); ctx.fillStyle = C.sec; ctx.fillRect(cx, cy + 8, 45, 22); });
+      ctx.fillStyle = C.txt; ctx.fillRect(cx, cy - 32, 180 * E(P(kB, 0.2, 1)) * (0.8 + 0.2 * breathe()), 22); txt('offre', cx - 20, cy + 26, { size: 26, w: 700, col: C.txt, align: 'right' }); ctx.fillStyle = C.sec; ctx.fillRect(cx, cy + 8, 45, 22); });
     withA(kR, () => { line([[x0, y + h + 14], [x0, y + h + 28], [x0 + wK, y + h + 28], [x0 + wK, y + h + 14]], C.r, 2.5);
       rich([['Il manque encore ', C.txt, 600], ['4,3 GW', C.r, 700], [' à 15 h 15', C.txt, 600]], x0, y + h + 84, { size: 44 }); });
     const yp = 640, kp = E(fj(3, 0.42, 0.52)), kq = E(fj(3, 0.52, 0.62)), kg = E(fj(3, 0.66, 0.78));
@@ -505,7 +533,7 @@
     txt('lundi 7 décembre, 15 h 15', cx, cy + 66, { size: 24, col: C.sec, align: 'center', alpha: kc });
     // cards
     segs.forEach((g, i) => { const x = 1000, y = 200 + i * 182, w = 720, h = 160, k = g.k;
-      withA(k, () => { rrect(x + 30 * (1 - k), y, w, h, 12, '#111a23', rgba(g.col, 0.55), 1.5); ctx.fillStyle = g.col; ctx.fillRect(x + 30 * (1 - k), y, 5, h);
+      withA(k, () => { card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, 0.55), accent: g.col });
         const xx = x + 30 * (1 - k); badge(g.ic, xx + 62, y + h / 2, 34, g.col, 1, 1);
         txt(g.n, xx + 124, y + 44, { size: 30, w: 700, col: C.txt });
         txt(nf(Math.round(g.mw * E(P(k, 0.2, 1)))) + ' MW', xx + 124, y + 92, { size: 40, w: 700, col: g.col });
@@ -529,19 +557,19 @@
       bubble('15 h 15 : 14 458 €/MWh', x, y, x, 228, C.y, { alpha: kc, size: 28 });
     });
     withA(aB, () => { // ce que RTE a payé en moyenne, majoré de 5 % = prix des écarts
-      const ax = { x: 250, w: 1050, y: 560 }, X = (v) => ax.x + v / 5000 * ax.w, pmp = 4476, imb = 4711, yb0 = ax.y - 120;
+      const ax = { x: 250, w: 1050, y: 606 }, X = (v) => ax.x + v / 5000 * ax.w, pmp = 4476, imb = 4711, yb0 = ax.y - 140;
       head([['7 décembre, 15 h 15', C.txt], ['en €/MWh', C.sec, 500]]);
       line([[ax.x, ax.y], [ax.x + ax.w, ax.y]], C.axis, 2);
       for (const v of [0, 1000, 2000, 3000, 4000, 5000]) txt(nf(v), X(v), ax.y + 38, { size: TICK, col: C.dis, align: 'center' });
       const g = E(st(3, 0.02, 0.5)), m = E(st(4, 0.1, 0.4)), kf = E(st(4, 0.45, 0.6));
-      txt('Prix des écarts = prix moyen pondéré des activations × 1,05 environ', ax.x, yb0 - 150, { size: 30, w: 600, col: C.sec, alpha: E(st(3, 0, 0.2)) });
+      txt('Prix des écarts = prix moyen pondéré des activations × 1,05 environ', ax.x, yb0 - 176, { size: 30, w: 600, col: C.sec, alpha: E(st(3, 0, 0.2)) });
       ctx.fillStyle = vgrad(yb0, ax.y, C.sec, 0.95, 0.55); ctx.beginPath(); ctx.roundRect(ax.x, yb0, X(pmp * g) - ax.x, ax.y - yb0, [6, 0, 0, 6]); ctx.fill();
       withA(m, () => { ctx.fillStyle = vgrad(yb0, ax.y, C.r, 1, 0.7); ctx.fillRect(X(pmp), yb0, (X(imb) - X(pmp)) * m, ax.y - yb0); });
       bubble('Moyenne de ce que RTE a payé : 4 476 €/MWh', X(pmp), ax.y, X(pmp) + 40, ax.y + 110, C.sec, { align: 'right', tc: C.txt, alpha: E(st(3, 0.45, 0.6)) });
       txt('+ 5 %', X(imb) + 20, (yb0 + ax.y) / 2, { size: 38, w: 700, col: C.r, base: 'middle', alpha: m });
       bubble('Prix des écarts : 4 711 €/MWh', X(imb), yb0, X(imb) + 40, yb0 - 110, C.r, { align: 'right', alpha: kf, size: 30 });
       const kb = E(st(3, 0.45, 0.65)), bx = 1450, by = (yb0 + ax.y) / 2;
-      withA(kb, () => { rrect(bx, by - 78, 330, 156, 10, C.tile); ctx.fillStyle = C.y; ctx.fillRect(bx, by - 78, 4, 156);
+      withA(kb, () => { card(bx, by - 78, 330, 156, { r: 10, fill: C.tile, stroke: null, accent: C.y, aw: 4 });
         txt('PAYÉ PAR', bx + 28, by - 34, { size: 22, w: 600, col: C.sec, ls: 0.5 }); txt('les responsables', bx + 28, by + 4, { size: 28, w: 700 });
         txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en déficit', bx + 28, by + 72, { size: 28, w: 700 }); });
     });
@@ -552,27 +580,27 @@
     if (d > 0 && ps != null) c += d * 0.25 * (ps - D.da[q]); else if (d < 0 && D.imbLong[q] != null) c += -d * 0.25 * (D.da[q] - D.imbLong[q]); return c; }); })();
   function drawS7(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
-    const box = { x: 190, y: 245, w: 900, h: 450 }, ch = chart(box, 7, 19, 0, 40), fc = PK.fc.map((v) => v * 10), re = PK.real.map((v) => v * 10);
+    const box = lerpBox({ x: 190, y: 245, w: 1540, h: 450 }, { x: 190, y: 245, w: 900, h: 450 }, E(st(1, 0, 0.14))), ch = chart(box, 7, 19, 0, 40), fc = PK.fc.map((v) => v * 10), re = PK.real.map((v) => v * 10);
     const fix = E(st(3, 0.15, 0.7)), fcc = (h) => lerp(valAt(fc, h), valAt(re, h), fix);
-    head([['Production d\'un parc solaire, en % de sa puissance', C.sol], ['- - prévue', C.sec, 500], ['— réalisée', C.txt, 500], ['■ manque', C.gap, 500]]);
+    head([['Production d\'un parc solaire, en % de sa puissance', C.sol], ['- - prévue', C.sec, 500, C.sol], ['— réalisée', C.txt, 500, C.sol], ['■ manque', C.gap, 500]]);
     axes(ch, [0, 10, 20, 30, 40], (v) => nf(v) + ' %', [7, 9, 11, 13, 15, 17, 19], hh);
     const trF = lerp(7, 19, st(0, 0.03, 0.4)), trR = lerp(7, 19, st(0, 0.35, 0.85));
     if (trR > 7) { const rs = qpts(ch, re, { upto: trR, from: 7, to: 19 }); area(ch, rs, C.sol, 0.4, 0.04);
       band(ch, (h) => valAt(re, h), (h) => Math.max(fcc(h), valAt(re, h)), 7, trR, rgba(C.gap, 0.55)); lines(rs, C.sol, 3.5); }
     { const pts = []; for (let h = 7; h <= trF + 1e-6; h += 1 / 8) pts.push([ch.X(h), ch.Y(fcc(h))]); line(pts, fix > 0.05 ? C.g : C.sol, 2.5, [9, 7], 0.95); }
-    { const kq = E(cj(0, 0.7)); if (kq > 0) { const hx = 10.5; bubble('calé sur la prévision nationale', ch.X(hx), ch.Y(valAt(fc, hx)), ch.X(hx) - 40, ch.Y(36), C.sol, { align: 'right', tc: C.txt, alpha: kq * (1 - E(st(1, 0, 0.2))) }); } }
+    { const kq = E(cj(0, 0.7)); if (kq > 0) { const hx = 10.5; bubble('calé sur la prévision nationale', ch.X(hx), ch.Y(valAt(fc, hx)), Math.max(box.x + 14, ch.X(hx) - 250), ch.Y(38.2), C.sol, { align: 'left', tc: C.txt, alpha: kq * (1 - E(st(1, 0, 0.2))) }); } }
     withA(E(st(3, 0.5, 0.75)), () => { txt('position corrigée le jour même', box.x + 24, box.y + 34, { size: 26, w: 600, col: C.g }); txt('schéma illustratif', box.x + 24, box.y + 66, { size: 22, col: C.dis }); });
     // compteur et barres, par MWc
     const sw = st(1, 0.05, 0.72), hcur = lerp(7, 19, sw), v = COST[Math.min(95, Math.floor(hcur * 4))], done = sw >= 1, cx = 1485;
     if (k > 1 && sw < 1) line([[ch.X(hcur), box.y], [ch.X(hcur), box.y + box.h]], C.txt, 1.5, [5, 6], 0.55);
-    const a1 = E(st(1, 0, 0.12)), big = E(st(2, 0.1, 0.4));
+    const a1 = E(st(1, 0.07, 0.17)), big = E(st(2, 0.1, 0.4));
     withA(a1 * (1 - big), () => { txt(done ? '≈ 600 €' : nf(Math.round(v / 10) * 10) + ' €', cx, 270, { size: 84, w: 700, col: C.y, align: 'center' }); txt('par MWc, le 7 décembre', cx, 314, { size: 26, col: C.sec, align: 'center' }); });
     withA(big, () => { txt('≈ ' + nf(Math.round(lerp(600, 60000, E(st(2, 0.1, 0.55))) / 100) * 100) + ' €', cx, 270, { size: 84, w: 700, col: C.y, align: 'center' }); txt('pour 100 MWc, en une seule journée', cx, 314, { size: 26, col: C.sec, align: 'center' }); });
     const base = 668, hm = 290, ko = E(st(1, 0.76, 0.9)), kd = fj(2, 0.45, 0.95);
     if (kd > 0) withA(E(P(kd, 0, 0.1)), () => { // caption 3: 120 ordinary days of imbalances (5 € per MWc each) fill up = one day like this one
       const n = Math.round(120 * E(kd)), gx = 1205, gy = 372, cs = 18, gp = 5;
       txt('un jour ordinaire = 5 € par MWc', gx, gy - 18, { size: 22, col: C.sec });
-      for (let i = 0; i < 120; i++) { const r = Math.floor(i / 30), c = i % 30; ctx.fillStyle = i < n ? '#f2f6fa' : 'rgba(255,255,255,0.08)'; ctx.fillRect(gx + c * (cs + gp) * 0.8, gy + r * (cs + gp + 14), cs * 0.8, cs); }
+      for (let i = 0; i < 120; i++) { const r = Math.floor(i / 30), c = i % 30; ctx.fillStyle = i < n ? '#f2f6fa' : 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.roundRect(gx + c * (cs + gp) * 0.8, gy + r * (cs + gp + 14), cs * 0.8, cs, 3); ctx.fill(); }
       [0, 1, 2, 3].forEach((r) => txt('mois ' + (r + 1), gx + 30 * (cs + gp) * 0.8 + 14, gy + r * (cs + gp + 14) + 15, { size: 20, col: n > r * 30 ? C.txt : C.dis }));
       txt('≈ 4 mois d\'écarts ordinaires', gx, gy + 4 * (cs + gp + 14) + 30, { size: 30, w: 700, col: C.y, alpha: E(P(kd, 0.9, 1)) }); });
     withA(a1 * (1 - E(P(kd, 0, 0.1))), () => {
@@ -587,13 +615,33 @@
   // ================= 8 · Et nos voisins ? =================
   const MAPB = { x: 60, y: 130, w: 1800, h: 700 }, KMAP = { x: 1200, y: 150, w: 620, h: 600 };
   function clipMap(box, fn) { ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip(); fn(); ctx.restore(); }
+  // dessine fn sur un calque dont les bords se fondent (d px) dans ce qui est déjà à l'écran : pas de coupe nette autour d'une carte
+  function feather(b, d, fn) {
+    if (ctx !== mainCtx || d < 1) { clipMap(b, fn); return; }
+    const m = mainCtx.getTransform(), ga = mainCtx.globalAlpha;
+    layerCtx.setTransform(1, 0, 0, 1, 0, 0); layerCtx.globalCompositeOperation = 'source-over'; layerCtx.globalAlpha = 1; layerCtx.clearRect(0, 0, layerCv.width, layerCv.height);
+    layerCtx.setTransform(m); ctx = layerCtx; try { clipMap(b, fn); } finally { ctx = mainCtx; }
+    layerCtx.globalCompositeOperation = 'destination-in'; layerCtx.globalAlpha = 1;
+    const ramp = (x0, y0, x1, y1, len) => { const g = layerCtx.createLinearGradient(x0, y0, x1, y1), f = Math.min(0.49, d / len); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(f, 'rgba(0,0,0,1)'); g.addColorStop(1 - f, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); return g; };
+    layerCtx.fillStyle = ramp(b.x, 0, b.x + b.w, 0, b.w); layerCtx.fillRect(b.x - 50, b.y - 50, b.w + 100, b.h + 100);
+    layerCtx.fillStyle = ramp(0, b.y, 0, b.y + b.h, b.h); layerCtx.fillRect(b.x - 50, b.y - 50, b.w + 100, b.h + 100);
+    layerCtx.globalCompositeOperation = 'source-over';
+    mainCtx.save(); mainCtx.setTransform(1, 0, 0, 1, 0, 0); mainCtx.globalAlpha = ga; mainCtx.drawImage(layerCv, 0, 0); mainCtx.restore();
+  }
+  function fadeEdges(b, d, col = C.panel, sides = 'tblr') {
+    const g = (x0, y0, x1, y1) => { const gr = ctx.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, rgba(col, 1)); gr.addColorStop(1, rgba(col, 0)); return gr; };
+    if (sides.includes('t')) { ctx.fillStyle = g(0, b.y, 0, b.y + d); ctx.fillRect(b.x, b.y - 1, b.w, d + 1); }
+    if (sides.includes('b')) { ctx.fillStyle = g(0, b.y + b.h, 0, b.y + b.h - d); ctx.fillRect(b.x, b.y + b.h - d, b.w, d + 1); }
+    if (sides.includes('l')) { ctx.fillStyle = g(b.x, 0, b.x + d, 0); ctx.fillRect(b.x - 1, b.y, d + 1, b.h); }
+    if (sides.includes('r')) { ctx.fillStyle = g(b.x + b.w, 0, b.x + b.w - d, 0); ctx.fillRect(b.x + b.w - d, b.y, d + 1, b.h); }
+  }
   function drawS8(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const mv = E(st(2, 0, 0.3)), a4 = E(st(4, 0.1, 0.3)), box = lerpBox(MAPB, KMAP, mv);
     const fx7 = E(st(2, 0.3, 0.8)) * (1 - E(st(3, 0, 0.15))), fx3 = E(st(3, 0.3, 0.75)); // écran 3 : 7 décembre ; écran 4 : 3 décembre
     withA(1 - E(st(4, 0, 0.1)), () => {
       const pr = euProj(box, E(st(0, 0.02, 0.9)));
-      clipMap(mv > 0 ? box : { x: PANEL.x, y: PANEL.y, w: PANEL.w, h: PANEL.h - 44 }, () => {
+      (mv > 0 ? (fn) => feather(box, 90 * mv, fn) : (fn) => clipMap({ x: PANEL.x, y: PANEL.y, w: PANEL.w, h: PANEL.h - 44 }, fn))(() => {
         drawEurope(pr);
         const lk = 1 - E(st(2, 0.1, 0.3)), [fx, fy] = pr(...FRC); // liaisons : le réseau et le marché
         NB.forEach(([, lo, la], i) => { const kk = E(st(1, 0.05 + i * 0.12, 0.3 + i * 0.12)); if (kk <= 0) return; const [x, y] = pr(lo, la);
@@ -614,7 +662,7 @@
         const x = ch.X(DK.peakAt + 0.125), y = ch.Y(DK.peak);
         bubble('18 h 45 : 865 €/MWh, en France comme en Allemagne', x, y, x + 60, ch.Y(1150), C.txt, { align: 'right', alpha: E(st(3, 0.78, 0.9)) }); });
       withA(c7, () => { const ch = chart(cb, 0, 24, -4000, 10000), tr = lerp(0, 23.75, st(2, 0.15, 0.8));
-        head([['7 décembre, échanges de la France avec ses voisins', C.txt], ['importations +', C.g, 500], ['secours des réseaux voisins', C.y, 500]]);
+        head([['7 décembre, échanges de la France avec ses voisins', C.txt]]); head([['■ importations +', C.g, 500], ['■ secours des réseaux voisins', C.y, 500]], 232);
         axes(ch, [-4000, 0, 4000, 8000], (v) => gw(v / 1000), H6, hh);
         line([[cb.x, ch.Y(0)], [cb.x + cb.w, ch.Y(0)]], C.sec, 1.8);
         const sg = qpts(ch, ECH7, { upto: tr }); area(ch, sg, C.g, 0.3, 0.3, ch.Y(0)); lines(sg, C.g, 3);
@@ -623,8 +671,8 @@
     });
     withA(a4, () => { // les deux journées côte à côte
       const bs = [{ x: 150, y: 215, w: 780, h: 520 }, { x: 990, y: 215, w: 780, h: 520 }], ks = [E(st(4, 0.15, 0.45)), E(st(4, 0.4, 0.7))];
-      bs.forEach((b, i) => { rrect(b.x, b.y - 50, b.w, b.h + 80, 12, '#0f161e', C.edge, 1.5); const pr = euProj({ x: b.x, y: b.y, w: b.w, h: b.h }, 0.72);
-        clipMap({ x: b.x + 2, y: b.y, w: b.w - 4, h: b.h + 28 }, () => { drawEurope(pr); mapArrows(pr, NB.map(() => ks[i]), i === 0, i ? C.g : C.blue, 7); });
+      bs.forEach((b, i) => { card(b.x, b.y - 50, b.w, b.h + 80, { fill: '#0f161e' }); const pr = euProj({ x: b.x, y: b.y, w: b.w, h: b.h }, 0.72);
+        clipMap({ x: b.x + 2, y: b.y, w: b.w - 4, h: b.h + 28 }, () => { drawEurope(pr); mapArrows(pr, NB.map(() => ks[i]), i === 0, i ? C.g : C.blue, 7); fadeEdges({ x: b.x + 2, y: b.y, w: b.w - 4, h: b.h + 28 }, 50, '#0f161e', 't'); });
         rich(i ? [['7 décembre', C.txt, 700], ['   ses voisins aident la France', C.g, 600]] : [['3 décembre', C.txt, 700], ['   la France exporte', C.blue, 600]], b.x + 28, b.y - 10, { size: 28 }); });
     });
   }
@@ -633,18 +681,17 @@
   function drawS9(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     const cards = [
-      { x: 190, a: E(fj(0, 0.0, 0.15)), t: 'Agir sur tous les marchés', big: '≈ ' + nf(Math.round(lerp(0, 60000, E(cj(0, 1.2, -0.3))) / 100) * 100) + ' €', col: C.y, l1: 'coût des écarts en une journée, pour 100 MWc', l2: '' },
-      { x: 990, a: E(fj(1, 0.0, 0.15)), t: 'Valoriser sa flexibilité', big: nf(Math.round(lerp(200, 14458, E(cj(1, 1.2, -0.3))))) + ' €/MWh', col: C.g, l1: 'prix de la réserve secondaire à 15 h 15', l2: '' },
+      { x: lerp(590, 190, E(fj(1, 0, 0.16))) /* alone, the first card sits in the middle ; it moves aside when the second one comes */, a: E(fj(0, 0.0, 0.15)), t: 'Agir sur tous les marchés', big: '≈ ' + nf(Math.round(lerp(0, 60000, E(cj(0, 1.2, -0.3))) / 100) * 100) + ' €', col: C.y, l1: 'coût des écarts en une journée, pour 100 MWc', l2: '' },
+      { x: 990, a: E(fj(1, 0.1, 0.25)), t: 'Valoriser sa flexibilité', big: nf(Math.round(lerp(200, 14458, E(cj(1, 1.2, -0.3))))) + ' €/MWh', col: C.g, l1: 'prix de la réserve secondaire à 15 h 15', l2: '' },
     ];
     for (const c of cards) withA(c.a, () => { ctx.save(); ctx.translate(0, 18 * (1 - c.a));
-      rrect(c.x, 250, 740, 440, 12, '#0f161e', C.edge, 1.5);
-      ctx.fillStyle = c.col; ctx.fillRect(c.x, 250, 6, 440);
+      card(c.x, 250, 740, 440, { fill: '#0f161e', accent: c.col, aw: 6 });
       txt(c.t, c.x + 370, 330, { size: 36, w: 700, col: C.txt, align: 'center' });
       ctx.save(); ctx.shadowColor = c.col; ctx.shadowBlur = 10 + 14 * breathe(); txt(c.big, c.x + 370, 480, { size: 96, w: 700, col: c.col, align: 'center' }); ctx.restore();
-      txt(c.l1, c.x + 370, 540, { size: 26, col: C.sec, align: 'center', alpha: c.x > 500 ? 1 - E(fj(2, 0, 0.1)) : 1 });
+      txt(c.l1, c.x + 370, 540, { size: 26, col: C.sec, align: 'center', alpha: c === cards[1] ? 1 - E(fj(2, 0, 0.1)) : 1 });
       ctx.restore(); });
     // card 1: the markets light up one after the other, from the day before to real time
-    ['la veille', 'infrajournalier', 'temps réel'].forEach((m, i) => { const a = E(fj(0, 0.55 + i * 0.12, 0.65 + i * 0.12)), mx = 190 + 120 + i * 250;
+    ['la veille', 'infrajournalier', 'temps réel'].forEach((m, i) => { const a = E(fj(0, 0.55 + i * 0.12, 0.65 + i * 0.12)), mx = cards[0].x + 120 + i * 250;
       withA(cards[0].a, () => { rrect(mx - 100, 612, 200, 48, 24, a > 0.5 ? rgba(C.y, 0.18) : '#131c25', a > 0.5 ? C.y : C.edge, 1.5); txt(m, mx, 644, { size: 24, w: 600, col: a > 0.5 ? C.txt : C.dis, align: 'center' });
         if (i) arrow(mx - 150, 636, mx - 104, 636, a > 0.5 ? C.y : C.edge, 2, 8); }); });
     // card 2: the reserve price of the day, drawn up to its 15 h 15 peak
@@ -744,6 +791,10 @@
     return { size, rows, score: pick.score, revealEnd: wt.revealEnd, plainRows: rows.map((r) => r.words.map((w, i) => (w.sp && i ? ' ' : '') + w.w).join('')) };
   }
   for (const it of items) if (it.kind === 'scene') it.L = layoutCaption(it.text, it.dur);
+  function panel(b) { // cadre du visuel : un peu de lumière en haut, plus sombre vers le bas
+    rrect(b.x, b.y, b.w, b.h, 6, C.panel, null); const g = ctx.createLinearGradient(0, b.y, 0, b.y + b.h);
+    g.addColorStop(0, 'rgba(255,255,255,0.028)'); g.addColorStop(0.45, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.10)'); rrect(b.x, b.y, b.w, b.h, 6, g, C.edge, 1.5);
+  }
   function drawBar(a = 1) { withA(a, () => { rrect(BAR.x, BAR.y, BAR.w, BAR.h, 6, '#0d1319', C.edge, 1.5); ctx.fillStyle = C.y; ctx.fillRect(BAR.x, BAR.y, 4, BAR.h); }); }
   function drawCaption(it, lt) {
     const L = it.L, alpha = 1 - E(P(lt, it.dur - 0.32, it.dur - 0.04)), ul = E(P(lt, L.revealEnd + 0.1, L.revealEnd + 0.6));
@@ -763,8 +814,8 @@
     ctx.restore();
   }
   function drift(box, t) { // lent mouvement continu sur tout le film (jamais d'écran figé)
-    const z = 1.006 + 0.006 * Math.sin(t / 9), cx = box.x + box.w / 2, cy = box.y + box.h / 2;
-    ctx.translate(cx + 3 * Math.sin(t / 7), cy + 2.5 * Math.cos(t / 11)); ctx.scale(z, z); ctx.translate(-cx, -cy);
+    const z = 1.008 + 0.008 * Math.sin(t / 8), cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+    ctx.translate(cx + 4.5 * Math.sin(t / 7), cy + 3.5 * Math.cos(t / 10)); ctx.scale(z, z); ctx.translate(-cx, -cy);
   }
 
   // ---------- ouverture : le cadre « Le décryptage » et sa question (blanc, chiffre clé en jaune)
@@ -807,7 +858,7 @@
     const newSec = !pv || pv.kind !== 'scene' || pv.sec !== it.sec, u = newSec ? E(P(lt, 0, XF)) : 1, ul = P(lt, 0, XF);
     drawHeader(it.title, newSec && pv && pv.kind === 'scene' ? ul : 1, newSec && pv && pv.kind === 'scene' ? pv.title : null);
     const grow = pv && pv.kind === 'intro' ? E(P(lt, 0, 0.5)) : 1, pb = lerpBox(TALL, PANEL, grow);
-    rrect(pb.x, pb.y, pb.w, pb.h, 6, C.panel, C.edge, 1.5);
+    panel(pb);
     ctx.save(); ctx.beginPath(); ctx.rect(PANEL.x + 2, PANEL.y + 2, PANEL.w - 4, PANEL.h - 46); ctx.clip(); drift(PANEL, t);
     if (newSec && pv && pv.kind === 'scene' && u < 1) withA(1 - E(P(lt, 0, XF * 0.6)), () => { ctx.translate(0, -14 * E(P(lt, 0, XF * 0.6))); NOW = capClock(pv, pv.dur, t); SECS[pv.sec].draw(pv.k1); });
     NOW = capClock(it, lt, t);
@@ -824,7 +875,7 @@
     ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.globalAlpha = 1;
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     let it = items.find((x) => t >= x.start && t < x.start + x.dur) || items[items.length - 1]; const lt = t - it.start;
-    if (it.kind === 'intro') { drawHeader(CAPS.sections[0].title, E(P(lt, 0, 0.5))); withA(E(P(lt, 0, 0.5)), () => rrect(TALL.x, TALL.y, TALL.w, TALL.h, 6, C.panel, C.edge, 1.5)); drawIntro(lt, it.dur); return; }
+    if (it.kind === 'intro') { drawHeader(CAPS.sections[0].title, E(P(lt, 0, 0.5))); withA(E(P(lt, 0, 0.5)), () => panel(TALL)); drawIntro(lt, it.dur); return; }
     if (it.kind === 'end') {
       if (lt < 0.45) { const pv = items[items.length - 2]; drawScene(pv, pv.dur, t); ctx.globalAlpha = E(P(lt, 0, 0.45)); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
       drawEnd(lt); return;
