@@ -3,8 +3,8 @@
 ## Le décryptage
 - [1] Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint **4 711 €/MWh** en France, | un niveau inédit depuis au moins 2016.
 - [2] La veille, ce même quart d'heure s'était échangé **333 €/MWh** sur le marché spot.
-- [3] Un responsable d'équilibre en déficit a donc payé son écart **quatorze fois plus cher** | que s'il avait acheté la veille.
-- [4] Peu avant, la fréquence du réseau européen est restée **27 minutes d'affilée** sous sa plage normale, l'épisode le plus long depuis au moins 2022.
+- [3] Un responsable d'équilibre en position courte a donc payé son écart **quatorze fois plus cher** | que s'il avait acheté la veille.
+- [4] Signe du même manque, la fréquence du réseau européen est restée **27 minutes d'affilée** sous sa plage normale, | l'épisode le plus long depuis au moins 2022.
 - [5] Comment en est-on arrivé là ? Tout part d'**une double erreur de prévision**, faite la veille.
 
 ## Erreur 1 · le solaire

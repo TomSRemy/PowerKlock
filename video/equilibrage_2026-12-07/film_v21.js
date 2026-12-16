@@ -280,7 +280,7 @@
     const n = E(st(0, 0.02, 0.22));
     txt('Lundi 7 décembre 2026 · 15 h 15 · France', W / 2, 222, { size: 36, col: C.dis, align: 'center', alpha: E(st(0, 0, 0.15)) });
     ctx.save(); shadow(rgba(C.r, 0.4), 30); txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n }); ctx.restore();
-    txt('prix des écarts payé par les responsables d\'équilibre en déficit, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
+    txt('prix des écarts payé par les responsables d\'équilibre en position courte, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
     tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Inédit', 'en France', E(st(0, 0.5, 0.72)));
     tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'même quart d\'heure', E(st(0, 0.62, 0.84)));
@@ -307,7 +307,7 @@
       const kx = E(cj(2, 1.0, -0.3)); // × 14 : the gap between the two prices, drawn from the spot up to the peak
       if (kx > 0) { const xb = x - 46, yt = lerp(yS, yI, kx); line([[x - 8, yS], [xb, yS], [xb, yt]], C.y, 3, null, 1); if (kx > 0.98) line([[xb, yI + 30], [xb, yI]], C.y, 3);
         txt('× 14', xb - 22, (yS + yI) / 2 - 66, { size: 64, w: 700, col: C.y, align: 'right', base: 'middle', alpha: E(cj(2, 0.6, 0.2)) });
-        txt('payé par un responsable d\'équilibre en déficit', xb - 22, (yS + yI) / 2 - 14, { size: 24, col: C.sec, align: 'right', alpha: E(fj(2, 0.7, 0.85)) }); }
+        txt('payé par un responsable d\'équilibre en position courte', xb - 22, (yS + yI) / 2 - 14, { size: 24, col: C.sec, align: 'right', alpha: E(fj(2, 0.7, 0.85)) }); }
     });
     withA(aF, () => {
       const box = { x: 190, y: 235, w: 1540, h: 470 }, ch = chart(box, 0, 18000, -150, 100), tr = st(3, 0.12, 0.7) * 18000;
@@ -571,7 +571,7 @@
       const kb = E(st(3, 0.45, 0.65)), bx = 1450, by = (yb0 + ax.y) / 2;
       withA(kb, () => { card(bx, by - 78, 330, 156, { r: 10, fill: C.tile, stroke: null, accent: C.y, aw: 4 });
         txt('PAYÉ PAR', bx + 28, by - 34, { size: 22, w: 600, col: C.sec, ls: 0.5 }); txt('les responsables', bx + 28, by + 4, { size: 28, w: 700 });
-        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en déficit', bx + 28, by + 72, { size: 28, w: 700 }); });
+        txt('d\'équilibre', bx + 28, by + 38, { size: 28, w: 700 }); txt('en position courte', bx + 28, by + 72, { size: 28, w: 700 }); });
     });
   }
 
