@@ -1,7 +1,7 @@
 # Sous-titres v22 (texte réécrit en suite logique, à valider par Tom)
 
 ## Le décryptage
-- [1] Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint **4 711 €/MWh** en France, | du jamais vu depuis au moins 2016.
+- [1] Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint **4 711 €/MWh** en France, | un niveau inédit depuis au moins 2016.
 - [2] La veille, ce même quart d'heure s'était échangé **333 €/MWh** sur le marché spot.
 - [3] Un responsable d'équilibre en déficit a donc payé son écart **quatorze fois plus cher** | que s'il avait acheté la veille.
 - [4] Peu avant, la fréquence du réseau européen est restée **27 minutes d'affilée** sous sa plage normale, l'épisode le plus long depuis au moins 2022.
@@ -44,6 +44,7 @@
 - [2] Il répondait au besoin d'équilibrage du système, payé au prix de l'infrajournalier, des réserves ou des écarts, au moment où la flexibilité était **la plus rare**.
 
 ## Le couplage européen
-- [1-3] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers **les réserves d'équilibrage européennes**.
+- [1-2] Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis en lui fournissant **de l'énergie d'équilibrage**.
+- [3] Leurs gestionnaires de réseau lui envoient jusqu'à **3 GW de secours**, | un niveau inédit depuis au moins 2020.
 - [4] Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, **865 €/MWh**.
 - [5] En moins d'une semaine, nous avons vu **deux visages de l'interconnexion européenne**.

@@ -33,7 +33,7 @@
   await new Promise((ok) => { logo.onload = ok; logo.onerror = ok; });
   await Promise.all(['400', '500', '600', '700'].map((w) => document.fonts.load(`${w} 40px Outfit`)));
   await document.fonts.ready;
-  const V = D.v11, V15 = D.v15, MET = D.meteo, PK = D.park, DK = V.dunkel['2026-12-03'], ECH7 = V.ech['2026-12-07'];
+  const V = D.v11, V15 = D.v15, MET = D.meteo, PK = D.park, DK = V.dunkel['2026-12-03'], ECH7 = V.ech['2026-12-07']; const EM7 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 650, 950, 950, 950, 950, 1250, 600, 600, 300, 300, 482, 600, 1550, 1850, 1850, 1850, 1950, 1950, 1950, 1950, 3000, 3000, 2650, 2650, 3050, 3050, 3050, 2750, 1700, 1700, 1600, 1550, 250, 50, 50, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; // RTE, secours entre gestionnaires de réseau (tso_mutual_emergency), MW
 
   // ---------- helpers
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -255,7 +255,7 @@
     txt('4 711 €/MWh', W / 2, 392 + (1 - n) * 16, { size: 170, w: 700, col: C.r, align: 'center', alpha: n });
     txt('prix des écarts payé par les responsables d\'équilibre en déficit, pour un quart d\'heure', W / 2, 474, { size: 30, col: C.dis, align: 'center', alpha: E(st(0, 0.2, 0.4)) });
     const tw_ = 540, g = 30, x0 = (W - 3 * tw_ - 2 * g) / 2, y = 556, h = 206;
-    tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Du jamais vu', 'en France', E(st(0, 0.5, 0.72)));
+    tile(x0, y, tw_, h, 'DEPUIS AU MOINS 2016', 'Inédit', 'en France', E(st(0, 0.5, 0.72)));
     tile(x0 + tw_ + g, y, tw_, h, 'LA VEILLE, SUR LE MARCHÉ SPOT', '333 €/MWh', 'même quart d\'heure', E(st(0, 0.62, 0.84)));
     tile(x0 + 2 * (tw_ + g), y, tw_, h, 'FRÉQUENCE DU RÉSEAU EUROPÉEN', '27 min', 'sous sa plage normale', E(st(0, 0.74, 0.96)));
   }
@@ -393,13 +393,6 @@
     // « dans le même sens » : the two layers pulse together
     const pu = Math.sin(Math.PI * st(1, 0.05, 0.6));
     if (pu > 0.01) { band(ch, () => 0, (h) => gc(h) + gs(h), 8, 18, rgba(C.txt, 0.10 * pu)); txt('↑ consommation  +  ↑ manque de solaire', ch.X(13), ch.Y(11.2), { size: 28, w: 600, col: C.txt, align: 'center', alpha: pu }); }
-    // caption 2: same weather models, so the actors all err the same way
-    const ka = fj(1, 0.12, 0.75), kt = E(cj(1, 0.7));
-    if (ka > 0) { for (let i = 0; i < 6; i++) { const a = E(P(ka, i * 0.1, 0.35 + i * 0.1)), ax = ch.X(1.2 + i * 1.1), ay = ch.Y(8.4);
-        dot(ax, ay, 15, '#1a2531', 0, a); ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.txt; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ax, ay, 15, 0, 7); ctx.stroke(); ctx.restore();
-        arrow(ax, ay + 50, ax, ay + 50 - 34 * a, C.y, 3, 9, a); }
-      txt('mêmes modèles météo', ch.X(1.2) - 15, ch.Y(10.2), { size: 26, w: 600, col: C.txt, alpha: E(P(ka, 0, 0.3)) });
-      txt('→ même erreur, dans le même sens', ch.X(1.2) - 15, ch.Y(6.2), { size: 26, w: 600, col: C.y, alpha: kt }); }
     // caption 3: a line rises to the 14 h peak while the figure counts up
     const x = ch.X(14), y = ch.Y((gc(14) + gs(14))), kr = E(fj(2, 0.05, 0.6)), kb = E(cj(2, 0.5, -0.4));
     if (kr > 0) { line([[x, ch.Y(0)], [x, lerp(ch.Y(0), y, kr)]], C.y, 3); if (kr > 0.98) dot(x, y, 9, C.y, 16 + 20 * breathe()); }
@@ -574,7 +567,7 @@
       });
       const ly = KMAP.y + KMAP.h + 40, lx = KMAP.x + KMAP.w / 2;
       txt('3 décembre : la France exporte près de 6 GW', lx, ly, { size: 26, w: 600, col: C.blue, align: 'center', alpha: E(st(3, 0.3, 0.5)) });
-      txt('7 décembre : ses voisins aident la France', lx, ly, { size: 26, w: 600, col: C.g, align: 'center', alpha: fx7 * (1 - E(st(3, 0, 0.12))) });
+      txt('7 décembre : jusqu\'à 3 GW de secours des réseaux voisins', lx, ly, { size: 26, w: 600, col: C.y, align: 'center', alpha: fx7 * (1 - E(st(3, 0, 0.12))) });
       // à gauche : prix spot du 3 décembre, puis solde des échanges du 7 décembre
       const cb = { x: 190, y: 250, w: 880, h: 440 }, c7 = E(st(2, 0.2, 0.35)) * (1 - E(st(3, 0, 0.1))), c3 = E(st(3, 0.1, 0.26));
       withA(c3, () => { const ch = chart(cb, 0, 24, 0, 1250), tr = lerp(0, 24, st(3, 0.25, 0.75));
@@ -584,10 +577,12 @@
         const x = ch.X(DK.peakAt + 0.125), y = ch.Y(DK.peak);
         bubble('18 h 45 : 865 €/MWh, en France comme en Allemagne', x, y, x + 60, ch.Y(1150), C.txt, { align: 'right', alpha: E(st(3, 0.78, 0.9)) }); });
       withA(c7, () => { const ch = chart(cb, 0, 24, -4000, 10000), tr = lerp(0, 23.75, st(2, 0.15, 0.8));
-        head([['7 décembre, échanges de la France avec ses voisins', C.txt], ['importations +', C.g, 500]]);
+        head([['7 décembre, échanges de la France avec ses voisins', C.txt], ['importations +', C.g, 500], ['secours des réseaux voisins', C.y, 500]]);
         axes(ch, [-4000, 0, 4000, 8000], (v) => gw(v / 1000), H6, hh);
         line([[cb.x, ch.Y(0)], [cb.x + cb.w, ch.Y(0)]], C.sec, 1.8);
-        const sg = qpts(ch, ECH7, { upto: tr }); area(ch, sg, C.g, 0.3, 0.3, ch.Y(0)); lines(sg, C.g, 3); });
+        const sg = qpts(ch, ECH7, { upto: tr }); area(ch, sg, C.g, 0.3, 0.3, ch.Y(0)); lines(sg, C.g, 3);
+        const se = qpts(ch, EM7, { step: true, upto: tr }); area(ch, se, C.y, 0.35, 0.1, ch.Y(0)); lines(se, C.y, 3); tip(se, C.y, tr > 11 && tr < 20);
+        const xp = ch.X(17.125), yp = ch.Y(3050); bubble('17 h : 3 050 MW, inédit depuis au moins 2020', xp, yp, xp - 40, ch.Y(7600), C.y, { align: 'right', alpha: E(st(2, 0.75, 0.9)), size: 26 }); });
     });
     withA(a4, () => { // les deux journées côte à côte
       const bs = [{ x: 150, y: 215, w: 780, h: 520 }, { x: 990, y: 215, w: 780, h: 520 }], ks = [E(st(4, 0.15, 0.45)), E(st(4, 0.4, 0.7))];
@@ -632,7 +627,7 @@
     { match: /réponse du marché|jour même/i, draw: drawS5, n: 3, anim: [4, 3, 4.5], src: ['Ordres de grandeur · Sources : RTE (déséquilibre du système, éCO2mix) ; ENTSO-E (échanges prévus, indisponibilités déclarées)'] },
     { match: /4 711/, draw: drawS6, n: 5, anim: [6.5, 4, 4, 3.5, 3.5], src: ['Schéma illustratif : ordre des moyens du moins cher au plus cher, largeurs et hauteurs indicatives', 'Source : plateforme européenne PICASSO (réserve secondaire), prix en France · échelle logarithmique', null, 'Source : RTE, prix moyen pondéré des énergies d\'équilibrage et prix des écarts (provisoires), 7 décembre 2026, 15 h 15', null] },
     { match: /coût|impact|concrètement/i, draw: drawS7, n: 4, anim: [4.5, 5, 3, 3.5], src: ['Calcul PowerKlock : profil solaire national ramené à 1 MWc ; manque payé au prix des écarts au lieu du prix spot ; sans correction le jour même'] },
-    { match: /couplage|interconnexion|voisins/i, draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Source : RTE éCO2mix (échanges physiques, 7 décembre 2026) · flèches : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
+    { match: /couplage|interconnexion|voisins/i, draw: drawS8, n: 5, anim: [4, 4, 5, 5, 4], src: ['Carte : frontières simplifiées', 'Carte : frontières simplifiées · liaisons : schéma illustratif', 'Sources : RTE éCO2mix (échanges physiques, 7 décembre 2026) ; RTE (secours entre gestionnaires de réseau) · flèches : schéma illustratif', 'Sources : ENTSO-E (prix spot) ; RTE éCO2mix (échanges) · flèches : schéma illustratif', 'Sources : ENTSO-E ; RTE éCO2mix · flèches : schéma illustratif'] },
     { match: /retenir/i, draw: drawS9, n: 2, anim: [3.5, 3.5], src: ['Calcul PowerKlock (coût des écarts) ; plateforme européenne PICASSO (prix de la réserve secondaire en France)'] },
   ];
   SECS.forEach((s) => { s.src = Array.from({ length: s.n }, (_, i) => { let j = i; while (j > 0 && !s.src[j]) j--; return s.src[j] || s.src[0]; }); });

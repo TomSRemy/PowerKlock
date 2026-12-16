@@ -1,4 +1,4 @@
-⚡ Lundi 7 décembre, 15h15 : le prix des écarts a atteint **4 711 €/MWh** en France. Du jamais vu depuis au moins 2016. La veille, ce même quart d'heure s'échangeait 333 €/MWh sur le marché spot. Quatorze fois moins.
+⚡ Lundi 7 décembre, 15h15 : le prix des écarts a atteint **4 711 €/MWh** en France. Un niveau inédit depuis au moins 2016. La veille, ce même quart d'heure s'échangeait 333 €/MWh sur le marché spot. Quatorze fois moins.
 
 À l'origine, une double erreur de prévision, faite la veille :
 • le solaire : 5,8 GW à 14h au lieu des 9,3 GW prévus, sous un ciel resté couvert

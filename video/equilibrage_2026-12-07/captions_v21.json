@@ -5,7 +5,7 @@
    "title": "Le décryptage",
    "captions": [
     {
-     "text": "Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint {r:4 711 €/MWh} en France, | du jamais vu depuis au moins 2016.",
+     "text": "Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint {r:4 711 €/MWh} en France, | un niveau inédit depuis au moins 2016.",
      "screens": [
       1,
       1
@@ -234,9 +234,16 @@
    "title": "Le couplage européen",
    "captions": [
     {
-     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis à travers {y:les réserves d'équilibrage européennes}.",
+     "text": "Ce jour-là, nos voisins ont donc aidé la France deux fois : | en lui achetant moins d'électricité, puis en lui fournissant {y:de l'énergie d'équilibrage}.",
      "screens": [
       1,
+      2
+     ]
+    },
+    {
+     "text": "Leurs gestionnaires de réseau lui envoient jusqu'à {y:3 GW de secours}, | un niveau inédit depuis au moins 2020.",
+     "screens": [
+      3,
       3
      ]
     },
