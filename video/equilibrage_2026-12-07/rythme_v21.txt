@@ -29,9 +29,9 @@ s8.2                            216.58   6.40  légende         6.4 / 0 / 2.7
 s8.3                            222.98  10.19  légende         10.19 / 0 / 0.6
 s9.1                            233.17   9.61  légende         9.61 / 0 / 8.4
 s9.2                            242.78   9.40  légende         9.4 / 0 / 3.6
-s9.3                            252.18   9.19  légende         9.19 / 0 / 3
-fin                             261.37   8.00  
-durée totale 269.37 s
+s9.3                            252.18  11.19  légende         9.19 / 0 / 3
+fin                             263.37   8.00  
+durée totale 271.37 s
 
 lignes de légende (id, n°, début, durée, texte)
 s1.1       4.00   8.19  Le 7 décembre à 15 h 15, le prix de règlement des écarts a atteint 4 711 €/MWh en France, un niveau inédit depuis au moins 2016.
@@ -67,7 +67,7 @@ s5.2     113.47  10.42  Une partie leur vient de l'étranger : les exportations 
 s5.3     123.89   7.19  Mais le marché reste acheteur : les offres à la vente ne suffisent pas.
           [La réponse du marché · écran 2 · 38 px · Mais le marché reste acheteur : les offres à la vente ne suffisent pas.]
 s5.4     131.08  11.37  À 15 h 15, il manque encore 4,3 GW sur le réseau, et les marges sont minces : le fioul et le charbon tournent déjà, et 853 MW de centrales au gaz sont en grève.
-          [La réponse du marché · écran 3 · 38 px · À 15 h 15, il manque encore 4,3 GW sur le réseau, et les marges sont minces : le fioul et le charbon tournent / déjà, et 853 MW de centrales au gaz sont en grève.]
+          [La réponse du marché · écran 3 · 38 px · À 15 h 15, il manque encore 4,3 GW sur le réseau, et les marges sont minces : le fioul et le charbon / tournent déjà, et 853 MW de centrales au gaz sont en grève.]
 s6.1     142.45  12.34  Pour combler ce manque, RTE fait appel aux contrats de secours avec les gestionnaires de réseau voisins : jusqu'à 3 GW. Cela représente plus d'un quart de tout le secours reçu depuis 2020.
           [Pourquoi 4 711 € ? · écran 1 · 38 px · Pour combler ce manque, RTE fait appel aux contrats de secours avec les gestionnaires de réseau / voisins : jusqu'à 3 GW. Cela représente plus d'un quart de tout le secours reçu depuis 2020.]
 s6.2     154.79   7.45  Il sollicite aussi massivement la réserve secondaire, mutualisée sur une plateforme européenne.
@@ -92,5 +92,5 @@ s9.1     233.17   9.61  Ce jour-là, nos voisins ont donc aidé la France deux f
           [L'Europe, un marché commun · écran 1–3 · 38 px · Ce jour-là, nos voisins ont donc aidé la France deux fois : en important moins d'électricité française, puis / en lui fournissant de l'énergie d'équilibrage.]
 s9.2     242.78   9.40  Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix spot aligné sur le prix allemand, 865 €/MWh.
           [L'Europe, un marché commun · écran 4 · 38 px · Quatre jours plus tôt, pendant la Dunkelflaute, c'était l'inverse : la France exportait 6 GW, avec un prix / spot aligné sur le prix allemand, 865 €/MWh.]
-s9.3     252.18   9.19  En moins d'une semaine, la mise en commun européenne a joué dans les deux sens : le 3, la France exportait vers ses voisins ; le 7, elle importait.
+s9.3     252.18  11.19  En moins d'une semaine, la mise en commun européenne a joué dans les deux sens : le 3, la France exportait vers ses voisins ; le 7, elle importait.
           [L'Europe, un marché commun · écran 5 · 38 px · En moins d'une semaine, la mise en commun européenne a joué dans les deux sens : le 3, la France / exportait vers ses voisins ; le 7, elle importait.]
