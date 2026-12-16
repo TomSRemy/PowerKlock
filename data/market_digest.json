@@ -1,66 +1,58 @@
 {
- "updated": "2026-12-15T16:32:07+00:00",
- "asof": "2026-12-15",
+ "updated": "2026-12-16T06:32:37+00:00",
+ "asof": "2026-12-16",
  "engine": "brief",
- "brief_written": "2026-12-15T04:51:53+00:00",
+ "brief_written": "2026-12-16T04:52:08+00:00",
  "morning": {
-  "nuclear_gw": 51.25
+  "nuclear_gw": 51.2
  },
  "context": [
   {
-   "topic": "Budget",
-   "topic_en": "Budget",
-   "text": "Le gouvernement a engagé lundi sa responsabilité sur la première partie du budget 2027. Le texte retenu résilie les anciens contrats solaires S06-S10, mais épargne les contrats S21, que le Sénat avait protégés.",
-   "text_en": "The government invoked its responsibility on Monday on the first part of the 2027 budget. The text kept terminates the old S06-S10 solar contracts, but spares the S21 contracts, which the Senate had protected.",
-   "tone": "flat"
-  },
-  {
-   "topic": "Combustibles",
-   "topic_en": "Fuels",
-   "text": "Sur les marchés, la baisse des combustibles s'accélère. Le Brent a perdu 6 % vendredi, à 85 $/b, son plus bas depuis août, avec les espoirs de désescalade au Moyen-Orient et la perspective d'un excédent de pétrole en 2027. Le gaz a cédé 5 % lundi, à 70 €/MWh, et le contrat janvier 6 %, à 173 €/MWh.",
-   "text_en": "On the markets, the fall in fuels gathers pace. Brent lost 6 % on Friday, to 85 $/b, its lowest since August, on hopes of de-escalation in the Middle East and the prospect of an oil surplus in 2027. Gas lost 5 % on Monday, to 70 €/MWh, and the January contract 6 %, to 173 €/MWh.",
-   "tone": "down"
+   "topic": "Noël",
+   "topic_en": "Christmas",
+   "text": "Les prévisions annoncent un Noël plus froid : les températures repasseraient sous les normales du 23 au 28 décembre, jusqu'à 2 °C en dessous, malgré un vent encore fort vendredi et samedi. Le contrat janvier a regagné 5 % mardi, à 182 €/MWh.",
+   "text_en": "Forecasts point to a colder Christmas: temperatures would fall below normal from 23 to 28 December, by up to 2 °C, despite still strong wind on Friday and Saturday. The January contract regained 5 % on Tuesday, to 182 €/MWh.",
+   "tone": "up"
   },
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "Le spot de ce mardi recule à 170 €/MWh, au niveau du coût d'une centrale au gaz, malgré un vent encore 30 % sous sa normale. Le vent revient dès mercredi et soufflerait près de deux fois plus que la normale jeudi et vendredi.",
-   "text_en": "This Tuesday's spot falls to 170 €/MWh, at a gas plant's cost, despite wind still 30 % below normal. Wind returns from Wednesday and would blow nearly twice as hard as normal on Thursday and Friday.",
+   "text": "D'ici là, le vent pèse sur le spot, à 158 €/MWh pour ce mercredi (−7 %), au-dessus de l'Allemagne, à 151 €/MWh.",
+   "text_en": "Until then, wind weighs on the spot, at 158 €/MWh for this Wednesday (−7 %), above Germany, at 151 €/MWh.",
    "tone": "down"
   },
   {
-   "topic": "Depuis ce matin",
-   "topic_en": "Since this morning",
-   "kind": "since",
-   "text": "Day-ahead de demain 158 €/MWh (−7 % sur aujourd'hui).",
-   "text_en": "Tomorrow's day-ahead 158 €/MWh (−7 % on today).",
-   "tone": "down"
+   "topic": "Contrats solaires",
+   "topic_en": "Solar contracts",
+   "text": "Le dossier des contrats solaires S06-S10 n'est pas clos : après leur résiliation dans le budget, des députés de la majorité veulent saisir le Conseil constitutionnel.",
+   "text_en": "The S06-S10 solar contracts case is not closed: after their termination in the budget, majority MPs want to refer it to the Constitutional Council.",
+   "tone": "flat"
   }
  ],
  "outlook": {
   "power": {
    "tone": "down",
-   "text": "Cal 27 en baisse de 4,6 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "Cal 27 down 4.6 % over 7 days: falling trend over the week",
-   "move_7d_pct": -4.59
+   "text": "Cal 27 en baisse de 5,0 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "Cal 27 down 5.0 % over 7 days: falling trend over the week",
+   "move_7d_pct": -5.0
   },
   "gas": {
    "tone": "down",
-   "text": "TTF en baisse de 9,1 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "TTF down 9.1 % over 7 days: falling trend over the week",
-   "move_7d_pct": -9.12
+   "text": "TTF en baisse de 10,9 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "TTF down 10.9 % over 7 days: falling trend over the week",
+   "move_7d_pct": -10.94
   },
   "oil": {
    "tone": "down",
-   "text": "Brent en baisse de 5,7 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "Brent down 5.7 % over 7 days: falling trend over the week",
-   "move_7d_pct": -5.68
+   "text": "Brent en baisse de 8,4 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "Brent down 8.4 % over 7 days: falling trend over the week",
+   "move_7d_pct": -8.35
   },
   "carbon": {
    "tone": "down",
-   "text": "EUA en baisse de 3,7 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "EUA down 3.7 % over 7 days: falling trend over the week",
-   "move_7d_pct": -3.74
+   "text": "EUA en baisse de 1,3 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "EUA down 1.3 % over 7 days: falling trend over the week",
+   "move_7d_pct": -1.31
   }
  }
 }
