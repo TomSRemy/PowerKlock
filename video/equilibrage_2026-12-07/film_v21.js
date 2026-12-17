@@ -137,7 +137,7 @@
     return segs.filter((s) => s.length > 1);
   }
   const lines = (segs, col, lw, dash, alpha = 1) => segs.forEach((s) => { if (!dash && lw >= 3) line(s, col, lw + 7, null, alpha * 0.1); line(s, col, lw, dash, alpha); });
-  const tip = (segs, col, live) => { if (!live || !segs.length) return; const s = segs[segs.length - 1], p = s[s.length - 1]; dot(p[0], p[1], 7, col, 20); }; // glowing head of a curve being drawn
+  const tip = (segs, col, live) => { const a = live === true ? 1 : +live || 0; if (a <= 0.003 || !segs.length) return; const s = segs[segs.length - 1], p = s[s.length - 1]; dot(p[0], p[1], 7, col, 20, a); }; // glowing head of a curve being drawn
   const valAt = (arr, h) => { const q = Math.min(95, Math.floor(h * 4)), u = h * 4 - q; return arr[q + 1] == null ? arr[q] : lerp(arr[q], arr[q + 1], u); };
   function area(ch, segs, col, a0 = 0.35, a1 = 0.02, baseY = null) {
     const yb = baseY ?? ch.box.y + ch.box.h;
@@ -235,8 +235,9 @@
   function mapArrows(pr, ks, out, col, lw = 6, a = 1) {
     const [fx, fy] = pr(...FRC);
     NB.forEach(([, lo, la], i) => { const k = ks[i]; if (k <= 0.01) return; const [x, y] = pr(lo, la);
-      if (out) arrow(lerp(fx, x, 0.22), lerp(fy, y, 0.22), lerp(fx, x, lerp(0.24, 0.92, k)), lerp(fy, y, lerp(0.24, 0.92, k)), col, lw, 16 + lw, a * Math.min(1, k * 3));
-      else arrow(x, y, lerp(x, fx, lerp(0.05, 0.72, k)), lerp(y, fy, lerp(0.05, 0.72, k)), col, lw, 16 + lw, a * Math.min(1, k * 3)); });
+      const os = 0.018 * E(P(k, 0.85, 1)) * Math.sin((NOW.abs || 0) * 2.2 - i * 0.9); // une fois tracée, la flèche garde un léger mouvement dans son sens
+      if (out) arrow(lerp(fx, x, 0.22 + os), lerp(fy, y, 0.22 + os), lerp(fx, x, lerp(0.24, 0.92, k) + os), lerp(fy, y, lerp(0.24, 0.92, k) + os), col, lw, 16 + lw, a * Math.min(1, k * 3));
+      else arrow(lerp(x, fx, os), lerp(y, fy, os), lerp(x, fx, lerp(0.05, 0.72, k) + os), lerp(y, fy, lerp(0.05, 0.72, k) + os), col, lw, 16 + lw, a * Math.min(1, k * 3)); });
   }
 
   // ---------- mise en page (cadre et bandeau du film Dunkelflaute)
@@ -508,8 +509,11 @@
   // reserve-price chart: from the moment it shows (caption 1) to 60 % of caption 2, at constant speed
   let R6 = null;
   const R6span = () => { if (!R6) { const i2 = items.find((x) => x.id === 's6.3'); R6 = { a: i2.start + 1.6, b: i2.start + 0.55 * i2.dur }; } return clamp(((NOW.abs || 0) - R6.a) / (R6.b - R6.a)); };
+  const R6end = (() => { let q = 67; while (q > 40 && D.afrr[q] == null) q--; return Math.min(17, (q + 1) / 4); })(); // end of the published prices on the 10 h to 17 h window
   // alternative to the merit-order stairs: what RTE actually activated upwards at 15 h 15 (RTE, énergies d'équilibrage activées)
   const USE_ACT = true;
+  // carte mise en avant : un halo de sa couleur, qui respire, derrière la carte (pas de second cadre)
+  function halo(x, y, w, h, col, fo, r = 12) { if (fo <= 0.003) return; ctx.save(); shadow(col, (26 + 10 * breathe()) * fo); ctx.fillStyle = rgba(col, 0.5 * fo); ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.restore(); }
   function drawActivated(p, hideRes = 0) {
     // RTE, 7 déc. 15 h 15 : déséquilibre 1 071,72 MWh = 4 287 MW ; secours GRT 487,5 MWh = 1 950 MW ; réserve secondaire 363,11 MWh = 1 452 MW ; le reste, net (885 MW)
     head([['D\'où vient l\'énergie qui comble le manque, à 15 h 15', C.txt]]);
@@ -519,15 +523,15 @@
       { n: 'Autres moyens d\'ajustement', mw: 885, col: '#8fa3b8', ic: 'adj', pr: 'mécanisme d\'ajustement, réserve primaire, frontières' } ];
     const tot = 4287, cx = 560, cy = 470, R = 210, lw = 64;
     // focus follows the captions: the emergency help first, then the secondary reserve (Tom, 16 Dec.)
-    const fOn = NOW.j === 1 ? 1 : NOW.j === 0 ? E(P(NOW.lt / NOW.dur, 0.55, 0.75)) : 0, fSw = NOW.j === 1 ? E(P(NOW.lt, 0.2, 1.0)) : 0;
-    const focOf = (i) => (NOW.j === 1 ? (i === 1 ? fSw : i === 0 ? 1 - fSw : 0) : NOW.j === 0 && i === 0 ? fOn : 0);
+    const fOn = NOW.j >= 1 ? 1 : NOW.j === 0 ? E(P(NOW.lt / NOW.dur, 0.55, 0.75)) : 0, fSw = NOW.j > 1 ? 1 : NOW.j === 1 ? E(P(NOW.lt, 0.2, 1.0)) : 0; // the focus holds while the screen leaves (no flash back to full light)
+    const focOf = (i) => (NOW.j >= 1 ? (i === 1 ? fSw : i === 0 ? 1 - fSw : 0) : NOW.j === 0 && i === 0 ? fOn : 0);
     const dimOf = (i) => 1 - 0.6 * fOn * (1 - focOf(i));
     // ring
     ctx.save(); ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = '#1a2531'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
     let a0 = -Math.PI / 2; const gap = 0.025;
     segs.forEach((g, i) => { const f = g.mw / tot, k = E(P(p, 0.08 + i * 0.22, 0.34 + i * 0.22)); g.k = k; if (k > 0) {
-        const fo = focOf(i); ctx.globalAlpha = dimOf(i); ctx.lineWidth = lw + 14 * fo; ctx.strokeStyle = g.col; ctx.shadowColor = g.col; ctx.shadowBlur = 18 * k + 30 * fo; ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gap, a0 + gap + (f * 2 * Math.PI - 2 * gap) * k); ctx.stroke(); ctx.shadowBlur = 0; ctx.lineWidth = lw; ctx.globalAlpha = 1;
-        const am = a0 + f * Math.PI; withA(E(P(k, 0.6, 1)), () => txt(Math.round(100 * f) + ' %', cx + Math.cos(am) * (R + lw / 2 + 36), cy + Math.sin(am) * (R + lw / 2 + 36), { size: 30, w: 700, col: g.col, align: 'center', base: 'middle' })); }
+        const fo = focOf(i); ctx.globalAlpha = dimOf(i); ctx.lineWidth = lw + 14 * fo; ctx.strokeStyle = g.col; ctx.shadowColor = g.col; ctx.shadowBlur = (18 * k + (26 + 8 * breathe()) * fo) * SCALE; ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gap, a0 + gap + (f * 2 * Math.PI - 2 * gap) * k); ctx.stroke(); ctx.shadowBlur = 0; ctx.lineWidth = lw; ctx.globalAlpha = 1;
+        const am = a0 + f * Math.PI, rl = R + lw / 2 + 36 + 6 * fo; withA(E(P(k, 0.6, 1)) * lerp(dimOf(i), 1, 0.35), () => txt(Math.round(100 * f) + ' %', cx + Math.cos(am) * rl, cy + Math.sin(am) * rl, { size: 30, w: 700, col: g.col, align: 'center', base: 'middle' })); }
       a0 += f * 2 * Math.PI; });
     ctx.restore();
     const kc = E(P(p, 0, 0.12));
@@ -536,7 +540,7 @@
     txt('lundi 7 décembre, 15 h 15', cx, cy + 66, { size: 24, col: C.sec, align: 'center', alpha: kc });
     // cards
     segs.forEach((g, i) => { const x = 1000, y = 200 + i * 182, w = 720, h = 160, k = g.k;
-      const fo = focOf(i); withA(k * dimOf(i) * (i === 1 ? 1 - hideRes : 1), () => { if (fo > 0) { ctx.save(); ctx.shadowColor = g.col; ctx.shadowBlur = 34 * fo; rrect(x - 6 * fo, y - 6 * fo, w + 12 * fo, h + 12 * fo, 10, null, rgba(g.col, 0.9 * fo), 3); ctx.restore(); } card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, 0.55), accent: g.col });
+      const fo = focOf(i); withA(k * dimOf(i) * (i === 1 ? 1 - hideRes : 1), () => { halo(x, y, w, h, g.col, fo); card(x + 30 * (1 - k), y, w, h, { stroke: rgba(g.col, lerp(0.55, 1, fo)), accent: g.col, lw: lerp(1.5, 2.5, fo), aw: lerp(5, 7, fo) });
         const xx = x + 30 * (1 - k); badge(g.ic, xx + 62, y + h / 2, 34, g.col, 1, 1);
         txt(g.n, xx + 124, y + 44, { size: 30, w: 700, col: C.txt });
         txt(nf(Math.round(g.mw * E(P(k, 0.2, 1)))) + ' MW', xx + 124, y + 92, { size: 40, w: 700, col: g.col });
@@ -546,22 +550,28 @@
   function drawS6(k) {
     const st = (i, a = 0, b = 1) => clamp((k - i - a) / (b - a));
     // ring -> reserve price: the reserve card rises and becomes the chart's title, then the chart opens under it (Tom, 16 Dec.)
-    const tr = st(1, 0, 0.26), aS = 1 - E(st(1, 0, 0.12)), aP = E(st(1, 0.2, 0.34)) * (1 - E(st(3, 0, 0.1))), aB = E(st(3, 0.1, 0.24));
+    const T6 = 'Prix de l\'énergie de la réserve secondaire en France, en €/MWh', out6 = 1 - E(st(3, 0, 0.1));
+    const tr = st(1, 0, 0.26), aS = 1 - E(st(1, 0, 0.12)), aT = E(st(1, 0.17, 0.27)) * out6, aP = E(st(1, 0.14, 0.32)) * out6, aB = E(st(3, 0.1, 0.24));
     withA(aS, () => (USE_ACT ? drawActivated(clamp(k), tr > 0 ? 1 : 0) : drawStairs(clamp(k))));
-    if (USE_ACT && tr > 0 && tr < 1) { const m = E(tr), x = lerp(1000, 128, m), y = lerp(382, 154, m), w = lerp(720, 840, m), h = lerp(160, 54, m), fa = 1 - E(P(tr, 0.8, 1));
-      withA(fa, () => { card(x, y, w, h, { stroke: rgba(C.y, 0.8), accent: C.y, lift: 1 - m });
-        txt('Réserve secondaire', x + lerp(124, 24, m), y + lerp(44, 39, m), { size: lerp(30, 28, m), w: 700, col: C.txt, alpha: 1 - E(P(tr, 0.5, 0.7)) });
-        withA(1 - E(P(tr, 0, 0.4)), () => { txt('1 452 MW', x + 124, y + 92, { size: 40, w: 700, col: C.y }); txt('14 458 €/MWh, tout près du plafond', x + 124, y + 134, { size: 23, col: C.sec }); }); }); }
+    if (USE_ACT && tr > 0 && tr < 1) { const m = E(P(tr, 0, 0.6)), det = 1 - E(P(tr, 0, 0.2)), fa = 1 - E(P(tr, 0.8, 1)), wk = E(P(tr, 0.2, 0.5)), sz = lerp(30, 28, m);
+      const x = lerp(1000, 128, m), y = lerp(382, 154, m), w = lerp(720, tw(T6, 28, 600) + 44, m), h = lerp(160, 54, m);
+      const tx = lerp(1124, 150 + tw('Prix de l\'énergie de la r', 28, 600) - tw('R', 28, 600), m), ty = lerp(426, 190, m); // the two words land exactly on their place in the title: only the capital changes
+      withA(fa, () => { halo(x, y, w, h, C.y, det); card(x, y, w, h, { stroke: rgba(C.y, lerp(1, 0.8, m)), accent: C.y, lw: lerp(2.5, 1.5, m), aw: lerp(7, 5, m), lift: 1 - m });
+        withA(det, () => { badge('res', tx - 62, y + h / 2, 34, C.y, 1, 1); txt('1 452 MW', tx, ty + 48, { size: 40, w: 700, col: C.y }); txt('14 458 €/MWh, tout près du plafond', tx, ty + 90, { size: 23, col: C.sec }); }); });
+      for (const [wt, a] of [[700, 1 - wk], [600, wk]]) { txt('R', tx, ty, { size: sz, w: wt, col: C.txt, alpha: a * (1 - E(st(1, 0.17, 0.2))) }); txt('éserve secondaire', tx + tw('R', sz, wt), ty, { size: sz, w: wt, col: C.txt, alpha: a * (1 - E(st(1, 0.17, 0.27))) }); } }
+    withA(aT, () => head([[T6, C.txt]]));
     withA(aP, () => { // prix réel de l'énergie de la réserve secondaire (PICASSO), France, échelle logarithmique
       const box = { x: 190, y: 270, w: 1540, h: 420 }, ch = chart(box, 10, 17, 100, 40000, { log: true });
-      head([['Prix de l\'énergie de la réserve secondaire en France, en €/MWh', C.txt]]);
       axes(ch, [100, 200, 1000, 5000, 15000], (v) => nf(v), [10, 11, 12, 13, 14, 15, 16, 17], hh);
       refLine(ch, 200, C.sec, 'd\'ordinaire : environ 200 €/MWh', E(st(1, 0.3, 0.5)));
       const tr = lerp(10, 17, R6span()); // one steady climb, no stop (Tom, 16 Dec.)
-      const segs = qpts(ch, D.afrr, { step: true, upto: tr, from: 10, to: 17 }); area(ch, segs, C.txt, 0.22, 0.02); lines(segs, C.txt, 3); tip(segs, C.y, tr > 10 && tr < 17);
+      const segs = qpts(ch, D.afrr, { step: true, upto: tr, from: 10, to: 17 }); area(ch, segs, C.txt, 0.22, 0.02); lines(segs, C.txt, 3);
       refLine(ch, 15000, C.y, 'plafond : 15 000 €/MWh', E(st(2, 0.5, 0.65)));
       const x = ch.X(15.375), y = ch.Y(D.chk.afrr1515);
-      const kc = E(clamp((tr - 15.3) / 0.35)); if (kc > 0) dot(x, y, 6 + 4 * breathe(), C.y, 18 + 10 * breathe());
+      const kc = E(clamp((tr - 15.3) / 0.35)), xa = ch.X(15.25), xb = Math.min(ch.X(15.5), ch.X(tr));
+      if (kc > 0 && xb > xa) { withA(kc, () => { ctx.fillStyle = vgrad(y, box.y + box.h, C.y, 0.3, 0.02); ctx.fillRect(xa, y, xb - xa, box.y + box.h - y); }); line([[xa, y], [xb, y]], C.y, 3.5, null, kc); } // le quart d'heure de 15 h 15
+      tip(segs, C.y, P(tr, 10, 10.15) * (1 - P(tr, R6end - 0.3, R6end)));
+      if (kc > 0) dot(x, y, 6 + 4 * breathe(), C.y, 18 + 10 * breathe());
       bubble('15 h 15 : 14 458 €/MWh', x, y, x, 228, C.y, { alpha: kc, size: 28 });
     });
     withA(aB, () => { // ce que RTE a payé en moyenne, majoré de 5 % = prix des écarts
@@ -673,8 +683,8 @@
         head([['7 décembre, échanges de la France avec ses voisins', C.txt]]); head([['■ importations +', C.g, 500], ['■ secours des réseaux voisins', C.y, 500]], 232);
         axes(ch, [-4000, 0, 4000, 8000], (v) => gw(v / 1000), H6, hh);
         line([[cb.x, ch.Y(0)], [cb.x + cb.w, ch.Y(0)]], C.sec, 1.8);
-        const sg = qpts(ch, ECH7, { upto: tr }); area(ch, sg, C.g, 0.3, 0.3, ch.Y(0)); lines(sg, C.g, 3);
-        const se = qpts(ch, EM7, { step: true, upto: tr }); area(ch, se, C.y, 0.35, 0.1, ch.Y(0)); lines(se, C.y, 3); tip(se, C.y, tr > 11 && tr < 20);
+        const sg = qpts(ch, ECH7, { upto: tr }); area(ch, sg, C.g, 0.3, 0.3, ch.Y(0)); lines(sg, C.g, 3); tip(sg, C.g, P(tr, 0, 0.5) * (1 - P(tr, 23.2, 23.75)));
+        const se = qpts(ch, EM7, { step: true, upto: tr }); area(ch, se, C.y, 0.35, 0.1, ch.Y(0)); lines(se, C.y, 3); tip(se, C.y, P(tr, 11, 11.5) * (1 - P(tr, 19.5, 20)));
         const xp = ch.X(17.125), yp = ch.Y(3050); bubble('17 h : 3 050 MW, inédit depuis au moins 2020', xp, yp, xp - 40, ch.Y(7600), C.y, { align: 'right', alpha: E(st(2, 0.75, 0.9)), size: 26 }); });
     });
     withA(a4, () => { // les deux journées côte à côte
@@ -705,7 +715,7 @@
     // card 2: the reserve price of the day, drawn up to its 15 h 15 peak
     withA(cards[1].a, () => { const sb = { x: 1040, y: 575, w: 640, h: 100 }, kk = fj(2, 0.05, 0.75), up = lerp(0, 24, kk), mx = Math.max(...D.afrr.filter((v) => v != null));
       const pts = []; for (let q = 0; q < 96 && q / 4 <= up; q++) { const v = D.afrr[q]; if (v == null) continue; pts.push([sb.x + sb.w * q / 96, sb.y + sb.h - sb.h * clamp(v / mx)]); pts.push([sb.x + sb.w * (q + 1) / 96, sb.y + sb.h - sb.h * clamp(v / mx)]); }
-      if (pts.length > 1) { line(pts, C.g, 3.5); if (kk < 1) dot(pts[pts.length - 1][0], pts[pts.length - 1][1], 7, C.g, 16); } const kp = E(cj(2, 0.8, 1.5)); if (kp > 0) { const px = sb.x + sb.w * 61.5 / 96; dot(px, sb.y, 8, C.g, 14 + 18 * breathe(), kp); txt('la plus rare : 15 h 15', px + 16, sb.y - 8, { size: 22, w: 600, col: C.g, alpha: kp }); }
+      if (pts.length > 1 && kk > 0) { line(pts, C.g, 3.5); if (kk < 1) dot(pts[pts.length - 1][0], pts[pts.length - 1][1], 7, C.g, 16); } const kp = E(cj(2, 0.8, 1.5)); if (kp > 0) { const px = sb.x + sb.w * 61.5 / 96; dot(px, sb.y, 8, C.g, 14 + 18 * breathe(), kp); txt('la plus rare : 15 h 15', px + 16, sb.y - 8, { size: 22, w: 600, col: C.g, alpha: kp }); }
       if (kk === 0 && NOW.j < 2) txt('quand la flexibilité est la plus rare', 1360, 640, { size: 26, col: C.dis, align: 'center' }); });
   }
 
