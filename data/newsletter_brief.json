@@ -5,8 +5,8 @@
   {
    "topic": "Gaz et courbe",
    "topic_en": "Gas and curve",
-   "text": "Le gaz a perdu 5 % mercredi, à 67 €/MWh, sa plus basse clôture depuis le 31 août. Le contrat janvier suit (−7 %, à 170 €/MWh) et le Cal 27 recule à 109 €/MWh. Les années suivantes ne suivent pas : depuis le 1er décembre, le Cal 27 a perdu 7 % quand le Cal 28 en a gagné 9 %, à 72 €/MWh.",
-   "text_en": "Gas lost 5 % on Wednesday, to 67 €/MWh, its lowest close since 31 August. The January contract follows (−7 %, to 170 €/MWh) and Cal 27 falls to 109 €/MWh. Later years do not follow: since 1 December, Cal 27 has lost 7 % while Cal 28 gained 9 %, to 72 €/MWh."
+   "text": "Le gaz a perdu 5 % mercredi, à 67 €/MWh, sa plus basse clôture depuis le 31 août. Janvier suit (−7 %, 170 €/MWh), mais pas les années suivantes : depuis le 1er décembre, le Cal 27 a perdu 7 % quand le Cal 28 en a gagné 9 %.",
+   "text_en": "Gas lost 5 % on Wednesday, to 67 €/MWh, its lowest close since 31 August. January follows (−7 %, 170 €/MWh), but not later years: since 1 December, Cal 27 has lost 7 % while Cal 28 gained 9 %."
   },
   {
    "topic": "Spot",
@@ -17,8 +17,8 @@
   {
    "topic": "Noël",
    "topic_en": "Christmas",
-   "text": "Après le vent fort de vendredi et samedi, Noël s'annonce plus tendu : les températures passeraient environ 2 °C sous les normales du 23 au 25 décembre, avec un vent 25 à 30 % sous sa normale les 24 et 25.",
-   "text_en": "After strong wind on Friday and Saturday, Christmas looks tighter: temperatures would fall about 2 °C below normal from 23 to 25 December, with wind 25 to 30 % below normal on the 24th and 25th."
+   "text": "Noël s'annonce plus tendu, malgré le vent fort de vendredi et samedi : environ 2 °C sous les normales du 23 au 25 décembre, et un vent 25 à 30 % sous sa normale les 24 et 25.",
+   "text_en": "Christmas looks tighter, despite strong wind on Friday and Saturday: about 2 °C below normal from 23 to 25 December, and wind 25 to 30 % below normal on the 24th and 25th."
   }
  ],
  "weekly": [
