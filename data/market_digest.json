@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T06:32:17+00:00",
+ "updated": "2026-12-17T16:32:20+00:00",
  "asof": "2026-12-17",
  "engine": "brief",
  "brief_written": "2026-12-17T04:52:35+00:00",
@@ -27,6 +27,14 @@
    "text": "Noël s'annonce plus tendu, malgré le vent fort de vendredi et samedi : environ 2 °C sous les normales du 23 au 25 décembre, et un vent 25 à 30 % sous sa normale les 24 et 25.",
    "text_en": "Christmas looks tighter, despite strong wind on Friday and Saturday: about 2 °C below normal from 23 to 25 December, and wind 25 to 30 % below normal on the 24th and 25th.",
    "tone": "up"
+  },
+  {
+   "topic": "Depuis ce matin",
+   "topic_en": "Since this morning",
+   "kind": "since",
+   "text": "Day-ahead de demain 164 €/MWh (−7 % sur aujourd'hui) ; nucléaire disponible 50,8 GW (+0,8 GW depuis ce matin).",
+   "text_en": "Tomorrow's day-ahead 164 €/MWh (−7 % on today); nuclear available 50.8 GW (+0.8 GW since this morning).",
+   "tone": "down"
   }
  ],
  "outlook": {
