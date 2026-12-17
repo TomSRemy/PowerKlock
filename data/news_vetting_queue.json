@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:47:46+00:00",
+ "updated": "2026-12-17T16:46:22+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -64,12 +64,6 @@
   {
    "outlet": "Manufacturing Digital",
    "site": "manufacturingdigital.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Montpellier.fr",
-   "site": "montpellier.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
