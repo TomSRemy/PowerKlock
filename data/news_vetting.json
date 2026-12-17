@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-17",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -4033,6 +4033,138 @@
     "en": "Little-known news site."
    },
    "date": "2026-12-16"
+  },
+  "Business Wire": {
+   "level": "press"
+  },
+  "BusinessGreen": {
+   "level": "press"
+  },
+  "Data Center Dynamics": {
+   "level": "press"
+  },
+  "Enlit World": {
+   "level": "press"
+  },
+  "Finimize": {
+   "level": "press"
+  },
+  "HorizonActu.fr": {
+   "level": "press"
+  },
+  "Infosimmo": {
+   "level": "press"
+  },
+  "Institute for Energy Economics and Financial Analysis (IEEFA)": {
+   "level": "press"
+  },
+  "Internazionale": {
+   "level": "press"
+  },
+  "Maison & Travaux": {
+   "level": "press"
+  },
+  "Mon Auto Neuve": {
+   "level": "press"
+  },
+  "Newsquawk": {
+   "level": "press"
+  },
+  "NucNet": {
+   "level": "press"
+  },
+  "Philenews": {
+   "level": "press"
+  },
+  "Review Energy": {
+   "level": "press"
+  },
+  "Rigzone": {
+   "level": "press"
+  },
+  "Saur Energy": {
+   "level": "press"
+  },
+  "Shipping Telegraph": {
+   "level": "press"
+  },
+  "Tchadinfos": {
+   "level": "press"
+  },
+  "Telecompaper": {
+   "level": "press"
+  },
+  "The Jerusalem Post": {
+   "level": "press"
+  },
+  "Zawya": {
+   "level": "press"
+  },
+  "ZeGreenWeb": {
+   "level": "press"
+  },
+  "Zepros BÂTIMENT": {
+   "level": "press"
+  },
+  "echoduberry.fr": {
+   "level": "press"
+  },
+  "mediacongo.net": {
+   "level": "press"
+  },
+  "mesinfos": {
+   "level": "press"
+  },
+  "Economies.com": {
+   "level": "commercial"
+  },
+  "FinanceFeeds": {
+   "level": "commercial"
+  },
+  "Invezz": {
+   "level": "commercial"
+  },
+  "Kotak Neo": {
+   "level": "commercial"
+  },
+  "Oninvest": {
+   "level": "commercial"
+  },
+  "PrimeXBT": {
+   "level": "commercial"
+  },
+  "kalkine.ca": {
+   "level": "commercial"
+  },
+  "news.brgbuildingsolutions.com": {
+   "level": "commercial"
+  },
+  "المتداول العربي": {
+   "level": "commercial"
+  },
+  "УкрАгроКонсалт": {
+   "level": "commercial"
+  },
+  "PressTV": {
+   "level": "state"
+  },
+  "Tasnim": {
+   "level": "state"
+  },
+  "République Togolaise": {
+   "level": "state"
+  },
+  "Министерство иностранных дел Российской Федерации": {
+   "level": "state"
+  },
+  "SecretNews": {
+   "level": "unverified"
+  },
+  "UkrMedia News": {
+   "level": "unverified"
+  },
+  "İlke Haber Ajansı": {
+   "level": "unverified"
   }
  }
 }
