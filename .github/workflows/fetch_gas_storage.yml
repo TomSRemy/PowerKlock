@@ -3,7 +3,7 @@ name: Fetch gas storage (GIE AGSI+) and Norwegian gas (ENTSOG)
 # EU and six largest storage countries, every gas day since 2011 (scripts/fetch_gas_storage.py)
 # → data/history/gas_storage.json (every day) and data/gas_storage.json (Carbon & Fuels › Gas).
 # AGSI+ publishes the previous gas day at 18:00 and 19:30 CET and revises it the following days.
-# Norwegian pipeline gas into the EU, ENTSOG physical flows (scripts/fetch_norway_gas.py, no key)
+# Norwegian pipeline gas into the EU, ENTSOG physical flows and Gassco outages (umm.gassco.no) (scripts/fetch_norway_gas.py, no key)
 # → data/history/norway_gas.json (the « Norvège » card of the newsletter's winter marks, read at 05:45 and 07:00).
 
 on:

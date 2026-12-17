@@ -338,7 +338,8 @@ def winter_block(E, f):
     les traits », « un truc qui marche bien sur portable »): one line per figure (name at left, value and its point of
     comparison at right), a thick bar under it, its fill the current level and a white mark the reference (the
     operator's forecast, last year, the average, the normal); the bar red when the figure pushes prices up, green when
-    it eases them, grey when neutral. Figures without a gauge (the gas plant cost) are one sentence under the bars.
+    it eases them, grey when neutral. A long comparison (Norway with Gassco's outages) goes under the value on a phone
+    rather than widening the mail. Figures without a gauge (the gas plant cost) are one sentence under the bars.
     Computed by scripts/news_letter.py › winter_marks; absent when the edition has none."""
     W = [w for w in E.get('winter') or [] if w.get('line')]
     S = [w['sentence'] for w in E.get('winter') or [] if w.get('sentence')]
@@ -356,14 +357,14 @@ def winter_block(E, f):
     rows = ''.join(
         f'<tr><td style="padding:5px 0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
         f'<td style="{f};font-size:13px;line-height:17px;color:#C9D5E0">{esc(w["label"])}</td>'
-        f'<td align="right" style="{f};font-size:13px;line-height:17px;white-space:nowrap"><b style="color:#FFFFFF">{esc(w["line"]["value"])}</b>'
-        f' <span style="color:#8FA1B3;font-size:11.5px">· {esc(w["line"]["cmp"])}</span></td></tr></table>'
+        f'<td align="right" style="{f};font-size:13px;line-height:17px"><b style="color:#FFFFFF;white-space:nowrap">{esc(w["line"]["value"])}</b>'
+        f' <span style="color:#8FA1B3;font-size:11.5px;white-space:nowrap">· {esc(w["line"]["cmp"])}</span></td></tr></table>'
         + bar(w['line'], col.get(w.get('tone'), '#8FA1B3')) + '</td></tr>' for w in W)
     return (f'<p style="{f};margin:14px 0 2px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
             + (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{rows}</table>' if rows else '')
             + ''.join(f'<p style="{f};margin:6px 0 0;font-size:13px;line-height:1.5;color:#C9D5E0">{esc(x)}</p>' for x in S)
             + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:3px 0 0">Trait blanc : repère. Rouge : pousse les prix à la hausse, vert : à la baisse. '
-            f'ENTSO-E, GIE AGSI+, ENTSOG TP (transparency.entsog.eu), EDF, ICE, Open-Meteo.</p>')
+            f'ENTSO-E, GIE AGSI+, ENTSOG TP (transparency.entsog.eu), Gassco (umm.gassco.no), EDF, ICE, Open-Meteo.</p>')
 
 
 def journal(today, E, ed, wk, mine):

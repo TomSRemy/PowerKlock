@@ -43,7 +43,7 @@
      "utc": ["47 9 * * *"]},
     {"workflow": "fetch_hydro.yml", "why": "hydro reservoirs, published midweek",
      "utc": ["20 9 * * 3,4"]},
-    {"workflow": "fetch_gas_storage.yml", "why": "EU gas storage (GIE AGSI+): after the two evening publications of the previous gas day (18:00 and 19:30 CET), and in the morning for late revisions; Norwegian gas flows (ENTSOG) too, at 05:07 so the 05:45 brief and the 07:00 letter read them",
+    {"workflow": "fetch_gas_storage.yml", "why": "EU gas storage (GIE AGSI+): after the two evening publications of the previous gas day (18:00 and 19:30 CET), and in the morning for late revisions; Norwegian gas flows (ENTSOG) and Gassco outages too, at 05:07 so the 05:45 brief and the 07:00 letter read them",
      "paris": ["7 5 * * *", "17 19 * * *", "47 20 * * *", "13 8 * * *"]},
     {"workflow": "fetch_fr_regions_monthly.yml", "pass_cron": true, "why": "French regions, one file per month (RTE éCO2mix regional on ODRÉ): once a day at a quiet hour, the previous day complete, before RTE's real-time regional data drop the months it consolidates",
      "paris": ["41 5 * * *"]},

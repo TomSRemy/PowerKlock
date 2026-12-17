@@ -1251,27 +1251,49 @@ def norway_mark(today, path=None):
     """« Norvège » card of the winter marks (owner, 15 Dec. 2026): Norwegian pipeline gas into the EU (ENTSOG physical
     flows, scripts/fetch_norway_gas.py), the last complete gas day in million m³/d, its 7-day mean against the same 7
     days a year earlier. Red when the week is 5 % or more below last year (less gas: prices up), green when 5 % or
-    more above. Gassco's outage messages are not read, so no outage count. Absent when the file is missing or older
-    than 5 days."""
+    more above. Since 17 Dec. 2026 the comparison also gives Gassco's outages in force (umm.gassco.no, fields,
+    processing plants and exit terminals): their number and the capacity they take away (« 3 arrêts, −34 Mm³/j »);
+    unplanned outages taking 20 Mm³/d or more turn the line red whatever the flows. Outages older than two days are
+    not shown. Absent when the file is missing or the flows are older than 5 days."""
     try:
-        L = json.load(open(path or os.path.join(ROOT, "data", "history", "norway_gas.json")))["latest"]
+        D = json.load(open(path or os.path.join(ROOT, "data", "history", "norway_gas.json")))
+        L = D["latest"]
         if (today - date.fromisoformat(L["date"])).days > 5:
             return []
         v, a7, p = L["mcm"], L["avg7_mcm"], L.get("vs_ly_pct")
     except (OSError, ValueError, KeyError, TypeError):
         return []
+    O = D.get("outages")
+    try:
+        if not isinstance(O, dict) or (today - date.fromisoformat(O["date"])).days > 2:
+            O = None
+        else:
+            n, lost, unpl = int(O["count"]), float(O["lost_mcm"]), float(O.get("unplanned_lost_mcm") or 0)
+    except (KeyError, ValueError, TypeError):
+        O = None
     fr = lambda x: f"{x:.0f}"  # noqa: E731
     sub = f"moy. 7 j {fr(a7)}" if a7 is not None else ""
     sub_en = f"7-day avg {fr(a7)}" if a7 is not None else ""
     if p is not None:
         sub += f" · {p:+.0f} % sur un an".replace("-", "−")
         sub_en += f" · {p:+.0f} % on a year".replace("-", "−")
+    out_fr = out_en = ""
+    if O is not None:
+        out_fr = (f"{n} arrêt{'s' if n > 1 else ''}, −{fr(lost)} Mm³/j" if n else "aucun arrêt")
+        out_en = (f"{n} outage{'s' if n > 1 else ''}, −{fr(lost)} mcm/d" if n else "no outage")
+        sub, sub_en = f"{sub} · {out_fr}".lstrip(" ·"), f"{sub_en} · {out_en}".lstrip(" ·")
     ly = a7 / (1 + p / 100) if (a7 is not None and p is not None) else None
+    tone = ("up" if p <= -5 else "down" if p >= 5 else None) if p is not None else None
+    if O is not None and unpl >= 20:
+        tone = "up"
+    cmp_fr, cmp_en = f"il y a un an {fr(ly)}" if ly else "", f"a year ago {fr(ly)}" if ly else ""
+    if out_fr:
+        cmp_fr, cmp_en = f"{cmp_fr} · {out_fr}", f"{cmp_en} · {out_en}"
     return [{"label": "Norvège", "label_en": "Norway", "value": f"{fr(v)} Mm³/j", "value_en": f"{fr(v)} mcm/d",
              "sub": sub, "sub_en": sub_en,
-             "line": {"value": f"{fr(a7)} Mm³/j", "cmp": f"il y a un an {fr(ly)}", "cmp_en": f"a year ago {fr(ly)}",
+             "line": {"value": f"{fr(a7)} Mm³/j", "cmp": cmp_fr, "cmp_en": cmp_en,
                       "val": a7, "ref": ly, "max": max(350, a7 * 1.2, ly * 1.2)} if ly else None,
-             "tone": ("up" if p <= -5 else "down" if p >= 5 else None) if p is not None else None}]
+             "tone": tone}]
 
 def winter_marks(today):
     """« Les repères de l'hiver » (the owner, 14 Dec. 2026: « un rappel, une petite infographie des points importants du

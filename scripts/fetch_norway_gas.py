@@ -18,22 +18,37 @@ Check (15 Dec. 2026): 1 Jan. to 30 Nov. 2026 these points add up to 81 bcm at 11
 84 bcm delivered to Germany, Belgium, France and others in 2026 to date.
 A day's total exists only when every group has its value (a missing point would read as a fall in supply).
 
-Gassco's urgent market messages (umm.gassco.no, outages) are not read: the site sits behind a click-through
-disclaimer and offers no feed (15 Dec. 2026), so "outages" stays null until the owner decides.
+Outages: Gassco's urgent market messages (umm.gassco.no, « Gassco FLOW »), read once a run. The site shows its terms
+(a disclaimer: no responsibility for correctness or timeliness, not a basis for decisions) before access; the owner
+accepted them for automated reading on 17 Dec. 2026, and they set no limit on reuse. The job reproduces the « Accept »
+button (GET /disclaimer/acceptDisclaimer, which sets the session cookie) and reads the main page's tables « EVENTS -
+Fields and Processing Plants » and « EVENTS - Exit terminals » (Gassco's Atom feed /atom.xml carries only the latest
+messages, not the list in force): 3 requests. Gassco publishes outages above 5 MSm³/d; capacities are in mcm/d
+(million standard m³ a day). Kept: active events with unavailable capacity above zero that are in force now or start
+within 7 days. The « EVENTS - Other » table (Hammerfest LNG, ad-hoc tickers) is left out: not pipeline supply.
+If Gassco fails, the previous outages are kept with their own date (the newsletter ignores them after two days).
 
 Writes data/history/norway_gas.json (Norway → EU):
   {"updated", "source", "credit", "unit": "GWh/d", "kwh_per_m3", "groups": [{"key", "label", "country"}],
-   "rows": [["YYYY-MM-DD", total GWh/d, {group: GWh/d}], …], "latest": {…} | null, "outages": null, "outages_note"}
+   "rows": [["YYYY-MM-DD", total GWh/d, {group: GWh/d}], …], "latest": {…} | null,
+   "outages": {"date", "fetched", "source", "credit", "unit": "mcm/d", "count", "lost_mcm", "unplanned_count",
+               "unplanned_lost_mcm", "in_force": [outage…], "next_7_days": [outage…]} | null}
+  outage = {"id", "asset", "table": "entry" | "exit", "type": "Planned" | "Unplanned", "event", "reason",
+            "start", "end" (ISO with offset), "technical", "available", "lost" (mcm/d)}
 The first run fetches every day since START; later runs fetch the last REFETCH_DAYS days (provisional values are
 revised) and merge.
 """
+import html
+import http.cookiejar
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'history', 'norway_gas.json')
@@ -54,6 +69,8 @@ GROUPS = [
     ('north_sea_entry', 'North Sea Entry (Baltic Pipe)', 'DK', ['ITP-00630']),
 ]
 UNIT = {'kWh/d': 1e-6, 'MWh/d': 1e-3, 'GWh/d': 1.0}   # → GWh/d
+GASSCO = 'https://umm.gassco.no'
+GASSCO_TABLES = {'EVENTS - Fields and Processing Plants': 'entry', 'EVENTS - Exit terminals': 'exit'}
 
 
 def parse(doc):
@@ -108,6 +125,86 @@ def summary(rows):
             'vs_ly_pct': round((a7 / l7 - 1) * 100, 1) if a7 and l7 else None, 'by_country_gwh': countries}
 
 
+def _gassco_time(s):
+    """« 2026-12-16T10:06:00+0100 » → aware datetime (None when unreadable)"""
+    try:
+        return datetime.strptime(s.strip(), '%Y-%m-%dT%H:%M:%S%z')
+    except (ValueError, AttributeError):
+        return None
+
+
+def parse_gassco(page):
+    """umm.gassco.no main page → [outage], the rows of the entry and exit tables (every status, every date)"""
+    out = []
+    parts = re.split(r'<h2>\s*(EVENTS - [^<]*?)\s*</h2>', page)
+    for name, body in zip(parts[1::2], parts[2::2]):
+        table = GASSCO_TABLES.get(name.strip())
+        if not table:
+            continue
+        for rid, row in re.findall(r'<tr[^>]*\bid="([0-9a-f-]{36})"[^>]*>(.*?)</tr>', body, re.S):
+            td = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', c))).strip()
+                  for c in re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)]
+            if len(td) < 13:
+                continue
+            num = lambda x: float(x) if re.fullmatch(r'-?\d+(\.\d+)?', x) else None  # noqa: E731
+            out.append({'id': re.sub(r'_+', ' / ', td[0]) or rid, 'asset': td[1],
+                        'table': table, 'status': td[2], 'type': td[3], 'event': td[4], 'start': td[6], 'end': td[7],
+                        'unit': td[8], 'technical': num(td[9]), 'available': num(td[10]), 'lost': num(td[11]),
+                        'reason': td[12]})
+    return out
+
+
+def select_outages(rows, now):
+    """outages in force at `now` and those starting within 7 days: active, capacity lost above zero, in mcm/d"""
+    def keep(o):
+        return o['status'] == 'Active' and o['unit'] == 'mcm/d' and (o['lost'] or 0) > 0
+    week = now + timedelta(days=7)
+    cur, nxt = [], []
+    for o in rows:
+        a, b = _gassco_time(o['start']), _gassco_time(o['end'])
+        if not keep(o) or a is None or b is None or b <= now:
+            continue
+        o = {k: v for k, v in o.items() if k not in ('status', 'unit')}
+        if a <= now:
+            cur.append(o)
+        elif a <= week:
+            nxt.append(o)
+    cur.sort(key=lambda o: -o['lost'])
+    nxt.sort(key=lambda o: o['start'])
+    unpl = [o for o in cur if o['type'] == 'Unplanned']
+    return {'unit': 'mcm/d', 'count': len(cur), 'lost_mcm': round(sum(o['lost'] for o in cur), 1),
+            'unplanned_count': len(unpl), 'unplanned_lost_mcm': round(sum(o['lost'] for o in unpl), 1),
+            'in_force': cur, 'next_7_days': nxt}
+
+
+def fetch_gassco():
+    """Accept Gassco's terms as the « Accept » button does (session cookie), then read the main page: 3 requests"""
+    jar = http.cookiejar.CookieJar()
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    op.addheaders = [('User-Agent', 'PowerKlock Norway gas job')]
+    op.open(GASSCO + '/disclaimer', timeout=60).read()
+    op.open(GASSCO + '/disclaimer/acceptDisclaimer', timeout=60).read()
+    page = op.open(GASSCO + '/', timeout=120).read().decode('utf-8', 'replace')
+    if 'EVENTS - Fields and Processing Plants' not in page:
+        raise RuntimeError('Gassco page without its events table (terms page again?)')
+    return page
+
+
+def outages(old):
+    """today's Gassco outages, or the previous ones (with their own date) when Gassco does not answer"""
+    now = datetime.now(timezone.utc)
+    try:
+        o = select_outages(parse_gassco(fetch_gassco()), now)
+    except Exception as e:  # noqa: BLE001   the flows must not depend on Gassco
+        print(f'  Gassco outages not read ({e}): previous ones kept')
+        return old.get('outages') if isinstance(old.get('outages'), dict) else None
+    paris = now.astimezone(ZoneInfo('Europe/Paris'))
+    print(f'  Gassco: {o["count"]} outages in force, {o["lost_mcm"]} mcm/d lost ({o["unplanned_lost_mcm"]} unplanned)')
+    return dict({'date': paris.date().isoformat(), 'fetched': now.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                 'source': 'Gassco, urgent market messages (umm.gassco.no), events for fields, processing plants and exit terminals',
+                 'credit': 'Gassco AS, umm.gassco.no'}, **o)
+
+
 def _get(params):
     url = API + '?' + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={'User-Agent': 'PowerKlock Norway gas job'})
@@ -155,8 +252,7 @@ def main():
         'unit': 'GWh/d', 'kwh_per_m3': round(KWH_PER_M3, 3),
         'groups': [{'key': k, 'label': lab, 'country': c, 'points': pts} for k, lab, c, pts in GROUPS],
         'rows': rows, 'latest': summary(rows),
-        'outages': None,
-        'outages_note': 'Gassco UMM (umm.gassco.no) not read: click-through disclaimer, no feed',
+        'outages': outages(old),
     }
     if not rows:
         raise SystemExit('no complete day: nothing written')
