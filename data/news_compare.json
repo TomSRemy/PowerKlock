@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T05:59:56+00:00",
+"updated":"2026-12-17T06:57:25+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,19 +7,19 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-10T05:59:56+00:00",
-"to":"2026-12-17T05:59:56+00:00",
+"from":"2026-12-10T06:57:25+00:00",
+"to":"2026-12-17T06:57:25+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2191,
+"gn_stories":2194,
 "alt_stories":156,
-"gn_articles":3231,
+"gn_articles":3238,
 "alt_articles":244,
 "gn_found_pct":11.2,
-"gn_found_with_site_pct":14.9,
+"gn_found_with_site_pct":14.6,
 "alt_only_pct":11.5,
 "gn_articles_same_pct":5.3,
 "alt_gdelt_articles":109,
@@ -39,38 +39,38 @@
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":137,
-"gn_found_pct":9.5,
+"gn_stories":138,
+"gn_found_pct":10.9,
 "alt_stories":10,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":329,
-"gn_found_pct":14.3,
-"alt_stories":32,
-"alt_only_pct":18.8
+"gn_stories":333,
+"gn_found_pct":14.4,
+"alt_stories":31,
+"alt_only_pct":19.4
 },
 "geopolitics":{
-"gn_stories":345,
-"gn_found_pct":34.5,
-"alt_stories":40,
-"alt_only_pct":7.5
+"gn_stories":346,
+"gn_found_pct":32.9,
+"alt_stories":41,
+"alt_only_pct":4.9
 },
 "markets":{
-"gn_stories":133,
+"gn_stories":132,
 "gn_found_pct":8.3,
 "alt_stories":6,
 "alt_only_pct":33.3
 },
 "other":{
 "gn_stories":854,
-"gn_found_pct":6.2,
-"alt_stories":43,
-"alt_only_pct":16.3
+"gn_found_pct":6.4,
+"alt_stories":42,
+"alt_only_pct":19.0
 },
 "power":{
-"gn_stories":340,
-"gn_found_pct":4.4,
+"gn_stories":337,
+"gn_found_pct":4.7,
 "alt_stories":18,
 "alt_only_pct":16.7
 },
@@ -81,8 +81,8 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":321,
-"gn_found_pct":10.6,
+"gn_stories":320,
+"gn_found_pct":11.2,
 "alt_stories":34,
 "alt_only_pct":2.9
 },
@@ -95,14 +95,14 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1420,
+"gn_stories":1419,
 "gn_found_pct":14.6,
 "alt_stories":119,
 "alt_only_pct":12.6
 },
 "fr":{
-"gn_stories":771,
-"gn_found_pct":4.9,
+"gn_stories":775,
+"gn_found_pct":5.0,
 "alt_stories":37,
 "alt_only_pct":8.1
 }
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2026,
+"gn_articles":2033,
 "alt_articles":171,
-"gn_found_pct":19.3,
-"alt_only_pct":10.5
+"gn_found_pct":19.4,
+"alt_only_pct":9.9
 },
 "association":{
 "gn_articles":16,
@@ -127,13 +127,13 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":158,
+"gn_articles":160,
 "alt_articles":14,
 "gn_found_pct":53.8,
 "alt_only_pct":7.1
 },
 "commercial":{
-"gn_articles":589,
+"gn_articles":588,
 "alt_articles":3,
 "gn_found_pct":13.6,
 "alt_only_pct":0.0
@@ -145,18 +145,18 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":416,
+"gn_articles":415,
 "alt_articles":56,
-"gn_found_pct":35.1,
+"gn_found_pct":34.5,
 "alt_only_pct":3.6
 }
 },
 "delay":{
-"gn_hours":1.9,
+"gn_hours":1.8,
 "gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":142
+"pairs":143
 },
 "misses_gn":[
 {
@@ -172,6 +172,29 @@
 "Recharge News"
 ],
 "site_feeds":false
+},
+{
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":11,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"regulation",
+"markets",
+"gas"
+],
+"outlets":[
+"BFM",
+"Econostrum.info",
+"Jean-Marc Morandini",
+"L'Indépendant",
+"La Montagne",
+"Le Berry Républicain"
+],
+"site_feeds":true
 },
 {
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
@@ -195,49 +218,25 @@
 "site_feeds":true
 },
 {
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":10,
+"title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
+"source":"Offshore Magazine",
+"date":"2026-12-16T01:16:43+00:00",
+"n":9,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
+"query":"site:offshore-mag.com gas OR LNG OR wind",
+"lang":"en",
 "topics":[
-"renewables",
 "deal"
 ],
 "outlets":[
-"ABC Bourse",
 "Bourse Direct",
 "Boursier.com",
 "Connaissance des Énergies",
 "Les Echos",
+"Offshore Magazine",
 "Option Finance"
 ],
 "site_feeds":false
-},
-{
-"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
-"source":"Yahoo Actualités",
-"date":"2026-12-10T13:21:00+00:00",
-"n":10,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Econostrum.info",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"La Montagne",
-"Le Berry Républicain"
-],
-"site_feeds":true
 },
 {
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
@@ -325,9 +324,31 @@
 "site_feeds":true
 },
 {
+"title":"Middle East Attacks Cause Upward Blip In Crude Trading, But Continued Downward Spiral Seems Certain",
+"source":"Ship & Bunker",
+"date":"2026-12-16T17:56:45+00:00",
+"n":6,
+"trust":"press",
+"query":"site:shipandbunker.com LNG OR Hormuz OR EU ETS",
+"lang":"en",
+"topics":[
+"markets",
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"CNBC",
+"Inspenet",
+"Reuters",
+"Ship & Bunker",
+"Yahoo Finance"
+],
+"site_feeds":false
+},
+{
 "title":"Current price of oil as of December 16, 2026",
 "source":"Fortune",
-"date":"2026-12-16T16:32:07+00:00",
+"date":"2026-12-16T16:22:59+00:00",
 "n":6,
 "trust":"press",
 "query":"Brent crude oil prices",
@@ -422,142 +443,141 @@
 "site_feeds":false
 },
 {
-"title":"Oil Futures Rebound Amid Gulf Shipping Threats",
-"source":"WSJ",
-"date":"2026-12-16T20:19:00+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
+"n":6,
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
 "topics":[
 "markets"
 ],
 "outlets":[
-"Business Recorder",
-"EnergyNow",
-"EnergyNow.com",
-"WSJ"
-],
-"site_feeds":false
-},
-{
-"title":"Les stocks de gaz à un niveau exceptionnellement bas",
-"source":"7sur7.be",
-"date":"2026-12-12T07:29:41+00:00",
-"n":5,
-"trust":"press",
-"query":"NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
-"lang":"fr",
-"topics":[
-"gas"
-],
-"outlets":[
-"7sur7.be",
-"L'Echo",
-"Le Soir",
-"Sudinfo"
-],
-"site_feeds":false
-},
-{
-"title":"Oil Prices Plunge as Potential Middle East De-escalation Eases Global Supply Fears",
-"source":"EnergyNow.com",
-"date":"2026-12-11T11:27:00+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"EnergyNow",
-"EnergyNow.com",
-"Kurdistan24",
-"Yahoo Finance",
-"سانا"
-],
-"site_feeds":false
-},
-{
-"title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
-"source":"Council, European Union",
-"date":"2026-12-11T03:41:46+00:00",
-"n":5,
-"trust":"press",
-"query":"site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
-"lang":"en",
-"topics":[],
-"outlets":[
-"Council, European Union"
-],
-"site_feeds":false
-},
-{
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
-"n":5,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Capital.fr",
-"Charente Libre",
-"FranceTransactions.com",
-"La Provence",
-"MCE TV"
-],
-"site_feeds":false
-},
-{
-"title":"Nouvelle mauvaise surprise pour les ménages : le prix du gaz augmente encore au 1er janvier, voici qui paiera 12 euros de plus par mois",
-"source":"Midi Libre",
-"date":"2026-12-10T10:02:00+00:00",
-"n":5,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Actu.fr",
-"Commission de régulation de l'énergie | CRE",
-"Connaissance des Énergies",
-"Midi Libre",
-"www.prudencia.media"
-],
-"site_feeds":true
-},
-{
-"title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
-"source":"Investing.com India",
-"date":"2026-12-15T13:47:30+00:00",
-"n":5,
-"trust":"commercial",
-"query":"\"guarantees of origin\" market",
-"lang":"en",
-"topics":[
-"deal"
-],
-"outlets":[
-"01net",
-"Investing.com France",
-"Investing.com India",
-"Investing.com UK",
 "TradingView"
 ],
 "noai":true,
 "site_feeds":false
+},
+{
+"title":"Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+"source":"IEA - International Energy Agency",
+"date":"2026-12-17T06:00:00+00:00",
+"n":5,
+"trust":"press",
+"query":"site:iea.org electricity OR power OR renewables OR gas OR nuclear",
+"lang":"en",
+"topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"CNBC",
+"IEA - International Energy Agency",
+"Natural Gas Intelligence",
+"Pipeline and Gas Journal"
+],
+"site_feeds":false
+},
+{
+"title":"Iron Ore Hits a Four-Year Low With a Bigger Surplus Coming in 2027",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-16T17:30:00+00:00",
+"n":5,
+"trust":"press",
+"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
+"lang":"en",
+"topics":[
+"markets"
+],
+"outlets":[
+"Crude Oil Prices Today | OilPrice.com",
+"Oninvest",
+"Trading Economics",
+"UkrMedia News"
+],
+"site_feeds":false
+},
+{
+"title":"Telehouse signs new power agreement for London Docklands campus",
+"source":"Telecompaper",
+"date":"2026-12-16T11:32:34+00:00",
+"n":5,
+"trust":"press",
+"query":"\"power purchase agreement\" Europe",
+"lang":"en",
+"topics":[
+"renewables",
+"markets",
+"deal"
+],
+"outlets":[
+"BeBeez International",
+"Data Center Dynamics",
+"Techerati",
+"Telecompaper"
+],
+"site_feeds":false
+},
+{
+"title":"EDF autorise Framatome à construire une forge d’un milliard d’euros",
+"source":"Connaissance des Énergies",
+"date":"2026-12-15T20:45:49+00:00",
+"n":5,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"build",
+"power"
+],
+"outlets":[
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Tesla Mag"
+],
+"site_feeds":true
+},
+{
+"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:00+00:00",
+"n":5,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"renewables",
+"deal"
+],
+"outlets":[
+"ABC Bourse",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Renewables Now"
+],
+"site_feeds":false
 }
 ],
 "misses_alt":[
+{
+"title":"BP acuerda vender su negocio en el mar del Norte a Serica Energy",
+"source":"Euronews.com",
+"date":"2026-12-14T11:00:00+00:00",
+"n":3,
+"trust":"press",
+"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Euronews.com"
+],
+"link":"https://es.euronews.com/2026/12/14/bp-acuerda-vender-su-negocio-del-mar-del-norte-a-serica-energy-por-hasta-3600-millones",
+"via":"gdelt"
+},
 {
 "title":"Centalion Triples Texas LNG Purchase Commitment Ahead of 2027 FID",
 "source":"Crude Oil Prices Today | OilPrice.com",
@@ -699,24 +719,6 @@
 ],
 "link":"https://www.ici.fr/nouvelle-aquitaine/correze-19/trois-lacs-correziens-interdits-d-acces-edf-hydro-produit-malgre-un-niveau-d-eau-tres-bas-1742095",
 "via":"gdelt"
-},
-{
-"title":"OPEC says it is working to guarantee stability for oil producers and buyers",
-"source":"Al Jazeera",
-"date":"2026-12-15T13:35:13+00:00",
-"n":1,
-"trust":"press",
-"query":"site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Al Jazeera"
-],
-"link":"https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/15/opec-says-it-is-working-to-guarantee-stability-for-oil-producers-and-buyers?traffic_source=rss",
-"via":"feed",
-"noai":true
 },
 {
 "title":"Portugal generates more than 75% of electricity from renewables with wind power leading the way",
@@ -916,12 +918,12 @@
 {
 "date":"2026-12-17",
 "gn_found_pct":11.2,
-"gn_found_with_site_pct":14.9,
+"gn_found_with_site_pct":14.6,
 "alt_only_pct":11.5,
-"gn_stories":2191,
+"gn_stories":2194,
 "alt_stories":156,
 "gdelt_hours":0.7,
-"gn_hours":1.9
+"gn_hours":1.8
 }
 ]
 }

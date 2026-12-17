@@ -1,10 +1,22 @@
 {
- "updated": "2026-12-17T05:47:28+00:00",
+ "updated": "2026-12-17T06:45:33+00:00",
  "outlets": [
+  {
+   "outlet": "Hollister",
+   "site": "rechargenews.com",
+   "n": 2,
+   "first_seen": "2026-12-17"
+  },
   {
    "outlet": "Hollister Co.",
    "site": "rechargenews.com",
-   "n": 4,
+   "n": 2,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "www.lamarseillaise.fr",
+   "site": "lamarseillaise.fr",
+   "n": 2,
    "first_seen": "2026-12-17"
   },
   {
@@ -20,26 +32,14 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Hollister",
-   "site": "rechargenews.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "L'Automobile Magazine",
    "site": "automobile-magazine.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Nessma TV",
-   "site": "nessma.tv",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "TWZ",
-   "site": "twz.com",
+   "outlet": "Oil & Gas Middle East",
+   "site": "oilandgasmiddleeast.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
