@@ -1,24 +1,24 @@
 {
- "asof": "2026-12-16",
- "written": "2026-12-16T04:52:08+00:00",
+ "asof": "2026-12-17",
+ "written": "2026-12-17T04:52:35+00:00",
  "daily": [
   {
-   "topic": "Noël",
-   "topic_en": "Christmas",
-   "text": "Les prévisions annoncent un Noël plus froid : les températures repasseraient sous les normales du 23 au 28 décembre, jusqu'à 2 °C en dessous, malgré un vent encore fort vendredi et samedi. Le contrat janvier a regagné 5 % mardi, à 182 €/MWh.",
-   "text_en": "Forecasts point to a colder Christmas: temperatures would fall below normal from 23 to 28 December, by up to 2 °C, despite still strong wind on Friday and Saturday. The January contract regained 5 % on Tuesday, to 182 €/MWh."
+   "topic": "Gaz et courbe",
+   "topic_en": "Gas and curve",
+   "text": "Le gaz a perdu 5 % mercredi, à 67 €/MWh, sa plus basse clôture depuis le 31 août. Le contrat janvier suit (−7 %, à 170 €/MWh) et le Cal 27 recule à 109 €/MWh. Les années suivantes ne suivent pas : depuis le 1er décembre, le Cal 27 a perdu 7 % quand le Cal 28 en a gagné 9 %, à 72 €/MWh.",
+   "text_en": "Gas lost 5 % on Wednesday, to 67 €/MWh, its lowest close since 31 August. The January contract follows (−7 %, to 170 €/MWh) and Cal 27 falls to 109 €/MWh. Later years do not follow: since 1 December, Cal 27 has lost 7 % while Cal 28 gained 9 %, to 72 €/MWh."
   },
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "D'ici là, le vent pèse sur le spot, à 158 €/MWh pour ce mercredi (−7 %), au-dessus de l'Allemagne, à 151 €/MWh.",
-   "text_en": "Until then, wind weighs on the spot, at 158 €/MWh for this Wednesday (−7 %), above Germany, at 151 €/MWh."
+   "text": "Le spot remonte pourtant à 176 €/MWh pour ce jeudi (+11 %), avec un nucléaire disponible en recul à environ 50 GW, 6,7 GW sous la prévision de l'exploitant.",
+   "text_en": "The spot nevertheless rises to 176 €/MWh for this Thursday (+11 %), with available nuclear down to about 50 GW, 6.7 GW below the operator's forecast."
   },
   {
-   "topic": "Contrats solaires",
-   "topic_en": "Solar contracts",
-   "text": "Le dossier des contrats solaires S06-S10 n'est pas clos : après leur résiliation dans le budget, des députés de la majorité veulent saisir le Conseil constitutionnel.",
-   "text_en": "The S06-S10 solar contracts case is not closed: after their termination in the budget, majority MPs want to refer it to the Constitutional Council."
+   "topic": "Noël",
+   "topic_en": "Christmas",
+   "text": "Après le vent fort de vendredi et samedi, Noël s'annonce plus tendu : les températures passeraient environ 2 °C sous les normales du 23 au 25 décembre, avec un vent 25 à 30 % sous sa normale les 24 et 25.",
+   "text_en": "After strong wind on Friday and Saturday, Christmas looks tighter: temperatures would fall about 2 °C below normal from 23 to 25 December, with wind 25 to 30 % below normal on the 24th and 25th."
   }
  ],
  "weekly": [
@@ -54,6 +54,29 @@
   }
  ],
  "history": [
+  {
+   "asof": "2026-12-16",
+   "daily": [
+    {
+     "topic": "Noël",
+     "topic_en": "Christmas",
+     "text": "Les prévisions annoncent un Noël plus froid : les températures repasseraient sous les normales du 23 au 28 décembre, jusqu'à 2 °C en dessous, malgré un vent encore fort vendredi et samedi. Le contrat janvier a regagné 5 % mardi, à 182 €/MWh.",
+     "text_en": "Forecasts point to a colder Christmas: temperatures would fall below normal from 23 to 28 December, by up to 2 °C, despite still strong wind on Friday and Saturday. The January contract regained 5 % on Tuesday, to 182 €/MWh."
+    },
+    {
+     "topic": "Spot",
+     "topic_en": "Spot",
+     "text": "D'ici là, le vent pèse sur le spot, à 158 €/MWh pour ce mercredi (−7 %), au-dessus de l'Allemagne, à 151 €/MWh.",
+     "text_en": "Until then, wind weighs on the spot, at 158 €/MWh for this Wednesday (−7 %), above Germany, at 151 €/MWh."
+    },
+    {
+     "topic": "Contrats solaires",
+     "topic_en": "Solar contracts",
+     "text": "Le dossier des contrats solaires S06-S10 n'est pas clos : après leur résiliation dans le budget, des députés de la majorité veulent saisir le Conseil constitutionnel.",
+     "text_en": "The S06-S10 solar contracts case is not closed: after their termination in the budget, majority MPs want to refer it to the Constitutional Council."
+    }
+   ]
+  },
   {
    "asof": "2026-12-15",
    "daily": [
@@ -314,109 +337,80 @@
      "text_en": "On regulation, the Senate rejected on Sunday, unanimously, the termination of the old S06-S10 solar contracts planned in the 2027 budget."
     }
    ]
-  },
-  {
-   "asof": "2026-12-06",
-   "daily": [
-    {
-     "topic": "Spot",
-     "topic_en": "Spot",
-     "text": "Le spot français recule encore, à 246 €/MWh pour ce dimanche (−6 %), et reste le moins cher du nord-ouest de l'Europe : l'Allemagne cote 259 €/MWh et la Belgique 252 €/MWh. Le parc nucléaire se renforce, à environ 51,4 GW disponibles d'après les arrêts déclarés, 2 GW de plus qu'il y a deux jours, même s'il reste 3,1 GW sous la prévision de l'exploitant.",
-     "text_en": "The French spot falls again, to 246 €/MWh for this Sunday (−6%), and stays the cheapest in north-west Europe: Germany trades at 259 €/MWh and Belgium at 252 €/MWh. The nuclear fleet strengthens, at about 51.4 GW available according to the declared outages, 2 GW more than two days ago, though still 3.1 GW below the operator's forecast."
-    },
-    {
-     "topic": "Météo",
-     "topic_en": "Weather",
-     "text": "Les prévisions raccourcissent la vague de froid : les températures resteraient environ 2,5 °C sous les normales lundi et mardi, puis reviendraient à la normale dès le 10. Le vent reste le point faible, à un quart de son niveau habituel en début de semaine, avant de remonter aux deux tiers mercredi.",
-     "text_en": "Forecasts shorten the cold spell: temperatures would stay about 2.5°C below normal on Monday and Tuesday, then return to normal from the 10th. Wind remains the weak point, at a quarter of its usual level early in the week, before rising to two thirds on Wednesday."
-    },
-    {
-     "topic": "Ormuz",
-     "topic_en": "Hormuz",
-     "text": "Le risque géopolitique s'est accru samedi, marchés fermés : trois pétroliers ont été attaqués au large de Fujairah, le port émirati qui permet d'exporter du brut sans passer par le détroit d'Ormuz, et Téhéran affirme que cinq pétroliers ont pris feu autour du détroit. Le Qatar annonce aussi que ces perturbations retarderont l'extension de son champ gazier de North Field, ce qui réduit l'offre mondiale de GNL attendue et soutient le gaz, donc l'électricité les jours où les centrales au gaz fixent le prix.",
-     "text_en": "Geopolitical risk rose on Saturday, with markets closed: three tankers were attacked off Fujairah, the Emirati port that allows crude to be exported without crossing the Strait of Hormuz, and Tehran says five tankers caught fire around the strait. Qatar also says these disruptions will delay the expansion of its North Field gas field, which cuts the expected global LNG supply and supports gas, and therefore power on the days gas plants set the price."
-    },
-    {
-     "topic": "Gaz",
-     "topic_en": "Gas",
-     "text": "Ces événements arrivent alors que le gaz est proche de son plus bas depuis deux mois, à 81 €/MWh : l'ouverture de lundi dira si le marché les intègre.",
-     "text_en": "These events come as gas is close to its lowest in two months, at 81 €/MWh: Monday's opening will show whether the market prices them in."
-    }
-   ]
   }
  ],
  "articles": [
   {
-   "link": "https://www.greenunivers.com/2026/12/contrats-solaires-resilies-ensemble-pour-la-republique-veut-saisir-le-conseil-constitutionnel-441788/",
+   "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
    "section": "regulation",
-   "what": "Le groupe vise la résiliation des contrats solaires signés avec l'État avant 2011, prévue dans le budget 2027 adopté par 49.3.",
-   "what_en": "The group targets the termination of solar contracts signed with the State before 2011, set in the 2027 budget passed with article 49.3."
+   "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+   "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts."
   },
   {
-   "link": "https://lenergeek.com/2026/12/15/gaz-europe-approvisionnement-hiver-suivi-mi-janvier-15-decembre-2026/",
-   "section": "markets",
-   "what": "Le groupe européen de coordination du gaz juge l'approvisionnement assez solide malgré des stocks plus bas que les années précédentes, et refera le point en janvier.",
-   "what_en": "The EU gas coordination group finds supply robust enough despite lower storage than in past years, and will review it in January."
-  },
-  {
-   "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-electricite-france-rapport-2024-2025/",
+   "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
    "section": "regulation",
-   "what": "Dans son rapport du 14 décembre, la CRE rappelle que la France a exporté en moyenne 90 TWh nets par an en 2024 et 2025.",
-   "what_en": "In its report of 14 December, the CRE recalls France exported 90 TWh net a year on average in 2024 and 2025."
+   "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+   "what_en": "The bill was adopted on 14 December at first reading, with amendments."
   },
   {
-   "link": "https://www.greenunivers.com/2026/12/fonds-chaleur-le-gouvernement-clarifie-son-budget-441827/",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
    "section": "regulation",
-   "what": "L'enveloppe du Fonds chaleur est maintenue autour de 500 M€, selon le gouvernement.",
-   "what_en": "The Heat Fund's budget is kept at about €500m, the government says."
+   "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+   "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now."
   },
   {
-   "link": "https://lenergeek.com/2026/12/15/cre-interconnexions-gaz-gnl-transit-france-rapport-2024-2025/",
-   "section": "markets",
-   "what": "Le bilan de la CRE montre comment le GNL reçu en France circule ensuite vers les pays voisins.",
-   "what_en": "The CRE's review shows how LNG received in France then flows to neighbouring countries."
-  },
-  {
-   "link": "https://lenergeek.com/2026/12/15/ifa-ifa2-encheres-repli-cre-2026-235/",
+   "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
    "section": "nuclear_grid",
-   "what": "Les régulateurs français et britannique ont validé une procédure de repli sur IFA et IFA 2, qui permet de reporter ou de relancer une enchère interrompue.",
-   "what_en": "French and British regulators approved a fallback procedure on IFA and IFA 2, allowing an interrupted auction to be postponed or rerun."
+   "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+   "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2."
   },
   {
-   "link": "https://www.energylivenews.com/2026/12/15/norwegian-operator-reduces-power-export-capacity-to-uk/",
+   "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
    "section": "nuclear_grid",
-   "what": "La capacité d'export du câble entre la Norvège et l'Angleterre est ramenée à 1 100 MW.",
-   "what_en": "Export capacity on the Norway-England cable is cut to 1,100 MW."
+   "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+   "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says."
   },
   {
-   "link": "https://www.pv-tech.org/europe-add-record-69-gw-solar-pv-2026-miss-2030-target/",
-   "section": "projects",
-   "what": "SolarPower Europe prévoit 69,2 GW installés dans l'UE en 2026, mais un objectif 2030 manqué de 5 % et un marché en recul de 12 % en 2027.",
-   "what_en": "SolarPower Europe expects 69.2 GW installed in the EU in 2026, but a 2030 target missed by 5 % and a 12 % market contraction in 2027."
+   "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+   "section": "markets",
+   "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+   "what_en": "With lower solar output, intraday price spreads narrowed in November."
   },
   {
-   "link": "https://www.pv-magazine.com/2026/12/15/european-parliament-moves-to-strengthen-eu-content-requirements-for-renewables-auctions/",
-   "section": "regulation",
-   "what": "Les exigences de contenu européen couvriraient au moins 40 % des volumes annuels mis aux enchères.",
-   "what_en": "The EU content requirements would cover at least 40 % of annual auctioned volumes."
+   "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+   "section": "supply",
+   "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+   "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings."
   },
   {
-   "link": "https://www.greenunivers.com/2026/12/voltalis-et-nvidia-sattaquent-a-la-flexibilite-des-data-centers-europeens-441783/",
+   "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
    "section": "deals",
-   "what": "Voltalis a mené avec Nvidia des essais concluants sur la modulation de la consommation des centres de données.",
-   "what_en": "Voltalis ran successful trials with Nvidia on flexing data centre consumption."
+   "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+   "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW."
   },
   {
-   "link": "https://carbon-pulse.com/581787/",
+   "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+   "section": "projects",
+   "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+   "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine."
+  },
+  {
+   "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
    "section": "regulation",
-   "what": "L'aide, attribuée après un appel d'offres, atteindra jusqu'à 4,92 Md€ pour décarboner des projets industriels.",
-   "what_en": "The aid, awarded after a competitive tender, will reach up to €4.92bn to decarbonise industrial projects."
+   "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+   "what_en": "The decision covers the price coupling algorithm and the continuous trading one."
   },
   {
-   "link": "https://www.latribune.fr/article/entreprises-finance/energie-environnement/19451591320663/uranium-orano-intensifie-ses-explorations-pour-repondre-a-la-relance-du-nucleaire",
-   "section": "nuclear_grid",
-   "what": "De l'Australie à l'Afrique australe, Orano multiplie les projets et diversifie ses approvisionnements.",
-   "what_en": "From Australia to southern Africa, Orano multiplies projects and diversifies its supplies."
+   "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+   "section": "markets",
+   "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+   "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad."
+  },
+  {
+   "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+   "section": "regulation",
+   "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+   "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak."
   }
  ],
  "articles_week": [
