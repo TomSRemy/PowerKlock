@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-17T18:47:24+00:00",
+ "updated": "2026-12-17T19:45:35+00:00",
  "outlets": [
+  {
+   "outlet": "StockTitan",
+   "site": "stocktitan.net",
+   "n": 2,
+   "first_seen": "2026-12-17"
+  },
   {
    "outlet": "The Portugal News",
    "site": "theportugalnews.com",
@@ -20,20 +26,8 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Actualités Ukrinform",
-   "site": "ukrinform.fr",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "ardennesactus.fr",
    "site": "ardennesactus.fr",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Bankingnews",
-   "site": "bankingnews.gr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -50,6 +44,12 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "ET Datacenters",
+   "site": "datacenters.economictimes.indiatimes.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "Firstpost",
    "site": "firstpost.com",
    "n": 1,
@@ -58,12 +58,6 @@
   {
    "outlet": "FrenchBreaches",
    "site": "frenchbreaches.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Infomédiaire",
-   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -110,20 +104,8 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Techerati",
-   "site": "techerati.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "The Real Economy Blog",
    "site": "realeconomy.rsmus.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "W.Media",
-   "site": "w.media",
    "n": 1,
    "first_seen": "2026-12-17"
   },
