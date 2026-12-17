@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T11:27:41+00:00",
+ "updated": "2026-12-17T11:44:04+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -20,14 +20,14 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "FrenchBreaches",
-   "site": "frenchbreaches.com",
+   "outlet": "Bankingnews",
+   "site": "bankingnews.gr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Hollister",
-   "site": "rechargenews.com",
+   "outlet": "FrenchBreaches",
+   "site": "frenchbreaches.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
