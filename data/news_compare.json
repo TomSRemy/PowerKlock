@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T06:57:25+00:00",
+"updated":"2026-12-17T07:58:12+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,22 +7,22 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-10T06:57:25+00:00",
-"to":"2026-12-17T06:57:25+00:00",
+"from":"2026-12-10T07:58:12+00:00",
+"to":"2026-12-17T07:58:12+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2194,
-"alt_stories":156,
-"gn_articles":3238,
-"alt_articles":244,
-"gn_found_pct":11.2,
-"gn_found_with_site_pct":14.6,
+"gn_stories":2197,
+"alt_stories":157,
+"gn_articles":3249,
+"alt_articles":246,
+"gn_found_pct":11.3,
+"gn_found_with_site_pct":14.8,
 "alt_only_pct":11.5,
-"gn_articles_same_pct":5.3,
-"alt_gdelt_articles":109,
+"gn_articles_same_pct":5.4,
+"alt_gdelt_articles":111,
 "alt_feed_articles":135
 },
 "by_topic":{
@@ -33,72 +33,72 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":29,
-"gn_found_pct":6.9,
+"gn_stories":28,
+"gn_found_pct":7.1,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":138,
-"gn_found_pct":10.9,
+"gn_stories":136,
+"gn_found_pct":11.0,
 "alt_stories":10,
 "alt_only_pct":0.0
 },
 "gas":{
 "gn_stories":333,
-"gn_found_pct":14.4,
-"alt_stories":31,
-"alt_only_pct":19.4
+"gn_found_pct":13.8,
+"alt_stories":32,
+"alt_only_pct":18.8
 },
 "geopolitics":{
-"gn_stories":346,
-"gn_found_pct":32.9,
-"alt_stories":41,
-"alt_only_pct":4.9
+"gn_stories":347,
+"gn_found_pct":33.7,
+"alt_stories":40,
+"alt_only_pct":5.0
 },
 "markets":{
-"gn_stories":132,
-"gn_found_pct":8.3,
+"gn_stories":129,
+"gn_found_pct":8.5,
 "alt_stories":6,
 "alt_only_pct":33.3
 },
 "other":{
-"gn_stories":854,
-"gn_found_pct":6.4,
-"alt_stories":42,
-"alt_only_pct":19.0
+"gn_stories":859,
+"gn_found_pct":6.3,
+"alt_stories":43,
+"alt_only_pct":18.6
 },
 "power":{
-"gn_stories":337,
-"gn_found_pct":4.7,
+"gn_stories":336,
+"gn_found_pct":5.1,
 "alt_stories":18,
 "alt_only_pct":16.7
 },
 "regulation":{
-"gn_stories":65,
-"gn_found_pct":10.8,
+"gn_stories":63,
+"gn_found_pct":11.1,
 "alt_stories":6,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":320,
-"gn_found_pct":11.2,
+"gn_stories":323,
+"gn_found_pct":11.1,
 "alt_stories":34,
 "alt_only_pct":2.9
 },
 "support":{
-"gn_stories":7,
-"gn_found_pct":14.3,
+"gn_stories":6,
+"gn_found_pct":16.7,
 "alt_stories":1,
 "alt_only_pct":0.0
 }
 },
 "by_lang":{
 "en":{
-"gn_stories":1419,
-"gn_found_pct":14.6,
-"alt_stories":119,
-"alt_only_pct":12.6
+"gn_stories":1422,
+"gn_found_pct":14.8,
+"alt_stories":120,
+"alt_only_pct":12.5
 },
 "fr":{
 "gn_stories":775,
@@ -115,39 +115,39 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2033,
-"alt_articles":171,
-"gn_found_pct":19.4,
+"gn_articles":2039,
+"alt_articles":172,
+"gn_found_pct":19.2,
 "alt_only_pct":9.9
 },
 "association":{
-"gn_articles":16,
+"gn_articles":15,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":160,
-"alt_articles":14,
-"gn_found_pct":53.8,
-"alt_only_pct":7.1
+"gn_articles":161,
+"alt_articles":15,
+"gn_found_pct":54.7,
+"alt_only_pct":6.7
 },
 "commercial":{
-"gn_articles":588,
+"gn_articles":587,
 "alt_articles":3,
-"gn_found_pct":13.6,
+"gn_found_pct":13.3,
 "alt_only_pct":0.0
 },
 "activist":{
-"gn_articles":22,
+"gn_articles":23,
 "alt_articles":0,
-"gn_found_pct":68.2,
+"gn_found_pct":69.6,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":415,
+"gn_articles":420,
 "alt_articles":56,
-"gn_found_pct":34.5,
+"gn_found_pct":34.8,
 "alt_only_pct":3.6
 }
 },
@@ -156,7 +156,7 @@
 "gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":143
+"pairs":144
 },
 "misses_gn":[
 {
@@ -177,7 +177,7 @@
 "title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
 "source":"Yahoo Actualités",
 "date":"2026-12-10T13:21:00+00:00",
-"n":11,
+"n":13,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -187,12 +187,12 @@
 "gas"
 ],
 "outlets":[
+"Actu.fr",
 "BFM",
+"Connaissance des Énergies",
 "Econostrum.info",
 "Jean-Marc Morandini",
-"L'Indépendant",
-"La Montagne",
-"Le Berry Républicain"
+"L'Indépendant"
 ],
 "site_feeds":true
 },
@@ -200,7 +200,7 @@
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":11,
+"n":12,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -218,22 +218,46 @@
 "site_feeds":true
 },
 {
-"title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
-"source":"Offshore Magazine",
-"date":"2026-12-16T01:16:43+00:00",
-"n":9,
+"title":"Rebounding Gulf Exports Keep Oil Prices Near 4-Month Low",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-16T13:30:00+00:00",
+"n":11,
 "trust":"press",
-"query":"site:offshore-mag.com gas OR LNG OR wind",
+"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
 "lang":"en",
 "topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"Crude Oil Prices Today | OilPrice.com",
+"Energy Connects",
+"Euronext Markets: Real-time Stock Market Data | live",
+"Reuters",
+"Trading Economics"
+],
+"site_feeds":true
+},
+{
+"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:58+00:00",
+"n":10,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"renewables",
 "deal"
 ],
 "outlets":[
+"ABC Bourse",
 "Bourse Direct",
 "Boursier.com",
 "Connaissance des Énergies",
-"Les Echos",
-"Offshore Magazine",
+"Investir Les Echos",
 "Option Finance"
 ],
 "site_feeds":false
@@ -303,25 +327,21 @@
 "site_feeds":false
 },
 {
-"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
-"source":"Contexte",
-"date":"2026-12-11T07:03:09+00:00",
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
 "n":7,
-"trust":"press",
-"query":"site:contexte.com énergie",
-"lang":"fr",
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"lang":"en",
 "topics":[
-"power"
+"markets"
 ],
 "outlets":[
-"Bloomberg.com",
-"Connaissance des Énergies",
-"Contexte",
-"L'Usine Nouvelle",
-"Reuters",
 "TradingView"
 ],
-"site_feeds":true
+"noai":true,
+"site_feeds":false
 },
 {
 "title":"Middle East Attacks Cause Upward Blip In Crude Trading, But Continued Downward Spiral Seems Certain",
@@ -348,7 +368,7 @@
 {
 "title":"Current price of oil as of December 16, 2026",
 "source":"Fortune",
-"date":"2026-12-16T16:22:59+00:00",
+"date":"2026-12-16T16:32:07+00:00",
 "n":6,
 "trust":"press",
 "query":"Brent crude oil prices",
@@ -443,23 +463,6 @@
 "site_feeds":false
 },
 {
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
-"n":6,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
-"lang":"en",
-"topics":[
-"markets"
-],
-"outlets":[
-"TradingView"
-],
-"noai":true,
-"site_feeds":false
-},
-{
 "title":"Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
 "source":"IEA - International Energy Agency",
 "date":"2026-12-17T06:00:00+00:00",
@@ -477,46 +480,6 @@
 "IEA - International Energy Agency",
 "Natural Gas Intelligence",
 "Pipeline and Gas Journal"
-],
-"site_feeds":false
-},
-{
-"title":"Iron Ore Hits a Four-Year Low With a Bigger Surplus Coming in 2027",
-"source":"Crude Oil Prices Today | OilPrice.com",
-"date":"2026-12-16T17:30:00+00:00",
-"n":5,
-"trust":"press",
-"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
-"lang":"en",
-"topics":[
-"markets"
-],
-"outlets":[
-"Crude Oil Prices Today | OilPrice.com",
-"Oninvest",
-"Trading Economics",
-"UkrMedia News"
-],
-"site_feeds":false
-},
-{
-"title":"Telehouse signs new power agreement for London Docklands campus",
-"source":"Telecompaper",
-"date":"2026-12-16T11:32:34+00:00",
-"n":5,
-"trust":"press",
-"query":"\"power purchase agreement\" Europe",
-"lang":"en",
-"topics":[
-"renewables",
-"markets",
-"deal"
-],
-"outlets":[
-"BeBeez International",
-"Data Center Dynamics",
-"Techerati",
-"Telecompaper"
 ],
 "site_feeds":false
 },
@@ -541,25 +504,62 @@
 "site_feeds":true
 },
 {
-"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:00+00:00",
+"title":"Les stocks de gaz à un niveau exceptionnellement bas",
+"source":"7sur7.be",
+"date":"2026-12-12T07:29:41+00:00",
 "n":5,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"query":"NaTran OR Teréga OR Storengy OR \"stocks de gaz\" OR \"stockages de gaz\"",
 "lang":"fr",
 "topics":[
-"renewables",
-"deal"
+"gas"
 ],
 "outlets":[
-"ABC Bourse",
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Renewables Now"
+"7sur7.be",
+"L'Echo",
+"Le Soir",
+"Sudinfo"
 ],
 "site_feeds":false
+},
+{
+"title":"Oil Prices Plunge as Potential Middle East De-escalation Eases Global Supply Fears",
+"source":"EnergyNow.com",
+"date":"2026-12-11T11:27:00+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"EnergyNow",
+"EnergyNow.com",
+"Kurdistan24",
+"Yahoo Finance",
+"سانا"
+],
+"site_feeds":false
+},
+{
+"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
+"source":"Contexte",
+"date":"2026-12-11T07:03:09+00:00",
+"n":5,
+"trust":"press",
+"query":"site:contexte.com énergie",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Boursier.com",
+"Connaissance des Énergies",
+"Contexte",
+"Les Echos"
+],
+"site_feeds":true
 }
 ],
 "misses_alt":[
@@ -917,11 +917,11 @@
 },
 {
 "date":"2026-12-17",
-"gn_found_pct":11.2,
-"gn_found_with_site_pct":14.6,
+"gn_found_pct":11.3,
+"gn_found_with_site_pct":14.8,
 "alt_only_pct":11.5,
-"gn_stories":2194,
-"alt_stories":156,
+"gn_stories":2197,
+"alt_stories":157,
 "gdelt_hours":0.7,
 "gn_hours":1.8
 }

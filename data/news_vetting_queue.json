@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-17T06:45:33+00:00",
+ "updated": "2026-12-17T07:46:40+00:00",
  "outlets": [
   {
    "outlet": "Hollister",
    "site": "rechargenews.com",
-   "n": 2,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Hollister Co.",
-   "site": "rechargenews.com",
-   "n": 2,
+   "n": 4,
    "first_seen": "2026-12-17"
   },
   {
@@ -28,6 +22,18 @@
   {
    "outlet": "Goa Chronicle",
    "site": "goachronicle.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Hollister Co.",
+   "site": "rechargenews.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -58,6 +64,12 @@
   {
    "outlet": "W.Media",
    "site": "w.media",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Économie Matin",
+   "site": "economiematin.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   }
