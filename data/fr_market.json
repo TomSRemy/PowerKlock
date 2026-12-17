@@ -1,5 +1,5 @@
 {
- "lastUpdate": "2026-12-17T08:44:18.893513+00:00",
+ "lastUpdate": "2026-12-17T09:31:09.580280+00:00",
  "spot": {
   "value": 175.71,
   "unit": "EUR/MWh",
@@ -119,9 +119,10 @@
  ],
  "forwardCurveDate": "2026-12-16",
  "nuclearCapacity": {
+  "actualMW": 50776.25,
   "forecastMW": 56715
  },
- "nuclearCapacityDate": null,
+ "nuclearCapacityDate": "2026-12-17",
  "generationMix": {
   "gas": 5.24,
   "wind": 6.21,
@@ -259,9 +260,10 @@
    ],
    "forwardCurveDate": "2026-12-16",
    "nuclearCapacity": {
+    "actualMW": 50776.25,
     "forecastMW": 56715
    },
-   "nuclearCapacityDate": null,
+   "nuclearCapacityDate": "2026-12-17",
    "generationMix": {
     "gas": 5.24,
     "wind": 6.21,
