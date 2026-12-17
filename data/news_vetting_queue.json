@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:47:36+00:00",
+ "updated": "2026-12-17T13:47:19+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -20,8 +20,20 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "Bankingnews",
    "site": "bankingnews.gr",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Defimedia",
+   "site": "defimedia.info",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -40,6 +52,12 @@
   {
    "outlet": "La Vie Économique du Sud-Ouest",
    "site": "vie-economique.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Montpellier.fr",
+   "site": "montpellier.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
