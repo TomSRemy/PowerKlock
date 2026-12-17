@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T13:59:32+00:00",
+"updated":"2026-12-17T14:59:21+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,29 +7,29 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-10T13:59:32+00:00",
-"to":"2026-12-17T13:59:32+00:00",
+"from":"2026-12-10T14:59:21+00:00",
+"to":"2026-12-17T14:59:21+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2181,
-"alt_stories":167,
-"gn_articles":3242,
-"alt_articles":261,
-"gn_found_pct":11.9,
-"gn_found_with_site_pct":15.8,
-"alt_only_pct":10.8,
-"gn_articles_same_pct":5.6,
-"alt_gdelt_articles":126,
-"alt_feed_articles":135
+"gn_stories":2186,
+"alt_stories":173,
+"gn_articles":3243,
+"alt_articles":270,
+"gn_found_pct":12.4,
+"gn_found_with_site_pct":16.4,
+"alt_only_pct":12.7,
+"gn_articles_same_pct":5.7,
+"alt_gdelt_articles":132,
+"alt_feed_articles":138
 },
 "by_topic":{
 "build":{
-"gn_stories":23,
-"gn_found_pct":8.7,
-"alt_stories":4,
+"gn_stories":24,
+"gn_found_pct":8.3,
+"alt_stories":3,
 "alt_only_pct":0.0
 },
 "carbon":{
@@ -39,52 +39,52 @@
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":131,
-"gn_found_pct":10.7,
+"gn_stories":137,
+"gn_found_pct":11.7,
 "alt_stories":11,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":324,
-"gn_found_pct":14.5,
-"alt_stories":32,
-"alt_only_pct":15.6
+"gn_stories":327,
+"gn_found_pct":16.2,
+"alt_stories":34,
+"alt_only_pct":14.7
 },
 "geopolitics":{
-"gn_stories":342,
-"gn_found_pct":36.0,
-"alt_stories":42,
-"alt_only_pct":4.8
+"gn_stories":346,
+"gn_found_pct":36.7,
+"alt_stories":45,
+"alt_only_pct":6.7
 },
 "markets":{
-"gn_stories":120,
-"gn_found_pct":10.0,
+"gn_stories":123,
+"gn_found_pct":10.6,
 "alt_stories":6,
 "alt_only_pct":16.7
 },
 "other":{
-"gn_stories":847,
-"gn_found_pct":6.7,
-"alt_stories":46,
-"alt_only_pct":17.4
+"gn_stories":839,
+"gn_found_pct":6.9,
+"alt_stories":48,
+"alt_only_pct":20.8
 },
 "power":{
-"gn_stories":336,
-"gn_found_pct":4.5,
+"gn_stories":333,
+"gn_found_pct":5.4,
 "alt_stories":18,
 "alt_only_pct":22.2
 },
 "regulation":{
-"gn_stories":61,
-"gn_found_pct":11.5,
-"alt_stories":5,
+"gn_stories":63,
+"gn_found_pct":11.1,
+"alt_stories":6,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":332,
-"gn_found_pct":11.7,
+"gn_stories":334,
+"gn_found_pct":12.6,
 "alt_stories":39,
-"alt_only_pct":2.6
+"alt_only_pct":5.1
 },
 "support":{
 "gn_stories":6,
@@ -95,47 +95,47 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1406,
-"gn_found_pct":15.8,
-"alt_stories":128,
-"alt_only_pct":10.9
+"gn_stories":1410,
+"gn_found_pct":16.4,
+"alt_stories":134,
+"alt_only_pct":12.7
 },
 "fr":{
-"gn_stories":775,
-"gn_found_pct":4.9,
+"gn_stories":776,
+"gn_found_pct":5.0,
 "alt_stories":39,
-"alt_only_pct":10.3
+"alt_only_pct":12.8
 }
 },
 "by_trust":{
 "official":{
-"gn_articles":2,
+"gn_articles":3,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2029,
-"alt_articles":197,
-"gn_found_pct":21.0,
-"alt_only_pct":9.1
+"gn_articles":2036,
+"alt_articles":204,
+"gn_found_pct":21.7,
+"alt_only_pct":10.3
 },
 "association":{
-"gn_articles":16,
+"gn_articles":17,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":171,
+"gn_articles":170,
 "alt_articles":20,
-"gn_found_pct":56.7,
+"gn_found_pct":56.5,
 "alt_only_pct":5.0
 },
 "commercial":{
-"gn_articles":586,
+"gn_articles":580,
 "alt_articles":3,
-"gn_found_pct":13.7,
+"gn_found_pct":14.7,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,18 +145,18 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":414,
-"alt_articles":41,
-"gn_found_pct":34.8,
-"alt_only_pct":4.9
+"gn_articles":413,
+"alt_articles":43,
+"gn_found_pct":33.4,
+"alt_only_pct":4.7
 }
 },
 "delay":{
 "gn_hours":1.8,
-"gdelt_hours":0.7,
+"gdelt_hours":0.6,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":161
+"pairs":164
 },
 "misses_gn":[
 {
@@ -175,23 +175,22 @@
 "site_feeds":false
 },
 {
-"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
-"source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:58+00:00",
-"n":10,
+"title":"Perenco set to acquire TotalEnergies' stake in Yanga-Sendji offshore fields",
+"source":"Offshore Magazine",
+"date":"2026-12-16T01:16:43+00:00",
+"n":9,
 "trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
+"query":"site:offshore-mag.com gas OR LNG OR wind",
+"lang":"en",
 "topics":[
-"renewables",
 "deal"
 ],
 "outlets":[
-"ABC Bourse",
 "Bourse Direct",
 "Boursier.com",
 "Connaissance des Énergies",
-"Les Echos",
+"Investir Les Echos",
+"Offshore Magazine",
 "Option Finance"
 ],
 "site_feeds":false
@@ -219,6 +218,29 @@
 "site_feeds":false
 },
 {
+"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
+"source":"Haaretz",
+"date":"2026-12-12T06:55:00+00:00",
+"n":8,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"Business Standard",
+"HDFC Sky",
+"Haaretz",
+"The Economic Times",
+"The Guardian",
+"The Independent"
+],
+"site_feeds":false
+},
+{
 "title":"\"Nous ne laisserons pas la Russie arborer fièrement son drapeau\": les pays de l'Union Européenne ciblent les athlètes russes avec de nouvelles sanctions",
 "source":"RMC Sport",
 "date":"2026-12-11T17:21:11+00:00",
@@ -232,12 +254,33 @@
 "outlets":[
 "BFM",
 "Demócrata",
+"Franceinfo",
 "La Presse de Tunisie",
 "Le Soir",
-"RMC Sport",
-"franceinfo"
+"RMC Sport"
 ],
 "site_feeds":false
+},
+{
+"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
+"source":"Contexte",
+"date":"2026-12-11T07:03:09+00:00",
+"n":7,
+"trust":"press",
+"query":"site:contexte.com énergie",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Bloomberg.com",
+"Connaissance des Énergies",
+"Contexte",
+"L'Usine Nouvelle",
+"Reuters",
+"TradingView"
+],
+"site_feeds":true
 },
 {
 "title":"Current price of oil as of December 17, 2026",
@@ -295,46 +338,6 @@
 "site_feeds":false
 },
 {
-"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
-"source":"Haaretz",
-"date":"2026-12-12T06:55:00+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"BigGo Finance",
-"EnergyNow.com",
-"FXEmpire",
-"Haaretz",
-"Yahoo Finance"
-],
-"site_feeds":false
-},
-{
-"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
-"source":"The Economic Times",
-"date":"2026-12-12T04:42:23+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Standard",
-"HDFC Sky",
-"The Economic Times",
-"The Guardian",
-"The Independent"
-],
-"site_feeds":false
-},
-{
 "title":"Crude oil futures decline to their lowest level since August | Gulf Times",
 "source":"Gulf Times",
 "date":"2026-12-11T21:00:00+00:00",
@@ -355,45 +358,41 @@
 "site_feeds":false
 },
 {
-"title":"À la centrale nucléaire de Chinon, deux nouveaux EPR2 mais pas de mini réacteur privé : Newcleo renonce au projet",
-"source":"Actu.fr",
-"date":"2026-12-11T09:18:17+00:00",
+"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
+"source":"TradingView",
+"date":"2026-12-15T13:02:56+00:00",
 "n":6,
-"trust":"press",
-"query":"site:actu.fr électricité OR énergie OR gaz OR nucléaire OR éolien OR solaire OR EDF",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Actu.fr",
-"Boursier.com",
-"Connaissance des Énergies",
-"Contexte",
-"Les Echos"
-],
-"site_feeds":true
-},
-{
-"title":"Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
-"source":"IEA - International Energy Agency",
-"date":"2026-12-17T06:00:00+00:00",
-"n":5,
-"trust":"press",
-"query":"site:iea.org electricity OR power OR renewables OR gas OR nuclear",
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
 "topics":[
-"markets",
-"gas",
-"geopolitics"
+"markets"
 ],
 "outlets":[
-"CNBC",
-"IEA - International Energy Agency",
-"Natural Gas Intelligence",
-"Pipeline and Gas Journal"
+"TradingView"
 ],
+"noai":true,
 "site_feeds":false
+},
+{
+"title":"EU to Add Record 69.2 GW of Solar in 2026, Installations to Fall in 2027",
+"source":"Mercomindia.com",
+"date":"2026-12-17T05:57:51+00:00",
+"n":5,
+"trust":"press",
+"query":"\"SolarPower Europe\"",
+"lang":"en",
+"topics":[
+"renewables"
+],
+"outlets":[
+"BusinessGreen",
+"Mercomindia.com",
+"Traders Union",
+"Trending Now Sustainable Construction",
+"reNEWS"
+],
+"site_feeds":true
 },
 {
 "title":"Oil Futures Rebound Amid Gulf Shipping Threats",
@@ -456,6 +455,47 @@
 "site_feeds":true
 },
 {
+"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
+"source":"Connaissance des Énergies",
+"date":"2026-12-14T09:17:00+00:00",
+"n":5,
+"trust":"press",
+"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
+"lang":"fr",
+"topics":[
+"renewables",
+"deal"
+],
+"outlets":[
+"ABC Bourse",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Renewables Now"
+],
+"site_feeds":false
+},
+{
+"title":"Voici l’emplacement des 8 nouveaux réacteurs nucléaires EPR2 annoncés par Macron",
+"source":"Révolution Énergétique",
+"date":"2026-12-13T07:09:14+00:00",
+"n":5,
+"trust":"press",
+"query":"RTE électricité réseau",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Actu.fr",
+"Boursier.com",
+"Connaissance des Énergies",
+"Les Echos",
+"Révolution Énergétique"
+],
+"site_feeds":true
+},
+{
 "title":"Les stocks de gaz à un niveau exceptionnellement bas",
 "source":"7sur7.be",
 "date":"2026-12-12T07:29:41+00:00",
@@ -495,25 +535,6 @@
 "site_feeds":false
 },
 {
-"title":"EDF Approves $79 Billion French Reactors in Boon for Builders",
-"source":"Bloomberg.com",
-"date":"2026-12-10T17:19:41+00:00",
-"n":5,
-"trust":"press",
-"query":"site:bloomberg.com Europe power OR gas OR electricity OR EDF OR carbon",
-"lang":"en",
-"topics":[
-"power"
-],
-"outlets":[
-"Bloomberg.com",
-"L'Usine Nouvelle",
-"Reuters",
-"TradingView"
-],
-"site_feeds":true
-},
-{
 "title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
 "source":"Investing.com India",
 "date":"2026-12-15T13:47:30+00:00",
@@ -533,26 +554,58 @@
 ],
 "noai":true,
 "site_feeds":false
-},
-{
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
-"n":5,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
-"lang":"en",
-"topics":[
-"markets"
-],
-"outlets":[
-"TradingView"
-],
-"noai":true,
-"site_feeds":false
 }
 ],
 "misses_alt":[
+{
+"title":"BP acuerda vender su negocio en el mar del Norte a Serica Energy",
+"source":"Euronews.com",
+"date":"2026-12-14T11:00:00+00:00",
+"n":3,
+"trust":"press",
+"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Euronews.com"
+],
+"link":"https://es.euronews.com/2026/12/14/bp-acuerda-vender-su-negocio-del-mar-del-norte-a-serica-energy-por-hasta-3600-millones",
+"via":"gdelt"
+},
+{
+"title":"China and Houthis Traded Red Sea Safe Passage for Arms Parts",
+"source":"gCaptain",
+"date":"2026-12-17T14:30:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:gcaptain.com Hormuz OR tanker OR LNG OR \"Red Sea\"",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"gCaptain"
+],
+"link":"https://gcaptain.com/china-and-houthis-traded-red-sea-safe-passage-for-arms-parts/",
+"via":"gdelt"
+},
+{
+"title":"DMEGC Solar dévoile son nouveau module Extreme Anti-éblouissement",
+"source":"pv magazine France",
+"date":"2026-12-17T14:00:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:pv-magazine.fr",
+"lang":"fr",
+"topics":[
+"renewables"
+],
+"outlets":[
+"pv magazine France"
+],
+"link":"https://www.pv-magazine.fr/2026/12/17/dmegc-solar-devoile-son-nouveau-module-extreme-anti-eblouissement/",
+"via":"feed"
+},
 {
 "title":"Kazakhstan pledges reliable energy supplies to G20 countries",
 "source":"Euronews.com",
@@ -584,6 +637,21 @@
 ],
 "link":"https://www.techniques-ingenieur.fr/actualite/articles/openai-mesure-la-consommation-deau-et-delectricite-de-lia-167206/",
 "via":"gdelt"
+},
+{
+"title":"Indian rupee slips as corporate dollar bids rise alongside oil, dollar",
+"source":"Business Recorder",
+"date":"2026-12-17T08:01:31+00:00",
+"n":1,
+"trust":"press",
+"query":"site:brecorder.com oil prices OR Brent OR LNG",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Business Recorder"
+],
+"link":"https://www.brecorder.com/news/40454075/indian-rupee-slips-as-corporate-dollar-bids-rise-alongside-oil-dollar",
+"via":"feed"
 },
 {
 "title":"Centalion Triples Texas LNG Purchase Commitment Ahead of 2027 FID",
@@ -816,40 +884,6 @@
 "link":"https://en.apa.az/energy-and-industry/brent-crude-oil-price-approaches-88-542795",
 "via":"gdelt",
 "noai":true
-},
-{
-"title":"La Sierra Leone ambitionne de multiplier par plus de deux l'accès à l'électricité d'ici 2030",
-"source":"fr.allafrica.com",
-"date":"2026-12-17T05:00:00+00:00",
-"n":1,
-"trust":"unverified",
-"query":"acc",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"fr.allafrica.com"
-],
-"link":"https://fr.allafrica.com/stories/202612170028.html",
-"via":"gdelt",
-"noai":true
-},
-{
-"title":"Global crude oil prices rise as Brent reaches $85.10 per barrel",
-"source":"dailytimes.com.pk",
-"date":"2026-12-15T09:00:00+00:00",
-"n":1,
-"trust":"unverified",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[],
-"outlets":[
-"dailytimes.com.pk"
-],
-"link":"https://dailytimes.com.pk/1596432/global-crude-oil-prices-rise-as-brent-reaches-85-10-per-barrel/",
-"via":"gdelt",
-"noai":true
 }
 ],
 "history":[
@@ -905,12 +939,12 @@
 },
 {
 "date":"2026-12-17",
-"gn_found_pct":11.9,
-"gn_found_with_site_pct":15.8,
-"alt_only_pct":10.8,
-"gn_stories":2181,
-"alt_stories":167,
-"gdelt_hours":0.7,
+"gn_found_pct":12.4,
+"gn_found_with_site_pct":16.4,
+"alt_only_pct":12.7,
+"gn_stories":2186,
+"alt_stories":173,
+"gdelt_hours":0.6,
 "gn_hours":1.8
 }
 ]
