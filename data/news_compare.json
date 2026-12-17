@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T04:59:51+00:00",
+"updated":"2026-12-17T05:59:56+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,22 +7,22 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-10T04:59:51+00:00",
-"to":"2026-12-17T04:59:51+00:00",
+"from":"2026-12-10T05:59:56+00:00",
+"to":"2026-12-17T05:59:56+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2199,
-"alt_stories":153,
-"gn_articles":3239,
-"alt_articles":240,
-"gn_found_pct":11.1,
-"gn_found_with_site_pct":14.6,
-"alt_only_pct":10.5,
+"gn_stories":2191,
+"alt_stories":156,
+"gn_articles":3231,
+"alt_articles":244,
+"gn_found_pct":11.2,
+"gn_found_with_site_pct":14.9,
+"alt_only_pct":11.5,
 "gn_articles_same_pct":5.3,
-"alt_gdelt_articles":105,
+"alt_gdelt_articles":109,
 "alt_feed_articles":135
 },
 "by_topic":{
@@ -39,72 +39,72 @@
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":136,
-"gn_found_pct":10.3,
+"gn_stories":137,
+"gn_found_pct":9.5,
 "alt_stories":10,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":328,
-"gn_found_pct":14.6,
-"alt_stories":31,
-"alt_only_pct":19.4
+"gn_stories":329,
+"gn_found_pct":14.3,
+"alt_stories":32,
+"alt_only_pct":18.8
 },
 "geopolitics":{
-"gn_stories":343,
-"gn_found_pct":32.7,
-"alt_stories":41,
-"alt_only_pct":7.3
+"gn_stories":345,
+"gn_found_pct":34.5,
+"alt_stories":40,
+"alt_only_pct":7.5
 },
 "markets":{
-"gn_stories":134,
-"gn_found_pct":8.2,
+"gn_stories":133,
+"gn_found_pct":8.3,
 "alt_stories":6,
 "alt_only_pct":33.3
 },
 "other":{
 "gn_stories":854,
-"gn_found_pct":6.3,
-"alt_stories":40,
-"alt_only_pct":15.0
+"gn_found_pct":6.2,
+"alt_stories":43,
+"alt_only_pct":16.3
 },
 "power":{
-"gn_stories":344,
+"gn_stories":340,
 "gn_found_pct":4.4,
-"alt_stories":17,
-"alt_only_pct":11.8
+"alt_stories":18,
+"alt_only_pct":16.7
 },
 "regulation":{
-"gn_stories":66,
-"gn_found_pct":10.6,
+"gn_stories":65,
+"gn_found_pct":10.8,
 "alt_stories":6,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":325,
-"gn_found_pct":11.1,
+"gn_stories":321,
+"gn_found_pct":10.6,
 "alt_stories":34,
 "alt_only_pct":2.9
 },
 "support":{
-"gn_stories":8,
-"gn_found_pct":12.5,
+"gn_stories":7,
+"gn_found_pct":14.3,
 "alt_stories":1,
 "alt_only_pct":0.0
 }
 },
 "by_lang":{
 "en":{
-"gn_stories":1426,
-"gn_found_pct":14.3,
-"alt_stories":117,
-"alt_only_pct":12.0
+"gn_stories":1420,
+"gn_found_pct":14.6,
+"alt_stories":119,
+"alt_only_pct":12.6
 },
 "fr":{
-"gn_stories":773,
-"gn_found_pct":5.0,
-"alt_stories":36,
-"alt_only_pct":5.6
+"gn_stories":771,
+"gn_found_pct":4.9,
+"alt_stories":37,
+"alt_only_pct":8.1
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":1995,
-"alt_articles":183,
-"gn_found_pct":18.7,
-"alt_only_pct":9.8
+"gn_articles":2026,
+"alt_articles":171,
+"gn_found_pct":19.3,
+"alt_only_pct":10.5
 },
 "association":{
 "gn_articles":16,
@@ -127,15 +127,15 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":143,
-"alt_articles":11,
-"gn_found_pct":50.3,
-"alt_only_pct":0.0
+"gn_articles":158,
+"alt_articles":14,
+"gn_found_pct":53.8,
+"alt_only_pct":7.1
 },
 "commercial":{
-"gn_articles":558,
+"gn_articles":589,
 "alt_articles":3,
-"gn_found_pct":12.0,
+"gn_found_pct":13.6,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,10 +145,10 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":501,
-"alt_articles":43,
-"gn_found_pct":35.7,
-"alt_only_pct":2.3
+"gn_articles":416,
+"alt_articles":56,
+"gn_found_pct":35.1,
+"alt_only_pct":3.6
 }
 },
 "delay":{
@@ -177,7 +177,7 @@
 "title":"Le prix de référence du gaz va encore augmenter, de 3,9 % en janvier",
 "source":"20 Minutes",
 "date":"2026-12-10T10:18:00+00:00",
-"n":13,
+"n":11,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
@@ -195,10 +195,10 @@
 "site_feeds":true
 },
 {
-"title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
+"title":"TotalEnergies cède des champs congolais et renforce Casa dos Ventos",
 "source":"Connaissance des Énergies",
-"date":"2026-12-14T09:17:00+00:00",
-"n":9,
+"date":"2026-12-14T09:17:58+00:00",
+"n":10,
 "trust":"press",
 "query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
 "lang":"fr",
@@ -217,24 +217,25 @@
 "site_feeds":false
 },
 {
-"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
-"source":"Capital.fr",
-"date":"2026-12-10T13:49:19+00:00",
-"n":9,
+"title":"Gaz : le prix de référence va augmenter de près de 4 % au 1er janvier, voici l’impact sur les factures",
+"source":"Yahoo Actualités",
+"date":"2026-12-10T13:21:00+00:00",
+"n":10,
 "trust":"press",
 "query":"\"Commission de régulation de l'énergie\"",
 "lang":"fr",
 "topics":[
+"regulation",
 "markets",
 "gas"
 ],
 "outlets":[
-"Capital.fr",
-"Charente Libre",
+"BFM",
 "Econostrum.info",
-"FranceTransactions.com",
+"Jean-Marc Morandini",
+"L'Indépendant",
 "La Montagne",
-"La Provence"
+"Le Berry Républicain"
 ],
 "site_feeds":true
 },
@@ -259,29 +260,6 @@
 "Qatar Tribune"
 ],
 "site_feeds":false
-},
-{
-"title":"Le prix repère du gaz en France va augmenter de 3,9 % au 1er janvier",
-"source":"Connaissance des Énergies",
-"date":"2026-12-10T09:30:00+00:00",
-"n":8,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"regulation",
-"markets",
-"gas"
-],
-"outlets":[
-"BFM",
-"Connaissance des Énergies",
-"Jean-Marc Morandini",
-"L'Indépendant",
-"Le Figaro",
-"Ouest-France"
-],
-"site_feeds":true
 },
 {
 "title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
@@ -326,21 +304,25 @@
 "site_feeds":false
 },
 {
-"title":"Wells Fargo downgrades BJ's Wholesale Club Hldgs to Equal-Weight from Overweight, lowers price target to $105",
-"source":"TradingView",
-"date":"2026-12-15T13:02:56+00:00",
+"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
+"source":"Contexte",
+"date":"2026-12-11T07:03:09+00:00",
 "n":7,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
-"lang":"en",
+"trust":"press",
+"query":"site:contexte.com énergie",
+"lang":"fr",
 "topics":[
-"markets"
+"power"
 ],
 "outlets":[
+"Bloomberg.com",
+"Connaissance des Énergies",
+"Contexte",
+"L'Usine Nouvelle",
+"Reuters",
 "TradingView"
 ],
-"noai":true,
-"site_feeds":false
+"site_feeds":true
 },
 {
 "title":"Current price of oil as of December 16, 2026",
@@ -377,13 +359,13 @@
 "site_feeds":true
 },
 {
-"title":"1 million metric tpy: Venture Global signs 20-year LNG supply deal with PetroChina",
-"source":"Pipeline and Gas Journal",
-"date":"2026-12-15T20:14:18+00:00",
+"title":"Venture Global et PetroChina annoncent la conclusion d’un contrat d’achat et de vente de GNL d’une durée de 20 ans",
+"source":"Business Wire",
+"date":"2026-12-16T02:22:00+00:00",
 "n":6,
 "trust":"press",
-"query":"site:pgjonline.com LNG OR gas OR pipeline Europe",
-"lang":"en",
+"query":"GNL Europe approvisionnement",
+"lang":"fr",
 "topics":[
 "support",
 "gas",
@@ -440,83 +422,23 @@
 "site_feeds":false
 },
 {
-"title":"EDF valide les six premiers EPR2 sous deux conditions suspensives",
-"source":"Connaissance des Énergies",
-"date":"2026-12-10T18:15:45+00:00",
-"n":6,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Bloomberg.com",
-"Connaissance des Énergies",
-"L'Usine Nouvelle",
-"Reuters",
-"TradingView"
-],
-"site_feeds":true
-},
-{
-"title":"Iron Ore Hits a Four-Year Low With a Bigger Surplus Coming in 2027",
-"source":"Crude Oil Prices Today | OilPrice.com",
-"date":"2026-12-16T17:30:00+00:00",
-"n":5,
-"trust":"press",
-"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
-"lang":"en",
-"topics":[
-"markets"
-],
-"outlets":[
-"Crude Oil Prices Today | OilPrice.com",
-"Oninvest",
-"Trading Economics",
-"UkrMedia News"
-],
-"site_feeds":false
-},
-{
-"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
-"source":"Reuters",
-"date":"2026-12-14T15:01:53+00:00",
+"title":"Oil Futures Rebound Amid Gulf Shipping Threats",
+"source":"WSJ",
+"date":"2026-12-16T20:19:00+00:00",
 "n":5,
 "trust":"press",
 "query":"Brent crude oil prices",
 "lang":"en",
 "topics":[
-"geopolitics"
+"markets"
 ],
 "outlets":[
 "Business Recorder",
-"CNBC",
-"Inspenet",
-"Reuters",
-"Yahoo Finance"
+"EnergyNow",
+"EnergyNow.com",
+"WSJ"
 ],
 "site_feeds":false
-},
-{
-"title":"Voici l’emplacement des 8 nouveaux réacteurs nucléaires EPR2 annoncés par Macron",
-"source":"Révolution Énergétique",
-"date":"2026-12-13T07:09:14+00:00",
-"n":5,
-"trust":"press",
-"query":"RTE électricité réseau",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Boursier.com",
-"Connaissance des Énergies",
-"Contexte",
-"Les Echos",
-"Révolution Énergétique"
-],
-"site_feeds":true
 },
 {
 "title":"Les stocks de gaz à un niveau exceptionnellement bas",
@@ -555,6 +477,83 @@
 "Yahoo Finance",
 "سانا"
 ],
+"site_feeds":false
+},
+{
+"title":"Transport, Telecommunications and Energy Council (Energy), 10 dicembre 2026",
+"source":"Council, European Union",
+"date":"2026-12-11T03:41:46+00:00",
+"n":5,
+"trust":"press",
+"query":"site:consilium.europa.eu energy OR electricity OR gas OR grids OR carbon",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Council, European Union"
+],
+"site_feeds":false
+},
+{
+"title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
+"source":"Capital.fr",
+"date":"2026-12-10T13:49:19+00:00",
+"n":5,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"markets",
+"gas"
+],
+"outlets":[
+"Capital.fr",
+"Charente Libre",
+"FranceTransactions.com",
+"La Provence",
+"MCE TV"
+],
+"site_feeds":false
+},
+{
+"title":"Nouvelle mauvaise surprise pour les ménages : le prix du gaz augmente encore au 1er janvier, voici qui paiera 12 euros de plus par mois",
+"source":"Midi Libre",
+"date":"2026-12-10T10:02:00+00:00",
+"n":5,
+"trust":"press",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
+"topics":[
+"markets",
+"gas"
+],
+"outlets":[
+"Actu.fr",
+"Commission de régulation de l'énergie | CRE",
+"Connaissance des Énergies",
+"Midi Libre",
+"www.prudencia.media"
+],
+"site_feeds":true
+},
+{
+"title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
+"source":"Investing.com India",
+"date":"2026-12-15T13:47:30+00:00",
+"n":5,
+"trust":"commercial",
+"query":"\"guarantees of origin\" market",
+"lang":"en",
+"topics":[
+"deal"
+],
+"outlets":[
+"01net",
+"Investing.com France",
+"Investing.com India",
+"Investing.com UK",
+"TradingView"
+],
+"noai":true,
 "site_feeds":false
 }
 ],
@@ -813,6 +812,40 @@
 "via":"feed"
 },
 {
+"title":"Brent crude oil price approaches $88",
+"source":"Apa.az",
+"date":"2026-12-17T05:30:00+00:00",
+"n":1,
+"trust":"state",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Apa.az"
+],
+"link":"https://en.apa.az/energy-and-industry/brent-crude-oil-price-approaches-88-542795",
+"via":"gdelt",
+"noai":true
+},
+{
+"title":"La Sierra Leone ambitionne de multiplier par plus de deux l'accès à l'électricité d'ici 2030",
+"source":"fr.allafrica.com",
+"date":"2026-12-17T05:00:00+00:00",
+"n":1,
+"trust":"unverified",
+"query":"acc",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"fr.allafrica.com"
+],
+"link":"https://fr.allafrica.com/stories/202612170028.html",
+"via":"gdelt",
+"noai":true
+},
+{
 "title":"Global crude oil prices rise as Brent reaches $85.10 per barrel",
 "source":"dailytimes.com.pk",
 "date":"2026-12-15T09:00:00+00:00",
@@ -882,11 +915,11 @@
 },
 {
 "date":"2026-12-17",
-"gn_found_pct":11.1,
-"gn_found_with_site_pct":14.6,
-"alt_only_pct":10.5,
-"gn_stories":2199,
-"alt_stories":153,
+"gn_found_pct":11.2,
+"gn_found_with_site_pct":14.9,
+"alt_only_pct":11.5,
+"gn_stories":2191,
+"alt_stories":156,
 "gdelt_hours":0.7,
 "gn_hours":1.9
 }

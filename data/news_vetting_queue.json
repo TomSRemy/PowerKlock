@@ -1,23 +1,11 @@
 {
- "updated": "2026-12-17T04:47:44+00:00",
+ "updated": "2026-12-17T05:47:28+00:00",
  "outlets": [
   {
    "outlet": "Hollister Co.",
    "site": "rechargenews.com",
-   "n": 5,
+   "n": 4,
    "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "echoduberry.fr",
-   "site": "echoduberry.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Enlit World",
-   "site": "enlit.world",
-   "n": 1,
-   "first_seen": "2026-12-16"
   },
   {
    "outlet": "FrenchBreaches",
@@ -32,70 +20,22 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "HorizonActu.fr",
-   "site": "horizonactu.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "mediacongo.net",
-   "site": "mediacongo.net",
+   "outlet": "Hollister",
+   "site": "rechargenews.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Mon Auto Neuve",
-   "site": "monautoneuve.fr",
+   "outlet": "L'Automobile Magazine",
+   "site": "automobile-magazine.fr",
    "n": 1,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
   },
   {
    "outlet": "Nessma TV",
    "site": "nessma.tv",
    "n": 1,
    "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Newsquawk",
-   "site": "newsquawk.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Philenews",
-   "site": "en.philenews.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Review Energy",
-   "site": "review-energy.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Saur Energy",
-   "site": "saurenergy.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "SecretNews",
-   "site": "secretnews.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Tchadinfos",
-   "site": "tchadinfos.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Telecompaper",
-   "site": "telecompaper.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
   },
   {
    "outlet": "TWZ",
@@ -120,18 +60,6 @@
    "site": "w.media",
    "n": 1,
    "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Zepros BÂTIMENT",
-   "site": "bati.zepros.fr",
-   "n": 1,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "Министерство иностранных дел Российской Федерации",
-   "site": "mid.ru",
-   "n": 1,
-   "first_seen": "2026-12-16"
   }
  ]
 }
