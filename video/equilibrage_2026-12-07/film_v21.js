@@ -566,7 +566,7 @@
       refLine(ch, 200, C.sec, 'd\'ordinaire : environ 200 €/MWh', E(st(1, 0.3, 0.5)));
       const tr = lerp(10, 17, R6span()); // one steady climb, no stop (Tom, 16 Dec.)
       const segs = qpts(ch, D.afrr, { step: true, upto: tr, from: 10, to: 17 }); area(ch, segs, C.txt, 0.22, 0.02); lines(segs, C.txt, 3);
-      refLine(ch, 15000, C.y, 'plafond : 15 000 €/MWh', E(st(2, 0.5, 0.65)));
+      refLine(ch, 15000, C.y, 'plafond : 15 000 €/MWh', E(clamp((R6span() - 0.68) / 0.15))); // appears as the curve reaches the cap and the caption says « plafond »
       const x = ch.X(15.375), y = ch.Y(D.chk.afrr1515);
       const kc = E(clamp((tr - 15.3) / 0.35)), xa = ch.X(15.25), xb = Math.min(ch.X(15.5), ch.X(tr));
       if (kc > 0 && xb > xa) { withA(kc, () => { ctx.fillStyle = vgrad(y, box.y + box.h, C.y, 0.3, 0.02); ctx.fillRect(xa, y, xb - xa, box.y + box.h - y); }); line([[xa, y], [xb, y]], C.y, 3.5, null, kc); } // le quart d'heure de 15 h 15
