@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:47:19+00:00",
+ "updated": "2026-12-17T15:47:46+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -14,14 +14,14 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "01net",
-   "site": "01net.it",
+   "outlet": "Actualités Ukrinform",
+   "site": "ukrinform.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Actualités Ukrinform",
-   "site": "ukrinform.fr",
+   "outlet": "Bankingnews",
+   "site": "bankingnews.gr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -52,6 +52,24 @@
   {
    "outlet": "La Vie Économique du Sud-Ouest",
    "site": "vie-economique.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Les Surligneurs",
+   "site": "lessurligneurs.eu",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Manufacturing Digital",
+   "site": "manufacturingdigital.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Montpellier.fr",
+   "site": "montpellier.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
