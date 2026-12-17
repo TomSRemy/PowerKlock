@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T10:47:46+00:00",
+ "updated": "2026-12-17T11:27:41+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -17,18 +17,6 @@
    "outlet": "Économie Matin",
    "site": "economiematin.fr",
    "n": 2,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "01net",
-   "site": "01net.it",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Bankingnews",
-   "site": "bankingnews.gr",
-   "n": 1,
    "first_seen": "2026-12-17"
   },
   {
@@ -64,6 +52,12 @@
   {
    "outlet": "SWI swissinfo.ch",
    "site": "swissinfo.ch",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "The Real Economy Blog",
+   "site": "realeconomy.rsmus.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
