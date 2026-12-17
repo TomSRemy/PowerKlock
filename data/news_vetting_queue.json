@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:47:39+00:00",
+ "updated": "2026-12-17T18:47:24+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -68,6 +68,12 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "L'Ardennais",
+   "site": "lardennais.fr",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "L'Automobile Magazine",
    "site": "automobile-magazine.fr",
    "n": 1,
@@ -104,14 +110,14 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "The Real Economy Blog",
-   "site": "realeconomy.rsmus.com",
+   "outlet": "Techerati",
+   "site": "techerati.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Türkiye Today",
-   "site": "turkiyetoday.com",
+   "outlet": "The Real Economy Blog",
+   "site": "realeconomy.rsmus.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },

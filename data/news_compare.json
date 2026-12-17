@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T17:57:30+00:00",
+"updated":"2026-12-17T18:58:21+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,28 +7,28 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-10T17:57:30+00:00",
-"to":"2026-12-17T17:57:30+00:00",
+"from":"2026-12-10T18:58:21+00:00",
+"to":"2026-12-17T18:58:21+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2191,
-"alt_stories":175,
-"gn_articles":3259,
-"alt_articles":276,
-"gn_found_pct":12.7,
-"gn_found_with_site_pct":17.0,
-"alt_only_pct":10.9,
-"gn_articles_same_pct":5.9,
-"alt_gdelt_articles":132,
-"alt_feed_articles":144
+"gn_stories":2205,
+"alt_stories":176,
+"gn_articles":3276,
+"alt_articles":279,
+"gn_found_pct":12.8,
+"gn_found_with_site_pct":17.1,
+"alt_only_pct":9.7,
+"gn_articles_same_pct":6.1,
+"alt_gdelt_articles":134,
+"alt_feed_articles":145
 },
 "by_topic":{
 "build":{
 "gn_stories":25,
-"gn_found_pct":8.0,
+"gn_found_pct":12.0,
 "alt_stories":3,
 "alt_only_pct":0.0
 },
@@ -40,39 +40,39 @@
 },
 "deal":{
 "gn_stories":134,
-"gn_found_pct":10.4,
-"alt_stories":11,
+"gn_found_pct":11.9,
+"alt_stories":12,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":328,
-"gn_found_pct":16.5,
+"gn_stories":324,
+"gn_found_pct":16.4,
 "alt_stories":34,
 "alt_only_pct":14.7
 },
 "geopolitics":{
-"gn_stories":345,
-"gn_found_pct":37.4,
-"alt_stories":49,
-"alt_only_pct":6.1
+"gn_stories":354,
+"gn_found_pct":38.1,
+"alt_stories":50,
+"alt_only_pct":6.0
 },
 "markets":{
-"gn_stories":123,
-"gn_found_pct":8.9,
+"gn_stories":122,
+"gn_found_pct":7.4,
 "alt_stories":6,
 "alt_only_pct":16.7
 },
 "other":{
-"gn_stories":841,
-"gn_found_pct":7.5,
-"alt_stories":46,
-"alt_only_pct":15.2
+"gn_stories":842,
+"gn_found_pct":7.1,
+"alt_stories":45,
+"alt_only_pct":15.6
 },
 "power":{
-"gn_stories":335,
-"gn_found_pct":4.8,
-"alt_stories":18,
-"alt_only_pct":22.2
+"gn_stories":340,
+"gn_found_pct":5.6,
+"alt_stories":19,
+"alt_only_pct":15.8
 },
 "regulation":{
 "gn_stories":63,
@@ -81,10 +81,10 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":333,
-"gn_found_pct":12.9,
+"gn_stories":337,
+"gn_found_pct":13.1,
 "alt_stories":41,
-"alt_only_pct":4.9
+"alt_only_pct":2.4
 },
 "support":{
 "gn_stories":5,
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1412,
-"gn_found_pct":17.0,
-"alt_stories":137,
+"gn_stories":1418,
+"gn_found_pct":17.1,
+"alt_stories":138,
 "alt_only_pct":10.9
 },
 "fr":{
-"gn_stories":779,
-"gn_found_pct":5.0,
+"gn_stories":787,
+"gn_found_pct":5.2,
 "alt_stories":38,
-"alt_only_pct":10.5
+"alt_only_pct":5.3
 }
 },
 "by_trust":{
@@ -115,27 +115,27 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2047,
-"alt_articles":209,
-"gn_found_pct":22.4,
-"alt_only_pct":9.6
+"gn_articles":2052,
+"alt_articles":211,
+"gn_found_pct":22.6,
+"alt_only_pct":8.5
 },
 "association":{
-"gn_articles":20,
+"gn_articles":21,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":173,
+"gn_articles":174,
 "alt_articles":20,
-"gn_found_pct":57.2,
+"gn_found_pct":55.7,
 "alt_only_pct":5.0
 },
 "commercial":{
-"gn_articles":581,
+"gn_articles":588,
 "alt_articles":3,
-"gn_found_pct":15.5,
+"gn_found_pct":14.8,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,18 +145,18 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":411,
-"alt_articles":44,
-"gn_found_pct":34.1,
-"alt_only_pct":2.3
+"gn_articles":414,
+"alt_articles":45,
+"gn_found_pct":33.8,
+"alt_only_pct":2.2
 }
 },
 "delay":{
 "gn_hours":1.8,
-"gdelt_hours":0.6,
+"gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":174
+"pairs":181
 },
 "misses_gn":[
 {
@@ -404,7 +404,7 @@
 {
 "title":"Telehouse signs new power agreement for London Docklands campus",
 "source":"Telecompaper",
-"date":"2026-12-16T11:32:34+00:00",
+"date":"2026-12-16T11:29:00+00:00",
 "n":5,
 "trust":"press",
 "query":"\"power purchase agreement\" Europe",
@@ -421,26 +421,6 @@
 "Telecompaper"
 ],
 "site_feeds":false
-},
-{
-"title":"EDF autorise Framatome à construire une forge d’un milliard d’euros",
-"source":"Connaissance des Énergies",
-"date":"2026-12-15T20:45:49+00:00",
-"n":5,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"build",
-"power"
-],
-"outlets":[
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Tesla Mag"
-],
-"site_feeds":true
 },
 {
 "title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
@@ -558,26 +538,27 @@
 ],
 "noai":true,
 "site_feeds":false
+},
+{
+"title":"Houthi attack on Saudi power plant - Al Jazeera",
+"source":"Al Jazeera",
+"date":"2026-12-17T06:46:16+00:00",
+"n":4,
+"trust":"press",
+"query":"site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
+"lang":"en",
+"topics":[
+"geopolitics",
+"power"
+],
+"outlets":[
+"Al Jazeera",
+"Business Recorder"
+],
+"site_feeds":false
 }
 ],
 "misses_alt":[
-{
-"title":"DMEGC Solar dévoile son nouveau module Extreme Anti-éblouissement",
-"source":"pv magazine France",
-"date":"2026-12-17T14:00:00+00:00",
-"n":1,
-"trust":"press",
-"query":"site:pv-magazine.fr",
-"lang":"fr",
-"topics":[
-"renewables"
-],
-"outlets":[
-"pv magazine France"
-],
-"link":"https://www.pv-magazine.fr/2026/12/17/dmegc-solar-devoile-son-nouveau-module-extreme-anti-eblouissement/",
-"via":"feed"
-},
 {
 "title":"China and Houthis Traded Red Sea Safe Passage for Arms Parts",
 "source":"gCaptain",
@@ -608,23 +589,6 @@
 "Euronews.com"
 ],
 "link":"https://www.euronews.com/2026/12/17/kazakhstan-pledges-reliable-energy-supplies-to-g20-countries",
-"via":"gdelt"
-},
-{
-"title":"OpenAI mesure la consommation d'eau et d'électricité de l'IA",
-"source":"Techniques de l'Ingénieur",
-"date":"2026-12-17T12:00:00+00:00",
-"n":1,
-"trust":"press",
-"query":"site:techniques-ingenieur.fr électricité OR énergie OR renouvelables OR stockage",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Techniques de l'Ingénieur"
-],
-"link":"https://www.techniques-ingenieur.fr/actualite/articles/openai-mesure-la-consommation-deau-et-delectricite-de-lia-167206/",
 "via":"gdelt"
 },
 {
@@ -931,12 +895,12 @@
 },
 {
 "date":"2026-12-17",
-"gn_found_pct":12.7,
-"gn_found_with_site_pct":17.0,
-"alt_only_pct":10.9,
-"gn_stories":2191,
-"alt_stories":175,
-"gdelt_hours":0.6,
+"gn_found_pct":12.8,
+"gn_found_with_site_pct":17.1,
+"alt_only_pct":9.7,
+"gn_stories":2205,
+"alt_stories":176,
+"gdelt_hours":0.7,
 "gn_hours":1.8
 }
 ]
