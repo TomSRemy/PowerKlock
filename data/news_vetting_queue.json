@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:46:22+00:00",
+ "updated": "2026-12-17T17:47:39+00:00",
  "outlets": [
   {
    "outlet": "The Portugal News",
@@ -14,8 +14,20 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "Actualités Ukrinform",
    "site": "ukrinform.fr",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "ardennesactus.fr",
+   "site": "ardennesactus.fr",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -38,8 +50,20 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "Firstpost",
+   "site": "firstpost.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "FrenchBreaches",
    "site": "frenchbreaches.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-17"
   },
