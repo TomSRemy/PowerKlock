@@ -1,11 +1,11 @@
-⚡ Lundi 7 décembre à 15h15, le prix de règlement des écarts a atteint **4 711 €/MWh** en France. Un niveau inédit depuis au moins 2016, et quatorze fois le prix spot du même quart d'heure.
+⚡ Lundi 7 décembre à 15h15, le prix de règlement des écarts a atteint 4 711 €/MWh en France. Un niveau inédit depuis au moins 2016.
 
-Tout part d'une double erreur de prévision : moins de soleil et plus de consommation qu'annoncé la veille.
+Tout part d'une double erreur de prévision : une consommation sous-estimée et une production solaire en berne par rapport aux prévisions de la veille.
 
-Alors comment passe-t-on d'une erreur de météo à un prix à quatre chiffres ? Pourquoi presque tout le monde s'est-il trompé dans le même sens ? Et combien cette seule journée a-t-elle coûté à un agrégateur solaire ?
+Alors comment passe-t-on d'une erreur de météo à un prix à quatre chiffres ? Pourquoi la majorité des acteurs se sont-ils trompés dans le même sens ? Et à quel point cette journée a-t-elle été inédite dans l'histoire récente du marché de l'électricité ?
 
-On vous explique tout en 4 minutes dans la vidéo 👇
+Tentative d'explication en 4 minutes dans la vidéo 👇
 
-Et vous, lundi 7 décembre à 15h15, vous étiez long ou court ? 😅
+Et vous, lundi 7 décembre à 15h15, vous étiez long ou court ?
 
 #power #Electricité #MarchésÉnergie #Equilibrage #Flexibilité
