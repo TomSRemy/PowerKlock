@@ -1,15 +1,9 @@
 {
- "updated": "2026-12-17T09:45:52+00:00",
+ "updated": "2026-12-17T10:47:46+00:00",
  "outlets": [
   {
-   "outlet": "Hollister",
-   "site": "rechargenews.com",
-   "n": 3,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Hollister Co.",
-   "site": "rechargenews.com",
+   "outlet": "The Portugal News",
+   "site": "theportugalnews.com",
    "n": 2,
    "first_seen": "2026-12-17"
   },
@@ -32,8 +26,26 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "Bankingnews",
+   "site": "bankingnews.gr",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "FrenchBreaches",
    "site": "frenchbreaches.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Hollister",
+   "site": "rechargenews.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Infomédiaire",
+   "site": "infomediaire.net",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -50,38 +62,14 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Oil & Gas Middle East",
-   "site": "oilandgasmiddleeast.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "stephanelarue.com",
-   "site": "stephanelarue.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "SWI swissinfo.ch",
    "site": "swissinfo.ch",
    "n": 1,
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "The Institute for Energy Research",
-   "site": "instituteforenergyresearch.org",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "Türkiye Today",
    "site": "turkiyetoday.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "vosactualites.com",
-   "site": "vosactualites.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
