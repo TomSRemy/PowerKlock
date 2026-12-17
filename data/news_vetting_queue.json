@@ -1,17 +1,11 @@
 {
- "updated": "2026-12-16T19:47:17+00:00",
+ "updated": "2026-12-17T04:47:44+00:00",
  "outlets": [
   {
-   "outlet": "Maison & Travaux",
-   "site": "maison-travaux.fr",
-   "n": 2,
-   "first_seen": "2026-12-16"
-  },
-  {
-   "outlet": "BusinessGreen",
-   "site": "businessgreen.com",
-   "n": 1,
-   "first_seen": "2026-12-16"
+   "outlet": "Hollister Co.",
+   "site": "rechargenews.com",
+   "n": 5,
+   "first_seen": "2026-12-17"
   },
   {
    "outlet": "echoduberry.fr",
@@ -26,22 +20,46 @@
    "first_seen": "2026-12-16"
   },
   {
+   "outlet": "FrenchBreaches",
+   "site": "frenchbreaches.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Goa Chronicle",
+   "site": "goachronicle.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "HorizonActu.fr",
    "site": "horizonactu.fr",
    "n": 1,
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "Internazionale",
-   "site": "internazionale.it",
+   "outlet": "mediacongo.net",
+   "site": "mediacongo.net",
    "n": 1,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
   },
   {
    "outlet": "Mon Auto Neuve",
    "site": "monautoneuve.fr",
    "n": 1,
    "first_seen": "2026-12-16"
+  },
+  {
+   "outlet": "Nessma TV",
+   "site": "nessma.tv",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Newsquawk",
+   "site": "newsquawk.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
   },
   {
    "outlet": "Philenews",
@@ -80,10 +98,28 @@
    "first_seen": "2026-12-16"
   },
   {
-   "outlet": "The Jerusalem Post",
-   "site": "jpost.com",
+   "outlet": "TWZ",
+   "site": "twz.com",
    "n": 1,
-   "first_seen": "2026-12-16"
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Türkiye Today",
+   "site": "turkiyetoday.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "vosactualites.com",
+   "site": "vosactualites.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "W.Media",
+   "site": "w.media",
+   "n": 1,
+   "first_seen": "2026-12-17"
   },
   {
    "outlet": "Zepros BÂTIMENT",
