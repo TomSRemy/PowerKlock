@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-17T11:56:55+00:00",
+"updated":"2026-12-17T12:58:50+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,23 +7,23 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-10T11:56:55+00:00",
-"to":"2026-12-17T11:56:55+00:00",
+"from":"2026-12-10T12:58:50+00:00",
+"to":"2026-12-17T12:58:50+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2189,
-"alt_stories":164,
-"gn_articles":3244,
-"alt_articles":253,
-"gn_found_pct":12.0,
-"gn_found_with_site_pct":15.6,
-"alt_only_pct":11.6,
-"gn_articles_same_pct":5.4,
+"gn_stories":2194,
+"alt_stories":165,
+"gn_articles":3255,
+"alt_articles":257,
+"gn_found_pct":11.5,
+"gn_found_with_site_pct":15.3,
+"alt_only_pct":10.9,
+"gn_articles_same_pct":5.5,
 "alt_gdelt_articles":123,
-"alt_feed_articles":130
+"alt_feed_articles":134
 },
 "by_topic":{
 "build":{
@@ -33,46 +33,46 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":26,
-"gn_found_pct":7.7,
+"gn_stories":27,
+"gn_found_pct":7.4,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
 "gn_stories":133,
-"gn_found_pct":10.5,
+"gn_found_pct":9.8,
 "alt_stories":11,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":324,
-"gn_found_pct":14.8,
+"gn_stories":321,
+"gn_found_pct":14.0,
 "alt_stories":32,
 "alt_only_pct":15.6
 },
 "geopolitics":{
-"gn_stories":348,
-"gn_found_pct":35.9,
-"alt_stories":41,
-"alt_only_pct":9.8
+"gn_stories":343,
+"gn_found_pct":35.0,
+"alt_stories":43,
+"alt_only_pct":4.7
 },
 "markets":{
-"gn_stories":116,
-"gn_found_pct":11.2,
+"gn_stories":121,
+"gn_found_pct":9.1,
 "alt_stories":6,
 "alt_only_pct":16.7
 },
 "other":{
-"gn_stories":851,
-"gn_found_pct":6.9,
-"alt_stories":46,
-"alt_only_pct":15.2
+"gn_stories":854,
+"gn_found_pct":6.7,
+"alt_stories":44,
+"alt_only_pct":15.9
 },
 "power":{
-"gn_stories":342,
+"gn_stories":343,
 "gn_found_pct":4.4,
-"alt_stories":17,
-"alt_only_pct":17.6
+"alt_stories":18,
+"alt_only_pct":22.2
 },
 "regulation":{
 "gn_stories":61,
@@ -81,14 +81,14 @@
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":332,
-"gn_found_pct":11.1,
+"gn_stories":335,
+"gn_found_pct":11.0,
 "alt_stories":38,
-"alt_only_pct":7.9
+"alt_only_pct":5.3
 },
 "support":{
-"gn_stories":7,
-"gn_found_pct":14.3,
+"gn_stories":6,
+"gn_found_pct":16.7,
 "alt_stories":1,
 "alt_only_pct":0.0
 }
@@ -96,15 +96,15 @@
 "by_lang":{
 "en":{
 "gn_stories":1416,
-"gn_found_pct":15.8,
+"gn_found_pct":15.2,
 "alt_stories":127,
-"alt_only_pct":12.6
+"alt_only_pct":11.0
 },
 "fr":{
-"gn_stories":773,
-"gn_found_pct":5.0,
-"alt_stories":37,
-"alt_only_pct":8.1
+"gn_stories":778,
+"gn_found_pct":4.9,
+"alt_stories":38,
+"alt_only_pct":10.5
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2027,
-"alt_articles":171,
-"gn_found_pct":20.3,
-"alt_only_pct":9.9
+"gn_articles":2033,
+"alt_articles":195,
+"gn_found_pct":20.4,
+"alt_only_pct":9.2
 },
 "association":{
 "gn_articles":15,
@@ -127,15 +127,15 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":169,
+"gn_articles":171,
 "alt_articles":18,
-"gn_found_pct":57.4,
+"gn_found_pct":57.3,
 "alt_only_pct":5.6
 },
 "commercial":{
 "gn_articles":592,
 "alt_articles":3,
-"gn_found_pct":14.0,
+"gn_found_pct":13.7,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,10 +145,10 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":415,
-"alt_articles":61,
-"gn_found_pct":34.9,
-"alt_only_pct":6.6
+"gn_articles":418,
+"alt_articles":41,
+"gn_found_pct":34.4,
+"alt_only_pct":4.9
 }
 },
 "delay":{
@@ -156,7 +156,7 @@
 "gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":152
+"pairs":156
 },
 "misses_gn":[
 {
@@ -200,7 +200,7 @@
 "title":"Oil falls on US House vote to curb Iran war, Netanyahu departure",
 "source":"Qatar Tribune",
 "date":"2026-12-13T00:53:10+00:00",
-"n":7,
+"n":8,
 "trust":"press",
 "query":"TTF gas prices Europe",
 "lang":"en",
@@ -217,6 +217,64 @@
 "Qatar Tribune"
 ],
 "site_feeds":false
+},
+{
+"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
+"source":"Haaretz",
+"date":"2026-12-12T06:55:00+00:00",
+"n":8,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"Business Standard",
+"HDFC Sky",
+"Haaretz",
+"The Economic Times",
+"The Guardian",
+"The Independent"
+],
+"site_feeds":false
+},
+{
+"title":"Current price of oil as of Dec. 17, 2026",
+"source":"Fortune",
+"date":"2026-12-17T12:00:00+00:00",
+"n":7,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Fortune"
+],
+"site_feeds":false
+},
+{
+"title":"Voici l’emplacement des 8 nouveaux réacteurs nucléaires EPR2 annoncés par Macron",
+"source":"Révolution Énergétique",
+"date":"2026-12-13T07:09:14+00:00",
+"n":7,
+"trust":"press",
+"query":"RTE électricité réseau",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Actu.fr",
+"Boursier.com",
+"Connaissance des Énergies",
+"Contexte",
+"Les Echos",
+"Révolution Énergétique"
+],
+"site_feeds":true
 },
 {
 "title":"\"Nous ne laisserons pas la Russie arborer fièrement son drapeau\": les pays de l'Union Européenne ciblent les athlètes russes avec de nouvelles sanctions",
@@ -238,27 +296,6 @@
 "franceinfo"
 ],
 "site_feeds":false
-},
-{
-"title":"[Nucléaire] Le conseil d’administration d’EDF donne le feu vert à la construction de six premiers EPR2",
-"source":"Contexte",
-"date":"2026-12-11T07:03:09+00:00",
-"n":7,
-"trust":"press",
-"query":"site:contexte.com énergie",
-"lang":"fr",
-"topics":[
-"power"
-],
-"outlets":[
-"Bloomberg.com",
-"Connaissance des Énergies",
-"Contexte",
-"L'Usine Nouvelle",
-"Reuters",
-"TradingView"
-],
-"site_feeds":true
 },
 {
 "title":"Mauvaise nouvelle pour votre facture de gaz : +3,9% au 1er janvier, mais pas pour tout le monde",
@@ -298,20 +335,6 @@
 "TradingView"
 ],
 "noai":true,
-"site_feeds":false
-},
-{
-"title":"Current price of oil as of December 16, 2026",
-"source":"Fortune",
-"date":"2026-12-16T20:16:52+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[],
-"outlets":[
-"Fortune"
-],
 "site_feeds":false
 },
 {
@@ -378,46 +401,6 @@
 "site_feeds":false
 },
 {
-"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
-"source":"Haaretz",
-"date":"2026-12-12T06:55:00+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"BigGo Finance",
-"EnergyNow.com",
-"FXEmpire",
-"Haaretz",
-"Yahoo Finance"
-],
-"site_feeds":false
-},
-{
-"title":"Crude oil prices dip 6%, hit lowest levels since August on hopes of de-escalation. Where are prices headed",
-"source":"The Economic Times",
-"date":"2026-12-12T04:42:23+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Standard",
-"HDFC Sky",
-"The Economic Times",
-"The Guardian",
-"The Independent"
-],
-"site_feeds":false
-},
-{
 "title":"Crude oil futures decline to their lowest level since August | Gulf Times",
 "source":"Gulf Times",
 "date":"2026-12-11T21:00:00+00:00",
@@ -434,24 +417,6 @@
 "The Economic Times",
 "UkrMedia News",
 "www.thenationalnews.com"
-],
-"site_feeds":false
-},
-{
-"title":"Houthi attack on Saudi power plant - Al Jazeera",
-"source":"Al Jazeera",
-"date":"2026-12-17T07:16:49+00:00",
-"n":5,
-"trust":"press",
-"query":"site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
-"lang":"en",
-"topics":[
-"geopolitics",
-"power"
-],
-"outlets":[
-"Al Jazeera",
-"Business Recorder"
 ],
 "site_feeds":false
 },
@@ -477,65 +442,6 @@
 "site_feeds":false
 },
 {
-"title":"EU to Add Record 69.2 GW of Solar in 2026, Installations to Fall in 2027",
-"source":"Mercomindia.com",
-"date":"2026-12-17T05:57:51+00:00",
-"n":5,
-"trust":"press",
-"query":"\"SolarPower Europe\"",
-"lang":"en",
-"topics":[
-"renewables"
-],
-"outlets":[
-"BusinessGreen",
-"Mercomindia.com",
-"Traders Union",
-"Trending Now Sustainable Construction",
-"reNEWS"
-],
-"site_feeds":true
-},
-{
-"title":"Oil Futures Rebound Amid Gulf Shipping Threats",
-"source":"WSJ",
-"date":"2026-12-16T20:19:00+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"markets"
-],
-"outlets":[
-"Business Recorder",
-"EnergyNow",
-"EnergyNow.com",
-"WSJ"
-],
-"site_feeds":false
-},
-{
-"title":"EDF autorise Framatome à construire une forge d’un milliard d’euros",
-"source":"Connaissance des Énergies",
-"date":"2026-12-15T20:45:49+00:00",
-"n":5,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
-"topics":[
-"build",
-"power"
-],
-"outlets":[
-"Boursier.com",
-"Connaissance des Énergies",
-"Les Echos",
-"Tesla Mag"
-],
-"site_feeds":true
-},
-{
 "title":"Les stocks de gaz à un niveau exceptionnellement bas",
 "source":"7sur7.be",
 "date":"2026-12-12T07:29:41+00:00",
@@ -553,25 +459,140 @@
 "Sudinfo"
 ],
 "site_feeds":false
-}
-],
-"misses_alt":[
+},
 {
-"title":"Has the Oil Industry Found a Way Around the Hormuz Crisis?",
-"source":"Marine News Magazine",
-"date":"2026-12-17T08:55:18+00:00",
-"n":1,
+"title":"CLOSING THE WEEK: Oil Prices Plunge on Iran Peace Hopes — WTI and Brent Lose More Than 7% for the Week",
+"source":"EnergyNow.com",
+"date":"2026-12-11T21:59:42+00:00",
+"n":5,
 "trust":"press",
-"query":"site:marinelink.com oil OR LNG OR Hormuz OR tanker",
+"query":"Brent crude oil prices",
 "lang":"en",
 "topics":[
 "geopolitics"
 ],
 "outlets":[
-"Marine News Magazine"
+"BigGo Finance",
+"EnergyNow.com",
+"FXEmpire",
+"Yahoo Finance"
 ],
-"link":"https://www.marinelink.com/news/oil-industry-found-a-around-hormuz-crisis-545154",
-"via":"feed"
+"site_feeds":false
+},
+{
+"title":"Oil Prices Plunge as Potential Middle East De-escalation Eases Global Supply Fears",
+"source":"EnergyNow.com",
+"date":"2026-12-11T11:27:00+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"EnergyNow",
+"EnergyNow.com",
+"Kurdistan24",
+"Yahoo Finance",
+"سانا"
+],
+"site_feeds":false
+},
+{
+"title":"EDF Approves $79 Billion French Reactors in Boon for Builders",
+"source":"Bloomberg.com",
+"date":"2026-12-10T17:19:41+00:00",
+"n":5,
+"trust":"press",
+"query":"site:bloomberg.com Europe power OR gas OR electricity OR EDF OR carbon",
+"lang":"en",
+"topics":[
+"power"
+],
+"outlets":[
+"Bloomberg.com",
+"L'Usine Nouvelle",
+"Reuters",
+"TradingView"
+],
+"site_feeds":true
+},
+{
+"title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
+"source":"Investing.com India",
+"date":"2026-12-15T13:47:30+00:00",
+"n":5,
+"trust":"commercial",
+"query":"\"guarantees of origin\" market",
+"lang":"en",
+"topics":[
+"deal"
+],
+"outlets":[
+"01net",
+"Investing.com France",
+"Investing.com India",
+"Investing.com UK",
+"TradingView"
+],
+"noai":true,
+"site_feeds":false
+},
+{
+"title":"Houthi attack on Saudi power plant - Al Jazeera",
+"source":"Al Jazeera",
+"date":"2026-12-17T07:16:49+00:00",
+"n":4,
+"trust":"press",
+"query":"site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
+"lang":"en",
+"topics":[
+"geopolitics",
+"power"
+],
+"outlets":[
+"Al Jazeera",
+"Business Recorder"
+],
+"site_feeds":false
+}
+],
+"misses_alt":[
+{
+"title":"OpenAI mesure la consommation d'eau et d'électricité de l'IA",
+"source":"Techniques de l'Ingénieur",
+"date":"2026-12-17T12:00:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:techniques-ingenieur.fr électricité OR énergie OR renouvelables OR stockage",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"Techniques de l'Ingénieur"
+],
+"link":"https://www.techniques-ingenieur.fr/actualite/articles/openai-mesure-la-consommation-deau-et-delectricite-de-lia-167206/",
+"via":"gdelt"
+},
+{
+"title":"Trump abandons courtroom battle as US wind power deployment surges",
+"source":"Recharge News",
+"date":"2026-12-17T08:30:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:rechargenews.com",
+"lang":"en",
+"topics":[
+"renewables"
+],
+"outlets":[
+"Recharge News"
+],
+"link":"https://www.rechargenews.com/onshore-wind/trump-abandons-courtroom-battle-as-us-wind-power-deployment-surges/2-1-2090196",
+"via":"gdelt",
+"noai":true
 },
 {
 "title":"Centalion Triples Texas LNG Purchase Commitment Ahead of 2027 FID",
@@ -806,43 +827,6 @@
 "noai":true
 },
 {
-"title":"Trump abandons courtroom battle as US wind power deployment surges",
-"source":"Hollister",
-"date":"2026-12-17T08:30:00+00:00",
-"n":1,
-"trust":"unverified",
-"query":"site:rechargenews.com",
-"lang":"en",
-"topics":[
-"renewables"
-],
-"outlets":[
-"Hollister"
-],
-"link":"https://www.rechargenews.com/onshore-wind/trump-abandons-courtroom-battle-as-us-wind-power-deployment-surges/2-1-2090196",
-"via":"gdelt",
-"noai":true
-},
-{
-"title":"Podcast: Wind power's war on disinformation",
-"source":"Hollister",
-"date":"2026-12-17T08:30:00+00:00",
-"n":1,
-"trust":"unverified",
-"query":"site:rechargenews.com",
-"lang":"en",
-"topics":[
-"renewables",
-"geopolitics"
-],
-"outlets":[
-"Hollister"
-],
-"link":"https://www.rechargenews.com/interviews/podcast-wind-powers-war-on-disinformation/2-1-2089863",
-"via":"gdelt",
-"noai":true
-},
-{
 "title":"La Sierra Leone ambitionne de multiplier par plus de deux l'accès à l'électricité d'ici 2030",
 "source":"fr.allafrica.com",
 "date":"2026-12-17T05:00:00+00:00",
@@ -930,11 +914,11 @@
 },
 {
 "date":"2026-12-17",
-"gn_found_pct":12.0,
-"gn_found_with_site_pct":15.6,
-"alt_only_pct":11.6,
-"gn_stories":2189,
-"alt_stories":164,
+"gn_found_pct":11.5,
+"gn_found_with_site_pct":15.3,
+"alt_only_pct":10.9,
+"gn_stories":2194,
+"alt_stories":165,
 "gdelt_hours":0.7,
 "gn_hours":1.8
 }
