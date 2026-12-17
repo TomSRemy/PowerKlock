@@ -176,7 +176,7 @@ def main():
                 got = q.evaluate("""async () => { const v = document.querySelector('#page-learn video'); if (!v) return null;
                   const src = v.querySelector('source').getAttribute('src'), r = await fetch(src, { headers: { Range: 'bytes=0-15' } });
                   const b = new Uint8Array(await r.arrayBuffer());
-                  return [src, v.getAttribute('preload'), r.ok, String.fromCharCode(...b.slice(4, 8)), /^3 min \\d\\d$/.test(document.querySelector('#page-learn .pkl-dur').textContent)]; }""")
+                  return [src, v.getAttribute('preload'), r.ok, String.fromCharCode(...b.slice(4, 8)), /^\\d+ min \\d\\d$/.test(document.querySelector('#page-learn .pkl-dur').textContent)]; }""")
                 check('Formation: the film is put in on opening, preload="metadata", from its one copy in assets/formation/',
                       bool(got) and got[0].startswith('assets/formation/') and got[1] == 'metadata' and got[2] and got[3] == 'ftyp' and got[4], got)
             else:

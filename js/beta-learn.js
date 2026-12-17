@@ -24,6 +24,33 @@
   const BRAND = '<span translate="no">PowerKlock</span>';
 
   const VIDEOS = [
+    { id: 'equilibrage-2026-12-07', src: 'assets/formation/equilibrage_2026-12-07.mp4?v=7', poster: 'assets/formation/equilibrage_2026-12-07_poster.jpg',
+      lang: 'fr', date: '2026-12-07', dur: 265,
+      title: { fr: 'Équilibrage : pourquoi le prix des écarts a atteint 4 711 €/MWh le 7 décembre 2026', en: 'Balancing: why the imbalance price reached €4,711/MWh on 7 December 2026' },
+      by: { fr: 'Un film ' + BRAND + ' tiré des prévisions, des réserves et des prix de la journée, quart d’heure par quart d’heure.', en: 'A ' + BRAND + ' film drawn from the day’s forecasts, reserves and prices, quarter-hour by quarter-hour.' },
+      keys: [
+        { fr: '<b>4 711 €/MWh à 15h15</b> le lundi 7 décembre 2026 : le prix de règlement des écarts français le plus haut depuis au moins 2016, quatorze fois le prix spot du même quart d’heure (333 €/MWh).',
+          en: '<b>€4,711/MWh at 15:15</b> on Monday 7 December 2026: the highest French imbalance settlement price since at least 2016, fourteen times the spot price of the same quarter-hour (€333/MWh).' },
+        { fr: '<b>Une double erreur de prévision</b> : moins de solaire et plus de consommation qu’annoncé la veille ; l’écart cumulé dépasse 10 GW à 14h. La plupart des responsables d’équilibre s’appuient sur les mêmes grands modèles météo et se sont trompés dans le même sens.',
+          en: '<b>A double forecast error</b>: less solar and more demand than announced the day before; the combined gap exceeds 10 GW at 14:00. Most balance responsible parties rely on the same large weather models and erred in the same direction.' },
+        { fr: '<b>Les réserves au plus haut</b> : RTE reçoit jusqu’à 3 GW par les contrats de secours avec les gestionnaires de réseau voisins (plus d’un quart de tout le secours reçu depuis 2020) et sollicite massivement la réserve secondaire, dont le prix marginal atteint 14 458 €/MWh, tout près du plafond de 15 000.',
+          en: '<b>Reserves at their highest</b>: RTE receives up to 3 GW through emergency assistance contracts with neighbouring grid operators (over a quarter of all such help received since 2020) and calls heavily on the secondary reserve, whose marginal price reaches €14,458/MWh, close to the €15,000 cap.' },
+        { fr: '<b>Le coût d’une erreur</b> : pour un agrégateur solaire calé sur la prévision nationale de la veille, environ 600 €/MWc d’écarts ce jour-là, contre 5 €/MWc un jour ordinaire.',
+          en: '<b>The cost of an error</b>: for a solar aggregator relying on the previous day’s national forecast, about €600/MWp of imbalance costs that day, against €5/MWp on an ordinary day.' },
+        { fr: '<b>La mise en commun européenne dans les deux sens</b> : le 3 décembre, pendant la Dunkelflaute, la France exportait ; le 7, elle importait.',
+          en: '<b>European pooling works both ways</b>: on 3 December, during the Dunkelflaute, France exported; on 7 December it imported.' },
+      ],
+      sources: { fr: 'Sources : RTE (prix des écarts, énergies d’équilibrage, éCO2mix), ENTSO-E, PICASSO, Energy-Charts, Weather data by Open-Meteo.com · jour de livraison 7 décembre 2026, heures de Paris.',
+        en: 'Sources: RTE (imbalance prices, balancing energy, éCO2mix), ENTSO-E, PICASSO, Energy-Charts, Weather data by Open-Meteo.com · delivery day 7 December 2026, Paris time.' },
+      method: [
+        { fr: 'Prix de règlement des écarts : RTE via ENTSO-E, au quart d’heure, valeur provisoire du 15h15 (4 711 €/MWh). Il découle des énergies d’équilibrage activées : leur prix moyen pondéré, majoré d’environ 5 %. Prix spot : day-ahead français du même quart d’heure. Réserve secondaire : prix marginal de la plateforme européenne PICASSO, moyenne des cycles de 4 secondes du quart d’heure ; « d’ordinaire » est la médiane du 1er au 12 décembre.',
+          en: 'Imbalance settlement price: RTE via ENTSO-E, by quarter-hour, provisional value at 15:15 (€4,711/MWh). It follows from the activated balancing energy: its weighted average price, plus about 5%. Spot price: French day-ahead of the same quarter-hour. Secondary reserve: marginal price of the European PICASSO platform, average of the quarter-hour’s 4-second cycles; « ordinary » is the median from 1 to 12 December.' },
+        { fr: 'Erreurs de prévision : consommation réalisée face à la prévision de RTE de la veille (éCO2mix) ; solaire réalisé (éCO2mix) face à la prévision de la veille (Energy-Charts). Ciel et températures : modèles CEPMMT et Météo-France, prévision de la veille et réalisé (Open-Meteo). Fréquence : Energy-Charts, mesurée à Fribourg. Secours : énergie reçue par la France au titre des contrats de secours entre gestionnaires de réseau (RTE), du 1er janvier 2020 au 15 décembre 2026.',
+          en: 'Forecast errors: actual demand against RTE’s day-ahead forecast (éCO2mix); actual solar (éCO2mix) against the day-ahead forecast (Energy-Charts). Sky and temperatures: ECMWF and Météo-France models, day-ahead forecast and actual (Open-Meteo). Frequency: Energy-Charts, measured in Freiburg. Emergency assistance: energy received by France under the emergency contracts between grid operators (RTE), 1 January 2020 to 15 December 2026.' },
+        { fr: 'Coût pour un agrégateur : un portefeuille solaire fictif ramené au parc français installé, vendu la veille sur la prévision nationale, dont l’écart est réglé au prix des écarts au quart d’heure. C’est un ordre de grandeur, pas le résultat d’un acteur réel. Les chiffres du film sont ceux du site le jour de sa fabrication ; une donnée corrigée depuis par sa source peut différer de quelques unités.',
+          en: 'Cost for an aggregator: a notional solar portfolio scaled to the French installed fleet, sold the day before on the national forecast, with its imbalance settled at the quarter-hourly imbalance price. It is an order of magnitude, not a real player’s result. The film’s figures are the site’s on the day it was made; a figure corrected since by its source may differ by a few units.' },
+      ],
+      links: [['markets/spot/imbalance', { fr: 'Le prix des écarts et des réserves (Équilibrage)', en: 'Imbalance and reserve prices (Balancing)' }], ['learn/guides', { fr: 'La fiche « L’équilibrage et le prix des écarts »', en: 'The guide « Balancing and the imbalance price »' }]] },
     { id: 'dunkelflaute-2026-12-03', src: 'assets/formation/dunkelflaute_2026-12-03.mp4?v=10', poster: 'assets/formation/dunkelflaute_2026-12-03_poster.jpg',
       lang: 'fr', date: '2026-12-03', dur: 198,
       title: { fr: 'Dunkelflaute : pourquoi le prix a atteint 865 €/MWh le 3 décembre 2026', en: 'Dunkelflaute: why the price reached €865/MWh on 3 December 2026' },
