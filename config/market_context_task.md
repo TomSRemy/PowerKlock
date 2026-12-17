@@ -286,6 +286,27 @@ first): add yesterday's, drop the oldest.
   geopolitical topic without an effect on prices is left out.
 - Same text in English in `topic_en` / `text_en`.
 
+Specific, not generic (the owner, 17 Dec. 2026: « j'aimerais qu'on soit plus spécifique dans le texte »). On 17 Dec.
+the brief wrote « le nucléaire recule à environ 50 GW » while the declared outages named the cause: Chooz 2 stopped
+16–20 Dec. (1.5 GW, declared a few hours ahead), Chinon 3 off until 20 Dec., Cruas 4 stopped by a strike, and
+Flamanville 1 and Blayais 1 declared back on 24 and 30 Dec. Not every day and not every detail (the owner: « pas
+toujours, mais quand ça vaut le coup et qu'il y a une info importante, globalement sur tous les sujets »): when a topic
+carries an important piece of information (a named cause, an unusual event, a date that changes the outlook), give
+it precisely, on every subject; when nothing notable is behind a figure, keep it short. The aim (the owner: « l'idée
+c'est que ça paraisse moins générique à chaque fois »): each brief must read as written for that day and no other, so
+every brief carries at least one concrete, dated fact that only that day has (a named unit, asset, decision, figure
+or date), and no sentence that could be pasted unchanged into last week's brief:
+- Nuclear: read the « == nuclear » lines of `scripts/brief_events.py` (units, type, declared reason, end, pushed
+  returns) and name the units and their return date (« Chooz 2 et Chinon 3, arrêtés jusqu'au 20 décembre »). A strike,
+  a forced outage of 900 MW or more or a return pushed by a week or more is news: say it. These lines come from the
+  operator's own declarations (official): one source is enough to state them, credited « selon les arrêts déclarés
+  par EDF ».
+- Gas, curve, weather: the contract, the date, the region or the asset (Troll, Ormuz, a named tanker, a cold spell
+  dated « du 23 au 25 décembre ») rather than « le gaz », « les prévisions ».
+- News: the who, how much and when (« le Sénat a adopté le 14 décembre… », « 630 MW », « 1 Md€ »).
+Specific does not mean longer or exhaustive: one precise name replaces a vague clause, only the detail that matters
+is written, and the 80–110 words stay.
+
 Less repetitive (the owner, 14 Dec. 2026: « les briefs du matin sont un peu répétitifs »). From 10 to 14 Dec. every
 brief opened on « Le spot français… », ran the same four topics (spot, gas, curve, ahead) at 130 to 195 words, and
 repeated « coût d'une centrale au gaz », « sous la prévision de l'exploitant » and « d'après les arrêts déclarés » five
