@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-17T08:47:12+00:00",
+ "updated": "2026-12-17T09:45:52+00:00",
  "outlets": [
   {
    "outlet": "Hollister",
    "site": "rechargenews.com",
-   "n": 4,
+   "n": 3,
    "first_seen": "2026-12-17"
   },
   {
@@ -26,6 +26,12 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "FrenchBreaches",
    "site": "frenchbreaches.com",
    "n": 1,
@@ -38,8 +44,32 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "La Vie Économique du Sud-Ouest",
+   "site": "vie-economique.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
    "outlet": "Oil & Gas Middle East",
    "site": "oilandgasmiddleeast.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "stephanelarue.com",
+   "site": "stephanelarue.com",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "SWI swissinfo.ch",
+   "site": "swissinfo.ch",
+   "n": 1,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "The Institute for Energy Research",
+   "site": "instituteforenergyresearch.org",
    "n": 1,
    "first_seen": "2026-12-17"
   },
