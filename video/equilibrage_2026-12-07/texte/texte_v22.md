@@ -30,8 +30,8 @@
 ## Pourquoi 4 711 € ?
 - [1 +1] Pour combler ce manque, RTE fait appel aux contrats de secours avec les gestionnaires de réseau voisins : jusqu'à **3 GW**. Cela représente plus d'un quart de tout le secours reçu depuis 2020.
 - [1 +1] Il sollicite aussi massivement **la réserve secondaire**, mutualisée sur une plateforme européenne.
-- [2-3 +3] Son prix marginal atteint alors **14 458 €/MWh** à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.
-- [4-5 +3] Or le prix de règlement des écarts découle de ces activations : c'est leur prix moyen pondéré, majoré d'environ 5 %, soit **4 711 €/MWh**.
+- [2-3 +3] Le prix marginal de la réserve secondaire atteint alors **14 458 €/MWh** à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.
+- [4-5 +3] Le prix de règlement des écarts découle de ces activations : c'est leur prix moyen pondéré, majoré d'environ 5 %, soit **4 711 €/MWh**.
 
 ## Le coût d'une erreur
 - [1] Concrètement, quel est l'impact ? Prenons **un agrégateur solaire** calé sur la prévision nationale de la veille.

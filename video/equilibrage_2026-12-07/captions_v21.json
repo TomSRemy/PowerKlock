@@ -182,7 +182,7 @@
      "extra": 1.0
     },
     {
-     "text": "Son prix marginal atteint alors {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
+     "text": "Le prix marginal de la réserve secondaire atteint alors {y:14 458 €/MWh} à 15 h 15, tout près du plafond de 15 000, contre environ 200 € d'ordinaire.",
      "screens": [
       2,
       3
@@ -190,7 +190,7 @@
      "extra": 3.0
     },
     {
-     "text": "Or le prix de règlement des écarts découle de ces activations : c'est leur prix moyen pondéré, majoré d'environ 5 %, soit {r:4 711 €/MWh}.",
+     "text": "Le prix de règlement des écarts découle de ces activations : c'est leur prix moyen pondéré, majoré d'environ 5 %, soit {r:4 711 €/MWh}.",
      "screens": [
       4,
       5
