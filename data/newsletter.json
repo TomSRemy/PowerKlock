@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-16T23:06:17+00:00",
+ "updated": "2026-12-17T06:01:08+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -104,6 +104,32 @@
  ],
  "official": [
   {
+   "title": "Appel d’offres à partir de l’énergie mécanique du vent implantées à terre : à 23h59 Déposer une candidature",
+   "link": "https://www.cre.fr/documents/appels-doffres/appel-doffres-portant-sur-la-realisation-et-lexploitation-dinstallations-de-production-delectricite-a-partir-de-lenergie-mecanique-du-vent-implantees-a-terre.html#maj-2026-12-17",
+   "source": "CRE — Appels d'offres",
+   "date": "2026-12-17T04:47:44+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "power",
+    "renewables"
+   ]
+  },
+  {
+   "title": "Décret n° 2026-1190 du 16 décembre 2026 modifiant le décret n° 2016-793 du 14 juin 2016 autorisant le Commissariat à l'énergie atomique et aux énergies alternatives (CEA) à créer une installation nucléaire de base…",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055272996",
+   "source": "Journal officiel",
+   "date": "2026-12-17T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official",
+    "build",
+    "power"
+   ]
+  },
+  {
    "title": "Evaluation nationale des besoins en flexibilité - Barrières à l’entrée pour l’intégration des flexibilités dans le marché de l’électricité",
    "link": "https://www.cre.fr/documents/rapports-et-etudes/evaluation-nationale-des-besoins-en-flexibilite-barrieres-a-lentree-pour-lintegration-des-flexibilites-dans-le-marche-de-lelectricite.html",
    "source": "CRE — Rapports et études",
@@ -153,28 +179,6 @@
     "build",
     "power"
    ]
-  },
-  {
-   "title": "Arrêté du 10 décembre 2026 fixant les modèles de formulaires de déclaration des quantités mentionnées à l'article R. 221-2 du code de l'énergie prises en compte pour la fixation des obligations annuelles d'économies…",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260259",
-   "source": "Journal officiel",
-   "date": "2026-12-16T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official"
-   ]
-  },
-  {
-   "title": "Arrêté du 7 décembre 2026 modificatif portant mise à jour de la méthode de calcul utilisée pour la réalisation des diagnostics de performance énergétique résidentiels",
-   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055260856",
-   "source": "Journal officiel",
-   "date": "2026-12-16T00:00:00+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official"
-   ]
   }
  ],
  "pubs": [
@@ -191,16 +195,6 @@
    ]
   },
   {
-   "title": "EEX Press Release - EEX publishes revised 2027 calendar for EU ETS2 auctions",
-   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15788&cHash=2b1b682a796d18fb5d54b4dac852aa8e",
-   "source": "EEX",
-   "date": "2026-12-16T12:00:00+00:00",
-   "tags": [
-    "markets",
-    "carbon"
-   ]
-  },
-  {
    "title": "Au viaduc de Garabit, la préfecture du Cantal, RTE et Saint-Flour Communauté conjuguent modernisation du réseau électrique et valorisation du patrimoine",
    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5RTGtTbUE2Zkh5NXBQRDF3Rk1wSFBCSGloUkI0N21vaEtrNDhnUnczRFljZTNCbGJ3empUcUJXNWl6VUFuY0R6bmNuOWhTaGNEM3NvM1hINFhTSWYwdVZPZjlxQ0p6enJBNGhGeUhpTlZkRUxf?oc=5",
    "source": "RTE France",
@@ -214,6 +208,15 @@
   {
    "title": "EEX Customer Information - Revised 2027 calendar EU ETS2 auctions",
    "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15787&cHash=a832fedf9556e1fb79b9e778164f2850",
+   "source": "EEX",
+   "date": "2026-12-16T12:00:00+00:00",
+   "tags": [
+    "markets"
+   ]
+  },
+  {
+   "title": "EEX Press Release - EEX publishes revised 2027 calendar for EU ETS2 auctions",
+   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15788&cHash=2b1b682a796d18fb5d54b4dac852aa8e",
    "source": "EEX",
    "date": "2026-12-16T12:00:00+00:00",
    "tags": [
@@ -361,30 +364,29 @@
    ]
   },
   {
-   "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
-   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
-   "source": "Contexte",
-   "date": "2026-12-16T07:06:31+00:00",
+   "title": "Il doit piloter l’arrivée du nouveau nucléaire : qui est Olivier Lamarre, remplaçant de Cédric Lewandoski à la tête des centrales nucléaires et thermiques d’EDF ?",
+   "link": "https://news.google.com/rss/articles/CBMigwNBVV95cUxOdW9QNEt3eGIxQjQ3MUR0WVBYazYxak9ldjh4Z1pXT3BrdFg2UWFMTXo4Ry1wRVhacXVEVTZYZDI5TFgzejg4QnpHQ1BObDByRTloeVhndjJvQ3VZc1pzVGhaOHBpNlppcWp1cE5Xam5adVJ5VHk2b3VvQWxadVVoNXdJU2Y2amhxci1NbUVrNW1SWHJ0dHdoRDRQUWZ4bjM3czExcC1NNzF3S0d6WjJxaXBpNUFxbk9tV0E3Qzd0ZUprRU84WWV2eGxPbGttMk5YU3MxME16N255eElVOUhZTEpaLVpOTElIZm5QOURKNFZCbkJOd1ZFREE1NmRWTVdpY2kwZ1kxMkEtT1BvVTlFMHV4ZDVJakctWHVvNXVLdFNpWXZtMm51dFpweXIzMXBFUHpsZjAyNkUzbG1aLXNIZnYzeWo3Y2tRRWR0TEZncjdsb0JSd0ZoUGRFVkIwS0k5Nm4wUW93NzlsRnZYT1JDMHBoUVpJTG9nQVpQMUV5LXRDMzA?oc=5",
+   "source": "L'Usine Nouvelle",
+   "date": "2026-12-16T13:46:09+00:00",
    "n": 2,
    "tags": [
-    "regulation",
-    "watch",
-    "power",
     "fr",
+    "power",
+    "watch",
     "markets"
    ]
   },
   {
-   "title": "Stockage du gaz : la CRE élargit l’offre de capacités garanties à partir d’avril",
-   "link": "https://lenergeek.com/2026/12/16/stockage-gaz-cre-capacites-garanties-avril-2027/",
+   "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+   "link": "https://lenergeek.com/2026/12/16/flexibilite-electrique-cre-2030-2035-mecanisme-soutien/",
    "source": "L'EnerGeek",
-   "date": "2026-12-16T02:56:12+00:00",
-   "n": 1,
+   "date": "2026-12-16T17:52:04+00:00",
+   "n": 2,
    "tags": [
     "fr",
     "power",
-    "gas",
-    "regulation"
+    "regulation",
+    "build"
    ]
   },
   {
@@ -422,9 +424,36 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
-   "headline_en": "The Senate adopts the nuclear bill",
+   "headline": null,
+   "headline_en": null,
    "stories": [
+    {
+     "id": "0etlafindutarifnuldaccis",
+     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "support",
+      "renewables",
+      "watch",
+      "follow"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Réussir",
+      "Contexte"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+     "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts.",
+     "for_you": null,
+     "for_you_en": null
+    },
     {
      "id": "mierelecture202526202612",
      "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
@@ -435,120 +464,84 @@
       "regulation",
       "markets"
      ],
+     "section": "regulation",
      "sources": [
       "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le Sénat adopte le projet de loi sur le nucléaire. Le texte vise à appliquer les mesures d’accélération aux futures installations de l’aval du cycle.",
-     "what_en": "The Senate adopts the nuclear bill. The text aims to apply acceleration measures to future facilities in the cycle's downstream.",
+     "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+     "what_en": "The bill was adopted on 14 December at first reading, with amendments.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "entelaxenergiecre2026246",
-     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
-     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
-     "tags": [
-      "fr",
-      "power",
-      "build",
-      "regulation"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l’électricité dont la consommation est décalée. L’essai est plafonné à 5 000 sites et 100 MW.",
-     "what_en": "The CRE authorizes Elax Energie to test a new way of measuring electricity whose consumption is shifted. The test is limited to 5,000 sites and 100 MW.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "co2voitures203548939php4",
-     "title": "Le Parlement européen abaisse l'objectif carbone de 2035 et mise sur les flottes d'entreprise",
-     "link": "https://www.actu-environnement.com/ae/news/parlement-europeen-normes-co2-voitures-2035-48939.php4",
-     "tags": [
-      "fr",
-      "power",
-      "carbon",
-      "regulation"
-     ],
-     "sources": [
-      "Actu-Environnement"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Parlement européen arrête sa position sur les normes d'émissions de CO2 des voitures et camionnettes neuves.",
-     "what_en": "The European Parliament adopts its position on CO2 emission standards for new cars and vans.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "lectriquea2030et2035html",
-     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
+     "id": "zzwampzmkvnbxfxsziyuqoc5",
+     "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
      "tags": [
       "fr",
       "regulation",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+     "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "programmedepr2dedf441899",
+     "title": "Bernard Fontana installe un nouveau pilote pour le programme d’EPR 2 d’EDF",
+     "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
+     "tags": [
+      "fr",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "CRE"
+      "GreenUnivers"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "Le Figaro",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWmhDUjZkMi1qQWIxSnJCUkxwYWpXWnpNWXFJUV9fUWRwajlhdDZKVWk2T0VaLVdzVmFxQ0x3VkVvc0tIUEV0YzFlWXFtZzBKTzB4a3NreXVWOFAzN2NNNGhRQ0FQcFg4blgwbnQ4Tl9ibFJTZnFFNXhFb3hnYktmSE1DSWo3S2dCb1NSS1lqenNreHFPTXdNRWZtV3ZLUlJSdlJWdkxicmV4OTFFcmFmMGpIRWxfTERLal9Xcy1ERnZVaWgyNEs5cDZzOW1SVWM?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
-     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "quesgazieresfranceeurope",
-     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
-     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
-     "tags": [
-      "fr",
-      "gas",
-      "regulation",
-      "power",
-      "renewables"
-     ],
-     "sources": [
-      "Gaz d'aujourd'hui"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La recomposition des approvisionnements gaziers européens depuis 2022, le redressement de la production nucléaire française et l’accélération du développement des énergies renouvelables ont profondément modifié les flux énergétiques aux…",
-     "what_en": null,
+     "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+     "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "gonthecommissionproposal",
-     "title": "Energy Security Regulation: Briefing on the Commission Proposal",
-     "link": "https://energystorageeurope.eu/energy-security-regulation-briefing-on-the-commission-proposal/",
+     "id": "aucreusot68221593244html",
+     "title": "Nucléaire : EDF investit, par le biais de sa filiale Framatome, 1 milliard d’euros dans une nouvelle forge au Creusot",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
      "tags": [
-      "regulation",
+      "fr",
       "power",
-      "assoc",
-      "gas"
+      "markets",
+      "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "EASE (storage)"
+      "Le Monde · Énergies",
+      "Boursier.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne publie sa proposition pour un règlement sur la sécurité énergétique dans les secteurs de l'électricité et du gaz.",
-     "what_en": "The European Commission publishes its proposal for a regulation on energy security in the electricity and gas sectors.",
+     "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+     "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says.",
      "for_you": null,
      "for_you_en": null
     },
@@ -562,42 +555,145 @@
       "report",
       "renewables"
      ],
+     "section": "markets",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La baisse des revenus des batteries françaises se poursuit en novembre, car avec une moindre production solaire les prix L’article Les revenus des batteries baissent encore en novembre [Observatoire] est apparu en premier sur GreenUnivers .",
-     "what_en": null,
+     "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+     "what_en": "With lower solar output, intraday price spreads narrowed in November.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "l1uzzir3iwdk9osdflogcoc5",
-     "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
-     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
      "tags": [
-      "regulation",
-      "watch",
-      "power",
       "fr",
+      "power",
+      "gas",
       "markets"
      ],
+     "section": "supply",
      "sources": [
-      "Contexte",
-      "Boursier.com"
+      "L'EnerGeek"
      ],
-     "free": [
-      {
-       "source": "Boursier.com",
-       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYWplekhZVE9TRFpVanZNd094LW5QRmJ1Q3Jna3k1M2l1YmNtbFAzMzBFVi04RW5YT2NDZ0pNWk13OWh1dDhFUEZ3UzduTlR3RFgzaTRCOGVoTUV2ODZqZ2QtbXg0OUQ4b2drNU5KSU14a2NlOUphU3hSSTZWUmg5eEFqLVVrT3ZlanJUZE8zXzlIWG5lUjNCejN1eHNQMkZ2d29NZXktXzlacVhhcmR6TDA0cmdNeTZtc3ZBLVVkRmVjV1pmNnBoWUVrQ1NLbUItSkFvajhuZWR4TkRKbm9CYzllcWhscGdQY0J1OTdEbUMzZDk5T1lBVWJWOXduSlU?oc=5"
-      }
-     ],
+     "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+     "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "remajoritystakeinhexagon",
+     "title": "Investors acquire majority stake in Hexagon",
+     "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+     "tags": [
+      "power",
+      "renewables",
+      "deal",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+     "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecauseddutchbladefailure",
+     "title": "Vestas blames ‘handling damage’ for Dutch blade failure",
+     "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+     "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oupling20algorithms3ca3e",
+     "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
+     "tags": [
+      "regulation",
+      "markets",
+      "power",
+      "build"
+     ],
+     "section": "regulation",
+     "sources": [
+      "ACER"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+     "what_en": "The decision covers the price coupling algorithm and the continuous trading one.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "francefournisseurscanada",
+     "title": "Pourquoi la France cherche du gazole jusqu’au Canada",
+     "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+     "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+     "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak.",
      "for_you": null,
      "for_you_en": null
     }
@@ -625,9 +721,36 @@
     "markets",
     "post"
    ],
-   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
-   "headline_en": "The Senate adopts the nuclear bill",
+   "headline": null,
+   "headline_en": null,
    "stories": [
+    {
+     "id": "0etlafindutarifnuldaccis",
+     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "support",
+      "renewables",
+      "watch",
+      "follow"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Réussir",
+      "Contexte"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+     "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts.",
+     "for_you": null,
+     "for_you_en": null
+    },
     {
      "id": "mierelecture202526202612",
      "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
@@ -638,14 +761,214 @@
       "regulation",
       "markets"
      ],
+     "section": "regulation",
      "sources": [
       "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
-     "what_en": null,
+     "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+     "what_en": "The bill was adopted on 14 December at first reading, with amendments.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "zzwampzmkvnbxfxsziyuqoc5",
+     "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+     "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "programmedepr2dedf441899",
+     "title": "Bernard Fontana installe un nouveau pilote pour le programme d’EPR 2 d’EDF",
+     "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": [
+      {
+       "source": "Le Figaro",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWmhDUjZkMi1qQWIxSnJCUkxwYWpXWnpNWXFJUV9fUWRwajlhdDZKVWk2T0VaLVdzVmFxQ0x3VkVvc0tIUEV0YzFlWXFtZzBKTzB4a3NreXVWOFAzN2NNNGhRQ0FQcFg4blgwbnQ4Tl9ibFJTZnFFNXhFb3hnYktmSE1DSWo3S2dCb1NSS1lqenNreHFPTXdNRWZtV3ZLUlJSdlJWdkxicmV4OTFFcmFmMGpIRWxfTERLal9Xcy1ERnZVaWgyNEs5cDZzOW1SVWM?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+     "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aucreusot68221593244html",
+     "title": "Nucléaire : EDF investit, par le biais de sa filiale Framatome, 1 milliard d’euros dans une nouvelle forge au Creusot",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
+     "tags": [
+      "fr",
+      "power",
+      "markets",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Le Monde · Énergies",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+     "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembreobservatoire441910",
+     "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+     "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+     "tags": [
+      "fr",
+      "power",
+      "report",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+     "what_en": "With lower solar output, intraday price spreads narrowed in November.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "markets"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+     "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "remajoritystakeinhexagon",
+     "title": "Investors acquire majority stake in Hexagon",
+     "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+     "tags": [
+      "power",
+      "renewables",
+      "deal",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+     "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecauseddutchbladefailure",
+     "title": "Vestas blames ‘handling damage’ for Dutch blade failure",
+     "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+     "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oupling20algorithms3ca3e",
+     "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
+     "tags": [
+      "regulation",
+      "markets",
+      "power",
+      "build"
+     ],
+     "section": "regulation",
+     "sources": [
+      "ACER"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+     "what_en": "The decision covers the price coupling algorithm and the continuous trading one.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "francefournisseurscanada",
+     "title": "Pourquoi la France cherche du gazole jusqu’au Canada",
+     "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+     "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad.",
      "for_you": null,
      "for_you_en": null
     },
@@ -659,83 +982,20 @@
       "build",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l'électricité.",
-     "what_en": "The CRE authorizes Elax Energie to test a new way of measuring electricity.",
-     "for_you": "Essai plafonné à 5 000 sites et 100 MW",
-     "for_you_en": "Test limited to 5,000 sites and 100 MW"
-    },
-    {
-     "id": "co2voitures203548939php4",
-     "title": "Le Parlement européen abaisse l'objectif carbone de 2035 et mise sur les flottes d'entreprise",
-     "link": "https://www.actu-environnement.com/ae/news/parlement-europeen-normes-co2-voitures-2035-48939.php4",
-     "tags": [
-      "fr",
-      "power",
-      "carbon",
-      "regulation"
-     ],
-     "sources": [
-      "Actu-Environnement"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Parlement européen a arrêté mardi 15 décembre sa position sur deux volets du paquet automobile présenté par la Commission en décembre 2025 : la révision des normes d'émissions de CO2 des voitures e...",
-     "what_en": null,
+     "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+     "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak.",
      "for_you": null,
      "for_you_en": null
-    },
-    {
-     "id": "lectriquea2030et2035html",
-     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
-     "tags": [
-      "fr",
-      "regulation",
-      "power"
-     ],
-     "sources": [
-      "CRE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
-     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "quesgazieresfranceeurope",
-     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
-     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
-     "tags": [
-      "fr",
-      "gas",
-      "regulation",
-      "power",
-      "renewables"
-     ],
-     "sources": [
-      "Gaz d'aujourd'hui"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La recomposition des approvisionnements gaziers européens depuis 2022, le redressement de la production nucléaire française et l’accélération du développement des énergies renouvelables ont profondément modifié les flux énergétiques aux…",
-     "what_en": null,
-     "for_you": "Contribution à la sécurité d'approvisionnement",
-     "for_you_en": "Contribution to security of supply"
     }
    ],
-   "ai": true
+   "ai": false
   },
   "supplier": {
    "hero_chart": null,
@@ -758,71 +1018,33 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE interroge la pertinence économique des infrastructures françaises",
-   "headline_en": "CRE questions the economic relevance of French infrastructure",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "f96yzlrb1d6mmdldfhmuqoc5",
-     "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemN0ZG5TT1ZLWHBweWFTajI1LTgtU1NZWFFFQXdFWEVTU1VKcS1FYmVBSkgzc3BKa2l4WnlXQ25idjZreGN1aGZtZng3b2RmSlhtQk5OWF83cHJuTGtBZS1CN1F3MHhnYjZsU3J3aDk2a3MxakxIUlRGLWtyYzZVTXFJeXpseWk0Rk51ZmhaVThjSFlWQmpsdGhMNF96Yzlrb1d6MmdldFhMUQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "BeBeez International",
-      "Techerati"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Telehouse Europe signe un PPA avec RWE pour son data center de Londres.",
-     "what_en": "Telehouse Europe signs PPA with RWE for London data center.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "quesgazieresfranceeurope",
-     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
-     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
+     "id": "0etlafindutarifnuldaccis",
+     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
      "tags": [
       "fr",
-      "gas",
       "regulation",
       "power",
-      "renewables"
+      "support",
+      "renewables",
+      "watch",
+      "follow"
      ],
+     "section": "regulation",
      "sources": [
-      "Gaz d'aujourd'hui"
+      "Gossement Avocats",
+      "Réussir",
+      "Contexte"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE souligne l'importance des interconnexions électriques et gazières pour la sécurité d'approvisionnement.",
-     "what_en": "CRE highlights importance of electrical and gas interconnections for supply security.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "entelaxenergiecre2026246",
-     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
-     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
-     "tags": [
-      "fr",
-      "power",
-      "build",
-      "regulation"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l'électricité décalée.",
-     "what_en": "CRE authorizes Elax Energie to test new way of measuring shifted electricity.",
+     "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+     "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts.",
      "for_you": null,
      "for_you_en": null
     },
@@ -836,39 +1058,86 @@
       "regulation",
       "markets"
      ],
+     "section": "regulation",
      "sources": [
       "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
-     "what_en": null,
+     "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+     "what_en": "The bill was adopted on 14 December at first reading, with amendments.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "3ue5jaugzruvkyvjowlnaoc5",
-     "title": "Spot à Piquer LED RGB 30cm Solaire IP65 Gris 12W",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT2JleHpYZ3JlckxSZGpMbGZYRVUtd0J0cE9BRWc2RUxuZ0dWTG9nZVdfYUxDREtGS1pkS3lINXM5OFBIMl91aW5PYk0xY2VuMmpCNXVNUm1TSWlsejBMbnlZQkJRNm5hbGZ4eHFrd3ZsMjVqbmpNNGo5QUg5c2F1aWVEQ2Z3UE5JaUgzRUVKYVJoWlNa?oc=5",
+     "id": "zzwampzmkvnbxfxsziyuqoc5",
+     "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
      "tags": [
       "fr",
-      "power",
-      "watch",
-      "markets",
-      "renewables"
+      "regulation",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "L'Usine Nouvelle"
+      "L'Energeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un produit d'éclairage LED solaire est présenté",
-     "what_en": "A solar LED lighting product is presented",
+     "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+     "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "programmedepr2dedf441899",
+     "title": "Bernard Fontana installe un nouveau pilote pour le programme d’EPR 2 d’EDF",
+     "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": [
+      {
+       "source": "Le Figaro",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWmhDUjZkMi1qQWIxSnJCUkxwYWpXWnpNWXFJUV9fUWRwajlhdDZKVWk2T0VaLVdzVmFxQ0x3VkVvc0tIUEV0YzFlWXFtZzBKTzB4a3NreXVWOFAzN2NNNGhRQ0FQcFg4blgwbnQ4Tl9ibFJTZnFFNXhFb3hnYktmSE1DSWo3S2dCb1NSS1lqenNreHFPTXdNRWZtV3ZLUlJSdlJWdkxicmV4OTFFcmFmMGpIRWxfTERLal9Xcy1ERnZVaWgyNEs5cDZzOW1SVWM?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+     "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aucreusot68221593244html",
+     "title": "Nucléaire : EDF investit, par le biais de sa filiale Framatome, 1 milliard d’euros dans une nouvelle forge au Creusot",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
+     "tags": [
+      "fr",
+      "power",
+      "markets",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Le Monde · Énergies",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+     "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
      "id": "vembreobservatoire441910",
@@ -880,57 +1149,145 @@
       "report",
       "renewables"
      ],
+     "section": "markets",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La baisse des revenus des batteries françaises se poursuit en novembre, car avec une moindre production solaire les prix L’article Les revenus des batteries baissent encore en novembre [Observatoire] est apparu en premier sur GreenUnivers .",
-     "what_en": null,
+     "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+     "what_en": "With lower solar output, intraday price spreads narrowed in November.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "lectriquea2030et2035html",
-     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
-     "tags": [
-      "fr",
-      "regulation",
-      "power"
-     ],
-     "sources": [
-      "CRE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
-     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "vug5wvzb3nezkrzuztw1boc5",
-     "title": "Deux nouveaux padels solaires signés SeeYouSun",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ3BTdVhaaDF6bDhCVjhhRTlJSWoxUDlNTmhrUG1NZHZwZW1TQzBzSm9jb2UyNWpiWUZyZ3Izb1BwMHZEbkRMTDB4ZW9YUlJVZFFJa0ZobVJCT1lEUjZuUVlmbFpTYUc3ZHZMZEhZUFZMUUxHN0hGS2k3MkZJSmlVUG5WVzB3NEZKRzUzTW1B?oc=5",
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "renewables"
+      "gas",
+      "markets"
      ],
+     "section": "supply",
      "sources": [
-      "pv magazine France",
-      "Watts Else"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "SeeYouSun développe deux complexes de padel avec centrales photovoltaïques.",
-     "what_en": "SeeYouSun develops two padel complexes with photovoltaic power plants.",
+     "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+     "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "remajoritystakeinhexagon",
+     "title": "Investors acquire majority stake in Hexagon",
+     "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+     "tags": [
+      "power",
+      "renewables",
+      "deal",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+     "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecauseddutchbladefailure",
+     "title": "Vestas blames ‘handling damage’ for Dutch blade failure",
+     "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+     "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oupling20algorithms3ca3e",
+     "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
+     "tags": [
+      "regulation",
+      "markets",
+      "power",
+      "build"
+     ],
+     "section": "regulation",
+     "sources": [
+      "ACER"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+     "what_en": "The decision covers the price coupling algorithm and the continuous trading one.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "francefournisseurscanada",
+     "title": "Pourquoi la France cherche du gazole jusqu’au Canada",
+     "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+     "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+     "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak.",
      "for_you": null,
      "for_you_en": null
     }
@@ -958,112 +1315,254 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
-   "headline_en": "The Senate adopts the nuclear bill",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "millionwalmartcommitment",
-     "title": "US ROUNDUP: DOE HECO loan, FPL inaugurates 800MWh BESS, Base Power’s US$500 million Walmart commitment",
-     "link": "https://www.energy-storage.news/us-roundup-doe-heco-loan-fpl-inaugurates-800mwh-bess-base-powers-us500-million-walmart-commitment/",
+     "id": "0etlafindutarifnuldaccis",
+     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
      "tags": [
+      "fr",
+      "regulation",
       "power",
-      "deal",
-      "build"
+      "support",
+      "renewables",
+      "watch",
+      "follow"
      ],
+     "section": "regulation",
      "sources": [
-      "Energy-Storage.news"
+      "Gossement Avocats",
+      "Réussir",
+      "Contexte"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "This edition of news in brief spans the US energy storage market from large-scale to residential, but the common theme is perhaps utility participation.",
-     "what_en": null,
+     "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+     "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "f96yzlrb1d6mmdldfhmuqoc5",
-     "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemN0ZG5TT1ZLWHBweWFTajI1LTgtU1NZWFFFQXdFWEVTU1VKcS1FYmVBSkgzc3BKa2l4WnlXQ25idjZreGN1aGZtZng3b2RmSlhtQk5OWF83cHJuTGtBZS1CN1F3MHhnYjZsU3J3aDk2a3MxakxIUlRGLWtyYzZVTXFJeXpseWk0Rk51ZmhaVThjSFlWQmpsdGhMNF96Yzlrb1d6MmdldFhMUQ?oc=5",
+     "id": "mierelecture202526202612",
+     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
+     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
      "tags": [
-      "markets",
       "fr",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "BeBeez International",
-      "Techerati"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un fournisseur signe un contrat d'approvisionnement à long terme pour un data center.",
-     "what_en": "A supplier signs a long-term power purchase agreement for a data center.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ttpscarbonpulsecom582452",
-     "title": "Singapore voluntary market exchange, UK trading platform approved for merger",
-     "link": "https://carbon-pulse.com/582452/",
-     "tags": [
-      "carbon",
-      "deal",
-      "build",
+      "power",
+      "regulation",
       "markets"
      ],
+     "section": "regulation",
      "sources": [
-      "Carbon Pulse"
+      "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un échange de marché volontaire et une plateforme de trading sont approuvés pour fusionner",
-     "what_en": "A voluntary market exchange and a trading platform are approved to merge",
+     "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+     "what_en": "The bill was adopted on 14 December at first reading, with amendments.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "nejonquieressaintvincent",
-     "title": "Participation de l’UFE à l’enquête publique portant sur la déclaration d’utilité publique (DUP) du projet de création d’une ligne aérienne de 400 kV entre Feuillane et Jonquières-Saint-Vincent",
-     "link": "https://ufe-electricite.fr/ufe-enquete-publique-ligne-400-kv-feuillane-jonquieres-saint-vincent/",
+     "id": "zzwampzmkvnbxfxsziyuqoc5",
+     "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
      "tags": [
       "fr",
-      "power",
-      "assoc",
-      "deal"
+      "regulation",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "UFE"
+      "L'Energeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L’Union Française de l’Électricité (UFE) est l’association professionnelle du secteur de l’électricité. Elle représente les entreprises de l’ensemble de la chaîne de valeur du secteur électrique français : producteurs, gestionnaires de…",
-     "what_en": null,
+     "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+     "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "taxn0tnhvntnkwdvbs3vnoc5",
-     "title": "Le nouveau tokamak de Princeton à la recherche d'un modèle économique pour la fusion nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNdUZpUUZIMkJwQlFGdHhuVTFKajJhUGJlcjlWQTFJSGFrOXBTWjc2cjA5OS1RSVBVR1ZGSnVHNWd6VmlfWHBDXzNRUTJINnJ3akxXSVZxbnRsTkxwcEhHeVhHeGcycGxYQ0l3alU5X1pLX0JvYkUtdGJrOFozV29vaVA3M2FoeGtQbl90QnA4eERuQThVeVE0NnB5eFFVdlNmUWtieTVoWG1JejlvdXU2elVka1JQcnY4bVdsQW1XT3hRR3diM2ZUQzZvVzJ1NFpvTGRiMElVQVFLMUljQUlXQkZqSUd0V0ZfcG9taXN0TnhVNTNkWDVBS3Vn?oc=5",
+     "id": "programmedepr2dedf441899",
+     "title": "Bernard Fontana installe un nouveau pilote pour le programme d’EPR 2 d’EDF",
+     "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": [
+      {
+       "source": "Le Figaro",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWmhDUjZkMi1qQWIxSnJCUkxwYWpXWnpNWXFJUV9fUWRwajlhdDZKVWk2T0VaLVdzVmFxQ0x3VkVvc0tIUEV0YzFlWXFtZzBKTzB4a3NreXVWOFAzN2NNNGhRQ0FQcFg4blgwbnQ4Tl9ibFJTZnFFNXhFb3hnYktmSE1DSWo3S2dCb1NSS1lqenNreHFPTXdNRWZtV3ZLUlJSdlJWdkxicmV4OTFFcmFmMGpIRWxfTERLal9Xcy1ERnZVaWgyNEs5cDZzOW1SVWM?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+     "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "aucreusot68221593244html",
+     "title": "Nucléaire : EDF investit, par le biais de sa filiale Framatome, 1 milliard d’euros dans une nouvelle forge au Creusot",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
      "tags": [
       "fr",
       "power",
-      "watch",
-      "deal"
+      "markets",
+      "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Les Echos"
+      "Le Monde · Énergies",
+      "Boursier.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+     "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vembreobservatoire441910",
+     "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+     "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+     "tags": [
+      "fr",
+      "power",
+      "report",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+     "what_en": "With lower solar output, intraday price spreads narrowed in November.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "markets"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+     "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "remajoritystakeinhexagon",
+     "title": "Investors acquire majority stake in Hexagon",
+     "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+     "tags": [
+      "power",
+      "renewables",
+      "deal",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+     "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecauseddutchbladefailure",
+     "title": "Vestas blames ‘handling damage’ for Dutch blade failure",
+     "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+     "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oupling20algorithms3ca3e",
+     "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
+     "tags": [
+      "regulation",
+      "markets",
+      "power",
+      "build"
+     ],
+     "section": "regulation",
+     "sources": [
+      "ACER"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+     "what_en": "The decision covers the price coupling algorithm and the continuous trading one.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "francefournisseurscanada",
+     "title": "Pourquoi la France cherche du gazole jusqu’au Canada",
+     "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+     "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1077,59 +1576,17 @@
       "build",
       "regulation"
      ],
+     "section": "regulation",
      "sources": [
       "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE autorise Elax Energie à tester une nouvelle façon de mesurer l'électricité",
-     "what_en": "CRE authorizes Elax Energie to test new way of measuring electricity",
-     "for_you": "Essai plafonné à 5 000 sites et 100 MW",
-     "for_you_en": "Trial capped at 5,000 sites and 100 MW"
-    },
-    {
-     "id": "mierelecture202526202612",
-     "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
-     "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "markets"
-     ],
-     "sources": [
-      "Enerzine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
-     "what_en": null,
+     "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+     "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak.",
      "for_you": null,
      "for_you_en": null
-    },
-    {
-     "id": "ms5s1nszurhwjhlclzwsqoc5",
-     "title": "Qair délivre les premiers mégawatts alimentés par batterie dans le réseau mauricien pendant la période de pointe du soir",
-     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNTHJCZThqaEt3WEpMNm5CY0FHS3NTLVp6M0ozN0trSDdJcDZrd0JLOXRySTg0dVZoVm5DWGtOSWY4ZkxjczRVaWpaZGxWN2RWdzlENUg1SExfZ2oxc21OUkdianlaS2FTLTFmZTh4UXN3czNQWFdvZDlvYlJDVm5PaGxHeVhSTzhoNHVET29WaVh4Z1RtamszeU1aeXJGSHNfUnB3SjVXRGkwb252cGdrcks5Mk55alBBR2VpTFVMcXJSeGZzQ0NZdFJQYlIyQXdXQk9aNms5S1NSZURHWjhLclZwSQ?oc=5",
-     "tags": [
-      "markets",
-      "fr",
-      "watch",
-      "power"
-     ],
-     "sources": [
-      "Tecsol Quotidien"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un fournisseur fournit de l'électricité à partir de batteries pendant les heures de pointe.",
-     "what_en": "A supplier provides electricity from batteries during peak hours.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
     }
    ],
    "ai": true
@@ -1155,9 +1612,36 @@
     "agenda",
     "post"
    ],
-   "headline": "Le Sénat adopte le projet de loi sur le nucléaire",
-   "headline_en": "The Senate adopts the nuclear law project",
+   "headline": null,
+   "headline_en": null,
    "stories": [
+    {
+     "id": "0etlafindutarifnuldaccis",
+     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
+     "tags": [
+      "fr",
+      "regulation",
+      "power",
+      "support",
+      "renewables",
+      "watch",
+      "follow"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Gossement Avocats",
+      "Réussir",
+      "Contexte"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+     "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts.",
+     "for_you": null,
+     "for_you_en": null
+    },
     {
      "id": "mierelecture202526202612",
      "title": "Nucléaire : le Sénat adopte le projet de loi en première lecture",
@@ -1168,127 +1652,172 @@
       "regulation",
       "markets"
      ],
+     "section": "regulation",
      "sources": [
       "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
-     "what_en": null,
+     "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+     "what_en": "The bill was adopted on 14 December at first reading, with amendments.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "l1uzzir3iwdk9osdflogcoc5",
-     "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
-     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
+     "id": "zzwampzmkvnbxfxsziyuqoc5",
+     "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
      "tags": [
-      "regulation",
-      "watch",
-      "power",
       "fr",
-      "markets"
+      "regulation",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Contexte",
-      "Boursier.com"
+      "L'Energeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+     "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "programmedepr2dedf441899",
+     "title": "Bernard Fontana installe un nouveau pilote pour le programme d’EPR 2 d’EDF",
+     "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "GreenUnivers"
      ],
      "free": [
       {
-       "source": "Boursier.com",
-       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYWplekhZVE9TRFpVanZNd094LW5QRmJ1Q3Jna3k1M2l1YmNtbFAzMzBFVi04RW5YT2NDZ0pNWk13OWh1dDhFUEZ3UzduTlR3RFgzaTRCOGVoTUV2ODZqZ2QtbXg0OUQ4b2drNU5KSU14a2NlOUphU3hSSTZWUmg5eEFqLVVrT3ZlanJUZE8zXzlIWG5lUjNCejN1eHNQMkZ2d29NZXktXzlacVhhcmR6TDA0cmdNeTZtc3ZBLVVkRmVjV1pmNnBoWUVrQ1NLbUItSkFvajhuZWR4TkRKbm9CYzllcWhscGdQY0J1OTdEbUMzZDk5T1lBVWJWOXduSlU?oc=5"
+       "source": "Le Figaro",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWmhDUjZkMi1qQWIxSnJCUkxwYWpXWnpNWXFJUV9fUWRwajlhdDZKVWk2T0VaLVdzVmFxQ0x3VkVvc0tIUEV0YzFlWXFtZzBKTzB4a3NreXVWOFAzN2NNNGhRQ0FQcFg4blgwbnQ4Tl9ibFJTZnFFNXhFb3hnYktmSE1DSWo3S2dCb1NSS1lqenNreHFPTXdNRWZtV3ZLUlJSdlJWdkxicmV4OTFFcmFmMGpIRWxfTERLal9Xcy1ERnZVaWgyNEs5cDZzOW1SVWM?oc=5"
       }
      ],
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+     "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "05eglhukhylv9idc1iefeoc5",
-     "title": "La Russie affirme que son missile nucléaire Sarmat, le plus puissant de sa gamme, dispose d'une puissance suffisante pour détruire une zone de la taille de la France",
-     "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPaG9yeHcwaDFuZVlsRnBKS3NQbkZPZUppcF9wWUUwQ1JJYlRyNUpyZDhjVFNmeVhibzJxY21pbGlQeHRxUUtvWFZ3NkhoQXFOaUJJVXk5ZnhKdEd6NnZUQnAtQy1oSGpGcXZhUlQyUDJkRVBSTEdDemY3b29TM1RYRVBtQ3pwVk9pa0ZPUWJJb245NEd5QmlnZHNiZjNQTEk3TmtOT1RIQnRBVGh3bHRYbDd2OFRqcWM4Rmh2bElZVFBvWldfc0lXcVFhRHllSGpJTk1KdENOdzJ3dzdPQ21jZ2JHSkdwODBCMmMxdDVkVXFBWUF2b2d1SXBmWENvNkRkVThtc3o2RS05eGlHUkhYLV9IdC1ieFE?oc=5",
-     "tags": [
-      "markets",
-      "power",
-      "watch",
-      "geopolitics",
-      "fr"
-     ],
-     "sources": [
-      "Business AM"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un missile nucléaire russe peut détruire une grande zone.",
-     "what_en": "A Russian nuclear missile can destroy a large area.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "estdevenueultrapolitique",
-     "title": "Bilan 2026 : l’année où l’énergie est devenue ultrapolitique",
-     "link": "https://www.revolution-energetique.com/actus/bilan-2026-lannee-ou-lenergie-est-devenue-ultrapolitique/",
+     "id": "aucreusot68221593244html",
+     "title": "Nucléaire : EDF investit, par le biais de sa filiale Framatome, 1 milliard d’euros dans une nouvelle forge au Creusot",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
      "tags": [
       "fr",
       "power",
-      "geopolitics"
-     ],
-     "sources": [
-      "Révolution Énergétique"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Guerre en Iran, flambée des prix, programme nucléaire, plan d’électrification : 2026 a conforté la nature politique de l’énergie. Des décisions engageantes, prises par un […] L’article Bilan 2026 : l’année où l’énergie est devenue…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ir1zsnmjurjbzszhtugtboc5",
-     "title": "Prix de l'énergie - Le prix du gaz européen passe sous 70 euros le MWh",
-     "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPZEhBbjh4am42ak8zVE1LXzJKdkZZNGN4RzliTFRfZENRQVdldEl2TGFBTUh2a2VISXNmUUQxLXdxQUJ1ZlU3Q1RCdW56SjZ1ZHFQQlpqYVhEM3FHcmRNa1F1SmNpeGJjclJrcVBQNWcydmN4WEdkR29jMnExSG1oYkhFQTF5S0tmdWE4Y3Y2YUN2NXlmSVhnUXZzTnJZQzBRS29yLWNPekdabTY2SHZXVTZxMElQc09yV05GQXVpR3FVQU50STduZ0o2bHZfd1ZFR01iR1ZSNmJuRjBZSzhTUGtB?oc=5",
-     "tags": [
       "markets",
-      "gas",
       "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "La Libre.be",
-      "RTBF"
+      "Le Monde · Énergies",
+      "Boursier.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+     "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom582532",
-     "title": "Germany’s 2026 energy emissions fall due to high oil prices, finds preliminary data",
-     "link": "https://carbon-pulse.com/582532/",
+     "id": "vembreobservatoire441910",
+     "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+     "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
      "tags": [
-      "carbon",
-      "geopolitics",
+      "fr",
+      "power",
+      "report",
+      "renewables"
+     ],
+     "section": "markets",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+     "what_en": "With lower solar output, intraday price spreads narrowed in November.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+     "tags": [
+      "fr",
+      "power",
       "gas",
       "markets"
      ],
+     "section": "supply",
      "sources": [
-      "Carbon Pulse"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La consommation d'énergie en Allemagne a baissé de plus de 3% en 2026",
-     "what_en": "Germany's energy consumption fell by more than 3% in 2026",
+     "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+     "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "remajoritystakeinhexagon",
+     "title": "Investors acquire majority stake in Hexagon",
+     "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+     "tags": [
+      "power",
+      "renewables",
+      "deal",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+     "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecauseddutchbladefailure",
+     "title": "Vestas blames ‘handling damage’ for Dutch blade failure",
+     "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+     "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1302,36 +1831,57 @@
       "power",
       "build"
      ],
+     "section": "regulation",
      "sources": [
       "ACER"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "ACER modifie la méthodologie pour les algorithmes de couplage des marchés de l'électricité",
-     "what_en": "ACER amends methodology for EU electricity market coupling algorithms",
+     "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+     "what_en": "The decision covers the price coupling algorithm and the continuous trading one.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "fo5uw5jzwlss2hlds04wgoc5",
-     "title": "Mais jusqu’où va monter le prix du gaz l’an prochain pour les ménages français ?",
-     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ERW0wem9lbUtHajZrTWZvc1JEMUxVd2JDRlFiZzVaWE1YWG1wUmR1aFdnUlFSdERoUHp6LVFLNVBZakc4Rlh0cDBaaWlXTDRDSkY5Z2Yta2lteHVUM2xDN3NKVEZIc0FEZFo5UW5jZWlSS2hLdS04Wg?oc=5",
+     "id": "francefournisseurscanada",
+     "title": "Pourquoi la France cherche du gazole jusqu’au Canada",
+     "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
      "tags": [
       "fr",
-      "regulation",
-      "watch",
-      "gas",
-      "markets"
+      "power"
      ],
+     "section": "markets",
      "sources": [
-      "Yahoo Actualités"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+     "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+     "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1359,48 +1909,33 @@
     "agenda",
     "post"
    ],
-   "headline": "La facture de gaz pourrait augmenter de 221 euros en 2027",
-   "headline_en": "Gas bill could increase by 221 euros in 2027",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ussefacturemenageseurope",
-     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
-     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+     "id": "0etlafindutarifnuldaccis",
+     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
+     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
      "tags": [
       "fr",
+      "regulation",
       "power",
-      "gas",
-      "markets"
+      "support",
+      "renewables",
+      "watch",
+      "follow"
      ],
+     "section": "regulation",
      "sources": [
-      "L'EnerGeek"
+      "Gossement Avocats",
+      "Réussir",
+      "Contexte"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La facture de gaz pourrait augmenter de 221 euros en 2027 pour un ménage européen consommant 10 000 kWh.",
-     "what_en": "The gas bill could increase by 221 euros in 2027 for a European household consuming 10,000 kWh.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nejonquieressaintvincent",
-     "title": "Participation de l’UFE à l’enquête publique portant sur la déclaration d’utilité publique (DUP) du projet de création d’une ligne aérienne de 400 kV entre Feuillane et Jonquières-Saint-Vincent",
-     "link": "https://ufe-electricite.fr/ufe-enquete-publique-ligne-400-kv-feuillane-jonquieres-saint-vincent/",
-     "tags": [
-      "fr",
-      "power",
-      "assoc",
-      "deal"
-     ],
-     "sources": [
-      "UFE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L’Union Française de l’Électricité (UFE) est l’association professionnelle du secteur de l’électricité. Elle représente les entreprises de l’ensemble de la chaîne de valeur du secteur électrique français : producteurs, gestionnaires de…",
-     "what_en": null,
+     "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
+     "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts.",
      "for_you": null,
      "for_you_en": null
     },
@@ -1414,132 +1949,238 @@
       "regulation",
       "markets"
      ],
+     "section": "regulation",
      "sources": [
       "Enerzine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Lundi 14 décembre 2026, le Sénat a adopté en première lecture, avec modifications, le projet de loi portant diverses dispositions relatives au secteur nucléaire. Le texte vise notamment à appliquer aux futures installations de l’aval du…",
-     "what_en": null,
+     "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
+     "what_en": "The bill was adopted on 14 December at first reading, with amendments.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "lectriquea2030et2035html",
-     "title": "La CRE approuve le premier rapport national d'évaluation des besoins en flexibilité pour le système électrique à 2030 et 2035",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-approuve-le-premier-rapport-national-devaluation-des-besoins-en-flexibilite-pour-le-systeme-electrique-a-2030-et-2035.html",
+     "id": "zzwampzmkvnbxfxsziyuqoc5",
+     "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
      "tags": [
       "fr",
       "regulation",
-      "power"
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "CRE"
+      "L'Energeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE évalue les besoins en flexibilité pour le système électrique, concluant que pas de mécanisme de soutien additionnel n'est nécessaire sous certaines conditions.",
-     "what_en": "The CRE assesses the flexibility needs for the electrical system, concluding that no additional support mechanism is necessary under certain conditions.",
+     "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
+     "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "rsgpsbm95adjey1k2bk9roc5",
-     "title": "EDF Tempo : bonne nouvelle pour 900 000 foyers, cette nouvelle règle va soulager leur facture d'électricité pendant les fêtes",
-     "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPaG84MzVYZW9pVkVELW5PQ3RHYlpWcGZKWWxuWVptOFRWNDFET2lVaDNHckNvYjJldTI4ZmU5MWZmZVZiYmI3d0NQRFNBTnZ2WUZTVXFpbEFWbmJ3QjJ6OEVzemFoNUhZU3pobFFkejg5MXhVQVE3TWhWY1MwakJWVUVWVzNMaFhMWnA2SEpNcFZDWGQydFVnWEFVa3pkaC1CTDdSQktpUnZUTDFoYlF1cDVGYW0zdVlXWmd0bnRDdGxaV3BxaEF2UV95R1Y4RXhKM0lKZlNaQ0pHVnFNaXhwNHdkdUxEdXNpU3VfWmNueDdwdm40VVBrSGpSbm95aDJEY1k2bk9R?oc=5",
+     "id": "programmedepr2dedf441899",
+     "title": "Bernard Fontana installe un nouveau pilote pour le programme d’EPR 2 d’EDF",
+     "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
      "tags": [
       "fr",
-      "regulation",
-      "watch",
       "power"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Modes et travaux"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Une nouvelle règle d'EDF Tempo va réduire les coûts d'électricité pour certains foyers pendant les périodes de forte consommation.",
-     "what_en": "A new EDF Tempo rule will reduce electricity costs for some households during peak consumption periods.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "l1uzzir3iwdk9osdflogcoc5",
-     "title": "Cédric Lewandowski remplacé à la tête de la direction production nucléaire et thermique d’EDF",
-     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQX1YxMVFyWjlaOEs1VnF6NGxLQW96LWZMVV9OdlR1MjZOSGpWelRReEU5UHdCdVFvVl8xNGJadHB1Zl95V1hvU21RWVFEMjR0alhrcVMzcFEzS0NHTndMeVlVR2IxcDJsb2VBUGpUU2lqcGk5RW8zSUFhNENYa2U2NGF3bVBFUW1jRURwSmxWZHZXSlFpQWhUZ1BrMzJBSlNjQXhEQWlHTXFCQlh5c0RnTWdmT0wxU0VyWjhxT0UxYVJCbW5wTFlFZ0RzeENXWjl1UzZiR3Iwdk9oSDFlOGc?oc=5",
-     "tags": [
-      "regulation",
-      "watch",
-      "power",
-      "fr",
-      "markets"
-     ],
-     "sources": [
-      "Contexte",
-      "Boursier.com"
+      "GreenUnivers"
      ],
      "free": [
       {
-       "source": "Boursier.com",
-       "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYWplekhZVE9TRFpVanZNd094LW5QRmJ1Q3Jna3k1M2l1YmNtbFAzMzBFVi04RW5YT2NDZ0pNWk13OWh1dDhFUEZ3UzduTlR3RFgzaTRCOGVoTUV2ODZqZ2QtbXg0OUQ4b2drNU5KSU14a2NlOUphU3hSSTZWUmg5eEFqLVVrT3ZlanJUZE8zXzlIWG5lUjNCejN1eHNQMkZ2d29NZXktXzlacVhhcmR6TDA0cmdNeTZtc3ZBLVVkRmVjV1pmNnBoWUVrQ1NLbUItSkFvajhuZWR4TkRKbm9CYzllcWhscGdQY0J1OTdEbUMzZDk5T1lBVWJWOXduSlU?oc=5"
+       "source": "Le Figaro",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNWmhDUjZkMi1qQWIxSnJCUkxwYWpXWnpNWXFJUV9fUWRwajlhdDZKVWk2T0VaLVdzVmFxQ0x3VkVvc0tIUEV0YzFlWXFtZzBKTzB4a3NreXVWOFAzN2NNNGhRQ0FQcFg4blgwbnQ4Tl9ibFJTZnFFNXhFb3hnYktmSE1DSWo3S2dCb1NSS1lqenNreHFPTXdNRWZtV3ZLUlJSdlJWdkxicmV4OTFFcmFmMGpIRWxfTERLal9Xcy1ERnZVaWgyNEs5cDZzOW1SVWM?oc=5"
       }
      ],
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
+     "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "quesgazieresfranceeurope",
-     "title": "Énergie : la CRE interroge la pertinence économique des infrastructures françaises",
-     "link": "https://www.gazdaujourdhui.fr/interconnexions-electriques-gazieres-france-europe/",
+     "id": "aucreusot68221593244html",
+     "title": "Nucléaire : EDF investit, par le biais de sa filiale Framatome, 1 milliard d’euros dans une nouvelle forge au Creusot",
+     "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
      "tags": [
       "fr",
-      "gas",
-      "regulation",
       "power",
-      "renewables"
+      "markets",
+      "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Gaz d'aujourd'hui"
+      "Le Monde · Énergies",
+      "Boursier.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La recomposition des approvisionnements gaziers européens depuis 2022, le redressement de la production nucléaire française et l’accélération du développement des énergies renouvelables ont profondément modifié les flux énergétiques aux…",
-     "what_en": null,
+     "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
+     "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "f96yzlrb1d6mmdldfhmuqoc5",
-     "title": "Telehouse Europe signs 10-year PPA with RWE for London Docklands data center",
-     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQemN0ZG5TT1ZLWHBweWFTajI1LTgtU1NZWFFFQXdFWEVTU1VKcS1FYmVBSkgzc3BKa2l4WnlXQ25idjZreGN1aGZtZng3b2RmSlhtQk5OWF83cHJuTGtBZS1CN1F3MHhnYjZsU3J3aDk2a3MxakxIUlRGLWtyYzZVTXFJeXpseWk0Rk51ZmhaVThjSFlWQmpsdGhMNF96Yzlrb1d6MmdldFhMUQ?oc=5",
+     "id": "vembreobservatoire441910",
+     "title": "Les revenus des batteries baissent encore en novembre [Observatoire]",
+     "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
      "tags": [
-      "markets",
       "fr",
-      "watch",
+      "power",
+      "report",
       "renewables"
      ],
+     "section": "markets",
      "sources": [
-      "BeBeez International",
-      "Techerati"
+      "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un fournisseur signe un contrat d'approvisionnement à long terme pour un data center.",
-     "what_en": "A supplier signs a long-term power purchase agreement for a data center.",
+     "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
+     "what_en": "With lower solar output, intraday price spreads narrowed in November.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "ussefacturemenageseurope",
+     "title": "Gaz en 2027 : la facture pourrait augmenter de 221 euros malgré les économies de chauffage",
+     "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+     "tags": [
+      "fr",
+      "power",
+      "gas",
+      "markets"
+     ],
+     "section": "supply",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
+     "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "remajoritystakeinhexagon",
+     "title": "Investors acquire majority stake in Hexagon",
+     "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+     "tags": [
+      "power",
+      "renewables",
+      "deal",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "reNEWS"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
+     "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ecauseddutchbladefailure",
+     "title": "Vestas blames ‘handling damage’ for Dutch blade failure",
+     "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+     "tags": [
+      "power",
+      "renewables",
+      "watch"
+     ],
+     "section": "projects",
+     "sources": [
+      "reNEWS",
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
+     "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "oupling20algorithms3ca3e",
+     "title": "ACER amends the methodology for EU electricity market coupling algorithms",
+     "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
+     "tags": [
+      "regulation",
+      "markets",
+      "power",
+      "build"
+     ],
+     "section": "regulation",
+     "sources": [
+      "ACER"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
+     "what_en": "The decision covers the price coupling algorithm and the continuous trading one.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "francefournisseurscanada",
+     "title": "Pourquoi la France cherche du gazole jusqu’au Canada",
+     "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+     "tags": [
+      "fr",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
+     "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "entelaxenergiecre2026246",
+     "title": "Chauffe-eau électriques : la CRE veut vérifier ce qu’on décale au moment d’un pic",
+     "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
+     "tags": [
+      "fr",
+      "power",
+      "build",
+      "regulation"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
+     "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1609,21 +2250,21 @@
   }
  ],
  "pinned": null,
- "brief": "Spot France à 176 €/MWh pour aujourd’hui (+11 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −5,1 €/MWh sur le Cal 2027 (109 €/MWh), le Cal finit en dessous (nucléaire et demande détendus). Les années 2028 et 2029 bougent beaucoup moins. Le spot recule sur la semaine (−41 %). Plus de vent que la normale sur 3 semaines : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 50,5 GW (−1,5 GW sur la semaine, −2,6 GW sur un an). 6,2 GW sous la prévision de l’exploitant (56,7 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 67 €/MWh (−12,3 % sur 7 jours), au plus bas sur 60 jours. Stocks UE −12,5 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −0,4 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 83,7 €/t).",
- "brief_en": "France spot at 176 €/MWh for today (+11 % on the day before). Over the last 12 months, 10 €/MWh more on gas (TTF 2027) added about 10 €/MWh to French Cal 2027: over the week, gas alone would weigh ≈ −5.1 €/MWh on Cal 2027 (109 €/MWh), the Cal ends below that (nuclear and demand relaxed). 2028 and 2029 move much less. Spot eases over the week (−41 %). Windier than normal in 3 weeks: lower prices, more negative hours at midday. Nuclear available 50.5 GW (−1.5 GW on the week, −2.6 GW on a year). 6.2 GW below the operator's forecast (56.7 GW): more gas called, supports prices. TTF gas at 67 €/MWh (−12.3 % on 7 days), at a 60-day low. EU storage −12.5 pts on a year: less margin for winter, a support for prices. Carbon: −0.4 €/MWh on a gas plant's cost over the week (EUA at 83.7 €/t).",
+ "brief": "Le gaz a perdu 5 % mercredi, à 67 €/MWh, sa plus basse clôture depuis le 31 août. Janvier suit (−7 %, 170 €/MWh), mais pas les années suivantes : depuis le 1er décembre, le Cal 27 a perdu 7 % quand le Cal 28 en a gagné 9 %. Le spot remonte pourtant à 176 €/MWh (+11 %) : Chooz 2 et Chinon 3 sont à l'arrêt jusqu'au 20 décembre et Cruas 4 est arrêté par une grève, selon les arrêts déclarés par EDF. Le nucléaire disponible tombe vers 50 GW, 6,7 GW sous la prévision de l'exploitant. Noël s'annonce plus tendu, malgré le vent fort de vendredi et samedi : environ 2 °C sous les normales du 23 au 25 décembre, et un vent 25 à 30 % sous sa normale les 24 et 25.",
+ "brief_en": "Gas lost 5 % on Wednesday, to 67 €/MWh, its lowest close since 31 August. January follows (−7 %, 170 €/MWh), but not later years: since 1 December, Cal 27 has lost 7 % while Cal 28 gained 9 %. The spot nevertheless rises to 176 €/MWh (+11 %): Chooz 2 and Chinon 3 are offline until 20 December and Cruas 4 is stopped by a strike, according to EDF's declared outages. Available nuclear falls towards 50 GW, 6.7 GW below the operator's forecast. Christmas looks tighter, despite strong wind on Friday and Saturday: about 2 °C below normal from 23 to 25 December, and wind 25 to 30 % below normal on the 24th and 25th.",
  "brief_links": [],
  "winter": [
   {
    "label": "Nucléaire",
    "label_en": "Nuclear",
-   "value": "50,5 GW",
-   "sub": "6,2 GW sous la prévision de l’exploitant",
-   "sub_en": "6.2 GW below the operator's forecast",
+   "value": "50,0 GW",
+   "sub": "6,7 GW sous la prévision de l’exploitant",
+   "sub_en": "6.7 GW below the operator's forecast",
    "line": {
-    "value": "50,5 GW",
+    "value": "50,0 GW",
     "cmp": "prévu 56,7",
     "cmp_en": "forecast 56.7",
-    "val": 50.48227,
+    "val": 49.991440000000004,
     "ref": 56.715,
     "max": 63
    },
@@ -1705,5 +2346,5 @@
   }
  ],
  "parliament": [],
- "brief_auto": "expert"
+ "brief_auto": "claude"
 }
