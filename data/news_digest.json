@@ -1,59 +1,59 @@
 {
  "daily": {
-  "date": "2026-12-17",
-  "updated": "2026-12-16T23:06:03+00:00",
+  "date": "2026-12-18",
+  "updated": "2026-12-17T23:06:00+00:00",
   "engine": "proxy",
   "items": [
    {
-    "id": "rfidjorftext000055261101",
-    "text": "La CRE prend une décision sur la demande de mesures conservatoires : cela impacte les règles de fonctionnement pour les acteurs du marché",
-    "text_en": "The CRE makes a decision on the request for conservatory measures: this impacts the operating rules for market players",
-    "title": "Décision n° 41-38-26 du 8 décembre 2026 du comité de règlement des différends et des sanctions de la Commission de régulation de l'énergie sur la demande de mesures conservatoires qui oppose M. W. à la société EDF et au…",
-    "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055261101",
-    "sources": [
-     "Journal officiel"
-    ]
-   },
-   {
     "id": "0etlafindutarifnuldaccis",
-    "text": "Le projet de loi de finances inclut la résiliation des contrats d'achat photovoltaïques : cela change les conditions pour les producteurs d'énergie renouvelable",
-    "text_en": "The budget bill includes the cancellation of photovoltaic purchase contracts: this changes the conditions for renewable energy producers",
+    "text": "Le PLF 2027 résilie les contrats d’achat photovoltaïques : les producteurs d'énergie renouvelable doivent réévaluer leurs contrats.",
+    "text_en": "The 2027 budget bill cancels photovoltaic purchase contracts: renewable energy producers must reevaluate their contracts.",
     "title": "PLF 2027 : rejet des motions de censure. Le projet de loi de finances avec la résiliation des contrats d’achat photovoltaïques dits « S06-S10 » et la fin du tarif nul d’accise pour l’autoconsommation collective est…",
     "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
     "sources": [
      "Gossement Avocats",
-     "Réussir",
-     "Contexte"
+     "pv magazine France"
     ]
    },
    {
-    "id": "acitesgarantiesavril2027",
-    "text": "La CRE élargit l'offre de capacités garanties de stockage de gaz : cela modifie les conditions pour les fournisseurs de gaz",
-    "text_en": "The CRE expands the offer of guaranteed gas storage capacities: this changes the conditions for gas suppliers",
-    "title": "Stockage du gaz : la CRE élargit l’offre de capacités garanties à partir d’avril",
-    "link": "https://lenergeek.com/2026/12/16/stockage-gaz-cre-capacites-garanties-avril-2027/",
+    "id": "nce50millionsjanvier2027",
+    "text": "La France ouvre un appel à projets nucléaire innovant : les entreprises peuvent proposer des projets de plus de 50 millions d'euros.",
+    "text_en": "France opens a call for innovative nuclear projects: companies can propose projects over 50 million euros.",
+    "title": "Nucléaire innovant : la France ouvre un appel à projets, avec un seuil supérieur à 50 millions d’euros",
+    "link": "https://lenergeek.com/2026/12/16/nucleaire-innovant-piiec-appel-projets-france-50-millions-janvier-2027/",
     "sources": [
      "L'EnerGeek"
     ]
    },
    {
-    "id": "edurancialisraccordement",
-    "text": "La CRE autorise un raccordement dérogatoire pour une batterie solaire : cela fixe les règles pour les projets de stockage d'énergie",
-    "text_en": "The CRE authorizes a derogatory connection for a solar battery: this sets the rules for energy storage projects",
-    "title": "En Gironde, une batterie solaire à l’essai avec des restrictions de charge sur le réseau",
-    "link": "https://lenergeek.com/2026/12/16/batterie-solaire-gironde-cre-durancialis-raccordement/",
+    "id": "eenfrancehexagonale1html",
+    "text": "La CRE publie une méthodologie d’évaluation des charges de service public : les acteurs du marché doivent comprendre les nouvelles règles.",
+    "text_en": "The CRE publishes a methodology for evaluating public service charges: market players must understand the new rules.",
+    "title": "Méthodologie d’évaluation des charges de service public de l’énergie en France hexagonale",
+    "link": "https://www.cre.fr/documents/deliberations/methodologie-devaluation-des-charges-de-service-public-de-lenergie-en-france-hexagonale-1.html",
     "sources": [
-     "L'EnerGeek"
+     "CRE — Délibérations"
     ]
    },
    {
-    "id": "remajoritystakeinhexagon",
-    "text": "Des investisseurs acquièrent une participation majoritaire dans Hexagon : cela change la structure de propriété pour les acteurs du marché",
-    "text_en": "Investors acquire a majority stake in Hexagon: this changes the ownership structure for market players",
-    "title": "Investors acquire majority stake in Hexagon",
-    "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
+    "id": "quecrerteenedis48942php4",
+    "text": "La CRE approuve le rapport d'évaluation des besoins de flexibilités : les gestionnaires de réseau doivent adapter leurs stratégies.",
+    "text_en": "The CRE approves the report on the evaluation of flexibility needs: network managers must adapt their strategies.",
+    "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
+    "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
     "sources": [
-     "reNEWS"
+     "Actu-Environnement"
+    ]
+   },
+   {
+    "id": "20302035mecanismesoutien",
+    "text": "La CRE ne préconise pas de nouveau soutien pour la flexibilité : les acteurs du marché doivent trouver des solutions alternatives.",
+    "text_en": "The CRE does not recommend new support for flexibility: market players must find alternative solutions.",
+    "title": "Flexibilité électrique : pourquoi la CRE ne préconise pas de nouveau soutien pour l’instant",
+    "link": "https://lenergeek.com/2026/12/16/flexibilite-electrique-cre-2030-2035-mecanisme-soutien/",
+    "sources": [
+     "L'EnerGeek",
+     "Watts Else"
     ]
    }
   ]
