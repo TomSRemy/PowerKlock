@@ -1,9 +1,9 @@
 {
- "lastUpdate": "2026-12-17T10:01:20.075014+00:00",
+ "lastUpdate": "2026-12-17T12:54:08.193694+00:00",
  "spot": {
-  "value": 175.71,
+  "value": 163.77,
   "unit": "EUR/MWh",
-  "date": "2026-12-16"
+  "date": "2026-12-17"
  },
  "forwardCurve": [
   {
@@ -133,8 +133,8 @@
  },
  "generationMixDate": "2026-12-14",
  "marketInsightsTone": {
-  "gas": 3,
-  "power": -1,
+  "gas": -1,
+  "power": -2,
   "date": "2026-12-17"
  },
  "countries": {
@@ -142,9 +142,9 @@
    "label": "France",
    "currency": "EUR",
    "spot": {
-    "value": 175.71,
+    "value": 163.77,
     "unit": "EUR/MWh",
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "forwardCurve": [
     {
@@ -278,9 +278,9 @@
    "label": "United Kingdom",
    "currency": "GBP",
    "spot": {
-    "value": 143.46,
+    "value": 133.52,
     "unit": "GBP/MWh",
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "forwardCurve": [
     {
@@ -412,9 +412,9 @@
    "label": "Germany",
    "currency": "EUR",
    "spot": {
-    "value": 172.86,
+    "value": 161.65,
     "unit": "EUR/MWh",
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "forwardCurve": [
     {
@@ -546,9 +546,9 @@
    "label": "Netherlands",
    "currency": "EUR",
    "spot": {
-    "value": 172.89,
+    "value": 161.73,
     "unit": "EUR/MWh",
-    "date": "2026-12-16"
+    "date": "2026-12-17"
    },
    "forwardCurve": [
     {
