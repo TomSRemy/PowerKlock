@@ -1,4 +1,4 @@
-⚡ Lundi 7 décembre à 15h15, le prix de règlement des écarts a atteint 4 711 €/MWh en France. Un niveau inédit depuis au moins 2016.
+⚡ Lundi 7 décembre à 15h15, le prix de règlement des écarts a atteint 𝟰 𝟳𝟭𝟭 €/𝗠𝗪𝗵 en France. Un niveau inédit depuis au moins 2016.
 
 Tout part d'une double erreur de prévision : une consommation sous-estimée et une production solaire en berne par rapport aux prévisions de la veille.
 
