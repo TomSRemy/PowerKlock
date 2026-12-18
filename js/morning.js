@@ -312,7 +312,7 @@ function _mrnIndex(rted, P) {
 // usual sensitivity); wind and solar = the ensemble mean of the outlook (GWh/day at today's fleet); hydro and bioenergy =
 // their usual level; nuclear = the availability of the last day × the usual output ratio (0.92). Gas and CO₂ at today's
 // prices. Read against the forward of the month: above it, the fundamentals say dearer than the market.
-function _mrnAhead(I, rted, P, wxo, fmo) {
+function _mrnAhead(I, rted, P, wxo, fmo, sp7) {
   const F = wxo && wxo.countries && wxo.countries.FR && wxo.countries.FR.series; if (!F || !F.temp || !F.temp.days) return null;
   const rows = rted.rows, today = _mrnToday(), y0 = +today.slice(0, 4) - 3;
   const norm = {}; rows.forEach(x => { const y = +x.d.slice(0, 4); if (y < y0 || x.d >= today.slice(0, 4) + '-01-01' && y >= +today.slice(0, 4) || !x.loadAvg) return;
@@ -331,13 +331,17 @@ function _mrnAhead(I, rted, P, wxo, fmo) {
   // the index's own error over the last 14 days carried forward (what it misses persists: neighbours, imports);
   // walk-forward backtest 2024–26 (scripts/backtest_index.py): 4-week error 24 → 20 € with normal weather, 19 → 16 € with perfect weather
   const recent = I.rows.filter(x => x.p != null && x.fair != null).slice(-14), corr = recent.length >= 7 ? recent.reduce((a, x) => a + (x.p - x.fair), 0) / recent.length : 0;
-  out.forEach(x => { x.raw = x.fair; x.fair = Math.max(0, x.fair + corr); });
+  // the forecast shown blends the corrected index with the spot of the last 7 days (published daily averages), 60 / 40:
+  // neither alone beat the other over 2024–26, the blend does (scripts/backtest_index.py, BLEND; owner, 18 Dec. 2026)
+  const BLEND = 0.4, s7 = sp7 != null && isFinite(sp7) ? sp7 : null;
+  out.forEach(x => { x.raw = x.fair; x.idx = Math.max(0, x.fair + corr); x.fair = s7 == null ? x.idx : BLEND * s7 + (1 - BLEND) * x.idx; });
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
   const weeks = []; for (let i = 0; i < out.length; i += 7) { const w = out.slice(i, i + 7); if (w.length >= 4) weeks.push(Object.assign({ from: w[0].d }, ...['fair', 'cov', 'load', 'nuc', 'hydro', 'bio', 'wind', 'solar'].map(k => ({ [k]: mean(w.map(x => x[k])) })))); }
   // the month after this one, as far as the outlook reaches, against its forward
   const nm = Object.keys((fmo && fmo.months) || {}).sort()[0], inM = nm ? out.filter(x => x.d.startsWith(nm)) : [];
   return { days: out, weeks, corr, fair4: mean(out.slice(0, 28).map(x => x.fair)), cov4: mean(out.slice(0, 28).map(x => x.cov)),
-    month: nm && inM.length >= 10 ? { m: nm, fair: mean(inM.map(x => x.fair)), n: inM.length, fwd: +fmo.months[nm].value } : null, srmc, nuc };
+    month: nm && inM.length >= 10 ? { m: nm, fair: mean(inM.map(x => x.fair)), n: inM.length, fwd: +fmo.months[nm].value } : null, srmc, nuc,
+    idx4: mean(out.slice(0, 28).map(x => x.idx)), sp7: s7, blend: BLEND };
 }
 // everything the spot block, the tiles and the 4-week block need, fetched once
 // shared by the dashboard widgets: one fetch for every Today block on a board, kept 10 minutes
@@ -369,7 +373,7 @@ async function _mrnFacts() {
   k.cals = yrs ? Object.keys(yrs).sort().slice(0, 3).map(yy => ({ y: yy, pts: yrs[yy].dates.map((x, i) => [x, yrs[yy].values[i]]) })) : [];
   k.nucCap = fwd && fwd.nuclearCapacity;
   k.rted = rted;
-  try { k.idx = _mrnIndex(rted, P); if (k.idx) k.idx.ahead = _mrnAhead(k.idx, rted, P, wxo, fmo); } catch (e) { console.warn('[index]', e); k.idx = k.idx || null; }
+  try { k.idx = _mrnIndex(rted, P); if (k.idx) k.idx.ahead = _mrnAhead(k.idx, rted, P, wxo, fmo, _mrnMean(k.spotDays.slice(-7).map(r => r.avg))); } catch (e) { console.warn('[index]', e); k.idx = k.idx || null; }
   k.calGas = await PKConv.calGas();   // how the Cal follows gas, the site's one sentence (js/pk-market-conv.js)
   return k;
 }
@@ -483,9 +487,11 @@ function _mrnFund(k, calcEl, cid) {
     term(_mT('Offre bas carbone', 'Low-carbon supply'), G(supply), 'GW', `<i style="background:var(--fuel-nuclear)"></i>${G(m('nuc'))} <i style="background:var(--fuel-hydro)"></i>${G(m('hydro'))} <i style="background:var(--fuel-wind)"></i>${G(m('wind'))} <i style="background:var(--fuel-solar)"></i>${G(m('solar'))} <i style="background:var(--fuel-biomass)"></i>${G(m('bio'))}`) + op('=') +
     term(_mT('Couverture moy. 4 sem.', 'Coverage, 4-week average'), _mN(A.cov4, 0), '%', A.cov4 >= 100 ? _mT('au-dessus de 100 % : peu de gaz appelé', 'above 100 %: little gas needed') : _mT('sous 100 % : le gaz fixe le prix', 'below 100 %: gas sets the price')) + op('×') +
     term(_mT('Coût d’une centrale gaz (rendement 49,13 %)', 'Gas plant cost (49.13 % efficiency)'), _mN(A.srmc, 0), '€/MWh', `TTF ${ttf ? _mN(ttf[1], 1) : '–'} ÷ ${_mT('0,4913', '0.4913')} + ${_mT('0,411', '0.411')} × EUA ${eua ? _mN(eua[1], 1) : '–'}`) + op('+') +
-    term(_mT('Correction récente', 'Recent correction'), _mS(A.corr, 0), '€/MWh', _mT('écart moyen de l’indice sur 14 jours (voisins, imports)', 'the index’s mean error over 14 days (neighbours, imports)')) + op('→') +
-    term(_mT('Spot attendu, 4 sem.', 'Expected spot, 4 wks'), _mN(A.fair4, 0), '€/MWh', (sp7 ? _mT('vs ', 'vs ') + _mN(sp7, 0) + _mT(' € les 7 derniers jours', ' € the last 7 days') : '') + (M ? ' · ' + _mT('forward ', 'forward ') + M.m.slice(5) + '/' + M.m.slice(2, 4) + ' ' + _mN(M.fwd, 0) + ' €' : ''), 'fd-res') +
-    `<p class="fd-bt">${_mT('Backtest 2024–26 (walk-forward) : erreur moyenne 16 à 21 € sur 4 semaines, contre 25 € pour le forward du mois ; quand l’indice s’écarte du forward de plus de 10 €, le mois lui donne raison 8 fois sur 10 (20 mois testés).', 'Backtest 2024–26 (walk-forward): mean error 16 to 21 € over 4 weeks, against 25 € for the month-ahead forward; when the index differs from the forward by more than 10 €, the month proves it right 8 times out of 10 (20 months tested).')}</p>`;
+    term(_mT('Correction récente', 'Recent correction'), _mS(A.corr, 0), '€/MWh', _mT('écart moyen de l’indice sur 14 jours (voisins, imports)', 'the index’s mean error over 14 days (neighbours, imports)')) + op('=') +
+    term(_mT('Indice, 4 sem.', 'Index, 4 wks'), _mN(A.idx4, 0), '€/MWh', _mT('pèse 60 %', 'weighs 60 %')) + op('+') +
+    term(_mT('Spot des 7 derniers jours', 'Spot, last 7 days'), sp7 ? _mN(sp7, 0) : '–', '€/MWh', _mT('pèse 40 % (le marché garde sa tendance)', 'weighs 40 % (the market keeps its trend)')) + op('→') +
+    term(_mT('Spot attendu, 4 sem.', 'Expected spot, 4 wks'), _mN(A.fair4, 0), '€/MWh', (M ? _mT('forward ', 'forward ') + M.m.slice(5) + '/' + M.m.slice(2, 4) + ' ' + _mN(M.fwd, 0) + ' €' : ''), 'fd-res') +
+    `<p class="fd-bt">${_mT('Backtest 2024–26 (walk-forward, 150 lundis) : erreur moyenne de 18 € sur 4 semaines, contre 20 € en reprenant le spot des 7 derniers jours et 21 € pour l’indice seul ; sur le mois suivant, 19 € contre 24 € pour le forward. Quand la prévision s’écarte du forward de plus de 10 €, le mois lui donne raison 3 fois sur 4 (16 mois).', 'Backtest 2024–26 (walk-forward, 150 Mondays): mean error 18 € over 4 weeks, against 20 € taking the last 7 days’ spot and 21 € for the index alone; over the next month, 19 € against 24 € for the forward. When the forecast differs from the forward by more than 10 €, the month proves it right 3 times out of 4 (16 months).')}</p>`;
   if (!window._fuelChart) return;
   const wn = iso => { const t = new Date(iso + 'T12:00:00Z'), j = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); };
   const L = W.map(w => _mT('Sem. ', 'Wk ') + wn(w.from)), g = f => W.map(w => Math.round(w[f] / 100) / 10);
@@ -912,7 +918,7 @@ function _mrnStory(k) {
     cards.push([_mT('L’an prochain', 'Next year'), _mT(`Un MWh livré toute l’année ${c.y} se paie ${B(_mN(l[1], 1) + ' €/MWh')} aujourd’hui`, `A MWh delivered all through ${c.y} costs ${B(_mN(l[1], 1) + ' €/MWh')} today`),
       _mT(`${_mS(c7, 1)} % sur la semaine. C’est le prix auquel les entreprises et les fournisseurs se couvrent. `, `${_mS(c7, 1)} % over the week. It is the price companies and suppliers hedge at. `) + PKConv.calGasText() + '.']); }
   // 5 · the weeks ahead (PowerKlock index)
-  const A = k.idx && k.idx.ahead; if (A) cards.push([_mT('Les semaines à venir', 'The weeks ahead'), _mT(`Les fondamentaux annoncent ${B(_mN(A.fair4, 0) + ' €/MWh')} en moyenne sur 4 semaines`, `The fundamentals point to ${B(_mN(A.fair4, 0) + ' €/MWh')} on average over 4 weeks`),
+  const A = k.idx && k.idx.ahead; if (A) cards.push([_mT('Les semaines à venir', 'The weeks ahead'), _mT(`L’indice PowerKlock prévoit ${B(_mN(A.fair4, 0) + ' €/MWh')} en moyenne sur 4 semaines`, `The PowerKlock index expects ${B(_mN(A.fair4, 0) + ' €/MWh')} on average over 4 weeks`),
     _mT(`D’après la météo prévue, le nucléaire disponible et le prix du gaz (indice PowerKlock).`, `From the weather outlook, the nuclear available and the gas price (PowerKlock index).`) + (A.month ? _mT(` Le marché cote ${A.month.m} à ${_mN(A.month.fwd, 0)} €/MWh : ${A.month.fair > A.month.fwd ? 'les fondamentaux disent plus cher' : 'les fondamentaux disent moins cher'}.`, ` The market prices ${A.month.m} at ${_mN(A.month.fwd, 0)} €/MWh: ${A.month.fair > A.month.fwd ? 'the fundamentals say dearer' : 'the fundamentals say cheaper'}.`) : '')]);
   if (!cards.length) { host.innerHTML = '<div class="fuel-note">' + _mT('Données indisponibles.', 'Data not available.') + '</div>'; return; }
   let i = 0;
@@ -1348,7 +1354,7 @@ function _mrnTileDef(id) {
   let more = '';
   if (id === 'ttf') { const st = _mrnLast(k.P('agsi')), ly = st && _mrnBack(k.P('agsi'), 365); if (st && ly != null) more = _mT(`Stocks de gaz UE ${_mN(st[1], 1)} % contre ${_mN(ly, 1)} % il y a un an.`, `EU gas storage ${_mN(st[1], 1)} % against ${_mN(ly, 1)} % a year ago.`); }
   if (id === 'nuc') { const fc = _mrnLast(k.P('fr_nuc_avail_fc')); if (fc) more = _mT(`Prévision de l’exploitant : ${_mN(fc[1] / 1000, 1)} GW. Moins de nucléaire, c’est plus de gaz appelé et des prix en hausse.`, `Operator forecast: ${_mN(fc[1] / 1000, 1)} GW. Less nuclear means more gas called and firmer prices.`); }
-  if (id === 'idx' && k.idx) more = _mT(`Corrigé de l’écart des 14 derniers jours (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Backtest 2024–26 : erreur moyenne 16 à 21 € sur 4 semaines (forward du mois : 25 €), et quand l’indice s’écarte du forward de plus de 10 €, le mois lui a donné raison 8 fois sur 10. `, `Corrected by the error of the last 14 days (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Backtest 2024–26: mean error 16 to 21 € over 4 weeks (month-ahead forward: 25 €), and when the index differs from the forward by more than 10 €, the month proved it right 8 times out of 10. `) + (k.idx.ahead && k.idx.ahead.month ? _mT(`Prévision : ${_mN(k.idx.ahead.fair4, 0)} €/MWh en moyenne sur 4 semaines, ${_mN(k.idx.ahead.month.fair, 0)} € sur ${k.idx.ahead.month.n} jours de ${k.idx.ahead.month.m} contre un forward à ${_mN(k.idx.ahead.month.fwd, 0)} € (météo de l’ensemble GFS, nucléaire au niveau du dernier jour, gaz et CO₂ du jour). `, `Forecast: ${_mN(k.idx.ahead.fair4, 0)} €/MWh on average over 4 weeks, ${_mN(k.idx.ahead.month.fair, 0)} € over ${k.idx.ahead.month.n} days of ${k.idx.ahead.month.m} against a forward at ${_mN(k.idx.ahead.month.fwd, 0)} € (GFS ensemble weather, nuclear at the last day's level, today's gas and CO₂). `) : '') + _mT(`Au-dessus de 100 %, la France couvre sa consommation sans gaz et exporte : les prix décrochent. En dessous, les centrales au gaz fixent le prix. La courbe explique ${_mN(k.idx.r2 * 100, 0)} % des variations du spot sur 3 ans (écart moyen ± ${_mN(k.idx.mae, 0)} €) : un spot au-dessus du prix implicite = marché plus tendu que ne le disent la production et la consommation (imports, prix voisins, prévisions).`,
+  if (id === 'idx' && k.idx) more = _mT(`Corrigé de l’écart des 14 derniers jours (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Prévision = 60 % indice + 40 % spot des 7 derniers jours. Backtest 2024–26 : erreur moyenne 18 € sur 4 semaines (spot des 7 derniers jours : 20 €, indice seul : 21 €), 19 € sur le mois suivant (forward : 24 €). `, `Corrected by the error of the last 14 days (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Forecast = 60 % index + 40 % last 7 days’ spot. Backtest 2024–26: mean error 18 € over 4 weeks (last 7 days’ spot: 20 €, index alone: 21 €), 19 € over the next month (forward: 24 €). `) + (k.idx.ahead && k.idx.ahead.month ? _mT(`Prévision : ${_mN(k.idx.ahead.fair4, 0)} €/MWh en moyenne sur 4 semaines, ${_mN(k.idx.ahead.month.fair, 0)} € sur ${k.idx.ahead.month.n} jours de ${k.idx.ahead.month.m} contre un forward à ${_mN(k.idx.ahead.month.fwd, 0)} € (météo de l’ensemble GFS, nucléaire au niveau du dernier jour, gaz et CO₂ du jour). `, `Forecast: ${_mN(k.idx.ahead.fair4, 0)} €/MWh on average over 4 weeks, ${_mN(k.idx.ahead.month.fair, 0)} € over ${k.idx.ahead.month.n} days of ${k.idx.ahead.month.m} against a forward at ${_mN(k.idx.ahead.month.fwd, 0)} € (GFS ensemble weather, nuclear at the last day's level, today's gas and CO₂). `) : '') + _mT(`Au-dessus de 100 %, la France couvre sa consommation sans gaz et exporte : les prix décrochent. En dessous, les centrales au gaz fixent le prix. La courbe explique ${_mN(k.idx.r2 * 100, 0)} % des variations du spot sur 3 ans (écart moyen ± ${_mN(k.idx.mae, 0)} €) : un spot au-dessus du prix implicite = marché plus tendu que ne le disent la production et la consommation (imports, prix voisins, prévisions).`,
     `Above 100 %, France covers its demand without gas and exports: prices drop. Below, gas plants set the price. The curve explains ${_mN(k.idx.r2 * 100, 0)} % of the spot's moves over 3 years (mean gap ± ${_mN(k.idx.mae, 0)} €): a spot above the implied price = a market tighter than production and demand say (imports, neighbours' prices, forecasts).`);
   if (id === 'cal') more = _mT('Coche « Gaz TTF » pour voir le gaz sur la même période.', 'Tick “TTF gas” to see gas over the same period.');
   if (id === 'go') more = _mT('Prix moyen courtier, une cotation par semaine.', 'Broker mid, one quote a week.');
