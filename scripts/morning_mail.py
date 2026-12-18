@@ -457,7 +457,7 @@ def journal(today, E, ed, wk, mine):
     ttl = E.get('brief_title') if E.get('brief') else None
     # no price weather at the top any more (the owner, 18 Dec. 2026: « pas convaincu de l'ajout dans le mail »): the
     # Spot France tile gives the day's move just below
-    head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0">'
+    head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0;border-bottom:2px solid #F5E663">'
             # the edition's own logo (the owner, 18 Dec. 2026: « je veux que ce soit l'image de marque », L5b): « 7 O'Klock »
             # in the wordmark's face, PowerKlock's clock in place of the O (assets/logo-7oklock.png), the date beside it;
             # PowerBrunch keeps PowerKlock's logo and its name until it has its own
