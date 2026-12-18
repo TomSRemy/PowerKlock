@@ -1,73 +1,58 @@
 {
- "updated": "2026-12-14T16:32:02+00:00",
- "asof": "2026-12-14",
+ "updated": "2026-12-18T06:32:17+00:00",
+ "asof": "2026-12-18",
  "engine": "brief",
- "brief_written": "2026-12-14T04:51:59+00:00",
+ "brief_written": "2026-12-18T04:53:27+00:00",
  "morning": {
-  "nuclear_gw": 51.8
+  "nuclear_gw": 50.24
  },
  "context": [
   {
-   "topic": "Spot",
-   "topic_en": "Spot",
-   "text": "Le spot français remonte à 191 €/MWh pour ce lundi, en hausse de 22 % sur dimanche, avec un vent environ 25 % sous sa normale. Il reste sous l'Allemagne, à 200 €/MWh.",
-   "text_en": "The French spot rises back to 191 €/MWh for this Monday, up 22 % on Sunday, with wind about 25 % below normal. It stays below Germany, at 200 €/MWh.",
+   "topic": "Ormuz",
+   "topic_en": "Hormuz",
+   "text": "L'Iran a frappé au moins huit pétroliers en vingt-quatre heures, sa plus forte vague d'attaques depuis le début de la guerre. Le Brent a pris 4 % mercredi, à 89,7 $/baril, le gaz rebondit de 3,6 %, à 69 €/MWh, et le Cal 27 regagne 4 %, à 113 €/MWh.",
+   "text_en": "Iran struck at least eight oil tankers in twenty-four hours, its biggest wave of attacks since the war began. Brent gained 4 % on Wednesday, to 89.7 $/barrel, gas rebounds 3.6 %, to 69 €/MWh, and Cal 27 regains 4 %, to 113 €/MWh.",
    "tone": "up"
   },
   {
-   "topic": "À venir",
-   "topic_en": "Ahead",
-   "text": "Le vent reviendrait dès mercredi, plus tôt que prévu, et soufflerait environ deux fois plus que la normale du 18 au 20 décembre, malgré un mardi encore peu venté.",
-   "text_en": "Wind would return from Wednesday, earlier than forecast, and blow about twice as hard as normal from 18 to 20 December, despite a still low-wind Tuesday.",
-   "tone": "flat"
+   "topic": "Spot",
+   "topic_en": "Spot",
+   "text": "Le spot recule pourtant à 164 €/MWh pour ce vendredi (−7 %), au même prix que l'Espagne près de la moitié de la journée.",
+   "text_en": "The spot nevertheless falls to 164 €/MWh for this Friday (−7 %), at the same price as Spain for nearly half the day.",
+   "tone": "down"
   },
   {
    "topic": "Nucléaire",
    "topic_en": "Nuclear",
-   "text": "Le nucléaire disponible remonte à environ 51,8 GW d'après les arrêts déclarés, mais reste 4,9 GW sous la prévision de l'exploitant.",
-   "text_en": "Available nuclear rises to about 51.8 GW according to declared outages, but stays 4.9 GW below the operator's forecast.",
-   "tone": "down"
-  },
-  {
-   "topic": "Gaz et courbe",
-   "topic_en": "Gas and curve",
-   "text": "Le gaz reste à 74 €/MWh, près de son plus bas sur trois mois, et le contrat janvier cote 185 €/MWh à la clôture de vendredi : le marché ne paie qu'environ 7 €/MWh au-dessus du coût d'une centrale au gaz pour le premier mois de l'hiver.",
-   "text_en": "Gas stays at 74 €/MWh, near its three-month low, and the January contract trades at 185 €/MWh at Friday's close: the market pays only about 7 €/MWh above a gas plant's cost for the first month of winter.",
+   "text": "À Cruas, le réacteur 4 est reparti mercredi après sa grève, mais le réacteur 3 est à l'arrêt fortuit jusqu'à samedi, selon les arrêts déclarés par EDF.",
+   "text_en": "At Cruas, reactor 4 restarted on Wednesday after its strike, but reactor 3 is on an unplanned outage until Saturday, according to EDF's declared outages.",
    "tone": "flat"
-  },
-  {
-   "topic": "Depuis ce matin",
-   "topic_en": "Since this morning",
-   "kind": "since",
-   "text": "Day-ahead de demain 170 €/MWh (−11 % sur aujourd'hui).",
-   "text_en": "Tomorrow's day-ahead 170 €/MWh (−11 % on today).",
-   "tone": "down"
   }
  ],
  "outlook": {
   "power": {
    "tone": "down",
-   "text": "Cal 27 en baisse de 5,4 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "Cal 27 down 5.4 % over 7 days: falling trend over the week",
-   "move_7d_pct": -5.44
+   "text": "Cal 27 en baisse de 2,9 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "Cal 27 down 2.9 % over 7 days: falling trend over the week",
+   "move_7d_pct": -2.94
   },
   "gas": {
    "tone": "down",
-   "text": "TTF en baisse de 9,2 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "TTF down 9.2 % over 7 days: falling trend over the week",
-   "move_7d_pct": -9.18
+   "text": "TTF en baisse de 11,3 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "TTF down 11.3 % over 7 days: falling trend over the week",
+   "move_7d_pct": -11.28
   },
   "oil": {
-   "tone": "down",
-   "text": "Brent en baisse de 7,5 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "Brent down 7.5 % over 7 days: falling trend over the week",
-   "move_7d_pct": -7.49
+   "tone": "flat",
+   "text": "Brent stable sur 7 jours (−0,6 %) : pas de tendance marquée sur la semaine",
+   "text_en": "Brent steady over 7 days (−0.6 %): no clear trend over the week",
+   "move_7d_pct": -0.58
   },
   "carbon": {
    "tone": "down",
-   "text": "EUA en baisse de 2,4 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "EUA down 2.4 % over 7 days: falling trend over the week",
-   "move_7d_pct": -2.42
+   "text": "EUA en baisse de 1,6 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "EUA down 1.6 % over 7 days: falling trend over the week",
+   "move_7d_pct": -1.6
   }
  }
 }

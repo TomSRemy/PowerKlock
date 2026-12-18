@@ -8,25 +8,8 @@ X-WR-TIMEZONE:Europe/Paris
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:cons-ce93090a3ce63c75@powerklock.com
-DTSTAMP:20261214T195857Z
-DTSTART;VALUE=DATE:20261216
-DTEND;VALUE=DATE:20261217
-SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
- d’arrêté portant création du programme « Maison électrique » dans 
- le cadre du dispositif des certificats d’économ
-DESCRIPTION:Projet d’arrêté portant création du programme « Maison é
- lectrique » dans le cadre du dispositif des certificats d’économies d
- ’énergie\nDate limite de réponse. Source : Ministère · Énergies et 
- climat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/
- projet-d-arrete-portant-creation-du-programme-a3503.html
-URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
- t-d-arrete-portant-creation-du-programme-a3503.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cons-8c4645aca67c99c8@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -43,7 +26,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-a9e4d5d790d94ff8@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -60,7 +43,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-b5c6f429254d0d04@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -79,7 +62,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-3538b24dc0d00dce@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Fin de consultation · RTE · Projet Feuillane-Jonquières : l’en
@@ -94,7 +77,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-c02d4e325d95022a@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -111,7 +94,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-f02e0dd97d92d0e1@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -128,7 +111,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-3d373d3c2e51a92a@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -146,7 +129,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-168c9011b641d45a@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -163,7 +146,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-45c0ba1563eaf952@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -181,7 +164,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-b9577c1ca89cfb8d@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Consult
@@ -199,8 +182,46 @@ URL:https://www.consultations-publiques.developpement-durable.gouv.fr/consu
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cons-fcd589e493935298@powerklock.com
+DTSTAMP:20261218T065859Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté relatif à la bonification des opérations spécifiques indus
+ trielles\, modifiant l’article 5-1 et créant le
+DESCRIPTION:Projet d’arrêté relatif à la bonification des opérations 
+ spécifiques industrielles\, modifiant l’article 5-1 et créant les arti
+ cles 5-2 et 5-3 de l’arrêté du 29 décembre 2014 relatif aux modalité
+ s d’application du dispositif des certificats d’économies…\nDate li
+ mite de réponse. Source : Ministère · Énergies et climat\nhttps://www.
+ consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-rela
+ tif-a-la-bonification-des-a3524.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-relatif-a-la-bonification-des-a3524.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cons-1d7cd0b1606f10eb@powerklock.com
+DTSTAMP:20261218T065859Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant création des fiches d’opérations standardisées C
+ EE RES-CH-109 « Système géothermique pour réseau
+DESCRIPTION:Projet d’arrêté portant création des fiches d’opération
+ s standardisées CEE RES-CH-109 « Système géothermique pour réseau de 
+ chaleur (France métropolitaine) » et RES-CH-110 « Pompe à chaleur de t
+ ype eau/eau pour réseau de chaleur (France métropolitaine) »\nDate limi
+ te de réponse. Source : Ministère · Énergies et climat\nhttps://www.co
+ nsultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-portan
+ t-creation-des-fiches-d-a3530.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-creation-des-fiches-d-a3530.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:cons-3cdc1ebef92fab48@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Fin de consultation · RTE · La concertation préalable sur le pro
@@ -216,41 +237,8 @@ URL:https://www.rte-france.com/actualites/2026-10-12-lancement-concertation
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:cons-0c44af30ac7228e5@powerklock.com
-DTSTAMP:20261214T195857Z
-DTSTART;VALUE=DATE:20261116
-DTEND;VALUE=DATE:20261117
-SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
- d’arrêté supprimant la fiche d’opération standardisée BAR-TH-159 
- « Pompe à chaleur hybride individuelle » du disp
-DESCRIPTION:Projet d’arrêté supprimant la fiche d’opération standard
- isée BAR-TH-159 « Pompe à chaleur hybride individuelle » du dispositif
-  des certificats d’économies d’énergie\nDate limite de réponse. Sou
- rce : Ministère · Énergies et climat\nhttps://www.consultations-publiqu
- es.developpement-durable.gouv.fr/projet-d-arrete-supprimant-la-fiche-d-ope
- ration-a3473.html
-URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
- t-d-arrete-supprimant-la-fiche-d-operation-a3473.html
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:cons-f8d72c0940c2d364@powerklock.com
-DTSTAMP:20261214T195857Z
-DTSTART;VALUE=DATE:20261122
-DTEND;VALUE=DATE:20261123
-SUMMARY:Fin de consultation · RTE · Création d'une ligne électrique ent
- re Eguzon et Marmagne : RTE invite le public à s'exprimer sur le projet
-DESCRIPTION:Création d'une ligne électrique entre Eguzon et Marmagne : RT
- E invite le public à s'exprimer sur le projet\nDate limite de réponse. S
- ource : RTE\nhttps://www.rte-france.com/actualites/2026-09-29-cp-eguzon-ma
- rmagne-concertation
-URL:https://www.rte-france.com/actualites/2026-09-29-cp-eguzon-marmagne-con
- certation
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:cons-37af0577ea96bd23@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261125
 DTEND;VALUE=DATE:20261126
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -268,7 +256,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-7557c4e0e82fe9e1@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -285,7 +273,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:cons-9f9d427373c71589@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
@@ -302,8 +290,25 @@ URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:cons-ce93090a3ce63c75@powerklock.com
+DTSTAMP:20261218T065859Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Fin de consultation · Ministère · Énergies et climat · Projet 
+ d’arrêté portant création du programme « Maison électrique » dans 
+ le cadre du dispositif des certificats d’économ
+DESCRIPTION:Projet d’arrêté portant création du programme « Maison é
+ lectrique » dans le cadre du dispositif des certificats d’économies d
+ ’énergie\nDate limite de réponse. Source : Ministère · Énergies et 
+ climat\nhttps://www.consultations-publiques.developpement-durable.gouv.fr/
+ projet-d-arrete-portant-creation-du-programme-a3503.html
+URL:https://www.consultations-publiques.developpement-durable.gouv.fr/proje
+ t-d-arrete-portant-creation-du-programme-a3503.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:ev-auto-coupling-2026-11-20@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:251 €/MWh à 17 h 15\, France au prix allemand
@@ -317,7 +322,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-auto-coupling-2026-11-22@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:238 €/MWh à 19 h\, France au prix allemand
@@ -331,7 +336,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-neg-5mw@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Arrêt aux prix négatifs dès 5 MW
@@ -347,7 +352,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-auto-coupling-2026-12-03@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:865 €/MWh à 18 h 45\, France au prix allemand
@@ -363,7 +368,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-auto-coupling-2026-12-04@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:693 €/MWh à 8 h\, France au prix allemand
@@ -378,7 +383,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-forecast-miss-2026-12-07@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Erreur de prévision : écarts à 4 711 €/MWh
@@ -398,7 +403,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-penly-epr2@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Décret de création des deux EPR2 de Penly
@@ -415,7 +420,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-cbam-cert@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Vente des certificats CBAM
@@ -427,7 +432,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-neg-1mw-apply@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Arrêt aux prix négatifs dès 1 MW
@@ -443,7 +448,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-cfd-2way@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20270717
 DTEND;VALUE=DATE:20270718
 SUMMARY:Contrats pour différence bidirectionnels obligatoires
@@ -456,7 +461,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:ev-ets2@powerklock.com
-DTSTAMP:20261214T195857Z
+DTSTAMP:20261218T065859Z
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
 SUMMARY:Démarrage de l’ETS2 (bâtiments\, transport)

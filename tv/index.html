@@ -428,7 +428,7 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
     </section>
   </div>
   <div class="pg" id="p7">
-    <video id="vfr" muted playsinline preload="none" aria-label="Le décryptage : pourquoi 865 € le 3 décembre à 18h45"></video>
+    <video id="vfr" muted playsinline preload="none" aria-label="Le décryptage : pourquoi 4 711 € le 7 décembre à 15h15"></video>
   </div>
   <div class="tick" aria-label="Brèves et prix"><div class="tk" id="tk"></div></div>
   <footer class="foot"><span>Sources : ENTSO-E, RTE, Energy-Charts, cotations à terme France, ICE/EEX, Commerg (GO), CRE, Open-Meteo (Météo-France), via <span translate="no">PowerKlock</span></span><span><span id="upd">Chargement…</span> · hausse en rouge, baisse en vert</span></footer>
@@ -1306,25 +1306,26 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
         + `<div class="crpic">${row}<span class="crs"><b>${nf(share, 0)} %</b> retenus</span></div><div class="crl">${nf(b.kept, 0)} MW lauréats sur ${nf(b.off, 0)} MW déposés</div></div></div>`; }).join(''); }
   let D = null, built = null, D0 = false;
   const draw = () => { if (!D || pg === 6) return; if (pg > 0) { safe(PN[pg], () => [0, page2u, page3u, page4u, page5u, page6u][pg](D)); return; } if (pg === 0) { safe('Prix au quart d’heure', () => qh(D), 'qh'); safe('Spot moyen par mois', () => monthChart(D, 'c-mo1'), 'c-mo1'); safe('météo', wxDraw); } else if (pg === 1) { sysPage(D); pvc2(D); ldn(D); } else if (pg === 3) { page2(D); calGas(D); } else { renewPage(D); capChart(D); goChart(D); } };
-  let pg = 0, t0 = Date.now(); const PN = ['Combien coûte l\u2019électricité ?', 'Comment tient le réseau ?', 'Pourquoi ce prix ?', 'Que prévoit le marché ?', 'Combien valent l\u2019éolien et le solaire ?', 'Comment se situe la France en Europe ?', 'Pourquoi 865 € le 3 décembre à 18h45 ?'], PS = ['Prix', 'Système', 'Pourquoi ça bouge', 'Marché à terme', 'Renouvelables', 'Europe', 'Décryptage'], DUR = 30000, HS = ['prix', 'systeme', 'pourquoi', 'terme', 'renouvelables', 'europe', 'decryptage'];
+  let pg = 0, t0 = Date.now(); const PN = ['Combien coûte l\u2019électricité ?', 'Comment tient le réseau ?', 'Pourquoi ce prix ?', 'Que prévoit le marché ?', 'Combien valent l\u2019éolien et le solaire ?', 'Comment se situe la France en Europe ?', 'Pourquoi 4 711 € le 7 décembre à 15h15 ?'], PS = ['Prix', 'Système', 'Pourquoi ça bouge', 'Marché à terme', 'Renouvelables', 'Europe', 'Décryptage'], DUR = 60000, HS = ['prix', 'systeme', 'pourquoi', 'terme', 'renouvelables', 'europe', 'decryptage'];
   const go = n => { const was = pg; pg = (n + PN.length) % PN.length; if (pg === 6 && !filmDay()) pg = n < was ? 5 : 0; t0 = Date.now(); if ((was === 6) !== (pg === 6)) film(pg === 6); ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].forEach((id, i) => $(id).classList.toggle('on', i === pg)); if (pg === 5) euReset();
     [...$('dots').querySelectorAll('i')].forEach((d, i) => d.classList.toggle('on', i === pg)); $('pgname').textContent = PS[pg]; $('ttl').textContent = PN[pg]; draw(); animatePage(pg); };
   let paused = false;
-  // page 7: the explainer film of the 3 Dec. Dunkelflaute, shown on one day only, at every turn. It lasts as long as the film;
+  // page 7: the explainer film of the 7 Dec. imbalance price peak (before it, the 3 Dec. Dunkelflaute), shown during one week only, at every turn. It lasts as long as the film;
   // the ticker fades to the film's briefs and back (never cut); a film that does not load or play moves on to the next page.
-  const FILM = { from: '2026-12-07', to: '2026-12-13', src: '../assets/formation/dunkelflaute_2026-12-03.mp4?v=10', ms: 198167 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
-  const filmDay = () => { const d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }); return d >= FILM.from && d <= FILM.to; };   // shown every turn during the week of 7 December, Paris dates
+  const FILM = { from: '2026-12-16', to: '2026-12-22', src: '../assets/formation/equilibrage_2026-12-07.mp4?v=7', ms: 264500 }, FOOT0 = document.querySelector('.foot > span').innerHTML;
+  const filmDay = () => { const d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }); return d >= FILM.from && d <= FILM.to; };   // shown every turn from 16 to 22 December, Paris dates
   const PD = () => pg === 6 ? FILM.ms + 1500 : DUR;
-  const VTK = [['RECORD', 'Record du day-ahead français : 2 987,78 €/MWh, livraison le 4 avril 2022 de 8h à 9h.'], ['MÊME JOUR', 'Au plus bas du jeudi 3, à 3h45, le prix français était à 230 €/MWh : presque 4 fois moins qu’à 18h45.'],
-    ['MOYENNE', 'Sur toute la journée du jeudi 3, le day-ahead français a fait 368 €/MWh en moyenne.'], ['QUART D’HEURE', 'Depuis octobre 2025, le day-ahead fixe un prix par quart d’heure : 96 prix par jour au lieu de 24.'],
-    ['BARRAGES', 'L’hydraulique a produit 15,9 GW à 18h45, plus du double du samedi 28 (6,9 GW).'], ['GAZ', 'Le 3 décembre, le prix du gaz a baissé (81,6 €/MWh) : le pic ne vient pas du gaz, mais du manque de vent.'],
-    ['PLAFOND', 'Le plafond du day-ahead européen est de 4 000 €/MWh : 865 € en représente 22 %.']];
+  const VTK = [['RECORD', 'Prix des écarts le plus haut depuis au moins 2016 : 4 711 €/MWh (provisoire), lundi 7 décembre à 15h15.'], ['LA VEILLE', 'Ce même quart d’heure s’était échangé 333 €/MWh sur le marché spot : quatorze fois moins.'],
+    ['SOLAIRE', 'À 14h, le solaire a produit 5,8 GW pour 9,3 GW prévus la veille : les nuages bas ont persisté.'], ['CONSOMMATION', 'À 14h, la consommation dépassait de 7,2 GW la prévision de la veille.'],
+    ['RÉSERVE', 'Le prix de l’énergie de la réserve secondaire a atteint 14 458 €/MWh à 15h15, contre environ 200 €/MWh d’ordinaire.'], ['MANQUE', 'À 15h15, il manquait encore 4,3 GW sur le réseau français.'],
+    ['GRÈVE', 'Ce jour-là, 853 MW de centrales au gaz étaient en grève.'],
+    ['SECOURS', 'Les réseaux voisins ont envoyé jusqu’à 3 050 MW de secours à la France, vers 17h : un niveau inédit depuis au moins 2020.']];
   const vid = $('vfr'); vid.addEventListener('ended', () => { if (pg === 6) go(pg + 1); }); vid.addEventListener('error', () => { if (pg === 6) go(pg + 1); });
   function film(on) { $('stage').classList.toggle('filmon', on);
     if (on) {
       if (!vid.getAttribute('src')) vid.src = FILM.src; vid.currentTime = 0; const pl = vid.play(); if (pl) pl.catch(() => { if (pg === 6) go(pg + 1); });
       tkSource(VTK.map(([g, x]) => `<span class="nwi"><em class="tg nw" style="color:#FFFD82;border-color:rgba(255,253,130,.5);background:rgba(255,253,130,.06)">${esc(g)}</em>${esc(x)}</span>`));
-      document.querySelector('.foot > span').textContent = 'Sources du film : RTE éCO2mix ; ENTSO-E ; ACER ; Energy-Charts ; Open-Meteo. Courbe d’offre : schéma, seuls les deux prix sont réels.'; }
+      document.querySelector('.foot > span').textContent = 'Sources du film : RTE ; RTE éCO2mix ; ENTSO-E ; PICASSO ; Energy-Charts. Weather data by Open-Meteo.com. Prix des écarts provisoire.'; }
     else { vid.pause(); if (TKN) tkSource(TKN); document.querySelector('.foot > span').innerHTML = FOOT0; } }
   if (!filmDay()) $('dot7').style.display = 'none';
   // the progress bar moves every frame (smooth), the page turns when it is full

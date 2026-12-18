@@ -266,6 +266,52 @@ def imbalance(day):
             f'rank {rank} of {len(peaks)} days · {since}{tag}')
 
 
+def nuclear_changes(day):
+    """the French reactors behind a change in nuclear availability, from the operators' declared outages
+    (data/history/fr_outages.json, ENTSO-E A80/A77): units whose unavailability moved by 400 MW or more between the
+    day before and the delivery day (noon UTC), with the type, the declared reason and the declared end, plus the outages declared or
+    updated in the last three days. 17 Dec. 2026: the brief wrote « nuclear down 1.2 GW » without naming Chooz 2,
+    Chinon 3 or the strike at Cruas 4 (the owner: « j'aimerais qu'on soit plus spécifique dans le texte »)."""
+    try:
+        ev = [e for e in json.load(open(os.path.join(DATA, 'fr_outages.json')))['events'] if e.get('fuel') == 'nuclear']
+    except (OSError, ValueError, KeyError):
+        return []
+    def at(t):
+        best = {}
+        for e in ev:
+            if e['start'] <= t < e['end'] and (e['id'] not in best or e['rev'] > best[e['id']]['rev']):
+                best[e['id']] = e
+        u = {}
+        for e in best.values():
+            if e['unavail'] >= u.get(e['unit'], (0, None))[0]:
+                u[e['unit']] = (e['unavail'], e)
+        return u
+    d0 = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    a, b = at(d0 + 'T12:00Z'), at(day + 'T12:00Z')
+    out = [f'nuclear unavailable: {sum(x[0] for x in a.values()) / 1000:.1f} GW on {d0}, '
+           f'{sum(x[0] for x in b.values()) / 1000:.1f} GW on {day} (declared outages)']
+    for unit in sorted(set(a) | set(b)):
+        x, y = a.get(unit, (0, None))[0], b.get(unit, (0, None))[0]
+        if abs(y - x) < 400:
+            continue
+        e = (b.get(unit) or a.get(unit))[1]
+        why = (e.get('reason') or '').split('\n')[0].strip()
+        out.append(f'{unit}: {x:.0f} → {y:.0f} MW unavailable · {e["type"]} · until {e["end"][:16]}Z'
+                   + (f' · reason « {why} »' if why else '') + f' · declared {e["published"][:16]}Z')
+    since = (date.fromisoformat(day) - timedelta(days=3)).isoformat()
+    shown = {l.split(':')[0] for l in out[1:]}
+    for unit, (mw, e) in sorted(b.items()):
+        if unit in shown or mw < 400 or e['published'][:10] < since:
+            continue
+        why = (e.get('reason') or '').split('\n')[0].strip()
+        what = 'new outage' if e['start'][:10] >= since else 'outage updated (the file keeps only the latest revision: check whether the return moved)'
+        out.append(f'{unit}: {mw:.0f} MW unavailable · {e["type"]} · since {e["start"][:10]} until {e["end"][:16]}Z · {what}'
+                   + (f' · reason « {why[:60]} »' if why else '') + f' · declared {e["published"][:16]}Z')
+    if any('Grève' in l or 'Strike' in l for l in out):
+        out.append('← a STRIKE is declared: say it, naming the unit, and look for an article on the movement')
+    return out
+
+
 if __name__ == '__main__':
     args = sys.argv[1:]
     if args[:1] in (['--year'], ['--scan']):
@@ -276,3 +322,6 @@ if __name__ == '__main__':
         t = datetime.now(ZoneInfo('Europe/Paris')).date()
         args = [(t - timedelta(days=1)).isoformat(), t.isoformat()]
     main([date.fromisoformat(a).isoformat() for a in args])
+    print('== nuclear')
+    for line in nuclear_changes(args[-1]):
+        print('  ' + line)

@@ -333,6 +333,40 @@ def tile_label(t):
     return t[:22]
 
 
+def winter_block(E, f):
+    """« Les repères de l'hiver » under the brief (the owner, 15 Dec. 2026: « ligne mais pas tuiles », « plus dense pour
+    les traits », « un truc qui marche bien sur portable »): one line per figure (name at left, value and its point of
+    comparison at right), a thick bar under it, its fill the current level and a white mark the reference (the
+    operator's forecast, last year, the average, the normal); the bar red when the figure pushes prices up, green when
+    it eases them, grey when neutral. A long comparison (Norway with Gassco's outages) goes under the value on a phone
+    rather than widening the mail. Figures without a gauge (the gas plant cost) are one sentence under the bars.
+    Computed by scripts/news_letter.py › winter_marks; absent when the edition has none."""
+    W = [w for w in E.get('winter') or [] if w.get('line')]
+    S = [w['sentence'] for w in E.get('winter') or [] if w.get('sentence')]
+    if not W and not S:
+        return ''
+    col = {'up': '#ED6965', 'down': '#14D3A9'}
+
+    def bar(l, c):
+        mx = l.get('max') or 100
+        a, r = max(0, min(100, l['val'] / mx * 100)), max(0, min(100, l['ref'] / mx * 100))
+        cell = lambda w, bg, mark=False: '' if w <= 0.2 else (f'<td width="{w:.1f}%" bgcolor="{bg}" style="height:12px;padding:0;background:{bg};'  # noqa: E731
+                                                            f'{"border-left:3px solid #FFFFFF;" if mark else ""}font-size:0;line-height:0">&nbsp;</td>')
+        s_ = (cell(a, c) + cell(r - a, '#26313C') + cell(100 - r, '#26313C', True)) if r >= a else (cell(r, c) + cell(a - r, c, True) + cell(100 - a, '#26313C'))
+        return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:3px 0 2px"><tr>{s_}</tr></table>'
+    rows = ''.join(
+        f'<tr><td style="padding:5px 0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
+        f'<td style="{f};font-size:13px;line-height:17px;color:#C9D5E0">{esc(w["label"])}</td>'
+        f'<td align="right" style="{f};font-size:13px;line-height:17px"><b style="color:#FFFFFF;white-space:nowrap">{esc(w["line"]["value"])}</b>'
+        f' <span style="color:#8FA1B3;font-size:11.5px;white-space:nowrap">· {esc(w["line"]["cmp"])}</span></td></tr></table>'
+        + bar(w['line'], col.get(w.get('tone'), '#8FA1B3')) + '</td></tr>' for w in W)
+    return (f'<p style="{f};margin:14px 0 2px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
+            + (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{rows}</table>' if rows else '')
+            + ''.join(f'<p style="{f};margin:6px 0 0;font-size:13px;line-height:1.5;color:#C9D5E0">{esc(x)}</p>' for x in S)
+            + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:3px 0 0">Trait blanc : repère. Rouge : pousse les prix à la hausse, vert : à la baisse. '
+            f'ENTSO-E, GIE AGSI+, ENTSOG TP (transparency.entsog.eu), Gassco (umm.gassco.no), EDF, ICE, Open-Meteo.</p>')
+
+
 def journal(today, E, ed, wk, mine):
     """7 O'Klock and PowerBrunch « façon journal » (approved 19 Nov. 2026), a black band at the top and the stories on white (24 Nov.), the price tiles, the lead
     story with its chart, the figure of the day (or the week's chart on Monday), the other stories, in brief, the days
@@ -414,6 +448,7 @@ def journal(today, E, ed, wk, mine):
             + (f'<p style="{f};margin:14px 0 0;font-size:15.5px;line-height:1.6;color:#121212"><b style="{green}">Le point du matin.</b> {brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
                + (f'<p style="{f};margin:6px 0 0;font-size:12.5px;color:#6B6B6B">À lire : ' + ' · '.join(f'<a href="{esc(x["link"])}" style="color:#6B6B6B">{esc(x["source"])}</a>' for x in E.get('brief_links') or []) + '</p>' if E.get('brief_links') else '')
                if E.get('brief') else '')
+            + winter_block(E, f)
             + '</td></tr>')
     body = []
     # ── PowerBrunch: the week's chart first ──

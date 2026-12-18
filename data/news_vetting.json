@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-18",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -3681,6 +3681,722 @@
     "en": "British daily newspaper."
    },
    "date": "2026-12-14"
+  },
+  "Marine Link": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle maritime.",
+    "en": "Maritime trade press."
+   },
+   "date": "2026-12-15"
+  },
+  "24 Heure Info": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-15"
+  },
+  "ABB": {
+   "level": "commercial",
+   "why": {
+    "fr": "Communication d’un industriel.",
+    "en": "An industrial group’s communication."
+   },
+   "date": "2026-12-15"
+  },
+  "Angers Villactu": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information locale.",
+    "en": "Local news site."
+   },
+   "date": "2026-12-15"
+  },
+  "Bourse Direct": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-15"
+  },
+  "Brussels Signal": {
+   "level": "activist",
+   "why": {
+    "fr": "Média à la ligne politique très marquée.",
+    "en": "Outlet with a very marked political line."
+   },
+   "date": "2026-12-15"
+  },
+  "DHnet": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien belge.",
+    "en": "Belgian daily newspaper."
+   },
+   "date": "2026-12-15"
+  },
+  "EADaily": {
+   "level": "state",
+   "why": {
+    "fr": "Agence russe proche du pouvoir.",
+    "en": "Russian agency close to the government."
+   },
+   "date": "2026-12-15"
+  },
+  "EnterpriseAM": {
+   "level": "press",
+   "why": {
+    "fr": "Lettre économique égyptienne.",
+    "en": "Egyptian business newsletter."
+   },
+   "date": "2026-12-15"
+  },
+  "FBC News": {
+   "level": "state",
+   "why": {
+    "fr": "Média public fidjien.",
+    "en": "Fijian public broadcaster."
+   },
+   "date": "2026-12-15"
+  },
+  "Flows": {
+   "level": "press",
+   "why": {
+    "fr": "Média belge de la logistique.",
+    "en": "Belgian logistics outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "Interesting Engineering": {
+   "level": "press",
+   "why": {
+    "fr": "Média technologique.",
+    "en": "Technology outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "investingLive": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de marché pour investisseurs.",
+    "en": "Market site for investors."
+   },
+   "date": "2026-12-15"
+  },
+  "Journal du Luxe": {
+   "level": "press",
+   "why": {
+    "fr": "Média du secteur du luxe.",
+    "en": "Luxury-industry outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "La Lettre de l'Expansion": {
+   "level": "press",
+   "why": {
+    "fr": "Lettre d’information économique.",
+    "en": "Business newsletter."
+   },
+   "date": "2026-12-15"
+  },
+  "Le Republicain Lorrain": {
+   "level": "press",
+   "why": {
+    "fr": "Quotidien régional (Lorraine).",
+    "en": "Regional daily (Lorraine)."
+   },
+   "date": "2026-12-15"
+  },
+  "le-periscope.info": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-15"
+  },
+  "Linternaute.com": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information grand public.",
+    "en": "General-interest news site."
+   },
+   "date": "2026-12-15"
+  },
+  "Mes Allocs": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site de démarches et d’aides sociales.",
+    "en": "Benefits and procedures site."
+   },
+   "date": "2026-12-15"
+  },
+  "money-tourism.gr": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site grec peu connu.",
+    "en": "Little-known Greek site."
+   },
+   "date": "2026-12-15"
+  },
+  "NDTV Profit": {
+   "level": "press",
+   "why": {
+    "fr": "Chaîne économique indienne.",
+    "en": "Indian business channel."
+   },
+   "date": "2026-12-15"
+  },
+  "Pleine Vie": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-15"
+  },
+  "SolarQuarter": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle du solaire.",
+    "en": "Solar trade press."
+   },
+   "date": "2026-12-15"
+  },
+  "The Maritime Executive": {
+   "level": "press",
+   "why": {
+    "fr": "Presse professionnelle maritime.",
+    "en": "Maritime trade press."
+   },
+   "date": "2026-12-15"
+  },
+  "The National": {
+   "level": "state",
+   "why": {
+    "fr": "Quotidien d’État émirien.",
+    "en": "Emirati state-owned daily."
+   },
+   "date": "2026-12-15"
+  },
+  "Traces Ecrites News": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique de l’océan Indien.",
+    "en": "Indian Ocean business outlet."
+   },
+   "date": "2026-12-15"
+  },
+  "Yahoo Life France": {
+   "level": "unverified",
+   "why": {
+    "fr": "Portail qui reprend des contenus.",
+    "en": "Portal republishing content."
+   },
+   "date": "2026-12-15"
+  },
+  "ABC Bourse": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site boursier.",
+    "en": "Stock-market site."
+   },
+   "date": "2026-12-16"
+  },
+  "Action agricole Picarde": {
+   "level": "press",
+   "why": {
+    "fr": "Hebdomadaire agricole régional.",
+    "en": "Regional farming weekly."
+   },
+   "date": "2026-12-16"
+  },
+  "Actual Immo": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site immobilier.",
+    "en": "Real-estate site."
+   },
+   "date": "2026-12-16"
+  },
+  "Business in Cameroon": {
+   "level": "press",
+   "why": {
+    "fr": "Média économique camerounais.",
+    "en": "Cameroonian business outlet."
+   },
+   "date": "2026-12-16"
+  },
+  "EnBW": {
+   "level": "commercial",
+   "why": {
+    "fr": "Communication d’un énergéticien allemand.",
+    "en": "A German utility’s communication."
+   },
+   "date": "2026-12-16"
+  },
+  "ePressi": {
+   "level": "commercial",
+   "why": {
+    "fr": "Diffuseur de communiqués de presse.",
+    "en": "Press-release distributor."
+   },
+   "date": "2026-12-16"
+  },
+  "eurotopics.net": {
+   "level": "press",
+   "why": {
+    "fr": "Revue de presse européenne de la bpb (agence publique allemande).",
+    "en": "European press review by Germany’s bpb."
+   },
+   "date": "2026-12-16"
+  },
+  "IraqiNews": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information irakien peu connu.",
+    "en": "Little-known Iraqi news site."
+   },
+   "date": "2026-12-16"
+  },
+  "magazine GEO": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-16"
+  },
+  "Modes et travaux": {
+   "level": "press",
+   "why": {
+    "fr": "Magazine grand public.",
+    "en": "General-interest magazine."
+   },
+   "date": "2026-12-16"
+  },
+  "Objectif Gard": {
+   "level": "press",
+   "why": {
+    "fr": "Média local.",
+    "en": "Local news outlet."
+   },
+   "date": "2026-12-16"
+  },
+  "Seeking Alpha": {
+   "level": "commercial",
+   "why": {
+    "fr": "Plateforme d’analyses boursières.",
+    "en": "Stock analysis platform."
+   },
+   "date": "2026-12-16"
+  },
+  "tmgm.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Courtier en ligne.",
+    "en": "Online broker."
+   },
+   "date": "2026-12-16"
+  },
+  "Tunisie Numérique": {
+   "level": "press",
+   "why": {
+    "fr": "Média tunisien en ligne.",
+    "en": "Tunisian online outlet."
+   },
+   "date": "2026-12-16"
+  },
+  "www.prudencia.media": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site peu connu.",
+    "en": "Little-known site."
+   },
+   "date": "2026-12-16"
+  },
+  "Ynetnews": {
+   "level": "press",
+   "why": {
+    "fr": "Site d’information israélien.",
+    "en": "Israeli news site."
+   },
+   "date": "2026-12-16"
+  },
+  "وكالة صدى نيوز": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d’information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-16"
+  },
+  "Business Wire": {
+   "level": "press"
+  },
+  "BusinessGreen": {
+   "level": "press"
+  },
+  "Data Center Dynamics": {
+   "level": "press"
+  },
+  "Enlit World": {
+   "level": "press"
+  },
+  "Finimize": {
+   "level": "press"
+  },
+  "HorizonActu.fr": {
+   "level": "press"
+  },
+  "Infosimmo": {
+   "level": "press"
+  },
+  "Institute for Energy Economics and Financial Analysis (IEEFA)": {
+   "level": "press"
+  },
+  "Internazionale": {
+   "level": "press"
+  },
+  "Maison & Travaux": {
+   "level": "press"
+  },
+  "Mon Auto Neuve": {
+   "level": "press"
+  },
+  "Newsquawk": {
+   "level": "press"
+  },
+  "NucNet": {
+   "level": "press"
+  },
+  "Philenews": {
+   "level": "press"
+  },
+  "Review Energy": {
+   "level": "press"
+  },
+  "Rigzone": {
+   "level": "press"
+  },
+  "Saur Energy": {
+   "level": "press"
+  },
+  "Shipping Telegraph": {
+   "level": "press"
+  },
+  "Tchadinfos": {
+   "level": "press"
+  },
+  "Telecompaper": {
+   "level": "press"
+  },
+  "The Jerusalem Post": {
+   "level": "press"
+  },
+  "Zawya": {
+   "level": "press"
+  },
+  "ZeGreenWeb": {
+   "level": "press"
+  },
+  "Zepros BÂTIMENT": {
+   "level": "press"
+  },
+  "echoduberry.fr": {
+   "level": "press"
+  },
+  "mediacongo.net": {
+   "level": "press"
+  },
+  "mesinfos": {
+   "level": "press"
+  },
+  "Economies.com": {
+   "level": "commercial"
+  },
+  "FinanceFeeds": {
+   "level": "commercial"
+  },
+  "Invezz": {
+   "level": "commercial"
+  },
+  "Kotak Neo": {
+   "level": "commercial"
+  },
+  "Oninvest": {
+   "level": "commercial"
+  },
+  "PrimeXBT": {
+   "level": "commercial"
+  },
+  "kalkine.ca": {
+   "level": "commercial"
+  },
+  "news.brgbuildingsolutions.com": {
+   "level": "commercial"
+  },
+  "المتداول العربي": {
+   "level": "commercial"
+  },
+  "УкрАгроКонсалт": {
+   "level": "commercial"
+  },
+  "PressTV": {
+   "level": "state"
+  },
+  "Tasnim": {
+   "level": "state"
+  },
+  "République Togolaise": {
+   "level": "state"
+  },
+  "Министерство иностранных дел Российской Федерации": {
+   "level": "state"
+  },
+  "SecretNews": {
+   "level": "unverified"
+  },
+  "UkrMedia News": {
+   "level": "unverified"
+  },
+  "İlke Haber Ajansı": {
+   "level": "unverified"
+  },
+  "Bankingnews": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Defimedia": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "ET Datacenters": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Firstpost": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "L'Ardennais": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "L'Automobile Magazine": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "La Vie Économique du Sud-Ouest": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Les Surligneurs": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Manufacturing Digital": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Nessma TV": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Oil & Gas Middle East": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "PicardieWeb.com": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "SWI swissinfo.ch": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "TWZ": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Techerati": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "The Arab Weekly": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "The Portugal News": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "W.Media": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "ardennesactus.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "www.lamarseillaise.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Économie Matin": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Certified Strategic": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "Hollister Co.": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "StockTitan": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "The Real Economy Blog": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "Montpellier.fr": {
+   "level": "state",
+   "why": {
+    "fr": "Site d'une collectivité locale.",
+    "en": "Local authority website."
+   },
+   "date": "2026-12-18"
+  },
+  "Türkiye Today": {
+   "level": "state",
+   "why": {
+    "fr": "Média ou site contrôlé par un État.",
+    "en": "State-controlled outlet or site."
+   },
+   "date": "2026-12-18"
+  },
+  "Goa Chronicle": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-18"
+  },
+  "vosactualites.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-18"
   }
  }
 }

@@ -967,7 +967,19 @@
       "lang": "fr",
       "require": "électri|electricit|photovolta|solaire|éolien|eolien|offshore|nucléaire|nucleaire|\\bedf\\b|engie|totalenergies|\\brte\\b|\\bcre\\b|enedis|hydrogène|batterie|stockage|renouvelable|pompe à chaleur|\\bppa\\b|énergie|energie|réseau électrique|gaz|agrivolta|biogaz|biométhane|biomethane|méthanis|ombrière|ombriere|hydroélectri|géotherm|chaleur renouvelable|\\bcee\\b|certificats d.économies"
     },
+        {
+      "q": "site:actu.fr électricité OR énergie OR gaz OR nucléaire OR éolien OR solaire OR EDF",
+      "tags": ["fr", "power"],
+      "lang": "fr",
+      "require": "électri|electricit|énergie|energie|nucléaire|nucleaire|\\bgaz\\b|solaire|éolien|eolien|photovolta|\\bedf\\b|engie|totalenergies|cre\\b|rte\\b|enedis|carburant|pétrole|petrole"
+    },
     {
+      "q": "site:businessam.be électricité OR énergie OR gaz OR nucléaire OR Engie",
+      "tags": ["markets", "power"],
+      "lang": "fr",
+      "require": "électri|electricit|énergie|energie|nucléaire|nucleaire|\\bgaz\\b|solaire|éolien|eolien|photovolta|\\bedf\\b|engie|totalenergies|cre\\b|rte\\b|enedis|carburant|pétrole|petrole"
+    },
+{
       "q": "site:boursier.com électricité OR énergie OR solaire OR éolien OR \"prix de l'électricité\" OR EDF OR Engie OR TotalEnergies",
       "tags": [
         "fr",

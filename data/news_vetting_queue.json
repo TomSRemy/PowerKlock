@@ -1,173 +1,65 @@
 {
- "updated": "2026-12-14T19:47:49+00:00",
+ "updated": "2026-12-18T06:47:17+00:00",
  "outlets": [
   {
-   "outlet": "24 Heure Info",
-   "site": "24heureinfo.com",
+   "outlet": "Belga Share",
+   "site": "belgashare.be",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "ABB",
-   "site": "new.abb.com",
+   "outlet": "Briefs Finance",
+   "site": "briefs.co",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Angers Villactu",
-   "site": "angers.villactu.fr",
+   "outlet": "FrenchBreaches",
+   "site": "frenchbreaches.com",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-17"
   },
   {
-   "outlet": "APAC Media",
-   "site": "apacnewsnetwork.com",
+   "outlet": "Il Foglio",
+   "site": "ilfoglio.it",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Bourse Direct",
-   "site": "boursedirect.fr",
+   "outlet": "Investors' Chronicle",
+   "site": "investorschronicle.co.uk",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Brussels Signal",
-   "site": "brusselssignal.eu",
+   "outlet": "Madhyamam",
+   "site": "madhyamamonline.com",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "DHnet",
-   "site": "dhnet.be",
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Dordogne Libre",
-   "site": "dordognelibre.fr",
+   "outlet": "News24",
+   "site": "news24.com.au",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "EnterpriseAM",
-   "site": "enterpriseam.com",
+   "outlet": "Sixth Street",
+   "site": "sixthstreet.com",
    "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "fr.flows.be",
-   "site": "fr.flows.be",
+   "outlet": "VOV5.VN",
+   "site": "vovworld.vn",
    "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Invezz",
-   "site": "invezz.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Journal du Luxe",
-   "site": "journalduluxe.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "La Lettre de l'Expansion",
-   "site": "lalettredelexpansion.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Le Republicain Lorrain",
-   "site": "republicain-lorrain.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "le-periscope.info",
-   "site": "le-periscope.info",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Linternaute.com",
-   "site": "linternaute.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Middle East Online",
-   "site": "middle-east-online.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "money-tourism.gr",
-   "site": "money-tourism.gr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "next.ink",
-   "site": "next.ink",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Pleine Vie",
-   "site": "pleinevie.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "PricePedia",
-   "site": "pricepedia.it",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "PULPAPERnews.com",
-   "site": "pulpapernews.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Rhône FM",
-   "site": "rhonefm.ch",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "SolarQuarter",
-   "site": "solarquarter.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "The National",
-   "site": "thenationalnews.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Traces Ecrites News",
-   "site": "tracesecritesnews.fr",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "USA Herald",
-   "site": "usaherald.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
-  },
-  {
-   "outlet": "Yahoo Life France",
-   "site": "fr.style.yahoo.com",
-   "n": 1,
-   "first_seen": "2026-12-14"
+   "first_seen": "2026-12-18"
   }
  ]
 }

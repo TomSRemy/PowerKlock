@@ -755,7 +755,12 @@ def expert_brief(day):
                       f"over the week, gas alone would weigh ≈ {sge(gas)} €/MWh on Cal {ys[0]} ({p1[-1][1]:.0f} €/MWh), {r_en}")
         if len(ys) > 1:
             w1, wl = wk(p1), [x for x in (wk(pts(y)) for y in ys[1:]) if x is not None]
-            if wl and w1 is not None:
+            opp = wl and w1 is not None and abs(w1) >= 1 and all((x > 0) != (w1 > 0) and abs(x) >= 1 for x in wl)
+            if opp:   # the same rule as js/market-brief.js: later years moving the other way (16 Dec. 2026)
+                mv = " et ".join(f"{sg(x, 1)} %" for x in wl)
+                FR.append(f"Les années {' et '.join(ys[1:])} {'montent' if w1 < 0 else 'baissent'} au contraire ({mv} sur 7 j) : la tension se reporte sur le terme plus lointain.")
+                EN.append(f"{' and '.join(ys[1:])} move the other way ({' and '.join(f'{x:+.1f} %' for x in wl)} on 7 d): the tension shifts to the later years.")
+            elif wl and w1 is not None:
                 if max(abs(x) for x in wl) < abs(w1) / 2:
                     FR.append(f"Les années {' et '.join(ys[1:])} bougent beaucoup moins."); EN.append(f"{' and '.join(ys[1:])} move much less.")
                 else:
@@ -1240,6 +1245,124 @@ def _close_on(points, day):
     p = [(str(d)[:10], v) for d, v in points if v is not None and str(d)[:10] <= day.isoformat()]
     return p[-1] if p else None
 
+
+
+def norway_mark(today, path=None):
+    """« Norvège » card of the winter marks (owner, 15 Dec. 2026): Norwegian pipeline gas into the EU (ENTSOG physical
+    flows, scripts/fetch_norway_gas.py), the last complete gas day in million m³/d, its 7-day mean against the same 7
+    days a year earlier. Red when the week is 5 % or more below last year (less gas: prices up), green when 5 % or
+    more above. Since 17 Dec. 2026 the comparison also gives Gassco's outages in force (umm.gassco.no, fields,
+    processing plants and exit terminals): their number and the capacity they take away (« 3 arrêts, −34 Mm³/j »);
+    unplanned outages taking 20 Mm³/d or more turn the line red whatever the flows. Outages older than two days are
+    not shown. Absent when the file is missing or the flows are older than 5 days."""
+    try:
+        D = json.load(open(path or os.path.join(ROOT, "data", "history", "norway_gas.json")))
+        L = D["latest"]
+        if (today - date.fromisoformat(L["date"])).days > 5:
+            return []
+        v, a7, p = L["mcm"], L["avg7_mcm"], L.get("vs_ly_pct")
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    O = D.get("outages")
+    try:
+        if not isinstance(O, dict) or (today - date.fromisoformat(O["date"])).days > 2:
+            O = None
+        else:
+            n, lost, unpl = int(O["count"]), float(O["lost_mcm"]), float(O.get("unplanned_lost_mcm") or 0)
+    except (KeyError, ValueError, TypeError):
+        O = None
+    fr = lambda x: f"{x:.0f}"  # noqa: E731
+    sub = f"moy. 7 j {fr(a7)}" if a7 is not None else ""
+    sub_en = f"7-day avg {fr(a7)}" if a7 is not None else ""
+    if p is not None:
+        sub += f" · {p:+.0f} % sur un an".replace("-", "−")
+        sub_en += f" · {p:+.0f} % on a year".replace("-", "−")
+    out_fr = out_en = ""
+    if O is not None:
+        out_fr = (f"{n} arrêt{'s' if n > 1 else ''}, −{fr(lost)} Mm³/j" if n else "aucun arrêt")
+        out_en = (f"{n} outage{'s' if n > 1 else ''}, −{fr(lost)} mcm/d" if n else "no outage")
+        sub, sub_en = f"{sub} · {out_fr}".lstrip(" ·"), f"{sub_en} · {out_en}".lstrip(" ·")
+    ly = a7 / (1 + p / 100) if (a7 is not None and p is not None) else None
+    tone = ("up" if p <= -5 else "down" if p >= 5 else None) if p is not None else None
+    if O is not None and unpl >= 20:
+        tone = "up"
+    cmp_fr, cmp_en = f"il y a un an {fr(ly)}" if ly else "", f"a year ago {fr(ly)}" if ly else ""
+    if out_fr:
+        cmp_fr, cmp_en = f"{cmp_fr} · {out_fr}", f"{cmp_en} · {out_en}"
+    return [{"label": "Norvège", "label_en": "Norway", "value": f"{fr(v)} Mm³/j", "value_en": f"{fr(v)} mcm/d",
+             "sub": sub, "sub_en": sub_en,
+             "line": {"value": f"{fr(a7)} Mm³/j", "cmp": cmp_fr, "cmp_en": cmp_en,
+                      "val": a7, "ref": ly, "max": max(350, a7 * 1.2, ly * 1.2)} if ly else None,
+             "tone": tone}]
+
+def winter_marks(today):
+    """« Les repères de l'hiver » (the owner, 14 Dec. 2026: « un rappel, une petite infographie des points importants du
+    moment »): the standing figures the brief no longer repeats every day, computed from the site's files each morning.
+    tone: "up" when the figure pushes prices up (red), "down" when it eases them (green), None when neutral."""
+    import statistics
+    from datetime import date as _d
+    out = []
+    H2 = os.path.join(ROOT, "data", "history")
+    try:
+        cs = json.load(open(os.path.join(H2, "commodities_series.json")))["series"]
+    except (OSError, ValueError, KeyError):
+        cs = {}
+    pts = lambda k: [p for p in ((cs.get(k) or {}).get("points") or []) if p[1] is not None and p[0] <= today.isoformat()]  # noqa: E731
+    fr = lambda v, d=1: f"{v:,.{d}f}".replace(",", " ").replace(".", ",")  # noqa: E731
+    av, fc = pts("fr_nuc_avail"), pts("fr_nuc_avail_fc")
+    if av and fc:
+        a, f_ = av[-1][1] / 1000, fc[-1][1] / 1000
+        gap = f_ - a
+        out.append({"label": "Nucléaire", "label_en": "Nuclear", "value": f"{fr(a)} GW",
+                    "sub": f"{fr(abs(gap))} GW {'sous' if gap > 0 else 'au-dessus de'} la prévision de l’exploitant",
+                    "sub_en": f"{abs(gap):.1f} GW {'below' if gap > 0 else 'above'} the operator's forecast",
+                    "line": {"value": f"{fr(a)} GW", "cmp": f"prévu {fr(f_)}", "cmp_en": f"forecast {f_:.1f}", "val": a, "ref": f_, "max": 63},
+                    "tone": "up" if gap >= 1 else "down" if gap <= -1 else None})
+    ag = pts("agsi")
+    if ag:
+        last = ag[-1]; by = dict(ag); ly = by.get(str(int(last[0][:4]) - 1) + last[0][4:])
+        out.append({"label": "Stocks de gaz UE", "label_en": "EU gas storage", "value": f"{fr(last[1])} %",
+                    "sub": f"{fr(ly)} % il y a un an" if ly else "", "sub_en": f"{ly:.1f} % a year ago" if ly else "",
+                    "line": {"value": f"{fr(last[1])} %", "cmp": f"il y a un an {fr(ly)}", "cmp_en": f"a year ago {ly:.1f}", "val": last[1], "ref": ly, "max": 100} if ly else None,
+                    "tone": ("up" if last[1] < ly - 2 else "down" if last[1] > ly + 2 else None) if ly else None})
+    out += norway_mark(today)
+    try:
+        hw =json.load(open(os.path.join(H2, "hydro_reservoirs.json")))["countries"]["FR"]["weeks"]
+        mx = max(v for _, v in hw); d0, v0 = hw[-1]; dd = _d.fromisoformat(d0)
+        same = [v for d, v in hw if d[:4] != d0[:4] and abs((_d.fromisoformat(d).replace(year=dd.year) - dd).days) <= 3][-10:]
+        if same:
+            pc, nm = v0 / mx * 100, statistics.mean(same) / mx * 100
+            out.append({"label": "Barrages France", "label_en": "French reservoirs", "value": f"{pc:.0f} %",
+                        "sub": f"{nm:.0f} % en moyenne à cette date", "sub_en": f"{nm:.0f} % on average at this date",
+                        "line": {"value": f"{pc:.0f} %", "cmp": f"moyenne {nm:.0f}", "cmp_en": f"average {nm:.0f}", "val": pc, "ref": nm, "max": 100},
+                        "tone": "up" if pc < nm - 5 else "down" if pc > nm + 5 else None})
+    except (OSError, ValueError, KeyError, IndexError):
+        pass
+    tt, eu = pts("ttf"), pts("eua")
+    if tt and eu:
+        cost = tt[-1][1] / 0.5 + 0.37 * eu[-1][1]
+        spot = None
+        try:
+            spot = json.load(open(os.path.join(H2, "daily", today.isoformat() + ".json")))["zones"]["FR"]["avg"]
+        except (OSError, ValueError, KeyError):
+            pass
+        out.append({"label": "Coût centrale gaz", "label_en": "Gas plant cost", "value": f"{cost:.0f} €/MWh",
+                    "sub": f"spot du jour {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0,5 + 0,37 × CO₂",
+                    "sub_en": f"today's spot {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0.5 + 0.37 × CO₂", "tone": None,
+                    "sentence": (f"Coût d’une centrale au gaz : {cost:.0f} €/MWh, " + (("au niveau du spot du jour" if abs(spot - cost) < 5 else "sous le spot du jour" if cost < spot else "au-dessus du spot du jour") + f" ({spot:.0f} €/MWh)." if spot is not None else "gaz ÷ 0,5 + 0,37 × CO₂."))})
+    try:
+        w = json.load(open(os.path.join(ROOT, "data", "weather_outlook.json")))["countries"]["FR"]["series"]["wind"]
+        end = (today + timedelta(days=6)).isoformat()
+        v = [(a / b - 1) * 100 for d, a, b in zip(w["days"], w["mean"], w["normal"]) if today.isoformat() <= d <= end and a is not None and b]
+        if len(v) >= 5:
+            m = sum(v) / len(v)
+            out.append({"label": "Vent, 7 jours", "label_en": "Wind, 7 days", "value": f"{m:+.0f} %".replace("-", "−"),
+                        "sub": "vs normale, prévision", "sub_en": "vs normal, forecast",
+                        "line": {"value": f"{100 + m:.0f} %", "cmp": "normale 100", "cmp_en": "normal 100", "val": 100 + m, "ref": 100, "max": 200},
+                        "tone": "down" if m >= 10 else "up" if m <= -10 else None})
+    except (OSError, ValueError, KeyError):
+        pass
+    return out
 
 def week_figures(today):
     """the week's figures (Monday to Sunday before the edition) against the week before: spot by zone (average of the
@@ -1793,6 +1916,11 @@ def main():
         print(f"{pid}: {len(out)} stories, AI text for {len(by)}")
     edition["brief"] = edition["brief_en"] = None
     edition["brief_links"] = []
+    try:
+        edition["winter"] = winter_marks(today)
+    except Exception as e:   # a figure missing never stops the edition
+        print(f"  winter marks: {e}")
+        edition["winter"] = []
     # « Au Parlement »: 7 O'Klock only, when the morning task chose adopted amendments (scripts/morning_mail.py › journal)
     edition["parliament"] = [] if weekly else claude_parliament(edition["date"], items)
     # the brief Claude wrote this morning (config/market_context_task.md, data/newsletter_brief.json) when it is today's:
