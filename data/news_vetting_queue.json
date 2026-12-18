@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:40:40+00:00",
+ "updated": "2026-12-18T11:47:36+00:00",
  "outlets": [
   {
    "outlet": "Belga Share",
@@ -40,6 +40,18 @@
   {
    "outlet": "L’Éveil de la Haute-Loire",
    "site": "leveil.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Millavois.com",
+   "site": "millavois.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
