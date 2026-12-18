@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T06:32:17+00:00",
+ "updated": "2026-12-18T16:32:16+00:00",
  "asof": "2026-12-18",
  "engine": "brief",
  "brief_written": "2026-12-18T04:53:27+00:00",
@@ -27,6 +27,14 @@
    "text": "À Cruas, le réacteur 4 est reparti mercredi après sa grève, mais le réacteur 3 est à l'arrêt fortuit jusqu'à samedi, selon les arrêts déclarés par EDF.",
    "text_en": "At Cruas, reactor 4 restarted on Wednesday after its strike, but reactor 3 is on an unplanned outage until Saturday, according to EDF's declared outages.",
    "tone": "flat"
+  },
+  {
+   "topic": "Depuis ce matin",
+   "topic_en": "Since this morning",
+   "kind": "since",
+   "text": "Day-ahead de demain 58 €/MWh (−64 % sur aujourd'hui) ; nucléaire disponible 49,4 GW (−0,8 GW depuis ce matin).",
+   "text_en": "Tomorrow's day-ahead 58 €/MWh (−64 % on today); nuclear available 49.4 GW (−0.8 GW since this morning).",
+   "tone": "down"
   }
  ],
  "outlook": {
@@ -49,10 +57,10 @@
    "move_7d_pct": -0.58
   },
   "carbon": {
-   "tone": "down",
-   "text": "EUA en baisse de 1,6 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "EUA down 1.6 % over 7 days: falling trend over the week",
-   "move_7d_pct": -1.6
+   "tone": "up",
+   "text": "EUA en hausse de 3,0 % sur 7 jours : tendance haussière sur la semaine",
+   "text_en": "EUA up 3.0 % over 7 days: rising trend over the week",
+   "move_7d_pct": 3.0
   }
  }
 }
