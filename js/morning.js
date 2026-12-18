@@ -312,21 +312,29 @@ function _mrnIndex(rted, P) {
 // usual sensitivity); wind and solar = the ensemble mean of the outlook (GWh/day at today's fleet); hydro and bioenergy =
 // their usual level; nuclear = the availability of the last day × the usual output ratio (0.92). Gas and CO₂ at today's
 // prices. Read against the forward of the month: above it, the fundamentals say dearer than the market.
-function _mrnAhead(I, rted, P, wxo, fmo, sp7) {
+function _mrnAhead(I, rted, P, wxo, fmo, sp7, nua) {
   const F = wxo && wxo.countries && wxo.countries.FR && wxo.countries.FR.series; if (!F || !F.temp || !F.temp.days) return null;
   const rows = rted.rows, today = _mrnToday(), y0 = +today.slice(0, 4) - 3;
   const norm = {}; rows.forEach(x => { const y = +x.d.slice(0, 4); if (y < y0 || x.d >= today.slice(0, 4) + '-01-01' && y >= +today.slice(0, 4) || !x.loadAvg) return;
     const k = x.d.slice(5), o = norm[k] || (norm[k] = { n: 0, load: 0, hydro: 0, bio: 0 }); o.n++; o.load += x.loadAvg; o.hydro += x.hydroAvg || 0; o.bio += x.bioAvg || 0; });
   const nl = _mrnLast(P('fr_nuc_avail')), ttf = _mrnLast(P('ttf')), eua = _mrnLast(P('eua')); if (!nl || !ttf || !eua) return null;
   const srmc = PKConv.gasPlantCost(ttf[1], eua[1]), nuc = nl[1] * 0.92;
+  // nuclear day by day: today's published availability moved by what the operators declare for each coming day (REMIT,
+  // data/nuc_ahead.json: a reactor back or an outage extended moves the index the day it is announced; owner, 18 Dec. 2026).
+  // The change against today, not the declared level: the two sources differ by a few GW on the same day.
+  const NU = {}; (nua && nua.days || []).forEach(([d, mw]) => { NU[d] = mw; });
+  const u0 = NU[today] != null ? NU[today] : null, nucAt = d => u0 != null && NU[d] != null ? Math.max(0, nl[1] + u0 - NU[d]) * 0.92 : nuc;
+  // what the operators changed since the profile of an earlier day: the mean over the next 28 days, in MW of availability
+  const pv = {}; (nua && nua.prev && nua.prev.days || []).forEach(([d, mw]) => { pv[d] = mw; });
+  const nd = Object.keys(NU).filter(d => d > today && pv[d] != null).slice(0, 28), nuNews = nd.length >= 14 ? nd.reduce((a, d) => a + pv[d] - NU[d], 0) / nd.length : null;
   const days = F.temp.days, V = (s, i) => F[s] && F[s].mean ? F[s].mean[i] : null, N = (s, i) => F[s] && F[s].normal ? F[s].normal[i] : null;
   const out = [];
   days.forEach((d, i) => { if (d <= today) return; const o = norm[d.slice(5)]; if (!o || !o.n) return;
     const t = V('temp', i), tn = N('temp', i), w = V('wind', i), so = V('solar', i); if (t == null || w == null || so == null) return;
     const load = o.load / o.n - (tn != null && tn < 16 ? 2400 * (t - tn) : 0);
-    const cov = (nuc + o.hydro / o.n + o.bio / o.n + w / 24 * 1000 + so / 24 * 1000) / load * 100;
+    const nx = nucAt(d), cov = (nx + o.hydro / o.n + o.bio / o.n + w / 24 * 1000 + so / 24 * 1000) / load * 100;
     const wd = new Date(d + 'T12:00:00Z').getUTCDay(), we = wd === 0 || wd === 6 ? 1 : 0;
-    out.push({ d, cov, fair: srmc / (1 + Math.exp(-(I.A - I.B * (cov - 100)))) * (1 - I.Wk * we), load, nuc, hydro: o.hydro / o.n, bio: o.bio / o.n, wind: w / 24 * 1000, solar: so / 24 * 1000 }); });
+    out.push({ d, cov, fair: srmc / (1 + Math.exp(-(I.A - I.B * (cov - 100)))) * (1 - I.Wk * we), load, nuc: nx, hydro: o.hydro / o.n, bio: o.bio / o.n, wind: w / 24 * 1000, solar: so / 24 * 1000 }); });
   if (!out.length) return null;
   // the index's own error over the last 14 days carried forward (what it misses persists: neighbours, imports);
   // walk-forward backtest 2024–26 (scripts/backtest_index.py): 4-week error 24 → 20 € with normal weather, 19 → 16 € with perfect weather
@@ -341,7 +349,7 @@ function _mrnAhead(I, rted, P, wxo, fmo, sp7) {
   const nm = Object.keys((fmo && fmo.months) || {}).sort()[0], inM = nm ? out.filter(x => x.d.startsWith(nm)) : [];
   return { days: out, weeks, corr, fair4: mean(out.slice(0, 28).map(x => x.fair)), cov4: mean(out.slice(0, 28).map(x => x.cov)),
     month: nm && inM.length >= 10 ? { m: nm, fair: mean(inM.map(x => x.fair)), n: inM.length, fwd: +fmo.months[nm].value } : null, srmc, nuc,
-    idx4: mean(out.slice(0, 28).map(x => x.idx)), sp7: s7, blend: BLEND };
+    idx4: mean(out.slice(0, 28).map(x => x.idx)), sp7: s7, blend: BLEND, nuNews, nuRemit: u0 != null, nuAsof: nua && nua.asof };
 }
 // everything the spot block, the tiles and the 4-week block need, fetched once
 // shared by the dashboard widgets: one fetch for every Today block on a board, kept 10 minutes
@@ -352,7 +360,7 @@ function _mrnFactsP() {
 async function _mrnFacts() {
   const t = _mrnToday(), tm = _mrnAdd(t, 1), y = _mrnAdd(t, -1);
   const bessP = _mrnGet('bess', DATA_BASE + 'history/bess_da.json').catch(() => null);   // the battery's day, for the stories
-  const [a, b, c, fwd, cs, chain, sum, neg, gos, dg, rted, wxo, fmo] = await Promise.all([_mrnDaily(t), _mrnDaily(tm), _mrnDaily(y), _mrnFwd(), _mrnSeries(), _mrnChain(), (window.pkSummaryFR || _mrnSummary)().catch(() => null), _mrnNeg(), _mrnGoCsv(), _mrnGet('dg', DATA_BASE + 'market_digest.json'), _mrnGet('rted', DATA_BASE + 'history/rte/fr_daily.json').catch(() => null), _mrnGet('wx', DATA_BASE + 'weather_outlook.json').catch(() => null), _mrnGet('fm', DATA_BASE + 'history/fr_forward_monthly.json').catch(() => null)]);
+  const [a, b, c, fwd, cs, chain, sum, neg, gos, dg, rted, wxo, fmo, nua] = await Promise.all([_mrnDaily(t), _mrnDaily(tm), _mrnDaily(y), _mrnFwd(), _mrnSeries(), _mrnChain(), (window.pkSummaryFR || _mrnSummary)().catch(() => null), _mrnNeg(), _mrnGoCsv(), _mrnGet('dg', DATA_BASE + 'market_digest.json'), _mrnGet('rted', DATA_BASE + 'history/rte/fr_daily.json').catch(() => null), _mrnGet('wx', DATA_BASE + 'weather_outlook.json').catch(() => null), _mrnGet('fm', DATA_BASE + 'history/fr_forward_monthly.json').catch(() => null), _mrnGet('nua', DATA_BASE + 'nuc_ahead.json').catch(() => null)]);
   const S = (cs && cs.series) || {}, P = k => (S[k] || {}).points || [];
   const dgFresh = dg && Date.now() - Date.parse(dg.updated) < 5 * 864e5;
   const k = { t, tm, y, cs, P, gos, neg, look: dgFresh ? (dg.outlook || {}) : {}, ctx: dgFresh ? (dg.context || []) : [] };   // ctx: the morning brief's topics, for the stories
@@ -373,7 +381,7 @@ async function _mrnFacts() {
   k.cals = yrs ? Object.keys(yrs).sort().slice(0, 3).map(yy => ({ y: yy, pts: yrs[yy].dates.map((x, i) => [x, yrs[yy].values[i]]) })) : [];
   k.nucCap = fwd && fwd.nuclearCapacity;
   k.rted = rted;
-  try { k.idx = _mrnIndex(rted, P); if (k.idx) k.idx.ahead = _mrnAhead(k.idx, rted, P, wxo, fmo, _mrnMean(k.spotDays.slice(-7).map(r => r.avg))); } catch (e) { console.warn('[index]', e); k.idx = k.idx || null; }
+  try { k.idx = _mrnIndex(rted, P); if (k.idx) k.idx.ahead = _mrnAhead(k.idx, rted, P, wxo, fmo, _mrnMean(k.spotDays.slice(-7).map(r => r.avg)), nua); } catch (e) { console.warn('[index]', e); k.idx = k.idx || null; }
   k.calGas = await PKConv.calGas();   // how the Cal follows gas, the site's one sentence (js/pk-market-conv.js)
   return k;
 }
@@ -491,6 +499,8 @@ function _mrnFund(k, calcEl, cid) {
     term(_mT('Indice, 4 sem.', 'Index, 4 wks'), _mN(A.idx4, 0), '€/MWh', _mT('pèse 60 %', 'weighs 60 %')) + op('+') +
     term(_mT('Spot des 7 derniers jours', 'Spot, last 7 days'), sp7 ? _mN(sp7, 0) : '–', '€/MWh', _mT('pèse 40 % (le marché garde sa tendance)', 'weighs 40 % (the market keeps its trend)')) + op('→') +
     term(_mT('Spot attendu, 4 sem.', 'Expected spot, 4 wks'), _mN(A.fair4, 0), '€/MWh', (M ? _mT('forward ', 'forward ') + M.m.slice(5) + '/' + M.m.slice(2, 4) + ' ' + _mN(M.fwd, 0) + ' €' : ''), 'fd-res') +
+    (A.nuRemit ? `<p class="fd-bt">${_mT('Nucléaire jour par jour : disponibilité publiée du jour, corrigée de ce que les exploitants déclarent pour chaque jour à venir (REMIT, ENTSO-E)', 'Nuclear day by day: today’s published availability, moved by what the operators declare for each coming day (REMIT, ENTSO-E)')}` +
+      (A.nuNews != null && Math.abs(A.nuNews) >= 500 ? ` · <b class="${A.nuNews < 0 ? 'cf-up' : 'cf-dn'}">${_mT('annonces depuis hier', 'announced since yesterday')} : ${_mS(A.nuNews / 1000, 1)} GW</b> ${_mT('disponibles en moyenne sur 4 semaines', 'available on average over 4 weeks')}` : '') + '.</p>' : '') +
     `<p class="fd-bt">${_mT('Backtest 2024–26 (walk-forward, 150 lundis) : erreur moyenne de 18 € sur 4 semaines, contre 20 € en reprenant le spot des 7 derniers jours et 21 € pour l’indice seul ; sur le mois suivant, 19 € contre 24 € pour le forward. Quand la prévision s’écarte du forward de plus de 10 €, le mois lui donne raison 3 fois sur 4 (16 mois).', 'Backtest 2024–26 (walk-forward, 150 Mondays): mean error 18 € over 4 weeks, against 20 € taking the last 7 days’ spot and 21 € for the index alone; over the next month, 19 € against 24 € for the forward. When the forecast differs from the forward by more than 10 €, the month proves it right 3 times out of 4 (16 months).')}</p>`;
   if (!window._fuelChart) return;
   const wn = iso => { const t = new Date(iso + 'T12:00:00Z'), j = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); };
@@ -1354,7 +1364,7 @@ function _mrnTileDef(id) {
   let more = '';
   if (id === 'ttf') { const st = _mrnLast(k.P('agsi')), ly = st && _mrnBack(k.P('agsi'), 365); if (st && ly != null) more = _mT(`Stocks de gaz UE ${_mN(st[1], 1)} % contre ${_mN(ly, 1)} % il y a un an.`, `EU gas storage ${_mN(st[1], 1)} % against ${_mN(ly, 1)} % a year ago.`); }
   if (id === 'nuc') { const fc = _mrnLast(k.P('fr_nuc_avail_fc')); if (fc) more = _mT(`Prévision de l’exploitant : ${_mN(fc[1] / 1000, 1)} GW. Moins de nucléaire, c’est plus de gaz appelé et des prix en hausse.`, `Operator forecast: ${_mN(fc[1] / 1000, 1)} GW. Less nuclear means more gas called and firmer prices.`); }
-  if (id === 'idx' && k.idx) more = _mT(`Corrigé de l’écart des 14 derniers jours (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Prévision = 60 % indice + 40 % spot des 7 derniers jours. Backtest 2024–26 : erreur moyenne 18 € sur 4 semaines (spot des 7 derniers jours : 20 €, indice seul : 21 €), 19 € sur le mois suivant (forward : 24 €). `, `Corrected by the error of the last 14 days (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Forecast = 60 % index + 40 % last 7 days’ spot. Backtest 2024–26: mean error 18 € over 4 weeks (last 7 days’ spot: 20 €, index alone: 21 €), 19 € over the next month (forward: 24 €). `) + (k.idx.ahead && k.idx.ahead.month ? _mT(`Prévision : ${_mN(k.idx.ahead.fair4, 0)} €/MWh en moyenne sur 4 semaines, ${_mN(k.idx.ahead.month.fair, 0)} € sur ${k.idx.ahead.month.n} jours de ${k.idx.ahead.month.m} contre un forward à ${_mN(k.idx.ahead.month.fwd, 0)} € (météo de l’ensemble GFS, nucléaire au niveau du dernier jour, gaz et CO₂ du jour). `, `Forecast: ${_mN(k.idx.ahead.fair4, 0)} €/MWh on average over 4 weeks, ${_mN(k.idx.ahead.month.fair, 0)} € over ${k.idx.ahead.month.n} days of ${k.idx.ahead.month.m} against a forward at ${_mN(k.idx.ahead.month.fwd, 0)} € (GFS ensemble weather, nuclear at the last day's level, today's gas and CO₂). `) : '') + _mT(`Au-dessus de 100 %, la France couvre sa consommation sans gaz et exporte : les prix décrochent. En dessous, les centrales au gaz fixent le prix. La courbe explique ${_mN(k.idx.r2 * 100, 0)} % des variations du spot sur 3 ans (écart moyen ± ${_mN(k.idx.mae, 0)} €) : un spot au-dessus du prix implicite = marché plus tendu que ne le disent la production et la consommation (imports, prix voisins, prévisions).`,
+  if (id === 'idx' && k.idx) more = _mT(`Corrigé de l’écart des 14 derniers jours (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Prévision = 60 % indice + 40 % spot des 7 derniers jours. Backtest 2024–26 : erreur moyenne 18 € sur 4 semaines (spot des 7 derniers jours : 20 €, indice seul : 21 €), 19 € sur le mois suivant (forward : 24 €). `, `Corrected by the error of the last 14 days (${_mS(k.idx.ahead ? k.idx.ahead.corr : 0, 0)} €). Forecast = 60 % index + 40 % last 7 days’ spot. Backtest 2024–26: mean error 18 € over 4 weeks (last 7 days’ spot: 20 €, index alone: 21 €), 19 € over the next month (forward: 24 €). `) + (k.idx.ahead && k.idx.ahead.month ? _mT(`Prévision : ${_mN(k.idx.ahead.fair4, 0)} €/MWh en moyenne sur 4 semaines, ${_mN(k.idx.ahead.month.fair, 0)} € sur ${k.idx.ahead.month.n} jours de ${k.idx.ahead.month.m} contre un forward à ${_mN(k.idx.ahead.month.fwd, 0)} € (météo de l’ensemble GFS, nucléaire jour par jour selon les annonces REMIT, gaz et CO₂ du jour). `, `Forecast: ${_mN(k.idx.ahead.fair4, 0)} €/MWh on average over 4 weeks, ${_mN(k.idx.ahead.month.fair, 0)} € over ${k.idx.ahead.month.n} days of ${k.idx.ahead.month.m} against a forward at ${_mN(k.idx.ahead.month.fwd, 0)} € (GFS ensemble weather, nuclear day by day from the REMIT announcements, today's gas and CO₂). `) : '') + _mT(`Au-dessus de 100 %, la France couvre sa consommation sans gaz et exporte : les prix décrochent. En dessous, les centrales au gaz fixent le prix. La courbe explique ${_mN(k.idx.r2 * 100, 0)} % des variations du spot sur 3 ans (écart moyen ± ${_mN(k.idx.mae, 0)} €) : un spot au-dessus du prix implicite = marché plus tendu que ne le disent la production et la consommation (imports, prix voisins, prévisions).`,
     `Above 100 %, France covers its demand without gas and exports: prices drop. Below, gas plants set the price. The curve explains ${_mN(k.idx.r2 * 100, 0)} % of the spot's moves over 3 years (mean gap ± ${_mN(k.idx.mae, 0)} €): a spot above the implied price = a market tighter than production and demand say (imports, neighbours' prices, forecasts).`);
   if (id === 'cal') more = _mT('Coche « Gaz TTF » pour voir le gaz sur la même période.', 'Tick “TTF gas” to see gas over the same period.');
   if (id === 'go') more = _mT('Prix moyen courtier, une cotation par semaine.', 'Broker mid, one quote a week.');
