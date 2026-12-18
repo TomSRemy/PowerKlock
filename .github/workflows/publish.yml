@@ -16,6 +16,11 @@ on:
         description: 'run that started this one (ignored when looking for a run still going)'
         required: false
         default: ''
+      urgent:
+        description: 'urgent: deploy at once, then run the tests (a failure e-mails the owner)'
+        type: boolean
+        required: false
+        default: false
 
 # One run at a time, without GitHub's concurrency group (it cancels the waiting run whenever a newer push
 # arrives, and every cancelled run sends an e-mail). Instead: a run that starts while an older one is still
@@ -38,7 +43,9 @@ jobs:
           me=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" --jq .created_at)
           older=$(gh run list -R "${{ github.repository }}" --workflow publish.yml --limit 30 --json databaseId,status,createdAt \
             --jq "[.[] | select(.databaseId != ${{ github.run_id }} and (.databaseId | tostring) != \"${{ github.event.inputs.after }}\" and (.status == \"in_progress\" or .status == \"queued\") and .createdAt < \"$me\")] | length")
-          if [ "${older:-0}" -gt 0 ]; then
+          if [ "${{ github.event.inputs.urgent }}" = "true" ]; then
+            echo "busy=no" >> "$GITHUB_OUTPUT"; echo "::notice::urgent publish: deployed first, tested right after"
+          elif [ "${older:-0}" -gt 0 ]; then
             echo "busy=yes" >> "$GITHUB_OUTPUT"
             echo "::notice::An older publish is running; it will start a new run for this commit when it ends."
           else
@@ -76,35 +83,13 @@ jobs:
           done
           echo "tested=no" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v6
-        if: steps.diff.outputs.code == 'yes' && steps.tested.outputs.tested != 'yes'
+        if: steps.diff.outputs.code == 'yes' && steps.tested.outputs.tested != 'yes' && github.event.inputs.urgent != 'true'
         with: { python-version: '3.12' }
       - name: Tests (code changed)
-        if: steps.diff.outputs.code == 'yes' && steps.tested.outputs.tested != 'yes'
+        if: steps.diff.outputs.code == 'yes' && steps.tested.outputs.tested != 'yes' && github.event.inputs.urgent != 'true'
         env:
           TVONLY: ${{ steps.diff.outputs.tvonly }}
-        run: |
-          if [ "$TVONLY" = "yes" ]; then
-            pip install -q playwright==1.48.0
-            python -m playwright install chromium || { sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources || true; python -m playwright install --with-deps chromium; }
-            python tests/test_tv.py; exit 0
-          fi
-          pip install -q playwright==1.48.0 requests==2.33.1 ruff==0.17.2
-          # the runner image lists Microsoft's package source, which sometimes answers 403 and stops apt (and so the
-          # browser install) although the site needs nothing from it (11 Dec. 2026): left out before installing
-          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources || true
-          python -m playwright install --with-deps chromium
-          ruff check scripts tests warehouse
-          for f in js/*.js js/*/*.js; do case "$f" in js/vendor/*) continue;; esac; node --check "$f" || exit 1; done
-          python tests/test_calculations.py
-          python tests/test_prices_dst.py
-          python tests/test_monthly_daily.py
-          python tests/test_fetch_requests.py
-          python tests/test_site_worker.py
-          python tests/test_site_logic.py
-          python tests/test_ppa_frozen.py
-          python tests/test_consistency.py
-          python tests/test_style_rules.py
-          python tests/smoke.py
+        run: bash scripts/publish_tests.sh
       - name: Move the site branch
         id: move
         if: steps.busy.outputs.busy == 'no'
@@ -140,6 +125,16 @@ jobs:
               echo "deploying powerklock-$w"; (cd "workers/$w" && $W); fi
           done
           git push -q --force origin HEAD:refs/heads/cf-live
+      - uses: actions/setup-python@v6
+        if: github.event.inputs.urgent == 'true' && steps.diff.outputs.code == 'yes'
+        with: { python-version: '3.12' }
+      - name: Tests after the urgent deploy
+        # urgent (owner, 18 Dec. 2026): « tu push et tu testes après ». The site is already live; a failure here
+        # e-mails the owner (step below) so the page is fixed at once
+        if: github.event.inputs.urgent == 'true' && steps.diff.outputs.code == 'yes'
+        env:
+          TVONLY: ${{ steps.diff.outputs.tvonly }}
+        run: bash scripts/publish_tests.sh
       - name: Main moved during this run? Start the next one
         if: always() && steps.busy.outputs.busy == 'no'
         run: |

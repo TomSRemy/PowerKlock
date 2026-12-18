@@ -17,8 +17,12 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   parts side by side, about 5 minutes; `SMOKE_SHARD=k/4` runs one part) runs in "Site tests"; add `--full` to run it locally too, for a change that touches many pages.
   "Publish" only deploys code that passed Site tests: a red Site tests means nothing reaches the live site. When the
   merged code is the same as a branch that already passed, Publish does not run the tests a second time.
+- **Urgent or small changes** (owner, 18 Dec. 2026: « tu push et tu testes après »): push to main, then start Publish
+  with `urgent=true` (`gh api -X POST repos/TomSRemy/PowerKlock/actions/workflows/publish.yml/dispatches -f ref=main
+  -F 'inputs[urgent]=true'`, or the Run workflow button): it deploys at once, without waiting for another publish, then runs
+  the tests in the same job (a failure e-mails the owner: fix it at once). Only `tv/` changed: its own test, about 1 minute.
 - After pushing, check that the commit's "Site tests" and "Publish" runs are green.
-- Never skip, disable or loosen a test to get green: find the cause.
+- Never skip, disable or loosen a test to get green: find the cause. An urgent publish moves the tests after the deploy; it never skips them.
 
 ## Language
 - **Every visible text exists in French and English**: static labels, generated sentences, chart legends and axes,
