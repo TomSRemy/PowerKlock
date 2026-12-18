@@ -472,7 +472,7 @@ function drawRelief(c, h, h1, a) {
 
 // ---- the whole Enedis HTA grid (two pictures, scripts/enr_map_enedis.py overview), drawn by WebGL:
 // flat under the renewable-flow view, laid on the output surface in Relief mode
-const glc = $('gl'); let GLS = null, EFR = null, EFRP = null, relK = 0;
+const glc = $('gl'); let GLS = null, EFR = null, EFRP = null, relK = 0, FLY = null;
 const glReady = () => !!(GLS && EFR && REL);
 const efrOn = () => !!(GLS && EFR) && (mode === 'rel' || (edShow && mode === 'inj' && !edOn()));
 function edBox() {
@@ -480,7 +480,8 @@ function edBox() {
   const day = !YR && DAY === DAY0 && !!EIDX; $('edday').hidden = !day; $('edfr').hidden = day || !EFR;
 }
 const GVS = `#version 300 es
-in vec2 a; out vec2 v; out float vh;
+in vec2 a; out vec2 v; out float vh; out float vd;
+uniform mat4 uMVP; uniform float uFly; uniform vec3 uWorld;
 uniform sampler2D uH0, uH1, uLand; uniform float uA, uRel, uHM, uRef, uOff, uSc, uDx; uniform vec4 uP, uBox; uniform vec2 uWH, uCtr, uTech;
 void main() {
   v = a;
@@ -491,11 +492,13 @@ void main() {
   vec2 r = vec2(uCtr.x + (p.x - uCtr.x) * sc * uSc + uDx, uCtr.y + (p.y - uCtr.y) * 0.58 * uSc + uOff - T);
   vec2 q = mix(p, r, uRel);
   vh = T / uHM;
-  gl_Position = vec4(q.x / uWH.x * 2.0 - 1.0, 1.0 - q.y / uWH.y * 2.0, 0.45 - 0.3 * a.y, 1.0);
+  gl_Position = vec4(q.x / uWH.x * 2.0 - 1.0, 1.0 - q.y / uWH.y * 2.0, 0.45 - 0.3 * a.y, 1.0); vd = 0.0;
+  if (uFly > 0.5) { gl_Position = uMVP * vec4((a.x - 0.5) * uWorld.x, (0.5 - a.y) * uWorld.y, T / (uHM * sc) * uWorld.z * uRel, 1.0); vd = gl_Position.w; }   // recording only: a true perspective camera
 }`;
 const GFS = `#version 300 es
 precision highp float;
-in vec2 v; in float vh; out vec4 o;
+in vec2 v; in float vh; in float vd; out vec4 o;
+uniform float uFog;
 uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec4 uBox; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg;
 float n(vec2 q) { float x = dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef; return 1.5 * x / (1.0 + 0.75 * x); }
 void main() {
@@ -530,10 +533,14 @@ void main() {
   vec3 sea = vec3(0.012, 0.030, 0.060) + vec3(0.022, 0.050, 0.085) * smoothstep(0.0, 0.5, lr) * ins;   // a paler shelf along the shore
   vec3 body = mix(sea, terr, max(land, smoothstep(0.03, 0.12, nn))) + vec3(0.10, 0.16, 0.22) * coast * 0.6;
   body += tint * 0.55 * smoothstep(0.03, 0.6, nn) * (1.0 - land) * (0.5 + 0.7 * shade);   // offshore farms glow on the dark sea
-  body += cov * uShow * (terr * 0.35 + lc * (0.16 + 0.85 * lb)) * (0.55 + 0.6 * shade) * (1.0 - smoothstep(0.10, 0.28, length(vec2(gx, gy))));                  // the lines sit on the land like roads on a map
+  float mag = uFog > 0.0 ? smoothstep(0.10, 0.45, max(fwidth(v.x) * 2048.0, fwidth(v.y) * 1536.0)) : 1.0;   // flying close: the line picture would turn to blocks, so it fades out
+  if (uFog > 0.0) body *= mix(0.38, 1.0, mag);   // a slope right under the camera stays dim, so the summits further on stand out
+  if (uFog > 0.0) body += land * (tint * (0.05 + 0.30 * t) * (0.12 + 0.88 * shade * shade) * (1.0 - mag) + tint * iso * 0.45 * smoothstep(0.05, 0.3, nn));   // near ground: glowing slopes and bright contour lines instead
+  body += mag * cov * uShow * (terr * 0.35 + lc * (0.16 + 0.85 * lb)) * (0.55 + 0.6 * shade) * (1.0 - smoothstep(0.10, 0.28, length(vec2(gx, gy))));                  // the lines sit on the land like roads on a map
   vec3 line = cov * uShow * lc * (0.55 + 0.75 * lb);
   float edge = smoothstep(-1.5, -0.4, v.y);                                           // the far north fades into the night
   o = vec4(mix(line, body * edge, uRel), 1.0);
+  if (uFog > 0.0) o.rgb = mix(o.rgb, vec3(0.012, 0.030, 0.058), smoothstep(uFog * 0.2, uFog, vd));   // distance haze under the flying camera
 }`;
 function glInit() {
   const gl = glc.getContext('webgl2', {antialias: true, depth: true, alpha: true, premultipliedAlpha: true});
@@ -549,7 +556,7 @@ function glInit() {
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, vt, gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(gl.getAttribLocation(pr, 'a'));
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
-  const U = {}; for (const k of ['uH0','uH1','uA','uRel','uHM','uRef','uOff','uSc','uDx','uP','uBox','uWH','uCtr','uTech','uLand','uCov','uId','uVal','uSize','uCw','uCs','uShow','uCg']) U[k] = gl.getUniformLocation(pr, k);
+  const U = {}; for (const k of ['uH0','uH1','uA','uRel','uHM','uRef','uOff','uSc','uDx','uP','uBox','uWH','uCtr','uTech','uLand','uCov','uId','uVal','uSize','uCw','uCs','uShow','uCg','uMVP','uFly','uWorld','uFog']) U[k] = gl.getUniformLocation(pr, k);
   const tex = (unit, filt) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt === gl.NEAREST ? gl.NEAREST : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return x; };
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   return {gl, pr, vao, U, n: ix.length, tex, key: '', hkey: ''};
@@ -632,6 +639,18 @@ function glDraw() {
   gl.uniform2f(U.uWH, W, Hh); gl.uniform2f(U.uCtr, ctr[0], ctr[1]); gl.uniform2f(U.uTech, tech !== 's' ? 1 : 0, tech !== 'w' ? 1 : 0);
   gl.uniform2f(U.uSize, S.size[0], S.size[1]); gl.uniform3f(U.uCw, cw[0] / 255, cw[1] / 255, cw[2] / 255); gl.uniform3f(U.uCs, cs[0] / 255, cs[1] / 255, cs[2] / 255);
   gl.uniform1f(U.uShow, 1); gl.uniform1f(U.uCg, Math.max(1, (3.2 + 0.8 * e) / Math.max(1, view.k * W / 1000)));
+  if (FLY) gl.uniform1f(U.uCg, 3.4);
+  gl.uniform1f(U.uFly, FLY ? 1 : 0); gl.uniform1f(U.uFog, FLY ? FLY.fog : 0);
+  if (FLY) {
+    const WX = (RG.x1 - RG.x0) * 111.2 * Math.cos(46.2 * Math.PI / 180), WY = (RG.y1 - RG.y0) * 111.2, WZ = 34;
+    const wp = ([lon, lat, alt]) => [((lon - RG.x0) / (RG.x1 - RG.x0) - 0.5) * WX, ((lat - RG.y0) / (RG.y1 - RG.y0) - 0.5) * WY, alt];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dt3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], nrm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
+    const E = wp(FLY.eye), f = nrm(sub(wp(FLY.tgt), E)), r = nrm(crs(f, [0, 0, 1])), u = crs(r, f), fl = 1 / Math.tan(FLY.fov * Math.PI / 360), nr = 1.5, fr = 2600;
+    const V = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -dt3(r, E), -dt3(u, E), dt3(f, E), 1];
+    const P = [fl / (W / Hh), 0, 0, 0, 0, fl, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0], M = new Float32Array(16);
+    for (let c = 0; c < 4; c++) for (let rw = 0; rw < 4; rw++) { let x = 0; for (let k = 0; k < 4; k++) x += P[k * 4 + rw] * V[c * 4 + k]; M[c * 4 + rw] = x; }
+    gl.uniformMatrix4fv(U.uMVP, false, M); gl.uniform3f(U.uWorld, WX, WY, WZ);
+  }
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND);
   gl.drawElements(gl.TRIANGLES, S.n, gl.UNSIGNED_INT, 0);
 }
@@ -916,6 +935,10 @@ if (REC) {
     const ctr = px(2.4, 46.6), sc = 0.8 + 0.2 * (RG.y1 - lat) / (RG.y1 - RG.y0), dx = W / 2 - ctr[0], dy = Hh / 2 - ctr[1];
     view.x += e * dx * (1 - sc * 1.18); view.y += e * (dy * (1 - 0.58 * 1.18) - Hh * 0.11); project(); dirty = true; };
   window.pkMorph = v => { MORPH = v; };
+  // the relief's heights at the hour shown (0 to about 1.3), on its grid: lets a recording plan a flight between the summits
+  window.pkHeights = () => { const g = relGrid(H), S = GLS, n = RG.nx * RG.ny, o = new Array(n); for (let i = 0; i < n; i++) { const x = (g.w[i] + g.s[i]) * Math.max(S && S.shore ? S.shore[i] : 1, REL.sea[i]) / REL.ref; o[i] = +(1.5 * x / (1 + 0.75 * x)).toFixed(3); } return {nx: RG.nx, ny: RG.ny, x0: RG.x0, x1: RG.x1, y0: RG.y0, y1: RG.y1, h: o}; };
+  // a free camera for the Relief view: eye and target as [lon, lat, altitude in km], field of view in degrees, haze distance in km
+  window.pkFly = (eye, tgt, fov, fog) => { FLY = eye ? {eye, tgt, fov: fov || 50, fog: fog || 700} : null; dirty = true; };
 }
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
