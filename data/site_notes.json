@@ -1,26 +1,6 @@
 {
- "open": 1,
+ "open": 0,
  "notes": [
-  {
-   "id": 243,
-   "status": "open",
-   "created_at": "2026-12-05T22:38+00:00",
-   "author": "Tom",
-   "route": "intel/news",
-   "page": "Veille › Actualités",
-   "tab": null,
-   "target_id": "nh-follow-in",
-   "target_label": "Suivre un sujet (bloc)",
-   "settings": {
-    "beta": "on",
-    "_page": "news",
-    "_path": "#nh > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > section:nth-of-type(8)",
-    "pk-zone": "Europe"
-   },
-   "body": "pas utile.Peut ête suivre un sujet e particulier ? voir si on peut faire un truc en plus des mots clés qui aurait du sens",
-   "reply": null,
-   "done_at": null
-  },
   {
    "id": 1,
    "status": "done",
@@ -4931,6 +4911,26 @@
    "body": "Im y a unbug : Day ahead et Prix négtaif et forards (qui devraient etre prix à terme en français) renvoient tousvers vue d'ensemble",
    "reply": "Corrigé (bêta) : les tuiles de la vue d'ensemble changeaient l'adresse sans ouvrir la page sur certains navigateurs ; elles ouvrent maintenant Day-ahead, Prix négatifs et Prix à terme. En français, « Forwards » devient « Prix à terme » (menu, fil d'Ariane, recherche, tuiles).",
    "done_at": "2026-12-05T23:31+00:00"
+  },
+  {
+   "id": 243,
+   "status": "done",
+   "created_at": "2026-12-05T22:38+00:00",
+   "author": "Tom",
+   "route": "intel/news",
+   "page": "Veille › Actualités",
+   "tab": null,
+   "target_id": "nh-follow-in",
+   "target_label": "Suivre un sujet (bloc)",
+   "settings": {
+    "beta": "on",
+    "_page": "news",
+    "_path": "#nh > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > section:nth-of-type(8)",
+    "pk-zone": "Europe"
+   },
+   "body": "pas utile.Peut ête suivre un sujet e particulier ? voir si on peut faire un truc en plus des mots clés qui aurait du sens",
+   "reply": "Fait (bêta) : le bloc « Suivre un sujet » est remplacé par « Suivre un dossier ou une entreprise ». Seize dossiers et entreprises proposés (supprimables), plus tout sujet que vous tapez, sans limite. Chaque puce donne une frise datée : articles, textes officiels, résultats d'appels d'offres CRE, consultations et événements, avec les prochaines échéances et ce qui est nouveau depuis votre dernière visite. La version actuelle garde les mots-clés.",
+   "done_at": "2026-12-18T18:39+00:00"
   },
   {
    "id": 244,
