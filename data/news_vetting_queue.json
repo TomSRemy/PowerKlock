@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-18T15:59:09+00:00",
+ "updated": "2026-12-18T16:15:42+00:00",
  "outlets": [
-  {
-   "outlet": "Actualités Ukrinform",
-   "site": "ukrinform.fr",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
   {
    "outlet": "Alternatives économiques",
    "site": "alternatives-economiques.fr",
@@ -38,6 +32,12 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "International Business Times",
+   "site": "mx.ibtimes.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "La Montagne",
    "site": "lamontagne.fr",
    "n": 1,
@@ -64,12 +64,6 @@
   {
    "outlet": "The Independent",
    "site": "independent.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "VOV5.VN",
-   "site": "vovworld.vn",
    "n": 1,
    "first_seen": "2026-12-18"
   },
