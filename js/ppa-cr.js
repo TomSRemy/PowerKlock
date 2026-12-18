@@ -58,7 +58,11 @@
   function regionRel(tech, years) {
     const r = REG && REG.regions && REG.regions[S.region]; if (!r) return null;
     const f = S.stop ? 'pos' : 'all'; let a = 0, w = 0;
-    years.forEach(y => { const x = r.years[y] && r.years[y][tech], n = REG.national[y] && REG.national[y][tech]; if (x && n && x[f] != null && n[f] > 0 && x.twh > 0) { a += x[f] / n[f] * x.twh; w += x.twh; } });
+    // reference = the regions' own output-weighted mean of the year (their sum on the same data): the file's national
+    // figure for the current year is not on the same hours as the regions (2026: 3 points lower), which lifted every region
+    years.forEach(y => { const x = r.years[y] && r.years[y][tech]; if (!x || x[f] == null || !(x.twh > 0)) return;
+      let ns = 0, nw = 0; Object.values(REG.regions).forEach(q => { const z = q.years[y] && q.years[y][tech]; if (z && z[f] != null && z.twh > 0) { ns += z[f] * z.twh; nw += z.twh; } });
+      if (nw > 0 && ns > 0) { a += x[f] / (ns / nw) * x.twh; w += x.twh; } });
     return w > 0 ? { v: a / w, name: r.name } : null;
   }
   function fillRegions() {
