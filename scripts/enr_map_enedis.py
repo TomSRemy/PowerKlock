@@ -33,14 +33,18 @@ import enr_map_flow as FL  # noqa: E402
 ENEDIS = 'https://opendata.enedis.fr/data-fair/api/v1/datasets/'
 LINES = {'hta': ['7p9-paqaf6cckipnjiubcncw', 'dld8womlmzxpcox425-7yhma'],     # HTA overhead, underground
          'bt': ['hxx7-ja0txok7ipb5tgsz4kv', 't8t1f6gz4u4jupflxkob-yj2']}       # LV overhead, underground
+# the other distributors (Gérédis, SRD, Strasbourg Électricité Réseaux, réséda, GreenAlp, local régies…): Agence ORE's national
+# HTA files (Licence Ouverte 2.0), every operator but Enedis, so the areas Enedis does not serve are not left blank
+ORE = 'https://opendata.agenceore.fr/data-fair/api/v1/datasets/'
+ORE_HTA = ['bem79t9kd9skf9y-mn0zxtal', '1gux9bt1cv370ruxr-jqa4fd']               # HTA overhead, underground
 CONSO = 'j75xc8cglfk5cp800y9uwqx9'                                            # consumption per commune and sector
 
 
-def fetch(dataset, dep, fields, cache):
+def fetch(dataset, dep, fields, cache, base=None, extra=''):
     p = os.path.join(M.CACHE, cache)
     if os.path.exists(p):
         return json.load(open(p))
-    url, out = ENEDIS + dataset + '/lines?' + urllib.parse.urlencode({'size': 5000, 'qs': f'code_departement:{dep}', 'select': fields}), []
+    url, out = (base or ENEDIS) + dataset + '/lines?' + urllib.parse.urlencode({'size': 5000, 'qs': f'code_departement:{dep}{extra}', 'select': fields}), []
     while url:
         for attempt in range(4):
             try:
@@ -87,8 +91,12 @@ def main(day, dep, out_path, levels=('hta', 'bt')):
     for kind, sets in LINES.items():
         if kind not in levels:
             continue
-        for ds in sets:
-            for r in fetch(ds, dep, 'code_commune,geometry', f'enedis_{ds}_{dep}.json'):
+        rows = [r for ds in sets for r in fetch(ds, dep, 'code_commune,geometry', f'enedis_{ds}_{dep}.json')]
+        if kind == 'hta':
+            rows += [{'code_commune': r.get('code_insee'), 'geometry': r['geometry']} for ds in ORE_HTA
+                     for r in fetch(ds, dep, 'code_insee,geometry', f'ore_{ds}_{dep}.json', ORE, ' AND NOT nom_grd:Enedis')]
+        if True:
+            for r in rows:
                 g = json.loads(r['geometry'])
                 if g['type'] not in ('LineString', 'MultiLineString'):
                     continue
