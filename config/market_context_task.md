@@ -362,7 +362,12 @@ Not the same text every day (the owner, 25 Nov. 2026):
 
 Style (the owner's rules): simple French sentences, one idea each; no semicolons (the owner, 30 Nov. 2026: a colon, a
 comma or a new sentence instead); no clumsy or approximate turns (« ce répit des températures », « jusque vers le 13 »:
-say « la douceur ne durera pas », « jusqu'au 13 », « pendant la majeure partie de la période »); no filler words (toutefois, néanmoins, en effet, par
+say « la douceur ne durera pas », « jusqu'au 13 », « pendant la majeure partie de la période »; the owner, 18 Dec.
+2026, « quelques formulations bizarres, pas très françaises »: « toute la courbe suit cette fois », « le vent fait
+l'inverse », « au prix de l'Espagne », « côté nucléaire », « s'est arrêté de façon imprévue » are calques or
+shortcuts; write what moves and how: « les échéances plus lointaines montent aussi », « en France, le vent pousse le
+prix à la baisse », « au même prix que l'Espagne », « Cruas 3 est à l'arrêt fortuit »; reread every sentence as a
+French market note would print it); no filler words (toutefois, néanmoins, en effet, par
 ailleurs, autrement dit, dans ce contexte); a cause only when the figures or the news give it; never contradict the
 figures; every price with its full unit, every time (the owner, 27 Nov. 2026): spot, forwards (month, quarter, Cal),
 gas and spreads in €/MWh, carbon in €/t, Brent in $/bbl, never « 115 € » alone; no decimals; capacity in GW with one
