@@ -353,7 +353,9 @@ def fetch_range(d0, d1, skip=frozenset()):
     out = {}
     d = d0
     while d <= d1:
-        w1 = min(d + timedelta(days=1), d1)                   # two delivery days a request (JAO: at most 2 days)
+        w1 = min(d + timedelta(days=1), d1)                   # two delivery days a request (JAO: at most 48 hours)
+        if day_start_utc(w1 + timedelta(days=1)) - day_start_utc(d) > timedelta(hours=48):
+            w1 = d                                            # with the 25-hour day, two days are 49 hours: one at a time
         days = [d + timedelta(days=i) for i in range((w1 - d).days + 1)]
         days = [x for x in days if x.isoformat() not in skip]
         if not days:

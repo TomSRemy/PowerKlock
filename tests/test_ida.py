@@ -12,6 +12,8 @@ python3 tests/test_ida.py
   · ENTSO-E A44 with contract A07: three series told apart by classification sequence, curve A03 carried forward,
     and the Czech cross-check records the largest gap.
 """
+import contextlib
+import io
 import json
 import os
 import sys
@@ -139,6 +141,16 @@ check('cross-check: a 3 EUR/MWh difference is recorded', diff2 is not None and a
 rC, _, _ = f.rebuild_day(D, 2, spX, omie('omie_2026121702.1', D), e[2])
 check('no FR-ES spread but a published Czech price: the Czech price anchors that quarter-hour', all(abs(rC['FR'][k] - fr2[k]) < 0.006 for k in range(40, 44)), rC['FR'][40:44])
 check('ENTSO-E: a broken document reads as nothing', f.parse_entsoe_ida('<not xml') == {})
+
+# ── JAO takes at most 48 hours a request: the 25-hour day goes alone ──
+calls = []
+_j, _o = f.jao_get, f.omie_get
+f.jao_get = lambda url, t0, t1, s=None: calls.append((t1 - t0).total_seconds() / 3600) or []
+f.omie_get = lambda d, n, s=None: ''
+with contextlib.redirect_stdout(io.StringIO()):
+    list(f.fetch_range(date(2024, 10, 25), date(2024, 10, 28)))
+f.jao_get, f.omie_get = _j, _o
+check('requests never longer than 48 hours around the 25-hour day', calls and max(calls) <= 48, calls)
 
 # ── the files on disk, when there are some ──
 d = os.path.join(ROOT, 'data', 'history', 'ida')
