@@ -441,12 +441,12 @@ def main():
                 mp.wait_for_timeout(6000)
                 js = """() => { const c = id => !!(window.Chart && Chart.getChart(document.getElementById(id)));
                     const z = document.getElementById('pkmk-ida-zone'), k = [...document.querySelectorAll('#pkmk-ida-kpis .kpi-card')];
-                    return { main: c('pkmk-ida-main'), gap: c('pkmk-ida-gap'), hist: c('pkmk-ida-hist'), kpis: k.length,
+                    return { main: c('pkmk-ida-main'), gap: c('pkmk-ida-gap'), hist: c('pkmk-ida-hist'), ten: c('pkmk-ida-ten'), tenRows: document.querySelectorAll('#pkmk-ida-tentbl tbody tr').length, kpis: k.length,
                              cmp: k.filter(e => /vs/.test(e.querySelector('.kpi-chg').textContent)).length,
                              zones: z ? [...z.options].map(o => o.value) : [], badge: !!document.querySelector('#page-pkmk-ida .pkmk-badge'),
                              day: (document.getElementById('pkmk-ida-day') || {}).value, sw: document.documentElement.scrollWidth }; }"""
                 st = mp.evaluate(js)
-                if not (st['main'] and st['gap'] and st['hist'] and st['kpis'] == 5 and st['cmp'] >= 2):
+                if not (st['main'] and st['gap'] and st['hist'] and st['ten'] and st['tenRows'] >= 1 and st['kpis'] == 5 and st['cmp'] >= 2):
                     errors.append(f"[{tag}] charts or key figures not drawn: {st}")
                 if not st['zones'] or st['zones'][0] != 'FR' or not st['badge']:
                     errors.append(f"[{tag}] France is not the first zone, or no « Maquette » badge: {st['zones'][:3]}")

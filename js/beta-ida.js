@@ -80,6 +80,10 @@
       '<p class="pkmk-warn" id="pkmk-ida-cov"></p>' +
       sec('hs-pkmk-ida-kpi', '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>', T('Le jour en chiffres', 'The day in figures'), '',
         '<div class="kpi-strip fuel-kpis" id="pkmk-ida-kpis"></div>') +
+      sec('hs-pkmk-ida-ten', '<path d="M3 3v18h18"/><path d="M6 15l3-4 3 2 4-6 4 3"/>', T('Spot et enchères intraday · 10 derniers jours', 'Spot and intraday auctions · last 10 days'), '',
+        card('pkmk-ida-ten', T('Day-ahead et enchères intraday, 10 jours', 'Day-ahead and intraday auctions, 10 days'), T('€/MWh par quart d’heure, heure de Paris · cliquer une légende pour isoler une enchère', '€/MWh per quarter-hour, Paris time · click a legend item to isolate an auction'), 340) +
+        '<div class="chart-container fuel-card" style="margin-bottom:6px"><div class="table-title">' + T('Moyennes du jour : enchère et écart avec le day-ahead sur les mêmes quarts d’heure', 'Daily averages: auction and gap with day-ahead over the same quarter-hours') + '</div>' +
+        '<div class="table-wrap" style="overflow-x:auto"><table class="data-table" id="pkmk-ida-tentbl"></table></div><div class="fuel-note" style="margin-bottom:0" id="pkmk-ida-tentbl-n"></div></div>') +
       sec('hs-pkmk-ida-day', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', T('Les enchères du jour, au quart d’heure', 'The day’s auctions, quarter-hour by quarter-hour'), '',
         '<div class="fuel-grid-2">' +
           card('pkmk-ida-main', T('Day-ahead et enchères intraday', 'Day-ahead and intraday auctions'), T('€/MWh par quart d’heure, heure de Paris', '€/MWh per quarter-hour, Paris time'), 320) +
@@ -99,7 +103,8 @@
       'No free source publishes the French price of the intraday auctions: it is <b>rebuilt</b> from the price spreads JAO publishes and the Spanish price OMIE publishes (method at the foot of the page). ') +
       (ds.length ? T('Données du ', 'Data from ') + dm(ds[0]) + T(' au ', ' to ') + dm(ds[ds.length - 1]) + ' (' + ds.length + T(' jours', ' days') + ')' +
         (chk ? T(', dont ', ', of which ') + chk + T(' recoupés par une deuxième source', ' checked against a second source') : T(', aucun jour encore recoupé par une deuxième source', ', no day checked against a second source yet')) + '. ' : '') +
-      T('Contenu gratuit, à visée pédagogique.', 'Free content, for teaching.');
+      T('Contenu gratuit, à visée pédagogique.', 'Free content, for teaching.') +
+      '<br>' + T('Enchères seulement : le marché intraday continu n’est pas couvert (aucune source gratuite pour la France).', 'Auctions only: the continuous intraday market is not covered (no free source for France).');
   }
 
   function kpis() {
@@ -194,6 +199,48 @@
         '<b>Sources and credits.</b> JAO, Core intraday publication tool (publicationtool.jao.eu): price spreads per border; OMIE (omie.es): marginal prices of the intraday auctions, « source: OMIE »; ENTSO-E Transparency: day-ahead and second source. PowerKlock calculation (scripts/fetch_ida.py). Free content, for teaching.') + '</p>';
   }
 
+  // the 10 delivery days ending at the chosen day, quarter-hour by quarter-hour
+  // ten CALENDAR days: a day without data keeps its place on the axis, empty, never skipped
+  const tenDays = () => Array.from({ length: 10 }, (_, i) => new Date(Date.parse(st.day + 'T12:00:00Z') - (9 - i) * 864e5).toISOString().slice(0, 10));
+  const ddmm = iso => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+  function tenChart() {
+    const ds = tenDays(), labels = [], cols = { da: [], ida1: [], ida2: [], ida3: [] };
+    ds.forEach(d => {
+      const m = st.months[d.slice(0, 7)], r = m && m.days ? m.days[d] : null, j = st.da[d], z = j && j.zones && j.zones[st.zone];
+      const da = z && Array.isArray(z.hourly) && z.hourly.length === 96 ? z.hourly : null;
+      for (let k = 0; k < 96; k++) {
+        labels.push(ddmm(d) + ' ' + SLOT[k]);
+        cols.da.push(da ? da[k] : null);
+        AUC.forEach(a => cols[a].push(r && r[a] && r[a][st.zone] ? r[a][st.zone][k] : null));
+      }
+    });
+    const line = (lab, data, c, extra) => Object.assign({ label: lab, data, borderColor: c, backgroundColor: c, borderWidth: 1.3, pointRadius: 0, tension: 0, spanGaps: false, pkKeepColor: true }, extra || {});
+    // IDA1 starts hidden: four lines over 960 quarter-hours do not read; one click on its legend shows it
+    _fuelChart('pkmk-ida-ten', { type: 'line', data: { labels, datasets: [line('Day-ahead', cols.da, COL.da, { borderDash: [5, 4], borderWidth: 1.1 }),
+      line('IDA1', cols.ida1, COL.ida1, { hidden: true }), line('IDA2', cols.ida2, COL.ida2, { borderWidth: 1.6 }), line('IDA3', cols.ida3, COL.ida3)] },
+      options: _fuelOpts({ scales: {
+        x: Object.assign(_fuelXAxis(), { grid: { color: c => (c.index % 96 === 0 ? 'rgba(184,201,217,.35)' : 'transparent'), drawTicks: false },
+          ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: (v, i) => (i % 96 === 48 && (window.innerWidth >= 700 || (i / 96) % 2 === 1) ? labels[i].slice(0, 5) : '') } }),
+        y: _fuelAxis(U) },
+        plugins: { legend: legendBottom(), zoom: false, tooltip: { callbacks: { label: c => c.dataset.label + T(' : ', ': ') + nf(c.parsed.y, 2) + ' ' + U } } } }) }, 'ida-10days-' + st.zone + '-' + st.day);
+    $('pkmk-ida-ten-n').textContent = SRC + SRC_DA + '.';
+    const m = $('hs-pkmk-ida-ten-meta'); if (m) m.textContent = zName(st.zone) + (ds.length ? ' · ' + dm(ds[0]) + ' – ' + dm(ds[ds.length - 1]) : '');
+    // daily averages: day-ahead over the day, each auction with its gap over the same quarter-hours (▲ red: auction dearer)
+    const z = ((st.sum || {}).zones || {})[st.zone] || {};
+    const gapCell = (r, a) => { const i = AUC.indexOf(a) * 3; if (!r || !ok(r[i]) || !ok(r[i + 1])) return '<td class="num">–</td>';
+      const g = r[i] - r[i + 1]; return '<td class="num">' + nf(r[i], 2) + ' <span class="pkmk-gap">' + (Math.abs(g) < 0.005 ? '= ' : g > 0 ? '▲ ' : '▼ ') + sg(g, 2) + '</span>' +
+        '<div class="pkmk-da">DA ' + nf(r[i + 1], 2) + '</div></td>'; };
+    $('pkmk-ida-tentbl').innerHTML = '<thead><tr><th>' + T('Jour', 'Day') + '</th><th class="num">Day-ahead</th>' + AUC.map(a => '<th class="num">' + ALAB[a] + T(' (écart)', ' (gap)') + '</th>').join('') + '</tr></thead><tbody>' +
+      ds.slice().reverse().map(d => { const j = st.da[d], zz = j && j.zones && j.zones[st.zone];
+        return '<tr><td>' + dm(d) + '</td><td class="num">' + (zz && ok(zz.avg) ? nf(zz.avg, 2) : '–') + '</td>' + AUC.map(a => gapCell(z[d], a)).join('') + '</tr>'; }).join('') + '</tbody>';
+    $('pkmk-ida-tentbl-n').textContent = T('€/MWh. Day-ahead : moyenne publiée du jour ; sous chaque enchère, « DA » : le day-ahead sur ses propres quarts d’heure (IDA3 : 12:00–24:00), base de l’écart, rouge quand l’enchère est plus chère. Jour sans donnée : –. ',
+      '€/MWh. Day-ahead: the day’s published average; under each auction, « DA »: day-ahead over that auction’s own quarter-hours (IDA3: 12:00–24:00), the base of its gap, red when the auction is dearer. Day without data: –. ') + SRC + SRC_DA + '.';
+  }
+  function drawTen() {
+    const ds = tenDays(), want = st.day;
+    Promise.all([...new Set(ds.map(d => d.slice(0, 7)))].map(month).concat(ds.map(daily))).then(() => { if (st.day === want) tenChart(); });
+  }
+
   function drawDay() {
     kpis(); mainChart(); gapChart();
     const hm = $('hs-pkmk-ida-day-meta'); if (hm) hm.textContent = zName(st.zone) + ' · ' + dmy(st.day);
@@ -204,6 +251,7 @@
     if (!d || d < ds[0]) d = ds[0]; if (d > ds[ds.length - 1]) d = ds[ds.length - 1];
     st.day = d;
     Promise.all([month(d.slice(0, 7)), daily(d)]).then(() => { if (st.day === d) drawDay(); });
+    drawTen();
   }
   function render() {
     coverage(); histChart(); table(); method();
