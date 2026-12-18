@@ -830,10 +830,8 @@ def brunch_v2(today, E, img, imgs):
             t += f' Le Cal {str(cv["cal1_year"])[2:]} cote {fig(cv["cal1"], "€/MWh")} €/MWh, {word(cv["cal1_minus_cost"], "au-dessus", "en dessous")} de ce coût.'
         return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:2px 0 8px"><tr><td bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid #1F5C99;border-radius:0 6px 6px 0;padding:10px 14px">'
                 f'<p style="{f};margin:0;font-size:14px;line-height:1.5;color:#383838"><b style="color:#121212">Lecture de la courbe.</b> {esc(t)}</p></td></tr></table>')
-    # the market weather of the week, as in 7 O'Klock's header (the owner, 7 Dec. 2026: « météo perdue » in PowerBrunch)
-    w = E.get('weather') or {}
-    wx = (f'<td class="stk" style="text-align:right;vertical-align:bottom;white-space:nowrap;padding-top:8px">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
-          f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px;color:#FFFFFF"><b>{esc(w["label"][0])}</b><br><span style="color:#9FB0C0">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else ''
+    # no price weather beside the title any more (the owner, 18 Dec. 2026: it repeats the Spot France tile)
+    wx = ''
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
             f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
