@@ -1,7 +1,7 @@
 {
-"updated": "2026-12-18T04:41:53+00:00",
+"updated": "2026-12-18T06:41:54+00:00",
 "storage": {
-"data_mb": 236.5
+"data_mb": 236.4
 },
 "open": [
 {
@@ -12,7 +12,7 @@
 "what_fr": "30 nov. 2026 : day-ahead CH 258,46 €/MWh ici, 258,99 chez Energy-Charts",
 "repair_fr": "auto : redemandé à ENTSO-E",
 "since": "2026-12-03T08:48:37+00:00",
-"lastSeen": "2026-12-18T04:41:53+00:00"
+"lastSeen": "2026-12-18T06:41:54+00:00"
 }
 ],
 "resolved": [
