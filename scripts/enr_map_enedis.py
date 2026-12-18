@@ -13,6 +13,7 @@ several MB and only the published mockup uses it):
 
     python scripts/enr_map_enedis.py 2026-04-05 11 /path/to/11.json        (one département)
     python scripts/enr_map_enedis.py 2026-04-05 all /path/to/enedis/       (all, HTA only but the Aude)
+    python scripts/enr_map_enedis.py overview /path/to/enedis/ /path/to/out/  (the whole HTA grid as pictures, France view)
 """
 
 import csv
@@ -238,8 +239,85 @@ def all_deps(day, out_dir):
             json.dump(index, f, separators=(',', ':'))
 
 
+FR = (-5.3, 41.25, 9.8, 51.2)     # the relief grid's box (docs/mockups/reseau-enr: RG)
+
+
+def overview(in_dir, out_dir, width=4096):
+    """the whole HTA grid as two pictures for the France view (the département files stay for the zoom):
+    enedis_fr_cov.png (how much line in each pixel), enedis_fr_id.png (which commune: index + 1 in red and green),
+    and enedis_fr.json: per commune [wind unit, solar unit, wind MW, solar MW, km of HTA line], so the page lights each
+    commune's lines with its own wind and solar on any hour (units and load factors: data/enr_map/fleet.json)."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    F = json.load(open(os.path.join(M.ROOT, 'data', 'enr_map', 'fleet.json')))
+    com = M.centroids('communes-version-simplifiee.geojson')
+    x0, y0, x1, y1 = FR
+    height = round(width * (y1 - y0) / ((x1 - x0) * 0.69))
+    sx, sy = width / (x1 - x0) / 1e4, height / (y1 - y0) / 1e4
+    cov = Image.new('L', (width * 2, height * 2), 0)          # drawn at twice the size, then averaged: soft edges
+    ids = Image.new('I', (width, height), 0)
+    dc, di = ImageDraw.Draw(cov), ImageDraw.Draw(ids)
+    codes, cidx, km = [], {}, defaultdict(float)
+    for dep in DEPS:
+        f = os.path.join(in_dir, f'{dep}.json')
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f))
+        for sg in d['s']:
+            if sg[0] != 0:
+                continue
+            c = d['c'][sg[1]]
+            if c not in cidx:
+                cidx[c] = len(codes)
+                codes.append(c)
+            q = [(sg[2], sg[3])]
+            for i in range(4, len(sg), 2):
+                q.append((q[-1][0] + sg[i], q[-1][1] + sg[i + 1]))
+            km[c] += sum(math.hypot((b[0] - a[0]) * 0.69, b[1] - a[1]) for a, b in zip(q, q[1:])) * 11.1e-3
+            pts = [((x - x0 * 1e4) * sx, (y1 * 1e4 - y) * sy) for x, y in q]
+            dc.line([(x * 2, y * 2) for x, y in pts], fill=255, width=2)
+            di.line(pts, fill=cidx[c] + 1, width=3)
+        print(dep, len(codes), flush=True)
+    assert len(codes) < 65535
+    cov = cov.resize((width, height), Image.BOX)
+    cov.save(os.path.join(out_dir, 'enedis_fr_cov.png'), optimize=True)
+    a = np.asarray(ids).astype(np.uint32)
+    rgb = np.zeros((height, width, 3), np.uint8)
+    rgb[..., 0], rgb[..., 1] = a & 255, a >> 8
+    Image.fromarray(rgb).save(os.path.join(out_dir, 'enedis_fr_id.png'), optimize=True)
+
+    # each commune's wind and solar on the Enedis grid (registry, LV and HTA), and its weather unit per technology
+    mw, region = defaultdict(float), {}
+    with open(os.path.join(M.CACHE, 'registre.csv'), encoding='utf-8-sig') as f:
+        for r in csv.DictReader(f, delimiter=';'):
+            c = r['codeinseecommune']
+            region.setdefault(c[:2], r['coderegion'])
+            if r['codefiliere'] in ('SOLAI', 'EOLIE') and r['tensionraccordement'] in ('BT', 'HTA'):
+                mw[(c, 'w' if r['codefiliere'] == 'EOLIE' else 's')] += float(r['puismaxinstallee'] or 0) / 1000
+
+    def unit(c, j):
+        if c not in com:
+            return -1
+        own = [i for i, u in enumerate(F['u']) if u[2] == region.get(c[:2])]
+        ok = [i for i in own if F['u'][i][j] > 0] or own
+        lon, lat = com[c][:2]
+        return min(ok, key=lambda i: (F['u'][i][0] - lon) ** 2 * 0.47 + (F['u'][i][1] - lat) ** 2) if ok else -1
+
+    rows = [[unit(c, 3), unit(c, 4), round(mw.get((c, 'w'), 0), 2), round(mw.get((c, 's'), 0), 2), round(km[c], 1)] for c in codes]
+    out = {'label': 'Réseau HTA Enedis, éclairé par l’éolien et le solaire raccordés dans chaque commune (illustration, pas un calcul de flux)',
+           'sources': ['Enedis, lignes HTA aériennes et souterraines (Licence Ouverte 2.0)', 'ODRÉ, registre national des installations (Etalab 2.0)'],
+           'box': FR, 'size': [width, height],
+           'cols': ['wind unit', 'solar unit', 'wind MW', 'solar MW', 'km of HTA line'], 'c': rows}
+    with open(os.path.join(out_dir, 'enedis_fr.json'), 'w') as f:
+        json.dump(out, f, separators=(',', ':'))
+    print(f'{len(codes)} communes, {sum(r[2] for r in rows):.0f} MW wind, {sum(r[3] for r in rows):.0f} MW solar, {sum(km.values()):.0f} km; '
+          + ', '.join(f'{n} {os.path.getsize(os.path.join(out_dir, n)) // 1024} KB' for n in ('enedis_fr.json', 'enedis_fr_cov.png', 'enedis_fr_id.png')))
+
+
 if __name__ == '__main__':
-    if sys.argv[2] == 'all':
+    if sys.argv[1] == 'overview':
+        overview(sys.argv[2], sys.argv[3])
+    elif sys.argv[2] == 'all':
         all_deps(sys.argv[1], sys.argv[3])
     else:
         main(sys.argv[1], sys.argv[2], sys.argv[3])
