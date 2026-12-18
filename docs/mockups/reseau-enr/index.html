@@ -204,9 +204,8 @@ const T = {
     evn:'Solde', evp:'Production', evc:'Consommation', ledp:'Enedis : production de la commune (éolien → solaire)', ledcc:'Enedis : consommation de la commune', pnlhide:'Masquer ›', pnlshow:'‹ Panneau', spd:'Vitesse de lecture', edshow:'Affiché', edhide:'Masqué', wind:'Éolien', solar:'Solaire', price:'Prix day-ahead', res:'Éolien + solaire', vsh:'Valeur et écart vs heure précédente', play:'Lecture', pause:'Pause',
     lines:'Flux EnR porté par les lignes (MW)', lpx:'Prix de l’heure (bleu négatif, rouge élevé)', parksW:'Parcs éoliens', parksS:'Parcs solaires',
     find:(h,g,p)=>`À ${h} h, ${g} GW d’éolien et de solaire, prix ${p} €/MWh`,
-    findY:(d,g,p,n)=>`${d.charAt(0).toUpperCase() + d.slice(1)} : ${g} GW d’éolien et de solaire en moyenne, prix moyen ${p} €/MWh, ${n} h négatives`,
-    dateY:(n,h,a)=>`2026, ${n} jours, moyennes de chaque jour · ${h} h de prix négatifs, moyenne ${a} €/MWh`,
-    nowY:'Ce jour-là (moyenne)', slhY:'jour affiché', ymeth:'<b>Année 2026.</b> Même chaîne que la journée, calculée heure par heure pour chaque jour de 2026, puis moyennée sur le jour : une image par jour. Pour l’année, l’éolien et le solaire régionaux d’éCO2mix sont répartis entre les parcs selon la météo de leur maille (Open-Meteo, un point par carré de 1°), et le nucléaire, l’hydraulique et le thermique sont placés sur leurs propres groupes (production réelle par groupe, ENTSO-E ; le 25 octobre, jour de 25 heures que la plateforme ne sert pas en une fois, au prorata de la puissance). Données éCO2mix consolidées jusqu’au 31 août, temps réel ensuite. Flux d’une ligne : moyenne signée du jour ; part EnR et intensité carbone pondérées par le flux.', pday:'5 avril 2026', pdh:d=>`${d} heure par heure`, hmeth:'<b>Jour choisi dans l’année.</b> Même chaîne que le 5 avril, heure par heure, avec la météo de l’année sur des carrés de 1° (au lieu de 0,5° le 5 avril) et la production réelle de chaque groupe (ENTSO-E). Les paragraphes ci-dessous décrivent la version complète du 5 avril. Réseau Enedis : 5 avril seulement.', novalt:'Comparaison aux flux JAO calculée pour le 5 avril seulement.', pyear:'Année 2026', vsd:'Écart à la veille', sday:'Jour', shour:'Heure',
+    dateY:(n,h,a)=>`2026 heure par heure, ${n} jours · ${h} h de prix négatifs, moyenne ${a} €/MWh`,
+    slhY:'jour affiché', ymeth:'<b>Année 2026.</b> Même chaîne que la journée, calculée heure par heure pour chaque jour de 2026 et lu en continu, une heure après l’autre (12 heures par seconde à 1×, les jours suivants sont chargés pendant la lecture). Pour l’année, l’éolien et le solaire régionaux d’éCO2mix sont répartis entre les parcs selon la météo de leur maille (Open-Meteo, un point par carré de 1°), et le nucléaire, l’hydraulique et le thermique sont placés sur leurs propres groupes (production réelle par groupe, ENTSO-E ; le 25 octobre, jour de 25 heures que la plateforme ne sert pas en une fois, au prorata de la puissance). Données éCO2mix consolidées jusqu’au 31 août, temps réel ensuite.', pday:'5 avril 2026', pdh:d=>`${d}`, hmeth:'<b>Jour choisi dans l’année.</b> Même chaîne que le 5 avril, heure par heure, avec la météo de l’année sur des carrés de 1° (au lieu de 0,5° le 5 avril) et la production réelle de chaque groupe (ENTSO-E). Les paragraphes ci-dessous décrivent la version complète du 5 avril. Réseau Enedis : 5 avril seulement.', novalt:'Comparaison aux flux JAO calculée pour le 5 avril seulement.', pyear:'Année 2026', vsd:'Écart à la veille', sday:'Jour', shour:'Heure',
     date:(d,n,a)=>`${d} · ${n} h de prix négatifs, moyenne ${a} €/MWh`,
     tipInj:'Injection EnR raccordée', tipTr:'Flux traversant (estimé)', tipRoot:'dont EnR', kv:'kV', unplaced:'position déduite des voisins', regp:'position estimée d’après le registre'},
   en: {title:'The grid lights up', label:'Flows estimated by a simplified power flow, recalibrated on RTE regional éCO2mix · renewable share by flow tracing', mode:'Mode', inj:'Renewable flow', ld:'Loading', sat:'Saturation', px:'Price',
@@ -222,9 +221,8 @@ const T = {
     evn:'Balance', evp:'Production', evc:'Consumption', ledp:'Enedis: the commune’s output (wind → solar)', ledcc:'Enedis: the commune’s consumption', pnlhide:'Hide ›', pnlshow:'‹ Panel', spd:'Playback speed', edshow:'Shown', edhide:'Hidden', wind:'Wind', solar:'Solar', price:'Day-ahead price', res:'Wind + solar', vsh:'Value and change vs previous hour', play:'Play', pause:'Pause',
     lines:'Renewable flow carried by lines (MW)', lpx:'Price of the hour (blue negative, red high)', parksW:'Wind farms', parksS:'Solar parks',
     find:(h,g,p)=>`At ${h}:00, ${g} GW of wind and solar, price ${p} €/MWh`,
-    findY:(d,g,p,n)=>`${d}: ${g} GW of wind and solar on average, average price ${p} €/MWh, ${n} negative hours`,
-    dateY:(n,h,a)=>`2026, ${n} days, daily means · ${h} h of negative prices, average ${a} €/MWh`,
-    nowY:'That day (mean)', slhY:'day shown', ymeth:'<b>Year 2026.</b> The same chain as the single day, computed hour by hour for each day of 2026, then averaged over the day: one frame per day. For the year, regional éCO2mix wind and solar are shared between parks by the weather of their cell (Open-Meteo, one point per 1° box), and nuclear, hydro and thermal sit at their own units (actual generation per unit, ENTSO-E; on 25 October, a 25-hour day the platform does not serve in one go, by capacity). Consolidated éCO2mix data until 31 August, real-time after. A line’s flow: signed mean of the day; renewable share and carbon intensity weighted by flow.', pday:'5 April 2026', pdh:d=>`${d} hour by hour`, hmeth:'<b>Day picked from the year.</b> The same chain as 5 April, hour by hour, with the year’s weather on 1° boxes (0.5° on 5 April) and each unit’s actual generation (ENTSO-E). The paragraphs below describe the full 5 April version. Enedis grid: 5 April only.', novalt:'Comparison with JAO flows computed for 5 April only.', pyear:'Year 2026', vsd:'Change on the day before', sday:'Day', shour:'Hour',
+    dateY:(n,h,a)=>`2026 hour by hour, ${n} days · ${h} h of negative prices, average ${a} €/MWh`,
+    slhY:'day shown', ymeth:'<b>Year 2026.</b> The same chain as the single day, computed hour by hour for each day of 2026 and played as one continuous run of hours (12 hours per second at 1×; the next days load while it plays). For the year, regional éCO2mix wind and solar are shared between parks by the weather of their cell (Open-Meteo, one point per 1° box), and nuclear, hydro and thermal sit at their own units (actual generation per unit, ENTSO-E; on 25 October, a 25-hour day the platform does not serve in one go, by capacity). Consolidated éCO2mix data until 31 August, real-time after.', pday:'5 April 2026', pdh:d=>`${d}`, hmeth:'<b>Day picked from the year.</b> The same chain as 5 April, hour by hour, with the year’s weather on 1° boxes (0.5° on 5 April) and each unit’s actual generation (ENTSO-E). The paragraphs below describe the full 5 April version. Enedis grid: 5 April only.', novalt:'Comparison with JAO flows computed for 5 April only.', pyear:'Year 2026', vsd:'Change on the day before', sday:'Day', shour:'Hour',
     date:(d,n,a)=>`${d} · ${n} h of negative prices, average ${a} €/MWh`,
     tipInj:'Renewables connected here', tipTr:'Flow through (estimate)', tipRoot:'of which renewables', kv:'kV', unplaced:'position inferred from neighbours', regp:'position estimated from the registry'}
 };
@@ -236,7 +234,7 @@ const BASE = location.pathname.includes('/docs/mockups/') ? '../../../data/enr_m
 const DAY0 = '2026-04-05';   // the day with weather and per-unit data; any other day comes from the year chain
 let DAY = DAY0;
 
-let NF = 24, YR = false, DAYST = null, YDOC = null, SPD = [0.5, 1, 2, 4], spd = 1, EIDX = null, EDD = {}, G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, coLocal = false, playing = false;
+let NF = 24, YR = false, YP = 0, YDI = -1, YSW = false, DAYST = null, YDOC = null, SPD = [0.5, 1, 2, 4, 8], spd = 1, EIDX = null, EDD = {}, G, F, D, R, C, FL, FW = [], E = [], N = [], H = 14, Hf = 14.5, mode = 'inj', tech = 'all', two = true, coLocal = false, playing = false;
 let LD = {all: [], w: [], s: []}, AC = {all: [], w: [], s: []}, IJ = {all: [], w: [], s: []};
 let load = LD.all, acc = AC.all, inj = IJ.all, view = {k:1, x:0, y:0}, W = 0, Hh = 0, dpr = 1, cache, cctx, dirty = true;
 const cv = $('c'), ctx = cv.getContext('2d');
@@ -324,7 +322,8 @@ function compute() {
   F.u.forEach((u, i) => { for (const [tech, j] of [['w',3],['s',4]]) { const k = u[0]+','+u[1]+tech; if (!best[k] || u[j] > F.u[best[k]][j]) best[k] = i; } });
   dotUnit = F.d.map(d => best[(Math.round(d[0]*2)/2)+','+(Math.round(d[1]*2)/2)+d[2]] ?? -1);
 }
-const priceH = h => { if (YR) return D.price.qh[h]; const q = D.price.qh.slice(h*4, h*4+4); return q.reduce((a,b)=>a+b,0) / q.length; };
+const capF = x => x.charAt(0).toUpperCase() + x.slice(1);
+const priceH = h => { if (YSW) return D.price.qh[h]; const q = D.price.qh.slice(h*4, h*4+4); return q.reduce((a,b)=>a+b,0) / q.length; };
 const REF = {400:1500, 225:350, 150:220, 90:110, 63:80, 45:60};   // indicative MW at full brightness, by voltage
 let TH = [];
 const LDC = [[40,52,68],[255,253,130],[249,168,92],[224,74,62]];   // loading: low, ~60 %, ~90 %, over the typical rating
@@ -412,7 +411,7 @@ function relSplat(val) {
   return relBlur(g);
 }
 function relGrid(h) {
-  const key = `${YR ? 'Y' : DAY}|${h}`;
+  const key = `${DAY}|${h}`;
   if (RELC.has(key)) return RELC.get(key);
   const nu = F.u.length, sw = new Float32Array(nu), ss = new Float32Array(nu);
   for (let u = 0; u < nu; u++) { sw[u] = F.u[u][3] ? D.mw[u][0] / F.u[u][3] * D.lfw[u][h] : 0; ss[u] = F.u[u][4] ? D.mw[u][1] / F.u[u][4] * D.lfs[u][h] : 0; }
@@ -729,7 +728,13 @@ let tt = 0, last = performance.now(), lastDraw = 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
-  if (playing) { Hf = (Hf + dt * SPD[spd] * (YR ? 5 : 1 / 2.4)) % NF; if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); $('slider').value = Hf; } else stripMark(); } }
+  if (playing && YR) {
+    const nd = YDOC.days.length; let np = YP + dt * SPD[spd] * 12 / 24; if (np >= nd) np = 0;
+    const ni = Math.floor(np);
+    if (ni !== YDI) { if (YH.has(ni)) yUse(ni); else { yPrep(ni); np = YDI + 0.9999; } }
+    YP = np; Hf = (np - YDI) * 24;
+    if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } stripMark(); }
+  } else if (playing) { Hf = (Hf + dt * SPD[spd] / 2.4) % NF; if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); $('slider').value = Hf; } else stripMark(); } }
   if (dirty) { drawStatic(); lastDraw = now; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
@@ -792,16 +797,16 @@ function kpi(label, v, prev, unit, good, dec=0) {
 function panel() {
   const h = H, p = Math.max(0, h-1);
   const w = nat('w', h), s = nat('s', h), pr = priceH(h);
-  $('kpis').innerHTML = `<span class="h">${t(YR ? 'vsd' : 'vsh')}</span>` + kpi(t('wind'), w, nat('w', p), 'MW', 'up') + kpi(t('solar'), s, nat('s', p), 'MW', 'up')
+  $('kpis').innerHTML = `<span class="h">${t('vsh')}</span>` + kpi(t('wind'), w, nat('w', p), 'MW', 'up') + kpi(t('solar'), s, nat('s', p), 'MW', 'up')
     + kpi(t('res'), w + s, nat('w', p) + nat('s', p), 'MW', 'up') + kpi(t('price'), pr, priceH(p), '€/MWh', 'down', 1)
     + kpi(t('co2k'), FL.ciRte[h], FL.ciRte[p], 'g/kWh', 'down', 1);
   const regs = Object.values(D.regions).map(r => ({n: r.name, w: r.w[h], s: r.s[h], day: r.w.reduce((a,b)=>a+b,0) + r.s.reduce((a,b)=>a+b,0)})).sort((a,b)=>b.day-a.day);
   const mx = Math.max(...Object.values(D.regions).map(r => Math.max(...r.w.map((v,i)=>v + r.s[i]))));
   $('regs').innerHTML = regs.map(r => `<div class="reg"><span>${esc(r.n)}</span><span class="bar"><span style="width:${100*r.w/mx}%;background:var(--wind)"></span><span style="width:${100*r.s/mx}%;background:var(--sol)"></span></span><span class="n">${nf(r.w + r.s)}</span></div>`).join('');
-  if (YR) $('pd-d').textContent = T[lang].pdh(fdate(YDOC.days[h], {day:'numeric', month:'short'}));
-  $('hour').textContent = YR ? fdate(YDOC.days[h], {day:'numeric', month:'long'}) : `${h} h – ${h+1} h`;
-  $('find').textContent = YR ? T[lang].findY(fdate(YDOC.days[h], {weekday:'long', day:'numeric', month:'long'}), nf((w + s)/1000, 1), nf(pr, 1), nf(YDOC.kpi[h].neg, 2)) : T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
-  if (!playing) $('slider').value = Hf;
+  if (YR) $('pd-d').textContent = T[lang].pdh(fdate(DAY, {day:'numeric', month:'short'}));
+  $('hour').textContent = YR ? `${fdate(DAY, {day:'numeric', month:'short'})} · ${h} h` : `${h} h – ${h+1} h`;
+  $('find').textContent = (YR ? capF(fdate(DAY, {weekday:'long', day:'numeric', month:'long'})) + ' · ' : '') + T[lang].find(h, nf((w + s)/1000, 1), nf(pr, 1));
+  if (!playing) $('slider').value = YR ? YP : Hf;
   if (mode === 'sat') satPanel();
   if (mode === 'ld') ldPanel();
   if (mode === 'co2') coPanel();
@@ -841,7 +846,8 @@ function coPanel() {
   }).join('');
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function strip() {
+function strip() { ysw(stripD); }
+function stripD() {
   const sc = $('strip'), r = sc.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
   sc.width = r.width * d; sc.height = r.height * d;
   const c = sc.getContext('2d'); c.setTransform(d,0,0,d,0,0);
@@ -878,13 +884,13 @@ function legend() {
 function texts() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
-  $('pd-d').textContent = YR ? T[lang].pdh(fdate(YDOC.days[H], {day:'numeric', month:'short'})) : fdate(DAY, {day:'numeric', month:'long', year:'numeric'});
-  if (YR) { document.querySelector('[data-t=now]').textContent = t('nowY'); document.querySelector('[data-t=slh]').textContent = t('slhY'); }
+  $('pd-d').textContent = YR ? T[lang].pdh(fdate(DAY, {day:'numeric', month:'short'})) : fdate(DAY, {day:'numeric', month:'long', year:'numeric'});
+  if (YR) document.querySelector('[data-t=slh]').textContent = t('slhY');
   $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
   const ds = fdate(DAY, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   $('date').textContent = YR ? T[lang].dateY(YDOC.days.length, nf(YDOC.kpi.reduce((a, k) => a + k.neg, 0)), nf(YDOC.kpi.reduce((a, k) => a + k.p, 0) / YDOC.days.length, 1))
     : T[lang].date(ds.charAt(0).toUpperCase() + ds.slice(1), nf(D.price.negH, 2), nf(D.price.avg, 1));
-  $('h0').textContent = YR ? fdate(YDOC.days[0], {day:'numeric', month:'short'}) : '0 h'; $('h24').textContent = YR ? fdate(YDOC.days[NF-1], {day:'numeric', month:'short'}) : '24 h';
+  $('h0').textContent = YR ? fdate(YDOC.days[0], {day:'numeric', month:'short'}) : '0 h'; $('h24').textContent = YR ? fdate(YDOC.days[YDOC.days.length-1], {day:'numeric', month:'short'}) : '24 h';
   $('slider').setAttribute('aria-label', t(YR ? 'sday' : 'shour'));
   $('play').setAttribute('aria-label', playing ? t('pause') : t('play'));
   meth(); legend(); panel();
@@ -941,8 +947,8 @@ function valText() {
 
 // interaction
 const fdate = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', o);
-function setHour(h) { Hf = ((h % NF) + NF) % NF; H = Math.floor(Hf); state(); dirty = true; panel(); }
-function stripMark() { $('slider').value = Hf; strip(); }
+function setHour(h) { if (YR) { yGo(h); return; } Hf = ((h % NF) + NF) % NF; H = Math.floor(Hf); state(); dirty = true; panel(); }
+function stripMark() { $('slider').value = YR ? YP : Hf; strip(); }
 function play(on) {
   playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
   
@@ -960,26 +966,53 @@ function zoomAt(f, cx, cy) {
 // year view: one frame per day (daily means), decoded from year_2026_frames.json (see scripts/enr_map_year.py)
 async function loadYear() {
   const Y = await getJSON('year_2026.json');
-  const bin = atob((await getJSON('year_2026_frames.json')).b64), buf = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-  const {E, N: NN, U, fmax} = Y.layout, L = Math.log1p(fmax), per = E * 4 + NN + 2 * U, nd = Y.days.length;
-  const f = [], w = [], sh = [], ci = [], cn = [], lfw = U ? [...Array(U)].map(() => new Float32Array(nd)) : [], lfs = U ? [...Array(U)].map(() => new Float32Array(nd)) : [];
-  for (let d = 0; d < nd; d++) {
-    let o = d * per;
-    const F8 = new Float32Array(E); for (let e = 0; e < E; e++) { const q = buf[o + e] > 127 ? buf[o + e] - 256 : buf[o + e]; F8[e] = Math.sign(q) * Math.expm1(Math.abs(q) / 127 * L); } o += E; f.push(F8);
-    const W8 = new Float32Array(E), S8 = new Float32Array(E), C8 = new Float32Array(E), N8 = new Float32Array(NN);
-    for (let e = 0; e < E; e++) { W8[e] = buf[o + e] / 2.55; S8[e] = buf[o + E + e] / 2.55; C8[e] = buf[o + 2 * E + e]; } o += 3 * E;
-    for (let i = 0; i < NN; i++) N8[i] = buf[o + i]; o += NN;
-    for (let u = 0; u < U; u++) { lfw[u][d] = buf[o + u] / 255; lfs[u][d] = buf[o + U + u] / 255; }
-    w.push(W8); sh.push(S8); ci.push(C8); cn.push(N8);
-  }
   const reg = {}; for (const rc of Object.keys(DAYST.D.regions)) reg[rc] = {name: DAYST.D.regions[rc].name, w: Y.reg.map(x => x[rc][0]), s: Y.reg.map(x => x[rc][1])};
-  const co = Y.kpi.map(k => k.co2);
   YDOC = Y;
+  return {D: {...DAYST.D, mw: Y.mw, regions: reg, price: {avg: 0, negH: 0, qh: Y.kpi.map(k => k.p)}}, FL: DAYST.FL};
+}
+// the year strip is drawn from the daily series: swap them in while it draws
+function ysw(fn) {
+  if (!YR || !YST) return fn();
+  const k = [D, FL, H, Hf, NF];
+  D = YST.D; FL = YST.FL; H = YDI; Hf = YP; NF = YDOC.days.length; YSW = true;
+  try { return fn(); } finally { [D, FL, H, Hf, NF] = k; YSW = false; }
+}
+// year played hour by hour: each day with the next day's first hour appended (25 hours), so midnight blends into the next day
+const YH = new Map(), YPEND = new Map();
+function ext(a, b) {
+  const p = (A, B) => [...A.slice(0, 24), B[0]];
+  const q = [...a.D.price.qh]; while (q.length < 96) q.push(q[q.length - 1]);
   return {
-    D: {...DAYST.D, mw: Y.mw, lfw, lfs, regions: reg, price: {avg: 0, negH: 0, qh: Y.kpi.map(k => k.p)}},
-    FL: {...DAYST.FL, f, w, s: sh, ci, cn, ld: Y.ld, ciRte: co, ciNat: co, x: Object.fromEntries(Object.keys(DAYST.FL.x).map(k => [k, {...DAYST.FL.x[k], mw: Y.x.map(x => x[k] ?? 0)}]))},
+    D: {...a.D, lfw: a.D.lfw.map((r, u) => p(r, b.D.lfw[u])), lfs: a.D.lfs.map((r, u) => p(r, b.D.lfs[u])),
+        regions: Object.fromEntries(Object.entries(a.D.regions).map(([k, r]) => [k, {...r, w: p(r.w, b.D.regions[k].w), s: p(r.s, b.D.regions[k].s)}])),
+        price: {...a.D.price, qh: [...q.slice(0, 96), ...b.D.price.qh.slice(0, 4)]}},
+    FL: {...a.FL, f: p(a.FL.f, b.FL.f), w: p(a.FL.w, b.FL.w), s: p(a.FL.s, b.FL.s), ci: p(a.FL.ci, b.FL.ci), cn: p(a.FL.cn, b.FL.cn),
+         ciRte: p(a.FL.ciRte, b.FL.ciRte), ciNat: p(a.FL.ciNat, b.FL.ciNat),
+         x: Object.fromEntries(Object.entries(a.FL.x).map(([k, v]) => [k, {...v, mw: p(v.mw, b.FL.x[k].mw)}]))},
   };
+}
+function yPrep(i) {
+  if (YH.has(i)) return Promise.resolve(YH.get(i));
+  if (YPEND.has(i)) return YPEND.get(i);
+  const ds = YDOC.days, b = ds[Math.min(i + 1, ds.length - 1)];
+  const pr = Promise.all([loadHours(ds[i]), loadHours(b)]).then(([x, y]) => {
+    YH.set(i, ext(x, y)); YPEND.delete(i);
+    const c = YDI < 0 ? i : YDI;            // keep a few days around the one shown, free the rest
+    for (const k of [...YH.keys()]) if (k < c - 1 || k > c + 6) YH.delete(k);
+    for (const d of Object.keys(HRS)) { const j = ds.indexOf(d); if (j >= 0 && (j < c - 1 || j > c + 7) && d !== DAY) delete HRS[d]; }
+    return YH.get(i);
+  }, err => { YPEND.delete(i); throw err; });
+  YPEND.set(i, pr); return pr;
+}
+function yUse(i) {
+  ({D, FL} = YH.get(i)); DAY = YDOC.days[i]; YDI = i; NF = 25; compute();
+  for (let k = 1; k <= 3; k++) if (i + k < YDOC.days.length) yPrep(i + k).catch(() => {});
+}
+function yGo(pos) {
+  const nd = YDOC.days.length; pos = Math.max(0, Math.min(nd - 1e-4, pos));
+  const i = Math.floor(pos);
+  if (i !== YDI) { if (!YH.has(i)) { yPrep(i).then(() => { if (YR) yGo(pos); }, () => {}); return; } yUse(i); }
+  YP = pos; Hf = (pos - i) * 24; H = Math.floor(Hf); state(); dirty = true; panel(); strip();
 }
 // one day hour by hour from the year chain: hours/<D>.json, deflated, each array element by element across 24 hours
 const HRS = {};
@@ -1009,17 +1042,19 @@ async function setPeriod(y) {
   if (!DAYST) DAYST = {D, FL, Hf};
   let day = DAY;
   if (!y && YR) {
-    day = YDOC.days[H];
+    day = YDOC.days[YDI];
     if (day !== DAY0) { $('pd-d').textContent = '…'; try { await loadHours(day); } catch (err) { $('find').textContent = err.message; return; } }
   }
   if (y && !YST) { $('pd-y').textContent = '…'; try { YST = await loadYear(); } catch (err) { $('pd-y').textContent = t('pyear'); $('find').textContent = err.message; return; } }
   if (y && YR) return;
-  YR = y; NF = y ? YDOC.days.length : 24; if (!y) DAY = day;
-  ({D, FL} = y ? YST : DAY === DAY0 ? DAYST : HRS[DAY]);
+  const hh = YR ? Math.min(23.99, (YP - YDI) * 24) : Hf, i0 = y ? Math.max(0, YDOC.days.indexOf(DAY)) : 0;
+  if (y) { $('pd-y').textContent = '…'; try { await yPrep(i0); } catch (err) { $('pd-y').textContent = t('pyear'); $('find').textContent = err.message; return; } }
+  YR = y; NF = 24; if (!y) DAY = day;
+  if (y) { YDI = -1; yUse(i0); } else ({D, FL} = DAY === DAY0 ? DAYST : HRS[DAY]);
   $('pd-d').setAttribute('aria-pressed', !y); $('pd-y').setAttribute('aria-pressed', y);
-  $('slider').max = NF - 0.01; $('slider').step = y ? 0.05 : 0.01;
+  $('slider').max = y ? YDOC.days.length - 0.01 : NF - 0.01; $('slider').step = 0.01;
   EDL.clear(); edGen++; $('edbox').hidden = mode === 'rel' || YR || DAY !== DAY0 || !EIDX;
-  compute(); Hf = y ? Math.max(0, YDOC.days.indexOf(DAY)) : 12.5; H = Math.floor(Hf); state();
+  if (y) { YP = i0 + hh / 24; Hf = hh; } else { compute(); Hf = hh; } H = Math.floor(Hf); state();
   texts(); dirty = true;
   play(true);
 }
