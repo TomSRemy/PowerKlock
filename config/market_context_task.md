@@ -162,8 +162,9 @@ first): add yesterday's, drop the oldest.
 - `daily`: a market analyst's reading (the owner, 27 Nov. 2026): what moved, which driver moved it (weather, wind,
   nuclear, gas, carbon, a neighbour, a regulation), whether the curve confirms it (spot against month-ahead and Cal, the
   shape of the curve) and what comes next. One line of reasoning from the first sentence to the last; no advice to a
-  buyer or a producer (« pour un acheteur… », « se couvrir coûte… »): the reader draws it. The tiles and charts already give the figures: a number only to support an explanation. 2 to 4 topics,
-  1 to 2 sentences each, about 90 words in all (French). The newsletter shows the daily as **one flowing text,
+  buyer or a producer (« pour un acheteur… », « se couvrir coûte… »): the reader draws it. The tiles and charts already give the figures: a number only to support an explanation. As many topics
+  as the day has important changes, each with its fact, its cause when known and what it changes, with no word limit
+  (see « Coverage before length »). The newsletter shows the daily as **one flowing text,
   without the topic names** (the owner, 25 Nov. 2026): write each topic's text so that it follows from the one before,
   as a single paragraph read from start to end; `topic` stays in the file for the order only. This is a guide, not a cap: good French comes first. A
   slightly longer text in full, natural sentences is better than a short one cut down into notes or broken French
@@ -309,7 +310,7 @@ or date), and no sentence that could be pasted unchanged into last week's brief:
   dated « du 23 au 25 décembre ») rather than « le gaz », « les prévisions ».
 - News: the who, how much and when (« le Sénat a adopté le 14 décembre… », « 630 MW », « 1 Md€ »).
 Specific does not mean longer or exhaustive: one precise name replaces a vague clause, only the detail that matters
-is written, and the 80–110 words stay.
+is written.
 
 Less repetitive (the owner, 14 Dec. 2026: « les briefs du matin sont un peu répétitifs »). From 10 to 14 Dec. every
 brief opened on « Le spot français… », ran the same four topics (spot, gas, curve, ahead) at 130 to 195 words, and
@@ -324,7 +325,18 @@ times in five days, with no news topic at all. From now on:
 - At least one topic from the news when the feed has a decision, an outage, a deal or a geopolitical fact that touches
   prices or the French power business (EDF's six EPR2, the S21 vote, a tender): the brief is a market note, not only a
   price report.
-- 2 or 3 topics, 80 to 110 words in French; a fourth only on a day with a record.
+- Coverage before length (the owner, 18 Dec. 2026: « je veux surtout qu'on couvre tous les sujets changeants et
+  importants. Si un jour il faut plus, je préfère. Le principal, c'est la pertinence du texte »): every important
+  change of the day has its topic (a record, a move above the thresholds of « A standing figure… », a nuclear unit
+  of 900 MW or more, a strike, a decision, a geopolitical event that moved a price). No word limit and no topic limit:
+  a quiet day may take 2 topics and 80 words, a busy one 5 topics and 250 words. What stays out is what did not
+  change or does not matter, and filler. `scripts/brief_check.py` lists the day's important changes the text does not
+  mention.
+- The reader reads it every day, and gets the full picture on Monday (the owner, 18 Dec. 2026: « imagine que la
+  personne le lit tous les jours, et qu'il a un truc plus complet le lundi »). So the daily says what is new since
+  yesterday's brief: a fact given yesterday is not told again unless it changed (a new level, a return date that
+  moved, a strike that ended), and is then told as a change (« Cruas 4 est reparti »). No recap of the week in the
+  daily: the week's picture, its causes and the curve go to Monday's weekly and PowerBrunch.
 - The whole curve, not only Cal+1 (the owner, 16 Dec. 2026: « tu dis pas que les tensions ont l'air de se transmettre aux
   années suivantes »): compare Cal+1, Cal+2 and Cal+3 over the week and since the start of the month; when the later
   years move the other way (Cal 27 −3 % while Cal 28 +11 % and Cal 29 +8 % since 1 Dec. 2026), say it: the near curve
@@ -335,7 +347,7 @@ times in five days, with no news topic at all. From now on:
 Not the same text every day (the owner, 25 Nov. 2026):
 - Read `history` first (the daily only; the weekly may repeat, see above). Do not repeat an idea already written in the last days unless it changed (a new level, a
   reversal, a date that moved): then say what changed (« le vent revient plus tôt que prévu », « EDF repousse… »).
-- No fixed list of topics: pick the 2 or 3 things that matter most today. The topics of the example are not a template;
+- No fixed list of topics: write the things that changed and matter today, as many as there are. The topics of the example are not a template;
   a quiet day can be 2 topics, a day with a CRE decision or a reversal starts with it.
 - Vary the angle: one day the curve, another the producers' capture price, the negative hours, a neighbour, the month
   ahead, a fuel, a regulation's effect on prices. Lead with the surprise of the day, not with the spot by habit.

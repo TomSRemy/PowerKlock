@@ -13,7 +13,9 @@ What it reads:
 
 What it checks (each line it prints is a warning, never an error):
 1. figures: every price, volume or percentage in the text matches a figure of the day (rounding allowed);
-2. form: 80 to 110 words, 2 or 3 topics, no semicolon, full units (« € » alone, « euros »);
+2. form: no semicolon, full units (« € » alone, « euros »); no word or topic limit (owner, 18 Dec. 2026);
+7. coverage: every important change of the day (thresholds of the task file, records, strikes, big reactors,
+   imbalance spikes) has its place in the text.
 3. repetition: not the same first three words as the day before, no five-word sequence from the last five briefs;
 4. specific: at least one name, unit, asset or date that the last five briefs do not have;
 5. causes: a sentence with « pourtant », « malgré », « car », « à cause », « en raison », « grâce » names a cause;
@@ -132,6 +134,76 @@ def reference(day):
     return ref
 
 
+def last_two(points, day):
+    pts = series_until(points, day, 2)
+    return (pts[-1][1], pts[-2][1]) if len(pts) == 2 else (None, None)
+
+
+def coverage(day, text, before=''):
+    """the important changes of the day that the text does not mention (the owner, 18 Dec. 2026: « je veux surtout
+    qu'on couvre tous les sujets changeants et importants »): the thresholds of « A standing figure is written only
+    when it changed » in config/market_context_task.md, records, strikes, big reactors and imbalance spikes"""
+    out = []
+    # the reader reads every day (owner, 18 Dec. 2026: « imagine que la personne le lit tous les jours, et qu'il a un
+    # truc plus complet le lundi »): a fact the brief of the day before already gave is not asked again, and a close
+    # that was already there yesterday (a market shut on the day) is not news
+    def need(cond, rx, what, carry=False):
+        if cond and not re.search(rx, text, re.I) and not (carry and re.search(rx, before, re.I)):
+            out.append(what)
+
+    d1 = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
+    a = ((load(HIST, 'daily', day + '.json') or {}).get('zones') or {}).get('FR', {}).get('avg')
+    b = ((load(HIST, 'daily', d1 + '.json') or {}).get('zones') or {}).get('FR', {}).get('avg')
+    if a and b:
+        need(abs(a / b - 1) >= 0.15, r'spot', f'the French spot moved {100 * (a / b - 1):+.0f} % on the day')
+    c = ((load(HIST, 'commodities_series.json') or {}).get('series')) or {}
+    for key, rx, name in (('ttf', r'gaz|TTF', 'gas (TTF)'), ('brent', r'Brent|pétrole|baril', 'Brent'),
+                          ('eua', r'CO₂|CO2|carbone|quota', 'CO₂ (EUA)')):
+        pts = series_until((c.get(key) or {}).get('points'), day, 2)
+        if len(pts) == 2 and pts[-1][0] >= d1:
+            x, y = pts[-1][1], pts[-2][1]
+            need(abs(x / y - 1) >= 0.03, rx, f'{name} moved {100 * (x / y - 1):+.1f} % at the last close ({pts[-1][0]})')
+    x, y = last_two((c.get('fr_nuc_avail') or {}).get('points'), day)
+    if x and y:
+        need(abs(x - y) >= 1000, r'nucléaire|réacteur', f'nuclear availability moved {(x - y) / 1000:+.1f} GW')
+    cal = ((load(HIST, 'fr_market_calchain.json') or {}).get('FR') or {}).get('rolling') or {}
+    for k, s in cal.items():
+        pts = series_until(list(zip(s.get('dates') or [], s.get('values') or [])), day, 2)
+        if len(pts) == 2 and pts[-1][0] >= d1:
+            x, y = pts[-1][1], pts[-2][1]
+            need(abs(x / y - 1) >= 0.03, r'Cal|courbe|terme', f'{k} moved {100 * (x / y - 1):+.1f} % at the last close ({pts[-1][0]})')
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import brief_events as be
+        nuc = be.nuclear_changes(day)
+    except Exception:
+        nuc = []
+    for line in nuc[1:]:
+        m = re.match(r'([A-Z][A-Z .-]+ \d)', line)
+        if not m:
+            continue
+        unit = m.group(1).title()
+        if 'Grève' in line or 'Strike' in line:
+            need(True, r'grève|' + re.escape(unit.split()[0]), f'{unit}: a strike is declared', carry=True)
+        mw = [float(v) for v in re.findall(r'(\d+) MW unavailable', line)] or [0]
+        moved = re.search(r'(\d+) → (\d+) MW', line)
+        if moved and abs(float(moved.group(2)) - float(moved.group(1))) >= 900:
+            need(True, re.escape(unit.split()[0]), f'{unit}: {moved.group(1)} → {moved.group(2)} MW unavailable', carry=True)
+        elif 'new outage' in line and max(mw) >= 900:
+            need(True, re.escape(unit.split()[0]), f'{unit}: new outage of {max(mw):.0f} MW', carry=True)
+    v = ((load(HIST, 'fr_imbalance_price', d1[:7] + '.json') or {}).get('days') or {}).get(d1) or {}
+    peak = max([x for x in (v.get('short') or []) if x is not None] or [0])
+    need(peak > 1000, r'écart|déséquilibre|ajustement', f'imbalance price peaked at {peak:.0f} €/MWh on {d1}')
+    summ = load(HIST, 'summary_fr.json') or {}
+    days = summ.get('days') if isinstance(summ, dict) else None
+    if isinstance(days, list) and a:
+        year = [r.get('avg') for r in days if isinstance(r, dict) and (r.get('d') or r.get('date') or '')[:4] == day[:4]
+                and r.get('avg') is not None]
+        if year and (a >= max(year) or a <= min(year)):
+            need(True, r'record|plus haut|plus bas', f'the spot ({a:.0f} €/MWh) is a high or low of {day[:4]}')
+    return out
+
+
 def matches(value, unit, ref):
     key = '$' if unit in ('$/baril', '$/bbl') else unit
     pool = ref.get(key) or []
@@ -176,11 +248,9 @@ def check(brief, earlier, day):
             out.append(f'figures: « {m.group(0)} » matches no figure of {day} (check the value, the rounding or the date)')
     if re.search(r'\d[\u00a0\u202f ]?€(?![/\w])|\beuros?\b', text):
         out.append('form: a price written « € » or « euros » without its unit (€/MWh, €/t)')
-    n = len(text.split())
-    if not 80 <= n <= 110:
-        out.append(f'form: {n} words (aim: 80 to 110)')
-    if not 2 <= len(daily) <= 3:
-        out.append(f'form: {len(daily)} topics (aim: 2 or 3, a fourth only on a record day)')
+    prev_text = ' '.join(d.get('text') or '' for d in (earlier[0].get('daily') or [])) if earlier else ''
+    for miss in coverage(day, text, prev_text):
+        out.append('coverage: ' + miss)
     if ';' in text:
         out.append('form: a semicolon (the owner does not want them)')
     if earlier:
