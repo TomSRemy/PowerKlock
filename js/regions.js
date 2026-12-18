@@ -204,7 +204,7 @@
     setTimeout(() => { addFullscreen('reg-lf'); addDownload('reg-lf', 'regional-load-factors'); }, 100);
     const L = lf && lf.L;
     if (!L) { if (upd) upd.textContent = 'Regional éCO2mix not reachable'; return; }
-    if (upd) upd.textContent = 'RTE éCO2mix régional · ' + _renFmtDay(L.day);
+    if (upd) upd.textContent = ((!window.PKI18n || PKI18n.lang !== 'en') ? 'RTE éCO2mix régional · ' : 'RTE éCO2mix regional · ') + _renFmtDay(L.day);
     document.getElementById('reg-lf-title').textContent = ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Facteurs de charge éolien et solaire · ' : 'Wind & solar load factors · ') + (lf.label || _renFmtDay(L.day));
     document.getElementById('reg-table-title').textContent = 'Regions · daily averages · ' + _renFmtDay(L.day);
     const rows = L.rows.slice().sort((a, b) => (b.cons || 0) - (a.cons || 0));

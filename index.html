@@ -46,6 +46,10 @@
     setTimeout(function () { document.documentElement.classList.remove('pk-tr'); }, 2500);   // never longer than that, whatever happens
   }
 } catch (_) {}</script>
+<script>/* the language is known before any script draws: a block built while the page loads (Grid under stress, alerts) read
+   French on the English site, js/i18n.js coming after it (audit, 18 Dec. 2026). js/i18n.js replaces this with the real one. */
+(function () { var l = 'fr'; try { if (localStorage.getItem('pk-lang') === 'en') l = 'en'; } catch (_) {}
+  window.PKI18n = { tr: function (s) { return s; }, lang: l, num: function (s) { return s; }, walk: function () {} }; })();</script>
 <style>html.pk-tr body { visibility: hidden; } html.pk-tr { background: #0a0d12; } html.pk-tr[data-theme="light"] { background: #F3F6F9; }</style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
