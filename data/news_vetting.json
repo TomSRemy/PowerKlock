@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -4165,6 +4165,238 @@
   },
   "İlke Haber Ajansı": {
    "level": "unverified"
+  },
+  "Bankingnews": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Defimedia": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "ET Datacenters": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Firstpost": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "L'Ardennais": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "L'Automobile Magazine": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "La Vie Économique du Sud-Ouest": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Les Surligneurs": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Manufacturing Digital": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Nessma TV": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Oil & Gas Middle East": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "PicardieWeb.com": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "SWI swissinfo.ch": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "TWZ": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Techerati": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "The Arab Weekly": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "The Portugal News": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "W.Media": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "ardennesactus.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "www.lamarseillaise.fr": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Économie Matin": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-18"
+  },
+  "Certified Strategic": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "Hollister Co.": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "StockTitan": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "The Real Economy Blog": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, marque, conseil).",
+    "en": "Commercial site (investing, brand, consultancy)."
+   },
+   "date": "2026-12-18"
+  },
+  "Montpellier.fr": {
+   "level": "state",
+   "why": {
+    "fr": "Site d'une collectivité locale.",
+    "en": "Local authority website."
+   },
+   "date": "2026-12-18"
+  },
+  "Türkiye Today": {
+   "level": "state",
+   "why": {
+    "fr": "Média ou site contrôlé par un État.",
+    "en": "State-controlled outlet or site."
+   },
+   "date": "2026-12-18"
+  },
+  "Goa Chronicle": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-18"
+  },
+  "vosactualites.com": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-18"
   }
  }
 }
