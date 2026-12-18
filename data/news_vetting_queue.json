@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:47:36+00:00",
+ "updated": "2026-12-18T12:33:12+00:00",
  "outlets": [
   {
    "outlet": "Belga Share",
@@ -26,32 +26,14 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Hespress Français - Actualités du Maroc",
-   "site": "fr.hespress.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "L’Éveil de la Haute-Loire",
-   "site": "leveil.fr",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Millavois.com",
-   "site": "millavois.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
+   "outlet": "La République du Centre",
+   "site": "larep.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
