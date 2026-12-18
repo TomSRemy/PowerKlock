@@ -459,7 +459,7 @@ function drawRelief(c, h, h1, a) {
 function drawStatic() {
   state(); const c = cctx, h = H, L = cur.L, z = Math.sqrt(view.k), a = Hf - Math.floor(Hf), h1 = (h + 1) % NF;
   c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cache.width,cache.height);
-  if (mode === 'rel') { c.setTransform(dpr,0,0,dpr,0,0); drawRelief(c, h, h1, a); return; }
+  if (mode === 'rel') { c.setTransform(dpr,0,0,dpr,0,0); drawRelief(c, h, h1, a); dirty = !REL; return; }
   if (baseDirty) drawBase();
   c.drawImage(base, 0, 0); c.setTransform(dpr,0,0,dpr,0,0);
   drawLive(c, h, L, z, a, h1);
@@ -731,10 +731,10 @@ function frame(now) {
   if (playing && YR) {
     const nd = YDOC.days.length; let np = YP + dt * SPD[spd] * 12 / 24; if (np >= nd) np = 0;
     const ni = Math.floor(np);
-    if (ni !== YDI) { if (YH.has(ni)) yUse(ni); else { yPrep(ni); np = YDI + 0.9999; } }
+    if (ni !== YDI) { if (YH.has(ni)) yUse(ni); else { YT = ni; yPrep(ni); np = YDI + 0.9999; } }
     YP = np; Hf = (np - YDI) * 24;
-    if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } stripMark(); }
-  } else if (playing) { Hf = (Hf + dt * SPD[spd] / 2.4) % NF; if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); $('slider').value = Hf; } else stripMark(); } }
+  } else if (playing) Hf = (Hf + dt * SPD[spd] / 2.4) % NF;
+  if (playing) { if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; stripMark(); } }
   if (dirty) { drawStatic(); lastDraw = now; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
@@ -978,7 +978,7 @@ function ysw(fn) {
   try { return fn(); } finally { [D, FL, H, Hf, NF] = k; YSW = false; }
 }
 // year played hour by hour: each day with the next day's first hour appended (25 hours), so midnight blends into the next day
-const YH = new Map(), YPEND = new Map();
+const YH = new Map(), YPEND = new Map(); let YT = -1;   // YT: the day last asked for (a seek), kept with the one shown
 function ext(a, b) {
   const p = (A, B) => [...A.slice(0, 24), B[0]];
   const q = [...a.D.price.qh]; while (q.length < 96) q.push(q[q.length - 1]);
@@ -997,9 +997,9 @@ function yPrep(i) {
   const ds = YDOC.days, b = ds[Math.min(i + 1, ds.length - 1)];
   const pr = Promise.all([loadHours(ds[i]), loadHours(b)]).then(([x, y]) => {
     YH.set(i, ext(x, y)); YPEND.delete(i);
-    const c = YDI < 0 ? i : YDI;            // keep a few days around the one shown, free the rest
-    for (const k of [...YH.keys()]) if (k < c - 1 || k > c + 6) YH.delete(k);
-    for (const d of Object.keys(HRS)) { const j = ds.indexOf(d); if (j >= 0 && (j < c - 1 || j > c + 7) && d !== DAY) delete HRS[d]; }
+    const far = (j, n) => [YDI, YT, i].every(c => c < 0 || j < c - 1 || j > c + n);   // keep a few days around the one shown or asked for
+    for (const k of [...YH.keys()]) if (far(k, 6)) YH.delete(k);
+    for (const d of Object.keys(HRS)) { const j = ds.indexOf(d); if (j >= 0 && far(j, 7) && d !== DAY) delete HRS[d]; }
     return YH.get(i);
   }, err => { YPEND.delete(i); throw err; });
   YPEND.set(i, pr); return pr;
@@ -1010,7 +1010,7 @@ function yUse(i) {
 }
 function yGo(pos) {
   const nd = YDOC.days.length; pos = Math.max(0, Math.min(nd - 1e-4, pos));
-  const i = Math.floor(pos);
+  const i = Math.floor(pos); YT = i;
   if (i !== YDI) { if (!YH.has(i)) { yPrep(i).then(() => { if (YR) yGo(pos); }, () => {}); return; } yUse(i); }
   YP = pos; Hf = (pos - i) * 24; H = Math.floor(Hf); state(); dirty = true; panel(); strip();
 }
