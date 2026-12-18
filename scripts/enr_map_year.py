@@ -2,8 +2,9 @@
 """Grid map mockup, year view: every day of a year through the same chain as one day (regional actuals, power flow,
 tracing), reduced to one frame per day.
 
-No weather and no per-unit data: each region's éCO2mix output is spread over its plants by installed MW
-(PowerKlock's own sources only: éCO2mix régional and national, prices, Energy-Charts physical flows).
+With OUT_DIR/weather/<D>.json (scripts/enr_map_weather_year.py, Open-Meteo) each region's éCO2mix output is spread
+over its plants by the weather of their cell, else by installed MW. With data/enr_map/raw/units_<Y>.json.gz (the one-off
+ENTSO-E job, scripts/enr_map_fetch_units.py) nuclear, hydro and thermal sit at their own units, else by capacity.
 
     python scripts/enr_map_year.py 2026 OUT_DIR [workers]
 
@@ -49,9 +50,28 @@ def pack_hours(D, F):
             'z': base64.b64encode(zlib.compress(b, 9)).decode()}
 
 
+_UNITS = {}
+
+
+def units_file(day, out):
+    """the day's per-unit generation, taken out of the year file into OUT/raw/units_<D>.json for the flow step"""
+    gz = os.path.join(ROOT, 'data', 'enr_map', 'raw', f'units_{day[:4]}.json.gz')
+    if not os.path.exists(gz):
+        return
+    if not _UNITS:
+        import gzip
+        _UNITS.update(json.load(gzip.open(gz, 'rt', encoding='utf-8'))['days'])
+    if day in _UNITS:
+        os.makedirs(os.path.join(out, 'raw'), exist_ok=True)
+        with open(os.path.join(out, 'raw', f'units_{day}.json'), 'w') as f:
+            json.dump({'day': day, 'source': 'ENTSO-E Transparency Platform, actual generation per generation unit (A73)',
+                       'units': _UNITS[day]}, f, separators=(',', ':'))
+
+
 def work(args):
     day, out = args
     os.environ['PK_ENR_OUT'] = out
+    units_file(day, out)
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     import contextlib
     import io

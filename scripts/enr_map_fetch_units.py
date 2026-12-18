@@ -68,34 +68,52 @@ def main(day):
     print(DIAG)
 
 
-def main_range(d0, d1):
-    """every day from d0 to d1 into one compressed file; a day that fails is listed and left out"""
+def main_range(d0, d1, budget=45 * 60):
+    """every day from d0 to d1 into one compressed file, resumed from the file already there; four requests at a time,
+    failed days tried again, stops after `budget` seconds so the job can commit what it has (run it again for the rest)"""
     import gzip
     import time
-    days, out, failed = [], {}, []
-    d = datetime.fromisoformat(d0).date()
+    from concurrent.futures import ThreadPoolExecutor
+    path = os.path.join(ROOT, 'data', 'enr_map', 'raw', f'units_{d0[:4]}.json.gz')
+    out = json.load(gzip.open(path, 'rt', encoding='utf-8'))['days'] if os.path.exists(path) else {}
+    days, d = [], datetime.fromisoformat(d0).date()
     while d <= datetime.fromisoformat(d1).date():
         days.append(d.isoformat())
         d += timedelta(days=1)
-    for i, day in enumerate(days):
+    t0 = time.time()
+
+    def one(day):
         try:
-            u = day_units(day)
-            if u:
-                out[day] = u
-            else:
-                failed.append(day)
+            return day, day_units(day)
         except Exception as e:   # one bad day does not stop the year
-            failed.append(day)
-            print(day, 'failed:', str(e)[:200])
-        if i % 30 == 0:
-            print(f'{day}: {len(out)} days so far', flush=True)
-        time.sleep(0.3)   # well under the platform's 400 requests a minute
-    path = os.path.join(ROOT, 'data', 'enr_map', 'raw', f'units_{d0[:4]}.json.gz')
+            print(day, 'failed:', str(e)[:160], flush=True)
+            return day, None
+
+    for attempt in range(3):
+        todo = [x for x in days if x not in out]
+        if not todo or time.time() - t0 > budget:
+            break
+        print(f'attempt {attempt + 1}: {len(todo)} days to fetch', flush=True)
+        with ThreadPoolExecutor(4) as ex:
+            futs = []
+            for day in todo:
+                futs.append(ex.submit(one, day))
+            for f in futs:
+                day, u = f.result()
+                if u:
+                    out[day] = u
+                if len(out) % 30 == 0:
+                    print(f'{len(out)} days so far', flush=True)
+                if time.time() - t0 > budget:
+                    for g in futs:
+                        g.cancel()
+                    break
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    missing = [x for x in days if x not in out]
     with gzip.open(path, 'wt', encoding='utf-8') as f:
-        json.dump({'source': 'ENTSO-E Transparency Platform, actual generation per generation unit (A73)', 'failed': failed,
-                   'days': out}, f, ensure_ascii=False, separators=(',', ':'))
-    print(f'{len(out)} days written to {path}, failed {failed}')
+        json.dump({'source': 'ENTSO-E Transparency Platform, actual generation per generation unit (A73)', 'missing': missing,
+                   'days': dict(sorted(out.items()))}, f, ensure_ascii=False, separators=(',', ':'))
+    print(f'{len(out)} days in {path}, missing {len(missing)}: {missing[:20]}')
 
 
 if __name__ == '__main__':
