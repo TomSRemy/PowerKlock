@@ -220,7 +220,7 @@
       line('IDA1', cols.ida1, COL.ida1, { hidden: true }), line('IDA2', cols.ida2, COL.ida2, { borderWidth: 1.6 }), line('IDA3', cols.ida3, COL.ida3)] },
       options: _fuelOpts({ scales: {
         x: Object.assign(_fuelXAxis(), { grid: { color: c => (c.index % 96 === 0 ? 'rgba(184,201,217,.35)' : 'transparent'), drawTicks: false },
-          ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxRotation: 0, callback: (v, i) => (i % 96 === 48 && (window.innerWidth >= 700 || (i / 96) % 2 === 1) ? labels[i].slice(0, 5) : '') } }),
+          ticks: { color: C_TX3, font: { size: 10 }, autoSkip: false, maxTicksLimit: 960, maxRotation: 0, callback: (v, i) => (i % 96 === 48 && (window.innerWidth >= 700 || Math.floor(i / 96) % 2 === 1) ? labels[i].slice(0, 5) : '') } }),
         y: _fuelAxis(U) },
         plugins: { legend: legendBottom(), zoom: false, tooltip: { callbacks: { label: c => c.dataset.label + T(' : ', ': ') + nf(c.parsed.y, 2) + ' ' + U } } } }) }, 'ida-10days-' + st.zone + '-' + st.day);
     $('pkmk-ida-ten-n').textContent = SRC + SRC_DA + '.';
