@@ -1,12 +1,6 @@
 {
- "updated": "2026-12-18T09:47:20+00:00",
+ "updated": "2026-12-18T10:47:45+00:00",
  "outlets": [
-  {
-   "outlet": "01net",
-   "site": "01net.it",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
   {
    "outlet": "Belga Share",
    "site": "belgashare.be",
@@ -14,8 +8,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Briefs Finance",
-   "site": "briefs.co",
+   "outlet": "EU-Startups",
+   "site": "eu-startups.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -24,6 +18,12 @@
    "site": "frenchbreaches.com",
    "n": 1,
    "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Gulf Today",
+   "site": "gulftoday.ae",
+   "n": 1,
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "Il Foglio",
@@ -46,6 +46,12 @@
   {
    "outlet": "Sixth Street",
    "site": "sixthstreet.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "The Batesville Daily Guard",
+   "site": "guardonline.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
