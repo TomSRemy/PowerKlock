@@ -147,7 +147,7 @@ def esc(t):
 
 # 7 O'Klock Tuesday to Friday at 7:00; PowerBrunch on Monday at 8:00 instead, on the week before
 TITLE = {False: '7 O’Klock', True: 'PowerBrunch'}
-SUB = {False: 'Marchés, régulation, énergie : l’essentiel à 7 h', True: 'La semaine servie à point : ce qu’il fallait retenir, à lire au calme'}
+SUB = {False: 'l’essentiel de l’énergie à 7 h', True: 'La semaine servie à point : ce qu’il fallait retenir, à lire au calme'}
 SEC = {'markets': 'Marchés en 30 secondes', 'digest': 'L’essentiel', 'top': 'Les articles principaux', 'stories': 'Les sujets du jour', 'official': 'Textes officiels', 'cons': 'Consultations : à vos réponses',
        'pubs': 'Publications et rapports', 'agenda': 'Agenda', 'post': 'À lire : le post de la semaine'}
 
@@ -360,7 +360,7 @@ def winter_block(E, f):
         f'<td align="right" style="{f};font-size:13px;line-height:17px"><b style="color:#FFFFFF;white-space:nowrap">{esc(w["line"]["value"])}</b>'
         f' <span style="color:#8FA1B3;font-size:11.5px;white-space:nowrap">· {esc(w["line"]["cmp"])}</span></td></tr></table>'
         + bar(w['line'], col.get(w.get('tone'), '#8FA1B3')) + '</td></tr>' for w in W)
-    return (f'<p style="{f};margin:14px 0 2px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
+    return (f'<p style="{f};margin:18px 0 4px;font-size:11px;font-weight:700;letter-spacing:1px;color:#14D3A9;text-transform:uppercase">Les repères de l’hiver</p>'
             + (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{rows}</table>' if rows else '')
             + ''.join(f'<p style="{f};margin:6px 0 0;font-size:13px;line-height:1.5;color:#C9D5E0">{esc(x)}</p>' for x in S)
             + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:3px 0 0">Trait blanc : repère. Rouge : pousse les prix à la hausse, vert : à la baisse. '
@@ -391,8 +391,11 @@ def journal(today, E, ed, wk, mine):
     # ── header: brand, date, title, weather, tiles ──
     w = E.get('weather') or {}
     # the icon with an empty alt: images blocked, its label beside it says the same, and a cut « Nu… » was shown
-    wx = (f'<td style="text-align:right;vertical-align:bottom;white-space:nowrap">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
-          f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px"><b>{esc(w["label"][0])}</b><br><span style="color:#6B6B6B">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else '<td></td>'
+    # the price weather as a pill beside the title (the owner, 18 Dec. 2026, mock-up A): the icon and its label on
+    # the title's line; on a phone the second half (« · prix en baisse ») is hidden so the pill stays beside the title
+    wx = (f'<td style="padding-top:12px;text-align:right;vertical-align:middle;white-space:nowrap"><span style="{f};display:inline-block;font-size:12px;border:1px solid #1E2A36;border-radius:14px;padding:3px 10px 3px 6px">'
+          f'{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 22).replace("display:block;width:100%;max-width:22px", "display:inline-block;width:22px;vertical-align:middle")} '
+          f'<b>{esc(w["label"][0])}</b><span class="hph" style="color:#6B6B6B"> · {esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else '<td></td>'
     cells = []
     for r in E.get('markets') or []:
         c = r.get('chg') or 0
@@ -412,7 +415,11 @@ def journal(today, E, ed, wk, mine):
         # the two dates compared, « 24/11 vs 17/11 » (the owner, 27 Nov. 2026): today's spot, yesterday's close and last
         # week's GO quote are not of the same day
         dm = lambda d: f'{d[8:10]}/{d[5:7]}'  # noqa: E731
-        vs = ('sur 7 j' if wk else f'{dm(r["d"])} vs {dm(r["ref_d"])}' if r.get('d') and r.get('ref_d') else
+        # under the name, what the figure is (« livraison 18/12 » for the day's prices, « clôture 17/12 » for forwards,
+        # gas and guarantees of origin); beside the change, the date compared alone (the owner, 18 Dec. 2026, mock-up A)
+        spotlike = bool(r.get('hours') or re.search(r"aujourd|Spot|Pointe", lab0))
+        kind = '' if wk or not r.get('d') else ('livraison ' if spotlike else 'clôture ') + dm(r['d'])
+        vs = ('sur 7 j' if wk else f'vs {dm(r["ref_d"])}' if r.get('d') and r.get('ref_d') else
               'vs veille' if r.get('hours') or re.search(r"aujourd|Spot|Pointe", lab0) else 'vs cotation' if re.search(r"Garanties|GO ", lab0) else 'vs séance')
         # the unit, the change and « vs … » each on a line of its own in every tile (the owner, 27 Nov. 2026: on a phone
         # the change sat beside the unit in some tiles and under it in others, and « vs cotation préc. », kept on one
@@ -430,24 +437,33 @@ def journal(today, E, ed, wk, mine):
         pill_bg = '#1e2d3d' if not c else '#3A1D20' if up else '#0E3A31'
         unit = f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">{sub}</span>' if sub else ''
         cells.append(f'<td width="33%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
-                     f'<td class="tcard" height="78" bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col};border-radius:4px;padding:9px 8px 9px 11px;vertical-align:top">'
+                     f'<td class="tcard" height="92" bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col};border-radius:4px;padding:9px 8px 9px 11px;vertical-align:top">'
                      f'<div style="{f};font-size:12px;line-height:16px;color:#9FB0C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="{href}" style="color:#9FB0C0;text-decoration:none">{esc(tile_label(r["label"][0]))}</a></div>'
-                     f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none;white-space:nowrap">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">h</span>'}</div>'
+                     + (f'<div style="{f};font-size:10.5px;line-height:14px;color:#5E7388;white-space:nowrap">{kind}</div>' if kind else '')
+                     +                      f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none;white-space:nowrap">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">h</span>'}</div>'
                      + (f'<div style="{f};font-size:11.5px;line-height:18px"><span style="background:{pill_bg};color:{col};font-weight:600;padding:1px 6px;border-radius:9px;white-space:nowrap"><!--[if mso]>&nbsp;<![endif]-->{"● " + ch if ch == "stable" else ch}<!--[if mso]>&nbsp;<![endif]--></span> <span class="tvs" style="color:#7A93AB;white-space:nowrap">{vs}</span></div>' if ch else '')
                      + '</td></tr></table></td>')
     tiles = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
     srcs = ', '.join(sorted({r.get('src') for r in E.get('markets') or [] if r.get('src')}))
     brief_sep = f'</p><p style="{f};margin:10px 0 0;font-size:15.5px;line-height:1.6;color:#121212">'   # the brief's second paragraph
+    # the top of the mail (the owner, 18 Dec. 2026, mock-up A): the logo and the date on one line, the title in the
+    # mail's own face with the price weather beside it, then the reading before the figures (« Le point du matin »
+    # above the tiles) and the three blocks under the same kind of heading
+    kk = lambda t, top=18: f'<p style="{f};margin:{top}px 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;{green}">{t}</p>'  # noqa: E731
+    day0, day1 = frday(today).split(' ', 1)
     head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0">'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="{f};font-size:13px;color:#6B6B6B;vertical-align:middle"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a><span style="vertical-align:middle;margin-left:10px">{frday(today)}</span></td>'
-            f'</tr></table>'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:8px 0 12px"><tr><td style="vertical-align:bottom"><p style="{serif};margin:0;font-size:32px;font-weight:700;color:#121212">{TITLE[wk]}</p>'
-            f'<p style="{f};margin:3px 0 0;font-size:13.5px;color:#6B6B6B">{SUB[wk]}{" · semaine du " + frday(today - timedelta(days=7)) if wk else ""}</p></td>{wx}</tr></table>'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{tiles}</table>'
-            f'<p style="{f};font-size:11px;color:#8A8A8A;margin:6px 0 0">Sources : {esc(srcs)}. {"Variation sur la semaine" if wk else "Variation indiquée dans chaque tuile"}. Chaque tuile ouvre sa page sur le site.</p>'
-            + (f'<p style="{f};margin:14px 0 0;font-size:15.5px;line-height:1.6;color:#121212"><b style="{green}">Le point du matin.</b> {brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
+            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="vertical-align:middle"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a></td>'
+            f'<td style="{f};font-size:13px;color:#6B6B6B;text-align:right;vertical-align:middle;white-space:nowrap"><span class="hph">{day0} </span>{day1} {today.year}</td></tr></table>'
+            f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:14px 0 0;border-top:1px solid #1E2A36"><tr><td style="padding-top:12px;vertical-align:middle">'
+            f'<span style="{f};font-size:26px;line-height:30px;font-weight:800;color:#121212;white-space:nowrap">{TITLE[wk]}</span>'
+            f'<span class="tag" style="{f};font-size:13px;color:#6B6B6B;margin-left:10px">{SUB[wk]}{" · semaine du " + frday(today - timedelta(days=7)) if wk else ""}</span></td>{wx}</tr></table>'
+            + (kk('Le point du matin', 16)
+               + f'<p style="{f};margin:0;font-size:15.5px;line-height:1.6;color:#121212">{brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
                + (f'<p style="{f};margin:6px 0 0;font-size:12.5px;color:#6B6B6B">À lire : ' + ' · '.join(f'<a href="{esc(x["link"])}" style="color:#6B6B6B">{esc(x["source"])}</a>' for x in E.get('brief_links') or []) + '</p>' if E.get('brief_links') else '')
                if E.get('brief') else '')
+            + kk('Les prix de la semaine' if wk else 'Les prix du jour').replace('0 6px', '0 2px')
+            + f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{tiles}</table>'
+            + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:6px 0 0">Sources : {esc(srcs)}. {"Variation sur la semaine. " if wk else ""}Chaque tuile ouvre sa page sur le site.</p>'
             + winter_block(E, f)
             + '</td></tr>')
     body = []
@@ -1142,6 +1158,8 @@ def responsive(html):
     # « À la hausse / À la baisse » one under the other on a phone (the owner, 29 Nov. 2026)
     rules += '.stk{display:block!important;width:100%!important;box-sizing:border-box}.stkgap{display:block!important;width:100%!important;height:8px!important}'
     # the price tiles on a phone: the unit under the figure, the dates under the change (the owner, 4 Dec. 2026)
+    # the top on a phone: the weekday and the weather's second half hidden, the tagline under the title
+    rules += '.hph{display:none!important}.tag{display:block!important;margin:2px 0 0!important}'
     rules += '.tunit{display:block!important;margin-top:-2px}.tvs{display:block!important;margin-top:2px;font-size:10.5px!important}.tcard{padding:8px 4px 8px 8px!important}'
     return html, f'<style>@media screen and (max-width:480px){{{rules}}}</style>'
 
