@@ -30,16 +30,17 @@
   const vsC = (v, unit, fr, en, d = 2) => v == null || !isFinite(v) ? '' : `<span>${sgC(v, d)}${unit ? ' ' + unit : ''} vs ${_fr() ? fr : en} · </span>`;
   const vsCp = (cur, ref, fr, en, d = 1) => cur == null || !ref ? '' : vsC((cur / ref - 1) * 100, '%', fr, en, d);
   const Y0 = 2017;
-  const S = { ref: 'tech', formula: 'ab', margin: 2, feeMWh: 0.5, feeMonth: 0, imbF: 1.5, imb: null, stop: true, years: 'recent', vol: null };
-  let M0 = null, IMB = null, HOURLY = {}, loading = null, LAST = null;
+  // margin 0.5 €/MWh and the national imbalance cost as it is (× 1, as the PPA pricer; owner, 18 Dec. 2026)
+  const S = { ref: 'tech', region: '', formula: 'ab', margin: 0.5, feeMWh: 0.5, feeMonth: 0, imbF: 1, imb: null, stop: true, years: 'recent', vol: null };
+  let M0 = null, IMB = null, REG = null, HOURLY = {}, loading = null, LAST = null;
 
   function load() {
     if (loading) return loading;
     const get = p => fetch(DATA_BASE + p).then(r => r.ok ? r.json() : null).catch(() => null);
     const yNow = new Date().getUTCFullYear();
-    loading = Promise.all([get('cre_m0.json'), get('history/fr_imbalance_cost.json'),
+    loading = Promise.all([get('cre_m0.json'), get('history/fr_imbalance_cost.json'), get('history/fr_regional_capture.json').then(j => { REG = j; }),
       ...Array.from({ length: yNow - Y0 + 1 }, (_, i) => get(`history/fr_hourly/${Y0 + i}.json`).then(j => { if (j) HOURLY[Y0 + i] = j.days; }))])
-      .then(([m, i]) => { M0 = m; IMB = i; });
+      .then(([m, i]) => { M0 = m; IMB = i; fillRegions(); });
     return loading;
   }
   // M0 of the technology for a month: official (CRE), else PowerKlock estimate
@@ -51,6 +52,20 @@
     return e && e[tech] != null ? { v: e[tech], src: 'estimate' } : null;
   }
   const BASE = () => S.ref === 'base';
+  // the region's capture against the national one (data/history/fr_regional_capture.json: RTE regional output × the French
+  // day-ahead price), on the years of the months kept, weighted by the region's output; prices < 0 left out when the
+  // park stops there (as the M0), all hours otherwise. Used when the park has no curve of its own
+  function regionRel(tech, years) {
+    const r = REG && REG.regions && REG.regions[S.region]; if (!r) return null;
+    const f = S.stop ? 'pos' : 'all'; let a = 0, w = 0;
+    years.forEach(y => { const x = r.years[y] && r.years[y][tech], n = REG.national[y] && REG.national[y][tech]; if (x && n && x[f] != null && n[f] > 0 && x.twh > 0) { a += x[f] / n[f] * x.twh; w += x.twh; } });
+    return w > 0 ? { v: a / w, name: r.name } : null;
+  }
+  function fillRegions() {
+    const e = $('pp-cr-region'); if (!e || e.options.length > 1 || !REG || !REG.regions) return;
+    Object.keys(REG.regions).sort((a, b) => REG.regions[a].name.localeCompare(REG.regions[b].name, 'fr')).forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = REG.regions[k].name; o.setAttribute('translate', 'no'); e.appendChild(o); });
+    e.value = S.region;
+  }
   // national imbalance cost of the technology over the last 12 months (€/MWh produced)
   function imbNational(tech) {
     if (!IMB || !IMB.months) return tech === 'solar' ? 3.5 : 2.3;
@@ -96,15 +111,15 @@
   //   ratioF: the park's value ÷ the index expected over the tenor (else the ratio of the months kept)
   //   mixed formula A1 % × M0 + A2 (owner, 18 Dec. 2026): A1 holds everything that moves with the market (the park's gap
   //   to the index, capture included, and the imbalance cost); A2 = −(margin + fees), fixed whatever the market does
-  function solve(rows, cost, mLevel, ratioF, imb) {
+  function solve(rows, cost, mLevel, ratioF, imb, rel = 1) {
     const W = rows.reduce((s, r) => s + r.e, 0), my = rows.reduce((s, r) => s + r.e * r.price, 0) / W, mx = rows.reduce((s, r) => s + r.e * r.m0, 0) / W;
-    const ratio = ratioF || my / mx;                         // the park earns ratio × M0 on average (volume-weighted)
+    const r0 = ratioF || my / mx, ratio = r0 * rel;                      // the park earns ratio × M0 on average (volume-weighted)
     const L = mLevel || mx;                                  // M0 level the contract is priced at
     const out = {};
     out.a = { A: (ratio * L - cost) / L, B: 0 };
     out.b = { A: 1, B: L - (ratio * L - cost) };             // = cost + gap, the gap scaled to the M0 level
     out.ab = { A: (ratio * L - imb) / L, B: cost - imb };
-    return { out, ratio, mx, my, L, hedge: wls(rows), fwd: !!ratioF };
+    return { out, ratio, r0, rel, mx, my, L, hedge: wls(rows), fwd: !!ratioF };
   }
   // Monte Carlo: a contract year = for each calendar month, a month drawn from the years kept (park price and M0 of the SAME month)
   function simulate(rows, f, A, B, imb, feeMWh, feeMonthMWh, k = 1, kp = k) {   // k scales the M0, kp the park's price
@@ -159,17 +174,29 @@
     const Lt = !BASE() ? null : M0Y && wY > 0 ? wAvg('m0t') : L != null ? fcT.v : null;
     const rT = (() => { let v = 0, m = 0; rows.forEach(r => { if (r.m0t == null) return; v += r.e * r.price; m += r.e * r.m0t; }); return m > 0 ? v / m : null; })();
     const ratioF = BASE() && L && Lt && rT ? rT * Lt / L : null;
-    const sol = solve(rows, cost, L, ratioF, imb);
+    const yrsK = [...new Set(rows.map(r => r.ym.slice(0, 4)))];
+    const RG = P.own ? null : regionRel(tech, yrsK);
+    const sol = solve(rows, cost, L, ratioF, imb, RG ? RG.v : 1);
+    // what the discount of M0 − B is made of (owner, 18 Dec. 2026): the fixed costs, then the gaps in € at the M0 level priced
+    const Lg = sol.fwd ? Lt : sol.L, rg = sol.fwd ? rT : sol.r0;      // level and ratio the park's own gap is read on
+    const parts = [
+      [FRL() ? 'Écarts' : 'Imbalance', imb, FRL() ? `coût national ${f2(nat).replace('.', ',')} €/MWh sur 12 mois${S.imb != null ? ', valeur saisie' : ` × ${f1(S.imbF).replace('.', ',')}`}` : `national cost ${f2(nat)} €/MWh over 12 months${S.imb != null ? ', value entered' : ` × ${f1(S.imbF)}`}`],
+      [FRL() ? 'Frais' : 'Fees', S.feeMWh + feeMonthMWh, FRL() ? 'accès au marché, gestion' : 'market access, management'],
+      [FRL() ? 'Marge' : 'Margin', S.margin, FRL() ? 'marge visée' : 'target margin'],
+      ...(sol.fwd ? [[FRL() ? 'Capture de la filière' : 'Capture of the technology', sol.L - Lt, FRL() ? `M0 non pondéré ${f2(sol.L).replace('.', ',')} − M0 de la filière ${f2(Lt).replace('.', ',')} attendus` : `unweighted M0 ${f2(sol.L)} − M0 of the technology ${f2(Lt)}, as expected`]] : []),
+      [P.own ? (FRL() ? 'Écart du parc au M0' : 'Park’s gap to the M0') : (FRL() ? 'Écart du profil national au M0' : 'National profile’s gap to the M0'), Lg * (1 - rg), FRL() ? `il capte ${f1(rg * 100).replace('.', ',')} % du M0${sol.fwd ? ' de la filière' : ''} sur les mois retenus` : `it captures ${f1(rg * 100)} % of the M0${sol.fwd ? ' of the technology' : ''} on the months kept`],
+      ...(RG ? [[FRL() ? `Écart de la région (${RG.name})` : `Region’s gap (${RG.name})`, Lg * rg * (1 - RG.v), FRL() ? `capture régionale ${sgC((RG.v - 1) * 100, 1).replace('.', ',')} % face au national, ${yrsK[0]}–${yrsK[yrsK.length - 1]}` : `regional capture ${sgC((RG.v - 1) * 100, 1)} % against the national one, ${yrsK[0]}–${yrsK[yrsK.length - 1]}`]] : [])];
+
     const kL = sol.L / sol.mx, kP = sol.ratio * sol.L / sol.my, ab = sol.out[S.formula], sim = simulate(rows, S.formula, ab.A, ab.B, imb, S.feeMWh, feeMonthMWh, kL, kP);
     const simAll = Object.fromEntries(['a', 'b', 'ab'].map(f => [f, simulate(rows, f, sol.out[f].A, sol.out[f].B, imb, S.feeMWh, feeMonthMWh, kL, kP)]));
-    LAST = { rows, all, sol, sim, cost, imb, nat, feeMonthMWh, tech, P, kB, Lt, rT, ref: BASE() ? 'base' : 'tech' };
+    LAST = { rows, all, sol, sim, cost, imb, nat, feeMonthMWh, tech, P, kB, Lt, rT, parts, region: RG, ref: BASE() ? 'base' : 'tech' };
     const sB = b => (b >= 0 ? '− ' : '+ ') + f2(Math.abs(b));
     const fm = f => f === 'a' ? `${f1(sol.out.a.A * 100)} % × M0` : f === 'b' ? `M0 ${sB(sol.out.b.B)} €/MWh` : `${f1(sol.out.ab.A * 100)} % × M0 ${sB(sol.out.ab.B)} €/MWh`;
     const yrs = [...new Set(rows.map(r => r.ym.slice(0, 4)))];
     const calW = M0Y && wY > 0 && M0Y.every(r => r.fwd != null) ? M0Y.reduce((s, r) => s + r.fwd * r.w, 0) / wY : null;
     $('pp-cr-kpis').innerHTML = [
       _fuelKpi('Formula to offer', S.formula === 'a' ? f1(ab.A * 100) + ' %' : S.formula === 'b' ? sB(ab.B) : f1(ab.A * 100) + ' % ' + sB(ab.B), S.formula === 'a' ? '× M0' : '€/MWh', (S.formula === 'b' ? vsC(-ab.B, '€', 'M0', 'M0') : vsC((ab.A - 1) * 100, 'pts', 'M0 (100 %)', 'M0 (100 %)', 1)) + fm(S.formula)),
-      _fuelKpi('Park vs M0', f1((sol.ratio - 1) * 100), '%', vsC((sol.ratio - 1) * 100, '%', 'M0', 'M0', 1) + (sol.fwd ? (FRL() ? `le parc gagne ${f1(sol.ratio * 100).replace('.', ',')} % du M0 non pondéré` : `the park earns ${f1(sol.ratio * 100)} % of the unweighted M0`) : `the park earns ${f1(sol.ratio * 100)} % of the M0 (${yrs[0]}–${yrs[yrs.length - 1]}, ${P.own ? 'its own curve' : 'national profile'})`) + (!BASE() ? '' : sol.fwd ? (FRL() ? ` · attendu sur la période pricée : M0 de la filière ${f2(Lt).replace('.', ',')} € × écart du parc ${f1(rT * 100).replace('.', ',')} % ÷ M0 non pondéré ${f2(sol.L).replace('.', ',')} €` : ` · expected over the period priced: M0 of the technology ${f2(Lt)} € × the park's gap ${f1(rT * 100)} % ÷ unweighted M0 ${f2(sol.L)} €`) : (FRL() ? ' · M0 non pondéré : l’écart est la capture de la filière' : ' · unweighted M0: the gap is the technology’s capture'))),
+      _fuelKpi('Park vs M0', f1((sol.ratio - 1) * 100), '%', vsC((sol.ratio - 1) * 100, '%', 'M0', 'M0', 1) + (sol.fwd ? (FRL() ? `le parc gagne ${f1(sol.ratio * 100).replace('.', ',')} % du M0 non pondéré` : `the park earns ${f1(sol.ratio * 100)} % of the unweighted M0`) : `the park earns ${f1(sol.ratio * 100)} % of the M0 (${yrs[0]}–${yrs[yrs.length - 1]}, ${P.own ? 'its own curve' : 'national profile'})`) + (!BASE() ? '' : sol.fwd ? (FRL() ? ` · attendu sur la période pricée : M0 de la filière ${f2(Lt).replace('.', ',')} € × écart du parc ${f1(rT * 100).replace('.', ',')} % ÷ M0 non pondéré ${f2(sol.L).replace('.', ',')} €` : ` · expected over the period priced: M0 of the technology ${f2(Lt)} € × the park's gap ${f1(rT * 100)} % ÷ unweighted M0 ${f2(sol.L)} €`) : (FRL() ? ' · M0 non pondéré : l’écart est la capture de la filière' : ' · unweighted M0: the gap is the technology’s capture')) + (RG ? `<span translate="no">${FRL() ? ` · ${esc(RG.name)} : ${sgC((RG.v - 1) * 100, 1).replace('.', ',')} % face au national` : ` · ${esc(RG.name)}: ${sgC((RG.v - 1) * 100, 1)} % against the national profile`}</span>` : '')),
       _fuelKpi('Costs to cover', f2(cost), '€/MWh', vsC(imb - nat, '€', `écarts, moyenne nationale (${f2(nat)})`, `imbalance, national average (${f2(nat)})`) + `imbalance ${f2(imb)} + fees ${f2(S.feeMWh + feeMonthMWh)} + margin ${f2(S.margin)}`),
       _fuelKpi('Selfee margin, P10', sim ? f2(sim.p10) : '–', '€/MWh', sim ? vsC(sim.p10 - S.margin, '€', `marge visée (${f2(S.margin)})`, `target margin (${f2(S.margin)})`) + `P50 ${f2(sim.p50)} · P90 ${f2(sim.p90)} · loss in ${Math.round(sim.loss * 100)} % of years` : '', null, 'up'),
       _fuelKpi('M0 level priced', f2(sol.L), '€/MWh', vsCp(sol.L, calW, `Cal pondéré (${f2(calW)})`, `weighted Cal (${f2(calW)})`) + (M0Y && BASE() ? (FRL() ? `M0 non pondéré (AO PPE3 Neutre) : Cal ${M0Y[0].y}–${M0Y[M0Y.length - 1].y} × ${f1(kB * 100).replace('.', ',')} %` : `unweighted M0 (AO PPE3 Neutre): Cal ${M0Y[0].y}–${M0Y[M0Y.length - 1].y} × ${f1(kB * 100)} %`)
@@ -183,13 +210,16 @@
       <div class="table-scroll"><table class="data-table"><thead><tr><th style="text-align:left">Formula</th><th>Parameters</th><th>P10</th><th>P50</th><th>P90</th><th>Spread</th><th>Loss years</th></tr></thead><tbody>${['a', 'b', 'ab'].map(fx).join('')}</tbody></table></div>
       <div class="fuel-note">Same target margin for the three: they differ by who carries what. <b>A % × M0</b>: Selfee keeps a share of every euro, its margin rises and falls with prices. <b>M0 − B</b>: fixed discount, Selfee carries the gap between the park and the M0 in euros, which widens when prices are high. <b>A % × M0 − B</b>${FRL() ? ` : A porte tout ce qui varie avec le marché (l’écart du parc à l’indice, capture comprise, et les écarts : ${f1(sol.out.ab.A * 100).replace('.', ',')} %), B ce qui reste fixe (marge et frais : ${f2(sol.out.ab.B).replace('.', ',')} €/MWh). Sur les mois retenus, le prix du parc suit ${f1(sol.hedge.a * 100).replace('.', ',')} % du M0 (régression).` : `: A holds everything that moves with the market (the park's gap to the index, capture included, and imbalance: ${f1(sol.out.ab.A * 100)} %), B what stays fixed (margin and fees: ${f2(sol.out.ab.B)} €/MWh). On the months kept the park's price follows ${f1(sol.hedge.a * 100)} % of the M0 (regression).`}</div></div>
       <div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">Park price against the M0, month by month</div><div class="fuel-card-sub">€/MWh · ${esc(P.name)}${BASE() ? (FRL() ? ' · M0 non pondéré (AO PPE3 Neutre)' : ' · unweighted M0 (AO PPE3 Neutre)') : ''}${S.stop ? (FRL() ? ' · parc arrêté aux prix < 0' : ' · park stopped at prices < 0') : ''}</div></div><span class="source-badge">CRE · ENTSO-E</span></div><div style="position:relative;height:280px"><canvas id="pp-cr-chart" style="width:100%;height:280px"></canvas></div></div></div>
+      <div class="chart-container fuel-card" style="margin-top:12px"><div class="fuel-card-head"><div><div class="table-title">${FRL() ? 'De quoi est faite la décote de M0 − B' : 'What the discount of M0 − B is made of'}</div><div class="fuel-card-sub">${FRL() ? `€/MWh · au niveau de M0 valorisé (${f2(sol.L).replace('.', ',')} €/MWh)` : `€/MWh · at the M0 level priced (${f2(sol.L)} €/MWh)`}</div></div></div>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th style="text-align:left">${FRL() ? 'Composante' : 'Component'}</th><th>€/MWh</th><th style="text-align:left">${FRL() ? 'Lecture' : 'Reading'}</th></tr></thead><tbody>${parts.map(x => `<tr><td style="text-align:left">${esc(x[0])}</td><td>${f2(x[1])}</td><td style="text-align:left">${esc(x[2])}</td></tr>`).join('')}<tr style="font-weight:600"><td style="text-align:left">B</td><td>${f2(sol.out.b.B)}</td><td style="text-align:left">M0 ${sB(sol.out.b.B)} €/MWh</td></tr></tbody></table></div>
+      <div class="fuel-note">${FRL() ? 'Écarts, frais et marge ne dépendent pas des prix ; les autres lignes sont des écarts de capture en euros, qui grossissent quand les prix montent.' : 'Imbalance, fees and margin do not depend on prices; the other lines are capture gaps in euros, which widen when prices rise.'}${S.region && P.own ? (FRL() ? ' Région ignorée : la courbe du parc porte déjà son lieu.' : ' Region ignored: the park’s curve already carries its location.') : ''}</div></div>
       <details class="pp-fold" style="margin-top:12px"><summary>Year by year: what each formula would have paid and earned</summary>${yearTable(all, sol, imb, feeMonthMWh)}</details>
-      <div class="fuel-note">${FRL() ? `Comment A et B sont fixés : la valeur de marché du parc par MWh (production × prix day-ahead de chaque heure${S.stop ? ', heures à prix négatif non produites, comme le M0 les écarte (les heures à 0 € comptent, à 0)' : ''}) face au ${BASE() ? 'M0 non pondéré de l’AO PPE3 Neutre (moyenne des prix day-ahead positifs ou nuls du mois, la même pour toutes les filières ; ' : 'M0 de la filière ('}CRE, estimation PowerKlock pour les mois pas encore publiés), sur les mois retenus ; l’écart est appliqué en proportion du niveau de M0 retenu, pour qu’une décote B apprise sur des prix hauts ne soit pas reportée sur un marché moins cher. Écarts : coût national ${tech === 'solar' ? 'solaire' : tech === 'wind' ? 'éolien' : tech} sur les 12 derniers mois (${f2(nat)} €/MWh, ENTSO-E) × ${f1(S.imbF)} pour un parc seul, sauf saisie. Les coûts fixes mensuels sont répartis sur ${f0(S.vol)} MWh par an. Non modélisés : le complément lui-même (versé par l’État au producteur), les règles de chaque génération de contrat aux prix négatifs (indemnisation de l’arrêt), les garanties de capacité et les GO (celles d’un parc soutenu reviennent à l’État).${BASE() ? ' AO PPE3 Neutre : la prime pour prix négatifs et sa franchise ne sont pas modélisées, et les mois passés sont rejoués avec le M0 non pondéré publié par la CRE, comme si le contrat avait existé.' : ''}` : `How A and B are set: the park's market value per MWh (output × day-ahead price of each hour${S.stop ? ', hours at negative prices not produced, as the M0 leaves them out (hours at 0 € count, at 0)' : ''}) against the ${BASE() ? 'unweighted M0 of the AO PPE3 Neutre (mean of the month’s day-ahead prices at or above zero, the same for every technology; ' : 'M0 of the technology ('}CRE, PowerKlock estimate for months not yet published), on the months kept; the gap is applied as a ratio to the M0 level priced, so a discount B learned on high prices is not carried into a cheaper market. Imbalance: national ${tech} cost over the last 12 months (${f2(nat)} €/MWh, ENTSO-E) × ${f1(S.imbF)} for a single park, unless entered. Fixed costs per month are spread over ${f0(S.vol)} MWh a year. Not modelled: the complément itself (paid by the State to the producer), the rules of each contract generation at negative prices (compensation for stopping), capacity guarantees and GOs (those of a supported park belong to the State).${BASE() ? ' AO PPE3 Neutre: the negative-price premium and its allowance are not modelled, and past months are replayed with the unweighted M0 published by the CRE, as if the contract had existed.' : ''}`}</div>`;
+      <div class="fuel-note">${FRL() ? `Comment A et B sont fixés : la valeur de marché du parc par MWh (production × prix day-ahead de chaque heure${S.stop ? ', heures à prix négatif non produites, comme le M0 les écarte (les heures à 0 € comptent, à 0)' : ''}) face au ${BASE() ? 'M0 non pondéré de l’AO PPE3 Neutre (moyenne des prix day-ahead positifs ou nuls du mois, la même pour toutes les filières ; ' : 'M0 de la filière ('}CRE, estimation PowerKlock pour les mois pas encore publiés), sur les mois retenus ; l’écart est appliqué en proportion du niveau de M0 retenu, pour qu’une décote B apprise sur des prix hauts ne soit pas reportée sur un marché moins cher. Écarts : coût national ${tech === 'solar' ? 'solaire' : tech === 'wind' ? 'éolien' : tech} sur les 12 derniers mois (${f2(nat)} €/MWh, ENTSO-E) × ${f1(S.imbF)} pour un parc seul, sauf saisie.${RG ? ` Région : l’écart de capture ${tech === 'solar' ? 'solaire' : 'éolien'} de ${RG.name} face au national (production régionale RTE éCO2mix × prix day-ahead, ODRÉ, ${yrsK[0]}–${yrsK[yrsK.length - 1]}, dernière année provisoire) est appliqué au profil national ; un parc seul s’écarte de sa région.` : ''} Les coûts fixes mensuels sont répartis sur ${f0(S.vol)} MWh par an. Non modélisés : le complément lui-même (versé par l’État au producteur), les règles de chaque génération de contrat aux prix négatifs (indemnisation de l’arrêt), les garanties de capacité et les GO (celles d’un parc soutenu reviennent à l’État).${BASE() ? ' AO PPE3 Neutre : la prime pour prix négatifs et sa franchise ne sont pas modélisées, et les mois passés sont rejoués avec le M0 non pondéré publié par la CRE, comme si le contrat avait existé.' : ''}` : `How A and B are set: the park's market value per MWh (output × day-ahead price of each hour${S.stop ? ', hours at negative prices not produced, as the M0 leaves them out (hours at 0 € count, at 0)' : ''}) against the ${BASE() ? 'unweighted M0 of the AO PPE3 Neutre (mean of the month’s day-ahead prices at or above zero, the same for every technology; ' : 'M0 of the technology ('}CRE, PowerKlock estimate for months not yet published), on the months kept; the gap is applied as a ratio to the M0 level priced, so a discount B learned on high prices is not carried into a cheaper market. Imbalance: national ${tech} cost over the last 12 months (${f2(nat)} €/MWh, ENTSO-E) × ${f1(S.imbF)} for a single park, unless entered.${RG ? ` Region: the ${tech} capture gap of ${RG.name} against the national one (RTE éCO2mix regional output × day-ahead price, ODRÉ, ${yrsK[0]}–${yrsK[yrsK.length - 1]}, last year provisional) is applied to the national profile; a single park differs from its region.` : ''} Fixed costs per month are spread over ${f0(S.vol)} MWh a year. Not modelled: the complément itself (paid by the State to the producer), the rules of each contract generation at negative prices (compensation for stopping), capacity guarantees and GOs (those of a supported park belong to the State).${BASE() ? ' AO PPE3 Neutre: the negative-price premium and its allowance are not modelled, and past months are replayed with the unweighted M0 published by the CRE, as if the contract had existed.' : ''}`}</div>`;
     chart(all, rows);
   }
   function yearTable(all, sol, imb, feeMonthMWh) {
     const Y = {}; all.forEach(r => { const y = r.ym.slice(0, 4), o = Y[y] || (Y[y] = { e: 0, v: 0, m: 0, n: 0, neg: 0, est: false }); o.e += r.e; o.v += r.v; o.m += r.m0 * r.e; o.n++; o.neg += r.eNeg; if (r.src !== 'CRE') o.est = true; });
-    const mg = (y, f) => { let e = 0, g = 0; all.filter(r => r.ym.startsWith(y)).forEach(r => { e += r.e; g += r.e * (r.price - pay(f, sol.out[f].A, sol.out[f].B, r.m0) - imb - S.feeMWh - feeMonthMWh); }); return g / e; };
+    const mg = (y, f) => { let e = 0, g = 0; all.filter(r => r.ym.startsWith(y)).forEach(r => { e += r.e; g += r.e * (r.price * sol.rel - pay(f, sol.out[f].A, sol.out[f].B, r.m0) - imb - S.feeMWh - feeMonthMWh); }); return g / e; };
     return `<div class="table-scroll"><table class="data-table"><thead><tr><th style="text-align:left">Year</th><th>Months</th><th>Park €/MWh</th><th>M0 €/MWh</th><th>Park ÷ M0</th><th>Output at < 0 €</th><th>Margin A %</th><th>Margin M0 − B</th><th>Margin A % − B</th></tr></thead><tbody>${Object.keys(Y).sort().map(y => { const o = Y[y];
       return `<tr><td style="text-align:left">${y}${o.est ? ' <span style="color:var(--tx3)">· M0 partly estimated</span>' : ''}</td><td>${o.n}</td><td>${f2(o.v / o.e)}</td><td>${f2(o.m / o.e)}</td><td>${f1(o.v / o.m * 100)} %</td><td>${f1(o.neg / (o.e + (S.stop ? o.neg : 0)) * 100)} %</td>${['a', 'b', 'ab'].map(f => { const v = mg(y, f); return `<td style="color:${v < 0 ? '#ED6965' : 'inherit'}">${f2(v)}</td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div>
       <div class="fuel-note">Margins in €/MWh with the parameters above, replayed on each past year (2022: prices of the gas crisis). Years outside the window used for A and B show how the formula would have held in another market.</div>`;
@@ -206,7 +236,7 @@
     const num = (id, k) => { const e = $(id); if (!e) return; e.value = S[k] == null ? '' : S[k]; e.addEventListener('change', () => { S[k] = e.value === '' ? null : +e.value; run(); }); };
     const sel = (id, k) => { const e = $(id); if (!e) return; e.value = S[k]; e.addEventListener('change', () => { S[k] = e.value; run(); }); };
     num('pp-cr-margin', 'margin'); num('pp-cr-fee', 'feeMWh'); num('pp-cr-feem', 'feeMonth'); num('pp-cr-imb', 'imb'); num('pp-cr-imbf', 'imbF'); num('pp-cr-vol', 'volIn');
-    sel('pp-cr-formula', 'formula'); sel('pp-cr-years', 'years'); sel('pp-cr-level', 'level'); sel('pp-cr-ref', 'ref');
+    sel('pp-cr-formula', 'formula'); sel('pp-cr-years', 'years'); sel('pp-cr-level', 'level'); sel('pp-cr-ref', 'ref'); sel('pp-cr-region', 'region');
     const st = $('pp-cr-stop'); if (st) { st.checked = S.stop; st.addEventListener('change', () => { S.stop = st.checked; run(); }); }
   }
   S.level = 'v2'; S.volIn = null;
