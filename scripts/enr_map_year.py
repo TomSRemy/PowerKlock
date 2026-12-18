@@ -164,7 +164,9 @@ def main(year, out, workers=4):
         'label': 'flux estimés, moyenne de chaque jour; production régionale éCO2mix répartie par puissance installée',
         'sources': ['RTE éCO2mix régional et national (ODRÉ, Etalab 2.0)', 'ODRÉ registre national des installations (Etalab 2.0)',
                     'Energy-Charts, flux physiques transfrontaliers (CC BY 4.0)', 'Prix day-ahead France : PowerKlock (EPEX SPOT via Energy-Charts)',
-                    'RTE, lignes aériennes et souterraines (juin 2023, Licence Ouverte)'],
+                    'RTE, lignes aériennes et souterraines (juin 2023, Licence Ouverte)']
+        + (['Weather data by Open-Meteo.com (CC BY 4.0)'] if os.path.isdir(os.path.join(out, 'weather')) else [])
+        + (['ENTSO-E Transparency Platform, production réelle par groupe'] if os.path.exists(os.path.join(ROOT, 'data', 'enr_map', 'raw', f'units_{year}.json.gz')) else []),
         'layout': {'E': E, 'N': N, 'U': U, 'fmax': round(fmax, 1),
                    'order': ['f int8 log', 'w uint8 %', 's uint8 %', 'ci uint8 g/kWh', 'cn uint8 g/kWh', 'lfw uint8', 'lfs uint8'],
                    'bytesPerDay': E * 4 + N + 2 * U},
