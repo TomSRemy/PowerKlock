@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T11:25:34+00:00",
+ "updated": "2026-12-18T11:40:40+00:00",
  "outlets": [
   {
    "outlet": "Belga Share",
@@ -34,6 +34,12 @@
   {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "L’Éveil de la Haute-Loire",
+   "site": "leveil.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
