@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-18T08:47:25+00:00",
+ "updated": "2026-12-18T09:47:20+00:00",
  "outlets": [
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
   {
    "outlet": "Belga Share",
    "site": "belgashare.be",
@@ -26,32 +32,20 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "logos-pres",
-   "site": "logos-pres.md",
+   "outlet": "Millavois.com",
+   "site": "millavois.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Madhyamam",
-   "site": "madhyamamonline.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "News24",
-   "site": "news24.com.au",
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
    "outlet": "Sixth Street",
    "site": "sixthstreet.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "The Batesville Daily Guard",
-   "site": "guardonline.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
