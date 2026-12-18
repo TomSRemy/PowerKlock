@@ -328,14 +328,21 @@ function _mrnAhead(I, rted, P, wxo, fmo, sp7, nua) {
   const pv = {}; (nua && nua.prev && nua.prev.days || []).forEach(([d, mw]) => { pv[d] = mw; });
   const nd = Object.keys(NU).filter(d => d > today && pv[d] != null).slice(0, 28), nuNews = nd.length >= 14 ? nd.reduce((a, d) => a + pv[d] - NU[d], 0) / nd.length : null;
   const days = F.temp.days, V = (s, i) => F[s] && F[s].mean ? F[s].mean[i] : null, N = (s, i) => F[s] && F[s].normal ? F[s].normal[i] : null;
-  const out = [];
-  days.forEach((d, i) => { if (d <= today) return; const o = norm[d.slice(5)]; if (!o || !o.n) return;
-    const t = V('temp', i), tn = N('temp', i), w = V('wind', i), so = V('solar', i); if (t == null || w == null || so == null) return;
+  const WX = {}; days.forEach((d, i) => { WX[d] = { t: V('temp', i), tn: N('temp', i), w: V('wind', i), so: V('solar', i) }; });
+  const day = (d, wx, nx) => { const o = norm[d.slice(5)]; if (!o || !o.n || !wx) return null;
+    const { t, tn, w, so } = wx; if (t == null || w == null || so == null) return null;
     const load = o.load / o.n - (tn != null && tn < 16 ? 2400 * (t - tn) : 0);
-    const nx = nucAt(d), cov = (nx + o.hydro / o.n + o.bio / o.n + w / 24 * 1000 + so / 24 * 1000) / load * 100;
+    const cov = (nx + o.hydro / o.n + o.bio / o.n + w / 24 * 1000 + so / 24 * 1000) / load * 100;
     const wd = new Date(d + 'T12:00:00Z').getUTCDay(), we = wd === 0 || wd === 6 ? 1 : 0;
-    out.push({ d, cov, fair: srmc / (1 + Math.exp(-(I.A - I.B * (cov - 100)))) * (1 - I.Wk * we), load, nuc: nx, hydro: o.hydro / o.n, bio: o.bio / o.n, wind: w / 24 * 1000, solar: so / 24 * 1000 }); });
+    return { d, cov, fair: srmc / (1 + Math.exp(-(I.A - I.B * (cov - 100)))) * (1 - I.Wk * we), load, nuc: nx, hydro: o.hydro / o.n, bio: o.bio / o.n, wind: w / 24 * 1000, solar: so / 24 * 1000 }; };
+  const out = []; days.forEach(d => { if (d <= today) return; const r = day(d, WX[d], nucAt(d)); if (r) out.push(r); });
   if (!out.length) return null;
+  // what the news since the day before moved: the same 4 weeks with yesterday's weather run (weather_outlook.json › prev)
+  // or yesterday's REMIT profile, everything else unchanged; in €/MWh of the index (owner, 18 Dec. 2026)
+  const W0 = {}; const wp = wxo.prev && wxo.prev.series; if (wp && wp.temp) ['temp', 'wind', 'solar'].forEach(k => (wp[k] || []).forEach(([d, m]) => { (W0[d] = W0[d] || {})[k] = m; }));
+  const news = alt => { let a = 0, n = 0; out.slice(0, 28).forEach(x => { const r = alt(x.d); if (r) { a += x.fair - r.fair; n++; } }); return n >= 14 ? a / n : null; };
+  const wxNews = wp ? news(d => W0[d] && day(d, { t: W0[d].temp, tn: WX[d].tn, w: W0[d].wind, so: W0[d].solar }, nucAt(d))) : null;
+  const nuNewsE = nuNews != null ? news(d => pv[d] != null && u0 != null ? day(d, WX[d], Math.max(0, nl[1] + u0 - pv[d]) * 0.92) : null) : null;
   // the index's own error over the last 14 days carried forward (what it misses persists: neighbours, imports);
   // walk-forward backtest 2024–26 (scripts/backtest_index.py): 4-week error 24 → 20 € with normal weather, 19 → 16 € with perfect weather
   const recent = I.rows.filter(x => x.p != null && x.fair != null).slice(-14), corr = recent.length >= 7 ? recent.reduce((a, x) => a + (x.p - x.fair), 0) / recent.length : 0;
@@ -349,7 +356,7 @@ function _mrnAhead(I, rted, P, wxo, fmo, sp7, nua) {
   const nm = Object.keys((fmo && fmo.months) || {}).sort()[0], inM = nm ? out.filter(x => x.d.startsWith(nm)) : [];
   return { days: out, weeks, corr, fair4: mean(out.slice(0, 28).map(x => x.fair)), cov4: mean(out.slice(0, 28).map(x => x.cov)),
     month: nm && inM.length >= 10 ? { m: nm, fair: mean(inM.map(x => x.fair)), n: inM.length, fwd: +fmo.months[nm].value } : null, srmc, nuc,
-    idx4: mean(out.slice(0, 28).map(x => x.idx)), sp7: s7, blend: BLEND, nuNews, nuRemit: u0 != null, nuAsof: nua && nua.asof };
+    idx4: mean(out.slice(0, 28).map(x => x.idx)), sp7: s7, blend: BLEND, nuNews, wxNews: wxNews != null ? wxNews * (1 - BLEND) : null, nuNewsE: nuNewsE != null ? nuNewsE * (1 - BLEND) : null, wxPrev: wxo.prev && wxo.prev.today, nuRemit: u0 != null, nuAsof: nua && nua.asof };
 }
 // everything the spot block, the tiles and the 4-week block need, fetched once
 // shared by the dashboard widgets: one fetch for every Today block on a board, kept 10 minutes
@@ -501,6 +508,10 @@ function _mrnFund(k, calcEl, cid) {
     term(_mT('Spot attendu, 4 sem.', 'Expected spot, 4 wks'), _mN(A.fair4, 0), '€/MWh', (M ? _mT('forward ', 'forward ') + M.m.slice(5) + '/' + M.m.slice(2, 4) + ' ' + _mN(M.fwd, 0) + ' €' : ''), 'fd-res') +
     (A.nuRemit ? `<p class="fd-bt">${_mT('Nucléaire jour par jour : disponibilité publiée du jour, corrigée de ce que les exploitants déclarent pour chaque jour à venir (REMIT, ENTSO-E)', 'Nuclear day by day: today’s published availability, moved by what the operators declare for each coming day (REMIT, ENTSO-E)')}` +
       (A.nuNews != null && Math.abs(A.nuNews) >= 500 ? ` · <b class="${A.nuNews < 0 ? 'cf-up' : 'cf-dn'}">${_mT('annonces depuis hier', 'announced since yesterday')} : ${_mS(A.nuNews / 1000, 1)} GW</b> ${_mT('disponibles en moyenne sur 4 semaines', 'available on average over 4 weeks')}` : '') + '.</p>' : '') +
+    // the news since yesterday, in €/MWh of the expected spot: the same 4 weeks with yesterday's weather run or REMIT profile
+    (A.wxNews != null || A.nuNewsE != null ? `<p class="fd-bt">${_mT('Nouvelles depuis hier, effet sur le spot attendu', 'News since yesterday, effect on the expected spot')} : ` +
+      [[A.wxNews, _mT('prévision météo', 'weather forecast')], [A.nuNewsE, _mT('annonces nucléaires', 'nuclear announcements')]].filter(([v]) => v != null)
+        .map(([v, l]) => `${l} <b class="${Math.abs(v) < 0.5 ? '' : v > 0 ? 'cf-up' : 'cf-dn'}">${_mS(v, 1)} €/MWh</b>`).join(' · ') + '.</p>' : '') +
     `<p class="fd-bt">${_mT('Backtest 2024–26 (walk-forward, 150 lundis) : erreur moyenne de 18 € sur 4 semaines, contre 20 € en reprenant le spot des 7 derniers jours et 21 € pour l’indice seul ; sur le mois suivant, 19 € contre 24 € pour le forward. Quand la prévision s’écarte du forward de plus de 10 €, le mois lui donne raison 3 fois sur 4 (16 mois).', 'Backtest 2024–26 (walk-forward, 150 Mondays): mean error 18 € over 4 weeks, against 20 € taking the last 7 days’ spot and 21 € for the index alone; over the next month, 19 € against 24 € for the forward. When the forecast differs from the forward by more than 10 €, the month proves it right 3 times out of 4 (16 months).')}</p>`;
   if (!window._fuelChart) return;
   const wn = iso => { const t = new Date(iso + 'T12:00:00Z'), j = new Date(Date.UTC(t.getUTCFullYear(), 0, 4)); return 1 + Math.round(((t - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); };

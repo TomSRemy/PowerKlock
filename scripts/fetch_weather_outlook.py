@@ -328,7 +328,35 @@ def summarise(days, members, scale):
     return out
 
 
+def snapshot(j):
+    """France's forecast means (temp, wind, solar) of one run, from its day on: kept as `prev` so the
+    PowerKlock index can say how much the weather news since the day before moved it (owner, 18 Dec. 2026)."""
+    fr = ((j or {}).get('countries') or {}).get('FR') or {}
+    day = (j or {}).get('today')
+    if not day:
+        return None
+    snap = {'today': day, 'updated': j.get('updated'), 'series': {}}
+    for kind in ('temp', 'wind', 'solar'):
+        se = (fr.get('series') or {}).get(kind) or {}
+        snap['series'][kind] = [[d, m] for d, m in zip(se.get('days') or [], se.get('mean') or []) if d >= day and m is not None]
+    return snap if all(snap['series'].values()) else None
+
+
+def keep_prev(old, today):
+    """The last run of an earlier day, kept until the day after."""
+    if not old:
+        return None
+    if old.get('today') and old['today'] < today:
+        return snapshot(old) or old.get('prev')
+    return old.get('prev')
+
+
 def main():
+    try:
+        with open(OUT) as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        old = None
     cache = refresh_cache(load_cache())
     tg = targets()
     out = {'updated': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
@@ -384,6 +412,9 @@ def main():
                 entry['notes'][kind] = f'Fetch failed this run; showing no data for {kind} today.'
         out['countries'][cc] = entry
         print(f'{cc}: ' + ', '.join(entry['series']) + ('  fit ' + json.dumps(entry['fit']) if entry['fit'] else ''))
+    prev = keep_prev(old, out['today'])
+    if prev:
+        out['prev'] = prev
     with open(OUT, 'w') as f:
         json.dump(out, f, separators=(',', ':'))
 
