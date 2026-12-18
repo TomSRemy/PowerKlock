@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:47:50+00:00",
+ "updated": "2026-12-18T06:47:17+00:00",
  "outlets": [
   {
    "outlet": "Belga Share",
@@ -34,6 +34,18 @@
   {
    "outlet": "Madhyamam",
    "site": "madhyamamonline.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "News24",
+   "site": "news24.com.au",
    "n": 1,
    "first_seen": "2026-12-18"
   },
