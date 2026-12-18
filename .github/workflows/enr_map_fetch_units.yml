@@ -1,0 +1,34 @@
+name: Grid map mockup, unit generation (one-off)
+
+# One-off for the grid map mockup (docs/mockups/reseau-enr): actual generation of each French unit
+# for every day of 2026 so far (ENTSO-E A73) → data/enr_map/raw/units_2026.json.gz. Removed once the file is in.
+
+on:
+  push:
+    branches: [claude/magical-franklin-754ixq]
+    paths: ['scripts/enr_map_fetch_units.py', '.github/workflows/enr_map_fetch_units.yml']
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.33.1
+      - name: Unit generation
+        env:
+          ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
+        run: python scripts/enr_map_fetch_units.py 2026-01-01 2026-12-17
+      - name: Commit and push
+        run: |
+          git config user.name "PowerDesk Bot"
+          git config user.email "bot@powerdesk.local"
+          git add data/enr_map/raw/
+          git diff --staged --quiet && exit 0
+          git commit -q -m "data: unit generation of 2026 for the grid map mockup"
+          for i in 1 2 3; do git pull -q --rebase origin claude/magical-franklin-754ixq && git push && exit 0; sleep 5; done
