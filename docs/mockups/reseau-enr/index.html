@@ -487,22 +487,34 @@ void main() {
 const GFS = `#version 300 es
 precision highp float;
 in vec2 v; in float vh; out vec4 o;
-uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg;
+uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec4 uBox; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg;
 float n(vec2 q) { return pow(min(2.2, dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef), 0.75); }
 void main() {
-  if (texture(uLand, v).r < 0.5) discard;
-  float cov = min(1.0, texture(uCov, v).r * uCg);
+  float land = smoothstep(0.35, 0.65, texture(uLand, v).r);
+  float cov = min(1.0, texture(uCov, v).r * uCg) * land;
   vec4 ic = texelFetch(uId, ivec2(v * uSize), 0);
   int id = int(ic.r * 255.0 + 0.5) + int(ic.g * 255.0 + 0.5) * 256 - 1;
   float b = 0.0, sh = 0.5;
   if (id >= 0) { vec4 q = texelFetch(uVal, ivec2(id & 255, id >> 8), 0); b = mix(q.r, q.b, uA); sh = mix(q.g, q.a, uA); }
-  vec3 line = cov * uShow * (vec3(0.055, 0.08, 0.12) + mix(uCw, uCs, sh) * b * (0.8 + 1.0 * uRel));
-  // the surface itself, in relief: a faint tint that rises with height, lit from the south-west
   vec2 g = mix(texture(uH0, v).rg, texture(uH1, v).rg, uA) * uTech;
+  float hs = g.y / max(1e-6, g.x + g.y), hn = min(1.0, vh);
+  // flat: each commune's own colour. Relief: the surface's smooth colour, so slopes read cleanly
+  vec3 tc = mix(mix(uCw, uCs, sh), mix(uCw, uCs, hs), uRel);
+  float lb = mix(b, max(b, hn), uRel * 0.6);
+  // unlit lines stay a cool blue-grey; lit ones go to the technology colour, then towards white where output is densest
+  vec3 lc = mix(vec3(0.07, 0.11, 0.18), tc, smoothstep(0.0, 0.55, lb)) + vec3(1.0, 0.97, 0.88) * 0.3 * lb * lb;
+  vec3 line = cov * uShow * lc * (0.55 + 0.75 * lb + 0.35 * uRel);
+  // relief: the ground runs to the edge of the map (sea and neighbours flat and dark, a thin coastline), lit from the south-west
   vec2 e = vec2(1.0 / 300.0, 1.0 / 112.0);
-  float lit = clamp(1.0 + 1.6 * (n(v + vec2(e.x, 0.0)) - n(v - vec2(e.x, 0.0)) + n(v - vec2(0.0, e.y)) - n(v + vec2(0.0, e.y))), 0.55, 1.7);
-  vec3 body = uRel * (vec3(0.012, 0.022, 0.036) + mix(uCw, uCs, g.y / max(1e-6, g.x + g.y)) * min(1.0, vh) * 0.16) * lit;
-  o = vec4(body + line, 1.0);
+  float lit = clamp(1.0 + 1.5 * (n(v + vec2(e.x, 0.0)) - n(v - vec2(e.x, 0.0)) + n(v - vec2(0.0, e.y)) - n(v + vec2(0.0, e.y))), 0.6, 1.6);
+  float coast = (1.0 - abs(texture(uLand, v).r * 2.0 - 1.0));
+  vec2 ll = vec2(mix(uBox.x, uBox.z, v.x), mix(uBox.w, uBox.y, v.y)), gq = abs(fract(ll + 0.5) - 0.5) / fwidth(ll);
+  float grat = (1.0 - min(1.0, min(gq.x, gq.y))) * (1.0 - land);                      // one line per degree, on the sea and the neighbours
+  vec3 ground = mix(vec3(0.014, 0.030, 0.058), vec3(0.030, 0.050, 0.084), land) + vec3(0.10, 0.17, 0.26) * coast * coast + vec3(0.03, 0.05, 0.08) * grat;
+  vec3 body = (ground + mix(uCw, uCs, hs) * (0.05 * hn + 0.20 * hn * hn)) * lit * (0.75 + 0.25 * v.y);
+  vec2 d = min(v, 1.0 - v);
+  float edge = smoothstep(0.0, 0.05, d.x) * smoothstep(0.0, 0.05, d.y);
+  o = vec4((uRel * body + line) * mix(1.0, edge, uRel), 1.0);
 }`;
 function glInit() {
   const gl = glc.getContext('webgl2', {antialias: true, depth: true, alpha: true, premultipliedAlpha: true});
