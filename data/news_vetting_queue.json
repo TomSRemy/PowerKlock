@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:36:03+00:00",
+ "updated": "2026-12-18T14:47:35+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -46,6 +46,12 @@
   {
    "outlet": "La Montagne",
    "site": "lamontagne.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Moneylife",
+   "site": "moneylife.in",
    "n": 1,
    "first_seen": "2026-12-18"
   },

@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T13:58:18+00:00",
+"updated":"2026-12-18T15:02:44+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,84 +7,84 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-11T13:58:18+00:00",
-"to":"2026-12-18T13:58:18+00:00",
+"from":"2026-12-11T15:02:44+00:00",
+"to":"2026-12-18T15:02:44+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2187,
-"alt_stories":189,
-"gn_articles":3287,
-"alt_articles":312,
-"gn_found_pct":14.6,
-"gn_found_with_site_pct":18.7,
-"alt_only_pct":11.6,
+"gn_stories":2171,
+"alt_stories":188,
+"gn_articles":3272,
+"alt_articles":314,
+"gn_found_pct":14.5,
+"gn_found_with_site_pct":18.8,
+"alt_only_pct":11.7,
 "gn_articles_same_pct":6.5,
-"alt_gdelt_articles":154,
-"alt_feed_articles":158
+"alt_gdelt_articles":157,
+"alt_feed_articles":157
 },
 "by_topic":{
 "build":{
-"gn_stories":24,
-"gn_found_pct":4.2,
+"gn_stories":23,
+"gn_found_pct":4.3,
 "alt_stories":3,
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":27,
-"gn_found_pct":7.4,
+"gn_stories":30,
+"gn_found_pct":10.0,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":134,
-"gn_found_pct":11.9,
+"gn_stories":132,
+"gn_found_pct":11.4,
 "alt_stories":13,
 "alt_only_pct":7.7
 },
 "gas":{
-"gn_stories":318,
+"gn_stories":314,
 "gn_found_pct":20.4,
 "alt_stories":35,
 "alt_only_pct":14.3
 },
 "geopolitics":{
 "gn_stories":370,
-"gn_found_pct":42.7,
-"alt_stories":55,
-"alt_only_pct":7.3
+"gn_found_pct":43.2,
+"alt_stories":57,
+"alt_only_pct":5.3
 },
 "markets":{
-"gn_stories":113,
-"gn_found_pct":11.5,
+"gn_stories":115,
+"gn_found_pct":9.6,
 "alt_stories":7,
 "alt_only_pct":14.3
 },
 "other":{
-"gn_stories":845,
-"gn_found_pct":7.6,
-"alt_stories":48,
-"alt_only_pct":18.8
+"gn_stories":836,
+"gn_found_pct":7.3,
+"alt_stories":47,
+"alt_only_pct":19.1
 },
 "power":{
-"gn_stories":312,
+"gn_stories":308,
 "gn_found_pct":5.8,
-"alt_stories":19,
-"alt_only_pct":15.8
+"alt_stories":18,
+"alt_only_pct":16.7
 },
 "regulation":{
-"gn_stories":57,
-"gn_found_pct":7.0,
+"gn_stories":58,
+"gn_found_pct":6.9,
 "alt_stories":4,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":341,
-"gn_found_pct":15.5,
+"gn_stories":342,
+"gn_found_pct":14.6,
 "alt_stories":46,
-"alt_only_pct":6.5
+"alt_only_pct":8.7
 },
 "support":{
 "gn_stories":6,
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1387,
-"gn_found_pct":19.8,
+"gn_stories":1379,
+"gn_found_pct":19.7,
 "alt_stories":150,
-"alt_only_pct":10.7
+"alt_only_pct":10.0
 },
 "fr":{
-"gn_stories":800,
-"gn_found_pct":5.5,
-"alt_stories":39,
-"alt_only_pct":15.4
+"gn_stories":792,
+"gn_found_pct":5.3,
+"alt_stories":38,
+"alt_only_pct":18.4
 }
 },
 "by_trust":{
@@ -115,9 +115,9 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2082,
+"gn_articles":2074,
 "alt_articles":233,
-"gn_found_pct":26.4,
+"gn_found_pct":26.0,
 "alt_only_pct":10.3
 },
 "association":{
@@ -127,15 +127,15 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":170,
+"gn_articles":168,
 "alt_articles":20,
-"gn_found_pct":57.6,
+"gn_found_pct":58.9,
 "alt_only_pct":5.0
 },
 "commercial":{
-"gn_articles":605,
+"gn_articles":601,
 "alt_articles":3,
-"gn_found_pct":18.0,
+"gn_found_pct":17.5,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,18 +145,18 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":384,
-"alt_articles":56,
-"gn_found_pct":38.8,
-"alt_only_pct":1.8
+"gn_articles":383,
+"alt_articles":58,
+"gn_found_pct":38.4,
+"alt_only_pct":1.7
 }
 },
 "delay":{
 "gn_hours":1.9,
-"gdelt_hours":0.6,
+"gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":202
+"pairs":204
 },
 "misses_gn":[
 {
@@ -200,7 +200,7 @@
 "title":"UBS maintains Centrus Energy at Neutral, lowers price target to $80 from $120",
 "source":"TradingView",
 "date":"2026-12-15T14:11:55+00:00",
-"n":8,
+"n":9,
 "trust":"commercial",
 "query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
@@ -214,10 +214,10 @@
 "site_feeds":false
 },
 {
-"title":"Current price of oil as of Dec. 17, 2026",
+"title":"Current price of oil as of December 17, 2026",
 "source":"Fortune",
 "date":"2026-12-17T12:00:00+00:00",
-"n":7,
+"n":8,
 "trust":"press",
 "query":"Brent crude oil prices",
 "lang":"en",
@@ -290,9 +290,28 @@
 "site_feeds":false
 },
 {
-"title":"EU to Add Record 69.2 GW of Solar in 2026, Installations to Fall in 2027",
-"source":"Mercomindia.com",
-"date":"2026-12-17T05:57:51+00:00",
+"title":"Oil Futures Rebound Amid Gulf Shipping Threats",
+"source":"WSJ",
+"date":"2026-12-17T23:06:46+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"markets"
+],
+"outlets":[
+"Business Recorder",
+"EnergyNow",
+"EnergyNow.com",
+"WSJ"
+],
+"site_feeds":false
+},
+{
+"title":"EU set to install record 69GW of solar capacity in 2026",
+"source":"BusinessGreen",
+"date":"2026-12-15T22:16:34+00:00",
 "n":5,
 "trust":"press",
 "query":"\"SolarPower Europe\"",
@@ -302,33 +321,11 @@
 ],
 "outlets":[
 "BusinessGreen",
-"Mercomindia.com",
+"Traders Union",
 "Trending Now Sustainable Construction",
 "reNEWS"
 ],
 "site_feeds":true
-},
-{
-"title":"Interferry Warns EU That Carbon Taxes Could Threaten Island Lifeline Services",
-"source":"Marine Link",
-"date":"2026-12-16T14:51:02+00:00",
-"n":5,
-"trust":"press",
-"query":"site:marinelink.com oil OR LNG OR Hormuz OR tanker",
-"lang":"en",
-"topics":[
-"markets",
-"gas",
-"carbon"
-],
-"outlets":[
-"Dosya Haber",
-"Euronews.com",
-"Marine Link",
-"Türkiye Today",
-"Vietnam.vn"
-],
-"site_feeds":false
 },
 {
 "title":"EDF autorise Framatome à construire une forge d’un milliard d’euros",
@@ -349,6 +346,26 @@
 "Tesla Mag"
 ],
 "site_feeds":true
+},
+{
+"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
+"source":"Reuters",
+"date":"2026-12-14T15:01:53+00:00",
+"n":5,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"CNBC",
+"Inspenet",
+"Reuters",
+"Yahoo Finance"
+],
+"site_feeds":false
 },
 {
 "title":"Les stocks de gaz à un niveau exceptionnellement bas",
@@ -514,27 +531,45 @@
 "Vietnam.vn"
 ],
 "site_feeds":false
-},
-{
-"title":"Solidion Technology rachète les batteries LiFePO4 d'Expion pour environ 2 M$",
-"source":"energynews.pro",
-"date":"2026-12-16T21:01:58+00:00",
-"n":4,
-"trust":"press",
-"query":"stockage batteries électricité France",
-"lang":"fr",
-"topics":[
-"deal",
-"power"
-],
-"outlets":[
-"TradingView",
-"energynews.pro"
-],
-"site_feeds":false
 }
 ],
 "misses_alt":[
+{
+"title":"La Sierra Leone veut plus que doubler l'accès à l'électricité avec Mission 300",
+"source":"energynews.pro",
+"date":"2026-12-18T14:31:58+00:00",
+"n":2,
+"trust":"press",
+"query":"acc",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"energynews.pro",
+"fr.allafrica.com"
+],
+"link":"https://energynews.pro/la-sierra-leone-veut-plus-que-doubler-lacces-a-lelectricite-avec-mission-300",
+"via":"feed",
+"noai":true
+},
+{
+"title":"Chint mise sur les disjoncteurs intelligents et prépare les architectures photovoltaïques en 2 000 V",
+"source":"pv magazine France",
+"date":"2026-12-18T14:00:00+00:00",
+"n":1,
+"trust":"press",
+"query":"site:pv-magazine.fr",
+"lang":"fr",
+"topics":[
+"renewables"
+],
+"outlets":[
+"pv magazine France"
+],
+"link":"https://www.pv-magazine.fr/2026/12/18/chint-mise-sur-les-disjoncteurs-intelligents-et-prepare-les-architectures-photovoltaiques-en-2-000-v/",
+"via":"feed"
+},
 {
 "title":"Des modules photovoltaïques CIGS souples testés en mer à Naples",
 "source":"pv magazine France",
@@ -551,24 +586,6 @@
 ],
 "link":"https://www.pv-magazine.fr/2026/12/18/des-modules-photovoltaiques-cigs-souples-testes-en-mer-a-naples/",
 "via":"feed"
-},
-{
-"title":"The Red Sea Could Become the Next Strait of Hormuz",
-"source":"OilPrice.com",
-"date":"2026-12-18T12:30:00+00:00",
-"n":1,
-"trust":"press",
-"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"OilPrice.com"
-],
-"link":"https://oilprice.com/Energy/Energy-General/The-Red-Sea-Could-Become-the-Next-Strait-of-Hormuz.html",
-"via":"feed",
-"noai":true
 },
 {
 "title":"Le CEA-liten et Adele Hydrogen testent un électrolyseur français sans métaux rares",
@@ -850,21 +867,6 @@
 ],
 "link":"https://gr.euronews.com/2026/12/14/bp-agrees-to-sell-north-sea-business-to-serica-energy-for-up-to-334bn",
 "via":"gdelt"
-},
-{
-"title":"BP согласилась продать бизнес на Северном море Serica Energy за $3,6 млрд",
-"source":"Euronews.com",
-"date":"2026-12-14T09:15:00+00:00",
-"n":1,
-"trust":"press",
-"query":"site:euronews.com energy OR electricity OR gas OR carbon OR nuclear",
-"lang":"en",
-"topics":[],
-"outlets":[
-"Euronews.com"
-],
-"link":"https://ru.euronews.com/2026/12/14/bp-agrees-to-sell-north-sea-business-to-serica-energy-for-up-to-334bn",
-"via":"gdelt"
 }
 ],
 "history":[
@@ -930,12 +932,12 @@
 },
 {
 "date":"2026-12-18",
-"gn_found_pct":14.6,
-"gn_found_with_site_pct":18.7,
-"alt_only_pct":11.6,
-"gn_stories":2187,
-"alt_stories":189,
-"gdelt_hours":0.6,
+"gn_found_pct":14.5,
+"gn_found_with_site_pct":18.8,
+"alt_only_pct":11.7,
+"gn_stories":2171,
+"alt_stories":188,
+"gdelt_hours":0.7,
 "gn_hours":1.9
 }
 ]
