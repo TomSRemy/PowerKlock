@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-18T12:47:44+00:00",
+ "updated": "2026-12-18T13:47:31+00:00",
  "outlets": [
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Alternatives économiques",
+   "site": "alternatives-economiques.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
   {
    "outlet": "Belga Share",
    "site": "belgashare.be",
@@ -20,14 +32,14 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Gulf Today",
-   "site": "gulftoday.ae",
+   "outlet": "Il Foglio",
+   "site": "ilfoglio.it",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Il Foglio",
-   "site": "ilfoglio.it",
+   "outlet": "International Business Times",
+   "site": "mx.ibtimes.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
