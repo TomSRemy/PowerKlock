@@ -3,6 +3,13 @@
 PowerKlock is a French and European power-market dashboard: a static site (vanilla JS, Chart.js) fed by GitHub
 Actions jobs that write JSON into `data/`. These rules come from the owner; follow them on every change.
 
+## Reader
+- **The reader is the French power professional who is not a trader** (origination, PPA buyers and sellers, industrial
+  energy managers, developers, consultants, specialised journalists; owner, 18 Dec. 2026): no need to explain spot, Cal
+  or TTF, every text and chart says what changed and why. Beginners come through the site, never through the mails.
+  It stays a personal project for fun and may go in every direction: new ideas are welcome, as long as each one
+  reuses the same figures and the same daily reading (one writer) rather than telling the day again its own way.
+
 ## Before pushing
 - **Run `scripts/check_before_push.sh`** before every push (or once per clone `git config core.hooksPath .githooks`:
   the pre-push hook runs it). It runs the fast "Site tests" checks in about 2 minutes (lint, JS syntax, calculations,
