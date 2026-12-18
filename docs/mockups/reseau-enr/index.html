@@ -877,6 +877,13 @@ function drawX(c, z) {
 let tt = 0, last = performance.now(), lastDraw = 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const REC = /[?&]rec\b/.test(location.search);   // ?rec: redraw at every frame, for a frame-exact recording
+// recording only: place the camera (a point of the map at the centre of the view, at zoom k) and set how fast flat and relief blend
+let MORPH = 1.8;
+if (REC) {
+  window.pkCam = (lon, lat, k) => { view.k = k; view.x = W / 2 - (lon * K * fit.s + fit.ox) * k; view.y = Hh / 2 - (-lat * fit.s + fit.oy) * k; project(); dirty = true; };
+  window.pkHome = () => lonlat(W / 2, Hh / 2);
+  window.pkMorph = v => { MORPH = v; };
+}
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
   if (playing && YR) {
@@ -886,7 +893,7 @@ function frame(now) {
     YP = np; Hf = (np - YDI) * 24;
   } else if (playing) Hf = (Hf + dt * SPD[spd] / 2.4) % NF;
   if (playing) { if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } if (now - lastDraw > (REC ? 0 : mode === 'rel' ? 30 : 70)) { dirty = true; stripMark(); } }
-  const rk = mode === 'rel' && glReady() ? 1 : 0; if (relK !== rk) { relK = Math.max(0, Math.min(1, relK + (rk > relK ? 1 : -1) * dt * 1.8)); dirty = true; }
+  const rk = mode === 'rel' && glReady() ? 1 : 0; if (relK !== rk) { relK = Math.max(0, Math.min(1, relK + (rk > relK ? 1 : -1) * dt * MORPH)); dirty = true; }
   if (dirty) { drawStatic(); glDraw(); lastDraw = now; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
