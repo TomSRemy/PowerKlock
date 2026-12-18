@@ -184,7 +184,7 @@
     const lf = await PKW.draw('fr-reg-lf', 'reg-lf', { win: lw });
     PKW.periodButtons('reg-lf', LF_WIN.options.map(o => [o[0], { day: 'D', '7': '7D', '30': '30D', ytd: 'YTD' }[o[0]] || o[0]]), lw, v => {
       window._regLfWin = v;
-      PKW.draw('fr-reg-lf', 'reg-lf', { win: v }).then(r => { if (r && r.label) document.getElementById('reg-lf-title').textContent = 'Wind & solar load factors · ' + r.label; });
+      PKW.draw('fr-reg-lf', 'reg-lf', { win: v }).then(r => { if (r && r.label) document.getElementById('reg-lf-title').textContent = ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Facteurs de charge éolien et solaire · ' : 'Wind & solar load factors · ') + r.label; });
     });
     const sel = document.getElementById('reg-region');
     if (sel && !sel.options.length) { sel.innerHTML = REGIONS.map(r => `<option value="${r}">${r}</option>`).join(''); sel.value = 'Occitanie'; }
@@ -205,7 +205,7 @@
     const L = lf && lf.L;
     if (!L) { if (upd) upd.textContent = 'Regional éCO2mix not reachable'; return; }
     if (upd) upd.textContent = 'RTE éCO2mix régional · ' + _renFmtDay(L.day);
-    document.getElementById('reg-lf-title').textContent = 'Wind & solar load factors · ' + (lf.label || _renFmtDay(L.day));
+    document.getElementById('reg-lf-title').textContent = ((!window.PKI18n || PKI18n.lang !== 'en') ? 'Facteurs de charge éolien et solaire · ' : 'Wind & solar load factors · ') + (lf.label || _renFmtDay(L.day));
     document.getElementById('reg-table-title').textContent = 'Regions · daily averages · ' + _renFmtDay(L.day);
     const rows = L.rows.slice().sort((a, b) => (b.cons || 0) - (a.cons || 0));
     const sum = k => rows.reduce((a, r) => a + (+r[k] || 0), 0);
