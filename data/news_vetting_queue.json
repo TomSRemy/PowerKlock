@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:47:04+00:00",
+ "updated": "2026-12-18T18:47:49+00:00",
  "outlets": [
   {
    "outlet": "Africanews",
@@ -22,6 +22,12 @@
   {
    "outlet": "EU-Startups",
    "site": "eu-startups.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "France 3 Régions",
+   "site": "france3-regions.franceinfo.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -52,12 +58,6 @@
   {
    "outlet": "Le360",
    "site": "fr.le360.ma",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Medias24",
-   "site": "medias24.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -94,12 +94,6 @@
   {
    "outlet": "The Independent",
    "site": "independent.co.uk",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "www.leconseilpatrimoine.fr",
-   "site": "leconseilpatrimoine.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
