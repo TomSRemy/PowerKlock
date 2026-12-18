@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T07:58:58+00:00",
+"updated":"2026-12-18T08:58:39+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,28 +7,28 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-11T07:58:58+00:00",
-"to":"2026-12-18T07:58:58+00:00",
+"from":"2026-12-11T08:58:39+00:00",
+"to":"2026-12-18T08:58:39+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2243,
-"alt_stories":179,
-"gn_articles":3368,
-"alt_articles":291,
-"gn_found_pct":13.4,
-"gn_found_with_site_pct":16.7,
-"alt_only_pct":9.5,
-"gn_articles_same_pct":6.2,
+"gn_stories":2221,
+"alt_stories":181,
+"gn_articles":3333,
+"alt_articles":293,
+"gn_found_pct":13.7,
+"gn_found_with_site_pct":17.1,
+"alt_only_pct":9.9,
+"gn_articles_same_pct":6.3,
 "alt_gdelt_articles":140,
-"alt_feed_articles":151
+"alt_feed_articles":153
 },
 "by_topic":{
 "build":{
-"gn_stories":24,
-"gn_found_pct":8.3,
+"gn_stories":23,
+"gn_found_pct":8.7,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
@@ -39,52 +39,52 @@
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":137,
-"gn_found_pct":13.1,
-"alt_stories":13,
-"alt_only_pct":0.0
+"gn_stories":138,
+"gn_found_pct":11.6,
+"alt_stories":14,
+"alt_only_pct":7.1
 },
 "gas":{
-"gn_stories":327,
-"gn_found_pct":17.4,
+"gn_stories":318,
+"gn_found_pct":16.7,
 "alt_stories":34,
 "alt_only_pct":14.7
 },
 "geopolitics":{
-"gn_stories":360,
-"gn_found_pct":39.2,
+"gn_stories":356,
+"gn_found_pct":40.7,
 "alt_stories":52,
 "alt_only_pct":5.8
 },
 "markets":{
-"gn_stories":123,
-"gn_found_pct":10.6,
+"gn_stories":118,
+"gn_found_pct":10.2,
 "alt_stories":6,
 "alt_only_pct":16.7
 },
 "other":{
-"gn_stories":871,
-"gn_found_pct":7.6,
+"gn_stories":860,
+"gn_found_pct":7.9,
 "alt_stories":44,
-"alt_only_pct":13.6
+"alt_only_pct":15.9
 },
 "power":{
-"gn_stories":332,
-"gn_found_pct":5.4,
-"alt_stories":18,
-"alt_only_pct":16.7
+"gn_stories":327,
+"gn_found_pct":5.5,
+"alt_stories":19,
+"alt_only_pct":15.8
 },
 "regulation":{
-"gn_stories":57,
-"gn_found_pct":8.8,
+"gn_stories":58,
+"gn_found_pct":8.6,
 "alt_stories":4,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":352,
-"gn_found_pct":13.9,
-"alt_stories":44,
-"alt_only_pct":4.5
+"gn_stories":354,
+"gn_found_pct":14.1,
+"alt_stories":46,
+"alt_only_pct":4.3
 },
 "support":{
 "gn_stories":6,
@@ -95,16 +95,16 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1441,
-"gn_found_pct":18.0,
-"alt_stories":142,
-"alt_only_pct":9.9
+"gn_stories":1431,
+"gn_found_pct":18.2,
+"alt_stories":143,
+"alt_only_pct":10.5
 },
 "fr":{
-"gn_stories":802,
-"gn_found_pct":5.2,
-"alt_stories":37,
-"alt_only_pct":8.1
+"gn_stories":790,
+"gn_found_pct":5.4,
+"alt_stories":38,
+"alt_only_pct":7.9
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2113,
-"alt_articles":221,
-"gn_found_pct":24.9,
-"alt_only_pct":8.1
+"gn_articles":2094,
+"alt_articles":223,
+"gn_found_pct":25.2,
+"alt_only_pct":8.5
 },
 "association":{
 "gn_articles":20,
@@ -127,36 +127,36 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":174,
+"gn_articles":171,
 "alt_articles":20,
-"gn_found_pct":55.2,
+"gn_found_pct":56.1,
 "alt_only_pct":5.0
 },
 "commercial":{
-"gn_articles":633,
+"gn_articles":630,
 "alt_articles":3,
-"gn_found_pct":16.4,
+"gn_found_pct":14.6,
 "alt_only_pct":0.0
 },
 "activist":{
 "gn_articles":24,
 "alt_articles":0,
-"gn_found_pct":83.3,
+"gn_found_pct":79.2,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":401,
+"gn_articles":391,
 "alt_articles":47,
-"gn_found_pct":36.4,
+"gn_found_pct":38.4,
 "alt_only_pct":2.1
 }
 },
 "delay":{
 "gn_hours":2.0,
 "gdelt_hours":0.7,
-"feed_hours":0.9,
+"feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":191
+"pairs":194
 },
 "misses_gn":[
 {
@@ -197,21 +197,23 @@
 "site_feeds":false
 },
 {
-"title":"UBS maintains Centrus Energy at Neutral, lowers price target to $80 from $120",
-"source":"TradingView",
-"date":"2026-12-15T14:11:55+00:00",
-"n":8,
-"trust":"commercial",
-"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"title":"Iron Ore Hits a Four-Year Low With a Bigger Surplus Coming in 2027",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-16T17:30:00+00:00",
+"n":7,
+"trust":"press",
+"query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
 "lang":"en",
-"topics":[
-"markets"
-],
+"topics":[],
 "outlets":[
-"TradingView"
+"Business Recorder",
+"Crude Oil Prices Today | OilPrice.com",
+"Euronext Markets: Real-time Stock Market Data | live",
+"PrimeXBT",
+"Reuters",
+"Trading Economics"
 ],
-"noai":true,
-"site_feeds":false
+"site_feeds":true
 },
 {
 "title":"\"Nous ne laisserons pas la Russie arborer fièrement son drapeau\": les pays de l'Union Européenne ciblent les athlètes russes avec de nouvelles sanctions",
@@ -237,7 +239,7 @@
 {
 "title":"Current price of oil as of December 17, 2026",
 "source":"Fortune",
-"date":"2026-12-17T12:31:53+00:00",
+"date":"2026-12-17T19:31:53+00:00",
 "n":6,
 "trust":"press",
 "query":"Brent crude oil prices",
@@ -245,6 +247,28 @@
 "topics":[],
 "outlets":[
 "Fortune"
+],
+"site_feeds":false
+},
+{
+"title":"Middle East Attacks Cause Upward Blip In Crude Trading, But Continued Downward Spiral Seems Certain",
+"source":"Ship & Bunker",
+"date":"2026-12-16T17:56:45+00:00",
+"n":6,
+"trust":"press",
+"query":"site:shipandbunker.com LNG OR Hormuz OR EU ETS",
+"lang":"en",
+"topics":[
+"markets",
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"CNBC",
+"Inspenet",
+"Reuters",
+"Ship & Bunker",
+"Yahoo Finance"
 ],
 "site_feeds":false
 },
@@ -290,44 +314,20 @@
 "site_feeds":false
 },
 {
-"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
-"source":"Haaretz",
-"date":"2026-12-12T06:55:00+00:00",
+"title":"Wells Fargo downgrades Carrier Global to Equal-Weight from Overweight, lowers price target to $54 from $65",
+"source":"TradingView",
+"date":"2026-12-15T13:04:54+00:00",
 "n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
 "topics":[
-"geopolitics"
+"markets"
 ],
 "outlets":[
-"BigGo Finance",
-"EnergyNow.com",
-"FXEmpire",
-"Haaretz",
-"Yahoo Finance"
+"TradingView"
 ],
-"site_feeds":false
-},
-{
-"title":"Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
-"source":"IEA - International Energy Agency",
-"date":"2026-12-17T06:00:00+00:00",
-"n":5,
-"trust":"press",
-"query":"site:iea.org electricity OR power OR renewables OR gas OR nuclear",
-"lang":"en",
-"topics":[
-"markets",
-"gas",
-"geopolitics"
-],
-"outlets":[
-"CNBC",
-"IEA - International Energy Agency",
-"Natural Gas Intelligence",
-"Pipeline and Gas Journal"
-],
+"noai":true,
 "site_feeds":false
 },
 {
@@ -350,21 +350,43 @@
 "site_feeds":true
 },
 {
-"title":"Oil Futures Rebound Amid Gulf Shipping Threats",
-"source":"WSJ",
-"date":"2026-12-16T21:06:46+00:00",
+"title":"Telehouse signs second 10-year PPA with RWE as London campus expands",
+"source":"Techerati",
+"date":"2026-12-16T19:12:01+00:00",
 "n":5,
 "trust":"press",
-"query":"Brent crude oil prices",
+"query":"\"power purchase agreement\" Europe",
 "lang":"en",
 "topics":[
-"markets"
+"renewables",
+"markets",
+"deal"
 ],
 "outlets":[
-"Business Recorder",
-"EnergyNow",
+"BeBeez International",
+"Data Center Dynamics",
+"Techerati",
+"Telecompaper"
+],
+"site_feeds":false
+},
+{
+"title":"OPINION | Demand slump ahead? Asia's fuel imports remain soft despite supply rebound",
+"source":"Baird Maritime",
+"date":"2026-12-14T10:35:10+00:00",
+"n":5,
+"trust":"press",
+"query":"site:bairdmaritime.com Hormuz OR tanker OR LNG",
+"lang":"en",
+"topics":[
+"markets",
+"gas"
+],
+"outlets":[
+"Baird Maritime",
 "EnergyNow.com",
-"WSJ"
+"Quantum Commodity Intelligence",
+"TradingView"
 ],
 "site_feeds":false
 },
@@ -430,24 +452,6 @@
 "site_feeds":false
 },
 {
-"title":"Oil prices: Brent crude falls below $85/bbl for first time since August",
-"source":"The Economic Times",
-"date":"2026-12-11T11:11:46+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"The Economic Times",
-"UkrMedia News",
-"www.thenationalnews.com"
-],
-"site_feeds":false
-},
-{
 "title":"TROOPS signs $1B annual environmental commodities deal with Aither By Investing.com",
 "source":"Investing.com India",
 "date":"2026-12-15T13:47:30+00:00",
@@ -469,22 +473,20 @@
 "site_feeds":false
 },
 {
-"title":"Téhéran dit avoir touché quatre pétroliers dans le détroit d’Ormuz",
-"source":"Connaissance des Énergies",
-"date":"2026-12-18T01:50:10+00:00",
-"n":4,
-"trust":"press",
-"query":"site:connaissancedesenergies.org/afp pétrole OR gaz OR électricité OR Ormuz OR énergie OR EDF OR nucléaire OR RTE",
-"lang":"fr",
+"title":"Needham maintains Autolus Therapeutics at Buy, keeps price target at $10",
+"source":"TradingView",
+"date":"2026-12-15T11:43:51+00:00",
+"n":5,
+"trust":"commercial",
+"query":"site:tradingview.com/news electricity OR power price Germany OR France",
+"lang":"en",
 "topics":[
-"geopolitics"
+"deal"
 ],
 "outlets":[
-"Connaissance des Énergies",
-"The Times of Israël",
-"Vietnam.vn",
-"وكالة سبأ"
+"TradingView"
 ],
+"noai":true,
 "site_feeds":false
 },
 {
@@ -522,40 +524,53 @@
 "site_feeds":true
 },
 {
-"title":"Houthi attack on Saudi power plant - Al Jazeera",
-"source":"Al Jazeera",
-"date":"2026-12-17T06:46:16+00:00",
+"title":"FAIT DU JOUR Ligne THT : 500 personnes, beaucoup de questions, peu de réponses",
+"source":"Objectif Gard",
+"date":"2026-12-17T06:07:46+00:00",
 "n":4,
 "trust":"press",
-"query":"site:aljazeera.com oil OR gas OR Hormuz OR LNG OR energy",
-"lang":"en",
-"topics":[
-"geopolitics",
-"power"
-],
+"query":"RTE électricité réseau",
+"lang":"fr",
+"topics":[],
 "outlets":[
-"Al Jazeera",
-"Business Recorder"
+"La Provence",
+"Objectif Gard"
 ],
 "site_feeds":false
 }
 ],
 "misses_alt":[
 {
-"title":"Changement d’échelle dans le PV offshore : les Français SolarinBlue et Offsolar fusionnent leurs activités",
+"title":"Entech porte à 80 millions d’euros son financement bancaire syndiqué",
 "source":"pv magazine France",
-"date":"2026-12-18T07:30:00+00:00",
+"date":"2026-12-18T08:30:00+00:00",
 "n":1,
 "trust":"press",
 "query":"site:pv-magazine.fr",
 "lang":"fr",
 "topics":[
-"renewables"
+"renewables",
+"deal"
 ],
 "outlets":[
 "pv magazine France"
 ],
-"link":"https://www.pv-magazine.fr/2026/12/18/changement-dechelle-dans-le-pv-offshore-les-francais-solarinblue-et-offsolar-fusionnent-leurs-activites/",
+"link":"https://www.pv-magazine.fr/2026/12/18/entech-porte-a-80-millions-deuros-son-financement-bancaire-syndique/",
+"via":"feed"
+},
+{
+"title":"Zagreb to self-fund construction of waste-to-energy plant",
+"source":"Balkan Green Energy News",
+"date":"2026-12-18T08:04:49+00:00",
+"n":1,
+"trust":"press",
+"query":"site:balkangreenenergynews.com",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Balkan Green Energy News"
+],
+"link":"https://balkangreenenergynews.com/zagreb-to-self-fund-construction-of-waste-to-energy-plant/?utm_source=rss&utm_medium=rss&utm_campaign=zagreb-to-self-fund-construction-of-waste-to-energy-plant",
 "via":"feed"
 },
 {
@@ -889,11 +904,11 @@
 },
 {
 "date":"2026-12-18",
-"gn_found_pct":13.4,
-"gn_found_with_site_pct":16.7,
-"alt_only_pct":9.5,
-"gn_stories":2243,
-"alt_stories":179,
+"gn_found_pct":13.7,
+"gn_found_with_site_pct":17.1,
+"alt_only_pct":9.9,
+"gn_stories":2221,
+"alt_stories":181,
 "gdelt_hours":0.7,
 "gn_hours":2.0
 }
