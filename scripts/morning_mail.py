@@ -389,9 +389,7 @@ def journal(today, E, ed, wk, mine):
         imgs.append(rel)
         return f'<img src="cid:{esc(name)}" alt="{esc(alt)}" width="{width}" style="display:block;width:100%;max-width:{width}px;height:auto;border:0">'
 
-    # ── header: brand, date, title, weather, tiles ──
-    w = E.get('weather') or {}
-    # the icon with an empty alt: images blocked, its label beside it says the same, and a cut « Nu… » was shown
+    # ── header: brand, date, headline, brief, tiles ──
     cells = []
     for r in E.get('markets') or []:
         c = r.get('chg') or 0
@@ -442,17 +440,14 @@ def journal(today, E, ed, wk, mine):
     tiles = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
     srcs = ', '.join(sorted({r.get('src') for r in E.get('markets') or [] if r.get('src')}))
     brief_sep = f'</p><p style="{f};margin:10px 0 0;font-size:15.5px;line-height:1.6;color:#121212">'   # the brief's second paragraph
-    # the top of the mail (the owner, 18 Dec. 2026, mock-up A): the logo and the date on one line, the title in the
-    # mail's own face with the price weather beside it, then the reading before the figures (« Le point du matin »
-    # above the tiles) and the three blocks under the same kind of heading
     kk = lambda t, top=18: f'<p style="{f};margin:{top}px 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;{green}">{t}</p>'  # noqa: E731
-    # the top (the owner, 18 Dec. 2026, mock-up 1b without its yellow rule): a thin line (logo, edition and date), then
-    # the day's headline in the articles' serif under « Le point du matin » in the brand's yellow, the brief, and the
-    # price weather under it. Without a headline (weekly, or a brief the morning task did not write) the text follows
-    # the heading directly
+    # the top (the owner, 18 Dec. 2026): a thin line with the edition's logo and the date, then « Le point du matin »
+    # in the brand's yellow, the day's headline in the articles' serif and the brief, above the prices (the reading
+    # before the figures); the three blocks under the same kind of heading. Without a headline (weekly, or a brief
+    # the morning task did not write) the text follows the heading directly
     ttl = E.get('brief_title') if E.get('brief') else None
-    wline = (f'<p style="{f};margin:12px 0 0;font-size:12px;color:#6B6B6B">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 18).replace("display:block;width:100%;max-width:18px", "display:inline-block;width:18px;vertical-align:middle")} '
-             f'<b style="color:#121212">{esc(w["label"][0])}</b> · {esc(w["sub"][0])}</p>') if w.get('kind') in WEATHER_ICON else ''
+    # no price weather at the top any more (the owner, 18 Dec. 2026: « pas convaincu de l'ajout dans le mail »): the
+    # Spot France tile gives the day's move just below
     head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0">'
             # the edition's own logo (the owner, 18 Dec. 2026: « je veux que ce soit l'image de marque », L5b): « 7 O'Klock »
             # in the wordmark's face, PowerKlock's clock in place of the O (assets/logo-7oklock.png), the date beside it;
@@ -466,7 +461,6 @@ def journal(today, E, ed, wk, mine):
                + f'<p style="{f};margin:0;font-size:15.5px;line-height:1.6;color:#121212">{brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
                + (f'<p style="{f};margin:6px 0 0;font-size:12.5px;color:#6B6B6B">À lire : ' + ' · '.join(f'<a href="{esc(x["link"])}" style="color:#6B6B6B">{esc(x["source"])}</a>' for x in E.get('brief_links') or []) + '</p>' if E.get('brief_links') else '')
                if E.get('brief') else '')
-            + wline
             + kk('Les prix de la semaine' if wk else 'Les prix du jour').replace('0 6px', '0 2px')
             + f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{tiles}</table>'
             + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:6px 0 0">Sources : {esc(srcs)}. {"Variation sur la semaine. " if wk else ""}Chaque tuile ouvre sa page sur le site.</p>'
