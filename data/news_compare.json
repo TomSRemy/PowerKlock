@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-18T11:58:29+00:00",
+"updated":"2026-12-18T12:59:38+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,83 +7,83 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-11T11:58:29+00:00",
-"to":"2026-12-18T11:58:29+00:00",
+"from":"2026-12-11T12:59:38+00:00",
+"to":"2026-12-18T12:59:38+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2210,
-"alt_stories":187,
-"gn_articles":3309,
-"alt_articles":305,
-"gn_found_pct":14.0,
-"gn_found_with_site_pct":18.0,
-"alt_only_pct":11.2,
-"gn_articles_same_pct":6.3,
-"alt_gdelt_articles":151,
-"alt_feed_articles":154
+"gn_stories":2197,
+"alt_stories":190,
+"gn_articles":3301,
+"alt_articles":312,
+"gn_found_pct":14.2,
+"gn_found_with_site_pct":18.2,
+"alt_only_pct":11.1,
+"gn_articles_same_pct":6.5,
+"alt_gdelt_articles":153,
+"alt_feed_articles":159
 },
 "by_topic":{
 "build":{
 "gn_stories":23,
 "gn_found_pct":8.7,
-"alt_stories":2,
+"alt_stories":3,
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":29,
-"gn_found_pct":6.9,
+"gn_stories":27,
+"gn_found_pct":7.4,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":136,
-"gn_found_pct":12.5,
+"gn_stories":134,
+"gn_found_pct":13.4,
 "alt_stories":13,
 "alt_only_pct":7.7
 },
 "gas":{
-"gn_stories":320,
-"gn_found_pct":17.5,
-"alt_stories":35,
-"alt_only_pct":17.1
+"gn_stories":319,
+"gn_found_pct":19.7,
+"alt_stories":36,
+"alt_only_pct":13.9
 },
 "geopolitics":{
-"gn_stories":368,
-"gn_found_pct":41.8,
-"alt_stories":52,
-"alt_only_pct":5.8
+"gn_stories":366,
+"gn_found_pct":41.0,
+"alt_stories":53,
+"alt_only_pct":7.5
 },
 "markets":{
-"gn_stories":119,
-"gn_found_pct":9.2,
-"alt_stories":6,
-"alt_only_pct":16.7
+"gn_stories":113,
+"gn_found_pct":9.7,
+"alt_stories":7,
+"alt_only_pct":14.3
 },
 "other":{
-"gn_stories":844,
+"gn_stories":852,
 "gn_found_pct":7.3,
-"alt_stories":49,
-"alt_only_pct":18.4
+"alt_stories":50,
+"alt_only_pct":18.0
 },
 "power":{
-"gn_stories":319,
-"gn_found_pct":5.6,
+"gn_stories":314,
+"gn_found_pct":5.7,
 "alt_stories":19,
 "alt_only_pct":15.8
 },
 "regulation":{
-"gn_stories":59,
-"gn_found_pct":6.8,
+"gn_stories":58,
+"gn_found_pct":6.9,
 "alt_stories":4,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":350,
-"gn_found_pct":14.6,
-"alt_stories":46,
+"gn_stories":345,
+"gn_found_pct":15.4,
+"alt_stories":47,
 "alt_only_pct":4.3
 },
 "support":{
@@ -95,14 +95,14 @@
 },
 "by_lang":{
 "en":{
-"gn_stories":1411,
-"gn_found_pct":18.8,
-"alt_stories":147,
-"alt_only_pct":10.9
+"gn_stories":1399,
+"gn_found_pct":18.9,
+"alt_stories":150,
+"alt_only_pct":10.7
 },
 "fr":{
-"gn_stories":799,
-"gn_found_pct":5.6,
+"gn_stories":798,
+"gn_found_pct":5.8,
 "alt_stories":40,
 "alt_only_pct":12.5
 }
@@ -115,25 +115,25 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2088,
-"alt_articles":228,
-"gn_found_pct":25.4,
-"alt_only_pct":9.6
+"gn_articles":2087,
+"alt_articles":234,
+"gn_found_pct":26.2,
+"alt_only_pct":9.8
 },
 "association":{
-"gn_articles":19,
+"gn_articles":18,
 "alt_articles":0,
 "gn_found_pct":0.0,
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":172,
+"gn_articles":171,
 "alt_articles":20,
-"gn_found_pct":55.8,
+"gn_found_pct":56.1,
 "alt_only_pct":5.0
 },
 "commercial":{
-"gn_articles":613,
+"gn_articles":609,
 "alt_articles":3,
 "gn_found_pct":17.6,
 "alt_only_pct":0.0
@@ -141,22 +141,22 @@
 "activist":{
 "gn_articles":26,
 "alt_articles":0,
-"gn_found_pct":80.8,
+"gn_found_pct":76.9,
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":388,
-"alt_articles":54,
-"gn_found_pct":37.9,
-"alt_only_pct":1.9
+"gn_articles":387,
+"alt_articles":55,
+"gn_found_pct":38.2,
+"alt_only_pct":1.8
 }
 },
 "delay":{
 "gn_hours":1.9,
-"gdelt_hours":0.7,
+"gdelt_hours":0.4,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":196
+"pairs":201
 },
 "misses_gn":[
 {
@@ -197,6 +197,20 @@
 "site_feeds":false
 },
 {
+"title":"Current price of oil as of December 18, 2026",
+"source":"Fortune",
+"date":"2026-12-18T05:41:15+00:00",
+"n":8,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[],
+"outlets":[
+"Fortune"
+],
+"site_feeds":false
+},
+{
 "title":"\"Nous ne laisserons pas la Russie arborer fièrement son drapeau\": les pays de l'Union Européenne ciblent les athlètes russes avec de nouvelles sanctions",
 "source":"RMC Sport",
 "date":"2026-12-11T17:21:11+00:00",
@@ -214,20 +228,6 @@
 "Le Soir",
 "RMC Sport",
 "franceinfo"
-],
-"site_feeds":false
-},
-{
-"title":"Current price of oil as of December 17, 2026",
-"source":"Fortune",
-"date":"2026-12-17T12:00:00+00:00",
-"n":6,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[],
-"outlets":[
-"Fortune"
 ],
 "site_feeds":false
 },
@@ -293,6 +293,29 @@
 "site_feeds":false
 },
 {
+"title":"Oil Prices Fall as New Israeli Government Eases Risk of Unilateral Iran Attack",
+"source":"Haaretz",
+"date":"2026-12-12T06:55:00+00:00",
+"n":6,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"CNBC",
+"Crude Oil Prices Today | OilPrice.com",
+"Haaretz",
+"Inspenet",
+"TradingPedia",
+"富途牛牛"
+],
+"site_feeds":false
+},
+{
 "title":"Wells Fargo downgrades Carrier Global to Equal-Weight from Overweight, lowers price target to $54 from $65",
 "source":"TradingView",
 "date":"2026-12-15T13:04:54+00:00",
@@ -308,6 +331,22 @@
 ],
 "noai":true,
 "site_feeds":false
+},
+{
+"title":"Document - Face au blocage de Rome sur la révision du marché du carbone (ETS), Monique Barbut appelle Emmanuel Macron à intervenir auprès de l’Allemagne et de l’Italie",
+"source":"Contexte",
+"date":"2026-12-17T07:05:16+00:00",
+"n":5,
+"trust":"press",
+"query":"site:contexte.com énergie",
+"lang":"fr",
+"topics":[
+"carbon"
+],
+"outlets":[
+"Contexte"
+],
+"site_feeds":true
 },
 {
 "title":"Telehouse signs second 10-year PPA with RWE as London campus expands",
@@ -331,44 +370,26 @@
 "site_feeds":false
 },
 {
-"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
-"source":"Reuters",
-"date":"2026-12-14T15:01:53+00:00",
+"title":"Interferry Warns EU That Carbon Taxes Could Threaten Island Lifeline Services",
+"source":"Marine Link",
+"date":"2026-12-16T14:51:02+00:00",
 "n":5,
 "trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Recorder",
-"CNBC",
-"Inspenet",
-"Reuters",
-"Yahoo Finance"
-],
-"site_feeds":false
-},
-{
-"title":"OPINION | Demand slump ahead? Asia's fuel imports remain soft despite supply rebound",
-"source":"Baird Maritime",
-"date":"2026-12-14T10:35:10+00:00",
-"n":5,
-"trust":"press",
-"query":"site:bairdmaritime.com Hormuz OR tanker OR LNG",
+"query":"site:marinelink.com oil OR LNG OR Hormuz OR tanker",
 "lang":"en",
 "topics":[
 "markets",
-"gas"
+"gas",
+"carbon"
 ],
 "outlets":[
-"Baird Maritime",
-"EnergyNow.com",
-"Quantum Commodity Intelligence",
-"TradingView"
+"Dosya Haber",
+"Euronews.com",
+"Marine Link",
+"Türkiye Today",
+"Vietnam.vn"
 ],
-"site_feeds":true
+"site_feeds":false
 },
 {
 "title":"Les stocks de gaz à un niveau exceptionnellement bas",
@@ -431,25 +452,6 @@
 "site_feeds":true
 },
 {
-"title":"TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG aux Etats-Unis",
-"source":"euro petrole",
-"date":"2026-12-18T09:34:52+00:00",
-"n":4,
-"trust":"press",
-"query":"GNL Europe approvisionnement",
-"lang":"fr",
-"topics":[
-"gas"
-],
-"outlets":[
-"Boursier.com",
-"Zonebourse",
-"Zonebourse Suisse",
-"euro petrole"
-],
-"site_feeds":true
-},
-{
 "title":"Solaire à Wallis-et-Futuna : la CRE veut relever les objectifs, mais le réseau doit suivre",
 "source":"L'Energeek",
 "date":"2026-12-17T19:52:13+00:00",
@@ -488,22 +490,6 @@
 "site_feeds":false
 },
 {
-"title":"Document - Face au blocage de Rome sur la révision du marché du carbone (ETS), Monique Barbut appelle Emmanuel Macron à intervenir auprès de l’Allemagne et de l’Italie",
-"source":"Contexte",
-"date":"2026-12-17T07:05:16+00:00",
-"n":4,
-"trust":"press",
-"query":"site:contexte.com énergie",
-"lang":"fr",
-"topics":[
-"carbon"
-],
-"outlets":[
-"Contexte"
-],
-"site_feeds":true
-},
-{
 "title":"FAIT DU JOUR Ligne THT : 500 personnes, beaucoup de questions, peu de réponses",
 "source":"Objectif Gard",
 "date":"2026-12-17T06:07:46+00:00",
@@ -536,25 +522,44 @@
 "Vietnam.vn"
 ],
 "site_feeds":false
+},
+{
+"title":"Solidion Technology rachète les batteries LiFePO4 d'Expion pour environ 2 M$",
+"source":"energynews.pro",
+"date":"2026-12-16T21:01:58+00:00",
+"n":4,
+"trust":"press",
+"query":"stockage batteries électricité France",
+"lang":"fr",
+"topics":[
+"deal",
+"power"
+],
+"outlets":[
+"TradingView",
+"energynews.pro"
+],
+"site_feeds":false
 }
 ],
 "misses_alt":[
 {
-"title":"TotalEnergies Backs 18 Million-Ton Expansion of Texas LNG Project",
-"source":"Crude Oil Prices Today | OilPrice.com",
-"date":"2026-12-18T11:00:00+00:00",
+"title":"The Red Sea Could Become the Next Strait of Hormuz",
+"source":"OilPrice.com",
+"date":"2026-12-18T12:30:00+00:00",
 "n":1,
 "trust":"press",
 "query":"site:oilprice.com Hormuz OR LNG OR Brent OR \"natural gas\" OR Europe",
 "lang":"en",
 "topics":[
-"gas"
+"geopolitics"
 ],
 "outlets":[
-"Crude Oil Prices Today | OilPrice.com"
+"OilPrice.com"
 ],
-"link":"https://oilprice.com/Company-News/TotalEnergies-Backs-18-Million-Ton-Expansion-of-Texas-LNG-Project.html",
-"via":"gdelt"
+"link":"https://oilprice.com/Energy/Energy-General/The-Red-Sea-Could-Become-the-Next-Strait-of-Hormuz.html",
+"via":"feed",
+"noai":true
 },
 {
 "title":"Le CEA-liten et Adele Hydrogen testent un électrolyseur français sans métaux rares",
@@ -932,12 +937,12 @@
 },
 {
 "date":"2026-12-18",
-"gn_found_pct":14.0,
-"gn_found_with_site_pct":18.0,
-"alt_only_pct":11.2,
-"gn_stories":2210,
-"alt_stories":187,
-"gdelt_hours":0.7,
+"gn_found_pct":14.2,
+"gn_found_with_site_pct":18.2,
+"alt_only_pct":11.1,
+"gn_stories":2197,
+"alt_stories":190,
+"gdelt_hours":0.4,
 "gn_hours":1.9
 }
 ]
