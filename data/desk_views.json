@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:32:20+00:00",
+ "updated": "2026-12-18T06:32:17+00:00",
  "about": "The latest market note of each desk: date, link, the headline of each section (never the text), and the direction its words lean to per market (up, down, flat). PowerBrunch says each thesis in its own words.",
  "desks": [
   {
@@ -24,29 +24,6 @@
    "lean": {
     "oil": "down",
     "gas": "down"
-   }
-  },
-  {
-   "desk": "ElCom",
-   "date": "2026-12-15",
-   "link": "https://www.elcom.admin.ch/dam/fr/sd-web/7X5csI61u09p/Rapport%20de%20march%C3%A9%20du%2015-12-2026.pdf",
-   "title": "Rapport de marché du 15 déc. 2026",
-   "headlines": [
-    {
-     "section": "Spot",
-     "headline": "Nach den Preisspitzen der vergangenen Woche zeigten sich am Spotmarkt am Montag nochmals deutliche Preisspitzen."
-    },
-    {
-     "section": "Équilibrage",
-     "headline": "In der Regelzone zeigten sich auch die Prognoseabweichungen am Montag in Form von stärkerer und anhaltender Unausgeglichenheit und hohen SRE Aktivierungen."
-    },
-    {
-     "section": "Marché à terme",
-     "headline": "Am Terminmarkt fielen die Preise vor allem bei den kurzfristigen Produkten deutlich."
-    }
-   ],
-   "lean": {
-    "power": "down"
    }
   },
   {
@@ -84,6 +61,29 @@
     "oil": "down",
     "co2": "down",
     "gas": "down",
+    "power": "down"
+   }
+  },
+  {
+   "desk": "ElCom",
+   "date": "2026-12-15",
+   "link": "https://www.elcom.admin.ch/dam/fr/sd-web/7X5csI61u09p/Rapport%20de%20march%C3%A9%20du%2015-12-2026.pdf",
+   "title": "Rapport de marché du 15 déc. 2026",
+   "headlines": [
+    {
+     "section": "Spot",
+     "headline": "Nach den Preisspitzen der vergangenen Woche zeigten sich am Spotmarkt am Montag nochmals deutliche Preisspitzen."
+    },
+    {
+     "section": "Équilibrage",
+     "headline": "In der Regelzone zeigten sich auch die Prognoseabweichungen am Montag in Form von stärkerer und anhaltender Unausgeglichenheit und hohen SRE Aktivierungen."
+    },
+    {
+     "section": "Marché à terme",
+     "headline": "Am Terminmarkt fielen die Preise vor allem bei den kurzfristigen Produkten deutlich."
+    }
+   ],
+   "lean": {
     "power": "down"
    }
   },
