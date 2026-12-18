@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T13:47:31+00:00",
+ "updated": "2026-12-18T14:36:03+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -50,14 +50,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Millavois.com",
-   "site": "millavois.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
+   "outlet": "Moneylife",
+   "site": "moneylife.in",
    "n": 1,
    "first_seen": "2026-12-18"
   },
