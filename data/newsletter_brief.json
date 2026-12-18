@@ -1,24 +1,24 @@
 {
- "asof": "2026-12-17",
- "written": "2026-12-17T04:52:35+00:00",
+ "asof": "2026-12-18",
+ "written": "2026-12-18T04:53:27+00:00",
  "daily": [
   {
-   "topic": "Gaz et courbe",
-   "topic_en": "Gas and curve",
-   "text": "Le gaz a perdu 5 % mercredi, à 67 €/MWh, sa plus basse clôture depuis le 31 août. Janvier suit (−7 %, 170 €/MWh), mais pas les années suivantes : depuis le 1er décembre, le Cal 27 a perdu 7 % quand le Cal 28 en a gagné 9 %.",
-   "text_en": "Gas lost 5 % on Wednesday, to 67 €/MWh, its lowest close since 31 August. January follows (−7 %, 170 €/MWh), but not later years: since 1 December, Cal 27 has lost 7 % while Cal 28 gained 9 %."
+   "topic": "Ormuz",
+   "topic_en": "Hormuz",
+   "text": "L'Iran a frappé au moins huit pétroliers en vingt-quatre heures, sa plus forte vague d'attaques depuis le début de la guerre. Le Brent a pris 4 % mercredi, à 89,7 $/baril, le gaz rebondit de 3,6 %, à 69 €/MWh, et le Cal 27 regagne 4 %, à 113 €/MWh.",
+   "text_en": "Iran struck at least eight oil tankers in twenty-four hours, its biggest wave of attacks since the war began. Brent gained 4 % on Wednesday, to 89.7 $/barrel, gas rebounds 3.6 %, to 69 €/MWh, and Cal 27 regains 4 %, to 113 €/MWh."
   },
   {
    "topic": "Spot",
    "topic_en": "Spot",
-   "text": "Le spot remonte pourtant à 176 €/MWh (+11 %) : Chooz 2 et Chinon 3 sont à l'arrêt jusqu'au 20 décembre et Cruas 4 est arrêté par une grève, selon les arrêts déclarés par EDF. Le nucléaire disponible tombe vers 50 GW, 6,7 GW sous la prévision de l'exploitant.",
-   "text_en": "The spot nevertheless rises to 176 €/MWh (+11 %): Chooz 2 and Chinon 3 are offline until 20 December and Cruas 4 is stopped by a strike, according to EDF's declared outages. Available nuclear falls towards 50 GW, 6.7 GW below the operator's forecast."
+   "text": "Le spot recule pourtant à 164 €/MWh pour ce vendredi (−7 %), au même prix que l'Espagne près de la moitié de la journée.",
+   "text_en": "The spot nevertheless falls to 164 €/MWh for this Friday (−7 %), at the same price as Spain for nearly half the day."
   },
   {
-   "topic": "Noël",
-   "topic_en": "Christmas",
-   "text": "Noël s'annonce plus tendu, malgré le vent fort de vendredi et samedi : environ 2 °C sous les normales du 23 au 25 décembre, et un vent 25 à 30 % sous sa normale les 24 et 25.",
-   "text_en": "Christmas looks tighter, despite strong wind on Friday and Saturday: about 2 °C below normal from 23 to 25 December, and wind 25 to 30 % below normal on the 24th and 25th."
+   "topic": "Nucléaire",
+   "topic_en": "Nuclear",
+   "text": "À Cruas, le réacteur 4 est reparti mercredi après sa grève, mais le réacteur 3 est à l'arrêt fortuit jusqu'à samedi, selon les arrêts déclarés par EDF.",
+   "text_en": "At Cruas, reactor 4 restarted on Wednesday after its strike, but reactor 3 is on an unplanned outage until Saturday, according to EDF's declared outages."
   }
  ],
  "weekly": [
@@ -54,6 +54,29 @@
   }
  ],
  "history": [
+  {
+   "asof": "2026-12-17",
+   "daily": [
+    {
+     "topic": "Gaz et courbe",
+     "topic_en": "Gas and curve",
+     "text": "Le gaz a perdu 5 % mercredi, à 67 €/MWh, sa plus basse clôture depuis le 31 août. Janvier suit (−7 %, 170 €/MWh), mais pas les années suivantes : depuis le 1er décembre, le Cal 27 a perdu 7 % quand le Cal 28 en a gagné 9 %.",
+     "text_en": "Gas lost 5 % on Wednesday, to 67 €/MWh, its lowest close since 31 August. January follows (−7 %, 170 €/MWh), but not later years: since 1 December, Cal 27 has lost 7 % while Cal 28 gained 9 %."
+    },
+    {
+     "topic": "Spot",
+     "topic_en": "Spot",
+     "text": "Le spot remonte pourtant à 176 €/MWh (+11 %) : Chooz 2 et Chinon 3 sont à l'arrêt jusqu'au 20 décembre et Cruas 4 est arrêté par une grève, selon les arrêts déclarés par EDF. Le nucléaire disponible tombe vers 50 GW, 6,7 GW sous la prévision de l'exploitant.",
+     "text_en": "The spot nevertheless rises to 176 €/MWh (+11 %): Chooz 2 and Chinon 3 are offline until 20 December and Cruas 4 is stopped by a strike, according to EDF's declared outages. Available nuclear falls towards 50 GW, 6.7 GW below the operator's forecast."
+    },
+    {
+     "topic": "Noël",
+     "topic_en": "Christmas",
+     "text": "Noël s'annonce plus tendu, malgré le vent fort de vendredi et samedi : environ 2 °C sous les normales du 23 au 25 décembre, et un vent 25 à 30 % sous sa normale les 24 et 25.",
+     "text_en": "Christmas looks tighter, despite strong wind on Friday and Saturday: about 2 °C below normal from 23 to 25 December, and wind 25 to 30 % below normal on the 24th and 25th."
+    }
+   ]
+  },
   {
    "asof": "2026-12-16",
    "daily": [
@@ -308,109 +331,80 @@
      "text_en": "On regulation, the CRE launched on Monday the first period of the PPE3 technology-neutral tender, open to solar, onshore wind and hydro."
     }
    ]
-  },
-  {
-   "asof": "2026-12-07",
-   "daily": [
-    {
-     "topic": "Spot",
-     "topic_en": "Spot",
-     "text": "Le froid fait remonter le spot français à 317 €/MWh pour ce lundi (+29 %), avec un quart d'heure à 628 €/MWh à 9 h, le troisième plus cher de l'année. Les températures sont près de 3 °C sous les normales et le vent souffle à moins d'un cinquième de son niveau habituel. La France reste moins chère que l'Allemagne, à 353 €/MWh.",
-     "text_en": "The cold lifts the French spot to 317 €/MWh for this Monday (+29%), with one quarter-hour at 628 €/MWh at 9:00, the third dearest of the year. Temperatures are nearly 3°C below normal and wind blows at less than a fifth of its usual level. France stays cheaper than Germany, at 353 €/MWh."
-    },
-    {
-     "topic": "Météo",
-     "topic_en": "Weather",
-     "text": "Cette tension devrait être brève : le vent repasserait au-dessus de la normale de mercredi à vendredi, et les températures dépasseraient les normales de 2 à 3 °C les 10 et 11 décembre. Un nouveau rafraîchissement est prévu du 13 au 15, avec un vent proche de la normale.",
-     "text_en": "This tension should be short: wind would rise above normal from Wednesday to Friday, and temperatures would be 2 to 3°C above normal on 10 and 11 December. A new cool spell is expected from 13 to 15, with wind close to normal."
-    },
-    {
-     "topic": "Gaz et Ormuz",
-     "topic_en": "Gas and Hormuz",
-     "text": "Le gaz a fini la semaine à 81 €/MWh, proche de son plus bas depuis deux mois, avant les attaques de pétroliers du week-end près d'Ormuz et de Fujairah. La séance de ce lundi dira si le marché intègre ce risque, qui passe par le GNL du Golfe et pèserait sur l'électricité les jours où les centrales au gaz fixent le prix.",
-     "text_en": "Gas ended the week at 81 €/MWh, close to its lowest in two months, before the weekend's tanker attacks near Hormuz and Fujairah. Today's session will show whether the market prices in this risk, which runs through Gulf LNG and would weigh on power on the days gas plants set the price."
-    },
-    {
-     "topic": "Régulation",
-     "topic_en": "Regulation",
-     "text": "Côté régulation, le Sénat a rejeté dimanche, à l'unanimité, la résiliation des anciens contrats solaires S06-S10 prévue par le budget 2027.",
-     "text_en": "On regulation, the Senate rejected on Sunday, unanimously, the termination of the old S06-S10 solar contracts planned in the 2027 budget."
-    }
-   ]
   }
  ],
  "articles": [
   {
-   "link": "https://www.gossement-avocats.com/blog/plf-2027-rejet-des-motions-de-censure-le-projet-de-loi-de-finances-avec-la-resiliation-des-contrats-dachat-photovoltaiques-dits-s06-s10-et-la-fin-du-tarif-nul-daccis/",
-   "section": "regulation",
-   "what": "L'Assemblée nationale a rejeté les motions de censure le 16 décembre, ce qui adopte le projet de loi de finances avec la résiliation des contrats solaires S06-S10.",
-   "what_en": "The National Assembly rejected the no-confidence motions on 16 December, adopting the finance bill with the termination of the S06-S10 solar contracts."
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
+   "section": "geopolitics",
+   "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+   "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz."
   },
   {
-   "link": "https://www.enerzine.com/nucleaire-le-senat-adopte-le-projet-de-loi-en-premiere-lecture/202526-2026-12",
-   "section": "regulation",
-   "what": "Le texte a été adopté le 14 décembre en première lecture, avec modifications.",
-   "what_en": "The bill was adopted on 14 December at first reading, with amendments."
-  },
-  {
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkt4WjNydXNoZjVjcVRGWFllSHNNMkQtdDVZeFNsN1UwNU9LTXo2dkZmeVpFRW85YkJfbTkySnkxM196aFVPeFZ1ZDdPTTR6STZ1VXRqSDJMSXpsMktoYWdLS1N4eDN4V1pYSzFMZG5BME96OXpqREFsbmRsalZIYi1FXzZwampZMkVNbXFXSzIyUQ?oc=5",
-   "section": "regulation",
-   "what": "Dans sa première évaluation des besoins à 2030 et 2035, la CRE juge les mécanismes existants suffisants pour l'instant.",
-   "what_en": "In its first assessment of needs to 2030 and 2035, the CRE finds existing mechanisms sufficient for now."
-  },
-  {
-   "link": "https://www.greenunivers.com/2026/12/bernard-fontana-installe-un-nouveau-pilote-pour-le-programme-depr-2-dedf-441899/",
-   "section": "nuclear_grid",
-   "what": "EDF change de directeur de la production nucléaire six jours après sa décision d'investir dans les EPR2.",
-   "what_en": "EDF changes its head of nuclear generation six days after deciding to invest in EPR2."
-  },
-  {
-   "link": "https://www.lemonde.fr/planete/article/2026/12/16/nucleaire-edf-investit-par-le-biais-de-sa-filiale-framatome-1-milliard-d-euros-dans-une-nouvelle-forge-au-creusot_6822159_3244.html",
-   "section": "nuclear_grid",
-   "what": "Le projet doit créer près de 200 emplois directs et 570 à 720 emplois indirects, selon EDF.",
-   "what_en": "The project should create about 200 direct jobs and 570 to 720 indirect ones, EDF says."
-  },
-  {
-   "link": "https://www.greenunivers.com/2026/12/les-revenus-des-batteries-baissent-encore-en-novembre-observatoire-441910/",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
    "section": "markets",
-   "what": "Avec une production solaire plus faible, les écarts de prix au cours de la journée se réduisent en novembre.",
-   "what_en": "With lower solar output, intraday price spreads narrowed in November."
+   "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+   "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August."
   },
   {
-   "link": "https://lenergeek.com/2026/12/16/prix-gaz-2027-hausse-facture-menages-europe/",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
+   "section": "geopolitics",
+   "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+   "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer."
+  },
+  {
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
    "section": "supply",
-   "what": "Selon une étude publiée le 16 décembre, la hausse toucherait les ménages européens malgré les économies de chauffage.",
-   "what_en": "According to a study published on 16 December, the rise would hit European households despite heating savings."
+   "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+   "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected."
   },
   {
-   "link": "https://www.renews.biz/onshore-wind/investors-acquire-majority-stake-in-hexagon/",
-   "section": "deals",
-   "what": "La plateforme française d'éolien terrestre regroupe 14 parcs pour 630 MW.",
-   "what_en": "The French onshore wind platform groups 14 farms totalling 630 MW."
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+   "section": "supply",
+   "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+   "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter."
   },
   {
-   "link": "https://www.renews.biz/offshore-wind/vestas-finds-handling-damage-caused-dutch-blade-failure/",
+   "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
+   "section": "regulation",
+   "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+   "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers."
+  },
+  {
+   "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
+   "section": "nuclear_grid",
+   "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+   "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question."
+  },
+  {
+   "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
    "section": "projects",
-   "what": "Vestas écarte un défaut de conception ou de fabrication générale après deux ruptures de pale sur l'éolienne V236.",
-   "what_en": "Vestas rules out a design or general manufacturing fault after two blade breaks on the V236 turbine."
+   "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+   "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender."
   },
   {
-   "link": "https://www.acer.europa.eu/%3Ca%20href%3D%22/news/acer-amends-methodology-eu-electricity-market-coupling-algorithms%22%20hreflang%3D%22en%22%3EACER%20amends%20the%20methodology%20for%20EU%20electricity%20market%20coupling%20algorithms%3C/a%3E",
-   "section": "regulation",
-   "what": "La décision porte sur l'algorithme de couplage des prix et celui des échanges en continu.",
-   "what_en": "The decision covers the price coupling algorithm and the continuous trading one."
-  },
-  {
-   "link": "https://lenergeek.com/2026/12/16/gazole-france-fournisseurs-canada/",
+   "link": "https://carbon-pulse.com/582930/",
    "section": "markets",
-   "what": "La France dit avoir sécurisé 300 000 tonnes de diesel par mois, à trouver en partie à l'étranger.",
-   "what_en": "France says it has secured 300,000 tonnes of diesel a month, partly sourced abroad."
+   "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+   "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027."
   },
   {
-   "link": "https://lenergeek.com/2026/12/16/chauffe-eau-effacement-elax-energie-cre-2026-246/",
-   "section": "regulation",
-   "what": "La CRE autorise Elax Energie à tester une autre mesure de l'électricité dont la consommation est décalée lors d'un pic.",
-   "what_en": "The CRE lets Elax Energie test another way to measure electricity whose use is shifted at a peak."
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
+   "section": "markets",
+   "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+   "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record."
+  },
+  {
+   "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
+   "section": "deals",
+   "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+   "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France."
+  },
+  {
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
+   "section": "projects",
+   "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+   "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea."
   }
  ],
  "articles_week": [
