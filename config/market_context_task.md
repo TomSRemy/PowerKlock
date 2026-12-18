@@ -13,11 +13,15 @@ the TV and the reel show its topics word for word (data/market_digest.json, buil
 1. update the prices (below) and run `python3 scripts/brief_events.py`;
 2. read the files, the Expert view and the news;
 3. **run the web searches** (« A web search just before writing »): before writing a single sentence;
-4. write the brief, commit and push it;
+4. write the brief, then **proofread it** with `python3 scripts/brief_check.py` (figures against the day's data, length,
+   repetition, a fact of the day, causes, what it changes ahead), correct what it points out and run it again; it
+   never blocks (the owner, 18 Dec. 2026: « relecture puis correction, mais pas de blocage : le pire, c'est de ne pas
+   envoyer la newsletter »): whatever remains, commit and push before 06:55 and list the remaining points in the final
+   message. Each new remark from the owner on the brief becomes a check in that script, so it serves every day;
 5. check that the newsletter finds every article chosen, on a fresh pull:
    `git pull -q --rebase origin main && python3 -I -c "import sys,json; sys.path.insert(0,'scripts'); import news_letter as n; it=[i for i in json.load(open('data/news.json'))['items'] if not i.get('noai')]; b=json.load(open('data/newsletter_brief.json')); print(len(n.claude_articles(b['asof'],False,it)), len(b['articles']))"`
    (on Monday also with `True` and `articles_week`); when a number is short, replace the missing article and push again;
-6. sort the new outlets, then the final message.
+6. sort the new outlets, then the final message (with the proofreading points left uncorrected, if any).
 
 ## First: update the site's prices (the owner, 1 Dec. 2026)
 Before reading any file, start the price collection and wait for it, so the text uses the latest closes (the CO₂ and
