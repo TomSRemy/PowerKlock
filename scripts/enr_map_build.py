@@ -67,6 +67,11 @@ REGIONS = {'11': 'Île-de-France', '24': 'Centre-Val de Loire', '27': 'Bourgogne
 KV = {'400kV': 400, '225kV': 225, '150kV': 150, '90kV': 90, '63kV': 63, '45kV': 45}
 
 
+# Offshore wind farms: the register gives only the commune where the cable lands. Approximate centre of each farm
+# (lon, lat), keyed by the RTE substation code of the register; to be replaced by an official perimeter file.
+OFFSHORE = {'B.GUE': (-2.62, 47.16), 'H.FAL': (0.22, 49.89), 'B.SSB': (-2.54, 48.85), 'R.DIE': (1.12, 50.14), 'V.ILE': (-2.51, 46.88),
+            'P.RHO': (4.80, 43.31), 'GRUIS': (3.28, 43.03), 'LEUCA': (3.22, 42.84), 'SALAN': (3.22, 42.84), 'BAULE': (-2.78, 47.24)}
+
 def get(url, tries=4, raw=False):
     for i in range(tries):
         try:
@@ -233,6 +238,7 @@ def static():
     units, dots, links, pos_w = {}, defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0.0, 0.0]), defaultdict(list)
     skipped = defaultdict(float)
     relief = defaultdict(lambda: [0.0, 0.0])
+    off = defaultdict(float)
     code = {p['code_poste']: p for p in postes}
     pending = []
     for r in reg:
@@ -249,8 +255,12 @@ def static():
         m = (r['datemiseenservice_date'] or '')[:7]
         if m >= '2024-01':
             u[tech + '_dated'][m] = u[tech + '_dated'].get(m, 0.0) + mw
-        dots[(round(c[0], 3), round(c[1], 3), tech)][0] += mw   # one dot per commune and technology
-        relief[(round(c[0], 3), round(c[1], 3), cell)][0 if tech == 'w' else 1] += mw   # every commune, rooftops included
+        d = c
+        if r['codetechnologie'] in ('M.POS', 'M.FLO') and r['postesource'] in OFFSHORE:   # drawn out at sea; region, weather cell and substation unchanged
+            d = OFFSHORE[r['postesource']]
+            off[d] += mw
+        dots[(round(d[0], 3), round(d[1], 3), tech)][0] += mw   # one dot per commune and technology
+        relief[(round(d[0], 3), round(d[1], 3), cell)][0 if tech == 'w' else 1] += mw   # every commune, rooftops included
         ps = r['postesource']
         if ps in code:
             links[(ps, cell)][0 if tech == 'w' else 1] += mw
@@ -417,6 +427,7 @@ def static():
     write(os.path.join(OUT, 'relief.json'), {
         'source': 'ODRÉ national registry of installations (Etalab 2.0), per commune',
         'cols': ['lon', 'lat', 'unit', 'windMW', 'solarMW'],
+        'off': [[k[0], k[1], round(v, 1)] for k, v in sorted(off.items())],
         'c': [[k[0], k[1], uidx[k[2]], round(v[0], 2), round(v[1], 2)] for k, v in sorted(relief.items()) if v[0] + v[1] >= 0.01],
     })
     # region outlines for the background (mainland, coordinates at 0.01°, repeated points dropped)
