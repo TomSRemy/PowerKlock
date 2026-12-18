@@ -396,12 +396,12 @@ function relPrep() {
   const cap = relSplat(k => REL.c[k][3] + REL.c[k][4]);
   let mx = 0; for (const v of cap) mx = Math.max(mx, v); REL.ref = mx / 3;
 }
-function relBlur(g) {   // three box passes ≈ a gaussian of about twenty-five kilometres: massifs, not needles
+function relBlur(g) {   // three box passes ≈ a gaussian of about ten kilometres: ridges and valleys stay distinct
   const {nx, ny} = RG, t = new Float32Array(g.length);
   for (let pass = 0; pass < 3; pass++) {
-    for (let y = 0; y < ny; y++) { let acc = 0; const o = y * nx, r = 8;
+    for (let y = 0; y < ny; y++) { let acc = 0; const o = y * nx, r = 3;
       for (let x = -r; x < nx + r; x++) { if (x + r < nx) acc += g[o + x + r]; if (x - r - 1 >= 0) acc -= g[o + x - r - 1]; if (x >= 0) t[o + x] = acc / (2 * r + 1); } }
-    for (let x = 0; x < nx; x++) { let acc = 0; const r = 3;
+    for (let x = 0; x < nx; x++) { let acc = 0; const r = 1;
       for (let y = -r; y < ny + r; y++) { if (y + r < ny) acc += t[(y + r) * nx + x]; if (y - r - 1 >= 0) acc -= t[(y - r - 1) * nx + x]; if (y >= 0) g[y * nx + x] = acc / (2 * r + 1); } }
   }
   return g;
@@ -427,7 +427,7 @@ function relGrid(h) {
 function drawRelief(c, h, h1, a) {
   if (!REL) { relLoad(); return; }
   const {nx, ny, x0, x1, y0, y1} = RG, A = relGrid(h), B = relGrid(h1), z = Math.sqrt(view.k);
-  const ctr = px(2.4, 46.6), HM = Math.min(W, Hh) * 0.052 * z, tilt = 0.58;
+  const ctr = px(2.4, 46.6), HM = Math.min(W, Hh) * 0.06 * z, tilt = 0.58;
   const showW = tech !== 's', showS = tech !== 'w';
   c.lineJoin = 'round'; c.lineCap = 'round';
   const X = new Float32Array(nx), Y = new Float32Array(nx), T = new Float32Array(nx), Sh = new Float32Array(nx);
@@ -479,7 +479,7 @@ void main() {
   float ins = step(0.0, a.x) * step(a.x, 1.0) * step(0.0, a.y) * step(a.y, 1.0);   // the mesh runs past the data box: flat ground out there
   float h = dot(mix(texture(uH0, a).rg, texture(uH1, a).rg, uA), uTech) * ins;
   vec2 p = vec2(mix(uBox.x, uBox.z, a.x) * uP.x + uP.y, -mix(uBox.w, uBox.y, a.y) * uP.z + uP.w);
-  float sc = 0.8 + 0.2 * a.y, T = uHM * sc * pow(min(2.2, h / uRef), 0.6);
+  float sc = 0.8 + 0.2 * a.y, hq = h / uRef, T = uHM * sc * 1.5 * hq / (1.0 + 0.75 * hq);   // near-linear for ordinary output, the rare giants are held back
   vec2 r = vec2(uCtr.x + (p.x - uCtr.x) * sc * uSc + uDx, uCtr.y + (p.y - uCtr.y) * 0.58 * uSc + uOff - T);
   vec2 q = mix(p, r, uRel);
   vh = T / uHM;
@@ -489,7 +489,7 @@ const GFS = `#version 300 es
 precision highp float;
 in vec2 v; in float vh; out vec4 o;
 uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec4 uBox; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg;
-float n(vec2 q) { return pow(min(2.2, dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef), 0.6); }
+float n(vec2 q) { float x = dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef; return 1.5 * x / (1.0 + 0.75 * x); }
 void main() {
   float ins = step(0.0, v.x) * step(v.x, 1.0) * step(0.0, v.y) * step(v.y, 1.0);
   float land = smoothstep(0.35, 0.65, texture(uLand, v).r) * ins;
@@ -508,13 +508,13 @@ void main() {
   // relief, drawn like a physical map: tints by altitude, hillshade from the north-west, contour lines, a flat sea
   vec2 e = vec2(1.0 / 240.0, 1.0 / 180.0);
   float nn = n(v) * ins, gx = n(v + vec2(e.x, 0.0)) - n(v - vec2(e.x, 0.0)), gy = n(v + vec2(0.0, e.y)) - n(v - vec2(0.0, e.y));
-  vec3 N = normalize(vec3(-gx * 13.0, -gy * 13.0, 1.0));
+  vec3 N = normalize(vec3(-gx * 11.0, -gy * 11.0, 1.0));
   float shade = clamp(dot(N, normalize(vec3(-0.62, -0.38, 0.69))), 0.0, 1.0);           // light from the upper left, as on printed maps
-  float t = clamp(nn / 1.45, 0.0, 1.0);
+  float t = clamp(nn / 1.3, 0.0, 1.0);
   vec3 tint = mix(uCw, uCs, hs);
   vec3 low = vec3(0.050, 0.078, 0.082), mid = mix(low, tint, 0.55) * 0.62, high = mix(tint, vec3(0.93, 0.86, 0.70), 0.45) * 0.92;
   vec3 terr = t < 0.3 ? mix(low, mid, t / 0.3) : mix(mid, high, (t - 0.3) / 0.7);
-  float lv = nn * 7.0, cw = max(1e-4, fwidth(lv));
+  float lv = nn * 9.0, cw = max(1e-4, fwidth(lv));
   float iso = (1.0 - smoothstep(0.6 * cw, 1.6 * cw, abs(fract(lv + 0.5) - 0.5))) * smoothstep(0.06, 0.14, nn) * (1.0 - smoothstep(0.35, 0.6, cw));
   terr = terr * (0.34 + 0.78 * shade) * (1.0 - 0.17 * iso);
   float lr = texture(uLand, v).r;
@@ -618,7 +618,7 @@ function glDraw() {
   }
   gl.useProgram(S.pr); gl.bindVertexArray(S.vao);
   for (const [k, u] of [['uH0', 0], ['uH1', 1], ['uLand', 2], ['uCov', 3], ['uId', 4], ['uVal', 5]]) gl.uniform1i(U[k], u);
-  gl.uniform1f(U.uA, a); gl.uniform1f(U.uRel, e); gl.uniform1f(U.uHM, Math.min(W, Hh) * 0.052 * z); gl.uniform1f(U.uRef, REL ? REL.ref : 1); gl.uniform1f(U.uOff, Hh * 0.11); gl.uniform1f(U.uSc, rs); gl.uniform1f(U.uDx, rdx);
+  gl.uniform1f(U.uA, a); gl.uniform1f(U.uRel, e); gl.uniform1f(U.uHM, Math.min(W, Hh) * 0.06 * z); gl.uniform1f(U.uRef, REL ? REL.ref : 1); gl.uniform1f(U.uOff, Hh * 0.11); gl.uniform1f(U.uSc, rs); gl.uniform1f(U.uDx, rdx);
   gl.uniform4f(U.uP, K * s, fit.ox * view.k + view.x, s, fit.oy * view.k + view.y); gl.uniform4f(U.uBox, RG.x0, RG.y0, RG.x1, RG.y1);
   gl.uniform2f(U.uWH, W, Hh); gl.uniform2f(U.uCtr, ctr[0], ctr[1]); gl.uniform2f(U.uTech, tech !== 's' ? 1 : 0, tech !== 'w' ? 1 : 0);
   gl.uniform2f(U.uSize, S.size[0], S.size[1]); gl.uniform3f(U.uCw, cw[0] / 255, cw[1] / 255, cw[2] / 255); gl.uniform3f(U.uCs, cs[0] / 255, cs[1] / 255, cs[2] / 255);
