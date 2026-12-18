@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:40:14+00:00",
+ "updated": "2026-12-18T05:47:50+00:00",
  "outlets": [
   {
    "outlet": "Belga Share",
@@ -32,20 +32,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "logos-pres",
-   "site": "logos-pres.md",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "Madhyamam",
    "site": "madhyamamonline.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "News24",
-   "site": "news24.com.au",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -56,8 +44,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "The Batesville Daily Guard",
-   "site": "guardonline.com",
+   "outlet": "VOV5.VN",
+   "site": "vovworld.vn",
    "n": 1,
    "first_seen": "2026-12-18"
   }
