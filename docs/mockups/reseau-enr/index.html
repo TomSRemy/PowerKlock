@@ -1149,7 +1149,7 @@ function setCol(on) { two = on; $('c-2').setAttribute('aria-pressed', on); $('c-
 function zoomAt(f, cx, cy) {
   const k = Math.max(1, Math.min(12, view.k * f)); f = k / view.k;
   view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k = k;
-  if (k === 1) { view.x = 0; view.y = 0; }
+  if (k === 1 && f < 1) { view.x = 0; view.y = 0; }   // zooming all the way out goes home
   project(); dirty = true; legend();
 }
 // year view: one frame per day (daily means), decoded from year_2026_frames.json (see scripts/enr_map_year.py)
@@ -1274,13 +1274,21 @@ function bind() {
   $('zreset').addEventListener('click', () => { view = {k:1, x:0, y:0}; project(); dirty = true; legend(); });
   $('edzoom').addEventListener('click', () => { zoomAude(); legend(); if (W < 700) cv.scrollIntoView({behavior: 'smooth', block: 'start'}); });
   cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.clientX - r.left, e.clientY - r.top); }, {passive:false});
-  let drag = null;
-  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
-  cv.addEventListener('pointerup', () => { drag = null; cv.style.cursor = 'grab'; });
+  // drag to move (one finger or the mouse), pinch or wheel to zoom, double-click to zoom in
+  let drag = null; const pts = new Map(); let pinch = null;
+  const clampView = () => { const mx = W * 0.6 * view.k, my = Hh * 0.6 * view.k; view.x = Math.max(-mx - W * (view.k - 1), Math.min(mx, view.x)); view.y = Math.max(-my - Hh * (view.k - 1), Math.min(my, view.y)); };
+  const pinchOf = () => { const [a, b] = [...pts.values()], r = cv.getBoundingClientRect(); return {d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2 - r.left, y: (a[1] + b[1]) / 2 - r.top}; };
+  cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing';
+    if (pts.size === 2) { pinch = pinchOf(); drag = null; } else if (pts.size === 1) drag = [e.clientX, e.clientY]; });
+  const up = e => { pts.delete(e.pointerId); pinch = null; drag = pts.size === 1 ? [...pts.values()][0].slice() : null; if (!pts.size) cv.style.cursor = 'grab'; };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointermove', e => {
-    if (drag && view.k > 1) { view.x += e.clientX - drag[0]; view.y += e.clientY - drag[1]; drag = [e.clientX, e.clientY]; project(); dirty = true; return; }
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && pts.size === 2) { const q = pinchOf(); zoomAt(q.d / pinch.d, q.x, q.y); view.x += q.x - pinch.x; view.y += q.y - pinch.y; clampView(); pinch = q; project(); dirty = true; $('tip').style.display = 'none'; return; }
+    if (drag) { view.x += e.clientX - drag[0]; view.y += e.clientY - drag[1]; clampView(); drag = [e.clientX, e.clientY]; project(); dirty = true; $('tip').style.display = 'none'; return; }
     hover(e);
   });
+  cv.addEventListener('dblclick', e => { const r = cv.getBoundingClientRect(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
   cv.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
