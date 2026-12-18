@@ -982,5 +982,9 @@
  "247": {
   "status": "done",
   "reply": "Fait (bêta) : le logo passe au jaune de la bêta (l'éclair, le point et « Klock ») dans l'en-tête, l'icône jaune sur petit écran, et le nom PowerKlock dans les textes suit déjà la couleur d'accent. La version actuelle garde le logo vert."
+ },
+ "243": {
+  "status": "done",
+  "reply": "Fait (bêta) : le bloc « Suivre un sujet » est remplacé par « Suivre un dossier ou une entreprise ». Seize dossiers et entreprises proposés (supprimables), plus tout sujet que vous tapez, sans limite. Chaque puce donne une frise datée : articles, textes officiels, résultats d'appels d'offres CRE, consultations et événements, avec les prochaines échéances et ce qui est nouveau depuis votre dernière visite. La version actuelle garde les mots-clés."
  }
 }

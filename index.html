@@ -739,9 +739,9 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
                   </div>
                   <div class="hf-date-range" style="display:inline-flex;align-items:center;gap:4px;padding:0 8px;background:var(--bg3);border:1px solid var(--bd);border-radius:5px;height:26px;box-sizing:border-box">
                     <span style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;font-weight:600">From</span>
-                    <input type="date" id="ho-date-from" onchange="setHistCustomRange()" style="background:transparent;border:none;color:var(--tx);font-size:11px;font-family:'JetBrains Mono',monospace;padding:0 2px;cursor:pointer;color-scheme:dark;height:22px;line-height:1">
+                    <input type="date" id="ho-date-from" aria-label="Start date" onchange="setHistCustomRange()" style="background:transparent;border:none;color:var(--tx);font-size:11px;font-family:'JetBrains Mono',monospace;padding:0 2px;cursor:pointer;color-scheme:dark;height:22px;line-height:1">
                     <span style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;font-weight:600">To</span>
-                    <input type="date" id="ho-date-to" onchange="setHistCustomRange()" style="background:transparent;border:none;color:var(--tx);font-size:11px;font-family:'JetBrains Mono',monospace;padding:0 2px;cursor:pointer;color-scheme:dark;height:22px;line-height:1">
+                    <input type="date" id="ho-date-to" aria-label="End date" onchange="setHistCustomRange()" style="background:transparent;border:none;color:var(--tx);font-size:11px;font-family:'JetBrains Mono',monospace;padding:0 2px;cursor:pointer;color-scheme:dark;height:22px;line-height:1">
                   </div>
                 </div>
                 <!-- C-mode: single combo button + popup (visible on ≤1200px) -->
@@ -1215,6 +1215,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
     <canvas id="hmz-canvas" data-pkw="hist-zones" style="width:100%;height:340px"></canvas>
     <div id="hmz-heatmap" style="display:none;width:100%;height:340px;overflow:auto"></div>
   </div>
+  <div class="fuel-note">Source: ENTSO-E day-ahead prices by bidding zone</div>
   <!-- HMZ data table · same template as Daily Compare zones (compact 9px 6px, 11px, 2 decimals) -->
   <div class="table-wrap" style="margin-top:8px;border-radius:7px">
     <table id="hmz-data-table" style="font-size:11px;table-layout:fixed">
@@ -2775,7 +2776,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
 <div style="position:relative;height:300px"><canvas id="pp-sum-wf" style="width:100%;height:300px"></canvas></div></div>
 <div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">PPA price by method</div><div class="fuel-card-sub">€/MWh · thin bar = the price for 10 % to 50 % risk accepted</div></div><span class="source-badge">PowerKlock</span></div><div style="position:relative;height:300px"><canvas id="pp-cmp-price" style="width:100%;height:300px"></canvas></div></div><div class="chart-container fuel-card"><div class="fuel-card-head"><div><div class="table-title">Capture value by delivery year</div><div class="fuel-card-sub">€/MWh · what each method expects one MWh to earn</div></div><span class="source-badge">PowerKlock</span></div><div style="position:relative;height:300px"><canvas id="pp-cmp-years" style="width:100%;height:300px"></canvas></div></div></div>
 <div class="chart-container fuel-card" style="margin-top:14px"><div class="fuel-card-head"><div><div class="table-title">Capture: past and projection, with percentiles</div><div class="fuel-card-sub" id="pp-fan-sub">Blend of 4 methods</div></div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="pp-fan-unit" class="pk-select" style="font-size:11px"><option value="value">€/MWh produced</option><option value="rate">Capture rate %</option></select>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="source-badge">RTE éCO2mix · ENTSO-E · PowerKlock</span><select id="pp-fan-unit" class="pk-select" style="font-size:11px"><option value="value">€/MWh produced</option><option value="rate">Capture rate %</option></select>
 <select id="pp-fan-p" class="pk-select" style="font-size:11px" title="Exceedance: P90 = 90 % chance the realised value is above the line (cautious)"><option value="50">P50 · central</option><option value="60">P60</option><option value="70">P70</option><option value="75" selected>P75</option><option value="80">P80</option><option value="90">P90 · cautious</option></select></div></div>
 <div style="position:relative;height:320px"><canvas id="pp-fan" style="width:100%;height:320px"></canvas></div>
 <div id="pp-fan-table" style="margin-top:8px"></div>
@@ -2846,13 +2847,13 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
 <div style="position:relative;height:320px"><canvas id="pp-cmp-cannib" style="width:100%;height:320px"></canvas></div>
 <div class="fuel-note">Realised: production × French day-ahead price ÷ baseload (RTE éCO2mix × ENTSO-E). Projection: each method’s value of one MWh ÷ the Cal of that year, on the same inputs. The capacity trend extends the slow slope of the past with French installed capacity; the European model sees the region saturate at midday; the past discount is a reference only.</div></div>
 <div class="chart-container fuel-card" style="margin-top:14px"><div class="fuel-card-head"><div><div class="table-title">Projection by method · P10–P90 by year</div><div class="fuel-card-sub" id="pp-fanm-sub"></div></div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="pp-fanm-unit" class="pk-select" style="font-size:11px" aria-label="Unit"><option value="rate">Capture rate %</option><option value="value">€/MWh produced</option></select></div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="source-badge">RTE éCO2mix · ENTSO-E · PowerKlock</span><select id="pp-fanm-unit" class="pk-select" style="font-size:11px" aria-label="Unit"><option value="rate">Capture rate %</option><option value="value">€/MWh produced</option></select></div></div>
 <div id="pp-fanm-pick" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px"></div>
 <div style="position:relative;height:320px"><canvas id="pp-fanm" style="width:100%;height:320px"></canvas></div>
 <div id="pp-fanm-table" style="margin-top:8px"></div>
 <div class="fuel-note">Capture = value of one MWh ÷ the Cal of the year (forward read month by month). Capacity trend: its uncertainty on the shape discount, growing with the years. Forward shape: the spread of its yearly cannibalisation. Weather simulation: its simulated years. European model: its simulated weather. Average of 4: the average of the four P10, P50 and P90, with the range of the four central values (dotted): this range is the model risk.</div></div>
 <div class="chart-container fuel-card" style="margin-top:14px"><div class="fuel-card-head"><div><div class="table-title">Each method against what was realised</div><div class="fuel-card-sub" id="pp-vsa-sub"></div></div>
-<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="pp-vsa-h" class="pk-select" style="font-size:11px" aria-label="Horizon"><option value="1">1 year ahead</option><option value="2">2 years ahead</option><option value="3">3 years ahead</option></select></div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="source-badge">RTE éCO2mix · ENTSO-E · PowerKlock</span><select id="pp-vsa-h" class="pk-select" style="font-size:11px" aria-label="Horizon"><option value="1">1 year ahead</option><option value="2">2 years ahead</option><option value="3">3 years ahead</option></select></div></div>
 <div style="position:relative;height:320px"><canvas id="pp-vsa" style="width:100%;height:320px"></canvas></div>
 <div id="pp-vsa-table" style="margin-top:8px"></div>
 <div class="fuel-note">Each delivery year is priced as if it were 1, 2 or 3 years earlier, with only the years known then (2022 left out), and its value at the prices that actually came: the gap to the realised line is the error on the capture rate alone. 2026 is the year to date. Few years: read it as an order of magnitude.</div></div>

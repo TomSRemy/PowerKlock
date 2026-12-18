@@ -118,12 +118,17 @@ FAC = {'B14': 12, 'B10': 24, 'B11': 24, 'B12': 24, 'B13': 17, 'B18': 12, 'B19': 
        'B01': 230, 'B17': 580, 'B15': 26, 'B09': 38, 'B20': 700, 'B25': 0, 'B02': 1050, 'B03': 820}
 CAT = [('Nucléaire', ['B14'], '#A78BDB'), ('Hydraulique', ['B10', 'B11', 'B12', 'B13'], '#4C9BE8'), ('Éolien', ['B18', 'B19'], '#14D3A9'),
        ('Solaire', ['B16'], '#FBBF24'), ('Gaz', ['B04'], '#ED6965'), ('Bioénergies', ['B01', 'B17'], '#94D2BD'), ('Charbon, fioul', ['B05', 'B06', 'B02', 'B03'], '#B5651D')]
-gm = J('genmix.json'); g = gm['countries']['FR']; bc = g['byCode']; tot = sum(bc.values())
-seen = set(c for _, cs, _ in CAT for c in cs)
-mix = [{'n': n, 'mw': sum(bc.get(c, 0) for c in cs), 'c': col} for n, cs, col in CAT]
-rest = sum(v for k, v in bc.items() if k not in seen)
-if rest: mix.append({'n': 'Autres', 'mw': rest, 'c': '#7A93AB'})
-co2_now = sum(v * FAC.get(k, 700) for k, v in bc.items()) / tot
+gm = J('genmix.json'); bc = (gm['countries'].get('FR') or {}).get('byCode') or {}; tot = sum(bc.values())
+if tot:
+    seen = set(c for _, cs, _ in CAT for c in cs)
+    mix = [{'n': n, 'mw': sum(bc.get(c, 0) for c in cs), 'c': col} for n, cs, col in CAT]
+    rest = sum(v for k, v in bc.items() if k not in seen)
+    if rest: mix.append({'n': 'Autres', 'mw': rest, 'c': '#7A93AB'})
+    co2_now, mix_asof = round(sum(v * FAC.get(k, 700) for k, v in bc.items()) / tot), gm['updated']
+else:   # FR skipped by the source this run (18 Dec. 2026): keep the last mix with its own time rather than fail the job
+    try: prev = json.load(open(out, encoding='utf-8')).get('system') or {}
+    except (OSError, ValueError): prev = {}
+    mix, tot, co2_now, mix_asof = prev.get('mix') or [], prev.get('total') or 0, prev.get('co2'), prev.get('asof')
 DF = {'nuclear': 12, 'hydro': 24, 'wind': 11, 'solar': 45, 'biomass': 230, 'fossil': 490, 'other': 580}
 def gdays(y1):
     """{day: {fuel: MW}} for France up to year y1, from the files of y1 - 2 to y1: a day goes by its date, not its
@@ -161,7 +166,7 @@ co2_de = round(sum(v * FAC.get(k, 700) for k, v in bde.items()) / sum(bde.values
 def lowc(r):   # share of nuclear, hydro, wind and solar in the day's production, %, as the TV tile
     t = sum(r[f] or 0 for f in DF); return round(sum(r[f] or 0 for f in ('nuclear', 'hydro', 'wind', 'solar')) / t * 100, 1) if t else None
 low30 = [[d, lowc(GALL[d])] for d in sorted(GALL)[-30:]]
-system = {'co2_de': co2_de, 'mix': mix, 'total': tot, 'co2': round(co2_now), 'asof': gm['updated'], 'co2_30': co2_30, 'low30': low30, 'nuc': nuc, 'load': load}
+system = {'co2_de': co2_de, 'mix': mix, 'total': tot, 'co2': co2_now, 'asof': mix_asof, 'co2_30': co2_30, 'low30': low30, 'nuc': nuc, 'load': load}
 
 # ---------- drivers: why prices move ----------
 def hmean(a):

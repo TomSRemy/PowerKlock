@@ -450,8 +450,13 @@
     const vals = grid.flat().filter(v => v != null), lo = Math.min(...vals), hi = Math.max(...vals);
     const col = v => { if (v == null) return 'transparent'; const x = hi > lo ? (v - lo) / (hi - lo) : 0.5; const [a, b] = pal; const c = a.map((ai, i) => Math.round(ai + (b[i] - ai) * x)); return `rgba(${c[0]},${c[1]},${c[2]},${(0.18 + 0.82 * x).toFixed(2)})`; };
     const fmt = v => v == null ? '' : Math.abs(v) >= 100 ? Math.round(v) : v.toFixed(Math.abs(v) >= 10 ? 0 : 1);
+    // the figure in a cell is white on a dark cell, dark on a light one (audit 18 Dec. 2026: white on the lightest cells read 1.8:1)
+    const bg = document.documentElement.getAttribute('data-theme') === 'light' ? [255, 255, 255] : [18, 26, 36];
+    const ink = v => { if (v == null) return '#fff'; const m = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(col(v)); if (!m) return '#fff';
+      const L = [1, 2, 3].map(i => { const c = (+m[i] * +m[4] + bg[i - 1] * (1 - +m[4])) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); });
+      return 0.2126 * L[0] + 0.7152 * L[1] + 0.0722 * L[2] > 0.19 ? '#0A1018' : '#fff'; };
     host.innerHTML = `<div class="cf-hm"><table><thead><tr><th></th>${HRS.map((h, i) => `<th>${i % 3 ? '' : h}</th>`).join('')}</tr></thead><tbody>` +
-      grid.map((row, m) => row.every(v => v == null) ? '' : `<tr><th>${MON[m]}</th>${row.map((v, h) => `<td style="background:${col(v)}" title="${MON[m]} ${HRS[h]}: ${v == null ? '–' : fmt(v) + ' ' + unit}">${fmt(v)}</td>`).join('')}</tr>`).join('') +
+      grid.map((row, m) => row.every(v => v == null) ? '' : `<tr><th>${MON[m]}</th>${row.map((v, h) => `<td style="background:${col(v)};--cf-ink:${ink(v)}" title="${MON[m]} ${HRS[h]}: ${v == null ? '–' : fmt(v) + ' ' + unit}">${fmt(v)}</td>`).join('')}</tr>`).join('') +
       `</tbody></table></div><div class="cf-hm-leg"><span>${fmt(lo)} ${unit}</span><i style="background:linear-gradient(90deg,${col(lo)},${col(hi)})"></i><span>${fmt(hi)} ${unit}</span></div>`;
   }
 
@@ -480,14 +485,19 @@
     const big = $('cf-big'); if (!big) return;
     const yr = 365 / Math.max(1, o.days.length), fx = o.flexAuto, gain = fx && fx.moved ? fx.save * yr : null, small = (o.emLocation || 0) < 1e6;
     const eL = em(o.emLocation, small), eM = em(o.emMarket, small);
+    // every result card compares (owner, D3): market-based against location-based, the saving against the spot cost
+    const mVsL = o.emMarket != null && o.emLocation > 0 && o.factorRest != null ? (o.emMarket / o.emLocation - 1) * 100 : null;
+    const mCmp = mVsL == null ? '' : (Math.abs(mVsL) < 0.05 ? `<b>= location-based</b> · ` : `<b class="${mVsL <= 0 ? 'cf-dn' : 'cf-up'}">${mVsL > 0 ? '+' : ''}${mVsL.toFixed(1)} %</b> vs location-based · `);
+    const gPct = gain != null && o.cost > 0 ? fx.save / o.cost * 100 : null;
+    const gCmp = gPct == null ? '' : `<b class="cf-dn">−${gPct.toFixed(1)} %</b> ${_c('du coût spot', 'of the spot cost')} · `;
     const K = (n, v, u, sub) => `<div class="cf-k"><span class="cf-k-n">${n}</span><span class="cf-k-v">${v}<small>${u}</small></span><span class="cf-k-s">${sub}</span></div>`;
     big.innerHTML = [
       K(_c('Émissions (location-based)', 'Emissions (location-based)'), eL[0], eL[1], `${f1(o.ciHourly)} g/kWh (${convTag()})${timing == null ? '' : ` · <b class="${timing <= 0 ? 'cf-dn' : 'cf-up'}">${timing > 0 ? '+' : ''}${timing.toFixed(1)} %</b> ${_c('vs moyenne France', 'vs French average')}`}`),
-      K(_c('Émissions (market-based)', 'Emissions (market-based)'), eM[0], eM[1], o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor')
+      K(_c('Émissions (market-based)', 'Emissions (market-based)'), eM[0], eM[1], mCmp + (o.factorRest == null ? _c('il faut un facteur de mix résiduel', 'needs a residual mix factor')
         // what is covered by guarantees of origin or a PPA counts 0 g: say it (the card read « residual mix » under 0,00 t)
-        : o.coverage >= 0.999 ? _c('100 % couvert par GO ou PPA (0 g)', '100 % covered by GOs or a PPA (0 g)') : o.coverage > 0 ? _c(`${pc(o.coverage)} couvert par GO ou PPA · le reste : `, `${pc(o.coverage)} covered by GOs or a PPA · the rest: `) + esc(o.factorRestSrc) : esc(o.factorRestSrc)),
+        : o.coverage >= 0.999 ? _c('100 % couvert par GO ou PPA (0 g)', '100 % covered by GOs or a PPA (0 g)') : o.coverage > 0 ? _c(`${pc(o.coverage)} couvert par GO ou PPA · le reste : `, `${pc(o.coverage)} covered by GOs or a PPA · the rest: `) + esc(o.factorRestSrc) : esc(o.factorRestSrc))),
       K(_c('Coût de votre profil au spot', 'Your profile on the spot'), Math.abs(o.cost) >= 1000 ? f1(o.cost / 1000) : f0(o.cost), Math.abs(o.cost) >= 1000 ? 'k€' : '€', shape == null ? '' : (Math.abs(shape) < 0.05 ? `<b>${_c('= prix base', '= baseload')}</b>` : `<b class="${shape > 0 ? 'cf-up' : 'cf-dn'}">${shape > 0 ? '+' : ''}${shape.toFixed(1)} %</b> ${_c('vs prix base', 'vs baseload')}`) + ` · ${f2(o.costAvg)} €/MWh`),
-      K(_c('Ce que vous pourriez gagner', 'What you could save'), gain == null ? '–' : Math.abs(gain) >= 1000 ? f1(gain / 1000) : f0(gain), gain != null && Math.abs(gain) >= 1000 ? _c('k€/an', 'k€/yr') : _c('€/an', '€/yr'), _c(`en décalant ${S.settings.flexPct || 10} % de chaque jour vers les heures les moins chères`, `moving ${S.settings.flexPct || 10} % of each day to the cheapest hours`)),
+      K(_c('Ce que vous pourriez gagner', 'What you could save'), gain == null ? '–' : Math.abs(gain) >= 1000 ? f1(gain / 1000) : f0(gain), gain != null && Math.abs(gain) >= 1000 ? _c('k€/an', 'k€/yr') : _c('€/an', '€/yr'), gCmp + _c(`en décalant ${S.settings.flexPct || 10} % de chaque jour vers les heures les moins chères`, `moving ${S.settings.flexPct || 10} % of each day to the cheapest hours`)),
     ].join('');
     // one sentence: volume and when, cost against baseload, carbon against France, the solar hint
     const wd = o.wk.nwd && o.wk.nwe ? (o.wk.wd.reduce((a, b) => a + b, 0) / o.wk.nwd) / Math.max(1e-9, o.wk.we.reduce((a, b) => a + b, 0) / o.wk.nwe) : 1;
