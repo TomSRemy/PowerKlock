@@ -3,6 +3,13 @@
 PowerKlock is a French and European power-market dashboard: a static site (vanilla JS, Chart.js) fed by GitHub
 Actions jobs that write JSON into `data/`. These rules come from the owner; follow them on every change.
 
+## Reader
+- **The reader is the French power professional who is not a trader** (origination, PPA buyers and sellers, industrial
+  energy managers, developers, consultants, specialised journalists; owner, 18 Dec. 2026): no need to explain spot, Cal
+  or TTF, every text and chart says what changed and why. Beginners come through the site, never through the mails.
+  It stays a personal project for fun and may go in every direction: new ideas are welcome, as long as each one
+  reuses the same figures and the same daily reading (one writer) rather than telling the day again its own way.
+
 ## Before pushing
 - **Run `scripts/check_before_push.sh`** before every push (or once per clone `git config core.hooksPath .githooks`:
   the pre-push hook runs it). It runs the fast "Site tests" checks in about 2 minutes (lint, JS syntax, calculations,
@@ -10,8 +17,12 @@ Actions jobs that write JSON into `data/`. These rules come from the owner; foll
   parts side by side, about 5 minutes; `SMOKE_SHARD=k/4` runs one part) runs in "Site tests"; add `--full` to run it locally too, for a change that touches many pages.
   "Publish" only deploys code that passed Site tests: a red Site tests means nothing reaches the live site. When the
   merged code is the same as a branch that already passed, Publish does not run the tests a second time.
+- **Urgent or small changes** (owner, 18 Dec. 2026: « tu push et tu testes après »): push to main, then start Publish
+  with `urgent=true` (`gh api -X POST repos/TomSRemy/PowerKlock/actions/workflows/publish.yml/dispatches -f ref=main
+  -F 'inputs[urgent]=true'`, or the Run workflow button): it deploys at once, without waiting for another publish, then runs
+  the tests in the same job (a failure e-mails the owner: fix it at once). Only `tv/` changed: its own test, about 1 minute.
 - After pushing, check that the commit's "Site tests" and "Publish" runs are green.
-- Never skip, disable or loosen a test to get green: find the cause.
+- Never skip, disable or loosen a test to get green: find the cause. An urgent publish moves the tests after the deploy; it never skips them.
 
 ## Language
 - **Every visible text exists in French and English**: static labels, generated sentences, chart legends and axes,

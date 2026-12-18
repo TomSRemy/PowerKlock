@@ -1,15 +1,39 @@
 {
- "updated": "2026-12-18T06:47:17+00:00",
+ "updated": "2026-12-18T19:47:22+00:00",
  "outlets": [
   {
-   "outlet": "Belga Share",
-   "site": "belgashare.be",
+   "outlet": "12actu.com",
+   "site": "12actu.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Briefs Finance",
-   "site": "briefs.co",
+   "outlet": "Africanews",
+   "site": "fr.africanews.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "allnews.ch",
+   "site": "allnews.ch",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Alternatives économiques",
+   "site": "alternatives-economiques.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "EU-Startups",
+   "site": "eu-startups.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "France 3 Régions",
+   "site": "france3-regions.franceinfo.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -17,7 +41,13 @@
    "outlet": "FrenchBreaches",
    "site": "frenchbreaches.com",
    "n": 1,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "guadeloupe.franceantilles.fr",
+   "site": "guadeloupe.franceantilles.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "Il Foglio",
@@ -26,14 +56,14 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Investors' Chronicle",
-   "site": "investorschronicle.co.uk",
+   "outlet": "La Montagne",
+   "site": "lamontagne.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Madhyamam",
-   "site": "madhyamamonline.com",
+   "outlet": "Le360",
+   "site": "fr.le360.ma",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -44,8 +74,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "News24",
-   "site": "news24.com.au",
+   "outlet": "Moneylife",
+   "site": "moneylife.in",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -56,8 +86,20 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "VOV5.VN",
-   "site": "vovworld.vn",
+   "outlet": "The Batesville Daily Guard",
+   "site": "guardonline.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "The Independent",
+   "site": "independent.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "برلمان.كوم",
+   "site": "barlamane.com",
    "n": 1,
    "first_seen": "2026-12-18"
   }

@@ -418,7 +418,7 @@ def fundamentals(day):
 def pk_index(day):
     """the reading of the PowerKlock index (Today › Expert, js/morning.js _mrnIndex): France's low-carbon output (nuclear,
     hydro, wind, solar, bioenergy) against its consumption on the last day RTE published, against the day before; the cost of
-    a gas plant's MWh (TTF / 0.5 + 0.37 x EUA, the site's convention, scripts/market_conv.py); the temperature against normal"""
+    a gas plant's MWh (TTF / 0.4913 + 0.411 x EUA, the site's convention, scripts/market_conv.py); the temperature against normal"""
     out = {}
     try:
         rows = json.load(open(os.path.join(ROOT, "data", "history", "rte", "fr_daily.json")))["rows"]
@@ -453,7 +453,7 @@ def what_moved():
     """the readings of « What moved and why » (Today, js/market-brief.js), the same calculations: the Cal of next year against
     what gas alone would have done over the week (Δ gas Cal × 2, a gas plant burning about 2 MWh of gas per MWh), nuclear
     availability against the week before, a year before and the operator's forecast, gas and its EU storage against a year
-    before, CO2 and what it does to a gas plant's cost (0.37 t per MWh)"""
+    before, CO2 and what it does to a gas plant's cost (0.411 t per MWh)"""
     out = {}
 
     def back(pts, days):
@@ -1340,15 +1340,15 @@ def winter_marks(today):
         pass
     tt, eu = pts("ttf"), pts("eua")
     if tt and eu:
-        cost = tt[-1][1] / 0.5 + 0.37 * eu[-1][1]
+        cost = MC.gas_plant_cost(tt[-1][1], eu[-1][1])
         spot = None
         try:
             spot = json.load(open(os.path.join(H2, "daily", today.isoformat() + ".json")))["zones"]["FR"]["avg"]
         except (OSError, ValueError, KeyError):
             pass
         out.append({"label": "Coût centrale gaz", "label_en": "Gas plant cost", "value": f"{cost:.0f} €/MWh",
-                    "sub": f"spot du jour {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0,5 + 0,37 × CO₂",
-                    "sub_en": f"today's spot {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0.5 + 0.37 × CO₂", "tone": None,
+                    "sub": f"spot du jour {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0,4913 + 0,411 × CO₂",
+                    "sub_en": f"today's spot {spot:.0f} €/MWh" if spot is not None else "TTF ÷ 0.4913 + 0.411 × CO₂", "tone": None,
                     "sentence": (f"Coût d’une centrale au gaz : {cost:.0f} €/MWh, " + (("au niveau du spot du jour" if abs(spot - cost) < 5 else "sous le spot du jour" if cost < spot else "au-dessus du spot du jour") + f" ({spot:.0f} €/MWh)." if spot is not None else "gaz ÷ 0,5 + 0,37 × CO₂."))})
     try:
         w = json.load(open(os.path.join(ROOT, "data", "weather_outlook.json")))["countries"]["FR"]["series"]["wind"]
@@ -1431,8 +1431,8 @@ def week_figures(today):
 
 # ── PowerBrunch's fundamentals (the owner, 7 Dec. 2026: the analysis read « trop superficiel »): what set the week's price,
 # computed from the site's files only, for the morning task to write from and for the mail to show. A reading of the
-# market, never advice. The gas plant: a combined-cycle plant of 50 % efficiency emitting 0.37 tCO2 per MWh of power, its
-# short-run cost = TTF / 0.5 + 0.37 × EUA at the week's last closes (the convention of the site's clean spark spread)
+# market, never advice. The gas plant: a combined-cycle plant of 49.13 % efficiency emitting 0.411 tCO2 per MWh of power, its
+# short-run cost = TTF / 0.4913 + 0.411 × EUA at the week's last closes (the convention of the site's clean spark spread)
 GAS_EFF, GAS_CO2 = MC.GAS_EFF, MC.GAS_CO2
 BALANCE = (("load", "Consommation", "loadAvg"), ("nuclear", "Nucléaire", "nuclearAvg"), ("wind", "Éolien", "windAvg"), ("solar", "Solaire", "solarAvg"),
            ("hydro", "Hydraulique", "hydroAvg"), ("gas", "Gaz", "gasAvg"), ("exchanges", "Échanges (− = exports)", "exchAvg"))
@@ -1939,9 +1939,21 @@ def main():
                 edition["brunch"] = build_brunch(today, wb)
         except (OSError, ValueError):
             pass
+    edition["brief_title"] = edition["brief_title_en"] = None
     if nb[0]:
         edition["brief"], edition["brief_en"] = nb
         edition["brief_auto"] = "claude"
+        # the day's headline above the brief (the owner, 18 Dec. 2026, mock-up 1b: the mail opens on the news, not on
+        # the brand): newsletter_brief.json › headline / headline_en, written with the daily; none on Monday's weekly
+        # reading, none when the brief is not Claude's (the mail then shows the text without a headline)
+        if not weekly:
+            try:
+                hb = json.load(open(os.path.join(ROOT, "data", "newsletter_brief.json")))
+                if hb.get("asof") == edition["date"] and hb.get("headline"):
+                    edition["brief_title"] = clip(hb["headline"], 110)
+                    edition["brief_title_en"] = clip(hb.get("headline_en") or hb["headline"], 110)
+            except (OSError, ValueError):
+                pass
         # « À lire » under the brief (the owner, 27 Nov. 2026): up to 3 articles of data/news.json that the text relies on,
         # chosen by Claude (newsletter_brief.json › links); a link the feed does not have is left out
         try:

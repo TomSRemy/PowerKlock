@@ -115,15 +115,15 @@ print('ok spot tile = published average, tiles dated')
 assert nl._week_bounds(date(2026, 11, 30)) == (date(2026, 11, 23), date(2026, 11, 29))
 assert nl._week_bounds(date(2026, 11, 27)) == (date(2026, 11, 23), date(2026, 11, 26))
 
-# ── PowerBrunch's fundamentals (7 Dec. 2026): the gas plant's cost is TTF / 0.5 + 0.37 × EUA, the premium is the week's
+# ── PowerBrunch's fundamentals (7 Dec. 2026): the gas plant's cost is TTF / 0.4913 + 0.411 × EUA (18 Dec. 2026), the premium is the week's
 #    spot minus it, the sensitivities are plain arithmetic; a dossier is shown only once the owner validated it ──
 fd = nl.week_fundamentals(date(2026, 12, 7))
 gp = fd['gas_plant']
 if gp['ttf'] is not None and gp['eua'] is not None:
-    assert abs(gp['cost'] - (gp['ttf'] / 0.5 + 0.37 * gp['eua'])) < 0.06, gp
+    assert abs(gp['cost'] - (gp['ttf'] / 0.4913 + 0.411 * gp['eua'])) < 0.06, gp
     if fd['spot']['value'] is not None:
         assert abs(fd['premium']['value'] - (fd['spot']['value'] - gp['cost'])) < 0.11, fd
-assert fd['sens'] == {'ttf_10': 20.0, 'eua_10': 3.7}, fd['sens']
+assert fd['sens'] == {'ttf_10': 20.4, 'eua_10': 4.1}, fd['sens']   # TTF ÷ 0.4913, 0.411 t (18 Dec. 2026)
 assert all(set(r) >= {'key', 'label', 'value', 'prev', 'chg'} for r in fd['balance'])
 draft = mm.load('dossiers', '2027-01-04.json')
 if draft:

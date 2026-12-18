@@ -1,9 +1,9 @@
 {
- "lastUpdate": "2026-12-18T07:08:08.027645+00:00",
+ "lastUpdate": "2026-12-18T21:01:39.177155+00:00",
  "spot": {
-  "value": 163.77,
+  "value": 58.32,
   "unit": "EUR/MWh",
-  "date": "2026-12-17"
+  "date": "2026-12-18"
  },
  "forwardCurve": [
   {
@@ -124,17 +124,17 @@
  },
  "nuclearCapacityDate": "2026-12-17",
  "generationMix": {
-  "gas": null,
-  "wind": null,
-  "solar": null,
-  "nuclear": null,
-  "hydro": null,
-  "other": null
+  "gas": 5.72,
+  "wind": 7.61,
+  "solar": 1.01,
+  "nuclear": 47.09,
+  "hydro": 4.25,
+  "other": 3.21
  },
- "generationMixDate": null,
+ "generationMixDate": "2026-12-17",
  "marketInsightsTone": {
-  "gas": -1,
-  "power": -2,
+  "gas": 4,
+  "power": 0,
   "date": "2026-12-18"
  },
  "countries": {
@@ -142,9 +142,9 @@
    "label": "France",
    "currency": "EUR",
    "spot": {
-    "value": 163.77,
+    "value": 58.32,
     "unit": "EUR/MWh",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    "forwardCurve": [
     {
@@ -265,22 +265,22 @@
    },
    "nuclearCapacityDate": "2026-12-17",
    "generationMix": {
-    "gas": null,
-    "wind": null,
-    "solar": null,
-    "nuclear": null,
-    "hydro": null,
-    "other": null
+    "gas": 5.72,
+    "wind": 7.61,
+    "solar": 1.01,
+    "nuclear": 47.09,
+    "hydro": 4.25,
+    "other": 3.21
    },
-   "generationMixDate": null
+   "generationMixDate": "2026-12-17"
   },
   "UK": {
    "label": "United Kingdom",
    "currency": "GBP",
    "spot": {
-    "value": 133.52,
+    "value": 124.36,
     "unit": "GBP/MWh",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    "forwardCurve": [
     {
@@ -398,23 +398,23 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": 11.86,
-    "wind": 11.48,
-    "solar": 0.39,
-    "nuclear": 4.07,
-    "hydro": 0.67,
-    "biomass": 3.14,
-    "other": 1.03
+    "gas": 13.19,
+    "wind": 16.92,
+    "solar": 1.39,
+    "nuclear": 4.06,
+    "hydro": 0.46,
+    "biomass": 3.09,
+    "other": 1.16
    },
-   "generationMixDate": "2026-12-16"
+   "generationMixDate": "2026-12-17"
   },
   "DE": {
    "label": "Germany",
    "currency": "EUR",
    "spot": {
-    "value": 161.65,
+    "value": 132.08,
     "unit": "EUR/MWh",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    "forwardCurve": [
     {
@@ -532,23 +532,23 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": null,
-    "wind": null,
-    "solar": null,
-    "nuclear": null,
-    "coal": null,
-    "hydro": null,
-    "other": null
+    "gas": 8.96,
+    "wind": 15.09,
+    "solar": 2.07,
+    "nuclear": 0,
+    "coal": 13.61,
+    "hydro": 0.24,
+    "other": 0.31
    },
-   "generationMixDate": null
+   "generationMixDate": "2026-12-17"
   },
   "NL": {
    "label": "Netherlands",
    "currency": "EUR",
    "spot": {
-    "value": 161.73,
+    "value": 123,
     "unit": "EUR/MWh",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    "forwardCurve": [
     {
@@ -666,14 +666,14 @@
    "nuclearCapacity": null,
    "nuclearCapacityDate": null,
    "generationMix": {
-    "gas": null,
-    "wind": null,
-    "solar": null,
-    "nuclear": null,
-    "coal": null,
-    "other": null
+    "gas": 6.26,
+    "wind": 2,
+    "solar": 0.18,
+    "nuclear": 0.48,
+    "coal": 2.27,
+    "other": 0.47
    },
-   "generationMixDate": null
+   "generationMixDate": "2026-12-17"
   }
  }
 }

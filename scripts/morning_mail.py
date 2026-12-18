@@ -28,6 +28,7 @@ SITE = 'https://powerklock.com/'
 PARIS = ZoneInfo('Europe/Paris')
 DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche']
 MOIS_C = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
+MSHORT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
 MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
 
 
@@ -147,7 +148,7 @@ def esc(t):
 
 # 7 O'Klock Tuesday to Friday at 7:00; PowerBrunch on Monday at 8:00 instead, on the week before
 TITLE = {False: '7 O’Klock', True: 'PowerBrunch'}
-SUB = {False: 'Marchés, régulation, énergie : l’essentiel à 7 h', True: 'La semaine servie à point : ce qu’il fallait retenir, à lire au calme'}
+SUB = {False: 'l’essentiel de l’énergie à 7 h', True: 'La semaine servie à point : ce qu’il fallait retenir, à lire au calme'}
 SEC = {'markets': 'Marchés en 30 secondes', 'digest': 'L’essentiel', 'top': 'Les articles principaux', 'stories': 'Les sujets du jour', 'official': 'Textes officiels', 'cons': 'Consultations : à vos réponses',
        'pubs': 'Publications et rapports', 'agenda': 'Agenda', 'post': 'À lire : le post de la semaine'}
 
@@ -350,9 +351,18 @@ def winter_block(E, f):
     def bar(l, c):
         mx = l.get('max') or 100
         a, r = max(0, min(100, l['val'] / mx * 100)), max(0, min(100, l['ref'] / mx * 100))
-        cell = lambda w, bg, mark=False: '' if w <= 0.2 else (f'<td width="{w:.1f}%" bgcolor="{bg}" style="height:12px;padding:0;background:{bg};'  # noqa: E731
-                                                            f'{"border-left:3px solid #FFFFFF;" if mark else ""}font-size:0;line-height:0">&nbsp;</td>')
-        s_ = (cell(a, c) + cell(r - a, '#26313C') + cell(100 - r, '#26313C', True)) if r >= a else (cell(r, c) + cell(a - r, c, True) + cell(100 - a, '#26313C'))
+        a, r = min(a, 99), min(r, 99)     # room for the mark and the last cell, which takes what is left
+        cell = lambda w, bg, last=False: '' if w <= 0.2 and not last else (f'<td{"" if last else f' width="{w:.1f}%"'} bgcolor="{bg}" style="height:12px;padding:0;background:{bg};'  # noqa: E731
+                                                                         f'font-size:0;line-height:0">&nbsp;</td>')
+        # the white mark is a cell of its own, white twice over: its background and its two side borders. A mail client
+        # in dark mode recolours backgrounds and leaves borders: when it turns everything over (Gmail on iPhone) the
+        # track goes light and the mark's centre dark; when it darkens only what is light (Gmail on Android) the centre
+        # goes dark on the dark track and the white borders remain. A single white border, as before 18 Dec. 2026, ended
+        # up white on a track turned light. (#ffffff in small letters: dark() turns « background:#FFFFFF », the articles'
+        # white, into the band's colour)
+        mark = ('<td width="2" bgcolor="#ffffff" style="width:2px;height:12px;padding:0;background:#ffffff;border-left:1px solid #ffffff;border-right:1px solid #ffffff;'
+                'font-size:0;line-height:0">&nbsp;</td>')
+        s_ = (cell(a, c) + cell(r - a, '#26313C') + mark + cell(0, '#26313C', True)) if r >= a else (cell(r, c) + mark + cell(a - r, c) + cell(0, '#26313C', True))
         return f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:3px 0 2px"><tr>{s_}</tr></table>'
     rows = ''.join(
         f'<tr><td style="padding:5px 0 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
@@ -360,7 +370,7 @@ def winter_block(E, f):
         f'<td align="right" style="{f};font-size:13px;line-height:17px"><b style="color:#FFFFFF;white-space:nowrap">{esc(w["line"]["value"])}</b>'
         f' <span style="color:#8FA1B3;font-size:11.5px;white-space:nowrap">· {esc(w["line"]["cmp"])}</span></td></tr></table>'
         + bar(w['line'], col.get(w.get('tone'), '#8FA1B3')) + '</td></tr>' for w in W)
-    return (f'<p style="{f};margin:14px 0 2px;font-size:11px;font-weight:700;letter-spacing:1px;color:#9FB0C0;text-transform:uppercase">Les repères de l’hiver</p>'
+    return (f'<p style="{f};margin:18px 0 4px;font-size:11px;font-weight:700;letter-spacing:1px;color:#14D3A9;text-transform:uppercase">Les repères de l’hiver</p>'
             + (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{rows}</table>' if rows else '')
             + ''.join(f'<p style="{f};margin:6px 0 0;font-size:13px;line-height:1.5;color:#C9D5E0">{esc(x)}</p>' for x in S)
             + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:3px 0 0">Trait blanc : repère. Rouge : pousse les prix à la hausse, vert : à la baisse. '
@@ -388,11 +398,7 @@ def journal(today, E, ed, wk, mine):
         imgs.append(rel)
         return f'<img src="cid:{esc(name)}" alt="{esc(alt)}" width="{width}" style="display:block;width:100%;max-width:{width}px;height:auto;border:0">'
 
-    # ── header: brand, date, title, weather, tiles ──
-    w = E.get('weather') or {}
-    # the icon with an empty alt: images blocked, its label beside it says the same, and a cut « Nu… » was shown
-    wx = (f'<td style="text-align:right;vertical-align:bottom;white-space:nowrap">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
-          f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px"><b>{esc(w["label"][0])}</b><br><span style="color:#6B6B6B">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else '<td></td>'
+    # ── header: brand, date, headline, brief, tiles ──
     cells = []
     for r in E.get('markets') or []:
         c = r.get('chg') or 0
@@ -412,7 +418,11 @@ def journal(today, E, ed, wk, mine):
         # the two dates compared, « 24/11 vs 17/11 » (the owner, 27 Nov. 2026): today's spot, yesterday's close and last
         # week's GO quote are not of the same day
         dm = lambda d: f'{d[8:10]}/{d[5:7]}'  # noqa: E731
-        vs = ('sur 7 j' if wk else f'{dm(r["d"])} vs {dm(r["ref_d"])}' if r.get('d') and r.get('ref_d') else
+        # under the name, what the figure is (« livraison 18/12 » for the day's prices, « clôture 17/12 » for forwards,
+        # gas and guarantees of origin); beside the change, the date compared alone (the owner, 18 Dec. 2026, mock-up A)
+        spotlike = bool(r.get('hours') or re.search(r"aujourd|Spot|Pointe", lab0))
+        kind = '' if wk or not r.get('d') else ('livraison ' if spotlike else 'clôture ') + dm(r['d'])
+        vs = ('sur 7 j' if wk else f'vs {dm(r["ref_d"])}' if r.get('d') and r.get('ref_d') else
               'vs veille' if r.get('hours') or re.search(r"aujourd|Spot|Pointe", lab0) else 'vs cotation' if re.search(r"Garanties|GO ", lab0) else 'vs séance')
         # the unit, the change and « vs … » each on a line of its own in every tile (the owner, 27 Nov. 2026: on a phone
         # the change sat beside the unit in some tiles and under it in others, and « vs cotation préc. », kept on one
@@ -430,24 +440,39 @@ def journal(today, E, ed, wk, mine):
         pill_bg = '#1e2d3d' if not c else '#3A1D20' if up else '#0E3A31'
         unit = f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">{sub}</span>' if sub else ''
         cells.append(f'<td width="33%" style="padding:4px;vertical-align:top"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;table-layout:fixed"><tr>'
-                     f'<td class="tcard" height="78" bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col};border-radius:4px;padding:9px 8px 9px 11px;vertical-align:top">'
+                     f'<td class="tcard" height="92" bgcolor="#121a23" style="background:#121a23;border-left:3px solid {col};border-radius:4px;padding:9px 8px 9px 11px;vertical-align:top">'
                      f'<div style="{f};font-size:12px;line-height:16px;color:#9FB0C0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><a href="{href}" style="color:#9FB0C0;text-decoration:none">{esc(tile_label(r["label"][0]))}</a></div>'
-                     f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none;white-space:nowrap">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">h</span>'}</div>'
+                     + (f'<div style="{f};font-size:10.5px;line-height:14px;color:#7A93AB;white-space:nowrap">{kind}</div>' if kind else '')
+                     +                      f'<div style="{f};font-size:22px;line-height:28px;font-weight:700;color:#FFFFFF;margin:2px 0 3px;font-variant-numeric:tabular-nums"><a href="{href}" style="color:#FFFFFF;text-decoration:none;white-space:nowrap">{val.removesuffix(" h") if r.get("hours") else val}</a>{unit if not r.get("hours") else f' <span class="tunit" style="{f};font-size:12px;line-height:16px;font-weight:400;color:#9FB0C0;white-space:nowrap">h</span>'}</div>'
                      + (f'<div style="{f};font-size:11.5px;line-height:18px"><span style="background:{pill_bg};color:{col};font-weight:600;padding:1px 6px;border-radius:9px;white-space:nowrap"><!--[if mso]>&nbsp;<![endif]-->{"● " + ch if ch == "stable" else ch}<!--[if mso]>&nbsp;<![endif]--></span> <span class="tvs" style="color:#7A93AB;white-space:nowrap">{vs}</span></div>' if ch else '')
                      + '</td></tr></table></td>')
     tiles = ''.join('<tr>' + ''.join(cells[i:i + 3]) + '<td></td>' * (3 - len(cells[i:i + 3])) + '</tr>' for i in range(0, len(cells), 3))
     srcs = ', '.join(sorted({r.get('src') for r in E.get('markets') or [] if r.get('src')}))
     brief_sep = f'</p><p style="{f};margin:10px 0 0;font-size:15.5px;line-height:1.6;color:#121212">'   # the brief's second paragraph
-    head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0">'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse"><tr><td style="{f};font-size:13px;color:#6B6B6B;vertical-align:middle"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 150).replace("display:block;width:100%;max-width:150px", "display:inline-block;width:150px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a><span style="vertical-align:middle;margin-left:10px">{frday(today)}</span></td>'
-            f'</tr></table>'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse;margin:8px 0 12px"><tr><td style="vertical-align:bottom"><p style="{serif};margin:0;font-size:32px;font-weight:700;color:#121212">{TITLE[wk]}</p>'
-            f'<p style="{f};margin:3px 0 0;font-size:13.5px;color:#6B6B6B">{SUB[wk]}{" · semaine du " + frday(today - timedelta(days=7)) if wk else ""}</p></td>{wx}</tr></table>'
-            f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{tiles}</table>'
-            f'<p style="{f};font-size:11px;color:#8A8A8A;margin:6px 0 0">Sources : {esc(srcs)}. {"Variation sur la semaine" if wk else "Variation indiquée dans chaque tuile"}. Chaque tuile ouvre sa page sur le site.</p>'
-            + (f'<p style="{f};margin:14px 0 0;font-size:15.5px;line-height:1.6;color:#121212"><b style="{green}">Le point du matin.</b> {brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
+    kk = lambda t, top=18: f'<p style="{f};margin:{top}px 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;{green}">{t}</p>'  # noqa: E731
+    # the top (the owner, 18 Dec. 2026): a thin line with the edition's logo and the date, then « Le point du matin »
+    # in the brand's yellow, the day's headline in the articles' serif and the brief, above the prices (the reading
+    # before the figures); the three blocks under the same kind of heading. Without a headline (weekly, or a brief
+    # the morning task did not write) the text follows the heading directly
+    ttl = E.get('brief_title') if E.get('brief') else None
+    # no price weather at the top any more (the owner, 18 Dec. 2026: « pas convaincu de l'ajout dans le mail »): the
+    # Spot France tile gives the day's move just below
+    head = (f'<tr><td style="padding:18px 22px 16px;background:#0a0e13;border-radius:12px 12px 0 0;border-bottom:2px solid #F5E663">'
+            # the edition's own logo (the owner, 18 Dec. 2026: « je veux que ce soit l'image de marque », L5b): « 7 O'Klock »
+            # in the wordmark's face, PowerKlock's clock in place of the O (assets/logo-7oklock.png), the date beside it;
+            # PowerBrunch keeps PowerKlock's logo and its name until it has its own
+            f'<table role="presentation" width="100%" style="border-collapse:collapse;border-bottom:1px solid #1E2A36"><tr><td style="vertical-align:middle;padding-bottom:12px"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">'
+            + (img("../assets/logo-header-beta.png", "PowerKlock", 118).replace("display:block;width:100%;max-width:118px", "display:inline-block;width:118px;vertical-align:middle;color:#FFFFFF;font-weight:700") if wk else
+               img("../assets/logo-7oklock.png", "7 O’Klock · PowerKlock", 104).replace("display:block;width:100%;max-width:104px", "display:inline-block;width:104px;vertical-align:middle;color:#FFFFFF;font-weight:700;font-size:20px"))
+            + f'</a></td><td style="{f};font-size:12px;color:#6B6B6B;text-align:right;vertical-align:middle;white-space:nowrap;padding-bottom:12px">{"<b style=" + chr(34) + "color:#121212" + chr(34) + ">" + TITLE[wk] + "</b> · " if wk else ""}{DAYS[today.weekday()][:3]}. {today.day} {MSHORT[today.month - 1]}</td></tr></table>'
+            + (f'<p style="{f};margin:18px 0 0;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;color:#F5E663">{"La semaine" if wk else "Le point du matin"}</p>'
+               + (f'<p class="fs26" style="{serif};margin:6px 0 12px;font-size:26px;line-height:1.2;font-weight:700;color:#121212">{esc(ttl)}</p>' if ttl else '<div style="height:6px;line-height:6px;font-size:6px">&nbsp;</div>')
+               + f'<p style="{f};margin:0;font-size:15.5px;line-height:1.6;color:#121212">{brief_sep.join(re.sub(r"^([A-ZÀ-Ü][^:.]{1,28}) :", r"<b>\1 :</b>", esc(x)) for x in re.split(r"\n\s*\n", E["brief"]))} <a href="{SITE}#today" style="{green};font-size:13.5px;white-space:nowrap">Le détail par marché →</a></p>'
                + (f'<p style="{f};margin:6px 0 0;font-size:12.5px;color:#6B6B6B">À lire : ' + ' · '.join(f'<a href="{esc(x["link"])}" style="color:#6B6B6B">{esc(x["source"])}</a>' for x in E.get('brief_links') or []) + '</p>' if E.get('brief_links') else '')
                if E.get('brief') else '')
+            + kk('Les prix de la semaine' if wk else 'Les prix du jour').replace('0 6px', '0 2px')
+            + f'<table role="presentation" width="100%" style="border-collapse:collapse;table-layout:fixed">{tiles}</table>'
+            + f'<p style="{f};font-size:11px;color:#8A8A8A;margin:6px 0 0">Sources : {esc(srcs)}. {"Variation sur la semaine. " if wk else ""}Chaque tuile ouvre sa page sur le site.</p>'
             + winter_block(E, f)
             + '</td></tr>')
     body = []
@@ -779,7 +804,7 @@ def brunch_v2(today, E, img, imgs):
                 p0 = pr.get('prev')
                 cells.append(card('Prime de rareté', sg(pr['value'], 0), '€/MWh', *tone_abs(None if p0 is None else pr['value'] - p0, '€/MWh'), f'préc. : {sg(p0, 0)}' if p0 is not None else '', tone_abs(None if p0 is None else pr['value'] - p0, '')[0], per=3))
             inner += grid(cells, 3)
-            inner += small(f'Centrale gaz de 50 % de rendement émettant 0,37 tCO₂/MWh : TTF ÷ 0,5 + 0,37 × EUA, aux clôtures du {int(FD["to"][8:10])} {MOIS_C[int(FD["to"][5:7]) - 1]} '
+            inner += small(f'Centrale gaz de 49,13 % de rendement émettant 0,411 tCO₂/MWh : TTF ÷ 0,4913 + 0,411 × EUA, aux clôtures du {int(FD["to"][8:10])} {MOIS_C[int(FD["to"][5:7]) - 1]} '
                            f'(TTF {fig(gp.get("ttf"), "€/MWh")} €/MWh, EUA {fig(gp.get("eua"), "€/t")} €/t). Prime : spot moyen de la semaine moins ce coût.', '6px 0 14px')
         if bal:
             def tbl(xs):
@@ -814,10 +839,8 @@ def brunch_v2(today, E, img, imgs):
             t += f' Le Cal {str(cv["cal1_year"])[2:]} cote {fig(cv["cal1"], "€/MWh")} €/MWh, {word(cv["cal1_minus_cost"], "au-dessus", "en dessous")} de ce coût.'
         return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:2px 0 8px"><tr><td bgcolor="#F7F7F5" style="background:#F7F7F5;border-left:3px solid #1F5C99;border-radius:0 6px 6px 0;padding:10px 14px">'
                 f'<p style="{f};margin:0;font-size:14px;line-height:1.5;color:#383838"><b style="color:#121212">Lecture de la courbe.</b> {esc(t)}</p></td></tr></table>')
-    # the market weather of the week, as in 7 O'Klock's header (the owner, 7 Dec. 2026: « météo perdue » in PowerBrunch)
-    w = E.get('weather') or {}
-    wx = (f'<td class="stk" style="text-align:right;vertical-align:bottom;white-space:nowrap;padding-top:8px">{img("newsletter_img/" + WEATHER_ICON[w["kind"]], "", 30).replace("display:block;width:100%;max-width:30px", "display:inline-block;width:30px;vertical-align:middle")}'
-          f'<span style="{f};display:inline-block;vertical-align:middle;font-size:12px;line-height:1.3;text-align:left;margin-left:6px;color:#FFFFFF"><b>{esc(w["label"][0])}</b><br><span style="color:#9FB0C0">{esc(w["sub"][0])}</span></span></td>') if w.get('kind') in WEATHER_ICON else ''
+    # no price weather beside the title any more (the owner, 18 Dec. 2026: it repeats the Spot France tile)
+    wx = ''
     head = (f'<tr><td bgcolor="#0a0e13" style="padding:18px 22px 16px;background:#0a0e13;background-image:linear-gradient(135deg,#0a0e13 55%,#0d3b32);border-radius:12px 12px 0 0;border-bottom:3px solid #14D3A9">'
             f'<p style="{f};margin:0;font-size:13px;color:#9FB0C0"><a href="{SITE}" style="color:#FFFFFF;text-decoration:none">{img("../assets/logo-header-beta.png", "PowerKlock", 130).replace("display:block;width:100%;max-width:130px", "display:inline-block;width:130px;vertical-align:middle;color:#FFFFFF;font-weight:700")}</a>'
             f'<span style="vertical-align:middle;margin-left:8px">· {frday(today)}</span></p>'
@@ -879,13 +902,15 @@ def brunch_v2(today, E, img, imgs):
             # range from its low (left, green) to its high (right, red); the black mark is the last close (not the average),
             # and the line above says where it stands in words. Every width in % of the same 100 % table as the labels
             # under it (the owner, 7 Dec. 2026: a fixed 4 px mark pushed the TTF bar past the column in his mail client)
+            # the three cells repeat their colour as a gradient: a mail client in dark mode leaves a background-image alone,
+            # so the bar stays as drawn, like a chart (darkened, the pastel track swallowed the black mark; 18 Dec. 2026)
             bars += (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 2px"><tr><td style="{f};font-size:14px;font-weight:600;color:#121212">{esc(g["label"])}</td>'
                      f'<td style="{num_f};font-size:14px;font-weight:700;color:#121212;text-align:right;white-space:nowrap">{fig(g["last"], "€/MWh")} <span style="font-weight:400;font-size:12px;color:#6B6B6B">€/MWh</span></td></tr></table>'
                      f'<p style="{f};margin:0 0 6px;font-size:12px;color:#6B6B6B">Dernier cours : à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
                      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed"><tr>'
-                     f'<td width="{pos}%" height="10" bgcolor="#DDEFE9" style="background:#DDEFE9;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td width="1%" height="10" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td width="{99 - pos}%" height="10" bgcolor="#F6D9D7" style="background:#F6D9D7;font-size:0;line-height:0">&nbsp;</td></tr></table>'
+                     f'<td width="{pos}%" height="10" bgcolor="#DDEFE9" style="background:#DDEFE9;background-image:linear-gradient(#DDEFE9,#DDEFE9);font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="1%" height="10" bgcolor="#121212" style="background:#121212;background-image:linear-gradient(#121212,#121212);font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="{99 - pos}%" height="10" bgcolor="#F6D9D7" style="background:#F6D9D7;background-image:linear-gradient(#F6D9D7,#F6D9D7);font-size:0;line-height:0">&nbsp;</td></tr></table>'
                      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:4px 0 14px"><tr>'
                      f'<td width="33%" style="{num_f};font-size:11.5px;color:#8A8A8A">plus bas : {fig(g["min"], "€/MWh")}</td>'
                      f'<td width="34%" style="{num_f};font-size:11.5px;color:#8A8A8A;text-align:center">moyenne : {fig(g["avg"], "€/MWh")}</td>'
@@ -1116,9 +1141,6 @@ def mine_for(kw, exclude, monday):
     return sorted(out, key=lambda i: -(i.get('impact') or 0))[:6]
 
 
-LIGHT_ONLY = re.compile(r'background:(#[0-9A-Fa-f]{6})(?!;background-image)')
-
-
 RESP_FS = re.compile(r'<(\w+)([^<>]*?)\sstyle="([^"]*?font-size:(\d+(?:\.\d+)?)px[^"]*)"')
 
 
@@ -1142,21 +1164,157 @@ def responsive(html):
     # « À la hausse / À la baisse » one under the other on a phone (the owner, 29 Nov. 2026)
     rules += '.stk{display:block!important;width:100%!important;box-sizing:border-box}.stkgap{display:block!important;width:100%!important;height:8px!important}'
     # the price tiles on a phone: the unit under the figure, the dates under the change (the owner, 4 Dec. 2026)
+    # the top on a phone: the weekday and the weather's second half hidden, the tagline under the title
+    rules += '.hph{display:none!important}.tag{display:block!important;margin:2px 0 0!important}'
     rules += '.tunit{display:block!important;margin-top:-2px}.tvs{display:block!important;margin-top:2px;font-size:10.5px!important}.tcard{padding:8px 4px 8px 8px!important}'
     return html, f'<style>@media screen and (max-width:480px){{{rules}}}</style>'
 
 
+def _lum(c):
+    f = lambda v: v / 3294.6 if v <= 10 else ((v / 255 + 0.055) / 1.055) ** 2.4  # noqa: E731
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+
+
+def _ratio(a, b):
+    x, y = sorted((_lum(a), _lum(b)))
+    return (y + 0.05) / (x + 0.05)
+
+
+def _flips(c):
+    """a colour as a mail client in dark mode may turn it over, two ways (nobody publishes the rule): lightness turned
+    over in HSL (what Gmail seems to do), and in CIELAB with white landing on #333333 (Outlook on the web, roosterjs)"""
+    import colorsys
+    h, l, s_ = colorsys.rgb_to_hls(*(v / 255 for v in c))
+    hsl = [round(v * 255) for v in colorsys.hls_to_rgb(h, 1 - l, s_)]
+    lin = lambda v: v / 3294.6 if v <= 10 else ((v / 255 + 0.055) / 1.055) ** 2.4  # noqa: E731
+    fl = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116  # noqa: E731
+    fi = lambda t: t ** 3 if t ** 3 > 0.008856 else (t - 16 / 116) / 7.787  # noqa: E731
+    gam = lambda v: round(255 * min(1, max(0, 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055)))  # noqa: E731
+    r, g, b = (lin(v) for v in c)
+    x, y, z = fl((0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047), fl(0.2126729 * r + 0.7151522 * g + 0.072175 * b), fl((0.0193339 * r + 0.119192 * g + 0.9503041 * b) / 1.08883)
+    Y = (21.247 + (100 - (116 * y - 16)) * 0.78753 + 16) / 116
+    X, Z, Yl = fi(Y + (x - y)) * 0.95047, fi(Y - (y - z)) * 1.08883, fi(Y)
+    lab = [gam(3.2404542 * X - 1.5371385 * Yl - 0.4985314 * Z), gam(-0.969266 * X + 1.8760108 * Yl + 0.041556 * Z), gam(0.0556434 * X - 0.2040259 * Yl + 1.0572252 * Z)]
+    return hsl, lab
+
+
+def _pill_keeps_bg(fg, bg):
+    """a pill in the Gmail apps' dark mode: its text colour is turned over whatever we do; is it better read on its own
+    background kept (a gradient) or turned over with it? The worse of the two ways a client may turn colours over
+    decides. A red rise reads best with its background turned over (dark red on light pink), a green fall with its
+    dark background kept (the green stays bright)"""
+    fg, bg = ([int(x[k:k + 2], 16) for k in (0, 2, 4)] for x in (fg, bg))
+    kept = min(_ratio(f, bg) for f in _flips(fg))
+    turned = min(_ratio(f, b) for f, b in zip(_flips(fg), _flips(bg)))
+    return kept > turned
+
+
+GMAIL_TOK = re.compile(r'(<!--.*?-->|<[^<>]+>)', re.S)
+GMAIL_CSS = ('<style>u + .body .gbs{background:#000;mix-blend-mode:screen}'
+             'u + .body .gbd{background:#000;mix-blend-mode:difference}</style>')
+
+
+def gmail_dark(html):
+    """the dark blocks (the band, its tiles, the gauges: what keep_dark() tagged pkb…) kept dark with light text in the
+    Gmail apps' dark mode (the owner, 18 Dec. 2026: the band must stay as designed, the logo on it with nothing behind).
+    Gmail on iPhone turns every text colour and every background-color over and reads no dark-mode rule, but leaves a
+    background-image alone. So, after Rémi Parmentier (hteumeuleu.com, 2021):
+    - each dark cell or table repeats its colour as a plain gradient: its background stays;
+    - each white or grey text in a dark block sits in two spans, .gbs (screen) and .gbd (difference), black behind
+      (GMAIL_CSS, read by Gmail only: « u + .body »). Gmail turns the text black and the spans white; « difference »
+      gives white text on black again, « screen » lets the block's colour show through the black. In normal mode the
+      spans are black behind light text: screen leaves the text as it is;
+    - a coloured text (yellow and green headings, green links) is left out of the spans, which would give its
+      complementary colour (green to pink): Gmail's own darker shade of the same colour stays;
+    - a pill (a span with its own background) keeps its text out of the spans too: a red rise stays red, a green fall
+      green; its background is kept or left to Gmail, whichever reads better (_pill_keeps_bg).
+    Other addresses read in the Gmail app lose every <style>: no spans there, see tests/test_mail_darkmode.py › LIMITS"""
+    out, stack = [], []          # stack: (tag, text colour, zone) with zone None (white part), 'dark' or 'pill'
+    for tok in GMAIL_TOK.split(html):
+        if tok.startswith('<!--') or not tok:
+            out.append(tok)
+        elif tok.startswith('</'):
+            name = tok[2:-1].strip().lower()
+            while stack and stack.pop()[0] != name:
+                pass
+            out.append(tok)
+        elif tok.startswith('<'):
+            name = re.match(r'<\s*([\w!]+)', tok)
+            name = name[1].lower() if name else ''
+            col, zone = (stack[-1][1], stack[-1][2]) if stack else (None, None)
+            st = re.search(r'\sstyle="([^"]*)"', tok)
+            c = re.findall(r'(?:^|;)\s*color:\s*#([0-9A-Fa-f]{6})', st[1]) if st else []
+            col = c[-1] if c else col
+            if re.search(r'class="[^"]*\bpkb[0-9a-f]{6}\b', tok):
+                if name in ('td', 'table'):
+                    zone = 'dark'
+                    if 'background-image' not in tok:
+                        tok = re.sub(r'(\sstyle="[^"]*?background:(#[0-9A-Fa-f]{6}))', r'\1;background-image:linear-gradient(\2,\2)', tok, count=1)
+                else:
+                    zone = 'pill'
+                    b = re.search(r'background:#([0-9A-Fa-f]{6})', tok)
+                    if b and col and 'background-image' not in tok and _pill_keeps_bg(col, b[1]):
+                        tok = tok.replace(b[0], f'{b[0]};background-image:linear-gradient(#{b[1]},#{b[1]})', 1)
+            if name not in ('img', 'br', 'hr', 'meta', 'input', '!doctype') and not tok.endswith('/>'):
+                stack.append((name, col, zone))
+            out.append(tok)
+        else:
+            col, zone = (stack[-1][1], stack[-1][2]) if stack else (None, None)
+            core = tok.strip()
+            rgb = [int(col[k:k + 2], 16) for k in (0, 2, 4)] if col else None
+            if zone == 'dark' and rgb and max(rgb) - min(rgb) <= 60 and core.replace('&nbsp;', '').strip():
+                a = len(tok) - len(tok.lstrip())
+                out.append(tok[:a] + '<span class="gbs"><span class="gbd">' + core + '</span></span>' + tok[a + len(core):])
+            else:
+                out.append(tok)
+    return ''.join(out)
+
+
+# the white part's backgrounds once Outlook turns them dark (the owner, 18 Dec. 2026: « le gris derrière le texte,
+# c'est pas fou »): Outlook.com, the new Outlook and the Outlook apps pick a mid grey (#333) for the article cards;
+# the rules below, read only where Outlook marks what it recoloured ([data-ogsb]), give them the band's near-black
+# family instead. Gmail and Apple Mail are not concerned (Gmail picks its own shades, Apple keeps the mail light).
+ARTICLE_DARK = {'ffffff': '#0d1218', 'f1f1ef': '#05080b', 'eef7f3': '#0f1a17', 'f7f7f5': '#11161c'}
+ARTICLE_TAG = re.compile(r'<(table|td|div|p|body)([^<>]*?)\sstyle="([^"]*)"')
+
+
+def article_dark(html):
+    """class pkw<hex> on every element of the white part painted in one of ARTICLE_DARK's light colours (not the
+    winter gauges' 2-px white marks, which belong to the dark band)"""
+    def tag(m):
+        b = re.findall(r'(?:^|;)\s*background:\s*#([0-9A-Fa-f]{6})', m[3])
+        if not b or b[-1].lower() not in ARTICLE_DARK or 'width:2px' in m[3]:
+            return m[0]
+        cls = 'pkw' + b[-1].lower()
+        attrs = m[2].replace('class="', f'class="{cls} ', 1) if 'class="' in m[2] else f'{m[2]} class="{cls}"'
+        return f'<{m[1]}{attrs} style="{m[3]}"'
+    return ARTICLE_TAG.sub(tag, html)
+
+
+def article_css(html):
+    ks = sorted(set(re.findall(r'\bpkw([0-9a-f]{6})\b', html)))
+    if not ks:
+        return ''
+    return '<style>' + ''.join(f'[data-ogsb] .pkw{k},.pkw{k}[data-ogsb]{{background-color:{ARTICLE_DARK[k]}!important;border-bottom-color:#1E2A36!important}}' for k in ks) + '</style>'
+
+
 def light_only(html):
-    """the mail as a whole document that asks to stay in its own colours (the owner, 25 Nov. 2026: a reader in dark mode
-    saw the colours inverted): Apple Mail, iOS Mail and Outlook read the color-scheme meta; the Gmail apps do not, but
-    they leave a background-image alone, so every coloured background is given again as a plain gradient; the dark band
-    and its tiles get their colours back where Outlook and the dark-mode media query recolour them (dark_css)"""
-    html = LIGHT_ONLY.sub(lambda m: f'background:{m[1]};background-image:linear-gradient({m[1]},{m[1]})', html)
+    """the mail as a whole document, readable in every mail client's dark mode (the owner, 25 Nov. and 18 Dec. 2026:
+    « joli en mode normal, mais pas en fond noir »; tests/test_mail_darkmode.py simulates each client). The dark band
+    stays dark with light text everywhere it can, the white part follows the reader's dark mode:
+    - Apple Mail, iOS Mail and Outlook for Mac read the color-scheme meta and leave the mail in its own colours;
+    - Outlook.com, the new Outlook and the Outlook apps recolour and mark what they changed: the dark blocks get their
+      colours back (keep_dark, dark_css), the white part goes dark with light text;
+    - the Gmail apps read none of this and turn the colours over themselves: gmail_dark() holds the dark blocks.
+      The white part has NO background-image (until 18 Dec. 2026 every background was repeated as a gradient, which
+      Gmail leaves alone while it still turns the text over: the articles would read white on white): Gmail turns its
+      background and its text over together"""
+    html = article_dark(gmail_dark(html))
     html, css = responsive(html)
     return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">'
-            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{dark_css(html)}</head>'
-            f'<body style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
+            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{dark_css(html)}{article_css(html)}{GMAIL_CSS}</head>'
+            f'<body class="body pkwf1f1ef" style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
 
 
 def send(mails):

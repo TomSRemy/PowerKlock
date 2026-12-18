@@ -13,11 +13,15 @@ the TV and the reel show its topics word for word (data/market_digest.json, buil
 1. update the prices (below) and run `python3 scripts/brief_events.py`;
 2. read the files, the Expert view and the news;
 3. **run the web searches** (« A web search just before writing »): before writing a single sentence;
-4. write the brief, commit and push it;
+4. write the brief, then **proofread it** with `python3 scripts/brief_check.py` (figures against the day's data, length,
+   repetition, a fact of the day, causes, what it changes ahead), correct what it points out and run it again; it
+   never blocks (the owner, 18 Dec. 2026: « relecture puis correction, mais pas de blocage : le pire, c'est de ne pas
+   envoyer la newsletter »): whatever remains, commit and push before 06:55 and list the remaining points in the final
+   message. Each new remark from the owner on the brief becomes a check in that script, so it serves every day;
 5. check that the newsletter finds every article chosen, on a fresh pull:
    `git pull -q --rebase origin main && python3 -I -c "import sys,json; sys.path.insert(0,'scripts'); import news_letter as n; it=[i for i in json.load(open('data/news.json'))['items'] if not i.get('noai')]; b=json.load(open('data/newsletter_brief.json')); print(len(n.claude_articles(b['asof'],False,it)), len(b['articles']))"`
    (on Monday also with `True` and `articles_week`); when a number is short, replace the missing article and push again;
-6. sort the new outlets, then the final message.
+6. sort the new outlets, then the final message (with the proofreading points left uncorrected, if any).
 
 ## First: update the site's prices (the owner, 1 Dec. 2026)
 Before reading any file, start the price collection and wait for it, so the text uses the latest closes (the CO₂ and
@@ -143,7 +147,7 @@ after « malgré » counting less); in the afternoon it adds a computed « Depui
 nuclear), no AI. So the arrow is right only if the causes are plain: a topic that weighs a down cause against an up one
 writes « malgré » before the minor one (« Le vent revient dimanche, mais faiblit du 14 au 16 malgré la douceur »). Write so that each topic's cause is plain, with these conventions
 (scripts/market_conv.py and js/pk-market-conv.js hold them):
-- gas plant cost = TTF / 0.5 + 0.37 × EUA, in €/MWh; no other formula;
+- gas plant cost = TTF / 0.4913 + 0.411 × EUA, in €/MWh (the market's clean spark convention); no other formula;
 - effect sign of each cause: more nuclear, wind, solar, hydro or imports → prices down; cold, higher load, dearer gas or
   CO₂ → up; a topic mixing a down cause and an up cause says « malgré » before the minor one and takes the net sign;
 - nuclear: the signal is the available fleet against the operator's forecast (below the forecast supports prices);
@@ -158,8 +162,9 @@ first): add yesterday's, drop the oldest.
 - `daily`: a market analyst's reading (the owner, 27 Nov. 2026): what moved, which driver moved it (weather, wind,
   nuclear, gas, carbon, a neighbour, a regulation), whether the curve confirms it (spot against month-ahead and Cal, the
   shape of the curve) and what comes next. One line of reasoning from the first sentence to the last; no advice to a
-  buyer or a producer (« pour un acheteur… », « se couvrir coûte… »): the reader draws it. The tiles and charts already give the figures: a number only to support an explanation. 2 to 4 topics,
-  1 to 2 sentences each, about 90 words in all (French). The newsletter shows the daily as **one flowing text,
+  buyer or a producer (« pour un acheteur… », « se couvrir coûte… »): the reader draws it. The tiles and charts already give the figures: a number only to support an explanation. As many topics
+  as the day has important changes, each with its fact, its cause when known and what it changes, with no word limit
+  (see « Coverage before length »). The newsletter shows the daily as **one flowing text,
   without the topic names** (the owner, 25 Nov. 2026): write each topic's text so that it follows from the one before,
   as a single paragraph read from start to end; `topic` stays in the file for the order only. This is a guide, not a cap: good French comes first. A
   slightly longer text in full, natural sentences is better than a short one cut down into notes or broken French
@@ -237,7 +242,7 @@ first): add yesterday's, drop the oldest.
   - Fondamentaux (the owner, 7 Dec. 2026: « trop superficiel »): the analysis quantifies, it does not only tell. Before
     writing, run `python3 scripts/news_letter.py --fundamentals <the Monday, YYYY-MM-DD>` (the same figures the mail
     shows in « Ce qui a fait le prix », scripts/news_letter.py › week_fundamentals): the gas plant's short-run cost
-    (50 % efficiency, 0.37 tCO₂/MWh: TTF ÷ 0.5 + 0.37 × EUA at the week's last closes), the week's spot and the
+    (49.13 % efficiency, 0.411 tCO₂/MWh: TTF ÷ 0.4913 + 0.411 × EUA at the week's last closes), the week's spot and the
     scarcity premium between them, against the week before; the French balance in GW (load, nuclear, wind, solar,
     hydro, gas, exchanges with − = exports) and its change; the FR–DE spread and the hours at the same price; the curve
     (M+1 and the Cal against the cost and the spot); the sensitivities (+10 €/MWh of TTF = +20 €/MWh on the cost,
@@ -286,6 +291,16 @@ first): add yesterday's, drop the oldest.
   geopolitical topic without an effect on prices is left out.
 - Same text in English in `topic_en` / `text_en`.
 
+The day's headline (the owner, 18 Dec. 2026, mock-up 1b: the mail opens on the news, not on the brand). Each
+morning write `headline` and `headline_en` at the top level of data/newsletter_brief.json, with the daily: the main
+fact of the day in 8 to 12 words, as a newspaper would title it (« Ormuz : huit pétroliers frappés, le pétrole et le
+gaz remontent »). It names the fact and, when there is one, its effect on prices; no figure unless it is the news;
+no question, no wordplay, no final full stop, never the same as one of the last five days. It must say the same as
+the first topic of the daily, not something else. The mail shows it in large type above the text;
+`scripts/brief_check.py` checks its length and that it is new (keep each day's `headline` in its `history` entry,
+beside `asof` and `daily`). On Monday it titles the daily (the weekly has
+`week_title`).
+
 Specific, not generic (the owner, 17 Dec. 2026: « j'aimerais qu'on soit plus spécifique dans le texte »). On 17 Dec.
 the brief wrote « le nucléaire recule à environ 50 GW » while the declared outages named the cause: Chooz 2 stopped
 16–20 Dec. (1.5 GW, declared a few hours ahead), Chinon 3 off until 20 Dec., Cruas 4 stopped by a strike, and
@@ -305,7 +320,7 @@ or date), and no sentence that could be pasted unchanged into last week's brief:
   dated « du 23 au 25 décembre ») rather than « le gaz », « les prévisions ».
 - News: the who, how much and when (« le Sénat a adopté le 14 décembre… », « 630 MW », « 1 Md€ »).
 Specific does not mean longer or exhaustive: one precise name replaces a vague clause, only the detail that matters
-is written, and the 80–110 words stay.
+is written.
 
 Less repetitive (the owner, 14 Dec. 2026: « les briefs du matin sont un peu répétitifs »). From 10 to 14 Dec. every
 brief opened on « Le spot français… », ran the same four topics (spot, gas, curve, ahead) at 130 to 195 words, and
@@ -320,7 +335,18 @@ times in five days, with no news topic at all. From now on:
 - At least one topic from the news when the feed has a decision, an outage, a deal or a geopolitical fact that touches
   prices or the French power business (EDF's six EPR2, the S21 vote, a tender): the brief is a market note, not only a
   price report.
-- 2 or 3 topics, 80 to 110 words in French; a fourth only on a day with a record.
+- Coverage before length (the owner, 18 Dec. 2026: « je veux surtout qu'on couvre tous les sujets changeants et
+  importants. Si un jour il faut plus, je préfère. Le principal, c'est la pertinence du texte »): every important
+  change of the day has its topic (a record, a move above the thresholds of « A standing figure… », a nuclear unit
+  of 900 MW or more, a strike, a decision, a geopolitical event that moved a price). No word limit and no topic limit:
+  a quiet day may take 2 topics and 80 words, a busy one 5 topics and 250 words. What stays out is what did not
+  change or does not matter, and filler. `scripts/brief_check.py` lists the day's important changes the text does not
+  mention.
+- The reader reads it every day, and gets the full picture on Monday (the owner, 18 Dec. 2026: « imagine que la
+  personne le lit tous les jours, et qu'il a un truc plus complet le lundi »). So the daily says what is new since
+  yesterday's brief: a fact given yesterday is not told again unless it changed (a new level, a return date that
+  moved, a strike that ended), and is then told as a change (« Cruas 4 est reparti »). No recap of the week in the
+  daily: the week's picture, its causes and the curve go to Monday's weekly and PowerBrunch.
 - The whole curve, not only Cal+1 (the owner, 16 Dec. 2026: « tu dis pas que les tensions ont l'air de se transmettre aux
   années suivantes »): compare Cal+1, Cal+2 and Cal+3 over the week and since the start of the month; when the later
   years move the other way (Cal 27 −3 % while Cal 28 +11 % and Cal 29 +8 % since 1 Dec. 2026), say it: the near curve
@@ -331,7 +357,7 @@ times in five days, with no news topic at all. From now on:
 Not the same text every day (the owner, 25 Nov. 2026):
 - Read `history` first (the daily only; the weekly may repeat, see above). Do not repeat an idea already written in the last days unless it changed (a new level, a
   reversal, a date that moved): then say what changed (« le vent revient plus tôt que prévu », « EDF repousse… »).
-- No fixed list of topics: pick the 2 or 3 things that matter most today. The topics of the example are not a template;
+- No fixed list of topics: write the things that changed and matter today, as many as there are. The topics of the example are not a template;
   a quiet day can be 2 topics, a day with a CRE decision or a reversal starts with it.
 - Vary the angle: one day the curve, another the producers' capture price, the negative hours, a neighbour, the month
   ahead, a fuel, a regulation's effect on prices. Lead with the surprise of the day, not with the spot by habit.
@@ -346,7 +372,12 @@ Not the same text every day (the owner, 25 Nov. 2026):
 
 Style (the owner's rules): simple French sentences, one idea each; no semicolons (the owner, 30 Nov. 2026: a colon, a
 comma or a new sentence instead); no clumsy or approximate turns (« ce répit des températures », « jusque vers le 13 »:
-say « la douceur ne durera pas », « jusqu'au 13 », « pendant la majeure partie de la période »); no filler words (toutefois, néanmoins, en effet, par
+say « la douceur ne durera pas », « jusqu'au 13 », « pendant la majeure partie de la période »; the owner, 18 Dec.
+2026, « quelques formulations bizarres, pas très françaises »: « toute la courbe suit cette fois », « le vent fait
+l'inverse », « au prix de l'Espagne », « côté nucléaire », « s'est arrêté de façon imprévue » are calques or
+shortcuts; write what moves and how: « les échéances plus lointaines montent aussi », « en France, le vent pousse le
+prix à la baisse », « au même prix que l'Espagne », « Cruas 3 est à l'arrêt fortuit »; reread every sentence as a
+French market note would print it); no filler words (toutefois, néanmoins, en effet, par
 ailleurs, autrement dit, dans ce contexte); a cause only when the figures or the news give it; never contradict the
 figures; every price with its full unit, every time (the owner, 27 Nov. 2026): spot, forwards (month, quarter, Cal),
 gas and spreads in €/MWh, carbon in €/t, Brent in $/bbl, never « 115 € » alone; no decimals; capacity in GW with one

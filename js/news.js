@@ -509,7 +509,8 @@ async function renderNewsLetter() {
   if ((E.week_ahead || []).length) parts.push(`<section class="nl-sec nl-ahead"><h2>${E.weekly ? _newsT('La semaine qui vient', 'The week ahead') : _newsT('Cette semaine', 'This week')}</h2><table>${E.week_ahead.map(x => `<tr><td>${wd(x.date)} ${new Date(x.date + 'T12:00:00Z').getUTCDate()}</td><td>${x.kind === 'cons' ? _newsT('Fin de consultation : ', 'Consultation closes: ') : ''}${x.link ? a(x.link, en && x.title_en ? x.title_en : x.title) : _newsEsc(en && x.title_en ? x.title_en : x.title)}</td></tr>`).join('')}</table></section>`);
   if (E.weekly && E.on_this_day && (E.on_this_day.past || []).length) parts.push(`<section class="nl-sec"><h2>${_newsT('Ce jour-là', 'This day')}</h2><p>${_newsT('Le spot France ce jour-là, année après année', 'France spot on this day, year after year')} : ${E.on_this_day.past.slice().sort((x, y) => x.year - y.year).map(x => `${x.year} : <b>${num(x.value, 0)} €</b>`).join(' · ')}${E.on_this_day.today != null ? ' · ' + _newsT('cette année', 'this year') + ` : <b>${num(E.on_this_day.today, 0)} €</b>` : ''}</p></section>`);
   const body = parts.join('');
-  const W = E.weather, wx = W ? `<span class="nl-wx"><img src="${DATA_BASE}newsletter_img/icon_${W.kind}.png" alt="" width="28" height="28"><span><b>${_newsEsc(L(W.label))}</b><small>${_newsEsc(L(W.sub))}</small></span></span>` : '';
+  // no price weather beside the edition's name any more (owner, 18 Dec. 2026: it repeats the Spot France tile)
+  const wx = '';
   const head = (en && ed.headline_en) || ed.headline;
   const eds = _nlWeek ? `<div class="nl-profiles">${[['daily', '7 O’Klock'], ['weekly', 'PowerBrunch']].map(([k, l]) => `<button type="button" class="tab-btn${(k === 'weekly') === !!E.weekly ? ' active' : ''}" data-nle="${k}" translate="no">${l}</button>`).join('')}</div>` : '';
   const mineN = ed.interests.length;

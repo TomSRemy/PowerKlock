@@ -3228,7 +3228,7 @@
   .cf-hm table { border-collapse:separate; border-spacing:2px; width:100%; min-width:600px; font:10px 'JetBrains Mono',monospace; }
   .cf-hm th { color:var(--text3); font-weight:500; padding:2px 4px; text-align:center; white-space:nowrap; }
   .cf-hm tbody th { text-align:right; padding-right:8px; color:var(--text2); }
-  .cf-hm td { height:22px; padding:0 1px; border-radius:3px; text-align:center; color:#fff; font-size:10px; }
+  .cf-hm td { height:22px; padding:0 1px; border-radius:3px; text-align:center; color:var(--cf-ink, #fff); font-size:10px; }
   .cf-ex-wrap { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:14px; align-items:start; }
   @media (max-width: 900px) { .cf-ex-wrap { grid-template-columns:1fr; } }
   .cf-ex table { min-width:500px; border-spacing:1px; } .cf-ex td { height:20px; font-size:10px; }
@@ -3809,7 +3809,7 @@ html body .pm-o-l, html body .pkf-t-l, html body .mrn2-tc { white-space: normal;
 .pk-tt-bad { color: var(--down) !important; } .pk-tt-good { color: var(--up) !important; }
 .mrn2-tn.mrn-up { color: var(--down); } .mrn2-tn.mrn-down, .mrn2-tn.mrn-dn { color: var(--up); }
 .bl-kl, .pkf-t-l { font: 600 10px 'Outfit', sans-serif !important; letter-spacing: .1em !important; text-transform: uppercase; }
-.bl-kl:not(.pk-tt-bad):not(.pk-tt-good), .pkf-t-l:not(.pk-tt-bad):not(.pk-tt-good) { color: var(--kpi-flat, var(--text3)); }
+.bl-kl:not(.pk-tt-bad):not(.pk-tt-good), .pkf-t-l:not(.pk-tt-bad):not(.pk-tt-good) { color: var(--text3); }   /* was --kpi-flat: 2.95:1 on the card */
 .bl-kv, .pkf-t-v, .mrn2-tv, .pkd-kpi-v { font-family: 'JetBrains Mono', monospace !important; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .bl-kv { font-size: 22px; } .bl-kv small, .pkf-t-v small, .mrn2-tv small { font: 400 12px 'JetBrains Mono', monospace; color: var(--text3); }
 .bl-kc, .pkf-t-s, .mrn2-tc { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.35; }
@@ -5465,3 +5465,9 @@ html .pm-m-s, html .pkf-t-s, html .pkh-st .s { white-space: normal; overflow: vi
 .source-badge:has(.pk-fresh-late) { border-color: rgba(238,155,0,.45); }
 /* on a phone the badge sits alone under the title: the time goes on its own line inside it, without the separator */
 @media (max-width: 600px) { .source-badge .pk-fresh { flex-basis: 100%; } .source-badge .pk-fresh::before { content: none; } }
+
+/* A link with no class of its own (methodology, source credits, tables) took the browser's blue, unreadable on the dark
+   background (audit 18 Dec. 2026: 2:1). It takes the accent colour; any rule naming a link still wins. */
+main :where(a:not([class])) { color: var(--accent); }
+/* the pricer's chart selectors (unit, percentile, horizon) had no style: white browser boxes on the dark card */
+select.pk-select { background: var(--bg3); border: 1px solid var(--border2); border-radius: 5px; color: var(--text); font: 11px 'JetBrains Mono', monospace; padding: 4px 8px; cursor: pointer; }

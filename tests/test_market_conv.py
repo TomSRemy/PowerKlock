@@ -9,7 +9,7 @@ the TV screen's context (scripts/build_tv.py › ctx), without network.
   from the 7-day price move (±1 %); no network call (the source imports nothing that reaches one, and a build with
   sockets disabled works);
 - the TV merge: the markets-and-world subjects of the context only;
-- the gas plant cost TTF / 0.5 + 0.37 x EUA and the nuclear signal against the operator's forecast.
+- the gas plant cost TTF / 0.4913 + 0.411 x EUA (the clean spark convention) and the nuclear signal against the operator's forecast.
 """
 import json
 import os
@@ -151,9 +151,9 @@ tv = open(os.path.join(ROOT, 'tv', 'index.html'), encoding='utf-8').read()
 check("brunchPage" not in tv and "$('fx')" not in tv and "$('geo')" not in tv, "no page drawing into elements the TV screen lacks")
 
 # ── gas plant cost and nuclear signal ──
-check(abs(MC.gas_plant_cost(40, 80) - (80 + 29.6)) < 1e-9, "gas plant cost = TTF / 0.5 + 0.37 x EUA")
+check(abs(MC.gas_plant_cost(40, 80) - (40 / 0.4913 + 0.411 * 80)) < 1e-9, "gas plant cost = TTF / 0.4913 + 0.411 x EUA")
 check(MC.gas_plant_cost(None, 80) is None, "no cost without a price")
-check(MC.gas_effect(10) == 20 and abs(MC.co2_effect(10) - 3.7) < 1e-9, "sensitivities")
+check(abs(MC.gas_effect(10) - 10 / 0.4913) < 1e-9 and abs(MC.co2_effect(10) - 4.11) < 1e-9, "sensitivities")
 check(MC.nuclear_signal(52.8, 55.4) == 1 and MC.nuclear_signal(56.0, 54.0) == -1 and MC.nuclear_signal(55.0, 55.4) == 0, "nuclear signal against the forecast")
 import news_letter as NL  # noqa: E402
 check(NL.GAS_EFF == MC.GAS_EFF and NL.GAS_CO2 == MC.GAS_CO2, "PowerBrunch uses the shared convention")

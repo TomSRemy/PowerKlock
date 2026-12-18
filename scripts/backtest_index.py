@@ -2,7 +2,7 @@
 """Walk-forward backtest of the PowerKlock index (js/morning.js, _mrnIndex and _mrnAhead).
 
 The index: coverage = (nuclear + hydro + wind + solar + bioenergy) / consumption; implied price = gas plant cost
-(TTF / 0.5 + 0.37 x EUA) x 1 / (1 + exp(-(a - b (coverage - 100)))) x (1 - w on weekends), the curve fitted on the
+(TTF / 0.4913 + 0.411 x EUA) x 1 / (1 + exp(-(a - b (coverage - 100)))) x (1 - w on weekends), the curve fitted on the
 three years before the day it is used.
 
 Every Monday from 2024-01-01, using only what was known that day:
@@ -26,6 +26,7 @@ from datetime import date, timedelta
 
 import numpy as np
 
+BLEND = 0.4   # weight of the last 7 days' spot in the forecast shown (js/morning.js, _mrnAhead)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H = os.path.join(ROOT, 'data', 'history')
 
@@ -67,7 +68,7 @@ def main():
 
     def srmc(d):
         g, e = at(tk, ttf, d), at(ek, eua, d)
-        return None if g is None or e is None else g / 0.5 + 0.37 * e
+        return None if g is None or e is None else g / 0.4913 + 0.411 * e
 
     def low_carbon(r):
         return (r.get('nuclearAvg') or 0) + (r.get('hydroAvg') or 0) + (r.get('windAvg') or 0) + (r.get('solarAvg') or 0) + (r.get('bioAvg') or 0)
@@ -173,6 +174,13 @@ def main():
         v = [abs(r[k1] - r[k2]) for r in out if r.get(k1) is not None and r.get(k2) is not None]
         return round(sum(v) / len(v), 1) if v else None
 
+    # the forecast the site shows (owner, 18 Dec. 2026: « soit on fait mieux soit on le vire »): 40 % the spot of the last
+    # 7 days, 60 % the corrected index. Neither alone beat the other over 2024-26 (20.2 vs 20.9 €/MWh over 4 weeks); the blend
+    # does, with the weight chosen on past points only (walk-forward: 17.8 against 21.0 and 20.8 on the same points)
+    for r in out:
+        r['blend4'] = round(BLEND * r['naive'] + (1 - BLEND) * r['normC'], 2) if r.get('naive') is not None and r.get('normC') is not None else None
+        r['blendM'] = round(BLEND * r['naive'] + (1 - BLEND) * r['normMC'], 2) if r.get('naive') is not None and r.get('normMC') is not None else None
+
     def bias(k1, k2):
         v = [r[k1] - r[k2] for r in out if r.get(k1) is not None and r.get(k2) is not None]
         return round(sum(v) / len(v), 1) if v else None
@@ -189,10 +197,11 @@ def main():
         'next28': {'mae_perfect': mae('perf4', 'real4'), 'mae_normal': mae('norm4', 'real4'), 'mae_naive': mae('naive', 'real4'),
                    'mae_perfect_de': mae('perfD', 'real4'), 'mae_normal_de': mae('normD', 'real4'), 'mae_perfect_de_corrected': mae('perfDC', 'real4'), 'mae_normal_de_corrected': mae('normDC', 'real4'),
                    'mae_perfect_corrected': mae('perfC', 'real4'), 'mae_normal_corrected': mae('normC', 'real4'), 'mae_perfect_half': mae('perfH', 'real4'), 'mae_normal_half': mae('normH', 'real4'),
+                   'mae_shown': mae('blend4', 'real4'), 'bias_shown': bias('blend4', 'real4'),
                    'bias_perfect': bias('perf4', 'real4'), 'bias_normal': bias('norm4', 'real4')},
-        'next_month': {'mae_forward': mae('fwdM', 'realM'), 'mae_perfect': mae('perfM', 'realM'), 'mae_normal': mae('normM', 'realM'), 'mae_perfect_corrected': mae('perfMC', 'realM'), 'mae_normal_corrected': mae('normMC', 'realM'),
+        'next_month': {'mae_forward': mae('fwdM', 'realM'), 'mae_shown': mae('blendM', 'realM'), 'mae_perfect': mae('perfM', 'realM'), 'mae_normal': mae('normM', 'realM'), 'mae_perfect_corrected': mae('perfMC', 'realM'), 'mae_normal_corrected': mae('normMC', 'realM'),
                        'bias_forward': bias('fwdM', 'realM'), 'bias_perfect': bias('perfM', 'realM')},
-        'direction_vs_forward': {'perfect': hit('perfM'), 'normal': hit('normM'), 'perfect_corrected': hit('perfMC'), 'normal_corrected': hit('normMC')},
+        'direction_vs_forward': {'perfect': hit('perfM'), 'normal': hit('normM'), 'perfect_corrected': hit('perfMC'), 'normal_corrected': hit('normMC'), 'shown': hit('blendM')},
     }
     with open(os.path.join(H, 'index_backtest.json'), 'w') as f:
         json.dump({'method': __doc__.strip().split('\n\n')[0], 'summary': summ, 'points': out}, f, separators=(',', ':'))
