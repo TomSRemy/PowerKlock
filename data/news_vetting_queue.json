@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T19:45:35+00:00",
+ "updated": "2026-12-18T04:47:32+00:00",
  "outlets": [
   {
    "outlet": "StockTitan",
@@ -20,9 +20,9 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "01net",
-   "site": "01net.it",
-   "n": 1,
+   "outlet": "Économie Matin",
+   "site": "economiematin.fr",
+   "n": 2,
    "first_seen": "2026-12-17"
   },
   {
@@ -38,20 +38,8 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "Defimedia",
-   "site": "defimedia.info",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "ET Datacenters",
    "site": "datacenters.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Firstpost",
-   "site": "firstpost.com",
    "n": 1,
    "first_seen": "2026-12-17"
   },
@@ -60,6 +48,12 @@
    "site": "frenchbreaches.com",
    "n": 1,
    "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Investors' Chronicle",
+   "site": "investorschronicle.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "L'Ardennais",
@@ -86,10 +80,22 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "Madhyamam",
+   "site": "madhyamamonline.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Manufacturing Digital",
    "site": "manufacturingdigital.com",
    "n": 1,
    "first_seen": "2026-12-17"
+  },
+  {
+   "outlet": "Markets.com",
+   "site": "markets.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "PicardieWeb.com",
@@ -104,16 +110,10 @@
    "first_seen": "2026-12-17"
   },
   {
-   "outlet": "The Real Economy Blog",
-   "site": "realeconomy.rsmus.com",
+   "outlet": "The Batesville Daily Guard",
+   "site": "guardonline.com",
    "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Économie Matin",
-   "site": "economiematin.fr",
-   "n": 1,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
   }
  ]
 }
