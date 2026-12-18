@@ -1939,9 +1939,21 @@ def main():
                 edition["brunch"] = build_brunch(today, wb)
         except (OSError, ValueError):
             pass
+    edition["brief_title"] = edition["brief_title_en"] = None
     if nb[0]:
         edition["brief"], edition["brief_en"] = nb
         edition["brief_auto"] = "claude"
+        # the day's headline above the brief (the owner, 18 Dec. 2026, mock-up 1b: the mail opens on the news, not on
+        # the brand): newsletter_brief.json › headline / headline_en, written with the daily; none on Monday's weekly
+        # reading, none when the brief is not Claude's (the mail then shows the text without a headline)
+        if not weekly:
+            try:
+                hb = json.load(open(os.path.join(ROOT, "data", "newsletter_brief.json")))
+                if hb.get("asof") == edition["date"] and hb.get("headline"):
+                    edition["brief_title"] = clip(hb["headline"], 110)
+                    edition["brief_title_en"] = clip(hb.get("headline_en") or hb["headline"], 110)
+            except (OSError, ValueError):
+                pass
         # « À lire » under the brief (the owner, 27 Nov. 2026): up to 3 articles of data/news.json that the text relies on,
         # chosen by Claude (newsletter_brief.json › links); a link the feed does not have is left out
         try:

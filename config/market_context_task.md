@@ -291,6 +291,16 @@ first): add yesterday's, drop the oldest.
   geopolitical topic without an effect on prices is left out.
 - Same text in English in `topic_en` / `text_en`.
 
+The day's headline (the owner, 18 Dec. 2026, mock-up 1b: the mail opens on the news, not on the brand). Each
+morning write `headline` and `headline_en` at the top level of data/newsletter_brief.json, with the daily: the main
+fact of the day in 8 to 12 words, as a newspaper would title it (« Ormuz : huit pétroliers frappés, le pétrole et le
+gaz remontent »). It names the fact and, when there is one, its effect on prices; no figure unless it is the news;
+no question, no wordplay, no final full stop, never the same as one of the last five days. It must say the same as
+the first topic of the daily, not something else. The mail shows it in large type above the text;
+`scripts/brief_check.py` checks its length and that it is new (keep each day's `headline` in its `history` entry,
+beside `asof` and `daily`). On Monday it titles the daily (the weekly has
+`week_title`).
+
 Specific, not generic (the owner, 17 Dec. 2026: « j'aimerais qu'on soit plus spécifique dans le texte »). On 17 Dec.
 the brief wrote « le nucléaire recule à environ 50 GW » while the declared outages named the cause: Chooz 2 stopped
 16–20 Dec. (1.5 GW, declared a few hours ahead), Chinon 3 off until 20 Dec., Cruas 4 stopped by a strike, and

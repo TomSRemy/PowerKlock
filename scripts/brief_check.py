@@ -14,6 +14,7 @@ What it reads:
 What it checks (each line it prints is a warning, never an error):
 1. figures: every price, volume or percentage in the text matches a figure of the day (rounding allowed);
 2. form: no semicolon, full units (« € » alone, « euros »); no word or topic limit (owner, 18 Dec. 2026);
+8. headline: present, 8 to 12 words, no full stop or question, new.
 7. coverage: every important change of the day (thresholds of the task file, records, strikes, big reactors,
    imbalance spikes) has its place in the text.
 3. repetition: not the same first three words as the day before, no five-word sequence from the last five briefs;
@@ -251,6 +252,18 @@ def check(brief, earlier, day):
     prev_text = ' '.join(d.get('text') or '' for d in (earlier[0].get('daily') or [])) if earlier else ''
     for miss in coverage(day, text, prev_text):
         out.append('coverage: ' + miss)
+    hl = (brief.get('headline') or '').strip()
+    if 'articles' in brief or hl:   # the brief being written (the history keeps the daily and its headline only)
+        if not hl:
+            out.append('headline: missing (8 to 12 words: the main fact of the day and its effect on prices)')
+        else:
+            nw = len(hl.split())
+            if not 6 <= nw <= 14:
+                out.append(f'headline: {nw} words (aim: 8 to 12)')
+            if hl.endswith('.') or '?' in hl:
+                out.append('headline: no final full stop, no question')
+            if any(hl.lower() == (e.get('headline') or '').strip().lower() for e in earlier[:5]):
+                out.append('headline: already used in the last five days')
     if ';' in text:
         out.append('form: a semicolon (the owner does not want them)')
     if earlier:
