@@ -372,7 +372,63 @@ svg text:not([font-family=Outfit]),svg text{font-family:Outfit,system-ui,sans-se
 #stage.filmon .brand,#stage.filmon .foot{visibility:hidden}#stage.filmon .prog{z-index:4}
 #stage.filmon .tick{margin-top:auto;z-index:3;transform:translateY(var(--tkdy,57px))}
 .tick{transition:transform .9s cubic-bezier(.3,.6,.2,1)}
+
+/* ---------- cyberpunk skin, one day only (18 Dec. 2026, Paris date; ?skin=cyber previews it, ?skin=off removes it).
+   Rise stays red and fall stays green (neon shades), so the reading does not change. ---------- */
+html.cyber{--bg:#05010D;--bg2:#0B0618;--bg3:#120A24;--card:rgba(13,6,28,.86);--tile:#100720;--bd:#3A1F66;--bd2:#5A2E8C;
+  --tx:#F4F1FF;--tx2:#C9C2F0;--tx3:#8E86C4;--up:#FF2E63;--dn:#00FFC8;--flat:#6A5ACD;--hi:#FCEE0A;--acc:#00F0FF}
+html.cyber,html.cyber body{background:#05010D}
+html.cyber body{font-family:Rajdhani,Outfit,system-ui,sans-serif;font-weight:500}
+html.cyber #stage::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(255,43,214,.07) 1px,transparent 1px) 0 0/100% 64px,linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px) 0 0/64px 100%,
+  radial-gradient(1200px 700px at 85% 110%,rgba(255,43,214,.20),transparent 60%),radial-gradient(1100px 650px at 5% -10%,rgba(0,240,255,.16),transparent 60%)}
+html.cyber #stage::after{content:'';position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+html.cyber #stage>*{position:relative;z-index:1}
+html.cyber #stage>.prog{position:absolute;z-index:4}html.cyber #stage>.err{position:absolute}
+html.cyber .ttl,html.cyber .time,html.cyber .ct{font-family:Orbitron,Rajdhani,sans-serif!important;letter-spacing:.04em!important;text-transform:uppercase}
+html.cyber .ttl{font-size:30px;font-weight:700;color:#FCEE0A;text-shadow:2px 0 0 #FF2BD6,-2px 0 0 #00F0FF,0 0 18px rgba(252,238,10,.45)}
+html.cyber .time{font-size:54px;font-weight:700;color:#00F0FF;text-shadow:0 0 14px rgba(0,240,255,.8),0 0 34px rgba(0,240,255,.35)}
+html.cyber .ct{font-size:19px!important;color:#FF2BD6!important;text-shadow:0 0 10px rgba(255,43,214,.55)}
+html.cyber .logo{background:#FCEE0A;box-shadow:-6px 4px 0 #FF2BD6,0 0 22px rgba(252,238,10,.6)}
+html.cyber .card,html.cyber .mc,html.cyber .t,html.cyber .hw,html.cyber .tick{background:var(--card)!important;border:1px solid #3A1F66!important;border-radius:4px!important;
+  box-shadow:0 0 0 1px rgba(0,240,255,.12) inset,0 0 24px rgba(255,43,214,.10);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+html.cyber .card{border-top:2px solid #00F0FF!important}
+html.cyber .t{border-top:2px solid #FF2BD6!important}
+html.cyber .t .v,html.cyber .mv .v,html.cyber .crv .v{color:#F4F1FF;text-shadow:0 0 12px rgba(0,240,255,.45)}
+html.cyber .pill{border-radius:2px;background:rgba(106,90,205,.2)}
+html.cyber .pill.u{background:rgba(255,46,99,.16);color:#FF5C85;box-shadow:0 0 12px rgba(255,46,99,.35)}
+html.cyber .pill.d{background:rgba(0,255,200,.12);color:#00FFC8;box-shadow:0 0 12px rgba(0,255,200,.3)}
+html.cyber .src{border-radius:2px;border-color:#5A2E8C;color:#00F0FF;font-family:'Share Tech Mono',monospace}
+html.cyber .cs,html.cyber .foot,html.cyber .upd{font-family:'Share Tech Mono',monospace}
+html.cyber .dots i{background:#3A1F66}html.cyber .dots i.on{background:#FCEE0A;box-shadow:0 0 10px #FCEE0A}
+html.cyber .prog{background:linear-gradient(90deg,#FF2BD6,#00F0FF);box-shadow:0 0 12px #00F0FF}
+html.cyber .tkl{background:#FF2BD6;box-shadow:0 0 22px rgba(255,43,214,.7)}html.cyber .tkl b,html.cyber .tkl span{font-family:Orbitron,sans-serif;font-size:16px}
+html.cyber .tk .tg{color:#FCEE0A;border-color:rgba(252,238,10,.5);background:rgba(252,238,10,.08);border-radius:2px}
+html.cyber .mt,html.cyber .eqn .q,html.cyber .pwk,html.cyber .gc,html.cyber .dc,html.cyber .ol{border-radius:4px;background:#120A24}
+html.cyber .mt span.on,html.cyber .eul .nr.me{background:#FCEE0A;color:#05010D}
+html.cyber .mid.eu>.card::before{background:linear-gradient(90deg,#0D061C 78%,rgba(13,6,28,0))}
+/* charts: the same colours, in neon (SVG drawn by the script with these values) */
+html.cyber svg [stroke="#14D3A9" i]{stroke:#00F0FF;filter:drop-shadow(0 0 4px rgba(0,240,255,.9))}
+html.cyber svg [fill="#14D3A9" i]{fill:#00FFC8}
+html.cyber svg [stroke="#ED6965" i]{stroke:#FF2E63}html.cyber svg [fill="#ED6965" i]{fill:#FF2E63}
+html.cyber svg [stroke="#FFFD82" i]{stroke:#FCEE0A}html.cyber svg [fill="#FFFD82" i]{fill:#FCEE0A}
+html.cyber svg [stroke="#FBBF24" i]{stroke:#FCEE0A}html.cyber svg [fill="#FBBF24" i]{fill:#FCEE0A}
+html.cyber svg [stroke="#A78BDB" i]{stroke:#FF2BD6}html.cyber svg [fill="#A78BDB" i]{fill:#FF2BD6}
+html.cyber svg [stroke="#7DD3FC" i]{stroke:#4DA3FF}html.cyber svg [fill="#7DD3FC" i]{fill:#4DA3FF}
+html.cyber svg text{font-family:'Share Tech Mono',monospace!important}
+html.cyber svg [fill="#7A93AB" i],html.cyber svg [fill="#7C91A8" i]{fill:#8E86C4}
+html.cyber svg line[stroke^="rgba(26,45,63" i]{stroke:rgba(90,46,140,.45)}
 </style>
+<script>
+// cyberpunk skin for 18 Dec. 2026 only (Paris date); ?skin=cyber previews it, ?skin=off removes it
+(() => { const q = new URLSearchParams(location.search).get('skin'), d = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
+  if (q === 'off' || (q !== 'cyber' && d !== '2026-12-18')) return;
+  document.documentElement.classList.add('cyber');
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap'; document.head.appendChild(l);
+  if (q !== 'cyber') { const iv = setInterval(() => { if (new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' }) !== '2026-12-18') { document.documentElement.classList.remove('cyber'); clearInterval(iv); } }, 60000); }   // off at midnight, no reload needed
+})();
+</script>
 </head>
 <body>
 <div id="stage">
