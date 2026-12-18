@@ -848,6 +848,10 @@ html.pk-beta .kpi-card .kpi-value, html.pk-beta .kpi-value, html.pk-beta .pr-hom
 html.pk-beta .pkb-oc-p b, html.pk-beta .pkh-st .kv, html.pk-beta .pkh-rub .rv .kv, html.pk-beta .pkh-oc b { font-size: var(--pk-fs-kpi) !important; }
 html.pk-beta .hist-section-strong .hist-section-title, html.pk-beta .hist-section-title, html.pk-beta .pkb-os-h h2, html.pk-beta .pkh-oh b,
 html.pk-beta .pkh-rub .rn, html.pk-beta .pkh-atk-n { font-size: var(--pk-fs-section) !important; }
+/* Collapsible section bars: in capitals, so smaller than the other section titles or they outweigh the page title
+   (owner, 18 Dec. 2026). */
+html.pk-beta .hist-section-strong .hist-section-title, html.pk-beta .hist-section-title { font-size: clamp(12.5px, .15vw + 11.8px, 14px) !important; letter-spacing: .06em; }
+html.pk-beta .hist-section-strong .hist-section-header { padding: 10px 16px; }
 html.pk-beta .table-title, html.pk-beta .pr-overview-card-title, html.pk-beta .pkb-sm-name { font-size: var(--pk-fs-card) !important; }
 html.pk-beta main, html.pk-beta .pkb-head-d, html.pk-beta .pkh-lead, html.pk-beta .pkh-ctx p, html.pk-beta .mrn-promise, html.pk-beta p.meth-p, html.pk-beta .pkh-hl,
 html.pk-beta .pkh-dl span, html.pk-beta .pkh-ed { font-size: var(--pk-fs-body); }
