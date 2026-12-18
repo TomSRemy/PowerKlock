@@ -902,13 +902,15 @@ def brunch_v2(today, E, img, imgs):
             # range from its low (left, green) to its high (right, red); the black mark is the last close (not the average),
             # and the line above says where it stands in words. Every width in % of the same 100 % table as the labels
             # under it (the owner, 7 Dec. 2026: a fixed 4 px mark pushed the TTF bar past the column in his mail client)
+            # the three cells repeat their colour as a gradient: a mail client in dark mode leaves a background-image alone,
+            # so the bar stays as drawn, like a chart (darkened, the pastel track swallowed the black mark; 18 Dec. 2026)
             bars += (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:8px 0 2px"><tr><td style="{f};font-size:14px;font-weight:600;color:#121212">{esc(g["label"])}</td>'
                      f'<td style="{num_f};font-size:14px;font-weight:700;color:#121212;text-align:right;white-space:nowrap">{fig(g["last"], "€/MWh")} <span style="font-weight:400;font-size:12px;color:#6B6B6B">€/MWh</span></td></tr></table>'
                      f'<p style="{f};margin:0 0 6px;font-size:12px;color:#6B6B6B">Dernier cours : à {g["pos"]:.0f} % de sa fourchette de trois mois</p>'
                      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed"><tr>'
-                     f'<td width="{pos}%" height="10" bgcolor="#DDEFE9" style="background:#DDEFE9;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td width="1%" height="10" bgcolor="#121212" style="background:#121212;font-size:0;line-height:0">&nbsp;</td>'
-                     f'<td width="{99 - pos}%" height="10" bgcolor="#F6D9D7" style="background:#F6D9D7;font-size:0;line-height:0">&nbsp;</td></tr></table>'
+                     f'<td width="{pos}%" height="10" bgcolor="#DDEFE9" style="background:#DDEFE9;background-image:linear-gradient(#DDEFE9,#DDEFE9);font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="1%" height="10" bgcolor="#121212" style="background:#121212;background-image:linear-gradient(#121212,#121212);font-size:0;line-height:0">&nbsp;</td>'
+                     f'<td width="{99 - pos}%" height="10" bgcolor="#F6D9D7" style="background:#F6D9D7;background-image:linear-gradient(#F6D9D7,#F6D9D7);font-size:0;line-height:0">&nbsp;</td></tr></table>'
                      f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed;margin:4px 0 14px"><tr>'
                      f'<td width="33%" style="{num_f};font-size:11.5px;color:#8A8A8A">plus bas : {fig(g["min"], "€/MWh")}</td>'
                      f'<td width="34%" style="{num_f};font-size:11.5px;color:#8A8A8A;text-align:center">moyenne : {fig(g["avg"], "€/MWh")}</td>'
@@ -1139,11 +1141,6 @@ def mine_for(kw, exclude, monday):
     return sorted(out, key=lambda i: -(i.get('impact') or 0))[:6]
 
 
-# a background-image written in the mail (PowerBrunch's band: a dark gradient)
-GRADIENT = re.compile(r'<(\w+)([^<>]*?)\sstyle="([^"]*?);background-image:(linear-gradient\([^";]*\))([^"]*)"')
-BAND = '#0a0e13'   # the dark band's colour, also behind the logos (band_image)
-
-
 RESP_FS = re.compile(r'<(\w+)([^<>]*?)\sstyle="([^"]*?font-size:(\d+(?:\.\d+)?)px[^"]*)"')
 
 
@@ -1173,67 +1170,123 @@ def responsive(html):
     return html, f'<style>@media screen and (max-width:480px){{{rules}}}</style>'
 
 
-def gradients(html):
-    """a decorative gradient (PowerBrunch's band) only where the reader's dark mode is known: the Gmail apps in dark mode
-    turn every text colour over and leave a background-image as it is, so light text on a dark gradient came out dark
-    on dark. The gradient moves from the element's style to a rule inside @media (prefers-color-scheme), which Apple
-    Mail, iOS Mail, Outlook for Mac and Thunderbird read and Gmail does not: there the band keeps its plain colour"""
-    rules = []
-    def tag(m):
-        rules.append(m[4])
-        cls = f'pkg{len(rules)}'
-        attrs = m[2].replace('class="', f'class="{cls} ', 1) if 'class="' in m[2] else f'{m[2]} class="{cls}"'
-        return f'<{m[1]}{attrs} style="{m[3]}{m[5]}"'
-    html = GRADIENT.sub(tag, html)
-    css = ''.join(f'.pkg{k + 1}{{background-image:{g}!important}}' for k, g in enumerate(rules))
-    return html, (f'<style>@media (prefers-color-scheme:light),(prefers-color-scheme:dark){{{css}}}</style>' if rules else '')
+def _lum(c):
+    f = lambda v: v / 3294.6 if v <= 10 else ((v / 255 + 0.055) / 1.055) ** 2.4  # noqa: E731
+    return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
 
 
-def band_image(path):
-    """the bytes of an image as the mail attaches it. A logo drawn for the dark band (transparent, white and yellow
-    letters) gets the band's own colour behind it, corners rounded: nothing to see on the band, and the logo stays
-    readable when a mail client in dark mode turns the band light (Gmail on iPhone, classic Outlook), where white
-    letters on nothing disappeared. Any other image, or no Pillow: the file as it is"""
-    with open(path, 'rb') as fh:
-        raw = fh.read()
-    if not (os.path.basename(path).startswith('logo-') and path.lower().endswith('.png')):
-        return raw
-    try:
-        import io
-        from PIL import Image, ImageChops, ImageDraw
-        im = Image.open(io.BytesIO(raw)).convert('RGBA')
-        if im.getchannel('A').getextrema()[0] > 200:      # opaque already
-            return raw
-        out = Image.alpha_composite(Image.new('RGBA', im.size, BAND), im)
-        k = 4                                             # the rounded corners drawn larger, then reduced: smooth edges
-        mask = Image.new('L', (im.width * k, im.height * k), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width * k - 1, im.height * k - 1), radius=im.height * k // 5, fill=255)
-        out.putalpha(ImageChops.lighter(mask.resize(im.size, Image.LANCZOS), im.getchannel('A')))
-        buf = io.BytesIO()
-        out.save(buf, 'PNG', optimize=True)
-        return buf.getvalue()
-    except Exception as e:
-        print('  logo left without its dark backing:', str(e)[:120])
-        return raw
+def _ratio(a, b):
+    x, y = sorted((_lum(a), _lum(b)))
+    return (y + 0.05) / (x + 0.05)
+
+
+def _flips(c):
+    """a colour as a mail client in dark mode may turn it over, two ways (nobody publishes the rule): lightness turned
+    over in HSL (what Gmail seems to do), and in CIELAB with white landing on #333333 (Outlook on the web, roosterjs)"""
+    import colorsys
+    h, l, s_ = colorsys.rgb_to_hls(*(v / 255 for v in c))
+    hsl = [round(v * 255) for v in colorsys.hls_to_rgb(h, 1 - l, s_)]
+    lin = lambda v: v / 3294.6 if v <= 10 else ((v / 255 + 0.055) / 1.055) ** 2.4  # noqa: E731
+    fl = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116  # noqa: E731
+    fi = lambda t: t ** 3 if t ** 3 > 0.008856 else (t - 16 / 116) / 7.787  # noqa: E731
+    gam = lambda v: round(255 * min(1, max(0, 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055)))  # noqa: E731
+    r, g, b = (lin(v) for v in c)
+    x, y, z = fl((0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047), fl(0.2126729 * r + 0.7151522 * g + 0.072175 * b), fl((0.0193339 * r + 0.119192 * g + 0.9503041 * b) / 1.08883)
+    Y = (21.247 + (100 - (116 * y - 16)) * 0.78753 + 16) / 116
+    X, Z, Yl = fi(Y + (x - y)) * 0.95047, fi(Y - (y - z)) * 1.08883, fi(Y)
+    lab = [gam(3.2404542 * X - 1.5371385 * Yl - 0.4985314 * Z), gam(-0.969266 * X + 1.8760108 * Yl + 0.041556 * Z), gam(0.0556434 * X - 0.2040259 * Yl + 1.0572252 * Z)]
+    return hsl, lab
+
+
+def _pill_keeps_bg(fg, bg):
+    """a pill in the Gmail apps' dark mode: its text colour is turned over whatever we do; is it better read on its own
+    background kept (a gradient) or turned over with it? The worse of the two ways a client may turn colours over
+    decides. A red rise reads best with its background turned over (dark red on light pink), a green fall with its
+    dark background kept (the green stays bright)"""
+    fg, bg = ([int(x[k:k + 2], 16) for k in (0, 2, 4)] for x in (fg, bg))
+    kept = min(_ratio(f, bg) for f in _flips(fg))
+    turned = min(_ratio(f, b) for f, b in zip(_flips(fg), _flips(bg)))
+    return kept > turned
+
+
+GMAIL_TOK = re.compile(r'(<!--.*?-->|<[^<>]+>)', re.S)
+GMAIL_CSS = ('<style>u + .body .gbs{background:#000;mix-blend-mode:screen}'
+             'u + .body .gbd{background:#000;mix-blend-mode:difference}</style>')
+
+
+def gmail_dark(html):
+    """the dark blocks (the band, its tiles, the gauges: what keep_dark() tagged pkb…) kept dark with light text in the
+    Gmail apps' dark mode (the owner, 18 Dec. 2026: the band must stay as designed, the logo on it with nothing behind).
+    Gmail on iPhone turns every text colour and every background-color over and reads no dark-mode rule, but leaves a
+    background-image alone. So, after Rémi Parmentier (hteumeuleu.com, 2021):
+    - each dark cell or table repeats its colour as a plain gradient: its background stays;
+    - each white or grey text in a dark block sits in two spans, .gbs (screen) and .gbd (difference), black behind
+      (GMAIL_CSS, read by Gmail only: « u + .body »). Gmail turns the text black and the spans white; « difference »
+      gives white text on black again, « screen » lets the block's colour show through the black. In normal mode the
+      spans are black behind light text: screen leaves the text as it is;
+    - a coloured text (yellow and green headings, green links) is left out of the spans, which would give its
+      complementary colour (green to pink): Gmail's own darker shade of the same colour stays;
+    - a pill (a span with its own background) keeps its text out of the spans too: a red rise stays red, a green fall
+      green; its background is kept or left to Gmail, whichever reads better (_pill_keeps_bg).
+    Other addresses read in the Gmail app lose every <style>: no spans there, see tests/test_mail_darkmode.py › LIMITS"""
+    out, stack = [], []          # stack: (tag, text colour, zone) with zone None (white part), 'dark' or 'pill'
+    for tok in GMAIL_TOK.split(html):
+        if tok.startswith('<!--') or not tok:
+            out.append(tok)
+        elif tok.startswith('</'):
+            name = tok[2:-1].strip().lower()
+            while stack and stack.pop()[0] != name:
+                pass
+            out.append(tok)
+        elif tok.startswith('<'):
+            name = re.match(r'<\s*([\w!]+)', tok)
+            name = name[1].lower() if name else ''
+            col, zone = (stack[-1][1], stack[-1][2]) if stack else (None, None)
+            st = re.search(r'\sstyle="([^"]*)"', tok)
+            c = re.findall(r'(?:^|;)\s*color:\s*#([0-9A-Fa-f]{6})', st[1]) if st else []
+            col = c[-1] if c else col
+            if re.search(r'class="[^"]*\bpkb[0-9a-f]{6}\b', tok):
+                if name in ('td', 'table'):
+                    zone = 'dark'
+                    if 'background-image' not in tok:
+                        tok = re.sub(r'(\sstyle="[^"]*?background:(#[0-9A-Fa-f]{6}))', r'\1;background-image:linear-gradient(\2,\2)', tok, count=1)
+                else:
+                    zone = 'pill'
+                    b = re.search(r'background:#([0-9A-Fa-f]{6})', tok)
+                    if b and col and 'background-image' not in tok and _pill_keeps_bg(col, b[1]):
+                        tok = tok.replace(b[0], f'{b[0]};background-image:linear-gradient(#{b[1]},#{b[1]})', 1)
+            if name not in ('img', 'br', 'hr', 'meta', 'input', '!doctype') and not tok.endswith('/>'):
+                stack.append((name, col, zone))
+            out.append(tok)
+        else:
+            col, zone = (stack[-1][1], stack[-1][2]) if stack else (None, None)
+            core = tok.strip()
+            rgb = [int(col[k:k + 2], 16) for k in (0, 2, 4)] if col else None
+            if zone == 'dark' and rgb and max(rgb) - min(rgb) <= 60 and core.replace('&nbsp;', '').strip():
+                a = len(tok) - len(tok.lstrip())
+                out.append(tok[:a] + '<span class="gbs"><span class="gbd">' + core + '</span></span>' + tok[a + len(core):])
+            else:
+                out.append(tok)
+    return ''.join(out)
 
 
 def light_only(html):
     """the mail as a whole document, readable in every mail client's dark mode (the owner, 25 Nov. and 18 Dec. 2026:
-    « joli en mode normal, mais pas en fond noir »; tests/test_mail_darkmode.py simulates each client):
+    « joli en mode normal, mais pas en fond noir »; tests/test_mail_darkmode.py simulates each client). The dark band
+    stays dark with light text everywhere it can, the white part follows the reader's dark mode:
     - Apple Mail, iOS Mail and Outlook for Mac read the color-scheme meta and leave the mail in its own colours;
-    - Outlook.com, the new Outlook and the Outlook apps recolour and mark what they changed: the dark band and its tiles
-      get their colours back (keep_dark, dark_css), the white part goes dark with light text, as the reader chose;
-    - the Gmail apps read none of this and turn the colours over themselves (all of them on iPhone, the light parts on
-      Android). They must be left to do it on every text AND every background: until 18 Dec. 2026 each background was
-      repeated as a background-image, which Gmail leaves alone while it still turns the text over, so the band read
-      dark on dark and the articles white on white. No background-image any more (gradients() keeps PowerBrunch's
-      where it is safe), and the images drawn for the dark band carry their own backing (band_image)"""
-    html, grad = gradients(html)
+    - Outlook.com, the new Outlook and the Outlook apps recolour and mark what they changed: the dark blocks get their
+      colours back (keep_dark, dark_css), the white part goes dark with light text;
+    - the Gmail apps read none of this and turn the colours over themselves: gmail_dark() holds the dark blocks.
+      The white part has NO background-image (until 18 Dec. 2026 every background was repeated as a gradient, which
+      Gmail leaves alone while it still turns the text over: the articles would read white on white): Gmail turns its
+      background and its text over together"""
+    html = gmail_dark(html)
     html, css = responsive(html)
     return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">'
-            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{grad}{dark_css(html)}</head>'
-            f'<body style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
+            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{dark_css(html)}{GMAIL_CSS}</head>'
+            f'<body class="body" style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
 
 
 def send(mails):
@@ -1255,9 +1308,10 @@ def send(mails):
                 if f'cid:{esc(os.path.basename(rel))}"' not in html:
                     continue
                 try:
-                    # PowerBrunch's charts are JPG since 7 Dec. 2026 (the owner: « du JPG pour un meilleur rendu »)
-                    sub = 'jpeg' if rel.lower().endswith(('.jpg', '.jpeg')) else 'png'
-                    part.add_related(band_image(os.path.join(D, rel)), 'image', sub, cid='<' + os.path.basename(rel) + '>')
+                    with open(os.path.join(D, rel), 'rb') as fh:
+                        # PowerBrunch's charts are JPG since 7 Dec. 2026 (the owner: « du JPG pour un meilleur rendu »)
+                        sub = 'jpeg' if rel.lower().endswith(('.jpg', '.jpeg')) else 'png'
+                        part.add_related(fh.read(), 'image', sub, cid='<' + os.path.basename(rel) + '>')
                 except OSError:
                     pass
             srv.send_message(msg)
