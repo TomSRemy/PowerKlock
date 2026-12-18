@@ -56,6 +56,10 @@ jobs:
           # compare every top-level entry except data/ (trees are compared by hash, no history needed)
           A=$(git ls-tree HEAD | grep -v -P '\tdata$'); B=$(git ls-tree origin/site | grep -v -P '\tdata$')
           if [ "$A" = "$B" ]; then echo "code=no" >> "$GITHUB_OUTPUT"; else echo "code=yes" >> "$GITHUB_OUTPUT"; fi
+          # only the office TV screen (tv/) changed: its own test (about 1 minute) instead of the whole suite (owner,
+          # 18 Dec. 2026: a one-line TV change took an hour to go live). Nothing else in the site reads tv/.
+          diffd=$(diff <(echo "$A") <(echo "$B") | grep -E '^[<>]' | awk -F"\t" "{print \$2}" | sort -u || true)
+          if [ "$diffd" = "tv" ]; then echo "tvonly=yes" >> "$GITHUB_OUTPUT"; echo "::notice::only tv/ changed: TV test only"; fi
       - name: Same code already tested?
         # a merge usually publishes exactly the code that just passed Site tests on its branch (data/ aside):
         # then the ~12 minutes of tests are not run a second time
@@ -76,7 +80,14 @@ jobs:
         with: { python-version: '3.12' }
       - name: Tests (code changed)
         if: steps.diff.outputs.code == 'yes' && steps.tested.outputs.tested != 'yes'
+        env:
+          TVONLY: ${{ steps.diff.outputs.tvonly }}
         run: |
+          if [ "$TVONLY" = "yes" ]; then
+            pip install -q playwright==1.48.0
+            python -m playwright install chromium || { sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/microsoft*.sources || true; python -m playwright install --with-deps chromium; }
+            python tests/test_tv.py; exit 0
+          fi
           pip install -q playwright==1.48.0 requests==2.33.1 ruff==0.17.2
           # the runner image lists Microsoft's package source, which sometimes answers 403 and stops apt (and so the
           # browser install) although the site needs nothing from it (11 Dec. 2026): left out before installing

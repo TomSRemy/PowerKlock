@@ -12,6 +12,8 @@ sig=$( { git ls-tree -r HEAD | grep -v "	data/"; git diff HEAD -- . ':!data' ; }
 stamp="$(git rev-parse --git-dir)/pk-last-check"
 if [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$sig" ]; then echo "✓ same code as the last full check that passed: safe to push"; exit 0; fi
 changed=$(git diff --name-only origin/main...HEAD 2>/dev/null; git diff --name-only; git diff --name-only --cached)
+# only the office TV screen (tv/) changed: its own test, about 1 minute (owner, 18 Dec. 2026); Publish does the same
+if [ -n "$changed" ] && ! echo "$changed" | grep -qvE '^tv/'; then echo "▸ Office TV screen only"; python3 tests/test_tv.py | tail -1 || exit 1; echo "$sig" > "$stamp"; echo "✓ TV check passes: safe to push"; exit 0; fi
 echo "▸ Python lint";        ruff check scripts tests warehouse
 if command -v node >/dev/null; then
   echo "▸ JavaScript syntax (node)"; for f in js/*.js js/*/*.js; do case "$f" in js/vendor/*) continue;; esac; node --check "$f"; done
