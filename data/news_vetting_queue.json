@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-18T16:15:42+00:00",
+ "updated": "2026-12-18T16:31:56+00:00",
  "outlets": [
+  {
+   "outlet": "01net",
+   "site": "01net.it",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
   {
    "outlet": "Alternatives économiques",
    "site": "alternatives-economiques.fr",
@@ -28,12 +34,6 @@
   {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "International Business Times",
-   "site": "mx.ibtimes.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
