@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:15:12+00:00",
+ "updated": "2026-12-18T17:47:04+00:00",
  "outlets": [
   {
    "outlet": "Africanews",
@@ -32,6 +32,12 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "guadeloupe.franceantilles.fr",
+   "site": "guadeloupe.franceantilles.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
    "n": 1,
@@ -40,6 +46,30 @@
   {
    "outlet": "La Montagne",
    "site": "lamontagne.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Le360",
+   "site": "fr.le360.ma",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Medias24",
+   "site": "medias24.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Millavois.com",
+   "site": "millavois.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -74,8 +104,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "www.taghribnews.com",
-   "site": "taghribnews.com",
+   "outlet": "برلمان.كوم",
+   "site": "barlamane.com",
    "n": 1,
    "first_seen": "2026-12-18"
   }
