@@ -1,9 +1,21 @@
 {
- "updated": "2026-12-18T19:47:22+00:00",
+ "updated": "2026-12-18T23:47:23+00:00",
  "outlets": [
+  {
+   "outlet": "The Independent",
+   "site": "independent.co.uk",
+   "n": 2,
+   "first_seen": "2026-12-18"
+  },
   {
    "outlet": "12actu.com",
    "site": "12actu.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Actualités Ukrinform",
+   "site": "ukrinform.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -44,6 +56,12 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "Geopolitical Futures",
+   "site": "geopoliticalfutures.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "guadeloupe.franceantilles.fr",
    "site": "guadeloupe.franceantilles.fr",
    "n": 1,
@@ -62,8 +80,20 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "laquotidienne.ma",
+   "site": "laquotidienne.ma",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Le360",
    "site": "fr.le360.ma",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Marine Insight",
+   "site": "marineinsight.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -80,6 +110,12 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "Share Talk",
+   "site": "share-talk.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Sixth Street",
    "site": "sixthstreet.com",
    "n": 1,
@@ -92,8 +128,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "The Independent",
-   "site": "independent.co.uk",
+   "outlet": "Министерство за енергетика, рударство и минерални суровини",
+   "site": "energy.gov.mk",
    "n": 1,
    "first_seen": "2026-12-18"
   },
