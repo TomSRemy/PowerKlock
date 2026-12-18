@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:38:12+00:00",
+ "updated": "2026-12-18T15:46:05+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -56,6 +56,24 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "Medias24",
+   "site": "medias24.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Millavois.com",
+   "site": "millavois.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Moneylife",
    "site": "moneylife.in",
    "n": 1,
@@ -70,6 +88,12 @@
   {
    "outlet": "The Batesville Daily Guard",
    "site": "guardonline.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "The Independent",
+   "site": "independent.co.uk",
    "n": 1,
    "first_seen": "2026-12-18"
   },
