@@ -428,6 +428,39 @@ def main():
                             errors.append(f"[{tag}/{z}] fan chart not drawn")
                 mp.close()
 
+        # the mockup « Intraday : enchères IDA » (#markets/intraday, js/beta-ida.js): outside the menu, opened by its address;
+        # the key figures (each with a comparison) and the three charts draw, France first, no JS error, nothing wider than
+        # the screen; the day arrows and the auction chips redraw
+        for lang in ('fr', 'en') if part(2) else ():
+            for wd in (1280, 390):
+                mp = b.new_page(viewport={'width': wd, 'height': 900})
+                mp.add_init_script(f"try {{ localStorage.setItem('pk-lang', '{lang}') }} catch (e) {{}}")
+                tag = f'intraday/{lang}/{wd}'
+                mp.on('pageerror', lambda e, t=tag: errors.append(f"[{t}] JS error: {str(e)[:300]}"))
+                mp.goto(f'http://127.0.0.1:{PORT}/index.html#markets/intraday')
+                mp.wait_for_timeout(6000)
+                js = """() => { const c = id => !!(window.Chart && Chart.getChart(document.getElementById(id)));
+                    const z = document.getElementById('pkmk-ida-zone'), k = [...document.querySelectorAll('#pkmk-ida-kpis .kpi-card')];
+                    return { main: c('pkmk-ida-main'), gap: c('pkmk-ida-gap'), hist: c('pkmk-ida-hist'), ten: c('pkmk-ida-ten'), tenRows: document.querySelectorAll('#pkmk-ida-tentbl tbody tr').length, kpis: k.length,
+                             cmp: k.filter(e => /vs/.test(e.querySelector('.kpi-chg').textContent)).length,
+                             zones: z ? [...z.options].map(o => o.value) : [], badge: !!document.querySelector('#page-pkmk-ida .pkmk-badge'),
+                             day: (document.getElementById('pkmk-ida-day') || {}).value, sw: document.documentElement.scrollWidth }; }"""
+                st = mp.evaluate(js)
+                if not (st['main'] and st['gap'] and st['hist'] and st['ten'] and st['tenRows'] >= 1 and st['kpis'] == 5 and st['cmp'] >= 2):
+                    errors.append(f"[{tag}] charts or key figures not drawn: {st}")
+                if not st['zones'] or st['zones'][0] != 'FR' or not st['badge']:
+                    errors.append(f"[{tag}] France is not the first zone, or no « Maquette » badge: {st['zones'][:3]}")
+                if st['sw'] > wd:
+                    errors.append(f"[{tag}] wider than the screen ({st['sw']}px)")
+                if wd == 1280:
+                    mp.click('#pkmk-ida-prev')
+                    mp.click('#pkmk-ida-gapsel [data-auc="ida1"]')
+                    mp.wait_for_timeout(1500)
+                    st2 = mp.evaluate(js)
+                    if st2['day'] == st['day'] or not st2['main']:
+                        errors.append(f"[{tag}] the previous-day arrow did not redraw: {st2['day']}")
+                mp.close()
+
         # the public landing page (landing.html, js/landing.js): every figure loads from data/landing.json, no JS
         # error, nothing wider than the screen, in French and in English, on a phone and on a computer
         for lang in ('fr', 'en') if part(1) else ():

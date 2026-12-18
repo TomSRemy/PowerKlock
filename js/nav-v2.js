@@ -116,6 +116,8 @@
   if (beta) Object.assign(R, { 'tools/bess-stack': { page: 'pkmk-bess' }, 'tools/load-cost': { page: 'pkmk-load' } });
   // mockup of 12 Dec. 2026 (owner's go awaited): the batteries' published injection and charge, zone by zone
   if (beta) R['markets/bess-fleet'] = { page: 'pkmk-fleet' };
+  // mockup of 18 Dec. 2026 (owner's go awaited): the intraday auctions IDA1-3, French price rebuilt from JAO and OMIE
+  if (beta) R['markets/intraday'] = { page: 'pkmk-ida' };
   // the page an address without a page opens (owner, 10 Dec. 2026): the one the reader chose in Settings › Display or on
   // Home (Accueil, Aujourd'hui or Mes tableaux, kept in this browser), Home by default; the phone app (?app=1, js/app.js)
   // opens on Today; the previous layout on Today. Also read by js/gate.js (an address an account may not open leads here).
