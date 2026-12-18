@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:01:35+00:00",
+ "updated": "2026-12-18T15:21:12+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -26,12 +26,6 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "FrenchBreaches",
-   "site": "frenchbreaches.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
    "n": 1,
@@ -50,12 +44,6 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Moneylife",
-   "site": "moneylife.in",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "Sixth Street",
    "site": "sixthstreet.com",
    "n": 1,
@@ -64,6 +52,12 @@
   {
    "outlet": "The Batesville Daily Guard",
    "site": "guardonline.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "The Eastern Herald",
+   "site": "easternherald.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
