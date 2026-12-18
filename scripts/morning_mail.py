@@ -1270,6 +1270,34 @@ def gmail_dark(html):
     return ''.join(out)
 
 
+# the white part's backgrounds once Outlook turns them dark (the owner, 18 Dec. 2026: « le gris derrière le texte,
+# c'est pas fou »): Outlook.com, the new Outlook and the Outlook apps pick a mid grey (#333) for the article cards;
+# the rules below, read only where Outlook marks what it recoloured ([data-ogsb]), give them the band's near-black
+# family instead. Gmail and Apple Mail are not concerned (Gmail picks its own shades, Apple keeps the mail light).
+ARTICLE_DARK = {'ffffff': '#0d1218', 'f1f1ef': '#05080b', 'eef7f3': '#0f1a17', 'f7f7f5': '#11161c'}
+ARTICLE_TAG = re.compile(r'<(table|td|div|p|body)([^<>]*?)\sstyle="([^"]*)"')
+
+
+def article_dark(html):
+    """class pkw<hex> on every element of the white part painted in one of ARTICLE_DARK's light colours (not the
+    winter gauges' 2-px white marks, which belong to the dark band)"""
+    def tag(m):
+        b = re.findall(r'(?:^|;)\s*background:\s*#([0-9A-Fa-f]{6})', m[3])
+        if not b or b[-1].lower() not in ARTICLE_DARK or 'width:2px' in m[3]:
+            return m[0]
+        cls = 'pkw' + b[-1].lower()
+        attrs = m[2].replace('class="', f'class="{cls} ', 1) if 'class="' in m[2] else f'{m[2]} class="{cls}"'
+        return f'<{m[1]}{attrs} style="{m[3]}"'
+    return ARTICLE_TAG.sub(tag, html)
+
+
+def article_css(html):
+    ks = sorted(set(re.findall(r'\bpkw([0-9a-f]{6})\b', html)))
+    if not ks:
+        return ''
+    return '<style>' + ''.join(f'[data-ogsb] .pkw{k},.pkw{k}[data-ogsb]{{background-color:{ARTICLE_DARK[k]}!important;border-bottom-color:#1E2A36!important}}' for k in ks) + '</style>'
+
+
 def light_only(html):
     """the mail as a whole document, readable in every mail client's dark mode (the owner, 25 Nov. and 18 Dec. 2026:
     « joli en mode normal, mais pas en fond noir »; tests/test_mail_darkmode.py simulates each client). The dark band
@@ -1281,12 +1309,12 @@ def light_only(html):
       The white part has NO background-image (until 18 Dec. 2026 every background was repeated as a gradient, which
       Gmail leaves alone while it still turns the text over: the articles would read white on white): Gmail turns its
       background and its text over together"""
-    html = gmail_dark(html)
+    html = article_dark(gmail_dark(html))
     html, css = responsive(html)
     return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">'
-            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{dark_css(html)}{GMAIL_CSS}</head>'
-            f'<body class="body" style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
+            f'<style>:root{{color-scheme:light only;supported-color-schemes:light only}}</style>{css}{dark_css(html)}{article_css(html)}{GMAIL_CSS}</head>'
+            f'<body class="body pkwf1f1ef" style="margin:0;padding:0;background:#F1F1EF">{html}</body></html>')
 
 
 def send(mails):
