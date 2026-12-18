@@ -23,4 +23,5 @@ python tests/test_site_logic.py
 python tests/test_ppa_frozen.py
 python tests/test_consistency.py
 python tests/test_style_rules.py
+python tests/test_mail_darkmode.py
 python tests/smoke.py
