@@ -200,7 +200,7 @@ const T = {
     satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = flux EnR estimé qui y passe à cette heure, rapporté à son pic du jour.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
     occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'flux EnR estimé', ldh:'Lignes les plus chargées (estimation)', ldnote:'Flux total estimé rapporté à une capacité type par tension et par circuit (les capacités réelles ne sont pas publiques, sauf pour les lignes publiées par JAO).', lload:'Charge estimée / capacité type', share:'EnR', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
     cvl:'Lignes', cvp:'Consommation locale', coph:'Postes les plus carbonés (estimation)', copnote:'Intensité carbone de l’électricité qui arrive à chaque poste, donc de celle qu’y consomment les clients, par traçage des flux (facteurs RTE). Postes alimentant au moins 20 MW. Au zoom sur l’Aude, chaque commune Enedis : son solaire et son éolien d’abord, le reste depuis son poste.', lcop:'Point = poste qui alimente des consommateurs (taille selon la consommation)', lced:'Communes Enedis : intensité de leur consommation',
-    relm:'Relief', lrel:'Relief : production éolienne et solaire de chaque commune (hauteur), part éolien → solaire (couleur)', lrelg:'Relief : production éolienne et solaire (hauteur), sur le tracé réel du réseau HTA Enedis, allumé commune par commune (éolien → solaire)', edfr:'Vue France : tout le réseau moyenne tension (HTA) d’Enedis, 658 000 km, allumé par l’éolien et le solaire raccordés dans chaque commune à l’heure affichée. Illustration, pas un calcul de flux.', efrmeth:'<b>Réseau Enedis, vue France.</b> Tracé de toutes les lignes HTA d’Enedis (aériennes et souterraines, open data Enedis, Licence Ouverte 2.0) et de celles des autres distributeurs (Gérédis, SRD, Strasbourg Électricité Réseaux, réséda, GreenAlp, régies locales : open data Agence ORE, Licence Ouverte 2.0), hors Corse, dessiné à 280 m par pixel. Chaque commune allume ses lignes selon la puissance éolienne et solaire raccordée à Enedis (registre ODRÉ) × le facteur de charge de l’heure de sa maille, rapportée à ses kilomètres de ligne. Même règle d’intensité que pour les lignes RTE : (puissance ÷ référence par tension) puissance 0,6, avec pour le 20 kV une référence de 0,3 MW par km, soit environ 10 MW sur un départ de 33 km. En mode Relief, ce tracé est posé sur la surface de production.', relload:'Chargement du relief…',
+    relm:'Relief', lrel:'Relief : production éolienne et solaire de chaque commune (hauteur), part éolien → solaire (couleur)', lrelg:'Relief : production éolienne et solaire (altitude, courbes de niveau), teinte éolien → solaire · production modélisée, pas un relief géographique', edfr:'Vue France : tout le réseau moyenne tension (HTA) d’Enedis, 658 000 km, allumé par l’éolien et le solaire raccordés dans chaque commune à l’heure affichée. Illustration, pas un calcul de flux.', efrmeth:'<b>Réseau Enedis, vue France.</b> Tracé de toutes les lignes HTA d’Enedis (aériennes et souterraines, open data Enedis, Licence Ouverte 2.0) et de celles des autres distributeurs (Gérédis, SRD, Strasbourg Électricité Réseaux, réséda, GreenAlp, régies locales : open data Agence ORE, Licence Ouverte 2.0), hors Corse, dessiné à 280 m par pixel. Chaque commune allume ses lignes selon la puissance éolienne et solaire raccordée à Enedis (registre ODRÉ) × le facteur de charge de l’heure de sa maille, rapportée à ses kilomètres de ligne. Même règle d’intensité que pour les lignes RTE : (puissance ÷ référence par tension) puissance 0,6, avec pour le 20 kV une référence de 0,3 MW par km, soit environ 10 MW sur un départ de 33 km. En mode Relief, ce tracé est posé sur la surface de production.', relload:'Chargement du relief…',
     relmeth:'<b>Relief.</b> Chaque commune porte la puissance éolienne et solaire du registre ODRÉ, toitures et petites installations raccordées à Enedis comprises, multipliée par le facteur de charge de l’heure de sa maille, recalé sur éCO2mix régional. La production est lissée sur une dizaine de kilomètres et la carte est vue depuis le sud : la hauteur montre où l’électricité renouvelable est produite, pas un flux.',
     co2m:'CO₂', co2k:'Intensité carbone', coh:'Lignes les plus carbonées (estimation)', conote:'Intensité carbone de l’électricité que porte chaque ligne, par traçage des flux depuis les centrales (facteurs RTE). Lignes 225 kV et plus portant au moins 100 MW.', lco2:'Intensité carbone du flux (g CO₂/kWh)',
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument commune par commune. Solde : en couleur EnR quand son solaire et son éolien dépassent sa consommation, bleu sinon. Production : son solaire et son éolien de l’heure. Couleurs EnR comme les lignes RTE : vert pour l’éolien, ambre pour le solaire, nuances entre les deux ; le choix Filière s’applique. Consommation : sa consommation annuelle Enedis, au profil horaire régional. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte (éolien → solaire)', ledc:'Enedis : commune qui consomme',
@@ -217,7 +217,7 @@ const T = {
     satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = estimated renewable flow through it at this hour, against its peak of the day.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
     occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'estimated renewable flow', ldh:'Most loaded lines (estimate)', ldnote:'Estimated total flow against a typical rating per voltage and circuit (actual ratings are not public, except for the lines JAO publishes).', lload:'Estimated loading / typical rating', share:'renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
     cvl:'Lines', cvp:'Local consumption', coph:'Most carbon-intensive substations (estimate)', copnote:'Carbon intensity of the power arriving at each substation, so of what its customers consume, by flow tracing (RTE factors). Substations supplying at least 20 MW. Zoomed on the Aude, each Enedis commune: its own solar and wind first, the rest from its substation.', lcop:'Dot = substation supplying consumers (size by consumption)', lced:'Enedis communes: intensity of their consumption',
-    relm:'Relief', lrel:'Relief: wind and solar output of each commune (height), wind → solar share (colour)', lrelg:'Relief: wind and solar output (height), on the real route of Enedis medium-voltage lines, lit commune by commune (wind → solar)', edfr:'France view: the whole Enedis medium-voltage (HTA) grid, 658,000 km, lit by the wind and solar connected in each commune at the hour shown. Illustration, not a power flow.', efrmeth:'<b>Enedis grid, France view.</b> Route of every Enedis HTA line (overhead and underground, Enedis open data, Licence Ouverte 2.0) and of the other distributors’ lines (Gérédis, SRD, Strasbourg Électricité Réseaux, réséda, GreenAlp, local utilities: Agence ORE open data, Licence Ouverte 2.0), Corsica excluded, drawn at 280 m per pixel. Each commune lights its lines with the wind and solar capacity connected to Enedis (ODRÉ registry) × the load factor of its weather cell for the hour, per kilometre of line. Same brightness rule as the RTE lines: (power ÷ reference by voltage) to the power 0.6, the 20 kV reference being 0.3 MW per km, about 10 MW on a 33 km feeder. In Relief mode this route is laid on the output surface.', relload:'Loading the relief…',
+    relm:'Relief', lrel:'Relief: wind and solar output of each commune (height), wind → solar share (colour)', lrelg:'Relief: wind and solar output (altitude, contour lines), tint wind → solar · modelled output, not real terrain', edfr:'France view: the whole Enedis medium-voltage (HTA) grid, 658,000 km, lit by the wind and solar connected in each commune at the hour shown. Illustration, not a power flow.', efrmeth:'<b>Enedis grid, France view.</b> Route of every Enedis HTA line (overhead and underground, Enedis open data, Licence Ouverte 2.0) and of the other distributors’ lines (Gérédis, SRD, Strasbourg Électricité Réseaux, réséda, GreenAlp, local utilities: Agence ORE open data, Licence Ouverte 2.0), Corsica excluded, drawn at 280 m per pixel. Each commune lights its lines with the wind and solar capacity connected to Enedis (ODRÉ registry) × the load factor of its weather cell for the hour, per kilometre of line. Same brightness rule as the RTE lines: (power ÷ reference by voltage) to the power 0.6, the 20 kV reference being 0.3 MW per km, about 10 MW on a 33 km feeder. In Relief mode this route is laid on the output surface.', relload:'Loading the relief…',
     relmeth:'<b>Relief.</b> Each commune carries its wind and solar capacity from the ODRÉ registry, rooftops and small Enedis-connected plants included, times the load factor of its weather cell for the hour, recalibrated on regional éCO2mix. Output is smoothed over about ten kilometres and the map is seen from the south: height shows where renewable power is produced, not a flow.',
     co2m:'CO₂', co2k:'Carbon intensity', coh:'Most carbon-intensive lines (estimate)', conote:'Carbon intensity of the power each line carries, traced from the plants (RTE factors). Lines of 225 kV and above carrying at least 100 MW.', lco2:'Carbon intensity of the flow (g CO₂/kWh)',
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up commune by commune. Balance: in renewable colours when its solar and wind exceed its consumption, blue otherwise. Production: its solar and wind output of the hour. Renewable colours as on the RTE lines: green for wind, amber for solar, shades in between; the technology choice applies. Consumption: its Enedis annual consumption, shaped by the regional hourly profile. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting (wind → solar)', ledc:'Enedis: commune drawing',
@@ -396,12 +396,12 @@ function relPrep() {
   const cap = relSplat(k => REL.c[k][3] + REL.c[k][4]);
   let mx = 0; for (const v of cap) mx = Math.max(mx, v); REL.ref = mx / 3;
 }
-function relBlur(g) {   // three box passes ≈ a gaussian of about twenty kilometres: massifs, not needles
+function relBlur(g) {   // three box passes ≈ a gaussian of about twenty-five kilometres: massifs, not needles
   const {nx, ny} = RG, t = new Float32Array(g.length);
   for (let pass = 0; pass < 3; pass++) {
-    for (let y = 0; y < ny; y++) { let acc = 0; const o = y * nx, r = 6;
+    for (let y = 0; y < ny; y++) { let acc = 0; const o = y * nx, r = 8;
       for (let x = -r; x < nx + r; x++) { if (x + r < nx) acc += g[o + x + r]; if (x - r - 1 >= 0) acc -= g[o + x - r - 1]; if (x >= 0) t[o + x] = acc / (2 * r + 1); } }
-    for (let x = 0; x < nx; x++) { let acc = 0; const r = 2;
+    for (let x = 0; x < nx; x++) { let acc = 0; const r = 3;
       for (let y = -r; y < ny + r; y++) { if (y + r < ny) acc += t[(y + r) * nx + x]; if (y - r - 1 >= 0) acc -= t[(y - r - 1) * nx + x]; if (y >= 0) g[y * nx + x] = acc / (2 * r + 1); } }
   }
   return g;
@@ -427,7 +427,7 @@ function relGrid(h) {
 function drawRelief(c, h, h1, a) {
   if (!REL) { relLoad(); return; }
   const {nx, ny, x0, x1, y0, y1} = RG, A = relGrid(h), B = relGrid(h1), z = Math.sqrt(view.k);
-  const ctr = px(2.4, 46.6), HM = Math.min(W, Hh) * 0.125 * z, tilt = 0.58;
+  const ctr = px(2.4, 46.6), HM = Math.min(W, Hh) * 0.1 * z, tilt = 0.58;
   const showW = tech !== 's', showS = tech !== 'w';
   c.lineJoin = 'round'; c.lineCap = 'round';
   const X = new Float32Array(nx), Y = new Float32Array(nx), T = new Float32Array(nx), Sh = new Float32Array(nx);
@@ -474,11 +474,10 @@ function edBox() {
 const GVS = `#version 300 es
 in vec2 a; out vec2 v; out float vh;
 uniform sampler2D uH0, uH1, uLand; uniform float uA, uRel, uHM, uRef, uOff, uSc, uDx; uniform vec4 uP, uBox; uniform vec2 uWH, uCtr, uTech;
-float shore(vec2 q) { vec2 d = vec2(0.007, 0.010); return smoothstep(0.1, 0.9, (texture(uLand, q).r * 2.0 + texture(uLand, q + vec2(d.x, 0.0)).r + texture(uLand, q - vec2(d.x, 0.0)).r + texture(uLand, q + vec2(0.0, d.y)).r + texture(uLand, q - vec2(0.0, d.y)).r + texture(uLand, q + d).r + texture(uLand, q - d).r + texture(uLand, q + vec2(d.x, -d.y)).r + texture(uLand, q + vec2(-d.x, d.y)).r) / 10.0); }   // the ground eases down to the sea over about ten kilometres
 void main() {
   v = a;
   float ins = step(0.0, a.x) * step(a.x, 1.0) * step(0.0, a.y) * step(a.y, 1.0);   // the mesh runs past the data box: flat ground out there
-  float h = dot(mix(texture(uH0, a).rg, texture(uH1, a).rg, uA), uTech) * ins * shore(a);
+  float h = dot(mix(texture(uH0, a).rg, texture(uH1, a).rg, uA), uTech) * ins;
   vec2 p = vec2(mix(uBox.x, uBox.z, a.x) * uP.x + uP.y, -mix(uBox.w, uBox.y, a.y) * uP.z + uP.w);
   float sc = 0.8 + 0.2 * a.y, T = uHM * sc * pow(min(2.2, h / uRef), 0.6);
   vec2 r = vec2(uCtr.x + (p.x - uCtr.x) * sc * uSc + uDx, uCtr.y + (p.y - uCtr.y) * 0.58 * uSc + uOff - T);
@@ -490,8 +489,7 @@ const GFS = `#version 300 es
 precision highp float;
 in vec2 v; in float vh; out vec4 o;
 uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec4 uBox; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg;
-float shore(vec2 q) { vec2 d = vec2(0.007, 0.010); return smoothstep(0.1, 0.9, (texture(uLand, q).r * 2.0 + texture(uLand, q + vec2(d.x, 0.0)).r + texture(uLand, q - vec2(d.x, 0.0)).r + texture(uLand, q + vec2(0.0, d.y)).r + texture(uLand, q - vec2(0.0, d.y)).r + texture(uLand, q + d).r + texture(uLand, q - d).r + texture(uLand, q + vec2(d.x, -d.y)).r + texture(uLand, q + vec2(-d.x, d.y)).r) / 10.0); }   // the ground eases down to the sea over about ten kilometres
-float n(vec2 q) { return shore(q) * pow(min(2.2, dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef), 0.6); }
+float n(vec2 q) { return pow(min(2.2, dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef), 0.6); }
 void main() {
   float ins = step(0.0, v.x) * step(v.x, 1.0) * step(0.0, v.y) * step(v.y, 1.0);
   float land = smoothstep(0.35, 0.65, texture(uLand, v).r) * ins;
@@ -506,17 +504,27 @@ void main() {
   vec3 tc = mix(mix(uCw, uCs, sh), mix(uCw, uCs, hs), uRel);
   float lb = b;
   // unlit lines stay a cool blue-grey; lit ones go to the technology colour, then towards white where output is densest
-  vec3 lc = mix(mix(vec3(0.07, 0.11, 0.18), vec3(0.13, 0.19, 0.30), uRel), tc, smoothstep(0.0, 0.55, lb)) + vec3(1.0, 0.97, 0.88) * 0.3 * lb * lb;
-  vec2 e = vec2(1.0 / 300.0, 1.0 / 112.0);
-  float lit = clamp(1.0 + 2.4 * (n(v + vec2(e.x, 0.0)) - n(v - vec2(e.x, 0.0)) + n(v - vec2(0.0, e.y)) - n(v + vec2(0.0, e.y))), 0.6, 1.6);
-  vec3 line = cov * uShow * lc * (0.55 + 0.75 * lb + 0.25 * uRel) * mix(1.0, lit * smoothstep(0.6, 0.99, shore(v)), uRel);   // in relief the shore's steep face stays dark, like the edge of a model
-  // relief: the ground fills the whole view like real land and sea; each slope keeps its colour from the summit down to sea level, lit from the south-west
-  float coast = (1.0 - abs(texture(uLand, v).r * 2.0 - 1.0)) * ins;
-  vec3 ground = mix(vec3(0.012, 0.028, 0.056), vec3(0.034, 0.054, 0.088), land) + vec3(0.10, 0.17, 0.26) * coast * coast;
+  vec3 lc = mix(vec3(0.07, 0.11, 0.18), tc, smoothstep(0.0, 0.55, lb)) + vec3(1.0, 0.97, 0.88) * 0.3 * lb * lb;
+  // relief, drawn like a physical map: tints by altitude, hillshade from the north-west, contour lines, a flat sea
+  vec2 e = vec2(1.0 / 240.0, 1.0 / 180.0);
+  float nn = n(v) * ins, gx = n(v + vec2(e.x, 0.0)) - n(v - vec2(e.x, 0.0)), gy = n(v + vec2(0.0, e.y)) - n(v - vec2(0.0, e.y));
+  vec3 N = normalize(vec3(-gx * 9.0, -gy * 9.0, 1.0));
+  float shade = clamp(dot(N, normalize(vec3(-0.62, -0.38, 0.69))), 0.0, 1.0);           // light from the upper left, as on printed maps
+  float t = clamp(nn / 1.45, 0.0, 1.0);
   vec3 tint = mix(uCw, uCs, hs);
-  vec3 body = mix(ground, tint * 0.30, pow(hn, 0.5) * 0.9 * land * smoothstep(0.6, 0.99, shore(v))) * lit * (0.8 + 0.2 * clamp(v.y, 0.0, 1.0));   // a dark tinted slope: the lines carry the light
+  vec3 low = vec3(0.050, 0.078, 0.082), mid = mix(low, tint, 0.55) * 0.62, high = mix(tint, vec3(0.93, 0.86, 0.70), 0.45) * 0.92;
+  vec3 terr = t < 0.3 ? mix(low, mid, t / 0.3) : mix(mid, high, (t - 0.3) / 0.7);
+  float lv = nn * 7.0, cw = max(1e-4, fwidth(lv));
+  float iso = (1.0 - smoothstep(0.6 * cw, 1.6 * cw, abs(fract(lv + 0.5) - 0.5))) * smoothstep(0.06, 0.14, nn) * (1.0 - smoothstep(0.35, 0.6, cw));
+  terr = terr * (0.42 + 0.95 * shade) * (1.0 - 0.17 * iso);
+  float lr = texture(uLand, v).r;
+  float coast = (1.0 - smoothstep(0.0, 0.5, abs(lr * 2.0 - 1.0))) * ins;
+  vec3 sea = vec3(0.012, 0.030, 0.060) + vec3(0.022, 0.050, 0.085) * smoothstep(0.0, 0.5, lr) * ins;   // a paler shelf along the shore
+  vec3 body = mix(sea, terr, land) + vec3(0.10, 0.16, 0.22) * coast * 0.6;
+  body += cov * uShow * (terr * 0.55 + lc * (0.10 + 0.30 * lb)) * 0.7 * (1.0 - smoothstep(0.10, 0.28, length(vec2(gx, gy))));                  // the lines sit on the land like roads on a map
+  vec3 line = cov * uShow * lc * (0.55 + 0.75 * lb);
   float edge = smoothstep(-1.5, -0.4, v.y);                                           // the far north fades into the night
-  o = vec4((uRel * body + line) * mix(1.0, edge, uRel), 1.0);
+  o = vec4(mix(line, body * edge, uRel), 1.0);
 }`;
 function glInit() {
   const gl = glc.getContext('webgl2', {antialias: true, depth: true, alpha: true, premultipliedAlpha: true});
@@ -549,6 +557,16 @@ function efrLoad() {
     c.setTransform(m.width / (x1 - x0), 0, 0, -m.height / (y1 - y0), -x0 * m.width / (x1 - x0), y1 * m.height / (y1 - y0)); c.fillStyle = '#fff';
     for (const [, rings] of R.r) for (const ring of rings) { c.beginPath(); ring.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); }
     S.tex(2, gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, m);
+    // the ground eases down to sea level over about fifty kilometres, so the coast is a shore and not a cliff
+    { const {nx, ny} = RG, sm = document.createElement('canvas'); sm.width = nx; sm.height = ny; const sc = sm.getContext('2d'); sc.drawImage(m, 0, 0, nx, ny);
+      const d = sc.getImageData(0, 0, nx, ny).data; let g = new Float32Array(nx * ny), t = new Float32Array(nx * ny);
+      for (let i = 0; i < nx * ny; i++) g[i] = d[i * 4 + 3] / 255;
+      for (let pass = 0; pass < 3; pass++) {
+        for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { let a = 0; for (let k = -7; k <= 7; k++) { const xx = x + k; a += xx >= 0 && xx < nx ? g[y * nx + xx] : 0; } t[y * nx + x] = a / 15; }
+        for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) { let a = 0; for (let k = -3; k <= 3; k++) { const yy = y + k; a += yy >= 0 && yy < ny ? t[yy * nx + x] : 0; } g[y * nx + x] = a / 7; }
+      }
+      for (let i = 0; i < nx * ny; i++) { const u = Math.max(0, Math.min(1, (g[i] - 0.5) / 0.48)); g[i] = u * u * (3 - 2 * u); }
+      S.shore = g; }
     S.tex(3, gl.LINEAR_MIPMAP_LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cov); gl.generateMipmap(gl.TEXTURE_2D);
     S.tex(4, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, id);
     S.val = S.tex(5, gl.NEAREST); S.rows = Math.ceil(j.c.length / 256);
@@ -585,7 +603,7 @@ function glDraw() {
     S.key = key;
   }
   if (REL && (mode === 'rel' || relK > 0) && S.hkey !== `${DAY}|${h}`) {
-    const up = (unit, t, g) => { const f = new Float32Array(RG.nx * RG.ny * 2); for (let i = 0; i < RG.nx * RG.ny; i++) { f[i * 2] = g.w[i]; f[i * 2 + 1] = g.s[i]; } gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, RG.nx, RG.ny, gl.RG, gl.FLOAT, f); };
+    const up = (unit, t, g) => { const f = new Float32Array(RG.nx * RG.ny * 2); for (let i = 0; i < RG.nx * RG.ny; i++) { f[i * 2] = g.w[i] * S.shore[i]; f[i * 2 + 1] = g.s[i] * S.shore[i]; } gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, RG.nx, RG.ny, gl.RG, gl.FLOAT, f); };
     up(0, S.h0, relGrid(h)); up(1, S.h1, relGrid(h1)); S.hkey = `${DAY}|${h}`;
   }
   const s = fit.s * view.k, z = Math.sqrt(view.k), ctr = px(2.4, 46.6), U = S.U, e = relK * relK * (3 - 2 * relK);
@@ -600,7 +618,7 @@ function glDraw() {
   }
   gl.useProgram(S.pr); gl.bindVertexArray(S.vao);
   for (const [k, u] of [['uH0', 0], ['uH1', 1], ['uLand', 2], ['uCov', 3], ['uId', 4], ['uVal', 5]]) gl.uniform1i(U[k], u);
-  gl.uniform1f(U.uA, a); gl.uniform1f(U.uRel, e); gl.uniform1f(U.uHM, Math.min(W, Hh) * 0.125 * z); gl.uniform1f(U.uRef, REL ? REL.ref : 1); gl.uniform1f(U.uOff, Hh * 0.11); gl.uniform1f(U.uSc, rs); gl.uniform1f(U.uDx, rdx);
+  gl.uniform1f(U.uA, a); gl.uniform1f(U.uRel, e); gl.uniform1f(U.uHM, Math.min(W, Hh) * 0.1 * z); gl.uniform1f(U.uRef, REL ? REL.ref : 1); gl.uniform1f(U.uOff, Hh * 0.11); gl.uniform1f(U.uSc, rs); gl.uniform1f(U.uDx, rdx);
   gl.uniform4f(U.uP, K * s, fit.ox * view.k + view.x, s, fit.oy * view.k + view.y); gl.uniform4f(U.uBox, RG.x0, RG.y0, RG.x1, RG.y1);
   gl.uniform2f(U.uWH, W, Hh); gl.uniform2f(U.uCtr, ctr[0], ctr[1]); gl.uniform2f(U.uTech, tech !== 's' ? 1 : 0, tech !== 'w' ? 1 : 0);
   gl.uniform2f(U.uSize, S.size[0], S.size[1]); gl.uniform3f(U.uCw, cw[0] / 255, cw[1] / 255, cw[2] / 255); gl.uniform3f(U.uCs, cs[0] / 255, cs[1] / 255, cs[2] / 255);
