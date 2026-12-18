@@ -801,7 +801,7 @@ def brunch_v2(today, E, img, imgs):
                 p0 = pr.get('prev')
                 cells.append(card('Prime de rareté', sg(pr['value'], 0), '€/MWh', *tone_abs(None if p0 is None else pr['value'] - p0, '€/MWh'), f'préc. : {sg(p0, 0)}' if p0 is not None else '', tone_abs(None if p0 is None else pr['value'] - p0, '')[0], per=3))
             inner += grid(cells, 3)
-            inner += small(f'Centrale gaz de 50 % de rendement émettant 0,37 tCO₂/MWh : TTF ÷ 0,5 + 0,37 × EUA, aux clôtures du {int(FD["to"][8:10])} {MOIS_C[int(FD["to"][5:7]) - 1]} '
+            inner += small(f'Centrale gaz de 49,13 % de rendement émettant 0,411 tCO₂/MWh : TTF ÷ 0,4913 + 0,411 × EUA, aux clôtures du {int(FD["to"][8:10])} {MOIS_C[int(FD["to"][5:7]) - 1]} '
                            f'(TTF {fig(gp.get("ttf"), "€/MWh")} €/MWh, EUA {fig(gp.get("eua"), "€/t")} €/t). Prime : spot moyen de la semaine moins ce coût.', '6px 0 14px')
         if bal:
             def tbl(xs):

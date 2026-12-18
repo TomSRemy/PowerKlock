@@ -4,8 +4,8 @@
 // the dashboard catalogue (fr-fwd-read).
 //   1 the move       Cal+1 France over the day / week / month, Germany alongside
 //   2 fuel & carbon  daily changes of Cal+1 regressed on the change of a gas
-//                    plant's cost for the same delivery year (TTF Cal ÷ 0.5
-//                    + 0.37 × EUA, the site's one convention, js/pk-market-conv.js),
+//                    plant's cost for the same delivery year (TTF Cal ÷ 0.4913
+//                    + 0.411 × EUA, the site's one convention, js/pk-market-conv.js),
 //                    6 months: β × Δcost = the part that follows gas and CO₂,
 //                    split into its gas and carbon parts; the rest is France
 //                    specific. How the Cal follows gas over 12 months: the
@@ -108,7 +108,7 @@
     if (o.beta != null && o.fromFuel != null) {
       const fc = o.fromFuel + o.fromCo2, share = Math.abs(dP) >= 1 && fc * dP > 0 ? fc / dP * 100 : null;
       const cgs = PKConv.calGasNow() || { x: 10 * o.beta / PKConv.EFF, months: 6, year: k };
-      P.push(`<p>${B(T('Combustibles et carbone.', 'Fuel and carbon.'))} ${T(`Le coût d’une centrale gaz pour ${k} (TTF Cal ${k} ÷ 0,5 + 0,37 × EUA) a bougé de ${sg(o.dFuel + o.dCo2)} €/MWh (gaz ${sg(o.dFuel)}, CO₂ ${sg(o.dCo2)}). Sur six mois, le Cal ${k} France a suivi ${B(Math.round(o.beta * 100) + ' %')} des variations quotidiennes de ce coût (R² ${o.reg.r2.toFixed(2)}`, `The cost of a gas plant for ${k} (TTF Cal ${k} ÷ 0.5 + 0.37 × EUA) moved ${sg(o.dFuel + o.dCo2)} €/MWh (gas ${sg(o.dFuel)}, CO₂ ${sg(o.dCo2)}). Over six months French Cal ${k} has followed ${B(Math.round(o.beta * 100) + ' %')} of that cost’s daily moves (R² ${o.reg.r2.toFixed(2)}`)}` +
+      P.push(`<p>${B(T('Combustibles et carbone.', 'Fuel and carbon.'))} ${T(`Le coût d’une centrale gaz pour ${k} (TTF Cal ${k} ÷ 0,4913 + 0,411 × EUA) a bougé de ${sg(o.dFuel + o.dCo2)} €/MWh (gaz ${sg(o.dFuel)}, CO₂ ${sg(o.dCo2)}). Sur six mois, le Cal ${k} France a suivi ${B(Math.round(o.beta * 100) + ' %')} des variations quotidiennes de ce coût (R² ${o.reg.r2.toFixed(2)}`, `The cost of a gas plant for ${k} (TTF Cal ${k} ÷ 0.4913 + 0.411 × EUA) moved ${sg(o.dFuel + o.dCo2)} €/MWh (gas ${sg(o.dFuel)}, CO₂ ${sg(o.dCo2)}). Over six months French Cal ${k} has followed ${B(Math.round(o.beta * 100) + ' %')} of that cost’s daily moves (R² ${o.reg.r2.toFixed(2)}`)}` +
         (o.regDE ? `; ${T('Allemagne', 'Germany')} ${Math.round(Math.max(0, o.regDE.b) * 100)} %` : '') + `), ` + (fc * dP < 0 && Math.abs(dP) >= 0.3
           ? T(`donc le gaz et le carbone seuls l’auraient fait bouger de ${B(sg(fc) + ' €/MWh')} : des facteurs propres à la France l’ont tiré dans l’autre sens de ${B(sg(o.resid) + ' €/MWh')}.`, `so gas and carbon alone would have moved it by ${B(sg(fc) + ' €/MWh')}: France-specific factors pulled it the other way by ${B(sg(o.resid) + ' €/MWh')}.`)
           : T(`donc ${B(sg(fc) + ' €/MWh')} du mouvement vient du gaz et du carbone${share != null && share <= 150 ? ` (${Math.round(share)} %)` : ''} et ${B(sg(o.resid) + ' €/MWh')} est propre à la France.`, `so ${B(sg(fc) + ' €/MWh')} of the move comes from gas and carbon${share != null && share <= 150 ? ` (${Math.round(share)} % of it)` : ''} and ${B(sg(o.resid) + ' €/MWh')} is France-specific.`)) +

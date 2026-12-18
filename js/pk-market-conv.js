@@ -3,10 +3,11 @@
 // (Today: tiles, « What moved », Discovery, « What moved and why »; the next 30
 // days widget; Forward › Cal+1 analyst read; What drives the price). Loaded
 // before js/forward-read.js, js/morning.js, js/market-brief.js, js/drivers.js.
-//   gasPlantCost(ttf, eua)  cost of running a gas plant, €/MWh: TTF ÷ 0.5 + 0.37 × EUA
-//                           (efficiency 50 %, 0.37 t CO₂ per MWh produced). The clean
-//                           spark spread of the fuel pages keeps its own standard
-//                           market definition (49.13 %, 0.411 t; Methodology).
+//   gasPlantCost(ttf, eua)  cost of running a gas plant, €/MWh: TTF ÷ 0.4913 + 0.411 × EUA
+//                           (the market's clean spark convention, EEX: efficiency 49.13 %,
+//                           0.202 t CO₂ per MWh of gas = 0.411 t per MWh produced), the same
+//                           as the clean spark spread of the fuel pages (owner, 18 Dec. 2026:
+//                           one convention, the best one; it was TTF ÷ 0.5 + 0.37 × EUA).
 //   effect(driver, delta)   the sign a cause has on the power price: more nuclear,
 //                           wind, solar, hydro, imports, low-carbon cover, gas storage
 //                           or a milder temperature → 'down'; more demand, dearer gas,
@@ -27,7 +28,7 @@
 //                           and of the EUA (commodities_series.json), last 12 months;
 //                           x = €/MWh added to the Cal by 10 €/MWh more on gas. Fallback:
 //                           the forward read's pass-through β (6 months, on the gas
-//                           plant cost) × 10 ÷ 0.5. calGasText() writes the one sentence
+//                           plant cost) × 10 ÷ 0.4913. calGasText() writes the one sentence
 //                           the site uses for it.
 // ════════════════════════════════════════════════════════════════════
 (function () {
@@ -35,7 +36,7 @@
   const isFr = () => !window.PKI18n || PKI18n.lang !== 'en';
   const T = (fr, en) => isFr() ? fr : en;
   const ok = v => v != null && isFinite(v);
-  const EFF = 0.5, CO2 = 0.37;
+  const EFF = 0.4913, CO2 = 0.411;   // EEX clean spark: js/commodities.js gasEff, gasEF ÷ gasEff
   const fuelCost = ttf => ok(ttf) ? ttf / EFF : null;
   const co2Cost = eua => ok(eua) ? CO2 * eua : null;
   const gasPlantCost = (ttf, eua) => ok(ttf) && ok(eua) ? ttf / EFF + CO2 * eua : null;

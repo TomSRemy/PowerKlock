@@ -1017,7 +1017,7 @@
   function _avg(a) { const v = (a || []).filter(x => x != null); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; }
   function _buildAIContext() {
     const f = STATE.data.flat;
-    const gpc = i => { const t = f.drivers.ttf[i], e = f.drivers.eua[i]; return t != null && e != null ? t / 0.5 + 0.37 * e : null; };   // the AI's convention (prompt)
+    const gpc = i => { const t = f.drivers.ttf[i], e = f.drivers.eua[i]; return t != null && e != null ? t / 0.4913 + 0.411 * e : null; };   // the site's one convention (js/pk-market-conv.js), also in the prompt
     const G = f.price.map((p, i) => gpc(i));
     const moments = STATE.cursors.map(function (m) {
       const dt = f.slotDates[m.idx];
@@ -1049,7 +1049,7 @@
       price_min: _r(Math.min.apply(null, prices), 1),
       price_max: _r(Math.max.apply(null, prices), 1),
       price_avg: _r(_avg(prices), 1),
-      units: { prices: '€/MWh', ttf: '€/MWh', eua: '€/t', power: 'GW', gas_plant_cost: '€/MWh = TTF ÷ 0.5 + 0.37 × EUA' },
+      units: { prices: '€/MWh', ttf: '€/MWh', eua: '€/t', power: 'GW', gas_plant_cost: '€/MWh = TTF ÷ 0.4913 + 0.411 × EUA' },
       ttf_avg: _r(_avg(f.drivers.ttf), 1),
       eua_avg: _r(_avg(f.drivers.eua), 1),
       negative_hours: prices.filter(function (p) { return p < 0; }).length,
@@ -1100,14 +1100,14 @@
     const ttf = f.drivers.ttf.filter(v => v != null), eua = f.drivers.eua.filter(v => v != null);
     if (ttf.length > 1 && eua.length > 1) { const dt = (ttf[ttf.length - 1] / ttf[0] - 1) * 100, de = (eua[eua.length - 1] / eua[0] - 1) * 100;
       S.push(Math.abs(dt) < 3 && Math.abs(de) < 3 ? T2('TTF et CO₂ stables : les mouvements de prix viennent de la météo et de la disponibilité, pas des combustibles.', 'TTF and CO₂ steady: price moves come from weather and availability, not fuels.')
-        : (() => {   // each fuel's effect on a gas plant's cost (TTF ÷ 0.5 + 0.37 × EUA): dearer gas or CO₂ → up; « malgré » when they pull apart
-          const cT = (ttf[ttf.length - 1] - ttf[0]) / 0.5, cE = 0.37 * (eua[eua.length - 1] - eua[0]), dc = cT + cE, up = dc >= 0;
+        : (() => {   // each fuel's effect on a gas plant's cost (TTF ÷ 0.4913 + 0.411 × EUA): dearer gas or CO₂ → up; « malgré » when they pull apart
+          const cT = (ttf[ttf.length - 1] - ttf[0]) / 0.4913, cE = 0.411 * (eua[eua.length - 1] - eua[0]), dc = cT + cE, up = dc >= 0;
           const mixed = Math.abs(dt) >= 3 && Math.abs(de) >= 3 && Math.sign(cT) !== Math.sign(cE);
           const lead = Math.sign(cT) === Math.sign(dc) ? ['TTF', dt] : ['CO₂', de], other = lead[0] === 'TTF' ? ['CO₂', de] : ['TTF', dt];
           const cost = B((up ? '+' : '−') + n(Math.abs(dc), 1) + ' €/MWh', up ? '#ED6965' : '#14D3A9');
           return mixed
-            ? T2('Combustibles : le coût d’une centrale gaz (TTF ÷ 0,5 + 0,37 × EUA) ' + (up ? 'monte' : 'baisse') + ' de ', 'Fuels: a gas plant’s cost (TTF ÷ 0.5 + 0.37 × EUA) ' + (up ? 'rises' : 'falls') + ' by ') + cost + T2(' avec le ', ' with ') + lead[0] + ' ' + B(pc(lead[1])) + T2(', malgré le ', ', despite ') + other[0] + ' ' + B(pc(other[1])) + T2(' sur la fenêtre.', ' over the window.')
-            : T2('Combustibles : TTF ', 'Fuels: TTF ') + B(pc(dt)) + T2(', CO₂ ', ', CO₂ ') + B(pc(de)) + T2(' sur la fenêtre : le coût d’une centrale gaz (TTF ÷ 0,5 + 0,37 × EUA) ' + (up ? 'monte' : 'baisse') + ' de ', ' over the window: a gas plant’s cost (TTF ÷ 0.5 + 0.37 × EUA) ' + (up ? 'rises' : 'falls') + ' by ') + cost + '.';
+            ? T2('Combustibles : le coût d’une centrale gaz (TTF ÷ 0,4913 + 0,411 × EUA) ' + (up ? 'monte' : 'baisse') + ' de ', 'Fuels: a gas plant’s cost (TTF ÷ 0.4913 + 0.411 × EUA) ' + (up ? 'rises' : 'falls') + ' by ') + cost + T2(' avec le ', ' with ') + lead[0] + ' ' + B(pc(lead[1])) + T2(', malgré le ', ', despite ') + other[0] + ' ' + B(pc(other[1])) + T2(' sur la fenêtre.', ' over the window.')
+            : T2('Combustibles : TTF ', 'Fuels: TTF ') + B(pc(dt)) + T2(', CO₂ ', ', CO₂ ') + B(pc(de)) + T2(' sur la fenêtre : le coût d’une centrale gaz (TTF ÷ 0,4913 + 0,411 × EUA) ' + (up ? 'monte' : 'baisse') + ' de ', ' over the window: a gas plant’s cost (TTF ÷ 0.4913 + 0.411 × EUA) ' + (up ? 'rises' : 'falls') + ' by ') + cost + '.';
         })()); }
     out.innerHTML = '<div style="font-family:Inter,sans-serif;font-size:12.5px;color:var(--tx2);line-height:1.75">' + S.join(' ') + '</div>';
   }
@@ -1128,7 +1128,7 @@
       + 'You NEVER give advice: no recommendation, no "should", "consider", "watch", "opportunity", nothing about buying, selling, hedging or what the reader should do.\n\n'
       + 'Language: ' + (fr ? 'write in French (French typography: a space before ; : ? ! and %, decimal comma, « » quotes).' : 'write in UK English.') + '\n'
       + 'Units: always in full. Power prices, the gas plant cost and TTF in €/MWh; EUA in €/t; power in GW, energy in GWh or TWh; shares in %. Never "€" alone for a power price.\n'
-      + 'Gas plant cost: convention TTF ÷ 0.5 + 0.37 × EUA, in €/MWh (gas_plant_cost in the data). A price at or above it means gas sets the price; a price far below means nuclear, hydro or renewables set it.\n'
+      + 'Gas plant cost: convention TTF ÷ 0.4913 + 0.411 × EUA, in €/MWh (gas_plant_cost in the data). A price at or above it means gas sets the price; a price far below means nuclear, hydro or renewables set it.\n'
       + 'Effects, cause by cause: more nuclear, wind or solar output pushes the price down; cold weather, higher load, dearer gas (TTF) or dearer CO₂ (EUA) push it up. Give each cause its effect. When causes pull in opposite directions, say so with ' + (fr ? '"malgré" (e.g. "le prix monte malgré plus de vent, la demande ayant augmenté davantage")' : '"despite" (e.g. "the price rose despite more wind, as demand rose more")') + '.\n'
       + 'Reading order: weather → supply mix → which plant sets the price → price. In France, compare residual load (demand − wind − solar) with nuclear availability: above it, imports or gas set the price. Say how often the price reached the gas plant cost and whether the market stayed coupled with its neighbour. If TTF and EUA were steady, say the moves come from weather and availability.\n'
       + 'Format: 3 to 5 plain sentences, no bullets, no preamble, no title, figures from the data only (never invented). Simple words, no trading-desk jargon. '

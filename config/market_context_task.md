@@ -147,7 +147,7 @@ after « malgré » counting less); in the afternoon it adds a computed « Depui
 nuclear), no AI. So the arrow is right only if the causes are plain: a topic that weighs a down cause against an up one
 writes « malgré » before the minor one (« Le vent revient dimanche, mais faiblit du 14 au 16 malgré la douceur »). Write so that each topic's cause is plain, with these conventions
 (scripts/market_conv.py and js/pk-market-conv.js hold them):
-- gas plant cost = TTF / 0.5 + 0.37 × EUA, in €/MWh; no other formula;
+- gas plant cost = TTF / 0.4913 + 0.411 × EUA, in €/MWh (the market's clean spark convention); no other formula;
 - effect sign of each cause: more nuclear, wind, solar, hydro or imports → prices down; cold, higher load, dearer gas or
   CO₂ → up; a topic mixing a down cause and an up cause says « malgré » before the minor one and takes the net sign;
 - nuclear: the signal is the available fleet against the operator's forecast (below the forecast supports prices);
@@ -242,7 +242,7 @@ first): add yesterday's, drop the oldest.
   - Fondamentaux (the owner, 7 Dec. 2026: « trop superficiel »): the analysis quantifies, it does not only tell. Before
     writing, run `python3 scripts/news_letter.py --fundamentals <the Monday, YYYY-MM-DD>` (the same figures the mail
     shows in « Ce qui a fait le prix », scripts/news_letter.py › week_fundamentals): the gas plant's short-run cost
-    (50 % efficiency, 0.37 tCO₂/MWh: TTF ÷ 0.5 + 0.37 × EUA at the week's last closes), the week's spot and the
+    (49.13 % efficiency, 0.411 tCO₂/MWh: TTF ÷ 0.4913 + 0.411 × EUA at the week's last closes), the week's spot and the
     scarcity premium between them, against the week before; the French balance in GW (load, nuclear, wind, solar,
     hydro, gas, exchanges with − = exports) and its change; the FR–DE spread and the hours at the same price; the curve
     (M+1 and the Cal against the cost and the spot); the sensitivities (+10 €/MWh of TTF = +20 €/MWh on the cost,

@@ -2,7 +2,8 @@
 reasoning everywhere). js/pk-market-conv.js holds the same rules for the pages; this is their Python mirror for the jobs
 that write or read text (scripts/market_digest.py, scripts/news_letter.py, scripts/build_tv.py).
 
-  gas plant cost   TTF / 0.5 + 0.37 x EUA, in €/MWh (a combined cycle of 50 % efficiency emitting 0.37 t CO2 per MWh)
+  gas plant cost   TTF / 0.4913 + 0.411 x EUA, in €/MWh (the market's clean spark convention, EEX: a combined cycle of
+                   49.13 % efficiency emitting 0.411 t CO2 per MWh; owner, 18 Dec. 2026, was TTF / 0.5 + 0.37 x EUA)
   effect signs     more nuclear, wind, solar, hydro or imports push French prices DOWN; cold, higher load, dearer gas or
                    CO2 push them UP; a reading mixing both says « malgré » and takes the sign of its main cause
   nuclear signal   available capacity against the operator's forecast: below the forecast supports prices
@@ -12,11 +13,11 @@ that write or read text (scripts/market_digest.py, scripts/news_letter.py, scrip
 """
 import re
 
-GAS_EFF, GAS_CO2 = 0.5, 0.37
+GAS_EFF, GAS_CO2 = 0.4913, 0.411
 
 
 def gas_plant_cost(ttf, eua):
-    """€/MWh of power from a gas plant: TTF / 0.5 + 0.37 x EUA; None when a price is missing"""
+    """€/MWh of power from a gas plant: TTF / 0.4913 + 0.411 x EUA; None when a price is missing"""
     if ttf is None or eua is None:
         return None
     return ttf / GAS_EFF + GAS_CO2 * eua
