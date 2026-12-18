@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-17T23:06:15+00:00",
+ "updated": "2026-12-18T06:01:11+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -104,6 +104,17 @@
  ],
  "official": [
   {
+   "title": "Arrêté du 15 décembre 2026 pris pour l'application au corps des ingénieurs des mines et aux emplois de direction du Conseil général de l'économie, de l'industrie, de l'énergie et des technologies des dispositions du…",
+   "link": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055279638",
+   "source": "Journal officiel",
+   "date": "2026-12-18T00:00:00+00:00",
+   "tags": [
+    "fr",
+    "regulation",
+    "official"
+   ]
+  },
+  {
    "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
    "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
    "source": "CRE — Délibérations",
@@ -160,18 +171,6 @@
     "regulation",
     "official"
    ]
-  },
-  {
-   "title": "Projet d’arrêté modifiant l’arrêté du 10 août 2026 modifiant l’arrêté du 10 juin 2023 fixant les conditions d’achat du biométhane injecté dans les réseaux de gaz naturel",
-   "link": "https://www.cre.fr/documents/deliberations/projet-darrete-modifiant-larrete-du-10-aout-2026-modifiant-larrete-du-10-juin-2023-fixant-les-conditions-dachat-du-biomethane-injecte-dans-les-reseaux-de-gaz-naturel.html",
-   "source": "CRE — Délibérations",
-   "date": "2026-12-17T15:12:51+00:00",
-   "tags": [
-    "fr",
-    "regulation",
-    "official",
-    "gas"
-   ]
   }
  ],
  "pubs": [
@@ -184,6 +183,19 @@
     "carbon",
     "deal",
     "report"
+   ]
+  },
+  {
+   "title": "Les bilans prévisionnels",
+   "link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
+   "source": "RTE",
+   "date": "2026-12-17T16:17:00+00:00",
+   "tags": [
+    "fr",
+    "power",
+    "markets",
+    "report",
+    "major"
    ]
   },
   {
@@ -213,23 +225,17 @@
    ]
   },
   {
-   "title": "Au viaduc de Garabit, la préfecture du Cantal, RTE et Saint-Flour Communauté conjuguent modernisation du réseau électrique et valorisation du patrimoine",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5RTGtTbUE2Zkh5NXBQRDF3Rk1wSFBCSGloUkI0N21vaEtrNDhnUnczRFljZTNCbGJ3empUcUJXNWl6VUFuY0R6bmNuOWhTaGNEM3NvM1hINFhTSWYwdVZPZjlxQ0p6enJBNGhGeUhpTlZkRUxf?oc=5",
-   "source": "RTE France",
-   "date": "2026-12-16T12:00:00+00:00",
+   "title": "Sortir du marché européen de l’électricité ferait-il baisser la facture ?",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNlJXMV9PT2YtZlU0dTJKejU0Sl9xTmxGQ3VFVFlBUG5MbnNxaUU2S1hWdGM1Q21iNXhDRGlNV3BOUzNxVnFfNmNzdGNWcGxveTJDVVV0a1RqcGVEV3J2cUs5eF9faDdPaFdLellxa05UMW1yR3FqR25qSE5MWXdKZXAxOHAtRC1GSGNJ?oc=5",
+   "source": "L'Energeek",
+   "date": "2026-12-15T21:22:37+00:00",
    "tags": [
     "fr",
-    "power",
-    "watch"
-   ]
-  },
-  {
-   "title": "EEX Customer Information - Revised 2027 calendar EU ETS2 auctions",
-   "link": "https://www.eex.com/en/newsroom/detail?tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=15787&cHash=a832fedf9556e1fb79b9e778164f2850",
-   "source": "EEX",
-   "date": "2026-12-16T12:00:00+00:00",
-   "tags": [
-    "markets"
+    "report",
+    "markets",
+    "regulation",
+    "watch",
+    "power"
    ]
   }
  ],
@@ -320,6 +326,20 @@
  },
  "top": [
   {
+   "title": "Solaire à Wallis-et-Futuna : la CRE veut relever les objectifs, mais le réseau doit suivre",
+   "link": "https://lenergeek.com/2026/12/17/wallis-futuna-solaire-stockage-objectif-2033-cre/",
+   "source": "L'EnerGeek",
+   "date": "2026-12-17T19:52:13+00:00",
+   "n": 2,
+   "tags": [
+    "fr",
+    "power",
+    "regulation",
+    "renewables",
+    "watch"
+   ]
+  },
+  {
    "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
    "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
    "source": "Actu-Environnement",
@@ -346,6 +366,19 @@
    ]
   },
   {
+   "title": "France's 84 Billion Nuclear Bet Comes With a Catch",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPdXBEYWUzbkZNVE83VnJ3ZFpWbDFkU2E2MVJVTmE2SzY2cGdla3M5em5EaFY2Y3lidi1aZ1ZyZnVwcW9EeXFSdjBQZ2M4dUhuZUFiVEMxYXJFRHhCNWU1dy15SGRIR05fTDZ4TDVhaVdPdXA2aE5zMU9IX0xPQXYtS2xMYVU5eS14dW5WWC1vMmdfT0dQbnRJZGJuQkpQakVuTGNRQWZ4V0wydWhK0gGyAUFVX3lxTFBJWHM5X2E4MWt6NlBtYWpGUlI2VkpqbktVeFo4ajBhSnhGaHhtWmgzYnpYZTQ5enE0TUo5SjlJMUZyNXU1b3lfajBZUGdVbS14cE1VcVdZdEFFcXhoS0MybzNmOGNRa1Z5WlZ2U1hxQ0ltc1FGaGFZSGF6b1lvemx1NUZtYmc1YkdyN0FvUFVfU2VWcU1zcE5zSS1WNWtraVRiQTZoSk1TVW9LZlM1aVFFM0E?oc=5",
+   "source": "Crude Oil Prices Today | OilPrice.com",
+   "date": "2026-12-17T20:00:00+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
+    "gas",
+    "watch",
+    "power"
+   ]
+  },
+  {
    "title": "France Gaz demande au « futur » gouvernement de retenir la cible de 85 TWh de biométhane injecté en 2035",
    "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNemtKdzEyVGRqZ2NtQjR1aGN4QzB2Q21KNmw1Ykplc05fMEZPNTFlSFZnOWY5RXFWMXY1MjNJSTNraWdITmRBQktVdEZsQVVMU1NUc2F3NFdGdmlKVnlZX095MU5jSy1pNlVvbnJpN1JsMkZxbVFKV0hIOG9oZEs2VG9BMWxkVDBHWTV5dThYemJqV29HNmNJdXhKYW1LZHRPVWJxT09wc1lsQVcwTjNpRXFLRjdsMGZxdlpkMENhZ1MzckN3Ti1hdTZyVFJ1NklUdmlwbjEtQ3huTjNIQ0RNQ3lBV3lhSGJm?oc=5",
    "source": "Contexte",
@@ -367,29 +400,6 @@
     "renewables",
     "watch",
     "power"
-   ]
-  },
-  {
-   "title": "Électricité : RTE appelle la France à accélérer l'électrification",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUnZ3N2FDZTNZbUdya20wSGVoZFQtcl80ZU9hT3BzYU1yT0dYcWNaNjJ6NGJWWG9GcXRCNkhkZk1sclppZDN3NzFiOEJFVEtXbDlVeXJkM2doQXpVZFFnVjVZS09nVThUZFZqR1dCQWJlb1JMZ2R6NWczSjhHZm91LWJ3ZUVjclJDZ21JZDNEU002VkhaOG1abXVoSTVJdTI0MmpzTU5UQjJtaktSRnlrUGt1ZUdoZEVmQVhIUG82Mk1yTy15N3phV0s4YmlULVRv?oc=5",
-   "source": "Le nouvel Économiste",
-   "date": "2026-12-17T14:38:56+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "power",
-    "watch"
-   ]
-  },
-  {
-   "title": "Dracula Technologies launches organic PV integration program for connected devices",
-   "link": "https://www.pv-magazine.com/2026/12/17/dracula-technologies-launches-organic-pv-integration-program-for-connected-devices/",
-   "source": "pv magazine",
-   "date": "2026-12-17T14:10:00+00:00",
-   "n": 1,
-   "tags": [
-    "power",
-    "renewables"
    ]
   }
  ],
@@ -415,175 +425,264 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE approuve le rapport d'évaluation des besoins de flexibilités",
-   "headline_en": "The CRE approves the report on the evaluation of flexibility needs",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "quecrerteenedis48942php4",
-     "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
-     "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
+     "id": "rawfbdu9jwkrhsgfpq2xnoc5",
+     "title": "Iran hits at least eight oil tankers in a day, sources say",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "support",
-      "regulation"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "Actu-Environnement"
+      "Reuters"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a approuvé le rapport d'évaluation des besoins de flexibilités. Aucun mécanisme de soutien supplémentaire n'est nécessaire.",
-     "what_en": "The CRE approved the report on the evaluation of flexibility needs. No additional support mechanism is needed.",
+     "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+     "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "c1sdzdab3dfrhjqdljwzwoc5",
-     "title": "Le projet de loi portant diverses dispositions relatives au secteur nucléaire adopté au Sénat",
-     "link": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxPaTB5YmctSmtDSUx1M0taSTI5RUp4RTVPeURWWmQyMzJFemhQTjMxS3Y2VFM3bV90UTd2RzV5QjZ2MHdCRk1vWFNYbEV1QUtLNjV1YjVzWERlOEc3U3ducTJ3TnBfS0NLQi00MW96RjVmNDNiVXBLVlMtY2ZjRW9RWlhQVm9RS0k2WWdOVkUtdlV1YXgtNEZFcXFvWFc3ZFA5QnlQMm5feXA3RDZMYTFwU2tWcjlPRDR6bmN5alh1M09fNXR0dW5lMVVYckp4ejNZSlN0NC05eVFhZ0FLVWs2Qk9QbWdrTk9ENVhoNllwMUIyNVJab3R2TmxGTW10VVItMjdHV2hON2tJRlY1Y0dPUGtpakhlejZPZDhDZ0FzN195X2R3VGVKb3NBTEY2MWphalVnSktVNjM1dUFRZmg4dXQ0NUxOeVZ3UVFVZGxxTjBQMVRyb2JVclJ3bC1sdzdab3dFRHJqdlJwZw?oc=5",
+     "id": "uzuy0t3rldnsklwuk9kzgoc5",
+     "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "CNBC"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+     "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "0mxthplvg5fdc1gnhzbqqoc5",
+     "title": "EU tightens squeeze on Russian-insured LNG tankers",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+     "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "m5ennq5y280utjrvtjqtqoc5",
+     "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+     "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tzqzc15s0jna2ppqu12cwoc5",
+     "title": "UK faces deeper LNG reliance as Norway gas flows fall",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+     "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mmateursdelectricitehtml",
+     "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+     "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
      "tags": [
       "fr",
-      "watch",
       "regulation",
+      "official",
       "power"
      ],
+     "section": "regulation",
      "sources": [
-      "Banque des Territoires"
+      "CRE — Délibérations"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+     "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "gonthecommissionproposal",
-     "title": "Energy Security Regulation: Briefing on the Commission Proposal",
-     "link": "https://energystorageeurope.eu/energy-security-regulation-briefing-on-the-commission-proposal/",
+     "id": "tionmaintiendecembre2026",
+     "title": "Golfe de Gascogne : le jugement est annulé en partie, pas l’autorisation de la liaison électrique",
+     "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
      "tags": [
-      "regulation",
+      "fr",
       "power",
-      "assoc",
-      "gas"
+      "regulation",
+      "build"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "EASE (storage)"
+      "L'EnerGeek",
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne a publié sa proposition pour un règlement sur la sécurité énergétique. Le règlement vise à renforcer la préparation aux crises et la coopération transfrontalière.",
-     "what_en": "The European Commission published its proposal for a regulation on energy security. The regulation aims to strengthen crisis preparedness and cross-border cooperation.",
+     "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+     "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "osingbuildingenergyrules",
-     "title": "EU warns member states over transposing building energy rules",
-     "link": "https://www.pv-magazine.com/2026/12/17/eu-warns-member-states-over-transposing-building-energy-rules/",
+     "id": "gwinstalleenfrance442085",
+     "title": "Eolien en mer : à l’approche de l’AO 10, Engie atteint 1 GW installé en France",
+     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
      "tags": [
+      "fr",
       "power",
-      "regulation",
       "renewables"
      ],
+     "section": "projects",
      "sources": [
-      "pv magazine"
+      "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Commission européenne a émis des avis motivés à dix États membres pour non-transposition de la directive sur les performances énergétiques des bâtiments.",
-     "what_en": "The European Commission issued reasoned opinions to ten member states for failing to transpose the Energy Performance of Buildings Directive.",
+     "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+     "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "gneedlesscostsandredtape",
-     "title": "Circular Economy Act: Europe must support circularity without creating needless costs and red tape",
-     "link": "https://windeurope.org/news/circular-economy-act-europe-must-support-circularity-without-creating-needless-costs-and-red-tape/",
+     "id": "ttpscarbonpulsecom582930",
+     "title": "Euro Markets: EUAs climb to 9-day high as bullish sentiment meets thinning market",
+     "link": "https://carbon-pulse.com/582930/",
      "tags": [
-      "power",
-      "assoc",
-      "regulation",
-      "renewables"
+      "carbon"
      ],
-     "sources": [
-      "WindEurope"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La Commission européenne propose un acte sur l'économie circulaire. L'acte prévoit de nouvelles règles pour la gestion des déchets de turbines éoliennes.",
-     "what_en": "The European Commission proposed a Circular Economy Act. The act sets out new rules for wind turbine waste management.",
-     "for_you": "Restrictions sur la mise en décharge des pales de turbines",
-     "for_you_en": "Restrictions on landfilling of turbine blades"
-    },
-    {
-     "id": "ttpscarbonpulsecom583003",
-     "title": "Switching to net cap for carbon removals in ETSs risks handing pricing power to suppliers -study",
-     "link": "https://carbon-pulse.com/583003/",
-     "tags": [
-      "carbon",
-      "regulation",
-      "markets"
-     ],
+     "section": "markets",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un rapport étudie les risques de passer d'un plafond d'émissions brut à un plafond net pour les retraits de carbone dans les systèmes d'échange de quotas d'émission.",
-     "what_en": "A study examines the risks of switching from a gross to a net cap for carbon removals in emissions trading systems.",
+     "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+     "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rng0wzmhfau5dalffaklzoc5",
-     "title": "Baromètre du solaire : l’impact de la TVA à 5,5 % mesuré pour la première fois",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOR045NDE5dDBhejBkM2l0TlVBR1BCX2VpWVcybjl0NGtPb0pyX196Sjlvdjl5YjlTWXh0bl9SWndSajhIVE0tOGJoR3Q3RU9VRFdVUk9mMFNaWEw4d0RkcHNDSlM0bGx0bVNaYTVBYnM3ZU94emlkOGtoWHVYbGJrZmFNLWVtdnd3aER3NTNHSWxEcTRRNG0wZmhfaU5DalFfaklz?oc=5",
+     "id": "xmgv1tddrrvjps3pqrudboc5",
+     "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
      "tags": [
-      "fr",
       "power",
+      "markets",
+      "watch",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
+     "sources": [
+      "IEA - International Energy Agency"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+     "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ingermanypolandandfrance",
+     "title": "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+     "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "Energy-Storage.news"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+     "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vqjfzavf1v1hls1v5c2ruoc5",
+     "title": "Ørsted wins UK tender to continue 1.5-GW Morgan offshore wind project",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
+     "tags": [
       "renewables",
       "watch",
-      "report"
+      "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "pv magazine France"
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "dedlffadrmoetlvmvioumoc5",
-     "title": "La Fnes, trublion du solaire qui bouscule les lobbys historiques",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ1l1SU9RamdXZk16emVwbEw3U0hhZXc1cWZBd3VQbmJwVjI0T1dZS3Q5WWY0eS0tSUEtVFo2aUNGcnNud0VLZWc3ZW5NUEIwWjJYZXZvVFZOSG1sUUJKWUpUbVRlZkRXYUViV19NNkpXcjNvc244cElwSEJBMGFBRUNyWGtidWozNlFBaXNDVXQyM1RZS2oxamVFc0JLY2J5NWpLLWdEdlFfaDRmOEtlVmVIOUM?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "watch",
-      "renewables"
-     ],
-     "sources": [
-      "Contexte"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+     "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea.",
      "for_you": null,
      "for_you_en": null
     }
@@ -611,106 +710,264 @@
     "markets",
     "post"
    ],
-   "headline": "Le Sénat adopte le projet de loi sur le secteur nucléaire",
-   "headline_en": "The Senate adopts the nuclear sector bill",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "c1sdzdab3dfrhjqdljwzwoc5",
-     "title": "Le projet de loi portant diverses dispositions relatives au secteur nucléaire adopté au Sénat",
-     "link": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxPaTB5YmctSmtDSUx1M0taSTI5RUp4RTVPeURWWmQyMzJFemhQTjMxS3Y2VFM3bV90UTd2RzV5QjZ2MHdCRk1vWFNYbEV1QUtLNjV1YjVzWERlOEc3U3ducTJ3TnBfS0NLQi00MW96RjVmNDNiVXBLVlMtY2ZjRW9RWlhQVm9RS0k2WWdOVkUtdlV1YXgtNEZFcXFvWFc3ZFA5QnlQMm5feXA3RDZMYTFwU2tWcjlPRDR6bmN5alh1M09fNXR0dW5lMVVYckp4ejNZSlN0NC05eVFhZ0FLVWs2Qk9QbWdrTk9ENVhoNllwMUIyNVJab3R2TmxGTW10VVItMjdHV2hON2tJRlY1Y0dPUGtpakhlejZPZDhDZ0FzN195X2R3VGVKb3NBTEY2MWphalVnSktVNjM1dUFRZmg4dXQ0NUxOeVZ3UVFVZGxxTjBQMVRyb2JVclJ3bC1sdzdab3dFRHJqdlJwZw?oc=5",
+     "id": "rawfbdu9jwkrhsgfpq2xnoc5",
+     "title": "Iran hits at least eight oil tankers in a day, sources say",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
      "tags": [
-      "fr",
-      "watch",
-      "regulation",
-      "power"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "Banque des Territoires"
+      "Reuters"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+     "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "quecrerteenedis48942php4",
-     "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
-     "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
+     "id": "uzuy0t3rldnsklwuk9kzgoc5",
+     "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "CNBC"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+     "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "0mxthplvg5fdc1gnhzbqqoc5",
+     "title": "EU tightens squeeze on Russian-insured LNG tankers",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+     "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "m5ennq5y280utjrvtjqtqoc5",
+     "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+     "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tzqzc15s0jna2ppqu12cwoc5",
+     "title": "UK faces deeper LNG reliance as Norway gas flows fall",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+     "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mmateursdelectricitehtml",
+     "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+     "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
+     "tags": [
+      "fr",
+      "regulation",
+      "official",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "CRE — Délibérations"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+     "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tionmaintiendecembre2026",
+     "title": "Golfe de Gascogne : le jugement est annulé en partie, pas l’autorisation de la liaison électrique",
+     "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
      "tags": [
       "fr",
       "power",
-      "support",
+      "regulation",
+      "build"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek",
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+     "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "gwinstalleenfrance442085",
+     "title": "Eolien en mer : à l’approche de l’AO 10, Engie atteint 1 GW installé en France",
+     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
+     "tags": [
+      "fr",
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+     "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom582930",
+     "title": "Euro Markets: EUAs climb to 9-day high as bullish sentiment meets thinning market",
+     "link": "https://carbon-pulse.com/582930/",
+     "tags": [
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+     "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "xmgv1tddrrvjps3pqrudboc5",
+     "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
+     "tags": [
+      "power",
+      "markets",
+      "watch",
+      "geopolitics",
+      "gas"
+     ],
+     "section": "markets",
+     "sources": [
+      "IEA - International Energy Agency"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+     "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ingermanypolandandfrance",
+     "title": "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+     "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "Energy-Storage.news"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+     "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vqjfzavf1v1hls1v5c2ruoc5",
+     "title": "Ørsted wins UK tender to continue 1.5-GW Morgan offshore wind project",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
       "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "Actu-Environnement"
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a approuvé le rapport d'évaluation des besoins de flexibilités, établi par RTE et Enedis dans un contexte de fortes incertitudes sur l'évolution du système électrique. Elle conclut qu'aucun mécanisme de soutien supplémentaire n'est…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "osingbuildingenergyrules",
-     "title": "EU warns member states over transposing building energy rules",
-     "link": "https://www.pv-magazine.com/2026/12/17/eu-warns-member-states-over-transposing-building-energy-rules/",
-     "tags": [
-      "power",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La Commission européenne a émis des avis motivés à dix États membres pour ne pas avoir transposé la directive sur la performance énergétique des bâtiments.",
-     "what_en": "The European Commission issued reasoned opinions to ten member states for failing to transpose the Energy Performance of Buildings Directive.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "adietzenbach202507202612",
-     "title": "Cinq grues à tour équipées de batteries sur un chantier à Dietzenbach",
-     "link": "https://www.enerzine.com/cinq-grues-a-tour-equipees-de-batteries-sur-un-chantier-a-dietzenbach/202507-2026-12",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "Enerzine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Sur un chantier de centre de données hyperscale à Dietzenbach, près de Francfort, klarx a équipé cinq grues à tour de systèmes de stockage par batterie dédiés afin de limiter le recours au diesel. La société annonce environ 1 million…",
-     "what_en": null,
-     "for_you": "1 million d'euros économisé en dix mois",
-     "for_you_en": "1 million euros saved in ten months"
-    },
-    {
-     "id": "rgefronde68225823244html",
-     "title": "Budget 2027 : le passage en force de l’Etat sur la résiliation des contrats solaires provoque une large fronde",
-     "link": "https://www.lemonde.fr/planete/article/2026/12/17/budget-2027-le-passage-en-force-de-l-etat-sur-la-resiliation-des-contrats-solaires-provoque-une-large-fronde_6822582_3244.html",
-     "tags": [
-      "fr",
-      "renewables"
-     ],
-     "sources": [
-      "Le Monde · Énergies"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le gouvernement veut mettre un terme à 220 000 contrats solaires.",
-     "what_en": "The government wants to terminate 220,000 solar contracts.",
+     "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+     "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea.",
      "for_you": null,
      "for_you_en": null
     }
@@ -738,179 +995,266 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE approuve le rapport d'évaluation des besoins de flexibilités",
-   "headline_en": "The CRE approves the report on flexibility needs assessment",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "quecrerteenedis48942php4",
-     "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
-     "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
+     "id": "rawfbdu9jwkrhsgfpq2xnoc5",
+     "title": "Iran hits at least eight oil tankers in a day, sources say",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "support",
-      "regulation"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "Actu-Environnement"
+      "Reuters"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a approuvé le rapport d'évaluation des besoins de flexibilités. Aucun mécanisme de soutien supplémentaire n'est nécessaire.",
-     "what_en": "The CRE approved the report on flexibility needs assessment. No additional support mechanism is needed.",
+     "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+     "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "npjm05rry1qs2rirlb5dwoc5",
-     "title": "Nadara et NKT signent un PPA éolien de 18 MW au Portugal",
-     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYWFmSDBOSUkzNG9zN0JUTzI5azdXUlRsNXRLMEx2SHZlbXp1RHpWNUNTU09vMnZhN21VV0E2UVUzMU4tU1dkYkFzNHJERTdtangxNGhDem9rczUyVEtsWFlZMVZxZGozN2RiT29Fc0VzRy01a3N2RnpJM05RRy1QS2RiRlB5dw?oc=5",
+     "id": "uzuy0t3rldnsklwuk9kzgoc5",
+     "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
      "tags": [
       "markets",
-      "fr",
-      "watch",
-      "renewables"
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "energynews.pro"
+      "CNBC"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+     "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "3ue5jaugzruvkyvjowlnaoc5",
-     "title": "Spot à Piquer LED RGB 30cm Solaire IP65 Gris 12W",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT2JleHpYZ3JlckxSZGpMbGZYRVUtd0J0cE9BRWc2RUxuZ0dWTG9nZVdfYUxDREtGS1pkS3lINXM5OFBIMl91aW5PYk0xY2VuMmpCNXVNUm1TSWlsejBMbnlZQkJRNm5hbGZ4eHFrd3ZsMjVqbmpNNGo5QUg5c2F1aWVEQ2Z3UE5JaUgzRUVKYVJoWlNa?oc=5",
+     "id": "0mxthplvg5fdc1gnhzbqqoc5",
+     "title": "EU tightens squeeze on Russian-insured LNG tankers",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "watch",
       "markets",
-      "renewables"
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
      ],
+     "section": "markets",
      "sources": [
-      "L'Usine Nouvelle"
+      "montelnews"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un produit d'éclairage solaire est présenté",
-     "what_en": "A solar lighting product is presented",
+     "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+     "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "vug5wvzb3nezkrzuztw1boc5",
-     "title": "Deux nouveaux padels solaires signés SeeYouSun",
-     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ3BTdVhaaDF6bDhCVjhhRTlJSWoxUDlNTmhrUG1NZHZwZW1TQzBzSm9jb2UyNWpiWUZyZ3Izb1BwMHZEbkRMTDB4ZW9YUlJVZFFJa0ZobVJCT1lEUjZuUVlmbFpTYUc3ZHZMZEhZUFZMUUxHN0hGS2k3MkZJSmlVUG5WVzB3NEZKRzUzTW1B?oc=5",
+     "id": "m5ennq5y280utjrvtjqtqoc5",
+     "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+     "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tzqzc15s0jna2ppqu12cwoc5",
+     "title": "UK faces deeper LNG reliance as Norway gas flows fall",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+     "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mmateursdelectricitehtml",
+     "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+     "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
+     "tags": [
+      "fr",
+      "regulation",
+      "official",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "CRE — Délibérations"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+     "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tionmaintiendecembre2026",
+     "title": "Golfe de Gascogne : le jugement est annulé en partie, pas l’autorisation de la liaison électrique",
+     "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
      "tags": [
       "fr",
       "power",
       "regulation",
-      "renewables"
+      "build"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "pv magazine France",
+      "L'EnerGeek",
       "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "SeeYouSun annonce deux complexes de padel équipés de centrales photovoltaïques en toiture pour près de 803 MWh par an.",
-     "what_en": "SeeYouSun announces two paddle complexes equipped with rooftop photovoltaic power plants for approximately 803 MWh per year.",
+     "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+     "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ogramforconnecteddevices",
-     "title": "Dracula Technologies launches organic PV integration program for connected devices",
-     "link": "https://www.pv-magazine.com/2026/12/17/dracula-technologies-launches-organic-pv-integration-program-for-connected-devices/",
-     "tags": [
-      "power",
-      "renewables",
-      "fr"
-     ],
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Dracula Technologies lance un programme d'intégration de panneaux photovoltaïques organiques pour les dispositifs connectés.",
-     "what_en": "Dracula Technologies launches an organic photovoltaic panel integration program for connected devices.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "centlevitainfravia442019",
-     "title": "« Le problème de surcapacités électriques ne durera pas » [Vincent Levita, Infravia]",
-     "link": "https://www.greenunivers.com/2026/12/le-probleme-de-surcapacites-electriques-ne-durera-pas-vincent-levita-infravia-442019/",
+     "id": "gwinstalleenfrance442085",
+     "title": "Eolien en mer : à l’approche de l’AO 10, Engie atteint 1 GW installé en France",
+     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
      "tags": [
       "fr",
       "power",
       "renewables"
      ],
+     "section": "projects",
      "sources": [
       "GreenUnivers"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Vincent Levita se dit confiant sur l'électricité et l'impact de la demande à moyen terme.",
-     "what_en": "Vincent Levita is confident about electricity and the impact of demand in the medium term.",
+     "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+     "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "dhvwmkzsgxgmgvrowy2zwoc5",
-     "title": "Bohr Energie : « La valorisation de l’électricité est devenue un enjeu central pour les producteurs renouvelables »",
-     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTzVpN2xpTnNubzdRNGRvTVdtMDlpNW9QMHdWcjRnVWJSUWVJVzBoWWFDNUdvYzhEUDUtbklKZFJuMWUySWVrMGNtMnJJcFFvSVZ5X2hzUmJFZ3BmVG93NGlVeGwyWE5xYUx2YXlJVTRfUnk2cVZGa0hXUTZYNFBnMjR1anB2Nk0wMTM0clF3QTdUNlZpYUZLcGlZZXE2dF9TWERELWFxdkZYc19FY3RKVlB3S1ZTZEdReWNMOEpUdnN1ejBHSk1rN2daMDhVWmkzSGxGMGVROWY2Zw?oc=5",
+     "id": "ttpscarbonpulsecom582930",
+     "title": "Euro Markets: EUAs climb to 9-day high as bullish sentiment meets thinning market",
+     "link": "https://carbon-pulse.com/582930/",
      "tags": [
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "Carbon Pulse"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+     "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "xmgv1tddrrvjps3pqrudboc5",
+     "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
+     "tags": [
+      "power",
       "markets",
-      "fr",
       "watch",
-      "power",
-      "renewables"
+      "geopolitics",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "Le Figaro"
+      "IEA - International Energy Agency"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+     "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "whsaujwtlh2wgq3shznqqoc5",
-     "title": "[Tribune]​ Batteries solaires : la transition énergétique ne peut plus se limiter à produire de l’électricité",
-     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPVEZpOVBtNHBoaElmYmhCUE9ncGt0RGdPYjNZdTg3eFlZOXZ5T05iTUo0NjJRUDZZTnJQMWY0ZWpFaHdybU4yY3RzcVBoZjNuNl9oRnRyZGswOXJHSkVIYU5fTWV3a0ZZMTJoUjFmWGZmZ28wVzh2dTdNM0hJTDFTT0FJOGcxTWRaaXBaRDFYSlE2bGR1RUh5TnVmZFlhUVdpR0NFTFM4TjFNNHVPRHdaSHVaQk9GSElOaEM5ZzBkZl9lbDZjR3VvUWMydF91TGFiTVB3TklKRUY1MnpaLWpKQjVDVWhsaUJwTlh2WGQ3SHZnQQ?oc=5",
+     "id": "ingermanypolandandfrance",
+     "title": "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+     "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
      "tags": [
-      "fr",
       "power",
-      "watch",
-      "renewables"
+      "fr"
      ],
+     "section": "deals",
      "sources": [
-      "Environnement Magazine"
+      "Energy-Storage.news"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La transition énergétique doit aller au-delà de la production d'électricité",
-     "what_en": "The energy transition must go beyond electricity production",
+     "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+     "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "vqjfzavf1v1hls1v5c2ruoc5",
+     "title": "Ørsted wins UK tender to continue 1.5-GW Morgan offshore wind project",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+     "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -936,171 +1280,266 @@
     "agenda",
     "post"
    ],
-   "headline": "Le CEA bat un record de durée de plasma",
-   "headline_en": "The CEA sets a new record for plasma duration",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "millionwalmartcommitment",
-     "title": "US ROUNDUP: DOE HECO loan, FPL inaugurates 800MWh BESS, Base Power’s US$500 million Walmart commitment",
-     "link": "https://www.energy-storage.news/us-roundup-doe-heco-loan-fpl-inaugurates-800mwh-bess-base-powers-us500-million-walmart-commitment/",
+     "id": "rawfbdu9jwkrhsgfpq2xnoc5",
+     "title": "Iran hits at least eight oil tankers in a day, sources say",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
      "tags": [
-      "power",
-      "deal",
-      "build"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "Energy-Storage.news"
+      "Reuters"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "This edition of news in brief spans the US energy storage market from large-scale to residential, but the common theme is perhaps utility participation.",
-     "what_en": null,
+     "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+     "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "adietzenbach202507202612",
-     "title": "Cinq grues à tour équipées de batteries sur un chantier à Dietzenbach",
-     "link": "https://www.enerzine.com/cinq-grues-a-tour-equipees-de-batteries-sur-un-chantier-a-dietzenbach/202507-2026-12",
+     "id": "uzuy0t3rldnsklwuk9kzgoc5",
+     "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "CNBC"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+     "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "0mxthplvg5fdc1gnhzbqqoc5",
+     "title": "EU tightens squeeze on Russian-insured LNG tankers",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+     "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "m5ennq5y280utjrvtjqtqoc5",
+     "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+     "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tzqzc15s0jna2ppqu12cwoc5",
+     "title": "UK faces deeper LNG reliance as Norway gas flows fall",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+     "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mmateursdelectricitehtml",
+     "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+     "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
      "tags": [
       "fr",
+      "regulation",
+      "official",
       "power"
      ],
+     "section": "regulation",
      "sources": [
-      "Enerzine"
+      "CRE — Délibérations"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Sur un chantier de centre de données hyperscale à Dietzenbach, près de Francfort, klarx a équipé cinq grues à tour de systèmes de stockage par batterie dédiés afin de limiter le recours au diesel. La société annonce environ 1 million…",
-     "what_en": null,
+     "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+     "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "quecrerteenedis48942php4",
-     "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
-     "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
+     "id": "tionmaintiendecembre2026",
+     "title": "Golfe de Gascogne : le jugement est annulé en partie, pas l’autorisation de la liaison électrique",
+     "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
      "tags": [
       "fr",
       "power",
-      "support",
-      "regulation"
+      "regulation",
+      "build"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Actu-Environnement"
+      "L'EnerGeek",
+      "Watts Else"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a approuvé le rapport d'évaluation des besoins de flexibilités, établi par RTE et Enedis dans un contexte de fortes incertitudes sur l'évolution du système électrique. Elle conclut qu'aucun mécanisme de soutien supplémentaire n'est…",
-     "what_en": null,
+     "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+     "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom582452",
-     "title": "Singapore voluntary market exchange, UK trading platform approved for merger",
-     "link": "https://carbon-pulse.com/582452/",
+     "id": "gwinstalleenfrance442085",
+     "title": "Eolien en mer : à l’approche de l’AO 10, Engie atteint 1 GW installé en France",
+     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
      "tags": [
-      "carbon",
-      "deal",
-      "build",
-      "markets"
+      "fr",
+      "power",
+      "renewables"
      ],
+     "section": "projects",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+     "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom582930",
+     "title": "Euro Markets: EUAs climb to 9-day high as bullish sentiment meets thinning market",
+     "link": "https://carbon-pulse.com/582930/",
+     "tags": [
+      "carbon"
+     ],
+     "section": "markets",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un échange de marché environnemental et une plateforme de trading carbone fusionnent",
-     "what_en": "An environmental market exchange and a carbon trading platform merge",
+     "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+     "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "suitedelafusionnucleaire",
-     "title": "Cocorico : le CEA bat un nouveau record dans la poursuite de la fusion nucléaire",
-     "link": "https://www.revolution-energetique.com/actus/cocorico-le-cea-bat-un-nouveau-record-dans-la-poursuite-de-la-fusion-nucleaire/",
+     "id": "xmgv1tddrrvjps3pqrudboc5",
+     "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
      "tags": [
-      "fr",
       "power",
-      "deal"
-     ],
-     "sources": [
-      "Révolution Énergétique"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le CEA continue de prouver son expertise mondiale dans la fusion nucléaire avec un nouveau record de durée de plasma, à Cadarache. Cette prouesse a […] L’article Cocorico : le CEA bat un nouveau record dans la poursuite de la fusion…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "dh2yut3wxd4au9mrfncqqoc5",
-     "title": "Solidion Technology rachète les batteries LiFePO4 d'Expion pour environ 2 M$",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSjM1WWttU1dyOHpNVTM5MjN2aG83Q0VINi1YOFpaN01GMjJUOEZQMEx6NjJFd0FodFdXdnN6MXFITWptMEFFbzFmZUhFcmNrQWlqSllNQjFsLU1sYm5ZRmUtYWtxR0R3a2lzNDE2ZXdiXzdVQTdLUjNBYmpObkRMRHFzTDNlZ082Q3VxcE5PODh2YUt3WXd4aU9MRFNCQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "deal"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un rachat de batteries LiFePO4 peut impacter la chaîne d'approvisionnement énergétique",
-     "what_en": "A LiFePO4 battery acquisition may impact the energy supply chain",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ingpricesathomeandbeyond",
-     "title": "How Bulgaria’s BESS Boom Is Reshaping Prices at Home and Beyond",
-     "link": "https://pexapark.com/blog/how-bulgarias-bess-boom-is-reshaping-prices-at-home-and-beyond/",
-     "tags": [
       "markets",
-      "power"
+      "watch",
+      "geopolitics",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "Pexapark"
+      "IEA - International Energy Agency"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La capacité de stockage de batterie de la Bulgarie augmente",
-     "what_en": "Bulgaria's battery storage capacity grows",
+     "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+     "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "2ryrnfstuzac2xmrexwqqoc5",
-     "title": "Chargeur de batterie DOCTOR CHARGE | 55 CONNECT",
-     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYjBmbVpDVG5mcWpLcFozd1lKR29FeXJOd2dCV3BwVU9JdHJ5cGhiWkQ0N2g0OE1IeUpfc3hPTXBfdzlvSExyOFJaWTdrNlFRZHdxaUNDNHQwck9IZTFLcFBENXpFUFkxZnpwQ2F5X3ktUG9pQUJIdzVqZmY0aGp1ZkZtN2RYRnFSTUZac2xmRExWQQ?oc=5",
+     "id": "ingermanypolandandfrance",
+     "title": "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+     "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
      "tags": [
-      "fr",
       "power",
-      "watch"
+      "fr"
      ],
+     "section": "deals",
      "sources": [
-      "L'Usine Nouvelle"
+      "Energy-Storage.news"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un chargeur de batterie peut améliorer l'efficacité énergétique",
-     "what_en": "A battery charger can improve energy efficiency",
+     "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+     "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "vqjfzavf1v1hls1v5c2ruoc5",
+     "title": "Ørsted wins UK tender to continue 1.5-GW Morgan offshore wind project",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+     "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1126,170 +1565,264 @@
     "agenda",
     "post"
    ],
-   "headline": "La France ouvre un appel à projets nucléaire innovant",
-   "headline_en": "France opens innovative nuclear project call",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ttpscarbonpulsecom582963",
-     "title": "National ETS2 opt-out may be only way forward for EU carbon market reform, says French minister",
-     "link": "https://carbon-pulse.com/582963/",
+     "id": "rawfbdu9jwkrhsgfpq2xnoc5",
+     "title": "Iran hits at least eight oil tankers in a day, sources say",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
      "tags": [
-      "carbon",
       "markets",
-      "fr"
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+     "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "uzuy0t3rldnsklwuk9kzgoc5",
+     "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "CNBC"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+     "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "0mxthplvg5fdc1gnhzbqqoc5",
+     "title": "EU tightens squeeze on Russian-insured LNG tankers",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+     "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "m5ennq5y280utjrvtjqtqoc5",
+     "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+     "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tzqzc15s0jna2ppqu12cwoc5",
+     "title": "UK faces deeper LNG reliance as Norway gas flows fall",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+     "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mmateursdelectricitehtml",
+     "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+     "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
+     "tags": [
+      "fr",
+      "regulation",
+      "official",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "CRE — Délibérations"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+     "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tionmaintiendecembre2026",
+     "title": "Golfe de Gascogne : le jugement est annulé en partie, pas l’autorisation de la liaison électrique",
+     "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek",
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+     "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "gwinstalleenfrance442085",
+     "title": "Eolien en mer : à l’approche de l’AO 10, Engie atteint 1 GW installé en France",
+     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
+     "tags": [
+      "fr",
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+     "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom582930",
+     "title": "Euro Markets: EUAs climb to 9-day high as bullish sentiment meets thinning market",
+     "link": "https://carbon-pulse.com/582930/",
+     "tags": [
+      "carbon"
+     ],
+     "section": "markets",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La France propose d'autoriser les pays à opter out de l'ETS2.",
-     "what_en": "France suggests allowing countries to opt out of ETS2.",
+     "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+     "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "seeptdumtmvbfmdzswtvpoc5",
-     "title": "Arrivage record de GNL: le prix du gaz européen passe sous 70€ le MWh, au plus bas depuis trois mois",
-     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQUG9EVExTaGViNGJtN2JaUE9YOHA3YmtUMDM0LUtEMnhfejJySTdFcEZOSXpnUmVvMVZTQ21KZW8wdnRoc1lrQmVVSDVSSUVsTkpfVHpncTVjcGE0RlM0aTdxczFBczFpYzh0VVg2NnE0MlpvNkEtNXVaeUVWZ2hTT1lMcTJOMTI3T05kV3l1aG9CT05JbFZrVGJ0UzVWeTJnZ2RNTTRBbm5KT0VSZmVlbXNFZ25oQlFtaEpuS2pZUWVlYTlkUFFabFdhVGhtbVl5d2ZCNUtzaUNQTENBVEJ0ekpGb0xxVS1HaG5ZMmVLaXdseEptdUMtMVBfMDZSWTVp?oc=5",
-     "tags": [
-      "markets",
-      "gas",
-      "watch"
-     ],
-     "sources": [
-      "L'Avenir",
-      "RTBF"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'arrivage de GNL influence les prix du gaz, impactant potentiellement la production d'électricité",
-     "what_en": "GNL arrivals affect gas prices, potentially impacting electricity production",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ricitypricesfromgascosts",
-     "title": "UK unveils 10-year plan to decouple electricity prices from gas costs",
-     "link": "https://www.pv-magazine.com/2026/12/17/uk-unveils-10-year-plan-to-decouple-electricity-prices-from-gas-costs/",
+     "id": "xmgv1tddrrvjps3pqrudboc5",
+     "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
      "tags": [
       "power",
-      "gas",
       "markets",
-      "renewables"
-     ],
-     "sources": [
-      "pv magazine"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Royaume-Uni propose des réformes pour réduire les coûts de l'électricité.",
-     "what_en": "UK proposes reforms to reduce electricity costs.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "nce50millionsjanvier2027",
-     "title": "Nucléaire innovant : la France ouvre un appel à projets, avec un seuil supérieur à 50 millions d’euros",
-     "link": "https://lenergeek.com/2026/12/16/nucleaire-innovant-piiec-appel-projets-france-50-millions-janvier-2027/",
-     "tags": [
-      "fr",
-      "power",
-      "build"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les candidats ont jusqu’au 15 janvier 2027 pour déposer un dossier. Le seuil porte sur le coût des travaux, pas sur le montant d’une subvention, et la sélection française ne vaudra pas autorisation européenne. L’article Nucléaire innovant…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "c1sdzdab3dfrhjqdljwzwoc5",
-     "title": "Le projet de loi portant diverses dispositions relatives au secteur nucléaire adopté au Sénat",
-     "link": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxPaTB5YmctSmtDSUx1M0taSTI5RUp4RTVPeURWWmQyMzJFemhQTjMxS3Y2VFM3bV90UTd2RzV5QjZ2MHdCRk1vWFNYbEV1QUtLNjV1YjVzWERlOEc3U3ducTJ3TnBfS0NLQi00MW96RjVmNDNiVXBLVlMtY2ZjRW9RWlhQVm9RS0k2WWdOVkUtdlV1YXgtNEZFcXFvWFc3ZFA5QnlQMm5feXA3RDZMYTFwU2tWcjlPRDR6bmN5alh1M09fNXR0dW5lMVVYckp4ejNZSlN0NC05eVFhZ0FLVWs2Qk9QbWdrTk9ENVhoNllwMUIyNVJab3R2TmxGTW10VVItMjdHV2hON2tJRlY1Y0dPUGtpakhlejZPZDhDZ0FzN195X2R3VGVKb3NBTEY2MWphalVnSktVNjM1dUFRZmg4dXQ0NUxOeVZ3UVFVZGxxTjBQMVRyb2JVclJ3bC1sdzdab3dFRHJqdlJwZw?oc=5",
-     "tags": [
-      "fr",
       "watch",
-      "regulation",
-      "power"
+      "geopolitics",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "Banque des Territoires"
+      "IEA - International Energy Agency"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": null,
-     "what_en": null,
+     "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+     "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "suitedelafusionnucleaire",
-     "title": "Cocorico : le CEA bat un nouveau record dans la poursuite de la fusion nucléaire",
-     "link": "https://www.revolution-energetique.com/actus/cocorico-le-cea-bat-un-nouveau-record-dans-la-poursuite-de-la-fusion-nucleaire/",
+     "id": "ingermanypolandandfrance",
+     "title": "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+     "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
      "tags": [
-      "fr",
       "power",
-      "deal"
+      "fr"
      ],
+     "section": "deals",
      "sources": [
-      "Révolution Énergétique"
+      "Energy-Storage.news"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le CEA continue de prouver son expertise mondiale dans la fusion nucléaire avec un nouveau record de durée de plasma, à Cadarache. Cette prouesse a […] L’article Cocorico : le CEA bat un nouveau record dans la poursuite de la fusion…",
-     "what_en": null,
+     "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+     "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "residentducerclehyperion",
-     "title": "OPINION. « Usines, nucléaire, IA : et si les Français étaient bien plus « YIMBY » qu’on ne le croit ? », par Joan Larroumec, président du Cercle Hypérion",
-     "link": "https://www.latribune.fr/article/la-tribune-dimanche/opinions/12760787340102/opinion-usines-nucleaire-ia-et-si-les-francais-etaient-bien-plus-yimby-qu-on-ne-le-croit-par-joan-larroumec-president-du-cercle-hyperion",
+     "id": "vqjfzavf1v1hls1v5c2ruoc5",
+     "title": "Ørsted wins UK tender to continue 1.5-GW Morgan offshore wind project",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
      "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Cercle Hypérion pose les grandes lignes d’un manifeste pour une industrie plus offensive.",
-     "what_en": "Cercle Hypérion outlines manifesto for more offensive industry.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "quecrerteenedis48942php4",
-     "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
-     "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
-     "tags": [
-      "fr",
-      "power",
-      "support",
+      "renewables",
+      "watch",
       "regulation"
      ],
+     "section": "projects",
      "sources": [
-      "Actu-Environnement"
+      "Renewables Now"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE a approuvé le rapport d'évaluation des besoins de flexibilités, établi par RTE et Enedis dans un contexte de fortes incertitudes sur l'évolution du système électrique. Elle conclut qu'aucun mécanisme de soutien supplémentaire n'est…",
-     "what_en": null,
+     "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+     "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea.",
      "for_you": null,
      "for_you_en": null
     }
@@ -1317,171 +1850,266 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE approuve le rapport d'évaluation des besoins de flexibilités",
-   "headline_en": "CRE approves flexibility needs assessment report",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "quecrerteenedis48942php4",
-     "title": "Flexibilités : l'évaluation des besoins, un exercice d'équilibriste",
-     "link": "https://www.actu-environnement.com/ae/news/flexibilites-systeme-electrique-cre-rte-enedis-48942.php4",
+     "id": "rawfbdu9jwkrhsgfpq2xnoc5",
+     "title": "Iran hits at least eight oil tankers in a day, sources say",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFU5VDMxWFU4aXgwaUR4QlhqRjFBdkU5THZGSjVhdWh3RlZfNmpOdTFhQVQtYmowR3FGODVXR200ZTdkTG5rdEVSdE9sUDdhU0RmbW90Q1FoZTQxc2RnbHgyVWF1TGdLbUtwTDk2ODVHcEl3SDZMZjZDbWU5a1lPU3BSb0VOeE5qYUg0Q0xnSDVqbE9RaWFBdU9jWkRhSGFPQ2xn?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "support",
-      "regulation"
-     ],
-     "sources": [
-      "Actu-Environnement"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE a approuvé le rapport d'évaluation des besoins de flexibilités. Aucun mécanisme de soutien supplémentaire n'est nécessaire.",
-     "what_en": "CRE approved the flexibility needs assessment report. No additional support mechanism is needed.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "tureelectriciteetatsunis",
-     "title": "Taxer l’électricité des data centers fera-t-il baisser la facture des Américains ?",
-     "link": "https://lenergeek.com/2026/12/17/taxe-data-centers-facture-electricite-etats-unis/",
-     "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "L'EnerGeek"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Alors que le développement de l'intelligence artificielle accentue les tensions sur certains marchés électriques américains, trois élus démocrates veulent taxer la consommation des grands data centers. Mais financer le budget fédéral et…",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "c1sdzdab3dfrhjqdljwzwoc5",
-     "title": "Le projet de loi portant diverses dispositions relatives au secteur nucléaire adopté au Sénat",
-     "link": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxPaTB5YmctSmtDSUx1M0taSTI5RUp4RTVPeURWWmQyMzJFemhQTjMxS3Y2VFM3bV90UTd2RzV5QjZ2MHdCRk1vWFNYbEV1QUtLNjV1YjVzWERlOEc3U3ducTJ3TnBfS0NLQi00MW96RjVmNDNiVXBLVlMtY2ZjRW9RWlhQVm9RS0k2WWdOVkUtdlV1YXgtNEZFcXFvWFc3ZFA5QnlQMm5feXA3RDZMYTFwU2tWcjlPRDR6bmN5alh1M09fNXR0dW5lMVVYckp4ejNZSlN0NC05eVFhZ0FLVWs2Qk9QbWdrTk9ENVhoNllwMUIyNVJab3R2TmxGTW10VVItMjdHV2hON2tJRlY1Y0dPUGtpakhlejZPZDhDZ0FzN195X2R3VGVKb3NBTEY2MWphalVnSktVNjM1dUFRZmg4dXQ0NUxOeVZ3UVFVZGxxTjBQMVRyb2JVclJ3bC1sdzdab3dFRHJqdlJwZw?oc=5",
-     "tags": [
-      "fr",
-      "watch",
-      "regulation",
-      "power"
-     ],
-     "sources": [
-      "Banque des Territoires"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": null,
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "suitedelafusionnucleaire",
-     "title": "Cocorico : le CEA bat un nouveau record dans la poursuite de la fusion nucléaire",
-     "link": "https://www.revolution-energetique.com/actus/cocorico-le-cea-bat-un-nouveau-record-dans-la-poursuite-de-la-fusion-nucleaire/",
-     "tags": [
-      "fr",
-      "power",
-      "deal"
-     ],
-     "sources": [
-      "Révolution Énergétique"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le CEA a battu un nouveau record de durée de plasma à Cadarache. Le tokamak WEST a maintenu un plasma pendant 2 322 secondes",
-     "what_en": "CEA set a new record for plasma duration in Cadarache. The WEST tokamak maintained a plasma for 2,322 seconds",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "dh2yut3wxd4au9mrfncqqoc5",
-     "title": "Solidion Technology rachète les batteries LiFePO4 d'Expion pour environ 2 M$",
-     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSjM1WWttU1dyOHpNVTM5MjN2aG83Q0VINi1YOFpaN01GMjJUOEZQMEx6NjJFd0FodFdXdnN6MXFITWptMEFFbzFmZUhFcmNrQWlqSllNQjFsLU1sYm5ZRmUtYWtxR0R3a2lzNDE2ZXdiXzdVQTdLUjNBYmpObkRMRHFzTDNlZ082Q3VxcE5PODh2YUt3WXd4aU9MRFNCQQ?oc=5",
-     "tags": [
-      "fr",
-      "power",
-      "watch",
-      "deal"
-     ],
-     "sources": [
-      "energynews.pro"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Un rachat de batteries LiFePO4 peut impacter la chaîne d'approvisionnement énergétique",
-     "what_en": "A LiFePO4 battery acquisition may impact the energy supply chain",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "ttpscarbonpulsecom582963",
-     "title": "National ETS2 opt-out may be only way forward for EU carbon market reform, says French minister",
-     "link": "https://carbon-pulse.com/582963/",
-     "tags": [
-      "carbon",
       "markets",
-      "fr"
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les attaques visent des pétroliers dans tout le Golfe, au lendemain de l'annonce par Téhéran d'une « nouvelle phase » de contrôle d'Ormuz.",
+     "what_en": "The attacks target tankers across the Gulf, a day after Tehran announced a « new phase » of control over Hormuz.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "uzuy0t3rldnsklwuk9kzgoc5",
+     "title": "Oil prices surge 4% as Iran escalates attacks on Middle East tankers",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeENrOWtUcmdocEpHRkdJVEU1SXh2NGFfbnpIVzBwdjg4NGo3Y2Fxczk4MWF6ZGNvWlVYOVZlaWhBZGljRndmamNRVTNHRll6cTJOWnR6YkE4WmpZeThPSTdqSnBoOEtQMWZxUXRZNFB4OXE5NGR4VHZKZG5vTTB1Mk9ZdWVUXzNSNk1j0gGQAUFVX3lxTFBWa05WcDgySlpqUkRPa09nTlZXR2ZWeGJ1clctYWtJd21SdDhMUVhHSFFiVnViTXZQSkFIcERONWhJNFAzRnN6Vm9GOVJQb1NfbjVlRlU4aEtEWGEwZUhPMVNUd2xfV3RPajV3R2ZfbGRMd3ZHMDBjVEVNc0lmcWxNbUZuY0t3RldNSklWUk9KZg?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "CNBC"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Brent signe sa troisième hausse de suite, après être tombé lundi à son plus bas depuis août.",
+     "what_en": "Brent posts its third rise in a row, after falling on Monday to its lowest since August.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "0mxthplvg5fdc1gnhzbqqoc5",
+     "title": "EU tightens squeeze on Russian-insured LNG tankers",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdTZHMXdoNjE2eW1KUWc2QTNzTFluamVsSEZsMWJxelVMbGw5SllLUWNhbW9JWGF5NUJIR0l4M1pCT1NQanZaUE9id3ZEdFQ5b0dnOEpTa0pkU19ycHctcnJXNUNWZDhBRVpIbHNDWUZBSmRITzFJeGFBNUdTeTZmT3FteU9ZaFZKUnFTRGk5UV9QQ0t2ZHJNa2x4M0MxTHpLVG5fdC1GNHZBQQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "geopolitics"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le 22e paquet de sanctions interdit les services aux navires assurés en Russie et vise un assureur chilien.",
+     "what_en": "The 22nd sanctions package bans services to Russian-insured vessels and targets a Chilean insurer.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "m5ennq5y280utjrvtjqtqoc5",
+     "title": "Cyberattack hits Orlen gas trading, plus Czech and Lithuanian operations",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaWNieEg1aV9jTi1FdWstMS1xWjV2emg0V1dmclhmNEZvaWdSUWpSWHYwaTFYNmxXbDYyMWZvYVN4YkpEenV1TmFNaEdhRjJSTHJCNkNmQ21lQlNLQ3Q3TEdhcWFJaVp6TkZMUV9hQTVUa1dDNE8yeXljcFQyanhhQUxyUmtCd3dKTmlLeGlaRUdtd2RjOTIwTkRnS1paUVJwdEs3bm5ENnQ5Y280UTJRVTJQTQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "Reuters"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les activités de négoce de gaz d'Orlen et ses opérations tchèques et lituaniennes sont touchées.",
+     "what_en": "Orlen's gas trading and its Czech and Lithuanian operations are affected.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tzqzc15s0jna2ppqu12cwoc5",
+     "title": "UK faces deeper LNG reliance as Norway gas flows fall",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQemUwYTBXbi1UQkRyS1ZiOFF6VVllNTV0eXA1M2VucmlkcWFWUXYyejhRQmhTSlZVOVpFUWp3b25YUjhTeDRud3phZGdEMGVILUNCanlWdzZjV1pDWV9mU0dOa1UwVUlDY0VUWFJiZTZrSEJzZ3JJQ29qbDhvTG5tZzhNb1FNaHlTd3A1cTZqZC15S0Jna2pPQU12cw?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch"
+     ],
+     "section": "supply",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La baisse des livraisons norvégiennes pousse le Royaume-Uni vers davantage de GNL cet hiver.",
+     "what_en": "Lower Norwegian deliveries push the UK towards more LNG this winter.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mmateursdelectricitehtml",
+     "title": "Projet de décret relatif à la réduction du tarif d'utilisation du réseau public d'électricité applicable aux sites fortement consommateurs d'électricité",
+     "link": "https://www.cre.fr/documents/deliberations/projet-de-decret-relatif-a-la-reduction-du-tarif-dutilisation-du-reseau-public-delectricite-applicable-aux-sites-fortement-consommateurs-delectricite.html",
+     "tags": [
+      "fr",
+      "regulation",
+      "official",
+      "power"
+     ],
+     "section": "regulation",
+     "sources": [
+      "CRE — Délibérations"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE rend son avis sur un projet de décret qui réduit le tarif de réseau de certains consommateurs.",
+     "what_en": "The CRE gives its opinion on a draft decree cutting the grid tariff for some consumers.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tionmaintiendecembre2026",
+     "title": "Golfe de Gascogne : le jugement est annulé en partie, pas l’autorisation de la liaison électrique",
+     "link": "https://lenergeek.com/2026/12/17/golfe-gascogne-interconnexion-conseil-etat-autorisation-maintien-decembre-2026/",
+     "tags": [
+      "fr",
+      "power",
+      "regulation",
+      "build"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'EnerGeek",
+      "Watts Else"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "L'autorisation de l'interconnexion France–Espagne par le golfe de Gascogne n'est pas remise en cause.",
+     "what_en": "The authorisation of the France–Spain interconnector through the Bay of Biscay is not called into question.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "gwinstalleenfrance442085",
+     "title": "Eolien en mer : à l’approche de l’AO 10, Engie atteint 1 GW installé en France",
+     "link": "https://www.greenunivers.com/2026/12/eolien-en-mer-a-lapproche-de-lao-10-engie-atteint-1-gw-installe-en-france-442085/",
+     "tags": [
+      "fr",
+      "power",
+      "renewables"
+     ],
+     "section": "projects",
+     "sources": [
+      "GreenUnivers"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Engie franchit ce seuil à l'approche du dixième appel d'offres éolien en mer.",
+     "what_en": "Engie crosses this mark ahead of the tenth offshore wind tender.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ttpscarbonpulsecom582930",
+     "title": "Euro Markets: EUAs climb to 9-day high as bullish sentiment meets thinning market",
+     "link": "https://carbon-pulse.com/582930/",
+     "tags": [
+      "carbon"
+     ],
+     "section": "markets",
      "sources": [
       "Carbon Pulse"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le ministre français propose de laisser les pays de l'UE choisir de sortir du marché du carbone pour le chauffage et les transports",
-     "what_en": "French minister proposes allowing EU countries to opt out of carbon market for heating and transport",
+     "what": "Les quotas montent dans un marché peu liquide, alors que des analystes voient le prix glisser vers 80 €/t d'ici fin 2027.",
+     "what_en": "Allowances rise in a thin market, while analysts see prices sliding towards 80 €/t by end-2027.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "residentducerclehyperion",
-     "title": "OPINION. « Usines, nucléaire, IA : et si les Français étaient bien plus « YIMBY » qu’on ne le croit ? », par Joan Larroumec, président du Cercle Hypérion",
-     "link": "https://www.latribune.fr/article/la-tribune-dimanche/opinions/12760787340102/opinion-usines-nucleaire-ia-et-si-les-francais-etaient-bien-plus-yimby-qu-on-ne-le-croit-par-joan-larroumec-president-du-cercle-hyperion",
+     "id": "xmgv1tddrrvjps3pqrudboc5",
+     "title": "Global coal demand rises in 2026 as Hormuz crisis pushes up natural gas prices",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb0ZEMjhzS053UFlVU1V0U2dSUHhyNlZ1T0lLa1NTNDdnU0FIT0JnRGVucUpHRGl1ZDhla3pHcHc4MFVLN29mQUFiWGtNMllWLWV3djlaT0FuUk83eGxKanVHYVQtWTZiM1EtcTJtZkZNendubTYtbldVVmttcFdzc3ZPay1ubFY5aDUwY3FiSGNUUUt3OTUxMGV1TDdRRVJpS3pQRUdB?oc=5",
      "tags": [
-      "fr",
-      "power"
-     ],
-     "sources": [
-      "La Tribune"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le Cercle Hypérion propose un manifeste pour une industrie plus offensive en France",
-     "what_en": "Cercle Hypérion proposes a manifesto for a more offensive industry in France",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "dvfcmhkr3qwc1p2ufhpoqoc5",
-     "title": "Dans la salle de supervision de RTE à Lille, où est surveillé le réseau haute tension",
-     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNnpENzhWeWt5NUJLdkVZaHFDS0RVdzNDMEdOWEV5SFczWDdnRk9qZ3FGRlZqU0hXZEItYkVsRlpJLWJhOGQ5M3dudW5TcThkdWxGX29qc0RPUU00TE9BX1BuZVB4V1hwZTdjdWxnRW1JQ09TckZZdjc5ME1wVDlpYll6dzEyemY2OGdKWlN2RGZkTXVFZ0tlSlVIM3dNWldsRVF1WnhyVU05blFGQ09jU0xlQWhTVlNFUDVfcmhKR3Qwc1p2UFhpOQ?oc=5",
-     "tags": [
-      "fr",
       "power",
-      "watch"
+      "markets",
+      "watch",
+      "geopolitics",
+      "gas"
      ],
+     "section": "markets",
      "sources": [
-      "La Voix du Nord"
+      "IEA - International Energy Agency"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La surveillance du réseau haute tension est cruciale pour la gestion de l'électricité",
-     "what_en": "Monitoring the high-voltage grid is critical for electricity management",
+     "what": "Selon l'AIE, la cherté du gaz liée à la crise d'Ormuz porte la demande mondiale de charbon à un record.",
+     "what_en": "According to the IEA, gas prices driven by the Hormuz crisis lift world coal demand to a record.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "ingermanypolandandfrance",
+     "title": "Flower, R.Power and ZE Energy secure offtake for 400MW+ of BESS in Germany, Poland and France",
+     "link": "https://www.energy-storage.news/flower-r-power-and-ze-energy-secure-offtake-for-400mw-of-bess-in-germany-poland-and-france/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "deals",
+     "sources": [
+      "Energy-Storage.news"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les contrats couvrent plus de 400 MW de batteries en Allemagne, en Pologne et en France.",
+     "what_en": "The contracts cover more than 400 MW of batteries in Germany, Poland and France.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "vqjfzavf1v1hls1v5c2ruoc5",
+     "title": "Ørsted wins UK tender to continue 1.5-GW Morgan offshore wind project",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOExzTFA4WEhNa1ZWWGFRbDJPWEJqd0FfNjR4QkNyUFkyV2N3aUhNOFZ6RC11TGtMVTJIQmhZbG9DUFBoVm1QUldZUm5OeXl6d0R4Z3pSMy1yVkgwT0dDTU5QM0N2ZDU1LUw4UUlMWkFRRzFKUkFleFU3ZUN0Y1Exa0FxMUF2cnJoUHdEMDNXdVJZT0xpc3NwYWZna2JVQjFZaVF1V1hLS1V5c2Ru?oc=5",
+     "tags": [
+      "renewables",
+      "watch",
+      "regulation"
+     ],
+     "section": "projects",
+     "sources": [
+      "Renewables Now"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Ørsted garde le site éolien en mer de Morgan, 1,5 GW, en mer d'Irlande.",
+     "what_en": "Ørsted keeps the 1.5 GW Morgan offshore wind site in the Irish Sea.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1551,22 +2179,22 @@
   }
  ],
  "pinned": null,
- "brief": "Spot France à 164 €/MWh pour aujourd’hui (−7 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −7,2 €/MWh sur le Cal 2027 (113 €/MWh), le Cal finit au-dessus (nucléaire, demande). Les années 2028 et 2029 bougent beaucoup moins. Le spot recule sur la semaine (−36 %). Plus de vent que la normale sur 1 semaine : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 50,8 GW (−1,1 GW sur la semaine, −2,6 GW sur un an). 5,9 GW sous la prévision de l’exploitant (56,7 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 69 €/MWh (−11,3 % sur 7 jours), près du plus bas sur 60 jours. Stocks UE −12,1 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : −0,5 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 84,4 €/t).",
- "brief_en": "France spot at 164 €/MWh for today (−7 % on the day before). Over the last 12 months, 10 €/MWh more on gas (TTF 2027) added about 10 €/MWh to French Cal 2027: over the week, gas alone would weigh ≈ −7.2 €/MWh on Cal 2027 (113 €/MWh), the Cal ends above that (nuclear, demand). 2028 and 2029 move much less. Spot eases over the week (−36 %). Windier than normal in 1 week: lower prices, more negative hours at midday. Nuclear available 50.8 GW (−1.1 GW on the week, −2.6 GW on a year). 5.9 GW below the operator's forecast (56.7 GW): more gas called, supports prices. TTF gas at 69 €/MWh (−11.3 % on 7 days), near its 60-day low. EU storage −12.1 pts on a year: less margin for winter, a support for prices. Carbon: −0.5 €/MWh on a gas plant's cost over the week (EUA at 84.4 €/t).",
+ "brief": "L'Iran a frappé au moins huit pétroliers en vingt-quatre heures, sa plus forte vague d'attaques depuis le début de la guerre. Le Brent a pris 4 % mercredi, à 89,7 $/baril, le gaz rebondit de 3,6 %, à 69 €/MWh, et le Cal 27 regagne 4 %, à 113 €/MWh. Le spot recule pourtant à 164 €/MWh pour ce vendredi (−7 %), au même prix que l'Espagne près de la moitié de la journée. À Cruas, le réacteur 4 est reparti mercredi après sa grève, mais le réacteur 3 est à l'arrêt fortuit jusqu'à samedi, selon les arrêts déclarés par EDF.",
+ "brief_en": "Iran struck at least eight oil tankers in twenty-four hours, its biggest wave of attacks since the war began. Brent gained 4 % on Wednesday, to 89.7 $/barrel, gas rebounds 3.6 %, to 69 €/MWh, and Cal 27 regains 4 %, to 113 €/MWh. The spot nevertheless falls to 164 €/MWh for this Friday (−7 %), at the same price as Spain for nearly half the day. At Cruas, reactor 4 restarted on Wednesday after its strike, but reactor 3 is on an unplanned outage until Saturday, according to EDF's declared outages.",
  "brief_links": [],
  "winter": [
   {
    "label": "Nucléaire",
    "label_en": "Nuclear",
-   "value": "50,8 GW",
-   "sub": "5,9 GW sous la prévision de l’exploitant",
-   "sub_en": "5.9 GW below the operator's forecast",
+   "value": "50,2 GW",
+   "sub": "7,4 GW sous la prévision de l’exploitant",
+   "sub_en": "7.4 GW below the operator's forecast",
    "line": {
-    "value": "50,8 GW",
-    "cmp": "prévu 56,7",
-    "cmp_en": "forecast 56.7",
-    "val": 50.77625,
-    "ref": 56.715,
+    "value": "50,2 GW",
+    "cmp": "prévu 57,6",
+    "cmp_en": "forecast 57.6",
+    "val": 50.24017,
+    "ref": 57.625,
     "max": 63
    },
    "tone": "up"
@@ -1647,5 +2275,5 @@
   }
  ],
  "parliament": [],
- "brief_auto": "expert"
+ "brief_auto": "claude"
 }
