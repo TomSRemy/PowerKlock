@@ -5248,6 +5248,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <a href="#meth-cb" class="meth-nav-link">Flows, imbalance, outages</a>
           <a href="#meth-eua" class="meth-nav-link">Carbon, fuels &amp; spreads</a>
           <a href="#meth-bess" class="meth-nav-link">Batteries (BESS)</a>
+          <a href="#meth-other" class="meth-nav-link">Other calculated figures</a>
           <a href="#meth-news" class="meth-nav-link">News and newsletter</a>
           <a href="#meth-landing" class="meth-nav-link">Public landing page</a>
           <a href="#meth-general" class="meth-nav-link">General terms</a>
@@ -5260,6 +5261,7 @@ if (/^#solo=/.test(location.hash)) { document.body.classList.add('pk-solo');
           <a href="#meth-cb-fr" class="meth-nav-link">Échanges, écarts, indisponibilités</a>
           <a href="#meth-eua-fr" class="meth-nav-link">Carbone, combustibles et spreads</a>
           <a href="#meth-bess-fr" class="meth-nav-link">Batteries (BESS)</a>
+          <a href="#meth-other-fr" class="meth-nav-link">Autres chiffres calculés</a>
           <a href="#meth-news-fr" class="meth-nav-link">Veille et newsletter</a>
           <a href="#meth-landing-fr" class="meth-nav-link">Page d’accueil publique</a>
           <a href="#meth-general-fr" class="meth-nav-link">Termes généraux</a>
@@ -5452,6 +5454,31 @@ price    = gas cost × 1 / (1 + exp(−(a − b × (coverage − 100)))) × (1 �
             <p class="meth-p">FCR: French settlement price of each 4-hour block of the common European auction, from the daily results export of regelleistung.net (published since January 2026), € per MW per block; a day = the sum of its 6 blocks, annualised = mean of the days × 365. The French FCR need (MW) comes from the same file. aFRR: procured balancing capacity prices of France on the ENTSO-E Transparency Platform (A89), shown when France publishes them. Debt rate base: euro area AAA 10-year spot rate (ECB data API). Fetched every day by <code>scripts/fetch_reserves.py</code> → <code>data/history/reserves_fr.json</code>.</p>
             <h3 class="meth-h3">BOA pricer</h3>
             <p class="meth-p">Debt service = annuity, Debt × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) with Debt = CAPEX × LTV. DSCR = (developer payment − OPEX) ÷ debt service, tested every year against 1.20×. Floor adjusted = floor at COD × (1 − step-down)<sup>year</sup> × (1 − degradation)<sup>year</sup>. From the data, every day: day-ahead + intraday at COD = the 2 h perfect schedule net of wear over the last 12 months × Cal forward of the COD year ÷ mean of the published daily averages of those 12 months (spreads taken to move with the price level, a first-order rule); low and high scenarios at 0.85× and 1.12× of it. FCR = French FCR price of the last 12 months × the share of the power sold in FCR (input), falling to 4/9 of it by 2037. Debt rate = ECB 10-year rate + bank margin (input). aFRR, mFRR, capacity mechanism and the path to 2037 remain scenario inputs.</p>
+          </section>
+          <section id="meth-other" class="meth-section">
+            <h2 class="meth-h2">Other calculated figures</h2>
+            <h3 class="meth-h3">CO₂ on the map (Power system › Europe map)</h3>
+            <p class="meth-p">Where every border of a country is known, the map counts imports: (own generation × own intensity + each import in MW × the exporting country’s production intensity) ÷ (generation + imports − exports). Elsewhere it shows the production intensity alone. This is the only place where imports are counted; the Carbon page and the generation mix stay production-based.</p>
+            <h3 class="meth-h3">Battery spreads TB1–TB4 and the 2-hour margin (Power spot › Spreads)</h3>
+            <p class="meth-p">Each hour is the mean of its quarter-hours. TBn = mean of the n dearest hours of the day − mean of the n cheapest. 2-hour margin = 2 × (mean of the 2 dearest hours × 0.85 − mean of the 2 cheapest), 0.85 being the round-trip efficiency; annualised = × 365, in k€/MW/year. A quick reading, not the optimisation of the Batteries page.</p>
+            <h3 class="meth-h3">Forecast M0 (Renewables › M0, PowerBrunch)</h3>
+            <p class="meth-p">Forecast = monthly forward baseload × the mean of the last 3 ratios « M0 ÷ average day-ahead price » of the same calendar month. Low and high = the forward × the smallest and the largest of those three ratios.</p>
+            <h3 class="meth-h3">Forward capture prices (Renewables › Capture)</h3>
+            <p class="meth-p">Capture = forward baseload of the contract × the capture rate of the months it covers, weighted by output, averaged over the last 3 complete years (RTE éCO2mix × ENTSO-E). The range is the lowest and the highest of those years.</p>
+            <h3 class="meth-h3">Negative-hours projection (PPA pricer)</h3>
+            <p class="meth-p">Straight-line fit of yearly negative hours on installed solar capacity (GW). Hours of year y = hours of the last complete year + slope (never below 0) × (solar capacity in y − capacity of that last year), kept between 0 and 2 500 hours.</p>
+            <h3 class="meth-h3">Day-ahead forecast error (Market analysis)</h3>
+            <p class="meth-p">WAPE = Σ |actual − forecast| ÷ Σ forecast × 100, for wind and for solar, over the window shown.</p>
+            <h3 class="meth-h3">Consumption against normal</h3>
+            <p class="meth-p">Normal = the 2016–2025 average of the same calendar day (RTE éCO2mix), compared with the 7-day average of consumption. The <span translate="no">PowerKlock</span> index uses its own 2023–2025 normal (see PowerKlock index).</p>
+            <h3 class="meth-h3">Price against solar or wind share</h3>
+            <p class="meth-p">For each hour since 2016: the day-ahead price ÷ the average price of its month, grouped by band of solar (or wind) output ÷ consumption; a band needs 30 hours in the year. The regional view uses France, Germany, Belgium and Spain: solar + wind + nuclear ÷ consumption.</p>
+            <h3 class="meth-h3">Full-load hours and PPE3 pace (Installed capacity)</h3>
+            <p class="meth-p">Full-load hours = yearly production (TWh) ÷ installed capacity (GW). Pace = capacity added per year over the last 3 years; pace needed = (2030 target − last capacity) ÷ years left to 2030.</p>
+            <h3 class="meth-h3">Guarantees of origin</h3>
+            <p class="meth-p">Mid = (bid + ask) ÷ 2, the bid alone when there is no ask; spread = ask − bid. Auction average = Σ (volume allocated × price) ÷ Σ volume allocated.</p>
+            <h3 class="meth-h3">Comparator</h3>
+            <p class="meth-p">Correlation (Pearson) between the day-to-day changes of the two series, at least 20 days in common. Lead and lag: the same correlation with one series shifted by −5 to +5 days; the shift kept is the strongest.</p>
           </section>
           <section id="meth-news" class="meth-section">
             <h2 class="meth-h2">News and newsletter</h2>
@@ -5706,6 +5733,31 @@ prix     = coût gaz × 1 / (1 + exp(−(a − b × (couverture − 100)))) × (
             <p class="meth-p">FCR : prix de règlement français de chaque bloc de 4 heures de l’enchère européenne commune, d’après l’export quotidien des résultats de regelleistung.net (publié depuis janvier 2026), en € par MW et par bloc ; un jour = la somme de ses 6 blocs, annualisé = moyenne des jours × 365. Le besoin FCR de la France (MW) vient du même fichier. aFRR : prix de capacité d’équilibrage achetée par la France sur la plateforme de transparence ENTSO-E (A89), affichés quand la France les publie. Base du taux de la dette : taux au comptant 10 ans AAA de la zone euro (API de données de la BCE). Récupérés chaque jour par <code>scripts/fetch_reserves.py</code> → <code>data/history/reserves_fr.json</code>.</p>
             <h3 class="meth-h3">Pricer BOA</h3>
             <p class="meth-p">Service de la dette = annuité, Dette × r(1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1) avec Dette = CAPEX × LTV. DSCR = (paiement au développeur − OPEX) ÷ service de la dette, testé chaque année contre 1,20×. Floor ajusté = floor au COD × (1 − baisse annuelle)<sup>année</sup> × (1 − dégradation)<sup>année</sup>. D’après les données, chaque jour : day-ahead + intraday au COD = programme parfait 2 h net d’usure des 12 derniers mois × forward Cal de l’année du COD ÷ moyenne des moyennes journalières publiées de ces 12 mois (les spreads sont supposés suivre le niveau des prix, une règle au premier ordre) ; scénarios bas et haut à 0,85× et 1,12× de cette valeur. FCR = prix FCR français des 12 derniers mois × part de la puissance vendue en FCR (entrée), descendant à 4/9 de cette valeur en 2037. Taux de la dette = taux 10 ans BCE + marge bancaire (entrée). aFRR, mFRR, mécanisme de capacité et chemin jusqu’en 2037 restent des entrées de scénario.</p>
+          </section>
+          <section id="meth-other-fr" class="meth-section">
+            <h2 class="meth-h2">Autres chiffres calculés</h2>
+            <h3 class="meth-h3">CO₂ sur la carte (Système › Carte d’Europe)</h3>
+            <p class="meth-p">Quand toutes les frontières d’un pays sont connues, la carte compte les imports : (production du pays × son intensité + chaque import en MW × l’intensité de production du pays exportateur) ÷ (production + imports − exports). Ailleurs, elle affiche la seule intensité de production. C’est le seul endroit où les imports sont comptés ; la page Carbone et le mix de production restent en intensité de production.</p>
+            <h3 class="meth-h3">Spreads batterie TB1–TB4 et marge 2 heures (Électricité spot › Spreads)</h3>
+            <p class="meth-p">Chaque heure est la moyenne de ses quarts d’heure. TBn = moyenne des n heures les plus chères du jour − moyenne des n moins chères. Marge 2 heures = 2 × (moyenne des 2 heures les plus chères × 0,85 − moyenne des 2 moins chères), 0,85 étant le rendement aller-retour ; annualisée = × 365, en k€/MW/an. Une lecture rapide, pas l’optimisation de la page Batteries.</p>
+            <h3 class="meth-h3">M0 prévu (Renouvelables › M0, PowerBrunch)</h3>
+            <p class="meth-p">Prévision = forward mensuel baseload × la moyenne des 3 derniers ratios « M0 ÷ prix day-ahead moyen » du même mois calendaire. Bas et haut = le forward × le plus petit et le plus grand de ces trois ratios.</p>
+            <h3 class="meth-h3">Prix de capture forward (Renouvelables › Capture)</h3>
+            <p class="meth-p">Capture = forward baseload du contrat × le taux de capture des mois qu’il couvre, pondéré par la production, en moyenne sur les 3 dernières années complètes (RTE éCO2mix × ENTSO-E). La fourchette est la plus basse et la plus haute de ces années.</p>
+            <h3 class="meth-h3">Projection des heures négatives (pricer PPA)</h3>
+            <p class="meth-p">Droite ajustée des heures négatives annuelles sur la capacité solaire installée (GW). Heures de l’année y = heures de la dernière année complète + pente (jamais sous 0) × (capacité solaire en y − capacité de cette dernière année), bornées entre 0 et 2 500 heures.</p>
+            <h3 class="meth-h3">Erreur de prévision day-ahead (Analyse de marché)</h3>
+            <p class="meth-p">WAPE = Σ |réalisé − prévision| ÷ Σ prévision × 100, pour l’éolien et pour le solaire, sur la fenêtre affichée.</p>
+            <h3 class="meth-h3">Consommation face à la normale</h3>
+            <p class="meth-p">Normale = moyenne 2016–2025 du même jour calendaire (RTE éCO2mix), comparée à la moyenne 7 jours de la consommation. L’indice <span translate="no">PowerKlock</span> utilise sa propre normale 2023–2025 (voir Indice PowerKlock).</p>
+            <h3 class="meth-h3">Prix selon la part du solaire ou de l’éolien</h3>
+            <p class="meth-p">Pour chaque heure depuis 2016 : prix day-ahead ÷ prix moyen de son mois, regroupé par tranche de production solaire (ou éolienne) ÷ consommation ; une tranche demande 30 heures dans l’année. La vue régionale prend France, Allemagne, Belgique et Espagne : solaire + éolien + nucléaire ÷ consommation.</p>
+            <h3 class="meth-h3">Heures pleine puissance et rythme PPE3 (Capacité installée)</h3>
+            <p class="meth-p">Heures pleine puissance = production annuelle (TWh) ÷ capacité installée (GW). Rythme = capacité ajoutée par an sur les 3 dernières années ; rythme nécessaire = (objectif 2030 − dernière capacité) ÷ années restantes jusqu’à 2030.</p>
+            <h3 class="meth-h3">Garanties d’origine</h3>
+            <p class="meth-p">Mid = (bid + ask) ÷ 2, le bid seul quand il n’y a pas d’ask ; spread = ask − bid. Moyenne d’enchère = Σ (volume alloué × prix) ÷ Σ volume alloué.</p>
+            <h3 class="meth-h3">Comparateur</h3>
+            <p class="meth-p">Corrélation (Pearson) entre les variations d’un jour à l’autre des deux séries, au moins 20 jours communs. Avance et retard : la même corrélation avec une série décalée de −5 à +5 jours ; le décalage retenu est le plus fort.</p>
           </section>
           <section id="meth-news-fr" class="meth-section">
             <h2 class="meth-h2">Veille et newsletter</h2>
