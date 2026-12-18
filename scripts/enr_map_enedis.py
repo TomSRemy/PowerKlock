@@ -107,7 +107,7 @@ def main(day, dep, out_path, levels=('hta', 'bt')):
                     ccode.append(c)
                 for pts in parts:
                     q = []
-                    for x, y in pts:
+                    for x, y, *_ in pts:      # some operators publish a height too
                         p = (round(x * 1e4), round(y * 1e4))
                         if not q or p != q[-1]:
                             q.append(p)
