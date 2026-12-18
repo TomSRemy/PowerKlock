@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-18T16:47:48+00:00",
+ "updated": "2026-12-18T17:15:12+00:00",
  "outlets": [
+  {
+   "outlet": "Africanews",
+   "site": "fr.africanews.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
   {
    "outlet": "allnews.ch",
    "site": "allnews.ch",
@@ -38,24 +44,6 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Medias24",
-   "site": "medias24.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Millavois.com",
-   "site": "millavois.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "Moneylife",
    "site": "moneylife.in",
    "n": 1,
@@ -76,6 +64,12 @@
   {
    "outlet": "The Independent",
    "site": "independent.co.uk",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "www.leconseilpatrimoine.fr",
+   "site": "leconseilpatrimoine.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
