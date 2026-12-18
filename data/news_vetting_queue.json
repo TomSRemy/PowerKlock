@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:21:12+00:00",
+ "updated": "2026-12-18T15:38:12+00:00",
  "outlets": [
   {
    "outlet": "01net",
@@ -26,8 +26,26 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "FrenchBreaches",
+   "site": "frenchbreaches.com",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "guadeloupe.franceantilles.fr",
+   "site": "guadeloupe.franceantilles.fr",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "International Business Times",
+   "site": "mx.ibtimes.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -52,12 +70,6 @@
   {
    "outlet": "The Batesville Daily Guard",
    "site": "guardonline.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "The Eastern Herald",
-   "site": "easternherald.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
