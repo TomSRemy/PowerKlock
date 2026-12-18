@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:32:16+00:00",
+ "updated": "2026-12-18T21:45:13+00:00",
  "asof": "2026-12-18",
  "engine": "brief",
  "brief_written": "2026-12-18T04:53:27+00:00",
@@ -32,29 +32,29 @@
    "topic": "Depuis ce matin",
    "topic_en": "Since this morning",
    "kind": "since",
-   "text": "Day-ahead de demain 58 €/MWh (−64 % sur aujourd'hui) ; nucléaire disponible 49,4 GW (−0,8 GW depuis ce matin).",
-   "text_en": "Tomorrow's day-ahead 58 €/MWh (−64 % on today); nuclear available 49.4 GW (−0.8 GW since this morning).",
+   "text": "Day-ahead de demain 58 €/MWh (−64 % sur aujourd'hui) ; TTF 70,8 €/MWh (+2,3 % sur la veille) ; nucléaire disponible 52,2 GW (+2,0 GW depuis ce matin).",
+   "text_en": "Tomorrow's day-ahead 58 €/MWh (−64 % on today); TTF 70.8 €/MWh (+2.3 % on the day before); nuclear available 52.2 GW (+2.0 GW since this morning).",
    "tone": "down"
   }
  ],
  "outlook": {
   "power": {
-   "tone": "down",
-   "text": "Cal 27 en baisse de 2,9 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "Cal 27 down 2.9 % over 7 days: falling trend over the week",
-   "move_7d_pct": -2.94
+   "tone": "flat",
+   "text": "Cal 27 stable sur 7 jours (−0,6 %) : pas de tendance marquée sur la semaine",
+   "text_en": "Cal 27 steady over 7 days (−0.6 %): no clear trend over the week",
+   "move_7d_pct": -0.56
   },
   "gas": {
    "tone": "down",
-   "text": "TTF en baisse de 11,3 % sur 7 jours : tendance baissière sur la semaine",
-   "text_en": "TTF down 11.3 % over 7 days: falling trend over the week",
-   "move_7d_pct": -11.28
+   "text": "TTF en baisse de 4,2 % sur 7 jours : tendance baissière sur la semaine",
+   "text_en": "TTF down 4.2 % over 7 days: falling trend over the week",
+   "move_7d_pct": -4.18
   },
   "oil": {
-   "tone": "flat",
-   "text": "Brent stable sur 7 jours (−0,6 %) : pas de tendance marquée sur la semaine",
-   "text_en": "Brent steady over 7 days (−0.6 %): no clear trend over the week",
-   "move_7d_pct": -0.58
+   "tone": "up",
+   "text": "Brent en hausse de 6,2 % sur 7 jours : tendance haussière sur la semaine",
+   "text_en": "Brent up 6.2 % over 7 days: rising trend over the week",
+   "move_7d_pct": 6.19
   },
   "carbon": {
    "tone": "up",
