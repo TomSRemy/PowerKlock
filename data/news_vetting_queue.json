@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T15:46:05+00:00",
+ "updated": "2026-12-18T15:59:09+00:00",
  "outlets": [
   {
-   "outlet": "01net",
-   "site": "01net.it",
+   "outlet": "Actualités Ukrinform",
+   "site": "ukrinform.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -32,44 +32,14 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "guadeloupe.franceantilles.fr",
-   "site": "guadeloupe.franceantilles.fr",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "Il Foglio",
    "site": "ilfoglio.it",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "International Business Times",
-   "site": "mx.ibtimes.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "La Montagne",
    "site": "lamontagne.fr",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Medias24",
-   "site": "medias24.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Millavois.com",
-   "site": "millavois.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
    "n": 1,
    "first_seen": "2026-12-18"
   },
