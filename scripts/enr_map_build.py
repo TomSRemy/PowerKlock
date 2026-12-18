@@ -232,6 +232,7 @@ def static():
     # installations → units (cell × region), park dots, substation links
     units, dots, links, pos_w = {}, defaultdict(lambda: [0.0, 0.0]), defaultdict(lambda: [0.0, 0.0]), defaultdict(list)
     skipped = defaultdict(float)
+    relief = defaultdict(lambda: [0.0, 0.0])
     code = {p['code_poste']: p for p in postes}
     pending = []
     for r in reg:
@@ -249,6 +250,7 @@ def static():
         if m >= '2024-01':
             u[tech + '_dated'][m] = u[tech + '_dated'].get(m, 0.0) + mw
         dots[(round(c[0], 3), round(c[1], 3), tech)][0] += mw   # one dot per commune and technology
+        relief[(round(c[0], 3), round(c[1], 3), cell)][0 if tech == 'w' else 1] += mw   # every commune, rooftops included
         ps = r['postesource']
         if ps in code:
             links[(ps, cell)][0 if tech == 'w' else 1] += mw
@@ -410,6 +412,12 @@ def static():
         'udated': [[{m: round(v, 2) for m, v in sorted(units[c]['w_dated'].items())}, {m: round(v, 2) for m, v in sorted(units[c]['s_dated'].items())}] for c in ulist],
         'dots': ['lon', 'lat', 'tech', 'MW'], 'dotMin': DOT_MIN,
         'd': [[k[0], k[1], k[2], round(v[0], 1)] for k, v in sorted(dots.items()) if v[0] >= DOT_MIN],
+    })
+    # relief mode: every commune's wind and solar MW (rooftops on the Enedis grid included), with its weather unit
+    write(os.path.join(OUT, 'relief.json'), {
+        'source': 'ODRÉ national registry of installations (Etalab 2.0), per commune',
+        'cols': ['lon', 'lat', 'unit', 'windMW', 'solarMW'],
+        'c': [[k[0], k[1], uidx[k[2]], round(v[0], 2), round(v[1], 2)] for k, v in sorted(relief.items()) if v[0] + v[1] >= 0.01],
     })
     # region outlines for the background (mainland, coordinates at 0.01°, repeated points dropped)
     regs = []

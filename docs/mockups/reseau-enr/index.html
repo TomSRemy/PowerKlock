@@ -138,6 +138,7 @@ details p{margin:6px 0}
       <button id="m-sat" aria-pressed="false" data-t="sat">Saturation</button>
       <button id="m-px" aria-pressed="false" data-t="px">Prix</button>
       <button id="m-co2" aria-pressed="false" data-t="co2m">CO₂</button>
+      <button id="m-rel" aria-pressed="false" data-t="relm">Relief</button>
     </div>
     <h2 data-t="techh">Filière</h2>
     <div class="modes">
@@ -194,6 +195,8 @@ const T = {
     satnote:"Lignes et transformateurs où RTE prévoit des contraintes de transit liées aux EnR (S3REnR), colorés par fréquence. Épaisseur = dépassement maximal prévu (MW au-delà de ce que l’ouvrage peut transiter). Intensité = flux EnR estimé qui y passe à cette heure, rapporté à son pic du jour.", techh:'Filière', all:'Les deux', sath:'Ouvrages contraints (RTE, horizon 3–5 ans)', sathr:'Énergie EnR non évacuée, printemps (RTE, MWh)',
     occ:['≤ 5 fois/an','5–25 fois/an','25–75 fois/an','75–150 fois/an','> 150 fois/an'], lsat:'Fréquence de contrainte prévue par RTE', pmax:'dépassement max', day:'en journée', rate:'flux EnR estimé', ldh:'Lignes les plus chargées (estimation)', ldnote:'Flux total estimé rapporté à une capacité type par tension et par circuit (les capacités réelles ne sont pas publiques, sauf pour les lignes publiées par JAO).', lload:'Charge estimée / capacité type', share:'EnR', peak:'du pic du jour', regE:'non évacué', regC:'à compenser', now:'À cette heure', regions:'Régions (réel éCO2mix, MW)', meth:'Méthode et sources',
     cvl:'Lignes', cvp:'Consommation locale', coph:'Postes les plus carbonés (estimation)', copnote:'Intensité carbone de l’électricité qui arrive à chaque poste, donc de celle qu’y consomment les clients, par traçage des flux (facteurs RTE). Postes alimentant au moins 20 MW. Au zoom sur l’Aude, chaque commune Enedis : son solaire et son éolien d’abord, le reste depuis son poste.', lcop:'Point = poste qui alimente des consommateurs (taille selon la consommation)', lced:'Communes Enedis : intensité de leur consommation',
+    relm:'Relief', lrel:'Relief : production éolienne et solaire de chaque commune (hauteur), part éolien → solaire (couleur)', relload:'Chargement du relief…',
+    relmeth:'<b>Relief.</b> Chaque commune porte la puissance éolienne et solaire du registre ODRÉ, toitures et petites installations raccordées à Enedis comprises, multipliée par le facteur de charge de l’heure de sa maille, recalé sur éCO2mix régional. La production est lissée sur une dizaine de kilomètres et la carte est vue depuis le sud : la hauteur montre où l’électricité renouvelable est produite, pas un flux.',
     co2m:'CO₂', co2k:'Intensité carbone', coh:'Lignes les plus carbonées (estimation)', conote:'Intensité carbone de l’électricité que porte chaque ligne, par traçage des flux depuis les centrales (facteurs RTE). Lignes 225 kV et plus portant au moins 100 MW.', lco2:'Intensité carbone du flux (g CO₂/kWh)',
     edh:'Réseau Enedis', edzoom:'Basse tension : zoomer sur l’Aude', ednote:'Zoomez n’importe où : les lignes moyenne tension (HTA) d’Enedis s’allument commune par commune. Solde : en couleur EnR quand son solaire et son éolien dépassent sa consommation, bleu sinon. Production : son solaire et son éolien de l’heure. Couleurs EnR comme les lignes RTE : vert pour l’éolien, ambre pour le solaire, nuances entre les deux ; le choix Filière s’applique. Consommation : sa consommation annuelle Enedis, au profil horaire régional. Basse tension dans l’Aude seulement (essai). Zones blanches : réseaux de distributeurs locaux (régies), non publiés par Enedis. Illustration, pas un calcul de flux.', ledi:'Enedis : commune qui injecte (éolien → solaire)', ledc:'Enedis : commune qui consomme',
     stt:'Prix day-ahead (€/MWh) et production éolienne + solaire', slp:'prix', sln:'prix négatif', slpp:'prix positif', slr:'éolien + solaire réel (France)', slh:'heure affichée',
@@ -210,6 +213,8 @@ const T = {
     satnote:'Lines and transformers where RTE expects renewable-driven transit constraints (S3REnR), coloured by frequency. Width = maximum expected overload (MW beyond what the equipment can carry). Brightness = estimated renewable flow through it at this hour, against its peak of the day.', techh:'Technology', all:'Both', sath:'Constrained equipment (RTE, 3–5 year horizon)', sathr:'Renewable energy not evacuated, spring (RTE, MWh)',
     occ:['≤ 5 times/yr','5–25 times/yr','25–75 times/yr','75–150 times/yr','> 150 times/yr'], lsat:'Constraint frequency expected by RTE', pmax:'max overload', day:'daytime', rate:'estimated renewable flow', ldh:'Most loaded lines (estimate)', ldnote:'Estimated total flow against a typical rating per voltage and circuit (actual ratings are not public, except for the lines JAO publishes).', lload:'Estimated loading / typical rating', share:'renewables', peak:'of the day’s peak', regE:'not evacuated', regC:'to offset', now:'At this hour', regions:'Regions (éCO2mix actual, MW)', meth:'Method and sources',
     cvl:'Lines', cvp:'Local consumption', coph:'Most carbon-intensive substations (estimate)', copnote:'Carbon intensity of the power arriving at each substation, so of what its customers consume, by flow tracing (RTE factors). Substations supplying at least 20 MW. Zoomed on the Aude, each Enedis commune: its own solar and wind first, the rest from its substation.', lcop:'Dot = substation supplying consumers (size by consumption)', lced:'Enedis communes: intensity of their consumption',
+    relm:'Relief', lrel:'Relief: wind and solar output of each commune (height), wind → solar share (colour)', relload:'Loading the relief…',
+    relmeth:'<b>Relief.</b> Each commune carries its wind and solar capacity from the ODRÉ registry, rooftops and small Enedis-connected plants included, times the load factor of its weather cell for the hour, recalibrated on regional éCO2mix. Output is smoothed over about ten kilometres and the map is seen from the south: height shows where renewable power is produced, not a flow.',
     co2m:'CO₂', co2k:'Carbon intensity', coh:'Most carbon-intensive lines (estimate)', conote:'Carbon intensity of the power each line carries, traced from the plants (RTE factors). Lines of 225 kV and above carrying at least 100 MW.', lco2:'Carbon intensity of the flow (g CO₂/kWh)',
     edh:'Enedis grid', edzoom:'Low voltage: zoom to the Aude', ednote:'Zoom in anywhere: Enedis medium-voltage (HTA) lines light up commune by commune. Balance: in renewable colours when its solar and wind exceed its consumption, blue otherwise. Production: its solar and wind output of the hour. Renewable colours as on the RTE lines: green for wind, amber for solar, shades in between; the technology choice applies. Consumption: its Enedis annual consumption, shaped by the regional hourly profile. Low voltage in the Aude only (trial). Blank areas: local distributors’ grids, not published by Enedis. An illustration, not a power flow.', ledi:'Enedis: commune injecting (wind → solar)', ledc:'Enedis: commune drawing',
     stt:'Day-ahead price (€/MWh) and wind + solar output', slp:'price', sln:'negative price', slpp:'positive price', slr:'actual wind + solar (France)', slh:'hour shown',
@@ -362,9 +367,100 @@ function drawSat(c, z) {
   });
 }
 
+// relief: every commune's wind and solar output as one continuous landscape, seen from the south
+let REL = null, RELP = null;
+const RELC = new Map(), RG = {x0: -5.3, x1: 9.8, y0: 41.25, y1: 51.2, nx: 300, ny: 112};
+function relLoad() {
+  if (!RELP) RELP = getJSON('relief.json').then(r => { REL = r; relPrep(); RELC.clear(); legend(); meth(); dirty = true; }).catch(() => { RELP = null; });
+  meth(); return RELP;
+}
+function relPrep() {
+  const {nx, ny, x0, x1, y0, y1} = RG, sx = nx / (x1 - x0), sy = ny / (y1 - y0);
+  // land: the region outlines rasterised at grid resolution
+  const m = document.createElement('canvas'); m.width = nx; m.height = ny; const c = m.getContext('2d');
+  c.setTransform(sx, 0, 0, -sy, -x0 * sx, y1 * sy); c.fillStyle = '#fff';
+  for (const [, rings] of R.r) for (const ring of rings) { c.beginPath(); ring.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fill(); }
+  const a = c.getImageData(0, 0, nx, ny).data; REL.mask = new Uint8Array(nx * ny);
+  for (let i = 0; i < nx * ny; i++) REL.mask[i] = a[i * 4 + 3] > 40 ? 1 : 0;
+  // each commune spread on its four nearest grid nodes
+  const n = REL.c.length; REL.i = new Int32Array(n); REL.fx = new Float32Array(n); REL.fy = new Float32Array(n);
+  REL.c.forEach(([lon, lat], k) => {
+    const gx = Math.min(nx - 1.001, Math.max(0, (lon - x0) * sx)), gy = Math.min(ny - 1.001, Math.max(0, (y1 - lat) * sy));
+    REL.i[k] = Math.floor(gy) * nx + Math.floor(gx); REL.fx[k] = gx - Math.floor(gx); REL.fy[k] = gy - Math.floor(gy);
+  });
+  // reference height: the whole fleet at a third of its capacity
+  const cap = relSplat(k => REL.c[k][3] + REL.c[k][4]);
+  let mx = 0; for (const v of cap) mx = Math.max(mx, v); REL.ref = mx / 3;
+}
+function relBlur(g) {   // three box passes ≈ a gaussian of about ten kilometres
+  const {nx, ny} = RG, t = new Float32Array(g.length);
+  for (let pass = 0; pass < 3; pass++) {
+    for (let y = 0; y < ny; y++) { let acc = 0; const o = y * nx, r = 3;
+      for (let x = -r; x < nx + r; x++) { if (x + r < nx) acc += g[o + x + r]; if (x - r - 1 >= 0) acc -= g[o + x - r - 1]; if (x >= 0) t[o + x] = acc / (2 * r + 1); } }
+    for (let x = 0; x < nx; x++) { let acc = 0; const r = 1;
+      for (let y = -r; y < ny + r; y++) { if (y + r < ny) acc += t[(y + r) * nx + x]; if (y - r - 1 >= 0) acc -= t[(y - r - 1) * nx + x]; if (y >= 0) g[y * nx + x] = acc / (2 * r + 1); } }
+  }
+  return g;
+}
+function relSplat(val) {
+  const {nx, ny} = RG, g = new Float32Array(nx * ny);
+  for (let k = 0; k < REL.c.length; k++) {
+    const v = val(k); if (!v) continue;
+    const i = REL.i[k], fx = REL.fx[k], fy = REL.fy[k];
+    g[i] += v * (1 - fx) * (1 - fy); g[i + 1] += v * fx * (1 - fy); g[i + nx] += v * (1 - fx) * fy; g[i + nx + 1] += v * fx * fy;
+  }
+  return relBlur(g);
+}
+function relGrid(h) {
+  const key = `${YR ? 'Y' : DAY}|${h}`;
+  if (RELC.has(key)) return RELC.get(key);
+  const nu = F.u.length, sw = new Float32Array(nu), ss = new Float32Array(nu);
+  for (let u = 0; u < nu; u++) { sw[u] = F.u[u][3] ? D.mw[u][0] / F.u[u][3] * D.lfw[u][h] : 0; ss[u] = F.u[u][4] ? D.mw[u][1] / F.u[u][4] * D.lfs[u][h] : 0; }
+  const g = {w: relSplat(k => REL.c[k][3] * sw[REL.c[k][2]]), s: relSplat(k => REL.c[k][4] * ss[REL.c[k][2]])};
+  RELC.set(key, g); if (RELC.size > 64) RELC.delete(RELC.keys().next().value);
+  return g;
+}
+function drawRelief(c, h, h1, a) {
+  if (!REL) { relLoad(); return; }
+  const {nx, ny, x0, x1, y0, y1} = RG, A = relGrid(h), B = relGrid(h1), z = Math.sqrt(view.k);
+  const ctr = px(2.4, 46.6), HM = Math.min(W, Hh) * 0.2 * z, tilt = 0.58;
+  const showW = tech !== 's', showS = tech !== 'w';
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  const X = new Float32Array(nx), Y = new Float32Array(nx), T = new Float32Array(nx), Sh = new Float32Array(nx);
+  for (let j = 0; j < ny; j++) {
+    const d = j / (ny - 1), lat = y1 - (j + 0.5) * (y1 - y0) / ny, o = j * nx;
+    for (let i = 0; i < nx; i++) {
+      const p = px(x0 + (i + 0.5) * (x1 - x0) / nx, lat), k = o + i;
+      const w = showW ? A.w[k] + (B.w[k] - A.w[k]) * a : 0, s = showS ? A.s[k] + (B.s[k] - A.s[k]) * a : 0, v = w + s;
+      const sc = 0.8 + 0.2 * d;
+      X[i] = ctr[0] + (p[0] - ctr[0]) * sc * 1.18; Y[i] = ctr[1] + (p[1] - ctr[1]) * tilt * 1.18 + Hh * 0.11;
+      T[i] = HM * sc * Math.pow(Math.min(2.2, v / REL.ref), 0.75); Sh[i] = v > 1e-6 ? s / v : 0.5;
+    }
+    // runs of land along the row
+    let i = 0;
+    while (i < nx) {
+      while (i < nx && !REL.mask[o + i]) i++;
+      const s0 = i; while (i < nx && REL.mask[o + i]) i++;
+      const s1 = i - 1; if (s1 - s0 < 1) continue;
+      // hide what lies behind: fill under the ridge down to the base line
+      c.beginPath(); c.moveTo(X[s0], Y[s0] + 1);
+      for (let q = s0; q <= s1; q++) c.lineTo(X[q], Y[q] - T[q]);
+      c.lineTo(X[s1], Y[s1] + 1); c.closePath(); c.fillStyle = '#000810'; c.fill();
+      // the ridge, in short pieces coloured by the wind / solar share and brighter where it is high
+      for (let q = s0; q < s1; q += 6) {
+        const e = Math.min(s1, q + 6); let tm = 0, sm = 0; for (let r = q; r <= e; r++) { tm = Math.max(tm, T[r]); sm += Sh[r]; } sm /= (e - q + 1);
+        const x = Math.min(1, tm / HM), col = tech !== 'all' ? TC[tech] : two ? mix(TC.w, TC.s, sm) : TC.all;
+        const k = 0.16 + 0.84 * Math.pow(x, 0.6);
+        c.strokeStyle = `rgba(${mix([38, 50, 68], col, k).join(',')},${0.45 + 0.55 * k})`; c.lineWidth = (0.6 + 1.4 * x) * Math.min(z, 1.6);
+        c.beginPath(); c.moveTo(X[q], Y[q] - T[q]); for (let r = q + 1; r <= e; r++) c.lineTo(X[r], Y[r] - T[r]); c.stroke();
+      }
+    }
+  }
+}
 function drawStatic() {
   state(); const c = cctx, h = H, L = cur.L, z = Math.sqrt(view.k), a = Hf - Math.floor(Hf), h1 = (h + 1) % NF;
   c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cache.width,cache.height);
+  if (mode === 'rel') { c.setTransform(dpr,0,0,dpr,0,0); drawRelief(c, h, h1, a); return; }
   if (baseDirty) drawBase();
   c.drawImage(base, 0, 0); c.setTransform(dpr,0,0,dpr,0,0);
   drawLive(c, h, L, z, a, h1);
@@ -633,7 +729,7 @@ let tt = 0, last = performance.now(), lastDraw = 0;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
-  if (playing) { Hf = (Hf + dt * SPD[spd] * (YR ? 5 : 1 / 2.4)) % NF; if (now - lastDraw > 70) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); } else stripMark(); } }
+  if (playing) { Hf = (Hf + dt * SPD[spd] * (YR ? 5 : 1 / 2.4)) % NF; if (now - lastDraw > (mode === 'rel' ? 30 : 70)) { dirty = true; if (Math.floor(Hf) !== H) { H = Math.floor(Hf); panel(); $('slider').value = Hf; } else stripMark(); } }
   if (dirty) { drawStatic(); lastDraw = now; }
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.drawImage(cache, 0, 0);
   if (!reduce) {
@@ -641,7 +737,7 @@ function frame(now) {
     const L = cur.L, z = Math.sqrt(view.k);
     const pc0 = mode === 'px' ? '207,230,255' : mode === 'ld' ? '255,224,170' : null, co = mode === 'co2';
     ctx.lineCap = 'round';
-    for (let e = 0; e < L.length && mode !== 'sat' && !(mode === 'co2' && coLocal); e++) {
+    for (let e = 0; e < L.length && mode !== 'sat' && mode !== 'rel' && !(mode === 'co2' && coLocal); e++) {
       const fv = cur.f[e], pcol = pc0 || (co ? ciCol(cur.ci[e] + 25).join(',') : rcol(e).join(','));
       const mw = mode === 'ld' || co ? Math.abs(fv) : L[e];
       const x = mode === 'ld' || co ? Math.min(1, ldx(H, e)) : lit(L[e], G.e[e][2]);
@@ -668,7 +764,7 @@ function frame(now) {
       });
     }
     // interconnectors: light runs in for an import, out for an export
-    if (mode !== 'sat') for (const x of XS) {
+    if (mode !== 'sat' && mode !== 'rel') for (const x of XS) {
       const mw = cur.x[x.k], k = Math.min(1, Math.abs(mw) / 3000); if (Math.abs(mw) < 50) continue;
       const w = Math.max(0.9, mwW(Math.abs(mw) / x.segs.length)) * z, sp = 30 + 60 * k;
       for (const g of x.segs) for (let j = 0; j < 2; j++) {
@@ -768,6 +864,7 @@ function strip() {
 }
 function legend() {
   const tg = tech === 'all' ? 'var(--y)' : tech === 'w' ? 'var(--wind)' : 'var(--sol)';
+  if (mode === 'rel') { $('legend').innerHTML = `<span><i class="grad" style="background:${tech !== 'all' ? `rgb(${TC[tech]})` : 'linear-gradient(90deg,var(--wind),var(--sol))'}"></i>${t(REL ? 'lrel' : 'relload')}</span>`; return; }
   $('legend').innerHTML = (mode === 'px' ? `<span><i class="gradp"></i>${t('lpx')}</span>`
       : mode === 'ld' ? `<span>${t('lload')} : ${[[0.2,'20 %'],[0.6,'60 %'],[0.9,'90 %'],[1.2,'> 100 %']].map(([x, l]) => `<i class="dot" style="background:rgb(${ldCol(x)});margin-left:6px"></i>${l}`).join(' ')}</span>`
       : mode === 'co2' ? (coLocal ? `<span>${t('lcop')}</span>` : '') + (coLocal && edOn() ? `<span>${t('lced')}</span>` : '') + `<span>${t('lco2')} : ${[[0,'0'],[15,'15'],[60,'60'],[200,'200'],[450,'≥ 450']].map(([v, l]) => `<i class="dot" style="background:rgb(${ciCol(v)});margin-left:6px"></i>${l}`).join(' ')}</span>`
@@ -819,7 +916,7 @@ function meth() {
     <p><b>Price.</b> French day-ahead, quarter-hour, drawn in steps.</p>
     <p><b>Sources.</b> RTE regional and national éCO2mix, national registry of installations, RTE substations and lines (ODRÉ, Etalab 2.0) · RTE overhead line routes via DDTM de l’Eure, data.gouv.fr (Licence Ouverte 2.0) · RTE residual constraints, Agence ORE consumption per intercommunality (ODRÉ, Etalab 2.0) · ENTSO-E generation per unit · Energy-Charts cross-border flows · Core reference flows, JAO · Weather data by Open-Meteo.com (CC BY 4.0) · IGN Admin Express outlines (Licence Ouverte) · EPEX SPOT prices via Energy-Charts.</p>
     <p><b>Weight.</b> ${kb}; loaded and computed in ${ms} ms.</p>`;
-  $('meth').innerHTML = (YR ? `<p>${t('ymeth')}</p>` : DAY !== DAY0 ? `<p>${t('hmeth')}</p>` : '') + (lang === 'fr' ? fr : en);
+  $('meth').innerHTML = (mode === 'rel' ? `<p>${t('relmeth')}</p>` : '') + (YR ? `<p>${t('ymeth')}</p>` : DAY !== DAY0 ? `<p>${t('hmeth')}</p>` : '') + (lang === 'fr' ? fr : en);
 }
 let loadMs = 0;
 // validation against the hourly reference flows RTE declares in Core flow-based market coupling (JAO), per circuit
@@ -850,7 +947,7 @@ function play(on) {
   playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? t('pause') : t('play'));
   
 }
-function setMode(m) { mode = m; for (const k of ['inj','ld','sat','px','co2']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; $('ldbox').hidden = m !== 'ld'; $('cobox').hidden = m !== 'co2'; legend(); panel(); dirty = true; }
+function setMode(m) { mode = m; for (const k of ['inj','ld','sat','px','co2','rel']) $('m-'+k).setAttribute('aria-pressed', m === k); $('satbox').hidden = m !== 'sat'; $('ldbox').hidden = m !== 'ld'; $('cobox').hidden = m !== 'co2'; if (m === 'rel') relLoad(); $('edbox').hidden = m === 'rel' || YR || DAY !== DAY0 || !EIDX; legend(); panel(); dirty = true; }
 function setTech(k) { tech = k; load = LD[k]; acc = AC[k]; inj = IJ[k]; for (const j of ['all','w','s']) $('t-'+j).setAttribute('aria-pressed', j === k); $('colbox').hidden = k !== 'all'; state(); legend(); panel(); dirty = true; }
 function setCoView(on) { coLocal = on; $('cv-l').setAttribute('aria-pressed', !on); $('cv-p').setAttribute('aria-pressed', on); legend(); panel(); dirty = true; }
 function setCol(on) { two = on; $('c-2').setAttribute('aria-pressed', on); $('c-1').setAttribute('aria-pressed', !on); legend(); dirty = true; }
@@ -921,7 +1018,7 @@ async function setPeriod(y) {
   ({D, FL} = y ? YST : DAY === DAY0 ? DAYST : HRS[DAY]);
   $('pd-d').setAttribute('aria-pressed', !y); $('pd-y').setAttribute('aria-pressed', y);
   $('slider').max = NF - 0.01; $('slider').step = y ? 0.05 : 0.01;
-  EDL.clear(); edGen++; $('edbox').hidden = YR || DAY !== DAY0 || !EIDX;
+  EDL.clear(); edGen++; $('edbox').hidden = mode === 'rel' || YR || DAY !== DAY0 || !EIDX;
   compute(); Hf = y ? Math.max(0, YDOC.days.indexOf(DAY)) : 12.5; H = Math.floor(Hf); state();
   texts(); dirty = true;
   play(true);
@@ -933,6 +1030,7 @@ function bind() {
   $('play').addEventListener('click', () => play(!playing));
   $('speed').addEventListener('click', () => { spd = (spd + 1) % SPD.length; $('speed').textContent = nf(SPD[spd], SPD[spd] < 1 ? 1 : 0) + '×'; $('speed').setAttribute('aria-label', t('spd') + ' ' + $('speed').textContent); });
   $('m-inj').addEventListener('click', () => setMode('inj'));
+  $('m-rel').addEventListener('click', () => setMode('rel'));
   $('m-px').addEventListener('click', () => setMode('px'));
   $('m-ld').addEventListener('click', () => setMode('ld'));
   $('m-sat').addEventListener('click', () => setMode('sat'));
@@ -967,6 +1065,7 @@ function bind() {
   new ResizeObserver(() => { refit(); strip(); }).observe($('c').parentElement);
 }
 function hover(e) {
+  if (mode === 'rel') { $('tip').style.display = 'none'; return; }
   const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
   let bi = -1, bd = 100;
   for (let i = 0; i < N.length; i++) { const d = (N[i][0]-mx)**2 + (N[i][1]-my)**2; if (d < bd && (inj[H][i] > 0.5 || G.n[i][2] >= 225)) { bd = d; bi = i; } }
