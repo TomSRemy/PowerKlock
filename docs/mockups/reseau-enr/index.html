@@ -911,6 +911,10 @@ let MORPH = 1.8;
 if (REC) {
   window.pkCam = (lon, lat, k) => { view.k = k; view.x = W / 2 - (lon * K * fit.s + fit.ox) * k; view.y = Hh / 2 - (-lat * fit.s + fit.oy) * k; project(); dirty = true; };
   window.pkHome = () => lonlat(W / 2, Hh / 2);
+  // the same, aimed through the relief's tilt so the target stays mid-screen while the ground rises
+  window.pkCamR = (lon, lat, k) => { window.pkCam(lon, lat, k); const e = relK * relK * (3 - 2 * relK) * Math.max(0, Math.min(1, (k - 1) / 1.2)); if (e <= 0) return;
+    const ctr = px(2.4, 46.6), sc = 0.8 + 0.2 * (RG.y1 - lat) / (RG.y1 - RG.y0), dx = W / 2 - ctr[0], dy = Hh / 2 - ctr[1];
+    view.x += e * dx * (1 - sc * 1.18); view.y += e * (dy * (1 - 0.58 * 1.18) - Hh * 0.11); project(); dirty = true; };
   window.pkMorph = v => { MORPH = v; };
 }
 function frame(now) {
