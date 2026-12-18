@@ -23,6 +23,8 @@
      "utc": ["10 6 * * *", "50 8 * * *", "10 18 * * *", "40 0-7,9-23 * * *"]},
     {"workflow": "fetch_jao.yml", "why": "Core flow-based limits, after JAO publishes the next day's coupling",
      "utc": ["47 12 * * *"]},
+    {"workflow": "fetch_ida.yml", "why": "intraday auction prices (IDA, rebuilt from JAO spreads and OMIE): after each auction's results (IDA3 10:00, IDA1 15:00, IDA2 22:00 Paris), then the next morning and at noon, when OMIE has filed the previous day's Spanish prices",
+     "paris": ["47 10 * * *", "47 15 * * *", "47 22 * * *", "23 8 * * *", "53 12 * * *"]},
     {"workflow": "fetch_energy_charts.yml", "why": "capacity and cross-border flows: previous day complete, then today so far",
      "utc": ["40 5 * * *", "40 15 * * *"]},
     {"workflow": "fetch_fr_outages.yml", "why": "French unit outages (REMIT), every hour",

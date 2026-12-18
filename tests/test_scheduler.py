@@ -131,6 +131,8 @@ for when, job, expected in [
     ('2026-11-28T08:40', 'fetch_news.yml', True),      # Saturday 09:40 Paris
     ('2026-11-28T09:40', 'fetch_news.yml', False),
     ('2026-11-24T12:47', 'fetch_jao.yml', True),
+    ('2026-12-17T09:47', 'fetch_ida.yml', True),       # 10:47 Paris in winter: after IDA3's results
+    ('2026-07-07T20:47', 'fetch_ida.yml', True),       # 22:47 Paris in summer: after IDA2's
     ('2026-11-24T12:47', 'fetch.yml', True),
     ('2026-12-01T08:00', 'refresh_meta_token.yml', True),
     ('2026-12-02T08:00', 'refresh_meta_token.yml', False),
