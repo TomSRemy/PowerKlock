@@ -1,47 +1,17 @@
 {
- "updated": "2026-12-18T04:47:32+00:00",
+ "updated": "2026-12-18T05:40:14+00:00",
  "outlets": [
   {
-   "outlet": "StockTitan",
-   "site": "stocktitan.net",
-   "n": 2,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "The Portugal News",
-   "site": "theportugalnews.com",
-   "n": 2,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "www.lamarseillaise.fr",
-   "site": "lamarseillaise.fr",
-   "n": 2,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Économie Matin",
-   "site": "economiematin.fr",
-   "n": 2,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "ardennesactus.fr",
-   "site": "ardennesactus.fr",
+   "outlet": "Belga Share",
+   "site": "belgashare.be",
    "n": 1,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Certified Strategic",
-   "site": "certifiedstrategic.com",
+   "outlet": "Briefs Finance",
+   "site": "briefs.co",
    "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "ET Datacenters",
-   "site": "datacenters.economictimes.indiatimes.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "FrenchBreaches",
@@ -50,34 +20,22 @@
    "first_seen": "2026-12-17"
   },
   {
+   "outlet": "Il Foglio",
+   "site": "ilfoglio.it",
+   "n": 1,
+   "first_seen": "2026-12-18"
+  },
+  {
    "outlet": "Investors' Chronicle",
    "site": "investorschronicle.co.uk",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "L'Ardennais",
-   "site": "lardennais.fr",
+   "outlet": "logos-pres",
+   "site": "logos-pres.md",
    "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "L'Automobile Magazine",
-   "site": "automobile-magazine.fr",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "La Vie Économique du Sud-Ouest",
-   "site": "vie-economique.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Les Surligneurs",
-   "site": "lessurligneurs.eu",
-   "n": 1,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "Madhyamam",
@@ -86,28 +44,16 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Manufacturing Digital",
-   "site": "manufacturingdigital.com",
-   "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "Markets.com",
-   "site": "markets.com",
+   "outlet": "News24",
+   "site": "news24.com.au",
    "n": 1,
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "PicardieWeb.com",
-   "site": "picardieweb.com",
+   "outlet": "Sixth Street",
+   "site": "sixthstreet.com",
    "n": 1,
-   "first_seen": "2026-12-17"
-  },
-  {
-   "outlet": "SWI swissinfo.ch",
-   "site": "swissinfo.ch",
-   "n": 1,
-   "first_seen": "2026-12-17"
+   "first_seen": "2026-12-18"
   },
   {
    "outlet": "The Batesville Daily Guard",

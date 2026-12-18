@@ -1,6 +1,6 @@
 {
  "name": "PowerKlock data API",
- "updated": "2026-12-18T04:21:28Z",
+ "updated": "2026-12-18T05:50:27Z",
  "usage": "Plain HTTPS GET, JSON, no key. Cite the source of each dataset. Times are Paris delivery days unless stated.",
  "datasets": [
   {
@@ -33,7 +33,7 @@
    "content": "Per zone, every day: average, min, max, negative hours, peak / off-peak, rolling averages.",
    "refresh": "daily",
    "source": "ENTSO-E Transparency Platform",
-   "sizeKB": 19250
+   "sizeKB": 19247
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/history/fr_prices/{YYYY}.json",
@@ -105,7 +105,7 @@
    "content": "Per day: price sums and counts, solar and wind output and revenue, for all hours and for hours with a price > 0 — aggregate any window into capture prices and rates.",
    "refresh": "daily",
    "source": "PowerKlock, from RTE and ENTSO-E",
-   "sizeKB": 487
+   "sizeKB": 488
   },
   {
    "url": "https://tomsremy.github.io/PowerKlock/data/cre_m0.json",
