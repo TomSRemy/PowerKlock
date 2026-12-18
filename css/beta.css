@@ -1051,6 +1051,9 @@ html.pk-beta body:has(.sidebar.collapsed.pkb-fly) .sidebar-collapse-btn { left: 
 .pkmk-page .data-table :is(td, th).pkmk-txt { text-align: left; white-space: normal; min-width: min(220px, 42vw); font-family: 'Inter', sans-serif; }
 .pkmk-page .data-table td a { color: var(--accent); text-decoration: none; }
 .pkmk-page .data-table td:first-child { text-align: left; }
+.pkmk-page .pkmk-btn { padding: 3px 9px; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text2); font: 600 11px 'JetBrains Mono', monospace; cursor: pointer; line-height: 1.4; }   /* #markets/intraday: day arrows, auction chips */
+.pkmk-page .pkmk-btn.active, .pkmk-page .pkmk-btn:hover { color: var(--accent); border-color: var(--accent); }
+.pkmk-page .pkmk-date { padding: 3px 6px; border: 1px solid var(--border2); border-radius: 5px; background: var(--bg3); color: var(--text); font: 500 11px 'JetBrains Mono', monospace; color-scheme: dark; height: 24px; }
 .pkmk-page .data-table td.pkbf-t { text-align: left; white-space: normal; font-family: 'Inter', sans-serif; font-size: 12px; }   /* #markets/bess-fleet: the zones covered */
 .pkmk-page .pkmk-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
 .pkmk-page .pkmk-in .cf-drop { min-height: 132px; }

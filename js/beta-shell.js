@@ -181,6 +181,7 @@
     'markets/bess': ['tools/bess-stack', 'tools/bess-index', 'tools/boa', 'markets/spot/spread', 'markets/spot/imbalance', 'markets/capacity'],
     'tools/bess-index': ['tools/bess-stack', 'markets/bess', 'tools/boa'],
     'markets/bess-fleet': ['markets/bess', 'tools/bess-stack', 'tools/bess-index', 'markets/spot/spread'],
+    'markets/intraday': ['markets/spot', 'markets/spot/spread', 'markets/spot/imbalance'],
     'tools/boa': ['markets/bess', 'markets/spot/spread'],
     'markets/spot/negative': ['renewables/capture', 'markets/bess', 'markets/spot'],
     'markets/spot/spread': ['markets/bess', 'tools/boa', 'markets/spot'],
@@ -231,6 +232,7 @@
   // their future section and a header, but no menu entry, no search result and no row in the site map
   const MOCK = [
     [P('markets/bess-fleet', 'Flotte BESS : dispatch mesuré', 'BESS fleet: metered dispatch', 'ana', 'Maquette : injection et soutirage mesurés de la flotte BESS par zone (profil horaire, part dans les heures les plus chères, corrélation au day-ahead), d’après RTE, Elia, Energy-Charts et ENTSO-E.', 'Mockup: metered discharge and charge of the BESS fleet by zone (hourly profile, share in the dearest hours, correlation with day-ahead), from RTE, Elia, Energy-Charts and ENTSO-E.'), 'flex'],
+    [P('markets/intraday', 'Intraday : enchères IDA', 'Intraday: IDA auctions', 'ana', 'Maquette : prix des enchères intraday IDA1, IDA2 et IDA3 en France et dans la région Core, reconstitués d’après JAO et OMIE, comparés au day-ahead des mêmes quarts d’heure.', 'Mockup: prices of the intraday auctions IDA1, IDA2 and IDA3 in France and the Core region, rebuilt from JAO and OMIE, compared with day-ahead over the same quarter-hours.'), 'elec'],
   ];
   MOCK.forEach(([p, sid]) => { byRoute[p.r] = p; secOf[p.r] = IA.find(s => s.id === sid); });
   Object.keys(TPL_OF).forEach(r => { if (byRoute[r]) byRoute[r].tpl = TPL_OF[r]; });
@@ -289,7 +291,7 @@
   const LEGACY_SEC = { 'home': '', 'sitemap': '', 'learn/videos': '', 'learn/guides': '', 'infographics': 'tools', 'analysis/overview': 'tools',
     'fuels/overview': 'markets', 'flex/overview': 'markets', 'markets/capacity': 'markets',
     'renewables/overview': 'renewables', 'renewables/ppa-ref': 'renewables', 'renewables/production': 'renewables',
-    'system/overview': 'power-system', 'system/weather/hydro': 'power-system', 'tools/bess-stack': 'markets', 'tools/load-cost': 'tools', 'markets/bess-fleet': 'markets' };
+    'system/overview': 'power-system', 'system/weather/hydro': 'power-system', 'tools/bess-stack': 'markets', 'tools/load-cost': 'tools', 'markets/bess-fleet': 'markets', 'markets/intraday': 'markets' };
   PKBeta.legacySection = r => (Object.prototype.hasOwnProperty.call(LEGACY_SEC, r) ? LEGACY_SEC[r] : null);
   let routeAllowed = () => true;
   PKBeta.limitMenu = ok => {
@@ -406,7 +408,7 @@
   // ── every page: path, header, sister pages, see also ──
   // the page on screen: the address says it; where the address cannot follow (a frame without history), the document does
   const WHERE = Object.assign({ 'infographics': 'infographics', 'markets/go/auctions': 'goprices', 'tools/bess': 'bess',
-    'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap', 'tools/bess-stack': 'pkmk-bess', 'tools/load-cost': 'pkmk-load', 'markets/bess-fleet': 'pkmk-fleet' }, ROOT);
+    'markets/fuels/ttf': 'euafwd', 'games': 'games', 'sitemap': 'sitemap', 'tools/bess-stack': 'pkmk-bess', 'tools/load-cost': 'pkmk-load', 'markets/bess-fleet': 'pkmk-fleet', 'markets/intraday': 'pkmk-ida' }, ROOT);
   const activePage = () => document.querySelector('main #page-mydash.active') || document.querySelector('main .page.active');   // a dashboard is shown over the page left behind
   const domKey = () => { const pg = activePage(); if (!pg) return null;
     if (pg.id !== 'page-prices') return pg.id.slice(5);
