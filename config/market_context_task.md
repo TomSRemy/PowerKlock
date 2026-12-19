@@ -296,8 +296,12 @@ start of the week, in PowerKlock's poster style, no advertising page). On Monday
 at the top level of data/newsletter_brief.json (the words only: `scripts/brunch_carousel.py` computes the figures and
 draws the pages; its docstring gives the schema): `spot` (one white and one yellow sentence under the week's change),
 `curve` (a two-line title and a two-line sub-title, only when Cal+1 and Cal+2 tell something), `nuclear` (white and
-yellow sentences under the gap to the operator's forecast) and `figures` (up to three decisions of the week, each a
-big figure or name and one sentence). A page without words is left out; same rules as the brief (no advice, no cause
+yellow sentences under the gap to the operator's forecast), `europe` (true: France among five neighbours, computed),
+`news` (the week in up to four dated facts, each `day`, a `big` word or figure and one sentence: the dates are
+checked against their sources, as for data/events.json) and `ahead` (« passé et projection », the owner, 19 Dec.
+2026: what the coming week holds; a two-line `title` and a `sub` sentence read from the wind and temperature
+forecasts against their normals, and `watch`, up to three dated things expected in the next three weeks: reactors
+due back per the operator's declared outages, votes, decisions, publications; no forecast of a price). A page without words is left out; same rules as the brief (no advice, no cause
 the figures do not give, every figure checked). After publishing the brief, run `python3 scripts/brunch_carousel.py`,
 look at the pages (out/carousel/, not in the repository), send the PDF to the owner in the final message with a post
 text of five short paragraphs in the same register (no emoji, no hook question, no call to subscribe). Nothing is
