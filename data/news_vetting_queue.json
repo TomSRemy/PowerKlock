@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:49:37+00:00",
+ "updated": "2026-12-19T07:19:18+00:00",
  "outlets": [
   {
    "outlet": "African Manager",
@@ -20,10 +20,22 @@
    "first_seen": "2026-12-18"
   },
   {
+   "outlet": "guadeloupe.franceantilles.fr",
+   "site": "guadeloupe.franceantilles.fr",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
+  {
    "outlet": "Sixth Street",
    "site": "sixthstreet.com",
    "n": 1,
    "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "stephanelarue.com",
+   "site": "stephanelarue.com",
+   "n": 1,
+   "first_seen": "2026-12-19"
   },
   {
    "outlet": "The Batesville Daily Guard",
