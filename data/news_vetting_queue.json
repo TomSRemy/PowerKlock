@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:41:34+00:00",
+ "updated": "2026-12-19T11:47:58+00:00",
  "outlets": [
   {
    "outlet": "Actualités Ukrinform",
@@ -24,6 +24,24 @@
    "site": "frenchbreaches.com",
    "n": 1,
    "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "info.gouv.fr",
+   "site": "info.gouv.fr",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "outlet": "Mon Immeuble",
+   "site": "monimmeuble.com",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "outlet": "Pars Today",
+   "site": "parstoday.ir",
+   "n": 1,
+   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Sixth Street",
