@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T05:47:46+00:00",
+ "updated": "2026-12-19T06:19:31+00:00",
  "outlets": [
   {
    "outlet": "FrenchBreaches",
@@ -14,12 +14,6 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
-   "n": 1,
-   "first_seen": "2026-12-19"
-  },
-  {
    "outlet": "Sixth Street",
    "site": "sixthstreet.com",
    "n": 1,
@@ -30,6 +24,12 @@
    "site": "guardonline.com",
    "n": 1,
    "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "The Eastern Herald",
+   "site": "easternherald.com",
+   "n": 1,
+   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Министерство за енергетика, рударство и минерални суровини",
