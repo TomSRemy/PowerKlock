@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:47:23+00:00",
+ "updated": "2026-12-19T02:47:24+00:00",
  "outlets": [
   {
    "outlet": "The Independent",
@@ -10,12 +10,6 @@
   {
    "outlet": "12actu.com",
    "site": "12actu.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Actualités Ukrinform",
-   "site": "ukrinform.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -92,12 +86,6 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Marine Insight",
-   "site": "marineinsight.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
    "outlet": "Mon Immeuble",
    "site": "monimmeuble.com",
    "n": 1,
@@ -126,6 +114,12 @@
    "site": "guardonline.com",
    "n": 1,
    "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "The Business Times",
+   "site": "businesstimes.com.sg",
+   "n": 1,
+   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Министерство за енергетика, рударство и минерални суровини",
