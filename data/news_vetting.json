@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "_help": "Outlets of the press searches in no list of config/news_sources.json › vetting, sorted by the morning task (Claude) from their name and address only, never their articles (config/market_context_task.md › Sorting new outlets). « unverified » means in doubt: it stays so. The owner's choice on the site (public.news_vetting) overrides these.",
  "outlets": {
   "Dosya Haber": {
@@ -4397,6 +4397,246 @@
     "en": "Little-known news site."
    },
    "date": "2026-12-18"
+  },
+  "12actu.com": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Africanews": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Alternatives économiques": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "EU-Startups": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "France 3 Régions": {
+   "level": "press",
+   "why": {
+    "fr": "Télévision publique régionale (France Télévisions).",
+    "en": "Regional public television (France Télévisions)."
+   },
+   "date": "2026-12-19"
+  },
+  "Geopolitical Futures": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Gulf Today": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Hespress Français - Actualités du Maroc": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Il Foglio": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "International Business Times": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Investors' Chronicle": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "La Montagne": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Le360": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "L’Éveil de la Haute-Loire": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Madhyamam": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Marine Insight": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Millavois.com": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Moneylife": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "News24": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "The Business Times": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "The Independent": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "allnews.ch": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "laquotidienne.ma": {
+   "level": "press",
+   "why": {
+    "fr": "Média d'information ou presse spécialisée.",
+    "en": "News outlet or trade press."
+   },
+   "date": "2026-12-19"
+  },
+  "Belga Share": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, courtage).",
+    "en": "Commercial site (investing, brokerage)."
+   },
+   "date": "2026-12-19"
+  },
+  "Briefs Finance": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, courtage).",
+    "en": "Commercial site (investing, brokerage)."
+   },
+   "date": "2026-12-19"
+  },
+  "Markets.com": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, courtage).",
+    "en": "Commercial site (investing, brokerage)."
+   },
+   "date": "2026-12-19"
+  },
+  "Share Talk": {
+   "level": "commercial",
+   "why": {
+    "fr": "Site à visée commerciale (investissement, courtage).",
+    "en": "Commercial site (investing, brokerage)."
+   },
+   "date": "2026-12-19"
+  },
+  "VOV5.VN": {
+   "level": "state",
+   "why": {
+    "fr": "Média contrôlé par un État.",
+    "en": "State-controlled outlet."
+   },
+   "date": "2026-12-19"
+  },
+  "www.taghribnews.com": {
+   "level": "state",
+   "why": {
+    "fr": "Agence liée à l'État iranien.",
+    "en": "Agency linked to the Iranian state."
+   },
+   "date": "2026-12-19"
+  },
+  "برلمان.كوم": {
+   "level": "unverified",
+   "why": {
+    "fr": "Site d'information peu connu.",
+    "en": "Little-known news site."
+   },
+   "date": "2026-12-19"
   }
  }
 }
