@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-18T23:06:02+00:00",
+ "updated": "2026-12-19T06:31:10+00:00",
  "engine": "proxy",
  "monday": false,
  "weekly": false,
@@ -74,16 +74,16 @@
     "Gaz PEG",
     "PEG gas"
    ],
-   "value": 68.9,
+   "value": 68.21,
    "unit": "€/MWh",
    "page": "markets/fuels",
    "src": "PowerKlock",
    "show": "pct",
    "hours": false,
-   "chg": 0.93,
-   "pct": 1.4,
-   "d": "2026-12-18",
-   "ref_d": "2026-12-17"
+   "chg": -0.69,
+   "pct": -1.0,
+   "d": "2026-12-19",
+   "ref_d": "2026-12-18"
   },
   {
    "label": [
@@ -199,32 +199,6 @@
     "report",
     "major"
    ]
-  },
-  {
-   "title": "Baromètre du solaire : l’impact de la TVA à 5,5 % mesuré pour la première fois",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOR045NDE5dDBhejBkM2l0TlVBR1BCX2VpWVcybjl0NGtPb0pyX196Sjlvdjl5YjlTWXh0bl9SWndSajhIVE0tOGJoR3Q3RU9VRFdVUk9mMFNaWEw4d0RkcHNDSlM0bGx0bVNaYTVBYnM3ZU94emlkOGtoWHVYbGJrZmFNLWVtdnd3aER3NTNHSWxEcTRRNG0wZmhfaU5DalFfaklz?oc=5",
-   "source": "pv magazine France",
-   "date": "2026-12-17T13:00:00+00:00",
-   "tags": [
-    "fr",
-    "power",
-    "renewables",
-    "watch",
-    "report"
-   ]
-  },
-  {
-   "title": "Commission publishes new study on cybersecurity of the gas, oil and hydrogen sectors",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQN2VTZkUya0hsSDQwTmFNRUFKeWRfZm92NTF0T09EUTlpM0JmNlZtaTBqSk1pNzd3SVJMNkV6TXJ0d202eUZkbXZVdDJJWTVUTWlRbE51bXhQVmc3TDRJNWtuVDlCYkFUVzJWSVNXbVBQcl9iSUNHMkd4WklPZ2xjZTE3bmROeFZOYjQwWFZVMlFqQnpJYU9SS2RxQVlLa05MSXJIOW9CODN4aUhEd0lDbkswcjlZS3kwdy1ZTQ?oc=5",
-   "source": "energy.ec.europa.eu",
-   "date": "2026-12-16T13:52:35+00:00",
-   "tags": [
-    "regulation",
-    "power",
-    "gas",
-    "watch",
-    "report"
-   ]
   }
  ],
  "cons": [
@@ -283,6 +257,36 @@
  "digest": null,
  "top": [
   {
+   "title": "Prix négatifs de l’électricité : la CRE revoit le calcul des charges d’EDF Obligation d’Achat",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaFZFdmtJeTlYZ1YtMU11MkdFREZJYy14dkpIZVREdHNpZGtCSHhvRDZHTk9Qa1J5MWdJZWVubXNwTG5YMGNrNmhYLWp1ZU5ONnVjVnAzRG5FeGV2bHB3VmZYdUVfUUU1QjBOdkpJekxPbDNDdkM2bVE4SFl2MUNTNW1sb1ByZkNUcG91M1NzUE0zVDg?oc=5",
+   "source": "L'Energeek",
+   "date": "2026-12-19T05:49:25+00:00",
+   "n": 1,
+   "tags": [
+    "markets",
+    "fr",
+    "watch",
+    "support",
+    "regulation",
+    "power",
+    "renewables"
+   ]
+  },
+  {
+   "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+   "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+   "source": "L'EnerGeek",
+   "date": "2026-12-18T23:56:15+00:00",
+   "n": 1,
+   "tags": [
+    "fr",
+    "power",
+    "deal",
+    "regulation",
+    "renewables"
+   ]
+  },
+  {
    "title": "Statkraft signs PPA for Cambridgeshire solar farm",
    "link": "https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
    "source": "pv magazine",
@@ -335,30 +339,6 @@
     "renewables",
     "watch"
    ]
-  },
-  {
-   "title": "En 2027, Zendure veut faire dialoguer la borne de recharge et la batterie de la maison",
-   "link": "https://lenergeek.com/2026/12/18/zendure-pilotage-energie-maison-2027/",
-   "source": "L'EnerGeek",
-   "date": "2026-12-18T13:15:00+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "power",
-    "renewables"
-   ]
-  },
-  {
-   "title": "La CRE et l'Agence danoise de l'énergie prolongent leur coopération en faveur de l'éolien en mer",
-   "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-et-lagence-danoise-de-lenergie-prolongent-leur-cooperation-en-faveur-de-leolien-en-mer.html",
-   "source": "CRE",
-   "date": "2026-12-18T09:28:09+00:00",
-   "n": 1,
-   "tags": [
-    "fr",
-    "regulation",
-    "renewables"
-   ]
   }
  ],
  "profiles": {
@@ -383,184 +363,283 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE prolonge son accord de coopération avec l'Agence danoise de l'énergie",
-   "headline_en": "The CRE extends its cooperation agreement with the Danish Energy Agency",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ctivesbilansprevisonnels",
-     "title": "Les bilans prévisionnels",
-     "link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "tags": [
-      "fr",
-      "power",
-      "markets",
-      "report",
-      "major"
-     ],
-     "sources": [
-      "RTE"
-     ],
-     "free": null,
-     "report_link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "report_name": "Bilan prévisionnel (RTE)",
-     "what": "Le bilan prévisionnel est un document de prospective qui traite de l’équilibre entre l’offre et la demande d’électricité.",
-     "what_en": "The forecast balance is a prospective document that deals with the balance between electricity supply and demand.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "faveurdeleolienenmerhtml",
-     "title": "La CRE et l'Agence danoise de l'énergie prolongent leur coopération en faveur de l'éolien en mer",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-et-lagence-danoise-de-lenergie-prolongent-leur-cooperation-en-faveur-de-leolien-en-mer.html",
+     "id": "r2027lepointsurlarticle1",
+     "title": "Contrats d’achat d’électricité photovoltaïque « S06-S10 » : l’Assemblée nationale adopte définitivement la loi de finances pour 2027. Le point sur l’article 165 qui prévoit leur résiliation anticipée",
+     "link": "https://www.gossement-avocats.com/blog/contrats-dachat-delectricite-photovoltaique-s06-s10-lassemblee-nationale-adopte-definitivement-la-loi-de-finances-pour-2027-le-point-sur-larticle-1/",
      "tags": [
       "fr",
       "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "CRE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La CRE et l'Agence danoise de l'énergie ont prolongé leur accord de coopération pour renforcer les échanges sur le développement de l'éolien en mer.",
-     "what_en": "The CRE and the Danish Energy Agency have extended their cooperation agreement to strengthen exchanges on the development of offshore wind power.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rcambridgeshiresolarfarm",
-     "title": "Statkraft signs PPA for Cambridgeshire solar farm",
-     "link": "https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
-     "tags": [
       "power",
       "support",
-      "deal",
-      "regulation",
-      "markets",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "pv magazine",
-      "pv magazine Global"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Statkraft a signé un accord d'achat d'électricité avec Anesco pour le parc solaire de Woodwalton en Angleterre.",
-     "what_en": "Statkraft has signed a power purchase agreement with Anesco for the Woodwalton solar farm in England.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "toconsommationcollective",
-     "title": "Malgré notre mobilisation, le gouvernement acte la fin de l’accise pour les projets d’autoconsommation collective",
-     "link": "https://energie-partagee.org/le-budget-2027-signe-un-coup-darret-brutal-pour-les-operations-dautoconsommation-collective/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Énergie Partagée"
+      "Gossement Avocats"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Avec le passage du budget à coup de 49,3 et la fin de l'accise, le gouvernement met un coup d'arrêt brutal à des centaines d'opérations d'autoconsommation collective ; ce malgré les alertes répétées d'Énergie Partagée et ses partenaires.",
-     "what_en": null,
+     "what": "Le vote du 18 décembre rend définitive la résiliation anticipée des contrats d'achat des installations solaires de 2006 à 2010.",
+     "what_en": "The 18 December vote makes final the early termination of the purchase contracts of 2006–2010 solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "gneedlesscostsandredtape",
-     "title": "Circular Economy Act: Europe must support circularity without creating needless costs and red tape",
-     "link": "https://windeurope.org/news/circular-economy-act-europe-must-support-circularity-without-creating-needless-costs-and-red-tape/",
+     "id": "lu0nthmrlnoejzwsfhttqoc5",
+     "title": "Bouygues, Eiffage et Vinci ont signé un contrat de 14 milliards d'euros avec EDF pour les EPR2",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMFF3V2RITFNVeHFad1hYRmlScjdyS1Myc2o4cjF1bjRGdlkyRU54b1FrdlRJS0Q0QU1aMDNaaXp5SmFxLUZRSGdKZWpZVmJfUEJ5WWJOSHF1VHBROS1qdWpsNE5SbTU2NUdhdkpTV0w1b1FxTndWdGdNQnJaREhTNk9Jc3dDZmVKTHBLQ2pzSG5rZTNubkRNVTVxaFZDNmc5ZVR3bU9CX1hXMUl1RFdhdkdlX1NfN0hJN05EeXM5eDFSSkNQS01oREZhVVpMNEN6czZNRG5kQ1duNlhkRlhFVGR3VGZBVEtPNlU0NThmRlNoejZwSFhtTQ?oc=5",
      "tags": [
+      "fr",
       "power",
-      "assoc",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": [
+      {
+       "source": "Idéal Investisseur",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEt3QUhTVVpiUWdRVXF4SVRoOU5ZSjB6bEk3Tk5BbzBnTmlBX0FrdVIwcmZTSGJHYmp3WFdzbk1NT1BqVlB2T0ItLTF5MDFGLTZibEJjaWJtQmYwc0xERm9oazRYV0VYYlBDUWM5WHJocW1SNlFUXzlPYTlmc09FTnJ6VTM2UzZWWGhxRHVyRXMySVN6bFhzaDBCUi0xMVV3V2FacEJKNHBZNC15VGw1UVlRYlJiSmFoQnBvV25hZHBUSlNLblRDX1RSUzFJNWc?oc=5"
+      },
+      {
+       "source": "La Croix",
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWEkyRThBcWVyNk1ESHF3TFNkS0JodTRjQ1RaazYyR0xvVjMxUzh1U19INUlHbnFSemZTbmdYeEpuMVJqb25KelNySzQzUThnWnNKRnlpR3hRRHNCNXRVb2xQZEhBUHM4a2dxN01ReXhpb2s4QlNOMjBUVVhoZ1FqNWEyR2REaW9EM2hJT2twbzFibno5X3FFSzl2cGRwbXVLQV91M1JQdXpoRVhGSlhIUC1uR2x6Q3c3YlJCa0FTREcxZXdXNS1yZWM1NXRzV1VOd2dKbTBJbDVnbFFRQkdDb25yNA?oc=5"
+      },
+      {
+       "source": "Le Monde.fr",
+       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWlNoQ2lsNGZJRWo5RjdtN0xiQWhoZVBNdjhLYVBBMGxiTlpaUEVPQU1VMXRlLU9UZkQxOU1IZjB2RzJXN29HeFJSNm4xR0NsTDFWYWR2bXZjcmdWM0NnVmNWSThhbzZvRHRiNko5VzJxb1d4cVZfNDR1WS13M2FDU0N5MGFvYzFVN25uOVZ5RG5rNGpqVm8yNkQ1WWRidjdzekZEVFZ6QlRoeWtHNnN4ejlFR2dfb05UQkVlSEtGNDA3UTFxQlhkOFc4dEFuYmVBb2dzU21aS2xWVXo0aUlUclExMWVQWTJEcTFYVnhHSHp6cUFiMTBMbGdiM2VSU3BOUXh1WnlpTVI1NVpuZ2lmSjlR?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le groupement Nexen-EPR2 construira le génie civil des six premiers réacteurs.",
+     "what_en": "The Nexen-EPR2 consortium will build the civil works of the first six reactors.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tfut0heu3liwfjnq1ffswoc5",
+     "title": "La CRE valide la première feuille de route des flexibilités électriques à l'horizon 2035",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOGZHeWd6YnFzdmNQeGo4LTM3U1NhSEMxYzZUc2ZfOTdVZkpVR2NoanlkTmhRWHFMVnlYLVdIajByZ0VNTmdCZjV0b053R2ZTSXprdEdOOVhUT18wVjIyYUd4VmdxSVEzSTZUMEItUk5uYzZvYnNsakUzR3VNTlRDZFVSNHVRRVlYU2tFZlFveHNRQVJueDJwTkc1Q2xUbG1uTDNjYUpJSHRPVjEtRjVWM1Y5T0lmR29nSTBsemN0cVM4LUlUQmdtalVfVkxwZlI1WTFUT0hEU3liWFJNQ1FfSw?oc=5",
+     "tags": [
+      "fr",
       "regulation",
-      "renewables",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Environnement Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La feuille de route fixe les besoins de flexibilité du système électrique jusqu'en 2035.",
+     "what_en": "The roadmap sets the power system's flexibility needs up to 2035.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "njwwxlndruytvwulzruleoc5",
+     "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WYTFfaExCMGhYaXctRmRyN05ISERBMW1MLUlxX2xZNkphUHRjdGJRVnhBQlotaUNFZDZBZ2tSWlYwSzlWYXczUjNjQm5paVNY0gFWQVVfeXFMTkFrYXl5YlVEMWowV2NxWno1dUVQSDNRUjZ4N3kteF9RclJURmpCUk9zMkY3V09uRjFzRlZuX2lUS0NVYUk2TlNjWWxlNDRuYTVwUlZRUlE?oc=5",
+     "tags": [
       "markets",
-      "watch"
-     ],
-     "sources": [
-      "WindEurope",
-      "Windtech International"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'Union européenne a proposé un acte sur l'économie circulaire pour les éoliennes.",
-     "what_en": "The European Union has proposed a circular economy act for wind turbines.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "udget2027sebastienmartin",
-     "title": "Électricité industrielle : Sébastien Martin défend les aides, plus de 814 millions prévus en 2027",
-     "link": "https://lenergeek.com/2026/12/18/electricite-industrielle-compensation-carbone-budget-2027-sebastien-martin/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation"
-     ],
-     "sources": [
-      "L'EnerGeek",
-      "Watts Else"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Le projet de budget 2027 prévoit 814,1 millions d'euros pour la compensation des coûts indirects du carbone.",
-     "what_en": "The 2027 budget plan includes 814.1 million euros for indirect carbon cost compensation.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "u9osju0u1pswmjztxhrtqoc5",
-     "title": "Colloque Chimie et Énergie Nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV3JGc0Y2RXA2NkVZdDdKbEdnWnlzYWJjTlpwdVd2OVpRMkRsWmFUY2hUcUFHUTN3bms2SE9xRFNlb0gwU1B4dEt5NnNwdnBqMVpJTFZpQUVJQ18yZW9NUENCb3F3U09LWklZcTZabVh4QWVTNlNZbThPWk00SWtCdkZyQUFEQm9GemVXeU9oSjU0U1psWmJzTXhrTQ?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "watch"
-     ],
-     "sources": [
-      "Actu-Environnement"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Ce colloque explore les liens entre la chimie et l'énergie nucléaire, un domaine clé pour la production d'électricité.",
-     "what_en": "This conference explores the links between chemistry and nuclear energy, a key area for electricity production.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "letranger68228433210html",
-     "title": "Rosatom, le géant du nucléaire russe, conforte sa position de levier d’influence du Kremlin à l’étranger",
-     "link": "https://www.lemonde.fr/international/article/2026/12/18/rosatom-le-geant-du-nucleaire-russe-conforte-sa-position-de-levier-d-influence-du-kremlin-a-l-etranger_6822843_3210.html",
-     "tags": [
-      "fr",
+      "watch",
       "geopolitics",
       "gas",
       "power"
      ],
+     "section": "markets",
      "sources": [
-      "Le Monde · Énergies"
+      "Business Recorder"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Rosatom, le géant du nucléaire russe, maintient sa coopération avec l'Europe.",
-     "what_en": "Rosatom, the Russian nuclear giant, maintains its cooperation with Europe.",
+     "what": "Les Houthis revendiquent des frappes sur une usine de gaz, des centrales et des raffineries en Arabie saoudite.",
+     "what_en": "The Houthis claim strikes on a gas plant, power stations and refineries in Saudi Arabia.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fz0me9ieepqemrqatlwtqoc5",
+     "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les primes d'assurance guerre des navires montent encore après la dernière vague d'attaques.",
+     "what_en": "Ships' war-risk premiums rise again after the latest wave of attacks.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "elaguerre68228843210html",
+     "title": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
+     "link": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
+     "tags": [
+      "fr",
+      "geopolitics",
+      "markets",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Le Monde · Énergies",
+      "Prix du baril"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décompte couvre les navires commerciaux visés depuis le début de la guerre.",
+     "what_en": "The count covers commercial ships targeted since the war began.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "targetaftereugrantaction",
+     "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+     "link": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Celtic Interconnector garde sa mise en service fin 2028 après une action sur la subvention européenne.",
+     "what_en": "The Celtic Interconnector keeps its late-2028 start after action on its EU grant.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ewableslawandgridpackage",
+     "title": "German Bundesrat approves 2027 renewables law and grid package",
+     "link": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
+     "tags": [
+      "power",
+      "build",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Bundesrat adopte la loi allemande sur les renouvelables 2027 et le paquet réseaux.",
+     "what_en": "The Bundesrat passes Germany's 2027 renewables law and grid package.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mj4mdhcmfv3tlvkeu5cuqoc5",
+     "title": "EU carbon prices tipped to jump 20% as supply tightens",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9RcVAzcFJkc1dMRlFlR3J4UzRUT05yZ2xneHEwdGRtZ283NFBGcG9xTUNPWHlWWXk3RXg1OTVmM3V4d01sNFhheHROT3B0eS1rMFBCOWl0UGJtclFmbDJOdk44SHZ3aGNyLXVmbmVxTEhpUEJ2QXg0N05fdDg4OElRRG9kVTZLTzJhdmJ4MDhCMFV3TlVKeU5CUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des analystes voient le CO₂ européen monter de 20 % avec un resserrement de l'offre de quotas.",
+     "what_en": "Analysts see EU carbon rising 20 % as allowance supply tightens.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fc2lqltdtq1fhclnomm44oc5",
+     "title": "Industrie : Olivier Lamarre à la direction de la production nucléaire et thermique d’EDF, David Cavaillolès chez Maiaspace, Jean-Brice Dumont chez MBDA... Les derniers mouvements parmi les dirigeants des entreprises…",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQYXNhLWNfWDY1N1dMY1FJLUM0NnVveC1VRTlkUUlteVBPSGFDMUc5WmpQbXlqbU11eVp3aDZ3bmVsYVBMOTY0ekx5QkwySWRNTDFaYmpEVWFvZ1R0b2NCeFM2X1ZuTWEybU1pMnVwcktHMXd2XzQ5R1hVcHVrdlpOWnpJZHlLM25nSUhhVUh6NkVzNTAtOE5UNGNtb1dua3lvOHJoLXhpeVFRMzYxcGFmX0dtYTNVXzgyUHNHR0w0WWdRQlBOdEVUNWw5bkxUQUhuV3c3OUNZX0lHOU44VnB1RV9xLWJDbzhHak5PZ0cwVDJzZTl6ZUNTLUxiUURMUnRsZ2FRYkJyTFBjNm1MYnFRU0VIcE9rc0Q1QjY0Y19SMWN3TGNnOTFDS3VZXy1id1BxdERWSFhiS1A1ZHB1Q3hob2xHX05hNnFFVWNIZDdEZV83YkJnYVZ2UHU3TU8zdUtrQUUyZVU5MjNXZG5ya2FZallNMXlQc1NWa3BieWlGRXo0SE1Kb29aOGduM1F0VWFFc2lQLTdtQ1FHclNoMm44?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF nomme un nouveau directeur de la production nucléaire et thermique.",
+     "what_en": "EDF appoints a new head of nuclear and thermal generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nceshexagoneolien2026242",
+     "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+     "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE maintient la certification de RTE comme gestionnaire de réseau indépendant.",
+     "what_en": "The CRE keeps RTE's certification as an independent grid operator.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tazk5xeejcs0fozwi0dleoc5",
+     "title": "Etats-Unis : TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Y0NxcllYV2I2TmJobmZ0VmtLUkt0bzdrTVlHUW5qX0szQVlIdm9WcHVRU1V1a1RIS21fdGU5ODRGMzl1WkhqWExaNkRDMC1kSXcxU0FfZUtaZk5xeEJCS0FOZWI0dlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "fr",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "Business Wire",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les deux groupes développeront ensemble de nouvelles lignes de liquéfaction de GNL aux États-Unis.",
+     "what_en": "The two groups will jointly develop new LNG liquefaction trains in the United States.",
      "for_you": null,
      "for_you_en": null
     }
@@ -588,69 +667,283 @@
     "markets",
     "post"
    ],
-   "headline": "La CRE prolonge son accord avec l'Agence danoise de l'énergie",
-   "headline_en": "The CRE extends its agreement with the Danish Energy Agency",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "faveurdeleolienenmerhtml",
-     "title": "La CRE et l'Agence danoise de l'énergie prolongent leur coopération en faveur de l'éolien en mer",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-et-lagence-danoise-de-lenergie-prolongent-leur-cooperation-en-faveur-de-leolien-en-mer.html",
+     "id": "r2027lepointsurlarticle1",
+     "title": "Contrats d’achat d’électricité photovoltaïque « S06-S10 » : l’Assemblée nationale adopte définitivement la loi de finances pour 2027. Le point sur l’article 165 qui prévoit leur résiliation anticipée",
+     "link": "https://www.gossement-avocats.com/blog/contrats-dachat-delectricite-photovoltaique-s06-s10-lassemblee-nationale-adopte-definitivement-la-loi-de-finances-pour-2027-le-point-sur-larticle-1/",
      "tags": [
       "fr",
       "regulation",
+      "power",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "CRE"
+      "Gossement Avocats"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La CRE et l'Agence danoise de l'énergie ont prolongé leur accord de coopération pour renforcer les échanges sur l'éolien en mer.",
-     "what_en": "The CRE and the Danish Energy Agency have extended their cooperation agreement to strengthen exchanges on offshore wind energy.",
+     "what": "Le vote du 18 décembre rend définitive la résiliation anticipée des contrats d'achat des installations solaires de 2006 à 2010.",
+     "what_en": "The 18 December vote makes final the early termination of the purchase contracts of 2006–2010 solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "esquievitentleslitigessu",
-     "title": "Contrat d’apport d’affaires dans le solaire : les clauses qui évitent les litiges sur la commission",
-     "link": "https://wattselse.com/veille/article/4966/contrat-dapport-daffaires-dans-le-solaire-les-clauses-qui-evitent-les-litiges-su",
+     "id": "lu0nthmrlnoejzwsfhttqoc5",
+     "title": "Bouygues, Eiffage et Vinci ont signé un contrat de 14 milliards d'euros avec EDF pour les EPR2",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMFF3V2RITFNVeHFad1hYRmlScjdyS1Myc2o4cjF1bjRGdlkyRU54b1FrdlRJS0Q0QU1aMDNaaXp5SmFxLUZRSGdKZWpZVmJfUEJ5WWJOSHF1VHBROS1qdWpsNE5SbTU2NUdhdkpTV0w1b1FxTndWdGdNQnJaREhTNk9Jc3dDZmVKTHBLQ2pzSG5rZTNubkRNVTVxaFZDNmc5ZVR3bU9CX1hXMUl1RFdhdkdlX1NfN0hJN05EeXM5eDFSSkNQS01oREZhVVpMNEN6czZNRG5kQ1duNlhkRlhFVGR3VGZBVEtPNlU0NThmRlNoejZwSFhtTQ?oc=5",
      "tags": [
       "fr",
       "power",
-      "regulation",
-      "build",
-      "renewables",
       "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Watts Else",
-      "pv magazine France"
+      "Les Echos"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "Idéal Investisseur",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEt3QUhTVVpiUWdRVXF4SVRoOU5ZSjB6bEk3Tk5BbzBnTmlBX0FrdVIwcmZTSGJHYmp3WFdzbk1NT1BqVlB2T0ItLTF5MDFGLTZibEJjaWJtQmYwc0xERm9oazRYV0VYYlBDUWM5WHJocW1SNlFUXzlPYTlmc09FTnJ6VTM2UzZWWGhxRHVyRXMySVN6bFhzaDBCUi0xMVV3V2FacEJKNHBZNC15VGw1UVlRYlJiSmFoQnBvV25hZHBUSlNLblRDX1RSUzFJNWc?oc=5"
+      },
+      {
+       "source": "La Croix",
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWEkyRThBcWVyNk1ESHF3TFNkS0JodTRjQ1RaazYyR0xvVjMxUzh1U19INUlHbnFSemZTbmdYeEpuMVJqb25KelNySzQzUThnWnNKRnlpR3hRRHNCNXRVb2xQZEhBUHM4a2dxN01ReXhpb2s4QlNOMjBUVVhoZ1FqNWEyR2REaW9EM2hJT2twbzFibno5X3FFSzl2cGRwbXVLQV91M1JQdXpoRVhGSlhIUC1uR2x6Q3c3YlJCa0FTREcxZXdXNS1yZWM1NXRzV1VOd2dKbTBJbDVnbFFRQkdDb25yNA?oc=5"
+      },
+      {
+       "source": "Le Monde.fr",
+       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWlNoQ2lsNGZJRWo5RjdtN0xiQWhoZVBNdjhLYVBBMGxiTlpaUEVPQU1VMXRlLU9UZkQxOU1IZjB2RzJXN29HeFJSNm4xR0NsTDFWYWR2bXZjcmdWM0NnVmNWSThhbzZvRHRiNko5VzJxb1d4cVZfNDR1WS13M2FDU0N5MGFvYzFVN25uOVZ5RG5rNGpqVm8yNkQ1WWRidjdzekZEVFZ6QlRoeWtHNnN4ejlFR2dfb05UQkVlSEtGNDA3UTFxQlhkOFc4dEFuYmVBb2dzU21aS2xWVXo0aUlUclExMWVQWTJEcTFYVnhHSHp6cUFiMTBMbGdiM2VSU3BOUXh1WnlpTVI1NVpuZ2lmSjlR?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Les clauses écrites dans les contrats d'apport d'affaires solaires déterminent qui porte le risque en cas de litige.",
-     "what_en": "The written clauses in solar business contracts determine who bears the risk in case of a dispute.",
+     "what": "Le groupement Nexen-EPR2 construira le génie civil des six premiers réacteurs.",
+     "what_en": "The Nexen-EPR2 consortium will build the civil works of the first six reactors.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rgefronde68225823244html",
-     "title": "Budget 2027 : le passage en force de l’Etat sur la résiliation des contrats solaires provoque une large fronde",
-     "link": "https://www.lemonde.fr/planete/article/2026/12/17/budget-2027-le-passage-en-force-de-l-etat-sur-la-resiliation-des-contrats-solaires-provoque-une-large-fronde_6822582_3244.html",
+     "id": "tfut0heu3liwfjnq1ffswoc5",
+     "title": "La CRE valide la première feuille de route des flexibilités électriques à l'horizon 2035",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOGZHeWd6YnFzdmNQeGo4LTM3U1NhSEMxYzZUc2ZfOTdVZkpVR2NoanlkTmhRWHFMVnlYLVdIajByZ0VNTmdCZjV0b053R2ZTSXprdEdOOVhUT18wVjIyYUd4VmdxSVEzSTZUMEItUk5uYzZvYnNsakUzR3VNTlRDZFVSNHVRRVlYU2tFZlFveHNRQVJueDJwTkc1Q2xUbG1uTDNjYUpJSHRPVjEtRjVWM1Y5T0lmR29nSTBsemN0cVM4LUlUQmdtalVfVkxwZlI1WTFUT0hEU3liWFJNQ1FfSw?oc=5",
      "tags": [
       "fr",
-      "renewables"
+      "regulation",
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "Le Monde · Énergies"
+      "Environnement Magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le gouvernement veut mettre un terme à 220 000 contrats solaires accusés de peser sur les finances publiques.",
-     "what_en": "The government wants to terminate 220,000 solar contracts accused of weighing on public finances.",
+     "what": "La feuille de route fixe les besoins de flexibilité du système électrique jusqu'en 2035.",
+     "what_en": "The roadmap sets the power system's flexibility needs up to 2035.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "njwwxlndruytvwulzruleoc5",
+     "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WYTFfaExCMGhYaXctRmRyN05ISERBMW1MLUlxX2xZNkphUHRjdGJRVnhBQlotaUNFZDZBZ2tSWlYwSzlWYXczUjNjQm5paVNY0gFWQVVfeXFMTkFrYXl5YlVEMWowV2NxWno1dUVQSDNRUjZ4N3kteF9RclJURmpCUk9zMkY3V09uRjFzRlZuX2lUS0NVYUk2TlNjWWxlNDRuYTVwUlZRUlE?oc=5",
+     "tags": [
+      "markets",
+      "watch",
+      "geopolitics",
+      "gas",
+      "power"
+     ],
+     "section": "markets",
+     "sources": [
+      "Business Recorder"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les Houthis revendiquent des frappes sur une usine de gaz, des centrales et des raffineries en Arabie saoudite.",
+     "what_en": "The Houthis claim strikes on a gas plant, power stations and refineries in Saudi Arabia.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fz0me9ieepqemrqatlwtqoc5",
+     "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
+     "tags": [
+      "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les primes d'assurance guerre des navires montent encore après la dernière vague d'attaques.",
+     "what_en": "Ships' war-risk premiums rise again after the latest wave of attacks.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "elaguerre68228843210html",
+     "title": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
+     "link": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
+     "tags": [
+      "fr",
+      "geopolitics",
+      "markets",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Le Monde · Énergies",
+      "Prix du baril"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décompte couvre les navires commerciaux visés depuis le début de la guerre.",
+     "what_en": "The count covers commercial ships targeted since the war began.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "targetaftereugrantaction",
+     "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+     "link": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Celtic Interconnector garde sa mise en service fin 2028 après une action sur la subvention européenne.",
+     "what_en": "The Celtic Interconnector keeps its late-2028 start after action on its EU grant.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ewableslawandgridpackage",
+     "title": "German Bundesrat approves 2027 renewables law and grid package",
+     "link": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
+     "tags": [
+      "power",
+      "build",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Bundesrat adopte la loi allemande sur les renouvelables 2027 et le paquet réseaux.",
+     "what_en": "The Bundesrat passes Germany's 2027 renewables law and grid package.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mj4mdhcmfv3tlvkeu5cuqoc5",
+     "title": "EU carbon prices tipped to jump 20% as supply tightens",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9RcVAzcFJkc1dMRlFlR3J4UzRUT05yZ2xneHEwdGRtZ283NFBGcG9xTUNPWHlWWXk3RXg1OTVmM3V4d01sNFhheHROT3B0eS1rMFBCOWl0UGJtclFmbDJOdk44SHZ3aGNyLXVmbmVxTEhpUEJ2QXg0N05fdDg4OElRRG9kVTZLTzJhdmJ4MDhCMFV3TlVKeU5CUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des analystes voient le CO₂ européen monter de 20 % avec un resserrement de l'offre de quotas.",
+     "what_en": "Analysts see EU carbon rising 20 % as allowance supply tightens.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fc2lqltdtq1fhclnomm44oc5",
+     "title": "Industrie : Olivier Lamarre à la direction de la production nucléaire et thermique d’EDF, David Cavaillolès chez Maiaspace, Jean-Brice Dumont chez MBDA... Les derniers mouvements parmi les dirigeants des entreprises…",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQYXNhLWNfWDY1N1dMY1FJLUM0NnVveC1VRTlkUUlteVBPSGFDMUc5WmpQbXlqbU11eVp3aDZ3bmVsYVBMOTY0ekx5QkwySWRNTDFaYmpEVWFvZ1R0b2NCeFM2X1ZuTWEybU1pMnVwcktHMXd2XzQ5R1hVcHVrdlpOWnpJZHlLM25nSUhhVUh6NkVzNTAtOE5UNGNtb1dua3lvOHJoLXhpeVFRMzYxcGFmX0dtYTNVXzgyUHNHR0w0WWdRQlBOdEVUNWw5bkxUQUhuV3c3OUNZX0lHOU44VnB1RV9xLWJDbzhHak5PZ0cwVDJzZTl6ZUNTLUxiUURMUnRsZ2FRYkJyTFBjNm1MYnFRU0VIcE9rc0Q1QjY0Y19SMWN3TGNnOTFDS3VZXy1id1BxdERWSFhiS1A1ZHB1Q3hob2xHX05hNnFFVWNIZDdEZV83YkJnYVZ2UHU3TU8zdUtrQUUyZVU5MjNXZG5ya2FZallNMXlQc1NWa3BieWlGRXo0SE1Kb29aOGduM1F0VWFFc2lQLTdtQ1FHclNoMm44?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF nomme un nouveau directeur de la production nucléaire et thermique.",
+     "what_en": "EDF appoints a new head of nuclear and thermal generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nceshexagoneolien2026242",
+     "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+     "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE maintient la certification de RTE comme gestionnaire de réseau indépendant.",
+     "what_en": "The CRE keeps RTE's certification as an independent grid operator.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tazk5xeejcs0fozwi0dleoc5",
+     "title": "Etats-Unis : TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Y0NxcllYV2I2TmJobmZ0VmtLUkt0bzdrTVlHUW5qX0szQVlIdm9WcHVRU1V1a1RIS21fdGU5ODRGMzl1WkhqWExaNkRDMC1kSXcxU0FfZUtaZk5xeEJCS0FOZWI0dlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "fr",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "Business Wire",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les deux groupes développeront ensemble de nouvelles lignes de liquéfaction de GNL aux États-Unis.",
+     "what_en": "The two groups will jointly develop new LNG liquefaction trains in the United States.",
      "for_you": null,
      "for_you_en": null
     }
@@ -678,182 +971,283 @@
     "agenda",
     "post"
    ],
-   "headline": "La CRE prolonge coopération avec Agence danoise",
-   "headline_en": "CRE extends cooperation with Danish Energy Agency",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ulwumhctwrnnhngvunpagoc5",
-     "title": "Statkraft signs PPA for Cambridgeshire solar farm",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQLW1xZGNTVUFfV3NXLWhZdFV0QVRKLTk3QkxyUmtVN0Q5ZzJQMjBvZkhJcm1sX0FPb0JqanVqY2FiWDh1UkhLZ0VfTjU5RTN2RldBYU8wOFlyVkpZLUd6N2hjXzU5b21qdm5ibHczTzF2Vk5rWkNvaXIzSHNyUVMwNF9maThfR1RfWUlwUmhCTWRnNHNGVUNpag?oc=5",
+     "id": "r2027lepointsurlarticle1",
+     "title": "Contrats d’achat d’électricité photovoltaïque « S06-S10 » : l’Assemblée nationale adopte définitivement la loi de finances pour 2027. Le point sur l’article 165 qui prévoit leur résiliation anticipée",
+     "link": "https://www.gossement-avocats.com/blog/contrats-dachat-delectricite-photovoltaique-s06-s10-lassemblee-nationale-adopte-definitivement-la-loi-de-finances-pour-2027-le-point-sur-larticle-1/",
      "tags": [
-      "markets",
       "fr",
-      "watch",
+      "regulation",
+      "power",
+      "support",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine Global"
+      "Gossement Avocats"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Statkraft signe PPA pour ferme solaire",
-     "what_en": "Statkraft signs PPA for solar farm",
+     "what": "Le vote du 18 décembre rend définitive la résiliation anticipée des contrats d'achat des installations solaires de 2006 à 2010.",
+     "what_en": "The 18 December vote makes final the early termination of the purchase contracts of 2006–2010 solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ctivesbilansprevisonnels",
-     "title": "Les bilans prévisionnels",
-     "link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
+     "id": "lu0nthmrlnoejzwsfhttqoc5",
+     "title": "Bouygues, Eiffage et Vinci ont signé un contrat de 14 milliards d'euros avec EDF pour les EPR2",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMFF3V2RITFNVeHFad1hYRmlScjdyS1Myc2o4cjF1bjRGdlkyRU54b1FrdlRJS0Q0QU1aMDNaaXp5SmFxLUZRSGdKZWpZVmJfUEJ5WWJOSHF1VHBROS1qdWpsNE5SbTU2NUdhdkpTV0w1b1FxTndWdGdNQnJaREhTNk9Jc3dDZmVKTHBLQ2pzSG5rZTNubkRNVTVxaFZDNmc5ZVR3bU9CX1hXMUl1RFdhdkdlX1NfN0hJN05EeXM5eDFSSkNQS01oREZhVVpMNEN6czZNRG5kQ1duNlhkRlhFVGR3VGZBVEtPNlU0NThmRlNoejZwSFhtTQ?oc=5",
      "tags": [
       "fr",
       "power",
-      "markets",
-      "report",
-      "major"
-     ],
-     "sources": [
-      "RTE"
-     ],
-     "free": null,
-     "report_link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "report_name": "Bilan prévisionnel (RTE)",
-     "what": "Bilan prévisionnel traite équilibre offre et demande",
-     "what_en": "Forecast balance sheet deals with supply and demand balance",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "faveurdeleolienenmerhtml",
-     "title": "La CRE et l'Agence danoise de l'énergie prolongent leur coopération en faveur de l'éolien en mer",
-     "link": "https://www.cre.fr/actualites/toute-lactualite/la-cre-et-lagence-danoise-de-lenergie-prolongent-leur-cooperation-en-faveur-de-leolien-en-mer.html",
-     "tags": [
-      "fr",
-      "regulation",
-      "renewables"
-     ],
-     "sources": [
-      "CRE"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "La coopération vise à favoriser les échanges sur le développement de l'éolien en mer, la CRE promeut ainsi le partage de bonnes pratiques en matière de régulation et de transition énergétique.",
-     "what_en": "The cooperation aims to facilitate exchanges on offshore wind development, the CRE thus promotes the sharing of best practices in regulation and energy transition.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "esquievitentleslitigessu",
-     "title": "Contrat d’apport d’affaires dans le solaire : les clauses qui évitent les litiges sur la commission",
-     "link": "https://wattselse.com/veille/article/4966/contrat-dapport-daffaires-dans-le-solaire-les-clauses-qui-evitent-les-litiges-su",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "build",
-      "renewables",
       "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Watts Else",
-      "pv magazine France"
+      "Les Echos"
      ],
-     "free": null,
+     "free": [
+      {
+       "source": "Idéal Investisseur",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEt3QUhTVVpiUWdRVXF4SVRoOU5ZSjB6bEk3Tk5BbzBnTmlBX0FrdVIwcmZTSGJHYmp3WFdzbk1NT1BqVlB2T0ItLTF5MDFGLTZibEJjaWJtQmYwc0xERm9oazRYV0VYYlBDUWM5WHJocW1SNlFUXzlPYTlmc09FTnJ6VTM2UzZWWGhxRHVyRXMySVN6bFhzaDBCUi0xMVV3V2FacEJKNHBZNC15VGw1UVlRYlJiSmFoQnBvV25hZHBUSlNLblRDX1RSUzFJNWc?oc=5"
+      },
+      {
+       "source": "La Croix",
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWEkyRThBcWVyNk1ESHF3TFNkS0JodTRjQ1RaazYyR0xvVjMxUzh1U19INUlHbnFSemZTbmdYeEpuMVJqb25KelNySzQzUThnWnNKRnlpR3hRRHNCNXRVb2xQZEhBUHM4a2dxN01ReXhpb2s4QlNOMjBUVVhoZ1FqNWEyR2REaW9EM2hJT2twbzFibno5X3FFSzl2cGRwbXVLQV91M1JQdXpoRVhGSlhIUC1uR2x6Q3c3YlJCa0FTREcxZXdXNS1yZWM1NXRzV1VOd2dKbTBJbDVnbFFRQkdDb25yNA?oc=5"
+      },
+      {
+       "source": "Le Monde.fr",
+       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWlNoQ2lsNGZJRWo5RjdtN0xiQWhoZVBNdjhLYVBBMGxiTlpaUEVPQU1VMXRlLU9UZkQxOU1IZjB2RzJXN29HeFJSNm4xR0NsTDFWYWR2bXZjcmdWM0NnVmNWSThhbzZvRHRiNko5VzJxb1d4cVZfNDR1WS13M2FDU0N5MGFvYzFVN25uOVZ5RG5rNGpqVm8yNkQ1WWRidjdzekZEVFZ6QlRoeWtHNnN4ejlFR2dfb05UQkVlSEtGNDA3UTFxQlhkOFc4dEFuYmVBb2dzU21aS2xWVXo0aUlUclExMWVQWTJEcTFYVnhHSHp6cUFiMTBMbGdiM2VSU3BOUXh1WnlpTVI1NVpuZ2lmSjlR?oc=5"
+      }
+     ],
      "report_link": null,
      "report_name": null,
-     "what": "Clauses écrites déterminent risque de litige",
-     "what_en": "Written clauses determine risk of dispute",
+     "what": "Le groupement Nexen-EPR2 construira le génie civil des six premiers réacteurs.",
+     "what_en": "The Nexen-EPR2 consortium will build the civil works of the first six reactors.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "leslittoralinterieur2033",
-     "title": "Électricité en Guyane : ce que veut dire « 100 % renouvelable » sur le littoral et dans l’intérieur",
-     "link": "https://lenergeek.com/2026/12/18/guyane-electricite-ppe-renouvelables-littoral-interieur-2033/",
+     "id": "tfut0heu3liwfjnq1ffswoc5",
+     "title": "La CRE valide la première feuille de route des flexibilités électriques à l'horizon 2035",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOGZHeWd6YnFzdmNQeGo4LTM3U1NhSEMxYzZUc2ZfOTdVZkpVR2NoanlkTmhRWHFMVnlYLVdIajByZ0VNTmdCZjV0b053R2ZTSXprdEdOOVhUT18wVjIyYUd4VmdxSVEzSTZUMEItUk5uYzZvYnNsakUzR3VNTlRDZFVSNHVRRVlYU2tFZlFveHNRQVJueDJwTkc1Q2xUbG1uTDNjYUpJSHRPVjEtRjVWM1Y5T0lmR29nSTBsemN0cVM4LUlUQmdtalVfVkxwZlI1WTFUT0hEU3liWFJNQ1FfSw?oc=5",
      "tags": [
       "fr",
-      "power",
       "regulation",
-      "renewables"
+      "watch"
      ],
+     "section": "regulation",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "Environnement Magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Projet vise mix électrique 100% renouvelable en 2033",
-     "what_en": "Project aims for 100% renewable energy mix by 2033",
-     "for_you": "Objectif pour le littoral guyanais en 2033",
-     "for_you_en": "Goal for the Guyanese coast by 2033"
-    },
-    {
-     "id": "toconsommationcollective",
-     "title": "Malgré notre mobilisation, le gouvernement acte la fin de l’accise pour les projets d’autoconsommation collective",
-     "link": "https://energie-partagee.org/le-budget-2027-signe-un-coup-darret-brutal-pour-les-operations-dautoconsommation-collective/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "sources": [
-      "Énergie Partagée"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Avec le passage du budget à coup de 49,3 et la fin de l'accise, le gouvernement met un coup d'arrêt brutal à des centaines d'opérations d'autoconsommation collective ; ce malgré les alertes répétées d'Énergie Partagée et ses partenaires.",
-     "what_en": null,
+     "what": "La feuille de route fixe les besoins de flexibilité du système électrique jusqu'en 2035.",
+     "what_en": "The roadmap sets the power system's flexibility needs up to 2035.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ztvnptwzrskjjcw1nqwfnoc5",
-     "title": "Chint mise sur les disjoncteurs intelligents et prépare les architectures photovoltaïques en 2 000 V",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbXdHeDQzSDlKcFVRZ0JPVzZVbzNSTTRFUGYzQlZtcTVLNzh6MUVjeGdVZm5scW5tSHhQbkdoREhKUFMyREJVNG12LWktV0NuYS1CMm85R3E5U19UZUltZ2Rsd3BsWlZwZ2NZSHdxU21adldKbzRRSFBjbFp1dktfMDlST3U2VW92MjFUOVFHX0JIcEFacmxUSkhRT0tTRkVQaFpSbWNNSzhwXzRQT3R4X2dZM3N1Zm9LSExKS1RMZFpZNGFQOUlzTVNPTWZRSkJjcW1nQWFn?oc=5",
+     "id": "njwwxlndruytvwulzruleoc5",
+     "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WYTFfaExCMGhYaXctRmRyN05ISERBMW1MLUlxX2xZNkphUHRjdGJRVnhBQlotaUNFZDZBZ2tSWlYwSzlWYXczUjNjQm5paVNY0gFWQVVfeXFMTkFrYXl5YlVEMWowV2NxWno1dUVQSDNRUjZ4N3kteF9RclJURmpCUk9zMkY3V09uRjFzRlZuX2lUS0NVYUk2TlNjWWxlNDRuYTVwUlZRUlE?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
+      "markets",
+      "watch",
+      "geopolitics",
+      "gas",
+      "power"
      ],
+     "section": "markets",
      "sources": [
-      "pv magazine France",
-      "Watts Else"
+      "Business Recorder"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le passage à 2 000 V DC toucherait toute la chaîne électrique des grandes centrales photovoltaïques et du stockage, des modules aux protections et au câblage. Les gains de pertes et de coûts sont avancés par Chint, tandis que la…",
-     "what_en": null,
-     "for_you": "Arrivée sur le marché européen dans 5 ans",
-     "for_you_en": "Arrival on the European market within 5 years"
+     "what": "Les Houthis revendiquent des frappes sur une usine de gaz, des centrales et des raffineries en Arabie saoudite.",
+     "what_en": "The Houthis claim strikes on a gas plant, power stations and refineries in Saudi Arabia.",
+     "for_you": null,
+     "for_you_en": null
     },
     {
-     "id": "ransitionpasunevueesprit",
-     "title": "La transition n’est certainement pas une vue de l’esprit",
-     "link": "https://www.transitionsenergies.com/transition-pas-une-vue-esprit/",
+     "id": "fz0me9ieepqemrqatlwtqoc5",
+     "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "renewables"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "Transitions & Énergies",
-      "Watts Else"
+      "Bloomberg"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le choix de l'indicateur détermine le diagnostic : mesurée sur l'agrégat d'énergie primaire, la transition paraît fictive ; mesurée sur les ventes neuves, les investissements et l'énergie utile, la substitution est déjà chiffrable. C'est…",
-     "what_en": null,
+     "what": "Les primes d'assurance guerre des navires montent encore après la dernière vague d'attaques.",
+     "what_en": "Ships' war-risk premiums rise again after the latest wave of attacks.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "elaguerre68228843210html",
+     "title": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
+     "link": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
+     "tags": [
+      "fr",
+      "geopolitics",
+      "markets",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Le Monde · Énergies",
+      "Prix du baril"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décompte couvre les navires commerciaux visés depuis le début de la guerre.",
+     "what_en": "The count covers commercial ships targeted since the war began.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "targetaftereugrantaction",
+     "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+     "link": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Celtic Interconnector garde sa mise en service fin 2028 après une action sur la subvention européenne.",
+     "what_en": "The Celtic Interconnector keeps its late-2028 start after action on its EU grant.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ewableslawandgridpackage",
+     "title": "German Bundesrat approves 2027 renewables law and grid package",
+     "link": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
+     "tags": [
+      "power",
+      "build",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Bundesrat adopte la loi allemande sur les renouvelables 2027 et le paquet réseaux.",
+     "what_en": "The Bundesrat passes Germany's 2027 renewables law and grid package.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mj4mdhcmfv3tlvkeu5cuqoc5",
+     "title": "EU carbon prices tipped to jump 20% as supply tightens",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9RcVAzcFJkc1dMRlFlR3J4UzRUT05yZ2xneHEwdGRtZ283NFBGcG9xTUNPWHlWWXk3RXg1OTVmM3V4d01sNFhheHROT3B0eS1rMFBCOWl0UGJtclFmbDJOdk44SHZ3aGNyLXVmbmVxTEhpUEJ2QXg0N05fdDg4OElRRG9kVTZLTzJhdmJ4MDhCMFV3TlVKeU5CUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des analystes voient le CO₂ européen monter de 20 % avec un resserrement de l'offre de quotas.",
+     "what_en": "Analysts see EU carbon rising 20 % as allowance supply tightens.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fc2lqltdtq1fhclnomm44oc5",
+     "title": "Industrie : Olivier Lamarre à la direction de la production nucléaire et thermique d’EDF, David Cavaillolès chez Maiaspace, Jean-Brice Dumont chez MBDA... Les derniers mouvements parmi les dirigeants des entreprises…",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQYXNhLWNfWDY1N1dMY1FJLUM0NnVveC1VRTlkUUlteVBPSGFDMUc5WmpQbXlqbU11eVp3aDZ3bmVsYVBMOTY0ekx5QkwySWRNTDFaYmpEVWFvZ1R0b2NCeFM2X1ZuTWEybU1pMnVwcktHMXd2XzQ5R1hVcHVrdlpOWnpJZHlLM25nSUhhVUh6NkVzNTAtOE5UNGNtb1dua3lvOHJoLXhpeVFRMzYxcGFmX0dtYTNVXzgyUHNHR0w0WWdRQlBOdEVUNWw5bkxUQUhuV3c3OUNZX0lHOU44VnB1RV9xLWJDbzhHak5PZ0cwVDJzZTl6ZUNTLUxiUURMUnRsZ2FRYkJyTFBjNm1MYnFRU0VIcE9rc0Q1QjY0Y19SMWN3TGNnOTFDS3VZXy1id1BxdERWSFhiS1A1ZHB1Q3hob2xHX05hNnFFVWNIZDdEZV83YkJnYVZ2UHU3TU8zdUtrQUUyZVU5MjNXZG5ya2FZallNMXlQc1NWa3BieWlGRXo0SE1Kb29aOGduM1F0VWFFc2lQLTdtQ1FHclNoMm44?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF nomme un nouveau directeur de la production nucléaire et thermique.",
+     "what_en": "EDF appoints a new head of nuclear and thermal generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nceshexagoneolien2026242",
+     "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+     "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE maintient la certification de RTE comme gestionnaire de réseau indépendant.",
+     "what_en": "The CRE keeps RTE's certification as an independent grid operator.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tazk5xeejcs0fozwi0dleoc5",
+     "title": "Etats-Unis : TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Y0NxcllYV2I2TmJobmZ0VmtLUkt0bzdrTVlHUW5qX0szQVlIdm9WcHVRU1V1a1RIS21fdGU5ODRGMzl1WkhqWExaNkRDMC1kSXcxU0FfZUtaZk5xeEJCS0FOZWI0dlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "fr",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "Business Wire",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les deux groupes développeront ensemble de nouvelles lignes de liquéfaction de GNL aux États-Unis.",
+     "what_en": "The two groups will jointly develop new LNG liquefaction trains in the United States.",
      "for_you": null,
      "for_you_en": null
     }
@@ -881,187 +1275,285 @@
     "agenda",
     "post"
    ],
-   "headline": "Statkraft signe un PPA pour un parc solaire au Royaume-Uni",
-   "headline_en": "Statkraft signs PPA for UK solar farm",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "rcambridgeshiresolarfarm",
-     "title": "Statkraft signs PPA for Cambridgeshire solar farm",
-     "link": "https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
+     "id": "r2027lepointsurlarticle1",
+     "title": "Contrats d’achat d’électricité photovoltaïque « S06-S10 » : l’Assemblée nationale adopte définitivement la loi de finances pour 2027. Le point sur l’article 165 qui prévoit leur résiliation anticipée",
+     "link": "https://www.gossement-avocats.com/blog/contrats-dachat-delectricite-photovoltaique-s06-s10-lassemblee-nationale-adopte-definitivement-la-loi-de-finances-pour-2027-le-point-sur-larticle-1/",
      "tags": [
+      "fr",
+      "regulation",
       "power",
       "support",
-      "deal",
-      "regulation",
-      "markets",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "pv magazine",
-      "pv magazine Global"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Statkraft signe un PPA avec Anesco pour le parc solaire de Woodwalton",
-     "what_en": "Statkraft signs PPA with Anesco for Woodwalton solar farm",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "ctivesbilansprevisonnels",
-     "title": "Les bilans prévisionnels",
-     "link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "tags": [
-      "fr",
-      "power",
-      "markets",
-      "report",
-      "major"
-     ],
-     "sources": [
-      "RTE"
-     ],
-     "free": null,
-     "report_link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "report_name": "Bilan prévisionnel (RTE)",
-     "what": "Le bilan prévisionnel est un document de prospective qui traite de l’équilibre entre l’offre et la demande d’électricité.",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "esquievitentleslitigessu",
-     "title": "Contrat d’apport d’affaires dans le solaire : les clauses qui évitent les litiges sur la commission",
-     "link": "https://wattselse.com/veille/article/4966/contrat-dapport-daffaires-dans-le-solaire-les-clauses-qui-evitent-les-litiges-su",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
-      "build",
-      "renewables",
-      "watch"
-     ],
-     "sources": [
-      "Watts Else",
-      "pv magazine France"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les clauses écrites déterminent qui porte le risque de contentieux",
-     "what_en": "Written clauses determine who bears the risk of disputes",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "leslittoralinterieur2033",
-     "title": "Électricité en Guyane : ce que veut dire « 100 % renouvelable » sur le littoral et dans l’intérieur",
-     "link": "https://lenergeek.com/2026/12/18/guyane-electricite-ppe-renouvelables-littoral-interieur-2033/",
-     "tags": [
-      "fr",
-      "power",
-      "regulation",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "Gossement Avocats"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "La Guyane vise un mix électrique 100 % renouvelable sur le littoral en 2033",
-     "what_en": "French Guiana aims for 100% renewable electricity mix on the coast by 2033",
+     "what": "Le vote du 18 décembre rend définitive la résiliation anticipée des contrats d'achat des installations solaires de 2006 à 2010.",
+     "what_en": "The 18 December vote makes final the early termination of the purchase contracts of 2006–2010 solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "m1jrmfxszrwmgoyd29qygoc5",
-     "title": "OX2 buys 70-MW permitted wind, BESS project in Finland",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdVBEeEVVNlVHZ25NdjN6dEdvU2x6Tkx5S1c5Z3JKREV3Vy1pWEdFeFctZnR3LVFYYmIyUHI3R19IeDZFbE1mekttT2ZVN0JPaWlVbWVrc0tTeUxWRDFOelZGRF9lbnRyQjZwYnpWWGxXSldQQmduY0tDWjJ1UXlaZUExWC0tRFZqdm1jRmFXSzRWMGoyd29qYg?oc=5",
+     "id": "lu0nthmrlnoejzwsfhttqoc5",
+     "title": "Bouygues, Eiffage et Vinci ont signé un contrat de 14 milliards d'euros avec EDF pour les EPR2",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMFF3V2RITFNVeHFad1hYRmlScjdyS1Myc2o4cjF1bjRGdlkyRU54b1FrdlRJS0Q0QU1aMDNaaXp5SmFxLUZRSGdKZWpZVmJfUEJ5WWJOSHF1VHBROS1qdWpsNE5SbTU2NUdhdkpTV0w1b1FxTndWdGdNQnJaREhTNk9Jc3dDZmVKTHBLQ2pzSG5rZTNubkRNVTVxaFZDNmc5ZVR3bU9CX1hXMUl1RFdhdkdlX1NfN0hJN05EeXM5eDFSSkNQS01oREZhVVpMNEN6czZNRG5kQ1duNlhkRlhFVGR3VGZBVEtPNlU0NThmRlNoejZwSFhtTQ?oc=5",
      "tags": [
-      "renewables",
+      "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": [
+      {
+       "source": "Idéal Investisseur",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEt3QUhTVVpiUWdRVXF4SVRoOU5ZSjB6bEk3Tk5BbzBnTmlBX0FrdVIwcmZTSGJHYmp3WFdzbk1NT1BqVlB2T0ItLTF5MDFGLTZibEJjaWJtQmYwc0xERm9oazRYV0VYYlBDUWM5WHJocW1SNlFUXzlPYTlmc09FTnJ6VTM2UzZWWGhxRHVyRXMySVN6bFhzaDBCUi0xMVV3V2FacEJKNHBZNC15VGw1UVlRYlJiSmFoQnBvV25hZHBUSlNLblRDX1RSUzFJNWc?oc=5"
+      },
+      {
+       "source": "La Croix",
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWEkyRThBcWVyNk1ESHF3TFNkS0JodTRjQ1RaazYyR0xvVjMxUzh1U19INUlHbnFSemZTbmdYeEpuMVJqb25KelNySzQzUThnWnNKRnlpR3hRRHNCNXRVb2xQZEhBUHM4a2dxN01ReXhpb2s4QlNOMjBUVVhoZ1FqNWEyR2REaW9EM2hJT2twbzFibno5X3FFSzl2cGRwbXVLQV91M1JQdXpoRVhGSlhIUC1uR2x6Q3c3YlJCa0FTREcxZXdXNS1yZWM1NXRzV1VOd2dKbTBJbDVnbFFRQkdDb25yNA?oc=5"
+      },
+      {
+       "source": "Le Monde.fr",
+       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWlNoQ2lsNGZJRWo5RjdtN0xiQWhoZVBNdjhLYVBBMGxiTlpaUEVPQU1VMXRlLU9UZkQxOU1IZjB2RzJXN29HeFJSNm4xR0NsTDFWYWR2bXZjcmdWM0NnVmNWSThhbzZvRHRiNko5VzJxb1d4cVZfNDR1WS13M2FDU0N5MGFvYzFVN25uOVZ5RG5rNGpqVm8yNkQ1WWRidjdzekZEVFZ6QlRoeWtHNnN4ejlFR2dfb05UQkVlSEtGNDA3UTFxQlhkOFc4dEFuYmVBb2dzU21aS2xWVXo0aUlUclExMWVQWTJEcTFYVnhHSHp6cUFiMTBMbGdiM2VSU3BOUXh1WnlpTVI1NVpuZ2lmSjlR?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le groupement Nexen-EPR2 construira le génie civil des six premiers réacteurs.",
+     "what_en": "The Nexen-EPR2 consortium will build the civil works of the first six reactors.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tfut0heu3liwfjnq1ffswoc5",
+     "title": "La CRE valide la première feuille de route des flexibilités électriques à l'horizon 2035",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOGZHeWd6YnFzdmNQeGo4LTM3U1NhSEMxYzZUc2ZfOTdVZkpVR2NoanlkTmhRWHFMVnlYLVdIajByZ0VNTmdCZjV0b053R2ZTSXprdEdOOVhUT18wVjIyYUd4VmdxSVEzSTZUMEItUk5uYzZvYnNsakUzR3VNTlRDZFVSNHVRRVlYU2tFZlFveHNRQVJueDJwTkc1Q2xUbG1uTDNjYUpJSHRPVjEtRjVWM1Y5T0lmR29nSTBsemN0cVM4LUlUQmdtalVfVkxwZlI1WTFUT0hEU3liWFJNQ1FfSw?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Environnement Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La feuille de route fixe les besoins de flexibilité du système électrique jusqu'en 2035.",
+     "what_en": "The roadmap sets the power system's flexibility needs up to 2035.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "njwwxlndruytvwulzruleoc5",
+     "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WYTFfaExCMGhYaXctRmRyN05ISERBMW1MLUlxX2xZNkphUHRjdGJRVnhBQlotaUNFZDZBZ2tSWlYwSzlWYXczUjNjQm5paVNY0gFWQVVfeXFMTkFrYXl5YlVEMWowV2NxWno1dUVQSDNRUjZ4N3kteF9RclJURmpCUk9zMkY3V09uRjFzRlZuX2lUS0NVYUk2TlNjWWxlNDRuYTVwUlZRUlE?oc=5",
+     "tags": [
+      "markets",
       "watch",
-      "deal",
+      "geopolitics",
+      "gas",
       "power"
      ],
+     "section": "markets",
      "sources": [
-      "Renewables Now"
+      "Business Recorder"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'acquisition d'un projet éolien et de stockage d'énergie est annoncée.",
-     "what_en": "The acquisition of a wind and energy storage project is announced.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "toconsommationcollective",
-     "title": "Malgré notre mobilisation, le gouvernement acte la fin de l’accise pour les projets d’autoconsommation collective",
-     "link": "https://energie-partagee.org/le-budget-2027-signe-un-coup-darret-brutal-pour-les-operations-dautoconsommation-collective/",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "sources": [
-      "Énergie Partagée"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Avec le passage du budget à coup de 49,3 et la fin de l'accise, le gouvernement met un coup d'arrêt brutal à des centaines d'opérations d'autoconsommation collective ; ce malgré les alertes répétées d'Énergie Partagée et ses partenaires.",
-     "what_en": null,
+     "what": "Les Houthis revendiquent des frappes sur une usine de gaz, des centrales et des raffineries en Arabie saoudite.",
+     "what_en": "The Houthis claim strikes on a gas plant, power stations and refineries in Saudi Arabia.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "j5whvhcs1fuulsdhezlueoc5",
-     "title": "YESS Power annonce pour la Roumanie une batterie de 280 MWh",
-     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOLUZhYXRGaHJDMzRuekJjLXVqYWIyMU9sMDFkMHl0V3ZDR215TGtHcmFnTVVGajNHMTFqX0RvaXR3ei1aWk9pMUo5dXlRUFJ0S0Q2UzNieWF4N3dzOWNlMjFjeTBrX09tam00R1otNldpUmYydTlucVROR0J5WHVhcS1FUUlsdHEzLUE?oc=5",
+     "id": "fz0me9ieepqemrqatlwtqoc5",
+     "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
      "tags": [
-      "fr",
-      "power",
+      "markets",
+      "geopolitics",
       "watch"
      ],
+     "section": "markets",
      "sources": [
-      "energynews.pro"
+      "Bloomberg"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Une batterie de stockage d'énergie de grande capacité est prévue.",
-     "what_en": "A large-capacity energy storage battery is planned.",
+     "what": "Les primes d'assurance guerre des navires montent encore après la dernière vague d'attaques.",
+     "what_en": "Ships' war-risk premiums rise again after the latest wave of attacks.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     },
     {
-     "id": "1e3vus5nhu1awjtbe5dsqoc5",
-     "title": "Un site de stockage d’énergie par batteries va voir le jour dans cette commune des Ardennes",
-     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQX3owOHV0b29xdmQtYks2SjRhandOX0pHWkkxamZFcmZMRGlreU9hTVF3V1V6MVVCNXRtUUM5bWRQMWZPUTc1bUFjdkxWNVdlQ3FNQ1lfbEpJM2hxVGFJN0VFa2xtWkUwdENZRHI5YXFHUENyUmlBS1ZrcVVHUkNPSnVOdHhqUFFwTU9hM0o1bkJWM0F5NTFOVHJmQzNwbzRCSVpXNnhEZUx1ZC1NVGlHSFhhbHAwSXRwaGVma1E3VUs5NHU1aWJTbE5DSQ?oc=5",
+     "id": "elaguerre68228843210html",
+     "title": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
+     "link": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
+     "tags": [
+      "fr",
+      "geopolitics",
+      "markets",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Le Monde · Énergies",
+      "Prix du baril"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décompte couvre les navires commerciaux visés depuis le début de la guerre.",
+     "what_en": "The count covers commercial ships targeted since the war began.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "targetaftereugrantaction",
+     "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+     "link": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+     "tags": [
+      "power",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Celtic Interconnector garde sa mise en service fin 2028 après une action sur la subvention européenne.",
+     "what_en": "The Celtic Interconnector keeps its late-2028 start after action on its EU grant.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ewableslawandgridpackage",
+     "title": "German Bundesrat approves 2027 renewables law and grid package",
+     "link": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
+     "tags": [
+      "power",
+      "build",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Bundesrat adopte la loi allemande sur les renouvelables 2027 et le paquet réseaux.",
+     "what_en": "The Bundesrat passes Germany's 2027 renewables law and grid package.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mj4mdhcmfv3tlvkeu5cuqoc5",
+     "title": "EU carbon prices tipped to jump 20% as supply tightens",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9RcVAzcFJkc1dMRlFlR3J4UzRUT05yZ2xneHEwdGRtZ283NFBGcG9xTUNPWHlWWXk3RXg1OTVmM3V4d01sNFhheHROT3B0eS1rMFBCOWl0UGJtclFmbDJOdk44SHZ3aGNyLXVmbmVxTEhpUEJ2QXg0N05fdDg4OElRRG9kVTZLTzJhdmJ4MDhCMFV3TlVKeU5CUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des analystes voient le CO₂ européen monter de 20 % avec un resserrement de l'offre de quotas.",
+     "what_en": "Analysts see EU carbon rising 20 % as allowance supply tightens.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fc2lqltdtq1fhclnomm44oc5",
+     "title": "Industrie : Olivier Lamarre à la direction de la production nucléaire et thermique d’EDF, David Cavaillolès chez Maiaspace, Jean-Brice Dumont chez MBDA... Les derniers mouvements parmi les dirigeants des entreprises…",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQYXNhLWNfWDY1N1dMY1FJLUM0NnVveC1VRTlkUUlteVBPSGFDMUc5WmpQbXlqbU11eVp3aDZ3bmVsYVBMOTY0ekx5QkwySWRNTDFaYmpEVWFvZ1R0b2NCeFM2X1ZuTWEybU1pMnVwcktHMXd2XzQ5R1hVcHVrdlpOWnpJZHlLM25nSUhhVUh6NkVzNTAtOE5UNGNtb1dua3lvOHJoLXhpeVFRMzYxcGFmX0dtYTNVXzgyUHNHR0w0WWdRQlBOdEVUNWw5bkxUQUhuV3c3OUNZX0lHOU44VnB1RV9xLWJDbzhHak5PZ0cwVDJzZTl6ZUNTLUxiUURMUnRsZ2FRYkJyTFBjNm1MYnFRU0VIcE9rc0Q1QjY0Y19SMWN3TGNnOTFDS3VZXy1id1BxdERWSFhiS1A1ZHB1Q3hob2xHX05hNnFFVWNIZDdEZV83YkJnYVZ2UHU3TU8zdUtrQUUyZVU5MjNXZG5ya2FZallNMXlQc1NWa3BieWlGRXo0SE1Kb29aOGduM1F0VWFFc2lQLTdtQ1FHclNoMm44?oc=5",
      "tags": [
       "fr",
       "power",
       "watch"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "L'Ardennais"
+      "L'Usine Nouvelle"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un projet de stockage d'énergie par batteries est en cours de développement.",
-     "what_en": "An energy storage project using batteries is under development.",
+     "what": "EDF nomme un nouveau directeur de la production nucléaire et thermique.",
+     "what_en": "EDF appoints a new head of nuclear and thermal generation.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
+    },
+    {
+     "id": "nceshexagoneolien2026242",
+     "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+     "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE maintient la certification de RTE comme gestionnaire de réseau indépendant.",
+     "what_en": "The CRE keeps RTE's certification as an independent grid operator.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tazk5xeejcs0fozwi0dleoc5",
+     "title": "Etats-Unis : TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Y0NxcllYV2I2TmJobmZ0VmtLUkt0bzdrTVlHUW5qX0szQVlIdm9WcHVRU1V1a1RIS21fdGU5ODRGMzl1WkhqWExaNkRDMC1kSXcxU0FfZUtaZk5xeEJCS0FOZWI0dlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "fr",
+      "power"
+     ],
+     "section": "deals",
+     "sources": [
+      "Business Wire",
+      "Boursier.com"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les deux groupes développeront ensemble de nouvelles lignes de liquéfaction de GNL aux États-Unis.",
+     "what_en": "The two groups will jointly develop new LNG liquefaction trains in the United States.",
+     "for_you": null,
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1087,184 +1579,285 @@
     "agenda",
     "post"
    ],
-   "headline": "Rosatom conforte sa position de levier d’influence du Kremlin",
-   "headline_en": "Rosatom strengthens its position as a lever of Kremlin influence",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ctivesbilansprevisonnels",
-     "title": "Les bilans prévisionnels",
-     "link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
+     "id": "r2027lepointsurlarticle1",
+     "title": "Contrats d’achat d’électricité photovoltaïque « S06-S10 » : l’Assemblée nationale adopte définitivement la loi de finances pour 2027. Le point sur l’article 165 qui prévoit leur résiliation anticipée",
+     "link": "https://www.gossement-avocats.com/blog/contrats-dachat-delectricite-photovoltaique-s06-s10-lassemblee-nationale-adopte-definitivement-la-loi-de-finances-pour-2027-le-point-sur-larticle-1/",
      "tags": [
       "fr",
+      "regulation",
       "power",
-      "markets",
-      "report",
-      "major"
+      "support",
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "RTE"
+      "Gossement Avocats"
      ],
      "free": null,
-     "report_link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "report_name": "Bilan prévisionnel (RTE)",
-     "what": "Le bilan prévisionnel traite de l’équilibre entre l’offre et la demande d’électricité.",
-     "what_en": "The forecast balance sheet deals with the balance between electricity supply and demand.",
+     "report_link": null,
+     "report_name": null,
+     "what": "Le vote du 18 décembre rend définitive la résiliation anticipée des contrats d'achat des installations solaires de 2006 à 2010.",
+     "what_en": "The 18 December vote makes final the early termination of the purchase contracts of 2006–2010 solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "letranger68228433210html",
-     "title": "Rosatom, le géant du nucléaire russe, conforte sa position de levier d’influence du Kremlin à l’étranger",
-     "link": "https://www.lemonde.fr/international/article/2026/12/18/rosatom-le-geant-du-nucleaire-russe-conforte-sa-position-de-levier-d-influence-du-kremlin-a-l-etranger_6822843_3210.html",
+     "id": "lu0nthmrlnoejzwsfhttqoc5",
+     "title": "Bouygues, Eiffage et Vinci ont signé un contrat de 14 milliards d'euros avec EDF pour les EPR2",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMFF3V2RITFNVeHFad1hYRmlScjdyS1Myc2o4cjF1bjRGdlkyRU54b1FrdlRJS0Q0QU1aMDNaaXp5SmFxLUZRSGdKZWpZVmJfUEJ5WWJOSHF1VHBROS1qdWpsNE5SbTU2NUdhdkpTV0w1b1FxTndWdGdNQnJaREhTNk9Jc3dDZmVKTHBLQ2pzSG5rZTNubkRNVTVxaFZDNmc5ZVR3bU9CX1hXMUl1RFdhdkdlX1NfN0hJN05EeXM5eDFSSkNQS01oREZhVVpMNEN6czZNRG5kQ1duNlhkRlhFVGR3VGZBVEtPNlU0NThmRlNoejZwSFhtTQ?oc=5",
      "tags": [
       "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": [
+      {
+       "source": "Idéal Investisseur",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEt3QUhTVVpiUWdRVXF4SVRoOU5ZSjB6bEk3Tk5BbzBnTmlBX0FrdVIwcmZTSGJHYmp3WFdzbk1NT1BqVlB2T0ItLTF5MDFGLTZibEJjaWJtQmYwc0xERm9oazRYV0VYYlBDUWM5WHJocW1SNlFUXzlPYTlmc09FTnJ6VTM2UzZWWGhxRHVyRXMySVN6bFhzaDBCUi0xMVV3V2FacEJKNHBZNC15VGw1UVlRYlJiSmFoQnBvV25hZHBUSlNLblRDX1RSUzFJNWc?oc=5"
+      },
+      {
+       "source": "La Croix",
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWEkyRThBcWVyNk1ESHF3TFNkS0JodTRjQ1RaazYyR0xvVjMxUzh1U19INUlHbnFSemZTbmdYeEpuMVJqb25KelNySzQzUThnWnNKRnlpR3hRRHNCNXRVb2xQZEhBUHM4a2dxN01ReXhpb2s4QlNOMjBUVVhoZ1FqNWEyR2REaW9EM2hJT2twbzFibno5X3FFSzl2cGRwbXVLQV91M1JQdXpoRVhGSlhIUC1uR2x6Q3c3YlJCa0FTREcxZXdXNS1yZWM1NXRzV1VOd2dKbTBJbDVnbFFRQkdDb25yNA?oc=5"
+      },
+      {
+       "source": "Le Monde.fr",
+       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWlNoQ2lsNGZJRWo5RjdtN0xiQWhoZVBNdjhLYVBBMGxiTlpaUEVPQU1VMXRlLU9UZkQxOU1IZjB2RzJXN29HeFJSNm4xR0NsTDFWYWR2bXZjcmdWM0NnVmNWSThhbzZvRHRiNko5VzJxb1d4cVZfNDR1WS13M2FDU0N5MGFvYzFVN25uOVZ5RG5rNGpqVm8yNkQ1WWRidjdzekZEVFZ6QlRoeWtHNnN4ejlFR2dfb05UQkVlSEtGNDA3UTFxQlhkOFc4dEFuYmVBb2dzU21aS2xWVXo0aUlUclExMWVQWTJEcTFYVnhHSHp6cUFiMTBMbGdiM2VSU3BOUXh1WnlpTVI1NVpuZ2lmSjlR?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le groupement Nexen-EPR2 construira le génie civil des six premiers réacteurs.",
+     "what_en": "The Nexen-EPR2 consortium will build the civil works of the first six reactors.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tfut0heu3liwfjnq1ffswoc5",
+     "title": "La CRE valide la première feuille de route des flexibilités électriques à l'horizon 2035",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOGZHeWd6YnFzdmNQeGo4LTM3U1NhSEMxYzZUc2ZfOTdVZkpVR2NoanlkTmhRWHFMVnlYLVdIajByZ0VNTmdCZjV0b053R2ZTSXprdEdOOVhUT18wVjIyYUd4VmdxSVEzSTZUMEItUk5uYzZvYnNsakUzR3VNTlRDZFVSNHVRRVlYU2tFZlFveHNRQVJueDJwTkc1Q2xUbG1uTDNjYUpJSHRPVjEtRjVWM1Y5T0lmR29nSTBsemN0cVM4LUlUQmdtalVfVkxwZlI1WTFUT0hEU3liWFJNQ1FfSw?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Environnement Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La feuille de route fixe les besoins de flexibilité du système électrique jusqu'en 2035.",
+     "what_en": "The roadmap sets the power system's flexibility needs up to 2035.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "njwwxlndruytvwulzruleoc5",
+     "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WYTFfaExCMGhYaXctRmRyN05ISERBMW1MLUlxX2xZNkphUHRjdGJRVnhBQlotaUNFZDZBZ2tSWlYwSzlWYXczUjNjQm5paVNY0gFWQVVfeXFMTkFrYXl5YlVEMWowV2NxWno1dUVQSDNRUjZ4N3kteF9RclJURmpCUk9zMkY3V09uRjFzRlZuX2lUS0NVYUk2TlNjWWxlNDRuYTVwUlZRUlE?oc=5",
+     "tags": [
+      "markets",
+      "watch",
       "geopolitics",
       "gas",
       "power"
      ],
+     "section": "markets",
      "sources": [
-      "Le Monde · Énergies"
+      "Business Recorder"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Rosatom maintient sa coopération avec l’Europe dans le domaine du nucléaire.",
-     "what_en": "Rosatom maintains its cooperation with Europe in the nuclear field.",
+     "what": "Les Houthis revendiquent des frappes sur une usine de gaz, des centrales et des raffineries en Arabie saoudite.",
+     "what_en": "The Houthis claim strikes on a gas plant, power stations and refineries in Saudi Arabia.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "ttpscarbonpulsecom582963",
-     "title": "National ETS2 opt-out may be only way forward for EU carbon market reform, says French minister",
-     "link": "https://carbon-pulse.com/582963/",
+     "id": "fz0me9ieepqemrqatlwtqoc5",
+     "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
      "tags": [
-      "carbon",
       "markets",
+      "geopolitics",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Bloomberg"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Les primes d'assurance guerre des navires montent encore après la dernière vague d'attaques.",
+     "what_en": "Ships' war-risk premiums rise again after the latest wave of attacks.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "elaguerre68228843210html",
+     "title": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
+     "link": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
+     "tags": [
+      "fr",
+      "geopolitics",
+      "markets",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Le Monde · Énergies",
+      "Prix du baril"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décompte couvre les navires commerciaux visés depuis le début de la guerre.",
+     "what_en": "The count covers commercial ships targeted since the war began.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "targetaftereugrantaction",
+     "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+     "link": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+     "tags": [
+      "power",
       "fr"
      ],
+     "section": "nuclear_grid",
      "sources": [
-      "Carbon Pulse"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Un ministre français propose de laisser les pays de l’UE choisir de sortir du marché du carbone pour le chauffage et les transports.",
-     "what_en": "A French minister proposes allowing EU countries to opt out of the carbon market for heating and transport.",
+     "what": "Le Celtic Interconnector garde sa mise en service fin 2028 après une action sur la subvention européenne.",
+     "what_en": "The Celtic Interconnector keeps its late-2028 start after action on its EU grant.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "rcambridgeshiresolarfarm",
-     "title": "Statkraft signs PPA for Cambridgeshire solar farm",
-     "link": "https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
+     "id": "ewableslawandgridpackage",
+     "title": "German Bundesrat approves 2027 renewables law and grid package",
+     "link": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
      "tags": [
       "power",
-      "support",
+      "build",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Bundesrat adopte la loi allemande sur les renouvelables 2027 et le paquet réseaux.",
+     "what_en": "The Bundesrat passes Germany's 2027 renewables law and grid package.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "mj4mdhcmfv3tlvkeu5cuqoc5",
+     "title": "EU carbon prices tipped to jump 20% as supply tightens",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9RcVAzcFJkc1dMRlFlR3J4UzRUT05yZ2xneHEwdGRtZ283NFBGcG9xTUNPWHlWWXk3RXg1OTVmM3V4d01sNFhheHROT3B0eS1rMFBCOWl0UGJtclFmbDJOdk44SHZ3aGNyLXVmbmVxTEhpUEJ2QXg0N05fdDg4OElRRG9kVTZLTzJhdmJ4MDhCMFV3TlVKeU5CUQ?oc=5",
+     "tags": [
+      "markets",
+      "power",
+      "gas",
+      "watch",
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des analystes voient le CO₂ européen monter de 20 % avec un resserrement de l'offre de quotas.",
+     "what_en": "Analysts see EU carbon rising 20 % as allowance supply tightens.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fc2lqltdtq1fhclnomm44oc5",
+     "title": "Industrie : Olivier Lamarre à la direction de la production nucléaire et thermique d’EDF, David Cavaillolès chez Maiaspace, Jean-Brice Dumont chez MBDA... Les derniers mouvements parmi les dirigeants des entreprises…",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQYXNhLWNfWDY1N1dMY1FJLUM0NnVveC1VRTlkUUlteVBPSGFDMUc5WmpQbXlqbU11eVp3aDZ3bmVsYVBMOTY0ekx5QkwySWRNTDFaYmpEVWFvZ1R0b2NCeFM2X1ZuTWEybU1pMnVwcktHMXd2XzQ5R1hVcHVrdlpOWnpJZHlLM25nSUhhVUh6NkVzNTAtOE5UNGNtb1dua3lvOHJoLXhpeVFRMzYxcGFmX0dtYTNVXzgyUHNHR0w0WWdRQlBOdEVUNWw5bkxUQUhuV3c3OUNZX0lHOU44VnB1RV9xLWJDbzhHak5PZ0cwVDJzZTl6ZUNTLUxiUURMUnRsZ2FRYkJyTFBjNm1MYnFRU0VIcE9rc0Q1QjY0Y19SMWN3TGNnOTFDS3VZXy1id1BxdERWSFhiS1A1ZHB1Q3hob2xHX05hNnFFVWNIZDdEZV83YkJnYVZ2UHU3TU8zdUtrQUUyZVU5MjNXZG5ya2FZallNMXlQc1NWa3BieWlGRXo0SE1Kb29aOGduM1F0VWFFc2lQLTdtQ1FHclNoMm44?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF nomme un nouveau directeur de la production nucléaire et thermique.",
+     "what_en": "EDF appoints a new head of nuclear and thermal generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nceshexagoneolien2026242",
+     "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+     "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+     "tags": [
+      "fr",
+      "power",
       "deal",
       "regulation",
-      "markets",
-      "renewables",
-      "watch"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine",
-      "pv magazine Global"
+      "L'EnerGeek"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Statkraft signe un accord d’achat d’électricité avec Anesco pour un parc solaire de 21 MW.",
-     "what_en": "Statkraft signs a power purchase agreement with Anesco for a 21 MW solar farm.",
+     "what": "La CRE maintient la certification de RTE comme gestionnaire de réseau indépendant.",
+     "what_en": "The CRE keeps RTE's certification as an independent grid operator.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "fhizutxemxrvzzws1nzdwoc5",
-     "title": "European Gas Prices Rebound as Storage Levels Dip to 56%",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMXgxWlpZOUZuemVCYXF2c1RKSTdfSWJSX19HMWNQcF9MTk5INWc5LUNqbmxHUzU5X2hpSWRiZ0FRMFV1OXAwcllYOWlzd2NUeUpSNEhCVG9nMGVoeE5UV3dXcmN5MUl1cjhSU19fa0k2MWhZOTloSWQxTTJCUkFLZG5KWHZXYjlCUGZUSGF5RXVpS1laWmI5MlNoNGhMWU43cFpoU21NY3h6V193SWJDVNIBtgFBVV95cUxOQ3FRajctOU8wOFVOMjJyQ0h5aGVERlhjaXpRYVdKUllLclVfVS1CVVk4ZDJ5aXFfRkxjM3Y2RHNsOW9oLXJUNU05Q05ZRXVNU3BsaFpSeldVS3otd3BMb3dVY0R6WnNPcVNMdDlkT1BrUGNPbm1JUmlabENGRVdWNDd5MXljUDdjUzFuRW1IXzlzb19wZklKRFd5ZDg4RUN3ZUo0TkhoaFhIZUtxemxrVzZwS1Nzdw?oc=5",
+     "id": "tazk5xeejcs0fozwi0dleoc5",
+     "title": "Etats-Unis : TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Y0NxcllYV2I2TmJobmZ0VmtLUkt0bzdrTVlHUW5qX0szQVlIdm9WcHVRU1V1a1RIS21fdGU5ODRGMzl1WkhqWExaNkRDMC1kSXcxU0FfZUtaZk5xeEJCS0FOZWI0dlE?oc=5",
      "tags": [
       "markets",
       "gas",
-      "watch"
-     ],
-     "sources": [
-      "Crude Oil Prices Today | OilPrice.com",
-      "NewzTodays",
-      "Dosya Haber"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Les prix du gaz influencent les coûts de production d'électricité.",
-     "what_en": "Gas prices affect electricity production costs.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "62027risquesenergetiques",
-     "title": "Prix du gaz : les cinq risques pour l’Europe cet hiver",
-     "link": "https://www.gazdaujourdhui.fr/prix-gaz-europe-hiver-2026-2027-risques-energetiques/",
-     "tags": [
-      "fr",
-      "gas",
-      "markets"
-     ],
-     "sources": [
-      "Gaz d'aujourd'hui"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L’Europe aborde l’hiver avec des réserves de gaz inhabituellement faibles.",
-     "what_en": "Europe is facing winter with unusually low gas reserves.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "xytvxn4um9xefo3buvbsqoc5",
-     "title": "L’Europe est-elle responsable de la hausse des prix de l’électricité ?",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZmFvRWk3UXh0QzhEZXkzQlFfRnVzc1Raa0lVc3BZQ01Kamw1Mk5DbDd6WDVsakx1bjM5SkpOeW9oMjBZZEF0UkM4eDdvcmN4M2tCVXJFdmJ1alJwOFJ4YkRnMEVhTDVKZXhqYUhfT3BDZDItOG9KNGlJMGk3R0R4MVRIYy1TWlI4MXYtVXN4Um9XeFo3bUVBSQ?oc=5",
-     "tags": [
-      "fr",
-      "markets",
       "watch",
+      "fr",
       "power"
      ],
+     "section": "deals",
      "sources": [
-      "Les Surligneurs"
+      "Business Wire",
+      "Boursier.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'Europe examine son rôle dans la variation des prix de l'électricité.",
-     "what_en": "Europe examines its role in electricity price fluctuations.",
+     "what": "Les deux groupes développeront ensemble de nouvelles lignes de liquéfaction de GNL aux États-Unis.",
+     "what_en": "The two groups will jointly develop new LNG liquefaction trains in the United States.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
-    },
-    {
-     "id": "u9osju0u1pswmjztxhrtqoc5",
-     "title": "Colloque Chimie et Énergie Nucléaire",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPV3JGc0Y2RXA2NkVZdDdKbEdnWnlzYWJjTlpwdVd2OVpRMkRsWmFUY2hUcUFHUTN3bms2SE9xRFNlb0gwU1B4dEt5NnNwdnBqMVpJTFZpQUVJQ18yZW9NUENCb3F3U09LWklZcTZabVh4QWVTNlNZbThPWk00SWtCdkZyQUFEQm9GemVXeU9oSjU0U1psWmJzTXhrTQ?oc=5",
-     "tags": [
-      "fr",
-      "regulation",
-      "power",
-      "assoc",
-      "watch"
-     ],
-     "sources": [
-      "Actu-Environnement"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Ce colloque explore les liens entre la chimie et l'énergie nucléaire, un domaine clé pour la production d'électricité.",
-     "what_en": "This conference explores the links between chemistry and nuclear energy, a key area for electricity production.",
-     "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1290,183 +1883,285 @@
     "agenda",
     "post"
    ],
-   "headline": "L'État veut supprimer les tarifs préférentiels de rachat solaire",
-   "headline_en": "The state wants to abolish preferential solar purchase tariffs",
+   "headline": null,
+   "headline_en": null,
    "stories": [
     {
-     "id": "ctivesbilansprevisonnels",
-     "title": "Les bilans prévisionnels",
-     "link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "tags": [
-      "fr",
-      "power",
-      "markets",
-      "report",
-      "major"
-     ],
-     "sources": [
-      "RTE"
-     ],
-     "free": null,
-     "report_link": "https://www.rte-france.com/donnees-publications/etudes-prospectives/bilans-previsonnels",
-     "report_name": "Bilan prévisionnel (RTE)",
-     "what": "Le bilan prévisionnel est un document de prospective qui traite de l’équilibre entre l’offre et la demande d’électricité.",
-     "what_en": "The forecast balance is a prospective document that deals with the balance between electricity supply and demand.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "toconsommationcollective",
-     "title": "Malgré notre mobilisation, le gouvernement acte la fin de l’accise pour les projets d’autoconsommation collective",
-     "link": "https://energie-partagee.org/le-budget-2027-signe-un-coup-darret-brutal-pour-les-operations-dautoconsommation-collective/",
+     "id": "r2027lepointsurlarticle1",
+     "title": "Contrats d’achat d’électricité photovoltaïque « S06-S10 » : l’Assemblée nationale adopte définitivement la loi de finances pour 2027. Le point sur l’article 165 qui prévoit leur résiliation anticipée",
+     "link": "https://www.gossement-avocats.com/blog/contrats-dachat-delectricite-photovoltaique-s06-s10-lassemblee-nationale-adopte-definitivement-la-loi-de-finances-pour-2027-le-point-sur-larticle-1/",
      "tags": [
       "fr",
       "regulation",
-      "power",
-      "assoc",
-      "renewables"
-     ],
-     "sources": [
-      "Énergie Partagée"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "Avec le passage du budget à coup de 49,3 et la fin de l'accise, le gouvernement met un coup d'arrêt brutal à des centaines d'opérations d'autoconsommation collective ; ce malgré les alertes répétées d'Énergie Partagée et ses partenaires.",
-     "what_en": null,
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "rcambridgeshiresolarfarm",
-     "title": "Statkraft signs PPA for Cambridgeshire solar farm",
-     "link": "https://www.pv-magazine.com/2026/12/18/statkraft-signs-cfd-ppa-for-cambridgeshire-solar-farm/",
-     "tags": [
       "power",
       "support",
-      "deal",
-      "regulation",
-      "markets",
-      "renewables",
-      "watch"
+      "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "pv magazine",
-      "pv magazine Global"
+      "Gossement Avocats"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Statkraft signe un contrat d'achat d'électricité avec Anesco pour le parc solaire de Cambridgeshire.",
-     "what_en": "Statkraft signs a power purchase agreement with Anesco for the Cambridgeshire solar farm.",
+     "what": "Le vote du 18 décembre rend définitive la résiliation anticipée des contrats d'achat des installations solaires de 2006 à 2010.",
+     "what_en": "The 18 December vote makes final the early termination of the purchase contracts of 2006–2010 solar installations.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "letranger68228433210html",
-     "title": "Rosatom, le géant du nucléaire russe, conforte sa position de levier d’influence du Kremlin à l’étranger",
-     "link": "https://www.lemonde.fr/international/article/2026/12/18/rosatom-le-geant-du-nucleaire-russe-conforte-sa-position-de-levier-d-influence-du-kremlin-a-l-etranger_6822843_3210.html",
+     "id": "lu0nthmrlnoejzwsfhttqoc5",
+     "title": "Bouygues, Eiffage et Vinci ont signé un contrat de 14 milliards d'euros avec EDF pour les EPR2",
+     "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNMFF3V2RITFNVeHFad1hYRmlScjdyS1Myc2o4cjF1bjRGdlkyRU54b1FrdlRJS0Q0QU1aMDNaaXp5SmFxLUZRSGdKZWpZVmJfUEJ5WWJOSHF1VHBROS1qdWpsNE5SbTU2NUdhdkpTV0w1b1FxTndWdGdNQnJaREhTNk9Jc3dDZmVKTHBLQ2pzSG5rZTNubkRNVTVxaFZDNmc5ZVR3bU9CX1hXMUl1RFdhdkdlX1NfN0hJN05EeXM5eDFSSkNQS01oREZhVVpMNEN6czZNRG5kQ1duNlhkRlhFVGR3VGZBVEtPNlU0NThmRlNoejZwSFhtTQ?oc=5",
      "tags": [
       "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "Les Echos"
+     ],
+     "free": [
+      {
+       "source": "Idéal Investisseur",
+       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQZEt3QUhTVVpiUWdRVXF4SVRoOU5ZSjB6bEk3Tk5BbzBnTmlBX0FrdVIwcmZTSGJHYmp3WFdzbk1NT1BqVlB2T0ItLTF5MDFGLTZibEJjaWJtQmYwc0xERm9oazRYV0VYYlBDUWM5WHJocW1SNlFUXzlPYTlmc09FTnJ6VTM2UzZWWGhxRHVyRXMySVN6bFhzaDBCUi0xMVV3V2FacEJKNHBZNC15VGw1UVlRYlJiSmFoQnBvV25hZHBUSlNLblRDX1RSUzFJNWc?oc=5"
+      },
+      {
+       "source": "La Croix",
+       "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOWEkyRThBcWVyNk1ESHF3TFNkS0JodTRjQ1RaazYyR0xvVjMxUzh1U19INUlHbnFSemZTbmdYeEpuMVJqb25KelNySzQzUThnWnNKRnlpR3hRRHNCNXRVb2xQZEhBUHM4a2dxN01ReXhpb2s4QlNOMjBUVVhoZ1FqNWEyR2REaW9EM2hJT2twbzFibno5X3FFSzl2cGRwbXVLQV91M1JQdXpoRVhGSlhIUC1uR2x6Q3c3YlJCa0FTREcxZXdXNS1yZWM1NXRzV1VOd2dKbTBJbDVnbFFRQkdDb25yNA?oc=5"
+      },
+      {
+       "source": "Le Monde.fr",
+       "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNWlNoQ2lsNGZJRWo5RjdtN0xiQWhoZVBNdjhLYVBBMGxiTlpaUEVPQU1VMXRlLU9UZkQxOU1IZjB2RzJXN29HeFJSNm4xR0NsTDFWYWR2bXZjcmdWM0NnVmNWSThhbzZvRHRiNko5VzJxb1d4cVZfNDR1WS13M2FDU0N5MGFvYzFVN25uOVZ5RG5rNGpqVm8yNkQ1WWRidjdzekZEVFZ6QlRoeWtHNnN4ejlFR2dfb05UQkVlSEtGNDA3UTFxQlhkOFc4dEFuYmVBb2dzU21aS2xWVXo0aUlUclExMWVQWTJEcTFYVnhHSHp6cUFiMTBMbGdiM2VSU3BOUXh1WnlpTVI1NVpuZ2lmSjlR?oc=5"
+      }
+     ],
+     "report_link": null,
+     "report_name": null,
+     "what": "Le groupement Nexen-EPR2 construira le génie civil des six premiers réacteurs.",
+     "what_en": "The Nexen-EPR2 consortium will build the civil works of the first six reactors.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tfut0heu3liwfjnq1ffswoc5",
+     "title": "La CRE valide la première feuille de route des flexibilités électriques à l'horizon 2035",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOGZHeWd6YnFzdmNQeGo4LTM3U1NhSEMxYzZUc2ZfOTdVZkpVR2NoanlkTmhRWHFMVnlYLVdIajByZ0VNTmdCZjV0b053R2ZTSXprdEdOOVhUT18wVjIyYUd4VmdxSVEzSTZUMEItUk5uYzZvYnNsakUzR3VNTlRDZFVSNHVRRVlYU2tFZlFveHNRQVJueDJwTkc1Q2xUbG1uTDNjYUpJSHRPVjEtRjVWM1Y5T0lmR29nSTBsemN0cVM4LUlUQmdtalVfVkxwZlI1WTFUT0hEU3liWFJNQ1FfSw?oc=5",
+     "tags": [
+      "fr",
+      "regulation",
+      "watch"
+     ],
+     "section": "regulation",
+     "sources": [
+      "Environnement Magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La feuille de route fixe les besoins de flexibilité du système électrique jusqu'en 2035.",
+     "what_en": "The roadmap sets the power system's flexibility needs up to 2035.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "njwwxlndruytvwulzruleoc5",
+     "title": "Houthis say targeted Saudi gas plant, power stations, refineries",
+     "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WYTFfaExCMGhYaXctRmRyN05ISERBMW1MLUlxX2xZNkphUHRjdGJRVnhBQlotaUNFZDZBZ2tSWlYwSzlWYXczUjNjQm5paVNY0gFWQVVfeXFMTkFrYXl5YlVEMWowV2NxWno1dUVQSDNRUjZ4N3kteF9RclJURmpCUk9zMkY3V09uRjFzRlZuX2lUS0NVYUk2TlNjWWxlNDRuYTVwUlZRUlE?oc=5",
+     "tags": [
+      "markets",
+      "watch",
       "geopolitics",
       "gas",
       "power"
      ],
+     "section": "markets",
      "sources": [
-      "Le Monde · Énergies"
+      "Business Recorder"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Si l’Union européenne a fermé le robinet des importations de pétrole et de gaz russes après l’invasion à grande échelle de l’Ukraine, la coopération dans le domaine du nucléaire a été maintenue. Faute d’une autre option, l’Europe peine à…",
-     "what_en": null,
+     "what": "Les Houthis revendiquent des frappes sur une usine de gaz, des centrales et des raffineries en Arabie saoudite.",
+     "what_en": "The Houthis claim strikes on a gas plant, power stations and refineries in Saudi Arabia.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "udget2027sebastienmartin",
-     "title": "Électricité industrielle : Sébastien Martin défend les aides, plus de 814 millions prévus en 2027",
-     "link": "https://lenergeek.com/2026/12/18/electricite-industrielle-compensation-carbone-budget-2027-sebastien-martin/",
+     "id": "fz0me9ieepqemrqatlwtqoc5",
+     "title": "Hormuz War Insurance Costs Rise After Latest Wave of Attacks",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHRvdWRFNE9pOUY2YnY3V2ZGTXotZ2g5OVVzSmFySmNKQnZ2OV9pWXR2QVItOXBJQUJNRWt6dWVWRFo1a2x3UlRDS3pRQkx3VlZaRlctcVREbzQzNEhNT01ZSng4eUpzbFZjOFk3TjF6UkFRaTNjYmUzNzRWdnhxblY0eGhpbS1iSERFalJ1YmtzcU9MZ0d5VkI4aWNlSVpZcFZ0ME9ieEpqemRQaTlwTQ?oc=5",
      "tags": [
-      "fr",
-      "power",
-      "regulation"
+      "markets",
+      "geopolitics",
+      "watch"
      ],
+     "section": "markets",
      "sources": [
-      "L'EnerGeek",
-      "Watts Else"
+      "Bloomberg"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Le projet de budget 2027 prévoit 814,1 millions d’euros de compensation carbone.",
-     "what_en": "The 2027 budget bill provides for €814.1 million in carbon compensation.",
+     "what": "Les primes d'assurance guerre des navires montent encore après la dernière vague d'attaques.",
+     "what_en": "Ships' war-risk premiums rise again after the latest wave of attacks.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "arifspreferentielsderach",
-     "title": "REPORTAGE. \"Je me sens trahi\" : l'État veut supprimer les tarifs préférentiels de rachat solaire aux agriculteurs dès 2027",
-     "link": "https://wattselse.com/veille/article/4959/reportage-je-me-sens-trahi-letat-veut-supprimer-les-tarifs-preferentiels-de-rach",
+     "id": "elaguerre68228843210html",
+     "title": "Dans le détroit d’Ormuz, au moins 200 attaques contre des navires commerciaux depuis le début de la guerre",
+     "link": "https://www.lemonde.fr/international/article/2026/12/18/dans-le-detroit-d-ormuz-au-moins-200-attaques-contre-des-navires-commerciaux-depuis-le-debut-de-la-guerre_6822884_3210.html",
      "tags": [
       "fr",
+      "geopolitics",
+      "markets",
+      "watch"
+     ],
+     "section": "markets",
+     "sources": [
+      "Le Monde · Énergies",
+      "Prix du baril"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le décompte couvre les navires commerciaux visés depuis le début de la guerre.",
+     "what_en": "The count covers commercial ships targeted since the war began.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "targetaftereugrantaction",
+     "title": "France-Ireland electricity interconnector retains late 2028 delivery target, after EU grant action",
+     "link": "https://www.pv-magazine.com/2026/12/18/france-ireland-electricity-interconnector-retains-late-2028-delivery-target-after-eu-grant-action/",
+     "tags": [
       "power",
-      "regulation",
-      "deal",
+      "fr"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "pv magazine"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Le Celtic Interconnector garde sa mise en service fin 2028 après une action sur la subvention européenne.",
+     "what_en": "The Celtic Interconnector keeps its late-2028 start after action on its EU grant.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "ewableslawandgridpackage",
+     "title": "German Bundesrat approves 2027 renewables law and grid package",
+     "link": "https://www.pv-magazine.com/2026/12/18/german-bundesrat-approves-2027-renewables-law-and-grid-package/",
+     "tags": [
+      "power",
+      "build",
       "renewables"
      ],
+     "section": "regulation",
      "sources": [
-      "Watts Else"
+      "pv magazine"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "Cette annonce touche des exploitations qui ont investi sur un tarif garanti sur 20 ans ; la résiliation anticipée peut réduire leur revenu et leur capacité d'investissement, et affecte la visibilité des soutiens contractuels longs. Source…",
-     "what_en": null,
+     "what": "Le Bundesrat adopte la loi allemande sur les renouvelables 2027 et le paquet réseaux.",
+     "what_en": "The Bundesrat passes Germany's 2027 renewables law and grid package.",
      "for_you": null,
      "for_you_en": null
     },
     {
-     "id": "62027risquesenergetiques",
-     "title": "Prix du gaz : les cinq risques pour l’Europe cet hiver",
-     "link": "https://www.gazdaujourdhui.fr/prix-gaz-europe-hiver-2026-2027-risques-energetiques/",
+     "id": "mj4mdhcmfv3tlvkeu5cuqoc5",
+     "title": "EU carbon prices tipped to jump 20% as supply tightens",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWV9RcVAzcFJkc1dMRlFlR3J4UzRUT05yZ2xneHEwdGRtZ283NFBGcG9xTUNPWHlWWXk3RXg1OTVmM3V4d01sNFhheHROT3B0eS1rMFBCOWl0UGJtclFmbDJOdk44SHZ3aGNyLXVmbmVxTEhpUEJ2QXg0N05fdDg4OElRRG9kVTZLTzJhdmJ4MDhCMFV3TlVKeU5CUQ?oc=5",
      "tags": [
-      "fr",
-      "gas",
-      "markets"
-     ],
-     "sources": [
-      "Gaz d'aujourd'hui"
-     ],
-     "free": null,
-     "report_link": null,
-     "report_name": null,
-     "what": "L'Europe aborde l'hiver avec des réserves inhabituellement faibles.",
-     "what_en": "Europe is facing winter with unusually low reserves.",
-     "for_you": null,
-     "for_you_en": null
-    },
-    {
-     "id": "xytvxn4um9xefo3buvbsqoc5",
-     "title": "L’Europe est-elle responsable de la hausse des prix de l’électricité ?",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZmFvRWk3UXh0QzhEZXkzQlFfRnVzc1Raa0lVc3BZQ01Kamw1Mk5DbDd6WDVsakx1bjM5SkpOeW9oMjBZZEF0UkM4eDdvcmN4M2tCVXJFdmJ1alJwOFJ4YkRnMEVhTDVKZXhqYUhfT3BDZDItOG9KNGlJMGk3R0R4MVRIYy1TWlI4MXYtVXN4Um9XeFo3bUVBSQ?oc=5",
-     "tags": [
-      "fr",
       "markets",
+      "power",
+      "gas",
       "watch",
+      "carbon"
+     ],
+     "section": "markets",
+     "sources": [
+      "montelnews"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "Des analystes voient le CO₂ européen monter de 20 % avec un resserrement de l'offre de quotas.",
+     "what_en": "Analysts see EU carbon rising 20 % as allowance supply tightens.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "fc2lqltdtq1fhclnomm44oc5",
+     "title": "Industrie : Olivier Lamarre à la direction de la production nucléaire et thermique d’EDF, David Cavaillolès chez Maiaspace, Jean-Brice Dumont chez MBDA... Les derniers mouvements parmi les dirigeants des entreprises…",
+     "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxQYXNhLWNfWDY1N1dMY1FJLUM0NnVveC1VRTlkUUlteVBPSGFDMUc5WmpQbXlqbU11eVp3aDZ3bmVsYVBMOTY0ekx5QkwySWRNTDFaYmpEVWFvZ1R0b2NCeFM2X1ZuTWEybU1pMnVwcktHMXd2XzQ5R1hVcHVrdlpOWnpJZHlLM25nSUhhVUh6NkVzNTAtOE5UNGNtb1dua3lvOHJoLXhpeVFRMzYxcGFmX0dtYTNVXzgyUHNHR0w0WWdRQlBOdEVUNWw5bkxUQUhuV3c3OUNZX0lHOU44VnB1RV9xLWJDbzhHak5PZ0cwVDJzZTl6ZUNTLUxiUURMUnRsZ2FRYkJyTFBjNm1MYnFRU0VIcE9rc0Q1QjY0Y19SMWN3TGNnOTFDS3VZXy1id1BxdERWSFhiS1A1ZHB1Q3hob2xHX05hNnFFVWNIZDdEZV83YkJnYVZ2UHU3TU8zdUtrQUUyZVU5MjNXZG5ya2FZallNMXlQc1NWa3BieWlGRXo0SE1Kb29aOGduM1F0VWFFc2lQLTdtQ1FHclNoMm44?oc=5",
+     "tags": [
+      "fr",
+      "power",
+      "watch"
+     ],
+     "section": "nuclear_grid",
+     "sources": [
+      "L'Usine Nouvelle"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "EDF nomme un nouveau directeur de la production nucléaire et thermique.",
+     "what_en": "EDF appoints a new head of nuclear and thermal generation.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "nceshexagoneolien2026242",
+     "title": "RTE garde sa certification après l’entrée de CNP Assurances dans un portefeuille éolien",
+     "link": "https://lenergeek.com/2026/12/19/rte-certification-cre-cnp-assurances-hexagon-eolien-2026-242/",
+     "tags": [
+      "fr",
+      "power",
+      "deal",
+      "regulation",
+      "renewables"
+     ],
+     "section": "regulation",
+     "sources": [
+      "L'EnerGeek"
+     ],
+     "free": null,
+     "report_link": null,
+     "report_name": null,
+     "what": "La CRE maintient la certification de RTE comme gestionnaire de réseau indépendant.",
+     "what_en": "The CRE keeps RTE's certification as an independent grid operator.",
+     "for_you": null,
+     "for_you_en": null
+    },
+    {
+     "id": "tazk5xeejcs0fozwi0dleoc5",
+     "title": "Etats-Unis : TotalEnergies et NextDecade signent un accord stratégique pour développer conjointement 3 nouveaux trains de GNL sur le site de Rio Grande LNG",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE90Y0NxcllYV2I2TmJobmZ0VmtLUkt0bzdrTVlHUW5qX0szQVlIdm9WcHVRU1V1a1RIS21fdGU5ODRGMzl1WkhqWExaNkRDMC1kSXcxU0FfZUtaZk5xeEJCS0FOZWI0dlE?oc=5",
+     "tags": [
+      "markets",
+      "gas",
+      "watch",
+      "fr",
       "power"
      ],
+     "section": "deals",
      "sources": [
-      "Les Surligneurs"
+      "Business Wire",
+      "Boursier.com"
      ],
      "free": null,
      "report_link": null,
      "report_name": null,
-     "what": "L'Europe examine son rôle dans la variation des prix de l'électricité.",
-     "what_en": "Europe examines its role in electricity price fluctuations.",
+     "what": "Les deux groupes développeront ensemble de nouvelles lignes de liquéfaction de GNL aux États-Unis.",
+     "what_en": "The two groups will jointly develop new LNG liquefaction trains in the United States.",
      "for_you": null,
-     "for_you_en": null,
-     "ctx": true
+     "for_you_en": null
     }
    ],
    "ai": true
@@ -1536,21 +2231,21 @@
   }
  ],
  "pinned": null,
- "brief": "Spot France à 58 €/MWh pour aujourd’hui (−64 % sur la veille). Sur les 12 derniers mois, 10 €/MWh de gaz en plus (TTF 2027) ont ajouté environ 10 €/MWh au Cal 2027 France : sur la semaine, le gaz seul pèserait ≈ −3,5 €/MWh sur le Cal 2027 (114 €/MWh), le Cal finit au-dessus (nucléaire, demande). Les années 2028 et 2029 suivent. Le spot recule sur la semaine (−29 %). Plus de vent que la normale sur 2 semaines : des prix plus bas, plus d’heures négatives à midi. Nucléaire disponible 52,2 GW (+0,5 GW sur la semaine, −0,7 GW sur un an). 5,4 GW sous la prévision de l’exploitant (57,6 GW) : plus de gaz appelé, soutient les prix. Gaz TTF à 71 €/MWh (−4,2 % sur 7 jours), près du plus bas sur 60 jours. Stocks UE −12,0 pts sur un an : moins de marge pour l’hiver, un soutien aux prix. Carbone : +1,1 €/MWh sur le coût d’une centrale gaz sur la semaine (EUA à 87,8 €/t).",
- "brief_en": "France spot at 58 €/MWh for today (−64 % on the day before). Over the last 12 months, 10 €/MWh more on gas (TTF 2027) added about 10 €/MWh to French Cal 2027: over the week, gas alone would weigh ≈ −3.5 €/MWh on Cal 2027 (114 €/MWh), the Cal ends above that (nuclear, demand). 2028 and 2029 follow. Spot eases over the week (−29 %). Windier than normal in 2 weeks: lower prices, more negative hours at midday. Nuclear available 52.2 GW (+0.5 GW on the week, −0.7 GW on a year). 5.4 GW below the operator's forecast (57.6 GW): more gas called, supports prices. TTF gas at 71 €/MWh (−4.2 % on 7 days), near its 60-day low. EU storage −12.0 pts on a year: less margin for winter, a support for prices. Carbon: +1.1 €/MWh on a gas plant's cost over the week (EUA at 87.8 €/t).",
+ "brief": "Le spot s'effondre à 58 €/MWh pour ce samedi (−64 %). L'éolien produit en moyenne 17,5 GW, contre 10,6 GW vendredi, et les centrales au gaz tombent à 1,6 GW. La France cote 64 €/MWh sous l'Allemagne et au prix de l'Espagne les deux tiers de la journée. EDF repousse d'une semaine le retour de Flamanville 1, désormais attendu le 31 décembre au lieu du 24. Belleville 2 doit repartir ce samedi matin, Chooz 2 et Chinon 3 dimanche, ce qui rendrait environ 2,4 GW avant Noël. Jeudi, l'Assemblée a adopté définitivement la résiliation des contrats solaires S06-S10, et EDF a confié pour 14 Md€ le génie civil des six premiers EPR2 à Bouygues, Eiffage et Vinci. Le Brent finit la semaine à 90 $/baril, en hausse de 6 %, après de nouvelles attaques contre des pétroliers et des sites saoudiens. Le gaz ne bouge guère, à 70 €/MWh, pas plus que le Cal 27, à 114 €/MWh.",
+ "brief_en": "The spot collapses to 58 €/MWh for this Saturday (−64 %). Wind produces 17.5 GW on average, against 10.6 GW on Friday, and gas plants fall to 1.6 GW. France trades 64 €/MWh below Germany and at Spain's price for two thirds of the day. EDF pushes Flamanville 1's return back by a week, now expected on 31 December instead of the 24th. Belleville 2 is due back this Saturday morning, Chooz 2 and Chinon 3 on Sunday, which would return about 2.4 GW before Christmas. On Thursday, the Assembly definitively adopted the termination of the S06-S10 solar contracts, and EDF awarded the civil works of the first six EPR2 to Bouygues, Eiffage and Vinci for €14bn. Brent ends the week at 90 $/barrel, up 6 %, after new attacks on tankers and Saudi sites. Gas barely moves, at 70 €/MWh, nor does Cal 27, at 114 €/MWh.",
  "brief_links": [],
  "winter": [
   {
    "label": "Nucléaire",
    "label_en": "Nuclear",
-   "value": "52,2 GW",
-   "sub": "5,4 GW sous la prévision de l’exploitant",
-   "sub_en": "5.4 GW below the operator's forecast",
+   "value": "49,9 GW",
+   "sub": "7,7 GW sous la prévision de l’exploitant",
+   "sub_en": "7.7 GW below the operator's forecast",
    "line": {
-    "value": "52,2 GW",
+    "value": "49,9 GW",
     "cmp": "prévu 57,6",
     "cmp_en": "forecast 57.6",
-    "val": 52.22515,
+    "val": 49.921589999999995,
     "ref": 57.625,
     "max": 63
    },
@@ -1608,11 +2303,11 @@
   {
    "label": "Coût centrale gaz",
    "label_en": "Gas plant cost",
-   "value": "180 €/MWh",
+   "value": "179 €/MWh",
    "sub": "spot du jour 58 €/MWh",
    "sub_en": "today's spot 58 €/MWh",
    "tone": null,
-   "sentence": "Coût d’une centrale au gaz : 180 €/MWh, au-dessus du spot du jour (58 €/MWh)."
+   "sentence": "Coût d’une centrale au gaz : 179 €/MWh, au-dessus du spot du jour (58 €/MWh)."
   },
   {
    "label": "Vent, 7 jours",
@@ -1632,7 +2327,7 @@
   }
  ],
  "parliament": [],
- "brief_title": null,
- "brief_title_en": null,
- "brief_auto": "expert"
+ "brief_title": "Le vent fait chuter le spot, Flamanville 1 repoussé au 31 décembre",
+ "brief_title_en": "Wind drives the spot down, Flamanville 1 pushed back to 31 December",
+ "brief_auto": "claude"
 }
