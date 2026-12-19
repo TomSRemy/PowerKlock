@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-19T06:00:08+00:00",
+"updated":"2026-12-19T08:56:28+00:00",
 "press_search":"google",
 "credits":[
 "Google News RSS (news.google.com)",
@@ -7,23 +7,23 @@
 "Outlets' own RSS/Atom feeds (config/news_alt.json)"
 ],
 "window":{
-"from":"2026-12-12T06:00:08+00:00",
-"to":"2026-12-19T06:00:08+00:00",
+"from":"2026-12-12T08:56:28+00:00",
+"to":"2026-12-19T08:56:28+00:00",
 "days":7,
 "gn_since":"2026-12-12T16:07:30+00:00",
 "alt_since":"2026-12-12T16:03:12+00:00"
 },
 "coverage":{
-"gn_stories":2175,
-"alt_stories":194,
-"gn_articles":3306,
-"alt_articles":322,
-"gn_found_pct":15.3,
+"gn_stories":2186,
+"alt_stories":195,
+"gn_articles":3331,
+"alt_articles":326,
+"gn_found_pct":15.2,
 "gn_found_with_site_pct":18.5,
-"alt_only_pct":8.2,
+"alt_only_pct":8.7,
 "gn_articles_same_pct":6.8,
-"alt_gdelt_articles":164,
-"alt_feed_articles":158
+"alt_gdelt_articles":167,
+"alt_feed_articles":159
 },
 "by_topic":{
 "build":{
@@ -33,78 +33,78 @@
 "alt_only_pct":0.0
 },
 "carbon":{
-"gn_stories":29,
-"gn_found_pct":10.3,
+"gn_stories":32,
+"gn_found_pct":9.4,
 "alt_stories":2,
 "alt_only_pct":0.0
 },
 "deal":{
-"gn_stories":134,
-"gn_found_pct":11.2,
+"gn_stories":137,
+"gn_found_pct":11.7,
 "alt_stories":12,
 "alt_only_pct":0.0
 },
 "gas":{
-"gn_stories":303,
-"gn_found_pct":19.8,
-"alt_stories":37,
-"alt_only_pct":13.5
+"gn_stories":309,
+"gn_found_pct":20.7,
+"alt_stories":36,
+"alt_only_pct":13.9
 },
 "geopolitics":{
-"gn_stories":376,
-"gn_found_pct":45.2,
+"gn_stories":374,
+"gn_found_pct":43.9,
 "alt_stories":59,
 "alt_only_pct":3.4
 },
 "markets":{
-"gn_stories":106,
-"gn_found_pct":13.2,
+"gn_stories":107,
+"gn_found_pct":13.1,
 "alt_stories":7,
 "alt_only_pct":14.3
 },
 "other":{
 "gn_stories":833,
-"gn_found_pct":7.6,
+"gn_found_pct":7.9,
 "alt_stories":50,
 "alt_only_pct":14.0
 },
 "power":{
-"gn_stories":322,
+"gn_stories":323,
 "gn_found_pct":6.2,
-"alt_stories":18,
-"alt_only_pct":16.7
+"alt_stories":19,
+"alt_only_pct":21.1
 },
 "regulation":{
-"gn_stories":58,
-"gn_found_pct":8.6,
+"gn_stories":61,
+"gn_found_pct":8.2,
 "alt_stories":3,
 "alt_only_pct":0.0
 },
 "renewables":{
-"gn_stories":352,
-"gn_found_pct":17.0,
+"gn_stories":356,
+"gn_found_pct":16.6,
 "alt_stories":48,
 "alt_only_pct":2.1
 },
 "support":{
-"gn_stories":9,
-"gn_found_pct":33.3,
+"gn_stories":10,
+"gn_found_pct":30.0,
 "alt_stories":1,
 "alt_only_pct":0.0
 }
 },
 "by_lang":{
 "en":{
-"gn_stories":1366,
-"gn_found_pct":21.1,
+"gn_stories":1377,
+"gn_found_pct":20.8,
 "alt_stories":157,
 "alt_only_pct":8.9
 },
 "fr":{
 "gn_stories":809,
-"gn_found_pct":5.6,
-"alt_stories":37,
-"alt_only_pct":5.4
+"gn_found_pct":5.8,
+"alt_stories":38,
+"alt_only_pct":7.9
 }
 },
 "by_trust":{
@@ -115,10 +115,10 @@
 "alt_only_pct":null
 },
 "press":{
-"gn_articles":2129,
-"alt_articles":239,
-"gn_found_pct":27.2,
-"alt_only_pct":7.5
+"gn_articles":2135,
+"alt_articles":240,
+"gn_found_pct":27.1,
+"alt_only_pct":7.9
 },
 "association":{
 "gn_articles":19,
@@ -127,15 +127,15 @@
 "alt_only_pct":null
 },
 "state":{
-"gn_articles":172,
-"alt_articles":22,
-"gn_found_pct":58.1,
-"alt_only_pct":4.5
+"gn_articles":178,
+"alt_articles":23,
+"gn_found_pct":59.0,
+"alt_only_pct":4.3
 },
 "commercial":{
-"gn_articles":608,
+"gn_articles":617,
 "alt_articles":3,
-"gn_found_pct":18.9,
+"gn_found_pct":19.0,
 "alt_only_pct":0.0
 },
 "activist":{
@@ -145,18 +145,18 @@
 "alt_only_pct":null
 },
 "unverified":{
-"gn_articles":349,
-"alt_articles":58,
-"gn_found_pct":37.2,
+"gn_articles":353,
+"alt_articles":60,
+"gn_found_pct":35.7,
 "alt_only_pct":1.7
 }
 },
 "delay":{
 "gn_hours":2.1,
-"gdelt_hours":0.4,
+"gdelt_hours":0.7,
 "feed_hours":0.8,
 "alt_minus_gn_hours":-0.1,
-"pairs":222
+"pairs":224
 },
 "misses_gn":[
 {
@@ -171,6 +171,29 @@
 "outlets":[
 "Hollister",
 "Recharge News"
+],
+"site_feeds":false
+},
+{
+"title":"Rebounding Gulf Exports Keep Oil Prices Near 4-Month Low",
+"source":"Crude Oil Prices Today | OilPrice.com",
+"date":"2026-12-16T13:30:00+00:00",
+"n":13,
+"trust":"press",
+"query":"Brent crude oil prices",
+"lang":"en",
+"topics":[
+"markets",
+"gas",
+"geopolitics"
+],
+"outlets":[
+"Business Recorder",
+"Crude Oil Prices Today | OilPrice.com",
+"Energy Connects",
+"Euronext Markets: Real-time Stock Market Data | live",
+"Reuters",
+"Trading Economics"
 ],
 "site_feeds":false
 },
@@ -272,15 +295,15 @@
 "site_feeds":false
 },
 {
-"title":"Wells Fargo downgrades Carrier Global to Equal-Weight from Overweight, lowers price target to $54 from $65",
+"title":"Needham maintains Autolus Therapeutics at Buy, keeps price target at $10",
 "source":"TradingView",
-"date":"2026-12-15T13:04:54+00:00",
+"date":"2026-12-15T11:43:51+00:00",
 "n":6,
 "trust":"commercial",
 "query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
 "topics":[
-"markets"
+"deal"
 ],
 "outlets":[
 "TradingView"
@@ -289,39 +312,62 @@
 "site_feeds":false
 },
 {
-"title":"Texas Eastern Wins Approval for Athens Compressor Station Project",
-"source":"Pipeline and Gas Journal",
-"date":"2026-12-18T17:58:42+00:00",
+"title":"Les prix du gaz chutent de 20 % en Europe en décembre : à quand une baisse visible sur votre facture",
+"source":"Le Populaire du Centre",
+"date":"2026-12-18T11:31:00+00:00",
 "n":5,
 "trust":"press",
-"query":"site:pgjonline.com LNG OR gas OR pipeline Europe",
-"lang":"en",
+"query":"\"Commission de régulation de l'énergie\"",
+"lang":"fr",
 "topics":[
-"renewables",
+"markets",
 "gas"
 ],
 "outlets":[
-"Bloomberg.com",
-"Pipeline and Gas Journal",
-"Renewables Now"
+"Dosya Haber",
+"La Montagne",
+"La République du Centre",
+"Le Populaire du Centre",
+"L’Éveil de la Haute-Loire"
 ],
 "site_feeds":false
 },
 {
-"title":"Document - Face au blocage de Rome sur la révision du marché du carbone (ETS), Monique Barbut appelle Emmanuel Macron à intervenir auprès de l’Allemagne et de l’Italie",
-"source":"Contexte",
-"date":"2026-12-17T07:05:16+00:00",
+"title":"EU to Add Record 69.2 GW of Solar in 2026, Installations to Fall in 2027",
+"source":"Mercomindia.com",
+"date":"2026-12-17T05:57:51+00:00",
 "n":5,
 "trust":"press",
-"query":"site:contexte.com énergie",
-"lang":"fr",
+"query":"\"SolarPower Europe\"",
+"lang":"en",
 "topics":[
-"carbon"
+"renewables"
 ],
 "outlets":[
-"Contexte"
+"BusinessGreen",
+"Mercomindia.com",
+"Trending Now Sustainable Construction",
+"reNEWS"
 ],
 "site_feeds":true
+},
+{
+"title":"Solidion Technology rachète les batteries LiFePO4 d'Expion pour environ 2 M$",
+"source":"energynews.pro",
+"date":"2026-12-16T21:01:58+00:00",
+"n":5,
+"trust":"press",
+"query":"stockage batteries électricité France",
+"lang":"fr",
+"topics":[
+"deal",
+"power"
+],
+"outlets":[
+"TradingView",
+"energynews.pro"
+],
+"site_feeds":false
 },
 {
 "title":"Telehouse signs second 10-year PPA with RWE as London campus expands",
@@ -345,43 +391,24 @@
 "site_feeds":false
 },
 {
-"title":"EU set to install record 69GW of solar capacity in 2026",
-"source":"BusinessGreen",
-"date":"2026-12-15T22:16:34+00:00",
+"title":"OPINION | Demand slump ahead? Asia's fuel imports remain soft despite supply rebound",
+"source":"Baird Maritime",
+"date":"2026-12-14T10:35:10+00:00",
 "n":5,
 "trust":"press",
-"query":"\"SolarPower Europe\"",
+"query":"site:bairdmaritime.com Hormuz OR tanker OR LNG",
 "lang":"en",
 "topics":[
-"renewables"
+"markets",
+"gas"
 ],
 "outlets":[
-"BusinessGreen",
-"Traders Union",
-"Trending Now Sustainable Construction",
-"reNEWS"
+"Baird Maritime",
+"EnergyNow.com",
+"Quantum Commodity Intelligence",
+"TradingView"
 ],
 "site_feeds":true
-},
-{
-"title":"Oil rebounds from 4-month lows on continued attacks in Middle East",
-"source":"Reuters",
-"date":"2026-12-14T15:01:53+00:00",
-"n":5,
-"trust":"press",
-"query":"Brent crude oil prices",
-"lang":"en",
-"topics":[
-"geopolitics"
-],
-"outlets":[
-"Business Recorder",
-"CNBC",
-"Inspenet",
-"Reuters",
-"Yahoo Finance"
-],
-"site_feeds":false
 },
 {
 "title":"TotalEnergies cède des actifs pétroliers au Congo et augmente sa présence dans l'éolien au Brésil",
@@ -405,15 +432,35 @@
 "site_feeds":false
 },
 {
-"title":"Needham maintains Autolus Therapeutics at Buy, keeps price target at $10",
+"title":"Le Corps des gardiens de la révolution islamique (CGRI) annonce l'explosion de deux pétroliers en infraction à l'est du détroit d'Ormuz",
+"source":"وكالة سبأ",
+"date":"2026-12-18T09:53:03+00:00",
+"n":5,
+"trust":"state",
+"query":"Ormuz pétrole navires",
+"lang":"fr",
+"topics":[
+"geopolitics"
+],
+"outlets":[
+"The Times of Israël",
+"Tunisie Numerique",
+"Vietnam.vn",
+"وكالة سبأ"
+],
+"noai":true,
+"site_feeds":false
+},
+{
+"title":"Wells Fargo downgrades Carrier Global to Equal-Weight from Overweight, lowers price target to $54 from $65",
 "source":"TradingView",
-"date":"2026-12-15T11:43:51+00:00",
+"date":"2026-12-15T13:04:54+00:00",
 "n":5,
 "trust":"commercial",
 "query":"site:tradingview.com/news electricity OR power price Germany OR France",
 "lang":"en",
 "topics":[
-"deal"
+"markets"
 ],
 "outlets":[
 "TradingView"
@@ -435,26 +482,6 @@
 ],
 "outlets":[
 "Pipeline and Gas Journal"
-],
-"site_feeds":false
-},
-{
-"title":"Les prix du gaz chutent de 20 % en Europe en décembre : à quand une baisse visible sur votre facture",
-"source":"La Montagne",
-"date":"2026-12-18T11:31:00+00:00",
-"n":4,
-"trust":"press",
-"query":"\"Commission de régulation de l'énergie\"",
-"lang":"fr",
-"topics":[
-"markets",
-"gas"
-],
-"outlets":[
-"Dosya Haber",
-"La Montagne",
-"La République du Centre",
-"L’Éveil de la Haute-Loire"
 ],
 "site_feeds":false
 },
@@ -499,38 +526,20 @@
 "site_feeds":true
 },
 {
-"title":"FAIT DU JOUR Ligne THT : 500 personnes, beaucoup de questions, peu de réponses",
-"source":"Objectif Gard",
-"date":"2026-12-17T06:07:46+00:00",
+"title":"Document - Face au blocage de Rome sur la révision du marché du carbone (ETS), Monique Barbut appelle Emmanuel Macron à intervenir auprès de l’Allemagne et de l’Italie",
+"source":"Contexte",
+"date":"2026-12-17T07:05:16+00:00",
 "n":4,
 "trust":"press",
-"query":"RTE électricité réseau",
-"lang":"fr",
-"topics":[],
-"outlets":[
-"La Provence",
-"Objectif Gard"
-],
-"site_feeds":false
-},
-{
-"title":"L’UE adopte son 22e paquet de sanctions",
-"source":"Agence Europe",
-"date":"2026-12-16T23:00:00+00:00",
-"n":4,
-"trust":"press",
-"query":"sanctions Russie énergie gaz OR pétrole",
+"query":"site:contexte.com énergie",
 "lang":"fr",
 "topics":[
-"geopolitics"
+"carbon"
 ],
 "outlets":[
-"Actualités Ukrinform",
-"Agence Europe",
-"Revue économique de France",
-"Vietnam.vn"
+"Contexte"
 ],
-"site_feeds":false
+"site_feeds":true
 }
 ],
 "misses_alt":[
@@ -550,6 +559,24 @@
 "fr.allafrica.com"
 ],
 "link":"https://energynews.pro/la-sierra-leone-veut-plus-que-doubler-lacces-a-lelectricite-avec-mission-300",
+"via":"feed",
+"noai":true
+},
+{
+"title":"\"L'accès à l'électricité conditionne tout\" : le gigawatt, nouvel étalon de la puissance à l'ère de l'IA",
+"source":"L'Express",
+"date":"2026-12-19T07:30:00+00:00",
+"n":1,
+"trust":"press",
+"query":"acc",
+"lang":"fr",
+"topics":[
+"power"
+],
+"outlets":[
+"L'Express"
+],
+"link":"https://www.lexpress.fr/environnement/lacces-a-lelectricite-conditionne-tout-le-gigawatt-nouvel-etalon-de-la-puissance-a-lere-de-lia-QEQFNWPUSBFOLCKFIFS5BVKCEE/",
 "via":"feed",
 "noai":true
 },
@@ -874,12 +901,12 @@
 },
 {
 "date":"2026-12-19",
-"gn_found_pct":15.3,
+"gn_found_pct":15.2,
 "gn_found_with_site_pct":18.5,
-"alt_only_pct":8.2,
-"gn_stories":2175,
-"alt_stories":194,
-"gdelt_hours":0.4,
+"alt_only_pct":8.7,
+"gn_stories":2186,
+"alt_stories":195,
+"gdelt_hours":0.7,
 "gn_hours":2.1
 }
 ]
