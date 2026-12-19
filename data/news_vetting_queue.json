@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:53:13+00:00",
+ "updated": "2026-12-19T13:25:25+00:00",
  "outlets": [
   {
    "outlet": "Actualités Ukrinform",
@@ -28,6 +28,12 @@
   {
    "outlet": "guadeloupe.franceantilles.fr",
    "site": "guadeloupe.franceantilles.fr",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "outlet": "Pars Today",
+   "site": "parstoday.ir",
    "n": 1,
    "first_seen": "2026-12-19"
   },
