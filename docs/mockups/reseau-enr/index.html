@@ -499,7 +499,7 @@ const GFS = `#version 300 es
 precision highp float;
 in vec2 v; in float vh; in float vd; out vec4 o;
 uniform float uFog;
-uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec4 uBox; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg;
+uniform sampler2D uLand, uCov, uId, uVal, uH0, uH1; uniform vec4 uBox; uniform vec2 uSize, uTech; uniform vec3 uCw, uCs; uniform float uA, uRel, uRef, uShow, uCg, uSgn;
 float n(vec2 q) { float x = dot(mix(texture(uH0, q).rg, texture(uH1, q).rg, uA), uTech) / uRef; return 1.5 * x / (1.0 + 0.75 * x); }
 void main() {
   float ins = step(0.0, v.x) * step(v.x, 1.0) * step(0.0, v.y) * step(v.y, 1.0);
@@ -509,10 +509,13 @@ void main() {
   int id = int(ic.r * 255.0 + 0.5) + int(ic.g * 255.0 + 0.5) * 256 - 1;
   float b = 0.0, sh = 0.5;
   if (id >= 0 && ins > 0.5) { vec4 q = texelFetch(uVal, ivec2(id & 255, id >> 8), 0); b = mix(q.r, q.b, uA); sh = mix(q.g, q.a, uA); }
+  float sg = 1.0;   // recording only: a signed value, a commune that draws more than it produces is drawn in blue
+  if (uSgn > 0.5) { float s2 = (b * 255.0 - 128.0) / 127.0; sg = s2 < 0.0 ? -1.0 : 1.0; b = min(1.0, abs(s2)); if (sg < 0.0) b = b * b * (0.35 + 0.65 * b); }   // consumption is everywhere: a steeper curve keeps towns apart from villages
   vec2 g = mix(texture(uH0, v).rg, texture(uH1, v).rg, uA) * uTech;
   float hs = g.y / max(1e-6, g.x + g.y), hn = min(1.0, vh);
   // flat: each commune's own colour. Relief: the surface's smooth colour, so slopes read cleanly
   vec3 tc = mix(mix(uCw, uCs, sh), mix(uCw, uCs, hs), uRel);
+  if (sg < 0.0) tc = vec3(0.36, 0.70, 0.96);
   float lb = b;
   // unlit lines stay a cool blue-grey; lit ones go to the technology colour, then towards white where output is densest
   vec3 lc = mix(vec3(0.07, 0.11, 0.18), tc, smoothstep(0.0, 0.55, lb)) + vec3(1.0, 0.97, 0.88) * 0.3 * lb * lb;
@@ -556,7 +559,7 @@ function glInit() {
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, vt, gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0); gl.enableVertexAttribArray(gl.getAttribLocation(pr, 'a'));
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ix, gl.STATIC_DRAW);
-  const U = {}; for (const k of ['uH0','uH1','uA','uRel','uHM','uRef','uOff','uSc','uDx','uP','uBox','uWH','uCtr','uTech','uLand','uCov','uId','uVal','uSize','uCw','uCs','uShow','uCg','uMVP','uFly','uWorld','uFog']) U[k] = gl.getUniformLocation(pr, k);
+  const U = {}; for (const k of ['uH0','uH1','uA','uRel','uHM','uRef','uOff','uSc','uDx','uP','uBox','uWH','uCtr','uTech','uLand','uCov','uId','uVal','uSize','uCw','uCs','uShow','uCg','uSgn','uMVP','uFly','uWorld','uFog']) U[k] = gl.getUniformLocation(pr, k);
   const tex = (unit, filt) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt === gl.NEAREST ? gl.NEAREST : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return x; };
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   return {gl, pr, vao, U, n: ix.length, tex, key: '', hkey: ''};
@@ -593,14 +596,18 @@ function efrLoad() {
 }
 // each commune's lines at hour h: brightness (its wind and solar on the Enedis grid, per km of line) and solar share
 const EVC = new Map();
+let EFC = null, consK = null;   // recording only: communes' consumption, and how much of their production is set against it (0 none … 1 all)
 function efrVal(h) {
-  const key = `${DAY}|${h}|${tech}`; if (EVC.has(key)) return EVC.get(key);
+  const cd = consK !== null && EFC && EFC.days[DAY] ? EFC.days[DAY] : null;
+  const key = `${DAY}|${h}|${tech}|${cd ? consK : ''}`; if (EVC.has(key)) return EVC.get(key);
   const nu = F.u.length, sw = new Float32Array(nu), ss = new Float32Array(nu);
   for (let u = 0; u < nu; u++) { sw[u] = tech !== 's' && F.u[u][3] ? D.mw[u][0] / F.u[u][3] * D.lfw[u][h] : 0; ss[u] = tech !== 'w' && F.u[u][4] ? D.mw[u][1] / F.u[u][4] * D.lfs[u][h] : 0; }
   const o = new Uint8Array(EFR.c.length * 2);
   EFR.c.forEach(([uw, us, mw, ms, km], k) => {
     const w = uw >= 0 ? mw * sw[uw] : 0, s2 = us >= 0 ? ms * ss[us] : 0, d = (w + s2) / Math.max(3, km);
     o[k * 2] = Math.round(255 * Math.min(1, Math.pow(d / 0.3, 0.6))); o[k * 2 + 1] = w + s2 > 1e-9 ? Math.round(255 * s2 / (w + s2)) : 128;
+    if (cd) { const [an, ri] = EFC.c[k], net = an < 0 ? 0 : (w + s2) * consK - an * cd.shape[ri][h % 24] / 1e6, dn = Math.abs(net) / Math.max(3, km);
+      o[k * 2] = 128 + Math.sign(net) * Math.round(127 * Math.min(1, Math.pow(dn / 0.3, 0.6))); }
   });
   EVC.set(key, o); if (EVC.size > 48) EVC.delete(EVC.keys().next().value);
   return o;
@@ -611,7 +618,7 @@ function glDraw() {
   if (glc.width !== cv.width || glc.height !== cv.height) { glc.width = cv.width; glc.height = cv.height; }
   gl.viewport(0, 0, glc.width, glc.height); gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   if (!efrOn() && relK === 0) return;
-  const h = H, h1 = (h + 1) % NF, a = Hf - Math.floor(Hf), key = `${DAY}|${h}|${tech}`;
+  const h = H, h1 = (h + 1) % NF, a = Hf - Math.floor(Hf), key = `${DAY}|${h}|${tech}|${consK}`;
   if (S.key !== key) {
     const A = efrVal(h), B = efrVal(h1), n = EFR.c.length, px4 = new Uint8Array(256 * S.rows * 4);
     for (let k = 0; k < n; k++) { px4[k * 4] = A[k * 2]; px4[k * 4 + 1] = A[k * 2 + 1]; px4[k * 4 + 2] = B[k * 2]; px4[k * 4 + 3] = B[k * 2 + 1]; }
@@ -638,7 +645,7 @@ function glDraw() {
   gl.uniform4f(U.uP, K * s, fit.ox * view.k + view.x, s, fit.oy * view.k + view.y); gl.uniform4f(U.uBox, RG.x0, RG.y0, RG.x1, RG.y1);
   gl.uniform2f(U.uWH, W, Hh); gl.uniform2f(U.uCtr, ctr[0], ctr[1]); gl.uniform2f(U.uTech, tech !== 's' ? 1 : 0, tech !== 'w' ? 1 : 0);
   gl.uniform2f(U.uSize, S.size[0], S.size[1]); gl.uniform3f(U.uCw, cw[0] / 255, cw[1] / 255, cw[2] / 255); gl.uniform3f(U.uCs, cs[0] / 255, cs[1] / 255, cs[2] / 255);
-  gl.uniform1f(U.uShow, 1); gl.uniform1f(U.uCg, Math.max(1, (3.2 + 0.8 * e) / Math.max(1, view.k * W / 1000)));
+  gl.uniform1f(U.uSgn, consK !== null && EFC && EFC.days[DAY] ? 1 : 0); gl.uniform1f(U.uShow, 1); gl.uniform1f(U.uCg, Math.max(1, (3.2 + 0.8 * e) / Math.max(1, view.k * W / 1000)));
   if (FLY) gl.uniform1f(U.uCg, 3.4);
   gl.uniform1f(U.uFly, FLY ? 1 : 0); gl.uniform1f(U.uFog, FLY ? FLY.fog : 0);
   if (FLY) {
@@ -936,6 +943,15 @@ if (REC) {
     view.x += e * dx * (1 - sc * 1.18); view.y += e * (dy * (1 - 0.58 * 1.18) - Hh * 0.11); project(); dirty = true; };
   window.pkMorph = v => { MORPH = v; };
   // the relief's heights at the hour shown (0 to about 1.3), on its grid: lets a recording plan a flight between the summits
+  // consumption as the thread of a film: pkConsLoad() fetches the communes' consumption, pkCons(k) lights the France view with
+  // consumption alone (k = 0) up to production minus consumption (k = 1), pkConsStat(h) counts what the hour holds
+  window.pkConsLoad = () => getJSON('enedis_fr_cons.json').then(j => { EFC = j; return Object.keys(j.days); });
+  window.pkCons = k => { consK = k; dirty = true; };
+  window.pkConsStat = h => { const cd = EFC && EFC.days[DAY]; if (!cd || !EFR) return null; const nu = F.u.length, sw = new Float32Array(nu), ss = new Float32Array(nu);
+    for (let u = 0; u < nu; u++) { sw[u] = F.u[u][3] ? D.mw[u][0] / F.u[u][3] * D.lfw[u][h] : 0; ss[u] = F.u[u][4] ? D.mw[u][1] / F.u[u][4] * D.lfs[u][h] : 0; }
+    let n = 0, exp = 0, prod = 0, cons = 0;
+    EFR.c.forEach(([uw, us, mw, ms], k) => { const [an, ri] = EFC.c[k]; if (an < 0) return; const p = (uw >= 0 ? mw * sw[uw] : 0) + (us >= 0 ? ms * ss[us] : 0), c = an * cd.shape[ri][h] / 1e6; n++; prod += p; cons += c; if (p > c) exp++; });
+    return {n, exp, prod, cons, nat: cd.nat[h]}; };
   window.pkHeights = () => { const g = relGrid(H), S = GLS, n = RG.nx * RG.ny, o = new Array(n); for (let i = 0; i < n; i++) { const x = (g.w[i] + g.s[i]) * Math.max(S && S.shore ? S.shore[i] : 1, REL.sea[i]) / REL.ref; o[i] = +(1.5 * x / (1 + 0.75 * x)).toFixed(3); } return {nx: RG.nx, ny: RG.ny, x0: RG.x0, x1: RG.x1, y0: RG.y0, y1: RG.y1, h: o}; };
   // a free camera for the Relief view: eye and target as [lon, lat, altitude in km], field of view in degrees, haze distance in km
   window.pkFly = (eye, tgt, fov, fog) => { FLY = eye ? {eye, tgt, fov: fov || 50, fog: fog || 700} : null; dirty = true; };

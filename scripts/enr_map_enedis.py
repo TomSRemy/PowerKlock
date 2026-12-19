@@ -250,6 +250,44 @@ def all_deps(day, out_dir):
 FR = (-5.3, 41.25, 9.8, 51.2)     # the relief grid's box (docs/mockups/reseau-enr: RG)
 
 
+def cons_overview(in_dir, out_dir, days):
+    """consumption for the France view, in the commune order of enedis_fr.json: Enedis 2025 annual consumption per commune and
+    its region, plus, for each day asked, the hourly shape of each region (MW per MWh of annual consumption, éCO2mix) and
+    the national consumption. A commune Enedis publishes no consumption for (local distributors) gets -1."""
+    codes, seen = [], set()
+    for dep in DEPS:
+        f = os.path.join(in_dir, f'{dep}.json')
+        if not os.path.exists(f):
+            continue
+        d = json.load(open(f))
+        for sg in d['s']:
+            if sg[0] == 0 and d['c'][sg[1]] not in seen:
+                seen.add(d['c'][sg[1]])
+                codes.append(d['c'][sg[1]])
+    annual, region = defaultdict(float), {}
+    for dep in DEPS:
+        for r in fetch(CONSO, dep, 'annee,code_commune,code_categorie_consommation,conso_totale_mwh,code_region', f'enedis_conso_{dep}.json'):
+            if str(r.get('annee')) == '2025' and r.get('conso_totale_mwh') not in (None, ''):
+                annual[r['code_commune']] += float(r['conso_totale_mwh'])
+                region[r['code_commune']] = str(r['code_region'])
+    regs = sorted(set(region.values()))
+    q = urllib.parse.urlencode({'where': "annee=date'2025'", 'select': 'code_epci,code_regions,e_consototale,centroid'})
+    epci = M.cached('conso_epci_2025.json', M.ODRE + 'conso-epci-annuelle/exports/json?' + q)
+    reg_annual = {g: sum(x['e_consototale'] for x in epci if x.get('code_regions') == g and x.get('e_consototale')) for g in regs}
+    out = {'cols': ['annual consumption, MWh (Enedis 2025), -1 when not published', 'region index'], 'regions': regs,
+           'c': [[round(annual[c], 1) if c in region else -1, regs.index(region[c]) if c in region else -1] for c in codes], 'days': {}}
+    for day in days:
+        q = urllib.parse.urlencode({'where': f'date="{day}"', 'select': ','.join(['code_insee_region', 'date_heure'] + list(FL.ECO.values()))})
+        eco = FL.hourly(M.cached(f'eco2mix_full_{day}.json', M.ODRE + 'eco2mix-regional-cons-def/exports/json?' + q), day)
+        out['days'][day] = {'shape': [[round(eco[g]['cons'][h] / reg_annual[g] * 1e6, 3) for h in range(24)] for g in regs],   # W per MWh
+                            'nat': [round(sum(eco[g]['cons'][h] for g in eco)) for h in range(24)]}
+    with open(os.path.join(out_dir, 'enedis_fr_cons.json'), 'w') as f:
+        json.dump(out, f, separators=(',', ':'))
+    ok = sum(1 for r in out['c'] if r[0] >= 0)
+    print(f"{len(codes)} communes, {ok} with consumption, {sum(r[0] for r in out['c'] if r[0] > 0) / 1e6:.1f} TWh a year; "
+          + '; '.join(f"{d}: national {min(v['nat'])}-{max(v['nat'])} MW" for d, v in out['days'].items()))
+
+
 def overview(in_dir, out_dir, width=4096):
     """the whole HTA grid as two pictures for the France view (the département files stay for the zoom):
     enedis_fr_cov.png (how much line in each pixel), enedis_fr_id.png (which commune: index + 1 in red and green),
@@ -323,6 +361,9 @@ def overview(in_dir, out_dir, width=4096):
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'cons':
+        cons_overview(sys.argv[2], sys.argv[3], sys.argv[4:])
+        sys.exit(0)
     if sys.argv[1] == 'overview':
         overview(sys.argv[2], sys.argv[3])
     elif sys.argv[2] == 'all':
