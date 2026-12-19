@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T12:14:38+00:00",
+ "updated": "2026-12-19T12:53:13+00:00",
  "outlets": [
   {
    "outlet": "Actualités Ukrinform",
@@ -14,12 +14,6 @@
    "first_seen": "2026-12-19"
   },
   {
-   "outlet": "Barron's",
-   "site": "barrons.com",
-   "n": 1,
-   "first_seen": "2026-12-19"
-  },
-  {
    "outlet": "CEOWORLD magazine",
    "site": "ceoworld.biz",
    "n": 1,
@@ -30,6 +24,12 @@
    "site": "frenchbreaches.com",
    "n": 1,
    "first_seen": "2026-12-18"
+  },
+  {
+   "outlet": "guadeloupe.franceantilles.fr",
+   "site": "guadeloupe.franceantilles.fr",
+   "n": 1,
+   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Sixth Street",
