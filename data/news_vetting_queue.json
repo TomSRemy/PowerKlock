@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-19T07:19:18+00:00",
+ "updated": "2026-12-19T07:47:34+00:00",
  "outlets": [
+  {
+   "outlet": "Actualités Ukrinform",
+   "site": "ukrinform.fr",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
   {
    "outlet": "African Manager",
    "site": "africanmanager.com",
@@ -20,8 +26,8 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "guadeloupe.franceantilles.fr",
-   "site": "guadeloupe.franceantilles.fr",
+   "outlet": "Pars Today",
+   "site": "parstoday.ir",
    "n": 1,
    "first_seen": "2026-12-19"
   },
