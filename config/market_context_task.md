@@ -291,6 +291,18 @@ first): add yesterday's, drop the oldest.
   geopolitical topic without an effect on prices is left out.
 - Same text in English in `topic_en` / `text_en`.
 
+The week's LinkedIn carousel (the owner, 19 Dec. 2026: one a week, « en mode PowerBrunch », published by hand at the
+start of the week, in PowerKlock's poster style, no advertising page). On Monday, with PowerBrunch, write `carousel`
+at the top level of data/newsletter_brief.json (the words only: `scripts/brunch_carousel.py` computes the figures and
+draws the pages; its docstring gives the schema): `spot` (one white and one yellow sentence under the week's change),
+`curve` (a two-line title and a two-line sub-title, only when Cal+1 and Cal+2 tell something), `nuclear` (white and
+yellow sentences under the gap to the operator's forecast) and `figures` (up to three decisions of the week, each a
+big figure or name and one sentence). A page without words is left out; same rules as the brief (no advice, no cause
+the figures do not give, every figure checked). After publishing the brief, run `python3 scripts/brunch_carousel.py`,
+look at the pages (out/carousel/, not in the repository), send the PDF to the owner in the final message with a post
+text of five short paragraphs in the same register (no emoji, no hook question, no call to subscribe). Nothing is
+posted to LinkedIn by the site or the task.
+
 The day's headline (the owner, 18 Dec. 2026, mock-up 1b: the mail opens on the news, not on the brand). Each
 morning write `headline` and `headline_en` at the top level of data/newsletter_brief.json, with the daily: the main
 fact of the day in 8 to 12 words, as a newspaper would title it (« Ormuz : huit pétroliers frappés, le pétrole et le
