@@ -1,16 +1,10 @@
 {
- "updated": "2026-12-19T02:47:24+00:00",
+ "updated": "2026-12-19T04:14:15+00:00",
  "outlets": [
   {
    "outlet": "The Independent",
    "site": "independent.co.uk",
    "n": 2,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "12actu.com",
-   "site": "12actu.com",
-   "n": 1,
    "first_seen": "2026-12-18"
   },
   {
@@ -86,10 +80,10 @@
    "first_seen": "2026-12-18"
   },
   {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
+   "outlet": "Marine Insight",
+   "site": "marineinsight.com",
    "n": 1,
-   "first_seen": "2026-12-18"
+   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Moneylife",
@@ -124,12 +118,6 @@
   {
    "outlet": "Министерство за енергетика, рударство и минерални суровини",
    "site": "energy.gov.mk",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "برلمان.كوم",
-   "site": "barlamane.com",
    "n": 1,
    "first_seen": "2026-12-18"
   }
