@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:09:39+00:00",
+ "updated": "2026-12-19T11:41:34+00:00",
  "outlets": [
   {
    "outlet": "Actualités Ukrinform",
@@ -14,12 +14,6 @@
    "first_seen": "2026-12-19"
   },
   {
-   "outlet": "Barron's",
-   "site": "barrons.com",
-   "n": 1,
-   "first_seen": "2026-12-19"
-  },
-  {
    "outlet": "CEOWORLD magazine",
    "site": "ceoworld.biz",
    "n": 1,
@@ -30,12 +24,6 @@
    "site": "frenchbreaches.com",
    "n": 1,
    "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "Pars Today",
-   "site": "parstoday.ir",
-   "n": 1,
-   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Sixth Street",
