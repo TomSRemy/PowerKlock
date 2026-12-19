@@ -1,15 +1,21 @@
 {
- "updated": "2026-12-19T06:19:31+00:00",
+ "updated": "2026-12-19T06:49:37+00:00",
  "outlets": [
+  {
+   "outlet": "African Manager",
+   "site": "africanmanager.com",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
+  {
+   "outlet": "CEOWORLD magazine",
+   "site": "ceoworld.biz",
+   "n": 1,
+   "first_seen": "2026-12-19"
+  },
   {
    "outlet": "FrenchBreaches",
    "site": "frenchbreaches.com",
-   "n": 1,
-   "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "guadeloupe.franceantilles.fr",
-   "site": "guadeloupe.franceantilles.fr",
    "n": 1,
    "first_seen": "2026-12-18"
   },
@@ -24,12 +30,6 @@
    "site": "guardonline.com",
    "n": 1,
    "first_seen": "2026-12-18"
-  },
-  {
-   "outlet": "The Eastern Herald",
-   "site": "easternherald.com",
-   "n": 1,
-   "first_seen": "2026-12-19"
   },
   {
    "outlet": "Министерство за енергетика, рударство и минерални суровини",
