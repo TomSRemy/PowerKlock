@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T08:46:03+00:00",
+ "updated": "2026-12-19T08:48:11+00:00",
  "outlets": [
   {
    "outlet": "Actualités Ukrinform",
@@ -28,12 +28,6 @@
   {
    "outlet": "guadeloupe.franceantilles.fr",
    "site": "guadeloupe.franceantilles.fr",
-   "n": 1,
-   "first_seen": "2026-12-19"
-  },
-  {
-   "outlet": "Mon Immeuble",
-   "site": "monimmeuble.com",
    "n": 1,
    "first_seen": "2026-12-19"
   },
